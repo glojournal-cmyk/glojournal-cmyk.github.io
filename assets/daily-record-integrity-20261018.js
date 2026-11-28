@@ -160,10 +160,10 @@ export function mergeDailyRecordRow(previous,incoming,date){
  if(live.length===11 && live.every(t=>t.dailyV3===true) &&
     live.some(t=>t.id==='languages-standard') && live.some(t=>t.id==='maths-daily') &&
     placeholders.length && placeholders.every(t=>!t.done && !nonneg(t.progress))){
-   const archive=new Map((row.legacyExtraTasks||[]).map(t=>[t.id,t]));
-   for(const t of placeholders)if(!archive.has(t.id))archive.set(t.id,t);
+   // These empty slots can be regenerated on every Home mount. Only an
+   // existing archive belongs to the dated record; keep it through the merge.
    row.tasks=live;row.total=live.length;row.done=live.filter(isDone).length;
-   row.complete=row.done===row.total;row.legacyExtraTasks=[...archive.values()];
+   row.complete=row.done===row.total;
  }
  if(previous&&incoming&&(!originalFallback||!newFallback))delete row.recoveryFallback;
  return row;

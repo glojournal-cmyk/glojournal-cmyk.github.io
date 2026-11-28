@@ -348,3 +348,17 @@ test('Year 9 review uses unresolved earlier errors and saved due dates, reservin
  assert.equal(buildDailyV3(state({formalAttemptLog:cleared,seenCorrect}),old(),manifest)
    .find(t=>t.id==='weakness-review').assignedYear,8);
 });
+
+test('WebKit hydration cannot add empty shell tasks to the V3 archive',()=>{
+ const plan=buildDailyV3(state(),old());
+ const shell={date:day,tasks:['study-session','year8-long-review','tend-garden','play-game']
+   .map(id=>({id,target:10,progress:0,done:false}))};
+ const original=mergeDailyRecordRow(null,{date:day,tasks:plan},day);
+ assert.equal(original.total,11);
+ assert.deepEqual(mergeDailyRecordRow(original,shell,day),original);
+ assert.deepEqual(mergeDailyRecordRow(shell,original,day),original);
+ const archived={...original,legacyExtraTasks:[{id:'saved-original',progress:1}]};
+ assert.deepEqual(mergeDailyRecordRow(archived,shell,day),archived);
+ const earned={date:day,tasks:[{...shell.tasks[0],progress:1}]};
+ assert.equal(mergeDailyRecordRow(original,earned,day).tasks.find(t=>t.id==='study-session').progress,1);
+});
