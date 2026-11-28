@@ -1,3 +1,4 @@
+import {languageEvidence} from './daily-tasks-v3-20261122.js';
 import {scoreCategoryMapText} from './category-map-marking-20261110.js';
 import {practiceSessionYear} from './practice-session-year-20261026.js';
 import {saveCompletedDailyReceipt,saveVerifiedBiologyAnswerSync,restoreCompletedDailyReceipts,readDailyRetryReceiptSync} from './daily-completed-session-receipts-20261024.js?v=20261026-bio-savefix2&modeguard=20261030-2';
@@ -533,7 +534,21 @@ function H({title:e,kicker:t,items:n,repairItems:repairBank=[],subject:a,dailyId
     :null;
   if(pendingDaily&&Number(pendingDaily.progress)<Number(pendingDaily.target)&&pendingDaily.href){
     try{
-      const receiptSaved=await saveCompletedDailyReceipt(o.getState(),{
+      // A 5+5 language assignment has no single assignedSubject. Its dated
+      // formal-answer journal verifies each language independently.
+      let splitSaved=false;
+      const part=pendingDaily.languageSplit?.[a];
+      if(pendingDaily.id==='languages-standard'&&part){
+        const saved=globalThis.LuxMissionCompleteV2?.readSaved(localStorage);
+        const savedPart=saved?.daily?.find(t=>t.id===pendingDaily.id&&t.planDate===sessionPlanDay)?.languageSplit?.[a];
+        if(saved?.today===sessionPlanDay&&savedPart?.topicId===part.topicId&&
+           part.approvedQuestionIds.every(id=>savedPart.approvedQuestionIds?.includes(id))){
+          const recorded=languageEvidence(saved,sessionPlanDay);
+          const live=languageEvidence(o.getState(),sessionPlanDay);
+          splitSaved=recorded[a].attempts===part.target&&recorded[a].correct===live[a].correct;
+        }
+      }
+      const receiptSaved=splitSaved||await saveCompletedDailyReceipt(o.getState(),{
         day:sessionPlanDay,taskId:journeyTaskId||c,subject:a,year:sessionYear,
         mode:resumeMode,questions:A,answers:sessionLog
       });

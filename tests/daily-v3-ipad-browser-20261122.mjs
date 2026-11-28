@@ -72,6 +72,7 @@ async function verifyStandardRotation(browser){
  const context=await browser.newContext({timezoneId:'Europe/London',viewport:{width:1024,height:1366},
    hasTouch:true,isMobile:true});
  const page=await context.newPage();
+ page.setDefaultTimeout(25000);
  const seen=new Set(),days=[];
  try{
    for(let i=0;i<8;i++){
@@ -90,7 +91,8 @@ async function verifyStandardRotation(browser){
        const task=subject?lang:standard;
        const ids=subject?lang.languageSplit[subject].approvedQuestionIds:standard.approvedQuestionIds;
        assert.equal(ids.length,subject?5:10);
-       await page.goto(base+task.href);
+       await page.locator('.rpg-quests-live').getByRole('link',{name:subject?
+         /^Languages Standard/:/^Standard B/}).click();
        if(subject)await page.locator('#'+subject).click();
        const card=page.locator('[data-question-id]').first();
        for(let j=0;j<ids.length;j++){
@@ -110,7 +112,11 @@ async function verifyStandardRotation(browser){
          }
        }
        await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
-       await page.goto(base);
+       // Let Finish complete its saved-session navigation before leaving. The
+       // first language can return to the split-task chooser automatically.
+       if(subject==='latin')await page.waitForURL(url=>url.pathname==='/study/languages/standard/');
+       const home=page.getByRole('link',{name:/^(Today’s journey|← Back to Daily Tasks)$/});
+       await home.first().click();
        const correct=subject==='latin'?5:10;
        await page.waitForFunction(([id,correct])=>{
          const state=window.__luxStore?.getState();

@@ -9,8 +9,8 @@ function useJourney(){const daily=store(s=>s.daily),today=store(s=>s.today),[rev
 // All Continue buttons prefer the current day's unfinished work to unrelated older drafts.
 function chooseDailyContinue(){
  const live=J.withReviewCredits(store.getState());
- const valid=live?.today===J.day()&&Array.isArray(live.daily)&&live.daily.length===10;
- const next=valid?live.daily.find(t=>Number(t.progress)<Number(t.target)&&J.safeHref(t.href)):null;
+ const valid=live?.today===J.day()&&Array.isArray(live.daily)&&[10,11].includes(live.daily.length);
+ const next=valid?live.daily.find(t=>!J.done(t)&&J.safeHref(t.href)):null;
  const drafts=J.resumeCandidates(live);
  const daily=valid?drafts.find(d=>d.daily&&d.planDate===live.today):null;
  const free=!next&&!valid?drafts.find(d=>!d.daily):null;
