@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
+import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
+const standardKeys=new Map(['latin','french','y9'].flatMap(kind=>V3_ACADEMIC_WHITELIST[kind]
+ .flatMap(topic=>topic.concepts.map(q=>[q.ids[0],q]))));
 const root=process.cwd(), out='test-results/daily-v3-ipad';
 fs.mkdirSync(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -65,6 +68,68 @@ async function completeVocabFromHome(browser,subject){
    assert.deepEqual(record,[30,true,true,1,11]);
  }finally{await context.close();}
 }
+async function verifyStandardRotation(browser){
+ const context=await browser.newContext({timezoneId:'Europe/London',viewport:{width:1024,height:1366},
+   hasTouch:true,isMobile:true});
+ const page=await context.newPage();
+ const seen=new Set(),days=[];
+ try{
+   for(let i=0;i<8;i++){
+     const date=new Date(Date.UTC(2026,10,28+i,12)),day=date.toISOString().slice(0,10);
+     await page.clock.setFixedTime(date);
+     await page.goto(base);
+     await page.waitForFunction(day=>window.__luxStore?.getState().today===day&&
+       window.__luxStore.getState().daily.length===11,day);
+     const tasks=await page.evaluate(()=>window.__luxStore.getState().daily);
+     assert.equal(tasks.reduce((sum,t)=>sum+t.target,0),175);
+     const lang=tasks.find(t=>t.id==='languages-standard');
+     const standard=tasks.find(t=>t.id==='y8-standard-b');
+     assert.equal(standard.assignedYear,9);
+     assert.ok(lang.languageSplit&&standard.approvedQuestionIds,day+' needs full approved supply');
+     for(const subject of ['latin','french',null]){
+       const task=subject?lang:standard;
+       const ids=subject?lang.languageSplit[subject].approvedQuestionIds:standard.approvedQuestionIds;
+       assert.equal(ids.length,subject?5:10);
+       await page.goto(base+task.href);
+       if(subject)await page.locator('#'+subject).click();
+       const card=page.locator('[data-question-id]').first();
+       for(let j=0;j<ids.length;j++){
+         await card.waitFor();
+         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get(id);
+         assert.ok(ids.includes(id)&&approved&&!seen.has(id),day+' unexpected or repeated '+id);
+         seen.add(id);
+         if(approved.format==='mc_single'){
+           await page.getByRole('button',{name:approved.expectedAnswer,exact:true}).click();
+         }else{
+           await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(approved.expectedAnswer);
+           await page.getByRole('button',{name:'Submit',exact:true}).click();
+         }
+         if(j+1<ids.length){
+           await page.getByRole('button',{name:/^Next/}).first().click();
+           await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')!==id,id);
+         }
+       }
+       await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
+       await page.goto(base);
+       const correct=subject==='latin'?5:10;
+       await page.waitForFunction(([id,correct])=>{
+         const state=window.__luxStore?.getState();
+         const row=state?.dailyLog?.[state.today]?.tasks?.find(t=>t.id===id);
+         return state?.daily?.find(t=>t.id===id)?.progress===correct&&row?.progress===correct;
+       },[task.id,correct]);
+     }
+     days.push(day);
+   }
+   assert.equal(seen.size,160);
+   const counts=await page.evaluate(days=>days.map(day=>{
+     const row=window.__luxStore.getState().dailyLog[day];
+     return [row.total,...['languages-standard','y8-standard-b'].map(id=>row.tasks.find(t=>t.id===id)?.done)];
+   }),days);
+   assert.deepEqual(counts,days.map(()=>[11,true,true]));
+   return {days:days.length,distinctAnswers:seen.size};
+ }finally{await context.close();}
+}
+
 async function run(kind,browserType){
  const browser=await browserType.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1024,height:1366},
@@ -129,8 +194,9 @@ async function run(kind,browserType){
    assert.equal(saved.recovery,start.recovery,'No Recovery mutation merely from opening');
    assert.equal(saved.tasks.find(t=>t.id==='y8-standard-b').assignedTopic,std.assignedTopic);
    for(const subject of ['latin','french'])await completeVocabFromHome(browser,subject);
-   const status={kind,passed:true,vocabResumedAndCounted:['latin','french'],day,received,appOpened:true,
-     manuscript:'40 reviewed IDs; 2 Language subjects and StandardB tested on real app',
+   const standardRotation=await verifyStandardRotation(browser);
+   const status={kind,passed:true,standardRotation,vocabResumedAndCounted:['latin','french'],day,received,appOpened:true,
+     manuscript:'Both Language subjects and Year 9 Standard B opened on the real app',
      errors:errors.slice(0,10)};
    report.push(status);
    await page.screenshot({path:out+'/'+kind+'-daily-plan.png',fullPage:true});

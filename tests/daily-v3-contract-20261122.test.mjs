@@ -210,7 +210,7 @@ test('when future tense question supply is depleted, Standard B falls back to in
   const perfect=V3_APPROVED.year9Standard.find(t=>t.topicId.includes('perfect-tense'));
   assert.ok(future&&perfect);
   const seen=Object.fromEntries(future.concepts.map(c=>[c.ids[0],1]));
-  const plan=buildDailyV3(state({seenCorrect:seen}),old());
+  const plan=buildDailyV3(state({seenCorrect:seen}),old(),{...V3_APPROVED,year9Standard:[future,perfect]});
   const b=plan.find(t=>t.id==='y8-standard-b');
   assert.equal(b.assignedTopic,perfect.topicId);
   assert.equal(b.approvedQuestionIds.length,10);
@@ -325,14 +325,14 @@ test('eleven-task history never treats ten Maths submissions with eight correct 
 });
 
 test('Year 9 review uses unresolved earlier errors and saved due dates, reserving separate topics',()=>{
- const source=V3_APPROVED.year9Standard;
+ const source=V3_APPROVED.year9Standard.filter(t=>t.subject==='french');
  const errors=source.flatMap(topic=>topic.concepts.map(g=>({
    day:'2026-11-22',questionId:g.ids[0],dailyTaskId:'year9-light',topicId:topic.topicId,
    formal:true,subject:topic.subject,year:9,correct:false
  })));
- const reviews=Object.fromEntries(source[1].concepts.map(g=>[g.ids[0],{due:day}]));
+ const reviews=Object.fromEntries(source[1].concepts.slice(0,10).map(g=>[g.ids[0],{due:day}]));
  const manifest={...V3_APPROVED,year9Standard:source,year9Due:source};
- const seenCorrect=Object.fromEntries(source.map(t=>[t.concepts[0].ids[0],1]));
+ const seenCorrect=Object.fromEntries(source.flatMap(t=>t.concepts.map(g=>[g.ids[0],1])));
  const fresh=buildDailyV3(state({formalAttemptLog:errors,reviews,seenCorrect}),old(),manifest);
  const weak=fresh.find(t=>t.id==='weakness-review'),due=fresh.find(t=>t.id==='due-review');
  assert.equal(weak.assignedTopic,source[0].topicId);

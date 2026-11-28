@@ -1,5 +1,5 @@
 // Narrow, hand-reviewed question whitelist. NOT approval of whole topic banks.
-// Teacher handouts cross-checked on 2026-11-22; original question IDs and keys read from source JSON.
+// Each named item has a checked answer and a curriculum source for its subject and year.
 export const V3_ACADEMIC_WHITELIST = Object.freeze({
   "latin": [
     {
@@ -127,6 +127,440 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "third person plural",
           "format": "mc_single",
           "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx"
+        }
+      ]
+    },
+    {
+      "subject": "latin",
+      "year": 8,
+      "topicId": "la-y8-case-and-grammar-role",
+      "title": "Case and grammar role",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+      "bankSourceSha": "a4c4bc19e27cc5233d1b8806cb32007324f19547",
+      "concepts": [
+        {
+          "conceptId": "la-y8-concept-22aug-extra-role-1",
+          "ids": [
+            "la-y8-src-22aug-extra-role-1"
+          ],
+          "label": "Focus: servus",
+          "expectedAnswer": "nominative subject",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-22aug-extra-role-3",
+          "ids": [
+            "la-y8-src-22aug-extra-role-3"
+          ],
+          "label": "Focus: canem",
+          "expectedAnswer": "accusative direct object",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-22aug-extra-role-4",
+          "ids": [
+            "la-y8-src-22aug-extra-role-4"
+          ],
+          "label": "Focus: fratri",
+          "expectedAnswer": "dative recipient",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-22aug-extra-role-5",
+          "ids": [
+            "la-y8-src-22aug-extra-role-5"
+          ],
+          "label": "Focus: hortum",
+          "expectedAnswer": "accusative after ad",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-22aug-extra-role-7",
+          "ids": [
+            "la-y8-src-22aug-extra-role-7"
+          ],
+          "label": "Focus: non",
+          "expectedAnswer": "negative word",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        }
+      ]
+    },
+    {
+      "subject": "latin",
+      "year": 8,
+      "topicId": "la-y8-adjective-agreement",
+      "title": "Adjective agreement",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+      "bankSourceSha": "7da3c8a32940b8dfb3a56ca7f4242ffbe8e7f833",
+      "concepts": [
+        {
+          "conceptId": "la-y8-concept-vocab-pulchra-4c192056bc",
+          "ids": [
+            "la-y8-src-15aug-adj-1-f"
+          ],
+          "label": "pulcher (“beautiful”): Nom. sg, feminine",
+          "expectedAnswer": "pulchra",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-pulchrum-e15b90189a",
+          "ids": [
+            "la-y8-src-15aug-adj-1-n"
+          ],
+          "label": "pulcher (“beautiful”): Nom. sg, neuter",
+          "expectedAnswer": "pulchrum",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-pulchri-c97d81d838",
+          "ids": [
+            "la-y8-src-15aug-adj-2-m"
+          ],
+          "label": "pulcher (“beautiful”): Nom. pl, masculine",
+          "expectedAnswer": "pulchri",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-pulchrae-2ced2cd3d9",
+          "ids": [
+            "la-y8-src-15aug-adj-2-f"
+          ],
+          "label": "pulcher (“beautiful”): Nom. pl, feminine",
+          "expectedAnswer": "pulchrae",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-pulchra-255c017bbe",
+          "ids": [
+            "la-y8-src-15aug-adj-2-n"
+          ],
+          "label": "pulcher (“beautiful”): Nom. pl, neuter",
+          "expectedAnswer": "pulchra",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        }
+      ]
+    },
+    {
+      "subject": "latin",
+      "year": 8,
+      "topicId": "la-y8-perfect-cues",
+      "title": "Perfect cues",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+      "bankSourceSha": "748a149e65339d7b8a92cd6fe19d342f9f0fe765",
+      "concepts": [
+        {
+          "conceptId": "la-y8-concept-vocab-misit-e88b7a4e18",
+          "ids": [
+            "la-y8-src-16aug-perfect-04"
+          ],
+          "label": "mittit (mitto) = sends",
+          "expectedAnswer": "misit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-sensit-379de93cee",
+          "ids": [
+            "la-y8-src-16aug-perfect-05"
+          ],
+          "label": "sentit (sentio) = feels",
+          "expectedAnswer": "sensit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-timuit-b7ffa28abf",
+          "ids": [
+            "la-y8-src-16aug-perfect-06"
+          ],
+          "label": "timet = fears, is afraid",
+          "expectedAnswer": "timuit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-habitavit-14dfa505e2",
+          "ids": [
+            "la-y8-src-16aug-perfect-09"
+          ],
+          "label": "habitat = lives",
+          "expectedAnswer": "habitavit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-servavit-abac001361",
+          "ids": [
+            "la-y8-src-16aug-perfect-12"
+          ],
+          "label": "servat = saves, looks after",
+          "expectedAnswer": "servavit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-tacuit-025f8af92c",
+          "ids": [
+            "la-y8-src-16aug-perfect-13"
+          ],
+          "label": "tacet = is silent, is quiet",
+          "expectedAnswer": "tacuit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-credidit-d980865555",
+          "ids": [
+            "la-y8-src-16aug-perfect-16"
+          ],
+          "label": "credit (credo) = trusts, believes",
+          "expectedAnswer": "credidit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-invitavit-87ddf2d3c9",
+          "ids": [
+            "la-y8-src-16aug-perfect-18"
+          ],
+          "label": "invitat = invites",
+          "expectedAnswer": "invitavit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-dedit-589c9ff1b7",
+          "ids": [
+            "la-y8-src-16aug-perfect-23"
+          ],
+          "label": "dat = gives",
+          "expectedAnswer": "dedit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-mansit-2e1e4000ec",
+          "ids": [
+            "la-y8-src-16aug-perfect-25"
+          ],
+          "label": "manet = remains, stays",
+          "expectedAnswer": "mansit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        }
+      ]
+    },
+    {
+      "subject": "latin",
+      "year": 8,
+      "topicId": "la-y8-finite-verb-control",
+      "title": "Finite verb control",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+      "bankSourceSha": "58879e5bda7e037b66858375c3799a81d7a7ae5f",
+      "concepts": [
+        {
+          "conceptId": "la-y8-concept-vocab-servus-laborat-bcd4896bd5",
+          "ids": [
+            "la-y8-src-22aug-extra-verb-1"
+          ],
+          "label": "servus laborat",
+          "expectedAnswer": "laborat",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-canis-dormit-7be4cd37bc",
+          "ids": [
+            "la-y8-src-22aug-extra-verb-2"
+          ],
+          "label": "canis dormit",
+          "expectedAnswer": "dormit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-servus-canem-portat-2932d54245",
+          "ids": [
+            "la-y8-src-22aug-extra-verb-3"
+          ],
+          "label": "servus canem portat",
+          "expectedAnswer": "portat",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-servus-epistulam-fratri-dat-a76b8eea33",
+          "ids": [
+            "la-y8-src-22aug-extra-verb-4"
+          ],
+          "label": "servus epistulam fratri dat",
+          "expectedAnswer": "dat",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-ad-hortum-ambulat-5add071219",
+          "ids": [
+            "la-y8-src-22aug-extra-verb-5"
+          ],
+          "label": "ad hortum ambulat",
+          "expectedAnswer": "ambulat",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        }
+      ]
+    },
+    {
+      "subject": "latin",
+      "year": 8,
+      "topicId": "la-y8-tense-in-context",
+      "title": "Tense in context",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+      "bankSourceSha": "3bd32a27cc419fb3456ee2e027923e95090d32ac",
+      "concepts": [
+        {
+          "conceptId": "la-y8-concept-19aug-extra-tense-1",
+          "ids": [
+            "la-y8-src-19aug-extra-tense-1"
+          ],
+          "label": "ego servos vendebam",
+          "expectedAnswer": "imperfect",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-19aug-extra-tense-2",
+          "ids": [
+            "la-y8-src-19aug-extra-tense-2"
+          ],
+          "label": "feminae per urbem festinabant",
+          "expectedAnswer": "imperfect",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-19aug-extra-tense-3",
+          "ids": [
+            "la-y8-src-19aug-extra-tense-3"
+          ],
+          "label": "Grumio me ad hortum duxit",
+          "expectedAnswer": "perfect",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-19aug-extra-tense-4",
+          "ids": [
+            "la-y8-src-19aug-extra-tense-4"
+          ],
+          "label": "multi cives ex urbe discesserunt",
+          "expectedAnswer": "perfect",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-19aug-extra-tense-5",
+          "ids": [
+            "la-y8-src-19aug-extra-tense-5"
+          ],
+          "label": "nos ad templum fugiebamus",
+          "expectedAnswer": "imperfect",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        }
+      ]
+    },
+    {
+      "subject": "latin",
+      "year": 8,
+      "topicId": "la-y8-vocative",
+      "title": "Vocative",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+      "bankSourceSha": "588482696c7bd169cae6cf1e29d45c449fb7a2d4",
+      "concepts": [
+        {
+          "conceptId": "la-y8-concept-12aug-voc-01",
+          "ids": [
+            "la-y8-src-12aug-voc-01"
+          ],
+          "label": "Nominative: servus (slave)",
+          "expectedAnswer": "serve!",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-12aug-voc-02",
+          "ids": [
+            "la-y8-src-12aug-voc-02"
+          ],
+          "label": "Nominative: dominus (master)",
+          "expectedAnswer": "domine!",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-12aug-voc-03",
+          "ids": [
+            "la-y8-src-12aug-voc-03"
+          ],
+          "label": "Nominative: amicus (friend)",
+          "expectedAnswer": "amice!",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-12aug-voc-04",
+          "ids": [
+            "la-y8-src-12aug-voc-04"
+          ],
+          "label": "Nominative: filius (son)",
+          "expectedAnswer": "fili!",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-12aug-voc-05",
+          "ids": [
+            "la-y8-src-12aug-voc-05"
+          ],
+          "label": "Nominative: ancilla (slave-girl)",
+          "expectedAnswer": "ancilla!",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
         }
       ]
     }
@@ -257,6 +691,414 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "finissons",
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0008-write-the-tu-form-in-the-aller-column",
+          "ids": [
+            "fr-y8-src-fr-06-0008-write-the-tu-form-in-the-aller-column"
+          ],
+          "label": "Write the « tu » form in the aller column.",
+          "expectedAnswer": "vas",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0010-write-the-nous-form-in-the-aller-column",
+          "ids": [
+            "fr-y8-src-fr-06-0010-write-the-nous-form-in-the-aller-column"
+          ],
+          "label": "Write the « nous » form in the aller column.",
+          "expectedAnswer": "allons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0016-write-the-nous-form-in-the-avoir-column",
+          "ids": [
+            "fr-y8-src-fr-06-0016-write-the-nous-form-in-the-avoir-column"
+          ],
+          "label": "Write the « nous » form in the avoir column.",
+          "expectedAnswer": "avons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0018-write-the-ils-elles-form-in-the-avoir-colu",
+          "ids": [
+            "fr-y8-src-fr-06-0018-write-the-ils-elles-form-in-the-avoir-colu"
+          ],
+          "label": "Write the « ils / elles » form in the avoir column.",
+          "expectedAnswer": "ont",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0022-write-the-nous-form-in-the-etre-column",
+          "ids": [
+            "fr-y8-src-fr-06-0022-write-the-nous-form-in-the-etre-column"
+          ],
+          "label": "Write the « nous » form in the être column.",
+          "expectedAnswer": "sommes",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        }
+      ],
+      "expandedAt": "2026-11-28",
+      "previouslyReviewedCount": 5
+    },
+    {
+      "subject": "french",
+      "year": 8,
+      "topicId": "fr-y8-s31-regular-present-patterns",
+      "title": "Regular present patterns",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+      "bankSourceSha": "711d332e477d98b114ce192322a17db41d4e4a84",
+      "concepts": [
+        {
+          "conceptId": "fr-y8-source-fr-31-0204-write-the-tu-form-in-the-er-jouer-column",
+          "ids": [
+            "fr-y8-src-fr-31-0204-write-the-tu-form-in-the-er-jouer-column"
+          ],
+          "label": "Write the « tu » form in the -er: jouer column.",
+          "expectedAnswer": "joues",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0206-write-the-nous-form-in-the-er-jouer-column",
+          "ids": [
+            "fr-y8-src-fr-31-0206-write-the-nous-form-in-the-er-jouer-column"
+          ],
+          "label": "Write the « nous » form in the -er: jouer column.",
+          "expectedAnswer": "jouons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0207-write-the-vous-form-in-the-er-jouer-column",
+          "ids": [
+            "fr-y8-src-fr-31-0207-write-the-vous-form-in-the-er-jouer-column"
+          ],
+          "label": "Write the « vous » form in the -er: jouer column.",
+          "expectedAnswer": "jouez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0209-write-the-je-form-in-the-ir-finir-column",
+          "ids": [
+            "fr-y8-src-fr-31-0209-write-the-je-form-in-the-ir-finir-column"
+          ],
+          "label": "Write the « je » form in the -ir: finir column.",
+          "expectedAnswer": "finis",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0211-write-the-il-elle-on-form-in-the-ir-finir",
+          "ids": [
+            "fr-y8-src-fr-31-0211-write-the-il-elle-on-form-in-the-ir-finir"
+          ],
+          "label": "Write the « il / elle / on » form in the -ir: finir column.",
+          "expectedAnswer": "finit",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0213-write-the-vous-form-in-the-ir-finir-column",
+          "ids": [
+            "fr-y8-src-fr-31-0213-write-the-vous-form-in-the-ir-finir-column"
+          ],
+          "label": "Write the « vous » form in the -ir: finir column.",
+          "expectedAnswer": "finissez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0214-write-the-ils-elles-form-in-the-ir-finir-c",
+          "ids": [
+            "fr-y8-src-fr-31-0214-write-the-ils-elles-form-in-the-ir-finir-c"
+          ],
+          "label": "Write the « ils / elles » form in the -ir: finir column.",
+          "expectedAnswer": "finissent",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0217-write-the-il-elle-on-form-in-the-re-vendre",
+          "ids": [
+            "fr-y8-src-fr-31-0217-write-the-il-elle-on-form-in-the-re-vendre"
+          ],
+          "label": "Write the « il / elle / on » form in the -re: vendre column.",
+          "expectedAnswer": "vend",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0218-write-the-nous-form-in-the-re-vendre-colum",
+          "ids": [
+            "fr-y8-src-fr-31-0218-write-the-nous-form-in-the-re-vendre-colum"
+          ],
+          "label": "Write the « nous » form in the -re: vendre column.",
+          "expectedAnswer": "vendons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-31-0220-write-the-ils-elles-form-in-the-re-vendre",
+          "ids": [
+            "fr-y8-src-fr-31-0220-write-the-ils-elles-form-in-the-re-vendre"
+          ],
+          "label": "Write the « ils / elles » form in the -re: vendre column.",
+          "expectedAnswer": "vendent",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        }
+      ]
+    },
+    {
+      "subject": "french",
+      "year": 8,
+      "topicId": "fr-y8-s07-passe-compose",
+      "title": "Passé composé",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+      "bankSourceSha": "5f4260c11c17fa4fc059d76c99a21f5e7e212359",
+      "concepts": [
+        {
+          "conceptId": "fr-y8-source-fr-07-0034-give-the-past-participle-of-arriver",
+          "ids": [
+            "fr-y8-src-fr-07-0034-give-the-past-participle-of-arriver"
+          ],
+          "label": "Give the past participle of « arriver ».",
+          "expectedAnswer": "arrivé",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0035-give-the-past-participle-of-partir",
+          "ids": [
+            "fr-y8-src-fr-07-0035-give-the-past-participle-of-partir"
+          ],
+          "label": "Give the past participle of « partir ».",
+          "expectedAnswer": "parti",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0039-give-the-past-participle-of-descendre",
+          "ids": [
+            "fr-y8-src-fr-07-0039-give-the-past-participle-of-descendre"
+          ],
+          "label": "Give the past participle of « descendre ».",
+          "expectedAnswer": "descendu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0040-give-the-past-participle-of-naitre",
+          "ids": [
+            "fr-y8-src-fr-07-0040-give-the-past-participle-of-naitre"
+          ],
+          "label": "Give the past participle of « naître ».",
+          "expectedAnswer": "né",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0041-give-the-past-participle-of-mourir",
+          "ids": [
+            "fr-y8-src-fr-07-0041-give-the-past-participle-of-mourir"
+          ],
+          "label": "Give the past participle of « mourir ».",
+          "expectedAnswer": "mort",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        }
+      ]
+    },
+    {
+      "subject": "french",
+      "year": 8,
+      "topicId": "fr-y8-s08-expanded-past-participle-bank",
+      "title": "Expanded past-participle bank",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+      "bankSourceSha": "c3f26db29f2741764df7f0b192a5674dfbfc3b6a",
+      "concepts": [
+        {
+          "conceptId": "fr-y8-source-fr-08-0056-give-the-past-participle-of-avoir",
+          "ids": [
+            "fr-y8-src-fr-08-0056-give-the-past-participle-of-avoir"
+          ],
+          "label": "Give the past participle of « avoir ».",
+          "expectedAnswer": "eu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0057-give-the-past-participle-of-etre",
+          "ids": [
+            "fr-y8-src-fr-08-0057-give-the-past-participle-of-etre"
+          ],
+          "label": "Give the past participle of « être ».",
+          "expectedAnswer": "été",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0058-give-the-past-participle-of-faire",
+          "ids": [
+            "fr-y8-src-fr-08-0058-give-the-past-participle-of-faire"
+          ],
+          "label": "Give the past participle of « faire ».",
+          "expectedAnswer": "fait",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0059-give-the-past-participle-of-dire",
+          "ids": [
+            "fr-y8-src-fr-08-0059-give-the-past-participle-of-dire"
+          ],
+          "label": "Give the past participle of « dire ».",
+          "expectedAnswer": "dit",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0060-give-the-past-participle-of-lire",
+          "ids": [
+            "fr-y8-src-fr-08-0060-give-the-past-participle-of-lire"
+          ],
+          "label": "Give the past participle of « lire ».",
+          "expectedAnswer": "lu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0061-give-the-past-participle-of-ecrire",
+          "ids": [
+            "fr-y8-src-fr-08-0061-give-the-past-participle-of-ecrire"
+          ],
+          "label": "Give the past participle of « écrire ».",
+          "expectedAnswer": "écrit",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0062-give-the-past-participle-of-prendre",
+          "ids": [
+            "fr-y8-src-fr-08-0062-give-the-past-participle-of-prendre"
+          ],
+          "label": "Give the past participle of « prendre ».",
+          "expectedAnswer": "pris",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0065-give-the-past-participle-of-mettre",
+          "ids": [
+            "fr-y8-src-fr-08-0065-give-the-past-participle-of-mettre"
+          ],
+          "label": "Give the past participle of « mettre ».",
+          "expectedAnswer": "mis",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0067-give-the-past-participle-of-boire",
+          "ids": [
+            "fr-y8-src-fr-08-0067-give-the-past-participle-of-boire"
+          ],
+          "label": "Give the past participle of « boire ».",
+          "expectedAnswer": "bu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-08-0068-give-the-past-participle-of-croire",
+          "ids": [
+            "fr-y8-src-fr-08-0068-give-the-past-participle-of-croire"
+          ],
+          "label": "Give the past participle of « croire ».",
+          "expectedAnswer": "cru",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        }
+      ]
+    },
+    {
+      "subject": "french",
+      "year": 8,
+      "topicId": "fr-y8-s12-ks3-extension-irregular-verbs",
+      "title": "KS3 extension irregular verbs",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+      "bankSourceSha": "e5bc55488923ebd93048fa4625a68611a423558d",
+      "concepts": [
+        {
+          "conceptId": "fr-y8-concept-vocab-je-fais-mes-devoirs-apres-le-c78f090eea",
+          "ids": [
+            "fr-y8-src-fr-12-0936-je-fais-mes-devoirs-apres-le-college"
+          ],
+          "label": "Je fais mes devoirs après le collège.",
+          "expectedAnswer": "I do my homework after school.",
+          "format": "mc_single",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-concept-vocab-je-veux-acheter-une-baguette-5b3b7eb3a5",
+          "ids": [
+            "fr-y8-src-fr-12-0940-je-veux-acheter-une-baguette"
+          ],
+          "label": "Je veux acheter une baguette.",
+          "expectedAnswer": "I want to buy a baguette.",
+          "format": "mc_single",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-concept-vocab-je-prends-le-petit-dejeuner--27f21e4788",
+          "ids": [
+            "fr-y8-src-fr-12-0944-je-prends-le-petit-dejeuner-a-sept-heures"
+          ],
+          "label": "Je prends le petit déjeuner à sept heures.",
+          "expectedAnswer": "I have breakfast at seven o’clock.",
+          "format": "mc_single",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-concept-vocab-je-lis-un-livre-le-soir-858ad927e9",
+          "ids": [
+            "fr-y8-src-fr-12-0948-je-lis-un-livre-le-soir"
+          ],
+          "label": "Je lis un livre le soir.",
+          "expectedAnswer": "I read a book in the evening.",
+          "format": "mc_single",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-concept-vocab-je-viens-a-l-ecole-en-bus-1242b667d5",
+          "ids": [
+            "fr-y8-src-fr-12-0952-je-viens-a-l-ecole-en-bus"
+          ],
+          "label": "Je viens à l’école en bus.",
+          "expectedAnswer": "I come to school by bus.",
+          "format": "mc_single",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
         }
       ]
     }
@@ -487,6 +1329,622 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "Je ne vais pas me promener.",
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-276-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-276"
+          ],
+          "label": "Write the complete futur simple form of visiter with « je ».",
+          "expectedAnswer": "je visiterai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-279-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-279"
+          ],
+          "label": "Write the complete futur simple form of visiter with « nous ».",
+          "expectedAnswer": "nous visiterons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-283-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-283"
+          ],
+          "label": "Write the complete futur simple form of voyager with « tu ».",
+          "expectedAnswer": "tu voyageras",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-287-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-287"
+          ],
+          "label": "Write the complete futur simple form of voyager with « ils ».",
+          "expectedAnswer": "ils voyageront",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-290-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-290"
+          ],
+          "label": "Write the complete futur simple form of finir with « elle ».",
+          "expectedAnswer": "elle finira",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-292-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-292"
+          ],
+          "label": "Write the complete futur simple form of finir with « vous ».",
+          "expectedAnswer": "vous finirez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-294-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-294"
+          ],
+          "label": "Write the complete futur simple form of prendre with « je ».",
+          "expectedAnswer": "je prendrai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-299-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-299"
+          ],
+          "label": "Write the complete futur simple form of prendre with « ils ».",
+          "expectedAnswer": "ils prendront",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-302-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-302"
+          ],
+          "label": "Write the complete futur simple form of rendre with « elle ».",
+          "expectedAnswer": "elle rendra",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-304-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-304"
+          ],
+          "label": "Write the complete futur simple form of rendre with « vous ».",
+          "expectedAnswer": "vous rendrez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-307-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-307"
+          ],
+          "label": "Write the complete futur simple form of sentir with « tu ».",
+          "expectedAnswer": "tu sentiras",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-311-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-311"
+          ],
+          "label": "Write the complete futur simple form of sentir with « ils ».",
+          "expectedAnswer": "ils sentiront",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-313-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-313"
+          ],
+          "label": "Write the complete futur simple form of avoir (to have) with « nous ».",
+          "expectedAnswer": "nous aurons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-315-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-315"
+          ],
+          "label": "Write the complete futur simple form of être (to be) with « nous ».",
+          "expectedAnswer": "nous serons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-317-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-317"
+          ],
+          "label": "Write the complete futur simple form of aller (to go) with « nous ».",
+          "expectedAnswer": "nous irons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-319-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-319"
+          ],
+          "label": "Write the complete futur simple form of faire (to do) with « nous ».",
+          "expectedAnswer": "nous ferons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-321-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-321"
+          ],
+          "label": "Write the complete futur simple form of devoir (to have to) with « nous ».",
+          "expectedAnswer": "nous devrons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-322-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-322"
+          ],
+          "label": "Write the complete futur simple form of envoyer (to send) with « je ».",
+          "expectedAnswer": "j’enverrai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-325-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-325"
+          ],
+          "label": "Write the complete futur simple form of pouvoir (to be able to) with « nous ».",
+          "expectedAnswer": "nous pourrons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-326-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-326"
+          ],
+          "label": "Write the complete futur simple form of recevoir (to receive) with « je ».",
+          "expectedAnswer": "je recevrai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-329-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-329"
+          ],
+          "label": "Write the complete futur simple form of savoir (to know) with « nous ».",
+          "expectedAnswer": "nous saurons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-330-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-330"
+          ],
+          "label": "Write the complete futur simple form of venir (to come) with « je ».",
+          "expectedAnswer": "je viendrai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-333-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-333"
+          ],
+          "label": "Write the complete futur simple form of voir (to see) with « nous ».",
+          "expectedAnswer": "nous verrons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-334-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-334"
+          ],
+          "label": "Write the complete futur simple form of vouloir (to want) with « je ».",
+          "expectedAnswer": "je voudrai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-336-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-336"
+          ],
+          "label": "Write the complete futur simple form of se promener with « je ».",
+          "expectedAnswer": "je me promènerai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-337-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-337"
+          ],
+          "label": "Write the complete futur simple form of se promener with « nous ».",
+          "expectedAnswer": "nous nous promènerons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-338-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-338"
+          ],
+          "label": "Write the complete futur simple form of se coucher with « tu ».",
+          "expectedAnswer": "tu te coucheras",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-339-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-339"
+          ],
+          "label": "Write the complete futur simple form of se coucher with « elles ».",
+          "expectedAnswer": "elles se coucheront",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-340-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-340"
+          ],
+          "label": "Write the complete futur simple form of se relaxer with « elle ».",
+          "expectedAnswer": "elle se relaxera",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-341-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-341"
+          ],
+          "label": "Write the complete futur simple form of s’amuser with « vous ».",
+          "expectedAnswer": "vous vous amuserez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        }
+      ],
+      "expandedAt": "2026-11-28",
+      "previouslyReviewedCount": 10
+    },
+    {
+      "subject": "chemistry",
+      "year": 9,
+      "topicId": "chem-y9-c7",
+      "title": "Chemical formulae, conservation of mass and balanced equations",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-11-28",
+      "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
+      "teacherSource": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+      "bankSourceSha": "cd67fa231053b0f552a221e5dac968da49e8b187",
+      "concepts": [
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-01-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-01"
+          ],
+          "label": "Balance this chemical equation: Na + Cl₂ → NaCl. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2Na + Cl₂ → 2NaCl",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-01-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-01"
+          ],
+          "label": "Write the correct chemical formula for magnesium oxide, using these ions: Mg²⁺ and O²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "MgO",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-03-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-03"
+          ],
+          "label": "Balance this chemical equation: N₂ + H₂ → NH₃. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "N₂ + 3H₂ → 2NH₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-02-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-02"
+          ],
+          "label": "Write the correct chemical formula for aluminium oxide, using these ions: Al³⁺ and O²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Al₂O₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-04-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-04"
+          ],
+          "label": "Balance this chemical equation: Al + O₂ → Al₂O₃. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "4Al + 3O₂ → 2Al₂O₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-03-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-03"
+          ],
+          "label": "Write the correct chemical formula for magnesium chloride, using these ions: Mg²⁺ and Cl⁻. Give the formula only, without charges.",
+          "expectedAnswer": "MgCl₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-09-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-09"
+          ],
+          "label": "Balance this chemical equation: Mg + HCl → MgCl₂ + H₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "Mg + 2HCl → MgCl₂ + H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-04-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-04"
+          ],
+          "label": "Write the correct chemical formula for sodium oxide, using these ions: Na⁺ and O²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Na₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-13-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-13"
+          ],
+          "label": "Balance this chemical equation: Ca + H₂O → Ca(OH)₂ + H₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "Ca + 2H₂O → Ca(OH)₂ + H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-07-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-07"
+          ],
+          "label": "Write the correct chemical formula for calcium nitride, using these ions: Ca²⁺ and N³⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Ca₃N₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-14-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-14"
+          ],
+          "label": "Balance this chemical equation: Na + H₂O → NaOH + H₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2Na + 2H₂O → 2NaOH + H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-05-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-05"
+          ],
+          "label": "Write the correct chemical formula for calcium chloride, using these ions: Ca²⁺ and Cl⁻. Give the formula only, without charges.",
+          "expectedAnswer": "CaCl₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-12-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-12"
+          ],
+          "label": "Balance this chemical equation: Al + HCl → AlCl₃ + H₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2Al + 6HCl → 2AlCl₃ + 3H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-06-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-06"
+          ],
+          "label": "Write the correct chemical formula for aluminium chloride, using these ions: Al³⁺ and Cl⁻. Give the formula only, without charges.",
+          "expectedAnswer": "AlCl₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-16-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-16"
+          ],
+          "label": "Balance this chemical equation: H₂SO₄ + NaOH → Na₂SO₄ + H₂O. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-08-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-08"
+          ],
+          "label": "Write the correct chemical formula for sodium sulfide, using these ions: Na⁺ and S²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Na₂S",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-20-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-20"
+          ],
+          "label": "Balance this chemical equation: HCl + CaCO₃ → CaCl₂ + H₂O + CO₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2HCl + CaCO₃ → CaCl₂ + H₂O + CO₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-09-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-09"
+          ],
+          "label": "Write the correct chemical formula for aluminium sulfide, using these ions: Al³⁺ and S²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Al₂S₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-21-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-21"
+          ],
+          "label": "Balance this chemical equation: CH₄ + O₂ → CO₂ + H₂O. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "CH₄ + 2O₂ → CO₂ + 2H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-10-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-10"
+          ],
+          "label": "Write the correct chemical formula for magnesium hydroxide, using these ions: Mg²⁺ and OH⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Mg(OH)₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-23-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-23"
+          ],
+          "label": "Balance this chemical equation: C₂H₆ + O₂ → CO₂ + H₂O. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-11-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-11"
+          ],
+          "label": "Write the correct chemical formula for calcium hydroxide, using these ions: Ca²⁺ and OH⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Ca(OH)₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-26-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-26"
+          ],
+          "label": "Balance this chemical equation: H₂O₂ → H₂O + O₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2H₂O₂ → 2H₂O + O₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-12-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-12"
+          ],
+          "label": "Write the correct chemical formula for sodium carbonate, using these ions: Na⁺ and CO₃²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Na₂CO₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-27-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-27"
+          ],
+          "label": "Balance this chemical equation: KClO₃ → KCl + O₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "2KClO₃ → 2KCl + 3O₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-13-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-13"
+          ],
+          "label": "Write the correct chemical formula for calcium carbonate, using these ions: Ca²⁺ and CO₃²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "CaCO₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-28-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-28"
+          ],
+          "label": "Balance this chemical equation: Fe₂O₃ + CO → Fe + CO₂. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-formula-14-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-formula-14"
+          ],
+          "label": "Write the correct chemical formula for aluminium sulfate, using these ions: Al³⁺ and SO₄²⁻. Give the formula only, without charges.",
+          "expectedAnswer": "Al₂(SO₄)₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-29-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-29"
+          ],
+          "label": "Balance this chemical equation: BaCl₂ + Na₂SO₄ → BaSO₄ + NaCl. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-30-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-30"
+          ],
+          "label": "Balance this chemical equation: Pb(NO₃)₂ + KI → PbI₂ + KNO₃. Write the COMPLETE balanced equation using the smallest whole-number coefficients. Do not change any formula subscripts.",
+          "expectedAnswer": "Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
         }
       ]
     }

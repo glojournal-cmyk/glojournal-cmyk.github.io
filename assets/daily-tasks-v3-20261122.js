@@ -14,7 +14,7 @@ export const V3_TASK_SPEC = Object.freeze([
   ['due-review',10],['year9-light',15],['maths-daily',10]
 ]);
 export const V3_TARGET = V3_TASK_SPEC.reduce((sum,[,n])=>sum+n,0);
-// Whitelist approves ONLY the 40 explicit question IDs, never the rest of a bank.
+// Whitelist approves only explicitly listed question IDs, never the rest of a bank.
 export const V3_APPROVED = Object.freeze({
   languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
   year9Standard:V3_ACADEMIC_WHITELIST.y9,
@@ -45,11 +45,21 @@ export function distinctApprovedConcepts(entry,state={},excluded=new Set()){
   }
   return [...groups.values()];
 }
-export function chooseApprovedTopic(entries,state,year,subject,count,reserved=new Set()){
+function lastStandardUse(state,taskId,subject){
+  const last=new Map();
+  for(const [date,row] of Object.entries(state.dailyLog||{})){
+    if(date>=state.today||!validDate(date)||!Array.isArray(row?.tasks))continue;
+    const task=row.tasks.find(t=>t.id===taskId&&t.dailyV3===true);
+    const topic=taskId==='languages-standard'?task?.languageSplit?.[subject]?.topicId:task?.assignedTopic;
+    if(topic&&date>(last.get(topic)||''))last.set(topic,date);
+  }
+  return last;
+}
+export function chooseApprovedTopic(entries,state,year,subject,count,reserved=new Set(),last=new Map()){
   return (entries||[]).filter(e=>approveTopic(e,year,subject)&&!reserved.has(e.topicId))
     .map(e=>({entry:e,available:distinctApprovedConcepts(e,state).length}))
     .filter(e=>e.available>=count)
-    .sort((a,b)=>b.available-a.available||a.entry.topicId.localeCompare(b.entry.topicId))[0]?.entry||null;
+    .sort((a,b)=>(last.get(a.entry.topicId)||'').localeCompare(last.get(b.entry.topicId)||'')||b.available-a.available||a.entry.topicId.localeCompare(b.entry.topicId))[0]?.entry||null;
 }
 // A composite or Y9 Daily cannot earn credit from generic button presses.
 // All counted answers must be dated, assigned, formal, unassisted and match
@@ -337,13 +347,14 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     blocked(id,'Supply unavailable · '+id,V3_TASK_SPEC.find(e=>e[0]===id)?.[1]||10,8,'Existing planner source unavailable.',day);
   const reserved=new Set(['y8-standard-a','y8-mastery-a','y8-mastery-b','due-review','year9-light']
     .map(id=>old.get(id)?.assignedTopic).filter(Boolean));
+  const lastB=lastStandardUse(state,'y8-standard-b');
   const stdB=(manifest.year9Standard||[]).flatMap(e=>
     chooseApprovedTopic([e],state,9,e.subject,10,reserved)?[e]:[])
-    .sort((a,b)=>a.topicId.localeCompare(b.topicId))[0];
+    .sort((a,b)=>(lastB.get(a.topicId)||'').localeCompare(lastB.get(b.topicId)||'')||a.topicId.localeCompare(b.topicId))[0];
   if(stdB)reserved.add(stdB.topicId);
   const languagePicks={};
   for(const s of ['latin','french']){
-    languagePicks[s]=chooseApprovedTopic(manifest.languageGrammar?.[s],state,8,s,5,reserved);
+    languagePicks[s]=chooseApprovedTopic(manifest.languageGrammar?.[s],state,8,s,5,reserved,lastStandardUse(state,'languages-standard',s));
     if(languagePicks[s])reserved.add(languagePicks[s].topicId);
   }
   const languageReady=languagePicks.latin&&languagePicks.french;
