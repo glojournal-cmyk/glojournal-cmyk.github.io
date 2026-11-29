@@ -3385,7 +3385,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I do not like",
-          "I don't like"
+          "I don't like",
+          "I dislike"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4103,7 +4104,10 @@
         "accepted": [
           "… because it is not …",
           "… because it's not …",
-          "… because it isn't …"
+          "… because it isn't …",
+          "because it isn't",
+          "because it is not",
+          "because it's not"
         ],
         "normalization": {
           "ignoreCase": true,
