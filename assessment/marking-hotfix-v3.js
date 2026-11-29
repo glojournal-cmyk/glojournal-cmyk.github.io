@@ -248,8 +248,80 @@
     return base;
   }
 
+
+  // 29 Nov audit: explicitly scoped short-answer fixes. No keyword-substring
+  // fallback on these 66 questions; units and final answers remain meaningful.
+  const QA29_SHORT_CHEM=new Set(["chem-school-1-01","chem-school-1-02","chem-school-1-06","chem-school-1-10","chem-school-1-11","chem-school-1-12","chem-school-1-13","chem-school-1-14","chem-school-1-15","chem-school-1-16","chem-school-1-17","chem-school-1-37","chem-school-1-38","chem-school-1-39","chem-school-1-40","chem-school-1-41","chem-school-1-48","chem-school-1-50","chem-school-1-51","chem-school-1-55","chem-school-1-56","chem-school-1-57","chem-school-1-71","chem-school-1-77","chem-school-1-97","chem-school-1-100","chem-school-1-101","chem-school-1-102","chem-school-1-103","chem-school-1-104","chem-school-1-105","chem-school-1-106","chem-school-1-107","chem-school-1-108","chem-school-1-109","chem-school-1-110","chem-school-1-111","chem-school-1-112","chem-school-1-113","chem-school-1-114","chem-school-1-115","chem-school-1-116","chem-school-1-117","chem-school-1-118","chem-school-1-119","chem-school-1-120","chem-school-1-121","chem-school-1-122","chem-school-1-123","chem-school-1-124","chem-school-1-125","chem-school-1-126","chem-school-1-127","chem-school-1-128","chem-school-1-129","chem-school-1-130","chem-schoolstyle-201","chem-schoolstyle-204","chem-schoolstyle-205","chem-schoolstyle-207","chem-schoolstyle-212","chem-schoolstyle-214","chem-schoolstyle-217","chem-schoolstyle-219","chem-schoolstyle-222","chem-schoolstyle-223"]);
+  const QA29_MM=new Set(["chem-school-1-37","chem-school-1-38","chem-school-1-105","chem-school-1-106","chem-school-1-107","chem-school-1-108","chem-school-1-119","chem-school-1-120","chem-school-1-121","chem-school-1-122","chem-school-1-125","chem-school-1-126","chem-school-1-127","chem-school-1-128","chem-schoolstyle-219"]);
+  const QA29_CREUSA_EXACT=new Set(['creusa-1-01','creusa-1-06','creusa-1-08','creusa-2-01','creusa-2-03','creusa-3-02','creusa-3-08','creusa-4-01','creusa-4-03','creusa-4-05']);
+  const QA29_CREUSA_KEYWORDS=new Set(['creusa-1-10','creusa-2-06','creusa-2-09','creusa-3-06']);
+  function qa29Result(matched,total=1){
+    const credit=matched/total;
+    return {credit,status:credit===1?'Correct':credit>0?'Partly correct':'Incorrect',matched,total};
+  }
+  function qa29ShortChem(q,value){
+    const clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+    const raw=clean(value),accepted=q.answer.accepted.map(clean);
+    if(!raw)return qa29Result(0);
+    // A signed, complete final quantity, optionally preceded by working.
+    const tail=raw.split('=').pop().trim();
+    const num=s=>/^[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)$/.test(s)?Number(s):null;
+    if(QA29_MM.has(q.id)){
+      const distance=s=>{const m=s.match(/^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*(mm|cm)?$/);return m?Number(m[1])*(m[2]==='cm'?10:1):null};
+      const expected=distance(accepted[0]),got=distance(tail);
+      return qa29Result(+(got!==null&&expected!==null&&Math.abs(got-expected)<1e-9));
+    }
+    const expected=num(accepted[0]);
+    if(expected!==null){
+      const got=num(tail);
+      if(got!==null)return qa29Result(+(Math.abs(got-expected)<1e-9));
+      // For unitless Rf only, allow a complete equivalent fraction.
+      if(/\\brf\\b/i.test(q.prompt)){
+        const f=tail.match(/^(\\d+(?:\\.\\d+)?)\\s*[/÷]\\s*(\\d+(?:\\.\\d+)?)$/);
+        if(f&&Number(f[2])>0)return qa29Result(+(Math.abs(Number(f[1])/Number(f[2])-expected)<1e-9));
+      }
+    }
+    if(q.id==='chem-schoolstyle-207'){
+      const items=raw.replace(/\\band\\b/g,' ').split(/[\\s,;/]+/).filter(Boolean).sort();
+      return qa29Result(+(items.join(',')==='a,c,d'));
+    }
+    const equivalents={
+      'chem-school-1-01':['antoine lavoisier','antoine-laurent lavoisier'],
+      'chem-school-1-02':['relative atomic mass','relative atomic weight'],
+      'chem-school-1-06':['similar properties','similar chemical properties'],
+      'chem-school-1-10':['filtering'],
+      'chem-school-1-13':['evaporating'],
+      'chem-school-1-14':['crystallization'],
+      'chem-school-1-50':['dmitri mendeleev','dmitri mendeleyev','mendeleyev','mendeléef'],
+      'chem-school-1-51':['john newlands'],
+      'chem-school-1-55':['a fractionating column'],
+      'chem-school-1-77':['high sensitivity']
+    };
+    return qa29Result(+(accepted.includes(raw)||(equivalents[q.id]||[]).includes(raw)));
+  }
+  function qa29Creusa(q,value){
+    const raw=String(value??'').trim();
+    if(QA29_CREUSA_EXACT.has(q.id)){
+      const rule=q.answer?.normalization||{};
+      const ok=(q.answer.accepted||[]).some(a=>normal(a,rule)===normal(raw,rule));
+      return qa29Result(+ok);
+    }
+    // Award only evidence supplied by the pupil. No prompt-context credit.
+    const groups=q.answer.required||[];
+    if(!raw||/\\b(?:not|never|no|cannot|can't|don't|didn't|doesn't|isn't)\\b/i.test(raw)&&q.id!=='creusa-3-06')return qa29Result(0,groups.length||1);
+    if(q.id==='creusa-3-06'){
+      const grief=/\\b(?:grief|sorrow|sadness|mourning)\\b/i.test(raw);
+      const move=/\\b(?:continue|carry on|move on|keep going)\\b/i.test(raw)&&!/\\b(?:not|never|cannot|can't|don't|shouldn't)\\s+(?:to\\s+)?(?:continue|carry on|move on|keep going)\\b/i.test(raw);
+      const resist=/\\b(?:not to|do not|don't|must not|should not|never)\\s+(?:give in|give up|surrender)(?:\\s+to)?\\s+(?:his\\s+)?(?:grief|sorrow|sadness)\\b/i.test(raw);
+      return qa29Result(+grief+ +(move||resist),2);
+    }
+    return qa29Result(groups.filter(group=>group.some(term=>termMatch(raw,term))).length,groups.length||1);
+  }
+
   mark=function(q,value){
     const response=String(value||'').trim();
+    if(QA29_SHORT_CHEM.has(q.id))return qa29ShortChem(q,value);
+    if(QA29_CREUSA_EXACT.has(q.id)||QA29_CREUSA_KEYWORDS.has(q.id))return qa29Creusa(q,value);
     const flexible=String(q.id||'').startsWith('creusa-');
 
     if(isChemistry(q)){
