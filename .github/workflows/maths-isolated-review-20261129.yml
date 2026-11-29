@@ -11,7 +11,7 @@ on:
       - 'study/maths/academic-review/**'
       - 'tests/maths-isolated-review*'
       - 'tests/maths-academic-release.test.mjs'
-      - 'assets/math-study/academic-daily-release*.mjs'
+      - 'assets/math-study/academic-daily-release*.js'
       - 'assets/math-study/higher-daily-20261125.js'
       - 'study/maths/higher-practice/practice.js'
   workflow_dispatch:

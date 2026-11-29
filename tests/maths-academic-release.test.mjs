@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {DAYS,BANK_SHA256,RELEASE_APPROVAL,RELEASE_VERSION} from '../assets/math-study/academic-daily-release-config.mjs';
-import {validateRelease,approvedMathsStatus,approvedMathsDay} from '../assets/math-study/academic-daily-release.mjs';
+import {DAYS,BANK_SHA256,RELEASE_APPROVAL,RELEASE_VERSION} from '../assets/math-study/academic-daily-release-config.js';
+import {validateRelease,approvedMathsStatus,approvedMathsDay} from '../assets/math-study/academic-daily-release.js';
 import * as held from '../assets/math-study/higher-daily-20261125.js';
 const dir='qa-staging/maths-academic-gate-20261129/';
 const bank=JSON.parse(fs.readFileSync(dir+'bank.json','utf8'));
@@ -44,9 +44,9 @@ test('isolated temporary activation rehearsal: exact scoring, old dates, wrong v
  // This temporary module copy is never deployed, imported by the live app or stored as approval.
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'maths-release-fixture-'));
  try{
-  for(const f of ['academic-daily-release.mjs','academic-daily-release-config.mjs','higher-daily-20261125.js'])fs.copyFileSync('assets/math-study/'+f,path.join(tmp,f));
+  for(const f of ['academic-daily-release.js','academic-daily-release-config.js','higher-daily-20261125.js'])fs.copyFileSync('assets/math-study/'+f,path.join(tmp,f));
   fs.writeFileSync(path.join(tmp,'package.json'),'{"type":"module"}');
-  const file=path.join(tmp,'academic-daily-release-config.mjs');
+  const file=path.join(tmp,'academic-daily-release-config.js');
   const original=fs.readFileSync(file,'utf8'),marker='export const RELEASE_APPROVAL=';
   assert.equal(original.split(marker).length,2);
   fs.writeFileSync(file,original.split(marker)[0]+marker+JSON.stringify(fixture)+';\n');

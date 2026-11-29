@@ -1,4 +1,4 @@
-import {approvedMathsDay,RELEASE_VERSION} from './academic-daily-release.mjs';
+import {approvedMathsDay,RELEASE_VERSION} from './academic-daily-release.js';
 export {approvedMathsDay};
 // This dated release pins the exact 35 published revisions and their marking keys.
 const topics = [

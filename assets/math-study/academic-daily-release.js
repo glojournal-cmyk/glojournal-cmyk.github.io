@@ -1,4 +1,4 @@
-import {BANK_SHA256,RELEASE_VERSION,DAYS,RELEASE_APPROVAL} from './academic-daily-release-config.mjs';
+import {BANK_SHA256,RELEASE_VERSION,DAYS,RELEASE_APPROVAL} from './academic-daily-release-config.js';
 export {BANK_SHA256,RELEASE_VERSION};
 const DAY=86400000;
 const dateOK=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
