@@ -18,7 +18,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Quel temps fait-il ?"
+          "Quel temps fait-il ?",
+          "Quel temps fait-il",
+          "Comment est le temps ?"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -150,7 +152,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "It is hot"
+          "It is hot",
+          "It's hot",
+          "It’s hot"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -282,7 +286,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Il fait mauvais"
+          "Il fait mauvais",
+          "Le temps est mauvais"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -328,7 +333,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "The weather is bad",
-          "weather is bad"
+          "weather is bad",
+          "It's bad weather",
+          "The weather is poor"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -373,7 +380,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Il fait gris"
+          "Il fait gris",
+          "Le ciel est gris"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -460,7 +468,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Il fait beau"
+          "Il fait beau",
+          "Le temps est beau",
+          "Il fait bon"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -554,7 +564,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Il y a du vent"
+          "Il y a du vent",
+          "Il fait du vent"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -641,7 +652,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Il y a du soleil"
+          "Il y a du soleil",
+          "Il fait soleil"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -686,7 +698,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "It is sunny"
+          "It is sunny",
+          "It's sunny",
+          "The sun is shining"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -863,7 +877,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "It is snowing"
+          "It is snowing",
+          "It's snowing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1040,7 +1055,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "It is freezing"
+          "It is freezing",
+          "It's freezing",
+          "It is frosty"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1257,7 +1274,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je pense"
+          "Je pense",
+          "Je crois"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1389,7 +1407,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I dance"
+          "I dance",
+          "I'm dancing",
+          "I am dancing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1566,7 +1586,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I sing"
+          "I sing",
+          "I'm singing",
+          "I am singing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1700,7 +1722,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je reste à la maison"
+          "Je reste à la maison",
+          "Je reste chez moi"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1792,7 +1815,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je range ma chambre"
+          "Je range ma chambre",
+          "Je mets de l'ordre dans ma chambre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1879,7 +1903,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je surfe le net"
+          "Je surfe le net",
+          "Je surfe sur Internet",
+          "Je navigue sur Internet",
+          "Je surfe sur le net"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1924,7 +1951,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I surf the Internet"
+          "I surf the Internet",
+          "I browse the Internet",
+          "I surf the web",
+          "I'm surfing the Internet"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1969,7 +1999,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je regarde la télé"
+          "Je regarde la télé",
+          "Je regarde la télévision"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2235,7 +2266,11 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je téléphone à mes amis"
+          "Je téléphone à mes amis",
+          "J'appelle mes amis",
+          "Je passe un coup de fil à mes amis",
+          "Je téléphone à mes amies",
+          "J'appelle mes amies"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2280,7 +2315,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I phone my friends"
+          "I phone my friends",
+          "I call my friends",
+          "I'm phoning my friends"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2325,7 +2362,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je discute avec mes amis"
+          "Je discute avec mes amis",
+          "Je parle avec mes amis",
+          "Je bavarde avec mes amis",
+          "Je discute avec mes amies"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2412,7 +2452,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je retrouve mes amis"
+          "Je retrouve mes amis",
+          "Je rencontre mes amis",
+          "Je retrouve mes amies"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3652,7 +3694,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "je pense que"
+          "je pense que",
+          "Je crois que"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3697,7 +3740,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I think that"
+          "I think that",
+          "I believe that"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3742,7 +3786,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "parce que"
+          "parce que",
+          "Car"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3829,7 +3874,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "c’est"
+          "c’est",
+          "Il est"
         ],
         "normalization": {
           "ignoreCase": true,
