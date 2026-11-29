@@ -169,7 +169,7 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "mark_points",
-      "prompt": "Define “specific latent heat” precisely.",
+      "prompt": "Define specific latent heat.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -178,27 +178,30 @@
         "markPoints": [
           "the energy required to change the state of 1 kilogram of a substance with no temperature change"
         ],
-        "totalMarks": 1,
         "modelAnswer": "the energy required to change the state of 1 kilogram of a substance with no temperature change",
-        "reviewedEquivalents": [
-          "energy needed to change the state of 1 kg of a substance without changing its temperature",
-          "energy needed to change the state of one kilogram of a substance at constant temperature"
-        ]
+        "totalMarks": 1,
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "the energy required to change the state of 1 kilogram of a substance with no temperature change",
+            "energy needed to change the state of 1 kg of a substance without changing its temperature",
+            "energy needed to change the state of one kilogram of a substance at constant temperature",
+            "the energy required to change the state of 1 kg of a substance without a change in temperature",
+            "the energy transferred to change the state of one kilogram of a substance without changing its temperature",
+            "energy transferred per kilogram during a change of state at constant temperature",
+            "the energy needed to change the state of 1 kg of a substance at constant temperature"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "specific latent heat"
+        "marks": 1
       },
       "feedback": {
         "short": "the energy required to change the state of 1 kilogram of a substance with no temperature change",
         "steps": [
-          "Key idea: specific latent heat.",
-          "the energy required to change the state of 1 kilogram of a substance with no temperature change",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: the energy required to change the state of 1 kilogram of a substance with no temperature change"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "specific latent heat → the energy required to change the state of 1 kilogram of a substance with no temperature change"
+          "the energy required to change the state of 1 kilogram of a substance with no temperature change"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -813,35 +816,38 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "mark_points",
-      "prompt": "Define “latent heat of fusion” precisely.",
+      "prompt": "Define specific latent heat of fusion.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "specific latent heat for the solid to liquid or liquid to solid change"
-        ],
-        "totalMarks": 1,
-        "modelAnswer": "specific latent heat for the solid to liquid or liquid to solid change",
-        "reviewedEquivalents": [
           "energy needed to melt 1 kg of a solid at its melting point without changing its temperature"
-        ]
+        ],
+        "modelAnswer": "energy needed to melt 1 kg of a solid at its melting point without changing its temperature",
+        "totalMarks": 1,
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "energy needed to melt 1 kg of a solid at its melting point without changing its temperature",
+            "the energy required to change 1 kg of a substance from solid to liquid without changing its temperature",
+            "energy required to melt one kilogram of a substance at constant temperature",
+            "energy transferred per kilogram when a substance changes between solid and liquid at constant temperature",
+            "the energy released when 1 kg of a liquid freezes at constant temperature",
+            "specific latent heat for the solid to liquid or liquid to solid change"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "latent heat of fusion"
+        "marks": 1
       },
       "feedback": {
-        "short": "specific latent heat for the solid to liquid or liquid to solid change",
+        "short": "energy needed to melt 1 kg of a solid at its melting point without changing its temperature",
         "steps": [
-          "Key idea: latent heat of fusion.",
-          "specific latent heat for the solid to liquid or liquid to solid change",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: specific latent heat for the solid to liquid or liquid to solid change"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "latent heat of fusion → specific latent heat for the solid to liquid or liquid to solid change"
+          "energy needed to melt 1 kg of a solid at its melting point without changing its temperature"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -1018,35 +1024,39 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "mark_points",
-      "prompt": "Define “latent heat of vaporisation” precisely.",
+      "prompt": "Define specific latent heat of vaporisation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "specific latent heat for the liquid to gas or gas to liquid change"
-        ],
-        "totalMarks": 1,
-        "modelAnswer": "specific latent heat for the liquid to gas or gas to liquid change",
-        "reviewedEquivalents": [
           "energy needed to vaporise 1 kg of a liquid at its boiling point without changing its temperature"
-        ]
+        ],
+        "modelAnswer": "energy needed to vaporise 1 kg of a liquid at its boiling point without changing its temperature",
+        "totalMarks": 1,
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "energy needed to vaporise 1 kg of a liquid at its boiling point without changing its temperature",
+            "energy needed to vaporize 1 kg of a liquid at its boiling point without changing its temperature",
+            "the energy required to change 1 kg of a substance from liquid to gas without changing its temperature",
+            "energy required to convert one kilogram of liquid to gas at constant temperature",
+            "energy transferred per kilogram when a substance changes between liquid and gas at constant temperature",
+            "the energy released when 1 kg of a gas condenses at constant temperature",
+            "specific latent heat for the liquid to gas or gas to liquid change"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "latent heat of vaporisation"
+        "marks": 1
       },
       "feedback": {
-        "short": "specific latent heat for the liquid to gas or gas to liquid change",
+        "short": "energy needed to vaporise 1 kg of a liquid at its boiling point without changing its temperature",
         "steps": [
-          "Key idea: latent heat of vaporisation.",
-          "specific latent heat for the liquid to gas or gas to liquid change",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: specific latent heat for the liquid to gas or gas to liquid change"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "latent heat of vaporisation → specific latent heat for the liquid to gas or gas to liquid change"
+          "energy needed to vaporise 1 kg of a liquid at its boiling point without changing its temperature"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
