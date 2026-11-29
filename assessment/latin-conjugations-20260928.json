@@ -109,7 +109,12 @@
           "3rd io",
           "mixed 3rd conjugation",
           "third conjugation -io",
-          "3rd conjugation -io"
+          "3rd conjugation -io",
+          "third conjugation i-stem",
+          "third conjugation -io type",
+          "third conjugation io",
+          "3rd conjugation i-stem",
+          "mixed conjugation"
         ],
         "normalization": {}
       },
@@ -827,7 +832,11 @@
           "she was greeting",
           "she used to greet",
           "it was greeting",
-          "it used to greet"
+          "it used to greet",
+          "he/she was greeting",
+          "he/she used to greet",
+          "he greeted habitually",
+          "she greeted habitually"
         ],
         "normalization": {}
       },
@@ -845,14 +854,15 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "you fear",
-          "you are fearing",
           "you (singular) fear",
-          "you (singular) are fearing"
+          "you (singular) are fearing",
+          "you (sg) fear",
+          "you (singular) do fear",
+          "you (sg) are fearing"
         ],
         "normalization": {}
       },
-      "modelAnswer": "you fear",
+      "modelAnswer": "you (singular) fear",
       "feedback": {
         "short": "2nd singular present"
       }
@@ -885,14 +895,18 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "you find",
-          "you are finding",
           "you (plural) find",
-          "you (plural) are finding"
+          "you (plural) are finding",
+          "you (pl) find",
+          "you all find",
+          "all of you find",
+          "you (plural) do find",
+          "you all are finding",
+          "you (pl) are finding"
         ],
         "normalization": {}
       },
-      "modelAnswer": "you find",
+      "modelAnswer": "you (plural) find",
       "feedback": {
         "short": "2nd plural present"
       }
@@ -917,7 +931,11 @@
           "it was doing",
           "it used to do",
           "it was making",
-          "it used to make"
+          "it used to make",
+          "he/she was doing",
+          "he/she used to do",
+          "he/she was making",
+          "he/she used to make"
         ],
         "normalization": {}
       },
@@ -940,7 +958,12 @@
           "she walks",
           "she is walking",
           "it walks",
-          "it is walking"
+          "it is walking",
+          "he does walk",
+          "she does walk",
+          "it does walk",
+          "he/she walks",
+          "he/she is walking"
         ],
         "normalization": {}
       },
@@ -959,7 +982,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they were having",
-          "they used to have"
+          "they used to have",
+          "they had",
+          "they used to possess",
+          "they were possessing"
         ],
         "normalization": {}
       },
@@ -978,7 +1004,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they write",
-          "they are writing"
+          "they are writing",
+          "they do write",
+          "they're writing"
         ],
         "normalization": {}
       },
@@ -997,7 +1025,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they were warning",
-          "they used to warn"
+          "they used to warn",
+          "they were advising",
+          "they used to advise"
         ],
         "normalization": {}
       },
@@ -1016,7 +1046,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we were leading",
-          "we used to lead"
+          "we used to lead",
+          "we were guiding",
+          "we used to guide"
         ],
         "normalization": {}
       },
@@ -1039,7 +1071,16 @@
           "she guards",
           "she is guarding",
           "it guards",
-          "it is guarding"
+          "it is guarding",
+          "he protects",
+          "she protects",
+          "it protects",
+          "he is protecting",
+          "she is protecting",
+          "it is protecting",
+          "he does guard",
+          "she does guard",
+          "it does guard"
         ],
         "normalization": {}
       },
@@ -1057,14 +1098,18 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "you were drinking",
-          "you used to drink",
           "you (plural) were drinking",
-          "you (plural) used to drink"
+          "you (plural) used to drink",
+          "you (pl) were drinking",
+          "you (pl) used to drink",
+          "you all were drinking",
+          "you all used to drink",
+          "all of you were drinking",
+          "all of you used to drink"
         ],
         "normalization": {}
       },
-      "modelAnswer": "you were drinking",
+      "modelAnswer": "you (plural) were drinking",
       "feedback": {
         "short": "2nd plural imperfect"
       }
