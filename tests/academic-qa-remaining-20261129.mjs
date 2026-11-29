@@ -791,6 +791,15 @@ for(const q of JSON.parse(read('assessment/physics-nov26-20261113.json')).groups
 assert.equal(checks-physicsWholeStart,980);
 console.log(JSON.stringify({physicsWholeQuestions:200,physicsWholeChecks:908,physicsEdgeQuestions:14,physicsEdgeChecks:72}));
 
+/* Complete Chemistry bank explicit-denial and model checks (both assessment files). */
+const chemistryWholeStart=checks;
+for(const path of ['assessment/chemistry-school-1.json','assessment/chemistry-school-style-20260927.json'])for(const q of JSON.parse(read(path)).questions){
+ const m=q.modelAnswer||q.answer.accepted?.[0];
+ for(const [v,e] of [[m,1],['I do not know',0],[m+' is wrong',0],['It is not true that '+m,0],['It is false that '+m,0],['It is incorrect that '+m,0]])ck(grade(q,v).credit===e,q.id+' | whole chemistry '+v);
+}
+assert.equal(checks-chemistryWholeStart,1380);
+console.log(JSON.stringify({chemistryWholeQuestions:230,chemistryWholeChecks:checks-chemistryWholeStart}));
+
 /* Evidence export, never a substitute for the 29 Nov source audit register. */
 const priorRegister=fs.readFileSync('qa-reports/reported-question-corrections-20261124.csv','utf8');
 const priorIds=new Set(priorRegister.split(/\r?\n/).slice(1).filter(Boolean).map(line=>line.split(',')[0]));
