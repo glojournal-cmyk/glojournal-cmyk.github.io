@@ -330,7 +330,36 @@
     return qa29Result(groups.filter(group=>group.some(term=>termMatch(raw,term))).length,groups.length||1);
   }
 
+
+  // Ten two-mark chromatography calculations: separate method and final answer.
+  function qa30RfCalculation(q,value){
+    const raw=String(value??'').normalize('NFKC').replace(/[−–]/g,'-').replace(/[’‘]/g,"'").trim();
+    const noDenial=s=>!/\b(?:wrong|incorrect|false|not|never|isn't|cannot|can't)\b/i.test(s);
+    const clauses=raw.split(/;\s*|\n+|(?<=[.!?])\s+/).filter(Boolean);
+    const rules=q.answer.points[0].patterns;
+    const method=clauses.some(c=>noDenial(c)&&rules.some(rule=>new RegExp('(?<![\\d.])(?:'+rule+')(?![\\d.])','i').test(c)));
+    const last=clauses.at(-1)||'';
+    let final=last.split(/=|→/).at(-1).trim()
+      .replace(/^(?:(?:the\s+)?(?:final\s+)?(?:answer|result|rf|distance|gap|mean|difference|ruler reading)\s*(?::|is|equals)\s*|(?:which\s+)?rounds?\s+to\s+)/i,'')
+      .replace(/[.!?]+$/,'').trim();
+    const distance=q.answer.units.includes('mm');
+    const quantity=final.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(mm|cm|millimetres?|millimeters?|centimetres?|centimeters?)?$/i);
+    let finalOK=false;
+    if(noDenial(last)&&quantity){
+      const unit=(quantity[2]||'').toLowerCase();
+      const n=Number(quantity[1])*(/^cm$|^centi/.test(unit)?10:1);
+      finalOK=(distance?!!unit:!unit)&&Math.abs(n-q.answer.value)<=q.answer.tolerance;
+    }
+    if(!distance&&noDenial(last)&&!/\bdecimal places\b/i.test(q.prompt)){
+      const m=final.match(/^(\d+(?:\.\d+)?)\s*[/÷]\s*(\d+(?:\.\d+)?)$/);
+      if(m&&Number(m[2])!==0)finalOK=Math.abs(Number(m[1])/Number(m[2])-q.answer.value)<=q.answer.tolerance;
+    }
+    const pointResults=[method,finalOK],matched=pointResults.filter(Boolean).length;
+    return {...qa29Result(matched,2),pointResults};
+  }
+
   mark=function(q,value){
+    if(/^chem-aqa-20260930-0(?:5[1-9]|60)$/.test(q.id))return qa30RfCalculation(q,value);
     const response=String(value||'').trim();
     if(QA29_SHORT_CHEM.has(q.id))return qa29ShortChem(q,value);
     if(QA29_CREUSA_EXACT.has(q.id)||QA29_CREUSA_KEYWORDS.has(q.id))return qa29Creusa(q,value);
