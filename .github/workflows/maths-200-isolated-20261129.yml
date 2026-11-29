@@ -1,0 +1,21 @@
+name: Maths 200 isolated candidate validation
+on:
+  pull_request:
+    paths:
+      - 'qa-staging/maths-academic-gate-20261129/**'
+      - 'assets/math-study/**'
+      - 'tests/higher-maths-*-20261129.mjs'
+      - '.github/workflows/maths-200-isolated-20261129.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/higher-maths-150-candidate-20261129.mjs
+      - run: node tests/higher-maths-render-20261129.mjs
