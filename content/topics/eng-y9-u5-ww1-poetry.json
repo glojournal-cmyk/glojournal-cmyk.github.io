@@ -20,7 +20,12 @@
         "accepted": [
           "Wilfred Owen and Siegfried Sassoon",
           "Siegfried Sassoon and Wilfred Owen",
-          "Owen and Sassoon"
+          "Owen and Sassoon",
+          "Sassoon and Owen",
+          "Owen, Sassoon",
+          "Sassoon, Owen",
+          "Wilfred Owen, Siegfried Sassoon",
+          "Siegfried Sassoon, Wilfred Owen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -63,7 +68,9 @@
         "accepted": [
           "language that creates a sensory or figurative picture",
           "descriptive language creating an image",
-          "language that appeals to imagination or senses"
+          "language that appeals to imagination or senses",
+          "language that creates a picture in the reader's mind or appeals to the senses",
+          "language appealing to the senses"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +113,9 @@
         "accepted": [
           "describing one thing as if it is another to create a comparison or idea",
           "an implied comparison where one thing is presented as another",
-          "a comparison without like or as"
+          "a comparison without like or as",
+          "a comparison in which one thing is described as another",
+          "a direct figurative comparison"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -196,7 +205,9 @@
           "attributing human characteristics to a non-human thing",
           "giving human traits to a non-human thing",
           "giving human qualities to nonhuman things",
-          "when a non-human thing is given human qualities"
+          "when a non-human thing is given human qualities",
+          "giving human characteristics to non-human things",
+          "attributing human qualities to an object or animal"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -239,7 +250,9 @@
         "accepted": [
           "a contrast between expectation appearance or stated meaning and a different reality or implication",
           "a contrast between what is expected or said and what is actually meant or happens",
-          "contrast between appearance and reality"
+          "contrast between appearance and reality",
+          "a difference between what is expected and what actually happens",
+          "a contrast between what is said and what is meant"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -282,7 +295,10 @@
         "accepted": [
           "a fourteen-line poetic form traditionally associated with patterned structure and often argument or turn",
           "a fourteen-line poem",
-          "a 14 line poetic form"
+          "a 14 line poetic form",
+          "a poem with fourteen lines",
+          "a poem with 14 lines",
+          "a fourteen line poem"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -325,7 +341,9 @@
         "accepted": [
           "a turn or shift in thought argument tone or perspective within a poem",
           "a turn in a poem's thought or argument",
-          "a structural turn"
+          "a structural turn",
+          "a shift in the poem's argument or mood",
+          "a turn in thought or tone"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -368,7 +386,9 @@
         "accepted": [
           "when a sentence or phrase runs over a line break without a full stop or strong pause",
           "a sentence continuing across a line break",
-          "run-on lineation"
+          "run-on lineation",
+          "a sentence running from one line into the next without a strong pause",
+          "when a phrase continues onto the next line without a pause"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -852,13 +872,21 @@
           "critical commentary explaining how choices create meaning"
         ],
         "totalMarks": 5,
-        "modelAnswer": "A successful response should make a deliberate choice about voice and perspective, use imagery and structure consistently, and then explain why those choices were made. The commentary should identify specific decisions—for example a repeated image, caesura, enjambment or a turn in tone—and link them to the poem's meaning."
+        "modelAnswer": "A successful response should make a deliberate choice about voice and perspective, use imagery and structure consistently, and then explain why those choices were made. The commentary should identify specific decisions—for example a repeated image, caesura, enjambment or a turn in tone—and link them to the poem's meaning.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "clear perspective on conflict",
+          "at least three purposeful poetic or structural choices",
+          "control of imagery or sound rather than random device-listing",
+          "a meaningful structural development or turn",
+          "critical commentary explaining how choices create meaning"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: A successful response should make a deliberate choice about voice and perspective, use imagery and structure consistently, and then explain why those choices were made. The commentary should identify specific decisions—for example a repeated image, caesura, enjambment or a turn in tone—and link them to the poem's meaning.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: clear perspective on conflict.",
@@ -898,13 +926,21 @@
           "clear concise sequence suitable for oral delivery"
         ],
         "totalMarks": 5,
-        "modelAnswer": "Opening: one-sentence interpretation. Then identify the speaker/voice and form. Analyse two specific choices, explaining how each develops the poem's representation of conflict. Finish by returning to the central interpretation rather than summarising the poem."
+        "modelAnswer": "Opening: one-sentence interpretation. Then identify the speaker/voice and form. Analyse two specific choices, explaining how each develops the poem's representation of conflict. Finish by returning to the central interpretation rather than summarising the poem.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "central interpretation",
+          "comment on form or voice",
+          "two specific language or structural methods",
+          "explanation of effects rather than labels",
+          "clear concise sequence suitable for oral delivery"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: Opening: one-sentence interpretation. Then identify the speaker/voice and form. Analyse two specific choices, explaining how each develops the poem's representation of conflict. Finish by returning to the central interpretation rather than summarising the poem.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: central interpretation.",
