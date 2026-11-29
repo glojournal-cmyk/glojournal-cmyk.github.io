@@ -81,7 +81,7 @@
     const text=normalize(value).replace(/[.!?]+$/,'');
     const terms=[/^(?:cellulose )?cell walls?$/, /^chloroplasts?$/, /^(?:(?:large|central|permanent) )*vacuoles?$/];
     const hits=new Set();
-    const clauses=text.split(/\s*(?:[,;]|\band\b|\n)\s*/).map(s=>s.replace(/^(?:a|an|the)\s+/,'').trim());
+    const clauses=text.split(/\s*(?:[,;/]|\band\b|\n)\s*/).map(s=>s.replace(/^(?:a|an|the)\s+/,'').trim());
     for(const clause of clauses){const n=terms.findIndex(re=>re.test(clause));if(n>=0)hits.add(n);}
     const matched=Math.min(2,hits.size),pointResults=[matched>=1,matched>=2];
     return {matched,total:2,credit:matched/2,pointResults,pointLabels:q.answer.points.map(p=>p.label),status:matched===2?'Correct':matched?'Partly correct':'Incorrect'};
