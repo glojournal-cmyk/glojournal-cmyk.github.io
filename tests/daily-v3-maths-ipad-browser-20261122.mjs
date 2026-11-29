@@ -7,7 +7,7 @@ const root=process.cwd(),out='test-results/maths-v31-ipad-qa';
 fs.mkdirSync(out,{recursive:true});
 const source=JSON.parse(fs.readFileSync('qa-staging/math-v31-original-sample10.json','utf8'));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
- '.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml',
+ '.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml',
  '.png':'image/png','.woff2':'font/woff2'};
 const server=createServer((req,res)=>{
  try{
@@ -93,8 +93,73 @@ async function inspect(name,browserType){
     finished:document.querySelector('#qa-question').hidden,storage:Object.keys(localStorage).sort()};
   },revised.questions);
   assert.deepEqual(inspected,{markedCorrect:100,answers:200,finished:true,storage:initial.keys});
+  // Exercise the exact upgraded reviewer UI and real SHA guard in both engines.
+  // Positive 100-item inputs are external review-pack files, not checked into this draft.
+  await context.setOffline(false);
+  await page.goto(base+'/study/maths/daily/?qa=1&bank=upgraded');
+  await page.locator('input[type=file]').first().waitFor({state:'visible'});
+  assert.equal(await page.locator('input[type=file]').count(),3);
+  assert.equal(await page.locator('#formal-maths').isHidden(),true);
+  for(let i=0;i<3;i++){
+   await page.locator('input[type=file]').nth(i).setInputFiles({
+    name:['bank.json','candidate_manifest.json','schedule.json'][i],
+    mimeType:'application/json',buffer:Buffer.from('{"runtimeEligibleCount":200,"academicQA":"approved"}')
+   });
+  }
+  await page.getByRole('button',{name:'Load verified QA preview'}).click();
+  await page.waitForFunction(()=>document.querySelector('#qa-message').textContent.includes('SHA256 mismatch'));
+  assert.equal(await page.locator('#qa-question').isHidden(),true);
+  assert.equal(await page.locator('#formal-maths').isHidden(),true);
+  const rejected=await page.evaluate(async()=>({
+   keys:Object.keys(localStorage).sort(),attempts:localStorage.getItem('lux-scholar-garden-v1'),
+   sessionKeys:Object.keys(sessionStorage).sort(),reviewer:window.__mathsQAReviewerState()
+  }));
+  assert.deepEqual(rejected.keys,initial.keys);
+  assert.equal(rejected.attempts,initial.attempts);
+  assert.deepEqual(rejected.sessionKeys,[]);
+  assert.deepEqual(rejected.reviewer.answers,[]);
+  assert.equal(rejected.reviewer.sourceStatus,'QA_ONLY_NOT_APPROVED');
+  assert.equal(rejected.reviewer.rendered,false);
+  // When the three exact local QA pack files are present, run the positive path too.
+  const inputDir=process.env.UPGRADED_MATHS_QA_DIR;
+  let upgradedPositive=0;
+  if(inputDir){
+   const paths=['bank.json','candidate_manifest.json','schedule.json'].map(f=>path.join(inputDir,f));
+   const bank=JSON.parse(fs.readFileSync(paths[0],'utf8'));
+   const schedule=JSON.parse(fs.readFileSync(paths[2],'utf8'));
+   const byId=new Map(bank.questions.map(q=>[q.sourceId,q]));
+   for(let i=0;i<3;i++)await page.locator('input[type=file]').nth(i).setInputFiles(paths[i]);
+   for(const day of schedule.days){
+    await page.locator('select').selectOption(day.day);
+    await page.getByRole('button',{name:'Load verified QA preview'}).click();
+    await page.waitForFunction(()=>window.__mathsQAReviewerState?.().rendered===true);
+    const rows=day.rows.map(r=>byId.get(r.sourceId));
+    const count=await page.evaluate(rows=>{
+     for(const [i,q] of rows.entries()){
+      const card=document.querySelector('#qa-question'),buttons=[...card.querySelectorAll('.choice')];
+      if(card.dataset.questionId!==q.revisionId||buttons.length!==6)throw Error(q.sourceId);
+      const expected=i%2===0;
+      for(const b of buttons){
+       const math=b.querySelector('math');
+       if(!math||math.getBoundingClientRect().width<=0||math.getBoundingClientRect().height<=0)throw Error('Invisible formula '+q.sourceId);
+      }
+      buttons.find(b=>(b.dataset.optionId===q.correctOptionId)===expected).click();
+      if(card.querySelector('#qa-result').textContent.startsWith('Correct option')!==expected||
+         card.querySelectorAll('#qa-solution li').length!==q.workedSolutionSteps.length||
+         !buttons.every(b=>b.disabled))throw Error('Marking mismatch '+q.sourceId);
+      card.querySelector('#qa-next').click();
+     }
+     if(!document.querySelector('#qa-question').hidden)throw Error('Unfinished preview');
+     return window.__mathsQAReviewerState().answers.length;
+    },rows);
+    assert.equal(count,10);upgradedPositive+=count;
+   }
+   assert.equal(upgradedPositive,100);
+   assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).sort()),initial.keys);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('lux-scholar-garden-v1')),initial.attempts);
+  }
   assert.deepEqual(errors,[]);
-  results.push({browser:name,pass:true,firstQuestion:source.questions[0].id,
+  results.push({browser:name,pass:true,upgradedTamperRejected:true,upgradedPositive,,firstQuestion:source.questions[0].id,
     secondQuestion:source.questions[1].id,nativeOfflineMathML:true,storageUnchanged:true});
  }catch(e){
   await page.screenshot({path:out+'/'+name+'-failed.png',fullPage:true}).catch(()=>{});
