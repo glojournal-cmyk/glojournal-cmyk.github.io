@@ -4196,10 +4196,7 @@
             "alternatives": [
               "gaps for undiscovered elements",
               "spaces for undiscovered elements",
-              "gaps not discovered",
-              "spaces not discovered",
-              "gaps not found",
-              "spaces not found"
+              "He left gaps for elements that had not been discovered"
             ]
           },
           {
@@ -4217,7 +4214,8 @@
         ],
         "markPointAlternatives": [
           [
-            "spaces for undiscovered elements"
+            "spaces for undiscovered elements",
+            "He left gaps for elements that had not been discovered"
           ],
           [
             "similar properties together"
@@ -4450,8 +4448,8 @@
             "label": "pattern does not group similar elements",
             "alternatives": [
               "pattern does not group similar elements",
-              "pattern failed",
-              "unlike elements grouped"
+              "unlike elements grouped",
+              "The pattern does not group similar elements"
             ]
           }
         ],
@@ -4465,8 +4463,8 @@
             "different properties"
           ],
           [
-            "pattern failed",
-            "unlike elements grouped"
+            "unlike elements grouped",
+            "The pattern does not group similar elements"
           ]
         ],
         "totalMarks": 2
@@ -4964,10 +4962,7 @@
             "label": "gaps for undiscovered elements",
             "alternatives": [
               "gaps for undiscovered elements",
-              "gaps not discovered",
-              "spaces not discovered",
-              "gaps not found",
-              "spaces not found"
+              "He left gaps for elements that had not been discovered"
             ]
           },
           {
@@ -4984,7 +4979,9 @@
           "similar properties predict"
         ],
         "markPointAlternatives": [
-          [],
+          [
+            "He left gaps for elements that had not been discovered"
+          ],
           [
             "pattern predict properties"
           ]
@@ -5056,7 +5053,7 @@
             "label": "prioritised similar properties",
             "alternatives": [
               "prioritised similar properties",
-              "unlike elements repeating pattern"
+              "Mendeleev grouped similar elements rather than forcing unlike elements together"
             ]
           }
         ],
@@ -5070,7 +5067,7 @@
             "Mendeleev left gaps Newlands did not"
           ],
           [
-            "unlike elements repeating pattern"
+            "Mendeleev grouped similar elements rather than forcing unlike elements together"
           ]
         ],
         "totalMarks": 2
