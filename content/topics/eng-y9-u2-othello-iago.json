@@ -20,7 +20,9 @@
         "accepted": [
           "a Venetian general who marries Desdemona",
           "a general in Venice who marries Desdemona",
-          "the general who marries Desdemona"
+          "the general who marries Desdemona",
+          "a general in the Venetian army who marries Desdemona",
+          "a Moorish general serving Venice who marries Desdemona"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +108,9 @@
         "accepted": [
           "Othello's ensign who manipulates him into suspecting Desdemona",
           "Othello's ensign and antagonist",
-          "the antagonist who manipulates Othello"
+          "the antagonist who manipulates Othello",
+          "the ensign who deceives and manipulates Othello",
+          "Othello's manipulative ensign"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -149,7 +153,9 @@
         "accepted": [
           "Othello's lieutenant whom Iago uses in his plot",
           "Othello's lieutenant",
-          "the lieutenant promoted over Iago"
+          "the lieutenant promoted over Iago",
+          "Michael Cassio is Othello's lieutenant",
+          "the lieutenant chosen by Othello instead of Iago"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -235,7 +241,9 @@
         "accepted": [
           "that Desdemona is unfaithful with Cassio",
           "Desdemona is having an affair with Cassio",
-          "that Desdemona is unfaithful"
+          "that Desdemona is unfaithful",
+          "he believes Desdemona is cheating on him with Cassio",
+          "that Desdemona is having an affair with Cassio"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -278,7 +286,9 @@
         "accepted": [
           "Iago uses it as manufactured evidence to support the accusation of infidelity",
           "it is planted as false evidence against Desdemona and Cassio",
-          "it becomes false evidence"
+          "it becomes false evidence",
+          "it is used as false proof of Desdemona's infidelity",
+          "Iago uses it to make Othello believe Desdemona is unfaithful"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -321,7 +331,9 @@
         "accepted": [
           "Iago kills Emilia",
           "Iago murders Emilia",
-          "Emilia exposes Iago and he kills her"
+          "Emilia exposes Iago and he kills her",
+          "Iago stabs Emilia",
+          "Iago kills her"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -364,7 +376,10 @@
         "accepted": [
           "he kills himself",
           "Othello kills himself",
-          "he takes his own life"
+          "he takes his own life",
+          "Othello commits suicide",
+          "he commits suicide",
+          "he ends his own life"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -407,7 +422,9 @@
         "accepted": [
           "when the audience knows important information that one or more characters do not",
           "the audience knows something a character does not",
-          "audience knowledge exceeds character knowledge"
+          "audience knowledge exceeds character knowledge",
+          "when the audience knows something the characters do not know",
+          "when the audience knows more than the characters"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -450,7 +467,9 @@
         "accepted": [
           "they give the audience access to plans or attitudes hidden from other characters",
           "they reveal plans hidden from other characters",
-          "they expose thoughts and intentions others cannot hear"
+          "they expose thoughts and intentions others cannot hear",
+          "they reveal Iago's true intentions to the audience",
+          "they expose his secret schemes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -493,7 +512,9 @@
         "accepted": [
           "a speech in which a character speaks thoughts aloud while alone or effectively alone on stage",
           "a character speaks private thoughts aloud",
-          "a private stage speech revealing thoughts"
+          "a private stage speech revealing thoughts",
+          "a speech revealing a character's private thoughts when alone on stage",
+          "a speech in which a character expresses their inner thoughts aloud"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -536,7 +557,9 @@
         "accepted": [
           "it encourages suspicion without requiring direct proof",
           "it plants suspicion indirectly",
-          "it makes another character supply the fearful conclusion"
+          "it makes another character supply the fearful conclusion",
+          "it makes someone suspicious without directly accusing anyone",
+          "it gradually plants doubts in someone's mind"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -579,7 +602,9 @@
         "accepted": [
           "the audience can see the gap between his public trustworthiness and private manipulation",
           "the audience knows he is manipulating characters who trust him",
-          "his hidden plan is visible to the audience but not his victims"
+          "his hidden plan is visible to the audience but not his victims",
+          "the audience knows his true intentions while other characters trust him",
+          "the audience recognises his deception while Othello trusts him"
         ],
         "normalization": {
           "ignoreCase": true,
