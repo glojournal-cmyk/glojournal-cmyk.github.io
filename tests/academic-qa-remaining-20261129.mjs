@@ -239,3 +239,23 @@ for(const [topic,id,bad] of seventhJobs){
 }
 assert.equal(checks-seventhStart,426);
 console.log(JSON.stringify({seventhQuestions:seventhJobs.length,seventhChecks:checks-seventhStart}));
+
+const seventhPhysicsStart=checks;
+const seventhPhysicsJobs=[
+ ['phys-y9-p11','phys-y9-p11-boyle-s-law-e238f342c8-explain',['pressure is directly proportional to volume at constant temperature','pressure is inversely proportional to volume','pressure multiplied by volume is constant at constant pressure','pV is constant for a gas at changing temperature']],
+ ['phys-y9-p16','phys-y9-p16-hooke-s-law-340f4d536f-explain',['extension is inversely proportional to force','force is proportional to extension beyond the limit of proportionality','force equals spring constant divided by extension','force is proportional to extension at all forces']],
+ ['phys-y9-p9','phys-y9-p9-specific-latent-heat-586f5dbf6e-explain',['energy needed to increase the temperature of one kilogram by one degree','energy required to change the state of a substance','energy required to change the temperature of a substance','energy transferred per gram during a change of state']],
+ ['phys-y9-p9','phys-y9-p9-latent-heat-of-fusion-fb852420ef-explain',['energy required to boil 1 kg of a liquid','energy needed to raise the temperature of a solid','energy to melt a solid','energy required to change a liquid into a gas']],
+ ['phys-y9-p9','phys-y9-p9-latent-heat-of-vaporisation-a9ef354c1a-explain',['energy required to melt a kilogram of solid','energy required to raise the temperature of a liquid','energy to boil a liquid','energy transferred per gram when a liquid boils']],
+ ['phys-y9-p15','phys-y9-p15-gravitational-field-strength-7130ea4def-explain',['mass per unit weight','force multiplied by mass','energy per unit mass','the mass of a body']]
+];
+for(const [topic,id,bad] of seventhPhysicsJobs){
+ const q=JSON.parse(read('content/topics/'+topic+'.json')).questions.find(q=>q.id===id);
+ const good=q.answer.strictScienceForms.prose;
+ for(const f of markers){
+  for(const input of good)ck(f(q,input,'physics',{}).ok,id+' | '+input);
+  for(const input of [...bad,'asdfgh',good[0]+' is wrong'])ck(!f(q,input,'physics',{}).ok,id+' | '+input);
+ }
+}
+assert.equal(checks-seventhPhysicsStart,162);
+console.log(JSON.stringify({seventhPhysicsDefinitions:6,seventhPhysicsChecks:checks-seventhPhysicsStart}));
