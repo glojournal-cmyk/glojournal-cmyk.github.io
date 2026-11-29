@@ -1766,7 +1766,7 @@
       "topicId": "bio-y9-b10",
       "topic": "Active transport",
       "format": "extended_response",
-      "prompt": "Answer each numbered part on a separate line, in order.\n1. When root hair cells take up mineral ions with energy, is ion concentration higher in the cell or the soil?\n2. In which direction do the ions move relative to their concentration gradient?\n3. Which cellular process supplies the energy?",
+      "prompt": "Answer each numbered part on a separate line, in order.\n1. When mineral ions enter a root hair cell by active transport against their concentration gradient, is their concentration higher in the cell or the soil?\n2. In which direction do the ions move relative to their concentration gradient?\n3. Which cellular process supplies the energy?",
       "difficulty": 3,
       "status": "enabled",
       "options": null,
@@ -1777,18 +1777,30 @@
             "cell",
             "inside the cell",
             "root hair cell",
-            "in the cell"
+            "in the cell",
+            "the concentration is higher inside the root hair cell",
+            "the concentration of mineral ions is higher in the cell than in the soil",
+            "the cell has a higher mineral ion concentration than the soil",
+            "inside the root hair cell"
           ],
           [
             "against",
             "against the gradient",
             "up the gradient",
             "up",
-            "against the concentration gradient"
+            "against the concentration gradient",
+            "the ions move against their concentration gradient",
+            "from a lower concentration to a higher concentration",
+            "from low to high concentration",
+            "against their concentration gradient"
           ],
           [
             "respiration",
-            "cellular respiration"
+            "cellular respiration",
+            "energy is supplied by respiration",
+            "respiration supplies the energy",
+            "the energy comes from cellular respiration",
+            "aerobic respiration"
           ]
         ],
         "totalMarks": 3,
