@@ -258,3 +258,38 @@ test('ambiguous simultaneous receipts cannot create a mark and exact duplicates 
  assert.equal(mathsEvidence([first,copy],day,task).submitted,1);
  assert.equal(mathsEvidence([first,copy],day,task).correct,1);
 });
+
+test('upgraded 200-bank preview IDs and provisional bands cannot create formal credit',()=>{
+  // 29 Nov QA-only preview day 1, derived from the 174 internal candidates.
+  // These are NOT independent grade, taught, concept or renderer approvals.
+  const preview=[
+    ["LUX-MATH-Y9-INDICES-013","math-y9-indices","G8","exp-system","D"],
+    ["LUX-MATH-Y9-INDICES-031","math-y9-indices","G7","idx-common-base","F"],
+    ["LUX-MATH-Y9-STANDARD_FORM-019","math-y9-standard-form","G7","sf-square","C"],
+    ["LUX-MATH-Y9-STANDARD_FORM-027","math-y9-standard-form","G8","staged-rate","D"],
+    ["LUX-MATH-Y9-REARRANGING-011","math-y9-changing-subject","G8-9","quadratic-inverse","A"],
+    ["LUX-MATH-Y9-REARRANGING-039","math-y9-changing-subject","G8","radical-rational-inverse","C"],
+    ["LUX-MATH-Y9-GRAPHS-009","math-y9-straight-line-graphs","G7","perpendicular-through-point","B"],
+    ["LUX-MATH-Y9-GRAPHS-012","math-y9-straight-line-graphs","G8","bisector-intersection","B"],
+    ["LUX-MATH-Y9-SIMULTANEOUS-024","math-y9-simultaneous-equations","G8-9","line-parabola","B"],
+    ["LUX-MATH-Y9-SIMULTANEOUS-027","math-y9-simultaneous-equations","G7","boat-rate","B"]
+  ].map(([id,topicId,difficultyTarget,conceptFamilyId,correctOptionId],i)=>({
+    ...questions[i],id,topicId,difficultyTarget,conceptFamilyId,correctOptionId,
+    templateId:conceptFamilyId,academicQA:'pending',taughtVerified:false,
+    mathDailyEnabled:false,renderRequired:true,independentGradeCalibrated:false,
+    qaReviewer:'',mathsChecker:'',conceptFamilyEvidence:'',conceptFamilyReviewer:''
+  }));
+  const previewTask={...task,approvedQuestionIds:preview.map(q=>q.id),
+    approvedCorrectOptionByQuestion:Object.fromEntries(preview.map(q=>[q.id,q.correctOptionId])),
+    approvedConceptByQuestion:Object.fromEntries(preview.map(q=>[q.id,q.conceptFamilyId]))};
+  assert.equal(verifyMathDailyAssignment(previewTask,preview,day).valid,false);
+  for(const q of preview){
+    const result=makeVerifiedMathsSubmission({...args,task:previewTask,approvedQuestions:preview,
+      questionId:q.id,selectedOptionId:q.correctOptionId,correct:true});
+    assert.equal(result.accepted,false,q.id);
+    assert.equal(Object.hasOwn(result,'formalAttempt'),false);
+  }
+  // Merely switching candidate flags to true must still fail source grade/provenance.
+  const forged=preview.map(q=>({...q,academicQA:'approved',taughtVerified:true,mathDailyEnabled:true}));
+  assert.equal(verifyMathDailyAssignment(previewTask,forged,day).valid,false);
+});
