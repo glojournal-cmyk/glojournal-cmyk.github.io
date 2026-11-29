@@ -26,9 +26,44 @@ const server=createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const day='2026-11-27',report=[];
-async function portraitIPad(browser){
+const watchedJSON = [
+  {path:'/content/topics/chem-y9-c1.json',id:'chem-y9-c1',field:'topicId'},
+  {path:'/content/topics/chem-y9-c3.json',id:'chem-y9-c3',field:'topicId'},
+  {path:'/assessment/french-school-1.json',id:'french-school-1',field:'id'},
+];
+function watchJSON(context,phase,events){
+  const matched=request=>watchedJSON.some(item=>new URL(request.url()).pathname===item.path);
+  context.on('response',response=>{
+    if(matched(response.request()))events.push({phase,path:new URL(response.url()).pathname,status:response.status()});
+  });
+  context.on('requestfailed',request=>{
+    if(matched(request))events.push({phase,path:new URL(request.url()).pathname,failure:request.failure()?.errorText||'unknown'});
+  });
+}
+// A stable same-origin browser fetch must actually return and parse the expected
+// resource. Navigation-cancelled background requests are logged separately;
+// a successful direct probe does not by itself prove every app consumer works.
+async function probeJSON(page){
+  const checks=await page.evaluate(async resources=>Promise.all(resources.map(async resource=>{
+    const response=await fetch(resource.path,{cache:'no-store'});
+    const data=await response.json();
+    return {path:resource.path,status:response.status,ok:response.ok,
+      id:data[resource.field],questionCount:Array.isArray(data.questions)?data.questions.length:0,
+      contentType:response.headers.get('content-type')};
+  })),watchedJSON);
+  for(const [i,check] of checks.entries()){
+    assert.equal(check.status,200,check.path+' HTTP status');
+    assert.equal(check.ok,true,check.path+' response');
+    assert.equal(check.id,watchedJSON[i].id,check.path+' resource identity');
+    assert.ok(check.questionCount>0,check.path+' missing questions');
+    assert.match(check.contentType||'',/application\/json/i,check.path+' MIME');
+  }
+  return checks;
+}
+async function portraitIPad(browser,phase,events){
  const context=await browser.newContext({viewport:{width:1024,height:1366},deviceScaleFactor:1,
    isMobile:true,hasTouch:true,timezoneId:'Europe/London'});
+ watchJSON(context,phase,events);
  // Exercise the en-CA month/day/year rendering reported on the older iPad.
  // Keep the native timezone conversion, parts and all other locale behaviour.
  await context.addInitScript(()=>{
@@ -45,8 +80,8 @@ async function portraitIPad(browser){
  });
  return context;
 }
-async function completeVocabFromHome(browser,subject){
- const context=await portraitIPad(browser);
+async function completeVocabFromHome(browser,subject,events){
+ const context=await portraitIPad(browser,'vocab-'+subject,events);
  try{
    const page=await context.newPage();
    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
@@ -86,8 +121,8 @@ async function completeVocabFromHome(browser,subject){
    assert.deepEqual(record,[30,true,true,1,11]);
  }finally{await context.close();}
 }
-async function verifyStandardRotation(browser){
- const context=await portraitIPad(browser);
+async function verifyStandardRotation(browser,events){
+ const context=await portraitIPad(browser,'standard-rotation',events);
  const page=await context.newPage();
  page.setDefaultTimeout(25000);
  const seen=new Set(),days=[];
@@ -171,7 +206,8 @@ async function verifyStandardRotation(browser){
 
 async function run(kind,browserType){
  const browser=await browserType.launch({headless:true});
- const context=await portraitIPad(browser);
+ const jsonResourceEvents=[];
+ const context=await portraitIPad(browser,'main',jsonResourceEvents);
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.setDefaultTimeout(18000);
@@ -190,6 +226,7 @@ async function run(kind,browserType){
      return [display,stars.weekOf(date),window.LuxJourney.day(date)];
    }),['11/27/2026','2026-11-23',day]);
    await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
+   const jsonResourceProbes=await probeJSON(page);
    const start=await page.evaluate(()=>({today:window.__luxStore.getState().today,
      tasks:window.__luxStore.getState().daily.map(t=>({id:t.id,target:t.target,progress:t.progress,
        assignedYear:t.assignedYear,assignedTopic:t.assignedTopic,assignedSubject:t.assignedSubject,
@@ -239,16 +276,16 @@ async function run(kind,browserType){
    assert.deepEqual(JSON.parse(saved.history),JSON.parse(start.historic),'Opening an assignment must preserve all dated records');
    assert.equal(saved.recovery,start.recovery,'No Recovery mutation merely from opening');
    assert.equal(saved.tasks.find(t=>t.id==='y8-standard-b').assignedTopic,std.assignedTopic);
-   for(const subject of ['latin','french'])await completeVocabFromHome(browser,subject);
-   const standardRotation=await verifyStandardRotation(browser);
+   for(const subject of ['latin','french'])await completeVocabFromHome(browser,subject,jsonResourceEvents);
+   const standardRotation=await verifyStandardRotation(browser,jsonResourceEvents);
    const status={kind,passed:true,standardRotation,vocabResumedAndCounted:['latin','french'],day,received,appOpened:true,
      manuscript:'Both Language subjects and Year 9 Standard B opened on the real app',
-     errors:errors.slice(0,10)};
+     jsonResourceProbes,jsonResourceEvents,errors:errors.slice(0,10)};
    report.push(status);
    await page.screenshot({path:out+'/'+kind+'-daily-plan.png',fullPage:true});
    console.log('V3_IPAD_BROWSER '+JSON.stringify(status));
  }catch(e){
-   const failure={kind,passed:false,reason:String(e),errors:errors.slice(0,12),
+   const failure={kind,passed:false,reason:String(e),jsonResourceEvents,errors:errors.slice(0,12),
      url:page.url(),text:(await page.locator('body').innerText().catch(()=>''))?.slice(0,1600)};
    report.push(failure);
    try{await page.screenshot({path:out+'/'+kind+'-failure.png',fullPage:true})}catch{}
