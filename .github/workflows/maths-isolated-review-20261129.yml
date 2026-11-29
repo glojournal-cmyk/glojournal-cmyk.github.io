@@ -1,0 +1,28 @@
+name: Isolated Maths academic review
+on:
+  push:
+    branches: [qa/maths-academic-review-20261129]
+  pull_request:
+    paths:
+      - 'qa-staging/maths-academic-gate-20261129/**'
+      - 'assets/math-study/daily-v31-qa-preview.js'
+      - 'assets/math-study/upgraded-bank-intake.mjs'
+      - 'assets/math-study/math-v31-native-mathml.js'
+      - 'study/maths/academic-review/**'
+      - 'tests/maths-isolated-review*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/maths-isolated-review.test.mjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/maths-isolated-review-browser.mjs
