@@ -66,3 +66,45 @@ test('upgraded file picker is QA-only; never substitutes for the formal student 
  assert.ok(student.includes("['qa','recover'"));
  assert.ok(!student.includes('upgraded-bank-intake.mjs'));
 });
+
+test('exact latest staged bank passes all ten dated QA selections and denies altered inputs',async()=>{
+ const {loadUpgradedMathsPreview}=await import('../assets/math-study/upgraded-bank-intake.mjs');
+ const {mathsRichTextHTML,mathsOptionHTML,latexMathML}=await import('../assets/math-study/math-v31-native-mathml.js');
+ const dir='qa-staging/maths-academic-gate-20261129/';
+ const bytes=f=>Uint8Array.from(fs.readFileSync(dir+f)).buffer;
+ const data={bank:bytes('bank.json'),manifest:bytes('candidate_manifest.json'),schedule:bytes('schedule.json')};
+ const pack=JSON.parse(new TextDecoder().decode(data.bank));
+ const manifest=JSON.parse(new TextDecoder().decode(data.manifest));
+ const schedule=JSON.parse(new TextDecoder().decode(data.schedule));
+ assert.equal(pack.questions.length,200);
+ assert.equal(pack.review.formalApproval,false);
+ assert.equal(manifest.candidateCount,174);
+ assert.equal(manifest.formalIndependentApprovalCount,0);
+ assert.equal(manifest.runtimeEligibleCount,0);
+ assert.equal(schedule.days.length,10);
+ for(const q of pack.questions){
+  assert.equal(q.dailyEligible,false,q.sourceId);
+  assert.ok(mathsRichTextHTML(q.stem));
+  for(const o of q.options)assert.match(mathsOptionHTML(o),/^<math xmlns=/);
+  for(const step of q.workedSolutionSteps)assert.ok(mathsRichTextHTML(step));
+  assert.match(latexMathML(q.correctAnswerLatex),/^<math xmlns=/);
+ }
+ const ids=new Set();
+ for(const {day} of schedule.days){
+  const result=await loadUpgradedMathsPreview({...data,day});
+  assert.equal(result.status,'QA_ONLY_NO_CREDIT');
+  assert.equal(result.questions.length,10);
+  assert.equal(result.runtimeEligibleCount,0);
+  for(const q of result.questions){
+   assert.ok(!ids.has(q.id));ids.add(q.id);
+   assert.equal(q.academicQA,'pending');
+   for(const key of ['dailyEligible','masteryEligible','mpEligible','mathDailyEnabled','taughtVerified','independentGradeCalibrated'])assert.equal(q[key],false);
+  }
+ }
+ assert.equal(ids.size,100);
+ for(const key of Object.keys(data)){
+  const tampered=data[key].slice(0);new Uint8Array(tampered)[10]^=1;
+  await assert.rejects(loadUpgradedMathsPreview({...data,[key]:tampered,day:schedule.days[0].day}),/SHA256 mismatch/);
+ }
+ await assert.rejects(loadUpgradedMathsPreview({...data,day:'2026-12-10'}),/No verified preview/);
+});
