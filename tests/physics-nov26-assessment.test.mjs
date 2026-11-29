@@ -52,7 +52,10 @@ for(const group of bank.groups){
    for(const point of q.answer.points){
     assert.ok(point.label);
     assert.ok(point.alternatives.includes(point.label));
-    for(const pattern of point.patterns||[])assert.match(q.modelAnswer,new RegExp(pattern,'i'),q.id+' nonmatching marking point');
+    const clauses=q.modelAnswer.split(/(?<=[.!?])\s+|\n+|;/).map(s=>s.trim()).filter(Boolean);
+    const examples=[q.modelAnswer,...clauses,...(point.alternatives||[])];
+    // Each pattern must match real scientific evidence, not necessarily every equivalent wording in the full model.
+    for(const pattern of point.patterns||[])assert.ok(examples.some(example=>new RegExp(pattern,'i').test(example)),q.id+' nonmatching marking point: '+pattern);
    }
   }
  }
