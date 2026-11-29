@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const baseline=JSON.parse(fs.readFileSync('qa-reports/remaining-592-group-baseline-20261129.json','utf8'));
 const evidence=JSON.parse(fs.readFileSync('test-results/academic-qa-question-evidence.json','utf8'));
 const ev=new Map(evidence.rows.map(r=>[r.questionId,{...r,suites:["academic-qa-remaining"]}]));
-const suites=["science-groups","french-groups","french-y8","french-y8-more","french-y9-more","french-school-delta","french-school-bundle","french-final-followup","latin-verbs"];
+const suites=["science-groups","french-groups","french-y8","french-y8-more","french-y9-more","french-school-delta","french-school-bundle","french-final-followup","latin-verbs","latin-physics"];
 for(const suite of suites){
  const result=JSON.parse(fs.readFileSync("test-results/academic-qa-592-"+suite+".json","utf8"));
  const rows=result.rows||result.evidence;

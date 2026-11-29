@@ -1185,7 +1185,9 @@
           "slave girl",
           "slave woman",
           "enslaved girl",
-          "enslaved woman"
+          "enslaved woman",
+          "enslaved female servant",
+          "female slave"
         ],
         "mode": "exact",
         "allowLatinWordOrder": false
@@ -2812,7 +2814,13 @@
           "I must",
           "ought to",
           "I ought to",
-          "to owe"
+          "to owe",
+          "to be obliged",
+          "be obliged",
+          "I am obliged",
+          "I am obliged to",
+          "I have to",
+          "have to"
         ],
         "mode": "exact",
         "allowLatinWordOrder": false
@@ -3271,7 +3279,10 @@
           "she says",
           "he said",
           "she said",
-          "he/she says"
+          "he/she says",
+          "he/she said",
+          "he or she says",
+          "he or she said"
         ],
         "mode": "exact",
         "allowLatinWordOrder": false
@@ -3980,7 +3991,9 @@
         "accepted": [
           "middle",
           "middle of",
-          "in the middle of"
+          "in the middle of",
+          "central",
+          "mid"
         ],
         "mode": "exact",
         "allowLatinWordOrder": false
