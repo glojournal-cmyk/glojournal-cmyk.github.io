@@ -302,9 +302,23 @@ for(const q of ninthQs){
  }
  for(const [v,n] of cases)ck(grade(q,v).matched===n,q.id+' | '+v);
 }
-// Audited 301 existing cases plus 47 restored, explicitly declared answer variants.
+// Audited 301 existing cases plus 48 restored, explicitly declared answer variants.
 // Every positive, negative, mixed and unrelated response above must still pass.
-assert.equal(checks-ninthStart,348);
+assert.equal(checks-ninthStart,349);
+const ninthAmbiguous={
+ 'chem-aqa-20260930-002':['gaps not discovered','spaces not discovered','gaps not found','spaces not found'],
+ 'chem-aqa-20260930-005':['pattern failed'],
+ 'chem-aqa-20260930-011':['gaps not discovered','spaces not discovered','gaps not found','spaces not found'],
+ 'chem-aqa-20260930-012':['unlike elements repeating pattern']
+};
+for(const [id,forms] of Object.entries(ninthAmbiguous)){
+ const q=ninthQs.find(q=>q.id===id);
+ for(const v of forms){
+  assert.ok(!q.answer.points.some(p=>p.alternatives.includes(v)),id+' ambiguous form still declared: '+v);
+  ck(grade(q,v).matched===0,id+' ambiguous fragment: '+v);
+ }
+}
+assert.equal(checks-ninthStart,359);
 const ninthDryStart=checks;
 const ninthDry=JSON.parse(read('content/topics/chem-y9-c3.json')).questions.find(q=>q.id.endsWith("avoiding-complete-dryness-d962a4d08c-explain"));
 const ninthBad=["the salt evaporates with the water","the solvent may evaporate","heating makes the salt more soluble","the salt cannot decompose","the salt may decompose is wrong","asdfgh"];
