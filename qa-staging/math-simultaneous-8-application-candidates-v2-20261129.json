@@ -1,0 +1,375 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-005",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-005-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Two adult and three child tickets cost £40; three adult and two child tickets cost £45. A group buys five of each. A 20% discount applies only to adult tickets. Find the total cost in pounds.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "74"
+        },
+        {
+          "id": "B",
+          "latex": "85",
+          "errorPath": "Ignore discount."
+        },
+        {
+          "id": "C",
+          "latex": "68",
+          "errorPath": "Apply 20% to all tickets."
+        },
+        {
+          "id": "D",
+          "latex": "79",
+          "errorPath": "Apply the 20% discount only to the five child tickets: 85−0.2×30=79."
+        },
+        {
+          "id": "E",
+          "latex": "63",
+          "errorPath": "Subtract twice the adult discount."
+        },
+        {
+          "id": "F",
+          "latex": "11",
+          "errorPath": "Report discount rather than total."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "74",
+      "workedSolutionSteps": [
+        "Adding the equations gives a+c=17; subtracting gives a−c=5.",
+        "a=11,c=6. Total=5(0.8×11+6)=74."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-006",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-006-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three adult and four child tickets cost £64; four adult and three child tickets cost £69. A group buys 12 tickets for £109. How many are adult tickets?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "7",
+          "errorPath": "Report child ticket count."
+        },
+        {
+          "id": "B",
+          "latex": "5"
+        },
+        {
+          "id": "C",
+          "latex": "25",
+          "errorPath": "Report extra cost above all-child total."
+        },
+        {
+          "id": "D",
+          "latex": "9",
+          "errorPath": "Ignore child ticket costs and divide the total by the adult price: floor(109/12)=9."
+        },
+        {
+          "id": "E",
+          "latex": "12",
+          "errorPath": "Report total ticket count."
+        },
+        {
+          "id": "F",
+          "latex": "6",
+          "errorPath": "Assume equal numbers."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "a+c=19, a−c=5, so a=12,c=7.",
+        "12n+7(12−n)=109, so 5n=25 and n=5."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-013",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-013-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 2x+3y=7 and kx+6y=t have infinitely many solutions. Find k+t.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "19",
+          "errorPath": "Use t=15 instead of 14."
+        },
+        {
+          "id": "B",
+          "latex": "14",
+          "errorPath": "Report t only."
+        },
+        {
+          "id": "C",
+          "latex": "18"
+        },
+        {
+          "id": "D",
+          "latex": "4",
+          "errorPath": "Report k only."
+        },
+        {
+          "id": "E",
+          "latex": "9",
+          "errorPath": "Use original coefficients and constant: 2+7."
+        },
+        {
+          "id": "F",
+          "latex": "10",
+          "errorPath": "Add k to the second y coefficient."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "18",
+      "workedSolutionSteps": [
+        "The second equation must be twice the first.",
+        "k=4,t=14, sum=18."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-014",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-014-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 3x+4y=8 and kx+8y=17 have exactly one solution. Which listed value of k must be excluded?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "3",
+          "errorPath": "Keep first x coefficient."
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Use second y coefficient."
+        },
+        {
+          "id": "C",
+          "latex": "12",
+          "errorPath": "Multiply first x coefficient by first y coefficient."
+        },
+        {
+          "id": "D",
+          "latex": "6"
+        },
+        {
+          "id": "E",
+          "latex": "-6",
+          "errorPath": "Reverse sign of scaling factor."
+        },
+        {
+          "id": "F",
+          "latex": "2",
+          "errorPath": "Report scaling factor."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "A unique solution requires determinant 24−4k≠0.",
+        "Exclude k=6."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-017",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-017-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Two adult and three child tickets cost £34; three adult and two child tickets cost £41. A family has £50. What is the maximum number of child tickets they can buy if they must also buy two adult tickets?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12",
+          "errorPath": "Ignore adult tickets and round down 50/4."
+        },
+        {
+          "id": "B",
+          "latex": "9",
+          "errorPath": "Subtract one adult ticket and round down 39/4."
+        },
+        {
+          "id": "C",
+          "latex": "4",
+          "errorPath": "Report child ticket price."
+        },
+        {
+          "id": "D",
+          "latex": "2",
+          "errorPath": "Report adult ticket count."
+        },
+        {
+          "id": "E",
+          "latex": "7"
+        },
+        {
+          "id": "F",
+          "latex": "3",
+          "errorPath": "Use the adult unit price for the remaining budget and round up: ceil(28/11)=3."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "7",
+      "workedSolutionSteps": [
+        "a+c=15,a−c=7, so a=11,c=4.",
+        "Remaining £28 buys 7 child tickets."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-018",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-018-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Two adult and three child tickets cost £39; three adult and two child tickets cost £46. A group of 10 pays £78. How many child tickets did they buy?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "4",
+          "errorPath": "Report adult count."
+        },
+        {
+          "id": "B",
+          "latex": "7",
+          "errorPath": "Report price difference."
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Report group size."
+        },
+        {
+          "id": "D",
+          "latex": "42",
+          "errorPath": "Report saving relative to all-adult purchase."
+        },
+        {
+          "id": "E",
+          "latex": "5",
+          "errorPath": "Report child ticket price."
+        },
+        {
+          "id": "F",
+          "latex": "6"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "a+c=17,a−c=7, so a=12,c=5.",
+        "12(10−n)+5n=78, so 7n=42 and n=6."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-025",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-025-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three crates and two boxes weigh 30 kg; two crates and five boxes weigh 31 kg. A lift holds at most 50 kg. What is the maximum number of boxes it can carry alongside four crates?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "6"
+        },
+        {
+          "id": "B",
+          "latex": "16",
+          "errorPath": "Ignore crates and round down 50/3."
+        },
+        {
+          "id": "C",
+          "latex": "8",
+          "errorPath": "Report crate mass."
+        },
+        {
+          "id": "D",
+          "latex": "18",
+          "errorPath": "Report remaining capacity."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Report crate count."
+        },
+        {
+          "id": "F",
+          "latex": "10",
+          "errorPath": "Use the difference between crate and box masses as the crate mass: floor((50−4×5)/3)=10."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "Solving gives crate=8 kg, box=3 kg.",
+        "Remaining capacity=18 kg; 18/3=6."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-026",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-026-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three crates and two boxes weigh 35 kg; two crates and five boxes weigh 38 kg. A load contains 10 items and weighs 65 kg. How many crates does it contain?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "4",
+          "errorPath": "Report box mass."
+        },
+        {
+          "id": "B",
+          "latex": "5"
+        },
+        {
+          "id": "C",
+          "latex": "9",
+          "errorPath": "Report crate mass."
+        },
+        {
+          "id": "D",
+          "latex": "25",
+          "errorPath": "Report excess over all-box mass."
+        },
+        {
+          "id": "E",
+          "latex": "10",
+          "errorPath": "Report total items."
+        },
+        {
+          "id": "F",
+          "latex": "13",
+          "errorPath": "Add unit masses."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Solving gives crate=9 kg, box=4 kg.",
+        "9n+4(10−n)=65, so n=5."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    }
+  ]
+}
