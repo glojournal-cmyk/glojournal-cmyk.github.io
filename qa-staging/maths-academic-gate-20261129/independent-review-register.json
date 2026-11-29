@@ -20,7 +20,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "A=2^(11−n); exponent strictly between 5 and 12 and divisible by 3, so 6 or 9; n=5,2; sum 7.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-002-REVIEW-2",
@@ -63,7 +70,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=2^(19−n), Q=2^(2n−6). Exponents must be 8,16 in either order. n=11 gives 8,16; reversed case n=3 gives Q exponent 0, impossible.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-004-REVIEW-2",
@@ -181,7 +195,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x+y=5, x−y=3; x=4,y=1, xy=4.",
+        "concern": "Direct exponent matching and two linear equations; G7 demand uncertain.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-010-REWRITE-20261129",
@@ -199,7 +220,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x+y=4, x−y=2; difference of squares is 4×2=8.",
+        "concern": "Difference-of-squares shortcut or routine linear solution; lower-bound difficulty uncertain.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-011-SCOPE-REPAIR-20261129",
@@ -292,7 +320,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Match exponents: a+2b=5 and 2a−b=5; a=3,b=1; ab=3.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-015-FINAL-QA-PATCH-20261129",
@@ -360,7 +395,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "First inequality reduces to 5<2^n; second to 2^n<64; n=3,4,5, sum 12.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-019-INDEPENDENT-QA-20261129",
@@ -403,7 +445,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Both prime exponents divisible by 6. a=0,6,12; sum 18.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-021-SCOPE-REPAIR-20261129",
@@ -421,7 +470,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "min(5,b)=2 gives b=2; max(a,4)=6 gives a=6; sum 8.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-022-REWRITE-20261129",
@@ -489,7 +545,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=1/x>0; u²+u−6=0; u=2, x=1/2; sum 5/2.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-026-INDEPENDENT-QA-71-20261129",
@@ -532,7 +595,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2n+2=n+5, hence n=3; 3-exponents already match and k=1; n+k=4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-028-G7REASON-20261129",
@@ -575,7 +645,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2^y(2^(x−y)−1)=120=8×15; odd factor forces y=3; x−y=4; xy=21.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-030-INDEPENDENT-QA-101-20261129",
@@ -593,7 +670,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Expression simplifies to 8×3^(1−n); comparing 8/27 gives n≤4; sum 0+1+2+3+4=10.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-031-INDEPENDENT-QA-20261129",
@@ -636,7 +720,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2(x−1)=3(x−3) gives x=7; 49−56=−7.",
+        "concern": "Routine same-base equation then substitution; same concern as revised Q31.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-033-SCOPE-REPAIR-20261129",
@@ -704,7 +795,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Multiply by sqrt(x), yielding x²−10x+16=0; roots 2,8. Powers 2sqrt(2)+16sqrt(2)=18sqrt(2).",
+        "concern": null,
+        "prerequisite": "Quadratic factorisation after fractional-index substitution; verify taught.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-036-FINAL-QA-PATCH-20261129",
@@ -747,7 +845,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "20×10^(2a+b)=2×10^7 gives 2a+b=6; a+b=3, hence a=3.",
+        "concern": "Routine exponent comparison and subtraction; lower-bound difficulty uncertain.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-038-G7REASON-20261129",
@@ -765,7 +870,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "a=3n+1, b=n+1; a−2b=n−1=5; n=6, sum 19+7=26.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-039-REWRITE-20261129",
@@ -783,7 +895,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "3x−y=5, 2y−x=5; x=3,y=4; product 12.",
+        "concern": "Routine two linear exponent equations; check demand against same-topic variants.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-040-G7PLUS-20261129",
@@ -826,7 +945,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "20×10^(a+b)=2×10^7, so a+b=6. a=2b gives a=4,b=2; product 8.",
+        "concern": "Direct a+b and a=2b; may be below target.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-002-FINAL-QA-PATCH-20261129",
@@ -844,7 +970,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "a+b=8; inequality 6×10^a>5×10^b forces a≥b; upper bound forces a≤5. Pairs (4,4),(5,3); 16+15=31.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-003-INDEPENDENT-QA-101-20261129",
@@ -887,7 +1020,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Upper bounds 20.5,30.5,40.5 cm; product ×2.5=63306.5625 g.",
+        "concern": null,
+        "prerequisite": "Bounds and exact density.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-005-REWRITE-20261129",
@@ -930,7 +1070,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Lower mass 595, upper volume 205; density 595/205=2.902439… →2.90.",
+        "concern": null,
+        "prerequisite": "Bounds and significant figures.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-007-SCOPE-REPAIR-20261129",
@@ -973,7 +1120,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Area ratio 9, linear ratio 3, volume ratio 27; 2000×27=54000.",
+        "concern": "Single similarity-scale transfer; check demand.",
+        "prerequisite": "Similarity and volume scale factors.",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-009-REWRITE-20261129",
@@ -991,7 +1145,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Combined linear scale 2.5, volume ×(2.5)^3; 8×10^−6×15.625=1.25×10^−4.",
+        "concern": "Two successive scale factors but routine calculation; check demand.",
+        "prerequisite": "Similarity and volume scale factors.",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-010-G7REASON-20261129",
@@ -1009,7 +1170,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "4×10^(2n)<5×10^(n+6) gives 10^n<1.25×10^6, so n=0..6; sum 21.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-011-INDEPENDENT-QA-101-20261129",
@@ -1102,7 +1270,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "End year 3: 6.75 million; year 4:10.125 million; excess 125000.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-015-SCOPE-REPAIR-20261129",
@@ -1120,7 +1295,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "10^n≤(2/3)×10^8, so n=0..7; sum 28.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-016-QA24-REPAIR-20261129",
@@ -1238,7 +1420,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Expression squared is 3.95²×10^(2n)=15.6025×10^(2n); 2n=6, n=3.",
+        "concern": "Near-parallel to original Q59; routine exponent comparison.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-021-REWRITE-20261129",
@@ -1306,7 +1495,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Minimum powder 4.45 million g, maximum requirement 95000 g; floor(46.8421…)=46.",
+        "concern": null,
+        "prerequisite": "Bounds and guaranteed integer capacity.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-026-DEMAND-REPAIR-20261129",
@@ -1524,7 +1720,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Initial mass 120+10=130 kg, volume .0625 m³, density 2080. Replacing v reduces mass by 1280v; final mass 100 kg; v=30/1280=.0234375 m³=23437.5 cm³.",
+        "concern": null,
+        "prerequisite": "Mass balance with uniform-mixture assumption; verify application scope.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-037-G7DEMAND-20261129",
@@ -1542,7 +1745,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "a²<50 and a³>20; a=3,4,5,6,7; count 5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-038-QA24-REPAIR-20261129",
@@ -1560,7 +1770,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "a²≤40 and a³≥27; a=3..6; count 4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-039-FINAL-QA-PATCH-20261129",
@@ -1578,7 +1795,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "All-air time 2 microseconds; excess .6 microseconds. Fibre replaces air at extra time 1/(2×10^8)−1/(3×10^8) seconds/metre; length 360 m.",
+        "concern": null,
+        "prerequisite": "Time conversion and linear rates.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-040-DEMAND-REPAIR-20261129",
@@ -1596,7 +1820,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "For S=A+B,D=A−B, ratio (S+D)/(S−D) increases with D and decreases with S. Use S=10450, D=9550; 20000/900=22.222… →22.2.",
+        "concern": null,
+        "prerequisite": "Bounds plus ratio monotonicity; may need reasoning support in worked solution.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-001-ACADEMIC-GATE-20261129",
@@ -1664,7 +1895,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=sqrt(x+5)≥0; y(u+1)=u−1 gives u=(y+1)/(1−y); x=u²−5.",
+        "concern": "Routine radical rearrangement given range; compare to near-identical Q84.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-004-ACADEMIC-GATE-20261129",
@@ -1682,7 +1920,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=sqrt(x+2)≥0; u(1−y)=3(y+1); x=u²−2.",
+        "concern": "Near-parallel to Q83; avoid counting both as distinct conceptual coverage.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-005-FINAL-QA-PATCH-20261129",
@@ -1750,7 +1995,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "sqrt(x+2)=4/(y−3); square and subtract 2.",
+        "concern": "Routine reciprocal-root rearrangement; check demand.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-008-FINAL-QA-PATCH-20261129",
@@ -1768,7 +2020,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "sqrt(2x+1)=6/(y−1); 2x=36/(y−1)²−1; x=18/(y−1)²−1/2.",
+        "concern": "Near-parallel to Q87; check demand and diversity.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-009-ACADEMIC-GATE-20261129",
@@ -1886,7 +2145,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "sqrt(4x+9)=y+2sqrt(x); square gives 9−y²=4y sqrt(x); square again. Given y range preserves nonnegative root.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-014-SCOPE-REPAIR-20261129",
@@ -1904,7 +2170,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=sqrt(x+4)>4; yu²−u+2=0. Larger root (1+sqrt(1−8y))/(2y) is >4; smaller <4. x=u²−4.",
+        "concern": null,
+        "prerequisite": "Quadratic formula and branch selection.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-015-G7REASON-20261129",
@@ -1922,7 +2195,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Expand numerator to 8x−1; y(x−1)=8x−1; x=(y−1)/(y−8). Exclude y=8.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-016-G7REASON-20261129",
@@ -1940,7 +2220,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Expand numerator to −7x−1; y(2x+1)=−7x−1; x=−(y+1)/(2y+7). Exclude y=−7/2.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-017-INDEPENDENT-QA-71-20261129",
@@ -1958,7 +2245,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=sqrt(x+1), sqrt(x+3)=y−u; squaring yields u=(y²−2)/(2y)≥0. x=u²−1=(y⁴−8y²+4)/(4y²).",
+        "concern": null,
+        "prerequisite": "Repeated squaring / surd identities.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-018-INDEPENDENT-QA-71-20261129",
@@ -1976,7 +2270,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=sqrt(x+1), sqrt(x+5)=y−u; u=(y²−4)/(2y)≥0. x=u²−1=(y⁴−12y²+16)/(4y²).",
+        "concern": null,
+        "prerequisite": "Repeated squaring / surd identities.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-019-ACADEMIC-GATE-20261129",
@@ -2019,7 +2320,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(1−y)x²=5y−2; nonnegative x selects sqrt((5y−2)/(1−y)).",
+        "concern": "Routine quadratic fraction rearrangement with branch provided; check G7 demand.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-021-INDEPENDENT-QA-71-20261129",
@@ -2062,7 +2370,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "sqrt(y)=(x−2)/(x+2)>0; x=2(1+sqrt(y))/(1−sqrt(y)).",
+        "concern": "Same mechanism as Q101; check diversity.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-025-FINAL-QA-PATCH-20261129",
@@ -2080,7 +2395,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Combine fractions: y(x²−1)=2x; solve quadratic. (1+sqrt(1+y²))/y>1 is the only admissible root.",
+        "concern": null,
+        "prerequisite": "Quadratic formula with domain.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-026-G7REASON-20261129",
@@ -2273,7 +2595,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=x−1>2, u²−yu+4=0. Larger root >2, so x=1+(y+sqrt(y²−16))/2.",
+        "concern": null,
+        "prerequisite": "Quadratic formula with root selection.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-035-ACADEMIC-GATE-20261129",
@@ -2366,7 +2695,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2y/(y²−x²)=6/y; 6x²=4y², x=y sqrt(6)/3 since y>x>0.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-001-REWRITE-20261129",
@@ -2409,7 +2745,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Gradient 1/2, perpendicular −2; through C(2,5), T=(9/2,0); CT²=(5/2)²+25=125/4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-003-FINAL-QA-PATCH-20261129",
@@ -2452,7 +2795,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Midpoint (3,1); perpendicular bisector y=−2x+7; at y=x, P=(7/3,7/3), OP²=98/9.",
+        "concern": "Same method family as Q123; spaced rather than adjacent.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-007-ACADEMIC-GATE-20261129",
@@ -2470,7 +2820,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Area |6(k+1)−2k|/2=|2k+3|=14; roots 11/2 and −17/2; larger 11/2.",
+        "concern": null,
+        "prerequisite": "Coordinate triangle area; derive without relying on unlearned determinant formula.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-008-ACADEMIC-GATE-20261129",
@@ -2488,7 +2845,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Area |12−2k|/2=|6−k|=5; roots 1,11; larger 11.",
+        "concern": null,
+        "prerequisite": "Coordinate triangle area; derive without relying on unlearned determinant formula.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-009-DISTRACTOR-FIX",
@@ -2531,7 +2895,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(3,5); perpendicular slope −1/2, y=0 gives x=13.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-011-INDEPENDENT-QA-101-20261129",
@@ -2599,7 +2970,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Parallel through (1,2) has equation y=−2x+4; intercepts 2,4, area 4 vs 16.",
+        "concern": "Routine area of parallel-line intercepts; same difficulty concern as Q136.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-016-REWRITE-20261129",
@@ -2642,7 +3020,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2/k=(k−3)/(6−k); k²−k−12=0; k=4,−3, larger 4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-018-ACADEMIC-GATE-20261129",
@@ -2735,7 +3120,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Line y=2x−1; distance |2k−10|/sqrt(5)=sqrt(5), hence k=5±5/2; larger 15/2.",
+        "concern": null,
+        "prerequisite": "Perpendicular distance; use intersection and Pythagoras if point-line distance formula not taught.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-022-INDEPENDENT-QA-101-20261129",
@@ -2753,7 +3145,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Line x+2y−4=0; |k−6|/sqrt(5)=sqrt(5), so k=1,11.",
+        "concern": null,
+        "prerequisite": "Perpendicular distance; use intersection and Pythagoras if point-line distance formula not taught.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-023-INDEPENDENT-QA-101-20261129",
@@ -2821,7 +3220,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Intercepts (4,0),(0,8); midpoint (2,4), perpendicular slope 1/2; y-intercept 3.",
+        "concern": "Routine midpoint/perpendicular-intercept computation; demand uncertain.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-026-REWRITE-20261129",
@@ -2839,7 +3245,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Intercepts (7/3,0),(0,7); midpoint (7/6,7/2), perpendicular slope 1/3; intercept 7/2−7/18=28/9.",
+        "concern": "Same mechanism as Q145; check diversity and demand.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-027-G7REASON-20261129",
@@ -2857,7 +3270,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Parallel slopes (k−2)/3=6/(k−2); (k−2)²=18, larger 2+3sqrt(2).",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-028-G7REASON-20261129",
@@ -2900,7 +3320,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Vectors (1−k,−3),(−k,3), dot product k²−k−9=0; positive root (1+sqrt(37))/2.",
+        "concern": null,
+        "prerequisite": "Perpendicular gradients and quadratic; no vector dot product prerequisite if using gradients.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-030-INDEPENDENT-QA-101-20261129",
@@ -2993,7 +3420,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2/a+3/(12−a)=1 gives a²−11a+24=0; a=3,8; larger 8.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-034-G7REASON-20261129",
@@ -3036,7 +3470,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "AB is y=2x−4. Squared origin-to-line distance 16/(2²+1)=16/5.",
+        "concern": null,
+        "prerequisite": "Perpendicular distance; can derive by perpendicular line and Pythagoras.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-036-ACADEMIC-GATE-20261129",
@@ -3129,7 +3570,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Midpoint (3,6), bisector y=−2x+12; intersect y=2x−9 at (21/4,3/2); gradient 2/7.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-040-REWRITE-20261129",
@@ -3222,7 +3670,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Solve equations to P=(74/25,57/25); differences from (−1,4) are 99/25,−43/25; sum of squares 11650/625=466/25.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-004-REWRITE-20261129",
@@ -3340,7 +3795,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Solve 3c+2b=30,2c+5b=31: c=8,b=3. Four crates weigh 32; 18 kg remain, six boxes.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-009-REWRITE-20261129",
@@ -3383,7 +3845,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "No solution requires proportional coefficients but different constant. k=4, second constant 15 differs from 16.",
+        "concern": "Direct coefficient doubling; likely below desired demand.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-012-REWRITE-20261129",
@@ -3451,7 +3920,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Second equation twice first, k−1=6 and t=30; sum 37.",
+        "concern": "Direct coefficient doubling; same concern as original Q173.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-015-REWRITE-20261129",
@@ -3494,7 +3970,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x+y=4, 3x+4y=18 gives x=−2,y=6. −2k−12=8, k=−10.",
+        "concern": "Two short substitutions; lower-bound demand uncertain.",
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-017-G7REASON-20261129",
@@ -3512,7 +3995,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(x+y)²/(xy)−2=5/2, so 36/(xy)=9/2; xy=8.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-018-G7PLUS-20261129",
@@ -3580,7 +4070,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Dana time t>0, Chen t+6; 1/t+1/(t+6)=1/4; t²−2t−24=0; t=6, Chen 12.",
+        "concern": null,
+        "prerequisite": "Work-rate rational quadratic.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-021-REWRITE-20261129",
@@ -3648,7 +4145,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Tangency means x²−6x−c=0 repeated root; c=−9.",
+        "concern": "Routine discriminant tangency once taught; check prerequisites.",
+        "prerequisite": "Tangency via discriminant or completing square; verify taught.",
+        "gradeDisposition": "HOLD_DIFFICULTY_OR_DIVERSITY_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-024-ACADEMIC-GATE-20261129",
@@ -3741,7 +4245,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x,y roots of u²−ku+k=0. One ordered real pair requires discriminant k²−4k=0. k>0 gives 4.",
+        "concern": null,
+        "prerequisite": "Discriminant/unique real root; verify taught.",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-032-ACADEMIC-GATE-20261129",
@@ -3784,7 +4295,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(3,2); gradient 4 line y=4x−10 intersects x+y=4 at Q=(14/5,6/5); PQ²=1/25+16/25=17/25.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and grade demand not independently certified",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-036-G7PLUS-20261129",
