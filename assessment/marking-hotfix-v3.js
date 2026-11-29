@@ -503,6 +503,57 @@
     const pointResults=sets.map(s=>clauses.some(c=>s.has(c))),matched=pointResults.filter(Boolean).length,total=q.answer.points.length;
     return {...qa29Result(matched,total),pointResults,pointLabels:q.answer.points.map(p=>p.label)};
   }
+  // Whole-bank follow-up: scoped practical calculations and comparison conclusions.
+  function physicsFinalPractical(q,value){
+    const id=q.id?.slice(-3);
+    if(!q.id?.startsWith('phys-nov26-')||!['i02','i04','i11','i12','i32','i33','i34','r06','r11','r33','r38','r39','d11','d13'].includes(id))return null;
+    const norm=s=>String(s??'').normalize('NFKC').replace(/[−–—]/g,'-').replace(/[’‘]/g,"'").replace(/[ \t]+/g,' ').trim();
+    const raw=norm(value),canon=s=>norm(s).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
+    const parts=raw.split(/[;\n]+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+    const denied=(q.answer.accepted||[]).some(m=>canon(raw).replace(/\s+(?:is wrong|is incorrect|is false)$/,'').replace(/[.!?]+$/,'')===canon(m)&&/\s+(?:is wrong|is incorrect|is false)[.!?]*$/i.test(raw));
+    const result=p=>({...qa29Result(p.filter(Boolean).length,p.length),pointResults:p,pointLabels:q.answer.points.map(x=>x.label)});
+    if(denied)return result(Array(q.marks).fill(false));
+    if(id==='i02')return qaPracticalPhysics(q,raw.replace(/\s*(?:,|\/|\band\b)\s*/gi,'; '));
+    const base=reviewedPracticalPhysics[q.id]?qaPracticalPhysics(q,raw):originalMark(q,raw);
+    const p=[...base.pointResults];
+    const nums={i04:[1,19.7,'c'],i11:[1,1.16,'c/min'],i32:[1,21,'c'],i33:[2,2,'c/min'],i34:[1,8.1,'c'],r06:[2,3,'g/cm3'],r11:[1,19,'cm3'],r33:[2,3,'g/cm3'],r38:[1,2.5,'g/cm3'],r39:[3,.9,'g/cm3']};
+    const operators={i04:[0,80,60.3,'-'],r11:[0,50,31,'-'],r06:[1,75,25,'/']};
+    if(operators[id]){
+      const [i,x,y,op]=operators[id],esc=n=>String(n).replace(/\./g,'\\.');
+      const patt=new RegExp('(?<![\\d.\\-+])'+esc(x)+'(?:\\.0+)?\\s*'+(op==='-'?'(?:-|minus)':'(?:/|÷|divided\\s+by)')+'\\s*'+esc(y)+(Number.isInteger(y)?'(?:\\.0+)?':'0*')+'(?![\\d]|\\.\\d)','i');
+      if(/\d+(?:\.\d+)?\s*(?:-|minus|\/|÷|divided\s+by)\s*\d/i.test(raw)&&!patt.test(raw)&&!/(?:starting minus final|final water reading minus initial|final reading minus initial)/i.test(raw))p[i]=false;
+    }
+    if(id==='i12'){
+      const labels=[/\b(?:no[- ]insulation|uninsulated|bare beaker)\b/i,/\bnewspaper\b/i,/\bbubble[- ]wrap(?:ped)?\b/i], expected=[26.9,19.7,11.6];
+      const vals=c=>[...c.matchAll(/(?<![\d.])([+-]?\d+(?:\.\d+)?)\s*(?:°\s*C|degrees?\s*C(?:elsius)?)/gi)].map(m=>Number(m[1]));
+      const labelled=parts.map(c=>({ids:labels.map((r,i)=>r.test(c)?i:-1).filter(i=>i>=0),values:vals(c)})).filter(x=>x.ids.length===1&&x.values.length);
+      if(labelled.length)for(let i=0;i<3;i++){
+        const mine=labelled.filter(x=>x.ids[0]===i);
+        if(mine.length)p[i]=mine.every(x=>x.values.every(v=>Math.abs(v-expected[i])<1e-8));
+        else if(labelled.some(x=>x.values.some(v=>Math.abs(v-expected[i])<1e-8)))p[i]=parts.some(c=>!labels.some(r=>r.test(c))&&vals(c).some(v=>Math.abs(v-expected[i])<1e-8));
+      }
+    }
+    if(id==='i34'&&parts.some(c=>['bubble wrap retains a higher temperature','bubble wrap keeps the water warmer','bubble wrap is better because it has the smaller temperature fall'].includes(canon(c))))p[2]=true;
+    if(id==='r38'&&parts.some(c=>['repeats reduce random error','repeated readings reduce the effect of random error','repeated measurements help identify anomalous results'].includes(canon(c))))p[2]=true;
+    if(id==='r39'&&parts.some(c=>['98 - 62','98 minus 62'].includes(canon(c))))p[0]=true;
+    if(id==='d11'){
+      if(/\bfloats?\b/i.test(raw)&&/\b(?:greater|higher|more)\s+than\b/i.test(raw))p[2]=false;
+      if(parts.some(c=>['it floats because its density is lower than that of water','it floats because it is less dense than water'].includes(canon(c))))p[2]=true;
+    }
+    if(id==='d13'&&/\b(?:not pure gold|impure|cannot be pure gold)\b/i.test(raw)&&/\b(?:higher|greater)\s+than\b/i.test(raw))p[3]=false;
+    if(nums[id]){
+      const [i,n,u]=nums[id],labelled=parts.filter(c=>/\b(?:my\s+)?(?:final\s+answer|final\s+result)\s*(?:is|:|=|equals)/i.test(c)),last=labelled.at(-1)||parts.at(-1)||'';
+      const s=physicsUnitCanon(last).toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').split(/=|→/).at(-1).trim();
+      const m=s.match(/^(?:(?:my\s+|the\s+)?(?:final\s+)?(?:answer|result|density|volume|mean cooling rate|mean temperature fall|temperature fall|fall|difference)\s*(?:is|:|equals)\s*)?([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(°\s*c\s*\/\s*min(?:ute)?s?|°\s*c|c|kg\s*\/\s*m3|g\s*\/\s*cm3|cm3|m3|ml)$/i);
+      if(m){let v=Number(m[1]),unit=m[2].replace(/\s+/g,'').replace('°','').replace(/minutes?$/,'min');
+        if(u==='g/cm3'&&unit==='kg/m3'){v/=1000;unit='g/cm3';}
+        if(u==='cm3'&&unit==='ml')unit='cm3';
+        const unrelated=(id==='r39'&&unit==='cm3')||(id==='i33'&&unit==='c')||(id==='i11'&&unit==='c')||(id==='r06'&&unit==='cm3');
+        if(labelled.length||!unrelated)p[i]=unit===u&&Math.abs(v-n)<1e-8;
+      }else if(labelled.length)p[i]=false;
+    }
+    return result(p);
+  }
   mark=function(q,value){
     // Reject explicit NOT applied to a complete model without banning valid negative science.
     const rawAnswer=String(value??'').trim();
@@ -515,6 +566,7 @@
     if(reviewedSchoolChemKeywords[q.id])return qaSchoolChemKeywords(q,value);
     if(reviewedCreusaProse[q.id])return qaCreusaProse(q,value);
     if(q.answer?.mode==='chemistry_rubric'){const reviewed=reviewedParticleExtraMark(q,value);if(reviewed)return reviewed;}
+    if(q.id?.startsWith('phys-nov26-')&&q.answer?.points){const r=physicsFinalPractical(q,value);if(r)return r;}
     if(reviewedPracticalPhysics[q.id])return qaPracticalPhysics(q,value);
     if(reviewedConductionPhysics[q.id]||reviewedParticlePhysics[q.id])return qaParticlePhysics(q,value);
     if(q.id==='chem-aqa-20260930-071')return qaFoundationRf(q,value);
