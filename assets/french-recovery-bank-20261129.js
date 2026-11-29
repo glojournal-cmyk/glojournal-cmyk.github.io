@@ -24,7 +24,8 @@ export async function loadFrenchRecoveryBank({catalog,topicId,needed,readTopic,p
      }
      rows.push(...bank.questions.filter(q=>q?.id&&q.topicId===bank.topicId&&
        q.status==='enabled'&&!q.preview&&q.formal!==false&&!q._repair&&
-       q.dailyEligible!==false&&!q.scaffolded&&!q.assisted));
+       q.dailyEligible!==false&&!q.scaffolded&&!q.assisted&&
+       !q.answer?.practiceFeedbackOnly&&!q.answer?.reviewOnly));
    }
    if(pick(rows).length>=needed)break;
  }

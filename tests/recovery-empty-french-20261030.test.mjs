@@ -155,7 +155,7 @@ test('a full assigned topic loads alone and unsupported question rows cannot fil
    {...b,topicId:'locked',gated:true},{...b,topicId:'draft',status:'preview'}];
  const row={id:'good',topicId:a.topicId,status:'enabled'};
  const invalid=[{formal:false},{dailyEligible:false},{preview:true},{scaffolded:true},{_repair:true},
-   {topicId:'wrong'},{status:'disabled'}].map((patch,i)=>({...row,id:'bad'+i,...patch}));
+   {topicId:'wrong'},{status:'disabled'},{answer:{practiceFeedbackOnly:true}},{answer:{reviewOnly:true}}].map((patch,i)=>({...row,id:'bad'+i,...patch}));
  const calls=[];
  const readTopic=async id=>{
    calls.push(id);

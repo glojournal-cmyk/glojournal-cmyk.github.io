@@ -53,6 +53,12 @@ try{
  await page.goto(url);
  await page.waitForFunction(({date,taskId})=>window.__luxStore?.getState()?.dailyLog?.[date]?.tasks?.some(
    t=>t.id===taskId&&t.progress===10&&t.done),{date,taskId});
- assert.deepEqual(await today(),before);
+ // Home restores the archived ledger before the canonical Daily planner finishes.
+ await page.waitForFunction(expected=>{
+   const s=window.__luxStore?.getState();
+   return window.__luxAppReady===true&&s?.daily?.length===expected.length&&
+     s.daily.every(t=>expected.some(([id])=>id===t.id));
+ },before);
+ assert.deepEqual((await today()).sort(),before.sort());
  console.log(engine+': two assigned + eight fallback, ten submitted, original date 10/10 after reopen; today unchanged.');
 }finally{await browser.close()}
