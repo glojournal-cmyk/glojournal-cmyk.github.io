@@ -120,6 +120,18 @@
     const matched=pointResults.filter(Boolean).length,total=pointResults.length;
     return {credit:matched/total,status:matched===total?'Correct':matched?'Partly correct':'Incorrect',matched,total,pointResults,pointLabels:q.answer.points.map(p=>p.label)};
   }
+  // Reviewed complete-response alternatives for five Cell Structure explanation rubrics.
+  // Each entry records individual mark points, never general keyword expansion.
+  const reviewedBioExplanations={"004":[["Bacterial cells possess genetic material. It is located in the cytoplasm.",[true,true]],["Bacteria have genetic material in their cytoplasm.",[true,true]],["Bacterial cells possess genetic material.",[true,false]],["Bacteria have genetic material.",[true,false]],["The genetic material is located in the cytoplasm.",[false,true]],["Bacteria have no genetic material.",[false,false]],["Bacterial DNA is inside a nucleus.",[false,false]]],"013":[["DNA is stored there. It regulates the activities of the cell.",[true,true]],["The nucleus stores DNA and regulates cellular activities.",[true,true]],["DNA is stored there.",[true,false]],["It regulates the activities of the cell.",[false,true]],["It stores genetic material.",[true,false]],["It does not store DNA.",[false,false]],["It stores DNA but does not control cell activities.",[true,false]]],"014":[["The cytoplasm is where metabolic reactions take place. The cell membrane regulates what passes into and out of the cell.",[true,true]],["Chemical reactions occur in the cytoplasm and the membrane regulates the entry and exit of substances.",[true,true]],["The cell membrane regulates what passes into and out of the cell.",[false,true]],["The membrane regulates the entry and exit of substances.",[false,true]],["Metabolic reactions occur in the cytoplasm.",[true,false]],["The membrane lets everything through without regulation.",[false,false]],["No chemical reactions occur in the cytoplasm.",[false,false]]],"017":[["Photosynthesis takes place in chloroplasts. Light energy is absorbed by chlorophyll.",[true,true]],["Chloroplasts carry out photosynthesis and chlorophyll captures light energy.",[true,true]],["Light energy is absorbed by chlorophyll.",[false,true]],["Chlorophyll captures light energy.",[false,true]],["Photosynthesis takes place in chloroplasts.",[true,false]],["Chlorophyll reflects all light energy.",[false,false]],["Chloroplasts carry out respiration and chlorophyll releases light energy.",[false,false]]],"018":[["It is filled with cell sap. It keeps the cell firm by maintaining pressure.",[true,true]],["The vacuole contains cell sap and maintains turgor pressure.",[true,true]],["It keeps the cell firm by maintaining pressure.",[false,true]],["It maintains pressure so the plant cell stays firm.",[false,true]],["It is filled with cell sap.",[true,false]],["It contains pure water only.",[false,false]],["It contains cell sap but does not help support the cell.",[true,false]]]};
+  function reviewedBioExplanation(q,value){
+    const id=q.id.match(/^bio-cell-20261003-(004|013|014|017|018)$/)?.[1];
+    if(!id)return null;
+    const canon=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
+    const hit=reviewedBioExplanations[id].find(([v])=>canon(v)===canon(value));
+    if(!hit)return null;
+    const pointResults=hit[1].slice(),matched=pointResults.filter(Boolean).length,total=q.answer.points.length;
+    return {credit:matched/total,status:matched===total?'Correct':matched?'Partly correct':'Incorrect',matched,total,pointResults,pointLabels:q.answer.points.map(p=>p.label)};
+  }
   mark=function(q,value){
     if(q.answer?.mode==='biology_rubric'){
     if(deniesBiologyModel(q,value)){
@@ -129,6 +141,7 @@
       // Preserve line boundaries and operators; normalise horizontal spacing.
       value=String(value??'').replace(/[^\S\r\n]+/g,' ').trim();
     }
+    if(q.answer?.mode==='biology_rubric'){const reviewed=reviewedBioExplanation(q,value);if(reviewed)return reviewed;}
     if(reviewedBioSchoolKeywords[q.id])return markBioSchoolKeywords(q,value);
 
     // Two audited cell-structure rubrics: bind the DNA statement to the
