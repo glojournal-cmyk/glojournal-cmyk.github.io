@@ -512,7 +512,7 @@
     const parts=raw.split(/[;\n]+|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
     const denied=(q.answer.accepted||[]).some(m=>canon(raw).replace(/\s+(?:is wrong|is incorrect|is false)$/,'').replace(/[.!?]+$/,'')===canon(m)&&/\s+(?:is wrong|is incorrect|is false)[.!?]*$/i.test(raw));
     const result=p=>({...qa29Result(p.filter(Boolean).length,p.length),pointResults:p,pointLabels:q.answer.points.map(x=>x.label)});
-    if(denied)return result(Array(q.marks).fill(false));
+    if(denied||/^\s*(?:it is not true that|it is false that|it is incorrect that)\b/i.test(raw)||/(?:^|[.;\n]\s*)(?:this|that|the (?:above|answer))\s+is\s+(?:wrong|incorrect|false)\s*[.!]?$/i.test(raw))return result(Array(q.marks).fill(false));
     if(id==='i02')return qaPracticalPhysics(q,raw.replace(/\s*(?:,|\/|\band\b)\s*/gi,'; '));
     const base=reviewedPracticalPhysics[q.id]?qaPracticalPhysics(q,raw):originalMark(q,raw);
     const p=[...base.pointResults];
