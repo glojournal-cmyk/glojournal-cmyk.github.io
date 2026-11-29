@@ -7307,7 +7307,7 @@
           "difficulty": 2,
           "format": "typed_rubric",
           "marks": 2,
-          "prompt": "On the RP2 graph, bubble-wrapped water cools from 80°C to 73.6°C by 5 minutes. Calculate the temperature fall and describe the implication. (2 marks)",
+          "prompt": "On the RP2 graph, bubble-wrapped water cools from 80°C to 73.6°C by 5 minutes. Calculate the temperature fall and state what happens to the thermal energy of the water. (2 marks)",
           "hint": "Use valid controlled variables, an accurately labelled graph and quantitative evidence when asked.",
           "examGuidance": {
             "strategy": "Award separate marks for fair method, measurement, calculation and evidence-based conclusion.",
@@ -7315,11 +7315,11 @@
           },
           "source": "Original November Year 9 Physics RP2 thermal insulation required-practical revision question; teacher includes these as possible assessment content.",
           "schoolExamStyle": true,
-          "modelAnswer": "The temperature fall is 80 - 73.6 = 6.4°C. The small fall shows bubble wrap slows cooling.",
+          "modelAnswer": "The temperature fall is 80 - 73.6 = 6.4°C. The water loses thermal energy over the five minutes.",
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "The temperature fall is 80 - 73.6 = 6.4°C. The small fall shows bubble wrap slows cooling."
+              "The temperature fall is 80 - 73.6 = 6.4°C. The water loses thermal energy over the five minutes."
             ],
             "points": [
               {
@@ -7332,13 +7332,12 @@
                 ]
               },
               {
-                "label": "The small fall shows bubble wrap slows cooling.",
+                "label": "The water loses thermal energy over the five minutes.",
                 "alternatives": [
-                  "The small fall shows bubble wrap slows cooling."
+                  "The water loses thermal energy over the five minutes."
                 ],
-                "patterns": [
-                  "(?=.*(?:bubble wrap))(?=.*(?:slows))(?=.*(?:cool)).*"
-                ]
+                "patterns": [],
+                "variants": []
               }
             ]
           },
