@@ -599,37 +599,41 @@
       "topicId": "phys-y9-p15",
       "topic": "Gravitational potential energy and conversion between GPE and KE",
       "format": "mark_points",
-      "prompt": "Define “gravitational field strength” precisely.",
+      "prompt": "Define gravitational field strength.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "force per unit mass measured in newtons per kilogram"
+          "gravitational force per unit mass"
         ],
+        "modelAnswer": "gravitational force per unit mass",
         "totalMarks": 1,
-        "modelAnswer": "force per unit mass measured in newtons per kilogram",
-        "reviewedEquivalents": [
-          "force per unit mass",
-          "gravitational force per unit mass",
-          "weight per unit mass"
-        ]
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "gravitational force per unit mass",
+            "force per unit mass measured in newtons per kilogram",
+            "force per unit mass",
+            "weight per unit mass",
+            "the gravitational force acting on each kilogram of mass",
+            "the weight of an object divided by its mass",
+            "gravitational force per kilogram",
+            "weight per kilogram",
+            "gravitational force acting on a unit mass"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "gravitational field strength"
+        "marks": 1
       },
       "feedback": {
-        "short": "force per unit mass measured in newtons per kilogram",
+        "short": "gravitational force per unit mass",
         "steps": [
-          "Key idea: gravitational field strength.",
-          "force per unit mass measured in newtons per kilogram",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: force per unit mass measured in newtons per kilogram"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "gravitational field strength → force per unit mass measured in newtons per kilogram"
+          "gravitational force per unit mass"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
