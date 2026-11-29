@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const engines=createRequire(import.meta.url)('playwright');
+const day='2026-11-29',date='2026-11-27',taskId='y8-standard-a';
+const topic='fr-y8-s01-quick-rules',extra='fr-y8-s28-french-speaking-school-life-reading';
+const url='http://127.0.0.1:8765';
+const topics=JSON.parse(fs.readFileSync('content/catalog.json')).topics.filter(
+  t=>t.subject==='french'&&t.year===8&&t.status==='enabled'&&!t.gated);
+const questions=topics.flatMap(t=>JSON.parse(fs.readFileSync('content/topics/'+t.topicId+'.json')).questions);
+const families=new Map();
+for(const q of questions)families.set(q.conceptId,(families.get(q.conceptId)||0)+1);
+const available=new Map();
+for(const [id,n] of [[topic,2],[extra,8]]){
+ const mc=questions.filter(q=>q.topicId===id&&q.status==='enabled'&&q.format==='mc_single'&&families.get(q.conceptId)===1);
+ assert.ok(mc.length>=n);
+ for(const q of mc.slice(0,n))available.set(q.id,q.answer.accepted[0]);
+}
+const seen=Object.fromEntries(questions.filter(q=>!available.has(q.id)).map(q=>[q.id,1]));
+const engine=process.argv[2]||'chromium';
+const browser=await engines[engine].launch({headless:true});
+try{
+ const ctx=await browser.newContext({viewport:{width:1024,height:768},hasTouch:true,timezoneId:'Europe/London'});
+ const page=await ctx.newPage();
+ page.setDefaultTimeout(30000);
+ await page.clock.setFixedTime(new Date(day+'T10:05:00Z'));
+ await page.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort());
+ await page.goto(url);
+ await page.waitForFunction(()=>window.__luxStore?.getState()?.daily?.some(t=>t.id==='y8-standard-a'));
+ const href='/study/french/practise?'+new URLSearchParams({daily:'1',locked:'1',year:'8',mode:'standard',task:taskId,topic});
+ await page.evaluate(({href,taskId,date,topic,seen})=>{
+   const store=window.__luxStore,state=store.getState();
+   const tasks=state.daily.map(t=>({...t,planDate:date,progress:0,done:false,
+     ...(t.id===taskId?{href,assignedYear:8,assignedSubject:'french',assignedTopic:topic,target:10}: {})}));
+   store.setState({seenTotal:seen,seenCorrect:seen,dailyLog:{...state.dailyLog,[date]:{date,tasks,done:0,total:tasks.length}}});
+ },{href,taskId,date,topic,seen});
+ await page.goto(url+href+'&recover='+date);
+ const card=page.locator('[data-question-id]').first();
+ await card.waitFor();
+ assert.match(await card.innerText(),/Question\s+1\s*\/\s*10/);
+ const today=()=>page.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,!!t.done]));
+ const before=await today(),answered=new Set();
+ for(let i=0;i<10;i++){
+   const id=await card.getAttribute('data-question-id');
+   assert.ok(available.has(id)&&!answered.has(id),'Expected a distinct, uncredited Year 8 French item: '+id);
+   answered.add(id);
+   await card.getByRole('button',{name:available.get(id),exact:true}).click();
+   await card.getByRole('button',{name:i===9?'Finish':'Next question',exact:true}).click();
+   if(i===3){
+     await page.waitForFunction(({date,taskId})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
+       t=>t.id===taskId&&t.progress===4&&!t.done),{date,taskId});
+     await page.reload();
+     await card.waitFor();
+   }
+   if(i<9)await page.waitForFunction(prev=>document.querySelector('[data-question-id]')?.dataset.questionId!==prev,id);
+ }
+ await page.waitForFunction(({date,taskId})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
+   t=>t.id===taskId&&t.progress===10&&t.done),{date,taskId});
+ await page.goto(url);
+ await page.waitForFunction(({date,taskId})=>window.__luxStore?.getState()?.dailyLog?.[date]?.tasks?.some(
+   t=>t.id===taskId&&t.progress===10&&t.done),{date,taskId});
+ // Home restores the archived ledger before the canonical Daily planner finishes.
+ await page.waitForFunction(expected=>{
+   const s=window.__luxStore?.getState();
+   return window.__luxAppReady===true&&s?.daily?.length===expected.length&&
+     s.daily.every(t=>expected.some(([id])=>id===t.id));
+ },before);
+ assert.deepEqual((await today()).sort(),before.sort());
+ console.log(engine+': two assigned + eight fallback, ten submitted, original date 10/10 after reopen; today unchanged.');
+}finally{await browser.close()}
