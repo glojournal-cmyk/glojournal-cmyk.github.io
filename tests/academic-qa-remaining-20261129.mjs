@@ -354,3 +354,15 @@ for(const q of eleventhQs){
 }
 assert.equal(checks-eleventhStart,508);
 console.log(JSON.stringify({eleventhQuestions:23,eleventhChecks:checks-eleventhStart}));
+
+/* Twelfth follow-up: French equivalents, case/accent policy and semantic negatives. */
+const twelfthStart=checks;
+const twelfthNegatives={"fr-school-1-02":["la meilleure chose est quand","la pire chose était quand"],"fr-school-1-03":["la pire chose est quand","la meilleure chose était quand"],"fr-school-1-06":["c’est","ce n’était pas"],"fr-school-1-07":["c’était","ce n’est pas"],"fr-school-1-11":["rarement","pas vraiment"],"fr-school-1-12":["trop","très peu"],"fr-school-1-14":["pas du tout","trop"],"fr-school-1-15":["trop","un peu"],"fr-school-1-18":["un peu","pas du tout"],"fr-school-1-20":["délicieux","agréable"],"fr-school-1-21":["reposant","agréable"],"fr-school-1-22":["passionnant","ennuyé"],"fr-school-1-27":["bruyant","agité"],"fr-school-1-34":["mort","ennuyeux"],"fr-school-1-36":["désagréable","déplaisant"],"fr-school-1-38":["dégoûtant","insipide"],"fr-school-1-39":["médiocre","mauvais"],"fr-school-1-40":["ordinaire","banal"],"fr-school-1-41":["affreux","horrible"],"fr-school-1-42":["ennuyeux","inintéressant"],"fr-school-1-50":["insipide","dégoûtant"],"fr-school-1-51":["un vrai problème","un réel déplaisir"],"fr-school-1-64":["en avion","à cheval"],"fr-school-1-67":["en voiture","en bateau"],"fr-school-1-68":["en train","à pied"]};
+const twelfthQs=JSON.parse(read('assessment/french-school-1.json')).questions.filter(q=>Object.hasOwn(twelfthNegatives,q.id));
+assert.equal(twelfthQs.length,25);
+for(const q of twelfthQs){
+ for(const a of q.answer.accepted)for(const v of [a,a.toUpperCase(),a.normalize("NFD").replace(/[\u0300-\u036f]/g,"")])assess(q,v,1);
+ for(const v of [...twelfthNegatives[q.id],"asdfgh","I"])assess(q,v,0);
+}
+assert.equal(checks-twelfthStart,529);
+console.log(JSON.stringify({twelfthQuestions:25,twelfthChecks:checks-twelfthStart}));
