@@ -17,6 +17,7 @@ on:
       - 'qa-staging/math-v31-original-sample10.json'
       - 'qa-staging/math-v311-reviewed-200.json'
       - 'qa-staging/maths-200-qa24-repaired-20261129.json'
+      - 'qa-staging/maths-academic-gate-20261129/**'
       - 'tests/daily-v3-maths-ipad-browser-20261122.mjs'
   workflow_dispatch:
 permissions:
