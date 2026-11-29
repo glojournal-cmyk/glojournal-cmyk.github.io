@@ -18,6 +18,8 @@ on:
       - "assets/quest-recovery-20261011.js"
       - "qa/recovery-consistency.test.mjs"
       - "assets/recovery-question-diversity-20261025.js"
+      - "assets/french-recovery-bank-20261129.js"
+      - "tests/french-recovery-ipad-20261129.mjs"
       - "assets/latin-recovery-topic-pool-20261107.js"
       - "tests/latin-recovery-extended-20261115.test.mjs"
       - "tests/recovery-question-diversity-20261025.test.mjs"
@@ -38,6 +40,8 @@ on:
       - "assets/durable-study-evidence-20261018.js"
       - "qa/recovery-consistency.test.mjs"
       - "assets/recovery-question-diversity-20261025.js"
+      - "assets/french-recovery-bank-20261129.js"
+      - "tests/french-recovery-ipad-20261129.mjs"
       - "assets/latin-recovery-topic-pool-20261107.js"
       - "tests/latin-recovery-extended-20261115.test.mjs"
       - "tests/recovery-question-diversity-20261025.test.mjs"
@@ -60,3 +64,27 @@ jobs:
         run: |
           node qa/recovery-consistency.test.mjs
           node --test tests/recovery-correct-count-20261025.test.mjs tests/recovery-question-diversity-20261025.test.mjs tests/recovery-empty-french-20261030.test.mjs tests/latin-recovery-extended-20261115.test.mjs tests/latin-recovery-empty-20261107.test.mjs
+  french-recovery-player:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise the dated French quiz in an iPad viewport
+        env:
+          ENGINE: ${{ matrix.engine }}
+          NODE_PATH: ${{ runner.temp }}/recovery-browser/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/recovery-browser" --no-save playwright
+          "$RUNNER_TEMP/recovery-browser/node_modules/.bin/playwright" install --with-deps "$ENGINE"
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/recovery-http.log" 2>&1 &
+          node tests/french-recovery-ipad-20261129.mjs "$ENGINE"
