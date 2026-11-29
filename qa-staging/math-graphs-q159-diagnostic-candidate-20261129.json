@@ -1,0 +1,54 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-039",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-039-REVIEW-20261129-QA",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The perpendicular bisector of $A(1, 4)$ and $B(5, 6)$ meets $y=3 \\left(x - 3\\right)$ at $P$. Find the signed vertical displacement from the midpoint of AB to P (positive upwards).",
+      "options": [
+        {
+          "id": "A",
+          "latex": "2",
+          "errorPath": "Reverse the subtraction: initial height minus final height = 5−3=2."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Calculate horizontal displacement instead: 4−3=1."
+        },
+        {
+          "id": "C",
+          "latex": "3",
+          "errorPath": "Report final height 3 rather than subtracting initial height 5."
+        },
+        {
+          "id": "D",
+          "latex": "-5",
+          "errorPath": "Use the x-axis as the final height: 0−5=−5."
+        },
+        {
+          "id": "E",
+          "latex": "-1",
+          "errorPath": "Reverse the horizontal displacement: 3−4=−1."
+        },
+        {
+          "id": "F",
+          "latex": "-2"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "-2",
+      "workedSolutionSteps": [
+        "The midpoint is $(3,5)$, and the perpendicular-bisector gradient is $-2$. Hence its equation is $y=11 - 2 x$.",
+        "Intersect with $y=3 \\left(x - 3\\right)$ to obtain $P=(4,3)$. The signed vertical displacement is 3 − 5 = −2.",
+        "Verify that P lies on the bisector by checking squared distances. Both PA² and PB² equal $10$."
+      ],
+      "revisionBasis": "QA-only diagnostic distractor candidate; not academic approval",
+      "dailyEligible": false
+    }
+  ]
+}
