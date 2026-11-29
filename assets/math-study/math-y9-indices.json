@@ -155,7 +155,7 @@
       "track": "skill",
       "marks": 2,
       "prompt": "Simplify m⁷ ÷ m⁶. Assume m ≠ 0.",
-      "solution": "Subtract the indices: 7 − 6 = 1. Answer: m¹.",
+      "solution": "Subtract the indices: 7 − 6 = 1. Answer: m (equivalently m¹).",
       "markPoints": [
         "M1 Subtract indices correctly",
         "A1 Correct simplified power"
@@ -542,7 +542,7 @@
       "track": "skill",
       "marks": 3,
       "prompt": "(a) Evaluate 3⁰. (b) Write x⁻¹ without a negative index. Assume x ≠ 0.",
-      "solution": "(a) Any non-zero number to power zero is 1. (b) x⁻¹ = 1/x¹ (for x ≠ 0).",
+      "solution": "(a) Any non-zero number to power zero is 1. (b) x⁻¹ = 1/x (for x ≠ 0).",
       "markPoints": [
         "B1 Correct zero-index value 1",
         "M1 Use reciprocal rule for negative index",
@@ -612,7 +612,7 @@
       "track": "skill",
       "marks": 3,
       "prompt": "(a) Evaluate 8⁰. (b) Write a⁻¹ without a negative index. Assume a ≠ 0.",
-      "solution": "(a) Any non-zero number to power zero is 1. (b) a⁻¹ = 1/a¹ (for a ≠ 0).",
+      "solution": "(a) Any non-zero number to power zero is 1. (b) a⁻¹ = 1/a (for a ≠ 0).",
       "markPoints": [
         "B1 Correct zero-index value 1",
         "M1 Use reciprocal rule for negative index",

@@ -6,6 +6,8 @@ on:
       - 'content/topics/eng-*.json'
       - 'assets/quiz-session-*.js'
       - 'tests/academic-qa-remaining-20261129.mjs'
+      - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
+      - 'assets/math-study/math-y9-*.json'
       - '.github/workflows/academic-qa-remaining-20261129.yml'
   workflow_dispatch:
 permissions:
@@ -34,3 +36,6 @@ jobs:
         run: node tests/biology-cell-structure-qa.cjs
       - name: Verify Chemistry marking regression
         run: node --test tests/chemistry-marking-regression.cjs
+
+      - name: Verify English cross-bank equivalence and Maths source algebra
+        run: node tests/academic-qa-english-maths-crossbank-20261129.mjs
