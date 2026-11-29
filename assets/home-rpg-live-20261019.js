@@ -43,9 +43,7 @@ if (!window.__luxRpgLiveHome) {
   const onHome = () => path() === '/' || path() === '/index.html';
   const number = v => Math.max(0, Number(v) || 0);
   const safeImage = (value, fallback) => /^[a-z\d-]+$/i.test(String(value)) ? String(value) : fallback;
-  const localDay = (date = new Date()) => new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'
-  }).format(date);
+  const localDay = () => globalThis.LuxJourney.day();
   const dayBefore = delta => {
     const d = new Date(`${localDay()}T12:00:00Z`);
     d.setUTCDate(d.getUTCDate() - delta);

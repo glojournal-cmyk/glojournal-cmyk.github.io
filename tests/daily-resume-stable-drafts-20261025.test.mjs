@@ -61,3 +61,16 @@ test('ordinary nonlocked practice retains question count in draft key',()=>{
  p.location.href='https://glojournal-cmyk.github.io/study/biology/practise?year=9&mode=standard';
  assert.notEqual(identify(p,15),identify(p,10));
 });
+
+test('old WebKit month/day/year draft resumes and clears under the same dated assignment',async()=>{
+ const p=setup(),key=identify(p,15);
+ const prior=JSON.parse(key),[year,month,day]=prior[8].split('-');
+ prior[8]=[month,day,year].join('/');
+ await p.LuxPracticeDrafts.save(JSON.stringify(prior),data);
+ assert.equal(p.LuxPracticeDrafts.read(key).j,5);
+ const tomorrow=JSON.parse(key);
+ tomorrow[8]=new Date(Date.parse(tomorrow[8]+'T12:00:00Z')+86400000).toISOString().slice(0,10);
+ assert.equal(p.LuxPracticeDrafts.read(JSON.stringify(tomorrow)),null);
+ await p.LuxPracticeDrafts.clear(key);
+ assert.equal(p.LuxPracticeDrafts.read(JSON.stringify(prior)),null);
+});

@@ -26,9 +26,27 @@ const server=createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const day='2026-11-27',report=[];
+async function portraitIPad(browser){
+ const context=await browser.newContext({viewport:{width:1024,height:1366},deviceScaleFactor:1,
+   isMobile:true,hasTouch:true,timezoneId:'Europe/London'});
+ // Exercise the en-CA month/day/year rendering reported on the older iPad.
+ // Keep the native timezone conversion, parts and all other locale behaviour.
+ await context.addInitScript(()=>{
+   const proto=Intl.DateTimeFormat.prototype;
+   const format=Object.getOwnPropertyDescriptor(proto,'format');
+   Object.defineProperty(proto,'format',{...format,get(){
+     if(this.resolvedOptions().locale!=='en-CA')return format.get.call(this);
+     return date=>{
+       const parts=Object.fromEntries(this.formatToParts(date).map(p=>[p.type,p.value]));
+       if(!(parts.year&&parts.month&&parts.day))return format.get.call(this)(date);
+       return [parts.month,parts.day,parts.year].join('/');
+     };
+   }});
+ });
+ return context;
+}
 async function completeVocabFromHome(browser,subject){
- const context=await browser.newContext({viewport:{width:1024,height:1366},hasTouch:true,
-   isMobile:true,timezoneId:'Europe/London'});
+ const context=await portraitIPad(browser);
  try{
    const page=await context.newPage();
    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
@@ -69,8 +87,7 @@ async function completeVocabFromHome(browser,subject){
  }finally{await context.close();}
 }
 async function verifyStandardRotation(browser){
- const context=await browser.newContext({timezoneId:'Europe/London',viewport:{width:1024,height:1366},
-   hasTouch:true,isMobile:true});
+ const context=await portraitIPad(browser);
  const page=await context.newPage();
  page.setDefaultTimeout(25000);
  const seen=new Set(),days=[];
@@ -81,6 +98,22 @@ async function verifyStandardRotation(browser){
      await page.goto(base);
      await page.waitForFunction(day=>window.__luxStore?.getState().today===day&&
        window.__luxStore.getState().daily.length===11,day);
+     if(i===1){
+       await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+       const panel=page.locator('#lux-recovery-quests');
+       await panel.locator('select').selectOption(days[0]);
+       const french=panel.locator('a[href*="task=french-vocab"]');
+       await french.scrollIntoViewIfNeeded();
+       assert.ok(await french.evaluate(link=>{
+         const r=link.getBoundingClientRect();
+         return link.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+       }),'French Recovery must receive the tap above the iPad navigation');
+       await french.tap();
+       await page.waitForURL(url=>url.searchParams.get('recover')===days[0]);
+       await page.locator('[data-question-id]').first().waitFor();
+       await page.goto(base);
+       await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
+     }
      const tasks=await page.evaluate(()=>window.__luxStore.getState().daily);
      assert.equal(tasks.reduce((sum,t)=>sum+t.target,0),175);
      const lang=tasks.find(t=>t.id==='languages-standard');
@@ -132,14 +165,13 @@ async function verifyStandardRotation(browser){
      return [row.total,...['languages-standard','y8-standard-b'].map(id=>row.tasks.find(t=>t.id===id)?.done)];
    }),days);
    assert.deepEqual(counts,days.map(()=>[11,true,true]));
-   return {days:days.length,distinctAnswers:seen.size};
+   return {days:days.length,distinctAnswers:seen.size,frenchRecoveryTap:true};
  }finally{await context.close();}
 }
 
 async function run(kind,browserType){
  const browser=await browserType.launch({headless:true});
- const context=await browser.newContext({viewport:{width:1024,height:1366},
-   deviceScaleFactor:1,isMobile:true,hasTouch:true,timezoneId:'Europe/London'});
+ const context=await portraitIPad(browser);
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.setDefaultTimeout(18000);
@@ -150,6 +182,14 @@ async function run(kind,browserType){
      Array.isArray(window.__luxStore.getState().daily)&&
      window.__luxStore.getState().daily.some(t=>t.id==='languages-standard'),null,{timeout:25000});
    await page.waitForFunction(day=>window.__luxStore?.getState()?.dailyLog?.[day]?.total===11,day);
+   assert.deepEqual(await page.evaluate(async()=>{
+     const date=new Date('2026-11-27T12:00:00Z');
+     const display=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',
+       month:'2-digit',day:'2-digit'}).format(date);
+     const stars=await import('/assets/star-map-state-20261004.js');
+     return [display,stars.weekOf(date),window.LuxJourney.day(date)];
+   }),['11/27/2026','2026-11-23',day]);
+   await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
    const start=await page.evaluate(()=>({today:window.__luxStore.getState().today,
      tasks:window.__luxStore.getState().daily.map(t=>({id:t.id,target:t.target,progress:t.progress,
        assignedYear:t.assignedYear,assignedTopic:t.assignedTopic,assignedSubject:t.assignedSubject,
