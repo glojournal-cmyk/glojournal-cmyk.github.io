@@ -19,7 +19,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Avant, je jouais au tennis ; maintenant, je joue au football.",
-          "Avant, je jouais au tennis ; maintenant, je joue au foot."
+          "Avant, je jouais au tennis ; maintenant, je joue au foot.",
+          "Autrefois, je jouais au tennis ; maintenant, je joue au football."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -245,7 +246,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Avant, elle sortait tous les week-ends.",
-          "Avant, elle sortait chaque week-end."
+          "Avant, elle sortait chaque week-end.",
+          "Autrefois, elle sortait tous les week-ends."
         ],
         "normalization": {
           "ignoreCase": true,

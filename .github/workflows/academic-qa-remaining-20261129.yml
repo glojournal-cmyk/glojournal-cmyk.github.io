@@ -47,6 +47,7 @@ jobs:
         run: node tests/academic-qa-592-french-y8-20261129.mjs
       - name: Verify further French translation and reflexive alternatives
         run: node tests/academic-qa-592-french-y8-more-20261129.mjs
+        run: node tests/academic-qa-592-french-y9-more-20261129.mjs
       - name: Upload source-backed question evidence
         uses: actions/upload-artifact@v4
         with:

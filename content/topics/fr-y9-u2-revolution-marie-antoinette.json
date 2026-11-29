@@ -19,7 +19,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "The French Revolution began in 1789.",
-          "The French Revolution started in 1789."
+          "The French Revolution started in 1789.",
+          "In 1789, the French Revolution began."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -161,7 +162,9 @@
         "accepted": [
           "She was the wife of Louis XVI.",
           "She was Louis XVI's wife.",
-          "She was married to Louis XVI."
+          "She was married to Louis XVI.",
+          "She was the wife of Louis the Sixteenth.",
+          "She was married to Louis the Sixteenth."
         ],
         "normalization": {
           "ignoreCase": true,

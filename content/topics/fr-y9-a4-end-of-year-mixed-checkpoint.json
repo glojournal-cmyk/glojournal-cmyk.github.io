@@ -1014,7 +1014,10 @@
         "accepted": [
           "Demain, je vais voir mes amis parce que ce sera amusant.",
           "Demain, je vais voir mes amies parce que ce sera amusant.",
-          "Demain, je vais voir mes amis parce que ça sera amusant."
+          "Demain, je vais voir mes amis parce que ça sera amusant.",
+          "Demain, je vais voir mes amies parce que ça sera amusant.",
+          "Demain, je vais voir mes amis car ce sera amusant.",
+          "Je vais voir mes amis demain parce que ce sera amusant."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1241,7 +1244,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "L'année prochaine, je voyagerai en France.",
-          "L'an prochain, je voyagerai en France."
+          "L'an prochain, je voyagerai en France.",
+          "Je voyagerai en France l'an prochain.",
+          "Je voyagerai en France l'année prochaine."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1430,7 +1435,12 @@
         "accepted": [
           "We never took the metro.",
           "We never took the underground.",
-          "We never took the tube."
+          "We never took the tube.",
+          "We have never taken the metro.",
+          "We've never taken the underground.",
+          "We have never taken the tube.",
+          "We have never taken the subway.",
+          "We never took the subway."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1573,7 +1583,9 @@
         "accepted": [
           "Excuse me, can you repeat?",
           "Excuse me, could you repeat?",
-          "Excuse me, could you repeat that?"
+          "Excuse me, could you repeat that?",
+          "Excuse me, can you repeat that?",
+          "Excuse me, could you say that again?"
         ],
         "normalization": {
           "ignoreCase": true,
