@@ -13,10 +13,14 @@ const server=createServer((req,res)=>{
  try{
   const decoded=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   const target=path.resolve(root,'.'+(decoded.endsWith('/')?decoded+'index.html':decoded));
-  if(!target.startsWith(root+path.sep))throw Error('outside project');
+  if(!target.startsWith(root+path.sep)&&target!==root)throw Error('outside project');
+  if(!fs.existsSync(target)||!fs.statSync(target).isFile())throw Error('missing '+decoded);
   res.writeHead(200,{'content-type':types[path.extname(target)]||'application/octet-stream',
      'cache-control':'no-store'});res.end(fs.readFileSync(target));
- }catch{res.writeHead(404);res.end('not found')}
+ }catch(error){
+  if(!res.headersSent){res.writeHead(404);res.end(String(error.message||'not found'));}
+  else res.end();
+ }
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port,results=[];
@@ -120,6 +124,37 @@ async function inspect(name,browserType){
   assert.deepEqual(rejected.reviewer.answers,[]);
   assert.equal(rejected.reviewer.sourceStatus,'QA_ONLY_NOT_APPROVED');
   assert.equal(rejected.reviewer.rendered,false);
+  await context.setOffline(false);
+  await page.goto(base+'/study/maths/daily/?qa=1&bank=qa24');
+  await page.waitForFunction(()=>window.__mathsQAReviewerState?.().rendered===true);
+  const qa24=JSON.parse(fs.readFileSync('qa-staging/maths-200-qa24-repaired-20261129.json','utf8'));
+  assert.equal(qa24.status,'QA24_REPAIRED_PENDING_FULL_ACADEMIC_APPROVAL');
+  assert.equal(qa24.review.formalApproval,0);
+  assert.equal(qa24.questions.length,200);
+  assert.equal(qa24.questions.every(q=>q.dailyEligible===false),true);
+  assert.equal(await page.locator('#formal-maths').isHidden(),true);
+  assert.equal(await page.locator('#qa-question').getAttribute('data-question-id'),qa24.questions[0].revisionId);
+  assert.equal(await page.locator('#qa-choices button.choice').count(),6);
+  const qa24Visible=await page.locator('#qa-choices .choice').evaluateAll(buttons=>
+   buttons.map(button=>{
+    const maths=button.getElementsByTagNameNS('http://www.w3.org/1998/Math/MathML','math');
+    if(maths.length!==1)return false;
+    const bounds=maths[0].getBoundingClientRect();
+    return maths[0].childElementCount>0&&bounds.width>0&&bounds.height>0;
+   }));
+  assert.deepEqual(qa24Visible,Array(6).fill(true),'QA24 choices must contain visible native MathML');
+  assert.match(await page.locator('#qa-message').innerText(),/no score is recorded/);
+  const qa24State=await page.evaluate(()=>({
+   keys:Object.keys(localStorage).sort(),
+   attempts:localStorage.getItem('lux-scholar-garden-v1'),
+   sessionKeys:Object.keys(sessionStorage).sort(),
+   reviewer:window.__mathsQAReviewerState()
+  }));
+  assert.deepEqual(qa24State.keys,initial.keys);
+  assert.equal(qa24State.attempts,initial.attempts);
+  assert.deepEqual(qa24State.sessionKeys,[]);
+  assert.equal(qa24State.reviewer.sourceStatus,'QA24_REPAIRED_PENDING_FULL_ACADEMIC_APPROVAL');
+  assert.equal(qa24State.reviewer.answers.length,0);
   // When the three exact local QA pack files are present, run the positive path too.
   const inputDir=process.env.UPGRADED_MATHS_QA_DIR;
   let upgradedPositive=0;
@@ -170,8 +205,12 @@ async function inspect(name,browserType){
  }finally{await context.close();await browser.close()}
 }
 try{
- await inspect('chromium',chromium);
- await inspect('webkit',webkit);
+ const engines=(process.env.MATHS_BROWSER_ENGINES||'chromium,webkit').split(',').map(s=>s.trim()).filter(Boolean);
+ const types={chromium,webkit};
+ for(const name of engines){
+  if(!types[name])throw Error('Unknown browser '+name);
+  await inspect(name,types[name]);
+ }
 }finally{
  fs.writeFileSync(out+'/report.json',JSON.stringify(results,null,2));
  await new Promise(resolve=>server.close(resolve));

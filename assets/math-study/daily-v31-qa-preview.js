@@ -8,8 +8,11 @@ if(params.get('qa')==='1'){
  const status=msg=>{el('qa-message').textContent=msg};
  const revised=params.get('bank')==='revised';
  const upgraded=params.get('bank')==='upgraded';
- const dataPath=revised?'/qa-staging/math-v311-reviewed-200.json':'/qa-staging/math-v31-original-sample10.json';
- if(revised)section.querySelector('h2').textContent='Reviewer preview · 200 revised questions';
+ const qa24=params.get('bank')==='qa24';
+ const QA24_SHA='985e327273feb3e7e321d50507fe04bddca33050ee37f95d0caa0017ee06b876';
+ const dataPath=qa24?'/qa-staging/maths-200-qa24-repaired-20261129.json':revised?'/qa-staging/math-v311-reviewed-200.json':'/qa-staging/math-v31-original-sample10.json';
+ if(qa24)section.querySelector('h2').textContent='Reviewer preview · QA24 repaired 200 · no credit';
+ else if(revised)section.querySelector('h2').textContent='Reviewer preview · 200 revised questions';
  const state={index:0,answers:[],rendered:false,sourceStatus:'QA_ONLY_NOT_APPROVED'};
  const fail=e=>{el('qa-question').hidden=true;status('Maths QA preview blocked: '+(e?.message||String(e))+
   '. No raw LaTeX or unmarked Daily credit will be shown.')};
@@ -23,7 +26,23 @@ if(params.get('qa')==='1'){
   return items;
  }
  function guard(pack){
-  if(revised){
+  if(qa24){
+   if(pack?.status!=='QA24_REPAIRED_PENDING_FULL_ACADEMIC_APPROVAL'||pack.review?.formalApproval!==0||pack.questions?.length!==200)
+    throw Error('QA24 bank is not the held repaired file');
+   const ids=new Set(), topics=new Map();
+   for(const q of pack.questions){
+    if(!q.revisionId||ids.has(q.revisionId)||q.dailyEligible!==false||
+       !q.topicId||!q.sourceId||!q.stem||!q.workedSolutionSteps?.length||
+       q.options?.map(o=>o.id).join('')!=='ABCDEF'||
+       !q.options.some(o=>o.id===q.correctOptionId&&o.latex===q.correctAnswerLatex)||
+       q.options.some(o=>o.id!==q.correctOptionId&&!o.errorPath))
+      throw Error('Incomplete QA24 question');
+    ids.add(q.revisionId);
+    topics.set(q.topicId,(topics.get(q.topicId)||0)+1);
+   }
+   if(topics.size!==5||[...topics.values()].some(n=>n!==40))throw Error('Incorrect topic coverage');
+   return pack.questions.map(q=>({...q,id:q.revisionId,dailyEligible:false}));
+  }else if(revised){
    if(pack?.status!=='DRAFT_CONTENT_REVIEW'||pack.questions?.length!==200)
     throw Error('Incorrect revised question bank');
    const ids=new Set(), topics=new Map();
@@ -61,10 +80,10 @@ if(params.get('qa')==='1'){
  async function draw(){
   state.rendered=false;
   const q=questions[state.index];
-  if(!q){status(upgraded?'All ten verified preview questions inspected. No learner credit was saved.':revised?'All 200 revised questions inspected.':'All ten QA previews inspected. No learner progress or credit was saved.');
+  if(!q){status(qa24?'All 200 QA24 questions inspected. Academic approval remains HOLD. No learner credit was saved.':upgraded?'All ten verified preview questions inspected. No learner credit was saved.':revised?'All 200 revised questions inspected.':'All ten QA previews inspected. No learner progress or credit was saved.');
    el('qa-question').hidden=true;return}
   const root=el('qa-question'),formula=el('qa-formula'),choices=el('qa-choices');
-  el('qa-position').textContent='Question '+(state.index+1)+(revised?' / '+questions.length:' / 10 · '+(q.previewBand||q.difficultyTarget));
+  el('qa-position').textContent='Question '+(state.index+1)+((revised||qa24)?' / '+questions.length:' / 10 · '+(q.previewBand||q.difficultyTarget));
   el('qa-identifier').textContent=q.id+' · '+q.topicId;
   root.dataset.questionId=q.id;
   formula.classList.remove('ready');choices.classList.remove('ready');
@@ -144,9 +163,15 @@ if(params.get('qa')==='1'){
  }else try{
   const response=await fetch(dataPath,{cache:'no-store'});
   if(!response.ok)throw Error('QA sample data could not be loaded');
-  questions=guard(await response.json());
-  if(revised){
-   state.sourceStatus='DRAFT_CONTENT_REVIEW';
+  const raw=await response.arrayBuffer();
+  if(qa24){
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),n=>n.toString(16).padStart(2,'0')).join('');
+   if(hash!==QA24_SHA)throw Error('QA24 bank SHA256 mismatch');
+  }
+  questions=guard(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
+  if(qa24)state.sourceStatus='QA24_REPAIRED_PENDING_FULL_ACADEMIC_APPROVAL';
+  else if(revised)state.sourceStatus='DRAFT_CONTENT_REVIEW';
+  if(revised||qa24){
    const start=params.get('item');
    if(start!==null){
     state.index=questions.findIndex(q=>q.sourceId===start);
