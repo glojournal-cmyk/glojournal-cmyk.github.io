@@ -217,3 +217,25 @@ for(const [topic,re,bad] of sixthDefJobs)for(const q of JSON.parse(read('content
 assert.equal(sixthDefCount,5);
 assert.equal(checks-sixthDefStart,136);
 console.log(JSON.stringify({sixthRf:10,sixthDefinitions:5,sixthChecks:checks-sixthStart}));
+
+/* Seventh follow-up: independently marked full-sentence responses. */
+const seventhStart=checks;
+const seventhJobs=[
+ ['bio-y9-b10','bio-y9-b10-app-root-minerals',['the soil','down the concentration gradient','photosynthesis']],
+ ['bio-y9-b11','bio-y9-b11-app-anaerobic-less',['carbon dioxide','glucose is completely broken down','more energy']],
+ ['bio-y9-b8','bio-y9-b8-app-oxygen-direction',['incoming blood','only towards the blood','osmosis']],
+ ['bio-y9-b8','bio-y9-b8-app-size-exchange',['the ratio increases','the distance decreases','nitrogen','digestive system']],
+ ['phys-y9-p13','phys-y9-p13-app-used-up-error',['temperature','energy is destroyed','chemical energy store']],
+ ['chem-y9-c10','chem-y9-c10-app-bromine-observation',['colourless','orange','carbon-carbon single bond']],
+ ['phys-y8-light-reflection-refraction','phys-y8-light-reflection-refraction-challenge',['34°','34 degrees']]
+];
+for(const [topic,id,bad] of seventhJobs){
+ const q=JSON.parse(read('content/topics/'+topic+'.json')).questions.find(q=>q.id===id);
+ const parts=q.answer.reviewedParts,base=parts.map(p=>p[0]),subject=topic.startsWith('bio')?'biology':topic.startsWith('phys')?'physics':'chemistry';
+ for(const f of markers)for(let i=0;i<parts.length;i++){
+  for(const a of parts[i]){const v=[...base];v[i]=a;ck(f(q,v.join('\n'),subject,{}).ok,id+' | '+v.join(' | '))}
+  for(const a of [bad[i],'asdfgh',base[i]+' is wrong']){const v=[...base];v[i]=a;const z=f(q,v.join('\n'),subject,{});ck(!z.ok&&z.score===parts.length-1,id+' | '+v.join(' | '))}
+ }
+}
+assert.equal(checks-seventhStart,426);
+console.log(JSON.stringify({seventhQuestions:seventhJobs.length,seventhChecks:checks-seventhStart}));
