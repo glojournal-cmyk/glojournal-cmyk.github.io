@@ -20,7 +20,9 @@
         "accepted": [
           "establish a compelling situation voice or setting and make the reader want to continue",
           "establish the situation or voice and engage the reader",
-          "engage the reader and establish the story"
+          "engage the reader and establish the story",
+          "introduce the setting or situation and hook the reader",
+          "engage the reader and introduce the situation"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -63,7 +65,9 @@
         "accepted": [
           "to create curiosity or tension",
           "to make the reader curious",
-          "to create mystery or tension"
+          "to create mystery or tension",
+          "to build suspense",
+          "to make the reader want to find out more"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +110,9 @@
         "accepted": [
           "a recurring image object or idea that develops meaning",
           "a recurring image or idea",
-          "a repeated meaningful image or idea"
+          "a repeated meaningful image or idea",
+          "a repeated symbol that develops meaning",
+          "a recurring symbol image or idea with thematic significance"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -149,7 +155,9 @@
         "accepted": [
           "a hint or clue about something that may happen later",
           "a hint about a later event",
-          "a clue to what may happen later"
+          "a clue to what may happen later",
+          "hinting at future events",
+          "a clue about what will happen later"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -192,7 +200,9 @@
         "accepted": [
           "to control pace and emphasis",
           "to change pace and emphasis",
-          "to shape pace"
+          "to shape pace",
+          "to speed up or slow down the pace",
+          "to control the pace and create tension"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -235,7 +245,9 @@
         "accepted": [
           "a shift in time place focus speaker or stage of thought or action",
           "a shift in time place focus or idea",
-          "a change in focus or time"
+          "a change in focus or time",
+          "a change of topic time place or speaker",
+          "a shift in the focus of the writing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -278,7 +290,9 @@
         "accepted": [
           "description appealing to senses such as sight sound touch smell or taste",
           "details appealing to the senses",
-          "sense-based description"
+          "sense-based description",
+          "description using the five senses",
+          "details that appeal to the five senses"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -536,13 +550,21 @@
           "withhold enough information to create curiosity"
         ],
         "totalMarks": 5,
-        "modelAnswer": "At 08:03, everyone stopped speaking. The station clock blinked once, red, and every mouth on Platform Four closed. Lina lowered her eyes as the ceiling lenses turned towards the crowd. Beside her, a child began to ask why. His mother pressed two fingers to his lips. On the wall, the morning instruction changed: SILENCE BUILDS TRUST. Lina felt the folded note inside her sleeve."
+        "modelAnswer": "At 08:03, everyone stopped speaking. The station clock blinked once, red, and every mouth on Platform Four closed. Lina lowered her eyes as the ceiling lenses turned towards the crowd. Beside her, a child began to ask why. His mother pressed two fingers to his lips. On the wall, the morning instruction changed: SILENCE BUILDS TRUST. Lina felt the folded note inside her sleeve.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "establish a controlled dystopian setting or system",
+          "create a clear viewpoint or focal character",
+          "use specific sensory or symbolic detail",
+          "control pace and paragraphing",
+          "withhold enough information to create curiosity"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: At 08:03, everyone stopped speaking. The station clock blinked once, red, and every mouth on Platform Four closed. Lina lowered her eyes as the ceiling lenses turned towards the crowd. Beside her, a child began to ask why. His mother pressed two fingers to his lips. On the wall, the morning instruction changed: SILENCE BUILDS TRUST. Lina felt the folded note inside her sleeve.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: establish a controlled dystopian setting or system.",
@@ -582,13 +604,21 @@
           "a final beat that raises a question or changes the stakes"
         ],
         "totalMarks": 5,
-        "modelAnswer": "1. A student queues for a weekly memory scan. 2. A screen displays the rule that all unregistered memories are dangerous. 3. She remembers hiding one memory from the scanner. 4. Her mother's old blue ribbon becomes the motif. 5. The machine flags an image she thought she had erased."
+        "modelAnswer": "1. A student queues for a weekly memory scan. 2. A screen displays the rule that all unregistered memories are dangerous. 3. She remembers hiding one memory from the scanner. 4. Her mother's old blue ribbon becomes the motif. 5. The machine flags an image she thought she had erased.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "an immediate concrete situation",
+          "a rule or system of control",
+          "a focal character with a private conflict",
+          "a meaningful detail or motif",
+          "a final beat that raises a question or changes the stakes"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: 1. A student queues for a weekly memory scan. 2. A screen displays the rule that all unregistered memories are dangerous. 3. She remembers hiding one memory from the scanner. 4. Her mother's old blue ribbon becomes the motif. 5. The machine flags an image she thought she had erased.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: an immediate concrete situation.",
@@ -623,7 +653,9 @@
         "accepted": [
           "background information that helps the reader understand characters setting or situation",
           "background information given to the reader",
-          "information that explains the setting characters or situation"
+          "information that explains the setting characters or situation",
+          "information about the background of the story",
+          "background information about the characters or setting"
         ],
         "normalization": {
           "ignoreCase": true,
