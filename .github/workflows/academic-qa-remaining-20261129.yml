@@ -1,0 +1,26 @@
+name: Remaining Academic QA regression (no deploy)
+on:
+  pull_request:
+    paths:
+      - 'assessment/**'
+      - 'content/topics/eng-*.json'
+      - 'assets/quiz-session-*.js'
+      - 'tests/academic-qa-remaining-20261129.mjs'
+      - '.github/workflows/academic-qa-remaining-20261129.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remaining-academic-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify 240 repaired question IDs and both practice scorers
+        run: node tests/academic-qa-remaining-20261129.mjs
+      - name: Verify all Biology cell-structure model answers and balanced mocks
+        run: node tests/biology-cell-structure-qa.cjs
+      - name: Verify Chemistry marking regression
+        run: node --test tests/chemistry-marking-regression.cjs
