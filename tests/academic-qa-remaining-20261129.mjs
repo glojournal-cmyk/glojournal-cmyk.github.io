@@ -1,0 +1,33 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>fs.readFileSync(p,'utf8');
+const assessment=[
+ ['assessment/latin-conjugations-20260928.json',/-(a6|a7|a9|b1|b2|b4|b6|b8|b10|b11|b13|b14|b15|b18|b20|b21|b22|b23|b24|d1|d2|d3|d4)$/,23],
+ ['assessment/latin-verbs-1.json',/-present-/,24],
+ ['assessment/latin-creusa-1.json',/creusa-(1-(01|06|08|10)|2-(01|03|06|09)|3-(02|06|08)|4-(01|03|05))$/,14],
+ ['assessment/french-school-1.json',/-(01|04|05|10|37|63|65|66)$/,8],
+ ['assessment/chemistry-school-1.json',/^chem-school-1-(01|02|06|10|11|12|13|14|15|16|17|37|38|39|40|41|48|50|51|55|56|57|71|77|97|10[0-9]|11[0-9]|12[0-9]|130)$|^chem-aqa-20260930-(053|054|057|059|061)$/,61],
+ ['assessment/chemistry-school-style-20260927.json',/^chem-schoolstyle-(201|204|205|207|212|214|217|219|222|223)$/,10],
+ ['assessment/biology-cell-structure-20261003.json',/bio-cell-(20261003-(002|006|007|024|053|056|057|068|070)|20261114-(076|077|078|084|127|132))$/,15]
+];
+const english=[[1,'dystopian-genre',[1,2,3,4,5,6,7,8,9,10,11,12,13]],[1,'dystopian-writing',[1,2,3,4,5,6,7,14]],[2,'analysis-argument',[1,2,3,4,5,15]],[2,'othello-iago',[1,3,4,6,7,8,9,10,11,12,13,14]],[3,'northanger-essay',[1,2,3,4,5,6,15]],[3,'northanger-gothic',[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]],[4,'journalism-rhetoric',[2,3,4,5,6,7,8]],[5,'ww1-poetry',[1,2,3,5,6,7,8,9]]];
+const app=read('assessment/app-v2.js'),hot=read('assessment/marking-hotfix-v3.js'),bio=read('assessment/biology-marking-20261003.js');
+const grade=new Function('window','state',app.slice(app.indexOf('function normal('),app.indexOf('function completeDescriptionQuestion('))+'\n'+hot+'\n'+bio+'\nreturn mark;')({}, {results:[]});
+const core=read('assets/index-BLVOhKhN.core.js'),norm=n=>new Function('return '+core.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
+const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=read(p);return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+let checks=0,count=0,review=0,dups=0;const shorts=new Map();
+function ck(ok,label){checks++;assert.ok(ok,label)}
+function assess(q,v,n){ck(Math.abs(grade(q,v).credit-n)<1e-9,q.id+' | '+v+' expected '+n)}
+const mmIds=new Set([37,38,105,106,107,108,119,120,121,122,125,126,127,128].map(n=>'chem-school-1-'+n).concat('chem-schoolstyle-219'));
+const extra={'creusa-4-01':[['I do not know',0]],'creusa-3-06':[['She tells him to surrender to grief',0],['She tells him not to continue his journey',0]],'bio-cell-20261003-002':[['The small rings are plasmids. The large loop is DNA.',0.5]],'bio-cell-20261003-024':[['It is an animal cell. It has a cell wall and plasmids.',1/3],['It is an animal cell. It does not have a cell wall. It does not have plasmids.',1]],'bio-cell-20261003-007':[['Plant cells have chloroplasts, cellulose cell walls and vacuoles; bacteria do not.',1],['Plant cells have a nucleus; bacteria have no mitochondria.',0]],'bio-cell-20261114-077':[['Cytoplasm and ribosomes.',1]],'bio-cell-20261114-084':[['Prokaryotic means genetic material is not inside a nucleus. Both have ribosomes and cytoplasm.',1]],'bio-cell-20261003-056':[['5.4 mm = 5400 µm, 5400/450 = 12 µm',1]],'bio-cell-20261003-053':[['12 mm = 12000 µm. Magnification = ×400',1]],'bio-cell-20261114-076':[['0.8 µm and 8×10⁻⁴ mm',1]],'bio-cell-20261003-068':[['6 doublings. 200 × 2⁶ = 12800 bacteria.',1],['6 doublings. 200 × 26 = 12800 bacteria.',2/3]],'chem-aqa-20260930-053':[['4.2/0.6 = 7 cm',1]],'chem-school-1-10':[['The method is filtration.',1],['I use distillation, not filtration',0]],'chem-school-1-39':[['30/50 = 0.6',1],['0.6 mm',0]],'chem-schoolstyle-207':[['D, C and A',1],['A C D B',0]],'lv-audio-present-1s':[['I am listening',1],['they are listening',0]]};
+for(const [p,re,n] of assessment){
+ const j=JSON.parse(read(p)),qs=(j.questions||j.groups.flatMap(g=>g.questions)).filter(q=>re.test(q.id));assert.equal(qs.length,n,p);
+ for(const q of qs){count++;assess(q,'entirely unrelated answer',0);assess(q,'I',0);for(const a of q.answer.accepted||[])assess(q,a,1);if(q.answer.mode==='exact_or_equivalent'){assess(q,'not '+q.answer.accepted[0],0);if(mmIds.has(q.id)){const v=Number(q.answer.accepted[0]);assess(q,v/10+' cm',1);assess(q,v+' cm',0)}}for(const [v,n] of extra[q.id]||[])assess(q,v,n)}
+}
+assert.equal(count,155);
+for(const [u,name,nums] of english){
+ const j=JSON.parse(read('content/topics/eng-y9-u'+u+'-'+name+'.json'));
+ for(const q of j.questions){const n=Number(q.id.match(/-(\d{3})-/)?.[1]);if(nums.includes(n)){count++;shorts.set(q.id,q.answer.accepted);for(const f of markers){for(const a of q.answer.accepted)ck(f(q,a,'english',{}).ok,q.id+' | '+a);for(const a of ['entirely unrelated answer','I','This is definitely not '+q.answer.accepted[0]])ck(!f(q,a,'english',{}).ok,q.id+' | '+a)}}else if(q.format==='extended_response'){count++;review++;ck(q.formal===false,q.id+' | not formal');for(const f of markers)for(const a of [q.answer.modelAnswer,q.answer.markPoints.join('. '),'another student response']){const r=f(q,a,'english',{});ck(r.reviewOnly===true&&r.total===0&&r.score===0,q.id+' | review only')}}}
+}
+for(const q of JSON.parse(read('assessment/banks/english.json')).groups.flatMap(g=>g.questions)){if(!shorts.has(q.id))continue;dups++;ck(shorts.get(q.id).every(x=>q.answer.accepted.includes(x)),q.id+' | duplicate consistency')}
+assert.equal(count,240);assert.equal(review,9);assert.equal(dups,76);console.log(JSON.stringify({unique:count,reviewOnly:review,assessmentDuplicates:dups,checks},null,2));
