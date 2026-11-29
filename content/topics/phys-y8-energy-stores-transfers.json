@@ -384,33 +384,40 @@
       "conceptId": "phys-y8-energy-stores-transfers-concept-conservation",
       "topicId": "phys-y8-energy-stores-transfers",
       "topic": "Energy stores, transfers and dissipation",
-      "format": "calculation",
-      "prompt": "A device receives 500 J and gives 320 J useful output. Account for the rest. A number on its own will be read in J.",
+      "format": "extended_response",
+      "prompt": "A device receives 500 J and gives 320 J useful output. On separate lines: (1) calculate the energy not transferred usefully in J; (2) describe what happens to this energy.",
       "difficulty": 4,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "numeric",
+        "mode": "ordered_parts",
+        "reviewedParts": [
+          [
+            "180",
+            "180 J",
+            "500 - 320 = 180 J",
+            "500 - 320 = 180",
+            "180 joules"
+          ],
+          [
+            "It is dissipated to the surroundings",
+            "It is transferred to the thermal stores of the surroundings",
+            "It is transferred to the surroundings as heat or sound",
+            "It is dissipated as heat or sound",
+            "It is transferred to other energy stores, not destroyed",
+            "The energy is dissipated to the surroundings, not destroyed"
+          ]
+        ],
+        "totalMarks": 2,
+        "modelAnswer": "180 J\nIt is dissipated to the surroundings",
         "markPoints": [
-          "500 - 320 = 180 J.",
-          "The remaining 180 J is transferred to other stores, usually dissipated thermally/sound.",
-          "It is not destroyed."
-        ],
-        "totalMarks": 3,
-        "units": [
-          "J",
-          "joule",
-          "joules"
-        ],
-        "value": 180,
-        "tolerance": 0.001,
-        "modelAnswer": "180 J",
-        "checkFinalQuantity": true,
-        "unitInPrompt": true
+          "500 − 320 = 180 J.",
+          "Energy is transferred to other stores or dissipated to the surroundings, not destroyed."
+        ]
       },
       "stimulus": {},
       "feedback": {
-        "short": "Key answer: 500 - 320 = 180 J.; The remaining 180 J is transferred to other stores, usually dissipated thermally/sound.; It is not destroyed.",
+        "short": "500 − 320 = 180 J. The energy is dissipated to the surroundings, not destroyed.",
         "steps": [
           "Read the command word and identify exactly what must be supplied.",
           "Recall the rule, equation or cause-and-effect link before answering.",
@@ -421,8 +428,8 @@
         "remember": "500 - 320 = 180 J.; The remaining 180 J is transferred to other stores, usually dissipated thermally/sound.; It is not destroyed."
       },
       "task": {
-        "label": "CALCULATE",
-        "instruction": "Show the method, calculate the answer and include the required unit."
+        "label": "CALCULATE AND EXPLAIN",
+        "instruction": "Enter the numerical answer and the explanation on separate lines. One mark for each correct part."
       },
       "preview": false,
       "ordinary": true
