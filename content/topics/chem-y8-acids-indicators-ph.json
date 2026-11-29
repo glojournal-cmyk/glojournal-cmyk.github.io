@@ -799,31 +799,28 @@
       "topicId": "chem-y8-acids-indicators-ph",
       "topic": "Acids, alkalis, indicators and pH",
       "format": "typed_short",
-      "prompt": "Without using options, how does litmus respond to acids and alkalis?",
+      "prompt": "State what happens to blue litmus in an acid and red litmus in an alkali.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "equivalent",
+        "mode": "exact_or_equivalent",
         "accepted": [
-          "Acid turns blue litmus red; alkali turns red litmus blue."
-        ],
-        "reviewedEquivalents": [
+          "Acid turns blue litmus red; alkali turns red litmus blue.",
           "blue litmus turns red in acid and red litmus turns blue in alkali",
-          "acid turns blue litmus red and alkali turns red litmus blue"
-        ]
+          "acid turns blue litmus red and alkali turns red litmus blue",
+          "blue litmus becomes red in acidic solution and red litmus becomes blue in alkaline solution",
+          "in acid blue litmus turns red and in alkali red litmus turns blue",
+          "red litmus turns blue in an alkali and blue litmus turns red in an acid"
+        ],
+        "exactScienceResponse": true
       },
       "stimulus": {},
       "feedback": {
-        "short": "Key answer: Acid turns blue litmus red; alkali turns red litmus blue.",
+        "short": "Acid turns blue litmus red; alkali turns red litmus blue.",
         "steps": [
-          "Read the command word and identify exactly what must be supplied.",
-          "Recall the rule, equation or cause-and-effect link before answering.",
-          "Check against the source-locked answer: Acid turns blue litmus red; alkali turns red litmus blue.",
-          "Use precise subject vocabulary. Different wording is acceptable when it expresses the same complete idea."
-        ],
-        "commonError": "Giving a related fact without the defining scientific point.",
-        "remember": "Acid turns blue litmus red; alkali turns red litmus blue."
+          "Acid turns blue litmus red; alkali turns red litmus blue."
+        ]
       },
       "task": {
         "label": "WRITE A SHORT ANSWER",
