@@ -261,7 +261,7 @@
   }
   function qa29ShortChem(q,value){
     const clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
-    const raw=clean(value),accepted=q.answer.accepted.map(clean);
+    const raw=clean(value).replace(/^(?:(?:the|my) answer is|it is|it was|the (?:method|solvent|scientist|dye|distance|value) is)\s+/,'').trim(),accepted=q.answer.accepted.map(clean);
     if(!raw)return qa29Result(0);
     // A signed, complete final quantity, optionally preceded by working.
     const tail=raw.split('=').pop().trim();
