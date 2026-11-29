@@ -95,7 +95,11 @@
           "Nous visiterons un monument célèbre demain.",
           "Demain on visitera un monument célèbre",
           "On visitera un monument célèbre demain",
-          "Demain nous visiterons un monument fameux"
+          "Demain nous visiterons un monument fameux",
+          "Nous visiterons demain un monument célèbre.",
+          "On visitera demain un monument célèbre.",
+          "Nous visiterons un monument fameux demain.",
+          "On visitera un monument fameux demain."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -137,7 +141,11 @@
         ],
         "modelAnswer": "Demain, nous visiterons un monument célèbre.",
         "acceptedAlternatives": [
-          "Nous visiterons un monument célèbre demain."
+          "Nous visiterons un monument célèbre demain.",
+          "Nous visiterons demain un monument célèbre.",
+          "On visitera demain un monument célèbre.",
+          "Nous visiterons un monument fameux demain.",
+          "On visitera un monument fameux demain."
         ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
@@ -244,7 +252,10 @@
           "Nous prendrons le train.",
           "On ira en train",
           "On prendra le train",
-          "Nous nous déplacerons en train"
+          "Nous nous déplacerons en train",
+          "On se déplacera en train.",
+          "Nous voyagerons par train.",
+          "On voyagera par train."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -284,7 +295,10 @@
         ],
         "modelAnswer": "Nous voyagerons en train.",
         "acceptedAlternatives": [
-          "On voyagera en train."
+          "On voyagera en train.",
+          "On se déplacera en train.",
+          "Nous voyagerons par train.",
+          "On voyagera par train."
         ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
@@ -370,7 +384,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Je rendrai visite à ma grand-mère.",
-          "Je visiterai ma grand-mère."
+          "Je visiterai ma grand-mère.",
+          "J'irai voir ma grand-mère.",
+          "Je rendrai visite à ma mamie.",
+          "J'irai rendre visite à ma grand-mère."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -409,7 +426,11 @@
           "1 mark for my grandmother: ma grand-mère."
         ],
         "modelAnswer": "Je rendrai visite à ma grand-mère.",
-        "acceptedAlternatives": [],
+        "acceptedAlternatives": [
+          "J'irai voir ma grand-mère.",
+          "Je rendrai visite à ma mamie.",
+          "J'irai rendre visite à ma grand-mère."
+        ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
       },
@@ -436,7 +457,10 @@
           "On ira à l'office de tourisme pour trouver un plan de la ville",
           "On ira à l'office du tourisme pour trouver un plan de la ville",
           "Nous irons à l'office de tourisme afin de trouver un plan de la ville",
-          "Nous irons à l'office du tourisme pour trouver un plan de ville"
+          "Nous irons à l'office du tourisme pour trouver un plan de ville",
+          "Nous irons à l'office de tourisme afin de trouver un plan de ville.",
+          "On ira à l'office de tourisme afin de trouver un plan de la ville.",
+          "On ira à l'office du tourisme pour trouver un plan de ville."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -477,7 +501,11 @@
           "1 mark for a town map: un plan de la ville."
         ],
         "modelAnswer": "Nous irons à l’office du tourisme pour trouver un plan de la ville.",
-        "acceptedAlternatives": [],
+        "acceptedAlternatives": [
+          "Nous irons à l'office de tourisme afin de trouver un plan de ville.",
+          "On ira à l'office de tourisme afin de trouver un plan de la ville.",
+          "On ira à l'office du tourisme pour trouver un plan de ville."
+        ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
       },
@@ -575,7 +603,10 @@
           "Elle se détendra au bord de la mer.",
           "Elle se relaxera à la mer.",
           "Elle se détendra à la mer.",
-          "Elle se reposera au bord de la mer"
+          "Elle se reposera au bord de la mer",
+          "Elle se reposera à la mer.",
+          "Au bord de la mer, elle se détendra.",
+          "Au bord de la mer, elle se reposera."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -617,7 +648,10 @@
         "acceptedAlternatives": [
           "Elle se détendra au bord de la mer.",
           "Elle se relaxera à la mer.",
-          "Elle se détendra à la mer."
+          "Elle se détendra à la mer.",
+          "Elle se reposera à la mer.",
+          "Au bord de la mer, elle se détendra.",
+          "Au bord de la mer, elle se reposera."
         ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
@@ -645,7 +679,10 @@
           "Ça sera agréable parce que j'aime l'histoire.",
           "Ça sera agréable car j'aime l'histoire",
           "Ce sera plaisant parce que j'aime l'histoire",
-          "Ce sera agréable puisque j'aime l'histoire"
+          "Ce sera agréable puisque j'aime l'histoire",
+          "Ce sera plaisant car j'aime l'histoire.",
+          "Ce sera agréable étant donné que j'aime l'histoire.",
+          "Ce sera plaisant puisque j'aime l'histoire."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -687,7 +724,10 @@
         ],
         "modelAnswer": "Ce sera agréable parce que j’aime l’histoire.",
         "acceptedAlternatives": [
-          "Ce sera agréable car j’aime l’histoire."
+          "Ce sera agréable car j’aime l’histoire.",
+          "Ce sera plaisant car j'aime l'histoire.",
+          "Ce sera agréable étant donné que j'aime l'histoire.",
+          "Ce sera plaisant puisque j'aime l'histoire."
         ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
@@ -778,7 +818,10 @@
           "Mon frère fera du vélo près de la rivière le week-end prochain.",
           "Le week-end prochain, mon frère fera du vélo à proximité de la rivière.",
           "Mon frère fera du vélo près de la rivière le weekend prochain",
-          "Le weekend prochain mon frère fera du vélo près de la rivière"
+          "Le weekend prochain mon frère fera du vélo près de la rivière",
+          "Mon frère fera du vélo à proximité de la rivière le week-end prochain.",
+          "Le week-end prochain, mon frère roulera à vélo près de la rivière.",
+          "Mon frère roulera à vélo près de la rivière le week-end prochain."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -820,7 +863,10 @@
         ],
         "modelAnswer": "Le week-end prochain, mon frère fera du vélo près de la rivière.",
         "acceptedAlternatives": [
-          "Mon frère fera du vélo près de la rivière le week-end prochain."
+          "Mon frère fera du vélo près de la rivière le week-end prochain.",
+          "Mon frère fera du vélo à proximité de la rivière le week-end prochain.",
+          "Le week-end prochain, mon frère roulera à vélo près de la rivière.",
+          "Mon frère roulera à vélo près de la rivière le week-end prochain."
         ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
@@ -845,7 +891,8 @@
         "accepted": [
           "Nous enverrons une carte postale.",
           "On enverra une carte postale",
-          "Nous posterons une carte postale"
+          "Nous posterons une carte postale",
+          "On postera une carte postale."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -884,7 +931,9 @@
           "1 mark for une carte postale."
         ],
         "modelAnswer": "Nous enverrons une carte postale.",
-        "acceptedAlternatives": [],
+        "acceptedAlternatives": [
+          "On postera une carte postale."
+        ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
       },
@@ -1038,7 +1087,11 @@
           "Ils s’amuseront.",
           "Elles s’amuseront.",
           "Ils se divertiront",
-          "Elles se divertiront"
+          "Elles se divertiront",
+          "Ils prendront du plaisir.",
+          "Elles prendront du plaisir.",
+          "Ils passeront un bon moment.",
+          "Elles passeront un bon moment."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1078,7 +1131,11 @@
         ],
         "modelAnswer": "Ils s’amuseront.",
         "acceptedAlternatives": [
-          "Elles s’amuseront."
+          "Elles s’amuseront.",
+          "Ils prendront du plaisir.",
+          "Elles prendront du plaisir.",
+          "Ils passeront un bon moment.",
+          "Elles passeront un bon moment."
         ],
         "automatedPractice": "One correct/incorrect attempt using accepted answers; partial marks below are for human review.",
         "reviewPolicy": "Equivalent valid French may be correct even if not exhaustively listed. Do not interpret an unlisted response as a definitive examiner judgement."
