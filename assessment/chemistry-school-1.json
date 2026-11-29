@@ -44,7 +44,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "atomic mass",
-      "atomic weight"],
+          "atomic weight"
+        ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
@@ -1493,8 +1494,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "atomic number",
-      "proton number",
-      "number of protons"],
+          "proton number",
+          "number of protons"
+        ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
@@ -8414,7 +8416,7 @@
         "value": 0.5,
         "units": [],
         "working": "Spot distance = 52 − 12 = 40 mm; front distance = 92 − 12 = 80 mm. Rf = 40 ÷ 80 = 0.50.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Spot distance = 52 − 12 = 40 mm; front distance = 92 − 12 = 80 mm. Rf = 40 ÷ 80 = 0.50. Final answer: 0.5.",
       "markKeywords": [
@@ -8438,7 +8440,7 @@
         "value": 0.5,
         "units": [],
         "working": "Spot distance = 52 − 12 = 40 mm; front distance = 92 − 12 = 80 mm. Rf = 40 ÷ 80 = 0.50.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8490,7 +8492,7 @@
         "value": 0.45,
         "units": [],
         "working": "3.6 cm = 36 mm. Rf = 36 ÷ 80 = 0.45.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "3.6 cm = 36 mm. Rf = 36 ÷ 80 = 0.45. Final answer: 0.45.",
       "markKeywords": [
@@ -8514,7 +8516,7 @@
         "value": 0.45,
         "units": [],
         "working": "3.6 cm = 36 mm. Rf = 36 ÷ 80 = 0.45.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8552,13 +8554,15 @@
           {
             "label": "Method: Front distance = spot distance ÷ Rf = 42 ÷ 0.60 = 70 mm.",
             "patterns": [
-              "42\\s*(?:÷|/|divided by)\\s*0?\\.60*"
+              "42\\s*(?:÷|/|divided by)\\s*0?\\.60*",
+              "(?:4\\.2\\s*(?:÷|/|divided by)\\s*0?\\.60*)"
             ]
           },
           {
-            "label": "correct final answer in mm",
+            "label": "correct final distance (mm or equivalent cm)",
             "patterns": [
-              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*70(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$"
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*70(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$",
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*7(?:\\.0+)?\\s*cm\\s*[.!]?\\s*$"
             ]
           }
         ],
@@ -8568,7 +8572,7 @@
           "mm"
         ],
         "working": "Front distance = spot distance ÷ Rf = 42 ÷ 0.60 = 70 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Front distance = spot distance ÷ Rf = 42 ÷ 0.60 = 70 mm. Final answer: 70 mm.",
       "markKeywords": [
@@ -8594,7 +8598,7 @@
           "mm"
         ],
         "working": "Front distance = spot distance ÷ Rf = 42 ÷ 0.60 = 70 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8632,13 +8636,15 @@
           {
             "label": "Method: Dye travels 0.40 × 80 = 32 mm from the start line. Ruler reading = 9 + 32 = 41 mm.",
             "patterns": [
-              "(?:9\\s*\\+\\s*32|32\\s*\\+\\s*9|9\\s*\\+\\s*0?\\.40*\\s*[×*x]\\s*80)"
+              "(?:9\\s*\\+\\s*32|32\\s*\\+\\s*9|9\\s*\\+\\s*0?\\.40*\\s*[×*x]\\s*80)",
+              "(?:0?\\.9\\s*\\+\\s*3\\.2|3\\.2\\s*\\+\\s*0?\\.9|0?\\.9\\s*\\+\\s*0?\\.40*\\s*[×*x]\\s*8(?:\\.0+)?)"
             ]
           },
           {
-            "label": "correct final answer in mm",
+            "label": "correct final distance (mm or equivalent cm)",
             "patterns": [
-              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*41(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$"
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*41(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$",
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*4\\.10*\\s*cm\\s*[.!]?\\s*$"
             ]
           }
         ],
@@ -8648,7 +8654,7 @@
           "mm"
         ],
         "working": "Dye travels 0.40 × 80 = 32 mm from the start line. Ruler reading = 9 + 32 = 41 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Dye travels 0.40 × 80 = 32 mm from the start line. Ruler reading = 9 + 32 = 41 mm. Final answer: 41 mm.",
       "markKeywords": [
@@ -8674,7 +8680,7 @@
           "mm"
         ],
         "working": "Dye travels 0.40 × 80 = 32 mm from the start line. Ruler reading = 9 + 32 = 41 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8726,7 +8732,7 @@
         "value": 0.42,
         "units": [],
         "working": "Mean = (0.41 + 0.42 + 0.43) ÷ 3 = 0.42.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Mean = (0.41 + 0.42 + 0.43) ÷ 3 = 0.42. Final answer: 0.42.",
       "markKeywords": [
@@ -8750,7 +8756,7 @@
         "value": 0.42,
         "units": [],
         "working": "Mean = (0.41 + 0.42 + 0.43) ÷ 3 = 0.42.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8802,7 +8808,7 @@
         "value": 0.35,
         "units": [],
         "working": "Spot centre = (28 + 34) ÷ 2 = 31 mm. Dye distance = 31 − 10 = 21 mm; front distance = 70 − 10 = 60 mm. Rf = 21 ÷ 60 = 0.35.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Spot centre = (28 + 34) ÷ 2 = 31 mm. Dye distance = 31 − 10 = 21 mm; front distance = 70 − 10 = 60 mm. Rf = 21 ÷ 60 = 0.35. Final answer: 0.35.",
       "markKeywords": [
@@ -8826,7 +8832,7 @@
         "value": 0.35,
         "units": [],
         "working": "Spot centre = (28 + 34) ÷ 2 = 31 mm. Dye distance = 31 − 10 = 21 mm; front distance = 70 − 10 = 60 mm. Rf = 21 ÷ 60 = 0.35.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8864,13 +8870,15 @@
           {
             "label": "Method: Rf = 18 ÷ 30 = 0.60. New dye distance = 0.60 × 90 = 54 mm. Gap = 90 − 54 = 36 mm.",
             "patterns": [
-              "90\\s*[-−]\\s*54"
+              "90\\s*[-−]\\s*54",
+              "(?:9(?:\\.0+)?\\s*[-−]\\s*5\\.4|90\\s*[×*x]\\s*0?\\.40*|9(?:\\.0+)?\\s*[×*x]\\s*0?\\.40*)"
             ]
           },
           {
-            "label": "correct final answer in mm",
+            "label": "correct final distance (mm or equivalent cm)",
             "patterns": [
-              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*36(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$"
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*36(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$",
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*3\\.60*\\s*cm\\s*[.!]?\\s*$"
             ]
           }
         ],
@@ -8880,7 +8888,7 @@
           "mm"
         ],
         "working": "Rf = 18 ÷ 30 = 0.60. New dye distance = 0.60 × 90 = 54 mm. Gap = 90 − 54 = 36 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Rf = 18 ÷ 30 = 0.60. New dye distance = 0.60 × 90 = 54 mm. Gap = 90 − 54 = 36 mm. Final answer: 36 mm.",
       "markKeywords": [
@@ -8906,7 +8914,7 @@
           "mm"
         ],
         "working": "Rf = 18 ÷ 30 = 0.60. New dye distance = 0.60 × 90 = 54 mm. Gap = 90 − 54 = 36 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -8958,7 +8966,7 @@
         "value": 0.45,
         "units": [],
         "working": "Travel distances are 20 mm and 56 mm, with an 80 mm front. Rf(A) = 0.25; Rf(B) = 0.70. Difference = 0.70 − 0.25 = 0.45.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Travel distances are 20 mm and 56 mm, with an 80 mm front. Rf(A) = 0.25; Rf(B) = 0.70. Difference = 0.70 − 0.25 = 0.45. Final answer: 0.45.",
       "markKeywords": [
@@ -8982,7 +8990,7 @@
         "value": 0.45,
         "units": [],
         "working": "Travel distances are 20 mm and 56 mm, with an 80 mm front. Rf(A) = 0.25; Rf(B) = 0.70. Difference = 0.70 − 0.25 = 0.45.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -9024,9 +9032,10 @@
             ]
           },
           {
-            "label": "correct final answer in mm",
+            "label": "correct final distance (mm or equivalent cm)",
             "patterns": [
-              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*60(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$"
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*60(?:\\.0+)?\\s*mm\\s*[.!]?\\s*$",
+              "(?:^|=|(?:answer|rf)\\s+is\\s+|answer\\s*:?\\s*|\\bis\\s+|\\bequals\\s+)\\s*6(?:\\.0+)?\\s*cm\\s*[.!]?\\s*$"
             ]
           }
         ],
@@ -9036,7 +9045,7 @@
           "mm"
         ],
         "working": "Front distance = 4.8 ÷ 0.80 = 6.0 cm = 60 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Front distance = 4.8 ÷ 0.80 = 6.0 cm = 60 mm. Final answer: 60 mm.",
       "markKeywords": [
@@ -9062,7 +9071,7 @@
           "mm"
         ],
         "working": "Front distance = 4.8 ÷ 0.80 = 6.0 cm = 60 mm.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -9114,7 +9123,7 @@
         "value": 0.45,
         "units": [],
         "working": "Dye distance = 36 − 7 = 29 mm; front distance = 71 − 7 = 64 mm. Rf = 29 ÷ 64 = 0.453125, which rounds to 0.45.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "modelAnswer": "Dye distance = 36 − 7 = 29 mm; front distance = 71 − 7 = 64 mm. Rf = 29 ÷ 64 = 0.453125, which rounds to 0.45. Final answer: 0.45.",
       "markKeywords": [
@@ -9138,7 +9147,7 @@
         "value": 0.45,
         "units": [],
         "working": "Dye distance = 36 − 7 = 29 mm; front distance = 71 − 7 = 64 mm. Rf = 29 ÷ 64 = 0.453125, which rounds to 0.45.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
@@ -9168,13 +9177,19 @@
       "answer": {
         "mode": "chemistry_rubric",
         "accepted": [
-          "Mendeleev."
+          "Mendeleev.",
+          "Mendeleyev",
+          "Dmitri Mendeleyev",
+          "Dmitri Mendeleev",
+          "Mendeléef"
         ],
         "points": [
           {
             "label": "Name Mendeleev",
             "alternatives": [
-              "Mendeleev"
+              "Mendeleev",
+              "Mendeleyev",
+              "Mendeléef"
             ]
           }
         ],
@@ -9184,7 +9199,9 @@
         ],
         "markPointAlternatives": [
           [
-            "Mendeleev"
+            "Mendeleev",
+            "Mendeleyev",
+            "Mendeléef"
           ]
         ],
         "totalMarks": 1
@@ -9232,10 +9249,11 @@
         "mode": "chemistry_rubric",
         "accepted": [
           "Increasing atomic number.",
-      "atomic number",
-      "proton number",
-      "number of protons",
-      "increasing proton number"],
+          "atomic number",
+          "proton number",
+          "number of protons",
+          "increasing proton number"
+        ],
         "points": [
           {
             "label": "Increasing atomic number",
@@ -9928,7 +9946,7 @@
         "value": 0.4,
         "units": [],
         "working": "Rf = dye distance / solvent-front distance = 24 / 60 = 0.40. Both distances are measured from the start line in mm; the units cancel.",
-        "tolerance": 1e-05
+        "tolerance": 0.00001
       },
       "examGuidance": {
         "commandWord": "Calculate",
