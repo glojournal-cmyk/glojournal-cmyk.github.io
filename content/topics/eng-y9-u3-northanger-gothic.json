@@ -158,7 +158,10 @@
           "Eleanor's brother and Catherine's eventual husband",
           "Catherine's eventual husband",
           "Eleanor Tilney's brother and the man Catherine marries",
-          "Catherine's future husband"
+          "Catherine's future husband",
+          "Eleanor's brother",
+          "Catherine's love interest",
+          "Henry is Eleanor's brother"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -339,7 +342,8 @@
           "he is disappointed by her supposed lack of wealth",
           "he thinks she is poor",
           "he believes she is not rich enough",
-          "he thinks she does not have enough money"
+          "he thinks she does not have enough money",
+          "because he believes she is not rich enough"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -384,7 +388,10 @@
           "Henry marries Catherine",
           "they are allowed to marry",
           "Catherine marries Henry",
-          "they get married with the General's eventual consent"
+          "they get married with the General's eventual consent",
+          "they marry",
+          "they get married",
+          "Henry and Catherine marry"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -429,7 +436,8 @@
           "a recurring feature of Gothic fiction",
           "a typical Gothic feature",
           "a typical recurring element of Gothic literature",
-          "a feature commonly found in Gothic novels"
+          "a feature commonly found in Gothic novels",
+          "a typical feature of a Gothic story"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -609,7 +617,8 @@
           "comic or critical imitation of a style",
           "imitation that exposes or plays with conventions",
           "humorous imitation of another style or genre",
-          "imitation of a genre for comic or critical effect"
+          "imitation of a genre for comic or critical effect",
+          "a comic imitation of a style or genre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -654,7 +663,9 @@
           "humour or irony used to criticise folly",
           "comic criticism of behaviour or society",
           "using humour or ridicule to criticise human folly",
-          "using irony to expose faults in society"
+          "using irony to expose faults in society",
+          "the use of humour, irony, exaggeration or ridicule to expose folly or to criticise",
+          "ridicule used to expose folly"
         ],
         "normalization": {
           "ignoreCase": true,
