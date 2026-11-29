@@ -919,7 +919,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Je visite Paris tous les ans.",
-          "Je visite Paris chaque année."
+          "Je visite Paris chaque année.",
+          "Tous les ans, je visite Paris.",
+          "Chaque année, je visite Paris."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -964,7 +966,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Hier, j'ai visité Paris."
+          "Hier, j'ai visité Paris.",
+          "J'ai visité Paris hier."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1009,7 +1012,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Demain, je vais visiter Paris."
+          "Demain, je vais visiter Paris.",
+          "Je vais visiter Paris demain."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1103,7 +1107,11 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Quand j'étais plus jeune, je visitais Paris chaque été.",
-          "Lorsque j'étais plus jeune, je visitais Paris tous les étés."
+          "Lorsque j'étais plus jeune, je visitais Paris tous les étés.",
+          "Quand j'étais plus jeune, je visitais Paris tous les étés.",
+          "Lorsque j'étais plus jeune, je visitais Paris chaque été.",
+          "Je visitais Paris chaque été quand j'étais plus jeune.",
+          "Je visitais Paris tous les étés lorsque j'étais plus jeune."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1148,7 +1156,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Elle fait ses devoirs maintenant."
+          "Elle fait ses devoirs maintenant.",
+          "Maintenant, elle fait ses devoirs.",
+          "Elle est en train de faire ses devoirs.",
+          "Elle fait ses devoirs en ce moment."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1193,7 +1204,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Elle a fait ses devoirs hier."
+          "Elle a fait ses devoirs hier.",
+          "Hier, elle a fait ses devoirs."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1238,7 +1250,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Elle va faire ses devoirs ce soir."
+          "Elle va faire ses devoirs ce soir.",
+          "Ce soir, elle va faire ses devoirs."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1283,7 +1296,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Elle fera ses devoirs demain."
+          "Elle fera ses devoirs demain.",
+          "Demain, elle fera ses devoirs."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1379,7 +1393,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Nous sortons le week-end.",
-          "On sort le week-end."
+          "On sort le week-end.",
+          "Le week-end, nous sortons.",
+          "Le week-end, on sort."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1425,7 +1441,13 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Nous sommes sortis samedi dernier.",
-          "Nous sommes sorties samedi dernier."
+          "Nous sommes sorties samedi dernier.",
+          "Samedi dernier, nous sommes sortis.",
+          "Samedi dernier, nous sommes sorties.",
+          "On est sortis samedi dernier.",
+          "On est sorties samedi dernier.",
+          "Samedi dernier, on est sortis.",
+          "Samedi dernier, on est sorties."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1470,7 +1492,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Nous allons sortir ce soir."
+          "Nous allons sortir ce soir.",
+          "On va sortir ce soir.",
+          "Ce soir, on va sortir.",
+          "Ce soir, nous allons sortir."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1515,7 +1540,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Nous sortirons le week-end prochain."
+          "Nous sortirons le week-end prochain.",
+          "On sortira le week-end prochain.",
+          "Le week-end prochain, on sortira.",
+          "Le week-end prochain, nous sortirons."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1560,7 +1588,14 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Nous sortions tous les week-ends."
+          "Nous sortions tous les week-ends.",
+          "On sortait tous les week-ends.",
+          "Nous sortions chaque week-end.",
+          "On sortait chaque week-end.",
+          "Tous les week-ends, nous sortions.",
+          "Tous les week-ends, on sortait.",
+          "Chaque week-end, nous sortions.",
+          "Chaque week-end, on sortait."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1607,7 +1642,9 @@
         "accepted": [
           "imperfect",
           "the imperfect",
-          "imparfait"
+          "imparfait",
+          "imperfect tense",
+          "the imperfect tense"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1703,7 +1740,10 @@
         "accepted": [
           "simple future",
           "future",
-          "futur simple"
+          "futur simple",
+          "simple future tense",
+          "the simple future",
+          "the future tense"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1749,7 +1789,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "near future",
-          "futur proche"
+          "futur proche",
+          "near future tense",
+          "the near future"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1795,7 +1837,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "present",
-          "present tense"
+          "present tense",
+          "the present",
+          "the present tense",
+          "présent"
         ],
         "normalization": {
           "ignoreCase": true,
