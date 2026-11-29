@@ -65,3 +65,22 @@ test('planner defers before building and retries on all-catalog readiness',()=>{
  assert.ok(engine.includes('Number(task.assignedYear||task.reviewYear)||Number(String(assignedTopic'));
  assert.ok(engine.includes('&& canonicalComplete &&'));
 });
+
+test('historical audit flags cross-task proof without changing the original backup',async()=>{
+ const {auditRecovery}=await import('../scripts/audit-daily-recovery-20261129.mjs');
+ const state={dailyLog:{[date]:{tasks:canonical}},formalAttemptLog:[
+  {recoveryFor:date,questionId:'q1',dailyTaskId:'latin-standard',subject:'latin',topicId:'stage-1-vocabulary',year:9,correct:true,formal:true}
+ ],recoveryTaskByDay:{[date]:{'y8-standard-a':{items:{q1:true,q2:true},completed:true,totalNeeded:10}}}};
+ const original=JSON.stringify(state);
+ const report=auditRecovery(state);
+ assert.equal(report.readOnly,true);
+ assert.deepEqual(report.findings[0].conflicting,['q1']);
+ assert.deepEqual(report.findings[0].unverified,['q2']);
+ assert.equal(report.findings[0].completionBelowThreshold,true);
+ assert.equal(JSON.stringify(state),original);
+});
+test('Recovery modal cannot infer missed-day assignment from today’s untagged answers',()=>{
+ const s=read('quest-recovery-20261011.js');
+ assert.doesNotMatch(s,/let next=reclaimRedirectedRecovery\(original\)/);
+ assert.ok(s.includes('entry.dailyTaskId===taskId&&matchesAssignedPracticeEvidence(entry,task,taskId)'));
+});
