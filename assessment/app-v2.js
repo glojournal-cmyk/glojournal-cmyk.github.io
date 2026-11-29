@@ -567,15 +567,37 @@ function physicsNov26Mark(q,value){
   // must not award marks that require evidence of working in the teacher's scheme.
   // Worded units (cubic centimetres, grams, kilograms) are the same units as cm3, g and kg.
   const noNegation=s=>!/\b(?:not|never|don't|doesn't|didn't|cannot|can't|isn't|aren't|wasn't|weren't|is\s+false)\b/i.test(s.replace(/\bnot\s+good(?:\s+at)?\b/gi,''));
-  const clauses=raw.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
+  const audited=Array.isArray(q.answer?.methodRules);
+  const clauses=raw.split(/(?<=[.!?])\s+|\n+|;/).map(s=>s.trim()).filter(Boolean);
   const pointResults=points.map((point,index)=>{
     const explicitRules=q.answer?.methodRules?.[index];
     const patterns=explicitRules?.length?explicitRules:[...(point.patterns||[]),...(point.variants||[])];
     return clauses.some(clause=>{
       const safeClause=q.id==='phys-nov26-d13'?clause.replace(/\b(?:not|isn't|cannot\s+be)\s+pure\s+gold\b/gi,'impure gold'):clause;
       if(!noNegation(safeClause)&&!point.allowNegation)return false;
-      const canon=physicsUnitCanon(clause);
-      return patterns.some(pattern=>new RegExp(pattern,'i').test(clause)||new RegExp(pattern,'i').test(canon));
+      let canon=physicsUnitCanon(clause);
+      if(!audited)return patterns.some(pattern=>new RegExp(pattern,'i').test(clause)||new RegExp(pattern,'i').test(canon));
+      // Explicit repudiations are not evidence, even when they contain the model value.
+      if(/\b(?:wrong|incorrect|false|nonsense)\b/i.test(clause))return false;
+      // A compact GCSE formula is equivalent to the word equation.
+      canon=canon.replace(/(?<![\w])(?:ρ|rho)\s*=\s*m\s*[/÷]\s*V\b/gi,'density = mass / volume')
+        .replace(/\bV\s*=\s*m\s*[/÷]\s*(?:ρ|rho)(?![\w])/gi,'volume = mass / density')
+        .replace(/\bm\s*=\s*(?:ρ|rho)\s*(?:[×*x]\s*)?V\b/gi,'mass = density × volume')
+        .replace(/\bm\s*=\s*V\s*(?:[×*x]\s*)?(?:ρ|rho)(?![\w])/gi,'mass = density × volume')
+        .replace(/degrees?\s*(?:C(?:elsius)?)?\s*(?:\/|per)\s*min(?:ute)?s?\b/gi,'°C/min')
+        .replace(/°\s*C\s*(?:\/|per)\s*min(?:ute)?s?\b/gi,'°C/min')
+        .replace(/°\s*C\s*min\s*\^?\s*-\s*1\b/gi,'°C/min')
+        .replace(/degrees?\s*C(?:elsius)?\b/gi,'°C');
+      const quantityRule=pattern=>pattern.startsWith('\\b')&&/^\\b(?:\d|0)/.test(pattern.replace(/^\\b/,'\\b'));
+      return patterns.some(pattern=>{
+        // Numeric quantities must be independent tokens; a suffix of 1135,
+        // -135 or 1.135 cannot be treated as 135.
+        let bounded=pattern;
+        if(/^\\b\d/.test(bounded))bounded=bounded.replace(/^\\b/,'(?<![\\d.\\-+])\\b');
+        // A specified unit cannot match a prefix of a different compound unit.
+        if(/\\b$/.test(bounded)&&/(?:g|kg|cm3|m3|°C|min)\\b$/.test(bounded))bounded+='(?!\\s*(?:\\/|\\^|[-−]\\d|[a-zA-Z0-9]))';
+        return new RegExp(bounded,'i').test(canon)||new RegExp(bounded,'i').test(clause);
+      });
     });
   });
   const matched=pointResults.filter(Boolean).length;
