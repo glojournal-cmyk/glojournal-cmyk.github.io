@@ -429,3 +429,10 @@ for(let i=0;i<seventeenthPaths.length;i++){
 }
 assert.equal(checks-seventeenthStart,674);
 console.log(JSON.stringify({seventeenthQuestions:22,seventeenthChecks:checks-seventeenthStart}));
+
+/* Eighteenth follow-up: Rf substitution with dimensionally consistent distance conversions. */
+const eighteenthStart=checks;
+const eighteenthQ=JSON.parse(read('assessment/chemistry-school-1.json')).questions.find(q=>q.id==='chem-aqa-20260930-071');
+for(const [v,n] of [["2.4 cm / 6 cm = 0.4",2],["24 mm / 6 cm = 0.4",2],["2.4 cm / 60 mm = 0.4",2],["2.4 / 6 = 0.4",2],["24 mm / 60 cm = 0.4",1],["24 kg / 60 kg = 0.4",1],["24 mm / 60 kg = 0.4",1],["24 mm / 60 cm",0],["24 mm / 60 mm",2],["24 / 60 = 0.40",2],["24/600 = 0.4",1],["124/60 = 0.4",1],["0.4",1],["0.4 mm",0],["24 / 60 = 0.4 cm",1],["24 / 60 = 0.4. This is wrong.",0],["24 / 60 = 0.6",1],["60 / 24 = 2.5",0],["Rf = 24 divided by 60 = 0.4",2],["24 millimetres / 60 millimetres = 0.4",2],["24 / 60 kg",0],["2.4cm/6cm",2],["2.4cm/6",0],["24 / 60 mm",2],["24 mm / 6 cm",2],["24mm/60cm = 0.04",0],["24/60 = 0.4 and 0.6",1],["24 / 60 = 0.4. Wrong.",0]])ck(grade(eighteenthQ,v).matched===n,eighteenthQ.id+' | '+v);
+assert.equal(checks-eighteenthStart,28);
+console.log(JSON.stringify({eighteenthQuestions:1,eighteenthChecks:checks-eighteenthStart}));
