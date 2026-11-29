@@ -559,6 +559,27 @@ function physicsUnitCanon(s){
     .replace(/(\d)\s*(?:degrees?\s+C(?:elsius)?|°\s*C)\s*per\s*min(?:ute)?s?\b/gi,'$1 degrees per minute')
     .replace(/\s+/g,' ');
 }
+// Reviewed density quantities; scope to these November assessment IDs.
+const physicsDensityFinals={"d02":[2,2.7,"g/cm3",true],"d03":[1,135,"g",true],"d04":[1,50,"cm3",true],"d06":[2,0.24,"kg",false],"d08":[1,600,"kg/m3",true],"d09":[2,3,"g/cm3",true],"d12":[3,0.24,"kg",false],"d23":[2,3,"g/cm3",true],"d24":[2,0.7,"g/cm3",true],"d25":[2,7.8,"g/cm3",true],"d26":[2,1.9,"g/cm3",true],"d27":[2,0.6,"g/cm3",true],"d28":[2,120,"kg/m3",true],"d29":[2,1200,"kg/m3",true],"d30":[2,800,"kg/m3",true],"d31":[2,60,"g",true],"d32":[2,120,"g",true],"d33":[2,36,"kg",true],"d34":[2,105,"g",true],"d35":[2,18,"cm3",true],"d36":[2,0.9,"m3",true],"d37":[2,20,"cm3",true],"d38":[3,5.5,"g/cm3",true],"d39":[3,4,"g/cm3",true],"d40":[3,180,"g",false]};
+function physicsDensityFinal(q,clauses){
+  const cfg=physicsDensityFinals[q.id?.slice(-3)];
+  if(!q.id?.startsWith('phys-nov26-d')||!cfg)return null;
+  const [index,target,unit,equivalent]=cfg;
+  const scales={'g/cm3':1000,'kg/m3':1,'g':.001,'kg':1,'cm3':.000001,'m3':1};
+  const dimension=u=>u.includes('/')?'density':u.endsWith('3')?'volume':'mass';
+  const text=physicsUnitCanon(clauses.at(-1)||'').trim().replace(/[.!?]+$/,'').trim();
+  if(/\b(?:not|never|wrong|incorrect|false|nonsense|reject)\b/i.test(text))return {index,ok:false};
+  const final=text.split(/=|→/).at(-1).trim();
+  const m=final.match(/^(?:(?:(?:my|the)\s+)?(?:final\s+)?(?:answer|result|density|mass|volume)\s*(?:is|:|equals)\s*|(?:its|the object's|the rock's)\s+(?:density|mass|volume)\s+is\s+|convert to\s+)?([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*(kg\s*\/\s*m3|g\s*\/\s*cm3|kg|g|cm3|m3)$/i);
+  if(!m){
+    if(/^(?:(?:my|the)\s+)?(?:final\s+)?(?:answer|result)\s*(?:is|:|equals)\s*/i.test(final))return {index,ok:false};
+    return null;
+  }
+  const u=m[2].toLowerCase().replace(/\s+/g,''),v=Number(m[1]);
+  if(dimension(u)!==dimension(unit))return {index,ok:false};
+  const converted=v*scales[u]/scales[unit];
+  return {index,ok:(equivalent||u===unit)&&Math.abs(converted-target)<=Math.max(1e-10,Math.abs(target)*1e-9)};
+}
 function physicsNov26Mark(q,value){
   const points=q.answer?.points||[];
   const raw=String(value??'').trim().normalize('NFKC').replace(/[−–]/g,'-').replace(/[’‘]/g,"'");
@@ -593,6 +614,7 @@ function physicsNov26Mark(q,value){
         // Numeric quantities must be independent tokens; a suffix of 1135,
         // -135 or 1.135 cannot be treated as 135.
         let bounded=pattern;
+        if(q.id?.startsWith('phys-nov26-d')&&/^\d/.test(pattern))bounded='(?<![\\d.\\-+])(?:'+pattern+')(?![\\d]|\\.\\d)';
         if(/^\\b\d/.test(bounded))bounded=bounded.replace(/^\\b/,'(?<![\\d.\\-+])\\b');
         // A specified unit cannot match a prefix of a different compound unit.
         if(/\\b$/.test(bounded)&&/(?:g|kg|cm3|m3|°C|min)\\b$/.test(bounded))bounded+='(?!\\s*(?:\\/|\\^|[-−]\\d|[a-zA-Z0-9]))';
@@ -600,6 +622,12 @@ function physicsNov26Mark(q,value){
       });
     });
   });
+  const densityFinal=physicsDensityFinal(q,clauses);
+  if(densityFinal)pointResults[densityFinal.index]=densityFinal.ok;
+  if(q.id?.startsWith('phys-nov26-d')&&(q.answer.accepted||[]).some(model=>{
+    const canon=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
+    return canon(raw).replace(/\s+(?:is wrong|is incorrect|is false)$/,'').replace(/[.!?]+$/,'')===canon(model)&&/\s+(?:is wrong|is incorrect|is false)[.!?]*$/i.test(raw);
+  }))pointResults.fill(false);
   const matched=pointResults.filter(Boolean).length;
   const credit=points.length?matched/points.length:0;
   return {credit,status:credit>=0.999?'Correct':credit>0?'Partly correct':'Incorrect',matched,total:points.length||1,pointResults};
