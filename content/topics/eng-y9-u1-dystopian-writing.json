@@ -157,7 +157,9 @@
           "a hint about a later event",
           "a clue to what may happen later",
           "hinting at future events",
-          "a clue about what will happen later"
+          "a clue about what will happen later",
+          "a hint of what will happen later",
+          "hinting at a later event"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -292,7 +294,8 @@
           "details appealing to the senses",
           "sense-based description",
           "description using the five senses",
-          "details that appeal to the five senses"
+          "details that appeal to the five senses",
+          "details that appeal to the senses"
         ],
         "normalization": {
           "ignoreCase": true,
