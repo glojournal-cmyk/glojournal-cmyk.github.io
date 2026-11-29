@@ -4,7 +4,7 @@ import path from 'node:path';
 import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
 const root=process.cwd(), dir='qa-staging/maths-academic-gate-20261129/';
-const bank=JSON.parse(fs.readFileSync(dir+'bank.json','utf8')), schedule=JSON.parse(fs.readFileSync(dir+'schedule.json','utf8'));
+const bank=JSON.parse(fs.readFileSync(dir+'bank-revised40-review.json','utf8')), schedule=JSON.parse(fs.readFileSync(dir+'schedule-revised40.json','utf8'));
 const byId=new Map(bank.questions.map(q=>[q.sourceId,q]));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml'};
 const server=createServer((req,res)=>{
@@ -25,7 +25,7 @@ import {DAYS,BANK_SHA256,RELEASE_VERSION} from '../assets/math-study/academic-da
 const fixtureStart='2026-12-01';
 const fixtureDay=n=>new Date(Date.parse(fixtureStart+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 const fixtureRows=DAYS.flatMap(d=>d.rows.map(r=>({
- id:r.id,sha256:r.sha256,correctOptionId:r.correctOptionId,gradeBand:r.band,conceptFamily:r.family,
+ id:r.id,sha256:r.sha256,correctOptionId:r.correctOptionId,gradeBand:'G8',conceptFamily:r.family,
  status:'APPROVED',independent:true,taughtVerified:true,answerVerified:true,distractorsVerified:true,workedSolutionVerified:true,
  reviewer:'SYNTHETIC TEST FIXTURE — NOT APPROVAL',evidence:'Browser rehearsal only',reviewDate:'2026-11-30'
 })));
@@ -75,12 +75,12 @@ async function rehearse(browser,name){
   }
   // Altered candidate bytes must block the formal player before any question is rendered.
   await page.clock.setFixedTime(new Date(fixtureStart+'T12:00:00Z'));
-  await page.route('**/qa-staging/maths-academic-gate-20261129/bank.json',route=>route.fulfill({contentType:'application/json',body:'{}'}));
+  await page.route('**/qa-staging/maths-academic-gate-20261129/bank-revised40-review.json',route=>route.fulfill({contentType:'application/json',body:'{}'}));
   await page.goto(url);
   await page.waitForFunction(()=>document.querySelector('#progress').textContent.includes('SHA256 mismatch'));
   assert.equal(await page.locator('#questions').isHidden(),true);
   assert.deepEqual(errors,[]);
-  assert.equal(total,100);
+  assert.equal(total,150);
   return {browser:name,scoredQuestions:total,passedDays,alteredBankBlocked:true,syntheticApproval:true};
  }finally{await context.close()}
 }
@@ -95,7 +95,7 @@ try{
    const route=base+'/study/maths/academic-review/';
    await page.goto(route);assert.equal(await page.locator('#qa-preview').isHidden(),true);
    await page.evaluate(()=>localStorage.setItem('lux-scholar-garden-v1','QA-PRESERVE-SENTINEL'));
-   await page.goto(route+'?qa=1&bank=upgraded');
+   await page.goto(route+'?qa=1&bank=revised40');
    await page.getByRole('button',{name:'Load latest staged QA preview'}).waitFor();
    let total=0;
    for(const d of schedule.days){
@@ -120,8 +120,8 @@ try{
     assert.equal(inspected,10);total+=inspected;
     await context.setOffline(false);
    }
-   assert.equal(total,100);
-   await page.route('**/qa-staging/maths-academic-gate-20261129/bank.json',route=>route.fulfill({contentType:'application/json',body:'{"runtimeEligibleCount":200}'}));
+   assert.equal(total,150);
+   await page.route('**/qa-staging/maths-academic-gate-20261129/bank-revised40-review.json',route=>route.fulfill({contentType:'application/json',body:'{"runtimeEligibleCount":200}'}));
    await page.getByRole('button',{name:'Load latest staged QA preview'}).click();
    await page.waitForFunction(()=>document.querySelector('#qa-message').textContent.includes('SHA256 mismatch'));
    assert.equal(await page.locator('#qa-question').isHidden(),true);

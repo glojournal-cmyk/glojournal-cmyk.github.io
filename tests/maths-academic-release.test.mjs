@@ -8,13 +8,13 @@ import {DAYS,BANK_SHA256,RELEASE_APPROVAL,RELEASE_VERSION} from '../assets/math-
 import {validateRelease,approvedMathsStatus,approvedMathsDay} from '../assets/math-study/academic-daily-release.js';
 import * as held from '../assets/math-study/higher-daily-20261125.js';
 const dir='qa-staging/maths-academic-gate-20261129/';
-const bank=JSON.parse(fs.readFileSync(dir+'bank.json','utf8'));
-const review=JSON.parse(fs.readFileSync(dir+'independent-review-register.json','utf8'));
+const bank=JSON.parse(fs.readFileSync(dir+'bank-revised40-review.json','utf8'));
+const review=JSON.parse(fs.readFileSync(dir+'revised40-review-register.json','utf8'));
 const byRevision=new Map(bank.questions.map(q=>[q.revisionId,q]));
 const startDate='2026-12-01';
 const dayAt=n=>new Date(Date.parse(startDate+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 const records=DAYS.flatMap(d=>d.rows.map(r=>({
- id:r.id,sha256:r.sha256,correctOptionId:r.correctOptionId,gradeBand:r.band,conceptFamily:r.family,
+ id:r.id,sha256:r.sha256,correctOptionId:r.correctOptionId,gradeBand:'G8',conceptFamily:r.family,
  status:'APPROVED',independent:true,taughtVerified:true,answerVerified:true,distractorsVerified:true,workedSolutionVerified:true,
  reviewer:'SYNTHETIC TEST FIXTURE — NOT A REVIEWER',evidence:'SYNTHETIC REHEARSAL — NO ACADEMIC AUTHORIZATION',reviewDate:'2026-11-30'
 })));
@@ -24,8 +24,8 @@ const receipt=(mod,day,id,key)=>({...mod.dailyAnswer(day,id,key,now(day)),attemp
 const wrong=key=>key==='A'?'B':'A';
 test('actual release remains held; registry contains all 174 pending revisions',()=>{
  assert.equal(RELEASE_APPROVAL.startDate,null);assert.equal(RELEASE_APPROVAL.records.length,0);
- assert.deepEqual(approvedMathsStatus(),{released:false,scheduledQuestions:100,formalApproved:0});
- assert.equal(review.records.length,174);
+ assert.deepEqual(approvedMathsStatus(),{released:false,scheduledQuestions:150,formalApproved:0});
+ assert.equal(review.records.length,200);assert.equal(review.records.filter(r=>r.previouslyCandidate).length,174);assert.equal(review.records.filter(r=>r.scheduled).length,150);
  for(const r of review.records){assert.equal(r.status,'PENDING');assert.equal(r.reviewer,null);assert.equal(r.independent,false);assert.equal(r.correctOptionId,byRevision.get(r.id).correctOptionId)}
  assert.equal(approvedMathsDay(startDate),null);
  assert.ok(held.assignment(startDate).every(([id])=>!byRevision.has(id)));
@@ -52,7 +52,7 @@ test('isolated temporary activation rehearsal: exact scoring, old dates, wrong v
   fs.writeFileSync(file,original.split(marker)[0]+marker+JSON.stringify(fixture)+';\n');
   const mod=await import(pathToFileURL(path.join(tmp,'higher-daily-20261125.js')).href);
   const ids=new Set();let choicesChecked=0;
-  for(let n=0;n<10;n++){
+  for(let n=0;n<DAYS.length;n++){
    const day=dayAt(n),assignment=mod.assignment(day),rows=DAYS[n].rows;
    assert.deepEqual(assignment,rows.map(q=>[q.id,q.correctOptionId]));
    assert.equal(new Set(rows.map(q=>q.family)).size,10);
@@ -73,7 +73,7 @@ test('isolated temporary activation rehearsal: exact scoring, old dates, wrong v
     assert.equal(bonus.length,Number(count>=9));if(bonus.length){assert.equal(bonus[0].xp,0);assert.equal(mod.includeEarnedMaths(bonus,answers,day),bonus)}
     assert.equal(held.dailyScore(answers,day).submitted,0);
    }
-   const badFields=[{bankVersion:'higher-35-20261125'},{questionSHA256:'wrong'},{questionSHA256:undefined},{hintUsed:true},{assisted:true},{scaffolded:true},{repair:true},{correct:false},{attemptId:'wrong'},{day:dayAt(n+1)}];
+   const badFields=[{bankVersion:'higher-35-20261125'},{bankVersion:'higher-academic-gate-20261129'},{questionSHA256:'wrong'},{questionSHA256:undefined},{hintUsed:true},{assisted:true},{scaffolded:true},{repair:true},{correct:false},{attemptId:'wrong'},{day:dayAt(n+1)}];
    for(const p of badFields)assert.equal(mod.dailyScore(valid.map(r=>({...r,...p})),day).submitted,0);
    const legacy=held.assignment(day).map(([id,key])=>receipt(held,day,id,key));
    assert.equal(mod.dailyScore(legacy,day).submitted,0);
@@ -82,13 +82,13 @@ test('isolated temporary activation rehearsal: exact scoring, old dates, wrong v
    const disputed=receipt(mod,day,valid[0].questionId,wrong(valid[0].selectedOptionId));
    assert.equal(mod.dailyScore([...valid,disputed],day).correct,9);
   }
-  assert.equal(ids.size,100);assert.equal(choicesChecked,600);
-  for(const day of [dayAt(-1),dayAt(10),dayAt(40)]){
+  assert.equal(ids.size,150);assert.equal(choicesChecked,900);
+  for(const day of [dayAt(-1),dayAt(DAYS.length),dayAt(40)]){
    assert.deepEqual(mod.assignment(day),held.assignment(day));
    const old=held.assignment(day).map(([id,key])=>receipt(held,day,id,key));
    assert.equal(mod.dailyScore(old,day).passed,true);
    assert.equal(mod.dailyScore(old,day).correct,10);
   }
-  console.log('MATHS_RELEASE_REHEARSAL 100 revisions, 600 options, 40 completion thresholds, 1000 rejected altered receipts; synthetic approval only');
+  console.log('MATHS_RELEASE_REHEARSAL 150 revisions, 900 options, 60 completion thresholds, 1650 rejected altered receipts; synthetic approval only');
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
