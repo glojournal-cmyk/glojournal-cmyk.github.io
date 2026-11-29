@@ -479,3 +479,11 @@ const twentyThirdBad={"lv-porto-present-1s":["I carried","they carry","not I car
 for(const p of ["assessment/latin-verbs-1.json","assessment/latin-conjugations-20260928.json"]){const j=JSON.parse(read(p));for(const q of (j.questions||j.groups.flatMap(g=>g.questions)).filter(q=>Object.hasOwn(twentyThirdBad,q.id))){for(const a of q.answer.accepted)assess(q,a,1);for(const a of twentyThirdBad[q.id])assess(q,a,0);}}
 assert.equal(checks-twentyThirdStart,1916);
 console.log(JSON.stringify({twentyThirdChecks:checks-twentyThirdStart}));
+
+/* Twenty-fourth follow-up: complete Chemistry models and both Physics marker paths. */
+const twentyFourthStart=checks;
+for(const p of ['assessment/chemistry-school-1.json','assessment/chemistry-school-style-20260927.json'])for(const q of JSON.parse(read(p)).questions){assess(q,q.answer.accepted[0],1);assess(q,'NOT '+q.answer.accepted[0],0);}
+for(const id of ['001','004','009']){const q=JSON.parse(read('assessment/chemistry-school-1.json')).questions.find(q=>q.id==='chem-aqa-20260930-'+id);for(const p of q.answer.points)for(const a of p.alternatives||[])if(/^not\b/i.test(a))assess(q,a,0.5);}
+const twentyFourthBase=new Function('window','state',app.slice(app.indexOf('function normal('),app.indexOf('function completeDescriptionQuestion('))+'\n'+bio+'\nreturn mark;')({}, {results:[]});
+for(const q of JSON.parse(read('assessment/physics-nov26-20261113.json')).groups.flatMap(g=>g.questions)){for(const marker of [grade,twentyFourthBase]){ck(marker(q,q.modelAnswer).credit===1,q.id+' model');ck(marker(q,'I do not know').credit===0,q.id+' unknown');}}
+console.log(JSON.stringify({twentyFourthChecks:checks-twentyFourthStart}));
