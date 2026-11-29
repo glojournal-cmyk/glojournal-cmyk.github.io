@@ -897,7 +897,7 @@
       "topicId": "phys-y9-p11",
       "topic": "Gas pressure and Boyle’s law",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “Boyle equation”.",
+      "prompt": "Write Boyle's law relating initial and final pressure and volume for a fixed mass of gas at constant temperature.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -907,22 +907,30 @@
           "p₁V₁ = p₂V₂"
         ],
         "totalMarks": 1,
-        "modelAnswer": "p₁V₁ = p₂V₂"
+        "modelAnswer": "p1V1=p2V2",
+        "strictScienceForms": {
+          "notation": [
+            "p1V1=p2V2",
+            "p2V2=p1V1",
+            "V1p1=V2p2",
+            "p1*V1=p2*V2",
+            "pV=constant"
+          ],
+          "prose": [
+            "initial pressure times initial volume equals final pressure times final volume",
+            "pressure multiplied by volume is constant"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "Boyle equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "p₁V₁ = p₂V₂",
+        "short": "p1V1=p2V2",
         "steps": [
-          "Key idea: Boyle equation.",
-          "p₁V₁ = p₂V₂",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: p₁V₁ = p₂V₂"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "Boyle equation → p₁V₁ = p₂V₂"
+          "initial pressure times initial volume equals final pressure times final volume"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -974,7 +982,7 @@
       "topicId": "phys-y9-p11",
       "topic": "Gas pressure and Boyle’s law",
       "format": "mark_points",
-      "prompt": "Define “Boyle equation” precisely.",
+      "prompt": "Write Boyle's law relating initial and final pressure and volume for a fixed mass of gas at constant temperature.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -984,22 +992,30 @@
           "p₁V₁ = p₂V₂"
         ],
         "totalMarks": 1,
-        "modelAnswer": "p₁V₁ = p₂V₂"
+        "modelAnswer": "p1V1=p2V2",
+        "strictScienceForms": {
+          "notation": [
+            "p1V1=p2V2",
+            "p2V2=p1V1",
+            "V1p1=V2p2",
+            "p1*V1=p2*V2",
+            "pV=constant"
+          ],
+          "prose": [
+            "initial pressure times initial volume equals final pressure times final volume",
+            "pressure multiplied by volume is constant"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "Boyle equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "p₁V₁ = p₂V₂",
+        "short": "p1V1=p2V2",
         "steps": [
-          "Key idea: Boyle equation.",
-          "p₁V₁ = p₂V₂",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: p₁V₁ = p₂V₂"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "Boyle equation → p₁V₁ = p₂V₂"
+          "initial pressure times initial volume equals final pressure times final volume"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
