@@ -1,0 +1,203 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-009",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-009-REVIEW-20261129-ELIMINATION1",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{2x+3y}{2}=\\dfrac{17}{2}\\\\3x-2y=6\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{945}{338}",
+          "errorPath": "Multiply the numerator by the denominator again after clearing the common denominator. This gives x=\\frac{35}{13}, y=\\frac{27}{26}, so xy=\\frac{945}{338}."
+        },
+        {
+          "id": "B",
+          "latex": "12"
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{7740}{169}",
+          "errorPath": "Multiply the right-hand numerator by the denominator again. This gives x=\\frac{86}{13}, y=\\frac{90}{13}, so xy=\\frac{7740}{169}."
+        },
+        {
+          "id": "D",
+          "latex": "-\\frac{624}{25}",
+          "errorPath": "Lose the negative sign on the y coefficient in the second equation. This gives x=-\\frac{16}{5}, y=\\frac{39}{5}, so xy=-\\frac{624}{25}."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{1008}{169}",
+          "errorPath": "Reverse the sign of the second equation's constant only. This gives x=\\frac{16}{13}, y=\\frac{63}{13}, so xy=\\frac{1008}{169}."
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{624}{25}",
+          "errorPath": "Reverse the sign of the first equation's y coefficient. This gives x=-\\frac{16}{5}, y=-\\frac{39}{5}, so xy=\\frac{624}{25}."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "12",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $2x+3y=17$ and $3x-2y=6$.",
+        "Multiply the first equation by 2 and the second by 3. Add to eliminate y. This gives 13x=52, hence x=4.",
+        "Substitute into the first equation to get y=(17−2×4)/3=3.",
+        "The requested result is 4×3 = 12.",
+        "Check both original totals: 2(4) + 3(3) = 17 and 3(4) + (-2)(3) = 6."
+      ],
+      "revisionBasis": "QA-only elimination misconception candidate; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-010",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-010-REVIEW-20261129-ELIMINATION1",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{3x+4y}{3}=\\dfrac{26}{3}\\\\4x-3y=-7\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-\\frac{334}{1875}",
+          "errorPath": "Multiply the numerator by the denominator again after clearing the common denominator. This gives x=-\\frac{2}{25}, y=\\frac{167}{75}, so xy=-\\frac{334}{1875}."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{68598}{625}",
+          "errorPath": "Multiply the right-hand numerator by the denominator again. This gives x=\\frac{206}{25}, y=\\frac{333}{25}, so xy=\\frac{68598}{625}."
+        },
+        {
+          "id": "C",
+          "latex": "10"
+        },
+        {
+          "id": "D",
+          "latex": "-\\frac{13250}{49}",
+          "errorPath": "Lose the negative sign on the y coefficient in the second equation. This gives x=-\\frac{106}{7}, y=\\frac{125}{7}, so xy=-\\frac{13250}{49}."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{8798}{625}",
+          "errorPath": "Reverse the sign of the second equation's constant only. This gives x=\\frac{106}{25}, y=\\frac{83}{25}, so xy=\\frac{8798}{625}."
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{13250}{49}",
+          "errorPath": "Reverse the sign of the first equation's y coefficient. This gives x=-\\frac{106}{7}, y=-\\frac{125}{7}, so xy=\\frac{13250}{49}."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "10",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $3x+4y=26$ and $4x-3y=-7$.",
+        "Multiply the first equation by 3 and the second by 4. Add to eliminate y. This gives 25x=50, hence x=2.",
+        "Substitute into the first equation to get y=(26−3×2)/4=5.",
+        "The requested result is 2×5 = 10.",
+        "Check both original totals: 3(2) + 4(5) = 26 and 4(2) + (-3)(5) = -7."
+      ],
+      "revisionBasis": "QA-only elimination misconception candidate; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-011",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-011-REVIEW-20261129-ELIMINATION1",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{4x+5y}{4}=\\dfrac{29}{4}\\\\5x-4y=26\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-\\frac{43089}{6724}",
+          "errorPath": "Multiply the numerator by the denominator again after clearing the common denominator. This gives x=\\frac{159}{41}, y=-\\frac{271}{164}, so xy=-\\frac{43089}{6724}."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{282744}{1681}",
+          "errorPath": "Multiply the right-hand numerator by the denominator again. This gives x=\\frac{594}{41}, y=\\frac{476}{41}, so xy=\\frac{282744}{1681}."
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{574}{81}",
+          "errorPath": "Lose the negative sign on the y coefficient in the second equation. This gives x=\\frac{14}{9}, y=\\frac{41}{9}, so xy=\\frac{574}{81}."
+        },
+        {
+          "id": "D",
+          "latex": "6"
+        },
+        {
+          "id": "E",
+          "latex": "-\\frac{3486}{1681}",
+          "errorPath": "Reverse the sign of the second equation's constant only. This gives x=-\\frac{14}{41}, y=\\frac{249}{41}, so xy=-\\frac{3486}{1681}."
+        },
+        {
+          "id": "F",
+          "latex": "-\\frac{574}{81}",
+          "errorPath": "Reverse the sign of the first equation's y coefficient. This gives x=\\frac{14}{9}, y=-\\frac{41}{9}, so xy=-\\frac{574}{81}."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $4x+5y=29$ and $5x-4y=26$.",
+        "Multiply the first equation by 4 and the second by 5. Add to eliminate y. This gives 41x=246, hence x=6.",
+        "Substitute into the first equation to get y=(29−4×6)/5=1.",
+        "The requested result is 6×1 = 6.",
+        "Check both original totals: 4(6) + 5(1) = 29 and 5(6) + (-4)(1) = 26."
+      ],
+      "revisionBasis": "QA-only elimination misconception candidate; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-012",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-012-REVIEW-20261129-ELIMINATION1",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{5x+6y}{5}=\\dfrac{57}{5}\\\\6x-5y=-17\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-\\frac{6903}{3721}",
+          "errorPath": "Multiply the numerator by the denominator again after clearing the common denominator. This gives x=-\\frac{45}{61}, y=\\frac{767}{305}, so xy=-\\frac{6903}{3721}."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{2374785}{3721}",
+          "errorPath": "Multiply the right-hand numerator by the denominator again. This gives x=\\frac{1323}{61}, y=\\frac{1795}{61}, so xy=\\frac{2374785}{3721}."
+        },
+        {
+          "id": "C",
+          "latex": "-\\frac{165249}{121}",
+          "errorPath": "Lose the negative sign on the y coefficient in the second equation. This gives x=-\\frac{387}{11}, y=\\frac{427}{11}, so xy=-\\frac{165249}{121}."
+        },
+        {
+          "id": "D",
+          "latex": "\\frac{99459}{3721}",
+          "errorPath": "Reverse the sign of the second equation's constant only. This gives x=\\frac{387}{61}, y=\\frac{257}{61}, so xy=\\frac{99459}{3721}."
+        },
+        {
+          "id": "E",
+          "latex": "21"
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{165249}{121}",
+          "errorPath": "Reverse the sign of the first equation's y coefficient. This gives x=-\\frac{387}{11}, y=-\\frac{427}{11}, so xy=\\frac{165249}{121}."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "21",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $5x+6y=57$ and $6x-5y=-17$.",
+        "Multiply the first equation by 5 and the second by 6. Add to eliminate y. This gives 61x=183, hence x=3.",
+        "Substitute into the first equation to get y=(57−5×3)/6=7.",
+        "The requested result is 3×7 = 21.",
+        "Check both original totals: 5(3) + 6(7) = 57 and 6(3) + (-5)(7) = -17."
+      ],
+      "revisionBasis": "QA-only elimination misconception candidate; independent review pending",
+      "dailyEligible": false
+    }
+  ]
+}
