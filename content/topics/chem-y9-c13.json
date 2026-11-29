@@ -117,7 +117,11 @@
             "quantity of product formed per unit time",
             "change in mass or volume of reactant or product per unit time",
             "amount of reactant consumed per unit time",
-            "amount of product produced per unit time"
+            "amount of product produced per unit time",
+            "amount of reactant used per second",
+            "change in quantity of reactant or product per unit time",
+            "amount of product formed per second",
+            "amount of reactant consumed per second"
           ],
           "compact": false
         }
@@ -203,7 +207,11 @@
             "quantity of product formed per unit time",
             "change in mass or volume of reactant or product per unit time",
             "amount of reactant consumed per unit time",
-            "amount of product produced per unit time"
+            "amount of product produced per unit time",
+            "amount of reactant used per second",
+            "change in quantity of reactant or product per unit time",
+            "amount of product formed per second",
+            "amount of reactant consumed per second"
           ],
           "compact": false
         }
@@ -330,7 +338,10 @@
             "mean rate = quantity of product formed / time taken",
             "mean rate = quantity of reactant used / time taken",
             "rate = amount of product formed / time",
-            "rate = amount of reactant used / time"
+            "rate = amount of reactant used / time",
+            "rate=amount of product formed/time",
+            "rate=amount of reactant used/time",
+            "rate=amount of reactant consumed/time"
           ],
           "prose": [
             "quantity of reactant used or product formed divided by time",
@@ -417,7 +428,10 @@
             "mean rate = quantity of product formed / time taken",
             "mean rate = quantity of reactant used / time taken",
             "rate = amount of product formed / time",
-            "rate = amount of reactant used / time"
+            "rate = amount of reactant used / time",
+            "rate=amount of product formed/time",
+            "rate=amount of reactant used/time",
+            "rate=amount of reactant consumed/time"
           ],
           "prose": [
             "quantity of reactant used or product formed divided by time",
