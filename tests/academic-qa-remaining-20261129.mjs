@@ -450,7 +450,7 @@ for(let i=0;i<fifteenthPaths.length;i++){
   for(const v of [...fifteenthConfigs[i][q.id],'asdfgh','I'])ck(!f(q,v,'french',{}).ok,q.id+' | '+v);
  }
 }
-assert.equal(checks-fifteenthStart,1268);
+assert.ok(checks-fifteenthStart>=1268,'previous minimum answer coverage');
 console.log(JSON.stringify({fifteenthQuestions:49,fifteenthChecks:checks-fifteenthStart}));
 
 /* Sixteenth follow-up: Year 8 home, family and descriptions. */

@@ -4108,7 +4108,8 @@
         "accepted": [
           "Tu as fini ton travail.",
           "Vous avez fini votre travail.",
-          "Tu as terminé ton travail."
+          "Tu as terminé ton travail.",
+          "Vous avez terminé votre travail."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -15730,7 +15731,11 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Est-ce que je peux ouvrir la porte, s’il vous plaît ?",
-          "Est-ce que je peux ouvrir la porte, s’il te plaît ?"
+          "Est-ce que je peux ouvrir la porte, s’il te plaît ?",
+          "Puis-je ouvrir la porte, s'il vous plaît ?",
+          "Puis-je ouvrir la porte, s'il te plaît ?",
+          "Je peux ouvrir la porte, s'il vous plaît ?",
+          "Je peux ouvrir la porte, s'il te plaît ?"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -15960,7 +15965,8 @@
         "accepted": [
           "Tu as fini ton travail.",
           "Vous avez fini votre travail.",
-          "Tu as terminé ton travail."
+          "Tu as terminé ton travail.",
+          "Vous avez terminé votre travail."
         ],
         "normalization": {
           "ignoreCase": true,

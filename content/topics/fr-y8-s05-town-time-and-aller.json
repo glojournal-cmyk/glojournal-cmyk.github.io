@@ -614,7 +614,8 @@
         "accepted": [
           "to the café",
           "at the café",
-          "in the café"
+          "in the café",
+          "at the cafe"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -793,7 +794,10 @@
         "accepted": [
           "to the butcher’s",
           "at the butcher’s",
-          "in the butcher’s"
+          "in the butcher’s",
+          "at the butcher's shop",
+          "to the butcher's shop",
+          "in the butcher's shop"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -973,7 +977,13 @@
         "accepted": [
           "to the clothes shop",
           "at the clothes shop",
-          "in the clothes shop"
+          "in the clothes shop",
+          "at the clothing store",
+          "to the clothing store",
+          "in the clothing store",
+          "at the clothing shop",
+          "to the clothing shop",
+          "in the clothing shop"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1152,7 +1162,13 @@
         "accepted": [
           "to the stationery shop",
           "at the stationery shop",
-          "in the stationery shop"
+          "in the stationery shop",
+          "at the stationer's",
+          "to the stationer's",
+          "in the stationer's",
+          "at the stationery store",
+          "to the stationery store",
+          "in the stationery store"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1331,7 +1347,13 @@
         "accepted": [
           "to the fishmonger",
           "at the fishmonger",
-          "in the fishmonger"
+          "in the fishmonger",
+          "at the fishmonger's",
+          "to the fishmonger's",
+          "in the fishmonger's",
+          "at the fish shop",
+          "to the fish shop",
+          "in the fish shop"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1511,7 +1533,10 @@
         "accepted": [
           "to the shops",
           "at the shops",
-          "in the shops"
+          "in the shops",
+          "at the stores",
+          "to the stores",
+          "in the stores"
         ],
         "normalization": {
           "ignoreCase": true,
