@@ -22,7 +22,9 @@
           "a general in Venice who marries Desdemona",
           "the general who marries Desdemona",
           "a general in the Venetian army who marries Desdemona",
-          "a Moorish general serving Venice who marries Desdemona"
+          "a Moorish general serving Venice who marries Desdemona",
+          "a Moorish general of Venice who marries Desdemona",
+          "a Moor who serves Venice as a general and marries Desdemona"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -65,7 +67,9 @@
         "accepted": [
           "Othello's wife and Brabantio's daughter",
           "Othello's wife",
-          "Brabantio's daughter who marries Othello"
+          "Brabantio's daughter who marries Othello",
+          "Brabantio's daughter",
+          "Desdemona is Othello's wife"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -110,7 +114,12 @@
           "Othello's ensign and antagonist",
           "the antagonist who manipulates Othello",
           "the ensign who deceives and manipulates Othello",
-          "Othello's manipulative ensign"
+          "Othello's manipulative ensign",
+          "Othello's ancient",
+          "Othello's ancient who manipulates him into suspecting Desdemona",
+          "Othello's ensign",
+          "He is Othello's ensign",
+          "Iago is Othello's ensign"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -155,7 +164,8 @@
           "Othello's lieutenant",
           "the lieutenant promoted over Iago",
           "Michael Cassio is Othello's lieutenant",
-          "the lieutenant chosen by Othello instead of Iago"
+          "the lieutenant chosen by Othello instead of Iago",
+          "Cassio is Othello's lieutenant"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -198,7 +208,10 @@
         "accepted": [
           "Iago's wife and Desdemona's attendant",
           "Iago's wife",
-          "Desdemona's attendant and Iago's wife"
+          "Desdemona's attendant and Iago's wife",
+          "Emilia is Iago's wife",
+          "Desdemona's maid",
+          "Iago's wife and Desdemona's maid"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -243,7 +256,8 @@
           "Desdemona is having an affair with Cassio",
           "that Desdemona is unfaithful",
           "he believes Desdemona is cheating on him with Cassio",
-          "that Desdemona is having an affair with Cassio"
+          "that Desdemona is having an affair with Cassio",
+          "that Desdemona and Cassio are having an affair"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -288,7 +302,9 @@
           "it is planted as false evidence against Desdemona and Cassio",
           "it becomes false evidence",
           "it is used as false proof of Desdemona's infidelity",
-          "Iago uses it to make Othello believe Desdemona is unfaithful"
+          "Iago uses it to make Othello believe Desdemona is unfaithful",
+          "Iago uses it as false evidence",
+          "it is false evidence of infidelity"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -379,7 +395,9 @@
           "he takes his own life",
           "Othello commits suicide",
           "he commits suicide",
-          "he ends his own life"
+          "he ends his own life",
+          "kills himself",
+          "he stabs himself"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -424,7 +442,8 @@
           "the audience knows something a character does not",
           "audience knowledge exceeds character knowledge",
           "when the audience knows something the characters do not know",
-          "when the audience knows more than the characters"
+          "when the audience knows more than the characters",
+          "the audience knows more than the characters"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -514,7 +533,8 @@
           "a character speaks private thoughts aloud",
           "a private stage speech revealing thoughts",
           "a speech revealing a character's private thoughts when alone on stage",
-          "a speech in which a character expresses their inner thoughts aloud"
+          "a speech in which a character expresses their inner thoughts aloud",
+          "a character speaking their thoughts aloud while alone"
         ],
         "normalization": {
           "ignoreCase": true,
