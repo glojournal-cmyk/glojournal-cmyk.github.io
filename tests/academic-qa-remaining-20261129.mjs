@@ -161,3 +161,27 @@ for(const q of nov26Qs){
 }
 assert.equal(checks-nov26Start,176);
 console.log(JSON.stringify({nov26Questions:32,nov26Checks:checks-nov26Start}));
+
+const french5Start=checks;
+const french5Jobs=[
+ ['fr-y8-s02-weather-activities-and-opinions',/0350-c-est$/,['it was','these are']],
+ ['fr-y8-s05-town-time-and-aller',/0606-au-college$/,['at university','in primary school']],
+ ['fr-y8-s03-home-family-and-descriptions',/(0381-where-do-you-live|0060-ou-habites-tu-restore)$/,['Où habitez-tu ?','Où habite-vous ?']],
+ ['fr-y8-s24-numbers-and-age',/(1215-how-old-are-you|0477-quel-age-as-tu-restore)$/,['Quel âge avez-tu ?','Quel âge as-vous ?']],
+ ['fr-y8-s11-master-vocabulary',/(0923-did-you-return-there|0331-vous-etes-retournes-la-bas-restore)$/,['Tu as retourné là-bas ?','Vous est retourné là-bas ?']],
+ ['fr-y9-a1-five-tense-checkpoint',/024-translate-into-french-next-year-i-will-vis$/,["Je visitais Paris l'année prochaine.","J'ai visité Paris l'année prochaine."]],
+ ['fr-y9-a1-five-tense-checkpoint',/030-translate-into-french-she-used-to-do-her-h$/,["Elle fait ses devoirs après l'école.","Elle fera ses devoirs après l'école."]]
+];
+let french5Count=0;
+for(const [topic,re,bad] of french5Jobs){
+ for(const q of JSON.parse(read('content/topics/'+topic+'.json')).questions.filter(q=>re.test(q.id))){
+  french5Count++;
+  for(const f of markers){
+   for(const input of q.answer.accepted)ck(f(q,input,'french',{}).ok,q.id+' | '+input);
+   for(const input of [...bad,'asdfgh'])ck(!f(q,input,'french',{}).ok,q.id+' | '+input);
+  }
+ }
+}
+assert.equal(french5Count,10);
+assert.equal(checks-french5Start,228);
+console.log(JSON.stringify({french5Count,french5Checks:checks-french5Start}));
