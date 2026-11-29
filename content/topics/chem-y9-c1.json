@@ -1929,38 +1929,30 @@
       "topicId": "chem-y9-c1",
       "topic": "Development of the Periodic Table — Newlands and Mendeleev",
       "format": "spelling_restore",
-      "prompt": "Complete the missing chemistry wording.",
+      "prompt": "Complete the missing scientific wording: elements in the modern periodic table are arranged by increasing ...",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "modern periodic ordering"
+          "atomic number"
         ],
-        "reviewedEquivalents": [
-          "modern periodic table",
-          "order of increasing atomic number",
-          "increasing proton number"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "masked": "m__e__ _e___d__ _r___i__"
+        "masked": "a__m__ _u___r"
       },
       "feedback": {
-        "short": "organisation refined using atomic number and electronic structure",
+        "short": "atomic number",
         "steps": [
-          "Key idea: modern periodic ordering.",
-          "organisation refined using atomic number and electronic structure",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: modern periodic ordering"
+          "The modern periodic table is arranged in order of increasing atomic number (number of protons)."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "modern periodic ordering → organisation refined using atomic number and electronic structure"
+        "remember": "Atomic number determines the order of elements."
       },
       "task": {
         "label": "RESTORE",
-        "instruction": "Use the clue and restore the complete scientific wording."
+        "instruction": "Restore the masked scientific term."
       },
       "preview": true,
       "ordinary": true
