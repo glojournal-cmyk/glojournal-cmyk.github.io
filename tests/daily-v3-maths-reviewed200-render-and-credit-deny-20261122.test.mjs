@@ -67,3 +67,17 @@ test('renderer QA is strictly structural: no academic or scoring approval can be
  assert.equal(bank.questions.filter(q=>q.academicQA==='approved'||q.approvedForDaily===true).length,0);
  assert.equal(bank.questions.filter(q=>q.independentGradeCalibrated===true).length,0);
 });
+
+test('upgraded bank notation renders without loss of mathematical meaning',()=>{
+  assert.match(latexMathML(String.raw`\sqrt[3]{8}`),/<mroot><mrow><mn>8<\/mn><\/mrow><mrow><mn>3<\/mn><\/mrow><\/mroot>/);
+  assert.match(latexMathML(String.raw`\sqrt{9}`),/<msqrt>/);
+  assert.throws(()=>latexMathML(String.raw`\sqrt[3{8}`));
+  assert.throws(()=>latexMathML(String.raw`\sqrt[]{8}`));
+  assert.match(latexMathML(String.raw`n\equiv3\pmod{4}`),/<mtext>mod<\/mtext>/);
+  assert.match(latexMathML(String.raw`\min(5,b)=2,\max(5,b)=5`),/<mi mathvariant="normal">min<\/mi>/);
+  assert.match(latexMathML(String.raw`1+\cdots+10`),/⋯/);
+  assert.match(latexMathML(String.raw`9.2405\ldots`),/…/);
+  assert.match(latexMathML(String.raw`\lfloor18/8\rfloor`),/⌊.*⌋/);
+  assert.throws(()=>latexMathML(String.raw`\evil{8}`));
+  assert.throws(()=>latexMathML('a&b'));
+});
