@@ -1683,38 +1683,35 @@
       "topicId": "bio-y9-b7",
       "topic": "DNA and the genome; DNA structure",
       "format": "typed_exact",
-      "prompt": "Name the biological term described below.",
+      "prompt": "What is the name for a sequence of three bases in mRNA that specifies an amino acid or a stop signal?",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "three-base code"
-        ],
-        "reviewedEquivalents": [
-          "triplet code",
+          "codon",
           "base triplet",
-          "triplet of bases"
-        ]
+          "triplet",
+          "triplet of bases",
+          "three-base code",
+          "triplet code"
+        ],
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "text": "a sequence of three DNA bases that codes for an amino acid"
+        "text": "Genetic code — mRNA"
       },
       "feedback": {
-        "short": "a sequence of three DNA bases that codes for an amino acid",
+        "short": "codon",
         "steps": [
-          "Key idea: three-base code.",
-          "a sequence of three DNA bases that codes for an amino acid",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: three-base code"
+          "A codon is a sequence of three mRNA bases that specifies an amino acid or a stop signal. The corresponding DNA sequence is called a base triplet."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "three-base code → a sequence of three DNA bases that codes for an amino acid"
+        "remember": "A codon is a sequence of three mRNA bases that specifies an amino acid or a stop signal. The corresponding DNA sequence is called a base triplet."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
