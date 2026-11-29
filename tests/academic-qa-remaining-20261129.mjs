@@ -780,6 +780,17 @@ for(const q of JSON.parse(read('assessment/physics-nov26-20261113.json')).groups
 assert.equal(checks-practicalExtraStart,728);
 console.log(JSON.stringify({practicalExtraQuestions:38,practicalExtraChecks:checks-practicalExtraStart}));
 
+/* Whole Physics bank audit: all 200 model/unknown/denial answers and every MC option. */
+const physicsWholeCases={"phys-nov26-i02":[["same mass of water and same starting temperature",[true,true]],["same water volume; same mass of water",[true,false]],["same beaker size; same cooling time",[true,true]]],"phys-nov26-i04":[["180 - 60.3",[false,false]],["80 - 60.30",[true,false]],["19.7 °C; final answer is 29.7 °C",[false,false]]],"phys-nov26-i11":[["80 - 68.4",[true,false]],["1.16 °C/min; final answer is 2 °C/min",[false,false]]],"phys-nov26-i12":[["Newspaper falls by 26.9°C. Bubble wrap falls by 19.7°C. Uninsulated falls by 11.6°C.",[false,false,false,false]],["Uninsulated falls by 26.9°C. Newspaper falls by 19.7°C. Bubble wrap falls by 11.6°C.",[true,true,true,false]]],"phys-nov26-i32":[["(20 + 22 + 21) ÷ 3",[true,false]],["21°C",[false,true]],["121°C",[false,false]]],"phys-nov26-i33":[["20 / 10",[false,true,false]],["2°C/min",[false,false,true]],["12°C/min",[false,false,false]]],"phys-nov26-i34":[["68.4 − 60.3",[true,false,false]],["8.1°C",[false,true,false]],["Bubble wrap retains a higher temperature",[false,false,true]]],"phys-nov26-r06":[["175 / 25",[false,false,false]],["3 g/cm³; final answer is 4 g/cm³",[false,false,false]]],"phys-nov26-r11":[["150 - 31",[false,false]],["19 cm³; final answer is 29 cm³",[false,false]]],"phys-nov26-r33":[["90 ÷ 30",[false,true,false]],["3 g/cm³",[false,false,true]],["13 g/cm³",[false,false,false]]],"phys-nov26-r38":[["(2.4 + 2.5 + 2.6) / 3",[true,false,false]],["2.5 g/cm³",[false,true,false]],["Repeats reduce random error",[false,false,true]]],"phys-nov26-r39":[["98 − 62",[true,false,false,false]],["40 cm³",[false,true,false,false]],["0.9 g/cm³",[false,false,false,true]]],"phys-nov26-d11":[["It floats because 800 is greater than 1000 in water",[false,false,false]],["It floats because its density is less than water",[false,false,true]]],"phys-nov26-d13":[["The ring is not pure gold because its density is higher than gold",[false,false,false,false]],["The ring is not pure gold because its density is below that of pure gold",[false,false,false,true]]]};
+const physicsWholeStart=checks;
+for(const q of JSON.parse(read('assessment/physics-nov26-20261113.json')).groups.flatMap(g=>g.questions)){
+ for(const [v,p] of physicsWholeCases[q.id]||[])for(const input of [v,v.toUpperCase().replaceAll(' ','  ')])ck(grade(q,input).pointResults.every((x,i)=>x===p[i])&&grade(q,input).pointResults.length===p.length,q.id+' | '+input);
+ for(const [v,e] of [[q.modelAnswer,1],['I do not know',0],[q.modelAnswer+' is wrong',0]])ck(grade(q,v).credit===e,q.id+' | whole-bank '+v);
+ if(q.answer.mode==='choice')for(const v of q.options)ck(grade(q,v).credit===(q.answer.accepted.includes(v)?1:0),q.id+' | MC option '+v);
+}
+assert.equal(checks-physicsWholeStart,980);
+console.log(JSON.stringify({physicsWholeQuestions:200,physicsWholeChecks:908,physicsEdgeQuestions:14,physicsEdgeChecks:72}));
+
 /* Evidence export, never a substitute for the 29 Nov source audit register. */
 const priorRegister=fs.readFileSync('qa-reports/reported-question-corrections-20261124.csv','utf8');
 const priorIds=new Set(priorRegister.split(/\r?\n/).slice(1).filter(Boolean).map(line=>line.split(',')[0]));
