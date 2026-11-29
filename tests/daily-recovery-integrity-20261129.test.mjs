@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {prepareUnopenedRecovery,reconcileRecoveredTaskHistory,recordRecoveryAnswer,UNOPENED_FALLBACK_TASKS} from '../assets/recovery-task-ledger-20261017.js';
+import {prepareUnopenedRecovery,reconcileRecoveredTaskHistory,recordRecoveryAnswer,matchesAssignedPracticeEvidence,UNOPENED_FALLBACK_TASKS} from '../assets/recovery-task-ledger-20261017.js';
 const today='2026-11-29',date='2026-11-28';
 const ids=['latin-vocab','french-vocab','latin-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
 const canonical=ids.map(id=>({id,target:id.endsWith('-vocab')?30:10,assignedSubject:'latin',assignedTopic:'stage-1-vocabulary',assignedYear:9,progress:0,done:false}));
@@ -83,4 +83,28 @@ test('Recovery modal cannot infer missed-day assignment from today’s untagged 
  const s=read('quest-recovery-20261011.js');
  assert.doesNotMatch(s,/let next=reclaimRedirectedRecovery\(original\)/);
  assert.ok(s.includes('entry.dailyTaskId===taskId&&matchesAssignedPracticeEvidence(entry,task,taskId)'));
+});
+
+test('supply blocked task remains in denominator but cannot receive recovery credit',()=>{
+ const plan=canonical.map(t=>t.id==='latin-standard'?{...t,assignedTopic:null,assignedSubject:null,supplyBlocked:true}:t);
+ const prepared=prepareUnopenedRecovery({dailyLog:{}},date,today,plan);
+ assert.equal(prepared.created,true);
+ assert.equal(prepared.state.dailyLog[date].total,10);
+ const out=recordRecoveryAnswer(prepared.state,{today,date,taskId:'latin-standard',questionId:'q1',correct:true});
+ assert.equal(out.accepted,false);assert.equal(out.state,prepared.state);
+ const log=reconcileRecoveredTaskHistory({...prepared.state,recoveryTaskByDay:{[date]:{'latin-standard':{completed:true,items:{q1:true},originalCount:0}}}},prepared.state.dailyLog);
+ assert.equal(log[date].tasks.find(t=>t.id==='latin-standard').progress,0);
+});
+test('completion flags alone cannot amplify one correct answer into ten',()=>{
+ const {state}=prepareUnopenedRecovery({dailyLog:{}},date,today,canonical);
+ const log=reconcileRecoveredTaskHistory({...state,recoveryTaskByDay:{[date]:{'latin-standard':{completed:true,items:{q1:true},originalCount:0,totalNeeded:10}}}},state.dailyLog);
+ const task=log[date].tasks.find(t=>t.id==='latin-standard');
+ assert.equal(task.progress,1);assert.equal(task.done,false);
+});
+test('completed session matcher requires explicit task, year, topic and subject',()=>{
+ const task=canonical.find(t=>t.id==='latin-standard');
+ const entry={questionId:'q',correct:true,formal:true,dailyTaskId:task.id,year:9,topicId:task.assignedTopic,subject:task.assignedSubject};
+ assert.equal(matchesAssignedPracticeEvidence(entry,task,task.id),true);
+ for(const extra of [{dailyTaskId:null},{topicId:'other'},{year:8},{subject:'french'},{repair:true}])
+ assert.equal(matchesAssignedPracticeEvidence({...entry,...extra},task,task.id),false);
 });
