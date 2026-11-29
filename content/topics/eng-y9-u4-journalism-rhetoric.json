@@ -20,7 +20,8 @@
         "accepted": [
           "a writer's position attitude or perspective on an issue",
           "the writer's opinion or perspective",
-          "a position or attitude"
+          "a position or attitude",
+          "the writer's point of view"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -111,7 +112,8 @@
           "a question not requiring an answer",
           "a question asked without expecting an answer",
           "a question asked for effect not for an answer",
-          "a question that does not require an answer"
+          "a question that does not require an answer",
+          "a question that does not expect an answer"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -156,7 +158,9 @@
           "a brief story used as an example",
           "a short illustrative story",
           "a brief personal story illustrating a point",
-          "a short account of an incident used as an example"
+          "a short account of an incident used as an example",
+          "a short story used to support a point",
+          "a brief personal story used as an example"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -201,7 +205,9 @@
           "words designed to create emotion",
           "emotionally charged language",
           "language intended to make the audience feel something",
-          "words used to evoke an emotional response"
+          "words used to evoke an emotional response",
+          "language chosen to create an emotional response",
+          "words that provoke emotion"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -246,7 +252,9 @@
           "addressing the reader directly",
           "using you to address the audience",
           "speaking directly to the audience",
-          "addressing the reader using the second person"
+          "addressing the reader using the second person",
+          "speaking directly to the reader",
+          "using you to address the reader"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -336,7 +344,9 @@
           "an instruction or appeal for action",
           "a request that readers act",
           "urging the reader to take action",
-          "a request for the audience to do something"
+          "a request for the audience to do something",
+          "telling the audience to do something",
+          "urging readers to take action"
         ],
         "normalization": {
           "ignoreCase": true,
