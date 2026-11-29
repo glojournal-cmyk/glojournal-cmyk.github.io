@@ -46,3 +46,23 @@ test('Live Maths Daily page is fail-closed, never imports Scholar state or write
  assert.doesNotMatch(js,/\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|__luxStore|bumpDaily|award\(/);
  assert.doesNotMatch(html,/__luxStore|bumpDaily|localStorage|indexedDB|MathJax|cdn\.jsdelivr/);
 });
+
+test('upgraded intake rejects unpinned file bytes, even with forged approval metadata',async()=>{
+ const {loadUpgradedMathsPreview}=await import('../assets/math-study/upgraded-bank-intake.mjs');
+ const raw=new TextEncoder().encode(JSON.stringify({runtimeEligibleCount:200,academicQA:'approved'})).buffer;
+ await assert.rejects(loadUpgradedMathsPreview({bank:raw,manifest:raw,schedule:raw,day:'2026-11-30'}),/SHA256 mismatch/);
+ await assert.rejects(loadUpgradedMathsPreview({}),/Invalid .* bytes/);
+});
+test('upgraded file picker is QA-only; never substitutes for the formal student intake',()=>{
+ assert.ok(html.includes('?qa=1&amp;bank=upgraded'));
+ assert.ok(js.includes("params.get('bank')==='upgraded'"));
+ assert.ok(js.includes("import('./upgraded-bank-intake.mjs')"));
+ const intake=read('assets/math-study/upgraded-bank-intake.mjs');
+ assert.ok(intake.includes('runtimeEligibleCount:0'));
+ assert.ok(intake.includes('mathDailyEnabled:false'));
+ assert.ok(intake.includes('academicQA:\'pending\''));
+ assert.doesNotMatch(intake,/\\blocalStorage\\b|\\bsessionStorage\\b|\\bindexedDB\\b|bumpDaily|award\\(/);
+ const student=read('assets/math-study/daily-v31-student.js');
+ assert.ok(student.includes("['qa','recover'"));
+ assert.ok(!student.includes('upgraded-bank-intake.mjs'));
+});
