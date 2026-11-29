@@ -25,7 +25,11 @@
           "Owen, Sassoon",
           "Sassoon, Owen",
           "Wilfred Owen, Siegfried Sassoon",
-          "Siegfried Sassoon, Wilfred Owen"
+          "Siegfried Sassoon, Wilfred Owen",
+          "Wilfred Owen & Siegfried Sassoon",
+          "Siegfried Sassoon & Wilfred Owen",
+          "Owen & Sassoon",
+          "Sassoon & Owen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -70,7 +74,9 @@
           "descriptive language creating an image",
           "language that appeals to imagination or senses",
           "language that creates a picture in the reader's mind or appeals to the senses",
-          "language appealing to the senses"
+          "language appealing to the senses",
+          "language that creates a picture in the reader's mind",
+          "descriptive language creating a picture"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -160,7 +166,8 @@
           "comparison using like or as",
           "a comparison with like or as",
           "comparing two things using like or as",
-          "a comparison between two things using like or as"
+          "a comparison between two things using like or as",
+          "using like or as to compare two things"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -207,7 +214,9 @@
           "giving human qualities to nonhuman things",
           "when a non-human thing is given human qualities",
           "giving human characteristics to non-human things",
-          "attributing human qualities to an object or animal"
+          "attributing human qualities to an object or animal",
+          "giving human qualities to an object",
+          "giving human qualities to something that is not human"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -298,7 +307,9 @@
           "a 14 line poetic form",
           "a poem with fourteen lines",
           "a poem with 14 lines",
-          "a fourteen line poem"
+          "a fourteen line poem",
+          "a 14-line poem",
+          "a poem of 14 lines"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -388,7 +399,9 @@
           "a sentence continuing across a line break",
           "run-on lineation",
           "a sentence running from one line into the next without a strong pause",
-          "when a phrase continues onto the next line without a pause"
+          "when a phrase continues onto the next line without a pause",
+          "when a sentence runs onto the next line",
+          "a sentence continuing past a line break"
         ],
         "normalization": {
           "ignoreCase": true,
