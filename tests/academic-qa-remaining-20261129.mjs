@@ -347,7 +347,8 @@ for(const q of tenthQs){
  }
  for(const [v,n] of cases)ck(grade(q,v).matched===n,q.id+' | '+v);
 }
-assert.equal(checks-tenthStart,458);
+// 458 original cases plus 80 independently checked, context-valid concise answers.
+assert.equal(checks-tenthStart,538);
 console.log(JSON.stringify({tenthQuestions:18,tenthChecks:checks-tenthStart}));
 
 /* Eleventh follow-up: reviewed chromatography propositions. */
