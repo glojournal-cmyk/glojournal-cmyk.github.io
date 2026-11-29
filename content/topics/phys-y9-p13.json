@@ -3155,19 +3155,32 @@
         "reviewedParts": [
           [
             "energy",
-            "total energy"
+            "total energy",
+            "total energy is conserved",
+            "energy is conserved",
+            "the total energy of the system is conserved"
           ],
           [
             "transferred",
             "transferred between stores",
-            "transferred to other stores"
+            "transferred to other stores",
+            "energy is transferred",
+            "energy is transferred between stores",
+            "energy is transferred rather than destroyed",
+            "energy is not destroyed but transferred",
+            "it is transferred"
           ],
           [
             "thermal",
             "thermal energy store",
             "thermal store",
             "internal energy",
-            "internal energy store"
+            "internal energy store",
+            "the thermal energy store of the surroundings increases",
+            "the internal energy of the surroundings increases",
+            "the thermal store of the surroundings increases",
+            "the thermal energy store",
+            "the internal energy store"
           ]
         ],
         "totalMarks": 3,
