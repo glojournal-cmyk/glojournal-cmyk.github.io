@@ -159,7 +159,7 @@ async function inspect(name,browserType){
    assert.equal(await page.evaluate(()=>localStorage.getItem('lux-scholar-garden-v1')),initial.attempts);
   }
   assert.deepEqual(errors,[]);
-  results.push({browser:name,pass:true,upgradedTamperRejected:true,upgradedPositive,,firstQuestion:source.questions[0].id,
+  results.push({browser:name,pass:true,upgradedTamperRejected:true,upgradedPositive,firstQuestion:source.questions[0].id,
     secondQuestion:source.questions[1].id,nativeOfflineMathML:true,storageUnchanged:true});
  }catch(e){
   await page.screenshot({path:out+'/'+name+'-failed.png',fullPage:true}).catch(()=>{});
