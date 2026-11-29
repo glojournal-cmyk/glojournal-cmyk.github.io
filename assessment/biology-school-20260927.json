@@ -279,13 +279,23 @@
         "accepted": [
           "0.75 mm",
           "0.750 mm",
-          "0.75 millimetres"
+          "0.75 millimetres",
+          "0.75 millimeters",
+          "0.750 millimeters",
+          "0.750 millimetres",
+          "0.75 millimetre",
+          "0.75 millimeter"
         ],
         "normalization": {},
         "numericFinalForms": [
           "0.75 mm",
           "0.750 mm",
-          "0.75 millimetres"
+          "0.75 millimetres",
+          "0.75 millimeters",
+          "0.750 millimeters",
+          "0.750 millimetres",
+          "0.75 millimetre",
+          "0.75 millimeter"
         ]
       },
       "modelAnswer": "0.75 mm",
@@ -304,12 +314,20 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "4 nm",
-          "4 nanometres"
+          "4 nanometres",
+          "4 nanometers",
+          "4 nanometre",
+          "4 nanometer",
+          "4.0 nm"
         ],
         "normalization": {},
         "numericFinalForms": [
           "4 nm",
-          "4 nanometres"
+          "4 nanometres",
+          "4 nanometers",
+          "4 nanometre",
+          "4 nanometer",
+          "4.0 nm"
         ]
       },
       "modelAnswer": "4 nm",
@@ -1282,13 +1300,31 @@
         "accepted": [
           "8",
           "8 rounds",
-          "eight"
+          "eight",
+          "8 divisions",
+          "eight rounds",
+          "eight divisions",
+          "8 rounds of division",
+          "eight rounds of division",
+          "256 = 2^8 so 8 rounds",
+          "256 = 2⁸ so 8 rounds",
+          "2^8 = 256, so 8 rounds",
+          "2⁸ = 256, so 8 rounds"
         ],
         "normalization": {},
         "numericFinalForms": [
           "8",
           "8 rounds",
-          "eight"
+          "eight",
+          "8 divisions",
+          "eight rounds",
+          "eight divisions",
+          "8 rounds of division",
+          "eight rounds of division",
+          "256 = 2^8 so 8 rounds",
+          "256 = 2⁸ so 8 rounds",
+          "2^8 = 256, so 8 rounds",
+          "2⁸ = 256, so 8 rounds"
         ]
       },
       "modelAnswer": "8",
