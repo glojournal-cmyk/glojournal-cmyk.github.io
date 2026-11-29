@@ -256,6 +256,17 @@ function reviewedMark(q, input, model) {
  }
  const plain = s => s.normalize('NFKC').replace(/−/g, '-').replace(/[’‘]/g, "'").trim().replace(/[.!?]$/, '').trim();
  if (a.reviewOnly) return {ok:false,score:0,total:0,reviewOnly:true,model:a.modelAnswer||model,errorKind:'review',accentOnly:false};
+
+ // Audited one-mark formulae, SI units and definitions. Match complete responses,
+ // never a substring or a token-overlap score. Symbols retain their case.
+ if (a.strictScienceForms) {
+  const f=a.strictScienceForms;
+  const supers={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+  const base=s=>String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,v=>'^'+[...v].map(c=>supers[c]).join('')).replace(/½/g,'1/2').normalize('NFKC').replace(/⁄/g,'/').replace(/[−–]/g,'-').replace(/[’‘]/g,"'").trim().replace(/[.!?]+$/,'').trim();
+  const notation=s=>{let v=base(s).replace(/×|·|⋅/g,'*');return f.compact?v.replace(/\s+/g,''):v.replace(/\s+/g,' ').replace(/\s*\/\s*/g,'/');};
+  const prose=s=>base(s).toLowerCase().replace(/[,;]/g,' ').replace(/\s+/g,' ').trim();
+  return mark((f.notation||[]).some(x=>notation(x)===notation(text))||(f.prose||[]).some(x=>prose(x)===prose(text)));
+ }
  if (a.reviewedParts) {
   const answers=text.split(/\r?\n|\|/).map(s=>s.replace(/^\s*\d+[.)]\s+/,'').trim()).filter(Boolean);
   const norm=s=>plain(s).replace(/[–−]/g,'-').replace(/\s+/g,' ').trim();
