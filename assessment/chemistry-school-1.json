@@ -7460,10 +7460,10 @@
         ],
         "points": [
           {
-            "label": "two Rf values match",
+            "label": "B may contain two of the same dyes as A",
             "alternatives": [
-              "two Rf values match",
-              "same two dyes may"
+              "same two dyes may",
+              "B may contain two of the same dyes as A"
             ]
           },
           {
@@ -7476,7 +7476,7 @@
         ],
         "modelAnswer": "B may contain the same two dyes as A because two Rf values match. B has at least one additional separated component at Rf 0.45.",
         "markPoints": [
-          "two Rf values match",
+          "B may contain two of the same dyes as A",
           "additional component 0.45"
         ],
         "markPointAlternatives": [
@@ -7491,7 +7491,7 @@
       },
       "modelAnswer": "B may contain the same two dyes as A because two Rf values match. B has at least one additional separated component at Rf 0.45.",
       "markKeywords": [
-        "two Rf values match",
+        "B may contain two of the same dyes as A",
         "additional component 0.45"
       ],
       "hint": "Matching values suggest a shared component, while the extra spot adds evidence of another.",
@@ -9405,10 +9405,7 @@
             "label": "Gap represents an undiscovered element",
             "alternatives": [
               "gap undiscovered element",
-              "gap not discovered",
-              "space not discovered",
-              "gap not found",
-              "space not found"
+              "The gap represented an undiscovered element"
             ]
           },
           {
@@ -9982,7 +9979,7 @@
               "at least three components",
               "at least 3 components",
               "at least three dyes",
-              "at least three spots"
+              "At least three components"
             ]
           },
           {
