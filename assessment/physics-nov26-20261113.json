@@ -7336,7 +7336,10 @@
                 "alternatives": [
                   "The water loses thermal energy over the five minutes."
                 ],
-                "patterns": [],
+                "patterns": [
+                  "^\\s*(?:the )?water loses thermal energy(?: over the five minutes)?[.!]?\\s*$",
+                  "^\\s*thermal energy is transferred (?:out of|from) the water(?: to (?:the )?surroundings)?[.!]?\\s*$"
+                ],
                 "variants": []
               }
             ]
@@ -7709,7 +7712,8 @@
                   "Read displaced water in a measuring cylinder; it equals rock volume."
                 ],
                 "patterns": [
-                  "(?=.*(?:measuring cylinder))(?=.*(?:volume)).*"
+                  "(?=.*(?:measuring cylinder))(?=.*(?:volume)).*",
+                  "^\\s*read displaced water in a measuring cylinder[.!]?\\s*$"
                 ]
               }
             ]
