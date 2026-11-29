@@ -69,7 +69,9 @@ export function selectDiverseRecoveryQuestions(fresh,loaded,options={},rank,prog
  // select enough distinct concepts BEFORE it removes repeated variants.
  const strictYear8ScienceMastery=Number(year)===8&&mode==='mastery'&&
    ['biology','chemistry','physics'].includes(subject);
- const distinctConcepts=strictLatin||strictYear8ScienceMastery;
+ const frenchPractice=subject==='french'&&Number(year)===8&&
+   ['standard','quick','mastery','year8long'].includes(mode);
+ const distinctConcepts=strictLatin||strictYear8ScienceMastery||frenchPractice;
  const excludedFamilies=new Set(distinctConcepts?[...excluded.ids].map(id=>byId.get(id))
    .filter(Boolean).map(family):[]);
  const reviewIds=mode==='mistakes'&&Array.isArray(reviewQuestionIds)&&reviewQuestionIds.length?new Set(reviewQuestionIds):null;

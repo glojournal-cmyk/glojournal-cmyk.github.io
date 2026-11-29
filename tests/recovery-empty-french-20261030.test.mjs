@@ -43,7 +43,7 @@ test('ordinary practice and review tasks do not silently cross assigned topics',
 });
 test('the Recovery screen loads Year 8 alternatives and never auto-caps a missed-day task',()=>{
  const script=fs.readFileSync(new URL('../assets/study._subject.practise-y8fix-20260920.js',import.meta.url),'utf8');
- assert.match(script,/fallbackIds=new Set\(/);
+ assert.match(script,/loadFrenchRecoveryBank\(\{catalog:I/);
  assert.match(script,/assignment&&N===8&&e==='french'/);
  assert.match(script,/dailyQuestionShortage/);
  assert.doesNotMatch(script,/target:progress,progress,done:true,cappedBecauseQuestionBankExhausted:true/);
@@ -103,4 +103,69 @@ test('404 fallback and French Recovery route share the same app singleton as Hom
    assert.ok(page.includes(canonical),name+' must use Home app singleton');
    assert.equal([...page.matchAll(/\/assets\/index-BLVOhKhN\.js\?v=[^"'<>\s]+/g)].every(m=>m[0]===canonical),true);
  }
+});
+
+test('27 November French Recovery expands beyond exhausted topics and credits the original date', async()=>{
+ const {loadFrenchRecoveryBank}=await import('../assets/french-recovery-bank-20261129.js');
+ const {recordRecoveryAnswer}=await import('../assets/recovery-task-ledger-20261017.js');
+ const topicIds=['fr-y8-s01-quick-rules','fr-y8-s28-french-speaking-school-life-reading'];
+ const banks=topicIds.map(id=>JSON.parse(fs.readFileSync(new URL('../content/topics/'+id+'.json',import.meta.url),'utf8')));
+ const catalog=JSON.parse(fs.readFileSync(new URL('../content/catalog.json',import.meta.url),'utf8')).topics;
+ const date='2026-11-27',today='2026-11-29',id='y8-standard-a',topicId=topicIds[0];
+ const task={id,assignedTopic:topicId,assignedSubject:'french',assignedYear:8,target:10,progress:0};
+ const state={today,daily:[{...task,progress:4}],dailyLog:{[date]:{tasks:[task]}},
+   seenCorrect:Object.fromEntries(banks[0].questions.slice(2).map(q=>[q.id,1]))};
+ const options={state,date,taskId:id,subject:'french',year:8,topicId,size:10,mode:'standard'};
+ const picked=rows=>selectDiverseRecoveryQuestions([],rows,options,rank,progression);
+ assert.equal(picked(banks[0].questions).length,2);
+ const calls=[],before=JSON.stringify(state);
+ const run=extra=>loadFrenchRecoveryBank({catalog:catalog.filter(t=>topicIds.includes(t.topicId)||t.status==='preview'),
+   topicId,needed:10,active:()=>true,pick:picked,readTopic:async key=>{
+     calls.push(key);
+     if(key===topicIds[1]&&!extra)throw Error('offline');
+     return banks.find(t=>t.topicId===key);
+   }});
+ const offline=await run(false);
+ assert.equal(offline.failed,true);
+ assert.equal(picked(offline.rows).length,2);
+ const loaded=await run(true),questions=picked(loaded.rows);
+ assert.equal(loaded.failed,false);
+ assert.equal(JSON.stringify(state),before);
+ assert.deepEqual(calls,[...topicIds,...topicIds]);
+ assert.equal(questions.length,10);
+ assert.equal(questions.filter(q=>q.topicId===topicId).length,2);
+ assert.equal(new Set(questions.map(q=>q.conceptId)).size,10);
+ let saved=state;
+ for(const [i,q] of questions.entries()){
+   const mark=correct=>recordRecoveryAnswer(saved,{today,date,taskId:id,questionId:q.id,correct}).state;
+   if(i===0){saved=mark(false);assert.equal(saved.dailyLog[date].tasks[0].progress,0)}
+   saved=mark(true);
+   saved=mark(true);
+   assert.equal(saved.dailyLog[date].tasks[0].progress,i+1);
+   assert.equal(saved.dailyLog[date].tasks[0].done,i===9);
+   saved=JSON.parse(JSON.stringify(saved));
+ }
+ assert.deepEqual(saved.daily,state.daily);
+});
+
+test('a full assigned topic loads alone and unsupported question rows cannot fill a shortage',async()=>{
+ const {loadFrenchRecoveryBank}=await import('../assets/french-recovery-bank-20261129.js');
+ const a={topicId:'assigned',subject:'french',year:8,status:'enabled'},b={...a,topicId:'other'};
+ const catalog=[a,b,{...b,topicId:'latin',subject:'latin'},{...b,topicId:'future',year:9},
+   {...b,topicId:'locked',gated:true},{...b,topicId:'draft',status:'preview'}];
+ const row={id:'good',topicId:a.topicId,status:'enabled'};
+ const invalid=[{formal:false},{dailyEligible:false},{preview:true},{scaffolded:true},{_repair:true},
+   {topicId:'wrong'},{status:'disabled'}].map((patch,i)=>({...row,id:'bad'+i,...patch}));
+ const calls=[];
+ const readTopic=async id=>{
+   calls.push(id);
+   return id===a.topicId?{...a,questions:[...invalid,row]}:{...b,year:9,questions:[row]};
+ };
+ const options={catalog,topicId:a.topicId,active:()=>true,pick:rows=>rows,readTopic};
+ assert.deepEqual((await loadFrenchRecoveryBank({...options,needed:1})).rows,[row]);
+ assert.deepEqual(calls,[a.topicId]);
+ const insufficient=await loadFrenchRecoveryBank({...options,needed:10});
+ assert.deepEqual(insufficient.rows,[row]);
+ assert.equal(insufficient.failed,true);
+ assert.deepEqual(calls,[a.topicId,a.topicId,b.topicId]);
 });
