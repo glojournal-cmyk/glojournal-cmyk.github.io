@@ -555,6 +555,14 @@
     return result(p);
   }
   mark=function(q,value){
+    // Reject explicit repudiation of a complete chemistry rubric answer, not ordinary negative science.
+    if(/^chem-/.test(q.id||'')&&q.answer?.mode==='chemistry_rubric'){
+      const canon=s=>String(s??'').normalize('NFKC').replace(/[−–—]/g,'-').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
+      const raw=canon(value),suffix=/\s+(?:is wrong|is incorrect|is false)$/;
+      const wholeDenied=/^\s*(?:it is not true that|it is false that|it is incorrect that)\b/i.test(raw)||
+        (suffix.test(raw)&&[q.modelAnswer,...(q.answer.accepted||[])].filter(Boolean).some(m=>canon(raw.replace(suffix,''))===canon(m)));
+      if(wholeDenied){const total=q.answer.points.length;return {...qa29Result(0,total),pointResults:Array(total).fill(false)};}
+    }
     // Reject explicit NOT applied to a complete model without banning valid negative science.
     const rawAnswer=String(value??'').trim();
     const deniedModel=rawAnswer.match(/^not\s+(.+)$/is);
