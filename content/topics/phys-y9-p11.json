@@ -769,36 +769,40 @@
       "topicId": "phys-y9-p11",
       "topic": "Gas pressure and Boyle’s law",
       "format": "mark_points",
-      "prompt": "Define “Boyle's law” precisely.",
+      "prompt": "State Boyle's law, including the conditions under which it applies.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant"
+          "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume"
         ],
+        "modelAnswer": "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume",
         "totalMarks": 1,
-        "modelAnswer": "for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant",
-        "reviewedEquivalents": [
-          "for a fixed mass of gas at constant temperature pressure is inversely proportional to volume",
-          "for a fixed mass of gas at constant temperature pV is constant"
-        ]
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume",
+            "for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant",
+            "for a fixed mass of gas at constant temperature pV is constant",
+            "the pressure of a fixed mass of gas is inversely proportional to its volume at constant temperature",
+            "for a fixed mass of gas at constant temperature the product of pressure and volume is constant",
+            "pressure and volume are inversely proportional for a fixed mass of gas at constant temperature",
+            "at constant temperature the pressure of a fixed mass of gas is inversely proportional to volume",
+            "pV is constant for a fixed mass of gas at constant temperature"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "Boyle's law"
+        "marks": 1
       },
       "feedback": {
-        "short": "for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant",
+        "short": "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume",
         "steps": [
-          "Key idea: Boyle's law.",
-          "for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "Boyle's law → for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant"
+          "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
