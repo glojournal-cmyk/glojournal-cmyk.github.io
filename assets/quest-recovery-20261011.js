@@ -7,7 +7,13 @@ import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
 const DAY_MS=86400000;
-const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
+const fallbackFor=(state,date)=>{
+ if(date<'2026-10-19')return null;
+ try{
+  if(!['latin','french','biology','chemistry','physics'].every(s=>[8,9].every(y=>(getTopicCatalog(s,y)||[]).length)))return null;
+  return buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{});
+ }catch{return null;}
+};
 const dateAt=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*DAY_MS).toISOString().slice(0,10);
 function recoveryRows(state){
  const today=todayKey(),out=[];
@@ -70,7 +76,7 @@ function commitCompletedRecoverySession(input){
   if(!["french","latin","biology","chemistry","physics"].includes(input.subject))return false;
   const current=store.getState(),row=current.dailyLog?.[date];
   const target=row?.tasks?.find(task=>task.id===taskId);
-  if(!target||Number(target.target)<=0||target.done)return false;
+  if(!target||target.supplyBlocked||Number(target.target)<=0||target.done)return false;
   const assignedSubject=target.assignedSubject||target.reviewSubject||target.focusSubject||
     String(target.href||"").match(/^\/study\/(french|latin|biology|chemistry|physics)\/practise/)?.[1];
   if(assignedSubject&&assignedSubject!==input.subject)return false;
@@ -165,7 +171,8 @@ function reclaimRedirectedRecovery(state){
 }
 function backfillDatedFocusEvidence(){
  const original=store.getState(),today=todayKey();
- let next=reclaimRedirectedRecovery(original);
+ // Untagged current-day answers cannot prove a missed-day assignment.
+ let next=original;
  for(let back=1;back<=2;back++){
    const date=dateAt(today,-back);
    const day=next.dailyLog?.[date];
@@ -183,7 +190,7 @@ function backfillDatedFocusEvidence(){
      const task=next.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
      if(!task||task.done||Number(task.progress)>=Number(task.target))continue;
      const matching=entries.filter(entry=>
-       matchesAssignedPracticeEvidence(entry,task,taskId));
+       entry.dailyTaskId===taskId&&matchesAssignedPracticeEvidence(entry,task,taskId));
      // Do not add old partial progress twice when it is already represented
      // by these saved historical answers.
      if(matching.length&&!next.recoveryTaskByDay?.[date]?.[taskId]&&Number(task.progress)>0){
@@ -377,6 +384,7 @@ function mount(){
  label.append(select);host.append(label);
  const list=document.createElement('div');host.append(list);
  function taskLink(task,date){
+   if(task.supplyBlocked)return null;
    // Only link answer-based tasks whose practice route can carry the
    // original task ID and recovery date. No fake credit for garden/game.
    const topic=task.focusTopic||task.assignedTopic||task.reviewTopic;
@@ -433,6 +441,7 @@ function mount(){
      create.addEventListener('click',()=>{
        const current=store.getState(),result=prepareUnopenedRecovery(current,date,todayKey(),fallbackFor(current,date));
        if(result.created)store.setState({dailyLog:result.state.dailyLog});
+       else note.textContent='Recovery plan unavailable: wait until the curriculum is loaded, then reopen Recovery. No credit has been issued.';
      });list.append(create);
    }else{
      if(existing.recoveryFallback){

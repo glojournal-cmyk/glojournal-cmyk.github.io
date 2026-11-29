@@ -1,0 +1,29 @@
+name: Daily recovery integrity regression
+on:
+  pull_request:
+    paths:
+      - 'assets/index-BLVOhKhN.js'
+      - 'assets/recovery-task-ledger-20261017.js'
+      - 'assets/quiz-session-*.js'
+      - 'assets/study._subject.practise-*.js'
+      - 'tests/daily-recovery-integrity-20261129.test.mjs'
+      - '.github/workflows/daily-recovery-integrity-20261129.yml'
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax validation
+        run: |
+          node --check assets/index-BLVOhKhN.js
+          node --check assets/recovery-task-ledger-20261017.js
+          node --check assets/quiz-session-rWAnuDVj.js
+          node --check assets/quiz-session-y8fix-20260920.js
+          node --check assets/study._subject.practise-D_PWgUd7.js
+          node --check assets/study._subject.practise-y8fix-20260920.js
+      - name: Recovery regression
+        run: node --test tests/daily-recovery-integrity-20261129.test.mjs

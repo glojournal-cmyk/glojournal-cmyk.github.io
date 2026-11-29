@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import {addMasteryEvidence,coveredTopic,eligibleFreshQuestions,masteryStage} from '../assets/mastery-v2-20261018.js';
 import {buildYear8DailyV2} from '../assets/year8-daily-v2-20261018.js';
 import {prepareUnopenedRecovery,recordRecoveryAnswer} from '../assets/recovery-task-ledger-20261017.js';
@@ -97,7 +98,10 @@ test('a new learner has ten reachable tasks and one answer credits only its assi
 test('an unopened future day creates ten dated assignments and recovery credits only that day',()=>{
   const state={today:'2026-10-21',daily:[],dailyLog:{'2026-10-17':{date:'2026-10-17',done:10,total:10,tasks:[]}},
     topicStats:{},formalAttemptLog:[],dailyVocabByDay:{}};
-  const plan=buildYear8DailyV2({...state,today:'2026-10-19'},get);
+  // Use actual curriculum, not fictional topic IDs that cannot satisfy source certification.
+  const real=JSON.parse(readFileSync(new URL('../content/catalog.json',import.meta.url),'utf8')).topics;
+  const plan=buildYear8DailyV2({...state,today:'2026-10-19'},(subject,year)=>real.filter(t=>t.subject===subject&&Number(t.year)===year));
+  assert.ok(plan.find(t=>t.id==='y8-standard-a')?.assignedTopic,'real Standard assignment required');
   const prepared=prepareUnopenedRecovery(state,'2026-10-19','2026-10-21',plan);
   assert.equal(prepared.created,true);assert.equal(prepared.state.dailyLog['2026-10-19'].tasks.length,10);
   assert.equal(prepared.state.dailyLog['2026-10-17'].done,10);

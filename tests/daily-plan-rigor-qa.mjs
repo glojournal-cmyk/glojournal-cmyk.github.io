@@ -33,7 +33,9 @@ for(const token of [
 for(const token of [
   'excludeGeneralDaily:!!Y._dailyYear8',
   'yearOverride:sessionYear',
-  'c&&!Y._repair&&c!==`study-session`&&![`y8-practise`,`y8-mastery`].includes(c)&&E(c,1)'
+  'n.ok&&c&&!Y._repair&&Y.formal!==false',
+  '`french-vocab`,`latin-vocab`,`latin-standard`,`y8-standard-a`,`y8-standard-b`',
+  "has('recover')"
 ]) requireToken(quiz,"quiz",token);
 
 for(const token of [
