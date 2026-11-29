@@ -1,0 +1,1934 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "status": "QA_ONLY_HOLD",
+  "sources": [
+    {
+      "path": "qa-staging/math-v311-reviewed-200.json",
+      "sha": "0655fbc1b796bff68f533c060a43339dff6664be"
+    },
+    {
+      "path": "qa-staging/math-simultaneous-8-application-candidates-v2-20261129.json",
+      "sha": "4c06cbbfc53ae81850ad3b256f4afe742574da3e"
+    },
+    {
+      "path": "qa-staging/math-simultaneous-6-mixed-reasoning-candidates-20261129.json",
+      "sha": "243d9112fa071a268fecf92afa51a602b7663ee0"
+    },
+    {
+      "path": "qa-staging/math-simultaneous-q169-172-redesign-v3-20261129.json",
+      "sha": "14ccd6270d86243ce0bec9dd2ce59e72c25b0f01"
+    }
+  ],
+  "replacedIds": [
+    "LUX-MATH-Y9-SIMULTANEOUS-005",
+    "LUX-MATH-Y9-SIMULTANEOUS-006",
+    "LUX-MATH-Y9-SIMULTANEOUS-013",
+    "LUX-MATH-Y9-SIMULTANEOUS-014",
+    "LUX-MATH-Y9-SIMULTANEOUS-017",
+    "LUX-MATH-Y9-SIMULTANEOUS-018",
+    "LUX-MATH-Y9-SIMULTANEOUS-025",
+    "LUX-MATH-Y9-SIMULTANEOUS-026",
+    "LUX-MATH-Y9-SIMULTANEOUS-002",
+    "LUX-MATH-Y9-SIMULTANEOUS-004",
+    "LUX-MATH-Y9-SIMULTANEOUS-021",
+    "LUX-MATH-Y9-SIMULTANEOUS-024",
+    "LUX-MATH-Y9-SIMULTANEOUS-030",
+    "LUX-MATH-Y9-SIMULTANEOUS-032",
+    "LUX-MATH-Y9-SIMULTANEOUS-009"
+  ],
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-001",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-001-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Given $\\begin{cases} 2x+3y=7\\\\ 3x-2y=4\\end{cases}$, calculate $x^2+y$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "3",
+          "errorPath": "Swap the values of x and y in the final expression."
+        },
+        {
+          "id": "B",
+          "latex": "2",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "C",
+          "latex": "5"
+        },
+        {
+          "id": "D",
+          "latex": "1",
+          "errorPath": "Stop after finding y."
+        },
+        {
+          "id": "E",
+          "latex": "7",
+          "errorPath": "Give the first equation’s right-hand side."
+        },
+        {
+          "id": "F",
+          "latex": "50",
+          "errorPath": "Use the first right-hand side as x."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Use $2x+3y=7$ and $3x-2y=4$.",
+        "Multiply the first equation by 2 and the second by 3. Add to eliminate y. This gives 13x=26, hence x=2.",
+        "Substitute into the first equation to get y=(7−2×2)/3=1.",
+        "The requested result is 2²+1 = 5.",
+        "Check both original totals: 2(2) + 3(1) = 7 and 3(2) + (-2)(1) = 4."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-002",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-002-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The lines 3x+4y=17 and 4x−3y=6 intersect at P. Find the squared distance from P to (−1,4).",
+      "options": [
+        {
+          "id": "A",
+          "latex": "20"
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Use 3−1 instead of 3+1: 2²+2²."
+        },
+        {
+          "id": "C",
+          "latex": "16",
+          "errorPath": "Omit vertical displacement."
+        },
+        {
+          "id": "D",
+          "latex": "4",
+          "errorPath": "Omit horizontal displacement."
+        },
+        {
+          "id": "E",
+          "latex": "52",
+          "errorPath": "Add both coordinates instead of subtracting: 4²+6²."
+        },
+        {
+          "id": "F",
+          "latex": "6",
+          "errorPath": "Add absolute displacements rather than squares."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "20",
+      "workedSolutionSteps": [
+        "Elimination gives x=3,y=2.",
+        "Distance squared=(3+1)^2+(2−4)^2=20."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-003",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-003-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Given $\\begin{cases} 4x+5y=31\\\\ 5x-4y=8\\end{cases}$, calculate $x^2+y$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "13",
+          "errorPath": "Swap the values of x and y in the final expression."
+        },
+        {
+          "id": "B",
+          "latex": "4",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "C",
+          "latex": "3",
+          "errorPath": "Stop after finding y."
+        },
+        {
+          "id": "D",
+          "latex": "7",
+          "errorPath": "Give the sum of the coordinates."
+        },
+        {
+          "id": "E",
+          "latex": "1",
+          "errorPath": "Give their difference."
+        },
+        {
+          "id": "F",
+          "latex": "19"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "19",
+      "workedSolutionSteps": [
+        "Use $4x+5y=31$ and $5x-4y=8$.",
+        "Multiply the first equation by 4 and the second by 5. Add to eliminate y. This gives 41x=164, hence x=4.",
+        "Substitute into the first equation to get y=(31−4×4)/5=3.",
+        "The requested result is 4²+3 = 19.",
+        "Check both original totals: 4(4) + 5(3) = 31 and 5(4) + (-4)(3) = 8."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-004",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-004-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The solution of 5x+6y=49 and 6x−5y=10 is also on the line y=mx−6. Find m.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-0.4",
+          "errorPath": "Subtract 6 instead of adding it: (4−6)/5."
+        },
+        {
+          "id": "B",
+          "latex": "2"
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Omit division by 5."
+        },
+        {
+          "id": "D",
+          "latex": "0.8",
+          "errorPath": "Ignore intercept: 4/5."
+        },
+        {
+          "id": "E",
+          "latex": "2.5",
+          "errorPath": "Divide 10 by y=4."
+        },
+        {
+          "id": "F",
+          "latex": "0.5",
+          "errorPath": "Invert the correct ratio."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "2",
+      "workedSolutionSteps": [
+        "Elimination gives x=5,y=4.",
+        "4=5m−6, so m=2."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-005",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-005-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Two adult and three child tickets cost £40; three adult and two child tickets cost £45. A group buys five of each. A 20% discount applies only to adult tickets. Find the total cost in pounds.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "74"
+        },
+        {
+          "id": "B",
+          "latex": "85",
+          "errorPath": "Ignore discount."
+        },
+        {
+          "id": "C",
+          "latex": "68",
+          "errorPath": "Apply 20% to all tickets."
+        },
+        {
+          "id": "D",
+          "latex": "79",
+          "errorPath": "Apply the 20% discount only to the five child tickets: 85−0.2×30=79."
+        },
+        {
+          "id": "E",
+          "latex": "63",
+          "errorPath": "Subtract twice the adult discount."
+        },
+        {
+          "id": "F",
+          "latex": "11",
+          "errorPath": "Report discount rather than total."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "74",
+      "workedSolutionSteps": [
+        "Adding the equations gives a+c=17; subtracting gives a−c=5.",
+        "a=11,c=6. Total=5(0.8×11+6)=74."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-006",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-006-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three adult and four child tickets cost £64; four adult and three child tickets cost £69. A group buys 12 tickets for £109. How many are adult tickets?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "7",
+          "errorPath": "Report child ticket count."
+        },
+        {
+          "id": "B",
+          "latex": "5"
+        },
+        {
+          "id": "C",
+          "latex": "25",
+          "errorPath": "Report extra cost above all-child total."
+        },
+        {
+          "id": "D",
+          "latex": "9",
+          "errorPath": "Ignore child ticket costs and divide the total by the adult price: floor(109/12)=9."
+        },
+        {
+          "id": "E",
+          "latex": "12",
+          "errorPath": "Report total ticket count."
+        },
+        {
+          "id": "F",
+          "latex": "6",
+          "errorPath": "Assume equal numbers."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "a+c=19, a−c=5, so a=12,c=7.",
+        "12n+7(12−n)=109, so 5n=25 and n=5."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-007",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-007-REVIEW-2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "At a venue, 4 adult tickets and 5 child tickets cost £92. Another purchase of 5 adult tickets and 4 child tickets costs £97. How much do 4 adult tickets and 1 child ticket cost?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "45",
+          "errorPath": "Exchange the adult and child prices."
+        },
+        {
+          "id": "B",
+          "latex": "60"
+        },
+        {
+          "id": "C",
+          "latex": "52",
+          "errorPath": "Count the adult tickets only."
+        },
+        {
+          "id": "D",
+          "latex": "8",
+          "errorPath": "Count the child tickets only."
+        },
+        {
+          "id": "E",
+          "latex": "21",
+          "errorPath": "Price one of each ticket."
+        },
+        {
+          "id": "F",
+          "latex": "13",
+          "errorPath": "Give the adult unit price."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "60",
+      "workedSolutionSteps": [
+        "Let a and c be the adult and child ticket prices in pounds. Use $4a+5c=92$ and $5a+4c=97$.",
+        "Multiply the first equation by 4 and the second by 5. Subtract the second from the first to eliminate c. This gives -9a=-117, hence a=13.",
+        "Substitute into the first equation to get c=(92−4×13)/5=8.",
+        "The requested result is 4×13+1×8 = 60 pounds.",
+        "Check both original totals: 4(13) + 5(8) = 92 and 5(13) + (4)(8) = 97."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-008",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-008-REVIEW-2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "At a venue, 5 adult tickets and 6 child tickets cost £124. Another purchase of 6 adult tickets and 5 child tickets costs £129. How much do 4 adult tickets and 2 child tickets cost?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "74"
+        },
+        {
+          "id": "B",
+          "latex": "64",
+          "errorPath": "Exchange the adult and child prices."
+        },
+        {
+          "id": "C",
+          "latex": "56",
+          "errorPath": "Count the adult tickets only."
+        },
+        {
+          "id": "D",
+          "latex": "18",
+          "errorPath": "Count the child tickets only."
+        },
+        {
+          "id": "E",
+          "latex": "23",
+          "errorPath": "Price one of each ticket."
+        },
+        {
+          "id": "F",
+          "latex": "14",
+          "errorPath": "Give the adult unit price."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "74",
+      "workedSolutionSteps": [
+        "Let a and c be the adult and child ticket prices in pounds. Use $5a+6c=124$ and $6a+5c=129$.",
+        "Multiply the first equation by 5 and the second by 6. Subtract the second from the first to eliminate c. This gives -11a=-154, hence a=14.",
+        "Substitute into the first equation to get c=(124−5×14)/6=9.",
+        "The requested result is 4×14+2×9 = 74 pounds.",
+        "Check both original totals: 5(14) + 6(9) = 124 and 6(14) + (5)(9) = 129."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-009",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-009-REVIEW-20261129-ELIMINATION3",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the simultaneous equations $\\frac{x+y}{2}=5/2$ and $\\frac{x-y}{3}=1/3$. Find $x^2-y^2$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "25",
+          "errorPath": "Use the sum twice instead of multiplying sum and difference."
+        },
+        {
+          "id": "B",
+          "latex": "5"
+        },
+        {
+          "id": "C",
+          "latex": "1",
+          "errorPath": "Use the difference twice."
+        },
+        {
+          "id": "D",
+          "latex": "13",
+          "errorPath": "Add the squares instead of subtracting."
+        },
+        {
+          "id": "E",
+          "latex": "7",
+          "errorPath": "Subtract y rather than its square."
+        },
+        {
+          "id": "F",
+          "latex": "-5",
+          "errorPath": "Reverse the order of the squared terms."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Multiply each equation by its denominator: x+y=5, x−y=1.",
+        "Use difference of squares: x²−y²=(x+y)(x−y)=5×1=5."
+      ],
+      "revisionBasis": "QA-only alternative testing difference of squares; difficulty and repetition hold",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-010",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-010-REVIEW-2",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{3x+4y}{3}=\\dfrac{26}{3}\\\\4x-3y=-7\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-10",
+          "errorPath": "Reverse the sign of x."
+        },
+        {
+          "id": "B",
+          "latex": "2",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "C",
+          "latex": "10"
+        },
+        {
+          "id": "D",
+          "latex": "5",
+          "errorPath": "Stop after finding y."
+        },
+        {
+          "id": "E",
+          "latex": "7",
+          "errorPath": "Give the sum of the coordinates."
+        },
+        {
+          "id": "F",
+          "latex": "-3",
+          "errorPath": "Give their difference."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "10",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $3x+4y=26$ and $4x-3y=-7$.",
+        "Multiply the first equation by 3 and the second by 4. Add to eliminate y. This gives 25x=50, hence x=2.",
+        "Substitute into the first equation to get y=(26−3×2)/4=5.",
+        "The requested result is 2×5 = 10.",
+        "Check both original totals: 3(2) + 4(5) = 26 and 4(2) + (-3)(5) = -7."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-011",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-011-REVIEW-2",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{4x+5y}{4}=\\dfrac{29}{4}\\\\5x-4y=26\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-6",
+          "errorPath": "Reverse the sign of x."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Stop after finding y."
+        },
+        {
+          "id": "C",
+          "latex": "7",
+          "errorPath": "Give the sum of the coordinates."
+        },
+        {
+          "id": "D",
+          "latex": "6"
+        },
+        {
+          "id": "E",
+          "latex": "5",
+          "errorPath": "Give their difference."
+        },
+        {
+          "id": "F",
+          "latex": "29",
+          "errorPath": "Clear the common denominator by multiplying the first equation by 4, obtaining 4x+5y=29; then report the new right-hand side 29 instead of the requested product xy."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $4x+5y=29$ and $5x-4y=26$.",
+        "Multiply the first equation by 4 and the second by 5. Add to eliminate y. This gives 41x=246, hence x=6.",
+        "Substitute into the first equation to get y=(29−4×6)/5=1.",
+        "The requested result is 6×1 = 6.",
+        "Check both original totals: 4(6) + 5(1) = 29 and 5(6) + (-4)(1) = 26."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-012",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-012-REVIEW-2",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve $\\begin{cases}\\dfrac{5x+6y}{5}=\\dfrac{57}{5}\\\\6x-5y=-17\\end{cases}$ and find $xy$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-21",
+          "errorPath": "Reverse the sign of x."
+        },
+        {
+          "id": "B",
+          "latex": "3",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "C",
+          "latex": "21"
+        },
+        {
+          "id": "D",
+          "latex": "7",
+          "errorPath": "Stop after finding y."
+        },
+        {
+          "id": "E",
+          "latex": "10",
+          "errorPath": "Give the sum of the coordinates."
+        },
+        {
+          "id": "F",
+          "latex": "-4",
+          "errorPath": "Give their difference."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "21",
+      "workedSolutionSteps": [
+        "Clear the common denominator in the first equation. Use $5x+6y=57$ and $6x-5y=-17$.",
+        "Multiply the first equation by 5 and the second by 6. Add to eliminate y. This gives 61x=183, hence x=3.",
+        "Substitute into the first equation to get y=(57−5×3)/6=7.",
+        "The requested result is 3×7 = 21.",
+        "Check both original totals: 5(3) + 6(7) = 57 and 6(3) + (-5)(7) = -17."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-013",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-013-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 2x+3y=7 and kx+6y=t have infinitely many solutions. Find k+t.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "19",
+          "errorPath": "Use t=15 instead of 14."
+        },
+        {
+          "id": "B",
+          "latex": "14",
+          "errorPath": "Report t only."
+        },
+        {
+          "id": "C",
+          "latex": "18"
+        },
+        {
+          "id": "D",
+          "latex": "4",
+          "errorPath": "Report k only."
+        },
+        {
+          "id": "E",
+          "latex": "9",
+          "errorPath": "Use original coefficients and constant: 2+7."
+        },
+        {
+          "id": "F",
+          "latex": "10",
+          "errorPath": "Add k to the second y coefficient."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "18",
+      "workedSolutionSteps": [
+        "The second equation must be twice the first.",
+        "k=4,t=14, sum=18."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-014",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-014-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 3x+4y=8 and kx+8y=17 have exactly one solution. Which listed value of k must be excluded?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "3",
+          "errorPath": "Keep first x coefficient."
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Use second y coefficient."
+        },
+        {
+          "id": "C",
+          "latex": "12",
+          "errorPath": "Multiply first x coefficient by first y coefficient."
+        },
+        {
+          "id": "D",
+          "latex": "6"
+        },
+        {
+          "id": "E",
+          "latex": "-6",
+          "errorPath": "Reverse sign of scaling factor."
+        },
+        {
+          "id": "F",
+          "latex": "2",
+          "errorPath": "Report scaling factor."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "A unique solution requires determinant 24−4k≠0.",
+        "Exclude k=6."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-015",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-015-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For what value of $k$ do the equations $\\begin{cases} 4x+5y=9\\\\ kx+10y=19\\end{cases}$ have **no solution**?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{76}{9}",
+          "errorPath": "Match the constant ratio rather than both coefficient ratios."
+        },
+        {
+          "id": "B",
+          "latex": "8"
+        },
+        {
+          "id": "C",
+          "latex": "2",
+          "errorPath": "Halve the x-coefficient when the y-coefficient doubles."
+        },
+        {
+          "id": "D",
+          "latex": "10",
+          "errorPath": "Double the y-coefficient and report that as k."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Leave the x-coefficient unchanged."
+        },
+        {
+          "id": "F",
+          "latex": "-8",
+          "errorPath": "Change sign when scaling the x-coefficient."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "8",
+      "workedSolutionSteps": [
+        "To have no solution, the two lines must be parallel: the coefficient of $y$ doubles, so $k=2(4)=8$.",
+        "The constants do not double: $2(9)=18\\ne 19$, so the lines are distinct and never intersect.",
+        "The coefficient scale factor is 2. The constant would have to be 18 for coincident lines, but it is 19."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-016",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-016-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For what value of $k$ do the equations $\\begin{cases} 5x+6y=10\\\\ kx+12y=21\\end{cases}$ have **no solution**?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{21}{2}",
+          "errorPath": "Match the constant ratio rather than both coefficient ratios."
+        },
+        {
+          "id": "B",
+          "latex": "10"
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{5}{2}",
+          "errorPath": "Halve the x-coefficient when the y-coefficient doubles."
+        },
+        {
+          "id": "D",
+          "latex": "12",
+          "errorPath": "Double the y-coefficient and report that as k."
+        },
+        {
+          "id": "E",
+          "latex": "5",
+          "errorPath": "Leave the x-coefficient unchanged."
+        },
+        {
+          "id": "F",
+          "latex": "-10",
+          "errorPath": "Change sign when scaling the x-coefficient."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "10",
+      "workedSolutionSteps": [
+        "To have no solution, the two lines must be parallel: the coefficient of $y$ doubles, so $k=2(5)=10$.",
+        "The constants do not double: $2(10)=20\\ne 21$, so the lines are distinct and never intersect.",
+        "The coefficient scale factor is 2. The constant would have to be 20 for coincident lines, but it is 21."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-017",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-017-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Two adult and three child tickets cost £34; three adult and two child tickets cost £41. A family has £50. What is the maximum number of child tickets they can buy if they must also buy two adult tickets?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12",
+          "errorPath": "Ignore adult tickets and round down 50/4."
+        },
+        {
+          "id": "B",
+          "latex": "9",
+          "errorPath": "Subtract one adult ticket and round down 39/4."
+        },
+        {
+          "id": "C",
+          "latex": "4",
+          "errorPath": "Report child ticket price."
+        },
+        {
+          "id": "D",
+          "latex": "2",
+          "errorPath": "Report adult ticket count."
+        },
+        {
+          "id": "E",
+          "latex": "7"
+        },
+        {
+          "id": "F",
+          "latex": "3",
+          "errorPath": "Use the adult unit price for the remaining budget and round up: ceil(28/11)=3."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "7",
+      "workedSolutionSteps": [
+        "a+c=15,a−c=7, so a=11,c=4.",
+        "Remaining £28 buys 7 child tickets."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-018",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-018-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Two adult and three child tickets cost £39; three adult and two child tickets cost £46. A group of 10 pays £78. How many child tickets did they buy?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "4",
+          "errorPath": "Report adult count."
+        },
+        {
+          "id": "B",
+          "latex": "7",
+          "errorPath": "Report price difference."
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Report group size."
+        },
+        {
+          "id": "D",
+          "latex": "42",
+          "errorPath": "Report saving relative to all-adult purchase."
+        },
+        {
+          "id": "E",
+          "latex": "5",
+          "errorPath": "Report child ticket price."
+        },
+        {
+          "id": "F",
+          "latex": "6"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "a+c=17,a−c=7, so a=12,c=5.",
+        "12(10−n)+5n=78, so 7n=42 and n=6."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-019",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-019-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "At a museum, 2 adult tickets and 3 child tickets cost £44. Another purchase of 3 adult tickets and 2 child tickets costs £51. What is the price of 1 adult ticket and 4 child tickets?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "58",
+          "errorPath": "Exchange the adult and child prices."
+        },
+        {
+          "id": "B",
+          "latex": "13",
+          "errorPath": "Count the adult tickets only."
+        },
+        {
+          "id": "C",
+          "latex": "24",
+          "errorPath": "Count the child tickets only."
+        },
+        {
+          "id": "D",
+          "latex": "19",
+          "errorPath": "Price one of each ticket."
+        },
+        {
+          "id": "E",
+          "latex": "37"
+        },
+        {
+          "id": "F",
+          "latex": "6",
+          "errorPath": "Give the child unit price."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "37",
+      "workedSolutionSteps": [
+        "Let a and c be the adult and child ticket prices in pounds. Use $2a+3c=44$ and $3a+2c=51$.",
+        "Multiply the first equation by 2 and the second by 3. Subtract the second from the first to eliminate c. This gives -5a=-65, hence a=13.",
+        "Substitute into the first equation to get c=(44−2×13)/3=6.",
+        "The requested result is 1×13+4×6 = 37 pounds.",
+        "Check both original totals: 2(13) + 3(6) = 44 and 3(13) + (2)(6) = 51."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-020",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-020-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "At a museum, 2 adult tickets and 3 child tickets cost £49. Another purchase of 3 adult tickets and 2 child tickets costs £56. What is the price of 2 adult tickets and 5 child tickets?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "63"
+        },
+        {
+          "id": "B",
+          "latex": "84",
+          "errorPath": "Exchange the adult and child prices."
+        },
+        {
+          "id": "C",
+          "latex": "28",
+          "errorPath": "Count the adult tickets only."
+        },
+        {
+          "id": "D",
+          "latex": "35",
+          "errorPath": "Count the child tickets only."
+        },
+        {
+          "id": "E",
+          "latex": "21",
+          "errorPath": "Price one of each ticket."
+        },
+        {
+          "id": "F",
+          "latex": "14",
+          "errorPath": "Give the adult unit price."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "63",
+      "workedSolutionSteps": [
+        "Let a and c be the adult and child ticket prices in pounds. Use $2a+3c=49$ and $3a+2c=56$.",
+        "Multiply the first equation by 2 and the second by 3. Subtract the second from the first to eliminate c. This gives -5a=-70, hence a=14.",
+        "Substitute into the first equation to get c=(49−2×14)/3=7.",
+        "The requested result is 2×14+5×7 = 63 pounds.",
+        "Check both original totals: 2(14) + 3(7) = 49 and 3(14) + (2)(7) = 56."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-021",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-021-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 2x+3y=13 and 3x−2y=0 define P. A line through P has gradient −2. Find its y-intercept.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-1",
+          "errorPath": "Use b=y−2x."
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Swap coordinates: 2+2×3."
+        },
+        {
+          "id": "C",
+          "latex": "7"
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Use y coordinate as intercept."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Omit y: 2×2."
+        },
+        {
+          "id": "F",
+          "latex": "5",
+          "errorPath": "Use gradient −1."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "7",
+      "workedSolutionSteps": [
+        "Solve to obtain P=(2,3).",
+        "b=y+2x=7."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-022",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-022-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Given $\\begin{cases} 3x+3y=21\\\\ 3x-3y=-3\\end{cases}$, calculate $2x^2-y$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "14"
+        },
+        {
+          "id": "B",
+          "latex": "29",
+          "errorPath": "Swap the values of x and y in the final expression."
+        },
+        {
+          "id": "C",
+          "latex": "22",
+          "errorPath": "Reverse the sign of y."
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Stop after finding y."
+        },
+        {
+          "id": "F",
+          "latex": "7",
+          "errorPath": "Give the sum of the coordinates."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "14",
+      "workedSolutionSteps": [
+        "Use $3x+3y=21$ and $3x-3y=-3$.",
+        "Multiply the first equation by 1 and the second by 1. Add to eliminate y. This gives 6x=18, hence x=3.",
+        "Substitute into the first equation to get y=(21−3×3)/3=4.",
+        "The requested result is 2×3²−4 = 14.",
+        "Check both original totals: 3(3) + 3(4) = 21 and 3(3) + (-3)(4) = -3."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-023",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-023-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Given $\\begin{cases} 4x+3y=25\\\\ 3x-4y=0\\end{cases}$, calculate $2x^2-y$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "35",
+          "errorPath": "Add y rather than subtract y when evaluating $2x^2-y$ after correctly obtaining x=4, y=3: $2(4)^2+3=35$."
+        },
+        {
+          "id": "B",
+          "latex": "13",
+          "errorPath": "Omit the outer factor 2 multiplying $x^2$ and then subtract y: $4^2-3=13$."
+        },
+        {
+          "id": "C",
+          "latex": "21",
+          "errorPath": "Misinterpret the square $x^2$ as the product xy while keeping the coefficient 2: $2(4)(3)-3=21$."
+        },
+        {
+          "id": "D",
+          "latex": "29"
+        },
+        {
+          "id": "E",
+          "latex": "61",
+          "errorPath": "Square the entire product 2x rather than applying 2 only to the squared x: $(2\\cdot4)^2-3=61$."
+        },
+        {
+          "id": "F",
+          "latex": "26",
+          "errorPath": "Subtract 2y instead of just y after correctly evaluating $2x^2$: $2(4)^2-2(3)=26$."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "29",
+      "workedSolutionSteps": [
+        "Multiply the first equation by 4 and the second by 3. Adding $16x+12y=100$ to $9x-12y=0$ gives $25x=100$, so $x=4$. The first equation then gives $y=3$.",
+        "Check both: $4(4)+3(3)=25$ and $3(4)-4(3)=0$.",
+        "Required expression: $2x^2-y=2(4^2)-3=32-3=29$."
+      ],
+      "revisionBasis": "graphs-028-sim-023-wrong-option-repairs",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-024",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-024-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The solution of 5x+3y=37 and 3x−5y=−5 is P. Find the area of the triangle with vertices O=(0,0), P and (8,0).",
+      "options": [
+        {
+          "id": "A",
+          "latex": "32",
+          "errorPath": "Omit factor one half."
+        },
+        {
+          "id": "B",
+          "latex": "20",
+          "errorPath": "Use x coordinate as height."
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Use x coordinate as base and y as height."
+        },
+        {
+          "id": "D",
+          "latex": "16"
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Report height."
+        },
+        {
+          "id": "F",
+          "latex": "8",
+          "errorPath": "Report base."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "16",
+      "workedSolutionSteps": [
+        "Solve to obtain P=(5,4).",
+        "Base 8, perpendicular height 4, area=16."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-025",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-025-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three crates and two boxes weigh 30 kg; two crates and five boxes weigh 31 kg. A lift holds at most 50 kg. What is the maximum number of boxes it can carry alongside four crates?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "6"
+        },
+        {
+          "id": "B",
+          "latex": "16",
+          "errorPath": "Ignore crates and round down 50/3."
+        },
+        {
+          "id": "C",
+          "latex": "8",
+          "errorPath": "Report crate mass."
+        },
+        {
+          "id": "D",
+          "latex": "18",
+          "errorPath": "Report remaining capacity."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Report crate count."
+        },
+        {
+          "id": "F",
+          "latex": "10",
+          "errorPath": "Use the difference between crate and box masses as the crate mass: floor((50−4×5)/3)=10."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "Solving gives crate=8 kg, box=3 kg.",
+        "Remaining capacity=18 kg; 18/3=6."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-026",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-026-REVIEW-20261129-APPLICATION2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three crates and two boxes weigh 35 kg; two crates and five boxes weigh 38 kg. A load contains 10 items and weighs 65 kg. How many crates does it contain?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "4",
+          "errorPath": "Report box mass."
+        },
+        {
+          "id": "B",
+          "latex": "5"
+        },
+        {
+          "id": "C",
+          "latex": "9",
+          "errorPath": "Report crate mass."
+        },
+        {
+          "id": "D",
+          "latex": "25",
+          "errorPath": "Report excess over all-box mass."
+        },
+        {
+          "id": "E",
+          "latex": "10",
+          "errorPath": "Report total items."
+        },
+        {
+          "id": "F",
+          "latex": "13",
+          "errorPath": "Add unit masses."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Solving gives crate=9 kg, box=4 kg.",
+        "9n+4(10−n)=65, so n=5."
+      ],
+      "revisionBasis": "QA-only application redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-027",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-027-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three crates and two boxes have total mass 40 kg. Two crates and five boxes have total mass 45 kg. What is the combined mass of one crate and two boxes, in kilograms?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "10",
+          "errorPath": "Give the mass of a crate only."
+        },
+        {
+          "id": "B",
+          "latex": "5",
+          "errorPath": "Give the mass of a box only."
+        },
+        {
+          "id": "C",
+          "latex": "25",
+          "errorPath": "Swap crate and box masses."
+        },
+        {
+          "id": "D",
+          "latex": "20"
+        },
+        {
+          "id": "E",
+          "latex": "0",
+          "errorPath": "Use the opposite sign for the boxes."
+        },
+        {
+          "id": "F",
+          "latex": "15",
+          "errorPath": "Add one of each."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "20",
+      "workedSolutionSteps": [
+        "Let c and b be the crate and box masses in kilograms. Use $3c+2b=40$ and $2c+5b=45$.",
+        "Multiply the first equation by 5 and the second by 2. Subtract the second from the first to eliminate b. This gives 11c=110, hence c=10.",
+        "Substitute into the first equation to get b=(40−3×10)/2=5.",
+        "The requested result is 1×10+2×5 = 20 kg.",
+        "Check both original totals: 3(10) + 2(5) = 40 and 2(10) + (5)(5) = 45."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-028",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-028-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Three crates and two boxes have total mass 45 kg. Two crates and five boxes have total mass 52 kg. By how many kilograms does the mass of three crates exceed the mass of one box?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "27"
+        },
+        {
+          "id": "B",
+          "latex": "11",
+          "errorPath": "Give the mass of a crate only."
+        },
+        {
+          "id": "C",
+          "latex": "6",
+          "errorPath": "Give the mass of a box only."
+        },
+        {
+          "id": "D",
+          "latex": "7",
+          "errorPath": "Swap crate and box masses."
+        },
+        {
+          "id": "E",
+          "latex": "39",
+          "errorPath": "Use the opposite sign for the boxes."
+        },
+        {
+          "id": "F",
+          "latex": "17",
+          "errorPath": "Add one of each."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "27",
+      "workedSolutionSteps": [
+        "Let c and b be the crate and box masses in kilograms. Use $3c+2b=45$ and $2c+5b=52$.",
+        "Multiply the first equation by 5 and the second by 2. Subtract the second from the first to eliminate b. This gives 11c=121, hence c=11.",
+        "Substitute into the first equation to get b=(45−3×11)/2=6.",
+        "The requested result is 3×11−1×6 = 27 kg.",
+        "Check both original totals: 3(11) + 2(6) = 45 and 2(11) + (5)(6) = 52."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-029",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-029-REVIEW-2",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the system $\\begin{cases}2x+3y=14\\\\3x-2y=8\\end{cases}$, then find $4x+5y$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "26"
+        },
+        {
+          "id": "B",
+          "latex": "28",
+          "errorPath": "Swap the values of x and y in the final expression."
+        },
+        {
+          "id": "C",
+          "latex": "-6",
+          "errorPath": "Reverse the sign of x."
+        },
+        {
+          "id": "D",
+          "latex": "6",
+          "errorPath": "Reverse the sign of y."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "F",
+          "latex": "2",
+          "errorPath": "Stop after finding y."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "26",
+      "workedSolutionSteps": [
+        "Use $2x+3y=14$ and $3x-2y=8$.",
+        "Multiply the first equation by 2 and the second by 3. Add to eliminate y. This gives 13x=52, hence x=4.",
+        "Substitute into the first equation to get y=(14−2×4)/3=2.",
+        "The requested result is 4×4+5×2 = 26.",
+        "Check both original totals: 2(4) + 3(2) = 14 and 3(4) + (-2)(2) = 8."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-030",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-030-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Without solving separately for x and y, use 2x+3y=12 and 3x−2y=5 to find 7x+4y.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "19",
+          "errorPath": "Subtract the second constant from twice the first."
+        },
+        {
+          "id": "B",
+          "latex": "17",
+          "errorPath": "Add constants without doubling."
+        },
+        {
+          "id": "C",
+          "latex": "22",
+          "errorPath": "Double the second constant instead."
+        },
+        {
+          "id": "D",
+          "latex": "34",
+          "errorPath": "Double both constants."
+        },
+        {
+          "id": "E",
+          "latex": "29"
+        },
+        {
+          "id": "F",
+          "latex": "24",
+          "errorPath": "Omit the second constant."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "29",
+      "workedSolutionSteps": [
+        "Double the first equation and add the second.",
+        "7x+4y=24+5=29."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-031",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-031-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the system $\\begin{cases}2x+3y=17\\\\3x-2y=6\\end{cases}$, then find $6x+7y$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "45"
+        },
+        {
+          "id": "B",
+          "latex": "46",
+          "errorPath": "Swap the values of x and y in the final expression."
+        },
+        {
+          "id": "C",
+          "latex": "-3",
+          "errorPath": "Reverse the sign of x."
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Reverse the sign of y."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Stop after finding x."
+        },
+        {
+          "id": "F",
+          "latex": "7",
+          "errorPath": "Give the sum of the coordinates."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "45",
+      "workedSolutionSteps": [
+        "Use $2x+3y=17$ and $3x-2y=6$.",
+        "Multiply the first equation by 2 and the second by 3. Add to eliminate y. This gives 13x=52, hence x=4.",
+        "Substitute into the first equation to get y=(17−2×4)/3=3.",
+        "The requested result is 6×4+7×3 = 45.",
+        "Check both original totals: 2(4) + 3(3) = 17 and 3(4) + (-2)(3) = 6."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-032",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-032-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 2x+3y=22 and 3x−2y=7 are satisfied by P. Find the value of t such that 8x+ty=52 at P.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12",
+          "errorPath": "Omit division by y."
+        },
+        {
+          "id": "B",
+          "latex": "13",
+          "errorPath": "Ignore 8x: 52/4."
+        },
+        {
+          "id": "C",
+          "latex": "23",
+          "errorPath": "Add 40 rather than subtract: 92/4."
+        },
+        {
+          "id": "D",
+          "latex": "2.4",
+          "errorPath": "Divide 12 by x."
+        },
+        {
+          "id": "E",
+          "latex": "-3",
+          "errorPath": "Reverse subtraction."
+        },
+        {
+          "id": "F",
+          "latex": "3"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "3",
+      "workedSolutionSteps": [
+        "Elimination gives x=5,y=4.",
+        "40+4t=52, so t=3."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-033",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-033-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For some real $k$, $\\begin{cases} 3x+2y=19\\\\ kx-3y=14\\end{cases}$ has a solution satisfying $x=2y+1$. Find $k$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{8}{5}",
+          "errorPath": "Move −3y with the wrong sign."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{14}{5}",
+          "errorPath": "Omit the y-term."
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Divide by y instead of x."
+        },
+        {
+          "id": "D",
+          "latex": "20",
+          "errorPath": "Stop at kx."
+        },
+        {
+          "id": "E",
+          "latex": "4"
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{29}{2}",
+          "errorPath": "Swap the solved coordinates in the parameter equation."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "4",
+      "workedSolutionSteps": [
+        "Using $x=2y+1$ in $3x+2y=19$ gives $8y+3=19$, so $y=2$ and $x=5$.",
+        "Substitute into $kx-3y=14$ to obtain $k=4$.",
+        "With x=5 and y=2, the second left side is 4(5)−3(2)=14."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-034",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-034-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For some real $k$, $\\begin{cases} 3x+2y=27\\\\ kx-3y=26\\end{cases}$ has a solution satisfying $x=2y+1$. Find $k$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{17}{7}",
+          "errorPath": "Move −3y with the wrong sign."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{26}{7}",
+          "errorPath": "Omit the y-term."
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{35}{3}",
+          "errorPath": "Divide by y instead of x."
+        },
+        {
+          "id": "D",
+          "latex": "5"
+        },
+        {
+          "id": "E",
+          "latex": "35",
+          "errorPath": "Stop at kx."
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{47}{3}",
+          "errorPath": "Swap the solved coordinates in the parameter equation."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Using $x=2y+1$ in $3x+2y=27$ gives $8y+3=27$, so $y=3$ and $x=7$.",
+        "Substitute into $kx-3y=26$ to obtain $k=5$.",
+        "With x=7 and y=3, the second left side is 5(7)−3(3)=26."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-035",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-035-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For some real $k$, $\\begin{cases} 3x+2y=35\\\\ kx-3y=42\\end{cases}$ has a solution satisfying $x=2y+1$. Find $k$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{10}{3}",
+          "errorPath": "Move −3y with the wrong sign."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{14}{3}",
+          "errorPath": "Omit the y-term."
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{27}{2}",
+          "errorPath": "Divide by y instead of x."
+        },
+        {
+          "id": "D",
+          "latex": "54",
+          "errorPath": "Stop at kx."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{69}{4}",
+          "errorPath": "Swap the solved coordinates in the parameter equation."
+        },
+        {
+          "id": "F",
+          "latex": "6"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "Using $x=2y+1$ in $3x+2y=35$ gives $8y+3=35$, so $y=4$ and $x=9$.",
+        "Substitute into $kx-3y=42$ to obtain $k=6$.",
+        "With x=9 and y=4, the second left side is 6(9)−3(4)=42."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-036",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-036-REVIEW-2",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For some real $k$, $\\begin{cases} 3x+2y=43\\\\ kx-3y=62\\end{cases}$ has a solution satisfying $x=2y+1$. Find $k$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{47}{11}",
+          "errorPath": "Move −3y with the wrong sign."
+        },
+        {
+          "id": "B",
+          "latex": "\\frac{62}{11}",
+          "errorPath": "Omit the y-term."
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{77}{5}",
+          "errorPath": "Divide by y instead of x."
+        },
+        {
+          "id": "D",
+          "latex": "77",
+          "errorPath": "Stop at kx."
+        },
+        {
+          "id": "E",
+          "latex": "19",
+          "errorPath": "Swap the solved coordinates in the parameter equation."
+        },
+        {
+          "id": "F",
+          "latex": "7"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "7",
+      "workedSolutionSteps": [
+        "Using $x=2y+1$ in $3x+2y=43$ gives $8y+3=43$, so $y=5$ and $x=11$.",
+        "Substitute into $kx-3y=62$ to obtain $k=7$.",
+        "With x=11 and y=5, the second left side is 7(11)−3(5)=62."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-037",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-037-REVIEW-2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For what value of $k$ do $\\begin{cases}2x+3y=10\\\\(k+3)x+(2k+2)y=41\\end{cases}$ have **no solution**?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "13",
+          "errorPath": "Move the constant term 2v with the wrong sign."
+        },
+        {
+          "id": "B",
+          "latex": "-5",
+          "errorPath": "Reverse the difference when isolating k."
+        },
+        {
+          "id": "C",
+          "latex": "\\frac{26}{5}",
+          "errorPath": "Match x-coefficients and constants without checking the y-coefficients."
+        },
+        {
+          "id": "D",
+          "latex": "\\frac{103}{20}",
+          "errorPath": "Match y-coefficients and constants without checking the x-coefficients."
+        },
+        {
+          "id": "E",
+          "latex": "5"
+        },
+        {
+          "id": "F",
+          "latex": "1",
+          "errorPath": "Equate the two new coefficients instead of comparing their ratios."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Parallel coefficient ratios require $2(2k+2)=3(k+3)$.",
+        "This gives $k=5$. At this value the second equation's constant is not the same multiple of $10$, so the lines are distinct and parallel.",
+        "At k=5 the coefficient scale factor is 4. Coincidence would require a second constant of 40, whereas the given constant is 41."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-038",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-038-REVIEW-2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For what value of $k$ do $\\begin{cases}2x+3y=12\\\\(k+4)x+(2k+3)y=61\\end{cases}$ have **no solution**?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "6"
+        },
+        {
+          "id": "B",
+          "latex": "18",
+          "errorPath": "Move the constant term 2v with the wrong sign."
+        },
+        {
+          "id": "C",
+          "latex": "-6",
+          "errorPath": "Reverse the difference when isolating k."
+        },
+        {
+          "id": "D",
+          "latex": "\\frac{37}{6}",
+          "errorPath": "Match x-coefficients and constants without checking the y-coefficients."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{49}{8}",
+          "errorPath": "Match y-coefficients and constants without checking the x-coefficients."
+        },
+        {
+          "id": "F",
+          "latex": "1",
+          "errorPath": "Equate the two new coefficients instead of comparing their ratios."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "Parallel coefficient ratios require $2(2k+3)=3(k+4)$.",
+        "This gives $k=6$. At this value the second equation's constant is not the same multiple of $12$, so the lines are distinct and parallel.",
+        "At k=6 the coefficient scale factor is 5. Coincidence would require a second constant of 60, whereas the given constant is 61."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-039",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-039-REVIEW-2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For what value of $k$ do $\\begin{cases}2x+3y=14\\\\(k+5)x+(2k+2)y=113\\end{cases}$ have **no solution**?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "19",
+          "errorPath": "Move the constant term 2v with the wrong sign."
+        },
+        {
+          "id": "B",
+          "latex": "-11",
+          "errorPath": "Reverse the difference when isolating k."
+        },
+        {
+          "id": "C",
+          "latex": "11"
+        },
+        {
+          "id": "D",
+          "latex": "\\frac{78}{7}",
+          "errorPath": "Match x-coefficients and constants without checking the y-coefficients."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{311}{28}",
+          "errorPath": "Match y-coefficients and constants without checking the x-coefficients."
+        },
+        {
+          "id": "F",
+          "latex": "3",
+          "errorPath": "Equate the two new coefficients instead of comparing their ratios."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "11",
+      "workedSolutionSteps": [
+        "Parallel coefficient ratios require $2(2k+2)=3(k+5)$.",
+        "This gives $k=11$. At this value the second equation's constant is not the same multiple of $14$, so the lines are distinct and parallel.",
+        "At k=11 the coefficient scale factor is 8. Coincidence would require a second constant of 112, whereas the given constant is 113."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-040",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-040-REVIEW-2",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "For what value of $k$ do $\\begin{cases}2x+3y=16\\\\(k+6)x+(2k+3)y=145\\end{cases}$ have **no solution**?",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12"
+        },
+        {
+          "id": "B",
+          "latex": "24",
+          "errorPath": "Move the constant term 2v with the wrong sign."
+        },
+        {
+          "id": "C",
+          "latex": "-12",
+          "errorPath": "Reverse the difference when isolating k."
+        },
+        {
+          "id": "D",
+          "latex": "\\frac{97}{8}",
+          "errorPath": "Match x-coefficients and constants without checking the y-coefficients."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{387}{32}",
+          "errorPath": "Match y-coefficients and constants without checking the x-coefficients."
+        },
+        {
+          "id": "F",
+          "latex": "3",
+          "errorPath": "Equate the two new coefficients instead of comparing their ratios."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "12",
+      "workedSolutionSteps": [
+        "Parallel coefficient ratios require $2(2k+3)=3(k+6)$.",
+        "This gives $k=12$. At this value the second equation's constant is not the same multiple of $16$, so the lines are distinct and parallel.",
+        "At k=12 the coefficient scale factor is 9. Coincidence would require a second constant of 144, whereas the given constant is 145."
+      ],
+      "revisionBasis": "current revision",
+      "dailyEligible": false
+    }
+  ]
+}
