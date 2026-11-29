@@ -1294,16 +1294,17 @@ function mistakeTopicAvailable(subject, topicId, year) {
   return !catalogReady;
 }
 
+function dailyCatalogReady() {
+  try {
+    return ["latin","french","biology","chemistry","physics"].every(subject =>
+      [8,9].every(year => (getTopicCatalog(subject,year)||[]).length>0));
+  } catch {return false;}
+}
 function buildAdaptiveDaily(state) {
   if (state.today >= "2026-10-19") {
     // Rebuilding before the topic catalogs load erases assignedTopic and the
     // next pass then treats a saved 10/10 as a brand-new task.
-    let catalogReady = false;
-    try {
-      catalogReady = ["latin","french","biology","chemistry","physics"].every(subject =>
-        (getTopicCatalog(subject, 8) || []).length > 0);
-    } catch {}
-    if (!catalogReady && Array.isArray(state.daily) && state.daily.length) return state.daily;
+    if (!dailyCatalogReady()) return Array.isArray(state.daily)?state.daily:[];
     return buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
   }
   function masteryKeyCount(topicId) {
@@ -1457,8 +1458,7 @@ function buildAdaptiveDaily(state) {
 function unopenedPlan(state,date){
   if(date < "2026-10-19")return null;
   try{
-    if(!["latin","french","biology","chemistry","physics"].every(subject =>
-      (getTopicCatalog(subject,8)||[]).length>0))return null;
+    if(!dailyCatalogReady())return null;
     const tasks=buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,readCurriculumLearning());
     if(!Array.isArray(tasks)||tasks.length<10||
        tasks.some(t=>!t.id.endsWith("-vocab")&&(!t.assignedSubject||!t.assignedTopic)))return null;
@@ -1966,8 +1966,12 @@ function normalizeState() {
   // Evidence-driven tasks can become complete without a bumpDaily call.
   // Reconcile the completion award after the canonical daily list is stored.
   const settled = store.getState();
-  if (settled.today === calendarToday && settled.daily?.length &&
-      settled.daily.every((task) => task.progress >= task.target) &&
+  const canonicalIds=["latin-vocab","french-vocab","latin-standard","y8-standard-a","y8-standard-b",
+    "y8-mastery-a","y8-mastery-b","weakness-review","due-review","year9-light"];
+  const canonicalComplete=calendarToday<"2026-10-19"||
+    (dailyCatalogReady()&&canonicalIds.every(id=>settled.daily?.some(t=>t.id===id)));
+  if (settled.today === calendarToday && settled.daily?.length && canonicalComplete &&
+      settled.daily.every((task) => !task.supplyBlocked && Number(task.target)>0 && task.progress >= task.target) &&
       !settled.dailyCompleteAwarded?.[calendarToday]) {
     originalBumpDaily("study-session", 0);
   }
@@ -3081,7 +3085,7 @@ function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, v
   while (days.length > 30) delete all[days.shift()];
   store.setState({ dailyVocabByDay: all });
   scheduleNormalizeState();
-  originalBumpDaily(subject === "french" ? "french-vocab" : "latin-vocab", 0);
+  // The canonical normalization pass alone can reconcile the daily award.
 }
 
 function patchedRecordSpelling(questionId, correct) {
@@ -3301,8 +3305,7 @@ setTimeout(() => {
   let tries = 0;
   const timer = setInterval(() => {
     tries += 1;
-    let ready = false;
-    try { ready = (getTopicCatalog("latin", 8) || []).length > 0; } catch {}
+    const ready = dailyCatalogReady();
     if (ready || tries > 40) {
       clearInterval(timer);
       if (ready) normalizeState();
