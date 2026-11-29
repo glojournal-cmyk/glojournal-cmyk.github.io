@@ -268,6 +268,14 @@
     // A signed, complete final quantity, optionally preceded by working.
     const tail=raw.split('=').pop().trim();
     const num=s=>/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):null;
+    // Reject explicit denials and contradictory chains of plain numeric values.
+    // A valid worked expression (e.g. 30/50 = 0.6) is still permitted.
+    if((QA29_MM.has(q.id)||num(accepted[0])!==null)&&/\b(?:not|never|wrong|incorrect|false)\b/.test(raw))return qa29Result(0);
+    const segments=raw.split('=').map(s=>s.trim());
+    const quantities=segments.map(num);
+    for(let i=1;i<quantities.length;i++){
+      if(quantities[i-1]!==null&&quantities[i]!==null&&Math.abs(quantities[i-1]-quantities[i])>1e-9)return qa29Result(0);
+    }
     if(QA29_MM.has(q.id)){
       const distance=s=>{const m=s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(mm|cm)?$/);return m?Number(m[1])*(m[2]==='cm'?10:1):null};
       const expected=distance(accepted[0]),got=distance(tail);
