@@ -1890,38 +1890,35 @@
       "topicId": "chem-y9-c1",
       "topic": "Development of the Periodic Table — Newlands and Mendeleev",
       "format": "typed_exact",
-      "prompt": "Name the chemistry term or rule described below.",
+      "prompt": "Which property determines the order of elements in the modern periodic table?",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "modern periodic ordering"
+          "atomic number",
+          "proton number",
+          "number of protons",
+          "increasing atomic number",
+          "increasing proton number",
+          "order of increasing atomic number"
         ],
-        "reviewedEquivalents": [
-          "modern periodic table",
-          "order of increasing atomic number",
-          "increasing proton number"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "text": "organisation refined using atomic number and electronic structure"
+        "text": "Modern periodic table"
       },
       "feedback": {
-        "short": "organisation refined using atomic number and electronic structure",
+        "short": "atomic number",
         "steps": [
-          "Key idea: modern periodic ordering.",
-          "organisation refined using atomic number and electronic structure",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: modern periodic ordering"
+          "The modern periodic table orders elements by increasing atomic number (number of protons), not by relative atomic mass."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "modern periodic ordering → organisation refined using atomic number and electronic structure"
+        "remember": "The modern periodic table orders elements by increasing atomic number (number of protons), not by relative atomic mass."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
