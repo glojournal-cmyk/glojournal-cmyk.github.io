@@ -33,7 +33,12 @@ try{
         page.on('pageerror',e=>errors.push(e.message));
         await page.goto(base+'/study/maths/',{waitUntil:'domcontentloaded'});
         await page.locator('.maths-topic-card').first().waitFor({timeout:15000});
-        assert.equal(await page.locator('.maths-topic-card').count(),5);
+        const topicCards=page.locator('.maths-topic-card');
+        assert.equal(await topicCards.count(),6);
+        assert.equal(await topicCards.filter({has:page.locator('.maths-topic-num')}).count(),5);
+        const higherPractice=topicCards.filter({hasText:'Higher Maths practice'});
+        assert.equal(await higherPractice.count(),1);
+        assert.equal(await higherPractice.getAttribute('href'),'/study/maths/higher-practice/');
         assert.equal(await page.locator('.maths-nav a').count(),7);
         await page.waitForFunction(()=>{
           const outfit=document.querySelector('.maths-scholar'),pet=document.querySelector('.maths-pet');
