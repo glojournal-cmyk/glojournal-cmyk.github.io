@@ -28,7 +28,7 @@
       "id": "bio-school-20260927-002",
       "conceptId": "bio-school-20260927-002",
       "topic": "Cell structure",
-      "prompt": "Name the organelle in an animal cell that contains its DNA.",
+      "prompt": "Name the organelle in a typical animal cell that contains most of the cell's DNA.",
       "format": "typed_exact",
       "answer": {
         "mode": "exact_or_equivalent",
@@ -1100,7 +1100,7 @@
       "id": "bio-school-20260927-047",
       "conceptId": "bio-school-20260927-047",
       "topic": "Bacteria and division",
-      "prompt": "One bacterial cell divides three times under ideal conditions. How many cells result?",
+      "prompt": "Starting with one bacterial cell, all cells divide once in each of three successive rounds under ideal conditions. How many cells are present after the third round?",
       "format": "typed_exact",
       "answer": {
         "mode": "exact_or_equivalent",
