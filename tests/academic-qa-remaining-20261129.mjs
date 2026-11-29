@@ -77,3 +77,44 @@ for(const f of markers){
  for(const input of ['a coil of wire','a magnetic field','a coil of wire that does not produce a magnetic field','a plastic block that produces a magnetic field','a coil of wire that produces a magnetic field without a current','asdfgh'])ck(!f(solenoid,input,'physics',{}).ok,solenoid.id+' | '+input);
 }
 console.log(JSON.stringify({followup2Questions:31,followup2Checks:checks-followup2Start}));
+
+/* Third follow-up: exact science response forms. */
+const followup3Start=checks;
+const followup3Bad={
+ 'latent-heat-equation-1abf9bc930':['E=m/L','E=m+L','E=mc'],
+ 'latent-heat-unit-0951e88072':['J','J/g','j/kg','J kg'],
+ 'boyle-equation-6bdf61e9d7':['p1/V1=p2/V2','p1V2=p2V1','pV=variable'],
+ 'kinetic-energy-equation-ea2bdb3a01':['Ek=mv^2','Ek=0.5mv','Ek=0.5m^2v','Ek=1/2mv'],
+ 'kinetic-energy-unit-c84327c1b7':['j','W','N','kg'],
+ 'kinetic-mass-unit-949fca3eff':['g','KG','J','kg/m^3'],
+ 'kinetic-speed-unit-ab5bedddf9':['m','m/s^2','ms^-1','km/h'],
+ 'gpe-equation-1a276c8629':['Ep=mg/h','Ep=mh','Ep=mv^2'],
+ 'elastic-energy-equation-f9f142681a':['Ee=ke^2','Ee=0.5ke','Ee=0.5k^2e','Ee=ke'],
+ 'elastic-energy-unit-60a124937b':['j','N/m','N','W'],
+ 'elastic-extension-unit-53fed74547':['m^2','cm','N','M'],
+ 'rate-of-reaction-accc7a76af':['amount of product formed','time taken for a reaction','amount of reactant used up per unit time is wrong'],
+ 'mean-rate-equation-e0ea07b427':['time / quantity of product','quantity of product multiplied by time','quantity of product formed'],
+ 'mass-change-rate-unit-ffc1caabda':['g','s/g','g/s^2','G/s'],
+ 'gas-volume-rate-unit-9cf02f0806':['cm/s','cm^2/s','s/cm^3','cm^3']
+};
+let followup3Questions=0;
+for(const topic of ['phys-y9-p9','phys-y9-p11','phys-y9-p14','phys-y9-p15','phys-y9-p17','chem-y9-c13']){
+ const subject=topic.startsWith('phys')?'physics':'chemistry';
+ for(const q of JSON.parse(read('content/topics/'+topic+'.json')).questions.filter(q=>q.answer.strictScienceForms)){
+  const key=Object.keys(followup3Bad).find(k=>q.id.includes(k));if(!key)continue;
+  followup3Questions++;
+  const {notation,prose,compact}=q.answer.strictScienceForms,good=[...notation,...prose];
+  if(compact&&notation.length)good.push(notation[0].replace(/=/g,' = '));
+  if(key.includes('kinetic-energy-equation'))good.push('Eₖ = ½mv²');
+  if(key.includes('elastic-energy-equation'))good.push('Eₑ = ½ke²');
+  if(key.includes('boyle-equation'))good.push('p₁V₁ = p₂V₂');
+  if(key.includes('gas-volume-rate-unit'))good.push('cm³ s⁻¹');
+  for(const f of markers){
+   for(const input of good)ck(f(q,input,subject,{}).ok,q.id+' | '+input);
+   for(const input of [...followup3Bad[key],'asdfgh',"I don't know",good[0]+' is wrong'])ck(!f(q,input,subject,{}).ok,q.id+' | '+input);
+  }
+ }
+}
+assert.equal(followup3Questions,30);
+assert.equal(checks-followup3Start,860);
+console.log(JSON.stringify({followup3Questions,followup3Checks:checks-followup3Start}));
