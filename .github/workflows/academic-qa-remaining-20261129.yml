@@ -7,6 +7,7 @@ on:
       - 'assets/quiz-session-*.js'
       - 'tests/academic-qa-remaining-20261129.mjs'
       - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
+      - 'tests/academic-qa-biology-denial-20261129.mjs'
       - 'assets/math-study/math-y9-*.json'
       - '.github/workflows/academic-qa-remaining-20261129.yml'
   workflow_dispatch:
@@ -39,3 +40,6 @@ jobs:
 
       - name: Verify English cross-bank equivalence and Maths source algebra
         run: node tests/academic-qa-english-maths-crossbank-20261129.mjs
+
+      - name: Verify full-model rejection and Biology partial marks
+        run: node tests/academic-qa-biology-denial-20261129.mjs

@@ -94,6 +94,9 @@
     const models=[q.modelAnswer,...(q.answer?.accepted||[])].filter(v=>typeof v==='string'&&v.trim()).map(canon);
     if(models.includes(raw))return false;
     const prefix=raw.match(/^(?:it is (?:not true|false|incorrect) that|not)\s+(.+)$/);
+    // Explicit rejection of an entire supplied model, not ordinary scientific negation.
+    const rejected=raw.match(/^(?:(?:the|this|my) answer (?:is|was) (?:wrong|incorrect|false)|i disagree with (?:the|this|that) (?:statement|answer)|(?:wrong|incorrect|false) (?:answer|statement))\s*:\s*(.+)$/);
+    if(rejected&&models.includes(canon(rejected[1])))return true;
     const suffix=raw.match(/^(.+?)\s+(?:(?:this|that|the above|the answer|this answer|my answer|the entire answer)\s+)?(?:is|was)\s+(?:wrong|incorrect|false)$/);
     return [prefix?.[1],suffix?.[1]].some(v=>v&&models.includes(canon(v)));
   }
