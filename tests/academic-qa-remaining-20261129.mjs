@@ -369,7 +369,7 @@ for(const q of eleventhQs){
  }
  for(const [v,n] of cases)ck(grade(q,v).matched===n,q.id+' | '+v);
 }
-assert.equal(checks-eleventhStart,508);
+assert.equal(checks-eleventhStart,601);
 console.log(JSON.stringify({eleventhQuestions:23,eleventhChecks:checks-eleventhStart}));
 
 /* Twelfth follow-up: French equivalents, case/accent policy and semantic negatives. */
@@ -405,6 +405,19 @@ const fourteenthQs=JSON.parse(read('assessment/chemistry-school-1.json')).questi
 assert.equal(fourteenthQs.length,8);
 for(const q of fourteenthQs)for(const [v,n] of fourteenthCases[q.id])ck(grade(q,v).matched===n,q.id+' | '+v);
 assert.equal(checks-fourteenthStart,147);
+const fourteenthAdded={"chem-aqa-20260930-063":[["similar properties every eighth element",1],["similar properties every eighth element is wrong",0],["similar properties every 8 elements",1],["similar properties every 8 elements is wrong",0]],"chem-aqa-20260930-064":[["gap undiscovered element",1],["gap undiscovered element is wrong",0],["same group predict properties",1],["same group predict properties is wrong",0]],"chem-aqa-20260930-067":[["sand trapped filter paper",1],["sand trapped filter paper is wrong",0],["sand retained filter paper",1],["sand retained filter paper is wrong",0],["water passes filter paper",1],["water passes filter paper is wrong",0]],"chem-aqa-20260930-068":[["water vapour condenses liquid",1],["water vapour condenses liquid is wrong",0],["water vapor condenses liquid",1],["water vapor condenses liquid is wrong",0],["steam turns liquid",1],["steam turns liquid is wrong",0],["condenser cools steam",1],["condenser cools steam is wrong",0]]};
+for(const q of fourteenthQs)for(const [v,n] of fourteenthAdded[q.id]||[])ck(grade(q,v).matched===n,q.id+' | '+v);
+assert.equal(checks-fourteenthStart,169);
+const rejectedChemFragments={"chem-aqa-20260930-040":["two Rf values match"],"chem-aqa-20260930-072":["at least three spots"],"chem-aqa-20260930-064":["gap not discovered","space not discovered","gap not found","space not found"]};
+const fragmentBank=JSON.parse(read('assessment/chemistry-school-1.json')).questions;
+for(const [id,forms] of Object.entries(rejectedChemFragments)){
+ const q=fragmentBank.find(q=>q.id===id);
+ for(const v of forms){
+  assert.ok(!q.answer.points.some(p=>(p.alternatives||[]).includes(v)),id+' misleading alternative still declared: '+v);
+  ck(grade(q,v).matched===0,id+' misleading alternative: '+v);
+ }
+}
+assert.equal(checks-fourteenthStart,175);
 console.log(JSON.stringify({fourteenthQuestions:8,fourteenthChecks:checks-fourteenthStart}));
 
 /* Fifteenth follow-up: Year 8 weather, activities, town and time translation equivalents. */
