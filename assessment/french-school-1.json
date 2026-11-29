@@ -82,7 +82,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "c’est",
-          "il est"
+          "il est",
+          "elle est"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -103,7 +104,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "c’était",
-          "il était"
+          "il était",
+          "elle était"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -208,7 +210,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "bien que ce soit",
-          "bien qu’il soit"
+          "bien qu’il soit",
+          "bien qu’elle soit",
+          "quoique ce soit"
         ],
         "normalization": {
           "ignoreCase": true,
