@@ -118,3 +118,26 @@ for(const topic of ['phys-y9-p9','phys-y9-p11','phys-y9-p14','phys-y9-p15','phys
 assert.equal(followup3Questions,30);
 assert.equal(checks-followup3Start,860);
 console.log(JSON.stringify({followup3Questions,followup3Checks:checks-followup3Start}));
+
+/* Fourth follow-up: optional correctly placed Latin macrons and missing Mastery assets. */
+const followup4Latin=JSON.parse(read('assessment/latin-conjugations-20260928.json'));
+const followup4Qs=(followup4Latin.questions||followup4Latin.groups.flatMap(g=>g.questions)).filter(q=>/-(a6|a7|a9|b1|b2|b4|b6|b8|b10|b11|b13|b14|b15|b18|b20|b21|b22|b23|b24|d1|d2|d3|d4)$/.test(q.id));
+assert.equal(followup4Qs.length,23);
+const followup4Start=checks;
+for(const q of followup4Qs){
+ const first=q.answer.accepted[0];
+ for(const input of q.answer.accepted)assess(q,input,1);
+ for(const input of ['asdfgh','I',first+'x',first+' is wrong',first.replace(/.$/,'z')])assess(q,input,0);
+}
+assert.equal(checks-followup4Start,298);
+const followup4Mastery=JSON.parse(read('content/physics-gcse-mastery-v21/bank.json')).groups.flatMap(g=>g.questions);
+assert.equal(followup4Mastery.length,90);
+const followup4Diagrams=followup4Mastery.filter(q=>q.diagram);
+assert.equal(followup4Diagrams.length,10);
+assert.equal(new Set(followup4Diagrams.map(q=>q.diagram)).size,8);
+for(const q of followup4Diagrams){
+ assert.ok(q.diagram.startsWith('/content/physics-gcse-mastery-v21/figures/'),q.id);
+ const source=read(q.diagram.slice(1));
+ assert.ok(source.startsWith('<svg')&&source.trimEnd().endsWith('</svg>'),q.id);
+}
+console.log(JSON.stringify({followup4Latin:23,followup4Checks:checks-followup4Start,masteryDiagramQuestions:10,masteryAssets:8}));
