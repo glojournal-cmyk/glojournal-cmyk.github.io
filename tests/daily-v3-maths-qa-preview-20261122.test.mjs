@@ -108,3 +108,52 @@ test('exact latest staged bank passes all ten dated QA selections and denies alt
  }
  await assert.rejects(loadUpgradedMathsPreview({...data,day:'2026-12-10'}),/No verified preview/);
 });
+
+test('existing Higher-35 dated receipts and newest academic-gate bank remain version-isolated',async()=>{
+ const {assignment,dailyAnswer,dailyScore,includeEarnedMaths}=await import('../assets/math-study/higher-daily-20261125.js');
+ const bank=JSON.parse(read('qa-staging/maths-academic-gate-20261129/bank.json'));
+ const bySource=new Map(bank.questions.map(q=>[q.sourceId,q]));
+ const byRevision=new Map(bank.questions.map(q=>[q.revisionId,q]));
+ const oldKeys=new Map();
+ const sourceOf=id=>id.match(/^LUX-MATH-Y9-(?:INDICES|STANDARD_FORM|REARRANGING|GRAPHS|SIMULTANEOUS)-\d{3}/)?.[0];
+ let denied=0,positive=0;
+ for(let offset=0;offset<21;offset++){
+  const day=new Date(Date.UTC(2026,10,25+offset)).toISOString().slice(0,10);
+  const now=new Date(day+'T12:00:00Z');
+  const keys=assignment(day);
+  assert.equal(keys.length,10);
+  const valid=[],newRows=[],sourceRows=[],foreignVersionRows=[];
+  for(const [id,key] of keys){
+   oldKeys.set(id,key);
+   const sourceId=sourceOf(id),q=bySource.get(sourceId);
+   assert.ok(q,'Expected latest source lineage '+id);
+   assert.ok(!byRevision.has(id),'Old receipt must not identify a new question');
+   const receipt=dailyAnswer(day,id,key,now);
+   const row={...receipt,attemptId:['maths-daily',day,id].join(':')};
+   valid.push(row);
+   for(const [target,rows] of [[q.revisionId,newRows],[sourceId,sourceRows]]){
+    assert.throws(()=>dailyAnswer(day,target,q.correctOptionId,now),/Reopen/);
+    rows.push({...row,questionId:target,attemptId:['maths-daily',day,target].join(':'),selectedOptionId:q.correctOptionId,correct:true});
+    denied++;
+   }
+   foreignVersionRows.push({...row,bankVersion:'academic-gate-20261129'});
+   denied++;
+  }
+  assert.equal(dailyScore(valid,day).passed,true);
+  assert.equal(dailyScore(valid,day).correct,10);
+  assert.equal(includeEarnedMaths([],valid,day).length,1);
+  positive+=10;
+  for(const rows of [newRows,sourceRows,foreignVersionRows]){
+   const score=dailyScore(rows,day);
+   assert.equal(score.submitted,0);
+   assert.equal(score.correct,0);
+   assert.equal(score.passed,false);
+   assert.deepEqual(includeEarnedMaths([],rows,day),[]);
+   assert.equal(dailyScore([...valid,...rows],day).correct,10);
+  }
+ }
+ assert.equal(oldKeys.size,35);
+ assert.equal([...oldKeys].filter(([id,key])=>bySource.get(sourceOf(id)).correctOptionId!==key).length,31);
+ assert.equal(positive,210);
+ assert.equal(denied,630);
+});
