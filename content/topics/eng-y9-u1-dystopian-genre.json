@@ -67,7 +67,10 @@
           "an ideal society",
           "a supposedly perfect society",
           "a fictional society considered perfect",
-          "an imaginary perfect society"
+          "an imaginary perfect society",
+          "a perfect society",
+          "an ideal world",
+          "a perfect world"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -112,7 +115,9 @@
           "monitoring or watching citizens",
           "watching citizens",
           "systematically monitoring people's activities",
-          "the systematic monitoring of citizens"
+          "the systematic monitoring of citizens",
+          "monitoring people",
+          "spying on citizens"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -157,7 +162,8 @@
           "following social rules or expectations",
           "fitting in with expected behaviour",
           "following the norms of society",
-          "behaving in accordance with group expectations"
+          "behaving in accordance with group expectations",
+          "following the rules of a group"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -202,7 +208,8 @@
           "persuasive information used to influence people",
           "information used to influence public opinion",
           "information spread to influence people's beliefs or behaviour",
-          "biased information intended to influence public opinion"
+          "biased information intended to influence public opinion",
+          "biased information used to persuade people"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -247,7 +254,9 @@
           "restricting information or speech",
           "control of what may be said or published",
           "restricting what people can say or access",
-          "the suppression of speech or information"
+          "the suppression of speech or information",
+          "restricting what people can say or publish",
+          "banning information or speech"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -292,7 +301,9 @@
           "removing or denying human dignity or individuality",
           "treating people as less than human",
           "denying people their humanity",
-          "treating people as objects rather than individuals"
+          "treating people as objects rather than individuals",
+          "treating people as objects",
+          "treating people like objects"
         ],
         "normalization": {
           "ignoreCase": true,
