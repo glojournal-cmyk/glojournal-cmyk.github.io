@@ -56,6 +56,9 @@
     const raw=String(value||'');
     const exponentMap={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
     const response=(qa29Numeric?raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^'+[...m].map(x=>exponentMap[x]).join('')):raw).normalize('NFKC').replace(/[μµ]/g,'u').replace(/[−–]/g,'-');
+    // Expand only explicit lists of absent RBC structures. Never infer absence
+    // from an unqualified list, nor propagate it across a positive statement.
+    const poolResponse=q.id==='bio-cell-20261003-024'?response.replace(/\b(?:no|without|lacks?|(?:does not|doesn't|do not|don't)\s+(?:have|contain))\s+((?:(?:a|an|any)\s+)?(?:cell walls?|plasmids?|mitochondria|ribosomes?|chloroplasts?|(?:permanent\s+)?vacuoles?))((?:\s*(?:,\s*(?:and\s+|or\s+|nor\s+)?|\band\s+|\bor\s+|\bnor\s+)(?:(?:a|an|any)\s+)?(?:cell walls?|plasmids?|mitochondria|ribosomes?|chloroplasts?|(?:permanent\s+)?vacuoles?))+)/gi,(match,first,rest)=>match+'; no '+rest.split(/\s*(?:,|\band\b|\bor\b|\bnor\b)\s*/i).filter(Boolean).join('; no ')):response;
     const points=q.answer.points||[];
     const clauses=response.split(/[.;\n]|\bbut\b/i).filter(x=>x.trim());
     const pointResults=points.map(point=>{
@@ -72,7 +75,7 @@
     });
     const pointLabels=points.map(p=>(p.variants||[]).find(v=>new RegExp(v.pattern,'i').test(response))?.label||p.label);
     for(const pool of q.answer.distinctPools||[]){
-      const hits=pool.options.filter(p=>new RegExp(p.pattern,'i').test(response)&&!(p.rejectPattern&&new RegExp(p.rejectPattern,'i').test(response))&&(p.allowNegatedComparison===true||!clauses.some(c=>new RegExp(p.pattern,'i').test(c)&&/\b(not|never|cannot|can't|doesn't|don't|isn't)\b/i.test(c))));
+      const hits=pool.options.filter(p=>new RegExp(p.pattern,'i').test(poolResponse)&&!(p.rejectPattern&&new RegExp(p.rejectPattern,'i').test(response))&&(p.allowNegatedComparison===true||!clauses.some(c=>new RegExp(p.pattern,'i').test(c)&&/\b(not|never|cannot|can't|doesn't|don't|isn't)\b/i.test(c))));
       pool.indices.forEach((idx,i)=>{pointResults[idx]=i<hits.length;pointLabels[idx]=hits[i]?.label||pool.missingLabel;});
     }
     const matched=pointResults.filter(Boolean).length,credit=points.length?matched/points.length:0;
