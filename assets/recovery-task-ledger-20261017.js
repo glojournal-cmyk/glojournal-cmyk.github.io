@@ -152,6 +152,9 @@ export function reconcileRecoveredTaskHistory(state, existingLog) {
       // answer evidence, including partially finished Recovery sessions.
       if(!Object.entries(proofs||{}).some(([id,p])=>
           RECOVERY_IDS.has(id)&&(p?.completed===true||countProof(id,p)>0)))continue;
+      // A missing V2 assignment cannot be reconstructed from legacy cards.
+      // Keep the answer proof available until a canonical plan is recovered.
+      if(date>='2026-10-19')continue;
       const tasks=UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({
         id,title,target,progress:0,done:false,recoveryFallback:true
       }));
@@ -170,7 +173,7 @@ export function reconcileRecoveredTaskHistory(state, existingLog) {
       (proof?.completed===true||countProof(id,proof)>0));
     const syntheticVocabOnly=rowTasks.length>0 && rowTasks.length<=2 &&
       rowTasks.every(t=>t.id==="french-vocab"||t.id==="latin-vocab");
-    if(syntheticVocabOnly&&hasOtherProof){
+    if(syntheticVocabOnly&&hasOtherProof&&date<'2026-10-19'){
       const originals=new Map(rowTasks.map(t=>[t.id,t]));
       const rebuilt=UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>
         originals.get(id)||{id,title,target,progress:0,done:false,
@@ -224,7 +227,14 @@ export function prepareUnopenedRecovery(state,date,today,assignedFallback=null) 
   if(!canRecover(today,date)) return {state,created:false,reason:'outside-window'};
   if(Object.prototype.hasOwnProperty.call(state?.dailyLog||{},date))
     return {state,created:false,reason:'existing-history'};
-  const tasks=date>='2026-10-19'&&Array.isArray(assignedFallback)&&assignedFallback.length===10
+  const v2=date>='2026-10-19';
+  const canonical=v2&&Array.isArray(assignedFallback)&&
+    [...CORE_DAILY_TASK_IDS].every(id=>assignedFallback.filter(t=>t.id===id).length===1)&&
+    new Set(assignedFallback.map(t=>t.id)).size===assignedFallback.length&&
+    assignedFallback.every(t=>CORE_DAILY_TASK_IDS.has(t.id)||['y8-mastery-topup-a','y8-mastery-topup-b'].includes(t.id))&&
+    assignedFallback.every(t=>Number(t.target)>0&&(t.id.endsWith('-vocab')||t.assignedSubject&&t.assignedTopic));
+  if(v2&&!canonical)return {state,created:false,reason:'catalog-or-plan-unavailable'};
+  const tasks=canonical
     ?assignedFallback.map(t=>({...t,planDate:date,progress:0,done:false,recoveryFallback:true}))
     :UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({
       id,title,target,progress:0,done:false,recoveryFallback:true
