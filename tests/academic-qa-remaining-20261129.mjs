@@ -185,3 +185,35 @@ for(const [topic,re,bad] of french5Jobs){
 assert.equal(french5Count,10);
 assert.equal(checks-french5Start,228);
 console.log(JSON.stringify({french5Count,french5Checks:checks-french5Start}));
+
+/* Sixth follow-up: ten chromatography calculations and five science definitions. */
+const sixthStart=checks;
+const sixthBank=JSON.parse(read('assessment/chemistry-school-1.json'));
+const sixthRf=(sixthBank.questions||sixthBank.groups.flatMap(g=>g.questions)).filter(q=>/^chem-aqa-20260930-0(?:5[1-9]|60)$/.test(q.id));
+assert.equal(sixthRf.length,10);
+const sixthWork={'051':'40 / 80','052':'36 / 80','053':'42 / 0.60','054':'9 + 32','055':'(0.41 + 0.42 + 0.43) / 3','056':'21 / 60','057':'90 - 54','058':'0.70 - 0.25','059':'4.8 / 0.80','060':'29 / 64'};
+for(const q of sixthRf){
+ const v=q.answer.value,dist=q.answer.units.length>0,final=v+(dist?' mm':''),work=sixthWork[q.id.slice(-3)];
+ const cases=[[q.answer.modelAnswer,2],[work+' = '+final,2],[final,1],[final+' is wrong',0],['asdfgh',0],['I do not know',0],[work+' is wrong',0],[work+' = '+final+' is wrong',0],[work+' = '+(v+1)+(dist?' mm':''),1],[(v+1)+(dist?' mm':''),0],[v+(dist?' kg':' mm'),0],[work+'\nFinal answer: '+final,2]];
+ if(dist)cases.push([v/10+' cm',1],[work+' = '+v/10+' cm',2]);
+ for(const [input,n] of cases)ck(grade(q,input).matched===n,q.id+' | '+input);
+}
+assert.equal(checks-sixthStart,128);
+const sixthDefStart=checks;
+const sixthDefJobs=[
+ ['chem-y8-acids-indicators-ph',/litmus-typed$/,['acid turns red litmus blue','blue litmus turns red in acid','red litmus turns blue in acid and blue litmus turns red in alkali']],
+ ['chem-y9-c13',/successful-collision-b7fec833d1-(typed|explain)$/,['particles must collide with energy below the activation energy','particles collide','activation energy','the collision energy must be less than the activation energy']],
+ ['chem-y9-c13',/activation-energy-969e822111-explain$/,['the maximum energy needed for a reaction','the energy released by a reaction','energy','the average kinetic energy of particles']],
+ ['chem-y9-c1',/modern-periodic-ordering-396cf06717-explain$/,['in order of increasing atomic mass','decreasing atomic number','by neutron number','by mass number']]
+];
+let sixthDefCount=0;
+for(const [topic,re,bad] of sixthDefJobs)for(const q of JSON.parse(read('content/topics/'+topic+'.json')).questions.filter(q=>re.test(q.id))){
+ sixthDefCount++;
+ for(const f of markers){
+  for(const input of q.answer.accepted)ck(f(q,input,'chemistry',{}).ok,q.id+' | '+input);
+  for(const input of [...bad,'asdfgh',q.answer.accepted[0]+' is wrong'])ck(!f(q,input,'chemistry',{}).ok,q.id+' | '+input);
+ }
+}
+assert.equal(sixthDefCount,5);
+assert.equal(checks-sixthDefStart,136);
+console.log(JSON.stringify({sixthRf:10,sixthDefinitions:5,sixthChecks:checks-sixthStart}));
