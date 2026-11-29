@@ -7,7 +7,8 @@ if(params.get('qa')==='1'){
  const el=id=>document.getElementById(id);
  const status=msg=>{el('qa-message').textContent=msg};
  const revised=params.get('bank')==='revised';
- const upgraded=params.get('bank')==='upgraded';
+ const revised40=params.get('bank')==='revised40';
+ const upgraded=revised40||params.get('bank')==='upgraded';
  const qa24=params.get('bank')==='qa24';
  const QA24_SHA='985e327273feb3e7e321d50507fe04bddca33050ee37f95d0caa0017ee06b876';
  const dataPath=qa24?'/qa-staging/maths-200-qa24-repaired-20261129.json':revised?'/qa-staging/math-v311-reviewed-200.json':'/qa-staging/math-v31-original-sample10.json';
@@ -128,19 +129,20 @@ if(params.get('qa')==='1'){
  el('qa-next').addEventListener('click',async()=>{state.index++;try{await draw()}catch(e){fail(e)}});
  let questions=[];
  if(upgraded){
-  section.querySelector('h2').textContent='Reviewer preview · upgraded 174-candidate pool';
+  section.querySelector('h2').textContent=revised40?'Reviewer preview · revised40 · 15 days · no credit':'Reviewer preview · upgraded 174-candidate pool';
+  const stagedNames=revised40?{bank:'bank-revised40-review.json',manifest:'candidate_manifest-revised40.json',schedule:'schedule-revised40.json'}:{bank:'bank.json',manifest:'candidate_manifest.json',schedule:'schedule.json'};
   const form=document.createElement('form');
   const files={};
   const intro=document.createElement('p');
   intro.textContent='Load the latest staged files or choose the three unchanged JSON files from the QA intake pack. Files stay in this browser session. Provisional difficulty bands are not official grades.';
   form.append(intro);
-  for(const [key,name] of [['bank','bank.json'],['manifest','candidate_manifest.json'],['schedule','schedule.json']]){
+  for(const [key,name] of Object.entries(stagedNames)){
    const p=document.createElement('p'),label=document.createElement('label'),input=document.createElement('input');
    input.type='file';input.accept='.json,application/json';input.required=true;
    label.append(document.createTextNode(name+' '),input);p.append(label);form.append(p);files[key]=input;
   }
   const dayLabel=document.createElement('label'),daySelect=document.createElement('select');
-  for(const day of ['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04','2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09']){
+  for(const day of Array.from({length:revised40?15:10},(_,i)=>new Date(Date.UTC(2026,10,30+i)).toISOString().slice(0,10))){
    const option=document.createElement('option');option.value=day;option.textContent=day;daySelect.append(option);
   }
   dayLabel.append(document.createTextNode('Preview date '),daySelect);form.append(dayLabel);
@@ -155,17 +157,17 @@ if(params.get('qa')==='1'){
    load.disabled=true;stagedLoad.disabled=true;
    state.rendered=false;state.index=0;state.answers=[];questions=[];el('qa-question').hidden=true;
    try{
-    const {loadUpgradedMathsPreview}=await import('./upgraded-bank-intake.mjs');
+    const loadBank=revised40?(await import('./revised40-bank-intake.mjs')).loadRevised40MathsPreview:(await import('./upgraded-bank-intake.mjs')).loadUpgradedMathsPreview;
     const [bank,manifest,schedule]=await Promise.all(['bank','manifest','schedule'].map(async k=>{
       if(useStaged){
-       const filename=k==='manifest'?'candidate_manifest.json':k+'.json';
+       const filename=stagedNames[k];
        const response=await fetch('/qa-staging/maths-academic-gate-20261129/'+filename,{cache:'no-store'});
        if(!response.ok)throw Error('Staged QA file unavailable: '+filename);
        return response.arrayBuffer();
       }
       const f=files[k].files[0];if(!f||f.size>1000000)throw Error('Missing or oversized '+k);return f.arrayBuffer();
     }));
-    const result=await loadUpgradedMathsPreview({bank,manifest,schedule,day:daySelect.value});
+    const result=await loadBank({bank,manifest,schedule,day:daySelect.value});
     questions=result.questions;state.sourceStatus=result.status;
     await draw();
    }catch(e){state.sourceStatus='QA_ONLY_NOT_APPROVED';fail(e);}

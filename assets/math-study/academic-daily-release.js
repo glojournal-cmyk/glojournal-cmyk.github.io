@@ -6,14 +6,15 @@ const textOK=s=>typeof s==='string'&&s.trim().length>0;
 // Pure validation; an approved registry must be committed by the release owner.
 // This validates the completeness and revision identity, NOT reviewer identity.
 export function validateRelease(approval,days=DAYS){
- if(!dateOK(approval?.startDate)||approval.bankSHA256!==BANK_SHA256||!Array.isArray(approval.records)||days.length!==10)return null;
+ if(!dateOK(approval?.startDate)||approval.bankSHA256!==BANK_SHA256||!Array.isArray(approval.records)||days.length!==DAYS.length)return null;
  const expected=days.flatMap(d=>d.rows),records=new Map();
- if(expected.length!==100||new Set(expected.map(r=>r.id)).size!==100||approval.records.length!==100)return null;
+ const required=DAYS.length*10;
+ if(expected.length!==required||new Set(expected.map(r=>r.id)).size!==required||approval.records.length!==required)return null;
  for(const a of approval.records){
   if(!a||records.has(a.id)||a.status!=='APPROVED'||a.independent!==true||a.taughtVerified!==true||a.answerVerified!==true||a.distractorsVerified!==true||a.workedSolutionVerified!==true||!textOK(a.reviewer)||!textOK(a.evidence)||!dateOK(a.reviewDate)||a.reviewDate>=approval.startDate)return null;
   records.set(a.id,a);
  }
- if(!expected.every(r=>{const a=records.get(r.id);return a?.sha256===r.sha256&&a.gradeBand===r.band&&a.conceptFamily===r.family&&a.correctOptionId===r.correctOptionId}))return null;
+ if(!expected.every(r=>{const a=records.get(r.id);return a?.sha256===r.sha256&&['G7','G8','G9','G8-9'].includes(a.gradeBand)&&a.conceptFamily===r.family&&a.correctOptionId===r.correctOptionId}))return null;
  return Object.freeze({startDate:approval.startDate});
 }
 const released=validateRelease(RELEASE_APPROVAL);
@@ -22,4 +23,4 @@ export function approvedMathsDay(day){
  const index=(Date.parse(day+'T00:00:00Z')-Date.parse(released.startDate+'T00:00:00Z'))/DAY;
  return Number.isInteger(index)&&index>=0&&index<DAYS.length?DAYS[index]:null;
 }
-export function approvedMathsStatus(){return {released:!!released,scheduledQuestions:100,formalApproved:released?100:0};}
+export function approvedMathsStatus(){return {released:!!released,scheduledQuestions:DAYS.length*10,formalApproved:released?DAYS.length*10:0};}

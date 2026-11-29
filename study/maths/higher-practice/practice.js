@@ -97,16 +97,16 @@ async function openDaily() {
   const panel = document.getElementById('questions');
   const approved=approvedMathsDay(day);
   if(approved){
-    const [{loadUpgradedMathsPreview},{mathsRichTextHTML,mathsOptionHTML}]=await Promise.all([
-      import('/assets/math-study/upgraded-bank-intake.mjs'),
+    const [{loadRevised40MathsPreview},{mathsRichTextHTML,mathsOptionHTML}]=await Promise.all([
+      import('/assets/math-study/revised40-bank-intake.mjs'),
       import('/assets/math-study/math-v31-native-mathml.js')
     ]);
-    const [bank,manifest,schedule]=await Promise.all(['bank.json','candidate_manifest.json','schedule.json'].map(async name=>{
+    const [bank,manifest,schedule]=await Promise.all(['bank-revised40-review.json','candidate_manifest-revised40.json','schedule-revised40.json'].map(async name=>{
       const response=await fetch('/qa-staging/maths-academic-gate-20261129/'+name,{cache:'no-store'});
       if(!response.ok)throw Error('Approved question bank unavailable.');
       return response.arrayBuffer();
     }));
-    const loaded=await loadUpgradedMathsPreview({bank,manifest,schedule,day:approved.previewDay});
+    const loaded=await loadRevised40MathsPreview({bank,manifest,schedule,day:approved.previewDay});
     const expected=new Map(approved.rows.map(r=>[r.id,r]));
     if(loaded.questions.length!==10||loaded.questions.some(q=>!expected.has(q.id)||expected.get(q.id).correctOptionId!==q.correctOptionId))throw Error('Approved assignment does not match the pinned bank.');
     const nodes=loaded.questions.map(q=>{
