@@ -20,7 +20,9 @@
         "accepted": [
           "the overall way a story is presented or shaped as a narrative",
           "the form or mode through which the story is told",
-          "how the narrative is presented"
+          "how the narrative is presented",
+          "the way the story is told and organised",
+          "the overall form in which a story is told"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -63,7 +65,9 @@
         "accepted": [
           "the voice or perspective through which the story is told",
           "the narrator's voice or perspective",
-          "the perspective of the narrator"
+          "the perspective of the narrator",
+          "the voice of the narrator",
+          "the point of view from which the story is narrated"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +110,9 @@
         "accepted": [
           "placing different scenes characters ideas or sections against each other so differences become meaningful",
           "a contrast created by arrangement of scenes or ideas",
-          "juxtaposing parts of a text to create meaning"
+          "juxtaposing parts of a text to create meaning",
+          "placing contrasting parts of a text together to emphasise differences",
+          "contrasting scenes or ideas through the structure"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -149,7 +155,9 @@
         "accepted": [
           "it helps the argument develop across the whole novel rather than clustering around one episode",
           "it ensures evidence and argument cover the whole text",
-          "it prevents a response becoming one-scene analysis"
+          "it prevents a response becoming one-scene analysis",
+          "to develop an argument using evidence from across the novel",
+          "to avoid focusing on only one part of the novel"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -192,7 +200,9 @@
         "accepted": [
           "to judge how the text uses adapts or challenges conventions of its genre",
           "to analyse how a text follows or subverts genre conventions",
-          "to evaluate the text against genre expectations"
+          "to evaluate the text against genre expectations",
+          "to consider how the text conforms to or challenges its genre",
+          "to judge how the text uses or subverts literary conventions"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -235,7 +245,9 @@
         "accepted": [
           "it makes analysis precise when the term genuinely describes the writer's method",
           "it helps name methods precisely",
-          "it supports precise analysis"
+          "it supports precise analysis",
+          "it allows the writer's methods to be described accurately",
+          "to make literary analysis more precise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -579,13 +591,21 @@
           "a whole-text progression rather than repeated examples"
         ],
         "totalMarks": 5,
-        "modelAnswer": "Thesis: Austen uses the pleasures of Gothic expectation but repeatedly tests them against ordinary social reality, making Catherine's development a lesson in critical judgement. P1: early reading habits create a comic framework of Gothic expectation. P2: Northanger turns those expectations into serious misinterpretation. P3: Henry's correction and later social events show that real threats come less from supernatural Gothic fantasy than from human judgement, money and power."
+        "modelAnswer": "Thesis: Austen uses the pleasures of Gothic expectation but repeatedly tests them against ordinary social reality, making Catherine's development a lesson in critical judgement. P1: early reading habits create a comic framework of Gothic expectation. P2: Northanger turns those expectations into serious misinterpretation. P3: Henry's correction and later social events show that real threats come less from supernatural Gothic fantasy than from human judgement, money and power.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "a clear thesis about Austen's relationship with Gothic convention",
+          "one paragraph on expectation or parody",
+          "one paragraph on Catherine's misreading at Northanger",
+          "one paragraph on correction development or social reality",
+          "a whole-text progression rather than repeated examples"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: Thesis: Austen uses the pleasures of Gothic expectation but repeatedly tests them against ordinary social reality, making Catherine's development a lesson in critical judgement. P1: early reading habits create a comic framework of Gothic expectation. P2: Northanger turns those expectations into serious misinterpretation. P3: Henry's correction and later social events show that real threats come less from supernatural Gothic fantasy than from human judgement, money and power.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: a clear thesis about Austen's relationship with Gothic convention.",
@@ -625,13 +645,21 @@
           "connection to Catherine's development and wider theme"
         ],
         "totalMarks": 5,
-        "modelAnswer": "Austen presents imagination as both a source of pleasure and a risk to judgement. Catherine's reading gives her a vocabulary for interpreting Northanger, but when she forces ordinary evidence into a Gothic pattern, the novel exposes the danger of treating genre expectation as fact. Her later correction therefore matters structurally: it turns a comic misunderstanding into a stage in her development as a more critical reader of both books and people."
+        "modelAnswer": "Austen presents imagination as both a source of pleasure and a risk to judgement. Catherine's reading gives her a vocabulary for interpreting Northanger, but when she forces ordinary evidence into a Gothic pattern, the novel exposes the danger of treating genre expectation as fact. Her later correction therefore matters structurally: it turns a comic misunderstanding into a stage in her development as a more critical reader of both books and people.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "a debatable whole-text thesis",
+          "clear paragraph claim",
+          "relevant plot or textual reference",
+          "analysis of narrative or genre method",
+          "connection to Catherine's development and wider theme"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: Austen presents imagination as both a source of pleasure and a risk to judgement. Catherine's reading gives her a vocabulary for interpreting Northanger, but when she forces ordinary evidence into a Gothic pattern, the novel exposes the danger of treating genre expectation as fact. Her later correction therefore matters structurally: it turns a comic misunderstanding into a stage in her development as a more critical reader of both books and people.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: a debatable whole-text thesis.",
@@ -666,7 +694,9 @@
         "accepted": [
           "a concise statement of the essay's central argument about the text",
           "the essay's central argument",
-          "a sentence that states the main interpretation the essay will develop"
+          "a sentence that states the main interpretation the essay will develop",
+          "a statement setting out the main argument of the essay",
+          "a concise statement of the essay's main interpretation"
         ],
         "normalization": {
           "ignoreCase": true,
