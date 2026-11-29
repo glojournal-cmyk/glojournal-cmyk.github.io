@@ -1,0 +1,2109 @@
+{
+  "status": "40_REPAIRS_INTEGRATED_NO_CREDIT",
+  "note": "Includes follow-up distractor, notation and scope edits. These are the canonical proposed 40 revisions; earlier separate files are retained as history.",
+  "items": [
+    {
+      "number": 4,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-004-REVIEW-2",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-004",
+        "revisionId": "LUX-MATH-Y9-INDICES-004-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "For integers $n$, let $F(n)=\\frac{4^{n+5}\\times8^{6-n}}{2^5}$. Find the sum of all positive integers $n$ for which $4<F(n)/F(2n)\\le1024$ and $F(n)$ is a perfect integer cube.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "18",
+            "errorPath": "Require n divisible by 3: 3+6+9."
+          },
+          {
+            "id": "B",
+            "latex": "15",
+            "errorPath": "Include strict lower endpoint n=2: 2+5+8."
+          },
+          {
+            "id": "C",
+            "latex": "24",
+            "errorPath": "Allow n=11 beyond upper bound: 5+8+11."
+          },
+          {
+            "id": "D",
+            "latex": "52",
+            "errorPath": "Ignore cube condition; sum 3 through 10."
+          },
+          {
+            "id": "E",
+            "latex": "8",
+            "errorPath": "Give largest admissible n only."
+          },
+          {
+            "id": "F",
+            "latex": "13"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "13",
+        "workedSolutionSteps": [
+          "$F(n)=2^{23-n}$, so $F(n)/F(2n)=2^n$.",
+          "$2^2<2^n\\le2^{10}$ gives $3\\le n\\le10$. The nonnegative exponent of a perfect cube power of two is divisible by 3.",
+          "$23-n$ is divisible by 3 for n=5,8. Their sum is 13."
+        ],
+        "revisionBasis": "Index simplification, strict bounds and divisibility.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 7,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-007-DISTRACTOR-FIX",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-007",
+        "revisionId": "LUX-MATH-Y9-INDICES-007-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "The positive integer $n$ satisfies $2^{2n-2}-7\\times2^{n-1}=8$. Find $2^n+n$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "20"
+          },
+          {
+            "id": "B",
+            "latex": "4",
+            "errorPath": "Report n only."
+          },
+          {
+            "id": "C",
+            "latex": "8",
+            "errorPath": "Report substitution value only."
+          },
+          {
+            "id": "D",
+            "latex": "12",
+            "errorPath": "Use 2^(n−1)+n: 8+4."
+          },
+          {
+            "id": "E",
+            "latex": "16",
+            "errorPath": "Report 2^n only."
+          },
+          {
+            "id": "F",
+            "latex": "19",
+            "errorPath": "Use n−1 in final sum: 16+3."
+          }
+        ],
+        "correctOptionId": "A",
+        "correctAnswerLatex": "20",
+        "workedSolutionSteps": [
+          "Let $u=2^{n-1}>0$. Then $u^2-7u-8=0$.",
+          "$(u-8)(u+1)=0$, so $u=8=2^3$; the negative root is impossible.",
+          "$n=4$ and $2^n+n=20$."
+        ],
+        "revisionBasis": "Quadratic substitution and admissibility.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 9,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-009-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-009",
+        "revisionId": "LUX-MATH-Y9-INDICES-009-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "Positive real numbers $x,y$ satisfy $2^{x+y}=64$ and $2^{2x}+2^{2y}=272$. Find $xy$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "6",
+            "errorPath": "Report x+y."
+          },
+          {
+            "id": "B",
+            "latex": "12",
+            "errorPath": "Substitute the sum x+y=6 for the larger exponent 4, then multiply by the smaller exponent 2: 6×2."
+          },
+          {
+            "id": "C",
+            "latex": "16",
+            "errorPath": "Report the larger value of 2^x or 2^y."
+          },
+          {
+            "id": "D",
+            "latex": "8"
+          },
+          {
+            "id": "E",
+            "latex": "64",
+            "errorPath": "Report 2^(x+y)."
+          },
+          {
+            "id": "F",
+            "latex": "20",
+            "errorPath": "Report the sum of 2^x and 2^y."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "8",
+        "workedSolutionSteps": [
+          "Let $u=2^x,v=2^y$. Then $uv=64$ and $u^2+v^2=272$.",
+          "$(u+v)^2=272+128=400$, so $u+v=20$ because both are positive.",
+          "$u,v$ are the roots of $t^2-20t+64=(t-16)(t-4)=0$. Hence x,y are 4 and 2 in either order, so xy=8."
+        ],
+        "revisionBasis": "Exponential substitutions with symmetric quadratic relationships.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "symmetric-exponential-quadratic",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 10,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-010-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-010",
+        "revisionId": "LUX-MATH-Y9-INDICES-010-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "Real numbers $x>y$ satisfy $3^{x+y}=729$ and $3^{x-y}+3^{y-x}=\\frac{82}{9}$. Find $x^2-y^2$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "8",
+            "errorPath": "Add x+y=6 and x−y=2 rather than multiplying."
+          },
+          {
+            "id": "B",
+            "latex": "36",
+            "errorPath": "Square x+y."
+          },
+          {
+            "id": "C",
+            "latex": "12"
+          },
+          {
+            "id": "D",
+            "latex": "4",
+            "errorPath": "Square x−y."
+          },
+          {
+            "id": "E",
+            "latex": "54",
+            "errorPath": "Multiply x+y by 3^(x−y), not x−y."
+          },
+          {
+            "id": "F",
+            "latex": "-12",
+            "errorPath": "Choose the reciprocal root although x>y."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "12",
+        "workedSolutionSteps": [
+          "$x+y=6$. Let $t=3^{x-y}>1$. Then $t+1/t=82/9$.",
+          "$9t^2-82t+9=(t-9)(9t-1)=0$. Since t>1, t=9 and x−y=2.",
+          "$x^2-y^2=(x+y)(x-y)=6(2)=12$."
+        ],
+        "revisionBasis": "Reciprocal exponential equation, branch selection, difference of squares.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "reciprocal-exponential",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 12,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-012-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-012",
+        "revisionId": "LUX-MATH-Y9-INDICES-012-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "A geometric sequence of positive terms has third term $48$ and sixth term $6$. Find the sum of its first four terms.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "336",
+            "errorPath": "Sum first three terms."
+          },
+          {
+            "id": "B",
+            "latex": "372",
+            "errorPath": "Include fifth term 12."
+          },
+          {
+            "id": "C",
+            "latex": "180",
+            "errorPath": "Start at second term: 96+48+24+12."
+          },
+          {
+            "id": "D",
+            "latex": "360"
+          },
+          {
+            "id": "E",
+            "latex": "384",
+            "errorPath": "Use infinite geometric sum."
+          },
+          {
+            "id": "F",
+            "latex": "24",
+            "errorPath": "Give fourth term only."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "360",
+        "workedSolutionSteps": [
+          "$ar^2=48$ and $ar^5=6$, so $r^3=1/8$ and $r=1/2$.",
+          "$a=48/(1/2)^2=192$.",
+          "$192+96+48+24=360$."
+        ],
+        "revisionBasis": "Recover sequence then calculate finite sum.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 15,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-015-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-015",
+        "revisionId": "LUX-MATH-Y9-INDICES-015-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "The equation $8^{2/3}\\times16^x-9\\times2^{2x}=-2$ has two real solutions. Find the sum of the values of $16^x$ at these solutions.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\frac{9}{4}",
+            "errorPath": "Sum substitution roots, not their squares."
+          },
+          {
+            "id": "B",
+            "latex": "4",
+            "errorPath": "Use larger root only."
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{65}{16}"
+          },
+          {
+            "id": "D",
+            "latex": "\\frac{1}{16}",
+            "errorPath": "Use smaller root only."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{81}{16}",
+            "errorPath": "Square sum of roots."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{17}{4}",
+            "errorPath": "Misread smaller root as 1/2."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "\\frac{65}{16}",
+        "workedSolutionSteps": [
+          "$8^{2/3}=4$. Set $u=2^{2x}>0$ so $16^x=u^2$.",
+          "$4u^2-9u+2=(4u-1)(u-2)=0$. Both $u=1/4,2$ are positive and correspond to real x.",
+          "$(1/4)^2+2^2=65/16$."
+        ],
+        "revisionBasis": "Fractional indices and quadratic substitution.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 24,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-024-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-024",
+        "revisionId": "LUX-MATH-Y9-INDICES-024-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "A sequence has $F(1)=4$ and $F(n+1)=8F(n)$ for positive integers $n$. Let $G(n)=2^{n+9}$. Find the sum of all $n$ for which $\\frac{1}{4}\\le F(n)/G(n)<64$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "30",
+            "errorPath": "Include upper equality n=8."
+          },
+          {
+            "id": "B",
+            "latex": "18",
+            "errorPath": "Exclude permitted lower equality n=4."
+          },
+          {
+            "id": "C",
+            "latex": "4",
+            "errorPath": "Give count only."
+          },
+          {
+            "id": "D",
+            "latex": "7",
+            "errorPath": "Give largest n."
+          },
+          {
+            "id": "E",
+            "latex": "22"
+          },
+          {
+            "id": "F",
+            "latex": "26",
+            "errorPath": "Shift interval to 5 through 8."
+          }
+        ],
+        "correctOptionId": "E",
+        "correctAnswerLatex": "22",
+        "workedSolutionSteps": [
+          "$F(n)=4(8)^{n-1}=2^{3n-1}$.",
+          "$F(n)/G(n)=2^{2n-10}$, so $-2\\le2n-10<6$.",
+          "$4\\le n<8$; sum $4+5+6+7=22$."
+        ],
+        "revisionBasis": "Two sequences and mixed inequalities.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 31,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-031-INDEPENDENT-QA-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-031",
+        "revisionId": "LUX-MATH-Y9-INDICES-031-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "Real numbers $x,y$ satisfy $4^{2x-y}=8^{x+1}$ and $9^{x-y}=27^{y+1}$. Find $2^{x-2y}+3^{y-2}$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "9",
+            "errorPath": "Report x only."
+          },
+          {
+            "id": "B",
+            "latex": "8",
+            "errorPath": "Evaluate first term only."
+          },
+          {
+            "id": "C",
+            "latex": "3",
+            "errorPath": "Evaluate second term only."
+          },
+          {
+            "id": "D",
+            "latex": "30",
+            "errorPath": "Use base 3 for first term: 27+3."
+          },
+          {
+            "id": "E",
+            "latex": "12",
+            "errorPath": "Report x+y."
+          },
+          {
+            "id": "F",
+            "latex": "11"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "11",
+        "workedSolutionSteps": [
+          "Matching exponents gives $4x-2y=3x+3$ and $2x-2y=3y+3$.",
+          "$x-2y=3$, $2x-5y=3$, hence $y=3,x=9$.",
+          "$2^{9-6}+3^{3-2}=11$."
+        ],
+        "revisionBasis": "Two exponential equations.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 32,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-032-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-032",
+        "revisionId": "LUX-MATH-Y9-INDICES-032-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "An integer $x$ satisfies $\\frac{1}{9}\\le\\frac{9^{x-1}}{27^{x-3}}<81$ and $x^2-8x<0$. Find the sum of all possible x.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "25",
+            "errorPath": "Include x=3 although it makes the ratio equal 81."
+          },
+          {
+            "id": "B",
+            "latex": "30",
+            "errorPath": "Include x=8 although the quadratic equals zero there."
+          },
+          {
+            "id": "C",
+            "latex": "39",
+            "errorPath": "Ignore the quadratic restriction; sum 4+5+6+7+8+9."
+          },
+          {
+            "id": "D",
+            "latex": "7",
+            "errorPath": "Give largest admissible x."
+          },
+          {
+            "id": "E",
+            "latex": "22"
+          },
+          {
+            "id": "F",
+            "latex": "4",
+            "errorPath": "Give number of solutions."
+          }
+        ],
+        "correctOptionId": "E",
+        "correctAnswerLatex": "22",
+        "workedSolutionSteps": [
+          "The ratio is $3^{2(x-1)-3(x-3)}=3^{7-x}$.",
+          "$-2\\le7-x<4$ gives $3<x\\le9$.",
+          "$x(x-8)<0$ gives $0<x<8$. Thus x=4,5,6,7, summing to 22."
+        ],
+        "revisionBasis": "Intersect exponential and quadratic inequalities.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "exponential-quadratic-interval",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 37,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-037-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-037",
+        "revisionId": "LUX-MATH-Y9-INDICES-037-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "Integers $a,b$ satisfy $a+b=3$ and $2\\times10^5\\le(2\\times10^a)^2(5\\times10^b)<2\\times10^8$. Find the sum of the products ab over all admissible pairs.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "6",
+            "errorPath": "Sum a values instead of products."
+          },
+          {
+            "id": "B",
+            "latex": "2",
+            "errorPath": "Use only pair (1,2)."
+          },
+          {
+            "id": "C",
+            "latex": "3",
+            "errorPath": "Report largest a instead of sum of products."
+          },
+          {
+            "id": "D",
+            "latex": "0",
+            "errorPath": "Include a=4,b=−1 at the excluded upper endpoint."
+          },
+          {
+            "id": "E",
+            "latex": "9",
+            "errorPath": "Square a+b."
+          },
+          {
+            "id": "F",
+            "latex": "4"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "4",
+        "workedSolutionSteps": [
+          "The expression equals $20\\times10^{2a+b}=2\\times10^{a+4}$.",
+          "$5\\le a+4<8$ gives a=1,2,3; then b=2,1,0.",
+          "The sum of ab is $2+2+0=4$."
+        ],
+        "revisionBasis": "Normalisation, bounded integer pairs and product total.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "standard-form-pair-interval",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 39,
+      "previousRevisionId": "LUX-MATH-Y9-INDICES-039-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-INDICES-039",
+        "revisionId": "LUX-MATH-Y9-INDICES-039-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-indices",
+        "stem": "Positive integers $x,y,k$ satisfy $8^x/2^y=32$ and $4^y/2^x=2^k$, with $k<20$. Find the sum of all possible k.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "30"
+          },
+          {
+            "id": "B",
+            "latex": "50",
+            "errorPath": "Include k=20 at the excluded upper endpoint."
+          },
+          {
+            "id": "C",
+            "latex": "15",
+            "errorPath": "Give largest k only."
+          },
+          {
+            "id": "D",
+            "latex": "3",
+            "errorPath": "Give number of possible k."
+          },
+          {
+            "id": "E",
+            "latex": "12",
+            "errorPath": "Sum possible x values 3,4,5."
+          },
+          {
+            "id": "F",
+            "latex": "21",
+            "errorPath": "Sum corresponding y values 4,7,10."
+          }
+        ],
+        "correctOptionId": "A",
+        "correctAnswerLatex": "30",
+        "workedSolutionSteps": [
+          "Matching exponents gives $3x-y=5$ and $2y-x=k$.",
+          "Substitute $y=3x-5$ to get $k=5x-10$.",
+          "$0<5x-10<20$ implies x=3,4,5, all with y>0. The k values 5,10,15 sum to 30."
+        ],
+        "revisionBasis": "Parametric index equations with integer restrictions.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "parametric-exponential-system",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 41,
+      "previousRevisionId": "LUX-MATH-Y9-STANDARD_FORM-001-G7REASON-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-STANDARD_FORM-001",
+        "revisionId": "LUX-MATH-Y9-STANDARD_FORM-001-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-standard-form",
+        "stem": "Let $A=4\\times10^a$ and $B=5\\times10^b$, where a,b are positive integers. Suppose $AB=2\\times10^9$ and $1<A/B\\le1000$. Find A−B in standard form.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "4.05\\times10^5",
+            "errorPath": "Add A and B."
+          },
+          {
+            "id": "B",
+            "latex": "3.95\\times10^4",
+            "errorPath": "Shift the correctly normalised exponent down one."
+          },
+          {
+            "id": "C",
+            "latex": "3.95\\times10^5"
+          },
+          {
+            "id": "D",
+            "latex": "4\\times10^5",
+            "errorPath": "Ignore B."
+          },
+          {
+            "id": "E",
+            "latex": "5\\times10^3",
+            "errorPath": "Report B only."
+          },
+          {
+            "id": "F",
+            "latex": "8\\times10^1",
+            "errorPath": "Report A/B."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "3.95\\times10^5",
+        "workedSolutionSteps": [
+          "$AB=20\\times10^{a+b}=2\\times10^9$, so a+b=8.",
+          "$A/B=0.8\\times10^{a-b}$. The bounds require $1\\le a-b\\le3$, and a−b is even, hence 2.",
+          "Thus a=5,b=3, and $400000-5000=3.95\\times10^5$."
+        ],
+        "revisionBasis": "Product, quotient interval, parity, subtraction in standard form.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "standard-form-product-ratio",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 48,
+      "previousRevisionId": "LUX-MATH-Y9-STANDARD_FORM-008-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-STANDARD_FORM-008",
+        "revisionId": "LUX-MATH-Y9-STANDARD_FORM-008-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-standard-form",
+        "stem": "Two statues have geometrically similar outer shapes, with external surface areas $5\\times10^2$ and $4.5\\times10^3$ cm$^2$. The smaller is solid, with volume $2\\times10^3$ cm$^3$. The larger is hollow: exactly 25% of its outer volume is empty. The material density is $2.4$ g/cm$^3$. Find the larger statue's mass in kg, in standard form.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "1.296\\times10^2",
+            "errorPath": "Treat the larger statue as solid."
+          },
+          {
+            "id": "B",
+            "latex": "3.24\\times10^1",
+            "errorPath": "Calculate the missing material's mass."
+          },
+          {
+            "id": "C",
+            "latex": "1.08\\times10^1",
+            "errorPath": "Scale volume by linear factor 3 instead of 27, then use 75% and density."
+          },
+          {
+            "id": "D",
+            "latex": "9.72\\times10^1"
+          },
+          {
+            "id": "E",
+            "latex": "9.72\\times10^4",
+            "errorPath": "Report grams instead of kilograms."
+          },
+          {
+            "id": "F",
+            "latex": "4.05\\times10^1",
+            "errorPath": "Convert material volume to litres but treat it as mass."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "9.72\\times10^1",
+        "workedSolutionSteps": [
+          "Area ratio=9, linear ratio=3, so outer volume=$2000(3^3)=54000$ cm$^3$.",
+          "Material volume=$0.75(54000)=40500$ cm$^3$.",
+          "Mass=$40500(2.4)=97200$ g=$9.72\\times10^1$ kg."
+        ],
+        "revisionBasis": "Similarity, hollow fraction, density and unit conversion.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "similarity-hollow-mass",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 49,
+      "previousRevisionId": "LUX-MATH-Y9-STANDARD_FORM-009-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-STANDARD_FORM-009",
+        "revisionId": "LUX-MATH-Y9-STANDARD_FORM-009-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-standard-form",
+        "stem": "A solid has volume $8\\times10^{-6}$ m$^3$ and surface area $3.2\\times10^{-3}$ m$^2$. It is enlarged by an unknown positive linear scale factor k, then a similar copy is made at half that enlarged linear size. The final volume is $1.25\\times10^{-4}$ m$^3$. Find the final surface area in m$^2$, in standard form.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "8\\times10^{-2}",
+            "errorPath": "Use the first enlargement only (linear factor 5)."
+          },
+          {
+            "id": "B",
+            "latex": "8\\times10^{-3}",
+            "errorPath": "Scale area by 2.5 rather than its square."
+          },
+          {
+            "id": "C",
+            "latex": "5\\times10^{-2}",
+            "errorPath": "Use the volume scale factor 15.625 for area."
+          },
+          {
+            "id": "D",
+            "latex": "2\\times10^{-2}"
+          },
+          {
+            "id": "E",
+            "latex": "4\\times10^{-2}",
+            "errorPath": "Halve the area of the first enlargement instead of quartering."
+          },
+          {
+            "id": "F",
+            "latex": "3.2\\times10^{-3}",
+            "errorPath": "Report original surface area."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "2\\times10^{-2}",
+        "workedSolutionSteps": [
+          "Final volume ratio=$1.25\\times10^{-4}/(8\\times10^{-6})=15.625$.",
+          "Thus final linear scale is $\\sqrt[3]{15.625}=2.5$.",
+          "Final surface area=$3.2\\times10^{-3}(2.5)^2=2\\times10^{-2}$ m$^2$."
+        ],
+        "revisionBasis": "Inverse volume scaling followed by area scaling.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "inverse-volume-area",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 59,
+      "previousRevisionId": "LUX-MATH-Y9-STANDARD_FORM-019-G7REASON-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-STANDARD_FORM-019",
+        "revisionId": "LUX-MATH-Y9-STANDARD_FORM-019-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-standard-form",
+        "stem": "For positive integers $n$, let $M=(2\\times10^n+3\\times10^{n-2})^2$. Find the sum of all $n$ satisfying $4\\times10^8<M<4.2\\times10^{12}$ and for which $10^n$ is a perfect cube.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "15",
+            "errorPath": "Ignore cube restriction: 4+5+6."
+          },
+          {
+            "id": "B",
+            "latex": "3",
+            "errorPath": "Ignore lower bound."
+          },
+          {
+            "id": "C",
+            "latex": "6"
+          },
+          {
+            "id": "D",
+            "latex": "9",
+            "errorPath": "Ignore upper bound."
+          },
+          {
+            "id": "E",
+            "latex": "12",
+            "errorPath": "Report exponent 2n."
+          },
+          {
+            "id": "F",
+            "latex": "1",
+            "errorPath": "Report count."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "6",
+        "workedSolutionSteps": [
+          "$M=4.1209\\times10^{2n}$.",
+          "Comparing bounds gives $n=4,5,6$; adjacent n=3,7 lie outside.",
+          "$10^n=2^n5^n$ is a cube only if 3 divides n. Thus n=6 alone."
+        ],
+        "revisionBasis": "Standard form bounds and prime exponent constraint.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 60,
+      "previousRevisionId": "LUX-MATH-Y9-STANDARD_FORM-020-INDEPENDENT-QA-71-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-STANDARD_FORM-020",
+        "revisionId": "LUX-MATH-Y9-STANDARD_FORM-020-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-standard-form",
+        "stem": "Let $A=4\\times10^n-5\\times10^{n-2}$ and $B=7.9\\times10^m$, where n,m are positive integers. If $n+m=9$ and $A^2/B=1.975\\times10^6$, find A−B in standard form.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "3.16\\times10^5"
+          },
+          {
+            "id": "B",
+            "latex": "4.74\\times10^5",
+            "errorPath": "Add A and B."
+          },
+          {
+            "id": "C",
+            "latex": "3.95\\times10^5",
+            "errorPath": "Report A only."
+          },
+          {
+            "id": "D",
+            "latex": "7.9\\times10^4",
+            "errorPath": "Report B only."
+          },
+          {
+            "id": "E",
+            "latex": "3.16\\times10^4",
+            "errorPath": "Shift the result down one power of ten."
+          },
+          {
+            "id": "F",
+            "latex": "-3.16\\times10^5",
+            "errorPath": "Reverse subtraction."
+          }
+        ],
+        "correctOptionId": "A",
+        "correctAnswerLatex": "3.16\\times10^5",
+        "workedSolutionSteps": [
+          "$A=3.95\\times10^n$ and $A^2/B=1.975\\times10^{2n-m}$.",
+          "$2n-m=6$ and n+m=9, so n=5,m=4.",
+          "$A-B=395000-79000=3.16\\times10^5$."
+        ],
+        "revisionBasis": "Standard-form subtraction, quotient, and coupled exponents.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "standard-form-coupled-exponents",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 83,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-003-ACADEMIC-GATE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-003",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-003-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Given $y=2+\\frac{3}{1+\\sqrt{x+5}}$ and $x\\ge-5$, which pair correctly gives x in terms of y and the full possible range of y?",
+        "options": [
+          {
+            "id": "A",
+            "latex": "x=\\left(\\frac{3}{y-2}-1\\right)^2-5,\\quad 2\\le y<5",
+            "errorPath": "Reverse inclusion of limiting and attained endpoints."
+          },
+          {
+            "id": "B",
+            "latex": "x=\\left(\\frac{3}{y-2}+1\\right)^2-5,\\quad 2<y\\le5",
+            "errorPath": "Add rather than subtract one after taking reciprocal."
+          },
+          {
+            "id": "C",
+            "latex": "x=\\frac{3}{y-2}-6,\\quad 2<y\\le5",
+            "errorPath": "Forget to square the isolated radical."
+          },
+          {
+            "id": "D",
+            "latex": "x=\\left(\\frac{3}{y-2}-1\\right)^2+5,\\quad 2<y\\le5",
+            "errorPath": "Add 5 instead of subtracting it."
+          },
+          {
+            "id": "E",
+            "latex": "x=\\left(\\frac{3}{y}-1\\right)^2-5,\\quad 2<y\\le5",
+            "errorPath": "Ignore the external +2."
+          },
+          {
+            "id": "F",
+            "latex": "x=\\left(\\frac{3}{y-2}-1\\right)^2-5,\\quad 2<y\\le5"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "x=\\left(\\frac{3}{y-2}-1\\right)^2-5,\\quad 2<y\\le5",
+        "workedSolutionSteps": [
+          "As $x\\ge-5$, the denominator is at least 1 and unbounded, so $0<3/(1+\\sqrt{x+5})\\le3$. Thus $2<y\\le5$.",
+          "$\\sqrt{x+5}=3/(y-2)-1$. This is nonnegative throughout the range.",
+          "Square and subtract 5 to obtain the stated inverse."
+        ],
+        "revisionBasis": "Inverse formula and attained versus limiting range.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "radical-inverse-range",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 84,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-004-ACADEMIC-GATE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-004",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-004-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Let $u=(x+2)/(x-1)$ and $y=(u-3)/(u+1)$. Assume both original denominators are non-zero. Make x the subject and identify all excluded y values.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "x=\\frac{5-y}{2(y+1)},\\quad y\\ne-1",
+            "errorPath": "Forget that x=1 is excluded in the original expression."
+          },
+          {
+            "id": "B",
+            "latex": "x=\\frac{5+y}{2(y+1)},\\quad y\\ne-1,1",
+            "errorPath": "Move the y constant with incorrect sign."
+          },
+          {
+            "id": "C",
+            "latex": "x=\\frac{5-y}{2(y-1)},\\quad y\\ne-1,1",
+            "errorPath": "Incorrectly combine the x terms as 2(y−1)x."
+          },
+          {
+            "id": "D",
+            "latex": "x=\\frac{5-y}{2(y+1)},\\quad y\\ne-1,1"
+          },
+          {
+            "id": "E",
+            "latex": "x=\\frac{2(y+1)}{5-y},\\quad y\\ne-1,1",
+            "errorPath": "Invert the final expression."
+          },
+          {
+            "id": "F",
+            "latex": "x=\\frac{5-y}{2(y+1)},\\quad y\\ne1",
+            "errorPath": "Omit the zero-denominator inverse restriction."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "x=\\frac{5-y}{2(y+1)},\\quad y\\ne-1,1",
+        "workedSolutionSteps": [
+          "Original restrictions: x≠1 and $u\\ne-1$, which means x≠−1/2.",
+          "Substitution gives $y=(5-2x)/(2x+1)$. Hence $2(y+1)x=5-y$.",
+          "The inverse requires y≠−1, and y=1 would give the forbidden x=1. No other y is excluded."
+        ],
+        "revisionBasis": "Composition with original-domain exclusions that survive cancellation.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "composed-rational-domain",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 85,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-005-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-005",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-005-SOLUTION-CLARIFIED-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Make $x$ the subject of $y=1+\\dfrac{2}{3+\\dfrac{4}{x-1}}$. Assume every denominator is non-zero.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\dfrac{y + 1}{3 y - 5}",
+            "errorPath": "Change the sign of the correct subject, obtaining $x=\\dfrac{y + 1}{3 y - 5}$."
+          },
+          {
+            "id": "B",
+            "latex": "\\dfrac{- y - 1}{3 y - 5}"
+          },
+          {
+            "id": "C",
+            "latex": "2y-1",
+            "errorPath": "Omit the $3$ after taking the reciprocal: $2/(y-1)=4/(x-1)$. Cross-multiply to get $x-1=2(y-1)$, hence $x=2y-1$."
+          },
+          {
+            "id": "D",
+            "latex": "\\dfrac{y}{y - 4}",
+            "errorPath": "Add the $3$ instead of keeping it inside the denominator: rearrange $y=1+3+\\dfrac{4}{x-1}$ to get $x=\\dfrac{y}{y - 4}$."
+          },
+          {
+            "id": "E",
+            "latex": "\\dfrac{4 \\left(1 - y\\right)}{3 y - 5}",
+            "errorPath": "Stop after obtaining $x-1=4(1-y)/(3y-5)$ and report that expression as $x$."
+          },
+          {
+            "id": "F",
+            "latex": "\\dfrac{- y - 2}{3 y - 2}",
+            "errorPath": "Ignore the added $1$ and rearrange $y=\\dfrac{2}{3+\\dfrac{4}{x-1}}$ to get $x=\\dfrac{- y - 2}{3 y - 2}$."
+          }
+        ],
+        "correctOptionId": "B",
+        "correctAnswerLatex": "\\dfrac{- y - 1}{3 y - 5}",
+        "workedSolutionSteps": [
+          "$y-1=\\frac{2}{3+4/(x-1)}=\\frac{2(x-1)}{3x+1}$, where $x\\ne1,-1/3$.",
+          "$(y-1)(3x+1)=2(x-1)$, hence $(3y-5)x=-y-1$.",
+          "$x=\\frac{-y-1}{3y-5}$. The original expression cannot give $y=1$ or $y=5/3$."
+        ],
+        "revisionBasis": "Expanded derivation and notation repair",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 86,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-006-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-006",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-006-SOLUTION-CLARIFIED-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Make $x$ the subject of $y=2+\\dfrac{5}{1+\\dfrac{3}{x+2}}$. Assume every denominator is non-zero.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\dfrac{9 - 2 y}{y - 3}",
+            "errorPath": "Add the $1$ instead of keeping it inside the denominator: rearrange $y=2+1+\\dfrac{3}{x+2}$ to get $x=\\dfrac{9 - 2 y}{y - 3}$."
+          },
+          {
+            "id": "B",
+            "latex": "\\frac{3y-16}{5}",
+            "errorPath": "Omit the $1$ after taking the reciprocal: $5/(y-2)=3/(x+2)$. Then $x+2=3(y-2)/5$, so $x=(3y-16)/5$."
+          },
+          {
+            "id": "C",
+            "latex": "\\dfrac{3 \\left(2 - y\\right)}{y - 7}",
+            "errorPath": "Stop after obtaining $x+2=3(2-y)/(y-7)$, instead of subtracting 2 to isolate $x$."
+          },
+          {
+            "id": "D",
+            "latex": "\\dfrac{5 \\left(4 - y\\right)}{y - 7}"
+          },
+          {
+            "id": "E",
+            "latex": "\\dfrac{5 \\left(y - 4\\right)}{y - 7}",
+            "errorPath": "Change the sign of the correct subject, obtaining $x=\\dfrac{5 \\left(y - 4\\right)}{y - 7}$."
+          },
+          {
+            "id": "F",
+            "latex": "\\dfrac{5 \\left(2 - y\\right)}{y - 5}",
+            "errorPath": "Ignore the added $2$ and rearrange $y=\\dfrac{5}{1+\\dfrac{3}{x+2}}$ to get $x=\\dfrac{5 \\left(2 - y\\right)}{y - 5}$."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "\\dfrac{5 \\left(4 - y\\right)}{y - 7}",
+        "workedSolutionSteps": [
+          "$y-2=\\frac{5}{1+3/(x+2)}=\\frac{5(x+2)}{x+5}$, where $x\\ne-2,-5$.",
+          "$(y-2)(x+5)=5(x+2)$, hence $(y-7)x=20-5y$.",
+          "$x=\\frac{5(4-y)}{y-7}$. The original expression cannot give $y=2$ or $y=7$."
+        ],
+        "revisionBasis": "Expanded derivation and notation repair",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 87,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-007-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-007",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-007-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Make x the subject of $y=\\frac{x+2}{\\sqrt{x+2}+2}$, where x>−2 and y>0.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "x=\\left(\\frac{y-\\sqrt{y^2+8y}}{2}\\right)^2-2",
+            "errorPath": "Choose the negative root for the nonnegative radical."
+          },
+          {
+            "id": "B",
+            "latex": "x=\\frac{y+\\sqrt{y^2+8y}}{2}-2",
+            "errorPath": "Forget to square the radical."
+          },
+          {
+            "id": "C",
+            "latex": "x=\\left(\\frac{y+\\sqrt{y^2+8y}}{2}\\right)^2+2",
+            "errorPath": "Add 2 instead of subtracting."
+          },
+          {
+            "id": "D",
+            "latex": "x=\\left(\\frac{y+\\sqrt{y^2+4y}}{2}\\right)^2-2",
+            "errorPath": "Lose the factor 2 in the quadratic constant."
+          },
+          {
+            "id": "E",
+            "latex": "x=\\left(\\frac{y+\\sqrt{y^2+8y}}{y}\\right)^2-2",
+            "errorPath": "Divide by y instead of 2 in the quadratic formula."
+          },
+          {
+            "id": "F",
+            "latex": "x=\\left(\\frac{y+\\sqrt{y^2+8y}}{2}\\right)^2-2"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "x=\\left(\\frac{y+\\sqrt{y^2+8y}}{2}\\right)^2-2",
+        "workedSolutionSteps": [
+          "Let $u=\\sqrt{x+2}>0$. Then $y=u^2/(u+2)$, hence $u^2-yu-2y=0$.",
+          "$u=(y\\pm\\sqrt{y^2+8y})/2$. Since y>0, the minus root is negative and inadmissible.",
+          "Use the positive root and $x=u^2-2$."
+        ],
+        "revisionBasis": "Radical substitution into quadratic with admissibility.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "radical-rational-quadratic",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 88,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-008-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-008",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-008-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Make x the subject of $y=\\frac{\\sqrt{2x+1}-1}{x}$, where x>0 and $0<y<1$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "x=\\frac{2(1+y)}{y^2}",
+            "errorPath": "Change sign of the linear term when squaring."
+          },
+          {
+            "id": "B",
+            "latex": "x=\\frac{1-y}{y^2}",
+            "errorPath": "Omit the factor 2."
+          },
+          {
+            "id": "C",
+            "latex": "x=\\frac{2(1-y)}{y}",
+            "errorPath": "Lose one power of y after division."
+          },
+          {
+            "id": "D",
+            "latex": "x=\\frac{2(y-1)}{y^2}",
+            "errorPath": "Reverse subtraction, obtaining a negative x."
+          },
+          {
+            "id": "E",
+            "latex": "x=\\frac{2}{y}-1",
+            "errorPath": "Report the isolated radical as x."
+          },
+          {
+            "id": "F",
+            "latex": "x=\\frac{2(1-y)}{y^2}"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "x=\\frac{2(1-y)}{y^2}",
+        "workedSolutionSteps": [
+          "$yx+1=\\sqrt{2x+1}$. Both sides are positive under the assumptions.",
+          "Squaring yields $y^2x^2+2yx+1=2x+1$.",
+          "Divide by x>0 to obtain $y^2x=2-2y$, so $x=2(1-y)/y^2$. It is positive for the given range."
+        ],
+        "revisionBasis": "Variable outside and inside radical; avoid extraneous zero root.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "radical-square-and-cancel",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 100,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-020-G7REASON-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-020",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-020-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Make x the subject of $y=\\frac{x^2+2x+5}{x^2+2x+8}$, where $x\\le-1$ and $\\frac{4}{7}\\le y<1$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "x=-1+\\sqrt{\\frac{7y-4}{1-y}}",
+            "errorPath": "Choose the wrong branch of the completed square."
+          },
+          {
+            "id": "B",
+            "latex": "x=1-\\sqrt{\\frac{7y-4}{1-y}}",
+            "errorPath": "Incorrect sign for the horizontal shift."
+          },
+          {
+            "id": "C",
+            "latex": "x=-1-\\sqrt{\\frac{8y-5}{1-y}}",
+            "errorPath": "After completing the square, mistakenly keep the unshifted constants 5 and 8 instead of 4 and 7."
+          },
+          {
+            "id": "D",
+            "latex": "x=-1-\\frac{7y-4}{1-y}",
+            "errorPath": "Forget the square root."
+          },
+          {
+            "id": "E",
+            "latex": "x=-1-\\sqrt{\\frac{7y+4}{1-y}}",
+            "errorPath": "Move the constant 4 with incorrect sign."
+          },
+          {
+            "id": "F",
+            "latex": "x=-1-\\sqrt{\\frac{7y-4}{1-y}}"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "x=-1-\\sqrt{\\frac{7y-4}{1-y}}",
+        "workedSolutionSteps": [
+          "Complete squares: $y=((x+1)^2+4)/((x+1)^2+7)$.",
+          "$(1-y)(x+1)^2=7y-4$.",
+          "Since $x+1\\le0$, select the negative square root, giving the stated expression."
+        ],
+        "revisionBasis": "Complete square and choose negative branch.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "completed-square-rational-inverse",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 102,
+      "previousRevisionId": "LUX-MATH-Y9-REARRANGING-022-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-REARRANGING-022",
+        "revisionId": "LUX-MATH-Y9-REARRANGING-022-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-changing-subject",
+        "stem": "Let $y=((x-2)/(x+2))^2$ with $0<x<2$. Which pair correctly gives x as the subject and the full range of y?",
+        "options": [
+          {
+            "id": "A",
+            "latex": "x=\\frac{2(1+\\sqrt{y})}{1-\\sqrt{y}},\\quad 0<y<1",
+            "errorPath": "Choose the positive unsquared ratio, requiring x>2."
+          },
+          {
+            "id": "B",
+            "latex": "x=\\frac{2(1-y)}{1+y},\\quad 0<y<1",
+            "errorPath": "Forget the square root."
+          },
+          {
+            "id": "C",
+            "latex": "x=\\frac{2(1-\\sqrt{y})}{1+\\sqrt{y}},\\quad y>0",
+            "errorPath": "Fail to limit y by x>0."
+          },
+          {
+            "id": "D",
+            "latex": "x=\\frac{1-\\sqrt{y}}{1+\\sqrt{y}},\\quad 0<y<1",
+            "errorPath": "Omit the factor 2."
+          },
+          {
+            "id": "E",
+            "latex": "x=\\frac{2(1-\\sqrt{y})}{1+\\sqrt{y}},\\quad 0<y<1"
+          },
+          {
+            "id": "F",
+            "latex": "x=\\frac{2(1-\\sqrt{y})}{1+\\sqrt{y}},\\quad 0\\le y\\le1",
+            "errorPath": "Include endpoints excluded by strict x inequalities."
+          }
+        ],
+        "correctOptionId": "E",
+        "correctAnswerLatex": "x=\\frac{2(1-\\sqrt{y})}{1+\\sqrt{y}},\\quad 0<y<1",
+        "workedSolutionSteps": [
+          "For $0<x<2$, $(x-2)/(x+2)$ lies strictly between −1 and 0, so 0<y<1.",
+          "Thus $(x-2)/(x+2)=-\\sqrt{y}$.",
+          "$x(1+\\sqrt{y})=2(1-\\sqrt{y})$ gives the required inverse; each y in the range gives 0<x<2."
+        ],
+        "revisionBasis": "Negative branch and strict range, contrasted with positive-branch original.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "negative-ratio-inverse-range",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 123,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-003-FINAL-QA-PATCH-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-003",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-003-SOLUTION-CLARIFIED-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "The perpendicular bisector of $\\left(-3,2\\right)$ and $\\left(1,4\\right)$ meets the line $y=x$ at $P$. Find $OP^{2}$, where $O$ is the origin.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "10",
+            "errorPath": "Use the midpoint $(-1,3)$ rather than $P$. Its squared distance from the origin is $(-1)^2+3^2=10$."
+          },
+          {
+            "id": "B",
+            "latex": "20",
+            "errorPath": "Square the length of $AB$: $20$."
+          },
+          {
+            "id": "C",
+            "latex": "\\dfrac{1}{3}",
+            "errorPath": "Report a coordinate of $P$, $\\dfrac{1}{3}$, rather than $OP^{2}$."
+          },
+          {
+            "id": "D",
+            "latex": "\\dfrac{1}{9}",
+            "errorPath": "Square only one coordinate of $P$: $\\left(\\dfrac{1}{3}\\right)^{2}=\\dfrac{1}{9}$."
+          },
+          {
+            "id": "E",
+            "latex": "1",
+            "errorPath": "Report the $y$-intercept of the bisector, $1$."
+          },
+          {
+            "id": "F",
+            "latex": "\\dfrac{2}{9}"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "\\dfrac{2}{9}",
+        "workedSolutionSteps": [
+          "Midpoint $(-1,3)$; original gradient $1/2$, perpendicular gradient $-2$.",
+          "The bisector is $y-3=-2(x+1)$ or $y=-2x+1$.",
+          "Set $y=x$, so $P=(1/3,1/3)$ and $OP^2=2/9$."
+        ],
+        "revisionBasis": "Expanded derivation and notation repair",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 124,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-004-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-004",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-004-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "Points A=(1,0), B=(5,2) and P lie in the coordinate plane. P is equidistant from A and B and lies on $y=2x-1$. Find the area of triangle ABP.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "10",
+            "errorPath": "Omit factor 1/2 in coordinate area."
+          },
+          {
+            "id": "B",
+            "latex": "5"
+          },
+          {
+            "id": "C",
+            "latex": "6",
+            "errorPath": "Use half of 4×3 and ignore horizontal shear."
+          },
+          {
+            "id": "D",
+            "latex": "2",
+            "errorPath": "Use x-distance 1 as the height against horizontal length 4."
+          },
+          {
+            "id": "E",
+            "latex": "3",
+            "errorPath": "Report y-coordinate of P."
+          },
+          {
+            "id": "F",
+            "latex": "1",
+            "errorPath": "Use half of 2×1 and omit the other area term."
+          }
+        ],
+        "correctOptionId": "B",
+        "correctAnswerLatex": "5",
+        "workedSolutionSteps": [
+          "Midpoint of AB is (3,1) and AB gradient 1/2. Its perpendicular bisector is $y=-2x+7$.",
+          "$2x-1=-2x+7$ gives P=(2,3).",
+          "The bounding rectangle from (1,0) to (5,3) has area 12. Subtract three outer right triangles of areas 4, 1.5 and 1.5, giving $12-4-1.5-1.5=5$."
+        ],
+        "revisionBasis": "Locus, intersection, non-axis-aligned triangle area.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "bisector-coordinate-area",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 135,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-015-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-015",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-015-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "The line $y=-2x+8$ and its perpendicular through $(1,2)$ meet at P. Together with the y-axis they bound a triangle. Find its area.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\frac{169}{10}",
+            "errorPath": "Omit the factor 1/2."
+          },
+          {
+            "id": "B",
+            "latex": "\\frac{52}{5}",
+            "errorPath": "Use height 8 rather than difference between y-intercepts."
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{13}{5}",
+            "errorPath": "Report x-coordinate of P."
+          },
+          {
+            "id": "D",
+            "latex": "\\frac{13}{2}",
+            "errorPath": "Report length of the vertical base."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{169}{40}",
+            "errorPath": "Halve the correct area a second time."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{169}{20}"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "\\frac{169}{20}",
+        "workedSolutionSteps": [
+          "Perpendicular gradient is 1/2, so its equation is $y=x/2+3/2$.",
+          "Intersection: $-2x+8=x/2+3/2$, hence x=13/5.",
+          "The vertical base is $8-3/2=13/2$. Area=$\\frac{1}{2}(13/2)(13/5)=169/20$."
+        ],
+        "revisionBasis": "Perpendicular intersection and oblique triangular region.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "perpendicular-bounded-area",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 136,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-016-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-016",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-016-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "The line $y=-2x+8$ forms a triangle with the coordinate axes. A parallel line through $(k,2)$ forms a triangle whose area is 12 less than the first. Find the product of all possible values of k.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "1",
+            "errorPath": "Keep positive solution only."
+          },
+          {
+            "id": "B",
+            "latex": "-2",
+            "errorPath": "Add the k values."
+          },
+          {
+            "id": "C",
+            "latex": "3",
+            "errorPath": "Ignore negative sign."
+          },
+          {
+            "id": "D",
+            "latex": "-16",
+            "errorPath": "Multiply intercepts +4 and −4."
+          },
+          {
+            "id": "E",
+            "latex": "4",
+            "errorPath": "Report smaller area."
+          },
+          {
+            "id": "F",
+            "latex": "-3"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "-3",
+        "workedSolutionSteps": [
+          "The original intercepts are $(4,0),(0,8)$, area 16. New area is 4.",
+          "For $y=-2x+c$, intercept triangle area is $c^2/4$, so $c=\\pm4$.",
+          "$2=-2k+c$ gives $k=1,-3$; product −3."
+        ],
+        "revisionBasis": "Inverse area and both signed intercept cases.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 145,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-025-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-025",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-025-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "The line $y=8-2x$ meets the axes at A,B. Its perpendicular bisector meets the axes at C,D. Let O be the origin. Find the ratio of the area of triangle OCD to that of triangle OAB, as a fraction.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\frac{16}{9}",
+            "errorPath": "Reverse the requested ratio."
+          },
+          {
+            "id": "B",
+            "latex": "\\frac{3}{8}",
+            "errorPath": "Compare only y-intercept lengths."
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{9}{16}"
+          },
+          {
+            "id": "D",
+            "latex": "\\frac{3}{2}",
+            "errorPath": "Compare only absolute x-intercept lengths."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{9}{8}",
+            "errorPath": "Double the smaller triangle area only."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{9}{32}",
+            "errorPath": "Halve the smaller triangle area again."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "\\frac{9}{16}",
+        "workedSolutionSteps": [
+          "A,B are (4,0),(0,8); area OAB=16.",
+          "Midpoint (2,4), perpendicular gradient 1/2; bisector $y=x/2+3$. Its intercepts are (−6,0),(0,3).",
+          "Area OCD=9, hence ratio 9/16."
+        ],
+        "revisionBasis": "Compare areas including negative-axis intercept.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "bisector-area-ratio",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 146,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-026-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-026",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-026-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "The line $y=c-3x$, where c>0, cuts the axes at A,B. The perpendicular bisector of AB crosses the x-axis at (−12,0). Find the area of triangle OAB, where O is the origin.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "27",
+            "errorPath": "Omit the factor 1/2 in triangle area."
+          },
+          {
+            "id": "B",
+            "latex": "\\frac{27}{2}"
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{81}{2}",
+            "errorPath": "Use c for both intercept lengths."
+          },
+          {
+            "id": "D",
+            "latex": "9",
+            "errorPath": "Report c only."
+          },
+          {
+            "id": "E",
+            "latex": "12",
+            "errorPath": "Report the absolute x-intercept of the perpendicular bisector rather than the requested area."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{27}{4}",
+            "errorPath": "Halve the correct area again."
+          }
+        ],
+        "correctOptionId": "B",
+        "correctAnswerLatex": "\\frac{27}{2}",
+        "workedSolutionSteps": [
+          "A=(c/3,0), B=(0,c). Midpoint=(c/6,c/2); perpendicular gradient=1/3.",
+          "The bisector is $y=x/3+4c/9$. Set x=−12,y=0: $4c/9=4$ and c=9.",
+          "The original intercepts are 3 and 9; area=$27/2$."
+        ],
+        "revisionBasis": "Recover unknown intercept from perpendicular-bisector constraint.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "inverse-bisector-intercept",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 160,
+      "previousRevisionId": "LUX-MATH-Y9-GRAPHS-040-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-GRAPHS-040",
+        "revisionId": "LUX-MATH-Y9-GRAPHS-040-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-straight-line-graphs",
+        "stem": "The perpendicular bisector of $(0,2)$ and $(4,4)$ meets the line $y=x-2$ at $P$. Find the gradient of $OP$, where O is the origin.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\frac{3}{2}",
+            "errorPath": "Use midpoint instead of intersection."
+          },
+          {
+            "id": "B",
+            "latex": "-2",
+            "errorPath": "Give bisector gradient."
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{1}{3}"
+          },
+          {
+            "id": "D",
+            "latex": "1",
+            "errorPath": "Give supplied line gradient."
+          },
+          {
+            "id": "E",
+            "latex": "3",
+            "errorPath": "Invert rise and run."
+          },
+          {
+            "id": "F",
+            "latex": "-\\frac{1}{3}",
+            "errorPath": "Reverse sign of rise."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "\\frac{1}{3}",
+        "workedSolutionSteps": [
+          "Midpoint $(2,3)$; original gradient $1/2$, perpendicular gradient −2.",
+          "Bisector $y=-2x+7$. Set $x-2=-2x+7$ to get $P=(3,1)$.",
+          "Gradient $OP=1/3$."
+        ],
+        "revisionBasis": "Require actual intersection rather than midpoint.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 169,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-009-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-009",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-009-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "Without finding x and y separately, use $2x+5y=16$ and $3x-y=5$ to find $7x+4y$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "\\frac{169}{17}",
+            "errorPath": "Subtract second weighted constant."
+          },
+          {
+            "id": "B",
+            "latex": "\\frac{527}{17}",
+            "errorPath": "Swap multipliers on constants."
+          },
+          {
+            "id": "C",
+            "latex": "439",
+            "errorPath": "Omit denominator 17."
+          },
+          {
+            "id": "D",
+            "latex": "21",
+            "errorPath": "Add constants without weighting."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{439}{17}"
+          },
+          {
+            "id": "F",
+            "latex": "26",
+            "errorPath": "Use multipliers 1 and 2 for a different target."
+          }
+        ],
+        "correctOptionId": "E",
+        "correctAnswerLatex": "\\frac{439}{17}",
+        "workedSolutionSteps": [
+          "Find $A,B$ with $2A+3B=7$, $5A-B=4$.",
+          "$B=5A-4$ gives $17A=19$, so $A=19/17,B=27/17$.",
+          "$7x+4y=16(19/17)+5(27/17)=439/17$."
+        ],
+        "revisionBasis": "Non-obvious fractional linear combination.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 171,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-011-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-011",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-011-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "For which real k does the system $(k+1)x+2y=6$ and $5x+(k-2)y=6$ have no solution?",
+        "options": [
+          {
+            "id": "A",
+            "latex": "4",
+            "errorPath": "Choose the determinant-zero value at which both equations coincide."
+          },
+          {
+            "id": "B",
+            "latex": "1",
+            "errorPath": "Report sum of the determinant-zero roots."
+          },
+          {
+            "id": "C",
+            "latex": "-3"
+          },
+          {
+            "id": "D",
+            "latex": "3",
+            "errorPath": "Lose the negative sign of the inconsistent root."
+          },
+          {
+            "id": "E",
+            "latex": "-4",
+            "errorPath": "Factor the quadratic with the wrong root signs."
+          },
+          {
+            "id": "F",
+            "latex": "0",
+            "errorPath": "Assume a zero parameter necessarily makes the system singular."
+          }
+        ],
+        "correctOptionId": "C",
+        "correctAnswerLatex": "-3",
+        "workedSolutionSteps": [
+          "No solution requires the same gradient (proportional x and y coefficients). Cross-multiplication gives $(k+1)(k-2)=5(2)$, so $(k-4)(k+3)=0$.",
+          "For k=4, both equations become 5x+2y=6, so infinitely many solutions.",
+          "For k=−3, coefficients are proportional by −5/2 but constants are not. Hence no solution only at k=−3."
+        ],
+        "revisionBasis": "Distinguish two singular parameter values by consistency.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "singular-system-consistency",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 173,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-013-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-013",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-013-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "The equations $(k+1)x+3y=12$ and $8x+(k-1)y=t$ have infinitely many solutions, where $k>0$. Find $k+t$.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "16",
+            "errorPath": "Report t only."
+          },
+          {
+            "id": "B",
+            "latex": "5",
+            "errorPath": "Report k only."
+          },
+          {
+            "id": "C",
+            "latex": "17",
+            "errorPath": "Use t=12."
+          },
+          {
+            "id": "D",
+            "latex": "-29",
+            "errorPath": "Use excluded k=−5, t=−24."
+          },
+          {
+            "id": "E",
+            "latex": "21"
+          },
+          {
+            "id": "F",
+            "latex": "53",
+            "errorPath": "Use scale 4 rather than 4/3."
+          }
+        ],
+        "correctOptionId": "E",
+        "correctAnswerLatex": "21",
+        "workedSolutionSteps": [
+          "$8/(k+1)=(k-1)/3$ by proportionality.",
+          "$k^2-1=24$, so $k=5$ because k>0.",
+          "Multiplier $4/3$, giving $t=16,k+t=21$."
+        ],
+        "revisionBasis": "Parameter proportionality and quadratic condition.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 174,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-014-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-014",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-014-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "The equations $(k+1)x+4y=12$ and $3x+ty=3k$ have infinitely many solutions, where k>0. Find k+t.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "3",
+            "errorPath": "Report k or t only."
+          },
+          {
+            "id": "B",
+            "latex": "-8",
+            "errorPath": "Use excluded k=−4 and t=−4."
+          },
+          {
+            "id": "C",
+            "latex": "7",
+            "errorPath": "Use t=4 instead of scaling."
+          },
+          {
+            "id": "D",
+            "latex": "6"
+          },
+          {
+            "id": "E",
+            "latex": "12",
+            "errorPath": "Report the first constant."
+          },
+          {
+            "id": "F",
+            "latex": "9",
+            "errorPath": "Multiply k and t instead of adding."
+          }
+        ],
+        "correctOptionId": "D",
+        "correctAnswerLatex": "6",
+        "workedSolutionSteps": [
+          "The multiplier from the first equation to the second is $3k/12=k/4$.",
+          "$3=(k/4)(k+1)$ and $t=4(k/4)=k$.",
+          "$k^2+k-12=(k-3)(k+4)=0$. Positive k=3, t=3, so sum 6."
+        ],
+        "revisionBasis": "Parameter in constant controls scaling; solve and select branch.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "proportional-parameter-rhs",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 175,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-015-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-015",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-015-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "Real numbers x,y satisfy $x+y=7$ and $x^2-y^2=21$. They also satisfy $kx+(k-3)y=14$. Find k.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "4",
+            "errorPath": "Omit ky."
+          },
+          {
+            "id": "B",
+            "latex": "2",
+            "errorPath": "Omit −3y."
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{20}{3}",
+            "errorPath": "Use x−y as coefficient of k."
+          },
+          {
+            "id": "D",
+            "latex": "\\frac{14}{5}",
+            "errorPath": "Omit whole y term."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{7}{20}",
+            "errorPath": "Invert quotient."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{20}{7}"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "\\frac{20}{7}",
+        "workedSolutionSteps": [
+          "$(x-y)(x+y)=21$, so $x-y=3$. Hence $x=5,y=2$.",
+          "$5k+2(k-3)=14$ gives $7k=20$.",
+          "$k=20/7$."
+        ],
+        "revisionBasis": "Difference of squares and parameterised equation.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 176,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-016-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-016",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-016-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "Real numbers x>y satisfy $x+y=4$ and $x^2+y^2=26$. They also satisfy $kx-2y=8$. Find k.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "2",
+            "errorPath": "Use the sum 4 as coefficient of k and omit −2y."
+          },
+          {
+            "id": "B",
+            "latex": "\\frac{8}{5}",
+            "errorPath": "Ignore −2y."
+          },
+          {
+            "id": "C",
+            "latex": "\\frac{2}{5}",
+            "errorPath": "Report |2y|/x."
+          },
+          {
+            "id": "D",
+            "latex": "-\\frac{6}{5}",
+            "errorPath": "Lose the sign of the result."
+          },
+          {
+            "id": "E",
+            "latex": "6",
+            "errorPath": "Stop at 5k=6."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{6}{5}"
+          }
+        ],
+        "correctOptionId": "F",
+        "correctAnswerLatex": "\\frac{6}{5}",
+        "workedSolutionSteps": [
+          "$16=26+2xy$, so xy=−5.",
+          "x,y are roots of $u^2-4u-5=(u-5)(u+1)=0$. As x>y, x=5,y=−1.",
+          "$5k+2=8$, hence k=6/5."
+        ],
+        "revisionBasis": "Symmetric nonlinear system, ordered root assignment, parameter.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "nonlinear-symmetric-parameter",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 183,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-023-INDEPENDENT-QA-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-023",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-023-DEMAND-REPAIR-20261129C",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "A line $y=mx-9$ is tangent to $y=x^2$ at a point with positive x-coordinate. It intersects the line $y=x+1$ at P. Find the x-coordinate of P.",
+        "options": [
+          {
+            "id": "A",
+            "latex": "2"
+          },
+          {
+            "id": "B",
+            "latex": "-\\frac{10}{7}",
+            "errorPath": "Choose m=−6, which gives a negative tangency coordinate."
+          },
+          {
+            "id": "C",
+            "latex": "3",
+            "errorPath": "Report the tangency x-coordinate."
+          },
+          {
+            "id": "D",
+            "latex": "9",
+            "errorPath": "Report absolute value of the y-intercept."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{5}{3}",
+            "errorPath": "Ignore the x term of y=x+1 and solve 6x=10."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{10}{7}",
+            "errorPath": "Add gradients when equating the lines."
+          }
+        ],
+        "correctOptionId": "A",
+        "correctAnswerLatex": "2",
+        "workedSolutionSteps": [
+          "Tangency means $x^2-mx+9=0$ has a repeated root. Thus $m^2-36=0$, so m=±6.",
+          "The repeated root is m/2, positive only for m=6.",
+          "$6x-9=x+1$ gives $5x=10$ and x=2."
+        ],
+        "revisionBasis": "Tangency condition, admissible sign, then distinct intersection.",
+        "dailyEligible": false
+      },
+      "proposedFamily": "tangency-intersection",
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 187,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-027-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-027",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-027-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "A boat travels 48 km downstream in 2 hours and 30 km upstream in 3 hours. Still-water speed and current speed are constant. How many hours would it take to travel 85 km in still water and then 70 km upstream?",
+        "options": [
+          {
+            "id": "A",
+            "latex": "5",
+            "errorPath": "Count first journey only."
+          },
+          {
+            "id": "B",
+            "latex": "12"
+          },
+          {
+            "id": "C",
+            "latex": "7",
+            "errorPath": "Count second journey only."
+          },
+          {
+            "id": "D",
+            "latex": "\\frac{253}{24}",
+            "errorPath": "Use downstream speed for still-water leg."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{95}{12}",
+            "errorPath": "Use downstream speed for upstream leg."
+          },
+          {
+            "id": "F",
+            "latex": "\\frac{155}{17}",
+            "errorPath": "Use still-water speed for both."
+          }
+        ],
+        "correctOptionId": "B",
+        "correctAnswerLatex": "12",
+        "workedSolutionSteps": [
+          "$b+c=48/2=24$, $b-c=30/3=10$.",
+          "$b=17,c=7$; upstream speed 10 km/h.",
+          "$85/17+70/10=12$ hours."
+        ],
+        "revisionBasis": "Unequal journey distances and transfer calculation.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "number": 188,
+      "previousRevisionId": "LUX-MATH-Y9-SIMULTANEOUS-028-REWRITE-20261129",
+      "question": {
+        "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-028",
+        "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-028-DEMAND-REPAIR-20261129B",
+        "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+        "topicId": "math-y9-simultaneous-equations",
+        "stem": "Mixing 3 litres of solution A with 2 litres of B gives a 32% solution. Mixing 1 litre of A with 4 litres of B gives a 44% solution. Volumes add. How many litres of B are required to make 7 litres of 38% solution using only A and B?",
+        "options": [
+          {
+            "id": "A",
+            "latex": "4.2"
+          },
+          {
+            "id": "B",
+            "latex": "2.8",
+            "errorPath": "Report A volume."
+          },
+          {
+            "id": "C",
+            "latex": "3.5",
+            "errorPath": "Assume equal volumes."
+          },
+          {
+            "id": "D",
+            "latex": "5.32",
+            "errorPath": "Assume A has no solute: 2.66/0.50."
+          },
+          {
+            "id": "E",
+            "latex": "\\frac{133}{15}",
+            "errorPath": "Use concentration difference as B concentration: 2.66/0.30."
+          },
+          {
+            "id": "F",
+            "latex": "0.6",
+            "errorPath": "Report fraction of B, not litres."
+          }
+        ],
+        "correctOptionId": "A",
+        "correctAnswerLatex": "4.2",
+        "workedSolutionSteps": [
+          "Concentration fractions a,b satisfy $3a+2b=1.6$, $a+4b=2.2$.",
+          "Solving gives $a=0.20,b=0.50$.",
+          "$0.20(7-v)+0.50v=0.38(7)$ gives $v=4.2$ litres."
+        ],
+        "revisionBasis": "Two concentration equations and new mixture.",
+        "dailyEligible": false
+      },
+      "internalStatus": "REVISED_PENDING_INDEPENDENT_REVIEW"
+    }
+  ]
+}
