@@ -1,6 +1,20 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const read=p=>fs.readFileSync(p,'utf8');
+// Record source-backed IDs only for actual successful grading assertions.
+const sourceById=new Map(), indexedPaths=new Set(), checkById=new Map(), unmatchedLabels=new Map();
+const read=p=>{
+ const raw=fs.readFileSync(p,'utf8');
+ if(p.endsWith('.json')&&!indexedPaths.has(p)){
+  indexedPaths.add(p);
+  const j=JSON.parse(raw);
+  for(const q of j.questions||j.groups?.flatMap(g=>g.questions||[])||[]){
+   if(typeof q.id!=='string')continue;
+   if(!sourceById.has(q.id))sourceById.set(q.id,new Set());
+   sourceById.get(q.id).add(p);
+  }
+ }
+ return raw;
+};
 const assessment=[
  ['assessment/latin-conjugations-20260928.json',/-(a6|a7|a9|b1|b2|b4|b6|b8|b10|b11|b13|b14|b15|b18|b20|b21|b22|b23|b24|d1|d2|d3|d4)$/,23],
  ['assessment/latin-verbs-1.json',/-present-/,24],
@@ -16,7 +30,12 @@ const grade=new Function('window','state',app.slice(app.indexOf('function normal
 const core=read('assets/index-BLVOhKhN.core.js'),norm=n=>new Function('return '+core.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
 const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=read(p);return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
 let checks=0,count=0,review=0,dups=0;const shorts=new Map();
-function ck(ok,label){checks++;assert.ok(ok,label)}
+function ck(ok,label){
+ checks++;assert.ok(ok,label);
+ const id=String(label||'').split(/\s+/)[0];
+ if(sourceById.has(id))checkById.set(id,(checkById.get(id)||0)+1);
+ else unmatchedLabels.set(id,(unmatchedLabels.get(id)||0)+1);
+}
 function assess(q,v,n){ck(Math.abs(grade(q,v).credit-n)<1e-9,q.id+' | '+v+' expected '+n)}
 const mmIds=new Set([37,38,105,106,107,108,119,120,121,122,125,126,127,128].map(n=>'chem-school-1-'+n).concat('chem-schoolstyle-219'));
 const extra={'creusa-4-01':[['I do not know',0]],'creusa-3-06':[['She tells him to surrender to grief',0],['She tells him not to continue his journey',0]],'bio-cell-20261003-002':[['The small rings are plasmids. The large loop is DNA.',0.5]],'bio-cell-20261003-024':[['It is an animal cell. It has a cell wall and plasmids.',1/3],['It is an animal cell. It does not have a cell wall. It does not have plasmids.',1],['It is a specialised animal cell. It has no mitochondria or ribosomes.',1],['It is an animal cell. It has no mitochondria but has ribosomes.',2/3],['It is an animal cell. It has mitochondria and ribosomes.',1/3]],'bio-cell-20261003-007':[['Plant cells have chloroplasts, cellulose cell walls and vacuoles; bacteria do not.',1],['Plant cells have a nucleus; bacteria have no mitochondria.',0]],'bio-cell-20261114-077':[['Cytoplasm and ribosomes.',1]],'bio-cell-20261114-084':[['Prokaryotic means genetic material is not inside a nucleus. Both have ribosomes and cytoplasm.',1]],'bio-cell-20261003-056':[['5.4 mm = 5400 µm, 5400/450 = 12 µm',1]],'bio-cell-20261003-053':[['12 mm = 12000 µm. Magnification = ×400',1]],'bio-cell-20261114-076':[['0.8 µm and 8×10⁻⁴ mm',1]],'bio-cell-20261003-068':[['6 doublings. 200 × 2⁶ = 12800 bacteria.',1],['6 doublings. 200 × 26 = 12800 bacteria.',2/3]],'chem-aqa-20260930-053':[['4.2/0.6 = 7 cm',1]],'chem-school-1-10':[['The method is filtration.',1],['I use distillation, not filtration',0]],'chem-school-1-02':[['Newlands used atomic mass, not atomic number',1],['Newlands used atomic number, not atomic mass',0]],'chem-school-1-39':[['30/50 = 0.6',1],['0.6 mm',0],['not equal to 0.6 = 0.6',0],['0.8 = 0.6',0]],'chem-schoolstyle-207':[['D, C and A',1],['A C D B',0]],'lv-audio-present-1s':[['I am listening',1],['they are listening',0]]};
@@ -517,3 +536,23 @@ for(const id of ['001','004','009']){const q=JSON.parse(read('assessment/chemist
 const twentyFourthBase=new Function('window','state',app.slice(app.indexOf('function normal('),app.indexOf('function completeDescriptionQuestion('))+'\n'+bio+'\nreturn mark;')({}, {results:[]});
 for(const q of JSON.parse(read('assessment/physics-nov26-20261113.json')).groups.flatMap(g=>g.questions)){for(const marker of [grade,twentyFourthBase]){ck(marker(q,q.modelAnswer).credit===1,q.id+' model');ck(marker(q,'I do not know').credit===0,q.id+' unknown');}}
 console.log(JSON.stringify({twentyFourthChecks:checks-twentyFourthStart}));
+
+/* Evidence export, never a substitute for the 29 Nov source audit register. */
+const priorRegister=fs.readFileSync('qa-reports/reported-question-corrections-20261124.csv','utf8');
+const priorIds=new Set(priorRegister.split(/\r?\n/).slice(1).filter(Boolean).map(line=>line.split(',')[0]));
+const rows=[...checkById].sort(([a],[b])=>a.localeCompare(b)).map(([questionId,passedChecks])=>({
+ questionId,passedChecks,sourceLocations:[...sourceById.get(questionId)].sort(),
+ in24NovRegister:priorIds.has(questionId),
+ disposition:'TARGETED_REGRESSION_PASS_NOT_INDEPENDENT_ACADEMIC_APPROVAL'
+}));
+assert.equal(rows.reduce((n,r)=>n+r.passedChecks,0)+[...unmatchedLabels.values()].reduce((n,v)=>n+v,0),checks);
+const evidence={testedCommit:process.env.GITHUB_SHA||null,prHead:process.env.QA_PR_HEAD||null,
+ totalChecks:checks,uniqueSourceBackedIds:rows.length,prior24NovRegisterMatches:rows.filter(r=>r.in24NovRegister).length,
+ unmatchedLabels:Object.fromEntries(unmatchedLabels),latest592LedgerReconciled:false,rows};
+fs.mkdirSync('test-results',{recursive:true});
+fs.writeFileSync('test-results/academic-qa-question-evidence.json',JSON.stringify(evidence,null,2)+'\n');
+const cell=v=>'"'+String(v).replaceAll('"','""')+'"';
+fs.writeFileSync('test-results/academic-qa-question-evidence.csv',
+ ['question_id,passed_checks,source_locations,in_24_nov_register,disposition',
+ ...rows.map(r=>[r.questionId,r.passedChecks,r.sourceLocations.join('; '),r.in24NovRegister,r.disposition].map(cell).join(','))].join('\n')+'\n');
+console.log('ACADEMIC_QA_ID_EVIDENCE '+JSON.stringify({totalChecks:checks,uniqueSourceBackedIds:rows.length,prior24NovRegisterMatches:evidence.prior24NovRegisterMatches,unmatchedCheckCount:[...unmatchedLabels.values()].reduce((n,v)=>n+v,0)}));
