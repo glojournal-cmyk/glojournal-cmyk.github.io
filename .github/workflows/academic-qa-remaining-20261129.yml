@@ -8,6 +8,10 @@ on:
       - 'tests/academic-qa-remaining-20261129.mjs'
       - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
       - 'tests/academic-qa-biology-denial-20261129.mjs'
+      - 'tests/academic-qa-biology-practice-20261129.mjs'
+      - 'tests/academic-qa-reconcile-592-groups-20261129.mjs'
+      - 'qa-reports/remaining-592-group-baseline-20261129.json'
+      - 'content/topics/bio-*.json'
       - 'assets/math-study/math-y9-*.json'
       - '.github/workflows/academic-qa-remaining-20261129.yml'
   workflow_dispatch:
@@ -25,6 +29,8 @@ jobs:
         env:
           QA_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node tests/academic-qa-remaining-20261129.mjs
+      - name: Reconcile 72 original issue groups against source-backed test evidence
+        run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
       - name: Upload source-backed question evidence
         uses: actions/upload-artifact@v4
         with:
@@ -32,6 +38,8 @@ jobs:
           path: |
             test-results/academic-qa-question-evidence.json
             test-results/academic-qa-question-evidence.csv
+            test-results/academic-qa-592-reconciliation.json
+            test-results/academic-qa-592-reconciliation.csv
           if-no-files-found: error
       - name: Verify all Biology cell-structure model answers and balanced mocks
         run: node tests/biology-cell-structure-qa.cjs
