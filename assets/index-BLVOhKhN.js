@@ -2399,18 +2399,20 @@ const PET_REWARD_KEY = "lux-pet-companion-v1";
 const FIRST_MASTERY_MP = 10;
 const RETENTION_MASTERY_MP = 2;
 
-function awardMasteryPoints(kind, topicId) {
+function awardMasteryPoints(kind, topicId, earnedDay = todayKey()) {
   if (typeof window === "undefined" || !topicId) return 0;
+  if (kind !== "mastery" && kind !== "retention") return 0;
+  if (kind === "retention" && (!/^\d{4}-\d{2}-\d{2}$/.test(earnedDay) || earnedDay > todayKey())) return 0;
   try {
     const raw = JSON.parse(localStorage.getItem(PET_REWARD_KEY) || "{}");
     const petState = raw && typeof raw === "object" ? raw : {};
     const ledger = petState.mpLedger && typeof petState.mpLedger === "object" ? { ...petState.mpLedger } : {};
     const key = kind === "mastery"
       ? `mastery:${topicId}`
-      : `retention:${topicId}:${todayKey()}`;
+      : `retention:${topicId}:${earnedDay}`;
     if (ledger[key]) return 0;
     const amount = kind === "mastery" ? FIRST_MASTERY_MP : RETENTION_MASTERY_MP;
-    ledger[key] = { kind, topicId, amount, earnedAt: new Date().toISOString() };
+    ledger[key] = { kind, topicId, amount, earnedAt: new Date().toISOString(), ...(kind === "retention" ? { earnedDay } : {}) };
     const next = {
       ...petState,
       masteryPoints: Math.max(0, Number(petState.masteryPoints) || 0) + amount,
@@ -2587,9 +2589,37 @@ function settlePendingFirstMasteryMp(topicId) {
   return amount;
 }
 
-function retryPendingFirstMasteryMp() {
+// Retention receipts are dated by the day of the earned review, not the
+// day on which storage becomes available. Only explicit pending days qualify.
+function settlePendingRetentionMp(topicId, earnedDay) {
+  const stat = store.getState().topicStats?.[topicId];
+  if (!Array.isArray(stat?.masteryRetentionMpPendingDays) ||
+      !stat.masteryRetentionMpPendingDays.includes(earnedDay)) return 0;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(earnedDay) || earnedDay > todayKey()) return 0;
+  const amount = awardMasteryPoints("retention", topicId, earnedDay);
+  try {
+    const receipt = JSON.parse(localStorage.getItem(PET_REWARD_KEY) || "{}")?.mpLedger?.[`retention:${topicId}:${earnedDay}`];
+    if (receipt?.kind === "retention" && receipt.topicId === topicId && receipt.amount === RETENTION_MASTERY_MP) {
+      const latest = store.getState();
+      const row = latest.topicStats?.[topicId];
+      if (Array.isArray(row?.masteryRetentionMpPendingDays) && row.masteryRetentionMpPendingDays.includes(earnedDay)) {
+        store.setState({
+          topicStats: { ...latest.topicStats, [topicId]: { ...row,
+            masteryRetentionMpPendingDays: row.masteryRetentionMpPendingDays.filter(d => d !== earnedDay)
+          } }
+        });
+      }
+    }
+  } catch {}
+  return amount;
+}
+
+function retryPendingMasteryMp() {
   for (const [topicId, stat] of Object.entries(store.getState().topicStats || {})) {
     if (stat?.masteryMpPending === true) settlePendingFirstMasteryMp(topicId);
+    for (const earnedDay of new Set(Array.isArray(stat?.masteryRetentionMpPendingDays) ? stat.masteryRetentionMpPendingDays : [])) {
+      settlePendingRetentionMp(topicId, earnedDay);
+    }
   }
 }
 
@@ -2631,12 +2661,19 @@ function awardFirstTopicMastery(topicId, subject, title, previousState, nextStat
 }
 
 function awardMasteryRetention(topicId, subject, title) {
+  const earnedDay = todayKey();
   const reward = patchedAward("mastery_retention", {
     subject,
     detail: `Mastery retention · ${topicId}`,
   });
   if ((reward?.awarded || 0) > 0) {
-    const mp = awardMasteryPoints("retention", topicId);
+    const latest = store.getState();
+    const row = latest.topicStats?.[topicId] || {};
+    const pending = Array.isArray(row.masteryRetentionMpPendingDays) ? row.masteryRetentionMpPendingDays : [];
+    store.setState({ topicStats: { ...(latest.topicStats || {}), [topicId]: {
+      ...row, masteryRetentionMpPendingDays: [...new Set([...pending, earnedDay])]
+    } } });
+    const mp = settlePendingRetentionMp(topicId, earnedDay);
     emitMasteryReward({
       kind: "retention",
       topicId,
@@ -3305,7 +3342,7 @@ function scheduleNormalizeState() {
  normalizePendingTimer=setTimeout(() => {
    normalizePendingTimer=null;
    normalizeState();
-   retryPendingFirstMasteryMp();
+   retryPendingMasteryMp();
  },180);
 }
 store.subscribe((next,previous) => {
@@ -3314,7 +3351,7 @@ store.subscribe((next,previous) => {
  scheduleNormalizeState();
 });
 store.persist?.onFinishHydration?.(() => {
- normalizeState();retryPendingFirstMasteryMp();void restoreDurableMarkedAnswers();
+ normalizeState();retryPendingMasteryMp();void restoreDurableMarkedAnswers();
 });
 if(store.persist?.hasHydrated?.())void restoreDurableMarkedAnswers();
 // After Safari reload, recover ONLY signed-off formal quiz answers from the
@@ -3329,7 +3366,7 @@ if(typeof window!=="undefined")window.addEventListener("pageshow",restoreComplet
 if(typeof window!=="undefined")window.addEventListener("pageshow",()=>{
  void restoreDurableMarkedAnswers();
 });
-setTimeout(() => { allowNormalize = true; normalizeState(); retryPendingFirstMasteryMp(); }, 0);
+setTimeout(() => { allowNormalize = true; normalizeState(); retryPendingMasteryMp(); }, 0);
 setTimeout(() => {
   let tries = 0;
   const timer = setInterval(() => {
