@@ -41,8 +41,8 @@ assert.equal(row[date].tasks[0].done,true);
 assert.deepEqual(row[next],finished,"next day's finished record is untouched");
 const wrong=replay({...state,recoveryTaskByDay:{},formalAttemptLog:
  events.map(e=>({...e,topicId:"wrong-topic"}))});
-assert.equal(Object.keys(wrong[date]["y8-practise"].items).length,10,
- "a finished session tagged for this task still counts when the topic string differs");
+assert.equal(wrong[date]?.["y8-practise"],undefined,
+ "a task tag cannot override a mismatched original topic");
 const untagged=replay({...state,recoveryTaskByDay:{},formalAttemptLog:
  events.map(e=>({...e,topicId:"wrong-topic",dailyTaskId:null}))});
 assert.equal(untagged[date]?.["y8-practise"],undefined,
@@ -110,4 +110,4 @@ globalThis.localStorage={
 const squeezed=await load("recovery-receipt-20261018.js");
 assert.equal(squeezed.saveRecoveryReceipt({date:"2026-10-15",taskId:"tend-garden",questionIds:["watered"]}),true);
 assert.equal(quota,false,"a full iPad drops practice drafts, not the learning record, so the receipt can land");
-console.log("Recovery QA passed: 16th credited, 17th preserved, explicit task tag survives topic mismatch, receipt replays, vocab water and game survive a full iPad, no wrong topic, replay idempotent, orphan repaired.");
+console.log("Recovery QA passed: 16th credited, 17th preserved, explicit task tag requires original topic, receipt replays, vocab water and game survive a full iPad, no wrong topic, replay idempotent, orphan repaired.");
