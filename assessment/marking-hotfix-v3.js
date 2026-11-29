@@ -263,6 +263,8 @@
     const clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
     const raw=clean(value).replace(/^(?:(?:the|my) answer is|it is|it was|the (?:method|solvent|scientist|dye|distance|value) is)\s+/,'').trim(),accepted=q.answer.accepted.map(clean);
     if(!raw)return qa29Result(0);
+    // Accept a bounded, correct historical contrast, not arbitrary substring matches.
+    if(q.id==='chem-school-1-02'&&/^(?:newlands\s+(?:used|arranged (?:the )?elements (?:by|in order of))\s+)?(?:relative\s+)?atomic (?:mass|weight)\s*,?\s*(?:rather than|not|instead of)\s+(?:the\s+)?atomic number$/.test(raw))return qa29Result(1);
     // A signed, complete final quantity, optionally preceded by working.
     const tail=raw.split('=').pop().trim();
     const num=s=>/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):null;
