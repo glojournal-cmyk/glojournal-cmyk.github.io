@@ -13,7 +13,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "j’ai passé des vacances ...",
-          "j’ai passé des vacances"
+          "j’ai passé des vacances",
+          "j’ai eu des vacances",
+          "j’ai pris des vacances"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -73,7 +75,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "c’est"
+          "c’est",
+          "il est"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -93,7 +96,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "c’était"
+          "c’était",
+          "il était"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -195,7 +199,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "bien que ce soit"
+          "bien que ce soit",
+          "bien qu’il soit"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -783,7 +788,8 @@
           "beau",
           "belle",
           "beaux",
-          "belles"
+          "belles",
+          "bel"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1334,7 +1340,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "en avion"
+          "en avion",
+          "par avion"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1374,7 +1381,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "en bus"
+          "en bus",
+          "en autobus"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1394,7 +1402,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "en car"
+          "en car",
+          "en autocar"
         ],
         "normalization": {
           "ignoreCase": true,
