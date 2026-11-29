@@ -197,7 +197,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "au collège"
+          "au collège",
+          "À l'école"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -295,7 +296,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "au marchand de glaces"
+          "au marchand de glaces",
+          "Chez le glacier",
+          "Au glacier"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -474,7 +477,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "au tabac"
+          "au tabac",
+          "À l'épicerie du coin",
+          "Au magasin du coin",
+          "À la supérette"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -919,7 +925,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "à la boutique de vêtements"
+          "à la boutique de vêtements",
+          "Au magasin de vêtements"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1369,7 +1376,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "à l’épicerie"
+          "à l’épicerie",
+          "Au magasin d'alimentation"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1680,7 +1688,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "in the morning"
+          "in the morning",
+          "In the mornings"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1812,7 +1821,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "puis"
+          "puis",
+          "Ensuite",
+          "Après"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1857,7 +1868,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "then"
+          "then",
+          "Next",
+          "Afterwards"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1902,7 +1915,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "ensuite"
+          "ensuite",
+          "Puis",
+          "Après"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1989,7 +2004,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "normalement"
+          "normalement",
+          "En temps normal",
+          "D'habitude"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2034,7 +2051,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "normally"
+          "normally",
+          "Usually",
+          "As usual"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2079,7 +2098,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "d’habitude"
+          "d’habitude",
+          "Habituellement",
+          "Normalement",
+          "En général"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2166,7 +2188,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "de temps en temps"
+          "de temps en temps",
+          "De temps à autre",
+          "Parfois",
+          "Quelquefois"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2211,7 +2236,11 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "from time to time"
+          "from time to time",
+          "Occasionally",
+          "Every now and then",
+          "Now and then",
+          "Sometimes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2256,7 +2285,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "d’abord"
+          "d’abord",
+          "Premièrement",
+          "Tout d'abord",
+          "En premier"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2343,7 +2375,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "cependant"
+          "cependant",
+          "Toutefois",
+          "Néanmoins",
+          "Pourtant"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2388,7 +2423,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "however"
+          "however",
+          "Nevertheless",
+          "Nonetheless"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2433,7 +2470,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "pourtant"
+          "pourtant",
+          "Cependant",
+          "Toutefois",
+          "Néanmoins"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2520,7 +2560,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "finalement"
+          "finalement",
+          "Pour finir",
+          "En dernier lieu",
+          "Enfin"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2565,7 +2608,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "finally"
+          "finally",
+          "In the end",
+          "Eventually"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2689,7 +2734,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "de plus"
+          "de plus",
+          "En outre",
+          "Par ailleurs"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2734,7 +2781,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "moreover"
+          "moreover",
+          "Furthermore",
+          "In addition",
+          "What's more"
         ],
         "normalization": {
           "ignoreCase": true,
