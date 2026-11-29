@@ -128,7 +128,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "saluta",
-          "saluta-"
+          "saluta-",
+          "salūtā",
+          "salūtā-"
         ],
         "normalization": {}
       },
@@ -147,7 +149,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "time",
-          "time-"
+          "time-",
+          "timē",
+          "timē-"
         ],
         "normalization": {}
       },
@@ -185,7 +189,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "inveni",
-          "inveni-"
+          "inveni-",
+          "invenī",
+          "invenī-"
         ],
         "normalization": {}
       },
@@ -223,7 +229,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "salutatis"
+          "salutatis",
+          "salūtātis"
         ],
         "normalization": {}
       },
@@ -241,7 +248,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "salutabant"
+          "salutabant",
+          "salūtābant"
         ],
         "normalization": {}
       },
@@ -277,7 +285,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "timebamus"
+          "timebamus",
+          "timēbāmus"
         ],
         "normalization": {}
       },
@@ -313,7 +322,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "mittebat"
+          "mittebat",
+          "mittēbat"
         ],
         "normalization": {}
       },
@@ -349,7 +359,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "inveniebam"
+          "inveniebam",
+          "inveniēbam"
         ],
         "normalization": {}
       },
@@ -385,7 +396,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "faciebant"
+          "faciebant",
+          "faciēbant"
         ],
         "normalization": {}
       },
@@ -403,7 +415,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "ambulamus"
+          "ambulamus",
+          "ambulāmus"
         ],
         "normalization": {}
       },
@@ -439,7 +452,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "scribis"
+          "scribis",
+          "scrībis"
         ],
         "normalization": {}
       },
@@ -457,7 +471,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "laborabant"
+          "laborabant",
+          "labōrābant"
         ],
         "normalization": {}
       },
@@ -475,7 +490,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "monetis"
+          "monetis",
+          "monētis"
         ],
         "normalization": {}
       },
@@ -529,7 +545,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "terrebat"
+          "terrebat",
+          "terrēbat"
         ],
         "normalization": {}
       },
@@ -565,7 +582,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "ducebat"
+          "ducebat",
+          "dūcēbat"
         ],
         "normalization": {}
       },
@@ -583,7 +601,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "custodiebatis"
+          "custodiebatis",
+          "custōdiēbātis"
         ],
         "normalization": {}
       },
@@ -601,7 +620,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "navigabas"
+          "navigabas",
+          "nāvigābās"
         ],
         "normalization": {}
       },
@@ -619,7 +639,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "iubebamus"
+          "iubebamus",
+          "iubēbāmus",
+          "jubebamus",
+          "jubēbāmus"
         ],
         "normalization": {}
       },
@@ -637,7 +660,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "sedebam"
+          "sedebam",
+          "sedēbam"
         ],
         "normalization": {}
       },
@@ -929,7 +953,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "mittebant"
+          "mittebant",
+          "mittēbant"
         ],
         "normalization": {}
       },
@@ -947,7 +972,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "inveniebant"
+          "inveniebant",
+          "inveniēbant"
         ],
         "normalization": {}
       },
@@ -965,7 +991,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "faciebam"
+          "faciebam",
+          "faciēbam"
         ],
         "normalization": {}
       },
@@ -983,7 +1010,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "mittebant"
+          "mittebant",
+          "mittēbant"
         ],
         "normalization": {}
       },
