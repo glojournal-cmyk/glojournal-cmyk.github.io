@@ -297,7 +297,7 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “latent-heat equation”.",
+      "prompt": "Write the equation linking energy transferred, mass and specific latent heat.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -307,26 +307,30 @@
           "energy equals mass times specific latent heat"
         ],
         "totalMarks": 1,
-        "modelAnswer": "energy equals mass times specific latent heat",
-        "reviewedEquivalents": [
-          "E=mL",
-          "energy = mass × specific latent heat"
-        ]
+        "modelAnswer": "E=mL",
+        "strictScienceForms": {
+          "notation": [
+            "E=mL",
+            "E=Lm",
+            "E=m*L",
+            "E=L*m"
+          ],
+          "prose": [
+            "energy equals mass times specific latent heat",
+            "energy = mass × specific latent heat",
+            "energy transferred = mass × specific latent heat"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "latent-heat equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "energy equals mass times specific latent heat",
+        "short": "E=mL",
         "steps": [
-          "Key idea: latent-heat equation.",
-          "energy equals mass times specific latent heat",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: energy equals mass times specific latent heat"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "latent-heat equation → energy equals mass times specific latent heat"
+          "energy equals mass times specific latent heat"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -383,7 +387,7 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "mark_points",
-      "prompt": "Define “latent-heat equation” precisely.",
+      "prompt": "Write the equation linking energy transferred, mass and specific latent heat.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -393,26 +397,30 @@
           "energy equals mass times specific latent heat"
         ],
         "totalMarks": 1,
-        "modelAnswer": "energy equals mass times specific latent heat",
-        "reviewedEquivalents": [
-          "E=mL",
-          "energy = mass × specific latent heat"
-        ]
+        "modelAnswer": "E=mL",
+        "strictScienceForms": {
+          "notation": [
+            "E=mL",
+            "E=Lm",
+            "E=m*L",
+            "E=L*m"
+          ],
+          "prose": [
+            "energy equals mass times specific latent heat",
+            "energy = mass × specific latent heat",
+            "energy transferred = mass × specific latent heat"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "latent-heat equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "energy equals mass times specific latent heat",
+        "short": "E=mL",
         "steps": [
-          "Key idea: latent-heat equation.",
-          "energy equals mass times specific latent heat",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: energy equals mass times specific latent heat"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "latent-heat equation → energy equals mass times specific latent heat"
+          "energy equals mass times specific latent heat"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -511,7 +519,7 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “latent-heat unit”.",
+      "prompt": "Give the SI unit of specific latent heat.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -521,27 +529,29 @@
           "joules per kilogram"
         ],
         "totalMarks": 1,
-        "modelAnswer": "joules per kilogram",
-        "reviewedEquivalents": [
-          "J/kg",
-          "J kg-1",
-          "joules per kilogram"
-        ]
+        "modelAnswer": "J/kg",
+        "strictScienceForms": {
+          "notation": [
+            "J/kg",
+            "J kg^-1",
+            "J kg-1",
+            "J/kg^1"
+          ],
+          "prose": [
+            "joules per kilogram",
+            "joule per kilogram"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "latent-heat unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "joules per kilogram",
+        "short": "J/kg",
         "steps": [
-          "Key idea: latent-heat unit.",
-          "joules per kilogram",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: joules per kilogram"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "latent-heat unit → joules per kilogram"
+          "joules per kilogram"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -595,7 +605,7 @@
       "topicId": "phys-y9-p9",
       "topic": "Specific latent heat",
       "format": "mark_points",
-      "prompt": "Define “latent-heat unit” precisely.",
+      "prompt": "Give the SI unit of specific latent heat.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -605,27 +615,29 @@
           "joules per kilogram"
         ],
         "totalMarks": 1,
-        "modelAnswer": "joules per kilogram",
-        "reviewedEquivalents": [
-          "J/kg",
-          "J kg-1",
-          "joules per kilogram"
-        ]
+        "modelAnswer": "J/kg",
+        "strictScienceForms": {
+          "notation": [
+            "J/kg",
+            "J kg^-1",
+            "J kg-1",
+            "J/kg^1"
+          ],
+          "prose": [
+            "joules per kilogram",
+            "joule per kilogram"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "latent-heat unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "joules per kilogram",
+        "short": "J/kg",
         "steps": [
-          "Key idea: latent-heat unit.",
-          "joules per kilogram",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: joules per kilogram"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "latent-heat unit → joules per kilogram"
+          "joules per kilogram"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
