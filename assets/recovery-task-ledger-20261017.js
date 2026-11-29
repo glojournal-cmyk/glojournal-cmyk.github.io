@@ -51,7 +51,7 @@ export function eligibleRecoveryTasks(state,date,today) {
   // Recovery obligations for 28/29 October. Older-day legacy plans are intact.
   const canonical=onlyCanonicalTen(tasks,date);
   const coreIds=canonical?CORE_DAILY_TASK_IDS:null;
-  return tasks.filter(t=>(!coreIds||coreIds.has(t.id))&&RECOVERY_IDS.has(t?.id)&&Number(t?.target)>0)
+  return tasks.filter(t=>(!coreIds||coreIds.has(t.id))&&t?.dailyV3!==true&&RECOVERY_IDS.has(t?.id)&&Number(t?.target)>0)
     .map(t=>({...t,remaining:Math.max(0,Number(t.target)-Number(t.progress||0)),
       done:!!t.done||Number(t.progress||0)>=Number(t.target)}));
 }
@@ -112,7 +112,7 @@ export function recordRecoveryAnswer(state,{today,date,taskId,questionId,correct
   const day=state?.dailyLog?.[date];
   const task=day?.tasks?.find(t=>t.id===taskId);
   // No historical task means no automatic credit: recover assignment first.
-  if(!task||Number(task.target)<=0||task.done||Number(task.progress)>=Number(task.target))
+  if(!task||task.dailyV3===true||Number(task.target)<=0||task.done||Number(task.progress)>=Number(task.target))
     return {state,accepted:false,completed:false};
   const all=state.recoveryTaskByDay||{},forDay=all[date]||{},old=forDay[taskId]||{};
   const baseline=Math.max(0,Math.min(Number(task.target),Number(old.originalCount??task.progress)||0));
@@ -152,6 +152,7 @@ export function reconcileRecoveredTaskHistory(state, existingLog) {
       // answer evidence, including partially finished Recovery sessions.
       if(!Object.entries(proofs||{}).some(([id,p])=>
           RECOVERY_IDS.has(id)&&(p?.completed===true||countProof(id,p)>0)))continue;
+      if(date>='2026-10-19')continue; // Missing plan is not evidence of old tasks.
       const tasks=UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({
         id,title,target,progress:0,done:false,recoveryFallback:true
       }));
@@ -170,7 +171,7 @@ export function reconcileRecoveredTaskHistory(state, existingLog) {
       (proof?.completed===true||countProof(id,proof)>0));
     const syntheticVocabOnly=rowTasks.length>0 && rowTasks.length<=2 &&
       rowTasks.every(t=>t.id==="french-vocab"||t.id==="latin-vocab");
-    if(syntheticVocabOnly&&hasOtherProof){
+    if(syntheticVocabOnly&&hasOtherProof&&date<'2026-10-19'){
       const originals=new Map(rowTasks.map(t=>[t.id,t]));
       const rebuilt=UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>
         originals.get(id)||{id,title,target,progress:0,done:false,
@@ -182,7 +183,7 @@ export function reconcileRecoveredTaskHistory(state, existingLog) {
     let changed=false;
     const tasks=row.tasks.map(task=>{
       const proof=proofs?.[task.id];
-      if(!proof||!RECOVERY_IDS.has(task.id)||task.done||
+      if(!proof||task.dailyV3===true||!RECOVERY_IDS.has(task.id)||task.done||
           Number(task.progress)>=Number(task.target))return task;
       const target=Math.max(1,Number(task.target)||1);
       const initial=Math.max(0,Number(proof.originalCount??task.progress)||0);
@@ -224,7 +225,16 @@ export function prepareUnopenedRecovery(state,date,today,assignedFallback=null) 
   if(!canRecover(today,date)) return {state,created:false,reason:'outside-window'};
   if(Object.prototype.hasOwnProperty.call(state?.dailyLog||{},date))
     return {state,created:false,reason:'existing-history'};
-  const tasks=date>='2026-10-19'&&Array.isArray(assignedFallback)&&assignedFallback.length===10
+  // No legacy substitute for unopened V3 dates until their recovery scorer passes QA.
+  if(date>='2026-11-23')return {state,created:false,reason:'v3-recovery-pending'};
+  const v2=date>='2026-10-19';
+  const canonical=v2&&Array.isArray(assignedFallback)&&
+    [...CORE_DAILY_TASK_IDS].every(id=>assignedFallback.filter(t=>t.id===id).length===1)&&
+    new Set(assignedFallback.map(t=>t.id)).size===assignedFallback.length&&
+    assignedFallback.every(t=>CORE_DAILY_TASK_IDS.has(t.id)||['y8-mastery-topup-a','y8-mastery-topup-b'].includes(t.id))&&
+    assignedFallback.every(t=>Number(t.target)>0&&(t.id.endsWith('-vocab')||t.assignedSubject&&t.assignedTopic));
+  if(v2&&!canonical)return {state,created:false,reason:'catalog-or-plan-unavailable'};
+  const tasks=canonical
     ?assignedFallback.map(t=>({...t,planDate:date,progress:0,done:false,recoveryFallback:true}))
     :UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({
       id,title,target,progress:0,done:false,recoveryFallback:true
