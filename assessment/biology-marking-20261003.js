@@ -52,7 +52,10 @@
       return base;
     }
     if(q.answer?.mode!=='biology_rubric')return previous(q,value);
-    const response=String(value||'').normalize('NFKC').replace(/[μµ]/g,'u').replace(/[−–]/g,'-');
+    const qa29Numeric=/^bio-cell-(?:20261003-(?:006|053|056|057|068|070)|20261114-(?:076|078|127|132))$/.test(q.id);
+    const raw=String(value||'');
+    const exponentMap={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+    const response=(qa29Numeric?raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^'+[...m].map(x=>exponentMap[x]).join('')):raw).normalize('NFKC').replace(/[μµ]/g,'u').replace(/[−–]/g,'-');
     const points=q.answer.points||[];
     const clauses=response.split(/[.;\n]|\bbut\b/i).filter(x=>x.trim());
     const pointResults=points.map(point=>{
