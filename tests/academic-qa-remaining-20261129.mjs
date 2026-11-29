@@ -31,3 +31,24 @@ for(const [u,name,nums] of english){
 }
 for(const q of JSON.parse(read('assessment/banks/english.json')).groups.flatMap(g=>g.questions)){if(!shorts.has(q.id))continue;dups++;ck(shorts.get(q.id).every(x=>q.answer.accepted.includes(x)),q.id+' | duplicate consistency')}
 assert.equal(count,240);assert.equal(review,9);assert.equal(dups,76);console.log(JSON.stringify({unique:count,reviewOnly:review,assessmentDuplicates:dups,checks},null,2));
+
+/* Additional source-preserving question and answer checks, 2026-11-29. */
+const scienceFollowup=[
+ ['chem-y9-c1','chem-y9-c1-modern-periodic-ordering-396cf06717-typed','chemistry',['atomic number','proton number','number of protons'],['mass number','relative atomic mass','atomic number is wrong']],
+ ['bio-y9-b7','bio-y9-b7-three-base-code-254fdb09f6-typed','biology',['codon','base triplet','triplet'],['anticodon','gene','codon is wrong']],
+ ['bio-y9-b11','bio-y9-b11-anaerobic-respiration-in-muscle-701c0d195d-typed','biology',['anaerobic respiration','anaerobic respiration in muscle'],['aerobic respiration','fermentation in yeast','anaerobic respiration is wrong']],
+ ['bio-y9-b11','bio-y9-b11-aerobic-respiration-454bd56c1d-typed','biology',['aerobic respiration','glucose + oxygen → carbon dioxide + water','C6H12O6 + 6O2 → 6CO2 + 6H2O','C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O'],['anaerobic respiration','C6H12O6','C6H12O6+O2→CO2+H2O','aerobic respiration is wrong']],
+ ['bio-y8-ber','bio-y8-ber-basal-energy-requirement-name','biology',['basal metabolic rate','BMR','basal energy requirement'],['active metabolic rate','BMI','BMR is wrong']]
+];
+const beforeFollowup=checks;
+for(const [topic,id,subject,good,bad] of scienceFollowup){
+ const q=JSON.parse(read('content/topics/'+topic+'.json')).questions.find(x=>x.id===id);
+ assert.ok(q,id);
+ for(const f of markers){for(const v of good)ck(f(q,v,subject,{}).ok,id+' | '+v);for(const v of bad)ck(!f(q,v,subject,{}).ok,id+' | '+v)}
+}
+const schoolChem=JSON.parse(read('assessment/chemistry-school-1.json'));
+const scientist=(schoolChem.questions||schoolChem.groups.flatMap(g=>g.questions)).find(q=>q.id==='chem-aqa-20260930-061');
+for(const v of scientist.answer.accepted)assess(scientist,v,1);
+assess(scientist,'The scientist is Mendeleev',1);
+for(const v of ['Mendeleev is wrong','Mendeleev. is wrong','not Mendeleev','Newlands','I','asdfgh'])assess(scientist,v,0);
+console.log(JSON.stringify({followupQuestions:6,followupChecks:checks-beforeFollowup}));
