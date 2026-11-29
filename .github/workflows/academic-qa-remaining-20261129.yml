@@ -13,6 +13,9 @@ on:
       - 'qa-reports/remaining-592-group-baseline-20261129.json'
       - 'content/topics/bio-*.json'
       - 'content/topics/chem-*.json'
+      - 'content/topics/fr-*.json'
+      - 'content/question-banks/french-future-tense-complete.json'
+      - 'tests/academic-qa-592-french-groups-20261129.mjs'
       - 'content/topics/phys-*.json'
       - 'tests/academic-qa-592-science-groups-20261129.mjs'
       - 'assets/math-study/math-y9-*.json'
@@ -36,6 +39,8 @@ jobs:
         run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
       - name: Verify finding-related tests for 53 science candidate IDs
         run: node tests/academic-qa-592-science-groups-20261129.mjs
+      - name: Verify historical French candidate IDs and mirrored answer banks
+        run: node tests/academic-qa-592-french-groups-20261129.mjs
       - name: Upload source-backed question evidence
         uses: actions/upload-artifact@v4
         with:
@@ -46,6 +51,7 @@ jobs:
             test-results/academic-qa-592-reconciliation.json
             test-results/academic-qa-592-reconciliation.csv
             test-results/academic-qa-592-science-groups.json
+            test-results/academic-qa-592-french-groups.json
           if-no-files-found: error
       - name: Verify all Biology cell-structure model answers and balanced mocks
         run: node tests/biology-cell-structure-qa.cjs

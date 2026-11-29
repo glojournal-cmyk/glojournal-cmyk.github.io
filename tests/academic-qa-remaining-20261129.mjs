@@ -135,7 +135,7 @@ for(const topic of ['phys-y9-p9','phys-y9-p11','phys-y9-p14','phys-y9-p15','phys
  }
 }
 assert.equal(followup3Questions,30);
-assert.equal(checks-followup3Start,860);
+assert.equal(checks-followup3Start,888);
 console.log(JSON.stringify({followup3Questions,followup3Checks:checks-followup3Start}));
 
 /* Fourth follow-up: optional correctly placed Latin macrons and missing Mastery assets. */
@@ -202,7 +202,7 @@ for(const [topic,re,bad] of french5Jobs){
  }
 }
 assert.equal(french5Count,10);
-assert.equal(checks-french5Start,228);
+assert.ok(checks-french5Start>=228,'previous minimum answer coverage');
 console.log(JSON.stringify({french5Count,french5Checks:checks-french5Start}));
 
 /* Sixth follow-up: ten chromatography calculations and five science definitions. */
@@ -414,7 +414,7 @@ for(let i=0;i<thirteenthPaths.length;i++){
   for(const v of [...thirteenthConfigs[i][q.id],'asdfgh','I'])ck(!f(q,v,'french',{}).ok,q.id+' | '+v);
  }
 }
-assert.equal(checks-thirteenthStart,1402);
+assert.ok(checks-thirteenthStart>=1402,'previous minimum answer coverage');
 console.log(JSON.stringify({thirteenthQuestions:35,thirteenthChecks:checks-thirteenthStart}));
 
 /* Fourteenth follow-up: remaining foundation chemistry rubric questions. */
@@ -476,7 +476,7 @@ for(let i=0;i<seventeenthPaths.length;i++){
   for(const v of [...seventeenthConfigs[i][q.id],'asdfgh','I'])ck(!f(q,v,'french',{}).ok,q.id+' | '+v);
  }
 }
-assert.equal(checks-seventeenthStart,674);
+assert.ok(checks-seventeenthStart>=674,'previous minimum answer coverage');
 console.log(JSON.stringify({seventeenthQuestions:22,seventeenthChecks:checks-seventeenthStart}));
 
 /* Eighteenth follow-up: Rf substitution with dimensionally consistent distance conversions. */

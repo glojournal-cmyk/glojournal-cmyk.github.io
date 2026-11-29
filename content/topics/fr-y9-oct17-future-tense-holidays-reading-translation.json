@@ -179,7 +179,9 @@
           "Elles prendront un tas de photos",
           "Elles prendront de nombreuses photos",
           "Ils prendront plein de photographies",
-          "Elles prendront plein de photographies"
+          "Elles prendront plein de photographies",
+          "Ils prendront quantité de photos.",
+          "Elles prendront quantité de photos."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -460,7 +462,8 @@
           "Nous irons à l'office du tourisme pour trouver un plan de ville",
           "Nous irons à l'office de tourisme afin de trouver un plan de ville.",
           "On ira à l'office de tourisme afin de trouver un plan de la ville.",
-          "On ira à l'office du tourisme pour trouver un plan de ville."
+          "On ira à l'office du tourisme pour trouver un plan de ville.",
+          "On ira à l'office de tourisme afin de trouver un plan de ville."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -682,7 +685,8 @@
           "Ce sera agréable puisque j'aime l'histoire",
           "Ce sera plaisant car j'aime l'histoire.",
           "Ce sera agréable étant donné que j'aime l'histoire.",
-          "Ce sera plaisant puisque j'aime l'histoire."
+          "Ce sera plaisant puisque j'aime l'histoire.",
+          "Ça sera agréable puisque j'aime l'histoire."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -821,7 +825,8 @@
           "Le weekend prochain mon frère fera du vélo près de la rivière",
           "Mon frère fera du vélo à proximité de la rivière le week-end prochain.",
           "Le week-end prochain, mon frère roulera à vélo près de la rivière.",
-          "Mon frère roulera à vélo près de la rivière le week-end prochain."
+          "Mon frère roulera à vélo près de la rivière le week-end prochain.",
+          "Le week-end prochain, mon frère roulera à vélo à proximité de la rivière."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1513,7 +1518,9 @@
           "Sunday if it's nice",
           "on Sunday if it is nice",
           "if the weather is nice on Sunday",
-          "if the weather is good on Sunday"
+          "if the weather is good on Sunday",
+          "Sunday, provided the weather is nice",
+          "on Sunday, provided the weather is nice"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1586,7 +1593,8 @@
           "in southern France",
           "southern France",
           "the south",
-          "the southern part of France"
+          "the southern part of France",
+          "in the southern part of France"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1926,7 +1934,9 @@
           "because it is too expensive",
           "because it's too expensive",
           "they will be too expensive",
-          "they're too expensive"
+          "they're too expensive",
+          "because it will cost too much",
+          "because they will cost too much"
         ],
         "normalization": {
           "ignoreCase": true,
