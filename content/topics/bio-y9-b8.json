@@ -2396,7 +2396,7 @@
       "topicId": "bio-y9-b8",
       "topic": "Diffusion",
       "format": "extended_response",
-      "prompt": "Answer each numbered part on a separate line, in order.\n1. At the alveolar surface, is oxygen concentration usually higher in incoming blood or in alveolar air?\n2. Is molecular motion random or solely towards the blood?\n3. What is the name of the net movement down a concentration gradient?",
+      "prompt": "Answer each numbered part on a separate line, in order.\n1. At the alveolar surface, is oxygen partial pressure usually higher in incoming blood or in alveolar air?\n2. Is molecular motion random or solely towards the blood?\n3. What is the name of the net movement down a concentration gradient?",
       "difficulty": 3,
       "status": "enabled",
       "options": null,
@@ -2407,14 +2407,26 @@
             "alveolar air",
             "air in the alveolus",
             "alveoli",
-            "air"
+            "air",
+            "the oxygen concentration is higher in the alveolar air",
+            "oxygen concentration is higher in the air in the alveoli",
+            "in the alveolar air",
+            "in the alveoli",
+            "the oxygen partial pressure is higher in the alveolar air"
           ],
           [
             "random",
-            "random motion"
+            "random motion",
+            "molecules move randomly",
+            "the molecules move in random directions",
+            "molecular motion is random",
+            "random movement"
           ],
           [
-            "diffusion"
+            "diffusion",
+            "the net movement is called diffusion",
+            "this is diffusion",
+            "it is diffusion"
           ]
         ],
         "totalMarks": 3,
@@ -2453,23 +2465,33 @@
             "decrease",
             "decreases",
             "fall",
-            "falls"
+            "falls",
+            "the surface area to volume ratio decreases",
+            "their surface area to volume ratio decreases",
+            "the ratio decreases",
+            "it decreases"
           ],
           [
             "increase",
             "increases",
             "rise",
-            "rises"
+            "rises",
+            "the diffusion distance increases",
+            "the distance increases",
+            "it increases"
           ],
           [
             "oxygen",
-            "O2"
+            "O2",
+            "the gas is oxygen",
+            "oxygen gas"
           ],
           [
             "circulatory system",
             "cardiovascular system",
-            "blood circulation",
-            "bloodstream"
+            "the circulatory system carries oxygen",
+            "the cardiovascular system transports oxygen",
+            "the circulatory system transports oxygen from the lungs to the tissues"
           ]
         ],
         "totalMarks": 4,
