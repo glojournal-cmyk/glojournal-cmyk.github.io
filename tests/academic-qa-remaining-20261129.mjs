@@ -141,3 +141,23 @@ for(const q of followup4Diagrams){
  assert.ok(source.startsWith('<svg')&&source.trimEnd().endsWith('</svg>'),q.id);
 }
 console.log(JSON.stringify({followup4Latin:23,followup4Checks:checks-followup4Start,masteryDiagramQuestions:10,masteryAssets:8}));
+
+/* Fifth follow-up: 32 November Physics calculation questions, original point totals. */
+const nov26Start=checks;
+const nov26Qs=JSON.parse(read('assessment/physics-nov26-20261113.json')).groups.flatMap(g=>g.questions).filter(q=>q.answer.methodRules);
+assert.equal(nov26Qs.length,32);
+for(const q of nov26Qs){
+ const model=q.answer.accepted[0];
+ const alt=model.replace(/Density\s*(?:=|equals)\s*mass\s*(?:\/|÷|divided by)\s*volume/gi,'ρ=m/V')
+ .replace(/Mass\s*(?:=|equals)\s*density\s*(?:×|multiplied by)\s*volume/gi,'m=ρV')
+ .replace(/Volume\s*(?:=|equals)\s*mass\s*(?:\/|÷|divided by)\s*density/gi,'V=m/ρ')
+ .replace(/g\/cm³/g,'g cm⁻³').replace(/kg\/m³/g,'kg m⁻³').replace(/°C\/min/g,'degrees C/min');
+ for(const [input,expected] of [[model,q.marks],[alt,q.marks],['asdfgh',0],['I',0]]){
+  ck(grade(q,input).matched===expected,q.id+' | '+input);
+ }
+ for(const m of model.matchAll(/(?<![\d.])(\d+(?:\.\d+)?)\s*(kg\/m³|g\/cm³|°C\/min|cm³|m³|kg|g|°C)/g)){
+  ck(grade(q,m[0]+' is wrong').matched===0,q.id+' | denied '+m[0]);
+ }
+}
+assert.equal(checks-nov26Start,176);
+console.log(JSON.stringify({nov26Questions:32,nov26Checks:checks-nov26Start}));
