@@ -132,7 +132,7 @@ if(params.get('qa')==='1'){
   const form=document.createElement('form');
   const files={};
   const intro=document.createElement('p');
-  intro.textContent='Choose the three unchanged JSON files from the QA intake pack. Files stay in this browser session. Provisional difficulty bands are not official grades.';
+  intro.textContent='Load the latest staged files or choose the three unchanged JSON files from the QA intake pack. Files stay in this browser session. Provisional difficulty bands are not official grades.';
   form.append(intro);
   for(const [key,name] of [['bank','bank.json'],['manifest','candidate_manifest.json'],['schedule','schedule.json']]){
    const p=document.createElement('p'),label=document.createElement('label'),input=document.createElement('input');
@@ -145,21 +145,34 @@ if(params.get('qa')==='1'){
   }
   dayLabel.append(document.createTextNode('Preview date '),daySelect);form.append(dayLabel);
   const load=document.createElement('button');load.type='submit';load.textContent='Load verified QA preview';form.append(load);
-  el('qa-message').before(form);status('Select the three exact QA files. No credit is available.');
-  form.addEventListener('submit',async event=>{
-   event.preventDefault();if(load.disabled)return;load.disabled=true;
+  const stagedLoad=document.createElement('button');stagedLoad.type='button';
+  stagedLoad.textContent='Load latest staged QA preview';
+  form.append(document.createTextNode(' '),stagedLoad);
+  el('qa-message').before(form);
+  status('Load the checksum-locked staged files, or select the same three exact QA files. No credit is available.');
+  async function loadPreview(useStaged){
+   if(load.disabled)return;
+   load.disabled=true;stagedLoad.disabled=true;
    state.rendered=false;state.index=0;state.answers=[];questions=[];el('qa-question').hidden=true;
    try{
     const {loadUpgradedMathsPreview}=await import('./upgraded-bank-intake.mjs');
-    const [bank,manifest,schedule]=await Promise.all(['bank','manifest','schedule'].map(k=>{
+    const [bank,manifest,schedule]=await Promise.all(['bank','manifest','schedule'].map(async k=>{
+      if(useStaged){
+       const filename=k==='manifest'?'candidate_manifest.json':k+'.json';
+       const response=await fetch('/qa-staging/maths-academic-gate-20261129/'+filename,{cache:'no-store'});
+       if(!response.ok)throw Error('Staged QA file unavailable: '+filename);
+       return response.arrayBuffer();
+      }
       const f=files[k].files[0];if(!f||f.size>1000000)throw Error('Missing or oversized '+k);return f.arrayBuffer();
     }));
     const result=await loadUpgradedMathsPreview({bank,manifest,schedule,day:daySelect.value});
     questions=result.questions;state.sourceStatus=result.status;
     await draw();
    }catch(e){state.sourceStatus='QA_ONLY_NOT_APPROVED';fail(e);}
-   finally{load.disabled=false;}
-  });
+   finally{load.disabled=false;stagedLoad.disabled=false;}
+  }
+  form.addEventListener('submit',event=>{event.preventDefault();void loadPreview(false);});
+  stagedLoad.addEventListener('click',()=>{void loadPreview(true);});
  }else try{
   const response=await fetch(dataPath,{cache:'no-store'});
   if(!response.ok)throw Error('QA sample data could not be loaded');
