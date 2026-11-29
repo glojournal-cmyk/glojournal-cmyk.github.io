@@ -18,7 +18,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I carry",
-          "I do carry"
+          "I do carry",
+          "I am carrying",
+          "I'm carrying"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -53,7 +55,11 @@
           "you (s) do carry",
           "you (s.) do carry",
           "you (sg) do carry",
-          "you singular do carry"
+          "you singular do carry",
+          "you are carrying",
+          "you're carrying",
+          "you (singular) are carrying",
+          "you (sg) are carrying"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -98,7 +104,13 @@
           "he, she or it does carry",
           "he she or it does carry",
           "he or she or it does carry",
-          "s/he does carry"
+          "s/he does carry",
+          "he is carrying",
+          "she is carrying",
+          "it is carrying",
+          "he's carrying",
+          "she's carrying",
+          "it's carrying"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -123,7 +135,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we carry",
-          "we do carry"
+          "we do carry",
+          "we are carrying",
+          "we're carrying"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -160,7 +174,13 @@
           "you (pl.) do carry",
           "you plural do carry",
           "you all do carry",
-          "all of you do carry"
+          "all of you do carry",
+          "you are carrying",
+          "you're carrying",
+          "you (plural) are carrying",
+          "you (pl) are carrying",
+          "you all are carrying",
+          "all of you are carrying"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -185,7 +205,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they carry",
-          "they do carry"
+          "they do carry",
+          "they are carrying",
+          "they're carrying"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -631,7 +653,11 @@
         "accepted": [
           "I warn",
           "I do warn",
-          "I advise"
+          "I advise",
+          "I am warning",
+          "I am advising",
+          "I'm warning",
+          "I'm advising"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -672,7 +698,15 @@
           "you (s) advise",
           "you (s.) advise",
           "you (sg) advise",
-          "you singular advise"
+          "you singular advise",
+          "you are warning",
+          "you are advising",
+          "you're warning",
+          "you're advising",
+          "you (singular) are warning",
+          "you (singular) are advising",
+          "you (sg) are warning",
+          "you (sg) are advising"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -728,7 +762,19 @@
           "he, she or it advises",
           "he she or it advises",
           "he or she or it advises",
-          "s/he advises"
+          "s/he advises",
+          "he is warning",
+          "he is advising",
+          "she is warning",
+          "she is advising",
+          "it is warning",
+          "it is advising",
+          "he's warning",
+          "he's advising",
+          "she's warning",
+          "she's advising",
+          "it's warning",
+          "it's advising"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -754,7 +800,11 @@
         "accepted": [
           "we warn",
           "we do warn",
-          "we advise"
+          "we advise",
+          "we are warning",
+          "we are advising",
+          "we're warning",
+          "we're advising"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -798,7 +848,19 @@
           "you (pl.) advise",
           "you plural advise",
           "you all advise",
-          "all of you advise"
+          "all of you advise",
+          "you are warning",
+          "you are advising",
+          "you're warning",
+          "you're advising",
+          "you (plural) are warning",
+          "you (plural) are advising",
+          "you (pl) are warning",
+          "you (pl) are advising",
+          "you all are warning",
+          "you all are advising",
+          "all of you are warning",
+          "all of you are advising"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -824,7 +886,11 @@
         "accepted": [
           "they warn",
           "they do warn",
-          "they advise"
+          "they advise",
+          "they are warning",
+          "they are advising",
+          "they're warning",
+          "they're advising"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1384,7 +1450,11 @@
         "accepted": [
           "I drag",
           "I do drag",
-          "I pull"
+          "I pull",
+          "I am dragging",
+          "I am pulling",
+          "I'm dragging",
+          "I'm pulling"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1425,7 +1495,15 @@
           "you (s) pull",
           "you (s.) pull",
           "you (sg) pull",
-          "you singular pull"
+          "you singular pull",
+          "you are dragging",
+          "you are pulling",
+          "you're dragging",
+          "you're pulling",
+          "you (singular) are dragging",
+          "you (singular) are pulling",
+          "you (sg) are dragging",
+          "you (sg) are pulling"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1481,7 +1559,19 @@
           "he, she or it pulls",
           "he she or it pulls",
           "he or she or it pulls",
-          "s/he pulls"
+          "s/he pulls",
+          "he is dragging",
+          "he is pulling",
+          "she is dragging",
+          "she is pulling",
+          "it is dragging",
+          "it is pulling",
+          "he's dragging",
+          "he's pulling",
+          "she's dragging",
+          "she's pulling",
+          "it's dragging",
+          "it's pulling"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1507,7 +1597,11 @@
         "accepted": [
           "we drag",
           "we do drag",
-          "we pull"
+          "we pull",
+          "we are dragging",
+          "we are pulling",
+          "we're dragging",
+          "we're pulling"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1551,7 +1645,19 @@
           "you (pl.) pull",
           "you plural pull",
           "you all pull",
-          "all of you pull"
+          "all of you pull",
+          "you are dragging",
+          "you are pulling",
+          "you're dragging",
+          "you're pulling",
+          "you (plural) are dragging",
+          "you (plural) are pulling",
+          "you (pl) are dragging",
+          "you (pl) are pulling",
+          "you all are dragging",
+          "you all are pulling",
+          "all of you are dragging",
+          "all of you are pulling"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1577,7 +1683,11 @@
         "accepted": [
           "they drag",
           "they do drag",
-          "they pull"
+          "they pull",
+          "they are dragging",
+          "they are pulling",
+          "they're dragging",
+          "they're pulling"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2136,7 +2246,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I hear",
-          "I do hear"
+          "I do hear",
+          "I am hearing",
+          "I am listening",
+          "I'm hearing",
+          "I'm listening",
+          "I listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2171,7 +2286,17 @@
           "you (s) do hear",
           "you (s.) do hear",
           "you (sg) do hear",
-          "you singular do hear"
+          "you singular do hear",
+          "you are hearing",
+          "you are listening",
+          "you're hearing",
+          "you're listening",
+          "you (singular) are hearing",
+          "you (singular) are listening",
+          "you (sg) are hearing",
+          "you (sg) are listening",
+          "you listen",
+          "you (singular) listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2216,7 +2341,22 @@
           "he, she or it does hear",
           "he she or it does hear",
           "he or she or it does hear",
-          "s/he does hear"
+          "s/he does hear",
+          "he is hearing",
+          "he is listening",
+          "she is hearing",
+          "she is listening",
+          "it is hearing",
+          "it is listening",
+          "he's hearing",
+          "he's listening",
+          "she's hearing",
+          "she's listening",
+          "it's hearing",
+          "it's listening",
+          "he listens",
+          "she listens",
+          "it listens"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2241,7 +2381,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we hear",
-          "we do hear"
+          "we do hear",
+          "we are hearing",
+          "we are listening",
+          "we're hearing",
+          "we're listening",
+          "we listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2278,7 +2423,23 @@
           "you (pl.) do hear",
           "you plural do hear",
           "you all do hear",
-          "all of you do hear"
+          "all of you do hear",
+          "you are hearing",
+          "you are listening",
+          "you're hearing",
+          "you're listening",
+          "you (plural) are hearing",
+          "you (plural) are listening",
+          "you (pl) are hearing",
+          "you (pl) are listening",
+          "you all are hearing",
+          "you all are listening",
+          "all of you are hearing",
+          "all of you are listening",
+          "you listen",
+          "you (plural) listen",
+          "you all listen",
+          "all of you listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2303,7 +2464,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they hear",
-          "they do hear"
+          "they do hear",
+          "they are hearing",
+          "they are listening",
+          "they're hearing",
+          "they're listening",
+          "they listen"
         ],
         "normalization": {
           "ignoreCase": true,
