@@ -3117,7 +3117,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "je m’appelle"
+          "je m’appelle",
+          "Mon nom est"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3250,7 +3251,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I have forgotten",
-          "I've forgotten"
+          "I've forgotten",
+          "I forgot"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3428,7 +3430,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I have finished",
-          "I've finished"
+          "I've finished",
+          "I finished",
+          "I'm done",
+          "I am done"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3473,7 +3478,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "mon cahier"
+          "mon cahier",
+          "Mon cahier d'exercices"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3650,7 +3656,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "ma trousse"
+          "ma trousse",
+          "Ma trousse à crayons"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3914,7 +3921,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "j’ai une leçon de musique"
+          "j’ai une leçon de musique",
+          "J'ai un cours de musique"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3959,7 +3967,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I have a music lesson"
+          "I have a music lesson",
+          "I have a music class",
+          "I've got a music lesson"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4005,7 +4015,11 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Est-ce que je peux ouvrir la porte, s’il vous plaît ?",
-          "Est-ce que je peux ouvrir la porte, s’il te plaît ?"
+          "Est-ce que je peux ouvrir la porte, s’il te plaît ?",
+          "Puis-je ouvrir la porte, s'il vous plaît ?",
+          "Puis-je ouvrir la porte, s'il te plaît ?",
+          "Je peux ouvrir la porte, s'il vous plaît ?",
+          "Je peux ouvrir la porte, s'il te plaît ?"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4139,7 +4153,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "You finished your work."
+          "You finished your work.",
+          "You have finished your work",
+          "You've finished your work"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4289,7 +4305,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Je suis entré dans la salle.",
-          "Je suis entrée dans la salle."
+          "Je suis entrée dans la salle.",
+          "Je suis entré dans la pièce",
+          "Je suis entrée dans la pièce"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4334,7 +4352,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I came into the room."
+          "I came into the room.",
+          "I entered the room",
+          "I went into the room"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4645,7 +4665,13 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Nous sommes arrivés ce matin.",
-          "Nous sommes arrivées ce matin."
+          "Nous sommes arrivées ce matin.",
+          "On est arrivés ce matin",
+          "On est arrivées ce matin",
+          "Ce matin, nous sommes arrivés",
+          "Ce matin, nous sommes arrivées",
+          "Ce matin, on est arrivés",
+          "Ce matin, on est arrivées"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4690,7 +4716,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "We arrived this morning."
+          "We arrived this morning.",
+          "We have arrived this morning",
+          "We got here this morning"
         ],
         "normalization": {
           "ignoreCase": true,
