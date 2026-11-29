@@ -98,7 +98,7 @@ async function inspect(name,browserType){
   },revised.questions);
   assert.deepEqual(inspected,{markedCorrect:100,answers:200,finished:true,storage:initial.keys});
   // Exercise the exact upgraded reviewer UI and real SHA guard in both engines.
-  // Positive 100-item inputs are external review-pack files, not checked into this draft.
+  // The latest exact 100-item scheduled input is now checked into QA staging.
   await context.setOffline(false);
   await page.goto(base+'/study/maths/daily/?qa=1&bank=upgraded');
   await page.locator('input[type=file]').first().waitFor({state:'visible'});
@@ -155,20 +155,23 @@ async function inspect(name,browserType){
   assert.deepEqual(qa24State.sessionKeys,[]);
   assert.equal(qa24State.reviewer.sourceStatus,'QA24_REPAIRED_PENDING_FULL_ACADEMIC_APPROVAL');
   assert.equal(qa24State.reviewer.answers.length,0);
-  // When the three exact local QA pack files are present, run the positive path too.
-  const inputDir=process.env.UPGRADED_MATHS_QA_DIR;
+  // Always test the exact staged academic-gate candidate; never silently skip this path.
+  const inputDir=process.env.UPGRADED_MATHS_QA_DIR||'qa-staging/maths-academic-gate-20261129';
   let upgradedPositive=0;
   if(inputDir){
    const paths=['bank.json','candidate_manifest.json','schedule.json'].map(f=>path.join(inputDir,f));
    const bank=JSON.parse(fs.readFileSync(paths[0],'utf8'));
    const schedule=JSON.parse(fs.readFileSync(paths[2],'utf8'));
    const byId=new Map(bank.questions.map(q=>[q.sourceId,q]));
-   for(let i=0;i<3;i++)await page.locator('input[type=file]').nth(i).setInputFiles(paths[i]);
+   // Return from the historical QA24 archive before testing the latest bank.
+   await page.goto(base+'/study/maths/daily/?qa=1&bank=upgraded');
+   await page.getByRole('button',{name:'Load latest staged QA preview'}).waitFor({state:'visible'});
    for(const day of schedule.days){
     await page.locator('select').selectOption(day.day);
-    await page.getByRole('button',{name:'Load verified QA preview'}).click();
-    await page.waitForFunction(()=>window.__mathsQAReviewerState?.().rendered===true);
     const rows=day.rows.map(r=>byId.get(r.sourceId));
+    await page.getByRole('button',{name:'Load latest staged QA preview'}).click();
+    await page.waitForFunction(id=>window.__mathsQAReviewerState?.().rendered===true&&document.querySelector('#qa-question').dataset.questionId===id,rows[0].revisionId);
+    assert.equal(await page.locator('#formal-maths').isHidden(),true);
     const count=await page.evaluate(rows=>{
      for(const [i,q] of rows.entries()){
       const card=document.querySelector('#qa-question'),buttons=[...card.querySelectorAll('.choice')];
@@ -193,6 +196,7 @@ async function inspect(name,browserType){
    assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).sort()),initial.keys);
    assert.equal(await page.evaluate(()=>localStorage.getItem('lux-scholar-garden-v1')),initial.attempts);
   }
+  assert.equal(upgradedPositive,100,'Latest exact bank must be tested');
   assert.deepEqual(errors,[]);
   results.push({browser:name,pass:true,upgradedTamperRejected:true,upgradedPositive,firstQuestion:source.questions[0].id,
     secondQuestion:source.questions[1].id,nativeOfflineMathML:true,storageUnchanged:true});
