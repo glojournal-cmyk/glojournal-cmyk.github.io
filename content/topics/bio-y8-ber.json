@@ -99,7 +99,15 @@
         "markPoints": [
           "the approximate energy needed for essential body functions at rest"
         ],
-        "modelAnswer": "the approximate energy needed for essential body functions at rest"
+        "modelAnswer": "the approximate energy needed for essential body functions at rest",
+        "reviewedBiologyPoints": [
+          [
+            "the approximate energy needed for essential body functions at rest",
+            "energy needed for vital body functions at rest",
+            "energy required to maintain essential bodily functions while resting",
+            "energy needed to keep the body alive at rest"
+          ]
+        ]
       },
       "stimulus": {
         "text": "basal energy requirement"
@@ -213,7 +221,15 @@
         "markPoints": [
           "BER plus energy needed for activity, growth and other demands"
         ],
-        "modelAnswer": "BER plus energy needed for activity, growth and other demands"
+        "modelAnswer": "BER plus energy needed for activity, growth and other demands",
+        "reviewedBiologyPoints": [
+          [
+            "BER plus energy needed for activity, growth and other demands",
+            "basal energy requirement plus energy for physical activity and growth",
+            "BER plus extra energy for activity and growth",
+            "total energy needed at rest and for activity and growth"
+          ]
+        ]
       },
       "stimulus": {
         "text": "total daily energy requirement"
@@ -381,7 +397,24 @@
           "activity requires extra energy",
           "growth also requires extra energy"
         ],
-        "totalMarks": 2
+        "totalMarks": 2,
+        "reviewedBiologyPoints": [
+          [
+            "BER covers essential functions at rest",
+            "BER is energy needed for vital functions at rest",
+            "basal energy requirement covers essential functions at rest"
+          ],
+          [
+            "activity requires extra energy",
+            "physical activity needs additional energy",
+            "exercise requires more energy"
+          ],
+          [
+            "growth also requires extra energy",
+            "growth needs extra energy",
+            "energy is also needed for growth"
+          ]
+        ]
       },
       "stimulus": {},
       "feedback": {

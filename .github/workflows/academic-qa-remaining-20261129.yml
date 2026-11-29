@@ -43,3 +43,6 @@ jobs:
 
       - name: Verify full-model rejection and Biology partial marks
         run: node tests/academic-qa-biology-denial-20261129.mjs
+
+      - name: Verify Biology Practice concept and partial-mark rubrics
+        run: node tests/academic-qa-biology-practice-20261129.mjs
