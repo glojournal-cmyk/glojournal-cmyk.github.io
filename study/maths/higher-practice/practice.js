@@ -1,4 +1,4 @@
-import {assignment, dailyAnswer, dailyScore, schoolDay} from '/assets/math-study/higher-daily-20261125.js';
+import {assignment, dailyAnswer, dailyScore, schoolDay, approvedMathsDay} from '/assets/math-study/higher-daily-20261125.js';
 import {readMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?maths=20261125';
 
 function openPractice(reserved) {
@@ -95,6 +95,34 @@ async function openDaily() {
   const next = document.getElementById('next');
   const progress = document.getElementById('progress');
   const panel = document.getElementById('questions');
+  const approved=approvedMathsDay(day);
+  if(approved){
+    const [{loadUpgradedMathsPreview},{mathsRichTextHTML,mathsOptionHTML}]=await Promise.all([
+      import('/assets/math-study/upgraded-bank-intake.mjs'),
+      import('/assets/math-study/math-v31-native-mathml.js')
+    ]);
+    const [bank,manifest,schedule]=await Promise.all(['bank.json','candidate_manifest.json','schedule.json'].map(async name=>{
+      const response=await fetch('/qa-staging/maths-academic-gate-20261129/'+name,{cache:'no-store'});
+      if(!response.ok)throw Error('Approved question bank unavailable.');
+      return response.arrayBuffer();
+    }));
+    const loaded=await loadUpgradedMathsPreview({bank,manifest,schedule,day:approved.previewDay});
+    const expected=new Map(approved.rows.map(r=>[r.id,r]));
+    if(loaded.questions.length!==10||loaded.questions.some(q=>!expected.has(q.id)||expected.get(q.id).correctOptionId!==q.correctOptionId))throw Error('Approved assignment does not match the pinned bank.');
+    const nodes=loaded.questions.map(q=>{
+      const card=document.createElement('article');card.hidden=true;card.dataset.question=q.id;card.dataset.correct=q.correctOptionId;
+      const h=document.createElement('h2');h.innerHTML=mathsRichTextHTML(q.stem);card.append(h);
+      const choices=document.createElement('div');choices.className='choices';
+      for(const o of q.options){const b=document.createElement('button');b.type='button';b.dataset.choice=o.id;b.innerHTML='<b>'+o.id+'</b>'+mathsOptionHTML(o);choices.append(b)}
+      card.append(choices);
+      const solution=document.createElement('section');solution.className='solution';solution.hidden=true;
+      const result=document.createElement('p');result.className='result';solution.append(result);
+      const list=document.createElement('ol');
+      for(const step of q.workedSolutionSteps){const li=document.createElement('li');li.innerHTML=mathsRichTextHTML(step);list.append(li)}
+      solution.append(list);card.append(solution);return card;
+    });
+    panel.replaceChildren(...nodes);
+  }
   const all = new Map([...panel.querySelectorAll('article')].map(card => [card.dataset.question,card]));
   const cards = plan.map(([id,key]) => {
     const card = all.get(id);
