@@ -33,6 +33,13 @@ const watchedJSON = [
 ];
 function watchJSON(context,phase,events){
   const matched=request=>watchedJSON.some(item=>new URL(request.url()).pathname===item.path);
+  context.on('page',page=>{
+    page.on('pageerror',error=>{
+      if(/access control checks/i.test(error.message||'')){
+        events.push({phase,path:'pageerror',failure:error.message});
+      }
+    });
+  });
   context.on('response',response=>{
     if(matched(response.request()))events.push({phase,path:new URL(response.url()).pathname,status:response.status()});
   });
@@ -137,17 +144,14 @@ async function verifyStandardRotation(browser,events){
        await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
        const panel=page.locator('#lux-recovery-quests');
        await panel.locator('select').selectOption(days[0]);
+       // Unopened and saved V3 vocabulary stays fail-closed until its own
+       // pinned recovery scorer is verified. A missing link is the gate,
+       // not a cancelled school-JSON load.
        const french=panel.locator('a[href*="task=french-vocab"]');
-       await french.scrollIntoViewIfNeeded();
-       assert.ok(await french.evaluate(link=>{
-         const r=link.getBoundingClientRect();
-         return link.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
-       }),'French Recovery must receive the tap above the iPad navigation');
-       await french.tap();
-       await page.waitForURL(url=>url.searchParams.get('recover')===days[0]);
-       await page.locator('[data-question-id]').first().waitFor();
-       await page.goto(base);
-       await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
+       await page.waitForTimeout(400);
+       assert.equal(await french.count(),0,'V3 Recovery must not invent a French Vocab assignment');
+       await page.getByRole('button',{name:'Close Recovery and return to RPG home'}).tap();
+       await page.locator('.rpg-modal-dimmer-live').waitFor({state:'detached'});
      }
      const tasks=await page.evaluate(()=>window.__luxStore.getState().daily);
      assert.equal(tasks.reduce((sum,t)=>sum+t.target,0),175);
@@ -200,7 +204,7 @@ async function verifyStandardRotation(browser,events){
      return [row.total,...['languages-standard','y8-standard-b'].map(id=>row.tasks.find(t=>t.id===id)?.done)];
    }),days);
    assert.deepEqual(counts,days.map(()=>[11,true,true]));
-   return {days:days.length,distinctAnswers:seen.size,frenchRecoveryTap:true};
+   return {days:days.length,distinctAnswers:seen.size,frenchRecoveryTap:false,v3RecoveryFailClosed:true};
  }finally{await context.close();}
 }
 
@@ -278,6 +282,8 @@ async function run(kind,browserType){
    assert.equal(saved.tasks.find(t=>t.id==='y8-standard-b').assignedTopic,std.assignedTopic);
    for(const subject of ['latin','french'])await completeVocabFromHome(browser,subject,jsonResourceEvents);
    const standardRotation=await verifyStandardRotation(browser,jsonResourceEvents);
+   const accessErrors=[...errors,...jsonResourceEvents.map(event=>event.failure||'')].filter(message=>/access control checks/i.test(message));
+   assert.deepEqual(accessErrors, [], kind+' school JSON must not be reported as access-control failures');
    const status={kind,passed:true,standardRotation,vocabResumedAndCounted:['latin','french'],day,received,appOpened:true,
      manuscript:'Both Language subjects and Year 9 Standard B opened on the real app',
      jsonResourceProbes,jsonResourceEvents,errors:errors.slice(0,10)};
