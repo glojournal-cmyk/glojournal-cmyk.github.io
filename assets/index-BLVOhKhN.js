@@ -1461,7 +1461,7 @@ function unopenedPlan(state,date){
     if(!dailyCatalogReady())return null;
     const tasks=buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,readCurriculumLearning());
     if(!Array.isArray(tasks)||tasks.length<10||
-       tasks.some(t=>!t.id.endsWith("-vocab")&&(!t.assignedSubject||!t.assignedTopic)))return null;
+       tasks.some(t=>!t.id.endsWith("-vocab")&&!t.supplyBlocked&&(!t.assignedSubject||!t.assignedTopic)))return null;
     return tasks.map(t=>({...t,progress:0,done:false,recoveryFallback:true}));
   }catch{return null;}
 }
@@ -1836,7 +1836,7 @@ function normalizeState() {
     const creditedIds = new Set(recoveredIds.has(id) ? [id] : []);
     for (const creditId of creditedIds) {
       const task = state.dailyLog?.[date]?.tasks?.find(t => t.id === creditId);
-      if (!task || Number(task.target) <= 0 || (creditId === "mistake-review" && !entry.correct)) continue;
+      if (!task || task.supplyBlocked || Number(task.target) <= 0 || (creditId === "mistake-review" && !entry.correct)) continue;
       // Subject focus ALWAYS requires the original assigned subject/topic.
       // General Focused Study is ten formal practice answers from any topic,
       // matching the app's everyday questionsToday-based rule.
@@ -1874,7 +1874,7 @@ function normalizeState() {
       const needed=Math.max(1,Number(proof.totalNeeded)||((Number(assigned?.target)||defaultTarget)-originalCount));
       const attempts=new Set(Object.entries(proof.items||{})
         .filter(([,ok])=>ok===true).map(([key])=>String(key).split('@')[0])).size;
-      const completed=proof.completed===true||attempts>=needed;
+      const completed=attempts>=needed;
       if (completed!==proof.completed) {
         if (next===tasks) next={...tasks};
         next[id]={...proof,completed,totalNeeded:needed,originalCount};
@@ -2683,7 +2683,7 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
     const topicMatches = !assignedTopic || assignedTopic === resolved.topicId;
     const assignedYear = Number(actual?.assignedYear || actual?.reviewYear);
     const yearMatches = !assignedYear || assignedYear === Number(meta.yearOverride || before.year || 9);
-    if (actual && supported.includes(taskId) && taskId===evidenceTask && subjectMatches && topicMatches && yearMatches && canRecover(todayKey(),date)) {
+    if (actual && !actual.supplyBlocked && supported.includes(taskId) && taskId===evidenceTask && subjectMatches && topicMatches && yearMatches && canRecover(todayKey(),date)) {
       // All three Year 8 tasks can share REAL formal marked evidence only
       // when its subject/topic matches EACH historical assignment.
       // Different topics are never awarded each other's questions.
