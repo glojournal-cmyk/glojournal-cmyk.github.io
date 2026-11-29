@@ -1,0 +1,836 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-003",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-003-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A line through (2,3) is perpendicular to the line joining (0,1) and (4,k). Its x-intercept is 8. Find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "9"
+        },
+        {
+          "id": "B",
+          "latex": "3",
+          "errorPath": "Use gradient 1/2: 1+4/2=3."
+        },
+        {
+          "id": "C",
+          "latex": "-7",
+          "errorPath": "Use gradient −2: 1−8=−7."
+        },
+        {
+          "id": "D",
+          "latex": "8",
+          "errorPath": "Omit the initial height: 4×2=8."
+        },
+        {
+          "id": "E",
+          "latex": "5",
+          "errorPath": "Use horizontal run 2 instead of 4: 1+2×2=5."
+        },
+        {
+          "id": "F",
+          "latex": "2",
+          "errorPath": "Report the original gradient."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "9",
+      "workedSolutionSteps": [
+        "The perpendicular gradient is (0−3)/(8−2)=−1/2.",
+        "The original gradient is 2, so (k−1)/4=2 and k=9."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-004",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-004-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A line through (1,4) is perpendicular to y=mx+7. Its x-intercept is twice its nonzero y-intercept. Find m.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-2",
+          "errorPath": "Reverse the sign of the ratio."
+        },
+        {
+          "id": "B",
+          "latex": "2"
+        },
+        {
+          "id": "C",
+          "latex": "0.5",
+          "errorPath": "Invert the ratio."
+        },
+        {
+          "id": "D",
+          "latex": "-0.5",
+          "errorPath": "Report the perpendicular gradient."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Report the known height."
+        },
+        {
+          "id": "F",
+          "latex": "1",
+          "errorPath": "Report the known x-coordinate."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "2",
+      "workedSolutionSteps": [
+        "The ratio of x-intercept to nonzero y-intercept is −1 divided by the perpendicular gradient, hence m.",
+        "The ratio is 2, so m=2."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-007",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-007-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The perpendicular bisector of A(0,2) and B(6,k) passes through (3,6). Given k≠2, find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "2",
+          "errorPath": "Keep the excluded root."
+        },
+        {
+          "id": "B",
+          "latex": "4",
+          "errorPath": "Report the distance in height."
+        },
+        {
+          "id": "C",
+          "latex": "10"
+        },
+        {
+          "id": "D",
+          "latex": "6",
+          "errorPath": "Report the point's height."
+        },
+        {
+          "id": "E",
+          "latex": "8",
+          "errorPath": "Add 2 to 6."
+        },
+        {
+          "id": "F",
+          "latex": "-10",
+          "errorPath": "Negate the valid root."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "10",
+      "workedSolutionSteps": [
+        "Equal distances give 9+16=9+(6−k)^2.",
+        "k=2 or 10; exclude 2."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-008",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-008-REVIEW-20261129-REASONING2",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A(2,1) and B(8,5) are endpoints of a segment. The perpendicular bisector meets the line y=x at P. Find the squared distance OP, where O is the origin.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "17.64",
+          "errorPath": "Square only one coordinate: (21/5)^2."
+        },
+        {
+          "id": "B",
+          "latex": "8.4",
+          "errorPath": "Add coordinates: 21/5+21/5."
+        },
+        {
+          "id": "C",
+          "latex": "4.2",
+          "errorPath": "Report intersection x-coordinate."
+        },
+        {
+          "id": "D",
+          "latex": "35.28"
+        },
+        {
+          "id": "E",
+          "latex": "70.56",
+          "errorPath": "Square the sum of coordinates: (42/5)^2."
+        },
+        {
+          "id": "F",
+          "latex": "34",
+          "errorPath": "Use midpoint instead of intersection: 5²+3²."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "35.28",
+      "workedSolutionSteps": [
+        "Midpoint (5,3); segment gradient 2/3, perpendicular gradient −3/2.",
+        "The bisector is y=−3x/2+21/2. Set y=x: 5x/2=21/2, so x=y=21/5.",
+        "OP²=2(21/5)²=882/25=35.28."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-011",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-011-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The lines y=2x+a and y=−x+7 meet on y=3x−1. Find a.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "5",
+          "errorPath": "Report intersection height."
+        },
+        {
+          "id": "B",
+          "latex": "2",
+          "errorPath": "Report intersection x."
+        },
+        {
+          "id": "C",
+          "latex": "9",
+          "errorPath": "Add 2x instead of subtracting."
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Subtract x instead of 2x."
+        },
+        {
+          "id": "E",
+          "latex": "1"
+        },
+        {
+          "id": "F",
+          "latex": "-1",
+          "errorPath": "Reverse the subtraction."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "1",
+      "workedSolutionSteps": [
+        "−x+7=3x−1 gives x=2, y=5.",
+        "a=5−2×2=1."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-012",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-012-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "Lines y=2x+1 and y=−x+7 meet at P. A parallel to y=4x passes through P and Q(k,13). Find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "2",
+          "errorPath": "Report P's x."
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Report rise."
+        },
+        {
+          "id": "C",
+          "latex": "0",
+          "errorPath": "Subtract run from P's x."
+        },
+        {
+          "id": "D",
+          "latex": "34",
+          "errorPath": "Multiply rise by gradient then add 2."
+        },
+        {
+          "id": "E",
+          "latex": "3.25",
+          "errorPath": "Ignore P and solve 13=4k."
+        },
+        {
+          "id": "F",
+          "latex": "4"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "4",
+      "workedSolutionSteps": [
+        "P=(2,5).",
+        "13−5=4(k−2), so k=4."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-015",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-015-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "Lines y=x+2 and y=−x+8 meet at P. The perpendicular to y=2x through P meets the x-axis at T. Find PT squared.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "125"
+        },
+        {
+          "id": "B",
+          "latex": "25",
+          "errorPath": "Use vertical distance squared only."
+        },
+        {
+          "id": "C",
+          "latex": "100",
+          "errorPath": "Use horizontal distance squared only."
+        },
+        {
+          "id": "D",
+          "latex": "15",
+          "errorPath": "Add absolute displacements."
+        },
+        {
+          "id": "E",
+          "latex": "75",
+          "errorPath": "Subtract squares."
+        },
+        {
+          "id": "F",
+          "latex": "225",
+          "errorPath": "Square the sum of displacements."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "125",
+      "workedSolutionSteps": [
+        "P=(3,5), perpendicular gradient −1/2, T=(13,0).",
+        "PT²=10²+5²=125."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-016",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-016-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "Lines y=x+1 and y=−x+7 meet at P. A perpendicular to y=kx through P crosses the x-axis at (11,0). Find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-2",
+          "errorPath": "Use reciprocal without sign change."
+        },
+        {
+          "id": "B",
+          "latex": "2"
+        },
+        {
+          "id": "C",
+          "latex": "0.5",
+          "errorPath": "Use magnitude of perpendicular gradient."
+        },
+        {
+          "id": "D",
+          "latex": "-0.5",
+          "errorPath": "Report perpendicular gradient."
+        },
+        {
+          "id": "E",
+          "latex": "8",
+          "errorPath": "Report run."
+        },
+        {
+          "id": "F",
+          "latex": "4",
+          "errorPath": "Report rise."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "2",
+      "workedSolutionSteps": [
+        "P=(3,4).",
+        "Required gradient −4/8=−1/2, hence k=2."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-019",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-019-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A(0,0), B(6,2). A point P on their perpendicular bisector has x=2. Find its y-coordinate.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "1",
+          "errorPath": "Report midpoint height."
+        },
+        {
+          "id": "B",
+          "latex": "-2",
+          "errorPath": "Use positive gradient."
+        },
+        {
+          "id": "C",
+          "latex": "4"
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Omit midpoint height."
+        },
+        {
+          "id": "E",
+          "latex": "-6",
+          "errorPath": "Pass through origin."
+        },
+        {
+          "id": "F",
+          "latex": "14",
+          "errorPath": "Pass through B."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "4",
+      "workedSolutionSteps": [
+        "Midpoint (3,1), perpendicular gradient −3.",
+        "y=1−3(2−3)=4."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-020",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-020-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A(0,0), B(4,2). Point P=(k,2k) is equidistant from A and B. Find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "2",
+          "errorPath": "Report midpoint x."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Report midpoint y."
+        },
+        {
+          "id": "C",
+          "latex": "2.5",
+          "errorPath": "Report P's y."
+        },
+        {
+          "id": "D",
+          "latex": "1.25"
+        },
+        {
+          "id": "E",
+          "latex": "-1.25",
+          "errorPath": "Reverse sign."
+        },
+        {
+          "id": "F",
+          "latex": "5",
+          "errorPath": "Omit division by 4 after simplifying."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "1.25",
+      "workedSolutionSteps": [
+        "Equal distances: k²+4k²=(k−4)²+(2k−2)².",
+        "16k=20, so k=5/4."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-023",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-023-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The line y=8−2x cuts the axes at A and B. Its perpendicular bisector crosses the x-axis at T. Find T's x-coordinate.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "10",
+          "errorPath": "Reverse sign of gradient."
+        },
+        {
+          "id": "B",
+          "latex": "2",
+          "errorPath": "Report midpoint x."
+        },
+        {
+          "id": "C",
+          "latex": "-8",
+          "errorPath": "Omit midpoint x."
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Report y-intercept."
+        },
+        {
+          "id": "E",
+          "latex": "-6"
+        },
+        {
+          "id": "F",
+          "latex": "4",
+          "errorPath": "Report original x-intercept."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "-6",
+      "workedSolutionSteps": [
+        "Midpoint (2,4), perpendicular gradient 1/2.",
+        "0−4=(x−2)/2, so x=−6."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-024",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-024-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The line y=b−2x has positive intercepts. The perpendicular bisector of its intercept segment crosses the y-axis at 6. Find b.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12",
+          "errorPath": "Ignore midpoint x."
+        },
+        {
+          "id": "B",
+          "latex": "9.6",
+          "errorPath": "Add rather than subtract: 6=5b/8."
+        },
+        {
+          "id": "C",
+          "latex": "6",
+          "errorPath": "Report given intercept."
+        },
+        {
+          "id": "D",
+          "latex": "24",
+          "errorPath": "Use b/4=6."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Report midpoint x."
+        },
+        {
+          "id": "F",
+          "latex": "16"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "16",
+      "workedSolutionSteps": [
+        "Midpoint (b/4,b/2), perpendicular gradient 1/2.",
+        "6=b/2−b/8=3b/8, so b=16."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-027",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-027-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "P is the intersection of y=x+2 and y=−x+6. A line through P parallel to AB, A(0,1), B(4,k), crosses the x-axis at (10,0). Find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-1"
+        },
+        {
+          "id": "B",
+          "latex": "3",
+          "errorPath": "Reverse gradient sign."
+        },
+        {
+          "id": "C",
+          "latex": "-2",
+          "errorPath": "Omit initial height."
+        },
+        {
+          "id": "D",
+          "latex": "0.5",
+          "errorPath": "Use run 1 instead of 4."
+        },
+        {
+          "id": "E",
+          "latex": "-7",
+          "errorPath": "Use reciprocal gradient −2."
+        },
+        {
+          "id": "F",
+          "latex": "1",
+          "errorPath": "Report A's height."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "-1",
+      "workedSolutionSteps": [
+        "P=(2,4), required gradient −4/8=−1/2.",
+        "(k−1)/4=−1/2, so k=−1."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-028",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-028-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "P is the intersection of y=2x and y=−x+9. A line through P parallel to AB with A(1,2), B(5,0) crosses the y-axis at C. Find the area of triangle OPC, where O is the origin.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "22.5",
+          "errorPath": "Omit factor 1/2."
+        },
+        {
+          "id": "B",
+          "latex": "11.25"
+        },
+        {
+          "id": "C",
+          "latex": "9",
+          "errorPath": "Use P's height as base."
+        },
+        {
+          "id": "D",
+          "latex": "7.5",
+          "errorPath": "Report C's height."
+        },
+        {
+          "id": "E",
+          "latex": "3",
+          "errorPath": "Report horizontal height."
+        },
+        {
+          "id": "F",
+          "latex": "6.75",
+          "errorPath": "Use positive gradient, giving C height 4.5."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "11.25",
+      "workedSolutionSteps": [
+        "P=(3,6), gradient −1/2.",
+        "C=(0,15/2), area=3×15/2÷2=45/4."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-031",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-031-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A(k,7) and B(3,4) lie on a line perpendicular to y=−4x+1. Find the squared distance AB.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "144",
+          "errorPath": "Ignore rise."
+        },
+        {
+          "id": "B",
+          "latex": "9",
+          "errorPath": "Ignore run."
+        },
+        {
+          "id": "C",
+          "latex": "153"
+        },
+        {
+          "id": "D",
+          "latex": "135",
+          "errorPath": "Subtract squares."
+        },
+        {
+          "id": "E",
+          "latex": "225",
+          "errorPath": "Square sum of run and rise."
+        },
+        {
+          "id": "F",
+          "latex": "15",
+          "errorPath": "Add run and rise."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "153",
+      "workedSolutionSteps": [
+        "Required gradient 1/4, rise 3, run 12.",
+        "AB²=144+9=153."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-032",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-032-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "A(k,8) and B(4,5) lie on a line perpendicular to y=−5x+1. Find the x-coordinate of the midpoint of AB.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "19",
+          "errorPath": "Report k."
+        },
+        {
+          "id": "B",
+          "latex": "15",
+          "errorPath": "Report run."
+        },
+        {
+          "id": "C",
+          "latex": "7.5",
+          "errorPath": "Halve run without adding B's x."
+        },
+        {
+          "id": "D",
+          "latex": "11.5"
+        },
+        {
+          "id": "E",
+          "latex": "23",
+          "errorPath": "Omit division by 2."
+        },
+        {
+          "id": "F",
+          "latex": "-3.5",
+          "errorPath": "Reverse run: k=−11, midpoint −7/2."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "11.5",
+      "workedSolutionSteps": [
+        "Rise 3 and required gradient 1/5 imply run 15, k=19.",
+        "Midpoint x=(19+4)/2=23/2."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-035",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-035-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "P is the intersection of y=x+1 and y=−x+7. The line through P perpendicular to AB, A(0,0), B(4,2), meets the y-axis at C. Find C's height.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "3",
+          "errorPath": "Report P's x."
+        },
+        {
+          "id": "B",
+          "latex": "4",
+          "errorPath": "Report P's height."
+        },
+        {
+          "id": "C",
+          "latex": "-2",
+          "errorPath": "Use positive gradient: 4−6=−2."
+        },
+        {
+          "id": "D",
+          "latex": "2.5",
+          "errorPath": "Use AB gradient: 4−1.5."
+        },
+        {
+          "id": "E",
+          "latex": "10"
+        },
+        {
+          "id": "F",
+          "latex": "6",
+          "errorPath": "Omit P's height."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "10",
+      "workedSolutionSteps": [
+        "P=(3,4), AB gradient 1/2, perpendicular gradient −2.",
+        "c=4+6=10."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-036",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-036-REVIEW-20261129-REASONING1",
+      "sourceDisposition": "RETAIN_FOR_EXTERNAL_BENCHMARK",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "P is the intersection of y=2x and y=−x+9. A line through P perpendicular to AB, A(0,0), B(3,k), has y-intercept 15. Find k.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-1",
+          "errorPath": "Use reciprocal without sign change."
+        },
+        {
+          "id": "B",
+          "latex": "9",
+          "errorPath": "Use magnitude 3 as AB gradient."
+        },
+        {
+          "id": "C",
+          "latex": "-9",
+          "errorPath": "Use new line gradient for AB."
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Report horizontal run."
+        },
+        {
+          "id": "E",
+          "latex": "6",
+          "errorPath": "Report P's height."
+        },
+        {
+          "id": "F",
+          "latex": "1"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "1",
+      "workedSolutionSteps": [
+        "P=(3,6); new gradient (6−15)/3=−3.",
+        "AB gradient 1/3, hence k=1."
+      ],
+      "revisionBasis": "QA-only proposed reasoning redesign; independent review pending",
+      "dailyEligible": false
+    }
+  ]
+}
