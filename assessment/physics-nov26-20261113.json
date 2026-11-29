@@ -7334,8 +7334,9 @@
               {
                 "label": "The water loses thermal energy over the five minutes.",
                 "alternatives": [
-                  "The water loses thermal energy over the five minutes."
-                ],
+                  "The water loses thermal energy over the five minutes.",
+                "Thermal energy is transferred out of the water to the surroundings."
+              ],
                 "patterns": [
                   "^\\s*(?:the )?water loses thermal energy(?: over the five minutes)?[.!]?\\s*$",
                   "^\\s*thermal energy is transferred (?:out of|from) the water(?: to (?:the )?surroundings)?[.!]?\\s*$"
