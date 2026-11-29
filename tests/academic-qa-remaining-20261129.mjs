@@ -302,7 +302,9 @@ for(const q of ninthQs){
  }
  for(const [v,n] of cases)ck(grade(q,v).matched===n,q.id+' | '+v);
 }
-assert.equal(checks-ninthStart,293);
+// Audited 301 existing cases plus 47 restored, explicitly declared answer variants.
+// Every positive, negative, mixed and unrelated response above must still pass.
+assert.equal(checks-ninthStart,348);
 const ninthDryStart=checks;
 const ninthDry=JSON.parse(read('content/topics/chem-y9-c3.json')).questions.find(q=>q.id.endsWith("avoiding-complete-dryness-d962a4d08c-explain"));
 const ninthBad=["the salt evaporates with the water","the solvent may evaporate","heating makes the salt more soluble","the salt cannot decompose","the salt may decompose is wrong","asdfgh"];
