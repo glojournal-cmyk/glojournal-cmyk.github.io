@@ -52,3 +52,28 @@ for(const v of scientist.answer.accepted)assess(scientist,v,1);
 assess(scientist,'The scientist is Mendeleev',1);
 for(const v of ['Mendeleev is wrong','Mendeleev. is wrong','not Mendeleev','Newlands','I','asdfgh'])assess(scientist,v,0);
 console.log(JSON.stringify({followupQuestions:6,followupChecks:checks-beforeFollowup}));
+
+/* Second follow-up: four quantity/classification questions and 26 French items. */
+const followup2Start=checks;
+const followupChem=JSON.parse(read('content/topics/chem-y8-energy-changes.json')).questions.filter(q=>q.answer.checkFinalQuantity&&/classif/i.test(q.prompt));
+const followupMoment=JSON.parse(read('content/topics/phys-y8-moments-levers.json')).questions.find(q=>q.id==='phys-y8-moments-levers-direction-apply');
+assert.equal(followupChem.length,3);
+for(const q of [...followupChem,followupMoment]){
+ const physics=q.id.startsWith('phys'), subject=physics?'physics':'chemistry',v=q.answer.value,u=physics?'N m':'kJ',qual=physics?'clockwise':'exothermic',wrong=physics?'anticlockwise':'endothermic',total=q.answer.totalMarks;
+ const cases=[[v+' '+u+' '+qual,total],[v+' '+u+', '+qual,total],[v+' '+u+'\n'+qual,total],[qual+': '+v+' '+u,total],[v+' '+u+', so the reaction is '+qual,total],[v+' '+u+' '+wrong,total-1],[v+' '+u+' not '+qual,total-1],[v+' '+u,total-1],[(v+1)+' '+u+' '+qual,1],['asdfgh',0],[v+' '+u+' '+qual+' is wrong',0],[(v+1)+' = '+v+' '+u+' '+wrong,0]];
+ const work=physics?'4 + 4 = 8 N m, clockwise':v===-150?'250 - 400 = -150 kJ, so the reaction is exothermic':v===-120?'920 - 1040 = -120 kJ, so the reaction is exothermic':'1250 - 1470 = -220 kJ, so the reaction is exothermic';
+ cases.push([work,total]);
+ for(const f of markers)for(const [input,expected] of cases){const a=f(q,input,subject,{});ck(a.score===expected&&a.total===total,q.id+' | '+input)}
+}
+const followupFrench=JSON.parse(read('content/topics/fr-y9-oct17-future-tense-holidays-reading-translation.json')).questions.filter(q=>!/-358$|-363$/.test(q.id));
+assert.equal(followupFrench.length,26);
+for(const q of followupFrench)for(const f of markers){
+ for(const input of q.answer.accepted)ck(f(q,input,'french',{}).ok,q.id+' | '+input);
+ for(const input of ['asdfgh',"I don't know",'je ne sais pas'])ck(!f(q,input,'french',{}).ok,q.id+' | '+input);
+}
+const solenoid=JSON.parse(read('content/topics/phys-y8-electromagnets.json')).questions.find(q=>q.id==='phys-y8-electromagnets-solenoid-typed');
+for(const f of markers){
+ for(const input of solenoid.answer.accepted)ck(f(solenoid,input,'physics',{}).ok,solenoid.id+' | '+input);
+ for(const input of ['a coil of wire','a magnetic field','a coil of wire that does not produce a magnetic field','a plastic block that produces a magnetic field','a coil of wire that produces a magnetic field without a current','asdfgh'])ck(!f(solenoid,input,'physics',{}).ok,solenoid.id+' | '+input);
+}
+console.log(JSON.stringify({followup2Questions:31,followup2Checks:checks-followup2Start}));
