@@ -1,0 +1,191 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-009",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-009-REVIEW-20261129-ELIMINATION3",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the simultaneous equations $\\frac{x+y}{2}=5/2$ and $\\frac{x-y}{3}=1/3$. Find $x^2-y^2$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "25",
+          "errorPath": "Use the sum twice instead of multiplying sum and difference."
+        },
+        {
+          "id": "B",
+          "latex": "5"
+        },
+        {
+          "id": "C",
+          "latex": "1",
+          "errorPath": "Use the difference twice."
+        },
+        {
+          "id": "D",
+          "latex": "13",
+          "errorPath": "Add the squares instead of subtracting."
+        },
+        {
+          "id": "E",
+          "latex": "7",
+          "errorPath": "Subtract y rather than its square."
+        },
+        {
+          "id": "F",
+          "latex": "-5",
+          "errorPath": "Reverse the order of the squared terms."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "5",
+      "workedSolutionSteps": [
+        "Multiply each equation by its denominator: x+y=5, x−y=1.",
+        "Use difference of squares: x²−y²=(x+y)(x−y)=5×1=5."
+      ],
+      "revisionBasis": "QA-only alternative testing difference of squares; difficulty and repetition hold",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-010",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-010-REVIEW-20261129-ELIMINATION3",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the simultaneous equations $\\frac{x+y}{3}=7/3$ and $\\frac{x-y}{4}=1/4$. Find $x^2-y^2$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "49",
+          "errorPath": "Use the sum twice instead of multiplying sum and difference."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Use the difference twice."
+        },
+        {
+          "id": "C",
+          "latex": "7"
+        },
+        {
+          "id": "D",
+          "latex": "25",
+          "errorPath": "Add the squares instead of subtracting."
+        },
+        {
+          "id": "E",
+          "latex": "13",
+          "errorPath": "Subtract y rather than its square."
+        },
+        {
+          "id": "F",
+          "latex": "-7",
+          "errorPath": "Reverse the order of the squared terms."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "7",
+      "workedSolutionSteps": [
+        "Multiply each equation by its denominator: x+y=7, x−y=1.",
+        "Use difference of squares: x²−y²=(x+y)(x−y)=7×1=7."
+      ],
+      "revisionBasis": "QA-only alternative testing difference of squares; difficulty and repetition hold",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-011",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-011-REVIEW-20261129-ELIMINATION3",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the simultaneous equations $\\frac{x+y}{4}=9/4$ and $\\frac{x-y}{5}=1/5$. Find $x^2-y^2$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "81",
+          "errorPath": "Use the sum twice instead of multiplying sum and difference."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Use the difference twice."
+        },
+        {
+          "id": "C",
+          "latex": "41",
+          "errorPath": "Add the squares instead of subtracting."
+        },
+        {
+          "id": "D",
+          "latex": "9"
+        },
+        {
+          "id": "E",
+          "latex": "21",
+          "errorPath": "Subtract y rather than its square."
+        },
+        {
+          "id": "F",
+          "latex": "-9",
+          "errorPath": "Reverse the order of the squared terms."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "9",
+      "workedSolutionSteps": [
+        "Multiply each equation by its denominator: x+y=9, x−y=1.",
+        "Use difference of squares: x²−y²=(x+y)(x−y)=9×1=9."
+      ],
+      "revisionBasis": "QA-only alternative testing difference of squares; difficulty and repetition hold",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-012",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-012-REVIEW-20261129-ELIMINATION3",
+      "sourceDisposition": "REWRITE_CONTEXT_OR_DUPLICATE",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Solve the simultaneous equations $\\frac{x+y}{5}=11/5$ and $\\frac{x-y}{6}=1/6$. Find $x^2-y^2$.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "121",
+          "errorPath": "Use the sum twice instead of multiplying sum and difference."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Use the difference twice."
+        },
+        {
+          "id": "C",
+          "latex": "61",
+          "errorPath": "Add the squares instead of subtracting."
+        },
+        {
+          "id": "D",
+          "latex": "31",
+          "errorPath": "Subtract y rather than its square."
+        },
+        {
+          "id": "E",
+          "latex": "11"
+        },
+        {
+          "id": "F",
+          "latex": "-11",
+          "errorPath": "Reverse the order of the squared terms."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "11",
+      "workedSolutionSteps": [
+        "Multiply each equation by its denominator: x+y=11, x−y=1.",
+        "Use difference of squares: x²−y²=(x+y)(x−y)=11×1=11."
+      ],
+      "revisionBasis": "QA-only alternative testing difference of squares; difficulty and repetition hold",
+      "dailyEligible": false
+    }
+  ]
+}
