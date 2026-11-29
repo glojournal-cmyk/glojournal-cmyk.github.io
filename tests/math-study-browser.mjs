@@ -63,11 +63,27 @@ try{
         await page.screenshot({path:'test-results/maths-study/'+engine.name()+'-'+viewport.width+'-learn.png'});
         await page.goto(base+'/study/maths/practise/?topic=math-y9-indices');
         await page.locator('.maths-mode').first().waitFor({timeout:15000});
-        assert.equal(await page.locator('.maths-mode').count(),4);
-        checks++;
-        await page.locator('.maths-mode').nth(1).click();
-        await page.locator('.maths-mode').first().waitFor({timeout:15000});
-        assert.ok(await page.locator('.maths-mode').count()>0,'Topic practise opens skill selection');
+        const ordinaryModes=page.locator('.maths-mode[href*="&mode="]');
+        assert.equal(await ordinaryModes.count(),4);
+        for(const mode of ['quick','topic','exam','mixed']){
+          assert.equal(await page.locator('.maths-mode[href*="&mode='+mode+'"]').count(),1);
+        }
+        const higherMode=page.locator('.maths-mode[href^="/study/maths/higher-practice/"]');
+        assert.equal(await higherMode.count(),1);
+        assert.match(await higherMode.innerText(),/Six-option Maths practice/);
+        assert.match(await higherMode.innerText(),/no Daily or MP credit/);
+        const higherHref=await higherMode.getAttribute('href');
+        assert.equal(new URL(higherHref,base).searchParams.get('topic'),'math-y9-indices');
+        await higherMode.click();
+        await page.waitForURL(url=>url.pathname==='/study/maths/higher-practice/'&&url.searchParams.get('topic')==='math-y9-indices');
+        await page.goBack();
+        const topicMode=page.locator('.maths-mode[href*="&mode=topic"]');
+        await topicMode.waitFor({timeout:15000});
+        checks+=8;
+        await topicMode.click();
+        await page.waitForURL(url=>url.searchParams.get('mode')==='topic'&&!url.searchParams.has('start'));
+        await page.getByText('Choose a skill',{exact:false}).first().waitFor({timeout:15000});
+        assert.ok(await page.locator('.maths-mode[href*="&strand="]').count()>0,'Topic practise opens skill selection');
         checks++;
         await page.goto(base+'/study/maths/practise/?topic=math-y9-indices&mode=quick&start=1');
         await page.locator('#math-answer').waitFor({timeout:15000});
