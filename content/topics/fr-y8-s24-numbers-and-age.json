@@ -2895,7 +2895,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "1,000"
+          "1,000",
+          "1000",
+          "1 000"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3032,7 +3034,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "J’ai treize ans."
+          "J’ai treize ans.",
+          "J'ai 13 ans"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3078,7 +3081,13 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I am thirteen years old.",
-          "I'm thirteen years old."
+          "I'm thirteen years old.",
+          "I am thirteen",
+          "I'm thirteen",
+          "I am 13",
+          "I'm 13",
+          "I am 13 years old",
+          "I'm 13 years old"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3123,7 +3132,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Quel âge a-t-il ?"
+          "Quel âge a-t-il ?",
+          "Il a quel âge ?",
+          "Quel âge est-ce qu'il a ?"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3210,7 +3221,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Il a neuf ans."
+          "Il a neuf ans.",
+          "Il a 9 ans"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3255,7 +3267,13 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "He is nine years old."
+          "He is nine years old.",
+          "He is nine",
+          "He's nine",
+          "He is 9",
+          "He's 9",
+          "He is 9 years old",
+          "He's 9 years old"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3300,7 +3318,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Quel âge a-t-elle ?"
+          "Quel âge a-t-elle ?",
+          "Elle a quel âge ?",
+          "Quel âge est-ce qu'elle a ?"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3387,7 +3407,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Elle a quinze ans."
+          "Elle a quinze ans.",
+          "Elle a 15 ans"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3432,7 +3453,13 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "She is fifteen years old."
+          "She is fifteen years old.",
+          "She is fifteen",
+          "She's fifteen",
+          "She is 15",
+          "She's 15",
+          "She is 15 years old",
+          "She's 15 years old"
         ],
         "normalization": {
           "ignoreCase": true,
