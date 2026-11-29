@@ -415,3 +415,17 @@ for(const q of sixteenthQs)for(const f of markers){
 }
 assert.equal(checks-sixteenthStart,1168);
 console.log(JSON.stringify({sixteenthQuestions:41,sixteenthChecks:checks-sixteenthStart}));
+
+/* Seventeenth follow-up: Year 8 master vocabulary, numbers and ages. */
+const seventeenthStart=checks;
+const seventeenthConfigs=[{"fr-y8-src-fr-11-0899-i-am-called":["J'appelais","Il s'appelle"],"fr-y8-src-fr-11-0902-j-ai-oublie":["I forget","I will forget"],"fr-y8-src-fr-11-0906-j-ai-fini":["I finish","I haven't finished"],"fr-y8-src-fr-11-0907-my-exercise-book":["Ton cahier","Mon stylo"],"fr-y8-src-fr-11-0911-my-pencil-case":["Mon crayon","Ta trousse"],"fr-y8-src-fr-11-0917-i-have-a-music-lesson":["J'avais un cours de musique","J'ai un cours de maths"],"fr-y8-src-fr-11-0918-j-ai-une-lecon-de-musique":["I had a music lesson","I have a maths lesson"],"fr-y8-src-fr-11-0919-may-i-open-the-door-please":["Puis-je fermer la porte, s'il vous plaît ?","Peux-tu ouvrir la porte, s'il te plaît ?"],"fr-y8-src-fr-11-0922-tu-as-fini-ton-travail":["You finish your work","You finished my work"],"fr-y8-src-fr-11-0925-i-came-into-the-room":["J'ai entré dans la salle","Je suis sorti de la salle"],"fr-y8-src-fr-11-0926-je-suis-entre-dans-la-salle":["I left the room","I enter the room"],"fr-y8-src-fr-11-0933-we-arrived-this-morning":["Nous avons arrivé ce matin","Nous sommes arrivés hier matin"],"fr-y8-src-fr-11-0934-nous-sommes-arrives-ce-matin":["We arrived yesterday morning","They arrived this morning"]},{"fr-y8-src-fr-24-1214-mille":["100","10000"],"fr-y8-src-fr-24-1217-i-am-thirteen-years-old":["Je suis treize ans","J'ai quatorze ans"],"fr-y8-src-fr-24-1218-j-ai-treize-ans":["I am thirty","I was thirteen"],"fr-y8-src-fr-24-1219-how-old-is-he":["Quel âge a-t-elle ?","Quel âge avais-tu ?"],"fr-y8-src-fr-24-1221-he-is-nine-years-old":["Il est neuf ans","Il a dix ans"],"fr-y8-src-fr-24-1222-il-a-neuf-ans":["She is nine","He was nine"],"fr-y8-src-fr-24-1223-how-old-is-she":["Quel âge a-t-il ?","Quel âge as-tu ?"],"fr-y8-src-fr-24-1225-she-is-fifteen-years-old":["Elle est quinze ans","Elle a seize ans"],"fr-y8-src-fr-24-1226-elle-a-quinze-ans":["He is fifteen","She was fifteen"]}];
+const seventeenthPaths=["content/topics/fr-y8-s11-master-vocabulary.json","content/topics/fr-y8-s24-numbers-and-age.json"];
+for(let i=0;i<seventeenthPaths.length;i++){
+ const j=JSON.parse(read(seventeenthPaths[i]));
+ for(const q of j.questions.filter(q=>Object.hasOwn(seventeenthConfigs[i],q.id)))for(const f of markers){
+  for(const s of q.answer.accepted)for(const v of [s,s.toUpperCase(),s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")])ck(f(q,v,'french',{}).ok,q.id+' | '+v);
+  for(const v of [...seventeenthConfigs[i][q.id],'asdfgh','I'])ck(!f(q,v,'french',{}).ok,q.id+' | '+v);
+ }
+}
+assert.equal(checks-seventeenthStart,674);
+console.log(JSON.stringify({seventeenthQuestions:22,seventeenthChecks:checks-seventeenthStart}));
