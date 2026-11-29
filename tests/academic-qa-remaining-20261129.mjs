@@ -285,3 +285,30 @@ for(const [id,cases] of Object.entries(eighthCellCases)){
 }
 assert.equal(checks-eighthCellStart,19);
 console.log(JSON.stringify({eighthQuestions:15,eighthChecks:checks-eighthStart}));
+
+/* Ninth follow-up: periodic-table explanations and crystallisation. */
+const ninthStart=checks;
+const ninthConfig=JSON.parse(hot.match(/const reviewedPeriodic=(\{[^\n]+\});/)[1]);
+const ninthBank=JSON.parse(read('assessment/chemistry-school-1.json'));
+const ninthQs=(ninthBank.questions||ninthBank.groups.flatMap(g=>g.questions)).filter(q=>Object.hasOwn(ninthConfig,q.id));
+assert.equal(ninthQs.length,12);
+for(const q of ninthQs){
+ const c=ninthConfig[q.id];
+ const cases=[[q.answer.accepted[0],q.marks],[q.answer.accepted[0]+" This is wrong.",0],[c.good.join(". "),q.marks],[c.bad.join(". "),0],["asdfgh",0],["I",0]];
+ for(let i=0;i<c.points.length;i++){
+  cases.push([c.good[i],1],[c.bad[i],0],[c.good[i]+" is wrong",0]);
+  for(const v of c.points[i])cases.push([v,1]);
+  cases.push([c.good.map((v,j)=>i===j?c.bad[j]:v).join(". "),q.marks-1]);
+ }
+ for(const [v,n] of cases)ck(grade(q,v).matched===n,q.id+' | '+v);
+}
+assert.equal(checks-ninthStart,293);
+const ninthDryStart=checks;
+const ninthDry=JSON.parse(read('content/topics/chem-y9-c3.json')).questions.find(q=>q.id.endsWith("avoiding-complete-dryness-d962a4d08c-explain"));
+const ninthBad=["the salt evaporates with the water","the solvent may evaporate","heating makes the salt more soluble","the salt cannot decompose","the salt may decompose is wrong","asdfgh"];
+for(const f of markers){
+ for(const v of ninthDry.answer.strictScienceForms.prose)ck(f(ninthDry,v,'chemistry',{}).ok,ninthDry.id+' | '+v);
+ for(const v of ninthBad)ck(!f(ninthDry,v,'chemistry',{}).ok,ninthDry.id+' | '+v);
+}
+assert.equal(checks-ninthDryStart,38);
+console.log(JSON.stringify({ninthQuestions:13,ninthChecks:checks-ninthStart}));
