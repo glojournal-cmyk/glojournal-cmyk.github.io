@@ -1032,7 +1032,7 @@
       "track": "gcse",
       "marks": 4,
       "prompt": "Explain why elimination can be used for (1) x + y = 5 and (2) 2x − y = 7. Then solve them.",
-      "solution": "The y terms have opposite coefficients, so adding the original equations eliminates y. Multiply equation (1) by -1 and equation (2) by 1. Subtract the second NEW equation from the first: -3x = -12, so x = 4. Substitute x = 4 in equation (1) to obtain y = 1.",
+      "solution": "The y terms have opposite coefficients, so add the original equations to eliminate y: 3x = 12, hence x = 4. Substitute into equation (1): 4 + y = 5, so y = 1.",
       "markPoints": [
         "B1 Explain cancellation of y",
         "M1 Carry out a valid elimination",
@@ -1047,7 +1047,7 @@
       "track": "gcse",
       "marks": 4,
       "prompt": "Explain why elimination can be used for (1) x + y = 7 and (2) 2x − y = 8. Then solve them.",
-      "solution": "The y terms have opposite coefficients, so adding the original equations eliminates y. Multiply equation (1) by -1 and equation (2) by 1. Subtract the second NEW equation from the first: -3x = -15, so x = 5. Substitute x = 5 in equation (1) to obtain y = 2.",
+      "solution": "The y terms have opposite coefficients, so add the original equations to eliminate y: 3x = 15, hence x = 5. Substitute into equation (1): 5 + y = 7, so y = 2.",
       "markPoints": [
         "B1 Explain cancellation of y",
         "M1 Carry out a valid elimination",
@@ -1062,7 +1062,7 @@
       "track": "gcse",
       "marks": 4,
       "prompt": "Explain why elimination can be used for (1) x + y = 4 and (2) 2x − y = -1. Then solve them.",
-      "solution": "The y terms have opposite coefficients, so adding the original equations eliminates y. Multiply equation (1) by -1 and equation (2) by 1. Subtract the second NEW equation from the first: -3x = -3, so x = 1. Substitute x = 1 in equation (1) to obtain y = 3.",
+      "solution": "The y terms have opposite coefficients, so add the original equations to eliminate y: 3x = 3, hence x = 1. Substitute into equation (1): 1 + y = 4, so y = 3.",
       "markPoints": [
         "B1 Explain cancellation of y",
         "M1 Carry out a valid elimination",
@@ -1077,7 +1077,7 @@
       "track": "gcse",
       "marks": 4,
       "prompt": "Explain why elimination can be used for (1) x + y = 6 and (2) 2x − y = 0. Then solve them.",
-      "solution": "The y terms have opposite coefficients, so adding the original equations eliminates y. Multiply equation (1) by -1 and equation (2) by 1. Subtract the second NEW equation from the first: -3x = -6, so x = 2. Substitute x = 2 in equation (1) to obtain y = 4.",
+      "solution": "The y terms have opposite coefficients, so add the original equations to eliminate y: 3x = 6, hence x = 2. Substitute into equation (1): 2 + y = 6, so y = 4.",
       "markPoints": [
         "B1 Explain cancellation of y",
         "M1 Carry out a valid elimination",
