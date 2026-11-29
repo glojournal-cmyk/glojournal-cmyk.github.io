@@ -26,6 +26,7 @@ on:
       - 'tests/academic-qa-592-french-y8-20261129.mjs'
       - 'tests/academic-qa-592-french-y8-more-20261129.mjs'
       - 'content/topics/phys-*.json'
+      - 'tests/academic-qa-physics-formula-alternatives-20261129.mjs'
       - 'tests/academic-qa-592-science-groups-20261129.mjs'
       - 'assets/math-study/math-y9-*.json'
       - '.github/workflows/academic-qa-remaining-20261129.yml'
@@ -64,6 +65,8 @@ jobs:
         run: node tests/academic-qa-592-latin-verbs-20261129.mjs
       - name: Verify Latin October questions and Physics diagram mappings
         run: node tests/academic-qa-592-latin-physics-20261129.mjs
+      - name: Verify Physics formula alternatives and reject reversed operations
+        run: node tests/academic-qa-physics-formula-alternatives-20261129.mjs
       - name: Reconcile 72 original issue groups against all source-backed test evidence
         run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
       - name: Upload source-backed question evidence
@@ -86,6 +89,7 @@ jobs:
             test-results/academic-qa-french-reconciliation.json
             test-results/academic-qa-592-latin-verbs.json
             test-results/academic-qa-592-latin-physics.json
+            test-results/academic-qa-physics-formula-alternatives.json
           if-no-files-found: error
       - name: Verify all Biology cell-structure model answers and balanced mocks
         run: node tests/biology-cell-structure-qa.cjs
