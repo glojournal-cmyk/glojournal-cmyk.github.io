@@ -1,3 +1,5 @@
+import {approvedMathsDay,RELEASE_VERSION} from './academic-daily-release.js';
+export {approvedMathsDay};
 // This dated release pins the exact 35 published revisions and their marking keys.
 const topics = [
   [
@@ -154,12 +156,15 @@ const topics = [
 export const dailyURL = '/study/maths/higher-practice/?daily=1';
 const taskId = 'maths-daily';
 const release = 'higher-35-20261125';
+const releaseFor=day=>approvedMathsDay(day)?RELEASE_VERSION:release;
 const london = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'});
 export function schoolDay(instant = new Date()) {
   const parts = Object.fromEntries(london.formatToParts(instant).map(p => [p.type,p.value]));
   return [parts.year,parts.month,parts.day].join('-');
 }
 export function assignment(day) {
+  const approved=approvedMathsDay(day);
+  if(approved)return approved.rows.map(r=>[r.id,r.correctOptionId]);
   const ordinal = (Date.parse(day+'T00:00:00Z') - Date.UTC(2026,10,25)) / 86400000;
   if (!Number.isInteger(ordinal) || ordinal < 0) return [];
   const pair = topics.map((pool,i) => [0,1].map(k => pool[(2*ordinal+i+k)%pool.length]));
@@ -169,13 +174,16 @@ export function dailyAnswer(day,id,choice,now = new Date()) {
   const item = assignment(day).find(([key]) => key===id);
   if (!item || !/^[A-F]$/.test(choice) || schoolDay(now)!==day) throw Error('Reopen today’s Maths Daily assignment.');
   return {questionId:id, selectedOptionId:choice, correct:choice===item[1], at:now.toISOString(),
-    day, subject:'maths', year:9, dailyTaskId:taskId, bankVersion:release,
+    day, subject:'maths', year:9, dailyTaskId:taskId, bankVersion:releaseFor(day),
+    ...(approvedMathsDay(day)?{questionSHA256:approvedMathsDay(day).rows.find(r=>r.id===id).sha256}:{}),
     formal:true, assisted:false, hintUsed:false, scaffolded:false, repair:false, recoveryFor:null};
 }
 export function dailyScore(rows,day) {
   const choices = new Map(), keys = new Map(assignment(day));
+  const approved=approvedMathsDay(day), hashes=new Map(approved?.rows.map(r=>[r.id,r.sha256])||[]);
   for(const a of rows || []) {
-    if(a?.day!==day || a.dailyTaskId!==taskId || a.bankVersion!==release ||
+    if(a?.day!==day || a.dailyTaskId!==taskId || a.bankVersion!==releaseFor(day) ||
+       (approved&&a.questionSHA256!==hashes.get(a.questionId)) ||
        a.attemptId!==[taskId,day,a.questionId].join(':') || !keys.has(a.questionId) ||
        a.subject!=='maths'||a.year!==9||a.formal!==true||a.repair!==false||
        a.assisted!==false||a.hintUsed!==false||a.scaffolded!==false||a.recoveryFor||
@@ -190,7 +198,7 @@ export function dailyScore(rows,day) {
 }
 // An earned bonus contributes one completed Daily task without replacing an assigned task.
 export function includeEarnedMaths(tasks,rows,day) {
-  if (!rows?.some(a=>a?.dailyTaskId===taskId && a.day===day && a.bankVersion===release)) return tasks;
+  if (!rows?.some(a=>a?.dailyTaskId===taskId && a.day===day && a.bankVersion===releaseFor(day))) return tasks;
   const result=dailyScore(rows,day);
   if (!result.passed || tasks.some(t=>t.id===taskId)) return tasks;
   return [...tasks,{id:taskId,title:'Higher Maths Daily',detail:result.correct+'/10 correct · counted into today',

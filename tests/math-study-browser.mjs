@@ -33,7 +33,13 @@ try{
         page.on('pageerror',e=>errors.push(e.message));
         await page.goto(base+'/study/maths/',{waitUntil:'domcontentloaded'});
         await page.locator('.maths-topic-card').first().waitFor({timeout:15000});
-        assert.equal(await page.locator('.maths-topic-card').count(),5);
+        const topics=JSON.parse(fs.readFileSync('assets/math-study/topics.json','utf8'));
+        assert.equal(topics.length,5);
+        const topicLinks=page.locator('.maths-topic-card');
+        assert.equal(await topicLinks.count(),6);
+        const links=await topicLinks.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+        assert.deepEqual(links,[...topics.map(t=>'/study/maths/?topic='+encodeURIComponent(t.id)),'/study/maths/higher-practice/']);
+        assert.match(await topicLinks.last().innerText(),/Higher Maths practice/);
         assert.equal(await page.locator('.maths-nav a').count(),7);
         await page.waitForFunction(()=>{
           const outfit=document.querySelector('.maths-scholar'),pet=document.querySelector('.maths-pet');
@@ -55,9 +61,18 @@ try{
         await page.screenshot({path:'test-results/maths-study/'+engine.name()+'-'+viewport.width+'-learn.png'});
         await page.goto(base+'/study/maths/practise/?topic=math-y9-indices');
         await page.locator('.maths-mode').first().waitFor({timeout:15000});
-        assert.equal(await page.locator('.maths-mode').count(),4);
+        const modeLinks=page.locator('.maths-mode');
+        assert.equal(await modeLinks.count(),5);
+        const hrefs=await modeLinks.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+        assert.deepEqual(hrefs,[
+          '/study/maths/higher-practice/?topic=math-y9-indices',
+          '/study/maths/practise/?topic=math-y9-indices&mode=quick&start=1',
+          '/study/maths/practise/?topic=math-y9-indices&mode=topic',
+          '/study/maths/practise/?topic=math-y9-indices&mode=exam&start=1',
+          '/study/maths/practise/?topic=math-y9-indices&mode=mixed&start=1'
+        ]);
         checks++;
-        await page.locator('.maths-mode').nth(1).click();
+        await page.locator('.maths-mode[href*="&mode=topic"]').click();
         await page.locator('.maths-mode').first().waitFor({timeout:15000});
         assert.ok(await page.locator('.maths-mode').count()>0,'Topic practise opens skill selection');
         checks++;
