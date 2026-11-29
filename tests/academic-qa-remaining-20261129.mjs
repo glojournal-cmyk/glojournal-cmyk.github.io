@@ -225,16 +225,17 @@ const sixthDefJobs=[
  ['chem-y9-c13',/activation-energy-969e822111-explain$/,['the maximum energy needed for a reaction','the energy released by a reaction','energy','the average kinetic energy of particles']],
  ['chem-y9-c1',/modern-periodic-ordering-396cf06717-explain$/,['in order of increasing atomic mass','decreasing atomic number','by neutron number','by mass number']]
 ];
-let sixthDefCount=0;
+let sixthDefCount=0, sixthDefExpectedChecks=0;
 for(const [topic,re,bad] of sixthDefJobs)for(const q of JSON.parse(read('content/topics/'+topic+'.json')).questions.filter(q=>re.test(q.id))){
  sixthDefCount++;
+ sixthDefExpectedChecks+=markers.length*(q.answer.accepted.length+bad.length+2);
  for(const f of markers){
   for(const input of q.answer.accepted)ck(f(q,input,'chemistry',{}).ok,q.id+' | '+input);
   for(const input of [...bad,'asdfgh',q.answer.accepted[0]+' is wrong'])ck(!f(q,input,'chemistry',{}).ok,q.id+' | '+input);
  }
 }
 assert.equal(sixthDefCount,5);
-assert.equal(checks-sixthDefStart,136);
+assert.equal(checks-sixthDefStart,sixthDefExpectedChecks);
 console.log(JSON.stringify({sixthRf:10,sixthDefinitions:5,sixthChecks:checks-sixthStart}));
 
 /* Seventh follow-up: independently marked full-sentence responses. */
