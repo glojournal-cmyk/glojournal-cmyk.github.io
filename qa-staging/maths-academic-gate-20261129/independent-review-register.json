@@ -38,7 +38,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Base-2 exponents 15−n and 2n+1; n>14/3, minimum 5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-003-REVIEW-2",
@@ -74,7 +81,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "F(n)=2^(23−n); F(n+3)/F(n)=1/8.",
+        "concern": "Routine same-base reduction and exponent shift: G7 lower-bound demand uncertain.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-005-REWRITE-20261129",
@@ -92,7 +106,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=2^x gives u=2,4; x=1,2; sum 3.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-006-EXPLANATION-REPAIR-20261129",
@@ -110,7 +131,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=3^x gives (u−1)(u−3)=0; sum u=4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-007-DISTRACTOR-FIX",
@@ -128,7 +156,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2^(n−1)(4+2+1)=56; n=4.",
+        "concern": "Single factorisation and power recall: may be below G7.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-009-REWRITE-20261129",
@@ -182,7 +217,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Product exponent n(7−n)/2=6; n=3,4; sum 7.",
+        "concern": null,
+        "prerequisite": "Geometric sequences and quadratic factorisation",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-012-REWRITE-20261129",
@@ -200,7 +242,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "r³=6/48=1/8; r=1/2, a=192; ar=96.",
+        "concern": "Routine geometric sequence reconstruction: G7 estimate requires reviewer judgement.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-013-REWRITE-20261129",
@@ -218,7 +267,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "m+3n=11 and 2m−3n=4 give m=5,n=2; sum 7.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-014-EXPLANATION-REPAIR-20261129",
@@ -254,7 +310,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2+4x=5+2x; x=3/2; 16^x=64.",
+        "concern": "Direct same-base equation and substitution: lower-bound G7 uncertain.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-016-FINAL-QA-PATCH-20261129",
@@ -272,7 +335,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Simplification x^7/y^8; 4^7/2^8=64.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-017-SCOPE-REPAIR-20261129",
@@ -308,7 +378,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "m=5−n, prime exponents n+5 and 10−n; n=1,4; sum 5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-020-SCOPE-REPAIR-20261129",
@@ -362,7 +439,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Other integer exponents 3,4,2 from min/max; sum 9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-024-FINAL-QA-PATCH-20261129",
@@ -380,7 +464,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "F(n)=2^(3n−1); 3n−1<20 gives n≤6.",
+        "concern": "Simple geometric nth-term inequality: G7 estimate requires reviewer judgement.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-025-INDEPENDENT-QA-101-20261129",
@@ -416,7 +507,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "3x+2y=10,2x+3y=8; x=14/5,y=4/5; sum 18/5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-027-INDEPENDENT-QA-71-20261129",
@@ -452,7 +550,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "3^(1−n)≤3^(−2); n=3,…,10; sum 52.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-029-G7REASON-20261129",
@@ -506,7 +611,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "4x−2=3x+3; x=5; 20−1=19.",
+        "concern": "Routine common-base linear equation followed by substitution: G7 lower-bound uncertain.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-032-REWRITE-20261129",
@@ -542,7 +654,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Unit digit cycle length 4; matching n=13,27,33; sum 73.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-034-G7PLUS-20261129",
@@ -560,7 +679,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u²−20u+64=(u−4)(u−16); k=2,4; sum 6.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-035-SCOPE-REPAIR-20261129",
@@ -596,7 +722,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "4/x=3/(x−1); x=4; 4+2=6.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-INDICES-037-REWRITE-20261129",
@@ -668,7 +801,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2^(x+1)=64; x=5; 5+32=37.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-001-G7REASON-20261129",
@@ -722,7 +862,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Upper area 24.5×40.5=992.25; exact rate 15 gives 14883.75.",
+        "concern": null,
+        "prerequisite": "Bounds and significant figures; exact quoted rate assumed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-004-INDEPENDENT-QA-101-20261129",
@@ -758,7 +905,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Upper distance 365, lower time 39.5; quotient 9.240506… →9.24.",
+        "concern": null,
+        "prerequisite": "Bounds, rates and rounding",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-006-FINAL-QA-PATCH-20261129",
@@ -794,7 +948,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Volume difference 400(27−1)=10400; ×2.5=26000.",
+        "concern": null,
+        "prerequisite": "Similarity volume scale factor and density",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-008-REWRITE-20261129",
@@ -866,7 +1027,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "20,000(5/4)²=31,250.",
+        "concern": null,
+        "prerequisite": "Inverse square proportion and percentage",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-012-SCOPE-REPAIR-20261129",
@@ -884,7 +1052,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "450(20/30)²×0.75=150.",
+        "concern": null,
+        "prerequisite": "Inverse square proportion and percentage",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-013-ACADEMIC-GATE-20261129",
@@ -902,7 +1077,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Year 3: 25,600−500=25,100; year 4:20,480−500=19,980.",
+        "concern": null,
+        "prerequisite": "Repeated percentage decrease and threshold",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-014-ACADEMIC-GATE-20261129",
@@ -956,7 +1138,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "m=n+2; 25×10^n=2.5×10^6; n=5,m=7; sum 12.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-017-SCOPE-REPAIR-20261129",
@@ -974,7 +1163,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "0.0004×20,000²×0.25/10^6=0.04 km².",
+        "concern": null,
+        "prerequisite": "Area scale factors and unit conversion",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-018-QA24-REPAIR-20261129",
@@ -992,7 +1188,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "p=q+1; 5×10^q=50,000; q=4,p=5; sum 9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-019-G7REASON-20261129",
@@ -1010,7 +1213,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(2.03×10^n)²=4.1209×10^8; n=4.",
+        "concern": "Routine standard-form factorisation and matching exponent: may be below G7.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-020-INDEPENDENT-QA-71-20261129",
@@ -1046,7 +1256,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Equal distances: harmonic mean 2/(1/40+1/60)=48.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-023-FINAL-QA-PATCH-20261129",
@@ -1064,7 +1281,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Remaining capacity 180,000; 60,000 in 10 min; 120,000/8000=15; total 25.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-025-DEMAND-REPAIR-20261129",
@@ -1100,7 +1324,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "0.8M−0.02=2500×0.000064=0.16; M=0.225.",
+        "concern": null,
+        "prerequisite": "Reverse percentages and mass balance",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-027-DEMAND-REPAIR-20261129",
@@ -1118,7 +1349,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "235 active minutes; 4000(235−t)+6000t=1,140,000; t=100.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-028-FINAL-QA-PATCH-20261129",
@@ -1136,7 +1374,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "a+b=5.2,1.25a+0.9b=5.94 (millions); a=3.6,b=1.6; difference 3.06 million.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-029-DEMAND-REPAIR-20261129",
@@ -1154,7 +1399,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Interior area LW−400(L+W)+160000=6,000,000−2,000,000+160,000=4,160,000.",
+        "concern": null,
+        "prerequisite": "Area/perimeter and algebra",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-030-DEMAND-REPAIR-20261129",
@@ -1172,7 +1424,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Outer edge .05, inner .04; volume .000061; ×2700×1000=164.7 g.",
+        "concern": null,
+        "prerequisite": "Volume, cube roots, density and unit conversion",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-031-INDEPENDENT-QA-101-20261129",
@@ -1190,7 +1449,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Acid 36 ml; final volume 150 ml; water 60 ml.",
+        "concern": null,
+        "prerequisite": "Concentration as proportional mixture",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-032-INDEPENDENT-QA-101-20261129",
@@ -1208,7 +1474,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "45+.15x=.10(500+x); x=100.",
+        "concern": null,
+        "prerequisite": "Concentration as proportional mixture",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-035-DEMAND-REPAIR-20261129",
@@ -1226,7 +1499,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "n=3 gives 1000; n=6 gives 6.4×10^13; n=7 exceeds upper bound; sum 3+4+5+6=18.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-STANDARD_FORM-036-DEMAND-REPAIR-20261129",
@@ -1334,7 +1614,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Cancel x−3; (2y−1)x=3−y; original range excludes y=1/2,6/7.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-002-ACADEMIC-GATE-20261129",
@@ -1352,7 +1639,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Cancel x−2; (3y−1)x=y+2; range excludes y=1/3,4/5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-003-ACADEMIC-GATE-20261129",
@@ -1406,7 +1700,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(y−1)(3x+1)=2(x−1); (3y−5)x=−y−1. Range excludes y=1,5/3.",
+        "concern": "Worked solution omits intermediate algebra and excluded outputs y=1,5/3; answer correct, explanation needs review.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-006-FINAL-QA-PATCH-20261129",
@@ -1424,7 +1725,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(y−2)(x+5)=5(x+2); (y−7)x=20−5y. Range excludes y=2,7.",
+        "concern": "Worked solution omits intermediate algebra and excluded outputs y=2,7; answer correct, explanation needs review.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-007-FINAL-QA-PATCH-20261129",
@@ -1478,7 +1786,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(2y²−1)x=1−5y²; y>0, y²≠1/2.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-010-ACADEMIC-GATE-20261129",
@@ -1496,7 +1811,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(y²−3)x=−2y²−1; y>0, y²≠3.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-011-SCOPE-REPAIR-20261129",
@@ -1514,7 +1836,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "y x²+(y−10)x−6y−5=0; discriminant 25y²+100; larger root uniquely x>2.",
+        "concern": null,
+        "prerequisite": "Quadratic formula and domain/root selection",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-012-SCOPE-REPAIR-20261129",
@@ -1532,7 +1861,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x²+(2−y)x+3−2y=0; discriminant y²+4y−8; product of roots negative for y>3/2; positive branch.",
+        "concern": null,
+        "prerequisite": "Quadratic formula and domain/root selection",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-013-SCOPE-REPAIR-20261129",
@@ -1658,7 +1994,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(1−y)x²=4y−1; nonnegative root.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-020-G7REASON-20261129",
@@ -1694,7 +2037,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "sqrt(y)=(x−1)/(x+1) for x>1; x=(1+sqrt(y))/(1−sqrt(y)).",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-022-FINAL-QA-PATCH-20261129",
@@ -1748,7 +2098,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "y x²−3x−(y+1)=0; discriminant 4y²+4y+9; unique root x>1.",
+        "concern": null,
+        "prerequisite": "Quadratic formula and domain/root selection",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-027-FINAL-QA-PATCH-20261129",
@@ -1766,7 +2123,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "y(x²−1)=2(x²+1); x²=(y+2)/(y−2).",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-028-FINAL-QA-PATCH-20261129",
@@ -1784,7 +2148,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "y(x²−9)=2(x²+9); x²=9(y+2)/(y−2).",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-030-ACADEMIC-GATE-20261129",
@@ -1802,7 +2173,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Squaring y−x=sqrt(x²+4) yields 2yx=y²−4; y−x=(y²+4)/(2y)>0.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-031-ACADEMIC-GATE-20261129",
@@ -1820,7 +2198,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2yx=y²−9; y−x=(y²+9)/(2y)>0.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-032-QA24-REPAIR-20261129",
@@ -1838,7 +2223,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=x+2>1; u+1/u=sqrt(y+2); u−1/u=sqrt(y−2); sum gives u then subtract 2.",
+        "concern": null,
+        "prerequisite": "Reciprocal identity and surds",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-033-ACADEMIC-GATE-20261129",
@@ -1856,7 +2248,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Direct composition y=(5x−3)/(x+3); x=3(y+1)/(5−y); original excludes x=1,−3.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-034-FINAL-QA-PATCH-20261129",
@@ -1892,7 +2291,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Direct composition y=(5x+4)/(x−1); x=(y+4)/(y−5); original excludes x=−2,1.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-036-ACADEMIC-GATE-20261129",
@@ -1910,7 +2316,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2y/(y²−x²)=4/y; 2x²=y²; positive root y/sqrt(2).",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-039-INDEPENDENT-QA-71-20261129",
@@ -1928,7 +2341,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "y=4/(x²−4); x²=4(y+1)/y; x>2 selects positive root.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-REARRANGING-040-INDEPENDENT-QA-71-20261129",
@@ -1964,7 +2384,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Perpendicular slope −3/2, T=(11/3,0); CT²=64/9+16=208/9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-002-REWRITE-20261129",
@@ -2000,7 +2427,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Midpoint (−1,3), bisector y=−2x+1; P=(1/3,1/3), OP²=2/9.",
+        "concern": "Worked solution uses x--1 rather than x+1; answer correct, notation should be cleaned.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-004-REWRITE-20261129",
@@ -2072,7 +2506,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(1,4), slope −1/2, y=0 at x=9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-010-REWRITE-20261129",
@@ -2108,7 +2549,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "T=(1/3,1/3), M=(−1,3); MT²=16/9+64/9=80/9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-012-G7PLUS-20261129",
@@ -2126,7 +2574,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "M=(2,5), bisector y=−3x/2+8; T=(16/7,32/7); MT²=13/49.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-015-REWRITE-20261129",
@@ -2162,7 +2617,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Parallel line y=−x+2; intercept triangle area 2 vs 18.",
+        "concern": "Simple parallel intercept triangle: may be below G7.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-017-ACADEMIC-GATE-20261129",
@@ -2198,7 +2660,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "4(9−k)=(k−5)(k−3); roots 7,−3; both allowed; larger 7.",
+        "concern": null,
+        "prerequisite": "Coordinate geometry and quadratic factorisation",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-019-G7PLUS-20261129",
@@ -2216,7 +2685,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(5,6); perpendicular y=−x+11; x-intercept 11.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-020-G7PLUS-20261129",
@@ -2234,7 +2710,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(0,3); perpendicular y=2x+3; x-intercept −3/2.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-021-INDEPENDENT-QA-101-20261129",
@@ -2288,7 +2771,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Perpendicular distance |−24|/sqrt(3²+4²)=24/5; square 576/25.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-024-INDEPENDENT-QA-101-20261129",
@@ -2306,7 +2796,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Perpendicular distance 24/sqrt(6²+8²)=12/5; square 144/25.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-025-REWRITE-20261129",
@@ -2378,7 +2875,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(k−1)²=24; larger k=1+2sqrt(6).",
+        "concern": null,
+        "prerequisite": "Surds and quadratic gradient condition",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-029-INDEPENDENT-QA-101-20261129",
@@ -2414,7 +2918,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Perpendicular vectors (k−2,3),(k,−4); dot zero gives k²−2k−12=0; positive root 1+sqrt(13).",
+        "concern": null,
+        "prerequisite": "Perpendicular gradients and quadratic formula",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-031-DISTRACTOR-FIX",
@@ -2432,7 +2943,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Base length 4 at y=3; apex (14/5,23/5); area 4×8/5÷2=16/5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-032-INDEPENDENT-QA-20261129",
@@ -2450,7 +2968,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "C=(3,−4); perpendicular AB and AC both sqrt(40); area 20.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-033-G7REASON-20261129",
@@ -2486,7 +3011,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "3/a+1/(8−a)=1; a²−10a+24=0; larger 6.",
+        "concern": null,
+        "prerequisite": "Intercept form and quadratic equation",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-035-INDEPENDENT-QA-101-20261129",
@@ -2522,7 +3054,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Distance to x+y=6 is 6/sqrt(2); square 18.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-037-REWRITE-20261129",
@@ -2540,7 +3079,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Equating squared distances gives 16k=20; k=5/4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-038-REWRITE-20261129",
@@ -2558,7 +3104,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Equating squared distances gives 20k=24; k=6/5.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-GRAPHS-039-REWRITE-20261129",
@@ -2594,7 +3147,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Midpoint (2,3) already lies on y=x+1; unique intersection there; slope OP=3/2.",
+        "concern": "Midpoint already lies on supplied line, so intended simultaneous solution is redundant; G8 estimate not defensible without stronger demand.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-001-G7PLUS-20261129",
@@ -2612,7 +3172,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(3,2); circle intersection y=x gives 2x(x−5)=0; T=(5,5); sum 10.",
+        "concern": null,
+        "prerequisite": "Circle equation with non-origin centre; may exceed standard GCSE straight-line unit",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-002-G7DEMAND-20261129",
@@ -2630,7 +3197,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=1/x=2/7,v=1/y=1/7; x+y=21/2.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
@@ -2666,7 +3240,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(13/5,9/5); distance²=(169+81)/25=10.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-005-G7DEMAND-20261129",
@@ -2684,7 +3265,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "u=1/5,v=7/10; xy=1/(uv)=50/7.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129",
@@ -2702,7 +3290,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "(x+y)²/(xy)−2=5/2; 25/(xy)=9/2; xy=50/9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-007-REWRITE-20261129",
@@ -2720,7 +3315,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Adult £11, child £4; 5×11×0.8+5×4=64.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-008-INDEPENDENT-QA-20261129",
@@ -2756,7 +3358,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "First equation plus twice second gives 8x+3y=26.",
+        "concern": "First equation plus twice second immediately yields answer; G7 lower-bound uncertain.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-011-REWRITE-20261129",
@@ -2792,7 +3401,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "3(k+1)=2(2k−1); k=5; coefficient ratio 3 but constant ratio 5/4.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-013-REWRITE-20261129",
@@ -2810,7 +3426,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Second equation twice first; k=4,t=24; sum 28.",
+        "concern": "Simple exact scaling of coefficients; may be below G7.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-014-REWRITE-20261129",
@@ -2846,7 +3469,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x=2y+1 yields y=2,x=5; 5k−6=14; k=4.",
+        "concern": "Two short substitutions, lower-bound G7 uncertain.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-016-REWRITE-20261129",
@@ -2900,7 +3530,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(3,1); y=x−2 gives x²−2x−3=0; other root x=−1, y=−3.",
+        "concern": null,
+        "prerequisite": "Circle equation and nonlinear simultaneous equations",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-019-G7REASON-20261129",
@@ -2918,7 +3555,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "1/t+1/(t+5)=1/6; (t−10)(t+3)=0; Ari=15 h.",
+        "concern": null,
+        "prerequisite": "Work-rate model and rational quadratic equation",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-020-G7REASON-20261129",
@@ -2954,7 +3598,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x²−2x−3=0 gives x=3,−1; sum y=9+1=10.",
+        "concern": null,
+        "prerequisite": "Linear-quadratic simultaneous equations",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-022-REWRITE-20261129",
@@ -2972,7 +3623,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "x²−3x−10=0 gives x=5,−2; sum y=25+4=29.",
+        "concern": null,
+        "prerequisite": "Linear-quadratic simultaneous equations",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-023-INDEPENDENT-QA-20261129",
@@ -3008,7 +3666,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "Set y=4x+c, repeated root of x²−4x−c=0 requires c=−4; contact x=2,y=4.",
+        "concern": null,
+        "prerequisite": "Tangent by discriminant/completing square; no calculus required; check taught scope",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-027-REWRITE-20261129",
@@ -3026,7 +3691,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2(b+c)=3(b−c); b=5c; ratio 5.",
+        "concern": "Single linear ratio equation; G7 lower-bound uncertain.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-028-REWRITE-20261129",
@@ -3044,7 +3716,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "2(b+c)=6(b−c); b=2c; ratio 2.",
+        "concern": "Single linear ratio equation with very simple ratio; may be below G7.",
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "HOLD_REVIEW"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-031-ACADEMIC-GATE-20261129",
@@ -3080,7 +3759,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "xy=1; discriminant k²−4=0 for unique ordered pair; k=2.",
+        "concern": null,
+        "prerequisite": "Sum/product and repeated-root discriminant",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-035-G7PLUS-20261129",
@@ -3116,7 +3802,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "P=(12/5,12/5); Q=(26/15,56/15); distance²=4/9+16/9=20/9.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     },
     {
       "id": "LUX-MATH-Y9-SIMULTANEOUS-040-G7REASON-20261129",
@@ -3134,7 +3827,14 @@
       "answerVerified": false,
       "distractorsVerified": false,
       "workedSolutionVerified": false,
-      "conceptFamily": null
+      "conceptFamily": null,
+      "internalSecondPass": {
+        "answerCheck": "PASS_INTERNAL_RECALCULATION",
+        "derivation": "6n−5d=−1;3n−2d=2; n=4,d=5; 16+25=41.",
+        "concern": null,
+        "prerequisite": "Topic prerequisites and Higher GCSE demand to be confirmed",
+        "gradeDisposition": "PROVISIONAL_ONLY"
+      }
     }
   ]
 }
