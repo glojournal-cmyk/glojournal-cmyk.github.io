@@ -333,3 +333,24 @@ for(const q of tenthQs){
 }
 assert.equal(checks-tenthStart,458);
 console.log(JSON.stringify({tenthQuestions:18,tenthChecks:checks-tenthStart}));
+
+/* Eleventh follow-up: reviewed chromatography propositions. */
+const eleventhStart=checks;
+const eleventhCfg=JSON.parse(hot.match(/const reviewedChromatography=(\{[^\n]+\});/)[1]);
+const eleventhBank=JSON.parse(read('assessment/chemistry-school-1.json'));
+const eleventhQs=(eleventhBank.questions||eleventhBank.groups.flatMap(g=>g.questions)).filter(q=>Object.hasOwn(eleventhCfg,q.id));
+assert.equal(eleventhQs.length,23);
+for(const q of eleventhQs){
+ const c=eleventhCfg[q.id],good=c.map(x=>x.yes[0]),bad=c.map(x=>x.no);
+ assert.equal(c.length,q.marks);
+ const cases=[[q.answer.accepted[0],q.marks],[q.answer.accepted[0]+" This is wrong.",0],[good.join(". "),q.marks],[bad.join(". "),0],["asdfgh",0],["I",0]];
+ for(let i=0;i<c.length;i++){
+  cases.push([bad[i],0],[good[i]+" is wrong",0]);
+  for(const v of c[i].yes)cases.push([v,1]);
+  cases.push([good.map((v,j)=>i===j?bad[j]:v).join(". "),q.marks-1]);
+  cases.push([good.join(". ")+". "+bad[i],q.marks-1]);
+ }
+ for(const [v,n] of cases)ck(grade(q,v).matched===n,q.id+' | '+v);
+}
+assert.equal(checks-eleventhStart,508);
+console.log(JSON.stringify({eleventhQuestions:23,eleventhChecks:checks-eleventhStart}));
