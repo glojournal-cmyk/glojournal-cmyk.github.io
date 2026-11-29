@@ -996,13 +996,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "anaerobic respiration in muscle",
-          "glucose → lactic acid"
+          "anaerobic respiration in muscle"
         ],
-        "reviewedEquivalents": [
-          "glucose produces lactic acid",
-          "glucose → lactate"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
         "masked": "a__e___i_ __s___a___n __ _u___e"
@@ -1020,7 +1016,7 @@
       },
       "task": {
         "label": "RESTORE",
-        "instruction": "Use the clue and restore the complete scientific wording."
+        "instruction": "Complete the masked term, not the chemical equation."
       },
       "preview": true,
       "ordinary": true
