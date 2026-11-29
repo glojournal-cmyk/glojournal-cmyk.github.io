@@ -2568,6 +2568,31 @@ function patchedResetAll() {
   return result;
 }
 
+// Retry only a new, explicitly earned reward whose separate pet-wallet write
+// failed. Never infer missing MP from historical mastered topics.
+function settlePendingFirstMasteryMp(topicId) {
+  const stat = store.getState().topicStats?.[topicId];
+  if (!stat?.masteryRewardedAt || stat.masteryMpPending !== true) return 0;
+  const amount = awardMasteryPoints("mastery", topicId);
+  try {
+    const receipt = JSON.parse(localStorage.getItem(PET_REWARD_KEY) || "{}")?.mpLedger?.[`mastery:${topicId}`];
+    if (receipt?.kind === "mastery" && receipt.topicId === topicId && receipt.amount === FIRST_MASTERY_MP) {
+      const latest = store.getState();
+      const row = latest.topicStats?.[topicId];
+      if (row?.masteryMpPending === true) store.setState({
+        topicStats: { ...latest.topicStats, [topicId]: { ...row, masteryMpPending: false } }
+      });
+    }
+  } catch {}
+  return amount;
+}
+
+function retryPendingFirstMasteryMp() {
+  for (const [topicId, stat] of Object.entries(store.getState().topicStats || {})) {
+    if (stat?.masteryMpPending === true) settlePendingFirstMasteryMp(topicId);
+  }
+}
+
 function awardFirstTopicMastery(topicId, subject, title, previousState, nextState) {
   if (!topicId || nextState !== "mastered" || previousState === "mastered") return null;
   const state = store.getState();
@@ -2588,10 +2613,11 @@ function awardFirstTopicMastery(topicId, subject, title, previousState, nextStat
         ...latestStat,
         masteryRewardedAt: todayKey(),
         masteryRewardXp: TOPIC_MASTERY_XP,
+        masteryMpPending: true,
       },
     },
   });
-  const mp = awardMasteryPoints("mastery", topicId);
+  const mp = settlePendingFirstMasteryMp(topicId);
   emitMasteryReward({
     kind: "mastery",
     topicId,
@@ -3279,6 +3305,7 @@ function scheduleNormalizeState() {
  normalizePendingTimer=setTimeout(() => {
    normalizePendingTimer=null;
    normalizeState();
+   retryPendingFirstMasteryMp();
  },180);
 }
 store.subscribe((next,previous) => {
@@ -3287,7 +3314,7 @@ store.subscribe((next,previous) => {
  scheduleNormalizeState();
 });
 store.persist?.onFinishHydration?.(() => {
- normalizeState();void restoreDurableMarkedAnswers();
+ normalizeState();retryPendingFirstMasteryMp();void restoreDurableMarkedAnswers();
 });
 if(store.persist?.hasHydrated?.())void restoreDurableMarkedAnswers();
 // After Safari reload, recover ONLY signed-off formal quiz answers from the
@@ -3302,7 +3329,7 @@ if(typeof window!=="undefined")window.addEventListener("pageshow",restoreComplet
 if(typeof window!=="undefined")window.addEventListener("pageshow",()=>{
  void restoreDurableMarkedAnswers();
 });
-setTimeout(() => { allowNormalize = true; normalizeState(); }, 0);
+setTimeout(() => { allowNormalize = true; normalizeState(); retryPendingFirstMasteryMp(); }, 0);
 setTimeout(() => {
   let tries = 0;
   const timer = setInterval(() => {
