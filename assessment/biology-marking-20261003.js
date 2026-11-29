@@ -69,7 +69,7 @@
     });
     const pointLabels=points.map(p=>(p.variants||[]).find(v=>new RegExp(v.pattern,'i').test(response))?.label||p.label);
     for(const pool of q.answer.distinctPools||[]){
-      const hits=pool.options.filter(p=>new RegExp(p.pattern,'i').test(response)&&!clauses.some(c=>new RegExp(p.pattern,'i').test(c)&&/\b(not|never|cannot|can't|doesn't|don't|isn't)\b/i.test(c)));
+      const hits=pool.options.filter(p=>new RegExp(p.pattern,'i').test(response)&&!(p.rejectPattern&&new RegExp(p.rejectPattern,'i').test(response))&&(p.allowNegatedComparison===true||!clauses.some(c=>new RegExp(p.pattern,'i').test(c)&&/\b(not|never|cannot|can't|doesn't|don't|isn't)\b/i.test(c))));
       pool.indices.forEach((idx,i)=>{pointResults[idx]=i<hits.length;pointLabels[idx]=hits[i]?.label||pool.missingLabel;});
     }
     const matched=pointResults.filter(Boolean).length,credit=points.length?matched/points.length:0;
