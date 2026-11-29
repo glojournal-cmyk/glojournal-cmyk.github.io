@@ -49,6 +49,7 @@ jobs:
         run: node tests/academic-qa-592-french-y8-more-20261129.mjs
         run: node tests/academic-qa-592-french-y9-more-20261129.mjs
         run: node tests/academic-qa-592-french-school-delta-20261129.mjs
+        run: node tests/academic-qa-592-french-school-bundle-20261129.mjs
       - name: Upload source-backed question evidence
         uses: actions/upload-artifact@v4
         with:
