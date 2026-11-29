@@ -170,7 +170,8 @@ sessionSnapshot=(0,w.useRef)(null),
 sessionKey=[frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
 intendedMode=dailyParams.get(`mode`);
 if(sessionSnapshot.current?.key!==sessionKey)sessionSnapshot.current=null;
-if(dailyLocked&&E!==`y8vocab`&&(!intendedMode||E===intendedMode)&&!V&&retryReady&&safeU.length&&(!frenchRecovery||(loadedReview===frenchBankKey&&safeU.length>=W))&&!sessionSnapshot.current)
+const fullFrenchSetReady=!frenchRecovery||(loadedReview===frenchBankKey&&safeU.length>=W);
+if(fullFrenchSetReady&&dailyLocked&&E!==`y8vocab`&&(!intendedMode||E===intendedMode)&&!V&&retryReady&&safeU.length&&!sessionSnapshot.current)
  sessionSnapshot.current={key:sessionKey,items:N===8?safeU.map(q=>({...q,_dailyYear8:!0})):safeU};
 const sessionItems=dailyLocked&&E!==`y8vocab`&&sessionSnapshot.current?.key===sessionKey
  ?sessionSnapshot.current.items:!retryReady?[]:dailyLocked&&N===8?safeU.map(q=>({...q,_dailyYear8:!0})):safeU;

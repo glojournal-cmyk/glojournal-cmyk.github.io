@@ -46,6 +46,12 @@ try{
    answered.add(id);
    await card.getByRole('button',{name:available.get(id),exact:true}).click();
    await card.getByRole('button',{name:i===9?'Finish':'Next question',exact:true}).click();
+   if(i===3){
+     await page.waitForFunction(({date,taskId})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
+       t=>t.id===taskId&&t.progress===4&&!t.done),{date,taskId});
+     await page.reload();
+     await card.waitFor();
+   }
    if(i<9)await page.waitForFunction(prev=>document.querySelector('[data-question-id]')?.dataset.questionId!==prev,id);
  }
  await page.waitForFunction(({date,taskId})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
