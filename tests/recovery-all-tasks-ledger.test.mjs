@@ -133,3 +133,44 @@ test('rescued fourteen-row modern day only offers ten canonical Recovery assignm
  assert.equal(eligible.filter(t=>!t.done).length,2);
  assert.equal(JSON.stringify(state),backupBefore,'all fourteen original rows remain saved');
 });
+
+test('V3 ledger refuses historical task credit, direct recovery answers and proof replay',()=>{
+ const date='2026-11-27',today='2026-11-29';
+ const ids=['latin-vocab','french-vocab','languages-standard','y8-standard-a',
+   'y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review',
+   'year9-light','maths-daily'];
+ const tasks=ids.map(id=>({id,dailyV3:true,target:10,progress:3,done:false}));
+ const state={today,xp:100,mp:20,daily:[{id:'french-vocab',progress:4}],
+   dailyLog:{[date]:{date,tasks,done:0,total:tasks.length,complete:false}},
+   recoveryTaskByDay:{[date]:Object.fromEntries(ids.map(id=>[id,
+     {completed:true,originalCount:3,totalNeeded:7,items:{old:true}}]))}};
+ const snapshot=JSON.stringify(state);
+ assert.deepEqual(eligibleRecoveryTasks(state,date,today),[]);
+ for(const taskId of ids){
+   const result=recordRecoveryAnswer(state,{today,date,taskId,questionId:'new@retry',correct:true,minimumCorrect:1});
+   assert.equal(result.accepted,false,taskId);
+   assert.equal(result.state,state,taskId);
+ }
+ assert.deepEqual(reconcileRecoveredTaskHistory(state,state.dailyLog),state.dailyLog);
+ assert.equal(JSON.stringify(state),snapshot,'must not mutate original or current day, XP or MP');
+});
+
+test('V3 unopened dates and orphaned proofs cannot construct retired Recovery plans',()=>{
+ const today='2026-11-29';
+ const fallbackIds=['latin-vocab','french-vocab','latin-standard','y8-standard-a',
+   'y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
+ const fallback=fallbackIds.map(id=>({id,target:10,assignedSubject:'latin',assignedTopic:'example'}));
+ for(const date of ['2026-11-27','2026-11-28']){
+   const state={today,dailyLog:{},recoveryTaskByDay:{[date]:{'french-vocab':
+     {completed:true,items:{a:true}}}}};
+   const snapshot=JSON.stringify(state);
+   for(const plan of [null,fallback]){
+     const result=prepareUnopenedRecovery(state,date,today,plan);
+     assert.equal(result.created,false);
+     assert.equal(result.reason,'v3-recovery-pending');
+     assert.equal(result.state,state);
+   }
+   assert.deepEqual(reconcileRecoveredTaskHistory(state,state.dailyLog),{});
+   assert.equal(JSON.stringify(state),snapshot);
+ }
+});
