@@ -1971,32 +1971,31 @@
       "topicId": "chem-y9-c1",
       "topic": "Development of the Periodic Table — Newlands and Mendeleev",
       "format": "mark_points",
-      "prompt": "Define “modern periodic ordering” precisely.",
+      "prompt": "State how elements are ordered in the modern periodic table.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "mark_points",
-        "markPoints": [
-          "organisation refined using atomic number and electronic structure"
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "in order of increasing atomic number",
+          "in increasing atomic number",
+          "increasing atomic number",
+          "in order of increasing proton number",
+          "increasing proton number",
+          "by increasing number of protons",
+          "by atomic number",
+          "atomic number",
+          "proton number"
         ],
-        "totalMarks": 1,
-        "modelAnswer": "organisation refined using atomic number and electronic structure"
+        "exactScienceResponse": true
       },
-      "stimulus": {
-        "marks": 1,
-        "term": "modern periodic ordering"
-      },
+      "stimulus": {},
       "feedback": {
-        "short": "organisation refined using atomic number and electronic structure",
+        "short": "in order of increasing atomic number",
         "steps": [
-          "Key idea: modern periodic ordering.",
-          "organisation refined using atomic number and electronic structure",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: organisation refined using atomic number and electronic structure"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "modern periodic ordering → organisation refined using atomic number and electronic structure"
+          "in order of increasing atomic number"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
