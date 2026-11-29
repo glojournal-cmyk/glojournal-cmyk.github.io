@@ -1129,39 +1129,39 @@
             "options": [
               {
                 "label": "No cell wall.",
-                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+)?(?:cell wall)",
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:cell wall)",
                 "allowNegatedComparison": true,
-                "rejectPattern": "\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:cell wall)"
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:cell wall)"
               },
               {
                 "label": "No plasmids.",
-                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+)?(?:plasmid)",
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:plasmid)",
                 "allowNegatedComparison": true,
-                "rejectPattern": "\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:plasmid)"
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:plasmid)"
               },
               {
                 "label": "No mitochondria.",
-                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+)?(?:mitochondri)",
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:mitochondri)",
                 "allowNegatedComparison": true,
-                "rejectPattern": "\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:mitochondri)"
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:mitochondri)"
               },
               {
                 "label": "No ribosomes.",
-                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+)?(?:ribosome)",
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:ribosome)",
                 "allowNegatedComparison": true,
-                "rejectPattern": "\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:ribosome)"
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:ribosome)"
               },
               {
                 "label": "No chloroplasts.",
-                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+)?(?:chloroplast)",
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:chloroplast)",
                 "allowNegatedComparison": true,
-                "rejectPattern": "\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:chloroplast)"
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:chloroplast)"
               },
               {
                 "label": "No permanent vacuole.",
-                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+)?(?:vacuole)",
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:vacuole)",
                 "allowNegatedComparison": true,
-                "rejectPattern": "\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:vacuole)"
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:vacuole)"
               }
             ],
             "missingLabel": "Name another different structure absent from a mature human red blood cell."
