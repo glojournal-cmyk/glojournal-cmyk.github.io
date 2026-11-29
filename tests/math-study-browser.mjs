@@ -60,9 +60,11 @@ try{
         await page.screenshot({path:'test-results/maths-study/'+engine.name()+'-'+viewport.width+'-learn.png'});
         await page.goto(base+'/study/maths/practise/?topic=math-y9-indices');
         await page.locator('.maths-mode').first().waitFor({timeout:15000});
-        assert.equal(await page.locator('.maths-mode').count(),4);
+        assert.equal(await page.locator('.maths-mode').count(),5);
+        for(const label of ['Six-option Maths practice','Quick Practise','Topic Practise','Exam-style Practise','Mixed Practise']) assert.equal(await page.locator('.maths-mode').filter({hasText:label}).count(),1);
+        assert.equal(await page.locator('.maths-mode').filter({hasText:'Six-option Maths practice'}).getAttribute('href'),'/study/maths/higher-practice/?topic=math-y9-indices');
         checks++;
-        await page.locator('.maths-mode').nth(1).click();
+        await page.locator('.maths-mode').filter({hasText:'Topic Practise'}).click();
         await page.locator('.maths-mode').first().waitFor({timeout:15000});
         assert.ok(await page.locator('.maths-mode').count()>0,'Topic practise opens skill selection');
         checks++;
