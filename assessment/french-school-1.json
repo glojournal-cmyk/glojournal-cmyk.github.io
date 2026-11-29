@@ -35,7 +35,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "la meilleure chose était quand"
+          "la meilleure chose était quand",
+          "le mieux, c’était quand",
+          "le meilleur moment, c’était quand",
+          "ce qu’il y avait de mieux, c’était quand"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -55,7 +58,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "la pire chose était quand"
+          "la pire chose était quand",
+          "le pire, c’était quand",
+          "le pire moment, c’était quand",
+          "ce qu’il y avait de pire, c’était quand"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -117,7 +123,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "ce n’est pas"
+          "ce n’est pas",
+          "il n’est pas"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -137,7 +144,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "ce n’était pas"
+          "ce n’était pas",
+          "il n’était pas"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -220,7 +228,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "vraiment"
+          "vraiment",
+          "réellement",
+          "véritablement"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -240,7 +250,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "assez"
+          "assez",
+          "plutôt"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -280,7 +291,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "plutôt"
+          "plutôt",
+          "assez"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -300,7 +312,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "tellement"
+          "tellement",
+          "si"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -360,7 +373,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "vachement"
+          "vachement",
+          "super",
+          "hyper"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -406,7 +421,15 @@
           "dégoûtant",
           "dégoûtante",
           "dégoûtants",
-          "dégoûtantes"
+          "dégoûtantes",
+          "répugnant",
+          "répugnante",
+          "répugnants",
+          "répugnantes",
+          "écœurant",
+          "écœurante",
+          "écœurants",
+          "écœurantes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -429,7 +452,15 @@
           "embêtant",
           "embêtante",
           "embêtants",
-          "embêtantes"
+          "embêtantes",
+          "agaçant",
+          "agaçante",
+          "agaçants",
+          "agaçantes",
+          "énervant",
+          "énervante",
+          "énervants",
+          "énervantes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -451,7 +482,11 @@
         "accepted": [
           "ennuyeux",
           "ennuyeuse",
-          "ennuyeuses"
+          "ennuyeuses",
+          "barbant",
+          "barbante",
+          "barbants",
+          "barbantes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -562,7 +597,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "calme",
-          "calmes"
+          "calmes",
+          "tranquille",
+          "tranquilles",
+          "silencieux",
+          "silencieuse",
+          "silencieuses"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -721,7 +761,11 @@
           "vif",
           "vive",
           "vifs",
-          "vives"
+          "vives",
+          "animé",
+          "animée",
+          "animés",
+          "animées"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -765,7 +809,11 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "agréable",
-          "agréables"
+          "agréables",
+          "plaisant",
+          "plaisante",
+          "plaisants",
+          "plaisantes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -811,7 +859,14 @@
         "accepted": [
           "délicieux",
           "délicieuse",
-          "délicieuses"
+          "délicieuses",
+          "succulent",
+          "succulente",
+          "succulents",
+          "succulentes",
+          "savoureux",
+          "savoureuse",
+          "savoureuses"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -834,7 +889,14 @@
           "génial",
           "géniale",
           "géniaux",
-          "géniales"
+          "géniales",
+          "super",
+          "formidable",
+          "formidables",
+          "excellent",
+          "excellente",
+          "excellents",
+          "excellentes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -855,7 +917,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "extraordinaire",
-          "extraordinaires"
+          "extraordinaires",
+          "exceptionnel",
+          "exceptionnelle",
+          "exceptionnels",
+          "exceptionnelles",
+          "hors du commun"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -877,7 +944,12 @@
         "accepted": [
           "fabuleux",
           "fabuleuse",
-          "fabuleuses"
+          "fabuleuses",
+          "merveilleux",
+          "merveilleuse",
+          "merveilleuses",
+          "fantastique",
+          "fantastiques"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -900,7 +972,15 @@
           "fascinant",
           "fascinante",
           "fascinants",
-          "fascinantes"
+          "fascinantes",
+          "passionnant",
+          "passionnante",
+          "passionnants",
+          "passionnantes",
+          "captivant",
+          "captivante",
+          "captivants",
+          "captivantes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1073,7 +1153,13 @@
         "accepted": [
           "savoureux",
           "savoureuse",
-          "savoureuses"
+          "savoureuses",
+          "goûteux",
+          "goûteuse",
+          "goûteuses",
+          "délicieux",
+          "délicieuse",
+          "délicieuses"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1093,7 +1179,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "un vrai plaisir"
+          "un vrai plaisir",
+          "un réel plaisir",
+          "un véritable plaisir"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1361,7 +1449,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "en bateau"
+          "en bateau",
+          "par bateau"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1423,7 +1512,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "en train"
+          "en train",
+          "par train"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1443,7 +1533,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "en voiture"
+          "en voiture",
+          "en automobile",
+          "en auto"
         ],
         "normalization": {
           "ignoreCase": true,
