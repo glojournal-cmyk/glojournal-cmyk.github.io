@@ -293,7 +293,7 @@
       "topicId": "bio-y9-b11",
       "topic": "Aerobic and anaerobic respiration",
       "format": "typed_exact",
-      "prompt": "Name the biological term described below.",
+      "prompt": "Name the process that transfers energy from glucose using oxygen, or write its complete word equation or balanced symbol equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -301,30 +301,45 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "aerobic respiration",
-          "glucose + oxygen → carbon dioxide + water"
+          "glucose + oxygen → carbon dioxide + water",
+          "oxygen + glucose → carbon dioxide + water",
+          "glucose + oxygen → water + carbon dioxide",
+          "oxygen + glucose → water + carbon dioxide",
+          "C6H12O6+6O2→6CO2+6H2O",
+          "6O2+C6H12O6→6CO2+6H2O",
+          "C6H12O6+6O2→6H2O+6CO2",
+          "6O2+C6H12O6→6H2O+6CO2",
+          "C6H12O6+6O2=6CO2+6H2O",
+          "C6H12O6+6O2->6CO2+6H2O"
         ],
         "reviewedEquivalents": [
+          "aerobic respiration",
+          "glucose + oxygen → carbon dioxide + water",
           "oxygen + glucose → carbon dioxide + water",
-          "glucose + oxygen → water + carbon dioxide"
-        ]
+          "glucose + oxygen → water + carbon dioxide",
+          "oxygen + glucose → water + carbon dioxide",
+          "C6H12O6+6O2→6CO2+6H2O",
+          "6O2+C6H12O6→6CO2+6H2O",
+          "C6H12O6+6O2→6H2O+6CO2",
+          "6O2+C6H12O6→6H2O+6CO2",
+          "C6H12O6+6O2=6CO2+6H2O",
+          "C6H12O6+6O2->6CO2+6H2O"
+        ],
+        "chemicalNotation": false
       },
       "stimulus": {
-        "text": "glucose plus oxygen produces carbon dioxide and water"
+        "text": "Respiration with oxygen"
       },
       "feedback": {
-        "short": "glucose plus oxygen produces carbon dioxide and water",
+        "short": "aerobic respiration",
         "steps": [
-          "Key idea: aerobic respiration.",
-          "glucose plus oxygen produces carbon dioxide and water",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: aerobic respiration"
+          "Aerobic respiration transfers energy from glucose using oxygen. The balanced equation is C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "aerobic respiration → glucose plus oxygen produces carbon dioxide and water"
+        "remember": "Aerobic respiration transfers energy from glucose using oxygen. The balanced equation is C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
@@ -899,38 +914,33 @@
       "topicId": "bio-y9-b11",
       "topic": "Aerobic and anaerobic respiration",
       "format": "typed_exact",
-      "prompt": "Name the biological term described below.",
+      "prompt": "Name the process that transfers energy from glucose in muscle cells without oxygen, producing lactic acid.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
+          "anaerobic respiration",
           "anaerobic respiration in muscle",
-          "glucose → lactic acid"
+          "anaerobic respiration in muscles",
+          "anaerobic respiration in muscle cells"
         ],
-        "reviewedEquivalents": [
-          "glucose produces lactic acid",
-          "glucose → lactate"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "text": "glucose is converted to lactic acid"
+        "text": "Glucose → lactic acid"
       },
       "feedback": {
-        "short": "glucose is converted to lactic acid",
+        "short": "anaerobic respiration",
         "steps": [
-          "Key idea: anaerobic respiration in muscle.",
-          "glucose is converted to lactic acid",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: anaerobic respiration in muscle"
+          "Anaerobic respiration in muscle transfers energy from glucose without oxygen and produces lactic acid."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "anaerobic respiration in muscle → glucose is converted to lactic acid"
+        "remember": "Anaerobic respiration in muscle transfers energy from glucose without oxygen and produces lactic acid."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
