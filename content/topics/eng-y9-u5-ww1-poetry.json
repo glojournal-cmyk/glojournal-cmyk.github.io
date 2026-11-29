@@ -261,7 +261,9 @@
           "a contrast between what is expected or said and what is actually meant or happens",
           "contrast between appearance and reality",
           "a difference between what is expected and what actually happens",
-          "a contrast between what is said and what is meant"
+          "a contrast between what is said and what is meant",
+          "when what happens is the opposite of what is expected",
+          "saying the opposite of what is meant"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -354,7 +356,9 @@
           "a turn in a poem's thought or argument",
           "a structural turn",
           "a shift in the poem's argument or mood",
-          "a turn in thought or tone"
+          "a turn in thought or tone",
+          "a turn in a poem",
+          "a shift in a poem"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -444,7 +448,9 @@
         "accepted": [
           "a strong pause within a line often created by punctuation",
           "a pause in the middle or within a poetic line",
-          "a strong internal pause"
+          "a strong internal pause",
+          "a pause in a line",
+          "a pause in the middle of a line"
         ],
         "normalization": {
           "ignoreCase": true,

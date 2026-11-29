@@ -112,7 +112,9 @@
           "a recurring image or idea",
           "a repeated meaningful image or idea",
           "a repeated symbol that develops meaning",
-          "a recurring symbol image or idea with thematic significance"
+          "a recurring symbol image or idea with thematic significance",
+          "a repeated idea or image",
+          "a recurring image"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -658,7 +660,8 @@
           "background information given to the reader",
           "information that explains the setting characters or situation",
           "information about the background of the story",
-          "background information about the characters or setting"
+          "background information about the characters or setting",
+          "background information"
         ],
         "normalization": {
           "ignoreCase": true,

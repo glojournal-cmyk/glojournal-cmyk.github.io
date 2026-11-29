@@ -24,7 +24,12 @@
           "a general in the Venetian army who marries Desdemona",
           "a Moorish general serving Venice who marries Desdemona",
           "a Moorish general of Venice who marries Desdemona",
-          "a Moor who serves Venice as a general and marries Desdemona"
+          "a Moor who serves Venice as a general and marries Desdemona",
+          "the Moor of Venice",
+          "Moor of Venice",
+          "the Moor",
+          "a Venetian general",
+          "Venetian general"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -534,7 +539,8 @@
           "a private stage speech revealing thoughts",
           "a speech revealing a character's private thoughts when alone on stage",
           "a speech in which a character expresses their inner thoughts aloud",
-          "a character speaking their thoughts aloud while alone"
+          "a character speaking their thoughts aloud while alone",
+          "a speech spoken alone on stage"
         ],
         "normalization": {
           "ignoreCase": true,

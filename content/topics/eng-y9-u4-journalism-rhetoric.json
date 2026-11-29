@@ -21,7 +21,8 @@
           "a writer's position attitude or perspective on an issue",
           "the writer's opinion or perspective",
           "a position or attitude",
-          "the writer's point of view"
+          "the writer's point of view",
+          "an opinion"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -299,7 +300,9 @@
           "an opposing argument considered and answered",
           "the other side of an argument",
           "an argument against the writer's position",
-          "an opposing viewpoint"
+          "an opposing viewpoint",
+          "an opposing view",
+          "the opposing argument"
         ],
         "normalization": {
           "ignoreCase": true,
