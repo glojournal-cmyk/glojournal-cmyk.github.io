@@ -259,3 +259,29 @@ for(const [topic,id,bad] of seventhPhysicsJobs){
 }
 assert.equal(checks-seventhPhysicsStart,162);
 console.log(JSON.stringify({seventhPhysicsDefinitions:6,seventhPhysicsChecks:checks-seventhPhysicsStart}));
+
+/* Eighth follow-up: Biology calculations, school variants and cell structures. */
+const eighthStart=checks;
+const eighthBank=JSON.parse(read('assessment/biology-cell-structure-20261003.json'));
+const eighthQs=eighthBank.questions||eighthBank.groups.flatMap(g=>g.questions);
+const eighthCases={"006":[["2 µm; 2 × 10⁻⁶ m",2],["12 µm; 12 × 10^-6 m",0],["2 µm; 2 × 10^-6 kg",1],["2 µm; 0.000002 m",1]],"053":[["12 mm = 12000 µm; ×400",2],["12000 kg; 400 kg",0],["0.03 millimeters; 400",2]],"056":[["5.4 mm = 5400 μm. 5400 / 450 = 12 μm.",3],["12 micrometres is wrong",0],["5400 micrometers / 450 = 12 micrometers",3]],"057":[["400 µm; 400 / 10 = 40 µm",3],["400 kg; 40 kg",0]],"068":[["6 doublings. 200 × 2⁶ = 12800 bacteria.",3],["6 doublings. 200 × 26 = 12800 bacteria.",2],["6 doublings. 200 × 2^6 = 12800 bacteria is wrong",1]],"070":[["Radius 6 mm. 3.142 × 6² = 113.1 mm²",3],["6 mm²; 113.1 mm",0]],"076":[["0.8 µm and 8×10⁻⁴ mm",2],["0.8 kg; 0.0008 kg",0]],"078":[["5000 nanometers; 5 × 10⁻⁶ m",2],["5000 nm; 5 × 10⁻⁶ kg",1]],"127":[["9000 µm / 300 = 30 µm. 0.03 mm",3],["0.03 kg; 30 kg",0]],"132":[["0.002 mm; 2 µm; 2000 nanometers",3],["0.002 kg; 12 µm; 12000 nm",0]]};
+for(const q of eighthQs.filter(q=>/^bio-cell-(?:20261003-(?:006|053|056|057|068|070)|20261114-(?:076|078|127|132))$/.test(q.id))){
+ for(const [v,n] of [[q.answer.accepted[0],q.marks],['asdfgh',0],['I',0],...eighthCases[q.id.slice(-3)]])ck(grade(q,v).matched===n,q.id+' | '+v);
+}
+assert.equal(checks-eighthStart,55);
+const eighthSchoolStart=checks;
+const eighthSchool=JSON.parse(read('assessment/biology-school-20260927.json'));
+const eighthSchoolBad={"013":["0.75 kg","0.075 mm","0.75 mm is wrong"],"014":["4 mm","40 nm","4 nm is wrong"],"055":["256","7 rounds","8 rounds is wrong","2^7 = 256 so 7 rounds"]};
+for(const q of (eighthSchool.questions||eighthSchool.groups.flatMap(g=>g.questions)).filter(q=>/-(013|014|055)$/.test(q.id))){
+ for(const v of q.answer.accepted)assess(q,v,1);
+ for(const v of [...eighthSchoolBad[q.id.slice(-3)],'asdfgh','I'])assess(q,v,0);
+}
+assert.equal(checks-eighthSchoolStart,42);
+const eighthCellStart=checks;
+const eighthCellCases={"bio-cell-20261003-002":[["The small rings are plasmids and contain DNA.",2],["Plasmids is wrong.",0],["The small rings are plasmids. The large loop is DNA.",1],["The small rings are not plasmids.",0],["Plasmids",1],["Plasmids contain genes",2],["The small rings are plasmids. They contain genetic material.",2],["The small rings are plasmids. They do not contain DNA.",1],["asdfgh",0]],"bio-cell-20261114-077":[["Cytoplasm and ribosomes.",2],["No cytoplasm or ribosomes.",0],["Both have DNA and a nucleus.",1],["Both have cell membranes and DNA.",2],["Both have no cell membrane.",0],["Ribosomes. No DNA.",1],["Both have a nucleus and chloroplasts.",0],["asdfgh",0]]};
+for(const [id,cases] of Object.entries(eighthCellCases)){
+ const q=eighthQs.find(q=>q.id===id);
+ for(const [v,n] of [[q.answer.accepted[0],q.marks],...cases])ck(grade(q,v).matched===n,id+' | '+v);
+}
+assert.equal(checks-eighthCellStart,19);
+console.log(JSON.stringify({eighthQuestions:15,eighthChecks:checks-eighthStart}));
