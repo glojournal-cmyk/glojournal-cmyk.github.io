@@ -76,7 +76,7 @@ function commitCompletedRecoverySession(input){
   if(!["french","latin","biology","chemistry","physics"].includes(input.subject))return false;
   const current=store.getState(),row=current.dailyLog?.[date];
   const target=row?.tasks?.find(task=>task.id===taskId);
-  if(!target||Number(target.target)<=0||target.done)return false;
+  if(!target||target.supplyBlocked||Number(target.target)<=0||target.done)return false;
   const assignedSubject=target.assignedSubject||target.reviewSubject||target.focusSubject||
     String(target.href||"").match(/^\/study\/(french|latin|biology|chemistry|physics)\/practise/)?.[1];
   if(assignedSubject&&assignedSubject!==input.subject)return false;
@@ -384,6 +384,7 @@ function mount(){
  label.append(select);host.append(label);
  const list=document.createElement('div');host.append(list);
  function taskLink(task,date){
+   if(task.supplyBlocked)return null;
    // Only link answer-based tasks whose practice route can carry the
    // original task ID and recovery date. No fake credit for garden/game.
    const topic=task.focusTopic||task.assignedTopic||task.reviewTopic;
@@ -440,6 +441,7 @@ function mount(){
      create.addEventListener('click',()=>{
        const current=store.getState(),result=prepareUnopenedRecovery(current,date,todayKey(),fallbackFor(current,date));
        if(result.created)store.setState({dailyLog:result.state.dailyLog});
+       else note.textContent='Recovery plan unavailable: wait until the curriculum is loaded, then reopen Recovery. No credit has been issued.';
      });list.append(create);
    }else{
      if(existing.recoveryFallback){
