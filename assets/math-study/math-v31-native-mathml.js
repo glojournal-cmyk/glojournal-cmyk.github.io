@@ -3,7 +3,7 @@
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=parts=>'<mrow>'+parts.join('')+'</mrow>';
 const mo=x=>'<mo>'+escapeText(x)+'</mo>',mi=x=>'<mi>'+escapeText(x)+'</mi>',mn=x=>'<mn>'+escapeText(x)+'</mn>';
-const symbols=Object.freeze({times:'×',div:'÷',ne:'≠',neq:'≠',ge:'≥',geq:'≥',le:'≤',leq:'≤',cdot:'·',pm:'±',pi:'π',infty:'∞'});
+const symbols=Object.freeze({times:'×',div:'÷',ne:'≠',neq:'≠',ge:'≥',geq:'≥',le:'≤',leq:'≤',cdot:'·',pm:'±',pi:'π',infty:'∞',ldots:'…',cdots:'⋯',equiv:'≡',lfloor:'⌊',rfloor:'⌋'});
 export function latexMathML(latex){
  if(typeof latex!=='string'||!latex.trim()||latex.length>3000)throw Error('Invalid Maths formula');
  let i=0,ops=0;
@@ -44,7 +44,17 @@ export function latexMathML(latex){
   }
   if(cmd==='left'||cmd==='right')return '';
   if(cmd==='dfrac'||cmd==='frac')return '<mfrac>'+argument()+argument()+'</mfrac>';
-  if(cmd==='sqrt')return '<msqrt>'+argument()+'</msqrt>';
+  if(cmd==='sqrt'){
+    spaces();
+    if(latex[i]==='['){
+      i++;const index=sequence(']');if(latex[i]!==']')err('unclosed root index');i++;
+      if(index==='<mrow></mrow>')err('empty root index');
+      return '<mroot>'+argument()+index+'</mroot>';
+    }
+    return '<msqrt>'+argument()+'</msqrt>';
+  }
+  if(cmd==='min'||cmd==='max')return '<mi mathvariant="normal">'+cmd+'</mi>';
+  if(cmd==='pmod')return row([mo('('),'<mtext>mod</mtext>', '<mspace width="0.17em"/>',argument(),mo(')')]);
   if(cmd==='pounds')return '<mtext>£</mtext>';
   if(cmd==='text'){
     spaces();
