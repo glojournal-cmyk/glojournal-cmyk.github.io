@@ -565,6 +565,27 @@ for(const q of reviewedBioSchoolBank)for(const [v,n] of reviewedBioSchoolCases[q
 assert.equal(checks-bioSchoolKeywordStart,272);
 console.log(JSON.stringify({legacyBioSchoolQuestions:4,legacyBioSchoolChecks:checks-bioSchoolKeywordStart}));
 
+/* Whole-model repudiation across both Biology rubric banks, including standalone Nov2. */
+const bioDenialStart=checks;
+const bioNov2Direct=new Function(read('assessment/biology-nov2-marking-20261017.js')+'\nreturn globalThis.LuxBiologyNov2.grade;')();
+const bioDenialAssessment=new Function('window','state',app.slice(app.indexOf('function normal('),app.indexOf('function completeDescriptionQuestion('))+'\n'+hot+'\n'+bio+'\n'+read('assessment/biology-nov2-marking-20261017.js')+'\nreturn mark;')({}, {results:[]});
+let bioDenialCount=0;
+for(const p of ['assessment/biology-cell-structure-20261003.json','assessment/biology-nov2-20261017.json']){
+ const bank=JSON.parse(read(p));
+ for(const q of bank.questions){
+  bioDenialCount++;
+  const v=q.modelAnswer;
+  const variants=[[v,1],[v.toUpperCase().replaceAll(' ','  '),1],[v+' is wrong',0],[v+' This answer is incorrect.',0],['It is not true that '+v,0],['It is false that '+v,0],['Not '+v,0],['',0],['I do not know',0]];
+  for(const scorer of q.assessmentId==='biology-nov2'?[bioDenialAssessment,bioNov2Direct]:[bioDenialAssessment])for(const [input,expected] of variants){
+    const result=scorer(q,input);
+    ck(result.credit===expected&&result.total===q.marks&&(expected!==0||result.pointResults.every(x=>!x)),q.id+' | '+input);
+  }
+ }
+}
+assert.equal(bioDenialCount,228);
+assert.equal(checks-bioDenialStart,2808);
+console.log(JSON.stringify({biologyModelDenialQuestions:bioDenialCount,biologyModelDenialChecks:checks-bioDenialStart}));
+
 /* Evidence export, never a substitute for the 29 Nov source audit register. */
 const priorRegister=fs.readFileSync('qa-reports/reported-question-corrections-20261124.csv','utf8');
 const priorIds=new Set(priorRegister.split(/\r?\n/).slice(1).filter(Boolean).map(line=>line.split(',')[0]));

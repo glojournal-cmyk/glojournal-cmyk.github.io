@@ -6,7 +6,7 @@
   function biologySchoolCanon(s){
     let t=String(s||'').normalize('NFKC').trim().toLowerCase()
       .replace(/[’‘]/g,"'")
-      .replace(/[μµ]/g,'u')
+      .replace(/[μµΜ]/g,'u')
       .replace(/×/g,'x')
       .replace(/\bmicrometers\b/g,'micrometres')
       .replace(/\bmillimeters\b/g,'millimetres')
@@ -48,7 +48,7 @@
   function reviewedBioCalculation(q,value){
     const ex={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
     const s=String(value??'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,x=>'^'+[...x].map(c=>ex[c]).join('')).normalize('NFKC')
-      .replace(/[μµ]/g,'u').replace(/[−–]/g,'-').replace(/[’‘]/g,"'")
+      .replace(/[μµΜ]/g,'u').replace(/[−–]/g,'-').replace(/[’‘]/g,"'")
       .replace(/\bmicromet(?:re|er)s?\b/gi,'um').replace(/\bmillimet(?:re|er)s?\b/gi,'mm')
       .replace(/\bnanomet(?:re|er)s?\b/gi,'nm').replace(/\bmet(?:re|er)s?\b/gi,'m')
       .replace(/\b(?:divided by|over)\b/gi,'/').replace(/÷/g,'/').replace(/\b(?:times|multiplied by)\b/gi,'×')
@@ -86,7 +86,26 @@
     return {credit:ok?1:0,status:ok?'Correct':'Incorrect',matched:ok?1:0,total:1};
   }
 
+  // Reject explicit repudiation of a complete stored answer, not scientific
+  // negatives or independently creditable partial ideas.
+  function deniesBiologyModel(q,value){
+    const canon=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?;:]+$/,'').trim();
+    const raw=canon(value);
+    const models=[q.modelAnswer,...(q.answer?.accepted||[])].filter(v=>typeof v==='string'&&v.trim()).map(canon);
+    if(models.includes(raw))return false;
+    const prefix=raw.match(/^(?:it is (?:not true|false|incorrect) that|not)\s+(.+)$/);
+    const suffix=raw.match(/^(.+?)\s+(?:(?:this|that|the above|the answer|this answer|my answer|the entire answer)\s+)?(?:is|was)\s+(?:wrong|incorrect|false)$/);
+    return [prefix?.[1],suffix?.[1]].some(v=>v&&models.includes(canon(v)));
+  }
   mark=function(q,value){
+    if(q.answer?.mode==='biology_rubric'){
+    if(deniesBiologyModel(q,value)){
+      const points=q.answer?.points||[];
+      return {credit:0,status:'Incorrect',matched:0,total:points.length,pointResults:points.map(()=>false),pointLabels:points.map(p=>p.label)};
+    }
+      // Preserve line boundaries and operators; normalise horizontal spacing.
+      value=String(value??'').replace(/[^\S\r\n]+/g,' ').trim();
+    }
     if(reviewedBioSchoolKeywords[q.id])return markBioSchoolKeywords(q,value);
 
     // Two audited cell-structure rubrics: bind the DNA statement to the
@@ -119,7 +138,7 @@
     const qa29Numeric=/^bio-cell-(?:20261003-(?:006|053|056|057|068|070)|20261114-(?:076|078|127|132))$/.test(q.id);
     const raw=String(value||'');
     const exponentMap={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
-    const response=(qa29Numeric?raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^'+[...m].map(x=>exponentMap[x]).join('')):raw).normalize('NFKC').replace(/[μµ]/g,'u').replace(/[−–]/g,'-');
+    const response=(qa29Numeric?raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^'+[...m].map(x=>exponentMap[x]).join('')):raw).normalize('NFKC').replace(/[μµΜ]/g,'u').replace(/[−–]/g,'-');
     // Expand only explicit lists of absent RBC structures. Never infer absence
     // from an unqualified list, nor propagate it across a positive statement.
     const poolResponse=q.id==='bio-cell-20261003-024'?response.replace(/\b(?:no|without|lacks?|(?:does not|doesn't|do not|don't)\s+(?:have|contain))\s+((?:(?:a|an|any)\s+)?(?:cell walls?|plasmids?|mitochondria|ribosomes?|chloroplasts?|(?:permanent\s+)?vacuoles?))((?:\s*(?:,\s*(?:and\s+|or\s+|nor\s+)?|\band\s+|\bor\s+|\bnor\s+)(?:(?:a|an|any)\s+)?(?:cell walls?|plasmids?|mitochondria|ribosomes?|chloroplasts?|(?:permanent\s+)?vacuoles?))+)/gi,(match,first,rest)=>match+'; no '+rest.split(/\s*(?:,|\band\b|\bor\b|\bnor\b)\s*/i).filter(Boolean).join('; no ')):response;

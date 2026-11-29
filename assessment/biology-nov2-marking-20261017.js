@@ -41,7 +41,22 @@
     }
     return result;
   }
+  // Reject explicit repudiation of a complete stored answer, not scientific
+  // negatives or independently creditable partial ideas.
+  function deniesBiologyModel(q,value){
+    const canon=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?;:]+$/,'').trim();
+    const raw=canon(value);
+    const models=[q.modelAnswer,...(q.answer?.accepted||[])].filter(v=>typeof v==='string'&&v.trim()).map(canon);
+    if(models.includes(raw))return false;
+    const prefix=raw.match(/^(?:it is (?:not true|false|incorrect) that|not)\s+(.+)$/);
+    const suffix=raw.match(/^(.+?)\s+(?:(?:this|that|the above|the answer|this answer|my answer|the entire answer)\s+)?(?:is|was)\s+(?:wrong|incorrect|false)$/);
+    return [prefix?.[1],suffix?.[1]].some(v=>v&&models.includes(canon(v)));
+  }
   function grade(q,value){
+    if(deniesBiologyModel(q,value)){
+      const points=q.answer?.points||[];
+      return {credit:0,status:'Incorrect',matched:0,total:points.length,pointResults:points.map(()=>false),pointLabels:points.map(p=>p.label)};
+    }
     const response=normalize(value).replace(/\bmultiplied by\b/g,'x').replace(/\btimes\b/g,'x').replace(/\bdivided by\b/g,'/');
     const points=q.answer?.points||[];
     let pointResults=points.map(()=>false);
