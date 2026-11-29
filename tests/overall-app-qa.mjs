@@ -24,7 +24,7 @@ function forbid(source,label,token){if(source.includes(token)) failures.push({ty
 const rootSource=fs.readFileSync("index.html","utf8");
 const runtimeVersion=rootSource.match(/\/assets\/index-BLVOhKhN\.js\?v=([^"'<> ]+)/)?.[1];
 if(!runtimeVersion)failures.push({type:"root-runtime-unversioned"});
-const standaloneShells=new Set(["study/maths/higher-practice/index.html","notes/year9-latin-key-revision-20261120/index.html","study/maths/index.html","study/maths/learn/index.html","study/maths/practise/index.html","study/maths/progress/index.html","assessment/latin-oct17/practice/index.html","progress/weekly/index.html","pet/index.html","assessment/index.html","assessment/biology-cell-structure/index.html","assessment/biology-nov2/practice/index.html","preview/index.html","study/biology/school-notes/index.html","study/physics/mastery/index.html","notes/index.html","study/exam-practice/index.html","study/chemistry/exam-revision/index.html","study/chemistry/exam-revision/mock/index.html","assessment/french-nov26/index.html","study/latin/november-2026/index.html","study/latin/november-2026/nov23/index.html","rescue.html","scholar-marking-v8/index.html","emergency-backup.html","cloud-backup.html","encrypted-backup-restore.html","import-progress.html","restore-snow-owl.html","restore-snow-owl-level.html","mp-reallocation.html","saving-audit.html","content/practice-guides/french-future-tense.html"]);
+const standaloneShells=new Set(["study/maths/academic-review/index.html","study/maths/higher-practice/index.html","notes/year9-latin-key-revision-20261120/index.html","study/maths/index.html","study/maths/learn/index.html","study/maths/practise/index.html","study/maths/progress/index.html","assessment/latin-oct17/practice/index.html","progress/weekly/index.html","pet/index.html","assessment/index.html","assessment/biology-cell-structure/index.html","assessment/biology-nov2/practice/index.html","preview/index.html","study/biology/school-notes/index.html","study/physics/mastery/index.html","notes/index.html","study/exam-practice/index.html","study/chemistry/exam-revision/index.html","study/chemistry/exam-revision/mock/index.html","assessment/french-nov26/index.html","study/latin/november-2026/index.html","study/latin/november-2026/nov23/index.html","rescue.html","scholar-marking-v8/index.html","emergency-backup.html","cloud-backup.html","encrypted-backup-restore.html","import-progress.html","restore-snow-owl.html","restore-snow-owl-level.html","mp-reallocation.html","saving-audit.html","content/practice-guides/french-future-tense.html"]);
 const files=walk(root);
 const fileSet=new Set(files.map(rel));
 const html=files.filter(p=>p.endsWith(".html"));
@@ -32,6 +32,16 @@ const js=files.filter(p=>rel(p).startsWith("assets/")&&p.endsWith(".js"));
 
 for(const file of html){
   const r=rel(file),src=fs.readFileSync(file,"utf8");
+  // The academic-review route must be isolated, not a second student app.
+  if(r==="study/maths/academic-review/index.html"){
+    const scripts=[...src.matchAll(/<script\b[^>]*>/gi)].map(m=>m[0]);
+    if(scripts.length!==1||
+       !/^<script type="module" src="\/assets\/math-study\/daily-v31-qa-preview\.js">$/.test(scripts[0])||
+       !src.includes('ACADEMIC QA HOLD')||
+       !src.includes('?qa=1&amp;bank=upgraded')||
+       /index-BLVOhKhN|daily-v31-student|id="formal-maths"|__luxStore/.test(src))
+      failures.push({type:"invalid-isolated-maths-academic-review",file:r});
+  }
   const refs=[...src.matchAll(/(?:src|href)=["'](\/[^"'?#]+)(?:[?#][^"']*)?["']/g)].map(m=>m[1])
     .filter(x=>/^(\/assets\/|\/art\/|\/pet\/|\/content\/|\/__grok\/|\/app\.css$|\/favicon\.svg$)/.test(x));
   const missing=[...new Set(refs)].filter(x=>!fileSet.has(x.slice(1))&&!fileSet.has(x.slice(1).replace(/\/?$/,"/index.html")));
