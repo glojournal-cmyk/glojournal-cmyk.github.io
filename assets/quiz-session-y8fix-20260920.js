@@ -333,6 +333,41 @@ function reviewedMark(q, input, model) {
   const normal = s => plain(s).replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'').replace(/[μµ]/g,'u').replace(/\s+/g,'').toLowerCase();
   return mark(a.numericFinalForms.some(s=>normal(s)===normal(final)));
  }
+
+ // Audited two-component questions: numeric magnitude and classification/direction.
+ // Preserve their published mark totals and accept normal connecting prose.
+ if (a.checkFinalQuantity && /^(?:chem-y8-energy-changes-(?:profile-exo-apply|bond-calculation-apply|challenge)|phys-y8-moments-levers-direction-apply)$/.test(q.id)) {
+  const required=a.direction || (a.value<0?'exothermic':'endothermic');
+  const source=plain(text);
+  const qualifierPattern=/\b(?:exothermic|endothermic|anticlockwise|counterclockwise|clockwise)\b/gi;
+  const qualifiers=[...source.matchAll(qualifierPattern)].map(m=>m[0].toLowerCase());
+  const negated=/\b(?:not|never|isn't|isn’t|wrong|incorrect|false)\b/i.test(source);
+  const qualifierOK=!negated && qualifiers.length>0 && qualifiers.every(w=>w===required);
+  const terminal=/[\s,;:.]*(?:(?:so|therefore|hence)\s*,?\s*)?(?:(?:the\s+)?(?:reaction|moment|result|change)\s+is\s+)?(?:not\s+)?(?:exothermic|endothermic|clockwise|anticlockwise|counterclockwise)(?:\s+reaction)?[\s.!?]*$/i;
+  const leading=/^(?:exothermic|endothermic|clockwise|anticlockwise|counterclockwise)(?:\s+reaction)?[\s,;:]+/i;
+  const stripped=source.replace(terminal,'').replace(leading,'').trim();
+  const last=plain(stripped.split(/=|→|\n/).pop()).replace(/^(?:final\s+)?(?:answer|change|moment|result)\s*(?:is|:)\s*/i,'').replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'');
+  const m=last.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([A-Za-z·⋅\s]*)$/);
+  const unit=s=>s.replace(/[·⋅\s]/g,'');
+  let numericOK=false;
+  if(m&&!/\b(?:wrong|incorrect|false)\b/i.test(source)){
+   const u=unit(m[2]),n=Number(m[1]);
+   const expected=a.units.map(unit);
+   let factor=expected.includes(u)||(!u&&a.unitInPrompt)?1:null;
+   if(a.units.includes('kJ')&&u==='J')factor=.001;
+   if(a.units.includes('kJ')&&u==='MJ')factor=1000;
+   if(a.units.includes('kJ')&&u==='kilojoules')factor=1;
+   numericOK=factor!==null&&Math.abs(n*factor-a.value)<=Math.max(a.tolerance||0,1e-10);
+   // Reject inconsistent equality of bare numbers, including quantities with the same unit.
+   const segments=stripped.split('=').map(x=>x.trim());
+   if(segments.length>1){
+    const prior=segments.at(-2).match(/^([+-]?\d+(?:\.\d+)?)\s*([A-Za-z·⋅\s]*)$/);
+    if(prior&&(!prior[2].trim()||unit(prior[2])===u)&&Number(prior[1])!==n)numericOK=false;
+   }
+  }
+  const total=a.totalMarks||2, score=(numericOK?total-1:0)+(qualifierOK?1:0);
+  return {ok:score===total,score,total,model,accentOnly:false,errorKind:score===total?'none':score?'partial':'wrong'};
+ }
  if (!a.checkFinalQuantity) return null;
  const last = plain(text.split(/=|→|\n/).pop()).replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'');
  const required = a.direction || (/classif/i.test(q.prompt) ? (a.value<0 ? 'exothermic' : 'endothermic') : '');
