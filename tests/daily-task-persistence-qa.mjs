@@ -46,7 +46,7 @@ for(const token of [
   "function completedYear8ReviewEvidence(state)",
   "const recoveredYear8Review = completedYear8ReviewEvidence(state)",
   "const year8ReviewProgress = recoveredYear8Review ? 25",
-  'originalBumpDaily(subject === "french" ? "french-vocab" : "latin-vocab", 0)'
+  '&& canonicalComplete &&'
 ]) if(!wrapper.includes(token)) failures.push({type:"daily-completion-contract-regression",file:"wrapper",token});
 
 for(const token of [
@@ -60,7 +60,9 @@ if(session.includes("subject:\`latin\`,dailyId:\`study-session\`")) failures.pus
 
 for(const token of [
   "function H({title:e,kicker:t,items:n,repairItems:repairBank=[],subject:a,dailyId:c",
-  "c&&!Y._repair&&c!==`study-session`&&![`y8-practise`,`y8-mastery`].includes(c)&&E(c,1)"
+  "n.ok&&c&&!Y._repair&&Y.formal!==false",
+  "`french-vocab`,`latin-vocab`,`latin-standard`,`y8-standard-a`,`y8-standard-b`",
+  "has('recover')"
 ]) if(!quiz.includes(token)) failures.push({type:"daily-mastery-write-regression",file:"quiz",token});
 
 function migrateFixture(input){
