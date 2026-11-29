@@ -260,14 +260,14 @@
     return {credit,status:credit===1?'Correct':credit>0?'Partly correct':'Incorrect',matched,total};
   }
   function qa29ShortChem(q,value){
-    const clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+    const clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
     const raw=clean(value),accepted=q.answer.accepted.map(clean);
     if(!raw)return qa29Result(0);
     // A signed, complete final quantity, optionally preceded by working.
     const tail=raw.split('=').pop().trim();
-    const num=s=>/^[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)$/.test(s)?Number(s):null;
+    const num=s=>/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):null;
     if(QA29_MM.has(q.id)){
-      const distance=s=>{const m=s.match(/^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*(mm|cm)?$/);return m?Number(m[1])*(m[2]==='cm'?10:1):null};
+      const distance=s=>{const m=s.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(mm|cm)?$/);return m?Number(m[1])*(m[2]==='cm'?10:1):null};
       const expected=distance(accepted[0]),got=distance(tail);
       return qa29Result(+(got!==null&&expected!==null&&Math.abs(got-expected)<1e-9));
     }
@@ -276,13 +276,13 @@
       const got=num(tail);
       if(got!==null)return qa29Result(+(Math.abs(got-expected)<1e-9));
       // For unitless Rf only, allow a complete equivalent fraction.
-      if(/\\brf\\b/i.test(q.prompt)){
-        const f=tail.match(/^(\\d+(?:\\.\\d+)?)\\s*[/÷]\\s*(\\d+(?:\\.\\d+)?)$/);
+      if(/\brf\b/i.test(q.prompt)){
+        const f=tail.match(/^(\d+(?:\.\d+)?)\s*[/÷]\s*(\d+(?:\.\d+)?)$/);
         if(f&&Number(f[2])>0)return qa29Result(+(Math.abs(Number(f[1])/Number(f[2])-expected)<1e-9));
       }
     }
     if(q.id==='chem-schoolstyle-207'){
-      const items=raw.replace(/\\band\\b/g,' ').split(/[\\s,;/]+/).filter(Boolean).sort();
+      const items=raw.replace(/\band\b/g,' ').split(/[\s,;/]+/).filter(Boolean).sort();
       return qa29Result(+(items.join(',')==='a,c,d'));
     }
     const equivalents={
@@ -308,11 +308,13 @@
     }
     // Award only evidence supplied by the pupil. No prompt-context credit.
     const groups=q.answer.required||[];
-    if(!raw||/\\b(?:not|never|no|cannot|can't|don't|didn't|doesn't|isn't)\\b/i.test(raw)&&q.id!=='creusa-3-06')return qa29Result(0,groups.length||1);
+    if(!raw||/\b(?:not|never|no|cannot|can't|don't|didn't|doesn't|isn't)\b/i.test(raw)&&q.id!=='creusa-3-06')return qa29Result(0,groups.length||1);
     if(q.id==='creusa-3-06'){
-      const grief=/\\b(?:grief|sorrow|sadness|mourning)\\b/i.test(raw);
-      const move=/\\b(?:continue|carry on|move on|keep going)\\b/i.test(raw)&&!/\\b(?:not|never|cannot|can't|don't|shouldn't)\\s+(?:to\\s+)?(?:continue|carry on|move on|keep going)\\b/i.test(raw);
-      const resist=/\\b(?:not to|do not|don't|must not|should not|never)\\s+(?:give in|give up|surrender)(?:\\s+to)?\\s+(?:his\\s+)?(?:grief|sorrow|sadness)\\b/i.test(raw);
+      // Contradicting Creusa's instruction must not score for mentioning grief.
+      if(/\b(?:to|should|must)\s+(?:surrender|give in|give up)\s+(?:to\s+)?(?:his\s+)?(?:grief|sorrow|sadness)\b/i.test(raw)&&!/\b(?:not to|do not|don't|must not|should not|never)\s+(?:surrender|give in|give up)\b/i.test(raw))return qa29Result(0,2);
+      const grief=/\b(?:grief|sorrow|sadness|mourning)\b/i.test(raw);
+      const move=/\b(?:continue|carry on|move on|keep going)\b/i.test(raw)&&!/\b(?:not|never|cannot|can't|don't|shouldn't)\s+(?:to\s+)?(?:continue|carry on|move on|keep going)\b/i.test(raw);
+      const resist=/\b(?:not to|do not|don't|must not|should not|never)\s+(?:give in|give up|surrender)(?:\s+to)?\s+(?:his\s+)?(?:grief|sorrow|sadness)\b/i.test(raw);
       return qa29Result(+grief+ +(move||resist),2);
     }
     return qa29Result(groups.filter(group=>group.some(term=>termMatch(raw,term))).length,groups.length||1);
