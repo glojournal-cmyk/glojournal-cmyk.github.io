@@ -61,7 +61,7 @@ test('upgraded file picker is QA-only; never substitutes for the formal student 
  assert.ok(intake.includes('runtimeEligibleCount:0'));
  assert.ok(intake.includes('mathDailyEnabled:false'));
  assert.ok(intake.includes('academicQA:\'pending\''));
- assert.doesNotMatch(intake,/\\blocalStorage\\b|\\bsessionStorage\\b|\\bindexedDB\\b|bumpDaily|award\\(/);
+ assert.doesNotMatch(intake,/\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|bumpDaily|award\(/);
  const student=read('assets/math-study/daily-v31-student.js');
  assert.ok(student.includes("['qa','recover'"));
  assert.ok(!student.includes('upgraded-bank-intake.mjs'));
