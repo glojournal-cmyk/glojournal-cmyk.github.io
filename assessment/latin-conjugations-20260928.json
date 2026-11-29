@@ -130,7 +130,21 @@
           "saluta",
           "saluta-",
           "salūtā",
-          "salūtā-"
+          "salūtā-",
+          "salūta",
+          "salūtā",
+          "salutā",
+          "salutā",
+          "salūtā",
+          "salūta",
+          "salūtā",
+          "salūta-",
+          "salūtā-",
+          "salutā-",
+          "salutā-",
+          "salūtā-",
+          "salūta-",
+          "salūtā-"
         ],
         "normalization": {}
       },
@@ -151,7 +165,9 @@
           "time",
           "time-",
           "timē",
-          "timē-"
+          "timē-",
+          "timē",
+          "timē-"
         ],
         "normalization": {}
       },
@@ -191,7 +207,9 @@
           "inveni",
           "inveni-",
           "invenī",
-          "invenī-"
+          "invenī-",
+          "invenī",
+          "invenī-"
         ],
         "normalization": {}
       },
@@ -230,7 +248,14 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "salutatis",
-          "salūtātis"
+          "salūtātis",
+          "salūtatis",
+          "salūtātis",
+          "salutātis",
+          "salutātis",
+          "salūtātis",
+          "salūtatis",
+          "salūtātis"
         ],
         "normalization": {}
       },
@@ -249,7 +274,14 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "salutabant",
-          "salūtābant"
+          "salūtābant",
+          "salūtabant",
+          "salūtābant",
+          "salutābant",
+          "salutābant",
+          "salūtābant",
+          "salūtabant",
+          "salūtābant"
         ],
         "normalization": {}
       },
@@ -286,7 +318,14 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "timebamus",
-          "timēbāmus"
+          "timēbāmus",
+          "timēbamus",
+          "timēbāmus",
+          "timebāmus",
+          "timebāmus",
+          "timēbāmus",
+          "timēbamus",
+          "timēbāmus"
         ],
         "normalization": {}
       },
@@ -323,7 +362,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "mittebat",
-          "mittēbat"
+          "mittēbat",
+          "mittēbat"
         ],
         "normalization": {}
       },
@@ -360,7 +400,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "inveniebam",
-          "inveniēbam"
+          "inveniēbam",
+          "inveniēbam"
         ],
         "normalization": {}
       },
@@ -397,7 +438,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "faciebant",
-          "faciēbant"
+          "faciēbant",
+          "faciēbant"
         ],
         "normalization": {}
       },
@@ -416,7 +458,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "ambulamus",
-          "ambulāmus"
+          "ambulāmus",
+          "ambulāmus"
         ],
         "normalization": {}
       },
@@ -453,7 +496,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "scribis",
-          "scrībis"
+          "scrībis",
+          "scrībis"
         ],
         "normalization": {}
       },
@@ -472,7 +516,14 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "laborabant",
-          "labōrābant"
+          "labōrābant",
+          "labōrabant",
+          "labōrābant",
+          "laborābant",
+          "laborābant",
+          "labōrābant",
+          "labōrabant",
+          "labōrābant"
         ],
         "normalization": {}
       },
@@ -491,7 +542,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "monetis",
-          "monētis"
+          "monētis",
+          "monētis"
         ],
         "normalization": {}
       },
@@ -546,7 +598,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "terrebat",
-          "terrēbat"
+          "terrēbat",
+          "terrēbat"
         ],
         "normalization": {}
       },
@@ -583,7 +636,14 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "ducebat",
-          "dūcēbat"
+          "dūcēbat",
+          "dūcebat",
+          "dūcēbat",
+          "ducēbat",
+          "ducēbat",
+          "dūcēbat",
+          "dūcebat",
+          "dūcēbat"
         ],
         "normalization": {}
       },
@@ -602,7 +662,32 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "custodiebatis",
-          "custōdiēbātis"
+          "custōdiēbātis",
+          "custōdiēbatis",
+          "custōdiēbātis",
+          "custōdiebātis",
+          "custōdiebatis",
+          "custōdiebātis",
+          "custōdiēbātis",
+          "custōdiēbatis",
+          "custōdiēbātis",
+          "custodiēbātis",
+          "custodiēbatis",
+          "custodiēbātis",
+          "custodiebātis",
+          "custodiebātis",
+          "custodiēbātis",
+          "custodiēbatis",
+          "custodiēbātis",
+          "custōdiēbātis",
+          "custōdiēbatis",
+          "custōdiēbātis",
+          "custōdiebātis",
+          "custōdiebatis",
+          "custōdiebātis",
+          "custōdiēbātis",
+          "custōdiēbatis",
+          "custōdiēbātis"
         ],
         "normalization": {}
       },
@@ -621,7 +706,32 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "navigabas",
-          "nāvigābās"
+          "nāvigābās",
+          "nāvigābas",
+          "nāvigābās",
+          "nāvigabās",
+          "nāvigabas",
+          "nāvigabās",
+          "nāvigābās",
+          "nāvigābas",
+          "nāvigābās",
+          "navigābās",
+          "navigābas",
+          "navigābās",
+          "navigabās",
+          "navigabās",
+          "navigābās",
+          "navigābas",
+          "navigābās",
+          "nāvigābās",
+          "nāvigābas",
+          "nāvigābās",
+          "nāvigabās",
+          "nāvigabas",
+          "nāvigabās",
+          "nāvigābās",
+          "nāvigābas",
+          "nāvigābās"
         ],
         "normalization": {}
       },
@@ -642,7 +752,21 @@
           "iubebamus",
           "iubēbāmus",
           "jubebamus",
-          "jubēbāmus"
+          "jubēbāmus",
+          "iubēbamus",
+          "iubēbāmus",
+          "iubebāmus",
+          "iubebāmus",
+          "iubēbāmus",
+          "iubēbamus",
+          "iubēbāmus",
+          "jubēbamus",
+          "jubēbāmus",
+          "jubebāmus",
+          "jubebāmus",
+          "jubēbāmus",
+          "jubēbamus",
+          "jubēbāmus"
         ],
         "normalization": {}
       },
@@ -661,7 +785,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "sedebam",
-          "sedēbam"
+          "sedēbam",
+          "sedēbam"
         ],
         "normalization": {}
       },
@@ -954,7 +1079,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "mittebant",
-          "mittēbant"
+          "mittēbant",
+          "mittēbant"
         ],
         "normalization": {}
       },
@@ -973,7 +1099,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "inveniebant",
-          "inveniēbant"
+          "inveniēbant",
+          "inveniēbant"
         ],
         "normalization": {}
       },
@@ -992,7 +1119,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "faciebam",
-          "faciēbam"
+          "faciēbam",
+          "faciēbam"
         ],
         "normalization": {}
       },
@@ -1011,7 +1139,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "mittebant",
-          "mittēbant"
+          "mittēbant",
+          "mittēbant"
         ],
         "normalization": {}
       },
