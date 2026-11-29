@@ -77,6 +77,26 @@
   }
 
   mark=function(q,value){
+
+    // Two audited cell-structure rubrics: bind the DNA statement to the
+    // plasmids, and do not count structures explicitly described as absent.
+    if(q.id==='bio-cell-20261003-002'){
+      const clauses=String(value??'').normalize('NFKC').split(/[\n;.]|\bbut\b/i).filter(c=>c.trim()&&!/\b(?:not|never|wrong|incorrect|false|cannot|can't|isn't|aren't|no|without)\b/i.test(c));
+      const text=clauses.join('. ');
+      const named=clauses.some(c=>/^\s*plasmids?\s*$/i.test(c)||/\b(?:small\s+)?(?:rings|loops)\s+(?:are|are called|are known as)\s+plasmids?\b/i.test(c)||/\bplasmids?\s+(?:contain|carry|hold|are|consist)\b/i.test(c));
+      const material=/\bplasmids?\s+(?:(?:and\s+)?(?:contain|carry|hold|consist of|are made of)|are\s+(?:small\s+)?(?:rings|loops)\s+(?:of|containing))\s+(?:the\s+)?(?:DNA|genetic material|genes)\b/i.test(text)||/\bplasmids?\s*[.;]\s*they\s+(?:contain|carry|hold)\s+(?:DNA|genetic material|genes)\b/i.test(text)||/\b(?:DNA|genetic material|genes)\s+(?:is|are)\s+(?:contained\s+)?(?:in|within)\s+(?:the\s+)?plasmids?\b/i.test(text);
+      const pointResults=[named,material],matched=pointResults.filter(Boolean).length;
+      return {credit:matched/2,status:matched===2?'Correct':matched?'Partly correct':'Incorrect',matched,total:2,pointResults};
+    }
+    if(q.id==='bio-cell-20261114-077'){
+      const clauses=String(value??'').normalize('NFKC').split(/[.;\n]|\bbut\b/i).filter(c=>c.trim());
+      const terms=[/\b(?:cell(?:-surface| surface)?|plasma) membranes?\b/i,/\bcytoplasm\b/i,/\bribosomes?\b/i,/\b(?:DNA|genetic material)\b/i];
+      const neg=/\b(?:no|not|never|without|lack|lacks|missing|absent|wrong|incorrect|false|don't|doesn't|cannot|can't)\b/i;
+      const hits=terms.filter(term=>clauses.some(c=>term.test(c)&&!neg.test(c))&&!clauses.some(c=>term.test(c)&&neg.test(c)));
+      const matched=Math.min(2,hits.length),pointResults=[matched>=1,matched>=2];
+      return {credit:matched/2,status:matched===2?'Correct':matched?'Partly correct':'Incorrect',matched,total:2,pointResults};
+    }
+
     if(/^bio-cell-(?:20261003-(?:006|053|056|057|068|070)|20261114-(?:076|078|127|132))$/.test(q.id))return reviewedBioCalculation(q,value);
     if(String(q.id||'').startsWith('bio-school-')&&q.answer?.mode==='exact_or_equivalent'){
       const base=previous(q,value);
