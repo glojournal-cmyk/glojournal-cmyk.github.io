@@ -7,7 +7,13 @@ import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
 const DAY_MS=86400000;
-const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
+const fallbackFor=(state,date)=>{
+ if(date<'2026-10-19')return null;
+ try{
+  if(!['latin','french','biology','chemistry','physics'].every(s=>[8,9].every(y=>(getTopicCatalog(s,y)||[]).length)))return null;
+  return buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{});
+ }catch{return null;}
+};
 const dateAt=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*DAY_MS).toISOString().slice(0,10);
 function recoveryRows(state){
  const today=todayKey(),out=[];
@@ -165,7 +171,8 @@ function reclaimRedirectedRecovery(state){
 }
 function backfillDatedFocusEvidence(){
  const original=store.getState(),today=todayKey();
- let next=reclaimRedirectedRecovery(original);
+ // Untagged current-day answers cannot prove a missed-day assignment.
+ let next=original;
  for(let back=1;back<=2;back++){
    const date=dateAt(today,-back);
    const day=next.dailyLog?.[date];
@@ -183,7 +190,7 @@ function backfillDatedFocusEvidence(){
      const task=next.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
      if(!task||task.done||Number(task.progress)>=Number(task.target))continue;
      const matching=entries.filter(entry=>
-       matchesAssignedPracticeEvidence(entry,task,taskId));
+       entry.dailyTaskId===taskId&&matchesAssignedPracticeEvidence(entry,task,taskId));
      // Do not add old partial progress twice when it is already represented
      // by these saved historical answers.
      if(matching.length&&!next.recoveryTaskByDay?.[date]?.[taskId]&&Number(task.progress)>0){
