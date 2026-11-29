@@ -68,7 +68,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Where do you live?"
+          "Where do you live?",
+          "Where are you living?",
+          "Where do you reside?"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -113,7 +115,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "J’habite"
+          "J’habite",
+          "Je vis"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -274,7 +277,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Je voudrais habiter"
+          "Je voudrais habiter",
+          "J'aimerais habiter",
+          "Je voudrais vivre",
+          "J'aimerais vivre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -559,7 +565,9 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "in a town / city"
+          "in a town / city",
+          "In a town",
+          "In a city"
         ]
       },
       "stimulus": {
@@ -683,7 +691,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "à la montagne"
+          "à la montagne",
+          "Dans les montagnes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -728,7 +737,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "in the mountains"
+          "in the mountains",
+          "In the mountain region"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -773,7 +783,10 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "à la mer / au bord de la mer"
+          "à la mer / au bord de la mer",
+          "À la mer",
+          "Au bord de la mer",
+          "Près de la mer"
         ]
       },
       "stimulus": {
@@ -852,7 +865,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "à la campagne"
+          "à la campagne",
+          "En milieu rural"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -897,7 +911,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "in the countryside"
+          "in the countryside",
+          "In the country",
+          "In a rural area"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1119,7 +1135,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "près de"
+          "près de",
+          "Proche de",
+          "À proximité de"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1206,7 +1224,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "à côté de"
+          "à côté de",
+          "Juste à côté de"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1251,7 +1270,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "next to"
+          "next to",
+          "Beside",
+          "Right next to"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1420,7 +1441,9 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "in / inside"
+          "in / inside",
+          "In",
+          "Inside"
         ]
       },
       "stimulus": {
@@ -2468,7 +2491,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "in the United States"
+          "in the United States",
+          "In the USA",
+          "In the US",
+          "In the United States of America"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2690,7 +2716,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Dans ma famille, il y a … personnes."
+          "Dans ma famille, il y a … personnes.",
+          "Il y a … personnes dans ma famille",
+          "Ma famille compte … personnes"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2814,7 +2842,9 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "my father / my mother"
+          "my father / my mother",
+          "My dad / my mum",
+          "My dad / my mom"
         ]
       },
       "stimulus": {
@@ -3254,7 +3284,11 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "je suis fils / fille unique"
+          "je suis fils / fille unique",
+          "Je suis enfant unique",
+          "Je suis un enfant unique",
+          "Je suis fils unique",
+          "Je suis fille unique"
         ]
       },
       "stimulus": {
@@ -3291,7 +3325,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "I am an only child"
+          "I am an only child",
+          "I'm an only child",
+          "I am the only child"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3336,7 +3372,9 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "un copain / un ami"
+          "un copain / un ami",
+          "Un copain",
+          "Un ami"
         ]
       },
       "stimulus": {
@@ -3415,7 +3453,9 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "une copine / une amie"
+          "une copine / une amie",
+          "Une copine",
+          "Une amie"
         ]
       },
       "stimulus": {
@@ -3453,7 +3493,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "a female friend",
-          "female friend"
+          "female friend",
+          "A friend (female)",
+          "A woman friend"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3580,7 +3622,11 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "mon meilleur copain / ma meilleure copine"
+          "mon meilleur copain / ma meilleure copine",
+          "Mon meilleur ami",
+          "Ma meilleure amie",
+          "Mon meilleur copain",
+          "Ma meilleure copine"
         ]
       },
       "stimulus": {
@@ -3955,7 +4001,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "chatty"
+          "chatty",
+          "Talkative"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4137,7 +4184,10 @@
         "mode": "manual_review",
         "accepted": [
           "annoyed / agitated (describes how a person feels)",
-          "annoyed / agitated"
+          "annoyed / agitated",
+          "Annoyed",
+          "Agitated",
+          "Irritated"
         ]
       },
       "stimulus": {
@@ -4174,7 +4224,11 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "gentil / gentille / sympa"
+          "gentil / gentille / sympa",
+          "Gentil",
+          "Gentille",
+          "Sympa",
+          "Aimable"
         ]
       },
       "stimulus": {
@@ -4416,7 +4470,11 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "heureux / heureuse"
+          "heureux / heureuse",
+          "Heureux",
+          "Heureuse",
+          "Content",
+          "Contente"
         ]
       },
       "stimulus": {
@@ -4453,7 +4511,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "happy"
+          "happy",
+          "Glad",
+          "Pleased"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4634,7 +4694,10 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "naughty / mean"
+          "naughty / mean",
+          "Naughty",
+          "Mean",
+          "Unkind"
         ]
       },
       "stimulus": {
@@ -4671,7 +4734,10 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "mignon / mignonne"
+          "mignon / mignonne",
+          "Mignon",
+          "Mignonne",
+          "Adorable"
         ]
       },
       "stimulus": {
@@ -4750,7 +4816,9 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "moche"
+          "moche",
+          "Laid",
+          "Laide"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4929,7 +4997,14 @@
       "answer": {
         "mode": "manual_review",
         "accepted": [
-          "rigolo / rigolote"
+          "rigolo / rigolote",
+          "Rigolo",
+          "Rigolote",
+          "Drôle",
+          "Amusant",
+          "Amusante",
+          "Marrant",
+          "Marrante"
         ]
       },
       "stimulus": {
@@ -5182,7 +5257,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "relaxant"
+          "relaxant",
+          "Relaxante",
+          "Reposant",
+          "Reposante"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -5317,7 +5395,9 @@
         "mode": "manual_review",
         "accepted": [
           "annoying / irritating (describes a person or thing that causes annoyance)",
-          "annoying / irritating"
+          "annoying / irritating",
+          "Annoying",
+          "Irritating"
         ]
       },
       "stimulus": {
@@ -5999,7 +6079,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "quelquefois"
+          "quelquefois",
+          "Parfois",
+          "Des fois",
+          "De temps en temps"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6263,7 +6346,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "la mère de ma mère"
+          "la mère de ma mère",
+          "Ma grand-mère maternelle"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6308,7 +6392,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "my mum’s mum"
+          "my mum’s mum",
+          "My mother's mother",
+          "My maternal grandmother",
+          "My mom's mom"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6353,7 +6440,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "le fauteuil de papa"
+          "le fauteuil de papa",
+          "Le fauteuil de mon père"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6440,7 +6528,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "le vase préféré de maman"
+          "le vase préféré de maman",
+          "Le vase préféré de ma mère"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6485,7 +6574,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "mum’s favourite vase"
+          "mum’s favourite vase",
+          "My mother's favourite vase",
+          "My mom's favorite vase",
+          "My mum's favorite vase"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6530,7 +6622,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "le marteau de papa"
+          "le marteau de papa",
+          "Le marteau de mon père"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -6691,7 +6784,10 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "une boîte de trésor"
+          "une boîte de trésor",
+          "Un coffre au trésor",
+          "Une boîte à trésors",
+          "Un coffret à trésors"
         ],
         "normalization": {
           "ignoreCase": true,
