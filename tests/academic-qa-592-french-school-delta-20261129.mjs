@@ -387,4 +387,8 @@ const qs=JSON.parse(read("content/school-update-20260926/delta.json")).topics.fi
       "tu ne le paieras pas"
     ]
   }
-};let checks=0;for(const [id,c] of Object.entries(cases)){const q=qs.find(q=>q.id===id);if(!q)throw Error(id);for(const m of markers){for(const v of new Set([...q.answer.accepted,...c.positive]))for(const input of [v,v.toUpperCase(),v.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")]){if(!m(q,input,"french",{}).ok)throw Error(id+" refuses "+input);checks++;}for(const input of [...c.negative,"asdfgh"]){if(m(q,input,"french",{}).ok)throw Error(id+" accepts "+input);checks++;}}}console.log(JSON.stringify({questions:Object.keys(cases).length,checks}));
+};let checks=0;for(const [id,c] of Object.entries(cases)){const q=qs.find(q=>q.id===id);if(!q)throw Error(id);for(const m of markers){for(const v of new Set([...q.answer.accepted,...c.positive]))for(const input of [v,v.toUpperCase(),v.normalize("NFD").replace(/[\u0300-\u036f]/g,"")]){if(!m(q,input,"french",{}).ok)throw Error(id+" refuses "+input);checks++;}for(const input of [...c.negative,"asdfgh"]){if(m(q,input,"french",{}).ok)throw Error(id+" accepts "+input);checks++;}}}console.log(JSON.stringify({questions:Object.keys(cases).length,checks}));
+
+// Export only after all preceding assertions have passed.
+fs.mkdirSync("test-results",{recursive:true});
+fs.writeFileSync("test-results/academic-qa-592-french-school-delta.json",JSON.stringify({checks,rows:Object.keys(cases).map(questionId=>({questionId,source:"content/school-update-20260926/delta.json",disposition:"TARGETED_REGRESSION_PASS"}))},null,2)+"\n");

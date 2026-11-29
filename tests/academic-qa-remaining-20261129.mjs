@@ -810,7 +810,8 @@ for(const path of ["assessment/french-school-1.json","assessment/latin-conjugati
  if(q.answer.mode==='choice')for(const v of q.options||[])ck(grade(q,v).credit===(q.answer.accepted.includes(v)?1:0),q.id+' | option '+v);
  for(const v of languageWrongForms[q.id]||[])ck(grade(q,v).credit===0,q.id+' | incorrect person or tense '+v);
 }}
-assert.equal(checks-languageWholeStart,4401);
+// Four newly approved variants in fr-school-1-04, -05 and -10.
+assert.equal(checks-languageWholeStart,4405);
 console.log(JSON.stringify({languageWholeQuestions:234,languageWholeChecks:checks-languageWholeStart}));
 
 /* Evidence export, never a substitute for the 29 Nov source audit register. */

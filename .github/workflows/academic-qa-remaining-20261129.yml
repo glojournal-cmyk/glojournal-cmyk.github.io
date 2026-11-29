@@ -15,6 +15,9 @@ on:
       - 'content/topics/chem-*.json'
       - 'content/topics/fr-*.json'
       - 'content/question-banks/french-future-tense-complete.json'
+      - 'content/school-update-20260919/runtime-*.txt'
+      - 'content/school-update-20260926/delta.json'
+      - 'tests/academic-qa-592-french-*.mjs'
       - 'tests/academic-qa-592-french-groups-20261129.mjs'
       - 'tests/academic-qa-592-french-y8-20261129.mjs'
       - 'tests/academic-qa-592-french-y8-more-20261129.mjs'
@@ -37,8 +40,6 @@ jobs:
         env:
           QA_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node tests/academic-qa-remaining-20261129.mjs
-      - name: Reconcile 72 original issue groups against source-backed test evidence
-        run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
       - name: Verify finding-related tests for 53 science candidate IDs
         run: node tests/academic-qa-592-science-groups-20261129.mjs
       - name: Verify historical French candidate IDs and mirrored answer banks
@@ -47,10 +48,16 @@ jobs:
         run: node tests/academic-qa-592-french-y8-20261129.mjs
       - name: Verify further French translation and reflexive alternatives
         run: node tests/academic-qa-592-french-y8-more-20261129.mjs
+      - name: Verify french-y9-more regression
         run: node tests/academic-qa-592-french-y9-more-20261129.mjs
+      - name: Verify french-school-delta regression
         run: node tests/academic-qa-592-french-school-delta-20261129.mjs
+      - name: Verify french-school-bundle regression
         run: node tests/academic-qa-592-french-school-bundle-20261129.mjs
+      - name: Verify french-final-followup regression
         run: node tests/academic-qa-592-french-final-followup-20261129.mjs
+      - name: Reconcile 72 original issue groups against all source-backed test evidence
+        run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
       - name: Upload source-backed question evidence
         uses: actions/upload-artifact@v4
         with:
@@ -64,6 +71,11 @@ jobs:
             test-results/academic-qa-592-french-groups.json
             test-results/academic-qa-592-french-y8.json
             test-results/academic-qa-592-french-y8-more.json
+            test-results/academic-qa-592-french-y9-more.json
+            test-results/academic-qa-592-french-school-delta.json
+            test-results/academic-qa-592-french-school-bundle.json
+            test-results/academic-qa-592-french-final-followup.json
+            test-results/academic-qa-french-reconciliation.json
           if-no-files-found: error
       - name: Verify all Biology cell-structure model answers and balanced mocks
         run: node tests/biology-cell-structure-qa.cjs
