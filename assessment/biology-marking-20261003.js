@@ -97,6 +97,29 @@
     const suffix=raw.match(/^(.+?)\s+(?:(?:this|that|the above|the answer|this answer|my answer|the entire answer)\s+)?(?:is|was)\s+(?:wrong|incorrect|false)$/);
     return [prefix?.[1],suffix?.[1]].some(v=>v&&models.includes(canon(v)));
   }
+  // Narrow reviewed mark-point clauses for calculation/mixed rubrics.
+  const reviewedCellNumericPoints={"121":[["400","×400","400 times","10 × 40 = 400","10 × 40 = ×400","Total magnification = 10 × 40 = ×400"],["eyepiece × objective","eyepiece magnification × objective magnification","Eyepiece magnification is multiplied by objective magnification","Multiply eyepiece magnification by objective magnification"]],"122":[["15000 µm","15 mm = 15000 µm","15 mm equals 15000 µm","15000 / 25 = 600"],["600","×600","600 times","15000 / 25 = 600","Magnification is 15000 / 25 = ×600"]],"128":[["6000 µm","6 mm = 6000 µm","6 mm equals 6000 micrometres"],["3000","×3000","3000 times","6000 / 2 = 3000","Magnification = 6000 / 2 = ×3000"],["Both sizes must be in the same units","The units must match","Image size and actual size must use the same units when finding a ratio","The units cancel to give a unitless ratio"]],"133":[["4 doublings","four doublings","60 / 15 = 4","There are four doublings in 60 minutes","The population after four doublings is 16 bacteria"],["16","16 bacteria","2^4 = 16","The population after four doublings is 16 bacteria"]],"137":[["5 mm","Radius = 5 mm","The radius is 10 / 2 = 5 mm","10 / 2 = 5 mm"],["78.5 mm²","Area = 78.5 mm²","3.14 × 5² = 78.5 mm²","Area = 3.14 × 5² = 78.5 mm²"]],"139":[["6 doublings","six doublings","120 / 20 = 6","120 / 20 gives six doublings"],["64","factor = 64","2^6 = 64","The factor is 2^6 = 64","64 times"],["3200","3200 bacteria","50 × 64 = 3200","50 × 64 = 3200 bacteria"]],"141":[["X = 9 mm","Disc X has radius 9 mm","X radius = 9 mm","X: 18 / 2 = 9 mm"],["Y = 6 mm","Disc Y has radius 6 mm","Y radius = 6 mm","Y: 12 / 2 = 6 mm"],["Disc X has the larger inhibition zone, so it inhibits growth more in this test","X inhibits growth more because its inhibition zone is larger","X has a larger inhibition zone","Disc X has the larger clear zone"]],"144":[["7 mm","Radius = 7 mm","Radius = 14 / 2 = 7 mm"],["154.0 mm²","154 mm²","Area = 154.0 mm²","Area = 3.142 × 7² = 154.0 mm² to one decimal place","3.142 × 7² = 154.0 mm²"],["Repeat measurements and calculate the mean to reduce random error","Repeats reduce random error","Repeating and averaging reduces random error","Calculate the mean of repeated measurements","Repeats help identify anomalies and calculate a mean"]],"005":[["10","10:1","10 times","20 / 2 = 10","Size ratio = 20 / 2 = 10","The ratio is 10:1"],["one order of magnitude","one order of magnitude larger","1 order of magnitude","1 order of magnitude larger","The animal cell is one order of magnitude larger"]],"010":[["0.3 µm","Q = 0.3 µm","Q is 0.3 micrometres","300 nm = 0.3 µm"],["100","100:1","100 times","P:Q = 100","P:Q = 100:1","30 / 0.3 = 100"],["two orders of magnitude","2 orders of magnitude","two orders of magnitude larger","P is two orders of magnitude larger"]],"058":[["36000 µm","36 mm = 36000 µm","Convert 36 mm to 36000 micrometres","36000 / 18","36000 / 18 = 2000"],["36000 / 18","36 / 0.018","Divide image size by actual size: 36000 / 18","36000 µm / 18 µm","36000 / 18 = 2000"],["2000","×2000","2000 times","Magnification = 2000","Magnification = ×2000","36000 / 18 = 2000"]],"066":[["64","64 bacteria","The population is 64 bacteria","2^6 = 64","2^6 = 64 bacteria"],["sufficient nutrients","enough nutrients","suitable temperature","constant division rate","constant division time","unchanged division time","No bacteria die","Assume sufficient nutrients and a suitable temperature / unchanged division time"]],"069":[["7 doublings","seven doublings","128 = 2^7","128 = 2^7, so seven doublings","2^7 = 128"],["210 minutes","210 min","7 × 30 = 210 minutes","Time = 7 x 30 = 210 minutes"],["3.5 hours","3.5 h","3 hours 30 minutes","210 / 60 = 3.5 hours","Time = 3.5 hours"]],"073":[["10","10:1","10 times","15 / 1.5 = 10","15 / 1.5 = 10, so the size ratio is 10:1"],["one order of magnitude","1 order of magnitude","one order of magnitude larger","The animal cell is one order of magnitude larger"]],"079":[["40","40 times","40:1","48 / 1.2 = 40","Cell A is 40 times as wide as B"],["no nucleus","no membrane-bound nucleus","DNA is not enclosed in a nucleus","A bacterium has genetic material without a membrane-bound nucleus","Genetic material is free in the cytoplasm"],["circular DNA","a circular DNA loop","A bacterium has a main circular loop of DNA","a main circular loop of DNA","DNA forms a circular loop"]],"081":[["2.5 µm","The width is 2.5 micrometres"],["2500 nm","The width is 2500 nanometres"],["2.5 × 10^-6 m","2.5e-6 m","The width is 2.5 × 10^-6 metres"]]};
+  function markReviewedCellNumeric(q,value){
+    const supers={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+    const canon=v=>String(v??'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,x=>'^'+[...x].map(k=>supers[k]).join('')).normalize('NFKC').toLowerCase().replace(/[μµ]/g,'u').replace(/[−–]/g,'-').replace(/[’‘]/g,"'").replace(/\bmicromet(?:re|er)s?\b/g,'um').replace(/\bmillimet(?:re|er)s?\b/g,'mm').replace(/\bnanomet(?:re|er)s?\b/g,'nm').replace(/\bmet(?:re|er)s?\b/g,'m').replace(/(?<=\d),(?=\d{3}\b)/g,'').replace(/÷/g,'/').replace(/(?<=\d)\s*[x×*]\s*(?=[\d.])/g,' × ').replace(/\s*([=/:^])\s*/g,'$1').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+    const clauses=String(value??'').trim().split(/[;\n]+|(?<=[.!?])\s+/).filter(x=>x.trim());
+    const positives=new Set(),denied=new Set();
+    for(let i=0;i<clauses.length;i++){
+      const clause=canon(clauses[i]),next=canon(clauses[i+1]||'');
+      const p=clause.match(/^(?:not|it is (?:not true|false|incorrect) that)\s+(.+)$/);
+      const n=clause.match(/^(.+?)\s+(?:is|was)\s+(?:wrong|incorrect|false)$/);
+      if(p||n){denied.add(canon((p||n)[1]));continue;}
+      if(/^(?:(?:this|that|the above|the answer|this answer)\s+)?(?:is|was)\s+(?:wrong|incorrect|false)$/.test(next)){denied.add(clause);i++;continue;}
+      positives.add(clause);
+    }
+    const forms=reviewedCellNumericPoints[q.id.slice(-3)];
+    const pointResults=forms.map((a,i)=>{
+      const allowed=new Set([...a,q.answer.points[i].label].map(canon));
+      return [...positives].some(x=>allowed.has(x))&&![...denied].some(x=>allowed.has(x));
+    });
+    const matched=pointResults.filter(Boolean).length,total=pointResults.length;
+    return {credit:matched/total,status:matched===total?'Correct':matched?'Partly correct':'Incorrect',matched,total,pointResults,pointLabels:q.answer.points.map(p=>p.label)};
+  }
   mark=function(q,value){
     if(q.answer?.mode==='biology_rubric'){
     if(deniesBiologyModel(q,value)){
@@ -110,6 +133,7 @@
 
     // Two audited cell-structure rubrics: bind the DNA statement to the
     // plasmids, and do not count structures explicitly described as absent.
+    if(/^bio-cell-(?:20261003-(?:005|010|058|066|069)|20261114-(?:073|079|081|121|122|128|133|137|139|141|144))$/.test(q.id))return markReviewedCellNumeric(q,value);
     if(q.id==='bio-cell-20261003-002'){
       const clauses=String(value??'').normalize('NFKC').split(/[\n;.]|\bbut\b/i).filter(c=>c.trim()&&!/\b(?:not|never|wrong|incorrect|false|cannot|can't|isn't|aren't|no|without)\b/i.test(c));
       const text=clauses.join('. ');
