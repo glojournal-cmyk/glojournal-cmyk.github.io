@@ -19,3 +19,4 @@ jobs:
           node-version: '22'
       - run: node tests/higher-maths-150-candidate-20261129.mjs
       - run: node tests/higher-maths-render-20261129.mjs
+      - run: node tests/higher-maths-versioned-credit-20261129.mjs
