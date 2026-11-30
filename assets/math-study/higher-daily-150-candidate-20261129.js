@@ -634,7 +634,7 @@ const sets = [
   ]
 ];
 export function candidateAssignment(day, activationDay) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day||'') || !/^\\d{4}-\\d{2}-\\d{2}$/.test(activationDay||'')) return [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day||'') || !/^\d{4}-\d{2}-\d{2}$/.test(activationDay||'')) return [];
   const a=Date.parse(activationDay+'T00:00:00Z'), b=Date.parse(day+'T00:00:00Z');
   if(!Number.isFinite(a)||!Number.isFinite(b)||new Date(a).toISOString().slice(0,10)!==activationDay||new Date(b).toISOString().slice(0,10)!==day)return [];
   const index=(b-a)/86400000;
