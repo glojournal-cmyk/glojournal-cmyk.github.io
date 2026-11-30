@@ -189,7 +189,12 @@
             "the energy required to change the state of 1 kg of a substance without a change in temperature",
             "the energy transferred to change the state of one kilogram of a substance without changing its temperature",
             "energy transferred per kilogram during a change of state at constant temperature",
-            "the energy needed to change the state of 1 kg of a substance at constant temperature"
+            "the energy needed to change the state of 1 kg of a substance at constant temperature",
+            "The energy needed to change the state of 1 kg of a substance without changing its temperature.",
+            "the energy required to change 1 kg of a substance from one state to another without a change in temperature",
+            "energy needed to change the state of 1 kg of a substance with no change in temperature",
+            "the amount of energy needed to change the state of one kilogram of a substance without changing its temperature",
+            "energy required to change the state of 1 kg of a substance at a constant temperature"
           ],
           "compact": false
         }
@@ -316,7 +321,11 @@
             "E=mL",
             "E=Lm",
             "E=m*L",
-            "E=L*m"
+            "E=L*m",
+            "E = m x L",
+            "energy = mass x specific latent heat",
+            "energy for a change of state = mass × specific latent heat",
+            "energy transferred = mass x specific latent heat"
           ],
           "prose": [
             "energy equals mass times specific latent heat",
@@ -360,7 +369,11 @@
         ],
         "reviewedEquivalents": [
           "E=mL",
-          "energy = mass × specific latent heat"
+          "energy = mass × specific latent heat",
+          "E = m × L",
+          "energy transferred = mass × specific latent heat",
+          "E = m x L",
+          "energy for a change of state = mass × specific latent heat"
         ]
       },
       "stimulus": {
@@ -406,7 +419,11 @@
             "E=mL",
             "E=Lm",
             "E=m*L",
-            "E=L*m"
+            "E=L*m",
+            "E = m x L",
+            "energy = mass x specific latent heat",
+            "energy for a change of state = mass × specific latent heat",
+            "energy transferred = mass x specific latent heat"
           ],
           "prose": [
             "energy equals mass times specific latent heat",
@@ -538,11 +555,17 @@
             "J/kg",
             "J kg^-1",
             "J kg-1",
-            "J/kg^1"
+            "J/kg^1",
+            "J/kg (joules per kilogram)",
+            "joules per kilogram (J/kg)",
+            "Jkg^-1",
+            "Jkg⁻¹",
+            "joules/kilogram"
           ],
           "prose": [
             "joules per kilogram",
-            "joule per kilogram"
+            "joule per kilogram",
+            "J per kg"
           ],
           "compact": false
         }
@@ -624,11 +647,17 @@
             "J/kg",
             "J kg^-1",
             "J kg-1",
-            "J/kg^1"
+            "J/kg^1",
+            "J/kg (joules per kilogram)",
+            "joules per kilogram (J/kg)",
+            "Jkg^-1",
+            "Jkg⁻¹",
+            "joules/kilogram"
           ],
           "prose": [
             "joules per kilogram",
-            "joule per kilogram"
+            "joule per kilogram",
+            "J per kg"
           ],
           "compact": false
         }
@@ -835,7 +864,11 @@
             "energy required to melt one kilogram of a substance at constant temperature",
             "energy transferred per kilogram when a substance changes between solid and liquid at constant temperature",
             "the energy released when 1 kg of a liquid freezes at constant temperature",
-            "specific latent heat for the solid to liquid or liquid to solid change"
+            "specific latent heat for the solid to liquid or liquid to solid change",
+            "The energy needed to change 1 kg of a substance from solid to liquid without a change in temperature.",
+            "the energy needed to melt 1 kg of a substance without changing its temperature",
+            "energy required to melt 1 kg of a solid at constant temperature",
+            "the energy needed to change the state of 1 kg of a substance from solid to liquid at constant temperature"
           ],
           "compact": false
         }
@@ -1044,7 +1077,11 @@
             "energy required to convert one kilogram of liquid to gas at constant temperature",
             "energy transferred per kilogram when a substance changes between liquid and gas at constant temperature",
             "the energy released when 1 kg of a gas condenses at constant temperature",
-            "specific latent heat for the liquid to gas or gas to liquid change"
+            "specific latent heat for the liquid to gas or gas to liquid change",
+            "The energy needed to change 1 kg of a substance from liquid to gas without a change in temperature.",
+            "the energy needed to boil 1 kg of a liquid without changing its temperature",
+            "energy required to evaporate 1 kg of a liquid at constant temperature",
+            "the energy needed to change the state of 1 kg of a substance from liquid to gas at constant temperature"
           ],
           "compact": false
         }

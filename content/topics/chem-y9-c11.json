@@ -1809,15 +1809,32 @@
             "single bond",
             "single",
             "C–C",
-            "C-C"
+            "C-C",
+            "a single bond",
+            "single covalent bond",
+            "a single covalent bond",
+            "C-C single bond",
+            "a C–C single bond",
+            "carbon-carbon single bond",
+            "a carbon-carbon single bond",
+            "C–C single bond"
           ],
           [
             "one",
-            "1"
+            "1",
+            "one bromine atom",
+            "one each",
+            "one bromine atom each",
+            "1 each",
+            "one bromine atom on each carbon"
           ],
           [
             "C2H4Br2",
-            "C₂H₄Br₂"
+            "C₂H₄Br₂",
+            "CH2BrCH2Br",
+            "BrCH2CH2Br",
+            "C2H4Br2 (1,2-dibromoethane)",
+            "C₂H₄Br₂ (dibromoethane)"
           ]
         ],
         "totalMarks": 3,

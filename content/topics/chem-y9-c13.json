@@ -107,7 +107,9 @@
         "totalMarks": 1,
         "modelAnswer": "how quickly reactants are used up or products are formed",
         "strictScienceForms": {
-          "notation": [],
+          "notation": [
+            "rate = amount of reactant used or product formed / time"
+          ],
           "prose": [
             "how quickly reactants are used up or products are formed",
             "change in quantity of a reactant or product per unit time",
@@ -121,7 +123,15 @@
             "amount of reactant used per second",
             "change in quantity of reactant or product per unit time",
             "amount of product formed per second",
-            "amount of reactant consumed per second"
+            "amount of reactant consumed per second",
+            "The change in concentration of a reactant or product in a given time",
+            "how fast a reactant is used up or a product is formed",
+            "how fast reactants are used up or products are formed",
+            "the amount of reactant used or product formed per unit time",
+            "amount of reactant used up or product formed per unit time",
+            "the change in the amount of reactant or product per unit time",
+            "how quickly a reaction happens",
+            "the speed at which reactants are used up or products are formed"
           ],
           "compact": false
         }
@@ -197,7 +207,9 @@
         "totalMarks": 1,
         "modelAnswer": "how quickly reactants are used up or products are formed",
         "strictScienceForms": {
-          "notation": [],
+          "notation": [
+            "rate = amount of reactant used or product formed / time"
+          ],
           "prose": [
             "how quickly reactants are used up or products are formed",
             "change in quantity of a reactant or product per unit time",
@@ -211,7 +223,15 @@
             "amount of reactant used per second",
             "change in quantity of reactant or product per unit time",
             "amount of product formed per second",
-            "amount of reactant consumed per second"
+            "amount of reactant consumed per second",
+            "The change in concentration of a reactant or product in a given time",
+            "how fast a reactant is used up or a product is formed",
+            "how fast reactants are used up or products are formed",
+            "the amount of reactant used or product formed per unit time",
+            "amount of reactant used up or product formed per unit time",
+            "the change in the amount of reactant or product per unit time",
+            "how quickly a reaction happens",
+            "the speed at which reactants are used up or products are formed"
           ],
           "compact": false
         }
@@ -341,7 +361,14 @@
             "rate = amount of reactant used / time",
             "rate=amount of product formed/time",
             "rate=amount of reactant used/time",
-            "rate=amount of reactant consumed/time"
+            "rate=amount of reactant consumed/time",
+            "mean rate = quantity of reactant used or product formed / time taken",
+            "mean rate = quantity of reactant or product / time taken",
+            "mean rate of reaction = quantity of product formed ÷ time taken",
+            "mean rate = quantity of reactant used ÷ time taken",
+            "mean rate = change in quantity / time taken",
+            "rate = quantity of reactant used or product formed / time",
+            "rate = amount of product formed ÷ time"
           ],
           "prose": [
             "quantity of reactant used or product formed divided by time",
@@ -431,7 +458,14 @@
             "rate = amount of reactant used / time",
             "rate=amount of product formed/time",
             "rate=amount of reactant used/time",
-            "rate=amount of reactant consumed/time"
+            "rate=amount of reactant consumed/time",
+            "mean rate = quantity of reactant used or product formed / time taken",
+            "mean rate = quantity of reactant or product / time taken",
+            "mean rate of reaction = quantity of product formed ÷ time taken",
+            "mean rate = quantity of reactant used ÷ time taken",
+            "mean rate = change in quantity / time taken",
+            "rate = quantity of reactant used or product formed / time",
+            "rate = amount of product formed ÷ time"
           ],
           "prose": [
             "quantity of reactant used or product formed divided by time",
@@ -564,12 +598,17 @@
           "notation": [
             "g/s",
             "g s^-1",
-            "g s-1"
+            "g s-1",
+            "grams/second",
+            "g/sec",
+            "gs^-1",
+            "gs⁻¹"
           ],
           "prose": [
             "grams per second",
             "gram per second",
-            "grams per second for a suitable mass-change experiment"
+            "grams per second for a suitable mass-change experiment",
+            "g per s"
           ],
           "compact": false
         }
@@ -649,12 +688,17 @@
           "notation": [
             "g/s",
             "g s^-1",
-            "g s-1"
+            "g s-1",
+            "grams/second",
+            "g/sec",
+            "gs^-1",
+            "gs⁻¹"
           ],
           "prose": [
             "grams per second",
             "gram per second",
-            "grams per second for a suitable mass-change experiment"
+            "grams per second for a suitable mass-change experiment",
+            "g per s"
           ],
           "compact": false
         }
@@ -783,12 +827,17 @@
             "cm^3 s^-1",
             "cm3 s-1",
             "cm^3 s-1",
-            "cm3 s^-1"
+            "cm3 s^-1",
+            "cm³ per second",
+            "cm^3 per second",
+            "cubic centimetres/second",
+            "cm³/sec"
           ],
           "prose": [
             "cubic centimetres per second",
             "cubic centimeters per second",
-            "cubic centimetres per second for a suitable gas-volume experiment"
+            "cubic centimetres per second for a suitable gas-volume experiment",
+            "cm3 per second"
           ],
           "compact": false
         }
@@ -872,12 +921,17 @@
             "cm^3 s^-1",
             "cm3 s-1",
             "cm^3 s-1",
-            "cm3 s^-1"
+            "cm3 s^-1",
+            "cm³ per second",
+            "cm^3 per second",
+            "cubic centimetres/second",
+            "cm³/sec"
           ],
           "prose": [
             "cubic centimetres per second",
             "cubic centimeters per second",
-            "cubic centimetres per second for a suitable gas-volume experiment"
+            "cubic centimetres per second for a suitable gas-volume experiment",
+            "cm3 per second"
           ],
           "compact": false
         }
@@ -1002,7 +1056,15 @@
           "particles must collide with sufficient energy to overcome the activation energy",
           "the particles have enough energy to react when they collide",
           "collision energy is greater than or equal to activation energy",
-          "collision energy is at least the activation energy"
+          "collision energy is at least the activation energy",
+          "The particles must collide with at least the activation energy",
+          "they must collide with energy greater than or equal to the activation energy",
+          "they must collide with enough energy to overcome the activation energy",
+          "the particles must have at least the activation energy",
+          "particles must collide with energy equal to or greater than the activation energy",
+          "the energy of the collision must be at least the activation energy",
+          "collide with at least the activation energy",
+          "energy greater than or equal to the activation energy"
         ],
         "exactScienceResponse": true
       },
@@ -1077,7 +1139,15 @@
           "particles must collide with sufficient energy to overcome the activation energy",
           "the particles have enough energy to react when they collide",
           "collision energy is greater than or equal to activation energy",
-          "collision energy is at least the activation energy"
+          "collision energy is at least the activation energy",
+          "The particles must collide with at least the activation energy",
+          "they must collide with energy greater than or equal to the activation energy",
+          "they must collide with enough energy to overcome the activation energy",
+          "the particles must have at least the activation energy",
+          "particles must collide with energy equal to or greater than the activation energy",
+          "the energy of the collision must be at least the activation energy",
+          "collide with at least the activation energy",
+          "energy greater than or equal to the activation energy"
         ],
         "exactScienceResponse": true
       },

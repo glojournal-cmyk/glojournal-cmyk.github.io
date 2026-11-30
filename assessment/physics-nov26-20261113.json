@@ -7158,7 +7158,13 @@
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "Add and divide the three results: (20 + 22 + 21) / 3. The mean temperature fall is 21°C."
+              "Add and divide the three results: (20 + 22 + 21) / 3. The mean temperature fall is 21°C.",
+              "(20+22+21)/3 = 21°C",
+              "(20+22+21)/3 = 21 degrees C",
+              "(20 + 22 + 21) / 3 = 63 / 3 = 21 °C",
+              "mean = (20 + 22 + 21) ÷ 3 = 21°C",
+              "(20+22+21)/3 = 21 degrees Celsius",
+              "The mean is (20 + 22 + 21) / 3 = 21°C."
             ],
             "points": [
               {
@@ -7205,7 +7211,13 @@
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "The temperature decrease is 80 - 60 = 20°C. Divide the temperature decrease by elapsed time, 20 / 10. The mean cooling rate is 2°C/min."
+              "The temperature decrease is 80 - 60 = 20°C. Divide the temperature decrease by elapsed time, 20 / 10. The mean cooling rate is 2°C/min.",
+              "80 - 60 = 20°C, 20 / 10 = 2°C/min",
+              "80 - 60 = 20°C. 20 ÷ 10 = 2 °C per min",
+              "80 - 60 = 20 degrees C; 20/10 = 2 degrees C/min",
+              "80 − 60 = 20 °C; 20 / 10 = 2 °C per minute",
+              "Temperature drop = 80 - 60 = 20°C. Rate = 20 / 10 = 2°C/min.",
+              "80-60=20, 20/10 = 2 degrees C per minute"
             ],
             "points": [
               {
@@ -7261,7 +7273,11 @@
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "Subtract the temperatures, 68.4 - 60.3. The difference is 8.1°C. Bubble wrap insulates better because it keeps the higher temperature."
+              "Subtract the temperatures, 68.4 - 60.3. The difference is 8.1°C. Bubble wrap insulates better because it keeps the higher temperature.",
+              "68.4 - 60.3 = 8.1 degrees C. Bubble wrap is the better insulator because it keeps the water at a higher temperature.",
+              "68.4 − 60.3 = 8.1°C; bubble wrap is better because the water stays hotter",
+              "68.4 - 60.3 = 8.1°C. Bubble wrap is better because the temperature stayed higher.",
+              "68.4 - 60.3 = 8.1 °C. Bubble wrap is the better insulator because the water stayed warmer."
             ],
             "points": [
               {

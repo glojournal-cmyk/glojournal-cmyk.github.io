@@ -1936,7 +1936,12 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "atomic number"
+          "atomic number",
+          "proton number",
+          "atomic (proton) number",
+          "proton (atomic) number",
+          "increasing atomic number",
+          "the atomic number"
         ],
         "exactScienceResponse": true
       },

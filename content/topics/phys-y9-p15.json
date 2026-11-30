@@ -311,7 +311,12 @@
             "ΔEp=mgΔh",
             "GPE=mgh",
             "ΔGPE=mgΔh",
-            "Ep=m*g*h"
+            "Ep=m*g*h",
+            "E_p = mgh",
+            "GPE = m × g × h",
+            "gravitational potential energy = mass × gravitational field strength × height",
+            "GPE = mass × gravitational field strength × height",
+            "gravitational potential energy = mass x gravitational field strength x height"
           ],
           "prose": [
             "gravitational potential energy equals mass times gravitational field strength times height change",
@@ -357,7 +362,11 @@
           "Ep=mgh",
           "Eₚ=mgΔh",
           "GPE=mgh",
-          "change in GPE = mass × gravitational field strength × change in height"
+          "change in GPE = mass × gravitational field strength × change in height",
+          "E_p = mgh",
+          "GPE = m × g × h",
+          "Ep = m × g × h",
+          "gravitational potential energy = mass × gravitational field strength × height"
         ]
       },
       "stimulus": {
@@ -405,7 +414,12 @@
             "ΔEp=mgΔh",
             "GPE=mgh",
             "ΔGPE=mgΔh",
-            "Ep=m*g*h"
+            "Ep=m*g*h",
+            "E_p = mgh",
+            "GPE = m × g × h",
+            "gravitational potential energy = mass × gravitational field strength × height",
+            "GPE = mass × gravitational field strength × height",
+            "gravitational potential energy = mass x gravitational field strength x height"
           ],
           "prose": [
             "gravitational potential energy equals mass times gravitational field strength times height change",
@@ -611,7 +625,9 @@
         "modelAnswer": "gravitational force per unit mass",
         "totalMarks": 1,
         "strictScienceForms": {
-          "notation": [],
+          "notation": [
+            "force per unit mass (N/kg)"
+          ],
           "prose": [
             "gravitational force per unit mass",
             "force per unit mass measured in newtons per kilogram",
@@ -621,7 +637,14 @@
             "the weight of an object divided by its mass",
             "gravitational force per kilogram",
             "weight per kilogram",
-            "gravitational force acting on a unit mass"
+            "gravitational force acting on a unit mass",
+            "the force per kilogram",
+            "force per kilogram",
+            "the gravitational force on each kilogram",
+            "the force acting per unit mass due to gravity",
+            "the gravitational force acting per kilogram of mass",
+            "gravitational force per kg",
+            "the weight of 1 kg"
           ],
           "compact": false
         }
