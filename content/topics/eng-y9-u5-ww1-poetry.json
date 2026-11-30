@@ -76,7 +76,11 @@
           "language that creates a picture in the reader's mind or appeals to the senses",
           "language appealing to the senses",
           "language that creates a picture in the reader's mind",
-          "descriptive language creating a picture"
+          "descriptive language creating a picture",
+          "descriptive language that creates images",
+          "language that appeals to the senses",
+          "vivid descriptive language",
+          "words that create a picture for the reader"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -121,7 +125,12 @@
           "an implied comparison where one thing is presented as another",
           "a comparison without like or as",
           "a comparison in which one thing is described as another",
-          "a direct figurative comparison"
+          "a direct figurative comparison",
+          "a comparison saying something is something else",
+          "a comparison without using like or as",
+          "describing something as if it were something else",
+          "a direct comparison",
+          "saying one thing is another"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -216,7 +225,11 @@
           "giving human characteristics to non-human things",
           "attributing human qualities to an object or animal",
           "giving human qualities to an object",
-          "giving human qualities to something that is not human"
+          "giving human qualities to something that is not human",
+          "giving human qualities to objects",
+          "giving objects human traits",
+          "describing a non-human thing as if it were human",
+          "giving human feelings or actions to an object or idea"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -358,7 +371,12 @@
           "a shift in the poem's argument or mood",
           "a turn in thought or tone",
           "a turn in a poem",
-          "a shift in a poem"
+          "a shift in a poem",
+          "a turning point in a poem",
+          "a shift in tone or argument",
+          "a change in the poem's direction",
+          "a turn in thought in a sonnet",
+          "a shift in mood or argument within a poem"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -405,7 +423,11 @@
           "a sentence running from one line into the next without a strong pause",
           "when a phrase continues onto the next line without a pause",
           "when a sentence runs onto the next line",
-          "a sentence continuing past a line break"
+          "a sentence continuing past a line break",
+          "a line continuing onto the next without punctuation",
+          "a sentence that continues over a line break",
+          "when a line runs on without a pause",
+          "running a sentence over the end of a line"
         ],
         "normalization": {
           "ignoreCase": true,

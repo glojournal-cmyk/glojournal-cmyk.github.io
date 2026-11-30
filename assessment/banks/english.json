@@ -20,7 +20,12 @@
               "fitting in with expected behaviour",
               "following the rules of a group",
               "following the norms of society",
-              "behaving in accordance with group expectations"
+              "behaving in accordance with group expectations",
+              "fitting in with society",
+              "following the crowd",
+              "following society's rules",
+              "doing what everyone else does",
+              "obeying the norms of a group"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -49,7 +54,12 @@
               "an ideal world",
               "a perfect world",
               "a fictional society considered perfect",
-              "an imaginary perfect society"
+              "an imaginary perfect society",
+              "an imagined perfect society",
+              "a perfect imaginary society",
+              "an imaginary ideal world",
+              "a society where everything is perfect",
+              "a fictional perfect world"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -185,7 +195,12 @@
               "monitoring people",
               "spying on citizens",
               "systematically monitoring people's activities",
-              "the systematic monitoring of citizens"
+              "the systematic monitoring of citizens",
+              "watching people",
+              "constant monitoring of citizens",
+              "the government watching citizens",
+              "monitoring what citizens do",
+              "watching and monitoring people"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -237,7 +252,12 @@
               "an imagined oppressive or deeply flawed society",
               "a fictional oppressive society",
               "an imaginary society where people live under oppressive conditions",
-              "a fictional society in which people suffer oppression or misery"
+              "a fictional society in which people suffer oppression or misery",
+              "an oppressive imaginary society",
+              "an imagined society where life is oppressive",
+              "a nightmarish imagined society",
+              "a fictional society that is deeply flawed or oppressive",
+              "the opposite of a utopia: an imagined oppressive society"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -265,7 +285,12 @@
               "restricting what people can say or publish",
               "banning information or speech",
               "restricting what people can say or access",
-              "the suppression of speech or information"
+              "the suppression of speech or information",
+              "controlling what people can say",
+              "restricting free speech",
+              "suppressing information or ideas",
+              "limiting what can be published or said",
+              "banning information"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -291,7 +316,12 @@
               "challenge the system",
               "recognise or resist the society's flaws",
               "to question or rebel against the system",
-              "challenge or resist the society's rules"
+              "challenge or resist the society's rules",
+              "question the society",
+              "resist or rebel against the system",
+              "challenge the society",
+              "rebel against the system",
+              "to challenge the system"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -377,7 +407,11 @@
               "treating people as objects",
               "treating people like objects",
               "denying people their humanity",
-              "treating people as objects rather than individuals"
+              "treating people as objects rather than individuals",
+              "stripping people of their humanity",
+              "treating people like objects or machines",
+              "removing people's dignity and individuality",
+              "making people seem less human"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -464,7 +498,11 @@
               "sense-based description",
               "description using the five senses",
               "details that appeal to the senses",
-              "details that appeal to the five senses"
+              "details that appeal to the five senses",
+              "description using the senses",
+              "descriptions of sight, sound, smell, touch or taste",
+              "details describing what can be seen, heard, smelled, touched or tasted",
+              "language that appeals to the five senses"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -492,7 +530,11 @@
               "a repeated idea or image",
               "a recurring image",
               "a repeated symbol that develops meaning",
-              "a recurring symbol image or idea with thematic significance"
+              "a recurring symbol image or idea with thematic significance",
+              "a repeated image or symbol",
+              "a recurring idea or symbol",
+              "a symbol that keeps recurring",
+              "a recurring object or idea in a text"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -545,7 +587,12 @@
               "a shift in time place focus or idea",
               "a change in focus or time",
               "a change of topic time place or speaker",
-              "a shift in the focus of the writing"
+              "a shift in the focus of the writing",
+              "a change in time or place",
+              "a change of focus",
+              "a shift in time, place or speaker",
+              "a change of speaker or topic",
+              "a new idea or change in focus"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -571,7 +618,11 @@
               "to make the reader curious",
               "to create mystery or tension",
               "to build suspense",
-              "to make the reader want to find out more"
+              "to make the reader want to find out more",
+              "to create suspense",
+              "to create intrigue",
+              "to build tension or mystery",
+              "to keep the reader guessing"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -651,7 +702,11 @@
               "information that explains the setting characters or situation",
               "background information",
               "information about the background of the story",
-              "background information about the characters or setting"
+              "background information about the characters or setting",
+              "information about the setting and characters",
+              "background information about the story",
+              "information that sets up the characters and situation",
+              "background detail given to the reader"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -677,7 +732,12 @@
               "establish the situation or voice and engage the reader",
               "engage the reader and establish the story",
               "introduce the setting or situation and hook the reader",
-              "engage the reader and introduce the situation"
+              "engage the reader and introduce the situation",
+              "hook the reader",
+              "to engage the reader",
+              "to hook the reader and set the scene",
+              "grab the reader's attention and establish the setting",
+              "engage the reader and set up the situation"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -705,7 +765,11 @@
               "a hint of what will happen later",
               "hinting at a later event",
               "hinting at future events",
-              "a clue about what will happen later"
+              "a clue about what will happen later",
+              "a hint of future events",
+              "hinting at what is to come",
+              "a hint about what happens later in the story",
+              "giving clues about later events"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -789,7 +853,12 @@
               "the main interpretation developed through the essay",
               "a central argument sustained across the response",
               "the main argument developed throughout an essay",
-              "a central claim supported throughout the response"
+              "a central claim supported throughout the response",
+              "the main argument of an essay",
+              "the central argument developed through the essay",
+              "the main idea the essay argues throughout",
+              "a central claim developed throughout the essay",
+              "the overall argument of the response"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -815,7 +884,12 @@
               "support the claim and be analysed",
               "provide evidence for the interpretation",
               "support the point and allow analysis of the text",
-              "provide textual support for the claim"
+              "provide textual support for the claim",
+              "support the claim",
+              "support the point being made",
+              "back up the argument and be analysed",
+              "support the interpretation",
+              "provide evidence to support the point"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -895,7 +969,12 @@
               "to connect the paragraph to the overall argument",
               "to maintain a coherent line of argument",
               "to keep the essay focused on its central argument",
-              "to show how the point supports the thesis"
+              "to show how the point supports the thesis",
+              "to connect the point to the argument",
+              "to keep the essay focused on the argument",
+              "to show how the paragraph supports the thesis",
+              "to link the point to the overall argument",
+              "to keep the argument coherent"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -922,7 +1001,12 @@
               "listing techniques without explanation",
               "naming a technique without explaining its effect",
               "identifying techniques without explaining their effects",
-              "spotting literary devices without analysing them"
+              "spotting literary devices without analysing them",
+              "naming techniques without explaining them",
+              "identifying techniques without analysing their effect",
+              "listing techniques without explaining the effect",
+              "spotting devices without analysis",
+              "naming a technique but not explaining its effect"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -975,7 +1059,12 @@
               "detailed analysis of specific textual choices",
               "examining how particular choices create meaning",
               "examining specific words and techniques in detail to explain their effects",
-              "detailed examination of language and its effects"
+              "detailed examination of language and its effects",
+              "detailed analysis of specific words",
+              "looking closely at language and its effects",
+              "analysing specific words and techniques in detail",
+              "examining word choices in detail",
+              "detailed examination of the writer's language choices"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1001,7 +1090,12 @@
               "the sentence that states the paragraph's main claim",
               "a sentence that introduces the analytical point and connects it to the thesis",
               "a sentence introducing the main analytical point of a paragraph",
-              "a sentence stating the paragraph's main point"
+              "a sentence stating the paragraph's main point",
+              "a sentence stating the main point of the paragraph",
+              "the opening sentence that states the paragraph's main argument",
+              "a sentence introducing the paragraph's main point",
+              "the first sentence that sets out the paragraph's claim",
+              "a sentence that states the main idea of the paragraph"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1087,7 +1181,11 @@
               "the lieutenant promoted over Iago",
               "Cassio is Othello's lieutenant",
               "Michael Cassio is Othello's lieutenant",
-              "the lieutenant chosen by Othello instead of Iago"
+              "the lieutenant chosen by Othello instead of Iago",
+              "the lieutenant Othello promotes over Iago",
+              "Othello's lieutenant who Iago uses",
+              "the lieutenant",
+              "Michael Cassio, Othello's lieutenant"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1115,7 +1213,12 @@
               "a speech spoken alone on stage",
               "a character speaking their thoughts aloud while alone",
               "a speech revealing a character's private thoughts when alone on stage",
-              "a speech in which a character expresses their inner thoughts aloud"
+              "a speech in which a character expresses their inner thoughts aloud",
+              "a speech where a character speaks their thoughts aloud alone on stage",
+              "a character speaking their thoughts alone on stage",
+              "when a character alone on stage speaks their thoughts",
+              "a speech revealing a character's private thoughts",
+              "a speech given alone on stage"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1167,7 +1270,12 @@
               "it plants suspicion indirectly",
               "it makes another character supply the fearful conclusion",
               "it makes someone suspicious without directly accusing anyone",
-              "it gradually plants doubts in someone's mind"
+              "it gradually plants doubts in someone's mind",
+              "it plants suspicion gradually",
+              "it creates doubt without direct proof",
+              "it builds suspicion without making a direct accusation",
+              "it plants seeds of doubt",
+              "it makes someone suspicious without proof"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1194,7 +1302,12 @@
               "that Desdemona is unfaithful",
               "that Desdemona is having an affair with Cassio",
               "that Desdemona and Cassio are having an affair",
-              "he believes Desdemona is cheating on him with Cassio"
+              "he believes Desdemona is cheating on him with Cassio",
+              "that Desdemona is cheating on him with Cassio",
+              "that Desdemona is unfaithful to him",
+              "Desdemona is cheating with Cassio",
+              "that his wife is having an affair with Cassio",
+              "that Desdemona has been unfaithful with Cassio"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1220,7 +1333,11 @@
               "Iago murders Emilia",
               "Emilia exposes Iago and he kills her",
               "Iago stabs Emilia",
-              "Iago kills her"
+              "Iago kills her",
+              "Iago stabs her",
+              "her husband kills her",
+              "Iago kills Emilia to silence her",
+              "she is killed by Iago"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1253,7 +1370,12 @@
               "a Venetian general",
               "Venetian general",
               "a general in the Venetian army who marries Desdemona",
-              "a Moorish general serving Venice who marries Desdemona"
+              "a Moorish general serving Venice who marries Desdemona",
+              "a Moorish general",
+              "a Moorish general in Venice",
+              "the Moorish general who marries Desdemona",
+              "a general who marries Desdemona",
+              "the tragic hero, a Venetian general"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1284,7 +1406,11 @@
               "He is Othello's ensign",
               "Iago is Othello's ensign",
               "the ensign who deceives and manipulates Othello",
-              "Othello's manipulative ensign"
+              "Othello's manipulative ensign",
+              "the villain who manipulates Othello",
+              "Othello's ensign who manipulates him",
+              "the antagonist",
+              "a manipulative ensign who deceives Othello"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1368,7 +1494,12 @@
               "Iago uses it as false evidence",
               "it is false evidence of infidelity",
               "it is used as false proof of Desdemona's infidelity",
-              "Iago uses it to make Othello believe Desdemona is unfaithful"
+              "Iago uses it to make Othello believe Desdemona is unfaithful",
+              "it is fake evidence of Desdemona's affair",
+              "it acts as false proof of infidelity",
+              "Iago uses it as false proof that Desdemona is cheating",
+              "it is false evidence",
+              "it makes Othello think Desdemona gave it to Cassio"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1507,7 +1638,12 @@
               "to analyse how a text follows or subverts genre conventions",
               "to evaluate the text against genre expectations",
               "to consider how the text conforms to or challenges its genre",
-              "to judge how the text uses or subverts literary conventions"
+              "to judge how the text uses or subverts literary conventions",
+              "to judge how the text follows or challenges genre conventions",
+              "to assess how the text fits or subverts its genre",
+              "to judge how the text uses the conventions of its genre",
+              "to consider how it follows or breaks genre conventions",
+              "to evaluate how the text uses or challenges genre expectations"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1533,7 +1669,12 @@
               "the essay's central argument",
               "a sentence that states the main interpretation the essay will develop",
               "a statement setting out the main argument of the essay",
-              "a concise statement of the essay's main interpretation"
+              "a concise statement of the essay's main interpretation",
+              "the main argument of the essay",
+              "a statement of the essay's central argument",
+              "the central argument of the essay",
+              "a sentence stating the essay's main interpretation",
+              "the main claim of the essay"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1613,7 +1754,12 @@
               "the form or mode through which the story is told",
               "how the narrative is presented",
               "the way the story is told and organised",
-              "the overall form in which a story is told"
+              "the overall form in which a story is told",
+              "the way a story is told",
+              "how a story is presented",
+              "the form the story is told in",
+              "the way the narrative is shaped and presented",
+              "the overall shape of the story"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1639,7 +1785,12 @@
               "the narrator's voice or perspective",
               "the perspective of the narrator",
               "the voice of the narrator",
-              "the point of view from which the story is narrated"
+              "the point of view from which the story is narrated",
+              "the perspective the story is told from",
+              "the voice telling the story",
+              "the point of view of the narrator",
+              "the narrator's voice",
+              "the narrator's perspective"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1665,7 +1816,12 @@
               "a contrast created by arrangement of scenes or ideas",
               "juxtaposing parts of a text to create meaning",
               "placing contrasting parts of a text together to emphasise differences",
-              "contrasting scenes or ideas through the structure"
+              "contrasting scenes or ideas through the structure",
+              "putting contrasting scenes next to each other",
+              "juxtaposing scenes or ideas",
+              "contrast created by the structure of the text",
+              "placing contrasting sections side by side",
+              "contrast through the arrangement of scenes"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1691,7 +1847,12 @@
               "it ensures evidence and argument cover the whole text",
               "it prevents a response becoming one-scene analysis",
               "to develop an argument using evidence from across the novel",
-              "to avoid focusing on only one part of the novel"
+              "to avoid focusing on only one part of the novel",
+              "so the argument covers the whole novel",
+              "to avoid focusing on just one scene",
+              "to use evidence from across the whole text",
+              "so the essay develops across the whole novel",
+              "to make sure evidence comes from the whole text"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1717,7 +1878,12 @@
               "it helps name methods precisely",
               "it supports precise analysis",
               "it allows the writer's methods to be described accurately",
-              "to make literary analysis more precise"
+              "to make literary analysis more precise",
+              "to make analysis precise",
+              "it makes analysis more precise",
+              "it helps describe the writer's methods accurately",
+              "it allows precise analysis",
+              "to name techniques precisely"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1749,7 +1915,12 @@
               "Henry rebukes or challenges her suspicion",
               "Henry makes her reconsider her Gothic fantasy",
               "Henry Tilney challenges her suspicions",
-              "Henry points out the difference between her fantasies and reality"
+              "Henry points out the difference between her fantasies and reality",
+              "Henry challenges her",
+              "Henry Tilney corrects her",
+              "Henry makes her see her suspicions are fantasy",
+              "Henry rebukes her",
+              "Henry challenges her suspicions about his father"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1858,7 +2029,12 @@
               "a typical Gothic feature",
               "a typical feature of a Gothic story",
               "a typical recurring element of Gothic literature",
-              "a feature commonly found in Gothic novels"
+              "a feature commonly found in Gothic novels",
+              "a typical feature of Gothic fiction",
+              "a common feature of Gothic novels",
+              "a recurring feature of Gothic stories such as haunted settings",
+              "a typical element of the Gothic genre",
+              "a feature typical of Gothic literature"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1884,7 +2060,12 @@
               "the feared Gothic explanation turns out to be ordinary or mistaken",
               "Catherine reads ordinary events as more sinister than they are",
               "she contrasts Catherine's frightening fantasies with ordinary reality",
-              "Catherine's Gothic suspicions turn out to be mistaken"
+              "Catherine's Gothic suspicions turn out to be mistaken",
+              "the reality turns out to be ordinary",
+              "her Gothic fears turn out to be ordinary",
+              "her suspicions turn out to be mistaken",
+              "ordinary reality contrasts with her Gothic fantasies",
+              "the sinister explanation turns out to be mundane"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -1939,7 +2120,11 @@
               "Catherine's love interest",
               "Henry is Eleanor's brother",
               "Eleanor Tilney's brother and the man Catherine marries",
-              "Catherine's future husband"
+              "Catherine's future husband",
+              "Eleanor's brother and Catherine's love interest",
+              "the man Catherine marries",
+              "General Tilney's son and Catherine's love interest",
+              "Catherine's love interest who she marries"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2018,7 +2203,12 @@
               "imitation that exposes or plays with conventions",
               "a comic imitation of a style or genre",
               "humorous imitation of another style or genre",
-              "imitation of a genre for comic or critical effect"
+              "imitation of a genre for comic or critical effect",
+              "an exaggerated imitation of a style",
+              "imitating a genre to mock it",
+              "humorous imitation of a style or genre",
+              "a comic imitation that exaggerates a genre's features",
+              "a comic imitation of a genre"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2099,7 +2289,12 @@
               "ridicule used to expose folly",
               "using humour or ridicule to criticise human folly",
               "using irony to expose faults in society",
-              "the use of humour irony exaggeration or ridicule to expose folly or criticism"
+              "the use of humour irony exaggeration or ridicule to expose folly or criticism",
+              "using humour to criticise society",
+              "ridicule used to criticise folly",
+              "using irony to criticise society",
+              "humour used to expose foolishness",
+              "mocking society to criticise it"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2128,7 +2323,11 @@
               "they get married",
               "Henry and Catherine marry",
               "Catherine marries Henry",
-              "they get married with the General's eventual consent"
+              "they get married with the General's eventual consent",
+              "Catherine and Henry marry",
+              "they marry with the General's consent",
+              "they marry in the end",
+              "Henry and Catherine get married"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2154,7 +2353,11 @@
               "to challenge or overturn an expected convention",
               "to use a convention in an unexpected way",
               "to undermine or reverse a typical feature of a genre",
-              "to challenge the reader's expectations of the genre"
+              "to challenge the reader's expectations of the genre",
+              "to challenge a convention",
+              "to overturn a typical feature of the genre",
+              "to go against the reader's expectations of the genre",
+              "to undermine a genre convention"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2180,7 +2383,12 @@
               "she lets Gothic expectations shape her interpretation of the abbey",
               "she imagines a Gothic crime because of her reading",
               "her Gothic novels make her imagine sinister events",
-              "she mistakes ordinary events for Gothic mysteries because of her reading"
+              "she mistakes ordinary events for Gothic mysteries because of her reading",
+              "because of the Gothic novels she reads",
+              "her Gothic reading makes her imagine he committed a crime",
+              "she has read too many Gothic novels",
+              "her imagination, fed by Gothic novels, makes ordinary things seem sinister",
+              "because her Gothic reading makes her imagine sinister secrets"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2242,7 +2450,12 @@
               "language chosen to create an emotional response",
               "words that provoke emotion",
               "language intended to make the audience feel something",
-              "words used to evoke an emotional response"
+              "words used to evoke an emotional response",
+              "language that creates emotion",
+              "words that make the reader feel emotion",
+              "language that provokes an emotional reaction",
+              "emotional language",
+              "words chosen to make the audience feel something"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2270,7 +2483,12 @@
               "a short story used to support a point",
               "a brief personal story used as an example",
               "a brief personal story illustrating a point",
-              "a short account of an incident used as an example"
+              "a short account of an incident used as an example",
+              "a short personal story",
+              "a brief story used to make a point",
+              "a short story used as an example",
+              "a short personal story that illustrates a point",
+              "a brief personal account used to support an argument"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2298,7 +2516,12 @@
               "speaking directly to the reader",
               "using you to address the reader",
               "speaking directly to the audience",
-              "addressing the reader using the second person"
+              "addressing the reader using the second person",
+              "talking directly to the reader",
+              "using you to speak to the reader",
+              "addressing the audience directly",
+              "speaking directly to the reader using you",
+              "using the second person to address the reader"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2324,7 +2547,12 @@
               "language used deliberately to persuade",
               "persuasive use of language",
               "the art of persuasive language",
-              "the use of language to influence an audience"
+              "the use of language to influence an audience",
+              "persuasive language",
+              "the art of persuasion",
+              "language used to persuade an audience",
+              "using language to persuade",
+              "the skill of persuading through language"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2405,7 +2633,12 @@
               "an opposing view",
               "the opposing argument",
               "an argument against the writer's position",
-              "an opposing viewpoint"
+              "an opposing viewpoint",
+              "an opposing argument",
+              "the opposite point of view",
+              "an argument against your own",
+              "a view that opposes the writer's argument",
+              "the opposing view that the writer responds to"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2433,7 +2666,12 @@
               "telling the audience to do something",
               "urging readers to take action",
               "urging the reader to take action",
-              "a request for the audience to do something"
+              "a request for the audience to do something",
+              "urging the audience to act",
+              "telling the reader what to do",
+              "a request for the reader to do something",
+              "an instruction to the audience to take action",
+              "encouraging readers to take action"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2691,7 +2929,12 @@
               "a turn in a poem",
               "a shift in a poem",
               "a shift in the poem's argument or mood",
-              "a turn in thought or tone"
+              "a turn in thought or tone",
+              "a turning point in a poem",
+              "a shift in tone or argument",
+              "a change in the poem's direction",
+              "a turn in thought in a sonnet",
+              "a shift in mood or argument within a poem"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2719,7 +2962,11 @@
               "language that creates a picture in the reader's mind",
               "descriptive language creating a picture",
               "language that creates a picture in the reader's mind or appeals to the senses",
-              "language appealing to the senses"
+              "language appealing to the senses",
+              "descriptive language that creates images",
+              "language that appeals to the senses",
+              "vivid descriptive language",
+              "words that create a picture for the reader"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2773,7 +3020,11 @@
               "when a sentence runs onto the next line",
               "a sentence continuing past a line break",
               "a sentence running from one line into the next without a strong pause",
-              "when a phrase continues onto the next line without a pause"
+              "when a phrase continues onto the next line without a pause",
+              "a line continuing onto the next without punctuation",
+              "a sentence that continues over a line break",
+              "when a line runs on without a pause",
+              "running a sentence over the end of a line"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2803,7 +3054,11 @@
               "giving human qualities to an object",
               "giving human qualities to something that is not human",
               "giving human characteristics to non-human things",
-              "attributing human qualities to an object or animal"
+              "attributing human qualities to an object or animal",
+              "giving human qualities to objects",
+              "giving objects human traits",
+              "describing a non-human thing as if it were human",
+              "giving human feelings or actions to an object or idea"
             ],
             "normalization": {
               "ignoreCase": true,
@@ -2857,7 +3112,12 @@
               "an implied comparison where one thing is presented as another",
               "a comparison without like or as",
               "a comparison in which one thing is described as another",
-              "a direct figurative comparison"
+              "a direct figurative comparison",
+              "a comparison saying something is something else",
+              "a comparison without using like or as",
+              "describing something as if it were something else",
+              "a direct comparison",
+              "saying one thing is another"
             ],
             "normalization": {
               "ignoreCase": true,

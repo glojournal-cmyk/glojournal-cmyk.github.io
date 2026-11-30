@@ -161,7 +161,11 @@
           "Catherine's future husband",
           "Eleanor's brother",
           "Catherine's love interest",
-          "Henry is Eleanor's brother"
+          "Henry is Eleanor's brother",
+          "Eleanor's brother and Catherine's love interest",
+          "the man Catherine marries",
+          "General Tilney's son and Catherine's love interest",
+          "Catherine's love interest who she marries"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -251,7 +255,12 @@
           "she lets Gothic expectations shape her interpretation of the abbey",
           "she imagines a Gothic crime because of her reading",
           "her Gothic novels make her imagine sinister events",
-          "she mistakes ordinary events for Gothic mysteries because of her reading"
+          "she mistakes ordinary events for Gothic mysteries because of her reading",
+          "because of the Gothic novels she reads",
+          "her Gothic reading makes her imagine he committed a crime",
+          "she has read too many Gothic novels",
+          "her imagination, fed by Gothic novels, makes ordinary things seem sinister",
+          "because her Gothic reading makes her imagine sinister secrets"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -296,7 +305,12 @@
           "Henry rebukes or challenges her suspicion",
           "Henry makes her reconsider her Gothic fantasy",
           "Henry Tilney challenges her suspicions",
-          "Henry points out the difference between her fantasies and reality"
+          "Henry points out the difference between her fantasies and reality",
+          "Henry challenges her",
+          "Henry Tilney corrects her",
+          "Henry makes her see her suspicions are fantasy",
+          "Henry rebukes her",
+          "Henry challenges her suspicions about his father"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -391,7 +405,11 @@
           "they get married with the General's eventual consent",
           "they marry",
           "they get married",
-          "Henry and Catherine marry"
+          "Henry and Catherine marry",
+          "Catherine and Henry marry",
+          "they marry with the General's consent",
+          "they marry in the end",
+          "Henry and Catherine get married"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -437,7 +455,12 @@
           "a typical Gothic feature",
           "a typical recurring element of Gothic literature",
           "a feature commonly found in Gothic novels",
-          "a typical feature of a Gothic story"
+          "a typical feature of a Gothic story",
+          "a typical feature of Gothic fiction",
+          "a common feature of Gothic novels",
+          "a recurring feature of Gothic stories such as haunted settings",
+          "a typical element of the Gothic genre",
+          "a feature typical of Gothic literature"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -482,7 +505,11 @@
           "to challenge or overturn an expected convention",
           "to use a convention in an unexpected way",
           "to undermine or reverse a typical feature of a genre",
-          "to challenge the reader's expectations of the genre"
+          "to challenge the reader's expectations of the genre",
+          "to challenge a convention",
+          "to overturn a typical feature of the genre",
+          "to go against the reader's expectations of the genre",
+          "to undermine a genre convention"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -527,7 +554,12 @@
           "the feared Gothic explanation turns out to be ordinary or mistaken",
           "Catherine reads ordinary events as more sinister than they are",
           "she contrasts Catherine's frightening fantasies with ordinary reality",
-          "Catherine's Gothic suspicions turn out to be mistaken"
+          "Catherine's Gothic suspicions turn out to be mistaken",
+          "the reality turns out to be ordinary",
+          "her Gothic fears turn out to be ordinary",
+          "her suspicions turn out to be mistaken",
+          "ordinary reality contrasts with her Gothic fantasies",
+          "the sinister explanation turns out to be mundane"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -618,7 +650,12 @@
           "imitation that exposes or plays with conventions",
           "humorous imitation of another style or genre",
           "imitation of a genre for comic or critical effect",
-          "a comic imitation of a style or genre"
+          "a comic imitation of a style or genre",
+          "an exaggerated imitation of a style",
+          "imitating a genre to mock it",
+          "humorous imitation of a style or genre",
+          "a comic imitation that exaggerates a genre's features",
+          "a comic imitation of a genre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -665,7 +702,12 @@
           "using humour or ridicule to criticise human folly",
           "using irony to expose faults in society",
           "the use of humour, irony, exaggeration or ridicule to expose folly or to criticise",
-          "ridicule used to expose folly"
+          "ridicule used to expose folly",
+          "using humour to criticise society",
+          "ridicule used to criticise folly",
+          "using irony to criticise society",
+          "humour used to expose foolishness",
+          "mocking society to criticise it"
         ],
         "normalization": {
           "ignoreCase": true,

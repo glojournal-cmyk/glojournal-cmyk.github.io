@@ -22,7 +22,12 @@
           "an imagined oppressive or deeply flawed society",
           "a fictional oppressive society",
           "an imaginary society where people live under oppressive conditions",
-          "a fictional society in which people suffer oppression or misery"
+          "a fictional society in which people suffer oppression or misery",
+          "an oppressive imaginary society",
+          "an imagined society where life is oppressive",
+          "a nightmarish imagined society",
+          "a fictional society that is deeply flawed or oppressive",
+          "the opposite of a utopia: an imagined oppressive society"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -70,7 +75,12 @@
           "an imaginary perfect society",
           "a perfect society",
           "an ideal world",
-          "a perfect world"
+          "a perfect world",
+          "an imagined perfect society",
+          "a perfect imaginary society",
+          "an imaginary ideal world",
+          "a society where everything is perfect",
+          "a fictional perfect world"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -117,7 +127,12 @@
           "systematically monitoring people's activities",
           "the systematic monitoring of citizens",
           "monitoring people",
-          "spying on citizens"
+          "spying on citizens",
+          "watching people",
+          "constant monitoring of citizens",
+          "the government watching citizens",
+          "monitoring what citizens do",
+          "watching and monitoring people"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -163,7 +178,12 @@
           "fitting in with expected behaviour",
           "following the norms of society",
           "behaving in accordance with group expectations",
-          "following the rules of a group"
+          "following the rules of a group",
+          "fitting in with society",
+          "following the crowd",
+          "following society's rules",
+          "doing what everyone else does",
+          "obeying the norms of a group"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -256,7 +276,12 @@
           "restricting what people can say or access",
           "the suppression of speech or information",
           "restricting what people can say or publish",
-          "banning information or speech"
+          "banning information or speech",
+          "controlling what people can say",
+          "restricting free speech",
+          "suppressing information or ideas",
+          "limiting what can be published or said",
+          "banning information"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -303,7 +328,11 @@
           "denying people their humanity",
           "treating people as objects rather than individuals",
           "treating people as objects",
-          "treating people like objects"
+          "treating people like objects",
+          "stripping people of their humanity",
+          "treating people like objects or machines",
+          "removing people's dignity and individuality",
+          "making people seem less human"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -348,7 +377,12 @@
           "challenge the system",
           "recognise or resist the society's flaws",
           "to question or rebel against the system",
-          "challenge or resist the society's rules"
+          "challenge or resist the society's rules",
+          "question the society",
+          "resist or rebel against the system",
+          "challenge the society",
+          "rebel against the system",
+          "to challenge the system"
         ],
         "normalization": {
           "ignoreCase": true,
