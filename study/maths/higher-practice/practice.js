@@ -1,4 +1,4 @@
-import {assignment, dailyAnswer, dailyScore, schoolDay} from '/assets/math-study/higher-daily-20261125.js';
+import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank} from '/assets/math-study/higher-daily-20261125.js';
 import {readMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?maths=20261125';
 
 function openPractice(reserved) {
@@ -152,7 +152,13 @@ function fail(error) {
   document.getElementById('questions').hidden=true;
 }
 async function start() {
-  if (formal) return openDaily();
+  if (formal) {
+    if(usesRevisedBank(day)) {
+      const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
+      installRevisedPractice();
+    }
+    return openDaily();
+  }
   const score=dailyScore(await readMarkedAnswers(),day);
   const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
   installRevisedPractice();
