@@ -1,0 +1,5470 @@
+{
+ "note": "Academic QA open-405 follow-up (verify_20261130). pos must score full marks on every live scorer that serves the item; neg must not.",
+ "cases": {
+  "bio-cell-20261003-006": {
+   "family": "BIO-P2-22",
+   "pos": [
+    "0.002 mm = 2 micrometres. In metres this is 2 x 10^-6 m.",
+    "2 μm. 2 × 10^{-6} m.",
+    "2 μm and 2 × 10⁻⁶ m",
+    "2 um; 2 x 10^-6 m",
+    "0.002 mm = 2 µm = 2 × 10^-6 m",
+    "2 μm, 2e-6 m"
+   ],
+   "neg": [
+    "2 mm. 2 m.",
+    "20 μm. 2 × 10^-5 m.",
+    "0.2 μm. 2 × 10^-4 m."
+   ]
+  },
+  "bio-cell-20261003-070": {
+   "family": "BIO-P2-22",
+   "pos": [
+    "Radius = 6 mm. Area = pi r squared = 3.142 x 6^2. Area = 113.1 mm squared.",
+    "r=6; 3.142 × 36 = 113.1 mm^2",
+    "r = 6 mm, A = 3.142 × 6² = 113.1 mm²",
+    "radius 6 mm; 3.142 x 6 x 6 = 113.1 mm2",
+    "12 / 2 = 6; 3.142 × 6^2 = 113.1 mm^2"
+   ],
+   "neg": [
+    "r = 12; 3.142 × 144 = 452.4 mm^2",
+    "3.142 × 12 = 37.7 mm",
+    "113 mm"
+   ]
+  },
+  "bio-y9-b10-app-root-minerals": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "cell\nagainst\nrespiration",
+    "in the cell\nagainst the concentration gradient\nrespiration",
+    "higher in the cell\nfrom low concentration to high concentration\naerobic respiration",
+    "The concentration is higher in the cell.\nThey move against the concentration gradient.\nRespiration supplies the energy.",
+    "higher inside the root hair cell than in the soil\nlow to high\ncellular respiration"
+   ],
+   "neg": [
+    "soil\nagainst\nrespiration",
+    "cell\ndown the gradient\nrespiration",
+    "cell\nagainst\nphotosynthesis",
+    "higher in the soil\nwith the gradient\ndiffusion"
+   ]
+  },
+  "bio-y9-b11-anaerobic-respiration-in-muscle-701c0d195d-restore": {
+   "family": "BIO-P2-09",
+   "pos": [
+    "anaerobic respiration in muscle",
+    "anaerobic respiration",
+    "anaerobic respiration in muscles",
+    "anaerobic respiration in muscle cells",
+    "Anaerobic respiration"
+   ],
+   "neg": [
+    "aerobic respiration",
+    "aerobic respiration in muscle",
+    "fermentation",
+    "photosynthesis"
+   ]
+  },
+  "bio-y9-b11-app-anaerobic-less": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "oxygen\nincompletely\nless",
+    "O2\nincomplete\nless energy",
+    "oxygen\nIt is broken down incompletely.\nLess energy is transferred.",
+    "oxygen\nnot completely\nless than aerobic respiration",
+    "Oxygen is not needed.\nIncompletely.\nLess."
+   ],
+   "neg": [
+    "carbon dioxide\nincompletely\nless",
+    "oxygen\ncompletely\nless",
+    "oxygen\nincompletely\nmore",
+    "oxygen\nincompletely\nthe same"
+   ]
+  },
+  "bio-y9-b14-app-soil-food-error": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "mineral ions\nphotosynthesis\ncarbon dioxide",
+    "minerals\nphotosynthesis\nCO2",
+    "mineral ions such as nitrate\nphotosynthesis\ncarbon dioxide from the air",
+    "Mineral ions.\nPhotosynthesis.\nCarbon dioxide.",
+    "nitrate ions\nphotosynthesis\nCO₂"
+   ],
+   "neg": [
+    "glucose\nphotosynthesis\ncarbon dioxide",
+    "mineral ions\nrespiration\ncarbon dioxide",
+    "mineral ions\nphotosynthesis\noxygen"
+   ]
+  },
+  "bio-y9-b15-app-gas-v-bubbles": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "volume collected per minute\nsize\nno",
+    "volume of gas collected per minute\nbubble size\nNo",
+    "measuring the volume of gas, because bubbles vary in size\nsize\nno, the bubbles may be different sizes",
+    "volume\nthe size of the bubbles\nno, not necessarily",
+    "the volume collected\ntheir size\nNo."
+   ],
+   "neg": [
+    "bubble count\nsize\nno",
+    "volume collected per minute\ncolour\nno",
+    "volume collected per minute\nsize\nyes"
+   ]
+  },
+  "bio-y9-b15-app-graph-plateau": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "light\nno\ntemperature",
+    "light intensity\nNo\ncarbon dioxide concentration",
+    "light intensity was limiting\nno, another factor is now limiting\ncarbon dioxide",
+    "Light.\nNo.\nTemperature.",
+    "light intensity\nno\nCO2 concentration"
+   ],
+   "neg": [
+    "temperature\nno\nlight",
+    "light\nyes\ntemperature",
+    "light\nno\noxygen"
+   ]
+  },
+  "bio-y9-b7-three-base-code-254fdb09f6-restore": {
+   "family": "BIO-P2-04",
+   "pos": [
+    "three-base code",
+    "codon",
+    "a codon",
+    "triplet",
+    "base triplet",
+    "triplet code",
+    "triplet of bases",
+    "Codon"
+   ],
+   "neg": [
+    "anticodon",
+    "gene",
+    "single base",
+    "amino acid"
+   ]
+  },
+  "bio-y9-b8-app-oxygen-direction": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "alveolar air\nrandom\ndiffusion",
+    "in the alveolar air\nmolecules move randomly\ndiffusion",
+    "the air in the alveoli\nrandom\nIt is called diffusion.",
+    "alveolar air\nRandom.\nDiffusion.",
+    "higher in the alveolar air\nrandom motion\ndiffusion"
+   ],
+   "neg": [
+    "incoming blood\nrandom\ndiffusion",
+    "alveolar air\nsolely towards the blood\ndiffusion",
+    "alveolar air\nrandom\nosmosis",
+    "alveolar air\nrandom\nactive transport"
+   ]
+  },
+  "bio-y9-b8-app-size-exchange": {
+   "family": "BIO-P2-11",
+   "pos": [
+    "decrease\nincrease\noxygen\ncirculatory system",
+    "it decreases\nit increases\nO2\nthe circulatory system",
+    "decreases\nincreases\noxygen\nthe blood",
+    "The ratio decreases.\nThe distance increases.\nOxygen.\nThe circulatory system.",
+    "decreases\nincreases\noxygen\ncardiovascular system",
+    "gets smaller\ngets larger\noxygen\nthe circulatory system (blood)"
+   ],
+   "neg": [
+    "increase\nincrease\noxygen\ncirculatory system",
+    "decrease\ndecrease\noxygen\ncirculatory system",
+    "decrease\nincrease\ncarbon dioxide\ncirculatory system",
+    "decrease\nincrease\noxygen\nrespiratory system",
+    "decrease\nincrease\noxygen\ndigestive system"
+   ]
+  },
+  "chem-aqa-20260930-053": {
+   "family": "CHEM-P2-21",
+   "pos": [
+    "Front distance = spot distance ÷ Rf = 42 ÷ 0.60 = 70 mm. Final answer: 70 mm.",
+    "42 ÷ 0.60 = 70 mm",
+    "42 / 0.6 = 70 mm = 7.0 cm",
+    "4.2 / 0.6 = 7.0 cm",
+    "distance = 42 divided by 0.60 = 70 mm"
+   ],
+   "neg": [
+    "42 × 0.60 = 25.2 mm",
+    "42 ÷ 0.60 = 7 mm",
+    "70 mm is wrong"
+   ]
+  },
+  "chem-aqa-20260930-054": {
+   "family": "CHEM-P2-21",
+   "pos": [
+    "Dye travels 0.40 × 80 = 32 mm from the start line. Ruler reading = 9 + 32 = 41 mm. Final answer: 41 mm.",
+    "0.40 × 80 = 32 mm; 9 + 32 = 41 mm",
+    "0.4 × 8 = 3.2 cm; 0.9 + 3.2 = 4.1 cm",
+    "9 + 0.40 × 80 = 41 mm"
+   ],
+   "neg": [
+    "0.40 × 80 = 32 mm",
+    "9 + 80 = 89 mm",
+    "41 mm is wrong"
+   ]
+  },
+  "chem-aqa-20260930-057": {
+   "family": "CHEM-P2-21",
+   "pos": [
+    "Rf = 18 ÷ 30 = 0.60. New dye distance = 0.60 × 90 = 54 mm. Gap = 90 − 54 = 36 mm. Final answer: 36 mm.",
+    "18/30 = 0.6, 0.6 x 90 = 54, 90 - 54 = 36 mm",
+    "90 − 54 = 36 mm = 3.6 cm",
+    "Rf = 0.6; 0.6 × 9 = 5.4 cm; 9 − 5.4 = 3.6 cm"
+   ],
+   "neg": [
+    "18/30 = 0.6, 0.6 x 90 = 54 mm",
+    "90 - 18 = 72 mm",
+    "36 mm is wrong"
+   ]
+  },
+  "chem-aqa-20260930-059": {
+   "family": "CHEM-P2-21",
+   "pos": [
+    "Front distance = 4.8 ÷ 0.80 = 6.0 cm = 60 mm. Final answer: 60 mm.",
+    "4.8 / 0.80 = 6.0 cm = 60 mm",
+    "48 / 0.8 = 60 mm",
+    "4.8 ÷ 0.8 = 6 cm"
+   ],
+   "neg": [
+    "4.8 × 0.80 = 3.84 cm",
+    "4.8 / 0.80 = 6 mm",
+    "60 mm is wrong"
+   ]
+  },
+  "chem-y8-acids-indicators-ph-litmus-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "Acid turns blue litmus red; alkali turns red litmus blue.",
+    "Blue litmus turns red in acid and red litmus turns blue in alkali.",
+    "acid turns blue litmus red, alkali turns red litmus blue",
+    "In acid, blue litmus turns red. In alkali, red litmus turns blue.",
+    "blue litmus goes red in acid and red litmus goes blue in alkali",
+    "blue litmus turns red in an acid and red litmus turns blue in an alkali",
+    "In an acid blue litmus turns red, and in an alkali red litmus turns blue.",
+    "Acids turn blue litmus red, alkalis turn red litmus blue."
+   ],
+   "neg": [
+    "blue litmus turns blue in acid and red litmus turns red in alkali",
+    "acid turns red litmus blue and alkali turns blue litmus red",
+    "blue litmus turns red",
+    "both turn purple"
+   ]
+  },
+  "chem-y8-conservation-equations-balanced-meaning-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "It has the same number of each type of atom on both sides.",
+    "the same number of atoms of each element on both sides",
+    "There are the same number of atoms of each element on both sides of the equation.",
+    "the number of each type of atom is the same on both sides",
+    "equal numbers of each type of atom on both sides",
+    "same number of each atom on both sides",
+    "The number of atoms of each element is the same on the reactant and product sides.",
+    "the same number of each type of atom on each side of the equation"
+   ],
+   "neg": [
+    "the same number of molecules on both sides",
+    "the same mass of each substance",
+    "more atoms on the product side",
+    "the same number of compounds on both sides"
+   ]
+  },
+  "chem-y8-earth-rocks-resources-igneous-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "Molten rock cools and solidifies.",
+    "magma cools and solidifies",
+    "When magma or lava cools and solidifies",
+    "It forms when molten rock cools and hardens",
+    "molten rock cools and hardens",
+    "magma or lava cools and hardens",
+    "lava cools and hardens",
+    "when molten rock (magma or lava) cools and crystallises",
+    "It forms from cooled magma or lava"
+   ],
+   "neg": [
+    "layers of sediment are compacted and cemented",
+    "existing rock is changed by heat and pressure",
+    "sediment is squashed",
+    "molten rock is heated"
+   ]
+  },
+  "chem-y8-energy-changes-bond-calculation-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "energy to break bonds minus energy released making bonds",
+    "energy taken in to break bonds minus energy released when bonds form",
+    "bonds broken minus bonds made",
+    "energy in minus energy out",
+    "energy needed to break bonds - energy released forming bonds",
+    "total energy of bonds broken minus total energy of bonds formed",
+    "sum of bonds broken − sum of bonds made",
+    "energy required to break bonds minus energy released when new bonds are made"
+   ],
+   "neg": [
+    "energy released making bonds minus energy to break bonds",
+    "bonds made minus bonds broken",
+    "energy to break bonds plus energy released making bonds",
+    "energy out minus energy in"
+   ]
+  },
+  "chem-y8-energy-changes-breaking-bonds-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "Breaking bonds requires energy.",
+    "energy is needed to break bonds",
+    "breaking bonds takes in energy",
+    "Breaking bonds is endothermic.",
+    "energy is taken in when bonds are broken",
+    "it requires energy",
+    "energy is required to break bonds",
+    "breaking bonds absorbs energy",
+    "it is endothermic - energy is taken in"
+   ],
+   "neg": [
+    "breaking bonds releases energy",
+    "Breaking bonds is exothermic",
+    "energy is given out when bonds break",
+    "no energy change"
+   ]
+  },
+  "chem-y8-energy-changes-endothermic-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "It takes in energy from the surroundings.",
+    "A reaction that takes in energy from the surroundings",
+    "a reaction that absorbs energy from the surroundings",
+    "a reaction that takes in heat energy from the surroundings",
+    "a reaction where energy is transferred from the surroundings",
+    "a reaction that takes in thermal energy from the surroundings so the temperature decreases",
+    "a reaction which absorbs heat from its surroundings",
+    "it absorbs energy from the surroundings",
+    "energy is absorbed from the surroundings"
+   ],
+   "neg": [
+    "A reaction that transfers energy to the surroundings",
+    "a reaction that gives out heat",
+    "a reaction that releases energy to the surroundings",
+    "a reaction that takes in energy and releases it"
+   ]
+  },
+  "chem-y8-energy-changes-making-bonds-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "Making bonds releases energy.",
+    "energy is released when bonds form",
+    "making bonds gives out energy",
+    "Making bonds is exothermic.",
+    "energy is released when bonds are made",
+    "bond making releases energy",
+    "forming bonds releases energy",
+    "energy is given out when bonds are formed",
+    "it releases energy"
+   ],
+   "neg": [
+    "making bonds requires energy",
+    "Making bonds is endothermic",
+    "energy is taken in when bonds form",
+    "making bonds absorbs energy"
+   ]
+  },
+  "chem-y8-metals-reactions-metal-water-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "metal + water -> metal hydroxide + hydrogen",
+    "metal + water → metal hydroxide + hydrogen",
+    "metal + water -> metal hydroxide + hydrogen gas",
+    "metal + water → metal hydroxide + hydrogen gas",
+    "metal plus water gives metal hydroxide plus hydrogen",
+    "metal + water produces metal hydroxide + hydrogen",
+    "metal + water = metal hydroxide + hydrogen"
+   ],
+   "neg": [
+    "metal + water -> metal oxide + hydrogen",
+    "metal + water -> metal hydroxide + oxygen",
+    "metal + water -> salt + hydrogen",
+    "metal + water -> metal hydroxide + water"
+   ]
+  },
+  "chem-y8-neutralisation-salts-carbonate-pattern-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "acid + carbonate -> salt + water + carbon dioxide",
+    "acid + carbonate → salt + water + carbon dioxide",
+    "acid + carbonate → salt + carbon dioxide + water",
+    "acid plus carbonate gives salt plus water plus carbon dioxide",
+    "acid + metal carbonate -> salt + water + carbon dioxide",
+    "acid + carbonate -> salt + water + CO2",
+    "acid + carbonate = salt + water + carbon dioxide"
+   ],
+   "neg": [
+    "acid + carbonate -> salt + water",
+    "acid + carbonate -> salt + hydrogen",
+    "acid + carbonate -> salt + water + oxygen",
+    "acid + carbonate -> carbon dioxide + water"
+   ]
+  },
+  "chem-y8-neutralisation-salts-neutralisation-pattern-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "acid + base -> salt + water",
+    "acid + base → salt + water",
+    "acid plus base gives salt plus water",
+    "acid + base produces salt + water",
+    "acid + alkali -> salt + water",
+    "acid + base = salt + water",
+    "base + acid → salt + water"
+   ],
+   "neg": [
+    "acid + base -> salt + hydrogen",
+    "acid + base -> salt + water + carbon dioxide",
+    "acid + base -> salt",
+    "acid + base -> water + carbon dioxide"
+   ]
+  },
+  "chem-y8-reactivity-displacement-rusting-rust-requirements-typed": {
+   "family": "CHEM-P2-18",
+   "pos": [
+    "Both oxygen and water must be available.",
+    "oxygen and water",
+    "water and oxygen",
+    "Oxygen and water",
+    "oxygen (air) and water",
+    "air and water",
+    "water and air",
+    "both water and oxygen are needed",
+    "it needs oxygen and water",
+    "iron needs both oxygen and water to rust",
+    "oxygen and moisture"
+   ],
+   "neg": [
+    "oxygen only",
+    "water only",
+    "salt and heat",
+    "carbon dioxide and water",
+    "oxygen but no water"
+   ]
+  },
+  "chem-y9-c1-modern-periodic-ordering-396cf06717-restore": {
+   "family": "CHEM-P2-06",
+   "pos": [
+    "atomic number",
+    "proton number",
+    "Atomic number",
+    "atomic (proton) number",
+    "proton (atomic) number",
+    "increasing atomic number",
+    "the atomic number"
+   ],
+   "neg": [
+    "atomic mass",
+    "relative atomic mass",
+    "mass number",
+    "nucleon number",
+    "number of neutrons"
+   ]
+  },
+  "chem-y9-c10-app-bromine-observation": {
+   "family": "CHEM-P2-15",
+   "pos": [
+    "orange\ncolourless\nC=C",
+    "orange-brown\nit is decolourised\nthe carbon-carbon double bond",
+    "orange\ncolorless\nC=C double bond",
+    "Orange.\nIt turns colourless.\nThe C=C double bond.",
+    "orange-brown\ndecolourised\nthe double bond",
+    "yellow-orange\ncolourless\nthe C=C bond"
+   ],
+   "neg": [
+    "colourless\norange\nC=C",
+    "orange\nclear\nC-C",
+    "orange\nstays orange\nC=C",
+    "orange\ncolourless\nsingle bond",
+    "orange\ncolourless\nC-H"
+   ]
+  },
+  "chem-y9-c11-app-draw-rule": {
+   "family": "CHEM-P2-15",
+   "pos": [
+    "single bond\none\nC2H4Br2",
+    "a single bond\n1\nC₂H₄Br₂",
+    "C-C single bond\none\nC2H4Br2",
+    "single covalent bond\none bromine atom each\nC2H4Br2",
+    "Single bond.\nOne.\nC2H4Br2."
+   ],
+   "neg": [
+    "double bond\none\nC2H4Br2",
+    "single bond\ntwo\nC2H4Br2",
+    "single bond\none\nC2H4Br",
+    "single bond\none\nC2H6"
+   ]
+  },
+  "chem-y9-c13-gas-volume-rate-unit-9cf02f0806-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "cm^3/s",
+    "cm³/s",
+    "cm3/s",
+    "cm³ s⁻¹",
+    "cubic centimetres per second",
+    "cm³ per second",
+    "cm3 per second",
+    "cm^3 per second",
+    "cubic centimetres/second",
+    "cm³/sec"
+   ],
+   "neg": [
+    "cm²/s",
+    "s/cm³",
+    "g/s",
+    "cm³",
+    "cm/s",
+    "cm^2/s",
+    "s/cm^3",
+    "cm^3"
+   ]
+  },
+  "chem-y9-c13-gas-volume-rate-unit-9cf02f0806-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "cm^3/s",
+    "cm³/s",
+    "cm3/s",
+    "cm³ s⁻¹",
+    "cubic centimetres per second",
+    "cm³ per second",
+    "cm3 per second",
+    "cm^3 per second",
+    "cubic centimetres/second",
+    "cm³/sec"
+   ],
+   "neg": [
+    "cm²/s",
+    "s/cm³",
+    "g/s",
+    "cm³",
+    "cm/s",
+    "cm^2/s",
+    "s/cm^3",
+    "cm^3"
+   ]
+  },
+  "chem-y9-c13-mass-change-rate-unit-ffc1caabda-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "g/s",
+    "g s⁻¹",
+    "g s^-1",
+    "grams per second",
+    "g per s",
+    "grams/second",
+    "g/sec",
+    "gs^-1",
+    "gs⁻¹"
+   ],
+   "neg": [
+    "s/g",
+    "g",
+    "cm³/s",
+    "g/cm³",
+    "g/s^2",
+    "G/s"
+   ]
+  },
+  "chem-y9-c13-mass-change-rate-unit-ffc1caabda-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "g/s",
+    "g s⁻¹",
+    "g s^-1",
+    "grams per second",
+    "g per s",
+    "grams/second",
+    "g/sec",
+    "gs^-1",
+    "gs⁻¹"
+   ],
+   "neg": [
+    "s/g",
+    "g",
+    "cm³/s",
+    "g/cm³",
+    "g/s^2",
+    "G/s"
+   ]
+  },
+  "chem-y9-c13-mean-rate-equation-e0ea07b427-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "mean rate = quantity of product formed / time taken",
+    "mean rate = quantity of reactant used / time taken",
+    "mean rate = quantity of reactant used or product formed / time taken",
+    "mean rate = quantity of reactant or product / time taken",
+    "mean rate of reaction = quantity of product formed ÷ time taken",
+    "mean rate = quantity of reactant used ÷ time taken",
+    "mean rate = change in quantity / time taken",
+    "rate = quantity of reactant used or product formed / time",
+    "rate = amount of product formed ÷ time"
+   ],
+   "neg": [
+    "rate = time / amount of product formed",
+    "mean rate = time taken / quantity of product formed",
+    "mean rate = quantity of product formed × time taken"
+   ]
+  },
+  "chem-y9-c13-mean-rate-equation-e0ea07b427-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "mean rate = quantity of product formed / time taken",
+    "mean rate = quantity of reactant used / time taken",
+    "mean rate = quantity of reactant used or product formed / time taken",
+    "mean rate = quantity of reactant or product / time taken",
+    "mean rate of reaction = quantity of product formed ÷ time taken",
+    "mean rate = quantity of reactant used ÷ time taken",
+    "mean rate = change in quantity / time taken",
+    "rate = quantity of reactant used or product formed / time",
+    "rate = amount of product formed ÷ time"
+   ],
+   "neg": [
+    "rate = time / amount of product formed",
+    "mean rate = time taken / quantity of product formed",
+    "mean rate = quantity of product formed × time taken"
+   ]
+  },
+  "chem-y9-c13-rate-of-reaction-accc7a76af-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "how quickly reactants are used up or products are formed",
+    "The change in concentration of a reactant or product in a given time",
+    "how fast a reactant is used up or a product is formed",
+    "how fast reactants are used up or products are formed",
+    "the amount of reactant used or product formed per unit time",
+    "amount of reactant used up or product formed per unit time",
+    "the change in the amount of reactant or product per unit time",
+    "how quickly a reaction happens",
+    "the speed at which reactants are used up or products are formed",
+    "rate = amount of reactant used or product formed / time"
+   ],
+   "neg": [
+    "time per amount of product formed",
+    "how long a reaction takes",
+    "the amount of product formed",
+    "the time taken for a reaction"
+   ]
+  },
+  "chem-y9-c13-rate-of-reaction-accc7a76af-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "how quickly reactants are used up or products are formed",
+    "The change in concentration of a reactant or product in a given time",
+    "how fast a reactant is used up or a product is formed",
+    "how fast reactants are used up or products are formed",
+    "the amount of reactant used or product formed per unit time",
+    "amount of reactant used up or product formed per unit time",
+    "the change in the amount of reactant or product per unit time",
+    "how quickly a reaction happens",
+    "the speed at which reactants are used up or products are formed",
+    "rate = amount of reactant used or product formed / time"
+   ],
+   "neg": [
+    "time per amount of product formed",
+    "how long a reaction takes",
+    "the amount of product formed",
+    "the time taken for a reaction"
+   ]
+  },
+  "chem-y9-c13-successful-collision-b7fec833d1-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "particles must collide with sufficient energy to overcome the activation energy",
+    "collision energy is at least the activation energy",
+    "The particles must collide with at least the activation energy",
+    "they must collide with energy greater than or equal to the activation energy",
+    "they must collide with enough energy to overcome the activation energy",
+    "the particles must have at least the activation energy",
+    "particles must collide with energy equal to or greater than the activation energy",
+    "the energy of the collision must be at least the activation energy",
+    "collide with at least the activation energy",
+    "energy greater than or equal to the activation energy"
+   ],
+   "neg": [
+    "collision energy is below the activation energy",
+    "particles must collide with less than the activation energy",
+    "particles must collide",
+    "the activation energy must be zero"
+   ]
+  },
+  "chem-y9-c13-successful-collision-b7fec833d1-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "particles must collide with sufficient energy to overcome the activation energy",
+    "collision energy is at least the activation energy",
+    "The particles must collide with at least the activation energy",
+    "they must collide with energy greater than or equal to the activation energy",
+    "they must collide with enough energy to overcome the activation energy",
+    "the particles must have at least the activation energy",
+    "particles must collide with energy equal to or greater than the activation energy",
+    "the energy of the collision must be at least the activation energy",
+    "collide with at least the activation energy",
+    "energy greater than or equal to the activation energy"
+   ],
+   "neg": [
+    "collision energy is below the activation energy",
+    "particles must collide with less than the activation energy",
+    "particles must collide",
+    "the activation energy must be zero"
+   ]
+  },
+  "chem-y9-c14-app-endpoint-improve": {
+   "family": "CHEM-P2-15",
+   "pos": [
+    "light sensor\nfixed\nrepeated\nmean",
+    "a light sensor\nkept the same\nrepeated\nthe mean",
+    "light meter\nfixed\nrepeat it\nmean",
+    "datalogger with a light sensor\nconstant\nrepeated several times\naverage",
+    "Light sensor.\nFixed.\nRepeated.\nMean."
+   ],
+   "neg": [
+    "stopwatch\nfixed\nrepeated\nmean",
+    "light sensor\nchanged\nrepeated\nmean",
+    "light sensor\nfixed\nonce\nmean",
+    "light sensor\nfixed\nrepeated\nmode",
+    "light sensor\nfixed\nrepeated\nrange"
+   ]
+  },
+  "chem-y9-c15-app-one-fifth": {
+   "family": "CHEM-P2-15",
+   "pos": [
+    "nitrogen\n78\n21",
+    "nitrogen (N2)\n78%\n21%",
+    "Nitrogen.\n78.\n21.",
+    "N2\nabout 78%\nabout 21%",
+    "nitrogen\n78 %\n21 %",
+    "nitrogen\n78 percent\n21 percent"
+   ],
+   "neg": [
+    "oxygen\n78\n21",
+    "nitrogen\n21\n78",
+    "nitrogen\n80\n20.5",
+    "nitrogen\n78\n1"
+   ]
+  },
+  "chem-y9-c15-nitrogen-proportion-3595131fac-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "approximately 78 to 80 percent of the present atmosphere",
+    "78%",
+    "About 78%",
+    "about 78% of the atmosphere",
+    "about 78% of the air",
+    "about four fifths",
+    "about four-fifths of the atmosphere",
+    "78-80%",
+    "78 to 80%",
+    "around 78%",
+    "roughly 78%",
+    "nitrogen makes up about 78% of the atmosphere",
+    "about 80%",
+    "approximately 80 percent"
+   ],
+   "neg": [
+    "21%",
+    "about 21%",
+    "one fifth",
+    "78% is incorrect",
+    "50%",
+    "100%"
+   ]
+  },
+  "chem-y9-c15-nitrogen-proportion-3595131fac-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "approximately 78 to 80 percent of the present atmosphere",
+    "78%",
+    "About 78%",
+    "about 78% of the atmosphere",
+    "about 78% of the air",
+    "about four fifths",
+    "about four-fifths of the atmosphere",
+    "78-80%",
+    "78 to 80%",
+    "around 78%",
+    "roughly 78%",
+    "nitrogen makes up about 78% of the atmosphere",
+    "about 80%",
+    "approximately 80 percent"
+   ],
+   "neg": [
+    "21%",
+    "about 21%",
+    "one fifth",
+    "78% is incorrect",
+    "50%",
+    "100%"
+   ]
+  },
+  "chem-y9-c15-oxygen-proportion-ac5a986616-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "approximately 20 to 21 percent, or about one fifth, of the present atmosphere",
+    "21%",
+    "About 21%",
+    "about 21% of the atmosphere",
+    "about 21% of the air",
+    "about one fifth",
+    "one-fifth",
+    "about one-fifth of the atmosphere",
+    "20-21%",
+    "20 to 21%",
+    "around 21%",
+    "roughly 20%",
+    "about 20%",
+    "oxygen makes up about 21% of the atmosphere"
+   ],
+   "neg": [
+    "78%",
+    "about 78%",
+    "four fifths",
+    "50%",
+    "1%"
+   ]
+  },
+  "chem-y9-c15-oxygen-proportion-ac5a986616-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "approximately 20 to 21 percent, or about one fifth, of the present atmosphere",
+    "21%",
+    "About 21%",
+    "about 21% of the atmosphere",
+    "about 21% of the air",
+    "about one fifth",
+    "one-fifth",
+    "about one-fifth of the atmosphere",
+    "20-21%",
+    "20 to 21%",
+    "around 21%",
+    "roughly 20%",
+    "about 20%",
+    "oxygen makes up about 21% of the atmosphere"
+   ],
+   "neg": [
+    "78%",
+    "about 78%",
+    "four fifths",
+    "50%",
+    "1%"
+   ]
+  },
+  "chem-y9-c16-app-co2-fall": {
+   "family": "CHEM-P2-15",
+   "pos": [
+    "oceans\nlimestone\nphotosynthesis",
+    "the oceans\nlimestone\nphotosynthesis",
+    "seas and oceans\nlimestone\nphotosynthesis",
+    "The oceans.\nLimestone.\nPhotosynthesis.",
+    "oceans\nchalk\nphotosynthesis",
+    "in the oceans\nlimestone (calcium carbonate)\nphotosynthesis"
+   ],
+   "neg": [
+    "lakes of lava\nlimestone\nphotosynthesis",
+    "oceans\ngranite\nphotosynthesis",
+    "oceans\nlimestone\nrespiration",
+    "oceans\nlimestone\ncombustion"
+   ]
+  },
+  "chem-y9-c17-app-uncertainty": {
+   "family": "CHEM-P2-15",
+   "pos": [
+    "infrared\npeer review\nfuture emissions",
+    "infrared radiation\npeer-review\nthe exact size of future emissions",
+    "IR\npeer review\nfuture emissions",
+    "Infrared.\nPeer review.\nFuture emissions.",
+    "infra-red\npeer reviewing\nthe size of future emissions",
+    "infrared (IR)\npeer review\nhow big future emissions will be"
+   ],
+   "neg": [
+    "ultraviolet\npeer review\nfuture emissions",
+    "infrared\npublishing\nfuture emissions",
+    "infrared\npeer review\nwhether carbon dioxide absorbs infrared",
+    "visible light\npeer review\nfuture emissions"
+   ]
+  },
+  "chem-y9-c17-greenhouse-gases-73cc57c3f6-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "gases that absorb and emit infrared radiation",
+    "gases that absorb and re-emit infrared radiation",
+    "gases such as carbon dioxide, methane and water vapour that absorb infrared radiation",
+    "gases that absorb infrared radiation",
+    "gases in the atmosphere that absorb and emit infrared radiation",
+    "carbon dioxide, methane and water vapour, which absorb and emit infrared radiation",
+    "gases which trap heat by absorbing infrared radiation",
+    "Gases that absorb and re-emit IR radiation",
+    "gases that absorb and emit IR radiation"
+   ],
+   "neg": [
+    "gases that do not absorb infrared radiation",
+    "gases that absorb ultraviolet radiation",
+    "oxygen and nitrogen",
+    "gases that reflect visible light"
+   ]
+  },
+  "chem-y9-c17-greenhouse-gases-73cc57c3f6-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "gases that absorb and emit infrared radiation",
+    "gases that absorb and re-emit infrared radiation",
+    "gases such as carbon dioxide, methane and water vapour that absorb infrared radiation",
+    "gases that absorb infrared radiation",
+    "gases in the atmosphere that absorb and emit infrared radiation",
+    "carbon dioxide, methane and water vapour, which absorb and emit infrared radiation",
+    "gases which trap heat by absorbing infrared radiation",
+    "Gases that absorb and re-emit IR radiation",
+    "gases that absorb and emit IR radiation"
+   ],
+   "neg": [
+    "gases that do not absorb infrared radiation",
+    "gases that absorb ultraviolet radiation",
+    "oxygen and nitrogen",
+    "gases that reflect visible light"
+   ]
+  },
+  "chem-y9-c17-human-carbon-dioxide-sources-6f4c939896-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "burning fossil fuels and deforestation",
+    "deforestation and burning fossil fuels",
+    "combustion of fossil fuels and deforestation",
+    "burning fossil fuels and cutting down forests",
+    "burning fossil fuels and cutting down trees",
+    "fossil fuel combustion and deforestation",
+    "Burning fossil fuels, and deforestation",
+    "burning fossil fuels and land-use change"
+   ],
+   "neg": [
+    "photosynthesis",
+    "respiration and photosynthesis",
+    "volcanoes",
+    "burning fossil fuels and planting trees"
+   ]
+  },
+  "chem-y9-c17-human-carbon-dioxide-sources-6f4c939896-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "burning fossil fuels and deforestation",
+    "deforestation and burning fossil fuels",
+    "combustion of fossil fuels and deforestation",
+    "burning fossil fuels and cutting down forests",
+    "burning fossil fuels and cutting down trees",
+    "fossil fuel combustion and deforestation",
+    "Burning fossil fuels, and deforestation",
+    "burning fossil fuels and land-use change"
+   ],
+   "neg": [
+    "photosynthesis",
+    "respiration and photosynthesis",
+    "volcanoes",
+    "burning fossil fuels and planting trees"
+   ]
+  },
+  "chem-y9-c3-avoiding-complete-dryness-d962a4d08c-restore": {
+   "family": "CHEM-P2-19",
+   "pos": [
+    "let it cool",
+    "allow it to cool",
+    "cool",
+    "Let it cool.",
+    "leave it to cool",
+    "let it cool and crystallise",
+    "stop heating and let it cool",
+    "leave it to cool and crystallise",
+    "let it cool rather than heating to dryness",
+    "do not heat it to dryness, let it cool",
+    "do not heat to complete dryness"
+   ],
+   "neg": [
+    "heat to dryness",
+    "continue heating it to dryness",
+    "continue heating",
+    "keep heating",
+    "heat it to dryness"
+   ]
+  },
+  "chem-y9-c3-avoiding-complete-dryness-d962a4d08c-typed": {
+   "family": "CHEM-P2-19",
+   "pos": [
+    "crystallisation",
+    "crystallization",
+    "Crystallisation",
+    "crystallising",
+    "crystallisation (cooling a saturated solution)"
+   ],
+   "neg": [
+    "evaporation to dryness",
+    "distillation",
+    "filtration",
+    "heat to dryness",
+    "chromatography"
+   ]
+  },
+  "chem-y9-c5-nov16-2026-calc-07": {
+   "family": "CHEM-P2-04",
+   "pos": [
+    "2,8,2",
+    "2.8.2",
+    "2, 8, 2",
+    "2 8 2",
+    "2,8,2 electrons"
+   ],
+   "neg": [
+    "2,8,7",
+    "8,2,2",
+    "2,10",
+    "2,8,1,1"
+   ]
+  },
+  "chem-y9-c5-nov16-2026-calc-08": {
+   "family": "CHEM-P2-04",
+   "pos": [
+    "2,8,6",
+    "2.8.6",
+    "2, 8, 6",
+    "2 8 6",
+    "2,8,6 electrons"
+   ],
+   "neg": [
+    "2,8,7",
+    "8,2,2",
+    "2,8,5",
+    "2,8,7"
+   ]
+  },
+  "chem-y9-c5-nov16-2026-calc-09": {
+   "family": "CHEM-P2-04",
+   "pos": [
+    "2,8,8,1",
+    "2.8.8.1",
+    "2, 8, 8, 1",
+    "2 8 8 1",
+    "2,8,8,1 electrons"
+   ],
+   "neg": [
+    "2,8,7",
+    "8,2,2",
+    "2,8,9",
+    "2,8,7,2"
+   ]
+  },
+  "chem-y9-c5-nov16-2026-calc-10": {
+   "family": "CHEM-P2-04",
+   "pos": [
+    "2,8,3",
+    "2.8.3",
+    "2, 8, 3",
+    "2 8 3",
+    "2,8,3 electrons"
+   ],
+   "neg": [
+    "2,8,7",
+    "8,2,2",
+    "2,8,2",
+    "2,11"
+   ]
+  },
+  "chem-y9-c9-carbon-monoxide-toxicity-8e8558d8e9-restore": {
+   "family": "CHEM-P2-06",
+   "pos": [
+    "carbon monoxide toxicity",
+    "carbon monoxide poisoning",
+    "CO poisoning",
+    "CO toxicity",
+    "carbon monoxide is toxic",
+    "Carbon monoxide poisoning"
+   ],
+   "neg": [
+    "carbon dioxide poisoning",
+    "carbon dioxide toxicity",
+    "global warming",
+    "acid rain"
+   ]
+  },
+  "chem-y9-c9-carbon-monoxide-toxicity-8e8558d8e9-typed": {
+   "family": "CHEM-P2-06",
+   "pos": [
+    "carbon monoxide toxicity",
+    "carbon monoxide poisoning",
+    "CO poisoning",
+    "CO toxicity",
+    "carbon monoxide is toxic",
+    "Carbon monoxide poisoning"
+   ],
+   "neg": [
+    "carbon dioxide poisoning",
+    "carbon dioxide toxicity",
+    "global warming",
+    "acid rain"
+   ]
+  },
+  "chem-y9-c9-nitrogen-oxide-source-5feeacb0ec-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "reaction of nitrogen and oxygen from air at high engine temperatures",
+    "nitrogen and oxygen react at high temperatures in engines",
+    "nitrogen and oxygen from the air react at high temperatures in car engines",
+    "nitrogen and oxygen react at the high temperatures in engines",
+    "nitrogen reacts with oxygen at high temperatures in engines",
+    "at high temperatures in engines, nitrogen and oxygen from the air react",
+    "nitrogen and oxygen from the air react in hot car engines",
+    "in car engines nitrogen and oxygen react at high temperature"
+   ],
+   "neg": [
+    "nitrogen and oxygen react at low temperatures in engines",
+    "burning fuels containing sulfur",
+    "nitrogen in the fuel",
+    "incomplete combustion of fuel"
+   ]
+  },
+  "chem-y9-c9-nitrogen-oxide-source-5feeacb0ec-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "reaction of nitrogen and oxygen from air at high engine temperatures",
+    "nitrogen and oxygen react at high temperatures in engines",
+    "nitrogen and oxygen from the air react at high temperatures in car engines",
+    "nitrogen and oxygen react at the high temperatures in engines",
+    "nitrogen reacts with oxygen at high temperatures in engines",
+    "at high temperatures in engines, nitrogen and oxygen from the air react",
+    "nitrogen and oxygen from the air react in hot car engines",
+    "in car engines nitrogen and oxygen react at high temperature"
+   ],
+   "neg": [
+    "nitrogen and oxygen react at low temperatures in engines",
+    "burning fuels containing sulfur",
+    "nitrogen in the fuel",
+    "incomplete combustion of fuel"
+   ]
+  },
+  "chem-y9-c9-sulfur-dioxide-source-97ba5fc5b9-explain": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "combustion of sulfur impurities in fuels",
+    "burning fuels containing sulfur impurities",
+    "burning fuels containing sulphur impurities",
+    "burning fossil fuels that contain sulfur",
+    "burning fuels that contain sulfur",
+    "burning fuels that contain sulphur",
+    "sulfur impurities in fuels burn and react with oxygen",
+    "combustion of fuels containing sulfur",
+    "combustion of sulphur impurities in fuels",
+    "burning fossil fuels containing sulfur impurities",
+    "sulfur in fuels reacts with oxygen when the fuel burns"
+   ],
+   "neg": [
+    "burning fuels without sulphur",
+    "burning fuels without sulfur",
+    "car exhausts reacting nitrogen and oxygen",
+    "photosynthesis"
+   ]
+  },
+  "chem-y9-c9-sulfur-dioxide-source-97ba5fc5b9-typed": {
+   "family": "CHEM-P2-12",
+   "pos": [
+    "combustion of sulfur impurities in fuels",
+    "burning fuels containing sulfur impurities",
+    "burning fuels containing sulphur impurities",
+    "burning fossil fuels that contain sulfur",
+    "burning fuels that contain sulfur",
+    "burning fuels that contain sulphur",
+    "sulfur impurities in fuels burn and react with oxygen",
+    "combustion of fuels containing sulfur",
+    "combustion of sulphur impurities in fuels",
+    "burning fossil fuels containing sulfur impurities",
+    "sulfur in fuels reacts with oxygen when the fuel burns"
+   ],
+   "neg": [
+    "burning fuels without sulphur",
+    "burning fuels without sulfur",
+    "car exhausts reacting nitrogen and oxygen",
+    "photosynthesis"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-001-what-is-a-dystopia": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a fictional oppressive society",
+    "an oppressive imaginary society",
+    "an imagined society where life is oppressive",
+    "a nightmarish imagined society",
+    "a fictional society that is deeply flawed or oppressive",
+    "the opposite of a utopia: an imagined oppressive society"
+   ],
+   "neg": [
+    "a perfect society",
+    "an ideal world",
+    "not an oppressive society",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-002-what-is-a-utopia": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "an imagined perfect society",
+    "a perfect imaginary society",
+    "an imaginary ideal world",
+    "a society where everything is perfect",
+    "a fictional perfect world"
+   ],
+   "neg": [
+    "an oppressive society",
+    "a nightmare society",
+    "not a perfect society",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-003-what-is-surveillance-in-dystopian-fiction": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "watching people",
+    "constant monitoring of citizens",
+    "the government watching citizens",
+    "monitoring what citizens do",
+    "watching and monitoring people"
+   ],
+   "neg": [
+    "a hidden camera",
+    "not watching people",
+    "censorship of books",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-004-what-is-conformity": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "fitting in with society",
+    "following the crowd",
+    "following society's rules",
+    "doing what everyone else does",
+    "obeying the norms of a group"
+   ],
+   "neg": [
+    "rebelling against society",
+    "not following the rules",
+    "standing out from the crowd",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-006-what-is-censorship": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "banning information",
+    "controlling what people can say",
+    "restricting free speech",
+    "suppressing information or ideas",
+    "limiting what can be published or said"
+   ],
+   "neg": [
+    "freedom of speech",
+    "allowing all information",
+    "not restricting information",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-007-what-is-dehumanisation": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "treating people as less than human",
+    "stripping people of their humanity",
+    "treating people like objects or machines",
+    "removing people's dignity and individuality",
+    "making people seem less human"
+   ],
+   "neg": [
+    "treating people with dignity",
+    "giving human qualities to objects",
+    "not treating people as objects",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-genre-008-what-is-a-dystopian-protagonist-often-posi": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "question the society",
+    "resist or rebel against the system",
+    "challenge the society",
+    "rebel against the system",
+    "to challenge the system"
+   ],
+   "neg": [
+    "obey the system",
+    "conform to the society",
+    "not challenge the system",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-001-what-is-the-main-job-of-an-opening-paragra": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "hook the reader",
+    "to engage the reader",
+    "to hook the reader and set the scene",
+    "grab the reader's attention and establish the setting",
+    "engage the reader and set up the situation"
+   ],
+   "neg": [
+    "to end the story",
+    "to summarise the plot",
+    "not to engage the reader",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-002-why-might-a-writer-withhold-some-informati": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "to create suspense",
+    "to make the reader curious",
+    "to create intrigue",
+    "to build tension or mystery",
+    "to keep the reader guessing"
+   ],
+   "neg": [
+    "to confuse the writer",
+    "to make the story shorter",
+    "not to create suspense",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-003-what-is-a-motif": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a recurring image",
+    "a repeated image or symbol",
+    "a recurring idea or symbol",
+    "a symbol that keeps recurring",
+    "a recurring object or idea in a text"
+   ],
+   "neg": [
+    "a one-off image",
+    "a rhyme scheme",
+    "not a recurring image",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-004-what-is-foreshadowing": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a hint of future events",
+    "a clue about what will happen later",
+    "hinting at what is to come",
+    "a hint about what happens later in the story",
+    "giving clues about later events"
+   ],
+   "neg": [
+    "a flashback",
+    "looking back at the past",
+    "not hinting at future events",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-006-what-does-a-paragraph-break-usually-signal": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a change in time or place",
+    "a change of focus",
+    "a shift in time, place or speaker",
+    "a change of speaker or topic",
+    "a new idea or change in focus"
+   ],
+   "neg": [
+    "the end of the story",
+    "a spelling mistake",
+    "no change at all",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-007-what-is-sensory-detail": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "details that appeal to the senses",
+    "description using the senses",
+    "descriptions of sight, sound, smell, touch or taste",
+    "details describing what can be seen, heard, smelled, touched or tasted",
+    "language that appeals to the five senses"
+   ],
+   "neg": [
+    "dialogue between characters",
+    "a summary of the plot",
+    "not using the senses",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u1-dystopian-writing-014-what-is-exposition-in-fiction": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "background information",
+    "information about the setting and characters",
+    "background information about the story",
+    "information that sets up the characters and situation",
+    "background detail given to the reader"
+   ],
+   "neg": [
+    "the climax of the story",
+    "the ending",
+    "not background information",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-analysis-argument-001-what-is-a-line-of-argument": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "the main argument of an essay",
+    "the central argument developed through the essay",
+    "the main idea the essay argues throughout",
+    "a central claim developed throughout the essay",
+    "the overall argument of the response"
+   ],
+   "neg": [
+    "a quotation",
+    "a single technique",
+    "not the main argument",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-analysis-argument-002-what-should-textual-evidence-do-in-an-anal": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "support the claim",
+    "support the point being made",
+    "back up the argument and be analysed",
+    "support the interpretation",
+    "provide evidence to support the point"
+   ],
+   "neg": [
+    "replace analysis",
+    "be as long as possible",
+    "not support the claim",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-analysis-argument-003-what-is-close-analysis": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "detailed analysis of specific words",
+    "looking closely at language and its effects",
+    "analysing specific words and techniques in detail",
+    "examining word choices in detail",
+    "detailed examination of the writer's language choices"
+   ],
+   "neg": [
+    "a summary of the plot",
+    "skimming the text",
+    "not looking at language",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-analysis-argument-004-why-should-an-analytical-paragraph-link-ba": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "to connect the point to the argument",
+    "to keep the essay focused on the argument",
+    "to show how the paragraph supports the thesis",
+    "to link the point to the overall argument",
+    "to keep the argument coherent"
+   ],
+   "neg": [
+    "to make the paragraph longer",
+    "to repeat the quotation",
+    "not to link to the argument",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-analysis-argument-005-what-is-feature-spotting": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "naming techniques without explaining them",
+    "identifying techniques without analysing their effect",
+    "listing techniques without explaining the effect",
+    "spotting devices without analysis",
+    "naming a technique but not explaining its effect"
+   ],
+   "neg": [
+    "explaining the effect of a technique",
+    "analysing language in detail",
+    "not naming techniques",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-analysis-argument-015-what-is-a-topic-sentence-in-an-analytical-paragraph": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a sentence stating the main point of the paragraph",
+    "the opening sentence that states the paragraph's main argument",
+    "a sentence introducing the paragraph's main point",
+    "the first sentence that sets out the paragraph's claim",
+    "a sentence that states the main idea of the paragraph"
+   ],
+   "neg": [
+    "the final sentence of the essay",
+    "a quotation",
+    "not a sentence",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-001-who-is-othello": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a Moorish general",
+    "a Moorish general in Venice",
+    "the Moorish general who marries Desdemona",
+    "a general who marries Desdemona",
+    "the tragic hero, a Venetian general"
+   ],
+   "neg": [
+    "Desdemona's father",
+    "Iago's wife",
+    "not a general",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-003-who-is-iago": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "Othello's ensign",
+    "the villain who manipulates Othello",
+    "Othello's ensign who manipulates him",
+    "the antagonist",
+    "a manipulative ensign who deceives Othello"
+   ],
+   "neg": [
+    "Othello's wife",
+    "Othello's lieutenant",
+    "not the villain",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-004-who-is-cassio": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "Othello's lieutenant",
+    "the lieutenant Othello promotes over Iago",
+    "Othello's lieutenant who Iago uses",
+    "the lieutenant",
+    "Michael Cassio, Othello's lieutenant"
+   ],
+   "neg": [
+    "Othello's ensign",
+    "Desdemona's father",
+    "not Othello's lieutenant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-006-what-false-belief-does-iago-cultivate-in-o": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "that Desdemona is cheating on him with Cassio",
+    "that Desdemona is unfaithful to him",
+    "Desdemona is cheating with Cassio",
+    "that his wife is having an affair with Cassio",
+    "that Desdemona has been unfaithful with Cassio"
+   ],
+   "neg": [
+    "that Desdemona is faithful",
+    "that Iago is honest",
+    "that Desdemona is not unfaithful",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-007-why-is-the-handkerchief-important-to-iago-": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "it is fake evidence of Desdemona's affair",
+    "it acts as false proof of infidelity",
+    "Iago uses it as false proof that Desdemona is cheating",
+    "it is false evidence",
+    "it makes Othello think Desdemona gave it to Cassio"
+   ],
+   "neg": [
+    "it is a gift for Iago",
+    "it proves Desdemona is faithful",
+    "it is not evidence",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-008-what-happens-when-emilia-reveals-the-truth": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "Iago kills her",
+    "Iago stabs her",
+    "her husband kills her",
+    "Iago kills Emilia to silence her",
+    "she is killed by Iago"
+   ],
+   "neg": [
+    "Othello kills Iago",
+    "Emilia kills Iago",
+    "Iago does not kill Emilia",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-012-what-is-a-soliloquy": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a speech where a character speaks their thoughts aloud alone on stage",
+    "a character speaking their thoughts alone on stage",
+    "when a character alone on stage speaks their thoughts",
+    "a speech revealing a character's private thoughts",
+    "a speech given alone on stage"
+   ],
+   "neg": [
+    "a conversation between two characters",
+    "a stage direction",
+    "not a speech",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u2-othello-iago-013-how-can-repeated-insinuation-function-as-m": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "it plants suspicion gradually",
+    "it creates doubt without direct proof",
+    "it builds suspicion without making a direct accusation",
+    "it plants seeds of doubt",
+    "it makes someone suspicious without proof"
+   ],
+   "neg": [
+    "it proves the accusation",
+    "it makes the victim trust him",
+    "it does not create suspicion",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-001-what-is-narrative-form": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "the way a story is told",
+    "how a story is presented",
+    "the form the story is told in",
+    "the way the narrative is shaped and presented",
+    "the overall shape of the story"
+   ],
+   "neg": [
+    "the main character",
+    "the theme of the novel",
+    "not how the story is told",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-002-what-is-narrative-voice": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "the narrator's voice",
+    "the perspective the story is told from",
+    "the voice telling the story",
+    "the narrator's perspective",
+    "the point of view of the narrator"
+   ],
+   "neg": [
+    "the author's biography",
+    "the dialogue",
+    "not the narrator's voice",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-003-what-is-structural-contrast": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "putting contrasting scenes next to each other",
+    "juxtaposing scenes or ideas",
+    "contrast created by the structure of the text",
+    "placing contrasting sections side by side",
+    "contrast through the arrangement of scenes"
+   ],
+   "neg": [
+    "a single metaphor",
+    "rhyme",
+    "not a contrast",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-004-why-does-whole-text-essay-planning-matter": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "so the argument covers the whole novel",
+    "to avoid focusing on just one scene",
+    "to use evidence from across the whole text",
+    "so the essay develops across the whole novel",
+    "to make sure evidence comes from the whole text"
+   ],
+   "neg": [
+    "to focus on one scene only",
+    "to make the essay shorter",
+    "not to plan",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-005-what-does-it-mean-to-evaluate-a-text-withi": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "to judge how the text follows or challenges genre conventions",
+    "to assess how the text fits or subverts its genre",
+    "to judge how the text uses the conventions of its genre",
+    "to consider how it follows or breaks genre conventions",
+    "to evaluate how the text uses or challenges genre expectations"
+   ],
+   "neg": [
+    "to summarise the plot",
+    "to ignore the genre",
+    "not to consider conventions",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-006-why-is-accurate-terminology-useful": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "to make analysis precise",
+    "it makes analysis more precise",
+    "it helps describe the writer's methods accurately",
+    "it allows precise analysis",
+    "to name techniques precisely"
+   ],
+   "neg": [
+    "to make the essay longer",
+    "to show off vocabulary",
+    "it is not useful",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-essay-015-what-is-a-thesis-statement-in-a-literary-essay": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "the main argument of the essay",
+    "a statement of the essay's central argument",
+    "the central argument of the essay",
+    "a sentence stating the essay's main interpretation",
+    "the main claim of the essay"
+   ],
+   "neg": [
+    "a quotation",
+    "the conclusion of the plot",
+    "not the main argument",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-004-who-is-henry-tilney": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "Catherine's love interest",
+    "Eleanor's brother and Catherine's love interest",
+    "the man Catherine marries",
+    "General Tilney's son and Catherine's love interest",
+    "Catherine's love interest who she marries"
+   ],
+   "neg": [
+    "Catherine's father",
+    "Isabella's brother",
+    "not Catherine's love interest",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-006-why-does-catherine-become-suspicious-of-ge": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "because of the Gothic novels she reads",
+    "her Gothic reading makes her imagine he committed a crime",
+    "she has read too many Gothic novels",
+    "her imagination, fed by Gothic novels, makes ordinary things seem sinister",
+    "because her Gothic reading makes her imagine sinister secrets"
+   ],
+   "neg": [
+    "because he confesses to murder",
+    "because she finds proof of a crime",
+    "she is not suspicious",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-007-what-corrects-catherine-s-extreme-gothic-s": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "Henry challenges her",
+    "Henry Tilney corrects her",
+    "Henry makes her see her suspicions are fantasy",
+    "Henry rebukes her",
+    "Henry challenges her suspicions about his father"
+   ],
+   "neg": [
+    "General Tilney confesses",
+    "Isabella corrects her",
+    "nothing corrects her",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-009-what-happens-to-catherine-and-henry-at-the": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "they get married",
+    "Catherine and Henry marry",
+    "they marry with the General's consent",
+    "they marry in the end",
+    "Henry and Catherine get married"
+   ],
+   "neg": [
+    "they never marry",
+    "Catherine marries John Thorpe",
+    "they do not marry",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-010-what-is-a-gothic-convention": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a typical feature of Gothic fiction",
+    "a common feature of Gothic novels",
+    "a recurring feature of Gothic stories such as haunted settings",
+    "a typical element of the Gothic genre",
+    "a feature typical of Gothic literature"
+   ],
+   "neg": [
+    "a type of poem",
+    "a feature of romantic comedy only",
+    "not a feature of Gothic fiction",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-011-what-does-it-mean-to-subvert-a-genre-conve": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "to challenge a convention",
+    "to overturn a typical feature of the genre",
+    "to go against the reader's expectations of the genre",
+    "to use a convention in an unexpected way",
+    "to undermine a genre convention"
+   ],
+   "neg": [
+    "to follow a convention exactly",
+    "to copy the genre",
+    "not to challenge the convention",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-012-how-does-austen-often-create-humour-from-c": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "the reality turns out to be ordinary",
+    "her Gothic fears turn out to be ordinary",
+    "her suspicions turn out to be mistaken",
+    "ordinary reality contrasts with her Gothic fantasies",
+    "the sinister explanation turns out to be mundane"
+   ],
+   "neg": [
+    "her suspicions turn out to be true",
+    "by making the abbey haunted",
+    "not by contrast",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-014-what-is-parody": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a comic imitation of a genre",
+    "an exaggerated imitation of a style",
+    "imitating a genre to mock it",
+    "humorous imitation of a style or genre",
+    "a comic imitation that exaggerates a genre's features"
+   ],
+   "neg": [
+    "a serious tragedy",
+    "a type of rhyme",
+    "not an imitation",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u3-northanger-gothic-015-what-is-satire": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "using humour to criticise society",
+    "ridicule used to criticise folly",
+    "using irony to criticise society",
+    "humour used to expose foolishness",
+    "mocking society to criticise it"
+   ],
+   "neg": [
+    "a sad poem",
+    "a serious factual report",
+    "not using humour",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u4-journalism-rhetoric-002-what-is-rhetoric": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "persuasive language",
+    "the art of persuasion",
+    "language used to persuade an audience",
+    "using language to persuade",
+    "the skill of persuading through language"
+   ],
+   "neg": [
+    "a type of poem",
+    "a list of facts",
+    "not persuasive",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u4-journalism-rhetoric-004-what-is-an-anecdote": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a short personal story",
+    "a brief story used to make a point",
+    "a short story used as an example",
+    "a short personal story that illustrates a point",
+    "a brief personal account used to support an argument"
+   ],
+   "neg": [
+    "a statistic",
+    "a rhetorical question",
+    "not a story",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u4-journalism-rhetoric-005-what-is-emotive-language": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "language that creates emotion",
+    "words that make the reader feel emotion",
+    "language that provokes an emotional reaction",
+    "emotional language",
+    "words chosen to make the audience feel something"
+   ],
+   "neg": [
+    "factual language",
+    "neutral language",
+    "not emotional",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u4-journalism-rhetoric-006-what-is-direct-address": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "talking directly to the reader",
+    "using you to speak to the reader",
+    "addressing the audience directly",
+    "speaking directly to the reader using you",
+    "using the second person to address the reader"
+   ],
+   "neg": [
+    "using the third person",
+    "talking about the author",
+    "not addressing the reader",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u4-journalism-rhetoric-007-what-is-a-counterargument": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "an opposing argument",
+    "the opposite point of view",
+    "an argument against your own",
+    "a view that opposes the writer's argument",
+    "the opposing view that the writer responds to"
+   ],
+   "neg": [
+    "a supporting argument",
+    "the writer's own view",
+    "not an opposing argument",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u4-journalism-rhetoric-008-what-is-a-call-to-action": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "urging the audience to act",
+    "telling the reader what to do",
+    "a request for the reader to do something",
+    "an instruction to the audience to take action",
+    "encouraging readers to take action"
+   ],
+   "neg": [
+    "a statistic",
+    "a rhetorical question about facts",
+    "not urging action",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u5-ww1-poetry-002-what-is-imagery": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "language that creates a picture in the reader's mind",
+    "descriptive language that creates images",
+    "language that appeals to the senses",
+    "vivid descriptive language",
+    "words that create a picture for the reader"
+   ],
+   "neg": [
+    "a type of rhyme",
+    "the poem's structure",
+    "not descriptive",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u5-ww1-poetry-003-what-is-metaphor": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a comparison saying something is something else",
+    "a comparison without using like or as",
+    "describing something as if it were something else",
+    "a direct comparison",
+    "saying one thing is another"
+   ],
+   "neg": [
+    "a comparison using like or as",
+    "giving human qualities to objects",
+    "not a comparison",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u5-ww1-poetry-005-what-is-personification": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "giving human qualities to objects",
+    "giving human characteristics to non-human things",
+    "giving objects human traits",
+    "describing a non-human thing as if it were human",
+    "giving human feelings or actions to an object or idea"
+   ],
+   "neg": [
+    "a comparison using like or as",
+    "an exaggeration",
+    "not giving human qualities",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u5-ww1-poetry-008-what-is-a-volta": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "a turning point in a poem",
+    "a shift in tone or argument",
+    "a change in the poem's direction",
+    "a turn in thought in a sonnet",
+    "a shift in mood or argument within a poem"
+   ],
+   "neg": [
+    "a type of rhyme",
+    "the title of a poem",
+    "not a turn",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "eng-y9-u5-ww1-poetry-009-what-is-enjambment": {
+   "family": "ENG-P2-04",
+   "pos": [
+    "when a sentence runs onto the next line",
+    "a line continuing onto the next without punctuation",
+    "a sentence that continues over a line break",
+    "when a line runs on without a pause",
+    "running a sentence over the end of a line"
+   ],
+   "neg": [
+    "a pause in the middle of a line",
+    "a rhyme at the end of a line",
+    "not running onto the next line",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-04-0148-qu-est-ce-que-tu-manges-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que manges-tu ?",
+    "Tu manges quoi ?",
+    "Qu'est-ce que vous mangez ?"
+   ],
+   "neg": [
+    "Que bois-tu ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-04-0149-qu-est-ce-que-tu-bois-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que bois-tu ?",
+    "Tu bois quoi ?",
+    "Qu'est-ce que vous buvez ?"
+   ],
+   "neg": [
+    "Que manges-tu ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-04-0156-vous-desirez-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Vous désirez ?",
+    "Que désirez-vous ?",
+    "Tu désires ?"
+   ],
+   "neg": [
+    "Vous partez ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-04-0157-je-voudrais-s-il-vous-plait-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Je voudrais … s'il te plaît.",
+    "Je voudrais … s'il vous plaît."
+   ],
+   "neg": [
+    "Je veux … merci.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-04-0168-l-addition-s-il-vous-plait-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "L'addition, s'il te plaît.",
+    "L'addition, s'il vous plaît."
+   ],
+   "neg": [
+    "Le menu, s'il vous plaît.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-11-0329-est-ce-que-je-peux-ouvrir-la-porte-s-il-vous-plait-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Est-ce que je peux ouvrir la porte, s'il te plaît ?",
+    "Puis-je ouvrir la porte, s'il vous plaît ?"
+   ],
+   "neg": [
+    "Est-ce que je peux fermer la porte, s'il te plaît ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-11-0330-tu-as-fini-ton-travail-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Tu as fini ton travail.",
+    "Vous avez fini votre travail."
+   ],
+   "neg": [
+    "Tu finis ton travail.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-11-0331-vous-etes-retournes-la-bas-restore": {
+   "family": "FR-P2-37",
+   "pos": [
+    "Vous êtes retournée là-bas ?",
+    "Tu es retournée là-bas ?",
+    "Vous êtes retournés là-bas ?"
+   ],
+   "neg": [
+    "Vous êtes resté là-bas ?",
+    "Vous retournez là-bas ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-11-0336-nous-sommes-arrives-ce-matin-restore": {
+   "family": "FR-P2-37",
+   "pos": [
+    "Nous sommes arrivées ce matin.",
+    "Nous sommes arrivés ce matin."
+   ],
+   "neg": [
+    "Nous sommes partis ce matin.",
+    "Nous arrivons ce matin.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-13-0347-tu-te-leves-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "tu te lèves",
+    "vous vous levez"
+   ],
+   "neg": [
+    "tu te couches",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-15-0389-je-voudrais-une-pizza-s-il-vous-plait-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Je voudrais une pizza, s'il te plaît.",
+    "Je voudrais une pizza, s'il vous plaît."
+   ],
+   "neg": [
+    "Je voudrais une glace, s'il vous plaît.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-17-0406-qu-est-ce-que-tu-fais-en-cours-de-francais-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que fais-tu en cours de français ?",
+    "Que faites-vous en cours de français ?"
+   ],
+   "neg": [
+    "Qu'est-ce que tu fais en cours d'anglais ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-17-0408-qu-est-ce-que-tu-as-fait-au-college-hier-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Qu'as-tu fait au collège hier ?",
+    "Qu'avez-vous fait au collège hier ?"
+   ],
+   "neg": [
+    "Qu'est-ce que tu fais au collège aujourd'hui ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-gen-fv-17-0409-a-quelle-heure-t-es-tu-reveille-e-ce-matin-restore": {
+   "family": "FR-P2-38",
+   "pos": [
+    "À quelle heure t'es-tu réveillée ce matin ?",
+    "À quelle heure vous êtes-vous réveillé ce matin ?"
+   ],
+   "neg": [
+    "À quelle heure t'es-tu couchée hier ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-02-0350-c-est": {
+   "family": "FR-P2-44",
+   "pos": [
+    "it's",
+    "it is",
+    "that's"
+   ],
+   "neg": [
+    "it was",
+    "he has",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-04-0557-what-do-you-eat": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que manges-tu ?",
+    "Tu manges quoi ?",
+    "Qu'est-ce que vous mangez ?"
+   ],
+   "neg": [
+    "Que bois-tu ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-04-0559-what-do-you-drink": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que bois-tu ?",
+    "Tu bois quoi ?",
+    "Qu'est-ce que vous buvez ?"
+   ],
+   "neg": [
+    "Que manges-tu ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-04-0573-what-would-you-like": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Vous désirez ?",
+    "Que désirez-vous ?",
+    "Tu désires ?"
+   ],
+   "neg": [
+    "Vous partez ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-04-0575-i-would-like-please": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Je voudrais … s'il te plaît.",
+    "Je voudrais … s'il vous plaît."
+   ],
+   "neg": [
+    "Je veux … merci.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-04-0597-the-bill-please": {
+   "family": "FR-P2-38",
+   "pos": [
+    "L'addition, s'il te plaît.",
+    "L'addition, s'il vous plaît."
+   ],
+   "neg": [
+    "Le menu, s'il vous plaît.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-05-0606-au-college": {
+   "family": "FR-P2-45",
+   "pos": [
+    "at school",
+    "to school",
+    "in school"
+   ],
+   "neg": [
+    "from school",
+    "at home",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-11-0902-j-ai-oublie": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I've forgotten",
+    "I forgot",
+    "I have forgotten"
+   ],
+   "neg": [
+    "I remembered",
+    "I forget",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-11-0906-j-ai-fini": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I've finished",
+    "I finished",
+    "I'm done"
+   ],
+   "neg": [
+    "I started",
+    "I finish",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-11-0919-may-i-open-the-door-please": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Est-ce que je peux ouvrir la porte, s'il te plaît ?",
+    "Puis-je ouvrir la porte, s'il vous plaît ?"
+   ],
+   "neg": [
+    "Est-ce que je peux fermer la porte, s'il te plaît ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-11-0921-you-finished-your-work": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Tu as fini ton travail.",
+    "Vous avez fini votre travail."
+   ],
+   "neg": [
+    "Tu finis ton travail.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-11-0923-did-you-return-there": {
+   "family": "FR-P2-37",
+   "pos": [
+    "Vous êtes retournée là-bas ?",
+    "Tu es retournée là-bas ?",
+    "Es-tu retournée là-bas ?"
+   ],
+   "neg": [
+    "Vous êtes resté là-bas ?",
+    "Vous retournez là-bas ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-11-0933-we-arrived-this-morning": {
+   "family": "FR-P2-37",
+   "pos": [
+    "Nous sommes arrivées ce matin.",
+    "Nous sommes arrivés ce matin.",
+    "On est arrivées ce matin"
+   ],
+   "neg": [
+    "Nous sommes partis ce matin.",
+    "Nous arrivons ce matin.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-13-0955-you-get-up": {
+   "family": "FR-P2-38",
+   "pos": [
+    "tu te lèves",
+    "vous vous levez"
+   ],
+   "neg": [
+    "tu te couches",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-13-1010-je-ne-me-suis-pas-lave-e": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I didn't wash.",
+    "I didn't wash myself.",
+    "I haven't washed."
+   ],
+   "neg": [
+    "I washed.",
+    "I did not eat.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-15-1039-i-would-like-a-pizza-please": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Je voudrais une pizza, s'il te plaît.",
+    "Je voudrais une pizza, s'il vous plaît."
+   ],
+   "neg": [
+    "Je voudrais une glace, s'il vous plaît.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-15-1042-j-aimerais-aller-au-cinema": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I'd like to go to the cinema.",
+    "I would like to go to the movies."
+   ],
+   "neg": [
+    "I went to the cinema.",
+    "I would like to go to the park.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-17-1073-what-do-you-do-in-french-lessons": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que fais-tu en cours de français ?",
+    "Que faites-vous en cours de français ?"
+   ],
+   "neg": [
+    "Qu'est-ce que tu fais en cours d'anglais ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-17-1077-what-did-you-do-at-school-yesterday": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Qu'as-tu fait au collège hier ?",
+    "Qu'avez-vous fait au collège hier ?"
+   ],
+   "neg": [
+    "Qu'est-ce que tu fais au collège aujourd'hui ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-17-1079-what-time-did-you-wake-up-this-morning": {
+   "family": "FR-P2-38",
+   "pos": [
+    "À quelle heure t'es-tu réveillée ce matin ?",
+    "À quelle heure vous êtes-vous réveillé ce matin ?"
+   ],
+   "neg": [
+    "À quelle heure t'es-tu couchée hier ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-23-1478-il-y-a-une-chorale-et-un-orchestre-mais-il": {
+   "family": "FR-P2-44",
+   "pos": [
+    "There's a choir and an orchestra, but there isn't a boarding house.",
+    "There is a choir and an orchestra, but there's no boarding house."
+   ],
+   "neg": [
+    "There is a choir and an orchestra and a boarding house.",
+    "There is no choir.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-fr-23-1494-nous-n-avons-rien-ecrit-en-espagnol": {
+   "family": "FR-P2-44",
+   "pos": [
+    "We didn't write anything in Spanish.",
+    "We haven't written anything in Spanish."
+   ],
+   "neg": [
+    "We wrote a lot in Spanish.",
+    "We did not write anything in French.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-03-0041-fv-03-0060-ou-habites-tu-cloze": {
+   "family": "FR-P2-38",
+   "pos": [
+    "habites-tu",
+    "habitez-vous"
+   ],
+   "neg": [
+    "habite-il",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-14-0430-future-tu": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Tu vas jouer au tennis.",
+    "Vous allez jouer au tennis."
+   ],
+   "neg": [
+    "Tu joues au tennis.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-14-0439-future-vous": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Vous allez finir vos devoirs.",
+    "Tu vas finir tes devoirs."
+   ],
+   "neg": [
+    "Vous finissez vos devoirs.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-15-0460-meaning-je-mangerais": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I'd eat",
+    "I would eat"
+   ],
+   "neg": [
+    "I eat",
+    "I will eat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-15-0462-meaning-je-suis": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I'm",
+    "I am"
+   ],
+   "neg": [
+    "I was",
+    "I would be",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-15-0470-meaning-je-serais": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I'd be",
+    "I would be"
+   ],
+   "neg": [
+    "I am",
+    "I will be",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-15-0480-meaning-j-irais": {
+   "family": "FR-P2-44",
+   "pos": [
+    "I'd go",
+    "I would go"
+   ],
+   "neg": [
+    "I go",
+    "I will go",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-17-0565-qrecall-qu-est-ce-que-tu-fais-en-cours-de-francais": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Que fais-tu en cours de français ?",
+    "Que faites-vous en cours de français ?"
+   ],
+   "neg": [
+    "Qu'est-ce que tu fais en cours d'anglais ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-17-0573-qrecall-qu-est-ce-que-tu-as-fait-au-college-hier": {
+   "family": "FR-P2-38",
+   "pos": [
+    "Qu'as-tu fait au collège hier ?",
+    "Qu'avez-vous fait au collège hier ?"
+   ],
+   "neg": [
+    "Qu'est-ce que tu fais au collège aujourd'hui ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-17-0577-qrecall-a-quelle-heure-t-es-tu-reveillee-ce-matin": {
+   "family": "FR-P2-38",
+   "pos": [
+    "À quelle heure t'es-tu réveillée ce matin ?",
+    "À quelle heure vous êtes-vous réveillé ce matin ?"
+   ],
+   "neg": [
+    "À quelle heure t'es-tu couchée hier ?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-23-0806-dictation-en-nous-n-avons-rien-ecrit-en-espagnol-aujourd-h": {
+   "family": "FR-P2-44",
+   "pos": [
+    "We didn't write anything in Spanish today.",
+    "We haven't written anything in Spanish today."
+   ],
+   "neg": [
+    "We wrote a lot in Spanish today.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-24-0215-fv-24-0477-quel-age-as-tu-cloze": {
+   "family": "FR-P2-38",
+   "pos": [
+    "as-tu",
+    "avez-vous"
+   ],
+   "neg": [
+    "es-tu",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-27-0895-super-en-si-j-avais-le-choix-je-voudrais": {
+   "family": "FR-P2-44",
+   "pos": [
+    "if I had the choice, I'd like",
+    "if I had the choice, I would like"
+   ],
+   "neg": [
+    "if I have the choice, I like",
+    "I had no choice",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y8-src-frv3-27-0897-super-en-bien-que-ce-soit": {
+   "family": "FR-P2-44",
+   "pos": [
+    "although it's",
+    "although it is",
+    "even though it is"
+   ],
+   "neg": [
+    "because it is",
+    "although it was not",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-francophone-culture-1e47181fb842": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Bruxelles",
+    "Brussels"
+   ],
+   "neg": [
+    "Paris",
+    "Bern",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-francophone-culture-c373123aabac": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Berne",
+    "Bern"
+   ],
+   "neg": [
+    "Genève",
+    "Zurich",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-francophone-culture-fb701166f719": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Alger",
+    "Algiers"
+   ],
+   "neg": [
+    "Tunis",
+    "Rabat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-future-and-time-frames-807d5dcfd2d8": {
+   "family": "FR-P2-22",
+   "pos": [
+    "Au",
+    "au"
+   ],
+   "neg": [
+    "En",
+    "À la",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-1-cafe-and-restaurant-v-258a93835e-meaning-production-20260926": {
+   "family": "FR-P2-04",
+   "pos": [
+    "Oui, s'il vous plaît",
+    "Oui, s'il te plaît",
+    "Oui, merci",
+    "oui s'il vous plait"
+   ],
+   "neg": [
+    "Non, merci",
+    "Non",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-1-weather-and-future-v-980987b2e3-meaning-production-20260926": {
+   "family": "FR-P2-07",
+   "pos": [
+    "ce sera",
+    "ça sera",
+    "Ce sera",
+    "cela sera"
+   ],
+   "neg": [
+    "c'était",
+    "il était",
+    "ce serait",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-2-childhood-and-imperfect-v-2ddc963bdf-meaning": {
+   "family": "FR-P2-22",
+   "pos": [
+    "hardworking",
+    "hard-working",
+    "industrious"
+   ],
+   "neg": [
+    "lazy",
+    "tired",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-2-childhood-and-imperfect-v-6b492e238a-meaning": {
+   "family": "FR-P2-20",
+   "pos": [
+    "I used to wear",
+    "I was wearing",
+    "I wore"
+   ],
+   "neg": [
+    "I will wear",
+    "I wear",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-2-leisure-and-reasons-v-b5b4954c95-meaning": {
+   "family": "FR-P2-21",
+   "pos": [
+    "What do you like to do?",
+    "What do you like doing?",
+    "What do you enjoy doing?"
+   ],
+   "neg": [
+    "What did you do?",
+    "Where do you live?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-chez-eugenie-v-8265b3bdd4-meaning": {
+   "family": "FR-P2-27",
+   "pos": [
+    "I don't know",
+    "I do not know"
+   ],
+   "neg": [
+    "I know",
+    "I want",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-chez-eugenie-v-9053ccd7ae-meaning": {
+   "family": "FR-P2-27",
+   "pos": [
+    "very",
+    "really",
+    "totally",
+    "extremely"
+   ],
+   "neg": [
+    "not at all",
+    "a little",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-chez-eugenie-v-c73434640e-meaning-production-20260926": {
+   "family": "FR-P2-25",
+   "pos": [
+    "en mode",
+    "En mode"
+   ],
+   "neg": [
+    "de mauvaise humeur",
+    "en vacances",
+    "asdfgh",
+    "I don't know"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-chez-eugenie-v-ce8cd67337-meaning": {
+   "family": "FR-P2-27",
+   "pos": [
+    "our flat",
+    "our apartment"
+   ],
+   "neg": [
+    "our house",
+    "my flat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-1d1831edce-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "brun",
+    "bruns",
+    "brune",
+    "marron"
+   ],
+   "neg": [
+    "noir",
+    "blond",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-2c4ca3f4cd-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "noir",
+    "noirs",
+    "noire"
+   ],
+   "neg": [
+    "blanc",
+    "brun",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-419853565a-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "vert",
+    "verts",
+    "verte"
+   ],
+   "neg": [
+    "bleu",
+    "rouge",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-7d0c48ac74-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "blond",
+    "blonds",
+    "blonde"
+   ],
+   "neg": [
+    "brun",
+    "roux",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-843fc773f8-meaning": {
+   "family": "FR-P2-27",
+   "pos": [
+    "banned",
+    "forbidden",
+    "not allowed",
+    "prohibited"
+   ],
+   "neg": [
+    "allowed",
+    "compulsory",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-869b3135ea-meaning": {
+   "family": "FR-P2-27",
+   "pos": [
+    "in Paris",
+    "to Paris"
+   ],
+   "neg": [
+    "from Paris",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-e30f7d5a02-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "mi-long",
+    "mi-longs",
+    "mi-longue"
+   ],
+   "neg": [
+    "long",
+    "court",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-la-famille-v-f5aa7aecbe-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "bleu",
+    "bleus",
+    "bleue"
+   ],
+   "neg": [
+    "vert",
+    "noir",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-unit-3-esther-le-futur-v-53befeee27-meaning-production-20260926": {
+   "family": "FR-P2-26",
+   "pos": [
+    "tu le paieras",
+    "tu le payeras"
+   ],
+   "neg": [
+    "tu le payes",
+    "tu le paies",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-20260919-useful-language-and-connectors-v-e61713583c-meaning": {
+   "family": "FR-P2-08",
+   "pos": [
+    "anyway",
+    "in any case",
+    "anyhow"
+   ],
+   "neg": [
+    "besides",
+    "moreover",
+    "never",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a1-five-tense-checkpoint-024-translate-into-french-next-year-i-will-vis": {
+   "family": "FR-P2-27",
+   "pos": [
+    "L'année prochaine, je visiterai Paris.",
+    "L'an prochain, je visiterai Paris."
+   ],
+   "neg": [
+    "L'année dernière, j'ai visité Paris.",
+    "L'année prochaine, je visite Paris.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a1-five-tense-checkpoint-030-translate-into-french-she-used-to-do-her-h": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Elle faisait ses devoirs après le collège.",
+    "Elle faisait ses devoirs après l'école."
+   ],
+   "neg": [
+    "Elle a fait ses devoirs après le collège.",
+    "Elle fait ses devoirs après le collège.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a4-end-of-year-mixed-checkpoint-023-translate-into-french-tomorrow-i-am-going-": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Demain, je vais voir mes amis parce que ce sera amusant.",
+    "Demain, je vais voir mes amies parce que ça sera amusant."
+   ],
+   "neg": [
+    "Demain, je vais voir mes amis parce que c'était amusant.",
+    "Hier, je suis allé voir mes amis.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a4-end-of-year-mixed-checkpoint-028-translate-into-french-next-year-i-will-tra": {
+   "family": "FR-P2-27",
+   "pos": [
+    "L'année prochaine, je voyagerai en France.",
+    "L'an prochain, je voyagerai en France."
+   ],
+   "neg": [
+    "L'année prochaine, je voyage en France.",
+    "L'année prochaine, je voyagerai en Espagne.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a4-end-of-year-mixed-checkpoint-031-translate-into-english-avant-je-jouais-sou": {
+   "family": "FR-P2-16",
+   "pos": [
+    "Before, I often played tennis; now I go swimming.",
+    "Before, I often used to play tennis; now I go swimming.",
+    "I used to play tennis often, but now I go swimming."
+   ],
+   "neg": [
+    "Before, I often play tennis; now I go swimming.",
+    "Before, I often played football; now I go swimming.",
+    "Now I often play tennis.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a4-end-of-year-mixed-checkpoint-032-translate-into-english-nous-n-avons-jamais": {
+   "family": "FR-P2-27",
+   "pos": [
+    "We never took the metro.",
+    "We have never taken the metro.",
+    "We've never taken the metro."
+   ],
+   "neg": [
+    "We always took the metro.",
+    "We took the metro.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a4-end-of-year-mixed-checkpoint-035-translate-into-english-excusez-moi-vous-po": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Excuse me, could you repeat?",
+    "Excuse me, can you repeat that?",
+    "Excuse me, could you say that again?"
+   ],
+   "neg": [
+    "Excuse me, can you leave?",
+    "Thank you, goodbye.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-a5-listening-rehearsal-003-listen-which-transport-did-the-speaker": {
+   "family": "FR-P2-27",
+   "pos": [
+    "the metro",
+    "metro",
+    "the underground",
+    "the tube"
+   ],
+   "neg": [
+    "the bus",
+    "the train",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-010": {
+   "family": "FR-P2-14",
+   "pos": [
+    "un centre culturel",
+    "un centre de culture"
+   ],
+   "neg": [
+    "un centre commercial",
+    "une église",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-018": {
+   "family": "FR-P2-13",
+   "pos": [
+    "un office de tourisme",
+    "un office du tourisme",
+    "un office de tourisme"
+   ],
+   "neg": [
+    "une office de tourisme",
+    "un hôtel",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-048": {
+   "family": "FR-P2-14",
+   "pos": [
+    "in the south of France",
+    "in southern France",
+    "southern France",
+    "in the South of France"
+   ],
+   "neg": [
+    "in the north of France",
+    "in the east of France",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-084": {
+   "family": "FR-P2-14",
+   "pos": [
+    "to admire works of art",
+    "to admire artworks",
+    "admire artworks",
+    "to admire pieces of art",
+    "to admire art works"
+   ],
+   "neg": [
+    "to buy works of art",
+    "to paint pictures",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-085": {
+   "family": "FR-P2-11",
+   "pos": [
+    "admirer des oeuvres d'art",
+    "admirer des œuvres d'art",
+    "admirer des oeuvres d’art"
+   ],
+   "neg": [
+    "admirer des oeuvres",
+    "visiter des oeuvres d'art",
+    "ma soeur",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-091": {
+   "family": "FR-P2-14",
+   "pos": [
+    "dîner dans un restaurant chic",
+    "dîner dans un resto chic",
+    "diner dans un restaurant chic"
+   ],
+   "neg": [
+    "manger à la maison",
+    "dîner dans un restaurant pas cher",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-125": {
+   "family": "FR-P2-14",
+   "pos": [
+    "se faire bronzer",
+    "bronzer",
+    "se bronzer"
+   ],
+   "neg": [
+    "nager",
+    "se baigner",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-138": {
+   "family": "FR-P2-12",
+   "pos": [
+    "to smell",
+    "smell",
+    "to feel",
+    "feel"
+   ],
+   "neg": [
+    "to see",
+    "to hear",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-143": {
+   "family": "FR-P2-14",
+   "pos": [
+    "l'année prochaine",
+    "l'an prochain",
+    "l’année prochaine"
+   ],
+   "neg": [
+    "l'année dernière",
+    "l'an dernier",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-159": {
+   "family": "FR-P2-14",
+   "pos": [
+    "en été",
+    "l'été",
+    "pendant l'été"
+   ],
+   "neg": [
+    "en hiver",
+    "au printemps",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-168": {
+   "family": "FR-P2-14",
+   "pos": [
+    "pleasant",
+    "nice",
+    "agreeable",
+    "enjoyable"
+   ],
+   "neg": [
+    "unpleasant",
+    "boring",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-176": {
+   "family": "FR-P2-14",
+   "pos": [
+    "expensive",
+    "costly",
+    "pricey",
+    "dear"
+   ],
+   "neg": [
+    "cheap",
+    "free",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-185": {
+   "family": "FR-P2-14",
+   "pos": [
+    "calme",
+    "tranquille",
+    "paisible"
+   ],
+   "neg": [
+    "bruyant",
+    "animé",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-192": {
+   "family": "FR-P2-14",
+   "pos": [
+    "when I'm older",
+    "when I am older",
+    "when I grow up"
+   ],
+   "neg": [
+    "when I was older",
+    "when I was younger",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-196": {
+   "family": "FR-P2-14",
+   "pos": [
+    "beautiful",
+    "handsome",
+    "pretty",
+    "good-looking"
+   ],
+   "neg": [
+    "ugly",
+    "big",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-197": {
+   "family": "FR-P2-14",
+   "pos": [
+    "beau",
+    "belle",
+    "bel",
+    "joli"
+   ],
+   "neg": [
+    "laid",
+    "moche",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-200": {
+   "family": "FR-P2-14",
+   "pos": [
+    "great",
+    "brilliant",
+    "awesome",
+    "amazing",
+    "fantastic"
+   ],
+   "neg": [
+    "awful",
+    "boring",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-222": {
+   "family": "FR-P2-14",
+   "pos": [
+    "awful",
+    "terrible",
+    "dreadful",
+    "horrible"
+   ],
+   "neg": [
+    "great",
+    "beautiful",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-252": {
+   "family": "FR-P2-12",
+   "pos": [
+    "enough",
+    "quite",
+    "rather",
+    "fairly"
+   ],
+   "neg": [
+    "too",
+    "very",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-262": {
+   "family": "FR-P2-14",
+   "pos": [
+    "too",
+    "too much",
+    "too many"
+   ],
+   "neg": [
+    "not enough",
+    "very little",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-271": {
+   "family": "FR-P2-14",
+   "pos": [
+    "le premier arrondissement",
+    "le 1er arrondissement"
+   ],
+   "neg": [
+    "le deuxième arrondissement",
+    "le dernier arrondissement",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-361": {
+   "family": "FR-P2-13",
+   "pos": [
+    "Nous irons en train.",
+    "Nous prendrons le train.",
+    "Nous voyagerons en train.",
+    "On voyagera en train."
+   ],
+   "neg": [
+    "Nous voyageons en train.",
+    "Nous allons voyager en avion.",
+    "Nous voyagerons en avion.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-364": {
+   "family": "FR-P2-13",
+   "pos": [
+    "Nous irons à l'office de tourisme pour trouver un plan de la ville.",
+    "Nous irons à l'office du tourisme pour trouver un plan de la ville."
+   ],
+   "neg": [
+    "Nous allons à l'office de tourisme pour trouver un plan de la ville.",
+    "Nous irons à la gare pour trouver un plan de la ville.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-365": {
+   "family": "FR-P2-13",
+   "pos": [
+    "S'il fait beau, nous nous ferons bronzer.",
+    "S'il fait beau, nous bronzerons.",
+    "S'il fait beau, on se fera bronzer."
+   ],
+   "neg": [
+    "S'il fait beau, nous nous faisons bronzer.",
+    "S'il pleut, nous bronzerons.",
+    "S'il fait beau, nous nagerons.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-367": {
+   "family": "FR-P2-13",
+   "pos": [
+    "Ce sera agréable parce que j'aime l'histoire.",
+    "Ça sera agréable parce que j'aime l'histoire.",
+    "Ce sera agréable parce que j'aime bien l'histoire."
+   ],
+   "neg": [
+    "C'était agréable parce que j'aime l'histoire.",
+    "Ce sera ennuyeux parce que j'aime l'histoire.",
+    "Ce sera agréable parce que je n'aime pas l'histoire.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-369": {
+   "family": "FR-P2-14",
+   "pos": [
+    "Le week-end prochain, mon frère fera du vélo près de la rivière.",
+    "Le weekend prochain, mon frère fera du vélo près de la rivière.",
+    "Le week-end prochain, mon frère fera du vélo près du fleuve."
+   ],
+   "neg": [
+    "Le week-end prochain, mon frère fait du vélo près de la rivière.",
+    "Le week-end dernier, mon frère a fait du vélo près de la rivière.",
+    "Le week-end prochain, ma sœur fera du vélo près de la rivière.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-382": {
+   "family": "FR-P2-14",
+   "pos": [
+    "her parents",
+    "with her parents",
+    "her mum and dad",
+    "her mother and father"
+   ],
+   "neg": [
+    "her friends",
+    "alone",
+    "her brother",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-384": {
+   "family": "FR-P2-14",
+   "pos": [
+    "a mosque and an art centre",
+    "mosque and art centre",
+    "the mosque and the art centre",
+    "an art centre and a mosque"
+   ],
+   "neg": [
+    "a museum and a church",
+    "a mosque",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-387": {
+   "family": "FR-P2-14",
+   "pos": [
+    "Sunday if the weather is nice",
+    "on Sunday if the weather is nice",
+    "on Sunday if it's nice",
+    "on Sunday if the weather is fine"
+   ],
+   "neg": [
+    "on Saturday if the weather is nice",
+    "Sunday",
+    "on Sunday if it rains",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-388": {
+   "family": "FR-P2-14",
+   "pos": [
+    "in the south of France",
+    "in southern France",
+    "southern France",
+    "the south of France"
+   ],
+   "neg": [
+    "in the north of France",
+    "in Paris",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-391": {
+   "family": "FR-P2-14",
+   "pos": [
+    "a five-star hotel",
+    "a 5-star hotel",
+    "a 5 star hotel",
+    "five-star hotel"
+   ],
+   "neg": [
+    "a campsite",
+    "a three-star hotel",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-392": {
+   "family": "FR-P2-14",
+   "pos": [
+    "sunbathe",
+    "to sunbathe",
+    "get a tan",
+    "to get a tan"
+   ],
+   "neg": [
+    "swim",
+    "go skiing",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-oct17-future-tense-holidays-393": {
+   "family": "FR-P2-14",
+   "pos": [
+    "because they're too expensive",
+    "because it's too expensive",
+    "because it is too expensive",
+    "too expensive"
+   ],
+   "neg": [
+    "because they are cheap",
+    "because they are ugly",
+    "they are not expensive",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u1-paris-travel-026-give-the-english-meaning-a-paris": {
+   "family": "FR-P2-04",
+   "pos": [
+    "in Paris",
+    "to Paris",
+    "to Paris.",
+    "In Paris"
+   ],
+   "neg": [
+    "from Paris",
+    "Paris is",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u1-perfect-tense-016-translate-into-french-he-did-a-visit-tour": {
+   "family": "FR-P2-04",
+   "pos": [
+    "Il a fait une visite.",
+    "Il a fait un tour.",
+    "Il a fait un tour",
+    "il a fait une visite"
+   ],
+   "neg": [
+    "Il fait une visite.",
+    "Elle a fait un tour.",
+    "Il va faire un tour.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-comparatives-superlatives-001-translate-into-french-more-interesting-than": {
+   "family": "FR-P2-18",
+   "pos": [
+    "plus intéressant que",
+    "plus intéressante que"
+   ],
+   "neg": [
+    "moins intéressant que",
+    "aussi intéressant que",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-comparatives-superlatives-002-translate-into-french-less-expensive-than": {
+   "family": "FR-P2-18",
+   "pos": [
+    "moins cher que",
+    "moins chère que"
+   ],
+   "neg": [
+    "plus cher que",
+    "aussi cher que",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-comparatives-superlatives-003-translate-into-french-as-amusing-as": {
+   "family": "FR-P2-18",
+   "pos": [
+    "aussi amusant que",
+    "aussi amusante que"
+   ],
+   "neg": [
+    "plus amusant que",
+    "moins amusant que",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-comparatives-superlatives-004-translate-into-french-the-most-interesting": {
+   "family": "FR-P2-18",
+   "pos": [
+    "le plus intéressant",
+    "la plus intéressante"
+   ],
+   "neg": [
+    "le moins intéressant",
+    "plus intéressant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-comparatives-superlatives-005-translate-into-french-the-least-expensive": {
+   "family": "FR-P2-18",
+   "pos": [
+    "le moins cher",
+    "la moins chère"
+   ],
+   "neg": [
+    "le plus cher",
+    "moins cher",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-leisure-time-009-translate-into-french-sometimes": {
+   "family": "FR-P2-21",
+   "pos": [
+    "parfois",
+    "quelquefois"
+   ],
+   "neg": [
+    "toujours",
+    "jamais",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-past-present-change-007-give-the-english-meaning-avant-je-jouais-au-te": {
+   "family": "FR-P2-16",
+   "pos": [
+    "Before, I played tennis; now I play football.",
+    "Before, I used to play tennis; now I play football.",
+    "I used to play tennis, but now I play football."
+   ],
+   "neg": [
+    "Before, I play tennis; now I play football.",
+    "Before, I played football; now I play tennis.",
+    "Before, I played tennis",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-perfect-vs-imperfect-007-translate-into-french-she-was-tired-so-she-sta": {
+   "family": "FR-P2-21",
+   "pos": [
+    "Elle était fatiguée, donc elle est restée à la maison.",
+    "Elle était fatiguée, alors elle est restée à la maison."
+   ],
+   "neg": [
+    "Elle est fatiguée, donc elle reste à la maison.",
+    "Elle était contente, donc elle est restée à la maison.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-revolution-marie-antoinette-001-give-the-english-meaning-la-revolution-francai": {
+   "family": "FR-P2-21",
+   "pos": [
+    "The French Revolution started in 1789.",
+    "The French Revolution began in 1789."
+   ],
+   "neg": [
+    "The French Revolution started in 1798.",
+    "The French Revolution ended in 1789.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u2-revolution-marie-antoinette-002-give-the-english-meaning-la-bastille-a-ete-pri": {
+   "family": "FR-P2-16",
+   "pos": [
+    "The Bastille was stormed on 14 July 1789.",
+    "The Bastille was taken on 14 July 1789.",
+    "The Bastille was stormed on July 14, 1789.",
+    "The Bastille was stormed on the 14th of July 1789.",
+    "The Bastille was taken on 14th July 1789."
+   ],
+   "neg": [
+    "The Bastille was stormed on 14 July 1798.",
+    "The Bastille was built on 14 July 1789.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u3-adjectives-social-daily-life-012-translate-into-french-i-have-breakfast": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Je prends le petit-déjeuner.",
+    "Je prends le petit déjeuner.",
+    "Je prends mon petit-déjeuner."
+   ],
+   "neg": [
+    "Je prends le déjeuner.",
+    "Je prends le dîner.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u3-authentic-spoken-003-give-the-english-meaning-d-accord-pourquoi-pas": {
+   "family": "FR-P2-27",
+   "pos": [
+    "OK, why not?",
+    "Okay, why not?",
+    "All right, why not?",
+    "Alright, why not?"
+   ],
+   "neg": [
+    "No, why?",
+    "OK, why?",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u3-authentic-spoken-008-give-the-english-meaning-excusez-moi-vous-pouv": {
+   "family": "FR-P2-27",
+   "pos": [
+    "Excuse me, could you repeat?",
+    "Excuse me, can you repeat?",
+    "Excuse me, could you repeat that?"
+   ],
+   "neg": [
+    "Excuse me, where is it?",
+    "Thank you.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "fr-y9-u3-personal-family-friends-018-give-the-english-meaning-je-m-entends-bien-ave": {
+   "family": "FR-P2-27",
+   "pos": [
+    "I get along well with my sister.",
+    "I get on well with my sister."
+   ],
+   "neg": [
+    "I don't get on with my sister.",
+    "I get on well with my brother.",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-a7": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "time",
+    "timē",
+    "time-",
+    "timē-"
+   ],
+   "neg": [
+    "timere",
+    "tim",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-a9": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "inveni",
+    "invenī",
+    "invenī-"
+   ],
+   "neg": [
+    "invenire",
+    "inven",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b1": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "salutatis",
+    "salūtātis",
+    "salutātis",
+    "Salutatis"
+   ],
+   "neg": [
+    "salutamus",
+    "salutant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b10": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "faciebant",
+    "faciēbant"
+   ],
+   "neg": [
+    "faciunt",
+    "facibant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b11": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "ambulamus",
+    "ambulāmus"
+   ],
+   "neg": [
+    "ambulabamus",
+    "ambulatis",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b13": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "scribis",
+    "scrībis"
+   ],
+   "neg": [
+    "scribit",
+    "scribebas",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b14": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "laborabant",
+    "labōrābant",
+    "laborābant"
+   ],
+   "neg": [
+    "laborant",
+    "laborabat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b15": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "monetis",
+    "monētis"
+   ],
+   "neg": [
+    "monemus",
+    "monebatis",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b18": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "terrebat",
+    "terrēbat"
+   ],
+   "neg": [
+    "terret",
+    "terrebant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b2": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "salutabant",
+    "salūtābant",
+    "salutābant"
+   ],
+   "neg": [
+    "salutant",
+    "salutabat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b20": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "ducebat",
+    "dūcēbat",
+    "ducēbat"
+   ],
+   "neg": [
+    "ducit",
+    "ducebant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b21": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "custodiebatis",
+    "custōdiēbātis",
+    "custodiēbātis"
+   ],
+   "neg": [
+    "custoditis",
+    "custodiebamus",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b22": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "navigabas",
+    "nāvigābās",
+    "navigābās"
+   ],
+   "neg": [
+    "navigas",
+    "navigabat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b23": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "iubebamus",
+    "iubēbāmus",
+    "jubebamus"
+   ],
+   "neg": [
+    "iubemus",
+    "iubebant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b24": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "sedebam",
+    "sedēbam"
+   ],
+   "neg": [
+    "sedeo",
+    "sedebat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b4": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "timebamus",
+    "timēbāmus",
+    "timēbamus"
+   ],
+   "neg": [
+    "timemus",
+    "timebant",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b6": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "mittebat",
+    "mittēbat"
+   ],
+   "neg": [
+    "mittit",
+    "mittabat",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-b8": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "inveniebam",
+    "inveniēbam"
+   ],
+   "neg": [
+    "invenio",
+    "invenebam",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-d1": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "mittebant",
+    "mittēbant"
+   ],
+   "neg": [
+    "mittabant",
+    "mittunt",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-d2": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "inveniebant",
+    "inveniēbant"
+   ],
+   "neg": [
+    "invenebant",
+    "inveniunt",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-d3": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "faciebam",
+    "faciēbam"
+   ],
+   "neg": [
+    "facibam",
+    "facio",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-conj-20260928-d4": {
+   "family": "LAT-P2-16",
+   "pos": [
+    "mittebant",
+    "mittēbant"
+   ],
+   "neg": [
+    "mittunt",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-oct17-support-047": {
+   "family": "LAT-P2-14",
+   "pos": [
+    "ought to",
+    "I ought to",
+    "ought",
+    "should",
+    "must",
+    "owe"
+   ],
+   "neg": [
+    "want",
+    "can",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-oct17-support-059": {
+   "family": "LAT-P2-14",
+   "pos": [
+    "he says",
+    "she says",
+    "says",
+    "he said"
+   ],
+   "neg": [
+    "they say",
+    "I say",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-oct17-support-078": {
+   "family": "LAT-P2-14",
+   "pos": [
+    "middle of",
+    "middle",
+    "in the middle of"
+   ],
+   "neg": [
+    "end",
+    "beginning",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-oct17-verbs-024": {
+   "family": "LAT-P2-13",
+   "pos": [
+    "present",
+    "the present",
+    "the present tense",
+    "present tense"
+   ],
+   "neg": [
+    "perfect",
+    "imperfect",
+    "the future tense",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-poss-06-type": {
+   "family": "LAT-P2-02",
+   "pos": [
+    "sui, suae, sua",
+    "sui suae sua",
+    "sui/suae/sua"
+   ],
+   "neg": [
+    "suus, sua, suum",
+    "sua, suae, sui",
+    "suos, suas, sua",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-verb-sum-imperfect-1pl-translate": {
+   "family": "LAT-P2-06",
+   "pos": [
+    "we were",
+    "we used to be"
+   ],
+   "neg": [
+    "we will be",
+    "we are",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-verb-sum-imperfect-1sg-translate": {
+   "family": "LAT-P2-06",
+   "pos": [
+    "I was",
+    "I used to be"
+   ],
+   "neg": [
+    "I will be",
+    "I am",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-verb-sum-imperfect-2pl-translate": {
+   "family": "LAT-P2-06",
+   "pos": [
+    "you were",
+    "you used to be"
+   ],
+   "neg": [
+    "you will be",
+    "you are",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-verb-sum-imperfect-2sg-translate": {
+   "family": "LAT-P2-06",
+   "pos": [
+    "you were",
+    "you used to be"
+   ],
+   "neg": [
+    "you will be",
+    "you are",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-verb-sum-imperfect-3pl-translate": {
+   "family": "LAT-P2-06",
+   "pos": [
+    "they were",
+    "they used to be"
+   ],
+   "neg": [
+    "they will be",
+    "they are",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "la-y9-s01-verb-sum-imperfect-3sg-translate": {
+   "family": "LAT-P2-06",
+   "pos": [
+    "he was",
+    "he used to be"
+   ],
+   "neg": [
+    "he will be",
+    "he is",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "lv-audio-present-1p": {
+   "family": "LAT-P2-21",
+   "pos": [
+    "we hear",
+    "we listen",
+    "we are listening"
+   ],
+   "neg": [
+    "they listen",
+    "I hear",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "lv-audio-present-2p": {
+   "family": "LAT-P2-21",
+   "pos": [
+    "you hear",
+    "you listen",
+    "you all listen"
+   ],
+   "neg": [
+    "we listen",
+    "they hear",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "lv-audio-present-2s": {
+   "family": "LAT-P2-21",
+   "pos": [
+    "you hear",
+    "you listen",
+    "you are listening"
+   ],
+   "neg": [
+    "I listen",
+    "he hears",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "lv-audio-present-3p": {
+   "family": "LAT-P2-21",
+   "pos": [
+    "they hear",
+    "they listen",
+    "they are listening"
+   ],
+   "neg": [
+    "we listen",
+    "he hears",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "lv-audio-present-3s": {
+   "family": "LAT-P2-21",
+   "pos": [
+    "he hears",
+    "she listens",
+    "he is listening"
+   ],
+   "neg": [
+    "they listen",
+    "you hear",
+    "I don't know",
+    "asdfgh"
+   ]
+  },
+  "phys-nov26-i32": {
+   "family": "PHY-P2-25",
+   "pos": [
+    "Add and divide the three results: (20 + 22 + 21) / 3. The mean temperature fall is 21°C.",
+    "(20+22+21)/3 = 21°C",
+    "(20+22+21)/3 = 21 degrees C",
+    "(20 + 22 + 21) / 3 = 63 / 3 = 21 °C",
+    "mean = (20 + 22 + 21) ÷ 3 = 21°C",
+    "(20+22+21)/3 = 21 degrees Celsius",
+    "The mean is (20 + 22 + 21) / 3 = 21°C."
+   ],
+   "neg": [
+    "(20+22+21)/3 = 22°C",
+    "20 + 22 + 21 = 63°C",
+    "21°C",
+    "(20+22+21) = 63",
+    "(20+22+21)/3 = 21°C is wrong"
+   ]
+  },
+  "phys-nov26-i33": {
+   "family": "PHY-P2-25",
+   "pos": [
+    "The temperature decrease is 80 - 60 = 20°C. Divide the temperature decrease by elapsed time, 20 / 10. The mean cooling rate is 2°C/min.",
+    "80 - 60 = 20°C, 20 / 10 = 2°C/min",
+    "80 - 60 = 20°C. 20 ÷ 10 = 2 °C per min",
+    "80 - 60 = 20 degrees C; 20/10 = 2 degrees C/min",
+    "80 − 60 = 20 °C; 20 / 10 = 2 °C per minute",
+    "Temperature drop = 80 - 60 = 20°C. Rate = 20 / 10 = 2°C/min.",
+    "80-60=20, 20/10 = 2 degrees C per minute"
+   ],
+   "neg": [
+    "80 - 60 = 20°C, 10 / 20 = 0.5°C/min",
+    "80 + 60 = 140°C, 140/10 = 14°C/min",
+    "2°C/min",
+    "80 - 60 = 20°C, 20 / 10 = 2°C/min is wrong"
+   ]
+  },
+  "phys-nov26-i34": {
+   "family": "PHY-P2-25",
+   "pos": [
+    "Subtract the temperatures, 68.4 - 60.3. The difference is 8.1°C. Bubble wrap insulates better because it keeps the higher temperature.",
+    "68.4 - 60.3 = 8.1 degrees C. Bubble wrap is the better insulator because it keeps the water at a higher temperature.",
+    "68.4 − 60.3 = 8.1°C; bubble wrap is better because the water stays hotter",
+    "68.4 - 60.3 = 8.1°C. Bubble wrap is better because the temperature stayed higher.",
+    "68.4 - 60.3 = 8.1 °C. Bubble wrap is the better insulator because the water stayed warmer."
+   ],
+   "neg": [
+    "68.4 - 60.3 = 8.1°C. Newspaper is better because the water is cooler.",
+    "68.4 + 60.3 = 128.7°C. Bubble wrap is better.",
+    "8.7°C. Bubble wrap is better because it keeps the higher temperature.",
+    "68.4 - 60.3 = 8.1°C. Bubble wrap is worse because it keeps the higher temperature."
+   ]
+  },
+  "phys-y8-electromagnets-solenoid-typed": {
+   "family": "PHY-P2-20",
+   "pos": [
+    "A coil of wire that produces a magnetic field when a current flows through it.",
+    "a coil of wire that creates a magnetic field when a current flows",
+    "A solenoid is a coil of wire that produces a magnetic field when a current passes through it.",
+    "a long coil of wire; when a current flows it produces a magnetic field like a bar magnet",
+    "a coil of wire which becomes an electromagnet when current flows",
+    "a coil of wire that produces a magnetic field like a bar magnet when current flows through it",
+    "a coil of wire carrying a current, which produces a magnetic field"
+   ],
+   "neg": [
+    "A long coil of wire",
+    "a straight wire",
+    "a permanent magnet",
+    "a coil of wire that produces an electric field when a current flows"
+   ]
+  },
+  "phys-y8-light-reflection-refraction-challenge": {
+   "family": "PHY-P2-23",
+   "pos": [
+    "56\n56",
+    "56°\n56°",
+    "90 - 34 = 56°\nangle of reflection = 56°",
+    "The angle of incidence is 56°.\nThe angle of reflection is 56°.",
+    "56 degrees\n56 degrees",
+    "angle of incidence = 90° − 34° = 56°\nangle of reflection = 56° (equal to the angle of incidence)"
+   ],
+   "neg": [
+    "34\n34",
+    "56\n34",
+    "34°\n56°",
+    "124\n124"
+   ]
+  },
+  "phys-y8-magnets-domains-field-direction-typed": {
+   "family": "PHY-P2-20",
+   "pos": [
+    "From north pole to south pole.",
+    "From north to south",
+    "north to south",
+    "N to S",
+    "from N to S",
+    "from the north pole to the south pole",
+    "away from the north pole and towards the south pole",
+    "north pole to south pole"
+   ],
+   "neg": [
+    "From south to north",
+    "south to north",
+    "S to N",
+    "from the south pole to the north pole"
+   ]
+  },
+  "phys-y8-moments-levers-moment-equation-typed": {
+   "family": "PHY-P2-20",
+   "pos": [
+    "moment = force x perpendicular distance from pivot",
+    "moment = force × distance",
+    "moment = force × perpendicular distance",
+    "M = F × d",
+    "M = Fd",
+    "moment = force x distance from the pivot",
+    "moment = force × perpendicular distance from the pivot",
+    "M=F*d"
+   ],
+   "neg": [
+    "moment = force / distance",
+    "moment = mass × distance",
+    "M = F/d",
+    "moment = force + distance"
+   ]
+  },
+  "phys-y8-power-efficiency-challenge": {
+   "family": "PHY-P2-23",
+   "pos": [
+    "6000\n75",
+    "6000 J\n75%",
+    "250 × 24 = 6000 J\n4500 / 6000 × 100 = 75%",
+    "6,000 J\n75 %",
+    "E = Pt = 250 × 24 = 6000 J\nefficiency = 4500/6000 = 0.75 = 75%",
+    "6000 joules\n75 percent"
+   ],
+   "neg": [
+    "4500\n75",
+    "6000\n0.75%",
+    "6000\n133%",
+    "10.4\n75"
+   ]
+  },
+  "phys-y8-power-efficiency-power-equation-typed": {
+   "family": "PHY-P2-20",
+   "pos": [
+    "P = E / t",
+    "P = E/t",
+    "power = energy / time",
+    "power = energy ÷ time",
+    "P=E/t",
+    "power = energy transferred ÷ time",
+    "power = energy transferred / time taken",
+    "power equals energy divided by time"
+   ],
+   "neg": [
+    "P = E × t",
+    "power = time / energy",
+    "P = t/E",
+    "power = energy × time"
+   ]
+  },
+  "phys-y8-pressure-density-fluids-density-equation-typed": {
+   "family": "PHY-P2-20",
+   "pos": [
+    "density = mass / volume",
+    "density = mass ÷ volume",
+    "ρ = m / V",
+    "ρ = m/V",
+    "D = m/V",
+    "density equals mass divided by volume",
+    "p = m/V",
+    "density = mass/volume"
+   ],
+   "neg": [
+    "density = volume / mass",
+    "density = mass × volume",
+    "ρ = V/m",
+    "density = mass + volume"
+   ]
+  },
+  "phys-y9-p10-app-drying-factors": {
+   "family": "PHY-P2-13",
+   "pos": [
+    "raising\nspreading it out\nincrease airflow\nhigher",
+    "raising it\nspreading it out\nwind\nthe ones with the most kinetic energy",
+    "raise the temperature\nspread it out\nlower humidity\nthe highest-energy molecules",
+    "Raising.\nSpreading it out.\nMore wind.\nThe higher-energy ones.",
+    "raising the air temperature\nspreading\nincreasing the air flow\nthe fastest-moving molecules at the surface"
+   ],
+   "neg": [
+    "lowering\nspreading it out\nincrease airflow\nhigher",
+    "raising\nfolding it tightly\nincrease airflow\nhigher",
+    "raising\nspreading it out\nincrease humidity\nhigher",
+    "raising\nspreading it out\nincrease airflow\nlower energy molecules"
+   ]
+  },
+  "phys-y9-p11-boyle-s-law-e238f342c8-explain": {
+   "family": "PHY-P2-09",
+   "pos": [
+    "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume",
+    "for a fixed mass of gas at constant temperature, pV = constant",
+    "for a fixed mass of gas at a constant temperature, pressure × volume = constant",
+    "pressure is inversely proportional to volume for a fixed mass of gas at constant temperature",
+    "for a fixed mass of gas at constant temperature, p1V1 = p2V2",
+    "For a fixed mass of gas kept at constant temperature, pressure is inversely proportional to volume.",
+    "at constant temperature, the pressure of a fixed mass of gas is inversely proportional to its volume"
+   ],
+   "neg": [
+    "pressure is directly proportional to volume",
+    "for a fixed mass of gas at constant temperature, pressure is directly proportional to volume",
+    "pressure is proportional to temperature",
+    "p/V = constant"
+   ]
+  },
+  "phys-y9-p11-boyle-s-law-e238f342c8-restore": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Boyle's law",
+    "Boyles law",
+    "Boyle’s law",
+    "pV = constant",
+    "pV=constant",
+    "p₁V₁ = p₂V₂",
+    "p1V1 = p2V2",
+    "pV = k",
+    "PV = constant"
+   ],
+   "neg": [
+    "Charles's law",
+    "Hooke's law",
+    "p/V = constant",
+    "pressure law"
+   ]
+  },
+  "phys-y9-p11-boyle-s-law-e238f342c8-typed": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Boyle's law",
+    "Boyles law",
+    "Boyle’s law",
+    "pV = constant",
+    "pV=constant",
+    "p₁V₁ = p₂V₂",
+    "p1V1 = p2V2",
+    "pV = k",
+    "PV = constant"
+   ],
+   "neg": [
+    "Charles's law",
+    "Hooke's law",
+    "p/V = constant",
+    "pressure law"
+   ]
+  },
+  "phys-y9-p13-app-used-up-error": {
+   "family": "PHY-P2-14",
+   "pos": [
+    "energy\ntransferred\nthermal",
+    "total energy\nit is transferred\nthe thermal store",
+    "energy is conserved\ntransferred, not destroyed\nthermal energy store",
+    "Energy.\nTransferred.\nThermal.",
+    "the total energy\ntransferred to other stores\ninternal (thermal) energy store",
+    "energy\ntransferred\nthermal energy"
+   ],
+   "neg": [
+    "power\ntransferred\nthermal",
+    "energy\ndestroyed\nthermal",
+    "energy\ntransferred\nkinetic",
+    "energy\ntransferred\nchemical"
+   ]
+  },
+  "phys-y9-p14-app-speed-double": {
+   "family": "PHY-P2-14",
+   "pos": [
+    "2\n4\n9",
+    "two\nfour\nnine",
+    "squared\n4 times\n9 times",
+    "2 (squared)\nby a factor of 4\nby a factor of 9",
+    "power of 2\nfour times\nnine times",
+    "2\nx4\nx9",
+    "2\n×4\n×9",
+    "Squared.\nIt quadruples.\n9 times."
+   ],
+   "neg": [
+    "1\n2\n3",
+    "2\n2\n3",
+    "2\n4\n6",
+    "2\n8\n27"
+   ]
+  },
+  "phys-y9-p14-kinetic-energy-equation-ea2bdb3a01-explain": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Ek=0.5mv^2",
+    "Eₖ = ½mv²",
+    "KE = ½mv²",
+    "Ek = ½ m v²",
+    "E_k = 0.5mv^2",
+    "E_k = ½mv²",
+    "KE = 0.5 × m × v²",
+    "Ek = 1/2 × m × v^2",
+    "kinetic energy = 0.5 × mass × speed²",
+    "kinetic energy = ½ × mass × speed²",
+    "kinetic energy = 0.5 × mass × (speed)²",
+    "kinetic energy = 1/2 × mass × speed^2",
+    "kinetic energy = 0.5 x mass x speed squared",
+    "KE = 1/2 mv^2",
+    "Ek = mv²/2"
+   ],
+   "neg": [
+    "Ek=mv",
+    "Ek=0.5mv",
+    "Ek=mv^2",
+    "KE = 2mv²",
+    "Ek = 0.5m^2v",
+    "kinetic energy = mass × speed"
+   ]
+  },
+  "phys-y9-p14-kinetic-energy-equation-ea2bdb3a01-restore": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "kinetic energy equals one half times mass times speed squared",
+    "Eₖ = ½mv²",
+    "Ek=0.5mv^2",
+    "KE = ½mv²",
+    "Ek = ½ m v²",
+    "E_k = 0.5mv^2",
+    "KE = 0.5 × m × v²",
+    "kinetic energy = ½ × mass × speed²",
+    "kinetic energy = 0.5 × mass × speed²",
+    "KE = 1/2 mv^2",
+    "Ek = 1/2 mv^2"
+   ],
+   "neg": [
+    "Ek=mv",
+    "Ek=0.5mv",
+    "Ek=mv^2",
+    "kinetic energy = mass × speed"
+   ]
+  },
+  "phys-y9-p14-kinetic-energy-equation-ea2bdb3a01-typed": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Ek=0.5mv^2",
+    "Eₖ = ½mv²",
+    "KE = ½mv²",
+    "Ek = ½ m v²",
+    "E_k = 0.5mv^2",
+    "E_k = ½mv²",
+    "KE = 0.5 × m × v²",
+    "Ek = 1/2 × m × v^2",
+    "kinetic energy = 0.5 × mass × speed²",
+    "kinetic energy = ½ × mass × speed²",
+    "kinetic energy = 0.5 × mass × (speed)²",
+    "kinetic energy = 1/2 × mass × speed^2",
+    "kinetic energy = 0.5 x mass x speed squared",
+    "KE = 1/2 mv^2",
+    "Ek = mv²/2"
+   ],
+   "neg": [
+    "Ek=mv",
+    "Ek=0.5mv",
+    "Ek=mv^2",
+    "KE = 2mv²",
+    "Ek = 0.5m^2v",
+    "kinetic energy = mass × speed"
+   ]
+  },
+  "phys-y9-p14-kinetic-energy-unit-c84327c1b7-explain": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "J",
+    "joules",
+    "Joules",
+    "joule (J)",
+    "joules (J)",
+    "J (joules)",
+    "the joule",
+    "Joule"
+   ],
+   "neg": [
+    "W",
+    "N",
+    "kg",
+    "J/s",
+    "Nm/s",
+    "j"
+   ]
+  },
+  "phys-y9-p14-kinetic-energy-unit-c84327c1b7-typed": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "J",
+    "joules",
+    "Joules",
+    "joule (J)",
+    "joules (J)",
+    "J (joules)",
+    "the joule",
+    "Joule"
+   ],
+   "neg": [
+    "W",
+    "N",
+    "kg",
+    "J/s",
+    "Nm/s",
+    "j"
+   ]
+  },
+  "phys-y9-p14-kinetic-mass-unit-949fca3eff-explain": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "kg",
+    "kilograms",
+    "kilogram (kg)",
+    "kilograms (kg)",
+    "kg (kilograms)",
+    "Kilograms",
+    "Kg"
+   ],
+   "neg": [
+    "g",
+    "grams",
+    "J",
+    "N",
+    "m/s",
+    "KG",
+    "kg/m^3"
+   ]
+  },
+  "phys-y9-p14-kinetic-mass-unit-949fca3eff-typed": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "kg",
+    "kilograms",
+    "kilogram (kg)",
+    "kilograms (kg)",
+    "kg (kilograms)",
+    "Kilograms",
+    "Kg"
+   ],
+   "neg": [
+    "g",
+    "grams",
+    "J",
+    "N",
+    "m/s",
+    "KG",
+    "kg/m^3"
+   ]
+  },
+  "phys-y9-p14-kinetic-speed-unit-ab5bedddf9-explain": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "m/s",
+    "m s⁻¹",
+    "metres per second",
+    "meters per second",
+    "metres per second (m/s)",
+    "m/s (metres per second)",
+    "m s-1",
+    "metres/second"
+   ],
+   "neg": [
+    "m/s²",
+    "km/h",
+    "m",
+    "mph",
+    "s/m",
+    "m/s^2",
+    "ms^-1",
+    "ms⁻¹"
+   ]
+  },
+  "phys-y9-p14-kinetic-speed-unit-ab5bedddf9-typed": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "m/s",
+    "m s⁻¹",
+    "metres per second",
+    "meters per second",
+    "metres per second (m/s)",
+    "m/s (metres per second)",
+    "m s-1",
+    "metres/second"
+   ],
+   "neg": [
+    "m/s²",
+    "km/h",
+    "m",
+    "mph",
+    "s/m",
+    "m/s^2",
+    "ms^-1",
+    "ms⁻¹"
+   ]
+  },
+  "phys-y9-p15-gpe-equation-1a276c8629-explain": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Ep=mgh",
+    "Eₚ = mgh",
+    "GPE = mgh",
+    "Ep = m g h",
+    "E_p = mgh",
+    "ΔEp = mgΔh",
+    "GPE = m × g × h",
+    "Ep = m × g × h",
+    "gravitational potential energy = mass × gravitational field strength × height",
+    "GPE = mass × gravitational field strength × height",
+    "change in GPE = mass × gravitational field strength × change in height",
+    "gravitational potential energy = mass x gravitational field strength x height",
+    "Ep = mgΔh"
+   ],
+   "neg": [
+    "Ep=mg/h",
+    "Ep = mh",
+    "GPE = mgh^2",
+    "Ep = m + g + h",
+    "gravitational potential energy = mass × height"
+   ]
+  },
+  "phys-y9-p15-gpe-equation-1a276c8629-restore": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "GPE equation",
+    "Eₚ = mgh",
+    "Ep=mgh",
+    "GPE = mgh",
+    "Ep = m g h",
+    "E_p = mgh",
+    "GPE = m × g × h",
+    "Ep = m × g × h",
+    "gravitational potential energy = mass × gravitational field strength × height",
+    "change in GPE = mass × gravitational field strength × change in height"
+   ],
+   "neg": [
+    "Ep=mg/h",
+    "Ep = mh",
+    "GPE = mgh^2"
+   ]
+  },
+  "phys-y9-p15-gpe-equation-1a276c8629-typed": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Ep=mgh",
+    "Eₚ = mgh",
+    "GPE = mgh",
+    "Ep = m g h",
+    "E_p = mgh",
+    "ΔEp = mgΔh",
+    "GPE = m × g × h",
+    "Ep = m × g × h",
+    "gravitational potential energy = mass × gravitational field strength × height",
+    "GPE = mass × gravitational field strength × height",
+    "change in GPE = mass × gravitational field strength × change in height",
+    "gravitational potential energy = mass x gravitational field strength x height",
+    "Ep = mgΔh"
+   ],
+   "neg": [
+    "Ep=mg/h",
+    "Ep = mh",
+    "GPE = mgh^2",
+    "Ep = m + g + h",
+    "gravitational potential energy = mass × height"
+   ]
+  },
+  "phys-y9-p15-gravitational-field-strength-7130ea4def-explain": {
+   "family": "PHY-P2-09",
+   "pos": [
+    "gravitational force per unit mass",
+    "force per unit mass",
+    "the force per kilogram",
+    "force per kilogram",
+    "the gravitational force on each kilogram",
+    "weight per unit mass",
+    "the force acting per unit mass due to gravity",
+    "the gravitational force acting per kilogram of mass",
+    "gravitational force per kg",
+    "the weight of 1 kg",
+    "force per unit mass (N/kg)"
+   ],
+   "neg": [
+    "mass per unit force",
+    "the acceleration of falling objects only",
+    "weight",
+    "force times mass",
+    "gravitational force per unit volume"
+   ]
+  },
+  "phys-y9-p16-app-limits-compare": {
+   "family": "PHY-P2-14",
+   "pos": [
+    "limit of proportionality\nelastic limit\nyes",
+    "the limit of proportionality\nthe elastic limit\nYes",
+    "limit of proportionality\nlimit of elasticity\nyes, it returns to its original length",
+    "Limit of proportionality.\nElastic limit.\nYes.",
+    "the limit of proportionality\nthe elastic limit\nyes it will"
+   ],
+   "neg": [
+    "elastic limit\nlimit of proportionality\nyes",
+    "limit of proportionality\nelastic limit\nno",
+    "breaking point\nelastic limit\nyes"
+   ]
+  },
+  "phys-y9-p16-hooke-s-law-340f4d536f-explain": {
+   "family": "PHY-P2-09",
+   "pos": [
+    "extension is directly proportional to the applied force up to the limit of proportionality",
+    "The extension of a spring is directly proportional to the force applied, up to the limit of proportionality.",
+    "force is directly proportional to extension up to the limit of proportionality",
+    "extension is proportional to force up to the limit of proportionality",
+    "F = ke up to the limit of proportionality",
+    "the extension is directly proportional to the force as long as the limit of proportionality is not exceeded",
+    "extension is directly proportional to force until the limit of proportionality"
+   ],
+   "neg": [
+    "extension is inversely proportional to force",
+    "extension is directly proportional to force beyond the limit of proportionality",
+    "force is proportional to mass",
+    "extension is always proportional to force"
+   ]
+  },
+  "phys-y9-p16-hooke-s-law-340f4d536f-restore": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Hooke's law",
+    "Hookes law",
+    "Hooke’s law",
+    "F = ke",
+    "F=ke",
+    "F = kx",
+    "F = k × e",
+    "force = spring constant × extension"
+   ],
+   "neg": [
+    "Boyle's law",
+    "Newton's law",
+    "F = k/e",
+    "F = ma"
+   ]
+  },
+  "phys-y9-p16-hooke-s-law-340f4d536f-typed": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Hooke's law",
+    "Hookes law",
+    "Hooke’s law",
+    "F = ke",
+    "F=ke",
+    "F = kx",
+    "F = k × e",
+    "force = spring constant × extension"
+   ],
+   "neg": [
+    "Boyle's law",
+    "Newton's law",
+    "F = k/e",
+    "F = ma"
+   ]
+  },
+  "phys-y9-p17-elastic-energy-equation-f9f142681a-explain": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Ee=0.5ke^2",
+    "Eₑ = ½ke²",
+    "Ee = ½ k e²",
+    "E_e = 0.5ke^2",
+    "Ee = 1/2 × k × e²",
+    "Ee = 0.5 × k × e²",
+    "elastic potential energy = 0.5 × spring constant × extension²",
+    "elastic potential energy = ½ × spring constant × extension²",
+    "elastic potential energy = 0.5 × spring constant × (extension)²",
+    "Ee = ½kx²",
+    "EPE = ½ke²",
+    "elastic potential energy = 1/2 x spring constant x extension squared"
+   ],
+   "neg": [
+    "Ee=ke",
+    "Ee=0.5ke",
+    "Ee = ke^2",
+    "Ee = 2ke²",
+    "elastic potential energy = spring constant × extension"
+   ]
+  },
+  "phys-y9-p17-elastic-energy-equation-f9f142681a-restore": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "elastic-energy equation",
+    "Eₑ = ½ke²",
+    "Ee=0.5ke^2",
+    "Ee = ½ k e²",
+    "E_e = 0.5ke^2",
+    "Ee = 0.5 × k × e²",
+    "elastic potential energy = ½ × spring constant × extension²",
+    "elastic potential energy = 0.5 × spring constant × extension²",
+    "Ee = ½kx²"
+   ],
+   "neg": [
+    "Ee=ke",
+    "Ee=0.5ke",
+    "Ee = ke^2"
+   ]
+  },
+  "phys-y9-p17-elastic-energy-equation-f9f142681a-typed": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "Ee=0.5ke^2",
+    "Eₑ = ½ke²",
+    "Ee = ½ k e²",
+    "E_e = 0.5ke^2",
+    "Ee = 1/2 × k × e²",
+    "Ee = 0.5 × k × e²",
+    "elastic potential energy = 0.5 × spring constant × extension²",
+    "elastic potential energy = ½ × spring constant × extension²",
+    "elastic potential energy = 0.5 × spring constant × (extension)²",
+    "Ee = ½kx²",
+    "EPE = ½ke²",
+    "elastic potential energy = 1/2 x spring constant x extension squared"
+   ],
+   "neg": [
+    "Ee=ke",
+    "Ee=0.5ke",
+    "Ee = ke^2",
+    "Ee = 2ke²",
+    "elastic potential energy = spring constant × extension"
+   ]
+  },
+  "phys-y9-p17-elastic-energy-unit-60a124937b-explain": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "J",
+    "joules",
+    "Joules",
+    "joule (J)",
+    "joules (J)",
+    "J (joules)",
+    "the joule"
+   ],
+   "neg": [
+    "N",
+    "N/m",
+    "W",
+    "kg",
+    "j"
+   ]
+  },
+  "phys-y9-p17-elastic-energy-unit-60a124937b-typed": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "J",
+    "joules",
+    "Joules",
+    "joule (J)",
+    "joules (J)",
+    "J (joules)",
+    "the joule"
+   ],
+   "neg": [
+    "N",
+    "N/m",
+    "W",
+    "kg",
+    "j"
+   ]
+  },
+  "phys-y9-p17-elastic-extension-unit-53fed74547-explain": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "m",
+    "metres",
+    "meters",
+    "metre (m)",
+    "metres (m)",
+    "m (metres)",
+    "Metres"
+   ],
+   "neg": [
+    "cm",
+    "mm",
+    "N",
+    "m²",
+    "N/m",
+    "m^2",
+    "M"
+   ]
+  },
+  "phys-y9-p17-elastic-extension-unit-53fed74547-typed": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "m",
+    "metres",
+    "meters",
+    "metre (m)",
+    "metres (m)",
+    "m (metres)",
+    "Metres"
+   ],
+   "neg": [
+    "cm",
+    "mm",
+    "N",
+    "m²",
+    "N/m",
+    "m^2",
+    "M"
+   ]
+  },
+  "phys-y9-p9-latent-heat-equation-1abf9bc930-explain": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "E=mL",
+    "E = mL",
+    "E = m × L",
+    "E = L × m",
+    "energy = mass × specific latent heat",
+    "energy transferred = mass × specific latent heat",
+    "E = m x L",
+    "energy = mass x specific latent heat",
+    "energy for a change of state = mass × specific latent heat",
+    "energy transferred = mass x specific latent heat"
+   ],
+   "neg": [
+    "E=m/L",
+    "E = L/m",
+    "E = mcΔθ",
+    "E = m + L",
+    "energy = mass / specific latent heat"
+   ]
+  },
+  "phys-y9-p9-latent-heat-equation-1abf9bc930-restore": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "energy equals mass times specific latent heat",
+    "E = mL",
+    "E=mL",
+    "E = m × L",
+    "energy = mass × specific latent heat",
+    "energy transferred = mass × specific latent heat",
+    "E = m x L",
+    "energy for a change of state = mass × specific latent heat"
+   ],
+   "neg": [
+    "E=m/L",
+    "E = L/m",
+    "E = mcΔθ"
+   ]
+  },
+  "phys-y9-p9-latent-heat-equation-1abf9bc930-typed": {
+   "family": "PHY-P2-07",
+   "pos": [
+    "E=mL",
+    "E = mL",
+    "E = m × L",
+    "E = L × m",
+    "energy = mass × specific latent heat",
+    "energy transferred = mass × specific latent heat",
+    "E = m x L",
+    "energy = mass x specific latent heat",
+    "energy for a change of state = mass × specific latent heat",
+    "energy transferred = mass x specific latent heat"
+   ],
+   "neg": [
+    "E=m/L",
+    "E = L/m",
+    "E = mcΔθ",
+    "E = m + L",
+    "energy = mass / specific latent heat"
+   ]
+  },
+  "phys-y9-p9-latent-heat-of-fusion-fb852420ef-explain": {
+   "family": "PHY-P2-09",
+   "pos": [
+    "energy needed to melt 1 kg of a solid at its melting point without changing its temperature",
+    "the energy required to change 1 kg of a substance from solid to liquid without changing its temperature",
+    "The energy needed to change 1 kg of a substance from solid to liquid without a change in temperature.",
+    "the energy needed to melt 1 kg of a substance without changing its temperature",
+    "energy required to melt 1 kg of a solid at constant temperature",
+    "the energy needed to change the state of 1 kg of a substance from solid to liquid at constant temperature"
+   ],
+   "neg": [
+    "the energy needed to boil 1 kg of a liquid",
+    "the energy required to change 1 kg of a substance from liquid to gas without changing its temperature",
+    "energy needed to raise the temperature of 1 kg by 1 °C",
+    "energy to melt a solid"
+   ]
+  },
+  "phys-y9-p9-latent-heat-of-vaporisation-a9ef354c1a-explain": {
+   "family": "PHY-P2-09",
+   "pos": [
+    "energy needed to vaporise 1 kg of a liquid at its boiling point without changing its temperature",
+    "the energy required to change 1 kg of a substance from liquid to gas without changing its temperature",
+    "The energy needed to change 1 kg of a substance from liquid to gas without a change in temperature.",
+    "the energy needed to boil 1 kg of a liquid without changing its temperature",
+    "energy required to evaporate 1 kg of a liquid at constant temperature",
+    "the energy needed to change the state of 1 kg of a substance from liquid to gas at constant temperature"
+   ],
+   "neg": [
+    "the energy needed to melt 1 kg of a solid",
+    "the energy required to change 1 kg of a substance from solid to liquid without changing its temperature",
+    "energy needed to raise the temperature of 1 kg by 1 °C",
+    "energy to boil a liquid"
+   ]
+  },
+  "phys-y9-p9-latent-heat-unit-0951e88072-explain": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "J/kg",
+    "J kg⁻¹",
+    "joules per kilogram",
+    "J/kg (joules per kilogram)",
+    "joules per kilogram (J/kg)",
+    "J kg^-1",
+    "Jkg^-1",
+    "Jkg⁻¹",
+    "J per kg",
+    "joules/kilogram"
+   ],
+   "neg": [
+    "J/kg °C",
+    "J/kg K",
+    "J",
+    "kg/J",
+    "J/°C",
+    "J/g",
+    "j/kg",
+    "J kg"
+   ]
+  },
+  "phys-y9-p9-latent-heat-unit-0951e88072-typed": {
+   "family": "PHY-P2-08",
+   "pos": [
+    "J/kg",
+    "J kg⁻¹",
+    "joules per kilogram",
+    "J/kg (joules per kilogram)",
+    "joules per kilogram (J/kg)",
+    "J kg^-1",
+    "Jkg^-1",
+    "Jkg⁻¹",
+    "J per kg",
+    "joules/kilogram"
+   ],
+   "neg": [
+    "J/kg °C",
+    "J/kg K",
+    "J",
+    "kg/J",
+    "J/°C",
+    "J/g",
+    "j/kg",
+    "J kg"
+   ]
+  },
+  "phys-y9-p9-specific-latent-heat-586f5dbf6e-explain": {
+   "family": "PHY-P2-09",
+   "pos": [
+    "the energy required to change the state of 1 kilogram of a substance with no temperature change",
+    "The energy needed to change the state of 1 kg of a substance without changing its temperature.",
+    "the energy required to change 1 kg of a substance from one state to another without a change in temperature",
+    "energy needed to change the state of 1 kg of a substance with no change in temperature",
+    "the amount of energy needed to change the state of one kilogram of a substance without changing its temperature",
+    "energy required to change the state of 1 kg of a substance at a constant temperature"
+   ],
+   "neg": [
+    "the energy needed to raise the temperature of 1 kg of a substance by 1 °C",
+    "energy needed to change the state of a substance",
+    "the energy needed to melt something",
+    "energy to change the temperature of 1 kg"
+   ]
+  }
+ },
+ "selfMarked": [
+  "eng-y9-u1-dystopian-writing-012-dystopian-opening-practice-write-an-openin",
+  "eng-y9-u1-dystopian-writing-013-dystopian-opening-practice-plan-a-five-bea",
+  "eng-y9-u2-analysis-argument-014-analytical-practice-write-one-developed-pa",
+  "eng-y9-u3-northanger-essay-013-whole-text-essay-plan-plan-three-analytica",
+  "eng-y9-u3-northanger-essay-014-whole-text-essay-practice-write-an-introdu",
+  "eng-y9-u4-journalism-rhetoric-017-opinion-article-practice-write-180-250-wor",
+  "eng-y9-u4-journalism-rhetoric-018-comparison-practice-two-app-written-articl",
+  "eng-y9-u5-ww1-poetry-019-poetry-writing-practice-write-10-14-lines-",
+  "eng-y9-u5-ww1-poetry-020-oral-presentation-rehearsal-plan-a-90-seco",
+  "fr-y9-20260919-unit-1-places-and-activities-470bfeb88f7f",
+  "fr-y9-20260919-unit-2-childhood-and-imperfect-6c0f77f37cbc",
+  "fr-y9-20260919-unit-3-esther-le-futur-c939bb6ec17b",
+  "fr-y9-a2-postcard-practice-011-postcard-practice-you-are-in-paris-write-5",
+  "fr-y9-a2-postcard-practice-012-postcard-practice-write-from-a-trip-to-fra",
+  "fr-y9-a2-postcard-practice-013-postcard-practice-write-5-7-sentences-abou",
+  "fr-y9-a2-postcard-practice-014-postcard-practice-write-a-strong-ending-to",
+  "fr-y9-a2-postcard-practice-015-postcard-challenge-write-6-8-sentences-usi",
+  "fr-y9-a2-postcard-practice-016-postcard-challenge-write-5-7-sentences-inc",
+  "fr-y9-a2-postcard-practice-017-postcard-challenge-write-a-concise-postcar",
+  "fr-y9-a2-postcard-practice-018-postcard-challenge-write-6-8-sentences-tha",
+  "fr-y9-a3-speaking-conversation-rehearsal-013-speaking-rehearsal-introduce-yourself-in-4",
+  "fr-y9-a3-speaking-conversation-rehearsal-014-speaking-rehearsal-describe-one-friend-and",
+  "fr-y9-a3-speaking-conversation-rehearsal-015-speaking-rehearsal-compare-your-leisure-in",
+  "fr-y9-a3-speaking-conversation-rehearsal-016-speaking-rehearsal-answer-this-invitation-",
+  "fr-y9-a3-speaking-conversation-rehearsal-017-speaking-rehearsal-you-did-not-understand-",
+  "fr-y9-a3-speaking-conversation-rehearsal-018-speaking-rehearsal-talk-about-last-weekend",
+  "fr-y9-a3-speaking-conversation-rehearsal-019-speaking-rehearsal-give-a-future-answer-in",
+  "fr-y9-a3-speaking-conversation-rehearsal-020-speaking-challenge-give-a-6-8-sentence-min",
+  "fr-y9-a3-speaking-conversation-rehearsal-021-role-play-rehearsal-ask-a-formal-adult-how",
+  "fr-y9-a3-speaking-conversation-rehearsal-022-role-play-rehearsal-say-what-you-like-doin",
+  "fr-y9-a3-speaking-conversation-rehearsal-023-speaking-challenge-say-how-your-life-has-c",
+  "fr-y9-a3-speaking-conversation-rehearsal-024-speaking-challenge-describe-two-people-usi",
+  "fr-y9-school-20260926-034",
+  "fr-y9-school-20260926-035",
+  "fr-y9-school-20260926-036",
+  "fr-y9-school-20260926-037"
+ ],
+ "scopeOpen": [
+  "fr-y9-20260919-unit-1-holidays-and-opinions-v-ff861cb71a-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-places-and-activities-96ccec8e3b1c",
+  "fr-y9-20260919-unit-1-places-and-activities-f3b2b011c105",
+  "fr-y9-20260919-unit-1-places-and-activities-v-15b208f864-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-51a4faf633-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-51a4faf633-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-places-and-activities-v-898e399e2b-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-8e68b6511f-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-8e68b6511f-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-places-and-activities-v-cf1362471a-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-d0d6e6d6eb-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-ef7d6b1dd7-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-f0f99ad8ca-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-f0f99ad8ca-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-places-and-activities-v-f8a108db76-meaning",
+  "fr-y9-20260919-unit-1-places-and-activities-v-f8a108db76-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-places-and-activities-v-ff83cf7c02-meaning",
+  "fr-y9-20260919-unit-1-weather-and-future-v-0f30478e39-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-13cdb73875-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-316e4a6a7e-meaning",
+  "fr-y9-20260919-unit-1-weather-and-future-v-316e4a6a7e-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-327dd3bb6a-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-76fc1e4b40-meaning",
+  "fr-y9-20260919-unit-1-weather-and-future-v-97e401f52d-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-980987b2e3-meaning",
+  "fr-y9-20260919-unit-1-weather-and-future-v-983128ce75-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-9a70ce040d-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-9cc2e18c63-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-a2c732ff48-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-ba27fad9d3-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-c093f8f6a4-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-da1325cbc4-meaning-production-20260926",
+  "fr-y9-20260919-unit-1-weather-and-future-v-e2e30650b5-meaning",
+  "fr-y9-20260919-unit-1-weather-and-future-v-e6eaf966f5-meaning",
+  "fr-y9-20260919-unit-1-weather-and-future-v-fd75eb62f6-meaning-production-20260926"
+ ]
+}

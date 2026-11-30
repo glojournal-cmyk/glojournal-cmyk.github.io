@@ -6,6 +6,7 @@ on:
       - 'content/topics/eng-*.json'
       - 'assets/quiz-session-*.js'
       - 'tests/academic-qa-remaining-20261129.mjs'
+      - 'tests/academic-qa-open-405-20261130.*'
       - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
       - 'tests/academic-qa-biology-denial-20261129.mjs'
       - 'tests/academic-qa-biology-practice-20261129.mjs'
@@ -75,6 +76,8 @@ jobs:
         run: node tests/academic-qa-592-phys-applications-20261129.mjs
       - name: Verify remaining Physics formula and application candidates
         run: node tests/academic-qa-592-phys-applications-more-20261129.mjs
+      - name: Verify the 405 items still open at verify_20261130 (fair variants pass, junk and negations fail)
+        run: node tests/academic-qa-open-405-20261130.mjs
       - name: Reconcile 72 original issue groups against all source-backed test evidence
         run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
       - name: Upload source-backed question evidence

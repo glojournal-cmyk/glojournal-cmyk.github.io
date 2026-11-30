@@ -135,7 +135,7 @@ for(const topic of ['phys-y9-p9','phys-y9-p11','phys-y9-p14','phys-y9-p15','phys
  }
 }
 assert.equal(followup3Questions,30);
-assert.equal(checks-followup3Start,888);
+assert.equal(checks-followup3Start,1172);
 console.log(JSON.stringify({followup3Questions,followup3Checks:checks-followup3Start}));
 
 /* Fourth follow-up: optional correctly placed Latin macrons and missing Mastery assets. */
@@ -257,7 +257,7 @@ for(const [topic,id,bad] of seventhJobs){
   for(const a of [bad[i],'asdfgh',base[i]+' is wrong']){const v=[...base];v[i]=a;const z=f(q,v.join('\n'),subject,{});ck(!z.ok&&z.score===parts.length-1,id+' | '+v.join(' | '))}
  }
 }
-assert.equal(checks-seventhStart,426);
+assert.equal(checks-seventhStart,724);
 console.log(JSON.stringify({seventhQuestions:seventhJobs.length,seventhChecks:checks-seventhStart}));
 
 const seventhPhysicsStart=checks;
@@ -277,7 +277,7 @@ for(const [topic,id,bad] of seventhPhysicsJobs){
   for(const input of [...bad,'asdfgh',good[0]+' is wrong'])ck(!f(q,input,'physics',{}).ok,id+' | '+input);
  }
 }
-assert.equal(checks-seventhPhysicsStart,162);
+assert.equal(checks-seventhPhysicsStart,216);
 console.log(JSON.stringify({seventhPhysicsDefinitions:6,seventhPhysicsChecks:checks-seventhPhysicsStart}));
 
 /* Eighth follow-up: Biology calculations, school variants and cell structures. */
