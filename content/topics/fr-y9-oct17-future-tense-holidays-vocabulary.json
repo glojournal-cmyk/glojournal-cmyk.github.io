@@ -2909,7 +2909,8 @@
         "accepted": [
           "in the south of France",
           "in southern France",
-          "in France's south"
+          "in France's south",
+          "southern France"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -5065,7 +5066,9 @@
           "to admire works of art",
           "admire works of art",
           "to admire artworks",
-          "admire artworks"
+          "admire artworks",
+          "to admire pieces of art",
+          "to admire art works"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -7591,7 +7594,8 @@
         "accepted": [
           "se faire bronzer",
           "bronzer",
-          "prendre un bain de soleil"
+          "prendre un bain de soleil",
+          "se bronzer"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -9642,7 +9646,8 @@
         "accepted": [
           "en été",
           "pendant l'été",
-          "durant l'été"
+          "durant l'été",
+          "l'été"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -10178,7 +10183,8 @@
         "accepted": [
           "pleasant",
           "nice",
-          "enjoyable"
+          "enjoyable",
+          "agreeable"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -11932,7 +11938,8 @@
           "beau",
           "belle",
           "joli",
-          "jolie"
+          "jolie",
+          "bel"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -12118,7 +12125,8 @@
           "brilliant",
           "excellent",
           "awesome",
-          "fantastic"
+          "fantastic",
+          "amazing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -13436,7 +13444,8 @@
         "accepted": [
           "awful",
           "terrible",
-          "horrible"
+          "horrible",
+          "dreadful"
         ],
         "normalization": {
           "ignoreCase": true,

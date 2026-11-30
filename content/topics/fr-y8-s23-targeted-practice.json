@@ -912,7 +912,9 @@
           "there's a choir and an orchestra, but there's not a boarding house.",
           "There is a choir and an orchestra, but there isn't a boarding house.",
           "There is a choir and an orchestra, but no boarding accommodation.",
-          "There is a choir and an orchestra, but there is no boarding house."
+          "There is a choir and an orchestra, but there is no boarding house.",
+          "There's a choir and an orchestra, but there isn't a boarding house.",
+          "There is a choir and an orchestra, but there's no boarding house."
         ],
         "normalization": {
           "ignoreCase": true,
