@@ -293,7 +293,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “kinetic-energy equation”.",
+      "prompt": "Write the equation for kinetic energy in terms of mass and speed.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -303,28 +303,34 @@
           "kinetic energy equals one half times mass times speed squared"
         ],
         "totalMarks": 1,
-        "modelAnswer": "kinetic energy equals one half times mass times speed squared",
-        "reviewedEquivalents": [
-          "Ek=0.5mv^2",
-          "Eₖ=½mv²",
-          "KE=1/2 mv²",
-          "kinetic energy = 0.5 × mass × speed²"
-        ]
+        "modelAnswer": "Ek=0.5mv^2",
+        "strictScienceForms": {
+          "notation": [
+            "Ek=0.5mv^2",
+            "Ek=1/2mv^2",
+            "Ek=(1/2)mv^2",
+            "Ek=mv^2/2",
+            "Ek=0.5*m*v^2",
+            "KE=0.5mv^2",
+            "KE=1/2mv^2",
+            "KE=mv^2/2"
+          ],
+          "prose": [
+            "kinetic energy equals one half times mass times speed squared",
+            "kinetic energy = 0.5 × mass × speed²",
+            "kinetic energy = ½ × mass × speed²"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "kinetic-energy equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "kinetic energy equals one half times mass times speed squared",
+        "short": "Ek=0.5mv^2",
         "steps": [
-          "Key idea: kinetic-energy equation.",
-          "kinetic energy equals one half times mass times speed squared",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: kinetic energy equals one half times mass times speed squared"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic-energy equation → kinetic energy equals one half times mass times speed squared"
+          "kinetic energy equals one half times mass times speed squared"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -383,7 +389,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "mark_points",
-      "prompt": "Define “kinetic-energy equation” precisely.",
+      "prompt": "Write the equation for kinetic energy in terms of mass and speed.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -393,28 +399,34 @@
           "kinetic energy equals one half times mass times speed squared"
         ],
         "totalMarks": 1,
-        "modelAnswer": "kinetic energy equals one half times mass times speed squared",
-        "reviewedEquivalents": [
-          "Ek=0.5mv^2",
-          "Eₖ=½mv²",
-          "KE=1/2 mv²",
-          "kinetic energy = 0.5 × mass × speed²"
-        ]
+        "modelAnswer": "Ek=0.5mv^2",
+        "strictScienceForms": {
+          "notation": [
+            "Ek=0.5mv^2",
+            "Ek=1/2mv^2",
+            "Ek=(1/2)mv^2",
+            "Ek=mv^2/2",
+            "Ek=0.5*m*v^2",
+            "KE=0.5mv^2",
+            "KE=1/2mv^2",
+            "KE=mv^2/2"
+          ],
+          "prose": [
+            "kinetic energy equals one half times mass times speed squared",
+            "kinetic energy = 0.5 × mass × speed²",
+            "kinetic energy = ½ × mass × speed²"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "kinetic-energy equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "kinetic energy equals one half times mass times speed squared",
+        "short": "Ek=0.5mv^2",
         "steps": [
-          "Key idea: kinetic-energy equation.",
-          "kinetic energy equals one half times mass times speed squared",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: kinetic energy equals one half times mass times speed squared"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic-energy equation → kinetic energy equals one half times mass times speed squared"
+          "kinetic energy equals one half times mass times speed squared"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -513,7 +525,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “kinetic-energy unit”.",
+      "prompt": "Give the SI unit of kinetic energy.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -523,27 +535,26 @@
           "joules"
         ],
         "totalMarks": 1,
-        "modelAnswer": "joules",
-        "reviewedEquivalents": [
-          "J",
-          "joule",
-          "joules"
-        ]
+        "modelAnswer": "J",
+        "strictScienceForms": {
+          "notation": [
+            "J"
+          ],
+          "prose": [
+            "joules",
+            "joule"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "kinetic-energy unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "joules",
+        "short": "J",
         "steps": [
-          "Key idea: kinetic-energy unit.",
-          "joules",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: joules"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic-energy unit → joules"
+          "joules"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -596,7 +607,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "mark_points",
-      "prompt": "Define “kinetic-energy unit” precisely.",
+      "prompt": "Give the SI unit of kinetic energy.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -606,27 +617,26 @@
           "joules"
         ],
         "totalMarks": 1,
-        "modelAnswer": "joules",
-        "reviewedEquivalents": [
-          "J",
-          "joule",
-          "joules"
-        ]
+        "modelAnswer": "J",
+        "strictScienceForms": {
+          "notation": [
+            "J"
+          ],
+          "prose": [
+            "joules",
+            "joule"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "kinetic-energy unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "joules",
+        "short": "J",
         "steps": [
-          "Key idea: kinetic-energy unit.",
-          "joules",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: joules"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic-energy unit → joules"
+          "joules"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -725,7 +735,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “kinetic mass unit”.",
+      "prompt": "Give the SI unit of mass used in the kinetic energy equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -735,27 +745,27 @@
           "kilograms when using Eₖ = ½mv²"
         ],
         "totalMarks": 1,
-        "modelAnswer": "kilograms when using Eₖ = ½mv²",
-        "reviewedEquivalents": [
-          "kg",
-          "kilograms",
-          "kilogram"
-        ]
+        "modelAnswer": "kg",
+        "strictScienceForms": {
+          "notation": [
+            "kg"
+          ],
+          "prose": [
+            "kilogram",
+            "kilograms",
+            "kilograms when using Eₖ = ½mv²"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "kinetic mass unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "kilograms when using Eₖ = ½mv²",
+        "short": "kg",
         "steps": [
-          "Key idea: kinetic mass unit.",
-          "kilograms when using Eₖ = ½mv²",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: kilograms when using Eₖ = ½mv²"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic mass unit → kilograms when using Eₖ = ½mv²"
+          "kilogram"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -807,7 +817,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "mark_points",
-      "prompt": "Define “kinetic mass unit” precisely.",
+      "prompt": "Give the SI unit of mass used in the kinetic energy equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -817,27 +827,27 @@
           "kilograms when using Eₖ = ½mv²"
         ],
         "totalMarks": 1,
-        "modelAnswer": "kilograms when using Eₖ = ½mv²",
-        "reviewedEquivalents": [
-          "kg",
-          "kilograms",
-          "kilogram"
-        ]
+        "modelAnswer": "kg",
+        "strictScienceForms": {
+          "notation": [
+            "kg"
+          ],
+          "prose": [
+            "kilogram",
+            "kilograms",
+            "kilograms when using Eₖ = ½mv²"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "kinetic mass unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "kilograms when using Eₖ = ½mv²",
+        "short": "kg",
         "steps": [
-          "Key idea: kinetic mass unit.",
-          "kilograms when using Eₖ = ½mv²",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: kilograms when using Eₖ = ½mv²"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic mass unit → kilograms when using Eₖ = ½mv²"
+          "kilogram"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -936,7 +946,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “kinetic speed unit”.",
+      "prompt": "Give the SI unit of speed used in the kinetic energy equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -946,28 +956,29 @@
           "metres per second when using Eₖ = ½mv²"
         ],
         "totalMarks": 1,
-        "modelAnswer": "metres per second when using Eₖ = ½mv²",
-        "reviewedEquivalents": [
-          "m/s",
-          "m s-1",
-          "metres per second",
-          "meters per second"
-        ]
+        "modelAnswer": "m/s",
+        "strictScienceForms": {
+          "notation": [
+            "m/s",
+            "m s^-1",
+            "m s-1"
+          ],
+          "prose": [
+            "metres per second",
+            "meters per second",
+            "metres per second when using Eₖ = ½mv²"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "kinetic speed unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "metres per second when using Eₖ = ½mv²",
+        "short": "m/s",
         "steps": [
-          "Key idea: kinetic speed unit.",
-          "metres per second when using Eₖ = ½mv²",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: metres per second when using Eₖ = ½mv²"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic speed unit → metres per second when using Eₖ = ½mv²"
+          "metres per second"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -1020,7 +1031,7 @@
       "topicId": "phys-y9-p14",
       "topic": "Kinetic energy",
       "format": "mark_points",
-      "prompt": "Define “kinetic speed unit” precisely.",
+      "prompt": "Give the SI unit of speed used in the kinetic energy equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -1030,28 +1041,29 @@
           "metres per second when using Eₖ = ½mv²"
         ],
         "totalMarks": 1,
-        "modelAnswer": "metres per second when using Eₖ = ½mv²",
-        "reviewedEquivalents": [
-          "m/s",
-          "m s-1",
-          "metres per second",
-          "meters per second"
-        ]
+        "modelAnswer": "m/s",
+        "strictScienceForms": {
+          "notation": [
+            "m/s",
+            "m s^-1",
+            "m s-1"
+          ],
+          "prose": [
+            "metres per second",
+            "meters per second",
+            "metres per second when using Eₖ = ½mv²"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "kinetic speed unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "metres per second when using Eₖ = ½mv²",
+        "short": "m/s",
         "steps": [
-          "Key idea: kinetic speed unit.",
-          "metres per second when using Eₖ = ½mv²",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: metres per second when using Eₖ = ½mv²"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "kinetic speed unit → metres per second when using Eₖ = ½mv²"
+          "metres per second"
+        ]
       },
       "task": {
         "label": "EXPLAIN",

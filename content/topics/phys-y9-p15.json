@@ -293,7 +293,7 @@
       "topicId": "phys-y9-p15",
       "topic": "Gravitational potential energy and conversion between GPE and KE",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “GPE equation”.",
+      "prompt": "Write the equation for the change in gravitational potential energy in terms of mass, gravitational field strength and change in height.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -303,28 +303,32 @@
           "gravitational potential energy equals mass times gravitational field strength times height change"
         ],
         "totalMarks": 1,
-        "modelAnswer": "gravitational potential energy equals mass times gravitational field strength times height change",
-        "reviewedEquivalents": [
-          "Ep=mgh",
-          "Eₚ=mgΔh",
-          "GPE=mgh",
-          "change in GPE = mass × gravitational field strength × change in height"
-        ]
+        "modelAnswer": "Ep=mgh",
+        "strictScienceForms": {
+          "notation": [
+            "Ep=mgh",
+            "Ep=mgΔh",
+            "ΔEp=mgΔh",
+            "GPE=mgh",
+            "ΔGPE=mgΔh",
+            "Ep=m*g*h"
+          ],
+          "prose": [
+            "gravitational potential energy equals mass times gravitational field strength times height change",
+            "change in GPE = mass × gravitational field strength × change in height",
+            "change in gravitational potential energy equals mass times gravitational field strength times change in height"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "GPE equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "gravitational potential energy equals mass times gravitational field strength times height change",
+        "short": "Ep=mgh",
         "steps": [
-          "Key idea: GPE equation.",
-          "gravitational potential energy equals mass times gravitational field strength times height change",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: gravitational potential energy equals mass times gravitational field strength times height change"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "GPE equation → gravitational potential energy equals mass times gravitational field strength times height change"
+          "gravitational potential energy equals mass times gravitational field strength times height change"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -383,7 +387,7 @@
       "topicId": "phys-y9-p15",
       "topic": "Gravitational potential energy and conversion between GPE and KE",
       "format": "mark_points",
-      "prompt": "Define “GPE equation” precisely.",
+      "prompt": "Write the equation for the change in gravitational potential energy in terms of mass, gravitational field strength and change in height.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -393,28 +397,32 @@
           "gravitational potential energy equals mass times gravitational field strength times height change"
         ],
         "totalMarks": 1,
-        "modelAnswer": "gravitational potential energy equals mass times gravitational field strength times height change",
-        "reviewedEquivalents": [
-          "Ep=mgh",
-          "Eₚ=mgΔh",
-          "GPE=mgh",
-          "change in GPE = mass × gravitational field strength × change in height"
-        ]
+        "modelAnswer": "Ep=mgh",
+        "strictScienceForms": {
+          "notation": [
+            "Ep=mgh",
+            "Ep=mgΔh",
+            "ΔEp=mgΔh",
+            "GPE=mgh",
+            "ΔGPE=mgΔh",
+            "Ep=m*g*h"
+          ],
+          "prose": [
+            "gravitational potential energy equals mass times gravitational field strength times height change",
+            "change in GPE = mass × gravitational field strength × change in height",
+            "change in gravitational potential energy equals mass times gravitational field strength times change in height"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "GPE equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "gravitational potential energy equals mass times gravitational field strength times height change",
+        "short": "Ep=mgh",
         "steps": [
-          "Key idea: GPE equation.",
-          "gravitational potential energy equals mass times gravitational field strength times height change",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: gravitational potential energy equals mass times gravitational field strength times height change"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "GPE equation → gravitational potential energy equals mass times gravitational field strength times height change"
+          "gravitational potential energy equals mass times gravitational field strength times height change"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -591,37 +599,41 @@
       "topicId": "phys-y9-p15",
       "topic": "Gravitational potential energy and conversion between GPE and KE",
       "format": "mark_points",
-      "prompt": "Define “gravitational field strength” precisely.",
+      "prompt": "Define gravitational field strength.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "force per unit mass measured in newtons per kilogram"
+          "gravitational force per unit mass"
         ],
+        "modelAnswer": "gravitational force per unit mass",
         "totalMarks": 1,
-        "modelAnswer": "force per unit mass measured in newtons per kilogram",
-        "reviewedEquivalents": [
-          "force per unit mass",
-          "gravitational force per unit mass",
-          "weight per unit mass"
-        ]
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "gravitational force per unit mass",
+            "force per unit mass measured in newtons per kilogram",
+            "force per unit mass",
+            "weight per unit mass",
+            "the gravitational force acting on each kilogram of mass",
+            "the weight of an object divided by its mass",
+            "gravitational force per kilogram",
+            "weight per kilogram",
+            "gravitational force acting on a unit mass"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "gravitational field strength"
+        "marks": 1
       },
       "feedback": {
-        "short": "force per unit mass measured in newtons per kilogram",
+        "short": "gravitational force per unit mass",
         "steps": [
-          "Key idea: gravitational field strength.",
-          "force per unit mass measured in newtons per kilogram",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: force per unit mass measured in newtons per kilogram"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "gravitational field strength → force per unit mass measured in newtons per kilogram"
+          "gravitational force per unit mass"
+        ]
       },
       "task": {
         "label": "EXPLAIN",

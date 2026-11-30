@@ -319,7 +319,19 @@ test('all current eligible Year 8 topic packs have accurate Standard concept-cap
    'typed_exact','typed_short','typed_equivalent','spelling_restore','controlled_translation',
    'mark_points','extended_response','practical_design','calculation','unordered_set']
    .includes(k)&&Number(v)>0)));
+ // 29 Nov source audit: 116 enabled candidate packs, five MC-only Latin packs excluded.
+ const candidates=catalog.filter(t=>t.year===8&&subjects.includes(t.subject)&&t.status==='enabled'&&Number(t.enabled)>=15);
+ assert.deepEqual(Object.fromEntries(subjects.map(subject=>[subject,candidates.filter(t=>t.subject===subject).length])),{latin:32,french:30,biology:33,chemistry:8,physics:13});
+ const excluded=candidates.filter(t=>!qualified.includes(t)).map(t=>t.topicId).sort();
+ assert.deepEqual(excluded,['la-y8-choose-the-set-text-translation','la-y8-present-person-and-number','la-y8-restore-the-set-text','la-y8-set-text-grammar','la-y8-tense-recognition-from-models']);
  assert.ok(qualified.length>=110,'audited curriculum must not silently shrink below its November baseline');
+ assert.equal(qualified.length,111);
+ const expectedLatinConcepts={"la-y8-adjective-agreement":6,"la-y8-core-verbs":33,"la-y8-find-the-finite-verb":16,"la-y8-ille-plural":15,"la-y8-ille-singular":15,"la-y8-miscellaneous-words":7,"la-y8-nouns-and-dictionary-entries":35,"la-y8-nouns-with-genitives":35,"la-y8-perfect-cues":29,"la-y8-personal-pronouns":20,"la-y8-photo-prepositions":13,"la-y8-preposition-dictionary-entries":13,"la-y8-prepositions":26,"la-y8-set-text-translation":35,"la-y8-set-text-verb-meaning":11,"la-y8-stage-1-vocabulary":12,"la-y8-stage-2-vocabulary":12,"la-y8-stage-3-vocabulary":22,"la-y8-stage-4-vocabulary":15,"la-y8-stage-5-vocabulary":20,"la-y8-stage-6-vocabulary":19,"la-y8-stage-7-vocabulary":18,"la-y8-stage-8-vocabulary":17,"la-y8-stage-9-vocabulary":19,"la-y8-stage-10-vocabulary":19,"la-y8-stage-11-vocabulary":19,"la-y8-stage-12-vocabulary":20};
+ assert.deepEqual(qualified.filter(t=>t.subject==='latin').map(t=>t.topicId).sort(),Object.keys(expectedLatinConcepts).sort());
+ for(const [id,expected] of Object.entries(expectedLatinConcepts)){
+  const qs=source(id).filter(q=>q.status==='enabled'&&q.preview!==true);
+  assert.equal(new Set(qs.map(q=>q.conceptId||q.id)).size,expected,'source-backed Latin capacity: '+id);
+ }
  assert.equal(Object.keys(verifiedYear8OtherShortConcepts).length,9);
  let ineligible=0;
  for(const t of qualified){

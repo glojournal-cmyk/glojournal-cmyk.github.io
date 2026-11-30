@@ -2908,7 +2908,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "in the south of France",
-          "in southern France"
+          "in southern France",
+          "in France's south"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -5063,7 +5064,8 @@
         "accepted": [
           "to admire works of art",
           "admire works of art",
-          "to admire artworks"
+          "to admire artworks",
+          "admire artworks"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -5497,7 +5499,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "dîner dans un resto chic",
-          "dîner dans un restaurant chic"
+          "dîner dans un restaurant chic",
+          "dîner dans un restaurant élégant"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -7587,7 +7590,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "se faire bronzer",
-          "bronzer"
+          "bronzer",
+          "prendre un bain de soleil"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -9637,7 +9641,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "en été",
-          "pendant l'été"
+          "pendant l'été",
+          "durant l'été"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -10172,7 +10177,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "pleasant",
-          "nice"
+          "nice",
+          "enjoyable"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -10655,7 +10661,8 @@
         "accepted": [
           "expensive",
           "dear",
-          "costly"
+          "costly",
+          "pricey"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -11199,7 +11206,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "calme",
-          "tranquille"
+          "tranquille",
+          "paisible"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -11614,7 +11622,9 @@
         "accepted": [
           "when I am older",
           "when I'm older",
-          "when I grow up"
+          "when I grow up",
+          "when I'll be older",
+          "when I will be older"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -11859,7 +11869,8 @@
           "beautiful",
           "pretty",
           "lovely",
-          "handsome"
+          "handsome",
+          "good-looking"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -11920,7 +11931,8 @@
         "accepted": [
           "beau",
           "belle",
-          "joli"
+          "joli",
+          "jolie"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -12104,7 +12116,9 @@
         "accepted": [
           "great",
           "brilliant",
-          "excellent"
+          "excellent",
+          "awesome",
+          "fantastic"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -13421,7 +13435,8 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "awful",
-          "terrible"
+          "terrible",
+          "horrible"
         ],
         "normalization": {
           "ignoreCase": true,

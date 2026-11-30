@@ -20,7 +20,9 @@
         "accepted": [
           "an imagined society in which life is oppressive frightening or deeply flawed",
           "an imagined oppressive or deeply flawed society",
-          "a fictional oppressive society"
+          "a fictional oppressive society",
+          "an imaginary society where people live under oppressive conditions",
+          "a fictional society in which people suffer oppression or misery"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -63,7 +65,12 @@
         "accepted": [
           "an imagined ideal or perfect society",
           "an ideal society",
-          "a supposedly perfect society"
+          "a supposedly perfect society",
+          "a fictional society considered perfect",
+          "an imaginary perfect society",
+          "a perfect society",
+          "an ideal world",
+          "a perfect world"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +113,11 @@
         "accepted": [
           "systematic watching or monitoring of people",
           "monitoring or watching citizens",
-          "watching citizens"
+          "watching citizens",
+          "systematically monitoring people's activities",
+          "the systematic monitoring of citizens",
+          "monitoring people",
+          "spying on citizens"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -149,7 +160,10 @@
         "accepted": [
           "behaving according to the rules or expectations of a group or society",
           "following social rules or expectations",
-          "fitting in with expected behaviour"
+          "fitting in with expected behaviour",
+          "following the norms of society",
+          "behaving in accordance with group expectations",
+          "following the rules of a group"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -192,7 +206,10 @@
         "accepted": [
           "information designed to influence attitudes or behaviour often selectively or misleadingly",
           "persuasive information used to influence people",
-          "information used to influence public opinion"
+          "information used to influence public opinion",
+          "information spread to influence people's beliefs or behaviour",
+          "biased information intended to influence public opinion",
+          "biased information used to persuade people"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -235,7 +252,11 @@
         "accepted": [
           "suppression or restriction of information speech or ideas",
           "restricting information or speech",
-          "control of what may be said or published"
+          "control of what may be said or published",
+          "restricting what people can say or access",
+          "the suppression of speech or information",
+          "restricting what people can say or publish",
+          "banning information or speech"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -278,7 +299,11 @@
         "accepted": [
           "treating people as if they lack human individuality dignity or feeling",
           "removing or denying human dignity or individuality",
-          "treating people as less than human"
+          "treating people as less than human",
+          "denying people their humanity",
+          "treating people as objects rather than individuals",
+          "treating people as objects",
+          "treating people like objects"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -321,7 +346,9 @@
         "accepted": [
           "question or resist the society",
           "challenge the system",
-          "recognise or resist the society's flaws"
+          "recognise or resist the society's flaws",
+          "to question or rebel against the system",
+          "challenge or resist the society's rules"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -364,7 +391,9 @@
         "accepted": [
           "surveillance",
           "constant surveillance",
-          "monitoring"
+          "monitoring",
+          "the surveillance of citizens",
+          "tracking citizens' locations"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -410,7 +439,9 @@
           "government censorship",
           "press censorship",
           "censorship of the press",
-          "government control of news"
+          "government control of news",
+          "control of the media",
+          "suppression of independent news"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -454,7 +485,9 @@
           "propaganda",
           "state propaganda",
           "government propaganda",
-          "political propaganda"
+          "political propaganda",
+          "propaganda used to manipulate public opinion",
+          "propaganda through posters"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -498,7 +531,9 @@
           "conformity",
           "enforced conformity",
           "forced conformity",
-          "compulsory conformity"
+          "compulsory conformity",
+          "enforced uniformity",
+          "forcing people to conform"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -544,7 +579,9 @@
           "loss of individuality",
           "removal of individuality",
           "depersonalisation",
-          "depersonalization"
+          "depersonalization",
+          "denying people their individuality",
+          "stripping people of their identity"
         ],
         "normalization": {
           "ignoreCase": true,

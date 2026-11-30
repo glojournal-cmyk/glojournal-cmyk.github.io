@@ -20,7 +20,9 @@
         "accepted": [
           "Catherine Morland",
           "Catherine",
-          "Miss Morland"
+          "Miss Morland",
+          "Miss Catherine Morland",
+          "the protagonist is Catherine Morland"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -64,7 +66,9 @@
           "Bath",
           "in Bath",
           "the city of Bath",
-          "Bath in Somerset"
+          "Bath in Somerset",
+          "the city of Bath in Somerset",
+          "she enters society in Bath"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -107,7 +111,9 @@
         "accepted": [
           "Eleanor Tilney",
           "Eleanor",
-          "Miss Tilney"
+          "Miss Tilney",
+          "Miss Eleanor Tilney",
+          "Henry Tilney's sister Eleanor"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -150,7 +156,12 @@
         "accepted": [
           "Catherine's love interest and Eleanor's brother",
           "Eleanor's brother and Catherine's eventual husband",
-          "Catherine's eventual husband"
+          "Catherine's eventual husband",
+          "Eleanor Tilney's brother and the man Catherine marries",
+          "Catherine's future husband",
+          "Eleanor's brother",
+          "Catherine's love interest",
+          "Henry is Eleanor's brother"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -193,7 +204,9 @@
         "accepted": [
           "John Thorpe",
           "Thorpe",
-          "Mr Thorpe"
+          "Mr Thorpe",
+          "Mr John Thorpe",
+          "John Thorpe repeatedly pressures her"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -236,7 +249,9 @@
         "accepted": [
           "her Gothic reading and imagination lead her to interpret ordinary events as sinister",
           "she lets Gothic expectations shape her interpretation of the abbey",
-          "she imagines a Gothic crime because of her reading"
+          "she imagines a Gothic crime because of her reading",
+          "her Gothic novels make her imagine sinister events",
+          "she mistakes ordinary events for Gothic mysteries because of her reading"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -279,7 +294,9 @@
         "accepted": [
           "Henry challenges her interpretation and makes her confront the difference between fiction and evidence",
           "Henry rebukes or challenges her suspicion",
-          "Henry makes her reconsider her Gothic fantasy"
+          "Henry makes her reconsider her Gothic fantasy",
+          "Henry Tilney challenges her suspicions",
+          "Henry points out the difference between her fantasies and reality"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -322,7 +339,11 @@
         "accepted": [
           "he believes she is not wealthy enough after receiving misleading information about her fortune",
           "he learns or believes she is not rich",
-          "he is disappointed by her supposed lack of wealth"
+          "he is disappointed by her supposed lack of wealth",
+          "he thinks she is poor",
+          "he believes she is not rich enough",
+          "he thinks she does not have enough money",
+          "because he believes she is not rich enough"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -365,7 +386,12 @@
         "accepted": [
           "they marry after General Tilney eventually consents",
           "Henry marries Catherine",
-          "they are allowed to marry"
+          "they are allowed to marry",
+          "Catherine marries Henry",
+          "they get married with the General's eventual consent",
+          "they marry",
+          "they get married",
+          "Henry and Catherine marry"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -408,7 +434,10 @@
         "accepted": [
           "a recurring feature associated with Gothic fiction such as threatening settings secrecy fear the supernatural or vulnerable protagonists",
           "a recurring feature of Gothic fiction",
-          "a typical Gothic feature"
+          "a typical Gothic feature",
+          "a typical recurring element of Gothic literature",
+          "a feature commonly found in Gothic novels",
+          "a typical feature of a Gothic story"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -451,7 +480,9 @@
         "accepted": [
           "to challenge alter undermine or play against an expected convention",
           "to challenge or overturn an expected convention",
-          "to use a convention in an unexpected way"
+          "to use a convention in an unexpected way",
+          "to undermine or reverse a typical feature of a genre",
+          "to challenge the reader's expectations of the genre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -494,7 +525,9 @@
         "accepted": [
           "ordinary reality undercuts Catherine's dramatic interpretation",
           "the feared Gothic explanation turns out to be ordinary or mistaken",
-          "Catherine reads ordinary events as more sinister than they are"
+          "Catherine reads ordinary events as more sinister than they are",
+          "she contrasts Catherine's frightening fantasies with ordinary reality",
+          "Catherine's Gothic suspicions turn out to be mistaken"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -537,7 +570,9 @@
         "accepted": [
           "its name and setting encourage Gothic expectations which Austen can then frustrate or question",
           "it evokes a Gothic setting but does not behave like a simple Gothic castle",
-          "it lets Austen set up and undercut Gothic expectations"
+          "it lets Austen set up and undercut Gothic expectations",
+          "the abbey creates Gothic expectations that Austen undermines",
+          "its setting invites Gothic expectations which are then overturned"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -580,7 +615,10 @@
         "accepted": [
           "imitation of a style or genre that exaggerates or reshapes its features for comic or critical effect",
           "comic or critical imitation of a style",
-          "imitation that exposes or plays with conventions"
+          "imitation that exposes or plays with conventions",
+          "humorous imitation of another style or genre",
+          "imitation of a genre for comic or critical effect",
+          "a comic imitation of a style or genre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -623,7 +661,11 @@
         "accepted": [
           "the use of humour irony exaggeration or ridicule to expose folly or criticism",
           "humour or irony used to criticise folly",
-          "comic criticism of behaviour or society"
+          "comic criticism of behaviour or society",
+          "using humour or ridicule to criticise human folly",
+          "using irony to expose faults in society",
+          "the use of humour, irony, exaggeration or ridicule to expose folly or to criticise",
+          "ridicule used to expose folly"
         ],
         "normalization": {
           "ignoreCase": true,

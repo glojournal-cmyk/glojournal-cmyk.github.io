@@ -95,7 +95,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "typed_short",
-      "prompt": "State the key chemistry fact about “rate of reaction”.",
+      "prompt": "Define the rate of a chemical reaction.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -106,26 +106,34 @@
         ],
         "totalMarks": 1,
         "modelAnswer": "how quickly reactants are used up or products are formed",
-        "reviewedEquivalents": [
-          "change in quantity of a reactant or product per unit time",
-          "amount of reactant used up per unit time",
-          "amount of product formed per unit time"
-        ]
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "how quickly reactants are used up or products are formed",
+            "change in quantity of a reactant or product per unit time",
+            "amount of reactant used up per unit time",
+            "amount of product formed per unit time",
+            "quantity of reactant used per unit time",
+            "quantity of product formed per unit time",
+            "change in mass or volume of reactant or product per unit time",
+            "amount of reactant consumed per unit time",
+            "amount of product produced per unit time",
+            "amount of reactant used per second",
+            "change in quantity of reactant or product per unit time",
+            "amount of product formed per second",
+            "amount of reactant consumed per second"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "rate of reaction"
+        "marks": 1
       },
       "feedback": {
         "short": "how quickly reactants are used up or products are formed",
         "steps": [
-          "Key idea: rate of reaction.",
-          "how quickly reactants are used up or products are formed",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: how quickly reactants are used up or products are formed"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "rate of reaction → how quickly reactants are used up or products are formed"
+          "how quickly reactants are used up or products are formed"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -177,7 +185,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "mark_points",
-      "prompt": "Define “rate of reaction” precisely.",
+      "prompt": "Define the rate of a chemical reaction.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -188,26 +196,34 @@
         ],
         "totalMarks": 1,
         "modelAnswer": "how quickly reactants are used up or products are formed",
-        "reviewedEquivalents": [
-          "change in quantity of a reactant or product per unit time",
-          "amount of reactant used up per unit time",
-          "amount of product formed per unit time"
-        ]
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "how quickly reactants are used up or products are formed",
+            "change in quantity of a reactant or product per unit time",
+            "amount of reactant used up per unit time",
+            "amount of product formed per unit time",
+            "quantity of reactant used per unit time",
+            "quantity of product formed per unit time",
+            "change in mass or volume of reactant or product per unit time",
+            "amount of reactant consumed per unit time",
+            "amount of product produced per unit time",
+            "amount of reactant used per second",
+            "change in quantity of reactant or product per unit time",
+            "amount of product formed per second",
+            "amount of reactant consumed per second"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "rate of reaction"
+        "marks": 1
       },
       "feedback": {
         "short": "how quickly reactants are used up or products are formed",
         "steps": [
-          "Key idea: rate of reaction.",
-          "how quickly reactants are used up or products are formed",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: how quickly reactants are used up or products are formed"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "rate of reaction → how quickly reactants are used up or products are formed"
+          "how quickly reactants are used up or products are formed"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -306,7 +322,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "typed_short",
-      "prompt": "State the key chemistry fact about “mean-rate equation”.",
+      "prompt": "Write an equation for the mean rate of reaction using quantity of reactant consumed or product formed and time taken.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -316,26 +332,35 @@
           "quantity of reactant used or product formed divided by time"
         ],
         "totalMarks": 1,
-        "modelAnswer": "quantity of reactant used or product formed divided by time",
-        "reviewedEquivalents": [
-          "mean rate = quantity of product formed / time taken",
-          "mean rate = quantity of reactant used / time taken"
-        ]
+        "modelAnswer": "mean rate = quantity of product formed / time taken",
+        "strictScienceForms": {
+          "notation": [
+            "mean rate = quantity of product formed / time taken",
+            "mean rate = quantity of reactant used / time taken",
+            "rate = amount of product formed / time",
+            "rate = amount of reactant used / time",
+            "rate=amount of product formed/time",
+            "rate=amount of reactant used/time",
+            "rate=amount of reactant consumed/time"
+          ],
+          "prose": [
+            "quantity of reactant used or product formed divided by time",
+            "quantity of reactant used divided by time taken",
+            "quantity of product formed divided by time taken",
+            "amount of product formed divided by time",
+            "amount of reactant consumed divided by time"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "mean-rate equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "quantity of reactant used or product formed divided by time",
+        "short": "mean rate = quantity of product formed / time taken",
         "steps": [
-          "Key idea: mean-rate equation.",
-          "quantity of reactant used or product formed divided by time",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: quantity of reactant used or product formed divided by time"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "mean-rate equation → quantity of reactant used or product formed divided by time"
+          "quantity of reactant used or product formed divided by time"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -387,7 +412,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "mark_points",
-      "prompt": "Define “mean-rate equation” precisely.",
+      "prompt": "Write an equation for the mean rate of reaction using quantity of reactant consumed or product formed and time taken.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -397,26 +422,35 @@
           "quantity of reactant used or product formed divided by time"
         ],
         "totalMarks": 1,
-        "modelAnswer": "quantity of reactant used or product formed divided by time",
-        "reviewedEquivalents": [
-          "mean rate = quantity of product formed / time taken",
-          "mean rate = quantity of reactant used / time taken"
-        ]
+        "modelAnswer": "mean rate = quantity of product formed / time taken",
+        "strictScienceForms": {
+          "notation": [
+            "mean rate = quantity of product formed / time taken",
+            "mean rate = quantity of reactant used / time taken",
+            "rate = amount of product formed / time",
+            "rate = amount of reactant used / time",
+            "rate=amount of product formed/time",
+            "rate=amount of reactant used/time",
+            "rate=amount of reactant consumed/time"
+          ],
+          "prose": [
+            "quantity of reactant used or product formed divided by time",
+            "quantity of reactant used divided by time taken",
+            "quantity of product formed divided by time taken",
+            "amount of product formed divided by time",
+            "amount of reactant consumed divided by time"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "mean-rate equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "quantity of reactant used or product formed divided by time",
+        "short": "mean rate = quantity of product formed / time taken",
         "steps": [
-          "Key idea: mean-rate equation.",
-          "quantity of reactant used or product formed divided by time",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: quantity of reactant used or product formed divided by time"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "mean-rate equation → quantity of reactant used or product formed divided by time"
+          "quantity of reactant used or product formed divided by time"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -515,7 +549,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "typed_short",
-      "prompt": "State the key chemistry fact about “mass-change rate unit”.",
+      "prompt": "If mass change is measured in grams and time in seconds, give the unit of reaction rate.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -525,27 +559,29 @@
           "grams per second for a suitable mass-change experiment"
         ],
         "totalMarks": 1,
-        "modelAnswer": "grams per second for a suitable mass-change experiment",
-        "reviewedEquivalents": [
-          "g/s",
-          "g s-1",
-          "grams per second"
-        ]
+        "modelAnswer": "g/s",
+        "strictScienceForms": {
+          "notation": [
+            "g/s",
+            "g s^-1",
+            "g s-1"
+          ],
+          "prose": [
+            "grams per second",
+            "gram per second",
+            "grams per second for a suitable mass-change experiment"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "mass-change rate unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "grams per second for a suitable mass-change experiment",
+        "short": "g/s",
         "steps": [
-          "Key idea: mass-change rate unit.",
-          "grams per second for a suitable mass-change experiment",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: grams per second for a suitable mass-change experiment"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "mass-change rate unit → grams per second for a suitable mass-change experiment"
+          "grams per second"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -598,7 +634,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "mark_points",
-      "prompt": "Define “mass-change rate unit” precisely.",
+      "prompt": "If mass change is measured in grams and time in seconds, give the unit of reaction rate.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -608,27 +644,29 @@
           "grams per second for a suitable mass-change experiment"
         ],
         "totalMarks": 1,
-        "modelAnswer": "grams per second for a suitable mass-change experiment",
-        "reviewedEquivalents": [
-          "g/s",
-          "g s-1",
-          "grams per second"
-        ]
+        "modelAnswer": "g/s",
+        "strictScienceForms": {
+          "notation": [
+            "g/s",
+            "g s^-1",
+            "g s-1"
+          ],
+          "prose": [
+            "grams per second",
+            "gram per second",
+            "grams per second for a suitable mass-change experiment"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "mass-change rate unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "grams per second for a suitable mass-change experiment",
+        "short": "g/s",
         "steps": [
-          "Key idea: mass-change rate unit.",
-          "grams per second for a suitable mass-change experiment",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: grams per second for a suitable mass-change experiment"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "mass-change rate unit → grams per second for a suitable mass-change experiment"
+          "grams per second"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -727,7 +765,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "typed_short",
-      "prompt": "State the key chemistry fact about “gas-volume rate unit”.",
+      "prompt": "If gas volume is measured in cubic centimetres and time in seconds, give the unit of reaction rate.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -737,29 +775,32 @@
           "cubic centimetres per second for a suitable gas-volume experiment"
         ],
         "totalMarks": 1,
-        "modelAnswer": "cubic centimetres per second for a suitable gas-volume experiment",
-        "reviewedEquivalents": [
-          "cm³/s",
-          "cm^3/s",
-          "cm3/s",
-          "cm³ s⁻¹",
-          "cubic centimetres per second"
-        ]
+        "modelAnswer": "cm^3/s",
+        "strictScienceForms": {
+          "notation": [
+            "cm^3/s",
+            "cm3/s",
+            "cm^3 s^-1",
+            "cm3 s-1",
+            "cm^3 s-1",
+            "cm3 s^-1"
+          ],
+          "prose": [
+            "cubic centimetres per second",
+            "cubic centimeters per second",
+            "cubic centimetres per second for a suitable gas-volume experiment"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "gas-volume rate unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "cubic centimetres per second for a suitable gas-volume experiment",
+        "short": "cm^3/s",
         "steps": [
-          "Key idea: gas-volume rate unit.",
-          "cubic centimetres per second for a suitable gas-volume experiment",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: cubic centimetres per second for a suitable gas-volume experiment"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "gas-volume rate unit → cubic centimetres per second for a suitable gas-volume experiment"
+          "cubic centimetres per second"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -813,7 +854,7 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "mark_points",
-      "prompt": "Define “gas-volume rate unit” precisely.",
+      "prompt": "If gas volume is measured in cubic centimetres and time in seconds, give the unit of reaction rate.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -823,29 +864,32 @@
           "cubic centimetres per second for a suitable gas-volume experiment"
         ],
         "totalMarks": 1,
-        "modelAnswer": "cubic centimetres per second for a suitable gas-volume experiment",
-        "reviewedEquivalents": [
-          "cm³/s",
-          "cm^3/s",
-          "cm3/s",
-          "cm³ s⁻¹",
-          "cubic centimetres per second"
-        ]
+        "modelAnswer": "cm^3/s",
+        "strictScienceForms": {
+          "notation": [
+            "cm^3/s",
+            "cm3/s",
+            "cm^3 s^-1",
+            "cm3 s-1",
+            "cm^3 s-1",
+            "cm3 s^-1"
+          ],
+          "prose": [
+            "cubic centimetres per second",
+            "cubic centimeters per second",
+            "cubic centimetres per second for a suitable gas-volume experiment"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "gas-volume rate unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "cubic centimetres per second for a suitable gas-volume experiment",
+        "short": "cm^3/s",
         "steps": [
-          "Key idea: gas-volume rate unit.",
-          "cubic centimetres per second for a suitable gas-volume experiment",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: cubic centimetres per second for a suitable gas-volume experiment"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "gas-volume rate unit → cubic centimetres per second for a suitable gas-volume experiment"
+          "cubic centimetres per second"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -944,35 +988,30 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "typed_short",
-      "prompt": "State the key chemistry fact about “successful collision”.",
+      "prompt": "According to collision theory, what energy condition must particles meet in a successful collision?",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "mark_points",
-        "markPoints": [
-          "a particle collision with enough energy to overcome activation energy"
-        ],
-        "totalMarks": 1,
-        "modelAnswer": "a particle collision with enough energy to overcome activation energy",
-        "reviewedEquivalents": [
-          "particles collide with energy at least equal to the activation energy"
-        ]
-      },
-      "stimulus": {
-        "marks": 1,
-        "cue": "successful collision"
-      },
-      "feedback": {
-        "short": "a particle collision with enough energy to overcome activation energy",
-        "steps": [
-          "Key idea: successful collision.",
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "the particles must collide with energy at least equal to the activation energy",
+          "particles collide with energy at least equal to the activation energy",
           "a particle collision with enough energy to overcome activation energy",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: a particle collision with enough energy to overcome activation energy"
+          "the collision energy must be equal to or greater than the activation energy",
+          "particles must collide with sufficient energy to overcome the activation energy",
+          "the particles have enough energy to react when they collide",
+          "collision energy is greater than or equal to activation energy",
+          "collision energy is at least the activation energy"
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "successful collision → a particle collision with enough energy to overcome activation energy"
+        "exactScienceResponse": true
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "the particles must collide with energy at least equal to the activation energy",
+        "steps": [
+          "the particles must collide with energy at least equal to the activation energy"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -1024,35 +1063,30 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "mark_points",
-      "prompt": "Define “successful collision” precisely.",
+      "prompt": "According to collision theory, what energy condition must particles meet in a successful collision?",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "mark_points",
-        "markPoints": [
-          "a particle collision with enough energy to overcome activation energy"
-        ],
-        "totalMarks": 1,
-        "modelAnswer": "a particle collision with enough energy to overcome activation energy",
-        "reviewedEquivalents": [
-          "particles collide with energy at least equal to the activation energy"
-        ]
-      },
-      "stimulus": {
-        "marks": 1,
-        "term": "successful collision"
-      },
-      "feedback": {
-        "short": "a particle collision with enough energy to overcome activation energy",
-        "steps": [
-          "Key idea: successful collision.",
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "the particles must collide with energy at least equal to the activation energy",
+          "particles collide with energy at least equal to the activation energy",
           "a particle collision with enough energy to overcome activation energy",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: a particle collision with enough energy to overcome activation energy"
+          "the collision energy must be equal to or greater than the activation energy",
+          "particles must collide with sufficient energy to overcome the activation energy",
+          "the particles have enough energy to react when they collide",
+          "collision energy is greater than or equal to activation energy",
+          "collision energy is at least the activation energy"
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "successful collision → a particle collision with enough energy to overcome activation energy"
+        "exactScienceResponse": true
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "the particles must collide with energy at least equal to the activation energy",
+        "steps": [
+          "the particles must collide with energy at least equal to the activation energy"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -1233,32 +1267,30 @@
       "topicId": "chem-y9-c13",
       "topic": "Rates of reaction and collision theory",
       "format": "mark_points",
-      "prompt": "Define “activation energy” precisely.",
+      "prompt": "Define activation energy.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "mark_points",
-        "markPoints": [
-          "the minimum energy needed for a collision to lead to reaction"
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "the minimum energy needed for a collision to lead to reaction",
+          "the minimum energy required for a reaction to occur",
+          "the minimum energy needed for particles to react",
+          "the minimum energy that colliding particles need to react",
+          "minimum energy required for a successful collision",
+          "the minimum energy needed to start a chemical reaction",
+          "the minimum energy needed for a chemical reaction to occur",
+          "minimum energy required for a reaction to take place"
         ],
-        "totalMarks": 1,
-        "modelAnswer": "the minimum energy needed for a collision to lead to reaction"
+        "exactScienceResponse": true
       },
-      "stimulus": {
-        "marks": 1,
-        "term": "activation energy"
-      },
+      "stimulus": {},
       "feedback": {
         "short": "the minimum energy needed for a collision to lead to reaction",
         "steps": [
-          "Key idea: activation energy.",
-          "the minimum energy needed for a collision to lead to reaction",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: the minimum energy needed for a collision to lead to reaction"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "activation energy → the minimum energy needed for a collision to lead to reaction"
+          "the minimum energy needed for a collision to lead to reaction"
+        ]
       },
       "task": {
         "label": "EXPLAIN",

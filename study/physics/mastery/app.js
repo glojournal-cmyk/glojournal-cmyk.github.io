@@ -1,4 +1,4 @@
-import {diagramMarkup} from './diagrams.js';
+import {diagramMarkup} from './diagrams.js?v=20261129-qa1';
 const BANK_URL='/content/physics-gcse-mastery-v21/bank.json';
 const STORAGE_KEY='lux-physics-gcse-mastery-pilot-v21-draft';
 const app=document.getElementById('app');
