@@ -22,7 +22,12 @@
           "establish the situation or voice and engage the reader",
           "engage the reader and establish the story",
           "introduce the setting or situation and hook the reader",
-          "engage the reader and introduce the situation"
+          "engage the reader and introduce the situation",
+          "hook the reader",
+          "to engage the reader",
+          "to hook the reader and set the scene",
+          "grab the reader's attention and establish the setting",
+          "engage the reader and set up the situation"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -67,7 +72,11 @@
           "to make the reader curious",
           "to create mystery or tension",
           "to build suspense",
-          "to make the reader want to find out more"
+          "to make the reader want to find out more",
+          "to create suspense",
+          "to create intrigue",
+          "to build tension or mystery",
+          "to keep the reader guessing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -114,7 +123,11 @@
           "a repeated symbol that develops meaning",
           "a recurring symbol image or idea with thematic significance",
           "a repeated idea or image",
-          "a recurring image"
+          "a recurring image",
+          "a repeated image or symbol",
+          "a recurring idea or symbol",
+          "a symbol that keeps recurring",
+          "a recurring object or idea in a text"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -161,7 +174,11 @@
           "hinting at future events",
           "a clue about what will happen later",
           "a hint of what will happen later",
-          "hinting at a later event"
+          "hinting at a later event",
+          "a hint of future events",
+          "hinting at what is to come",
+          "a hint about what happens later in the story",
+          "giving clues about later events"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -251,7 +268,12 @@
           "a shift in time place focus or idea",
           "a change in focus or time",
           "a change of topic time place or speaker",
-          "a shift in the focus of the writing"
+          "a shift in the focus of the writing",
+          "a change in time or place",
+          "a change of focus",
+          "a shift in time, place or speaker",
+          "a change of speaker or topic",
+          "a new idea or change in focus"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -297,7 +319,11 @@
           "sense-based description",
           "description using the five senses",
           "details that appeal to the five senses",
-          "details that appeal to the senses"
+          "details that appeal to the senses",
+          "description using the senses",
+          "descriptions of sight, sound, smell, touch or taste",
+          "details describing what can be seen, heard, smelled, touched or tasted",
+          "language that appeals to the five senses"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -661,7 +687,11 @@
           "information that explains the setting characters or situation",
           "information about the background of the story",
           "background information about the characters or setting",
-          "background information"
+          "background information",
+          "information about the setting and characters",
+          "background information about the story",
+          "information that sets up the characters and situation",
+          "background detail given to the reader"
         ],
         "normalization": {
           "ignoreCase": true,

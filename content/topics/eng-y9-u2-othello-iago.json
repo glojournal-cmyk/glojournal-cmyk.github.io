@@ -29,7 +29,12 @@
           "Moor of Venice",
           "the Moor",
           "a Venetian general",
-          "Venetian general"
+          "Venetian general",
+          "a Moorish general",
+          "a Moorish general in Venice",
+          "the Moorish general who marries Desdemona",
+          "a general who marries Desdemona",
+          "the tragic hero, a Venetian general"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -124,7 +129,11 @@
           "Othello's ancient who manipulates him into suspecting Desdemona",
           "Othello's ensign",
           "He is Othello's ensign",
-          "Iago is Othello's ensign"
+          "Iago is Othello's ensign",
+          "the villain who manipulates Othello",
+          "Othello's ensign who manipulates him",
+          "the antagonist",
+          "a manipulative ensign who deceives Othello"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -170,7 +179,11 @@
           "the lieutenant promoted over Iago",
           "Michael Cassio is Othello's lieutenant",
           "the lieutenant chosen by Othello instead of Iago",
-          "Cassio is Othello's lieutenant"
+          "Cassio is Othello's lieutenant",
+          "the lieutenant Othello promotes over Iago",
+          "Othello's lieutenant who Iago uses",
+          "the lieutenant",
+          "Michael Cassio, Othello's lieutenant"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -262,7 +275,12 @@
           "that Desdemona is unfaithful",
           "he believes Desdemona is cheating on him with Cassio",
           "that Desdemona is having an affair with Cassio",
-          "that Desdemona and Cassio are having an affair"
+          "that Desdemona and Cassio are having an affair",
+          "that Desdemona is cheating on him with Cassio",
+          "that Desdemona is unfaithful to him",
+          "Desdemona is cheating with Cassio",
+          "that his wife is having an affair with Cassio",
+          "that Desdemona has been unfaithful with Cassio"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -309,7 +327,12 @@
           "it is used as false proof of Desdemona's infidelity",
           "Iago uses it to make Othello believe Desdemona is unfaithful",
           "Iago uses it as false evidence",
-          "it is false evidence of infidelity"
+          "it is false evidence of infidelity",
+          "it is fake evidence of Desdemona's affair",
+          "it acts as false proof of infidelity",
+          "Iago uses it as false proof that Desdemona is cheating",
+          "it is false evidence",
+          "it makes Othello think Desdemona gave it to Cassio"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -354,7 +377,11 @@
           "Iago murders Emilia",
           "Emilia exposes Iago and he kills her",
           "Iago stabs Emilia",
-          "Iago kills her"
+          "Iago kills her",
+          "Iago stabs her",
+          "her husband kills her",
+          "Iago kills Emilia to silence her",
+          "she is killed by Iago"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -540,7 +567,12 @@
           "a speech revealing a character's private thoughts when alone on stage",
           "a speech in which a character expresses their inner thoughts aloud",
           "a character speaking their thoughts aloud while alone",
-          "a speech spoken alone on stage"
+          "a speech spoken alone on stage",
+          "a speech where a character speaks their thoughts aloud alone on stage",
+          "a character speaking their thoughts alone on stage",
+          "when a character alone on stage speaks their thoughts",
+          "a speech revealing a character's private thoughts",
+          "a speech given alone on stage"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -585,7 +617,12 @@
           "it plants suspicion indirectly",
           "it makes another character supply the fearful conclusion",
           "it makes someone suspicious without directly accusing anyone",
-          "it gradually plants doubts in someone's mind"
+          "it gradually plants doubts in someone's mind",
+          "it plants suspicion gradually",
+          "it creates doubt without direct proof",
+          "it builds suspicion without making a direct accusation",
+          "it plants seeds of doubt",
+          "it makes someone suspicious without proof"
         ],
         "normalization": {
           "ignoreCase": true,

@@ -1891,7 +1891,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "crystallisation",
-          "crystallization"
+          "crystallization",
+          "crystallising",
+          "crystallisation (cooling a saturated solution)"
         ],
         "exactScienceResponse": true
       },
@@ -1925,7 +1927,14 @@
           "let it cool",
           "cool",
           "cool it",
-          "allow it to cool"
+          "allow it to cool",
+          "leave it to cool",
+          "let it cool and crystallise",
+          "stop heating and let it cool",
+          "leave it to cool and crystallise",
+          "let it cool rather than heating to dryness",
+          "do not heat it to dryness, let it cool",
+          "do not heat to complete dryness"
         ],
         "exactScienceResponse": true,
         "practiceFeedbackOnly": true

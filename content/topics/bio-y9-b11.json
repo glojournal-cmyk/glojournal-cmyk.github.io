@@ -996,7 +996,11 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "anaerobic respiration in muscle"
+          "anaerobic respiration in muscle",
+          "anaerobic respiration",
+          "anaerobic respiration in muscles",
+          "anaerobic respiration in muscle cells",
+          "Anaerobic respiration"
         ],
         "exactScienceResponse": true
       },
@@ -2599,7 +2603,11 @@
             "O2",
             "oxygen gas",
             "oxygen is needed for aerobic respiration",
-            "aerobic respiration requires oxygen"
+            "aerobic respiration requires oxygen",
+            "oxygen is not needed",
+            "oxygen is not needed for anaerobic respiration",
+            "anaerobic respiration does not need oxygen",
+            "oxygen (O2)"
           ],
           [
             "incompletely",
@@ -2608,7 +2616,16 @@
             "glucose is broken down incompletely",
             "glucose is only partially broken down",
             "glucose is not completely broken down",
-            "glucose is not fully broken down"
+            "glucose is not fully broken down",
+            "not completely",
+            "it is broken down incompletely",
+            "it is incompletely broken down",
+            "incompletely broken down",
+            "glucose is incompletely broken down",
+            "glucose is incompletely oxidised",
+            "only partly",
+            "partly",
+            "partially broken down"
           ],
           [
             "less",
@@ -2616,7 +2633,14 @@
             "less energy is transferred per glucose molecule",
             "anaerobic respiration transfers less energy",
             "less energy is released per molecule of glucose",
-            "less than in aerobic respiration"
+            "less than in aerobic respiration",
+            "less than aerobic respiration",
+            "less energy than aerobic respiration",
+            "less energy is released",
+            "less energy is transferred",
+            "much less",
+            "less energy per glucose molecule",
+            "less energy is transferred per glucose"
           ]
         ],
         "totalMarks": 3,

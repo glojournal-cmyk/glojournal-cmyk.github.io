@@ -697,7 +697,9 @@
         ],
         "reviewedEquivalents": [
           "pV=constant",
-          "p₁V₁=p₂V₂"
+          "p₁V₁=p₂V₂",
+          "pV = k",
+          "PV = constant"
         ]
       },
       "stimulus": {
@@ -739,7 +741,9 @@
         ],
         "reviewedEquivalents": [
           "pV=constant",
-          "p₁V₁=p₂V₂"
+          "p₁V₁=p₂V₂",
+          "pV = k",
+          "PV = constant"
         ]
       },
       "stimulus": {
@@ -781,7 +785,11 @@
         "modelAnswer": "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume",
         "totalMarks": 1,
         "strictScienceForms": {
-          "notation": [],
+          "notation": [
+            "for a fixed mass of gas at constant temperature, pV = constant",
+            "for a fixed mass of gas at a constant temperature, pressure × volume = constant",
+            "for a fixed mass of gas at constant temperature, p1V1 = p2V2"
+          ],
           "prose": [
             "For a fixed mass of gas at constant temperature, pressure is inversely proportional to volume",
             "for a fixed mass of gas at constant temperature, pressure multiplied by volume is constant",
@@ -790,7 +798,10 @@
             "for a fixed mass of gas at constant temperature the product of pressure and volume is constant",
             "pressure and volume are inversely proportional for a fixed mass of gas at constant temperature",
             "at constant temperature the pressure of a fixed mass of gas is inversely proportional to volume",
-            "pV is constant for a fixed mass of gas at constant temperature"
+            "pV is constant for a fixed mass of gas at constant temperature",
+            "pressure is inversely proportional to volume for a fixed mass of gas at constant temperature",
+            "For a fixed mass of gas kept at constant temperature, pressure is inversely proportional to volume.",
+            "at constant temperature, the pressure of a fixed mass of gas is inversely proportional to its volume"
           ],
           "compact": false
         }

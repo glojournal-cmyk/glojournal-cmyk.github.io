@@ -2909,7 +2909,8 @@
         "accepted": [
           "in the south of France",
           "in southern France",
-          "in France's south"
+          "in France's south",
+          "southern France"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -5065,7 +5066,9 @@
           "to admire works of art",
           "admire works of art",
           "to admire artworks",
-          "admire artworks"
+          "admire artworks",
+          "to admire pieces of art",
+          "to admire art works"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -7591,7 +7594,8 @@
         "accepted": [
           "se faire bronzer",
           "bronzer",
-          "prendre un bain de soleil"
+          "prendre un bain de soleil",
+          "se bronzer"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -9642,7 +9646,8 @@
         "accepted": [
           "en été",
           "pendant l'été",
-          "durant l'été"
+          "durant l'été",
+          "l'été"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -10178,7 +10183,8 @@
         "accepted": [
           "pleasant",
           "nice",
-          "enjoyable"
+          "enjoyable",
+          "agreeable"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -11932,7 +11938,8 @@
           "beau",
           "belle",
           "joli",
-          "jolie"
+          "jolie",
+          "bel"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -12118,7 +12125,8 @@
           "brilliant",
           "excellent",
           "awesome",
-          "fantastic"
+          "fantastic",
+          "amazing"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -13436,7 +13444,8 @@
         "accepted": [
           "awful",
           "terrible",
-          "horrible"
+          "horrible",
+          "dreadful"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -22162,7 +22171,8 @@
           "Ce sera plaisant car j'aime l'histoire.",
           "Ce sera agréable étant donné que j'aime l'histoire.",
           "Ce sera plaisant puisque j'aime l'histoire.",
-          "Ça sera agréable puisque j'aime l'histoire."
+          "Ça sera agréable puisque j'aime l'histoire.",
+          "Ce sera agréable parce que j'aime bien l'histoire."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -22298,7 +22308,8 @@
           "Mon frère fera du vélo à proximité de la rivière le week-end prochain.",
           "Le week-end prochain, mon frère roulera à vélo près de la rivière.",
           "Mon frère roulera à vélo près de la rivière le week-end prochain.",
-          "Le week-end prochain, mon frère roulera à vélo à proximité de la rivière."
+          "Le week-end prochain, mon frère roulera à vélo à proximité de la rivière.",
+          "Le week-end prochain, mon frère fera du vélo près du fleuve."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -23231,7 +23242,9 @@
           "a mosque and an arts centre",
           "an arts centre and a mosque",
           "an arts center and a mosque",
-          "a mosque and an arts center"
+          "a mosque and an arts center",
+          "mosque and art centre",
+          "the mosque and the art centre"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -23442,7 +23455,9 @@
           "if the weather is nice on Sunday",
           "if the weather is good on Sunday",
           "Sunday, provided the weather is nice",
-          "on Sunday, provided the weather is nice"
+          "on Sunday, provided the weather is nice",
+          "on Sunday if it's nice",
+          "on Sunday if the weather is fine"
         ],
         "normalization": {
           "ignoreCase": true,

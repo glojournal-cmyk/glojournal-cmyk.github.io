@@ -22,7 +22,12 @@
           "the main interpretation developed through the essay",
           "a central argument sustained across the response",
           "the main argument developed throughout an essay",
-          "a central claim supported throughout the response"
+          "a central claim supported throughout the response",
+          "the main argument of an essay",
+          "the central argument developed through the essay",
+          "the main idea the essay argues throughout",
+          "a central claim developed throughout the essay",
+          "the overall argument of the response"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -67,7 +72,12 @@
           "support the claim and be analysed",
           "provide evidence for the interpretation",
           "support the point and allow analysis of the text",
-          "provide textual support for the claim"
+          "provide textual support for the claim",
+          "support the claim",
+          "support the point being made",
+          "back up the argument and be analysed",
+          "support the interpretation",
+          "provide evidence to support the point"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -112,7 +122,12 @@
           "detailed analysis of specific textual choices",
           "examining how particular choices create meaning",
           "examining specific words and techniques in detail to explain their effects",
-          "detailed examination of language and its effects"
+          "detailed examination of language and its effects",
+          "detailed analysis of specific words",
+          "looking closely at language and its effects",
+          "analysing specific words and techniques in detail",
+          "examining word choices in detail",
+          "detailed examination of the writer's language choices"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -157,7 +172,12 @@
           "to connect the paragraph to the overall argument",
           "to maintain a coherent line of argument",
           "to keep the essay focused on its central argument",
-          "to show how the point supports the thesis"
+          "to show how the point supports the thesis",
+          "to connect the point to the argument",
+          "to keep the essay focused on the argument",
+          "to show how the paragraph supports the thesis",
+          "to link the point to the overall argument",
+          "to keep the argument coherent"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -203,7 +223,12 @@
           "listing techniques without explanation",
           "identifying techniques without explaining their effects",
           "spotting literary devices without analysing them",
-          "naming a technique without explaining its effect"
+          "naming a technique without explaining its effect",
+          "naming techniques without explaining them",
+          "identifying techniques without analysing their effect",
+          "listing techniques without explaining the effect",
+          "spotting devices without analysis",
+          "naming a technique but not explaining its effect"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -688,7 +713,12 @@
           "the sentence that states the paragraph's main claim",
           "a sentence that introduces the analytical point and connects it to the thesis",
           "a sentence introducing the main analytical point of a paragraph",
-          "a sentence stating the paragraph's main point"
+          "a sentence stating the paragraph's main point",
+          "a sentence stating the main point of the paragraph",
+          "the opening sentence that states the paragraph's main argument",
+          "a sentence introducing the paragraph's main point",
+          "the first sentence that sets out the paragraph's claim",
+          "a sentence that states the main idea of the paragraph"
         ],
         "normalization": {
           "ignoreCase": true,

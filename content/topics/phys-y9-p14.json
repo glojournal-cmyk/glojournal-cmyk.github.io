@@ -313,7 +313,13 @@
             "Ek=0.5*m*v^2",
             "KE=0.5mv^2",
             "KE=1/2mv^2",
-            "KE=mv^2/2"
+            "KE=mv^2/2",
+            "E_k = 0.5mv^2",
+            "E_k = ½mv²",
+            "KE = 0.5 × m × v²",
+            "Ek = 1/2 × m × v^2",
+            "kinetic energy = 0.5 × mass × (speed)²",
+            "kinetic energy = 0.5 x mass x speed squared"
           ],
           "prose": [
             "kinetic energy equals one half times mass times speed squared",
@@ -359,7 +365,12 @@
           "Ek=0.5mv^2",
           "Eₖ=½mv²",
           "KE=1/2 mv²",
-          "kinetic energy = 0.5 × mass × speed²"
+          "kinetic energy = 0.5 × mass × speed²",
+          "KE = ½mv²",
+          "E_k = 0.5mv^2",
+          "KE = 0.5 × m × v²",
+          "kinetic energy = ½ × mass × speed²",
+          "Ek = 1/2 mv^2"
         ]
       },
       "stimulus": {
@@ -409,7 +420,13 @@
             "Ek=0.5*m*v^2",
             "KE=0.5mv^2",
             "KE=1/2mv^2",
-            "KE=mv^2/2"
+            "KE=mv^2/2",
+            "E_k = 0.5mv^2",
+            "E_k = ½mv²",
+            "KE = 0.5 × m × v²",
+            "Ek = 1/2 × m × v^2",
+            "kinetic energy = 0.5 × mass × (speed)²",
+            "kinetic energy = 0.5 x mass x speed squared"
           ],
           "prose": [
             "kinetic energy equals one half times mass times speed squared",
@@ -542,7 +559,11 @@
           ],
           "prose": [
             "joules",
-            "joule"
+            "joule",
+            "joule (J)",
+            "joules (J)",
+            "J (joules)",
+            "the joule"
           ],
           "compact": false
         }
@@ -624,7 +645,11 @@
           ],
           "prose": [
             "joules",
-            "joule"
+            "joule",
+            "joule (J)",
+            "joules (J)",
+            "J (joules)",
+            "the joule"
           ],
           "compact": false
         }
@@ -748,12 +773,16 @@
         "modelAnswer": "kg",
         "strictScienceForms": {
           "notation": [
-            "kg"
+            "kg",
+            "Kg"
           ],
           "prose": [
             "kilogram",
             "kilograms",
-            "kilograms when using Eₖ = ½mv²"
+            "kilograms when using Eₖ = ½mv²",
+            "kilogram (kg)",
+            "kilograms (kg)",
+            "kg (kilograms)"
           ],
           "compact": false
         }
@@ -830,12 +859,16 @@
         "modelAnswer": "kg",
         "strictScienceForms": {
           "notation": [
-            "kg"
+            "kg",
+            "Kg"
           ],
           "prose": [
             "kilogram",
             "kilograms",
-            "kilograms when using Eₖ = ½mv²"
+            "kilograms when using Eₖ = ½mv²",
+            "kilogram (kg)",
+            "kilograms (kg)",
+            "kg (kilograms)"
           ],
           "compact": false
         }
@@ -961,7 +994,10 @@
           "notation": [
             "m/s",
             "m s^-1",
-            "m s-1"
+            "m s-1",
+            "metres per second (m/s)",
+            "m/s (metres per second)",
+            "metres/second"
           ],
           "prose": [
             "metres per second",
@@ -1046,7 +1082,10 @@
           "notation": [
             "m/s",
             "m s^-1",
-            "m s-1"
+            "m s-1",
+            "metres per second (m/s)",
+            "m/s (metres per second)",
+            "metres/second"
           ],
           "prose": [
             "metres per second",
@@ -1673,17 +1712,45 @@
           [
             "2",
             "two",
-            "second"
+            "second",
+            "squared",
+            "power of 2",
+            "the power of 2",
+            "to the power of 2",
+            "2 (squared)",
+            "it is squared",
+            "the second power",
+            "2nd"
           ],
           [
             "4",
             "four",
-            "fourfold"
+            "fourfold",
+            "4 times",
+            "four times",
+            "x4",
+            "×4",
+            "a factor of 4",
+            "by a factor of 4",
+            "it quadruples",
+            "quadruples",
+            "4x",
+            "x 4",
+            "times 4"
           ],
           [
             "9",
             "nine",
-            "ninefold"
+            "ninefold",
+            "9 times",
+            "nine times",
+            "x9",
+            "×9",
+            "a factor of 9",
+            "by a factor of 9",
+            "9x",
+            "x 9",
+            "times 9"
           ]
         ],
         "totalMarks": 3,
