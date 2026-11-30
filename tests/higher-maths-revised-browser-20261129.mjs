@@ -11,12 +11,6 @@ assert.equal(dailyScore(keys.map(([questionId])=>({day,questionId,correct:true})
 const url='http://127.0.0.1:8765';
 async function session(browser,goal){
   const context=await browser.newContext({timezoneId:'Europe/London',viewport:{width:1024,height:1366},hasTouch:true,isMobile:true,serviceWorkers:'block'});
-  // Test-only cutover override, never changes repository or production activation.
-  await context.route('**/assets/math-study/higher-daily-20261125.js*',async route=>{
-    const response=await route.fetch(), original=await response.text();
-    if(!original.includes('export const activationDay = null;'))throw Error('Expected inactive cutover');
-    await route.fulfill({response,body:original.replace('export const activationDay = null;', "export const activationDay = '2026-12-01';")});
-  });
   async function newPage(){
     const page=await context.newPage();
     await page.clock.setFixedTime(new Date(day+'T17:00:00Z'));
