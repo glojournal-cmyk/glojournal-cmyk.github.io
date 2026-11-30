@@ -28,7 +28,7 @@ function openPractice(reserved) {
     const card = cards[index];
     card.hidden = false;
     const id = card.dataset.question;
-    const held = reserved.has(id) && schoolDay()===day;
+    const held = (reserved.has(id)||reserved.has(card.dataset.source)) && schoolDay()===day;
     document.getElementById('reserved').hidden = !held;
     const selected = held ? null : read(id);
     const answered = /^[A-F]$/.test(selected || '');
@@ -154,6 +154,9 @@ function fail(error) {
 async function start() {
   if (formal) return openDaily();
   const score=dailyScore(await readMarkedAnswers(),day);
-  openPractice(new Set(plan.map(([id])=>id).filter(id=>!score.choices.has(id))));
+  const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
+  installRevisedPractice();
+  const reserved=new Set(plan.map(([id])=>id).filter(id=>!score.choices.has(id)).map(id=>id.split('-').slice(0,5).join('-')));
+  openPractice(reserved);
 }
 start().catch(fail);
