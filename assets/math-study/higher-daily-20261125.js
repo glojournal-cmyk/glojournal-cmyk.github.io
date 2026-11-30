@@ -1,3 +1,4 @@
+import {candidateAssignment,release as revisedRelease} from './higher-daily-150-candidate-20261129.js';
 // This dated release pins the exact 35 published revisions and their marking keys.
 const topics = [
   [
@@ -153,27 +154,37 @@ const topics = [
 ];
 export const dailyURL = '/study/maths/higher-practice/?daily=1';
 const taskId = 'maths-daily';
-const release = 'higher-35-20261125';
+const legacyRelease = 'higher-35-20261125';
+// Scheduled cutover: London calendar day, preserving prior dates. Release branch only until merged.
+export const activationDay = '2026-12-01';
+export function usesRevisedBank(day, start=activationDay){return candidateAssignment(day,start).length===10;}
+export function releaseForDay(day,start=activationDay){return usesRevisedBank(day,start)?revisedRelease:legacyRelease;}
 const london = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'});
 export function schoolDay(instant = new Date()) {
   const parts = Object.fromEntries(london.formatToParts(instant).map(p => [p.type,p.value]));
   return [parts.year,parts.month,parts.day].join('-');
 }
-export function assignment(day) {
+export function assignment(day,start=activationDay) {
+  const revised=candidateAssignment(day,start);
+  if(revised.length===10)return revised;
+  return legacyAssignment(day);
+}
+function legacyAssignment(day) {
   const ordinal = (Date.parse(day+'T00:00:00Z') - Date.UTC(2026,10,25)) / 86400000;
   if (!Number.isInteger(ordinal) || ordinal < 0) return [];
   const pair = topics.map((pool,i) => [0,1].map(k => pool[(2*ordinal+i+k)%pool.length]));
   return [...pair.map(p=>p[0]), ...pair.map(p=>p[1])];
 }
-export function dailyAnswer(day,id,choice,now = new Date()) {
-  const item = assignment(day).find(([key]) => key===id);
+export function dailyAnswer(day,id,choice,now = new Date(),start=activationDay) {
+  const item = assignment(day,start).find(([key]) => key===id);
   if (!item || !/^[A-F]$/.test(choice) || schoolDay(now)!==day) throw Error('Reopen today’s Maths Daily assignment.');
   return {questionId:id, selectedOptionId:choice, correct:choice===item[1], at:now.toISOString(),
-    day, subject:'maths', year:9, dailyTaskId:taskId, bankVersion:release,
+    day, subject:'maths', year:9, dailyTaskId:taskId, bankVersion:releaseForDay(day,start),
     formal:true, assisted:false, hintUsed:false, scaffolded:false, repair:false, recoveryFor:null};
 }
-export function dailyScore(rows,day) {
-  const choices = new Map(), keys = new Map(assignment(day));
+export function dailyScore(rows,day,start=activationDay) {
+  const release=releaseForDay(day,start);
+  const choices = new Map(), keys = new Map(assignment(day,start));
   for(const a of rows || []) {
     if(a?.day!==day || a.dailyTaskId!==taskId || a.bankVersion!==release ||
        a.attemptId!==[taskId,day,a.questionId].join(':') || !keys.has(a.questionId) ||
@@ -189,9 +200,10 @@ export function dailyScore(rows,day) {
   return {choices,correct,submitted:choices.size,passed:choices.size===10&&correct>=9};
 }
 // An earned bonus contributes one completed Daily task without replacing an assigned task.
-export function includeEarnedMaths(tasks,rows,day) {
+export function includeEarnedMaths(tasks,rows,day,start=activationDay) {
+  const release=releaseForDay(day,start);
   if (!rows?.some(a=>a?.dailyTaskId===taskId && a.day===day && a.bankVersion===release)) return tasks;
-  const result=dailyScore(rows,day);
+  const result=dailyScore(rows,day,start);
   if (!result.passed || tasks.some(t=>t.id===taskId)) return tasks;
   return [...tasks,{id:taskId,title:'Higher Maths Daily',detail:result.correct+'/10 correct · counted into today',
     planDate:day,assignedYear:9,assignedSubject:'maths',progress:10,target:10,done:true,xp:0,href:dailyURL}];

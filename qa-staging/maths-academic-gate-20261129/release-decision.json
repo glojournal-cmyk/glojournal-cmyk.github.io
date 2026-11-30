@@ -1,0 +1,18 @@
+{
+  "status": "OWNER_WAIVED_EXTERNAL_SIGNOFF_20261129",
+  "scope": "External independent academic signature only; internal QA evidence remains unchanged; not a third-party approval.",
+  "bankSHA256": "3de2caea862cc2f370635781a384714957747eeec6bfde3c533c0ecae0627cd0",
+  "formalIndependentApprovalCount": 0,
+  "internalCandidateCount": 174,
+  "excludedCount": 26,
+  "rotationVerification": {
+    "days": 15,
+    "rows": 150,
+    "unique": 150,
+    "failures": [],
+    "remaining": 24,
+    "mergeable": true
+  },
+  "runtimeStatus": "NOT_CONNECTED_NOT_RELEASED",
+  "next": "Inspect existing production scoring and integrate without changing historical records; run technical tests before live release."
+}
