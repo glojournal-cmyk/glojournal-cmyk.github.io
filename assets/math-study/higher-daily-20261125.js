@@ -155,8 +155,8 @@ const topics = [
 export const dailyURL = '/study/maths/higher-practice/?daily=1';
 const taskId = 'maths-daily';
 const legacyRelease = 'higher-35-20261125';
-// Activation remains deliberately unset until technical acceptance and cutover.
-export const activationDay = null;
+// Scheduled cutover: London calendar day, preserving prior dates. Release branch only until merged.
+export const activationDay = '2026-12-01';
 export function usesRevisedBank(day, start=activationDay){return candidateAssignment(day,start).length===10;}
 export function releaseForDay(day,start=activationDay){return usesRevisedBank(day,start)?revisedRelease:legacyRelease;}
 const london = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'});
