@@ -7,7 +7,7 @@ entry = "http://localhost:8080/preview/year8-batch6/"
 rows = {q["id"]: q for q in json.loads(Path("preview/year8-batch6/candidates.json").read_text())}
 with sync_playwright() as browser, tempfile.TemporaryDirectory() as profile:
     def open_app():
-        context = browser.chromium.launch_persistent_context(profile)
+        context = browser.chromium.launch_persistent_context(profile,channel="chrome")
         context.add_init_script("Object.defineProperty(navigator,'standalone',{value:true})")
         page = context.new_page()
         page.on("pageerror", lambda error: print("PAGE ERROR", error, flush=True))
