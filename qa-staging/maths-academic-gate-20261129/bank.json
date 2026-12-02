@@ -5799,7 +5799,7 @@
       "correctAnswerLatex": "\\dfrac{2}{9}",
       "workedSolutionSteps": [
         "The midpoint is $\\left(-1,3\\right)$ and the perpendicular gradient is $-2$.",
-        "The bisector is $y-3=-2\\left(x--1\\right)$.",
+        "The bisector is $y-3=-2\\left(x+1\\right)$.",
         "Set $y=x$. Then $P=\\left(\\dfrac{1}{3},\\dfrac{1}{3}\\right)$ and $OP^{2}=\\dfrac{2}{9}$."
       ],
       "revisionBasis": "Targeted correction of distractor derivation or mathematical notation; see patch register.",
@@ -7682,7 +7682,7 @@
       "correctAnswerLatex": "\\dfrac{466}{25}",
       "workedSolutionSteps": [
         "$P=\\left(\\dfrac{74}{25},\\dfrac{57}{25}\\right)$.",
-        "Squared distance $=\\left(\\dfrac{74}{25}--1\\right)^{2}+\\left(\\dfrac{57}{25}-4\\right)^{2}=\\dfrac{466}{25}$."
+        "Squared distance $=\\left(\\dfrac{74}{25}+1\\right)^{2}+\\left(\\dfrac{57}{25}-4\\right)^{2}=\\dfrac{466}{25}$."
       ],
       "revisionBasis": "Substantive AO2 rewrite using structure solve-distance-sq. New stem: The lines $3x+4y=18$ and $4x-3y=5$ meet at $P$. Find the square of the distance from $P$ to $\\left(-1,4\\right)$.",
       "dailyEligible": false
@@ -8500,7 +8500,7 @@
         {
           "id": "C",
           "latex": "2",
-          "errorPath": "Add the $x$-coordinates: $3+-1=2$."
+          "errorPath": "Add the $x$-coordinates: $3+(-1)=2$."
         },
         {
           "id": "D",
@@ -8537,7 +8537,7 @@
         {
           "id": "A",
           "latex": "3",
-          "errorPath": "Add the $x$-coordinates: $5+-2=3$."
+          "errorPath": "Add the $x$-coordinates: $5+(-2)=3$."
         },
         {
           "id": "B",
@@ -8661,8 +8661,8 @@
       "correctOptionId": "B",
       "correctAnswerLatex": "4",
       "workedSolutionSteps": [
-        "Completing the square, $x^{2}-4x+4=(x-2)^{2}$, so a tangent of gradient $4$ has equation $y=4x-4$ and touches the curve where $x=2$.",
-        "Here $x=\\dfrac{4}{2}=2$ and $y=2^{2}=4$.",
+        "A line of gradient $4$ has equation $y=4x+c$. It meets $y=x^{2}$ where $x^{2}-4x-c=0$, that is, $(x-2)^{2}=c+4$.",
+        "A tangent touches the curve at exactly one point, so $c+4=0$. Then $c=-4$, $x=2$ and $y=2^{2}=4$.",
         "The tangent is $y=4x-4$, which passes through $(2,4)$."
       ],
       "revisionBasis": "Academic gate clarification/repair; see register.",
@@ -9272,7 +9272,7 @@
       "correctAnswerLatex": "108",
       "workedSolutionSteps": [
         "Let the width be $w$. Then $(w+3)^{2}+w^{2}=225$.",
-        "$2w^{2}+6w+-216=0$.",
+        "$2w^{2}+6w-216=0$.",
         "The positive width is $9$ m and the length is $12$ m, so the area is $108$."
       ],
       "revisionBasis": "Substantive AO2 rewrite using structure pythag-rectangle. New stem: A rectangle has length $3$ m greater than its width, and its diagonal is $15$ m. Find its area in square metres.",
@@ -9319,7 +9319,7 @@
       "correctAnswerLatex": "48",
       "workedSolutionSteps": [
         "Let the width be $w$. Then $(w+2)^{2}+w^{2}=100$.",
-        "$2w^{2}+4w+-96=0$.",
+        "$2w^{2}+4w-96=0$.",
         "The positive width is $6$ m and the length is $8$ m, so the area is $48$."
       ],
       "revisionBasis": "Substantive AO2 rewrite using structure pythag-rectangle. New stem: A rectangle has length $2$ m greater than its width, and its diagonal is $10$ m. Find its area in square metres.",
@@ -9593,6 +9593,22 @@
       "demandAssessment": "Editorial estimate, not empirical grade calibration; no claim of Grade 9 distribution.",
       "formalReleaseApproval": false,
       "allDailyEligibleFalse": true
+    },
+    "ownerRevision20261202": {
+      "fixedQuestionNumbers": [
+        123,
+        163,
+        181,
+        182,
+        184,
+        197,
+        198
+      ],
+      "scope": "Student-facing explanation text only: worked-step sign typos in #123,#163,#197,#198; distractor errorPath notation in #181 (option C) and #182 (option A); tangency justification in #184 worked steps 1-2. Stems, options, keys, correctAnswerLatex and all other items unchanged.",
+      "academicApproval": 0,
+      "formalApproval": false,
+      "dailyEligibleChanged": false,
+      "note": "Owner-requested revision after independent manual QA, 2 Dec 2026. Not a release approval."
     }
   }
 }
