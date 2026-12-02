@@ -1,0 +1,19 @@
+name: Year 8 Batch 6 device rehearsal
+on:
+  pull_request:
+    paths:
+      - 'preview/year8-batch6/**'
+      - 'tests/year8-batch6-device.py'
+      - '.github/workflows/year8-batch6-device.yml'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node preview/year8-batch6/check.mjs
+      - run: pip install playwright==1.56.0
+      - run: playwright install --with-deps chromium
+      - run: python -m http.server 8080 >/tmp/batch6-server.log 2>&1 & python tests/year8-batch6-device.py
