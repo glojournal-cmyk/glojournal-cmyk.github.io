@@ -111,6 +111,9 @@ test('exact latest staged bank passes all ten dated QA selections and denies alt
 
 test('existing Higher-35 dated receipts and newest academic-gate bank remain version-isolated',async()=>{
  const {assignment,dailyAnswer,dailyScore,includeEarnedMaths}=await import('../assets/math-study/higher-daily-20261125.js');
+ // main #318 switches Higher Maths Daily to the revised 150 rotation from 2026-12-01;
+ // start=null pins the legacy Higher-35 schedule so its receipts stay version-isolated.
+ const LEGACY=null;
  const bank=JSON.parse(read('qa-staging/maths-academic-gate-20261129/bank.json'));
  const bySource=new Map(bank.questions.map(q=>[q.sourceId,q]));
  const byRevision=new Map(bank.questions.map(q=>[q.revisionId,q]));
@@ -120,7 +123,7 @@ test('existing Higher-35 dated receipts and newest academic-gate bank remain ver
  for(let offset=0;offset<21;offset++){
   const day=new Date(Date.UTC(2026,10,25+offset)).toISOString().slice(0,10);
   const now=new Date(day+'T12:00:00Z');
-  const keys=assignment(day);
+  const keys=assignment(day,LEGACY);
   assert.equal(keys.length,10);
   const valid=[],newRows=[],sourceRows=[],foreignVersionRows=[];
   for(const [id,key] of keys){
@@ -128,28 +131,28 @@ test('existing Higher-35 dated receipts and newest academic-gate bank remain ver
    const sourceId=sourceOf(id),q=bySource.get(sourceId);
    assert.ok(q,'Expected latest source lineage '+id);
    assert.ok(!byRevision.has(id),'Old receipt must not identify a new question');
-   const receipt=dailyAnswer(day,id,key,now);
+   const receipt=dailyAnswer(day,id,key,now,LEGACY);
    const row={...receipt,attemptId:['maths-daily',day,id].join(':')};
    valid.push(row);
    for(const [target,rows] of [[q.revisionId,newRows],[sourceId,sourceRows]]){
-    assert.throws(()=>dailyAnswer(day,target,q.correctOptionId,now),/Reopen/);
+    assert.throws(()=>dailyAnswer(day,target,q.correctOptionId,now,LEGACY),/Reopen/);
     rows.push({...row,questionId:target,attemptId:['maths-daily',day,target].join(':'),selectedOptionId:q.correctOptionId,correct:true});
     denied++;
    }
    foreignVersionRows.push({...row,bankVersion:'academic-gate-20261129'});
    denied++;
   }
-  assert.equal(dailyScore(valid,day).passed,true);
-  assert.equal(dailyScore(valid,day).correct,10);
-  assert.equal(includeEarnedMaths([],valid,day).length,1);
+  assert.equal(dailyScore(valid,day,LEGACY).passed,true);
+  assert.equal(dailyScore(valid,day,LEGACY).correct,10);
+  assert.equal(includeEarnedMaths([],valid,day,LEGACY).length,1);
   positive+=10;
   for(const rows of [newRows,sourceRows,foreignVersionRows]){
-   const score=dailyScore(rows,day);
+   const score=dailyScore(rows,day,LEGACY);
    assert.equal(score.submitted,0);
    assert.equal(score.correct,0);
    assert.equal(score.passed,false);
-   assert.deepEqual(includeEarnedMaths([],rows,day),[]);
-   assert.equal(dailyScore([...valid,...rows],day).correct,10);
+   assert.deepEqual(includeEarnedMaths([],rows,day,LEGACY),[]);
+   assert.equal(dailyScore([...valid,...rows],day,LEGACY).correct,10);
   }
  }
  assert.equal(oldKeys.size,35);
