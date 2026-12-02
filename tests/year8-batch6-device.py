@@ -35,7 +35,7 @@ with sync_playwright() as browser, tempfile.TemporaryDirectory() as profile:
         assert question in rows and question not in seen, (i,question,seen)
         seen.append(question)
         card.locator("input,textarea").first.fill(rows[question]["answer"]["accepted"][0])
-        card.get_by_role("button", name="Check",exact=False).first.click()
+        card.get_by_role("button", name="Submit",exact=True).first.click()
         if i < 9:
             card.get_by_role("button", name="Next question",exact=True).click()
             page.wait_for_function("old=>document.querySelector('[data-question-id]')?.dataset.questionId!==old",arg=question)
