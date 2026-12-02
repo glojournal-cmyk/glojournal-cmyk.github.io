@@ -20,7 +20,9 @@
         "accepted": [
           "a writer's position attitude or perspective on an issue",
           "the writer's opinion or perspective",
-          "a position or attitude"
+          "a position or attitude",
+          "the writer's point of view",
+          "an opinion"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -63,7 +65,14 @@
         "accepted": [
           "the deliberate use of language to persuade or influence an audience",
           "language used deliberately to persuade",
-          "persuasive use of language"
+          "persuasive use of language",
+          "the art of persuasive language",
+          "the use of language to influence an audience",
+          "persuasive language",
+          "the art of persuasion",
+          "language used to persuade an audience",
+          "using language to persuade",
+          "the skill of persuading through language"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +115,11 @@
         "accepted": [
           "a question asked for effect rather than to obtain an answer",
           "a question asked to persuade or provoke thought rather than get an answer",
-          "a question not requiring an answer"
+          "a question not requiring an answer",
+          "a question asked without expecting an answer",
+          "a question asked for effect not for an answer",
+          "a question that does not require an answer",
+          "a question that does not expect an answer"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -149,7 +162,16 @@
         "accepted": [
           "a short personal or illustrative story used to support a point",
           "a brief story used as an example",
-          "a short illustrative story"
+          "a short illustrative story",
+          "a brief personal story illustrating a point",
+          "a short account of an incident used as an example",
+          "a short story used to support a point",
+          "a brief personal story used as an example",
+          "a short personal story",
+          "a brief story used to make a point",
+          "a short story used as an example",
+          "a short personal story that illustrates a point",
+          "a brief personal account used to support an argument"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -192,7 +214,16 @@
         "accepted": [
           "language chosen to provoke an emotional response",
           "words designed to create emotion",
-          "emotionally charged language"
+          "emotionally charged language",
+          "language intended to make the audience feel something",
+          "words used to evoke an emotional response",
+          "language chosen to create an emotional response",
+          "words that provoke emotion",
+          "language that creates emotion",
+          "words that make the reader feel emotion",
+          "language that provokes an emotional reaction",
+          "emotional language",
+          "words chosen to make the audience feel something"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -235,7 +266,16 @@
         "accepted": [
           "speaking directly to the reader or audience often using you",
           "addressing the reader directly",
-          "using you to address the audience"
+          "using you to address the audience",
+          "speaking directly to the audience",
+          "addressing the reader using the second person",
+          "speaking directly to the reader",
+          "using you to address the reader",
+          "talking directly to the reader",
+          "using you to speak to the reader",
+          "addressing the audience directly",
+          "speaking directly to the reader using you",
+          "using the second person to address the reader"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -278,7 +318,16 @@
         "accepted": [
           "an opposing view that a writer acknowledges and responds to",
           "an opposing argument considered and answered",
-          "the other side of an argument"
+          "the other side of an argument",
+          "an argument against the writer's position",
+          "an opposing viewpoint",
+          "an opposing view",
+          "the opposing argument",
+          "an opposing argument",
+          "the opposite point of view",
+          "an argument against your own",
+          "a view that opposes the writer's argument",
+          "the opposing view that the writer responds to"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -321,7 +370,16 @@
         "accepted": [
           "a statement urging the audience to do something",
           "an instruction or appeal for action",
-          "a request that readers act"
+          "a request that readers act",
+          "urging the reader to take action",
+          "a request for the audience to do something",
+          "telling the audience to do something",
+          "urging readers to take action",
+          "urging the audience to act",
+          "telling the reader what to do",
+          "a request for the reader to do something",
+          "an instruction to the audience to take action",
+          "encouraging readers to take action"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -762,13 +820,21 @@
           "coherent structure with a purposeful ending or call to action"
         ],
         "totalMarks": 5,
-        "modelAnswer": "A strong response would establish a clear position immediately, use one concrete example or anecdote, develop two reasons, acknowledge a reasonable objection about lost study time, rebut it by focusing on purposeful scheduling, and finish with a concise recommendation rather than repeating the introduction."
+        "modelAnswer": "A strong response would establish a clear position immediately, use one concrete example or anecdote, develop two reasons, acknowledge a reasonable objection about lost study time, rebut it by focusing on purposeful scheduling, and finish with a concise recommendation rather than repeating the introduction.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "clear controlling viewpoint",
+          "engaging opening",
+          "at least two persuasive or rhetorical methods used purposefully",
+          "acknowledgement and response to a counterargument",
+          "coherent structure with a purposeful ending or call to action"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: A strong response would establish a clear position immediately, use one concrete example or anecdote, develop two reasons, acknowledge a reasonable objection about lost study time, rebut it by focusing on purposeful scheduling, and finish with a concise recommendation rather than repeating the introduction.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: clear controlling viewpoint.",
@@ -808,13 +874,21 @@
           "integrated comparison rather than separate summaries"
         ],
         "totalMarks": 5,
-        "modelAnswer": "P1: compare how each writer frames the proposal in the opening. P2: compare word choices and evidence used to present freedom, safety and convenience. P3: compare endings—one builds to a call for change while the other warns of unintended consequences—and explain how each positions readers."
+        "modelAnswer": "P1: compare how each writer frames the proposal in the opening. P2: compare word choices and evidence used to present freedom, safety and convenience. P3: compare endings—one builds to a call for change while the other warns of unintended consequences—and explain how each positions readers.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "clear statement of the central disagreement",
+          "comparison of language choices",
+          "comparison of structural choices",
+          "explanation of how each writer positions the audience",
+          "integrated comparison rather than separate summaries"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: P1: compare how each writer frames the proposal in the opening. P2: compare word choices and evidence used to present freedom, safety and convenience. P3: compare endings—one builds to a call for change while the other warns of unintended consequences—and explain how each positions readers.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: clear statement of the central disagreement.",

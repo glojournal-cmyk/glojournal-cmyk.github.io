@@ -1890,38 +1890,35 @@
       "topicId": "chem-y9-c1",
       "topic": "Development of the Periodic Table — Newlands and Mendeleev",
       "format": "typed_exact",
-      "prompt": "Name the chemistry term or rule described below.",
+      "prompt": "Which property determines the order of elements in the modern periodic table?",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "modern periodic ordering"
+          "atomic number",
+          "proton number",
+          "number of protons",
+          "increasing atomic number",
+          "increasing proton number",
+          "order of increasing atomic number"
         ],
-        "reviewedEquivalents": [
-          "modern periodic table",
-          "order of increasing atomic number",
-          "increasing proton number"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "text": "organisation refined using atomic number and electronic structure"
+        "text": "Modern periodic table"
       },
       "feedback": {
-        "short": "organisation refined using atomic number and electronic structure",
+        "short": "atomic number",
         "steps": [
-          "Key idea: modern periodic ordering.",
-          "organisation refined using atomic number and electronic structure",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: modern periodic ordering"
+          "The modern periodic table orders elements by increasing atomic number (number of protons), not by relative atomic mass."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "modern periodic ordering → organisation refined using atomic number and electronic structure"
+        "remember": "The modern periodic table orders elements by increasing atomic number (number of protons), not by relative atomic mass."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
@@ -1932,38 +1929,35 @@
       "topicId": "chem-y9-c1",
       "topic": "Development of the Periodic Table — Newlands and Mendeleev",
       "format": "spelling_restore",
-      "prompt": "Complete the missing chemistry wording.",
+      "prompt": "Complete the missing scientific wording: elements in the modern periodic table are arranged by increasing ...",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "modern periodic ordering"
+          "atomic number",
+          "proton number",
+          "atomic (proton) number",
+          "proton (atomic) number",
+          "increasing atomic number",
+          "the atomic number"
         ],
-        "reviewedEquivalents": [
-          "modern periodic table",
-          "order of increasing atomic number",
-          "increasing proton number"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "masked": "m__e__ _e___d__ _r___i__"
+        "masked": "a__m__ _u___r"
       },
       "feedback": {
-        "short": "organisation refined using atomic number and electronic structure",
+        "short": "atomic number",
         "steps": [
-          "Key idea: modern periodic ordering.",
-          "organisation refined using atomic number and electronic structure",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: modern periodic ordering"
+          "The modern periodic table is arranged in order of increasing atomic number (number of protons)."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "modern periodic ordering → organisation refined using atomic number and electronic structure"
+        "remember": "Atomic number determines the order of elements."
       },
       "task": {
         "label": "RESTORE",
-        "instruction": "Use the clue and restore the complete scientific wording."
+        "instruction": "Restore the masked scientific term."
       },
       "preview": true,
       "ordinary": true
@@ -1974,32 +1968,31 @@
       "topicId": "chem-y9-c1",
       "topic": "Development of the Periodic Table — Newlands and Mendeleev",
       "format": "mark_points",
-      "prompt": "Define “modern periodic ordering” precisely.",
+      "prompt": "State how elements are ordered in the modern periodic table.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "mark_points",
-        "markPoints": [
-          "organisation refined using atomic number and electronic structure"
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "in order of increasing atomic number",
+          "in increasing atomic number",
+          "increasing atomic number",
+          "in order of increasing proton number",
+          "increasing proton number",
+          "by increasing number of protons",
+          "by atomic number",
+          "atomic number",
+          "proton number"
         ],
-        "totalMarks": 1,
-        "modelAnswer": "organisation refined using atomic number and electronic structure"
+        "exactScienceResponse": true
       },
-      "stimulus": {
-        "marks": 1,
-        "term": "modern periodic ordering"
-      },
+      "stimulus": {},
       "feedback": {
-        "short": "organisation refined using atomic number and electronic structure",
+        "short": "in order of increasing atomic number",
         "steps": [
-          "Key idea: modern periodic ordering.",
-          "organisation refined using atomic number and electronic structure",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: organisation refined using atomic number and electronic structure"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "modern periodic ordering → organisation refined using atomic number and electronic structure"
+          "in order of increasing atomic number"
+        ]
       },
       "task": {
         "label": "EXPLAIN",

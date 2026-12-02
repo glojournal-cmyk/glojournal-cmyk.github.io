@@ -20,7 +20,14 @@
         "accepted": [
           "the central interpretation or claim that the whole response develops",
           "the main interpretation developed through the essay",
-          "a central argument sustained across the response"
+          "a central argument sustained across the response",
+          "the main argument developed throughout an essay",
+          "a central claim supported throughout the response",
+          "the main argument of an essay",
+          "the central argument developed through the essay",
+          "the main idea the essay argues throughout",
+          "a central claim developed throughout the essay",
+          "the overall argument of the response"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -63,7 +70,14 @@
         "accepted": [
           "support the paragraph's claim and provide material for analysis",
           "support the claim and be analysed",
-          "provide evidence for the interpretation"
+          "provide evidence for the interpretation",
+          "support the point and allow analysis of the text",
+          "provide textual support for the claim",
+          "support the claim",
+          "support the point being made",
+          "back up the argument and be analysed",
+          "support the interpretation",
+          "provide evidence to support the point"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -106,7 +120,14 @@
         "accepted": [
           "detailed examination of how specific language form or structure creates meaning",
           "detailed analysis of specific textual choices",
-          "examining how particular choices create meaning"
+          "examining how particular choices create meaning",
+          "examining specific words and techniques in detail to explain their effects",
+          "detailed examination of language and its effects",
+          "detailed analysis of specific words",
+          "looking closely at language and its effects",
+          "analysing specific words and techniques in detail",
+          "examining word choices in detail",
+          "detailed examination of the writer's language choices"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -149,7 +170,14 @@
         "accepted": [
           "to show how the paragraph advances the overall interpretation",
           "to connect the paragraph to the overall argument",
-          "to maintain a coherent line of argument"
+          "to maintain a coherent line of argument",
+          "to keep the essay focused on its central argument",
+          "to show how the point supports the thesis",
+          "to connect the point to the argument",
+          "to keep the essay focused on the argument",
+          "to show how the paragraph supports the thesis",
+          "to link the point to the overall argument",
+          "to keep the argument coherent"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -192,7 +220,15 @@
         "accepted": [
           "naming a technique without explaining its effect or significance",
           "identifying a technique without analysis",
-          "listing techniques without explanation"
+          "listing techniques without explanation",
+          "identifying techniques without explaining their effects",
+          "spotting literary devices without analysing them",
+          "naming a technique without explaining its effect",
+          "naming techniques without explaining them",
+          "identifying techniques without analysing their effect",
+          "listing techniques without explaining the effect",
+          "spotting devices without analysis",
+          "naming a technique but not explaining its effect"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -235,7 +271,8 @@
         "accepted": [
           "language form and structure",
           "language, form and structure",
-          "choices of language structure and dramatic or narrative form"
+          "choices of language structure and dramatic or narrative form",
+          "language, form, and structure"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -625,13 +662,21 @@
           "link back to the line of argument"
         ],
         "totalMarks": 5,
-        "modelAnswer": "A playwright can make a manipulative antagonist dangerous by giving him a credible public persona while privately revealing his strategy to the audience. If other characters repeatedly praise his honesty, that reputation becomes a form of dramatic irony: the audience recognises that trust is precisely what allows him to control them. A private aside exposing his plan would widen the gap between public appearance and private intention, making apparently ordinary advice feel threatening."
+        "modelAnswer": "A playwright can make a manipulative antagonist dangerous by giving him a credible public persona while privately revealing his strategy to the audience. If other characters repeatedly praise his honesty, that reputation becomes a form of dramatic irony: the audience recognises that trust is precisely what allows him to control them. A private aside exposing his plan would widen the gap between public appearance and private intention, making apparently ordinary advice feel threatening.",
+        "reviewOnly": true,
+        "reviewCriteria": [
+          "clear analytical claim",
+          "specific method or imagined evidence",
+          "close explanation of how the method creates two different impressions",
+          "connection to audience knowledge or dramatic irony",
+          "link back to the line of argument"
+        ]
       },
       "stimulus": {
         "marks": "practice rubric"
       },
       "feedback": {
-        "short": "Suggested answer: A playwright can make a manipulative antagonist dangerous by giving him a credible public persona while privately revealing his strategy to the audience. If other characters repeatedly praise his honesty, that reputation becomes a form of dramatic irony: the audience recognises that trust is precisely what allows him to control them. A private aside exposing his plan would widen the gap between public appearance and private intention, making apparently ordinary advice feel threatening.",
+        "short": "Review your response against the criteria and example. This open writing task is not automatically graded.",
         "steps": [
           "Use the task requirements as a checklist before writing.",
           "Criterion 1: clear analytical claim.",
@@ -666,7 +711,14 @@
         "accepted": [
           "a sentence that states the paragraph's main analytical claim and links to the overall argument",
           "the sentence that states the paragraph's main claim",
-          "a sentence that introduces the analytical point and connects it to the thesis"
+          "a sentence that introduces the analytical point and connects it to the thesis",
+          "a sentence introducing the main analytical point of a paragraph",
+          "a sentence stating the paragraph's main point",
+          "a sentence stating the main point of the paragraph",
+          "the opening sentence that states the paragraph's main argument",
+          "a sentence introducing the paragraph's main point",
+          "the first sentence that sets out the paragraph's claim",
+          "a sentence that states the main idea of the paragraph"
         ],
         "normalization": {
           "ignoreCase": true,

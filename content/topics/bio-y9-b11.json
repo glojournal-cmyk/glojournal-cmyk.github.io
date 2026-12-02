@@ -179,7 +179,14 @@
           "an exothermic chemical process occurring continuously in living cells that transfers energy from glucose"
         ],
         "totalMarks": 1,
-        "modelAnswer": "an exothermic chemical process occurring continuously in living cells that transfers energy from glucose"
+        "modelAnswer": "an exothermic chemical process occurring continuously in living cells that transfers energy from glucose",
+        "reviewedBiologyPoints": [
+          [
+            "an exothermic chemical process occurring continuously in living cells that transfers energy from glucose",
+            "a chemical reaction in living cells that transfers energy from glucose",
+            "an exothermic process in cells that releases energy from glucose"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -293,7 +300,7 @@
       "topicId": "bio-y9-b11",
       "topic": "Aerobic and anaerobic respiration",
       "format": "typed_exact",
-      "prompt": "Name the biological term described below.",
+      "prompt": "Name the process that transfers energy from glucose using oxygen, or write its complete word equation or balanced symbol equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -301,30 +308,45 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "aerobic respiration",
-          "glucose + oxygen → carbon dioxide + water"
+          "glucose + oxygen → carbon dioxide + water",
+          "oxygen + glucose → carbon dioxide + water",
+          "glucose + oxygen → water + carbon dioxide",
+          "oxygen + glucose → water + carbon dioxide",
+          "C6H12O6+6O2→6CO2+6H2O",
+          "6O2+C6H12O6→6CO2+6H2O",
+          "C6H12O6+6O2→6H2O+6CO2",
+          "6O2+C6H12O6→6H2O+6CO2",
+          "C6H12O6+6O2=6CO2+6H2O",
+          "C6H12O6+6O2->6CO2+6H2O"
         ],
         "reviewedEquivalents": [
+          "aerobic respiration",
+          "glucose + oxygen → carbon dioxide + water",
           "oxygen + glucose → carbon dioxide + water",
-          "glucose + oxygen → water + carbon dioxide"
-        ]
+          "glucose + oxygen → water + carbon dioxide",
+          "oxygen + glucose → water + carbon dioxide",
+          "C6H12O6+6O2→6CO2+6H2O",
+          "6O2+C6H12O6→6CO2+6H2O",
+          "C6H12O6+6O2→6H2O+6CO2",
+          "6O2+C6H12O6→6H2O+6CO2",
+          "C6H12O6+6O2=6CO2+6H2O",
+          "C6H12O6+6O2->6CO2+6H2O"
+        ],
+        "chemicalNotation": false
       },
       "stimulus": {
-        "text": "glucose plus oxygen produces carbon dioxide and water"
+        "text": "Respiration with oxygen"
       },
       "feedback": {
-        "short": "glucose plus oxygen produces carbon dioxide and water",
+        "short": "aerobic respiration",
         "steps": [
-          "Key idea: aerobic respiration.",
-          "glucose plus oxygen produces carbon dioxide and water",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: aerobic respiration"
+          "Aerobic respiration transfers energy from glucose using oxygen. The balanced equation is C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "aerobic respiration → glucose plus oxygen produces carbon dioxide and water"
+        "remember": "Aerobic respiration transfers energy from glucose using oxygen. The balanced equation is C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
@@ -383,7 +405,16 @@
           "glucose plus oxygen produces carbon dioxide and water"
         ],
         "totalMarks": 1,
-        "modelAnswer": "glucose plus oxygen produces carbon dioxide and water"
+        "modelAnswer": "glucose plus oxygen produces carbon dioxide and water",
+        "reviewedBiologyPoints": [
+          [
+            "glucose plus oxygen produces carbon dioxide and water",
+            "glucose and oxygen produce carbon dioxide and water",
+            "glucose + oxygen → carbon dioxide + water",
+            "glucose reacts with oxygen to form carbon dioxide and water",
+            "respiration using oxygen to transfer energy from glucose"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -587,7 +618,15 @@
           "the main site of aerobic respiration in eukaryotic cells"
         ],
         "totalMarks": 1,
-        "modelAnswer": "the main site of aerobic respiration in eukaryotic cells"
+        "modelAnswer": "the main site of aerobic respiration in eukaryotic cells",
+        "reviewedBiologyPoints": [
+          [
+            "the main site of aerobic respiration in eukaryotic cells",
+            "the site of aerobic respiration in cells",
+            "organelles where most aerobic respiration takes place",
+            "where aerobic respiration occurs"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -711,7 +750,14 @@
           "a relatively large energy transfer because glucose is fully broken down with oxygen"
         ],
         "totalMarks": 1,
-        "modelAnswer": "a relatively large energy transfer because glucose is fully broken down with oxygen"
+        "modelAnswer": "a relatively large energy transfer because glucose is fully broken down with oxygen",
+        "reviewedBiologyPoints": [
+          [
+            "a relatively large energy transfer because glucose is fully broken down with oxygen",
+            "more energy is transferred because glucose is completely broken down using oxygen",
+            "glucose is fully oxidised with oxygen releasing more energy"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -785,7 +831,14 @@
           "a relatively large energy transfer because glucose is fully broken down with oxygen"
         ],
         "totalMarks": 1,
-        "modelAnswer": "a relatively large energy transfer because glucose is fully broken down with oxygen"
+        "modelAnswer": "a relatively large energy transfer because glucose is fully broken down with oxygen",
+        "reviewedBiologyPoints": [
+          [
+            "a relatively large energy transfer because glucose is fully broken down with oxygen",
+            "more energy is transferred because glucose is completely broken down using oxygen",
+            "glucose is fully oxidised with oxygen releasing more energy"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -899,38 +952,33 @@
       "topicId": "bio-y9-b11",
       "topic": "Aerobic and anaerobic respiration",
       "format": "typed_exact",
-      "prompt": "Name the biological term described below.",
+      "prompt": "Name the process that transfers energy from glucose in muscle cells without oxygen, producing lactic acid.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
+          "anaerobic respiration",
           "anaerobic respiration in muscle",
-          "glucose → lactic acid"
+          "anaerobic respiration in muscles",
+          "anaerobic respiration in muscle cells"
         ],
-        "reviewedEquivalents": [
-          "glucose produces lactic acid",
-          "glucose → lactate"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "text": "glucose is converted to lactic acid"
+        "text": "Glucose → lactic acid"
       },
       "feedback": {
-        "short": "glucose is converted to lactic acid",
+        "short": "anaerobic respiration",
         "steps": [
-          "Key idea: anaerobic respiration in muscle.",
-          "glucose is converted to lactic acid",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: anaerobic respiration in muscle"
+          "Anaerobic respiration in muscle transfers energy from glucose without oxygen and produces lactic acid."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "anaerobic respiration in muscle → glucose is converted to lactic acid"
+        "remember": "Anaerobic respiration in muscle transfers energy from glucose without oxygen and produces lactic acid."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
@@ -949,12 +997,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "anaerobic respiration in muscle",
-          "glucose → lactic acid"
+          "anaerobic respiration",
+          "anaerobic respiration in muscles",
+          "anaerobic respiration in muscle cells",
+          "Anaerobic respiration"
         ],
-        "reviewedEquivalents": [
-          "glucose produces lactic acid",
-          "glucose → lactate"
-        ]
+        "exactScienceResponse": true
       },
       "stimulus": {
         "masked": "a__e___i_ __s___a___n __ _u___e"
@@ -972,7 +1020,7 @@
       },
       "task": {
         "label": "RESTORE",
-        "instruction": "Use the clue and restore the complete scientific wording."
+        "instruction": "Complete the masked term, not the chemical equation."
       },
       "preview": true,
       "ordinary": true
@@ -993,7 +1041,15 @@
           "glucose is converted to lactic acid"
         ],
         "totalMarks": 1,
-        "modelAnswer": "glucose is converted to lactic acid"
+        "modelAnswer": "glucose is converted to lactic acid",
+        "reviewedBiologyPoints": [
+          [
+            "glucose is converted to lactic acid",
+            "glucose is broken down into lactic acid",
+            "glucose → lactic acid",
+            "glucose produces lactic acid"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1117,7 +1173,14 @@
           "less energy than aerobic respiration because glucose is not fully broken down"
         ],
         "totalMarks": 1,
-        "modelAnswer": "less energy than aerobic respiration because glucose is not fully broken down"
+        "modelAnswer": "less energy than aerobic respiration because glucose is not fully broken down",
+        "reviewedBiologyPoints": [
+          [
+            "less energy than aerobic respiration because glucose is not fully broken down",
+            "less energy is released because glucose is only partially broken down",
+            "incomplete breakdown of glucose transfers less energy than aerobic respiration"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1194,7 +1257,14 @@
           "less energy than aerobic respiration because glucose is not fully broken down"
         ],
         "totalMarks": 1,
-        "modelAnswer": "less energy than aerobic respiration because glucose is not fully broken down"
+        "modelAnswer": "less energy than aerobic respiration because glucose is not fully broken down",
+        "reviewedBiologyPoints": [
+          [
+            "less energy than aerobic respiration because glucose is not fully broken down",
+            "less energy is released because glucose is only partially broken down",
+            "incomplete breakdown of glucose transfers less energy than aerobic respiration"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1392,7 +1462,14 @@
           "anaerobic respiration in yeast or plants producing ethanol and carbon dioxide"
         ],
         "totalMarks": 1,
-        "modelAnswer": "anaerobic respiration in yeast or plants producing ethanol and carbon dioxide"
+        "modelAnswer": "anaerobic respiration in yeast or plants producing ethanol and carbon dioxide",
+        "reviewedBiologyPoints": [
+          [
+            "anaerobic respiration in yeast or plants producing ethanol and carbon dioxide",
+            "anaerobic respiration in yeast produces ethanol and carbon dioxide",
+            "yeast breaks down glucose without oxygen producing ethanol and carbon dioxide"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1516,7 +1593,15 @@
           "glucose produces ethanol and carbon dioxide"
         ],
         "totalMarks": 1,
-        "modelAnswer": "glucose produces ethanol and carbon dioxide"
+        "modelAnswer": "glucose produces ethanol and carbon dioxide",
+        "reviewedBiologyPoints": [
+          [
+            "glucose produces ethanol and carbon dioxide",
+            "glucose → ethanol + carbon dioxide",
+            "glucose produces alcohol and carbon dioxide",
+            "glucose is converted into ethanol and carbon dioxide"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1588,7 +1673,15 @@
           "glucose produces ethanol and carbon dioxide"
         ],
         "totalMarks": 1,
-        "modelAnswer": "glucose produces ethanol and carbon dioxide"
+        "modelAnswer": "glucose produces ethanol and carbon dioxide",
+        "reviewedBiologyPoints": [
+          [
+            "glucose produces ethanol and carbon dioxide",
+            "glucose → ethanol + carbon dioxide",
+            "glucose produces alcohol and carbon dioxide",
+            "glucose is converted into ethanol and carbon dioxide"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1777,7 +1870,14 @@
           "energy transferred by respiration used for muscle contraction"
         ],
         "totalMarks": 1,
-        "modelAnswer": "energy transferred by respiration used for muscle contraction"
+        "modelAnswer": "energy transferred by respiration used for muscle contraction",
+        "reviewedBiologyPoints": [
+          [
+            "energy transferred by respiration used for muscle contraction",
+            "energy from respiration is used for muscle contraction",
+            "respiration supplies energy for muscles to contract"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1967,7 +2067,14 @@
           "energy transferred by respiration helping mammals and birds maintain body temperature"
         ],
         "totalMarks": 1,
-        "modelAnswer": "energy transferred by respiration helping mammals and birds maintain body temperature"
+        "modelAnswer": "energy transferred by respiration helping mammals and birds maintain body temperature",
+        "reviewedBiologyPoints": [
+          [
+            "energy transferred by respiration helping mammals and birds maintain body temperature",
+            "respiration transfers energy to maintain body temperature",
+            "energy from respiration helps keep the body warm"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -2155,7 +2262,14 @@
           "energy transferred by respiration driving reactions that build larger molecules"
         ],
         "totalMarks": 1,
-        "modelAnswer": "energy transferred by respiration driving reactions that build larger molecules"
+        "modelAnswer": "energy transferred by respiration driving reactions that build larger molecules",
+        "reviewedBiologyPoints": [
+          [
+            "energy transferred by respiration driving reactions that build larger molecules",
+            "energy from respiration is used to build larger molecules",
+            "respiration supplies energy for synthesis of larger molecules"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -2433,7 +2547,23 @@
           "respiration transfers energy from glucose"
         ],
         "totalMarks": 3,
-        "modelAnswer": "breathing or ventilation moves air into and out of the lungs respiration is a chemical process in living cells respiration transfers energy from glucose"
+        "modelAnswer": "breathing or ventilation moves air into and out of the lungs respiration is a chemical process in living cells respiration transfers energy from glucose",
+        "reviewedBiologyPoints": [
+          [
+            "breathing or ventilation moves air into and out of the lungs",
+            "breathing moves air into and out of the lungs",
+            "ventilation moves air in and out of the lungs"
+          ],
+          [
+            "respiration is a chemical process in living cells",
+            "respiration is a chemical reaction in cells",
+            "respiration is a chemical process in cells"
+          ],
+          [
+            "respiration transfers energy from glucose",
+            "respiration releases energy from glucose"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 3
@@ -2470,16 +2600,47 @@
         "reviewedParts": [
           [
             "oxygen",
-            "O2"
+            "O2",
+            "oxygen gas",
+            "oxygen is needed for aerobic respiration",
+            "aerobic respiration requires oxygen",
+            "oxygen is not needed",
+            "oxygen is not needed for anaerobic respiration",
+            "anaerobic respiration does not need oxygen",
+            "oxygen (O2)"
           ],
           [
             "incompletely",
             "incomplete",
-            "partially"
+            "partially",
+            "glucose is broken down incompletely",
+            "glucose is only partially broken down",
+            "glucose is not completely broken down",
+            "glucose is not fully broken down",
+            "not completely",
+            "it is broken down incompletely",
+            "it is incompletely broken down",
+            "incompletely broken down",
+            "glucose is incompletely broken down",
+            "glucose is incompletely oxidised",
+            "only partly",
+            "partly",
+            "partially broken down"
           ],
           [
             "less",
-            "less energy"
+            "less energy",
+            "less energy is transferred per glucose molecule",
+            "anaerobic respiration transfers less energy",
+            "less energy is released per molecule of glucose",
+            "less than in aerobic respiration",
+            "less than aerobic respiration",
+            "less energy than aerobic respiration",
+            "less energy is released",
+            "less energy is transferred",
+            "much less",
+            "less energy per glucose molecule",
+            "less energy is transferred per glucose"
           ]
         ],
         "totalMarks": 3,

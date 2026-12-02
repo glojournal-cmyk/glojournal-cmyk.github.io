@@ -1,0 +1,121 @@
+name: Remaining Academic QA regression (no deploy)
+on:
+  pull_request:
+    paths:
+      - 'assessment/**'
+      - 'content/topics/eng-*.json'
+      - 'assets/quiz-session-*.js'
+      - 'tests/academic-qa-remaining-20261129.mjs'
+      - 'tests/academic-qa-open-405-20261130.*'
+      - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
+      - 'tests/academic-qa-biology-denial-20261129.mjs'
+      - 'tests/academic-qa-biology-practice-20261129.mjs'
+      - 'tests/academic-qa-reconcile-592-groups-20261129.mjs'
+      - 'qa-reports/remaining-592-group-baseline-20261129.json'
+      - 'content/topics/bio-*.json'
+      - 'content/topics/chem-*.json'
+      - 'content/topics/fr-*.json'
+      - 'content/topics/la-*.json'
+      - 'study/physics/mastery/**'
+      - 'content/physics-gcse-mastery-v21/**'
+      - 'tests/academic-qa-592-latin-*.mjs'
+      - 'content/question-banks/french-future-tense-complete.json'
+      - 'content/school-update-20260919/runtime-*.txt'
+      - 'content/school-update-20260926/delta.json'
+      - 'tests/academic-qa-592-french-*.mjs'
+      - 'tests/academic-qa-592-french-groups-20261129.mjs'
+      - 'tests/academic-qa-592-french-y8-20261129.mjs'
+      - 'tests/academic-qa-592-french-y8-more-20261129.mjs'
+      - 'content/topics/phys-*.json'
+      - 'tests/academic-qa-physics-formula-alternatives-20261129.mjs'
+      - 'tests/academic-qa-592-science-groups-20261129.mjs'
+      - 'assets/math-study/math-y9-*.json'
+      - '.github/workflows/academic-qa-remaining-20261129.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remaining-academic-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify repaired question IDs and both practice scorers
+        env:
+          QA_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node tests/academic-qa-remaining-20261129.mjs
+      - name: Verify finding-related tests for 53 science candidate IDs
+        run: node tests/academic-qa-592-science-groups-20261129.mjs
+      - name: Verify historical French candidate IDs and mirrored answer banks
+        run: node tests/academic-qa-592-french-groups-20261129.mjs
+      - name: Verify Year 8 French questions, tense and translation alternatives
+        run: node tests/academic-qa-592-french-y8-20261129.mjs
+      - name: Verify further French translation and reflexive alternatives
+        run: node tests/academic-qa-592-french-y8-more-20261129.mjs
+      - name: Verify french-y9-more regression
+        run: node tests/academic-qa-592-french-y9-more-20261129.mjs
+      - name: Verify french-school-delta regression
+        run: node tests/academic-qa-592-french-school-delta-20261129.mjs
+      - name: Verify french-school-bundle regression
+        run: node tests/academic-qa-592-french-school-bundle-20261129.mjs
+      - name: Verify french-final-followup regression
+        run: node tests/academic-qa-592-french-final-followup-20261129.mjs
+      - name: Verify Latin verb translations and ordered possessives
+        run: node tests/academic-qa-592-latin-verbs-20261129.mjs
+      - name: Verify Latin October questions and Physics diagram mappings
+        run: node tests/academic-qa-592-latin-physics-20261129.mjs
+      - name: Verify Physics formula alternatives and reject reversed operations
+        run: node tests/academic-qa-physics-formula-alternatives-20261129.mjs
+      - name: Verify Year 8 Chemistry language and equations
+        run: node tests/academic-qa-592-chem-y8-20261129.mjs
+      - name: Verify Biology short answer alternatives and misconceptions
+        run: node tests/academic-qa-592-bio-short-20261129.mjs
+      - name: Verify Physics applications and multi-part marking
+        run: node tests/academic-qa-592-phys-applications-20261129.mjs
+      - name: Verify remaining Physics formula and application candidates
+        run: node tests/academic-qa-592-phys-applications-more-20261129.mjs
+      - name: Verify the 405 items still open at verify_20261130 (fair variants pass, junk and negations fail)
+        run: node tests/academic-qa-open-405-20261130.mjs
+      - name: Reconcile 72 original issue groups against all source-backed test evidence
+        run: node tests/academic-qa-reconcile-592-groups-20261129.mjs
+      - name: Upload source-backed question evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: academic-qa-question-evidence
+          path: |
+            test-results/academic-qa-question-evidence.json
+            test-results/academic-qa-question-evidence.csv
+            test-results/academic-qa-592-reconciliation.json
+            test-results/academic-qa-592-reconciliation.csv
+            test-results/academic-qa-592-science-groups.json
+            test-results/academic-qa-592-french-groups.json
+            test-results/academic-qa-592-french-y8.json
+            test-results/academic-qa-592-french-y8-more.json
+            test-results/academic-qa-592-french-y9-more.json
+            test-results/academic-qa-592-french-school-delta.json
+            test-results/academic-qa-592-french-school-bundle.json
+            test-results/academic-qa-592-french-final-followup.json
+            test-results/academic-qa-french-reconciliation.json
+            test-results/academic-qa-592-latin-verbs.json
+            test-results/academic-qa-592-latin-physics.json
+            test-results/academic-qa-physics-formula-alternatives.json
+            test-results/academic-qa-592-chem-y8.json
+            test-results/academic-qa-592-bio-short.json
+            test-results/academic-qa-592-phys-applications.json
+            test-results/academic-qa-592-phys-applications-more.json
+          if-no-files-found: error
+      - name: Verify all Biology cell-structure model answers and balanced mocks
+        run: node tests/biology-cell-structure-qa.cjs
+      - name: Verify Chemistry marking regression
+        run: node --test tests/chemistry-marking-regression.cjs
+
+      - name: Verify English cross-bank equivalence and Maths source algebra
+        run: node tests/academic-qa-english-maths-crossbank-20261129.mjs
+
+      - name: Verify full-model rejection and Biology partial marks
+        run: node tests/academic-qa-biology-denial-20261129.mjs
+
+      - name: Verify Biology Practice concept and partial-mark rubrics
+        run: node tests/academic-qa-biology-practice-20261129.mjs

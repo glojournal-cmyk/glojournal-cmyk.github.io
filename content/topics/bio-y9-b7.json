@@ -179,7 +179,15 @@
           "the molecule that carries genetic information"
         ],
         "totalMarks": 1,
-        "modelAnswer": "the molecule that carries genetic information"
+        "modelAnswer": "the molecule that carries genetic information",
+        "reviewedBiologyPoints": [
+          [
+            "the molecule that carries genetic information",
+            "a molecule carrying genetic information",
+            "the molecule that stores genetic information",
+            "deoxyribonucleic acid that carries genetic information"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -377,7 +385,15 @@
           "a small section of DNA that codes for a sequence of amino acids used to make a particular protein"
         ],
         "totalMarks": 1,
-        "modelAnswer": "a small section of DNA that codes for a sequence of amino acids used to make a particular protein"
+        "modelAnswer": "a small section of DNA that codes for a sequence of amino acids used to make a particular protein",
+        "reviewedBiologyPoints": [
+          [
+            "a small section of DNA that codes for a sequence of amino acids used to make a particular protein",
+            "a section of DNA that codes for a particular protein",
+            "a length of DNA coding for an amino acid sequence",
+            "a segment of DNA that codes for a protein"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -575,7 +591,15 @@
           "the entire genetic material of an organism"
         ],
         "totalMarks": 1,
-        "modelAnswer": "the entire genetic material of an organism"
+        "modelAnswer": "the entire genetic material of an organism",
+        "reviewedBiologyPoints": [
+          [
+            "the entire genetic material of an organism",
+            "all the genetic material of an organism",
+            "the complete set of genetic material in an organism",
+            "all the DNA of an organism"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -773,7 +797,15 @@
           "a molecule made from repeating units; DNA is made from repeating nucleotides"
         ],
         "totalMarks": 1,
-        "modelAnswer": "a molecule made from repeating units; DNA is made from repeating nucleotides"
+        "modelAnswer": "a molecule made from repeating units; DNA is made from repeating nucleotides",
+        "reviewedBiologyPoints": [
+          [
+            "a molecule made from repeating units; DNA is made from repeating nucleotides",
+            "a molecule made from repeating units",
+            "a large molecule made of repeating smaller units",
+            "a long chain of repeating monomers"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -971,7 +1003,15 @@
           "the shape formed by DNA's two strands"
         ],
         "totalMarks": 1,
-        "modelAnswer": "the shape formed by DNA's two strands"
+        "modelAnswer": "the shape formed by DNA's two strands",
+        "reviewedBiologyPoints": [
+          [
+            "the shape formed by DNA's two strands",
+            "two DNA strands twisted around each other",
+            "two strands coiled around each other",
+            "the twisted ladder shape of DNA"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1169,7 +1209,15 @@
           "a DNA unit containing a sugar, phosphate group and one base"
         ],
         "totalMarks": 1,
-        "modelAnswer": "a DNA unit containing a sugar, phosphate group and one base"
+        "modelAnswer": "a DNA unit containing a sugar, phosphate group and one base",
+        "reviewedBiologyPoints": [
+          [
+            "a DNA unit containing a sugar, phosphate group and one base",
+            "a sugar a phosphate group and a nitrogenous base",
+            "a unit of DNA made of a sugar a phosphate and a base",
+            "a base a sugar and a phosphate group"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1367,7 +1415,14 @@
           "the alternating sugar and phosphate structure forming the outside of each DNA strand"
         ],
         "totalMarks": 1,
-        "modelAnswer": "the alternating sugar and phosphate structure forming the outside of each DNA strand"
+        "modelAnswer": "the alternating sugar and phosphate structure forming the outside of each DNA strand",
+        "reviewedBiologyPoints": [
+          [
+            "the alternating sugar and phosphate structure forming the outside of each DNA strand",
+            "alternating sugar and phosphate groups on the outside of DNA",
+            "a chain of alternating sugars and phosphates in each DNA strand"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1491,7 +1546,17 @@
           "adenine, cytosine, guanine and thymine, represented by A, C, G and T"
         ],
         "totalMarks": 1,
-        "modelAnswer": "adenine, cytosine, guanine and thymine, represented by A, C, G and T"
+        "modelAnswer": "adenine, cytosine, guanine and thymine, represented by A, C, G and T",
+        "reviewedBiologyPoints": [
+          [
+            "adenine, cytosine, guanine and thymine, represented by A, C, G and T",
+            "adenine cytosine guanine and thymine",
+            "adenine thymine cytosine and guanine",
+            "A C G T",
+            "A T C G",
+            "adenine guanine cytosine thymine"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1569,7 +1634,17 @@
           "adenine, cytosine, guanine and thymine, represented by A, C, G and T"
         ],
         "totalMarks": 1,
-        "modelAnswer": "adenine, cytosine, guanine and thymine, represented by A, C, G and T"
+        "modelAnswer": "adenine, cytosine, guanine and thymine, represented by A, C, G and T",
+        "reviewedBiologyPoints": [
+          [
+            "adenine, cytosine, guanine and thymine, represented by A, C, G and T",
+            "adenine cytosine guanine and thymine",
+            "adenine thymine cytosine and guanine",
+            "A C G T",
+            "A T C G",
+            "adenine guanine cytosine thymine"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1683,38 +1758,35 @@
       "topicId": "bio-y9-b7",
       "topic": "DNA and the genome; DNA structure",
       "format": "typed_exact",
-      "prompt": "Name the biological term described below.",
+      "prompt": "What is the name for a sequence of three bases in mRNA that specifies an amino acid or a stop signal?",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "three-base code"
-        ],
-        "reviewedEquivalents": [
-          "triplet code",
+          "codon",
           "base triplet",
-          "triplet of bases"
-        ]
+          "triplet",
+          "triplet of bases",
+          "three-base code",
+          "triplet code"
+        ],
+        "exactScienceResponse": true
       },
       "stimulus": {
-        "text": "a sequence of three DNA bases that codes for an amino acid"
+        "text": "Genetic code — mRNA"
       },
       "feedback": {
-        "short": "a sequence of three DNA bases that codes for an amino acid",
+        "short": "codon",
         "steps": [
-          "Key idea: three-base code.",
-          "a sequence of three DNA bases that codes for an amino acid",
-          "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
-          "Suggested answer: three-base code"
+          "A codon is a sequence of three mRNA bases that specifies an amino acid or a stop signal. The corresponding DNA sequence is called a base triplet."
         ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "three-base code → a sequence of three DNA bases that codes for an amino acid"
+        "remember": "A codon is a sequence of three mRNA bases that specifies an amino acid or a stop signal. The corresponding DNA sequence is called a base triplet."
       },
       "task": {
-        "label": "NAME IT",
-        "instruction": "Type the precise scientific term or rule."
+        "label": "SHORT ANSWER",
+        "instruction": "Answer the question in the space provided."
       },
       "preview": true,
       "ordinary": true
@@ -1737,7 +1809,11 @@
         "reviewedEquivalents": [
           "triplet code",
           "base triplet",
-          "triplet of bases"
+          "triplet of bases",
+          "codon",
+          "a codon",
+          "triplet",
+          "Codon"
         ]
       },
       "stimulus": {
@@ -1777,7 +1853,15 @@
           "a sequence of three DNA bases that codes for an amino acid"
         ],
         "totalMarks": 1,
-        "modelAnswer": "a sequence of three DNA bases that codes for an amino acid"
+        "modelAnswer": "a sequence of three DNA bases that codes for an amino acid",
+        "reviewedBiologyPoints": [
+          [
+            "a sequence of three DNA bases that codes for an amino acid",
+            "three DNA bases that code for an amino acid",
+            "a triplet of bases coding for one amino acid",
+            "three bases specifying an amino acid"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -1965,7 +2049,15 @@
           "cell to nucleus to chromosome to DNA to gene"
         ],
         "totalMarks": 1,
-        "modelAnswer": "cell to nucleus to chromosome to DNA to gene"
+        "modelAnswer": "cell to nucleus to chromosome to DNA to gene",
+        "reviewedBiologyPoints": [
+          [
+            "cell to nucleus to chromosome to DNA to gene",
+            "cell nucleus chromosome DNA gene",
+            "a cell contains a nucleus containing chromosomes made of DNA with genes",
+            "genes are sections of DNA found on chromosomes in the nucleus of a cell"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -2089,7 +2181,15 @@
           "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution"
         ],
         "totalMarks": 1,
-        "modelAnswer": "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution"
+        "modelAnswer": "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution",
+        "reviewedBiologyPoints": [
+          [
+            "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution",
+            "study of an organism's complete genetic material",
+            "identifying disease genes and studying inherited disorders and human evolution",
+            "study of genomes to identify disease genes and trace human migration"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -2161,7 +2261,15 @@
           "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution"
         ],
         "totalMarks": 1,
-        "modelAnswer": "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution"
+        "modelAnswer": "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution",
+        "reviewedBiologyPoints": [
+          [
+            "work that can identify disease-linked genes, help understand inherited disorders and investigate human migration or evolution",
+            "study of an organism's complete genetic material",
+            "identifying disease genes and studying inherited disorders and human evolution",
+            "study of genomes to identify disease genes and trace human migration"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -2360,7 +2468,17 @@
         ],
         "totalMarks": 1,
         "modelAnswer": "the rule that A pairs with T and C pairs with G",
-        "basePairing": true
+        "basePairing": true,
+        "reviewedBiologyPoints": [
+          [
+            "the rule that A pairs with T and C pairs with G",
+            "adenine pairs with thymine and cytosine pairs with guanine",
+            "A pairs with T and G pairs with C",
+            "A with T and C with G",
+            "A-T and C-G",
+            "A-T and G-C"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 1,
@@ -2688,7 +2806,24 @@
           "a gene is a section of DNA"
         ],
         "totalMarks": 3,
-        "modelAnswer": "a chromosome is made from a DNA molecule a chromosome contains many genes a gene is a section of DNA"
+        "modelAnswer": "a chromosome is made from a DNA molecule a chromosome contains many genes a gene is a section of DNA",
+        "reviewedBiologyPoints": [
+          [
+            "a chromosome is made from a DNA molecule",
+            "chromosomes are made of DNA",
+            "a chromosome consists of DNA"
+          ],
+          [
+            "a chromosome contains many genes",
+            "chromosomes carry many genes",
+            "each chromosome contains many genes"
+          ],
+          [
+            "a gene is a section of DNA",
+            "a gene is a segment of DNA",
+            "genes are sections of DNA"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 3
@@ -2727,7 +2862,23 @@
           "investigate human migration or evolution"
         ],
         "totalMarks": 2,
-        "modelAnswer": "identify genes linked to disease or understand inherited disorders investigate human migration or evolution"
+        "modelAnswer": "identify genes linked to disease or understand inherited disorders investigate human migration or evolution",
+        "reviewedBiologyPoints": [
+          [
+            "identify genes linked to disease or understand inherited disorders",
+            "identify genes associated with disease",
+            "identify disease-causing genes",
+            "understand inherited disorders",
+            "identify genes linked to disease"
+          ],
+          [
+            "investigate human migration or evolution",
+            "trace human migration",
+            "study human evolution",
+            "investigate human ancestry",
+            "investigate human migration"
+          ]
+        ]
       },
       "stimulus": {
         "marks": 2

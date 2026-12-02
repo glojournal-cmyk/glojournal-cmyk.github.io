@@ -39,6 +39,9 @@ test('iPad module bootstrap cache versions match after Recovery fix', () => {
  assert.ok(shellBoot,'root must specify Recovery bootstrap cache version');
  assert.equal(restorerNext,shellBoot,'Recovery restorer and continuation must have one version');
  assert.equal(continueNext,shellBoot,'Home RPG must have the same continuation version');
+ assert.match(html, /home-extras-restorer-20261023\.js\?v=20261115-school-assess2-nav1/);
+ assert.match(restorer, /home-continue-20261010\.js\?v=20261115-school-assess2-nav1/);
+ assert.match(continueJS, /home-rpg-live-20261019\.js\?v=20261115-school-assess2-nav1/);
  assert.match(home, /home-rpg-live-20261019\.css\?v=20261024-recovery-dialog1/);
  assert.match(restorer, /quest-recovery-20261011\.js\?v=20261026-bio-year9-savefix2&ten=20261030-1/);
  const shellVersion=(html.match(/index-BLVOhKhN\.js\?v=([^&"'\s]+)/)||[])[1];

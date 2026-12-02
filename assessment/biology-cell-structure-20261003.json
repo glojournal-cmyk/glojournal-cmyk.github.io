@@ -69,7 +69,9 @@
           {
             "label": "Plasmids contain genetic material / DNA.",
             "patterns": [
-              "\\b(DNA|genetic material|genes)\\b"
+              "\\bplasmids?\\s+(?:are\\s+(?:small\\s+)?(?:rings|loops)\\s+(?:of|containing)|contain|carry|hold|consist of|are made of)\\s+(?:the\\s+)?(?:DNA|genetic material|genes)\\b",
+              "\\bplasmids?\\s*(?:[.;]\\s*|,?\\s+and\\s+)they\\s+(?:contain|carry|hold|consist of|are made of)\\s+(?:DNA|genetic material|genes)\\b",
+              "\\b(?:DNA|genetic material|genes)\\s+(?:is|are)\\s+(?:contained\\s+)?(?:in|within)\\s+(?:the\\s+)?plasmids?\\b"
             ]
           }
         ]
@@ -248,13 +250,17 @@
           {
             "label": "0.002 mm = 2 micrometres.",
             "patterns": [
-              "\\b2\\s*(micromet|um|µm|μm)"
+              "\\b2\\s*(micromet|um|µm|μm)",
+              "(?<![\\d.])2(?:\\.0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "In metres this is 2 x 10^-6 m.",
             "patterns": [
-              "2\\s*(?:[x×*]|times)\\s*10(?:\\s*(?:\\^\\s*)?-6|\\s*to the (?:power(?: of)?\\s*)?-6|\\s*⁻⁶)"
+              "2\\s*(?:[x×*]|times)\\s*10(?:\\s*\\^\\s*-6|\\s*to the (?:power(?: of)?\\s*)?-6|\\s*⁻⁶)",
+              "(?<![\\d.])2(?:\\.0+)?\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*-6\\s*(?:m|met(?:re|er)s?)\\b",
+              "(?<![\\d.])0\\.000002\\s*m\\b",
+              "\\b2\\s*(?:e-6)\\s*m\\b"
             ]
           }
         ]
@@ -303,6 +309,51 @@
             "patterns": [
               "plant.{0,50}(larger|bigger)"
             ]
+          }
+        ],
+        "distinctPools": [
+          {
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "options": [
+              {
+                "label": "Typical plant cells have nucleus; bacteria lack it.",
+                "pattern": "\\b(?:plant(?:\\s+cells?)?\\s+(?:have|has|contain|contains|possess)\\s+(?!no\\b|not\\b)(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?\\bnucleus\\b(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?nucleus\\b|(?:do not|don't|lack them)(?=\\s*[.;,!]|\\s*$))|(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?nucleus\\b[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?plant(?:\\s+cells?)?\\s+(?:do\\b|(?:have|has|contain|contains|possess)\\s+(?:them|it|(?:an?\\s+)?nucleus)\\b))",
+                "allowNegatedComparison": true
+              },
+              {
+                "label": "Typical plant cells have mitochondria; bacteria lack it.",
+                "pattern": "\\b(?:plant(?:\\s+cells?)?\\s+(?:have|has|contain|contains|possess)\\s+(?!no\\b|not\\b)(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?\\bmitochondri(?:a|on)\\b(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?mitochondri(?:a|on)\\b|(?:do not|don't|lack them)(?=\\s*[.;,!]|\\s*$))|(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?mitochondri(?:a|on)\\b[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?plant(?:\\s+cells?)?\\s+(?:do\\b|(?:have|has|contain|contains|possess)\\s+(?:them|it|(?:an?\\s+)?mitochondri(?:a|on))\\b))",
+                "allowNegatedComparison": true
+              },
+              {
+                "label": "Typical plant cells have chloroplasts; bacteria lack it.",
+                "pattern": "\\b(?:plant(?:\\s+cells?)?\\s+(?:have|has|contain|contains|possess)\\s+(?!no\\b|not\\b)(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?\\bchloroplasts?\\b(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?chloroplasts?\\b|(?:do not|don't|lack them)(?=\\s*[.;,!]|\\s*$))|(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?chloroplasts?\\b[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?plant(?:\\s+cells?)?\\s+(?:do\\b|(?:have|has|contain|contains|possess)\\s+(?:them|it|(?:an?\\s+)?chloroplasts?)\\b))",
+                "allowNegatedComparison": true
+              },
+              {
+                "label": "Typical plant cells have large permanent vacuole; bacteria lack it.",
+                "pattern": "\\b(?:plant(?:\\s+cells?)?\\s+(?:have|has|contain|contains|possess)\\s+(?!no\\b|not\\b)(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?\\b(?:large\\s+|permanent\\s+)*(?:central\\s+)?vacuoles?\\b(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?(?:large\\s+|permanent\\s+)*(?:central\\s+)?vacuoles?\\b|(?:do not|don't|lack them)(?=\\s*[.;,!]|\\s*$))|(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?(?:large\\s+|permanent\\s+)*(?:central\\s+)?vacuoles?\\b[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?plant(?:\\s+cells?)?\\s+(?:do\\b|(?:have|has|contain|contains|possess)\\s+(?:them|it|(?:an?\\s+)?(?:large\\s+|permanent\\s+)*(?:central\\s+)?vacuoles?)\\b))",
+                "allowNegatedComparison": true
+              },
+              {
+                "label": "Typical plant cells have cellulose cell wall; bacteria lack it.",
+                "pattern": "\\b(?:plant(?:\\s+cells?)?\\s+(?:have|has|contain|contains|possess)\\s+(?!no\\b|not\\b)(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?\\b(?:cellulose\\s+(?:cell\\s+)?walls?|cell\\s+walls?\\s+made\\s+of\\s+cellulose)\\b(?:(?!\\b(?:no|not|without|bacteria|bacterial|prokaryotes)\\b)[^.;\\n]){0,100}?[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?(?:cellulose\\s+(?:cell\\s+)?walls?|cell\\s+walls?\\s+made\\s+of\\s+cellulose)\\b|(?:do not|don't|lack them)(?=\\s*[.;,!]|\\s*$))|(?:bacteri(?:a|al cells?)|prokaryotes?)\\s+(?:have\\s+no|has\\s+no|lack|lacks|(?:do|does)\\s+not\\s+(?:have|contain)|don't\\s+(?:have|contain)|doesn't\\s+(?:have|contain))\\s+(?:an?\\s+|any\\s+)?(?:cellulose\\s+(?:cell\\s+)?walls?|cell\\s+walls?\\s+made\\s+of\\s+cellulose)\\b[\\s,;]*(?:(?:but|whereas|while|and)\\s+)?plant(?:\\s+cells?)?\\s+(?:do\\b|(?:have|has|contain|contains|possess)\\s+(?:them|it|(?:an?\\s+)?(?:cellulose\\s+(?:cell\\s+)?walls?|cell\\s+walls?\\s+made\\s+of\\s+cellulose))\\b))",
+                "allowNegatedComparison": true
+              },
+              {
+                "label": "Typical plant cells are larger than bacterial cells.",
+                "pattern": "\\bplant(?: cells?)?\\s+(?:are\\s+)?(?:usually\\s+|generally\\s+|typically\\s+)?(?:larger|bigger)\\b|\\bbacteria(?:l cells?)?\\s+(?:are\\s+)?(?:usually\\s+|generally\\s+|typically\\s+)?smaller\\b"
+              },
+              {
+                "label": "Bacterial DNA is typically circular and not enclosed in a nucleus.",
+                "pattern": "\\b(?:bacteria|bacterial cells)\\s+(?:have|contain)\\s+(?:a\\s+)?circular\\s+DNA\\b[^.;\\n]{0,100}\\bplant(?: cells?)?\\b[^.;\\n]{0,50}\\b(?:linear|chromosomes|nucleus)\\b"
+              }
+            ],
+            "missingLabel": "Give another distinct correct difference."
           }
         ]
       },
@@ -1078,27 +1129,39 @@
             "options": [
               {
                 "label": "No cell wall.",
-                "pattern": "cell wall"
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:cell wall)",
+                "allowNegatedComparison": true,
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:cell wall)"
               },
               {
                 "label": "No plasmids.",
-                "pattern": "plasmid"
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:plasmid)",
+                "allowNegatedComparison": true,
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:plasmid)"
               },
               {
                 "label": "No mitochondria.",
-                "pattern": "mitochondri"
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:mitochondri)",
+                "allowNegatedComparison": true,
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:mitochondri)"
               },
               {
                 "label": "No ribosomes.",
-                "pattern": "ribosome"
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:ribosome)",
+                "allowNegatedComparison": true,
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:ribosome)"
               },
               {
                 "label": "No chloroplasts.",
-                "pattern": "chloroplast"
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:chloroplast)",
+                "allowNegatedComparison": true,
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:chloroplast)"
               },
               {
                 "label": "No permanent vacuole.",
-                "pattern": "vacuole"
+                "pattern": "\\b(?:no\\s+|without\\s+|lacks?\\s+|(?:does not|doesn't|do not|don't)\\s+(?:have|contain)\\s+)(?:any\\s+|an?\\s+)?(?:vacuole)",
+                "allowNegatedComparison": true,
+                "rejectPattern": "(?<!does not )(?<!do not )(?<!doesn't )(?<!don't )(?<!not )(?<!never )\\b(?:has|have|contains?)\\s+(?:a\\s+|an\\s+|some\\s+|the\\s+)?(?:vacuole)"
               }
             ],
             "missingLabel": "Name another different structure absent from a mature human red blood cell."
@@ -2334,13 +2397,17 @@
           {
             "label": "12 mm = 12000 micrometres.",
             "patterns": [
-              "12000"
+              "12000",
+              "(?<![\\d.])12,?000(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b",
+              "(?<![\\d.])0\\.03(?:0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b",
+              "(?<![\\d.])1\\.2\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*4\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "Magnification = 400 times.",
             "patterns": [
-              "\\b400\\s*(times|x|×)?\\b"
+              "\\b400\\s*(times|x|×)?\\b",
+              "(?<![\\d.])(?:[x×]\\s*400|400\\s*(?:[x×]|times))(?![\\d.])"
             ]
           }
         ]
@@ -2493,19 +2560,24 @@
           {
             "label": "Use actual size = image size / magnification.",
             "patterns": [
-              "(5\\.4\\s*/\\s*450|image.{0,20}/.{0,20}magnification|image size divided by magnification)"
+              "(5\\.4\\s*/\\s*450|image.{0,20}/.{0,20}magnification|image size divided by magnification)",
+              "(?:5\\.4\\s*(?:mm\\s*)?|5,?400\\s*(?:um\\s*)?)\\s*(?:/|÷|divided by)\\s*450\\b"
             ]
           },
           {
             "label": "Actual size = 0.012 mm.",
             "patterns": [
-              "0\\.012\\s*mm"
+              "0\\.012\\s*mm",
+              "(?<![\\d.])0\\.012(?:0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b",
+              "(?<![\\d.])5,?400(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b",
+              "(?<![\\d.])5\\.4\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*3\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "Actual size = 12 micrometres.",
             "patterns": [
-              "\\b12\\s*(micromet|um|µm|μm)"
+              "\\b12\\s*(micromet|um|µm|μm)",
+              "(?<![\\d.])12(?:\\.0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           }
         ]
@@ -2541,19 +2613,22 @@
           {
             "label": "New field width = 1.6 x 100 / 400 = 0.4 mm.",
             "patterns": [
-              "0\\.4\\s*mm"
+              "0\\.4\\s*mm",
+              "(?<![\\d.])400(?:\\.0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b",
+              "(?<![\\d.])0\\.4(?:0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "Cell width = 0.4 / 10 = 0.04 mm.",
             "patterns": [
-              "0\\.04\\s*mm"
+              "(?:0\\.4(?:0+)?\\s*(?:mm\\s*)?|400\\s*(?:um\\s*)?)\\s*(?:/|÷|divided by)\\s*10\\b"
             ]
           },
           {
             "label": "Cell width = 40 micrometres.",
             "patterns": [
-              "\\b40\\s*(micromet|um|µm|μm)"
+              "\\b40\\s*(micromet|um|µm|μm)",
+              "(?<![\\d.])40(?:\\.0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           }
         ]
@@ -3039,19 +3114,23 @@
           {
             "label": "Number of doublings = 180 / 30 = 6.",
             "patterns": [
-              "(180\\s*/\\s*30|6.{0,12}doubl)"
+              "(180\\s*/\\s*30|6.{0,12}doubl)",
+              "\\b3\\s*(?:hours?|h)?\\s*(?:/|÷|divided by)\\s*0?\\.5\\b",
+              "\\b6\\s*(?:times|doublings?)\\b"
             ]
           },
           {
             "label": "Population = 200 x 2^6.",
             "patterns": [
-              "200\\s*[x×*]\\s*2\\s*\\^\\s*6"
+              "\\b200\\s*[x×*]\\s*(?:2\\s*\\^\\s*6|64)\\b",
+              "\\b2\\s*\\^\\s*6\\s*[x×*]\\s*200\\b",
+              "\\b200\\s*[x×*]\\s*2\\s+to the (?:power of|power)\\s+6\\b"
             ]
           },
           {
             "label": "Final population = 12800 bacteria.",
             "patterns": [
-              "\\b12,?800\\b"
+              "(?<![\\d.])12,?800(?![\\d.])"
             ]
           }
         ]
@@ -3135,19 +3214,25 @@
           {
             "label": "Radius = 6 mm.",
             "patterns": [
-              "\\b6\\s*mm"
+              "\\b6\\s*mm",
+              "(?<![\\d.])6(?:\\.0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b",
+              "(?<![\\d.])0\\.6(?:0+)?(?![\\d.])\\s*(?:cm)\\b"
             ]
           },
           {
             "label": "Area = pi r squared = 3.142 x 6^2.",
             "patterns": [
-              "(3\\.142\\s*[x×*]\\s*6|pi\\s*r\\s*(\\^2|squared)|π\\s*r)"
+              "\\b3\\.142\\s*[x×*]\\s*6\\s*\\^\\s*2\\b",
+              "\\b3\\.142\\s*[x×*]\\s*6\\s*[x×*]\\s*6\\b",
+              "\\b3\\.142\\s*[x×*]\\s*36\\b",
+              "(?:pi|π)\\s*(?:[x×*]\\s*)?r\\s*(?:\\^\\s*2|squared)\\b"
             ]
           },
           {
             "label": "Area = 113.1 mm squared.",
             "patterns": [
-              "113\\.1\\s*mm\\s*(\\^?2|²|squared)"
+              "113\\.1\\s*mm\\s*(\\^?2|²|squared)",
+              "(?<![\\d.])113\\.1(?:0+)?\\s*mm\\s*(?:\\^\\s*)?2\\b"
             ]
           }
         ]
@@ -3396,13 +3481,17 @@
           {
             "label": "800 nanometres equals 0.8 micrometres.",
             "patterns": [
-              "0\\.8\\s*(µm|μm|um|micromet)"
+              "0\\.8\\s*(µm|μm|um|micromet)",
+              "(?<![\\d.])0?\\.8(?:0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b",
+              "(?<![\\d.])8\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*-1\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "800 nanometres equals 0.0008 mm.",
             "patterns": [
-              "0\\.0008\\s*mm"
+              "0\\.0008\\s*mm",
+              "(?<![\\d.])0?\\.0008(?:0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b",
+              "(?<![\\d.])8(?:\\.0+)?\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*-4\\s*(?:mm|millimet(?:re|er)s?)\\b"
             ]
           }
         ]
@@ -3445,6 +3534,33 @@
               "(?:cell(?:-surface| surface)?|plasma) membrane"
             ]
           }
+        ],
+        "distinctPools": [
+          {
+            "indices": [
+              0,
+              1
+            ],
+            "options": [
+              {
+                "label": "Both have a cell membrane.",
+                "pattern": "\\b(?:cell(?:-surface| surface)?|plasma) membranes?\\b"
+              },
+              {
+                "label": "Both have cytoplasm.",
+                "pattern": "\\bcytoplasm\\b"
+              },
+              {
+                "label": "Both have ribosomes.",
+                "pattern": "\\bribosomes?\\b"
+              },
+              {
+                "label": "Both contain DNA/genetic material.",
+                "pattern": "\\b(?:DNA|genetic material)\\b"
+              }
+            ],
+            "missingLabel": "Supply another distinct correct structure or comparison."
+          }
         ]
       },
       "modelAnswer": "Both cell types contain ribosomes. Both cell types have a cell membrane.",
@@ -3476,13 +3592,17 @@
           {
             "label": "The width is 5000 nanometres.",
             "patterns": [
-              "5,?000\\s*(nm|nanomet)"
+              "5,?000\\s*(nm|nanomet)",
+              "(?<![\\d.])5,?000(?![\\d.])\\s*(?:nm|nanomet(?:re|er)s?)\\b",
+              "(?<![\\d.])5\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*3\\s*(?:nm|nanomet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "The width is 5 × 10^-6 metres.",
             "patterns": [
-              "5\\s*(?:[x×*]|times)\\s*10(?:\\s*(?:\\^\\s*)?-6|\\s*to the (?:power(?: of)?\\s*)?-6|\\s*⁻⁶)\\s*m"
+              "5\\s*(?:[x×*]|times)\\s*10(?:\\s*\\^\\s*-6|\\s*to the (?:power(?: of)?\\s*)?-6|\\s*⁻⁶)\\s*m",
+              "(?<![\\d.])5(?:\\.0+)?\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*-6\\s*(?:m|met(?:re|er)s?)\\b",
+              "(?<![\\d.])5\\s*e-6\\s*m\\b"
             ]
           }
         ]
@@ -3767,6 +3887,33 @@
             "patterns": [
               "cytoplasm"
             ]
+          }
+        ],
+        "distinctPools": [
+          {
+            "indices": [
+              1,
+              2
+            ],
+            "options": [
+              {
+                "label": "Both have a cell membrane.",
+                "pattern": "\\b(?:cell(?:-surface| surface)?|plasma) membranes?\\b"
+              },
+              {
+                "label": "Both have cytoplasm.",
+                "pattern": "\\bcytoplasm\\b"
+              },
+              {
+                "label": "Both have ribosomes.",
+                "pattern": "\\bribosomes?\\b"
+              },
+              {
+                "label": "Both contain DNA/genetic material.",
+                "pattern": "\\b(?:DNA|genetic material)\\b"
+              }
+            ],
+            "missingLabel": "Supply another distinct correct structure or comparison."
           }
         ]
       },
@@ -5620,19 +5767,23 @@
           {
             "label": "Actual size = 9 mm ÷ 300.",
             "patterns": [
-              "9\\s*mm\\s*(/|÷|divided by)\\s*300|9\\s*/\\s*300"
+              "9\\s*mm\\s*(/|÷|divided by)\\s*300|9\\s*/\\s*300",
+              "(?:9\\s*(?:mm\\s*)?|9,?000\\s*(?:um\\s*)?)\\s*(?:/|÷|divided by)\\s*300\\b"
             ]
           },
           {
             "label": "The actual width is 0.03 mm.",
             "patterns": [
-              "0\\.03\\s*mm"
+              "0\\.03\\s*mm",
+              "(?<![\\d.])0?\\.03(?:0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b",
+              "(?<![\\d.])3\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*-2\\s*(?:mm|millimet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "The actual width is 30 µm.",
             "patterns": [
-              "\\b30\\s*(µm|μm|um|micromet)"
+              "\\b30\\s*(µm|μm|um|micromet)",
+              "(?<![\\d.])30(?:\\.0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           }
         ]
@@ -5857,19 +6008,24 @@
           {
             "label": "Actual width is 8 ÷ 4000 = 0.002 mm.",
             "patterns": [
-              "0\\.002\\s*mm"
+              "0\\.002\\s*mm",
+              "(?<![\\d.])0?\\.002(?:0+)?(?![\\d.])\\s*(?:mm|millimet(?:re|er)s?)\\b",
+              "(?<![\\d.])2\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*-3\\s*(?:mm|millimet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "0.002 mm equals 2 µm.",
             "patterns": [
-              "\\b2\\s*(µm|μm|um|micromet)"
+              "\\b2\\s*(µm|μm|um|micromet)",
+              "(?<![\\d.])2(?:\\.0+)?(?![\\d.])\\s*(?:um|micromet(?:re|er)s?)\\b"
             ]
           },
           {
             "label": "2 µm equals 2000 nm.",
             "patterns": [
-              "2,?000\\s*(nm|nanomet)"
+              "2,?000\\s*(nm|nanomet)",
+              "(?<![\\d.])2,?000(?![\\d.])\\s*(?:nm|nanomet(?:re|er)s?)\\b",
+              "(?<![\\d.])2\\s*(?:[x×*]|times)\\s*10\\s*\\^\\s*3\\s*(?:nm|nanomet(?:re|er)s?)\\b"
             ]
           }
         ]

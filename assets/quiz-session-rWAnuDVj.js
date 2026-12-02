@@ -285,6 +285,17 @@ function reviewedMark(q, input, model) {
  }
  const plain = s => s.normalize('NFKC').replace(/−/g, '-').replace(/[’‘]/g, "'").trim().replace(/[.!?]$/, '').trim();
  if (a.reviewOnly) return {ok:false,score:0,total:0,reviewOnly:true,model:a.modelAnswer||model,errorKind:'review',accentOnly:false};
+
+ // Audited one-mark formulae, SI units and definitions. Match complete responses,
+ // never a substring or a token-overlap score. Symbols retain their case.
+ if (a.strictScienceForms) {
+  const f=a.strictScienceForms;
+  const supers={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+'};
+  const base=s=>String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,v=>'^'+[...v].map(c=>supers[c]).join('')).replace(/½/g,'1/2').normalize('NFKC').replace(/⁄/g,'/').replace(/[−–]/g,'-').replace(/[’‘]/g,"'").trim().replace(/[.!?]+$/,'').trim();
+  const notation=s=>{let v=base(s).replace(/×|·|⋅/g,'*');return f.compact?v.replace(/\s+/g,''):v.replace(/\s+/g,' ').replace(/\s*\/\s*/g,'/');};
+  const prose=s=>base(s).toLowerCase().replace(/[,;]/g,' ').replace(/\s+/g,' ').trim();
+  return mark((f.notation||[]).some(x=>notation(x)===notation(text))||(f.prose||[]).some(x=>prose(x)===prose(text)));
+ }
  if (a.reviewedParts) {
   const answers=text.split(/\r?\n|\|/).map(s=>s.replace(/^\s*\d+[.)]\s+/,'').trim()).filter(Boolean);
   const norm=s=>plain(s).replace(/[–−]/g,'-').replace(/\s+/g,' ').trim();
@@ -335,6 +346,41 @@ function reviewedMark(q, input, model) {
   const normal = s => plain(s).replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'').replace(/[μµ]/g,'u').replace(/\s+/g,'').toLowerCase();
   return mark(a.numericFinalForms.some(s=>normal(s)===normal(final)));
  }
+
+ // Audited two-component questions: numeric magnitude and classification/direction.
+ // Preserve their published mark totals and accept normal connecting prose.
+ if (a.checkFinalQuantity && /^(?:chem-y8-energy-changes-(?:profile-exo-apply|bond-calculation-apply|challenge)|phys-y8-moments-levers-direction-apply)$/.test(q.id)) {
+  const required=a.direction || (a.value<0?'exothermic':'endothermic');
+  const source=plain(text);
+  const qualifierPattern=/\b(?:exothermic|endothermic|anticlockwise|counterclockwise|clockwise)\b/gi;
+  const qualifiers=[...source.matchAll(qualifierPattern)].map(m=>m[0].toLowerCase());
+  const negated=/\b(?:not|never|isn't|isn’t|wrong|incorrect|false)\b/i.test(source);
+  const qualifierOK=!negated && qualifiers.length>0 && qualifiers.every(w=>w===required);
+  const terminal=/[\s,;:.]*(?:(?:so|therefore|hence)\s*,?\s*)?(?:(?:the\s+)?(?:reaction|moment|result|change)\s+is\s+)?(?:not\s+)?(?:exothermic|endothermic|clockwise|anticlockwise|counterclockwise)(?:\s+reaction)?[\s.!?]*$/i;
+  const leading=/^(?:exothermic|endothermic|clockwise|anticlockwise|counterclockwise)(?:\s+reaction)?[\s,;:]+/i;
+  const stripped=source.replace(terminal,'').replace(leading,'').trim();
+  const last=plain(stripped.split(/=|→|\n/).pop()).replace(/^(?:final\s+)?(?:answer|change|moment|result)\s*(?:is|:)\s*/i,'').replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'');
+  const m=last.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([A-Za-z·⋅\s]*)$/);
+  const unit=s=>s.replace(/[·⋅\s]/g,'');
+  let numericOK=false;
+  if(m&&!/\b(?:wrong|incorrect|false)\b/i.test(source)){
+   const u=unit(m[2]),n=Number(m[1]);
+   const expected=a.units.map(unit);
+   let factor=expected.includes(u)||(!u&&a.unitInPrompt)?1:null;
+   if(a.units.includes('kJ')&&u==='J')factor=.001;
+   if(a.units.includes('kJ')&&u==='MJ')factor=1000;
+   if(a.units.includes('kJ')&&u==='kilojoules')factor=1;
+   numericOK=factor!==null&&Math.abs(n*factor-a.value)<=Math.max(a.tolerance||0,1e-10);
+   // Reject inconsistent equality of bare numbers, including quantities with the same unit.
+   const segments=stripped.split('=').map(x=>x.trim());
+   if(segments.length>1){
+    const prior=segments.at(-2).match(/^([+-]?\d+(?:\.\d+)?)\s*([A-Za-z·⋅\s]*)$/);
+    if(prior&&(!prior[2].trim()||unit(prior[2])===u)&&Number(prior[1])!==n)numericOK=false;
+   }
+  }
+  const total=a.totalMarks||2, score=(numericOK?total-1:0)+(qualifierOK?1:0);
+  return {ok:score===total,score,total,model,accentOnly:false,errorKind:score===total?'none':score?'partial':'wrong'};
+ }
  if (!a.checkFinalQuantity) return null;
  const last = plain(text.split(/=|→|\n/).pop()).replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'');
  const required = a.direction || (/classif/i.test(q.prompt) ? (a.value<0 ? 'exothermic' : 'endothermic') : '');
@@ -366,7 +412,20 @@ function reviewedMark(q, input, model) {
  return mark(ok,!ok && correct(value));
 }
 
-function B(e,t,n,r){let reviewed=reviewedMark(e,String(t??''),L(e));if(reviewed)return reviewed;let i=L(e),a=e.answer.totalMarks||e.answer.markPoints?.length||e.answer.requiredGroups?.length||1,o=t.trim();if(!o&&!r?.pairs&&!r?.order&&!r?.tiles)return{ok:!1,score:0,total:a,accentOnly:!1,errorKind:`blank`,model:i};let direct=I(e);if([`chemistry`,`physics`,`biology`].includes(n)&&[`typed_short`,`typed_exact`,`typed_equivalent`].includes(e.format)&&!e.answer.markPoints?.length&&!e.answer.requiredGroups?.length&&direct.length&&direct.every(value=>scienceSymbolConflict(value,o)))return{ok:!1,score:0,total:a,accentOnly:!1,errorKind:`wrong`,model:i};if(n===`chemistry`&&e.answer.markPoints?.length&&direct.some(expected=>chemistryLongEquals(expected,o))){return{ok:!0,score:e.answer.markPoints.length,total:e.answer.markPoints.length,accentOnly:!1,errorKind:`none`,model:i,pointResults:e.answer.markPoints.map(()=>!0)}}if(n===`chemistry`&&e.id===`chem-y8-acids-indicators-ph-ph-categories-typed`){let ok=phCategories(o);return{ok,score:+ok,total:1,accentOnly:!1,errorKind:ok?`none`:`wrong`,model:i}}if([`chemistry`,`physics`,`biology`].includes(n)&&[`typed_short`,`typed_exact`,`typed_equivalent`].includes(e.format)&&!e.answer.markPoints?.length&&!e.answer.requiredGroups?.length&&direct.length&&!direct.some(CY)&&direct.some(value=>scienceProse(value)===scienceProse(o))){return{ok:!0,score:1,total:1,accentOnly:!1,errorKind:`none`,model:i}}if(o&&direct.length&&n===`french`){let t=direct.map(normalizeFrenchAnswer),r=direct.map(P),a=normalizeFrenchAnswer(o),s=P(o),c=t.includes(a);if(c){let keep=e=>e.toLowerCase().replace(/\s+/g,` `).trim(),k=r.map(keep).includes(keep(s));let valid=k||e.answer?.normalization?.ignoreFrenchDiacriticsForScore!==false;return{ok:valid,score:+!!valid,total:1,accentOnly:!k,errorKind:k?`none`:`accent`,model:i}}}if(o&&direct.length&&n===`latin`){let t=e.answer.optionalParentheticalAnnotations!==!1,r=e=>F(e,t),a=direct.map(r),s=r(o);if(a.includes(s))return{ok:!0,score:1,total:1,accentOnly:!1,errorKind:`none`,model:i}}if(o&&direct.length&&n===`chemistry`&&e.format!==`calculation`&&direct.every(CY)){let t=direct.map(CX),r=CX(o),a=t.includes(r);return{ok:a,score:+!!a,total:1,accentOnly:!1,errorKind:a?`none`:`wrong`,model:i}}if(e.format===`sorting`&&e.answer?.mode===`category_map`&&!r?.pairs){
+// Opt-in reviewed Biology rubrics: complete scientific clauses, not unordered word overlap.
+function reviewedBiologyPointMark(q,input,model){
+ const groups=q.answer?.reviewedBiologyPoints;if(!Array.isArray(groups)||!groups.length)return null;
+ const canon=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/→/g,' produces ').replace(/\+/g,' and ').replace(/[-‐‑–—]/g,' ').replace(/[,:;.!?]/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:a|an|the)\s+/,'');
+ const text=String(input??'').trim(),whole=canon(text);
+ const denial=/^(?:(?:(?:the|this|my) answer (?:is|was) (?:wrong|incorrect|false)|i disagree with (?:the|this|that) (?:statement|answer)|(?:wrong|incorrect|false) (?:answer|statement))\s*:|it is (?:not true|false|incorrect) that\b)/i.test(text);
+ const clauses=denial?[]:text.split(/;|\n|\.(?!\d)/).map(canon).filter(Boolean);
+ const candidates=groups.map(g=>new Set(g.map(canon)));
+ const pointResults=candidates.map(g=>!denial&&(g.has(whole)||clauses.some(c=>g.has(c))));
+ if(!denial&&whole&&whole===canon(q.answer.modelAnswer))pointResults.fill(true);
+ const score=pointResults.filter(Boolean).length,total=groups.length,ok=score===total;
+ return {ok,score,total,accentOnly:false,errorKind:ok?'none':score?'partial':text?'wrong':'blank',model,pointResults};
+}
+function B(e,t,n,r){let bioReviewed=reviewedBiologyPointMark(e,t,L(e));if(bioReviewed)return bioReviewed;let reviewed=reviewedMark(e,String(t??''),L(e));if(reviewed)return reviewed;let i=L(e),a=e.answer.totalMarks||e.answer.markPoints?.length||e.answer.requiredGroups?.length||1,o=t.trim();if(!o&&!r?.pairs&&!r?.order&&!r?.tiles)return{ok:!1,score:0,total:a,accentOnly:!1,errorKind:`blank`,model:i};let direct=I(e);if([`chemistry`,`physics`,`biology`].includes(n)&&[`typed_short`,`typed_exact`,`typed_equivalent`].includes(e.format)&&!e.answer.markPoints?.length&&!e.answer.requiredGroups?.length&&direct.length&&direct.every(value=>scienceSymbolConflict(value,o)))return{ok:!1,score:0,total:a,accentOnly:!1,errorKind:`wrong`,model:i};if(n===`chemistry`&&e.answer.markPoints?.length&&direct.some(expected=>chemistryLongEquals(expected,o))){return{ok:!0,score:e.answer.markPoints.length,total:e.answer.markPoints.length,accentOnly:!1,errorKind:`none`,model:i,pointResults:e.answer.markPoints.map(()=>!0)}}if(n===`chemistry`&&e.id===`chem-y8-acids-indicators-ph-ph-categories-typed`){let ok=phCategories(o);return{ok,score:+ok,total:1,accentOnly:!1,errorKind:ok?`none`:`wrong`,model:i}}if([`chemistry`,`physics`,`biology`].includes(n)&&[`typed_short`,`typed_exact`,`typed_equivalent`].includes(e.format)&&!e.answer.markPoints?.length&&!e.answer.requiredGroups?.length&&direct.length&&!direct.some(CY)&&direct.some(value=>scienceProse(value)===scienceProse(o))){return{ok:!0,score:1,total:1,accentOnly:!1,errorKind:`none`,model:i}}if(o&&direct.length&&n===`french`){let t=direct.map(normalizeFrenchAnswer),r=direct.map(P),a=normalizeFrenchAnswer(o),s=P(o),c=t.includes(a);if(c){let keep=e=>e.toLowerCase().replace(/\s+/g,` `).trim(),k=r.map(keep).includes(keep(s));let valid=k||e.answer?.normalization?.ignoreFrenchDiacriticsForScore!==false;return{ok:valid,score:+!!valid,total:1,accentOnly:!k,errorKind:k?`none`:`accent`,model:i}}}if(o&&direct.length&&n===`latin`){let t=e.answer.optionalParentheticalAnnotations!==!1,r=e=>F(e,t),a=direct.map(r),s=r(o);if(a.includes(s))return{ok:!0,score:1,total:1,accentOnly:!1,errorKind:`none`,model:i}}if(o&&direct.length&&n===`chemistry`&&e.format!==`calculation`&&direct.every(CY)){let t=direct.map(CX),r=CX(o),a=t.includes(r);return{ok:a,score:+!!a,total:1,accentOnly:!1,errorKind:a?`none`:`wrong`,model:i}}if(e.format===`sorting`&&e.answer?.mode===`category_map`&&!r?.pairs){
  const marked=scoreCategoryMapText(e.answer,o);
  if(marked)return {...marked,accentOnly:!1,model:i};
  }if(e.format===`matching`&&r?.pairs){let t=e.answer.pairs??[],n=0;for(let e of t)(r.pairs[e.left]??``)===e.right&&(n+=1);let a=t.length>0&&n===t.length;return{ok:a,score:n,total:t.length||1,accentOnly:!1,errorKind:a?`none`:n?`partial`:`wrong`,model:i}}if((e.format===`sequence`||e.format===`word_tiles`)&&(r?.order||r?.tiles)){let t=(r.order??r.tiles??[]).join(` `).trim(),n=(e.stimulus.tiles?e.answer.accepted?.[0]:i)??i,a=d(t.replace(/\s+/g,``))===d(n.replace(/\s+/g,``))||d(t)===d(n);return{ok:a,score:+!!a,total:1,accentOnly:!1,errorKind:a?`none`:`wrong`,model:n}}if(e.format===`sorting`&&r?.pairs){let t=e.answer.categories??{},n=0,a=0;for(let[e,i]of Object.entries(t))for(let t of i)a+=1,r.pairs[t]===e&&(n+=1);let o=a>0&&n===a;return{ok:o,score:n,total:a||1,accentOnly:!1,errorKind:o?`none`:n?`partial`:`wrong`,model:i}}if(e.format===`diagram_label`&&r?.pairs){let t=e.answer.labelMap??{},n=0,a=Object.keys(t);for(let e of a)d(r.pairs[e]??``)===d(t[e]??``)&&(n+=1);let o=a.length>0&&n===a.length;return{ok:o,score:n,total:a.length||1,accentOnly:!1,errorKind:o?`none`:n?`partial`:`wrong`,model:i}}if(e.format===`calculation`&&typeof e.answer.value==`number`){let t=NX(o),n=e.answer.tolerance??0,r=Number.isFinite(t.value)&&Math.abs(t.value-e.answer.value)<=Math.max(n,1e-4),a=e.answer.units??[],s=UM(t.unit,a),v=String(o).match(/\b(exothermic|endothermic)\b/i)?.[1],expected=(String(e.answer.modelAnswer??``)+` `+(e.answer.markPoints??[]).join(` `)).match(/\b(exothermic|endothermic)\b/i)?.[1],classificationOk=!v||!expected||v.toLowerCase()===expected.toLowerCase(),c=r&&s&&classificationOk;return{ok:c,score:c?1:r?.5:0,total:1,accentOnly:!1,errorKind:c?`none`:r?`partial`:`wrong`,model:i}}if(e.answer.markPoints?.length&&(e.format===`mark_points`||e.format===`typed_short`||e.format===`extended_response`||e.format===`practical_design`)){let pointResults=e.answer.markPoints.map((point,index)=>{

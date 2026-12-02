@@ -18,7 +18,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I carry",
-          "I do carry"
+          "I do carry",
+          "I am carrying",
+          "I'm carrying",
+          "I transport",
+          "I do transport",
+          "I am transporting"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -53,7 +58,17 @@
           "you (s) do carry",
           "you (s.) do carry",
           "you (sg) do carry",
-          "you singular do carry"
+          "you singular do carry",
+          "you are carrying",
+          "you're carrying",
+          "you (singular) are carrying",
+          "you (sg) are carrying",
+          "you transport",
+          "you do transport",
+          "you are transporting",
+          "you (singular) transport",
+          "you (singular) do transport",
+          "you (singular) are transporting"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -98,7 +113,22 @@
           "he, she or it does carry",
           "he she or it does carry",
           "he or she or it does carry",
-          "s/he does carry"
+          "s/he does carry",
+          "he is carrying",
+          "she is carrying",
+          "it is carrying",
+          "he's carrying",
+          "she's carrying",
+          "it's carrying",
+          "he transports",
+          "he does transport",
+          "he is transporting",
+          "she transports",
+          "she does transport",
+          "she is transporting",
+          "it transports",
+          "it does transport",
+          "it is transporting"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -123,7 +153,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we carry",
-          "we do carry"
+          "we do carry",
+          "we are carrying",
+          "we're carrying",
+          "we transport",
+          "we do transport",
+          "we are transporting"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -160,7 +195,25 @@
           "you (pl.) do carry",
           "you plural do carry",
           "you all do carry",
-          "all of you do carry"
+          "all of you do carry",
+          "you are carrying",
+          "you're carrying",
+          "you (plural) are carrying",
+          "you (pl) are carrying",
+          "you all are carrying",
+          "all of you are carrying",
+          "you transport",
+          "you do transport",
+          "you are transporting",
+          "you (plural) transport",
+          "you (plural) do transport",
+          "you (plural) are transporting",
+          "you all transport",
+          "you all do transport",
+          "you all are transporting",
+          "all of you transport",
+          "all of you do transport",
+          "all of you are transporting"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -185,7 +238,12 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they carry",
-          "they do carry"
+          "they do carry",
+          "they are carrying",
+          "they're carrying",
+          "they transport",
+          "they do transport",
+          "they are transporting"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -210,7 +268,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I was carrying",
-          "I used to carry"
+          "I used to carry",
+          "I was transporting",
+          "I used to transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -245,7 +305,11 @@
           "you (s) used to carry",
           "you (s.) used to carry",
           "you (sg) used to carry",
-          "you singular used to carry"
+          "you singular used to carry",
+          "you were transporting",
+          "you used to transport",
+          "you (singular) were transporting",
+          "you (singular) used to transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -290,7 +354,13 @@
           "he, she or it used to carry",
           "he she or it used to carry",
           "he or she or it used to carry",
-          "s/he used to carry"
+          "s/he used to carry",
+          "he was transporting",
+          "he used to transport",
+          "she was transporting",
+          "she used to transport",
+          "it was transporting",
+          "it used to transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -315,7 +385,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we were carrying",
-          "we used to carry"
+          "we used to carry",
+          "we were transporting",
+          "we used to transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -352,7 +424,15 @@
           "you (pl.) used to carry",
           "you plural used to carry",
           "you all used to carry",
-          "all of you used to carry"
+          "all of you used to carry",
+          "you were transporting",
+          "you used to transport",
+          "you (plural) were transporting",
+          "you (plural) used to transport",
+          "you all were transporting",
+          "you all used to transport",
+          "all of you were transporting",
+          "all of you used to transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -377,7 +457,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they were carrying",
-          "they used to carry"
+          "they used to carry",
+          "they were transporting",
+          "they used to transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -404,7 +486,11 @@
           "I carried",
           "I have carried",
           "I did carry",
-          "I've carried"
+          "I've carried",
+          "I transported",
+          "I have transported",
+          "I did transport",
+          "I've transported"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -446,7 +532,14 @@
           "you (s.) did carry",
           "you (sg) did carry",
           "you singular did carry",
-          "you've carried"
+          "you've carried",
+          "you transported",
+          "you have transported",
+          "you did transport",
+          "you've transported",
+          "you (singular) transported",
+          "you (singular) have transported",
+          "you (singular) did transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -506,7 +599,19 @@
           "he's carried",
           "she's carried",
           "it's carried",
-          "he/she/it's carried"
+          "he/she/it's carried",
+          "he transported",
+          "he has transported",
+          "he did transport",
+          "he's transported",
+          "she transported",
+          "she has transported",
+          "she did transport",
+          "she's transported",
+          "it transported",
+          "it has transported",
+          "it did transport",
+          "it's transported"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -533,7 +638,11 @@
           "we carried",
           "we have carried",
           "we did carry",
-          "we've carried"
+          "we've carried",
+          "we transported",
+          "we have transported",
+          "we did transport",
+          "we've transported"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -578,7 +687,20 @@
           "you plural did carry",
           "you all did carry",
           "all of you did carry",
-          "you've carried"
+          "you've carried",
+          "you transported",
+          "you have transported",
+          "you did transport",
+          "you've transported",
+          "you (plural) transported",
+          "you (plural) have transported",
+          "you (plural) did transport",
+          "you all transported",
+          "you all have transported",
+          "you all did transport",
+          "all of you transported",
+          "all of you have transported",
+          "all of you did transport"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -605,7 +727,11 @@
           "they carried",
           "they have carried",
           "they did carry",
-          "they've carried"
+          "they've carried",
+          "they transported",
+          "they have transported",
+          "they did transport",
+          "they've transported"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -631,7 +757,12 @@
         "accepted": [
           "I warn",
           "I do warn",
-          "I advise"
+          "I advise",
+          "I am warning",
+          "I am advising",
+          "I'm warning",
+          "I'm advising",
+          "I do advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -672,7 +803,17 @@
           "you (s) advise",
           "you (s.) advise",
           "you (sg) advise",
-          "you singular advise"
+          "you singular advise",
+          "you are warning",
+          "you are advising",
+          "you're warning",
+          "you're advising",
+          "you (singular) are warning",
+          "you (singular) are advising",
+          "you (sg) are warning",
+          "you (sg) are advising",
+          "you do advise",
+          "you (singular) do advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -728,7 +869,22 @@
           "he, she or it advises",
           "he she or it advises",
           "he or she or it advises",
-          "s/he advises"
+          "s/he advises",
+          "he is warning",
+          "he is advising",
+          "she is warning",
+          "she is advising",
+          "it is warning",
+          "it is advising",
+          "he's warning",
+          "he's advising",
+          "she's warning",
+          "she's advising",
+          "it's warning",
+          "it's advising",
+          "he does advise",
+          "she does advise",
+          "it does advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -754,7 +910,12 @@
         "accepted": [
           "we warn",
           "we do warn",
-          "we advise"
+          "we advise",
+          "we are warning",
+          "we are advising",
+          "we're warning",
+          "we're advising",
+          "we do advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -798,7 +959,23 @@
           "you (pl.) advise",
           "you plural advise",
           "you all advise",
-          "all of you advise"
+          "all of you advise",
+          "you are warning",
+          "you are advising",
+          "you're warning",
+          "you're advising",
+          "you (plural) are warning",
+          "you (plural) are advising",
+          "you (pl) are warning",
+          "you (pl) are advising",
+          "you all are warning",
+          "you all are advising",
+          "all of you are warning",
+          "all of you are advising",
+          "you do advise",
+          "you (plural) do advise",
+          "you all do advise",
+          "all of you do advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -824,7 +1001,12 @@
         "accepted": [
           "they warn",
           "they do warn",
-          "they advise"
+          "they advise",
+          "they are warning",
+          "they are advising",
+          "they're warning",
+          "they're advising",
+          "they do advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1100,7 +1282,8 @@
           "I advised",
           "I have advised",
           "I've warned",
-          "I've advised"
+          "I've advised",
+          "I did advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1154,7 +1337,10 @@
           "you (s.) have advised",
           "you (sg) have advised",
           "you singular have advised",
-          "you've warned"
+          "you've warned",
+          "you did advise",
+          "you've advised",
+          "you (singular) did advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1239,7 +1425,10 @@
           "he/she/it's warned",
           "he's advised",
           "she's advised",
-          "it's advised"
+          "it's advised",
+          "he did advise",
+          "she did advise",
+          "it did advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1269,7 +1458,8 @@
           "we advised",
           "we have advised",
           "we've warned",
-          "we've advised"
+          "we've advised",
+          "we did advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1328,7 +1518,12 @@
           "you plural have advised",
           "you all have advised",
           "all of you have advised",
-          "you've warned"
+          "you've warned",
+          "you did advise",
+          "you've advised",
+          "you (plural) did advise",
+          "you all did advise",
+          "all of you did advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1358,7 +1553,8 @@
           "they advised",
           "they have advised",
           "they've warned",
-          "they've advised"
+          "they've advised",
+          "they did advise"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1384,7 +1580,12 @@
         "accepted": [
           "I drag",
           "I do drag",
-          "I pull"
+          "I pull",
+          "I am dragging",
+          "I am pulling",
+          "I'm dragging",
+          "I'm pulling",
+          "I do pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1425,7 +1626,17 @@
           "you (s) pull",
           "you (s.) pull",
           "you (sg) pull",
-          "you singular pull"
+          "you singular pull",
+          "you are dragging",
+          "you are pulling",
+          "you're dragging",
+          "you're pulling",
+          "you (singular) are dragging",
+          "you (singular) are pulling",
+          "you (sg) are dragging",
+          "you (sg) are pulling",
+          "you do pull",
+          "you (singular) do pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1481,7 +1692,22 @@
           "he, she or it pulls",
           "he she or it pulls",
           "he or she or it pulls",
-          "s/he pulls"
+          "s/he pulls",
+          "he is dragging",
+          "he is pulling",
+          "she is dragging",
+          "she is pulling",
+          "it is dragging",
+          "it is pulling",
+          "he's dragging",
+          "he's pulling",
+          "she's dragging",
+          "she's pulling",
+          "it's dragging",
+          "it's pulling",
+          "he does pull",
+          "she does pull",
+          "it does pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1507,7 +1733,12 @@
         "accepted": [
           "we drag",
           "we do drag",
-          "we pull"
+          "we pull",
+          "we are dragging",
+          "we are pulling",
+          "we're dragging",
+          "we're pulling",
+          "we do pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1551,7 +1782,23 @@
           "you (pl.) pull",
           "you plural pull",
           "you all pull",
-          "all of you pull"
+          "all of you pull",
+          "you are dragging",
+          "you are pulling",
+          "you're dragging",
+          "you're pulling",
+          "you (plural) are dragging",
+          "you (plural) are pulling",
+          "you (pl) are dragging",
+          "you (pl) are pulling",
+          "you all are dragging",
+          "you all are pulling",
+          "all of you are dragging",
+          "all of you are pulling",
+          "you do pull",
+          "you (plural) do pull",
+          "you all do pull",
+          "all of you do pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1577,7 +1824,12 @@
         "accepted": [
           "they drag",
           "they do drag",
-          "they pull"
+          "they pull",
+          "they are dragging",
+          "they are pulling",
+          "they're dragging",
+          "they're pulling",
+          "they do pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1853,7 +2105,8 @@
           "I pulled",
           "I have pulled",
           "I've dragged",
-          "I've pulled"
+          "I've pulled",
+          "I did pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1907,7 +2160,10 @@
           "you (s.) have pulled",
           "you (sg) have pulled",
           "you singular have pulled",
-          "you've dragged"
+          "you've dragged",
+          "you did pull",
+          "you've pulled",
+          "you (singular) did pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1992,7 +2248,10 @@
           "he/she/it's dragged",
           "he's pulled",
           "she's pulled",
-          "it's pulled"
+          "it's pulled",
+          "he did pull",
+          "she did pull",
+          "it did pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2022,7 +2281,8 @@
           "we pulled",
           "we have pulled",
           "we've dragged",
-          "we've pulled"
+          "we've pulled",
+          "we did pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2081,7 +2341,12 @@
           "you plural have pulled",
           "you all have pulled",
           "all of you have pulled",
-          "you've dragged"
+          "you've dragged",
+          "you did pull",
+          "you've pulled",
+          "you (plural) did pull",
+          "you all did pull",
+          "all of you did pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2111,7 +2376,8 @@
           "they pulled",
           "they have pulled",
           "they've dragged",
-          "they've pulled"
+          "they've pulled",
+          "they did pull"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2136,7 +2402,13 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I hear",
-          "I do hear"
+          "I do hear",
+          "I am hearing",
+          "I am listening",
+          "I'm hearing",
+          "I'm listening",
+          "I listen",
+          "I do listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2171,7 +2443,19 @@
           "you (s) do hear",
           "you (s.) do hear",
           "you (sg) do hear",
-          "you singular do hear"
+          "you singular do hear",
+          "you are hearing",
+          "you are listening",
+          "you're hearing",
+          "you're listening",
+          "you (singular) are hearing",
+          "you (singular) are listening",
+          "you (sg) are hearing",
+          "you (sg) are listening",
+          "you listen",
+          "you (singular) listen",
+          "you do listen",
+          "you (singular) do listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2216,7 +2500,25 @@
           "he, she or it does hear",
           "he she or it does hear",
           "he or she or it does hear",
-          "s/he does hear"
+          "s/he does hear",
+          "he is hearing",
+          "he is listening",
+          "she is hearing",
+          "she is listening",
+          "it is hearing",
+          "it is listening",
+          "he's hearing",
+          "he's listening",
+          "she's hearing",
+          "she's listening",
+          "it's hearing",
+          "it's listening",
+          "he listens",
+          "she listens",
+          "it listens",
+          "he does listen",
+          "she does listen",
+          "it does listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2241,7 +2543,13 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we hear",
-          "we do hear"
+          "we do hear",
+          "we are hearing",
+          "we are listening",
+          "we're hearing",
+          "we're listening",
+          "we listen",
+          "we do listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2278,7 +2586,27 @@
           "you (pl.) do hear",
           "you plural do hear",
           "you all do hear",
-          "all of you do hear"
+          "all of you do hear",
+          "you are hearing",
+          "you are listening",
+          "you're hearing",
+          "you're listening",
+          "you (plural) are hearing",
+          "you (plural) are listening",
+          "you (pl) are hearing",
+          "you (pl) are listening",
+          "you all are hearing",
+          "you all are listening",
+          "all of you are hearing",
+          "all of you are listening",
+          "you listen",
+          "you (plural) listen",
+          "you all listen",
+          "all of you listen",
+          "you do listen",
+          "you (plural) do listen",
+          "you all do listen",
+          "all of you do listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2303,7 +2631,13 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they hear",
-          "they do hear"
+          "they do hear",
+          "they are hearing",
+          "they are listening",
+          "they're hearing",
+          "they're listening",
+          "they listen",
+          "they do listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2328,7 +2662,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "I was hearing",
-          "I used to hear"
+          "I used to hear",
+          "I was listening",
+          "I used to listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2363,7 +2699,11 @@
           "you (s) used to hear",
           "you (s.) used to hear",
           "you (sg) used to hear",
-          "you singular used to hear"
+          "you singular used to hear",
+          "you were listening",
+          "you used to listen",
+          "you (singular) were listening",
+          "you (singular) used to listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2408,7 +2748,13 @@
           "he, she or it used to hear",
           "he she or it used to hear",
           "he or she or it used to hear",
-          "s/he used to hear"
+          "s/he used to hear",
+          "he was listening",
+          "he used to listen",
+          "she was listening",
+          "she used to listen",
+          "it was listening",
+          "it used to listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2433,7 +2779,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "we were hearing",
-          "we used to hear"
+          "we used to hear",
+          "we were listening",
+          "we used to listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2470,7 +2818,15 @@
           "you (pl.) used to hear",
           "you plural used to hear",
           "you all used to hear",
-          "all of you used to hear"
+          "all of you used to hear",
+          "you were listening",
+          "you used to listen",
+          "you (plural) were listening",
+          "you (plural) used to listen",
+          "you all were listening",
+          "you all used to listen",
+          "all of you were listening",
+          "all of you used to listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2495,7 +2851,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "they were hearing",
-          "they used to hear"
+          "they used to hear",
+          "they were listening",
+          "they used to listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2522,7 +2880,11 @@
           "I heard",
           "I have heard",
           "I did hear",
-          "I've heard"
+          "I've heard",
+          "I listened",
+          "I have listened",
+          "I did listen",
+          "I've listened"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2564,7 +2926,14 @@
           "you (s.) did hear",
           "you (sg) did hear",
           "you singular did hear",
-          "you've heard"
+          "you've heard",
+          "you listened",
+          "you have listened",
+          "you did listen",
+          "you've listened",
+          "you (singular) listened",
+          "you (singular) have listened",
+          "you (singular) did listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2624,7 +2993,19 @@
           "he's heard",
           "she's heard",
           "it's heard",
-          "he/she/it's heard"
+          "he/she/it's heard",
+          "he listened",
+          "he has listened",
+          "he did listen",
+          "he's listened",
+          "she listened",
+          "she has listened",
+          "she did listen",
+          "she's listened",
+          "it listened",
+          "it has listened",
+          "it did listen",
+          "it's listened"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2651,7 +3032,11 @@
           "we heard",
           "we have heard",
           "we did hear",
-          "we've heard"
+          "we've heard",
+          "we listened",
+          "we have listened",
+          "we did listen",
+          "we've listened"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2696,7 +3081,20 @@
           "you plural did hear",
           "you all did hear",
           "all of you did hear",
-          "you've heard"
+          "you've heard",
+          "you listened",
+          "you have listened",
+          "you did listen",
+          "you've listened",
+          "you (plural) listened",
+          "you (plural) have listened",
+          "you (plural) did listen",
+          "you all listened",
+          "you all have listened",
+          "you all did listen",
+          "all of you listened",
+          "all of you have listened",
+          "all of you did listen"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2723,7 +3121,11 @@
           "they heard",
           "they have heard",
           "they did hear",
-          "they've heard"
+          "they've heard",
+          "they listened",
+          "they have listened",
+          "they did listen",
+          "they've listened"
         ],
         "normalization": {
           "ignoreCase": true,

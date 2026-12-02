@@ -699,7 +699,9 @@
         ],
         "reviewedEquivalents": [
           "F=ke",
-          "F=kx"
+          "F=kx",
+          "F = k × e",
+          "force = spring constant × extension"
         ]
       },
       "stimulus": {
@@ -741,7 +743,9 @@
         ],
         "reviewedEquivalents": [
           "F=ke",
-          "F=kx"
+          "F=kx",
+          "F = k × e",
+          "force = spring constant × extension"
         ]
       },
       "stimulus": {
@@ -771,36 +775,46 @@
       "topicId": "phys-y9-p16",
       "topic": "Springs, force and Hooke’s law — AQA Required Practical 6",
       "format": "mark_points",
-      "prompt": "Define “Hooke's law” precisely.",
+      "prompt": "State Hooke's law, including its limit of validity.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "force equals spring constant times extension below the limit of proportionality"
-        ],
-        "totalMarks": 1,
-        "modelAnswer": "force equals spring constant times extension below the limit of proportionality",
-        "reviewedEquivalents": [
-          "force is proportional to extension up to the limit of proportionality",
           "extension is directly proportional to the applied force up to the limit of proportionality"
-        ]
+        ],
+        "modelAnswer": "extension is directly proportional to the applied force up to the limit of proportionality",
+        "totalMarks": 1,
+        "strictScienceForms": {
+          "notation": [
+            "F = ke up to the limit of proportionality"
+          ],
+          "prose": [
+            "extension is directly proportional to the applied force up to the limit of proportionality",
+            "force is proportional to extension up to the limit of proportionality",
+            "force equals spring constant times extension below the limit of proportionality",
+            "the extension of a spring is directly proportional to the force applied provided its limit of proportionality is not exceeded",
+            "the extension of a spring is directly proportional to the force applied until the limit of proportionality is reached",
+            "force is directly proportional to extension up to the limit of proportionality",
+            "extension is proportional to force provided the limit of proportionality is not exceeded",
+            "F=ke up to the limit of proportionality",
+            "The extension of a spring is directly proportional to the force applied, up to the limit of proportionality.",
+            "extension is proportional to force up to the limit of proportionality",
+            "the extension is directly proportional to the force as long as the limit of proportionality is not exceeded",
+            "extension is directly proportional to force until the limit of proportionality"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "Hooke's law"
+        "marks": 1
       },
       "feedback": {
-        "short": "force equals spring constant times extension below the limit of proportionality",
+        "short": "extension is directly proportional to the applied force up to the limit of proportionality",
         "steps": [
-          "Key idea: Hooke's law.",
-          "force equals spring constant times extension below the limit of proportionality",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: force equals spring constant times extension below the limit of proportionality"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "Hooke's law → force equals spring constant times extension below the limit of proportionality"
+          "extension is directly proportional to the applied force up to the limit of proportionality"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -2729,14 +2743,26 @@
         "reviewedParts": [
           [
             "limit of proportionality",
-            "proportional limit"
+            "proportional limit",
+            "the limit of proportionality",
+            "the proportional limit",
+            "limit of proportion"
           ],
           [
             "elastic limit",
-            "limit of elasticity"
+            "limit of elasticity",
+            "the elastic limit",
+            "the limit of elasticity",
+            "elastic limit (limit of elasticity)"
           ],
           [
-            "yes"
+            "yes",
+            "yes, it returns to its original length",
+            "yes, it will recover",
+            "yes it will",
+            "yes, it recovers its original length",
+            "yes - it returns to its original length",
+            "yes, it returns to its original shape"
           ]
         ],
         "totalMarks": 3,

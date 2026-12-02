@@ -293,7 +293,7 @@
       "topicId": "phys-y9-p17",
       "topic": "Elastic potential energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “elastic-energy equation”.",
+      "prompt": "Write the equation for elastic potential energy stored in a spring within its limit of proportionality.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -303,28 +303,40 @@
           "elastic potential energy equals one half times spring constant times extension squared"
         ],
         "totalMarks": 1,
-        "modelAnswer": "elastic potential energy equals one half times spring constant times extension squared",
-        "reviewedEquivalents": [
-          "Ee=0.5ke^2",
-          "Ee=½ke²",
-          "Ee=0.5kx^2",
-          "elastic potential energy = 0.5 × spring constant × extension²"
-        ]
+        "modelAnswer": "Ee=0.5ke^2",
+        "strictScienceForms": {
+          "notation": [
+            "Ee=0.5ke^2",
+            "Ee=1/2ke^2",
+            "Ee=(1/2)ke^2",
+            "Ee=ke^2/2",
+            "Ee=0.5kx^2",
+            "Ee=1/2kx^2",
+            "Ee=kx^2/2",
+            "Ee=0.5*k*e^2",
+            "E=1/2kx^2",
+            "E_e = 0.5ke^2",
+            "Ee = 1/2 × k × e²",
+            "elastic potential energy = ½ × spring constant × extension²",
+            "elastic potential energy = 0.5 × spring constant × (extension)²",
+            "EPE = ½ke²",
+            "elastic potential energy = 1/2 x spring constant x extension squared"
+          ],
+          "prose": [
+            "elastic potential energy equals one half times spring constant times extension squared",
+            "elastic potential energy = 0.5 × spring constant × extension²"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "elastic-energy equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "elastic potential energy equals one half times spring constant times extension squared",
+        "short": "Ee=0.5ke^2",
         "steps": [
-          "Key idea: elastic-energy equation.",
-          "elastic potential energy equals one half times spring constant times extension squared",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: elastic potential energy equals one half times spring constant times extension squared"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "elastic-energy equation → elastic potential energy equals one half times spring constant times extension squared"
+          "elastic potential energy equals one half times spring constant times extension squared"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -353,7 +365,11 @@
           "Ee=0.5ke^2",
           "Ee=½ke²",
           "Ee=0.5kx^2",
-          "elastic potential energy = 0.5 × spring constant × extension²"
+          "elastic potential energy = 0.5 × spring constant × extension²",
+          "E_e = 0.5ke^2",
+          "Ee = 0.5 × k × e²",
+          "elastic potential energy = ½ × spring constant × extension²",
+          "Ee = ½kx²"
         ]
       },
       "stimulus": {
@@ -383,7 +399,7 @@
       "topicId": "phys-y9-p17",
       "topic": "Elastic potential energy",
       "format": "mark_points",
-      "prompt": "Define “elastic-energy equation” precisely.",
+      "prompt": "Write the equation for elastic potential energy stored in a spring within its limit of proportionality.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -393,28 +409,40 @@
           "elastic potential energy equals one half times spring constant times extension squared"
         ],
         "totalMarks": 1,
-        "modelAnswer": "elastic potential energy equals one half times spring constant times extension squared",
-        "reviewedEquivalents": [
-          "Ee=0.5ke^2",
-          "Ee=½ke²",
-          "Ee=0.5kx^2",
-          "elastic potential energy = 0.5 × spring constant × extension²"
-        ]
+        "modelAnswer": "Ee=0.5ke^2",
+        "strictScienceForms": {
+          "notation": [
+            "Ee=0.5ke^2",
+            "Ee=1/2ke^2",
+            "Ee=(1/2)ke^2",
+            "Ee=ke^2/2",
+            "Ee=0.5kx^2",
+            "Ee=1/2kx^2",
+            "Ee=kx^2/2",
+            "Ee=0.5*k*e^2",
+            "E=1/2kx^2",
+            "E_e = 0.5ke^2",
+            "Ee = 1/2 × k × e²",
+            "elastic potential energy = ½ × spring constant × extension²",
+            "elastic potential energy = 0.5 × spring constant × (extension)²",
+            "EPE = ½ke²",
+            "elastic potential energy = 1/2 x spring constant x extension squared"
+          ],
+          "prose": [
+            "elastic potential energy equals one half times spring constant times extension squared",
+            "elastic potential energy = 0.5 × spring constant × extension²"
+          ],
+          "compact": true
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "elastic-energy equation"
+        "marks": 1
       },
       "feedback": {
-        "short": "elastic potential energy equals one half times spring constant times extension squared",
+        "short": "Ee=0.5ke^2",
         "steps": [
-          "Key idea: elastic-energy equation.",
-          "elastic potential energy equals one half times spring constant times extension squared",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: elastic potential energy equals one half times spring constant times extension squared"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "elastic-energy equation → elastic potential energy equals one half times spring constant times extension squared"
+          "elastic potential energy equals one half times spring constant times extension squared"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -714,7 +742,7 @@
       "topicId": "phys-y9-p17",
       "topic": "Elastic potential energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “elastic-energy unit”.",
+      "prompt": "Give the SI unit of elastic potential energy.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -724,27 +752,30 @@
           "joules"
         ],
         "totalMarks": 1,
-        "modelAnswer": "joules",
-        "reviewedEquivalents": [
-          "J",
-          "joule",
-          "joules"
-        ]
+        "modelAnswer": "J",
+        "strictScienceForms": {
+          "notation": [
+            "J"
+          ],
+          "prose": [
+            "joule",
+            "joules",
+            "joule (J)",
+            "joules (J)",
+            "J (joules)",
+            "the joule"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "elastic-energy unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "joules",
+        "short": "J",
         "steps": [
-          "Key idea: elastic-energy unit.",
-          "joules",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: joules"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "elastic-energy unit → joules"
+          "joule"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -797,7 +828,7 @@
       "topicId": "phys-y9-p17",
       "topic": "Elastic potential energy",
       "format": "mark_points",
-      "prompt": "Define “elastic-energy unit” precisely.",
+      "prompt": "Give the SI unit of elastic potential energy.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -807,27 +838,30 @@
           "joules"
         ],
         "totalMarks": 1,
-        "modelAnswer": "joules",
-        "reviewedEquivalents": [
-          "J",
-          "joule",
-          "joules"
-        ]
+        "modelAnswer": "J",
+        "strictScienceForms": {
+          "notation": [
+            "J"
+          ],
+          "prose": [
+            "joule",
+            "joules",
+            "joule (J)",
+            "joules (J)",
+            "J (joules)",
+            "the joule"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "elastic-energy unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "joules",
+        "short": "J",
         "steps": [
-          "Key idea: elastic-energy unit.",
-          "joules",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: joules"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "elastic-energy unit → joules"
+          "joule"
+        ]
       },
       "task": {
         "label": "EXPLAIN",
@@ -926,7 +960,7 @@
       "topicId": "phys-y9-p17",
       "topic": "Elastic potential energy",
       "format": "typed_short",
-      "prompt": "State the key physics fact about “elastic extension unit”.",
+      "prompt": "Give the SI unit of spring extension used in the elastic potential energy equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -936,27 +970,32 @@
           "metres, with extension squared in the energy equation"
         ],
         "totalMarks": 1,
-        "modelAnswer": "metres, with extension squared in the energy equation",
-        "reviewedEquivalents": [
-          "m",
-          "metres",
-          "meters"
-        ]
+        "modelAnswer": "m",
+        "strictScienceForms": {
+          "notation": [
+            "m"
+          ],
+          "prose": [
+            "metre",
+            "metres",
+            "meter",
+            "meters",
+            "metres, with extension squared in the energy equation",
+            "metre (m)",
+            "metres (m)",
+            "m (metres)"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "cue": "elastic extension unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "metres, with extension squared in the energy equation",
+        "short": "m",
         "steps": [
-          "Key idea: elastic extension unit.",
-          "metres, with extension squared in the energy equation",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: metres, with extension squared in the energy equation"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "elastic extension unit → metres, with extension squared in the energy equation"
+          "metre"
+        ]
       },
       "task": {
         "label": "SHORT ANSWER",
@@ -1008,7 +1047,7 @@
       "topicId": "phys-y9-p17",
       "topic": "Elastic potential energy",
       "format": "mark_points",
-      "prompt": "Define “elastic extension unit” precisely.",
+      "prompt": "Give the SI unit of spring extension used in the elastic potential energy equation.",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -1018,27 +1057,32 @@
           "metres, with extension squared in the energy equation"
         ],
         "totalMarks": 1,
-        "modelAnswer": "metres, with extension squared in the energy equation",
-        "reviewedEquivalents": [
-          "m",
-          "metres",
-          "meters"
-        ]
+        "modelAnswer": "m",
+        "strictScienceForms": {
+          "notation": [
+            "m"
+          ],
+          "prose": [
+            "metre",
+            "metres",
+            "meter",
+            "meters",
+            "metres, with extension squared in the energy equation",
+            "metre (m)",
+            "metres (m)",
+            "m (metres)"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "elastic extension unit"
+        "marks": 1
       },
       "feedback": {
-        "short": "metres, with extension squared in the energy equation",
+        "short": "m",
         "steps": [
-          "Key idea: elastic extension unit.",
-          "metres, with extension squared in the energy equation",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: metres, with extension squared in the energy equation"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "elastic extension unit → metres, with extension squared in the energy equation"
+          "metre"
+        ]
       },
       "task": {
         "label": "EXPLAIN",

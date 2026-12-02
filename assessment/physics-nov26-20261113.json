@@ -7158,7 +7158,13 @@
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "Add and divide the three results: (20 + 22 + 21) / 3. The mean temperature fall is 21°C."
+              "Add and divide the three results: (20 + 22 + 21) / 3. The mean temperature fall is 21°C.",
+              "(20+22+21)/3 = 21°C",
+              "(20+22+21)/3 = 21 degrees C",
+              "(20 + 22 + 21) / 3 = 63 / 3 = 21 °C",
+              "mean = (20 + 22 + 21) ÷ 3 = 21°C",
+              "(20+22+21)/3 = 21 degrees Celsius",
+              "The mean is (20 + 22 + 21) / 3 = 21°C."
             ],
             "points": [
               {
@@ -7205,7 +7211,13 @@
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "The temperature decrease is 80 - 60 = 20°C. Divide the temperature decrease by elapsed time, 20 / 10. The mean cooling rate is 2°C/min."
+              "The temperature decrease is 80 - 60 = 20°C. Divide the temperature decrease by elapsed time, 20 / 10. The mean cooling rate is 2°C/min.",
+              "80 - 60 = 20°C, 20 / 10 = 2°C/min",
+              "80 - 60 = 20°C. 20 ÷ 10 = 2 °C per min",
+              "80 - 60 = 20 degrees C; 20/10 = 2 degrees C/min",
+              "80 − 60 = 20 °C; 20 / 10 = 2 °C per minute",
+              "Temperature drop = 80 - 60 = 20°C. Rate = 20 / 10 = 2°C/min.",
+              "80-60=20, 20/10 = 2 degrees C per minute"
             ],
             "points": [
               {
@@ -7261,7 +7273,11 @@
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "Subtract the temperatures, 68.4 - 60.3. The difference is 8.1°C. Bubble wrap insulates better because it keeps the higher temperature."
+              "Subtract the temperatures, 68.4 - 60.3. The difference is 8.1°C. Bubble wrap insulates better because it keeps the higher temperature.",
+              "68.4 - 60.3 = 8.1 degrees C. Bubble wrap is the better insulator because it keeps the water at a higher temperature.",
+              "68.4 − 60.3 = 8.1°C; bubble wrap is better because the water stays hotter",
+              "68.4 - 60.3 = 8.1°C. Bubble wrap is better because the temperature stayed higher.",
+              "68.4 - 60.3 = 8.1 °C. Bubble wrap is the better insulator because the water stayed warmer."
             ],
             "points": [
               {
@@ -7307,7 +7323,7 @@
           "difficulty": 2,
           "format": "typed_rubric",
           "marks": 2,
-          "prompt": "On the RP2 graph, bubble-wrapped water cools from 80°C to 73.6°C by 5 minutes. Calculate the temperature fall and describe the implication. (2 marks)",
+          "prompt": "On the RP2 graph, bubble-wrapped water cools from 80°C to 73.6°C by 5 minutes. Calculate the temperature fall and state what happens to the thermal energy of the water. (2 marks)",
           "hint": "Use valid controlled variables, an accurately labelled graph and quantitative evidence when asked.",
           "examGuidance": {
             "strategy": "Award separate marks for fair method, measurement, calculation and evidence-based conclusion.",
@@ -7315,11 +7331,11 @@
           },
           "source": "Original November Year 9 Physics RP2 thermal insulation required-practical revision question; teacher includes these as possible assessment content.",
           "schoolExamStyle": true,
-          "modelAnswer": "The temperature fall is 80 - 73.6 = 6.4°C. The small fall shows bubble wrap slows cooling.",
+          "modelAnswer": "The temperature fall is 80 - 73.6 = 6.4°C. The water loses thermal energy over the five minutes.",
           "answer": {
             "mode": "chemistry_rubric",
             "accepted": [
-              "The temperature fall is 80 - 73.6 = 6.4°C. The small fall shows bubble wrap slows cooling."
+              "The temperature fall is 80 - 73.6 = 6.4°C. The water loses thermal energy over the five minutes."
             ],
             "points": [
               {
@@ -7332,13 +7348,16 @@
                 ]
               },
               {
-                "label": "The small fall shows bubble wrap slows cooling.",
+                "label": "The water loses thermal energy over the five minutes.",
                 "alternatives": [
-                  "The small fall shows bubble wrap slows cooling."
-                ],
+                  "The water loses thermal energy over the five minutes.",
+                "Thermal energy is transferred out of the water to the surroundings."
+              ],
                 "patterns": [
-                  "(?=.*(?:bubble wrap))(?=.*(?:slows))(?=.*(?:cool)).*"
-                ]
+                  "^\\s*(?:the )?water loses thermal energy(?: over the five minutes)?[.!]?\\s*$",
+                  "^\\s*thermal energy is transferred (?:out of|from) the water(?: to (?:the )?surroundings)?[.!]?\\s*$"
+                ],
+                "variants": []
               }
             ]
           },
@@ -7710,7 +7729,8 @@
                   "Read displaced water in a measuring cylinder; it equals rock volume."
                 ],
                 "patterns": [
-                  "(?=.*(?:measuring cylinder))(?=.*(?:volume)).*"
+                  "(?=.*(?:measuring cylinder))(?=.*(?:volume)).*",
+                  "^\\s*read displaced water in a measuring cylinder[.!]?\\s*$"
                 ]
               }
             ]

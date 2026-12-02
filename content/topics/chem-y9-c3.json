@@ -1891,7 +1891,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "crystallisation",
-          "crystallization"
+          "crystallization",
+          "crystallising",
+          "crystallisation (cooling a saturated solution)"
         ],
         "exactScienceResponse": true
       },
@@ -1925,7 +1927,14 @@
           "let it cool",
           "cool",
           "cool it",
-          "allow it to cool"
+          "allow it to cool",
+          "leave it to cool",
+          "let it cool and crystallise",
+          "stop heating and let it cool",
+          "leave it to cool and crystallise",
+          "let it cool rather than heating to dryness",
+          "do not heat it to dryness, let it cool",
+          "do not heat to complete dryness"
         ],
         "exactScienceResponse": true,
         "practiceFeedbackOnly": true
@@ -1951,32 +1960,46 @@
       "topicId": "chem-y9-c3",
       "topic": "Separation techniques — filtration and distillation",
       "format": "mark_points",
-      "prompt": "Define “avoiding complete dryness” precisely.",
+      "prompt": "Why should a solution of a heat-sensitive salt not be heated to complete dryness when preparing crystals?",
       "difficulty": 2,
       "status": "preview",
       "options": null,
       "answer": {
         "mode": "mark_points",
         "markPoints": [
-          "not heating some dissolved substances until all solvent is gone because heat may damage them"
+          "the salt may decompose if heated too strongly"
         ],
+        "modelAnswer": "the salt may decompose if heated too strongly",
         "totalMarks": 1,
-        "modelAnswer": "not heating some dissolved substances until all solvent is gone because heat may damage them"
+        "strictScienceForms": {
+          "notation": [],
+          "prose": [
+            "the salt may decompose if heated too strongly",
+            "the salt may decompose on heating",
+            "strong heating may decompose the salt",
+            "heating to dryness can cause thermal decomposition of the salt",
+            "the heat may damage or decompose the salt",
+            "the dissolved substance may decompose if heated to dryness",
+            "the salt may break down if heated too strongly",
+            "the salt may undergo thermal decomposition",
+            "to prevent thermal decomposition of the salt",
+            "to avoid decomposing the salt",
+            "the salt could decompose",
+            "it could decompose",
+            "the salt might decompose due to the heat"
+          ],
+          "compact": false
+        }
       },
       "stimulus": {
-        "marks": 1,
-        "term": "avoiding complete dryness"
+        "marks": 1
       },
       "feedback": {
-        "short": "not heating some dissolved substances until all solvent is gone because heat may damage them",
+        "short": "the salt may decompose if heated too strongly",
         "steps": [
-          "Key idea: avoiding complete dryness.",
-          "not heating some dissolved substances until all solvent is gone because heat may damage them",
-          "Use the number of marks to judge the number of distinct points needed. Credit each scientifically or grammatically correct point once.",
-          "Suggested answer: not heating some dissolved substances until all solvent is gone because heat may damage them"
-        ],
-        "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
-        "remember": "avoiding complete dryness → not heating some dissolved substances until all solvent is gone because heat may damage them"
+          "Concentrate the solution gently, then allow it to cool so crystals form.",
+          "Avoid excessive heating because a heat-sensitive salt may thermally decompose."
+        ]
       },
       "task": {
         "label": "EXPLAIN",
