@@ -1,6 +1,6 @@
 // Candidate-only immutable rotation. Not connected to production until technical acceptance.
 export const release = 'higher-150-20261129';
-export const sourceBankSHA256 = "3de2caea862cc2f370635781a384714957747eeec6bfde3c533c0ecae0627cd0";
+export const sourceBankSHA256 = "ac5c99ea839b4b7d5d4b1c0eb3ec08cb1427b14ad2a59b5a6e18699997278724";
 const sets = [
   [
     [
