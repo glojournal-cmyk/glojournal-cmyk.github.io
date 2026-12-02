@@ -17,8 +17,8 @@ export function DeviceSession({react,jsx,store,Quiz,today}){
       if(rows.length!==10)throw Error('This topic has fewer than ten eligible questions.');
       if(!active)return;
       const state=store.getState(), saved=state.daily?.find(t=>t.id===taskId);
-      if(fixture.started && (!saved?.batch6Fixture || saved.planDate!==day || saved.assignedTopic!==topic)){
-        throw Error('The original dated test task was not restored. Acceptance failed.');
+      if(fixture.started && (saved?.planDate!==day || saved.assignedTopic!==topic || saved.assignedSubject!=='latin' || Number(saved.target)!==10)){
+        throw Error('The dated task was not restored: '+JSON.stringify({day:saved?.planDate,topic:saved?.assignedTopic,target:saved?.target,progress:saved?.progress}));
       }
       if(!fixture.started){
         if((state.formalAttemptLog||[]).length || (state.xp||0)>0)throw Error('Learning history found. Use an empty test installation.');
@@ -38,8 +38,9 @@ export function DeviceSession({react,jsx,store,Quiz,today}){
   if(!items)return jsx('p',{children:'Opening Year 8 test assignment…'});
   // The native session owns scoring, draft persistence, completion and credit.
   if(!resume){
+    const complete=!!task?.done || (Number(task?.target)===10 && Number(task?.progress)>=10);
     const events=(store.getState().formalAttemptLog||[]).filter(e=>e.day===day&&e.dailyTaskId===taskId&&items.some(q=>q.id===e.questionId));
-    return jsx('section',{children:[jsx('h1',{children:'Saved Year 8 test task'}),jsx('p',{children:day+' · Daily progress '+(task?.progress||0)+'/10 · '+(task?.done?'Complete':'In progress')}),jsx('p',{children:'Saved formal attempts: '+events.length+' · Correct: '+events.filter(e=>e.correct).length}),jsx('button',{type:'button',disabled:!!task?.done,onClick:()=>setResume(true),children:'Open or resume questions'})]});
+    return jsx('section',{children:[jsx('h1',{children:'Saved Year 8 test task'}),jsx('p',{children:day+' · Daily progress '+(task?.progress||0)+'/10 · '+(complete?'Complete':'In progress')}),jsx('p',{children:'Saved formal attempts: '+events.length+' · Correct: '+events.filter(e=>e.correct).length}),jsx('button',{type:'button',disabled:complete,onClick:()=>setResume(true),children:'Open or resume questions'})]});
   }
   return jsx(Quiz,{items,subject:'latin',title:'Year 8 Latin device test',kicker:day,topicId:topic,size:10,fold:'latin',dailyTaskId:taskId,resumeMode:'standard',backHref:'/preview/year8-batch6/'});
 }
