@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -16,7 +17,7 @@ with sync_playwright() as browser, tempfile.TemporaryDirectory() as profile:
 
     def open_task(page, first=False):
         if first:
-            page.locator("#topic").select_option("la-y8-accusative-forms")
+            page.locator("#topic").select_option(os.environ["BATCH6_TOPIC"])
         page.locator("#start").click()
         try:
             page.get_by_role("heading", name="Saved Year 8 test task").wait_for(timeout=30000)
@@ -34,8 +35,12 @@ with sync_playwright() as browser, tempfile.TemporaryDirectory() as profile:
         question = card.get_attribute("data-question-id")
         assert question in rows and question not in seen, (i,question,seen)
         seen.append(question)
-        card.locator("input,textarea").first.fill(rows[question]["answer"]["accepted"][0])
-        card.get_by_role("button", name="Submit",exact=True).first.click()
+        answer=rows[question]["answer"]["accepted"][0]
+        if rows[question]["format"]=="mc_single":
+            card.get_by_role("button",name=answer,exact=True).click()
+        else:
+            card.locator("input,textarea").first.fill(answer)
+            card.get_by_role("button", name="Submit",exact=True).first.click()
         if i < 9:
             card.get_by_role("button", name="Next question",exact=True).click()
             page.wait_for_function("old=>document.querySelector('[data-question-id]')?.dataset.questionId!==old",arg=question)

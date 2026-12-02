@@ -36,7 +36,7 @@ let groups=0;
 for(const topic of new Set(candidates.map(q=>q.topicId))){
   const rows=candidates.filter(q=>q.topicId===topic&&q.subject==='latin').slice(0,10);
   if(rows.length!==10)continue;
-  const day='2026-12-02', taskId='y8-standard-a', subject='latin', mode='standard', year=8;
+  const day='2026-12-02', taskId='latin-standard', subject='latin', mode='standard', year=8;
   const task={id:taskId,planDate:day,assignedTopic:topic,assignedSubject:subject,assignedYear:year,target:10,progress:0,href:'/study/latin/practise?daily=1&locked=1&task='+taskId+'&year=8&mode=standard&topic='+topic};
   let state={today:day,daily:[task],dailyLog:{[day]:{tasks:[task]}}};
   const receipt={day,taskId,subject,year,mode,questions:rows,answers:rows.map(q=>({questionId:q.id,correct:true}))};

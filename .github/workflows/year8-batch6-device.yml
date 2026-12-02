@@ -10,6 +10,11 @@ permissions:
 jobs:
   rehearsal:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        topic: [la-y8-accusative-forms, la-y8-choose-the-complete-translation]
+    env:
+      BATCH6_TOPIC: ${{ matrix.topic }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

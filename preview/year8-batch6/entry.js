@@ -26,7 +26,7 @@ async function openEntry(){
     const now=new Date(), date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
     const fixture=existing||{topic:select.value,day:date};
     localStorage.setItem(key,JSON.stringify(fixture));
-    const query=new URLSearchParams({year:'8',mode:'standard',task:'y8-standard-a',locked:'1',daily:'1',topic:fixture.topic,batch6:'device'});
+    const query=new URLSearchParams({year:'8',mode:'standard',task:'latin-standard',locked:'1',daily:'1',topic:fixture.topic,batch6:'device'});
     location.assign('/study/latin/practise?'+query);
   };
 }

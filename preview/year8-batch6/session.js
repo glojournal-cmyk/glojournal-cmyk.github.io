@@ -2,7 +2,7 @@
 export function DeviceSession({react,jsx,store,Quiz,today}){
   const [items,setItems]=react.useState(null),[problem,setProblem]=react.useState('');
   const [resume,setResume]=react.useState(false);
-  const taskId='y8-standard-a', key='lux-batch6-device-fixture-v1';
+  const taskId='latin-standard', key='lux-batch6-device-fixture-v1';
   const fixture=JSON.parse(localStorage.getItem(key)||'null');
   const href=location.pathname+location.search;
   const topic=fixture?.topic, day=fixture?.day;
