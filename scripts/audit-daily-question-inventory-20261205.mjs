@@ -223,6 +223,12 @@ const compressedPron=bundleMap.get(pronunciationTopic).q;
 const coreSrc=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
 const norm=n=>new Function('return '+coreSrc.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
 const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=fs.readFileSync(p,'utf8');return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+const {replayConflictLoader}=await import('../qa-staging/daily-coverage/runtime-conflict-replay-20261205.mjs');
+const runtimeConflicts=await replayConflictLoader({inventory,conflicts,payloads,hash,markers,scopeOpen:read('tests/academic-qa-open-405-20261130.cases.json').scopeOpen||[]});
+save('runtime-conflict-replay.json',runtimeConflicts.rows);save('runtime-conflict-source-register.json',runtimeConflicts.resolved);save('runtime-conflict-zero-credit-preview.json',runtimeConflicts.preview);save('runtime-conflict-summary.json',runtimeConflicts.summary);
+console.log('RUNTIME_CONFLICT_REPLAY '+JSON.stringify(runtimeConflicts.summary));
+if(runtimeConflicts.summary.conflictIds!==conflicts.filter(r=>r.rawVariants>1).length||runtimeConflicts.summary.release!==0)throw Error('Conflict replay cardinality or release failure');
+if(process.env.LUX_CONFLICT_REPLAY_ONLY==='1')process.exit(0);
 const expected={
  'fr-y9-20260919-pronunciation-b45f96fd35be':{yes:['sh'],no:['ch','k','s'],reason:'French ch in chat is /ʃ/.'},
  'fr-y9-20260919-pronunciation-b7b2778d9cb6':{yes:['ny'],no:['g','n','ng'],reason:'gn in montagne represents /ɲ/, approximately ny.'},
