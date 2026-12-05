@@ -1,0 +1,47 @@
+{
+  "round": 6,
+  "sourcePackageSHA256": "c2962c953b8f131a2c2f2e309019e4b1397e57926139b9ee08b99d114797fcd8",
+  "originalLatinBankSHA256": "45ff8db09320bee60e2dc668de16d1173047c22e813ade571782541de0e92a98",
+  "revisedLatinBankSHA256": "827c768ccd286510dafdd72882d8e90759e335a35a5be7da355f407d6d87f244",
+  "rulesSHA256": "647890e3be93e08d9b3eaf5d5f45ce326ffd2ae02dceb36da4c189490445e344",
+  "revisions": [
+    "L8-B6-16-11",
+    "L8-B6-16-12",
+    "L8-B6-16-14",
+    "L8-B6-16-20",
+    "L8-B6-29-08",
+    "L8-B6-44-20",
+    "L8-R03-PROD-10"
+  ],
+  "latinItems": 1885,
+  "unchanged": 1878,
+  "revised": 7,
+  "newProvisionalRules": 5,
+  "manualOnly": [
+    "L8-B6-29-08",
+    "L8-B6-44-20"
+  ],
+  "newProbes": 74,
+  "recognition": {
+    "rules": 2886,
+    "probes": 30234,
+    "failures": 0,
+    "bindingChecks": 11084
+  },
+  "actualFileRuntime": {
+    "questionHashes": 2886,
+    "figureHashes": 107,
+    "probes": 5772,
+    "failures": 0
+  },
+  "browser": {
+    "prior452FixtureRun": 47509563347,
+    "completedJobs": 2,
+    "result": "PASS",
+    "fullRevisedPreview": "BLOCKED net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "physicalIPad": "NOT_VERIFIED"
+  },
+  "release": "HOLD",
+  "newDailyEligible": 0,
+  "qualification": "All seven applied in offline companion ZIP; no production import. Pending independent recheck; all seven guided/non-independent (explicit verb constraint conservatively reclassified). School source authenticity and taught scope unverified. No marks or learner data writes."
+}
