@@ -392,6 +392,7 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  const repairs=rehearseRemaining({plan:repairPlan,inventory:combinedInventory,payloads,markers:guardedMarkers});
  save('remaining-130-rehearsal.json',repairs.rows);save('remaining-130-rehearsal-summary.json',repairs.summary);
  console.log('REMAINING_REHEARSAL '+JSON.stringify(repairs.summary));
+ if(repairs.summary.rows!==130||repairs.summary.failures!==0||repairs.summary.release!==0)throw Error('Remaining repair rehearsal failed');
  for(const row of repairs.rows.filter(r=>r.status==='TEST_NEEDS_REVIEW'||r.status==='HOLD_MARK_TOTAL_OR_METHOD'))console.log('REMAINING_REPAIR_HOLD '+JSON.stringify({id:row.id,kind:row.kind,status:row.status,sourceTotal:row.sourceTotal,model:row.model,actualResults:row.actualResults,failures:row.failures}));
  if(process.env.LUX_AUDIT_TRIAGE_ONLY==='1')process.exit(0);
 
