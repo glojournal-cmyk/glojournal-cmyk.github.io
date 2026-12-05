@@ -12,7 +12,11 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const {cases,selfMarked,scopeOpen}=JSON.parse(read('tests/academic-qa-open-405-20261130.cases.json'));
 
 const core=read('assets/index-BLVOhKhN.core.js'),norm=n=>new Function('return '+core.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
-const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=read(p);return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+let markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=read(p);return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+if(process.env.LUX_AUDIT_GUARDED_MARKERS==='1'){
+ const {guardScienceMarker}=await import('../qa-staging/daily-coverage/science-denial-guard-20261205.mjs');
+ markers=markers.map(guardScienceMarker);
+}
 const app=read('assessment/app-v2.js'),hot=read('assessment/marking-hotfix-v3.js'),bio=read('assessment/biology-marking-20261003.js');
 const grade=new Function('window','state',app.slice(app.indexOf('function normal('),app.indexOf('function completeDescriptionQuestion('))+'\n'+hot+'\n'+bio+'\nreturn mark;')({}, {results:[]});
 const {modelMatch}=await import(new URL('assets/latin-oct17-bank.js',root));
