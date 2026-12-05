@@ -4,6 +4,9 @@ on:
     branches: [audit/daily-coverage-current-main-20261205]
     paths:
       - 'scripts/audit-current-main-v3-supply-20261205.mjs'
+      - 'assets/daily-tasks-v3-20261122.js'
+      - 'assets/daily-v3-standard-rotation-20261205.js'
+      - 'tests/daily-v3-standard-rotation-20261205.test.mjs'
       - '.github/workflows/current-main-v3-supply-audit-20261205.yml'
 permissions:
   contents: read
@@ -16,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test tests/daily-v3-standard-rotation-20261205.test.mjs tests/daily-v3-contract-20261122.test.mjs tests/daily-v3-academic-approved-20261122.test.mjs tests/daily-v3-pinned-practice-20261122.test.mjs tests/daily-v3-scoring-integrity-20261122.test.mjs
       - run: node scripts/audit-current-main-v3-supply-20261205.mjs
       - uses: actions/upload-artifact@v4
         if: always()
