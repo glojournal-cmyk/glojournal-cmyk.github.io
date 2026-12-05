@@ -1,6 +1,10 @@
 import {chromium, webkit, devices} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {V3_START_DATE} from '../assets/daily-tasks-v3-20261122.js';
+// Real-clock Home test: before the V3 go-live day the plan has 10 Daily tasks, from it 11.
+const londonToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const DAILY_TASKS=londonToday>=V3_START_DATE?11:10;
 
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:8777';
 const runs = [
@@ -85,7 +89,7 @@ for (const run of runs) {
     assert.ok(imageStatus.every(x=>x.ok),'missing Home art '+JSON.stringify(imageStatus.filter(x=>!x.ok)));
     const liveTasks=await page.locator('#lux-rpg-live-home .rpg-quests-live .rpg-task-live').count();
     const waiting=await page.locator('#lux-rpg-live-home .rpg-loading-live').count();
-    assert.ok(liveTasks===14 || waiting===1,'three school links and eleven Daily tasks or honest waiting state, no fake counts');
+    assert.ok(liveTasks===3+DAILY_TASKS || waiting===1,'three school links and '+DAILY_TASKS+' Daily tasks or honest waiting state, no fake counts');
     // Exercise ten real-format quests even when a fresh CI browser has no saved daily plan.
     await page.evaluate(() => {
       window.LuxHomeJourneyV2Logic.homeJourney = () => ({

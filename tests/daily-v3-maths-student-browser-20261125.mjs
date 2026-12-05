@@ -47,7 +47,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const daily=origin+'/study/maths/daily/';
 const planner='/assets/daily-tasks-v3-20261122.js';
-const day='2026-11-25';
+const day='2026-12-09';
 async function pageFor(context){
   const page=await context.newPage();
   await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
@@ -69,7 +69,7 @@ async function exercise(browser,score){
       return state.daily.find(t=>t.id==='maths-daily');
     },{planner,day});
     assert.equal(task.approvedQuestionIds?.length,10,JSON.stringify(task));
-    for(const query of ['?recover=2026-11-24','?qa=1','?assisted=1']){
+    for(const query of ['?recover=2026-12-08','?qa=1','?assisted=1']){
       await page.goto(daily+query);
       assert.ok(await page.locator('#formal-maths').isHidden());
     }

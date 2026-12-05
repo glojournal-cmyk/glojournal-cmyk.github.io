@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {selectDailyVocabulary,vocabularyQuestion} from '../assets/daily-vocab-20261003.js';
 import {year9DailyVocabulary} from '../assets/daily-vocab-y9-20261021.js';
+import {V3_START_DATE} from '../assets/daily-tasks-v3-20261122.js';
 
 const core=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
 const practice=fs.readFileSync('assets/study._subject.practise-D_PWgUd7.js','utf8');
@@ -51,7 +52,7 @@ for(const subject of ['latin','french']){
     const qs=selectDailyVocabulary({subject,items,year9Items,
       legacyVocabulary:vocabulary[subject],day,seed:day,seenCorrect:state.seenCorrect,ledger:state.ledger});
     assert.equal(qs.length,30,subject+' selected 30 words on round '+i);
-    const beforeV3=day<'2026-11-23';
+    const beforeV3=day<V3_START_DATE;
     assert.equal(qs.filter(q=>q._dailyYear9).length,beforeV3?3:10,
       subject+' Y9 quota must be 3 before V3 and 10 reviewed words in V3');
     assert.equal(qs.filter(q=>!q._dailyYear9).length,beforeV3?27:20,

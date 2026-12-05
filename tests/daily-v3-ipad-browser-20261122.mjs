@@ -25,7 +25,7 @@ const server=createServer((req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
-const day='2026-11-27',report=[];
+const day='2026-12-11',report=[];
 const watchedJSON = [
   {path:'/content/topics/chem-y9-c1.json',id:'chem-y9-c1',field:'topicId'},
   {path:'/content/topics/chem-y9-c3.json',id:'chem-y9-c3',field:'topicId'},
@@ -135,7 +135,7 @@ async function verifyStandardRotation(browser,events){
  const seen=new Set(),days=[];
  try{
    for(let i=0;i<8;i++){
-     const date=new Date(Date.UTC(2026,10,28+i,12)),day=date.toISOString().slice(0,10);
+     const date=new Date(Date.UTC(2026,11,12+i,12)),day=date.toISOString().slice(0,10);
      await page.clock.setFixedTime(date);
      await page.goto(base);
      await page.waitForFunction(day=>window.__luxStore?.getState().today===day&&
@@ -223,12 +223,12 @@ async function run(kind,browserType){
      window.__luxStore.getState().daily.some(t=>t.id==='languages-standard'),null,{timeout:25000});
    await page.waitForFunction(day=>window.__luxStore?.getState()?.dailyLog?.[day]?.total===11,day);
    assert.deepEqual(await page.evaluate(async()=>{
-     const date=new Date('2026-11-27T12:00:00Z');
+     const date=new Date('2026-12-11T12:00:00Z');
      const display=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',
        month:'2-digit',day:'2-digit'}).format(date);
      const stars=await import('/assets/star-map-state-20261004.js');
      return [display,stars.weekOf(date),window.LuxJourney.day(date)];
-   }),['11/27/2026','2026-11-23',day]);
+   }),['12/11/2026','2026-12-07',day]);
    await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
    const jsonResourceProbes=await probeJSON(page);
    const start=await page.evaluate(()=>({today:window.__luxStore.getState().today,
