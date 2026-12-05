@@ -56,7 +56,14 @@ test('Every approved ID resolves to the SAME unchanged source bank, correct key,
      }else{
        assert.ok(['typed_equivalent','typed_exact','controlled_translation','typed_short'].includes(item.format),group.ids[0]);
        assert.equal(item.answer.mode,'exact_or_equivalent',group.ids[0]);
-       if(t.subject==='french')assert.equal(item.answer.normalization?.ignoreFrenchDiacriticsForScore,true,group.ids[0]);
+       // Accent forgiveness is required, EXCEPT for a reviewed accent-sensitive item
+       // (e.g. a vs à) whose accepted answers contain no diacritics at all, so a
+       // missing accent can never be penalised there.
+       if(t.subject==='french'){
+         const sensitive=typeof item.answer.accentSensitive==='string'&&item.answer.accentSensitive.length>20&&
+           item.answer.accepted.every(v=>v.normalize('NFD')===v.normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+         assert.equal(item.answer.normalization?.ignoreFrenchDiacriticsForScore,sensitive?false:true,group.ids[0]);
+       }
      }
    }
  }
