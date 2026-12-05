@@ -1,0 +1,192 @@
+{
+  "runId": 47530689842,
+  "artifactId": 15936998701,
+  "inventoryOccurrences": 22917,
+  "uniqueIds": 21801,
+  "scenarioCandidates": 10130,
+  "strictReleased": 0,
+  "byScenarioReason": {
+    "HYPOTHETICAL_FINITE_KEY": 7692,
+    "HYPOTHETICAL_SCHEDULED_MATHS": 150,
+    "HYPOTHETICAL_VOCAB": 1234,
+    "HYPOTHETICAL_Y9_VOCAB_TAUGHT_NOT_VERIFIED": 1054,
+    "INACTIVE_REVIEW_OR_GUIDED": 5477,
+    "KNOWN_CURRICULUM_HOLD": 35,
+    "MARKING_RULE_REVIEW_REQUIRED": 2315,
+    "NONCANONICAL_OR_SPECIAL_SOURCE": 3181,
+    "SOURCE_OR_SCOPE_UNRESOLVED": 433,
+    "UNRESOLVED_DUPLICATE_VERSION": 1346
+  },
+  "scenarios": [
+    {
+      "mode": "prior",
+      "accuracy": 100,
+      "pool": 170,
+      "neverCount": 0,
+      "neverBySubject": {},
+      "duplicateAttempts": 0,
+      "snapshots": [
+        {
+          "days": 30,
+          "uniqueSeen": 170,
+          "coveragePct": 100,
+          "shortfall": 3295,
+          "daysFull": 0
+        },
+        {
+          "days": 90,
+          "uniqueSeen": 170,
+          "coveragePct": 100,
+          "shortfall": 9835,
+          "daysFull": 0
+        },
+        {
+          "days": 180,
+          "uniqueSeen": 170,
+          "coveragePct": 100,
+          "shortfall": 19645,
+          "daysFull": 0
+        },
+        {
+          "days": 365,
+          "uniqueSeen": 170,
+          "coveragePct": 100,
+          "shortfall": 39795,
+          "daysFull": 0
+        }
+      ]
+    },
+    {
+      "mode": "static",
+      "accuracy": 100,
+      "pool": 9220,
+      "neverCount": 4230,
+      "neverBySubject": {
+        "biology": 339,
+        "chemistry": 12,
+        "french": 2879,
+        "latin": 984,
+        "physics": 16
+      },
+      "duplicateAttempts": 0,
+      "snapshots": [
+        {
+          "days": 30,
+          "uniqueSeen": 2654,
+          "coveragePct": 28.79,
+          "shortfall": 370,
+          "daysFull": 0
+        },
+        {
+          "days": 90,
+          "uniqueSeen": 4205,
+          "coveragePct": 45.61,
+          "shortfall": 970,
+          "daysFull": 0
+        },
+        {
+          "days": 180,
+          "uniqueSeen": 4690,
+          "coveragePct": 50.87,
+          "shortfall": 1870,
+          "daysFull": 0
+        },
+        {
+          "days": 365,
+          "uniqueSeen": 4990,
+          "coveragePct": 54.12,
+          "shortfall": 3720,
+          "daysFull": 0
+        }
+      ]
+    },
+    {
+      "mode": "expanded",
+      "accuracy": 100,
+      "pool": 10130,
+      "neverCount": 3944,
+      "neverBySubject": {
+        "biology": 269,
+        "chemistry": 64,
+        "french": 2556,
+        "latin": 975,
+        "physics": 80
+      },
+      "duplicateAttempts": 0,
+      "snapshots": [
+        {
+          "days": 30,
+          "uniqueSeen": 2667,
+          "coveragePct": 26.33,
+          "shortfall": 370,
+          "daysFull": 0
+        },
+        {
+          "days": 90,
+          "uniqueSeen": 4727,
+          "coveragePct": 46.66,
+          "shortfall": 970,
+          "daysFull": 0
+        },
+        {
+          "days": 180,
+          "uniqueSeen": 5566,
+          "coveragePct": 54.95,
+          "shortfall": 1870,
+          "daysFull": 0
+        },
+        {
+          "days": 365,
+          "uniqueSeen": 6186,
+          "coveragePct": 61.07,
+          "shortfall": 3720,
+          "daysFull": 0
+        }
+      ]
+    },
+    {
+      "mode": "expanded",
+      "accuracy": 85,
+      "pool": 10130,
+      "neverCount": 4288,
+      "neverBySubject": {
+        "biology": 263,
+        "chemistry": 61,
+        "french": 2730,
+        "latin": 1134,
+        "physics": 100
+      },
+      "duplicateAttempts": 0,
+      "snapshots": [
+        {
+          "days": 30,
+          "uniqueSeen": 2721,
+          "coveragePct": 26.86,
+          "shortfall": 134,
+          "daysFull": 9
+        },
+        {
+          "days": 90,
+          "uniqueSeen": 4486,
+          "coveragePct": 44.28,
+          "shortfall": 265,
+          "daysFull": 30
+        },
+        {
+          "days": 180,
+          "uniqueSeen": 5257,
+          "coveragePct": 51.9,
+          "shortfall": 517,
+          "daysFull": 54
+        },
+        {
+          "days": 365,
+          "uniqueSeen": 5842,
+          "coveragePct": 57.67,
+          "shortfall": 1019,
+          "daysFull": 123
+        }
+      ]
+    }
+  ]
+}
