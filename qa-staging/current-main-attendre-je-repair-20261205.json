@@ -1,0 +1,36 @@
+{
+  "sourceSnapshot": "ca804cfe7f6681511684c65de290f8dfe8df5ad1",
+  "source": "content/topics/fr-y8-s06-present-tense.json",
+  "bankBlob": "2dffee53db304fd181d5b34854cf594f2c4c22a1",
+  "questionId": "fr-y8-src-frv3-06-0335-attendre-je",
+  "before": {
+    "accepted": [
+      "attends",
+      "je attends"
+    ]
+  },
+  "after": {
+    "accepted": [
+      "attends",
+      "j'attends"
+    ]
+  },
+  "reason": "First-person singular attends; je elides before vowel. Prompt accepts both bare form and subject+verb.",
+  "tests": {
+    "positive": [
+      "attends",
+      "j'attends",
+      "j’attends",
+      "J’ATTENDS"
+    ],
+    "negative": [
+      "je attends",
+      "attend",
+      "attendons",
+      "tu attends",
+      "j'attends; unrelated 987zx"
+    ]
+  },
+  "release": "HOLD",
+  "applyToLive": false
+}
