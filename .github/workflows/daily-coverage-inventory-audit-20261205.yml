@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/audit-daily-question-inventory-20261205.mjs'
       - 'qa-staging/daily-coverage/coverage-simulation-20261205.mjs'
+      - 'qa-staging/daily-coverage/eligibility-engine-20261205*'
       - '.github/workflows/daily-coverage-inventory-audit-20261205.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,7 @@ jobs:
           node scripts/audit-daily-question-inventory-20261205.mjs daily-coverage-output
           cat daily-coverage-output/summary.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: daily-coverage-inventory
           path: daily-coverage-output/
