@@ -1,0 +1,1391 @@
+{
+  "mode": "ISOLATED_AUTHOR_DRAFT",
+  "release": "HOLD",
+  "note": "New application variants; not independent concepts until semantic review. Some arithmetic and curriculum extensions need taught-scope verification.",
+  "rows": [
+    {
+      "sourceBankBlob": "3f4e089526641556cf16570c926a9f1756ac78c0",
+      "topicId": "bio-y9-b8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b8-qa20261205c-cube-sa-volume",
+        "conceptId": "bio-y9-b8-qa20261205c-cube-sa-volume-concept",
+        "topicId": "bio-y9-b8",
+        "topic": "Diffusion",
+        "format": "calculation",
+        "prompt": "A model cell is a cube of side 2 mm. Calculate its surface-area-to-volume ratio as a number in mm⁻¹. A number on its own will be read in mm⁻¹.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 3,
+          "units": [
+            "mm⁻¹",
+            "mm^-1",
+            "1/mm"
+          ],
+          "tolerance": 0,
+          "working": "Surface area = 6 × 2² = 24 mm²; volume = 2³ = 8 mm³; ratio = 3 mm⁻¹.",
+          "modelAnswer": "3 mm⁻¹",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Surface area = 6 × 2² = 24 mm²; volume = 2³ = 8 mm³; ratio = 3 mm⁻¹.",
+          "steps": [
+            "Surface area = 6 × 2² = 24 mm²; volume = 2³ = 8 mm³; ratio = 3 mm⁻¹."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Surface area = 6 × 2² = 24 mm²; volume = 2³ = 8 mm³; ratio = 3 mm⁻¹."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "3f4e089526641556cf16570c926a9f1756ac78c0",
+      "topicId": "bio-y9-b8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b8-qa20261205c-cube-scaling",
+        "conceptId": "bio-y9-b8-qa20261205c-cube-scaling-concept",
+        "topicId": "bio-y9-b8",
+        "topic": "Diffusion",
+        "format": "calculation",
+        "prompt": "A cube-shaped cell doubles its side length. By what factor does its surface-area-to-volume ratio change? Give new ratio divided by old ratio.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.5,
+          "units": [],
+          "tolerance": 0,
+          "working": "For a cube SA/V = 6/L. Doubling L halves the ratio.",
+          "modelAnswer": "0.5",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "For a cube SA/V = 6/L. Doubling L halves the ratio.",
+          "steps": [
+            "For a cube SA/V = 6/L. Doubling L halves the ratio."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "For a cube SA/V = 6/L. Doubling L halves the ratio."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "3f4e089526641556cf16570c926a9f1756ac78c0",
+      "topicId": "bio-y9-b8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b8-qa20261205c-gradient-data",
+        "conceptId": "bio-y9-b8-qa20261205c-gradient-data-concept",
+        "topicId": "bio-y9-b8",
+        "topic": "Diffusion",
+        "format": "calculation",
+        "prompt": "Two identical membranes have concentration differences of 8 and 2 arbitrary units across the same thickness. Assuming rate is proportional to concentration difference, by what factor is the net diffusion rate through the first membrane greater?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 4,
+          "units": [],
+          "tolerance": 0,
+          "working": "8 ÷ 2 = 4.",
+          "modelAnswer": "4",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "8 ÷ 2 = 4.",
+          "steps": [
+            "8 ÷ 2 = 4."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "8 ÷ 2 = 4."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "3f4e089526641556cf16570c926a9f1756ac78c0",
+      "topicId": "bio-y9-b8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b8-qa20261205c-equilibrium-motion",
+        "conceptId": "bio-y9-b8-qa20261205c-equilibrium-motion-concept",
+        "topicId": "bio-y9-b8",
+        "topic": "Diffusion",
+        "format": "typed_exact",
+        "prompt": "Two compartments have equal concentrations of a freely diffusing solute at equilibrium. Do individual solute particles stop moving? Answer yes or no.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "no",
+            "no they do not"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Random motion continues, but net diffusion is zero.",
+          "steps": [
+            "Random motion continues, but net diffusion is zero."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Random motion continues, but net diffusion is zero."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1be25cf47ada791d881f0e09c410f70322e2338c",
+      "topicId": "bio-y9-b9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b9-qa20261205c-mass-change-comparison",
+        "conceptId": "bio-y9-b9-qa20261205c-mass-change-comparison-concept",
+        "topicId": "bio-y9-b9",
+        "topic": "Osmosis and Required Practical 3",
+        "format": "typed_exact",
+        "prompt": "Potato sample A gains 0.3 g from an initial 2 g; sample B gains 0.4 g from an initial 4 g. Which has the greater percentage mass gain?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "A",
+            "sample A"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A gains 15%; B gains 10%.",
+          "steps": [
+            "A gains 15%; B gains 10%."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "A gains 15%; B gains 10%."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1be25cf47ada791d881f0e09c410f70322e2338c",
+      "topicId": "bio-y9-b9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b9-qa20261205c-mass-gain-from-percent",
+        "conceptId": "bio-y9-b9-qa20261205c-mass-gain-from-percent-concept",
+        "topicId": "bio-y9-b9",
+        "topic": "Osmosis and Required Practical 3",
+        "format": "calculation",
+        "prompt": "A potato cylinder initially has mass 6 g. Its mass increases by 10%. Calculate its final mass. A number on its own will be read in g.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 6.6,
+          "units": [
+            "g",
+            "grams"
+          ],
+          "tolerance": 0,
+          "working": "Final mass = 6 × 1.10 = 6.6 g.",
+          "modelAnswer": "6.6 g",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Final mass = 6 × 1.10 = 6.6 g.",
+          "steps": [
+            "Final mass = 6 × 1.10 = 6.6 g."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Final mass = 6 × 1.10 = 6.6 g."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1be25cf47ada791d881f0e09c410f70322e2338c",
+      "topicId": "bio-y9-b9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b9-qa20261205c-blotting-bias",
+        "conceptId": "bio-y9-b9-qa20261205c-blotting-bias-concept",
+        "topicId": "bio-y9-b9",
+        "topic": "Osmosis and Required Practical 3",
+        "format": "typed_exact",
+        "prompt": "A student leaves droplets of external solution on a potato cylinder when measuring its final mass. Will the recorded final mass be too high or too low?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "too high",
+            "high",
+            "overestimated"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The droplets add mass that does not belong to the tissue.",
+          "steps": [
+            "The droplets add mass that does not belong to the tissue."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "The droplets add mass that does not belong to the tissue."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022364e73febeff0bc294dca6b789ec4794a2dde",
+      "topicId": "bio-y9-b10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b10-qa20261205c-root-mineral-direction",
+        "conceptId": "bio-y9-b10-qa20261205c-root-mineral-direction-concept",
+        "topicId": "bio-y9-b10",
+        "topic": "Active transport",
+        "format": "typed_exact",
+        "prompt": "Mineral ion concentration is 12 units inside a root hair cell and 3 units outside it. Ions continue entering against their gradient. Name the process responsible.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "active transport"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The ions enter from a lower to a higher concentration, requiring energy.",
+          "steps": [
+            "The ions enter from a lower to a higher concentration, requiring energy."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "The ions enter from a lower to a higher concentration, requiring energy."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022364e73febeff0bc294dca6b789ec4794a2dde",
+      "topicId": "bio-y9-b10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b10-qa20261205c-intestinal-gradient",
+        "conceptId": "bio-y9-b10-qa20261205c-intestinal-gradient-concept",
+        "topicId": "bio-y9-b10",
+        "topic": "Active transport",
+        "format": "typed_exact",
+        "prompt": "Glucose concentration in the intestinal contents is lower than inside an absorbing cell. Which process can move glucose into that cell against its gradient?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "active transport"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Active transport can move solute against its concentration gradient.",
+          "steps": [
+            "Active transport can move solute against its concentration gradient."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Active transport can move solute against its concentration gradient."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022364e73febeff0bc294dca6b789ec4794a2dde",
+      "topicId": "bio-y9-b10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b10-qa20261205c-energy-inhibitor",
+        "conceptId": "bio-y9-b10-qa20261205c-energy-inhibitor-concept",
+        "topicId": "bio-y9-b10",
+        "topic": "Active transport",
+        "format": "typed_exact",
+        "prompt": "A treatment reduces the ATP available to a cell. With all other conditions unchanged, would the maximum rate of ATP-dependent active transport be expected to increase or decrease?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "decrease",
+            "decreases"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Less available ATP limits energy-dependent transport.",
+          "steps": [
+            "Less available ATP limits energy-dependent transport."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Less available ATP limits energy-dependent transport."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022364e73febeff0bc294dca6b789ec4794a2dde",
+      "topicId": "bio-y9-b10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b10-qa20261205c-water-selectivity",
+        "conceptId": "bio-y9-b10-qa20261205c-water-selectivity-concept",
+        "topicId": "bio-y9-b10",
+        "topic": "Active transport",
+        "format": "typed_exact",
+        "prompt": "A membrane permits water through but not a dissolved solute. Only water moves between solutions in response to a water concentration gradient. Name this process.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "osmosis"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Osmosis is the net movement of water through a partially permeable membrane.",
+          "steps": [
+            "Osmosis is the net movement of water through a partially permeable membrane."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Osmosis is the net movement of water through a partially permeable membrane."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ff44ef15c4eba599b9118cfecb40cebb281dda33",
+      "topicId": "bio-y9-b11",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b11-qa20261205c-aerobic-product-test",
+        "conceptId": "bio-y9-b11-qa20261205c-aerobic-product-test-concept",
+        "topicId": "bio-y9-b11",
+        "topic": "Aerobic and anaerobic respiration",
+        "format": "typed_exact",
+        "prompt": "In a model of aerobic respiration, the two chemical products are water and a gas. Which gas is produced?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "carbon dioxide",
+            "CO2",
+            "CO₂"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Complete aerobic respiration of glucose produces carbon dioxide and water.",
+          "steps": [
+            "Complete aerobic respiration of glucose produces carbon dioxide and water."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Complete aerobic respiration of glucose produces carbon dioxide and water."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ff44ef15c4eba599b9118cfecb40cebb281dda33",
+      "topicId": "bio-y9-b11",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b11-qa20261205c-yeast-gas",
+        "conceptId": "bio-y9-b11-qa20261205c-yeast-gas-concept",
+        "topicId": "bio-y9-b11",
+        "topic": "Aerobic and anaerobic respiration",
+        "format": "typed_exact",
+        "prompt": "During anaerobic respiration in yeast, which gas causes bread dough to rise?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "carbon dioxide",
+            "CO2",
+            "CO₂"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Fermentation produces ethanol and carbon dioxide.",
+          "steps": [
+            "Fermentation produces ethanol and carbon dioxide."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Fermentation produces ethanol and carbon dioxide."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ff44ef15c4eba599b9118cfecb40cebb281dda33",
+      "topicId": "bio-y9-b11",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b11-qa20261205c-energy-per-glucose",
+        "conceptId": "bio-y9-b11-qa20261205c-energy-per-glucose-concept",
+        "topicId": "bio-y9-b11",
+        "topic": "Aerobic and anaerobic respiration",
+        "format": "typed_exact",
+        "prompt": "For equal amounts of glucose used, which process transfers more energy: aerobic respiration or anaerobic respiration in muscle?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "aerobic respiration",
+            "aerobic"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Glucose is more completely broken down in aerobic respiration.",
+          "steps": [
+            "Glucose is more completely broken down in aerobic respiration."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Glucose is more completely broken down in aerobic respiration."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "bfc2bf45fe4edb1005d9fd12306d70dc28d0e35e",
+      "topicId": "bio-y9-b12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b12-qa20261205c-ventilation-volume",
+        "conceptId": "bio-y9-b12-qa20261205c-ventilation-volume-concept",
+        "topicId": "bio-y9-b12",
+        "topic": "Response to exercise",
+        "format": "calculation",
+        "prompt": "At rest, a person breathes 12 times per minute with a volume of 0.5 dm³ per breath. Calculate the total volume inhaled per minute. A number on its own will be read in dm³/min.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 6,
+          "units": [
+            "dm³/min",
+            "dm3/min",
+            "dm³ per minute"
+          ],
+          "tolerance": 0,
+          "working": "12 × 0.5 = 6 dm³/min.",
+          "modelAnswer": "6 dm³/min",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "12 × 0.5 = 6 dm³/min.",
+          "steps": [
+            "12 × 0.5 = 6 dm³/min."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "12 × 0.5 = 6 dm³/min."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "bfc2bf45fe4edb1005d9fd12306d70dc28d0e35e",
+      "topicId": "bio-y9-b12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b12-qa20261205c-ventilation-comparison",
+        "conceptId": "bio-y9-b12-qa20261205c-ventilation-comparison-concept",
+        "topicId": "bio-y9-b12",
+        "topic": "Response to exercise",
+        "format": "calculation",
+        "prompt": "During exercise, breathing frequency doubles and the volume of air per breath triples. By what factor does the total volume breathed per minute increase?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 6,
+          "units": [],
+          "tolerance": 0,
+          "working": "2 × 3 = 6.",
+          "modelAnswer": "6",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "2 × 3 = 6.",
+          "steps": [
+            "2 × 3 = 6."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "2 × 3 = 6."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "bfc2bf45fe4edb1005d9fd12306d70dc28d0e35e",
+      "topicId": "bio-y9-b12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b12-qa20261205c-blood-flow-cargo",
+        "conceptId": "bio-y9-b12-qa20261205c-blood-flow-cargo-concept",
+        "topicId": "bio-y9-b12",
+        "topic": "Response to exercise",
+        "format": "typed_exact",
+        "prompt": "Which gas produced by aerobic respiration is carried away from exercising muscles by the blood?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "carbon dioxide",
+            "CO2",
+            "CO₂"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Carbon dioxide is a product of aerobic respiration.",
+          "steps": [
+            "Carbon dioxide is a product of aerobic respiration."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Carbon dioxide is a product of aerobic respiration."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "bfc2bf45fe4edb1005d9fd12306d70dc28d0e35e",
+      "topicId": "bio-y9-b12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b12-qa20261205c-oxygen-shortfall",
+        "conceptId": "bio-y9-b12-qa20261205c-oxygen-shortfall-concept",
+        "topicId": "bio-y9-b12",
+        "topic": "Response to exercise",
+        "format": "typed_exact",
+        "prompt": "During vigorous exercise, some muscle cells cannot obtain enough oxygen to meet their energy demand. Name the form of respiration that can continue without oxygen.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "anaerobic respiration",
+            "anaerobic"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Anaerobic respiration in muscles does not require oxygen.",
+          "steps": [
+            "Anaerobic respiration in muscles does not require oxygen."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Anaerobic respiration in muscles does not require oxygen."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "bfc2bf45fe4edb1005d9fd12306d70dc28d0e35e",
+      "topicId": "bio-y9-b12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b12-qa20261205c-recovery-transport",
+        "conceptId": "bio-y9-b12-qa20261205c-recovery-transport-concept",
+        "topicId": "bio-y9-b12",
+        "topic": "Response to exercise",
+        "format": "typed_exact",
+        "prompt": "After vigorous exercise, lactate is transported from muscle to the liver. Which fluid transports it around the body?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "blood",
+            "the blood"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Blood carries lactate from the muscles to the liver.",
+          "steps": [
+            "Blood carries lactate from the muscles to the liver."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Blood carries lactate from the muscles to the liver."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "11437f9ac97a29e5c373f6812d43085ed23f8117",
+      "topicId": "bio-y9-b13",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b13-qa20261205c-lipid-building",
+        "conceptId": "bio-y9-b13-qa20261205c-lipid-building-concept",
+        "topicId": "bio-y9-b13",
+        "topic": "Metabolism",
+        "format": "typed_exact",
+        "prompt": "A cell combines glycerol with fatty acids. Which class of biological molecules is being formed?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "lipids",
+            "lipid",
+            "fats"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Glycerol and fatty acids are used to form lipids.",
+          "steps": [
+            "Glycerol and fatty acids are used to form lipids."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Glycerol and fatty acids are used to form lipids."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "11437f9ac97a29e5c373f6812d43085ed23f8117",
+      "topicId": "bio-y9-b13",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b13-qa20261205c-urea-product",
+        "conceptId": "bio-y9-b13-qa20261205c-urea-product-concept",
+        "topicId": "bio-y9-b13",
+        "topic": "Metabolism",
+        "format": "typed_exact",
+        "prompt": "Excess amino acids are broken down in the liver. Name the nitrogen-containing waste product formed for excretion.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "urea"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Nitrogen from excess amino acids is converted to urea in the liver.",
+          "steps": [
+            "Nitrogen from excess amino acids is converted to urea in the liver."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Nitrogen from excess amino acids is converted to urea in the liver."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "11437f9ac97a29e5c373f6812d43085ed23f8117",
+      "topicId": "bio-y9-b13",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b13-qa20261205c-nitrate-protein",
+        "conceptId": "bio-y9-b13-qa20261205c-nitrate-protein-concept",
+        "topicId": "bio-y9-b13",
+        "topic": "Metabolism",
+        "format": "typed_exact",
+        "prompt": "A plant has ample glucose but insufficient nitrate ions. Which element needed for making amino acids is in short supply?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "nitrogen",
+            "N"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Nitrate ions provide nitrogen for amino acid production.",
+          "steps": [
+            "Nitrate ions provide nitrogen for amino acid production."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Nitrate ions provide nitrogen for amino acid production."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "11437f9ac97a29e5c373f6812d43085ed23f8117",
+      "topicId": "bio-y9-b13",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b13-qa20261205c-anabolism-example",
+        "conceptId": "bio-y9-b13-qa20261205c-anabolism-example-concept",
+        "topicId": "bio-y9-b13",
+        "topic": "Metabolism",
+        "format": "typed_exact",
+        "prompt": "A cell joins many amino acids to form a protein. Does the reaction build up or break down a larger molecule?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "build up",
+            "builds up",
+            "build",
+            "building up"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Protein synthesis builds larger molecules from smaller subunits.",
+          "steps": [
+            "Protein synthesis builds larger molecules from smaller subunits."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Protein synthesis builds larger molecules from smaller subunits."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "11437f9ac97a29e5c373f6812d43085ed23f8117",
+      "topicId": "bio-y9-b13",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b13-qa20261205c-metabolism-energy-source",
+        "conceptId": "bio-y9-b13-qa20261205c-metabolism-energy-source-concept",
+        "topicId": "bio-y9-b13",
+        "topic": "Metabolism",
+        "format": "typed_exact",
+        "prompt": "Which cellular process transfers energy that can be used to drive other metabolic reactions?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "respiration",
+            "cellular respiration"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Respiration transfers energy for metabolic processes.",
+          "steps": [
+            "Respiration transfers energy for metabolic processes."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Respiration transfers energy for metabolic processes."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "46608efa1d2800de46b0fbf7f7b1afd3c24485e0",
+      "topicId": "bio-y9-b14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b14-qa20261205c-oxygen-coefficient",
+        "conceptId": "bio-y9-b14-qa20261205c-oxygen-coefficient-concept",
+        "topicId": "bio-y9-b14",
+        "topic": "Photosynthesis",
+        "format": "calculation",
+        "prompt": "In the balanced photosynthesis equation 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂, how many oxygen molecules are produced per glucose molecule?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 6,
+          "units": [],
+          "tolerance": 0,
+          "working": "The coefficient ratio O₂ to glucose is 6:1.",
+          "modelAnswer": "6",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The coefficient ratio O₂ to glucose is 6:1.",
+          "steps": [
+            "The coefficient ratio O₂ to glucose is 6:1."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "The coefficient ratio O₂ to glucose is 6:1."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "46608efa1d2800de46b0fbf7f7b1afd3c24485e0",
+      "topicId": "bio-y9-b14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b14-qa20261205c-carbon-source",
+        "conceptId": "bio-y9-b14-qa20261205c-carbon-source-concept",
+        "topicId": "bio-y9-b14",
+        "topic": "Photosynthesis",
+        "format": "typed_exact",
+        "prompt": "The carbon atoms in glucose made during photosynthesis originally come from which gas?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "carbon dioxide",
+            "CO2",
+            "CO₂"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Carbon dioxide provides the carbon incorporated into glucose.",
+          "steps": [
+            "Carbon dioxide provides the carbon incorporated into glucose."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Carbon dioxide provides the carbon incorporated into glucose."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "46608efa1d2800de46b0fbf7f7b1afd3c24485e0",
+      "topicId": "bio-y9-b14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b14-qa20261205c-photosynthesis-dark",
+        "conceptId": "bio-y9-b14-qa20261205c-photosynthesis-dark-concept",
+        "topicId": "bio-y9-b14",
+        "topic": "Photosynthesis",
+        "format": "typed_exact",
+        "prompt": "A healthy green plant is kept briefly in complete darkness. Which process immediately lacks its required light energy source: photosynthesis or aerobic respiration?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "photosynthesis"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Photosynthesis requires light energy; aerobic respiration does not.",
+          "steps": [
+            "Photosynthesis requires light energy; aerobic respiration does not."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Photosynthesis requires light energy; aerobic respiration does not."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "5dc63840e4ac7acf7db46a550295ab50cfdabce9",
+      "topicId": "bio-y9-b15",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b15-qa20261205c-inverse-square",
+        "conceptId": "bio-y9-b15-qa20261205c-inverse-square-concept",
+        "topicId": "bio-y9-b15",
+        "topic": "Rate of photosynthesis and Required Practical 6",
+        "format": "calculation",
+        "prompt": "Assuming a point light source and negligible background light, a lamp is moved from 10 cm to 20 cm from a plant. What fraction of the original light intensity reaches the plant? Give a decimal.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.25,
+          "units": [],
+          "tolerance": 0,
+          "working": "Intensity is proportional to 1/d²; (10/20)² = 0.25.",
+          "modelAnswer": "0.25",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Intensity is proportional to 1/d²; (10/20)² = 0.25.",
+          "steps": [
+            "Intensity is proportional to 1/d²; (10/20)² = 0.25."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Intensity is proportional to 1/d²; (10/20)² = 0.25."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "5dc63840e4ac7acf7db46a550295ab50cfdabce9",
+      "topicId": "bio-y9-b15",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b15-qa20261205c-gas-volume-reliability",
+        "conceptId": "bio-y9-b15-qa20261205c-gas-volume-reliability-concept",
+        "topicId": "bio-y9-b15",
+        "topic": "Rate of photosynthesis and Required Practical 6",
+        "format": "typed_exact",
+        "prompt": "Two trials produce 20 bubbles each, but bubble sizes differ. Which measurement better estimates the oxygen produced: bubble count or collected gas volume?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "collected gas volume",
+            "gas volume",
+            "volume",
+            "volume of gas"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Bubble count ignores variations in bubble size.",
+          "steps": [
+            "Bubble count ignores variations in bubble size."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Bubble count ignores variations in bubble size."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "5dc63840e4ac7acf7db46a550295ab50cfdabce9",
+      "topicId": "bio-y9-b15",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b15-qa20261205c-temperature-confound",
+        "conceptId": "bio-y9-b15-qa20261205c-temperature-confound-concept",
+        "topicId": "bio-y9-b15",
+        "topic": "Rate of photosynthesis and Required Practical 6",
+        "format": "typed_exact",
+        "prompt": "In an investigation of lamp distance, moving the lamp closer also warms the water. Which variable needs to be controlled to isolate the effect of light intensity?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "temperature",
+            "water temperature"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Temperature can affect the rate of photosynthesis independently of light intensity.",
+          "steps": [
+            "Temperature can affect the rate of photosynthesis independently of light intensity."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Temperature can affect the rate of photosynthesis independently of light intensity."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "8e64e0989a31aa78abbf1cfb187a66116f18e1ac",
+      "topicId": "bio-y9-b16",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b16-qa20261205c-starch-storage-osmosis",
+        "conceptId": "bio-y9-b16-qa20261205c-starch-storage-osmosis-concept",
+        "topicId": "bio-y9-b16",
+        "topic": "Uses of glucose from photosynthesis",
+        "format": "typed_exact",
+        "prompt": "A plant converts many soluble glucose molecules into insoluble starch for storage. Is starch soluble or insoluble in cold water?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "insoluble"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Insoluble starch has little direct osmotic effect compared with soluble glucose.",
+          "steps": [
+            "Insoluble starch has little direct osmotic effect compared with soluble glucose."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Insoluble starch has little direct osmotic effect compared with soluble glucose."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "8e64e0989a31aa78abbf1cfb187a66116f18e1ac",
+      "topicId": "bio-y9-b16",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true,
+      "question": {
+        "id": "bio-y9-b16-qa20261205c-seed-energy-store",
+        "conceptId": "bio-y9-b16-qa20261205c-seed-energy-store-concept",
+        "topicId": "bio-y9-b16",
+        "topic": "Uses of glucose from photosynthesis",
+        "format": "typed_exact",
+        "prompt": "A seed accumulates oil made from products of photosynthesis. To which class of biological molecules does this stored oil belong?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "lipids",
+            "lipid",
+            "fats"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Plant oils are lipids.",
+          "steps": [
+            "Plant oils are lipids."
+          ],
+          "commonError": "Check the requested quantity and the stated conditions.",
+          "remember": "Plant oils are lipids."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    }
+  ]
+}
