@@ -238,3 +238,64 @@ save('eligibility-fixture-tests.json',{exitCode:fixture.status,stdout:fixture.st
 console.log('ELIGIBILITY_FIXTURES '+JSON.stringify({exitCode:fixture.status,stdout:fixture.stdout,stderr:fixture.stderr}));
 if(fixture.status!==0)throw Error('Eligibility fixture failure');
 if(regression.status!==0)throw Error('Existing marking regression failed');
+
+ // Prior review intake: exact bank/ID/key checks, fresh production-marker probes,
+ // and distinct release gates. Never convert an assistant review into external signoff.
+ const prior=read('qa-staging/daily-coverage/pr306-review-evidence-snapshot-20261205.json');
+ const gitBlob=s=>createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
+ const scopeOpen=new Set(read('tests/academic-qa-open-405-20261130.cases.json').scopeOpen||[]);
+ const mappedReview=[],intakeEvidence=[],resolvedForIntake=[];
+ for(const t of prior.groups){
+  const source='content/topics/'+t.topicId+'.json';
+  const content=fs.existsSync(source)?fs.readFileSync(source,'utf8'):null;
+  const bank=content?JSON.parse(content):null;
+  const blob=content?gitBlob(content):null;
+  for(const c of t.concepts)for(const id of c.ids){
+   const matches=(bank?.questions||[]).filter(q=>q.id===id);
+   const q=matches.length===1?matches[0]:null;
+   const inv=(idGroups.get(id)||[]).filter(z=>z.source===source);
+   const row=inv.length===1?inv[0]:null;
+   const sameBank=blob===t.bankSourceSha;
+   const identity=!!q&&!!row&&bank.subject===t.subject&&Number(bank.year)===t.year&&q.conceptId===c.conceptId&&q.format===c.format;
+   const keyMatches=!!q&&Array.isArray(q.answer?.accepted)&&q.answer.accepted.includes(c.expectedAnswer);
+   const formal=!!q&&row?.active===true&&row.formal===true&&q.status==='enabled'&&q.answer?.reviewOnly!==true&&q.answer?.practiceFeedbackOnly!==true;
+   const runtimeSource=!!row&&!(t.topicId.includes('20260919')&&bundleMap.has(t.topicId))&&!(deltaMap.get(t.topicId)?.questions||[]).some(z=>z.id===id)&&!releasedMap.has(t.topicId);
+   const eligibleForProbe=identity&&keyMatches&&formal;
+   let trials=[];
+   if(eligibleForProbe){
+    const positive=[c.expectedAnswer];
+    const negative=['','unrelated answer 987zx',...(q.format==='mc_single'?(q.options||[]).filter(v=>v!==c.expectedAnswer):[])];
+    trials=[...positive.map(answer=>({answer,expected:true})),...negative.map(answer=>({answer,expected:false}))].flatMap(a=>markers.map((m,i)=>{try{const v=m(q,a.answer,t.subject,{});return {...a,marker:i,correct:v.ok===true&&!v.reviewOnly&&(v.score||0)>=(v.total||1)};}catch(e){return {...a,marker:i,error:e.message,correct:null};}}));
+   }
+   const failures=trials.filter(z=>z.correct!==z.expected);
+   const verdict=!row||!q?'MISSING_OR_AMBIGUOUS_ID':!identity?'IDENTITY_MISMATCH':!sameBank?'BANK_VERSION_CHANGED_REVIEW_REQUIRED':!keyMatches?'KEY_MISMATCH':!formal?'NOT_FORMAL':scopeOpen.has(id)?'KNOWN_SCOPE_HOLD':failures.length?'MARKING_PROBE_FAILED':'EXACT_PRIOR_REVIEW_MATCH';
+   const ref=prior.sourceCommit+':'+prior.sourcePath+'#'+id;
+   mappedReview.push({id,subject:t.subject,year:t.year,topicId:t.topicId,source,approvedBankBlob:t.bankSourceSha,currentBankBlob:blob,sameBank,identity,keyMatches,formal,runtimeSource,knownScopeHold:scopeOpen.has(id),verdict,priorAcademic:t.academicQA,priorTaught:t.taughtVerified,teacherSource:t.teacherSource,reviewRef:ref,trials:trials.length,failures,payloadSHA256:row?.payloadSHA256||null});
+   if(row&&verdict==='EXACT_PRIOR_REVIEW_MATCH'){
+    const proof={id,source,payloadSHA256:row.payloadSHA256,sourceSHA256:row.sourceSHA256,subject:row.subject,year:row.year,topicId:row.topicId,conceptId:row.conceptId,academic:'PRIOR_ASSISTANT_SOURCE_REVIEW_PASS',academicRef:ref,reviewer:'Prior assistant-performed review; external second specialist not established',independent:false,curriculum:t.taughtVerified?'CONFIRMED_TAUGHT':'UNVERIFIED',curriculumRef:c.sourceRef||t.teacherSource,marking:'AUTOMATED_VERIFIED',markingRef:'Current two production marker targeted probes',manualReview:false,assisted:false,routes:[],runtime:'UNVERIFIED',routeRef:null};
+    intakeEvidence.push(proof);
+    // Source loader resolution is not end-to-end route acceptance.
+    if(runtimeSource)resolvedForIntake.push(row);
+   }
+  }
+ }
+ const intakeClassified=classifyEligibility(inventory,intakeEvidence,{resolvedSources:resolvedForIntake,conflictingIds:priorityConflicts.map(r=>r.id)});
+ const intakeKeys=new Set(intakeEvidence.map(r=>JSON.stringify([r.id,r.source,r.payloadSHA256])));
+ const intakeResults=intakeClassified.filter(r=>intakeKeys.has(JSON.stringify([r.id,r.source,r.payloadSHA256])));
+ const intakeSummary={priorRows:mappedReview.length,uniqueIds:new Set(mappedReview.map(r=>r.id)).size,byVerdict:countBy(mappedReview,r=>r.verdict),bySubject:countBy(mappedReview,r=>r.subject),exactBySubject:countBy(mappedReview.filter(r=>r.verdict==='EXACT_PRIOR_REVIEW_MATCH'),r=>r.subject),freshProbes:mappedReview.reduce((n,r)=>n+r.trials,0),probeFailures:mappedReview.reduce((n,r)=>n+r.failures.length,0),evidenceImported:intakeEvidence.length,sourceResolved:resolvedForIntake.length,gateReasons:countBy(intakeResults,r=>r.eligibilityReason),newlyReleased:intakeClassified.filter(r=>r.eligibility==='ELIGIBLE').length,qualification:prior.qualification};
+ save('prior-review-intake.json',mappedReview);save('prior-review-evidence.json',intakeEvidence);save('prior-review-intake-summary.json',intakeSummary);save('prior-review-gate-results.json',intakeResults);
+ console.log('PRIOR_REVIEW_INTAKE '+JSON.stringify(intakeSummary));
+ console.log('PRIOR_REVIEW_BANK_DRIFT '+JSON.stringify([...new Set(mappedReview.filter(r=>!r.sameBank).map(r=>r.topicId))]));
+ // Year 8 Batch 6 is a separate device-preview bank. Retain every mapping decision
+ // and test all candidate items against both live scorers, without enabling any.
+ const batchMap=parseCsv(fs.readFileSync('preview/year8-batch6/mapping.csv','utf8'));
+ const batchCandidates=read('preview/year8-batch6/candidates.json');
+ const batchById=new Map(batchMap.map(r=>[r.batch6_id,r]));
+ const candidateIds=new Set(batchCandidates.map(r=>r.id));
+ const batchRows=batchMap.map(r=>({...r,previewCandidate:candidateIds.has(r.batch6_id),inventoryRawIdMatch:idGroups.has(r.batch6_id),dailyApproval:'HOLD_PREVIEW_ONLY'}));
+ const batchChecks=spawnSync(process.execPath,['preview/year8-batch6/check.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024});
+ const batchSummary={mapped:batchMap.length,uniqueMappedIds:batchById.size,previewCandidates:batchCandidates.length,uniqueCandidates:candidateIds.size,unmappedCandidates:batchCandidates.filter(r=>batchById.get(r.id)?.decision!=='candidate').length,byDecision:countBy(batchMap,r=>r.decision),candidateBySubject:countBy(batchCandidates,r=>r.subject),matchingInventoryRawIds:batchRows.filter(r=>r.inventoryRawIdMatch).length,checkerExit:batchChecks.status,stdout:batchChecks.stdout,stderr:batchChecks.stderr,approval:'PREVIEW_ONLY: mapping and marker tests do not supply original exact independent academic signoff or student release'};
+ save('batch6-intake.json',batchRows);save('batch6-intake-summary.json',batchSummary);console.log('BATCH6_INTAKE '+JSON.stringify(batchSummary));
+ if(batchChecks.status!==0||batchSummary.unmappedCandidates!==0)throw Error('Batch6 intake regression failed');
+ // Persist actual evidence for future review, but fail if anything was released.
+ if(intakeSummary.newlyReleased!==0)throw Error('Unintended release from historical intake');
