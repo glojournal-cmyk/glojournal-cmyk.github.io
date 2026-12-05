@@ -1,0 +1,307 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createServer} from 'node:http';
+import {chromium,webkit} from 'playwright';
+import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
+const standardKeys=new Map(['latin','french','y9'].flatMap(kind=>V3_ACADEMIC_WHITELIST[kind]
+ .flatMap(topic=>topic.concepts.map(q=>[q.ids[0],q]))));
+const root=process.cwd(), out='test-results/daily-v3-ipad';
+fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
+ '.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml',
+ '.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/manifest+json'};
+const server=createServer((req,res)=>{
+ try{
+  let relative=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  if(relative.endsWith('/'))relative+='index.html';
+  const target=path.resolve(root,'.'+relative);
+  if(!target.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+  const file=fs.statSync(target).isDirectory()?path.join(target,'index.html'):target;
+  const data=fs.readFileSync(file);
+  res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});
+  res.end(data);
+ }catch{res.writeHead(404);res.end('not found');}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port;
+const day='2026-12-11',report=[];
+const watchedJSON = [
+  {path:'/content/topics/chem-y9-c1.json',id:'chem-y9-c1',field:'topicId'},
+  {path:'/content/topics/chem-y9-c3.json',id:'chem-y9-c3',field:'topicId'},
+  {path:'/assessment/french-school-1.json',id:'french-school-1',field:'id'},
+];
+function watchJSON(context,phase,events){
+  const matched=request=>watchedJSON.some(item=>new URL(request.url()).pathname===item.path);
+  context.on('page',page=>{
+    page.on('pageerror',error=>{
+      if(/access control checks/i.test(error.message||'')){
+        events.push({phase,path:'pageerror',failure:error.message});
+      }
+    });
+  });
+  context.on('response',response=>{
+    if(matched(response.request()))events.push({phase,path:new URL(response.url()).pathname,status:response.status()});
+  });
+  context.on('requestfailed',request=>{
+    if(matched(request))events.push({phase,path:new URL(request.url()).pathname,failure:request.failure()?.errorText||'unknown'});
+  });
+}
+// A stable same-origin browser fetch must actually return and parse the expected
+// resource. Navigation-cancelled background requests are logged separately;
+// a successful direct probe does not by itself prove every app consumer works.
+async function probeJSON(page){
+  const checks=await page.evaluate(async resources=>Promise.all(resources.map(async resource=>{
+    const response=await fetch(resource.path,{cache:'no-store'});
+    const data=await response.json();
+    return {path:resource.path,status:response.status,ok:response.ok,
+      id:data[resource.field],questionCount:Array.isArray(data.questions)?data.questions.length:0,
+      contentType:response.headers.get('content-type')};
+  })),watchedJSON);
+  for(const [i,check] of checks.entries()){
+    assert.equal(check.status,200,check.path+' HTTP status');
+    assert.equal(check.ok,true,check.path+' response');
+    assert.equal(check.id,watchedJSON[i].id,check.path+' resource identity');
+    assert.ok(check.questionCount>0,check.path+' missing questions');
+    assert.match(check.contentType||'',/application\/json/i,check.path+' MIME');
+  }
+  return checks;
+}
+async function portraitIPad(browser,phase,events){
+ const context=await browser.newContext({viewport:{width:1024,height:1366},deviceScaleFactor:1,
+   isMobile:true,hasTouch:true,timezoneId:'Europe/London'});
+ watchJSON(context,phase,events);
+ // Exercise the en-CA month/day/year rendering reported on the older iPad.
+ // Keep the native timezone conversion, parts and all other locale behaviour.
+ await context.addInitScript(()=>{
+   const proto=Intl.DateTimeFormat.prototype;
+   const format=Object.getOwnPropertyDescriptor(proto,'format');
+   Object.defineProperty(proto,'format',{...format,get(){
+     if(this.resolvedOptions().locale!=='en-CA')return format.get.call(this);
+     return date=>{
+       const parts=Object.fromEntries(this.formatToParts(date).map(p=>[p.type,p.value]));
+       if(!(parts.year&&parts.month&&parts.day))return format.get.call(this)(date);
+       return [parts.month,parts.day,parts.year].join('/');
+     };
+   }});
+ });
+ return context;
+}
+async function completeVocabFromHome(browser,subject,events){
+ const context=await portraitIPad(browser,'vocab-'+subject,events);
+ try{
+   const page=await context.newPage();
+   await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+   await page.goto(base);
+   await page.getByRole('link',{name:new RegExp('^'+subject+' Vocab','i')}).first().click();
+   const card=page.locator('[data-question-id]').first();
+   await card.waitFor();
+   const words=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('lux-practice-draft-tab-v2')).record.base);
+   assert.equal(words.length,30);
+   assert.equal(words.filter(q=>q._dailyYear9).length,10);
+   assert.equal(words.filter(q=>q._dailyYear8&&!q._dailyYear9).length,20);
+   assert.equal(new Set(words.map(q=>q._vocabConcept)).size,30);
+   for(const [index,word] of words.entries()){
+     assert.equal(await card.getAttribute('data-question-id'),word.id);
+     await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(word.answer.accepted[0]);
+     await page.getByRole('button',{name:'Submit',exact:true}).click();
+     if(index===29)break;
+     await page.getByRole('button',{name:/^Next/}).first().click();
+     await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')===id,words[index+1].id);
+     if(index===7){
+       await page.goto(base);
+       await page.locator('.rpg-continue-live').filter({hasText:'Resume saved question'}).click();
+       await card.waitFor();
+     }
+   }
+   await page.getByRole('button',{name:'Finish',exact:true}).click();
+   await page.getByText('Saved and counted towards today’s tasks',{exact:true}).waitFor();
+   await page.getByText('YEAR 7–9 '+subject.toUpperCase()+' VOCABULARY · TODAY',{exact:true}).waitFor();
+   await page.goto(base);
+   await page.waitForFunction(subject=>window.__luxStore?.getState().daily?.some(t=>t.id===subject+'-vocab'&&t.progress===30),subject);
+   const record=await page.evaluate(subject=>{
+     const state=window.__luxStore.getState();
+     const row=state.dailyLog[state.today];
+     const task=row.tasks.find(t=>t.id===subject+'-vocab');
+     return [task.progress,task.done,task.vocabSplit,row.done,row.total];
+   },subject);
+   assert.deepEqual(record,[30,true,true,1,11]);
+ }finally{await context.close();}
+}
+async function verifyStandardRotation(browser,events){
+ const context=await portraitIPad(browser,'standard-rotation',events);
+ const page=await context.newPage();
+ page.setDefaultTimeout(25000);
+ const seen=new Set(),days=[];
+ try{
+   for(let i=0;i<8;i++){
+     const date=new Date(Date.UTC(2026,11,12+i,12)),day=date.toISOString().slice(0,10);
+     await page.clock.setFixedTime(date);
+     await page.goto(base);
+     await page.waitForFunction(day=>window.__luxStore?.getState().today===day&&
+       window.__luxStore.getState().daily.length===11,day);
+     if(i===1){
+       await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+       const panel=page.locator('#lux-recovery-quests');
+       await panel.locator('select').selectOption(days[0]);
+       // Unopened and saved V3 vocabulary stays fail-closed until its own
+       // pinned recovery scorer is verified. A missing link is the gate,
+       // not a cancelled school-JSON load.
+       const french=panel.locator('a[href*="task=french-vocab"]');
+       await page.waitForTimeout(400);
+       assert.equal(await french.count(),0,'V3 Recovery must not invent a French Vocab assignment');
+       await page.getByRole('button',{name:'Close Recovery and return to RPG home'}).tap();
+       await page.locator('.rpg-modal-dimmer-live').waitFor({state:'detached'});
+     }
+     const tasks=await page.evaluate(()=>window.__luxStore.getState().daily);
+     assert.equal(tasks.reduce((sum,t)=>sum+t.target,0),175);
+     const lang=tasks.find(t=>t.id==='languages-standard');
+     const standard=tasks.find(t=>t.id==='y8-standard-b');
+     assert.equal(standard.assignedYear,9);
+     assert.ok(lang.languageSplit&&standard.approvedQuestionIds,day+' needs full approved supply');
+     for(const subject of ['latin','french',null]){
+       const task=subject?lang:standard;
+       const ids=subject?lang.languageSplit[subject].approvedQuestionIds:standard.approvedQuestionIds;
+       assert.equal(ids.length,subject?5:10);
+       await page.locator('.rpg-quests-live').getByRole('link',{name:subject?
+         /^Languages Standard/:/^Standard B/}).click();
+       if(subject)await page.locator('#'+subject).click();
+       const card=page.locator('[data-question-id]').first();
+       for(let j=0;j<ids.length;j++){
+         await card.waitFor();
+         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get(id);
+         assert.ok(ids.includes(id)&&approved&&!seen.has(id),day+' unexpected or repeated '+id);
+         seen.add(id);
+         if(approved.format==='mc_single'){
+           await page.getByRole('button',{name:approved.expectedAnswer,exact:true}).click();
+         }else{
+           await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(approved.expectedAnswer);
+           await page.getByRole('button',{name:'Submit',exact:true}).click();
+         }
+         if(j+1<ids.length){
+           await page.getByRole('button',{name:/^Next/}).first().click();
+           await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')!==id,id);
+         }
+       }
+       await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
+       // Let Finish complete its saved-session navigation before leaving. The
+       // first language can return to the split-task chooser automatically.
+       if(subject==='latin')await page.waitForURL(url=>url.pathname==='/study/languages/standard/');
+       const home=page.getByRole('link',{name:/^(Today’s journey|← Back to Daily Tasks)$/});
+       await home.first().click();
+       const correct=subject==='latin'?5:10;
+       await page.waitForFunction(([id,correct])=>{
+         const state=window.__luxStore?.getState();
+         const row=state?.dailyLog?.[state.today]?.tasks?.find(t=>t.id===id);
+         return state?.daily?.find(t=>t.id===id)?.progress===correct&&row?.progress===correct;
+       },[task.id,correct]);
+     }
+     days.push(day);
+   }
+   assert.equal(seen.size,160);
+   const counts=await page.evaluate(days=>days.map(day=>{
+     const row=window.__luxStore.getState().dailyLog[day];
+     return [row.total,...['languages-standard','y8-standard-b'].map(id=>row.tasks.find(t=>t.id===id)?.done)];
+   }),days);
+   assert.deepEqual(counts,days.map(()=>[11,true,true]));
+   return {days:days.length,distinctAnswers:seen.size,frenchRecoveryTap:false,v3RecoveryFailClosed:true};
+ }finally{await context.close();}
+}
+
+async function run(kind,browserType){
+ const browser=await browserType.launch({headless:true});
+ const jsonResourceEvents=[];
+ const context=await portraitIPad(browser,'main',jsonResourceEvents);
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.setDefaultTimeout(18000);
+ try{
+   await page.clock.install({time:new Date(day+'T12:00:00.000Z')});
+   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>window.__luxStore?.getState&&
+     Array.isArray(window.__luxStore.getState().daily)&&
+     window.__luxStore.getState().daily.some(t=>t.id==='languages-standard'),null,{timeout:25000});
+   await page.waitForFunction(day=>window.__luxStore?.getState()?.dailyLog?.[day]?.total===11,day);
+   assert.deepEqual(await page.evaluate(async()=>{
+     const date=new Date('2026-12-11T12:00:00Z');
+     const display=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',
+       month:'2-digit',day:'2-digit'}).format(date);
+     const stars=await import('/assets/star-map-state-20261004.js');
+     return [display,stars.weekOf(date),window.LuxJourney.day(date)];
+   }),['12/11/2026','2026-12-07',day]);
+   await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
+   const jsonResourceProbes=await probeJSON(page);
+   const start=await page.evaluate(()=>({today:window.__luxStore.getState().today,
+     tasks:window.__luxStore.getState().daily.map(t=>({id:t.id,target:t.target,progress:t.progress,
+       assignedYear:t.assignedYear,assignedTopic:t.assignedTopic,assignedSubject:t.assignedSubject,
+       href:t.href,supplyBlocked:t.supplyBlocked,languageSplit:t.languageSplit,approvedQuestionIds:t.approvedQuestionIds})),
+     xp:window.__luxStore.getState().xp,mp:window.__luxStore.getState().mp,
+     historic:JSON.stringify(window.__luxStore.getState().dailyLog||{}),
+     recovery:JSON.stringify(window.__luxStore.getState().recoveryTaskByDay||{})}));
+   assert.equal(start.today,day,kind+' mocked local calendar');
+   assert.equal(start.tasks.length,11,kind+' eleven slots');
+   assert.equal(start.tasks.reduce((n,t)=>n+t.target,0),175,kind+' normal target');
+   assert.ok(start.tasks.some(t=>t.id==='weakness-review'));
+   const std=start.tasks.find(t=>t.id==='y8-standard-b'),lang=start.tasks.find(t=>t.id==='languages-standard');
+   assert.equal(std.assignedYear,9,kind+' Standard B must use Year9');
+   assert.equal(std.supplyBlocked,undefined,kind+' reviewed Y9 supply should be ready');
+   assert.equal(lang.supplyBlocked,undefined,kind+' reviewed Latin/French supply should be ready');
+   assert.equal(lang.languageSplit.latin.approvedQuestionIds.length,5);
+   assert.equal(lang.languageSplit.french.approvedQuestionIds.length,5);
+   const received=[];
+   for(const subject of ['latin','french']){
+     const route=new URL('/study/'+subject+'/practise',base);
+     for(const [k,v] of Object.entries({daily:'1',locked:'1',year:'8',mode:'standard',
+       task:'languages-standard',topic:lang.languageSplit[subject].topicId}))route.searchParams.set(k,v);
+     await page.goto(route.href,{waitUntil:'domcontentloaded'});
+     await page.waitForSelector('[data-question-id]',{timeout:25000});
+     const visible=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
+     assert.ok(lang.languageSplit[subject].approvedQuestionIds.includes(visible),
+       kind+' wrong/unapproved '+subject+' question: '+visible);
+     received.push({subject,questionId:visible});
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.waitForSelector('[data-question-id]',{timeout:25000});
+     const resumed=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
+     assert.equal(resumed,visible,kind+' '+subject+' unfinished question must resume, not change on reload');
+   }
+   await page.goto(base+std.href,{waitUntil:'domcontentloaded'});
+   await page.waitForSelector('[data-question-id]',{timeout:25000});
+   const year9QuestionId=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
+   assert.ok(std.approvedQuestionIds.includes(year9QuestionId),kind+' StandardB unapproved question '+year9QuestionId);
+   received.push({subject:'year9-standard-b',questionId:year9QuestionId});
+   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>window.__luxStore?.getState()?.daily?.length===11,null,{timeout:25000});
+   const saved=await page.evaluate(()=>({xp:window.__luxStore.getState().xp,
+      mp:window.__luxStore.getState().mp,history:JSON.stringify(window.__luxStore.getState().dailyLog||{}),
+      recovery:JSON.stringify(window.__luxStore.getState().recoveryTaskByDay||{}),
+      tasks:window.__luxStore.getState().daily.map(t=>({id:t.id,assignedTopic:t.assignedTopic,assignedYear:t.assignedYear}))}));
+   assert.equal(saved.xp,start.xp,'Opening unsubmitted questions must not award XP');
+   assert.equal(saved.mp,start.mp,'Opening unsubmitted questions must not award MP');
+   assert.deepEqual(JSON.parse(saved.history),JSON.parse(start.historic),'Opening an assignment must preserve all dated records');
+   assert.equal(saved.recovery,start.recovery,'No Recovery mutation merely from opening');
+   assert.equal(saved.tasks.find(t=>t.id==='y8-standard-b').assignedTopic,std.assignedTopic);
+   for(const subject of ['latin','french'])await completeVocabFromHome(browser,subject,jsonResourceEvents);
+   const standardRotation=await verifyStandardRotation(browser,jsonResourceEvents);
+   const accessErrors=[...errors,...jsonResourceEvents.map(event=>event.failure||'')].filter(message=>/access control checks/i.test(message));
+   assert.deepEqual(accessErrors, [], kind+' school JSON must not be reported as access-control failures');
+   const status={kind,passed:true,standardRotation,vocabResumedAndCounted:['latin','french'],day,received,appOpened:true,
+     manuscript:'Both Language subjects and Year 9 Standard B opened on the real app',
+     jsonResourceProbes,jsonResourceEvents,errors:errors.slice(0,10)};
+   report.push(status);
+   await page.screenshot({path:out+'/'+kind+'-daily-plan.png',fullPage:true});
+   console.log('V3_IPAD_BROWSER '+JSON.stringify(status));
+ }catch(e){
+   const failure={kind,passed:false,reason:String(e),jsonResourceEvents,errors:errors.slice(0,12),
+     url:page.url(),text:(await page.locator('body').innerText().catch(()=>''))?.slice(0,1600)};
+   report.push(failure);
+   try{await page.screenshot({path:out+'/'+kind+'-failure.png',fullPage:true})}catch{}
+   console.error('V3_IPAD_BROWSER_FAIL '+JSON.stringify(failure));
+   throw e;
+ }finally{await context.close();await browser.close();}
+}
+try{
+ for(const [name,engine] of [['chromium-ipad',chromium],['webkit-ipad',webkit]])await run(name,engine);
+}finally{
+ fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+ await new Promise(resolve=>server.close(resolve));
+}

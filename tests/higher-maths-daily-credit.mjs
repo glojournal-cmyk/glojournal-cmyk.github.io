@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {assignment,dailyAnswer,dailyScore} from '../assets/math-study/higher-daily-20261125.js';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const day='2026-11-26';
+const day='2026-12-10';
 const keys=assignment(day);
 assert.equal(new Set(keys.map(([id])=>id)).size,10);
-assert.equal(assignment('2026-11-27').filter(([id])=>keys.some(([previous])=>previous===id)).length,0);
-assert.throws(()=>dailyAnswer(day,keys[0][0],'A',new Date('2026-11-27T00:00Z')));
+assert.equal(assignment('2026-12-11').filter(([id])=>keys.some(([previous])=>previous===id)).length,0);
+assert.throws(()=>dailyAnswer(day,keys[0][0],'A',new Date('2026-12-11T00:00Z')));
 assert.equal(dailyScore(keys.map(([questionId])=>({day,questionId,correct:true})),day).submitted,0);
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const url='http://127.0.0.1:8765';
@@ -22,9 +22,14 @@ async function session(goal){
     let page=await newPage();
     await page.goto(url+'/');
     await page.waitForFunction(()=>window.__luxStore?.getState().daily?.length>0);
-    await page.goto(url+'/study/maths/higher-practice/?topic=math-y9-indices');
-    assert.equal(await page.locator('article').count(),200);
-    await page.locator('#switch-mode').click();
+    await page.getByRole('link',{name:/Year 9 Higher Maths MCQ/}).waitFor();
+    await page.waitForFunction(day=>window.__luxStore.getState().dailyLog?.[day]?.total===11,day);
+    assert.deepEqual(await page.evaluate(day=>{
+      const s=window.__luxStore.getState(), tasks=s.daily;
+      return [tasks.length,tasks.reduce((n,t)=>n+t.target,0),s.dailyLog[day].tasks.length];
+    },day),[11,175,11]);
+    await page.getByRole('link',{name:/Year 9 Higher Maths MCQ/}).click();
+    await page.waitForURL('**/higher-practice/**');
     for(const [i,[id,key]] of keys.entries()){
       const card=page.locator('article:visible');
       await card.waitFor();

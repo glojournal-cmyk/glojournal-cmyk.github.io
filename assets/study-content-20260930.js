@@ -91,6 +91,14 @@ export function groupStudyTopics(topics = []) {
   }
   return [...groups.values()];
 }
+async function fetchSchoolNote(url){
+  // Same WebKit navigation-cancel workaround as schoolContentFetch in the core bundle.
+  try { return await fetch(url, {keepalive:true}); }
+  catch (error) {
+    if (error?.name === 'AbortError' || !/keepalive/i.test(String(error?.message || error))) throw error;
+    return fetch(url);
+  }
+}
 export async function releasedStudyNote(paper) {
   if (paper.topicId === 'exam-latin-verbs') return normalizeStudyNote({title:paper.title,
     overview:'Use the verb ending and tense stem to distinguish present, imperfect and perfect actions.',
@@ -106,11 +114,11 @@ export async function releasedStudyNote(paper) {
   };
   if (sources[paper.topicId]) {
     try {
-      const response = await fetch(sources[paper.topicId]);
+      const response = await fetchSchoolNote(sources[paper.topicId]);
       if (response.ok) {
         const pack = await response.json();
         if (paper.topicId === 'exam-chemistry-school' && pack.note) {
-          const extras=await Promise.all(['chem-y9-c1','chem-y9-c3'].map(async id=>{try{const r=await fetch(`/content/topics/${id}.json`);return r.ok?(await r.json()).note:null}catch{return null}}));
+          const extras=await Promise.all(['chem-y9-c1','chem-y9-c3'].map(async id=>{try{const r=await fetchSchoolNote(`/content/topics/${id}.json`);return r.ok?(await r.json()).note:null}catch{return null}}));
           const sections=extras.filter(Boolean).map(n=>({heading:n.title,body:[n.overview,...(n.mustMemoriseRules||[]).slice(0,5)].join('\n')}));
           pack.note={...pack.note,overview:'Review the periodic table, separation methods and chromatography calculations.',detailedExplanation:[...sections.map(s=>`${s.heading}: ${s.body}`),...(pack.note.detailedExplanation||[])]};
         }

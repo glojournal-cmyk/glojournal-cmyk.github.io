@@ -1,6 +1,10 @@
 // Shared dated practice evidence and assessment review queue; no mastery or paper-score mutation.
 (function(root){
- const day=at=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at));
+ function day(at){
+   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
+     year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
+   return ['year','month','day'].map(type=>parts.find(part=>part.type===type).value).join('-');
+ }
  const shift=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
  const dateOf=r=>{if(r.completedAt)return day(r.completedAt);let d=String(r.date||'');if(/^\d{2}\/\d{2}\/\d{4}$/.test(d))d=d.split('/').reverse().join('-');return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:null};
  const subjectOf=r=>r.subject||['biology','chemistry','french','latin','physics','english'].find(s=>String(r.paperId||'').startsWith(s));

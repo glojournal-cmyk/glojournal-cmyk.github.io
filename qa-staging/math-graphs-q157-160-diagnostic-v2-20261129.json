@@ -1,0 +1,195 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-037",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-037-REVIEW-20261129-GEOMETRY2",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The perpendicular bisector of $A(1, 2)$ and $B(5, 4)$ meets $y=x + 3$ at $P$. Find the square of the distance from the origin to P.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "7",
+          "errorPath": "Add coordinates instead of summing their squares: 2+5=7."
+        },
+        {
+          "id": "B",
+          "latex": "\\sqrt{29}",
+          "errorPath": "Calculate distance rather than squared distance."
+        },
+        {
+          "id": "C",
+          "latex": "29"
+        },
+        {
+          "id": "D",
+          "latex": "21",
+          "errorPath": "Subtract squares instead of adding: 25−4=21."
+        },
+        {
+          "id": "E",
+          "latex": "49",
+          "errorPath": "Square the sum of coordinates: (2+5)^2=49."
+        },
+        {
+          "id": "F",
+          "latex": "9",
+          "errorPath": "Square the difference of coordinates: (5−2)^2=9."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "29",
+      "workedSolutionSteps": [
+        "The midpoint is $(3,3)$, and the perpendicular-bisector gradient is $-2$. Hence its equation is $y=9 - 2 x$.",
+        "Intersect with $y=x + 3$ to obtain $P=(2,5)$. The squared distance is 2² + 5² = 29.",
+        "Verify that P lies on the bisector by checking squared distances. Both PA² and PB² equal $10$."
+      ],
+      "revisionBasis": "QA-only diagnostic candidate",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-038",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-038-REVIEW-20261129-GEOMETRY2",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The perpendicular bisector of $A(1, 3)$ and $B(5, 5)$ meets $y=2 \\left(x - 1\\right)$ at $P$. Find the area of the triangle whose vertices are the origin, P, and the projection of P onto the x-axis.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12",
+          "errorPath": "Omit the triangle factor of one half: 3×4=12."
+        },
+        {
+          "id": "B",
+          "latex": "6"
+        },
+        {
+          "id": "C",
+          "latex": "3",
+          "errorPath": "Use the horizontal base as the area."
+        },
+        {
+          "id": "D",
+          "latex": "4",
+          "errorPath": "Use the vertical height as the area."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{7}{2}",
+          "errorPath": "Add base and height instead of multiplying before halving: (3+4)/2=7/2."
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{9}{2}",
+          "errorPath": "Use the horizontal coordinate for both base and height: 3×3/2=9/2."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "6",
+      "workedSolutionSteps": [
+        "The midpoint is $(3,4)$, and the perpendicular-bisector gradient is $-2$. Hence its equation is $y=- 2 \\left(x - 5\\right)$.",
+        "Intersect with $y=2 \\left(x - 1\\right)$ to obtain $P=(3,4)$. The area is 3 × 4 ÷ 2 = 6.",
+        "Verify that P lies on the bisector by checking squared distances. Both PA² and PB² equal $5$."
+      ],
+      "revisionBasis": "QA-only diagnostic candidate",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-039",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-039-REVIEW-20261129-GEOMETRY2",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The perpendicular bisector of $A(1, 4)$ and $B(5, 6)$ meets $y=3 \\left(x - 3\\right)$ at $P$. Find the signed vertical displacement from the midpoint of AB to P (positive upwards).",
+      "options": [
+        {
+          "id": "A",
+          "latex": "2",
+          "errorPath": "Reverse the subtraction: 5−3=2."
+        },
+        {
+          "id": "B",
+          "latex": "1",
+          "errorPath": "Calculate horizontal displacement: 4−3=1."
+        },
+        {
+          "id": "C",
+          "latex": "3",
+          "errorPath": "Report final height rather than displacement."
+        },
+        {
+          "id": "D",
+          "latex": "-5",
+          "errorPath": "Use zero as final height: 0−5=−5."
+        },
+        {
+          "id": "E",
+          "latex": "-1",
+          "errorPath": "Reverse horizontal displacement: 3−4=−1."
+        },
+        {
+          "id": "F",
+          "latex": "-2"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "-2",
+      "workedSolutionSteps": [
+        "The midpoint is $(3,5)$, and the perpendicular-bisector gradient is $-2$. Hence its equation is $y=11 - 2 x$.",
+        "Intersect with $y=3 \\left(x - 3\\right)$ to obtain $P=(4,3)$. The signed vertical displacement is 3 − 5 = −2.",
+        "Verify that P lies on the bisector by checking squared distances. Both PA² and PB² equal $10$."
+      ],
+      "revisionBasis": "QA-only diagnostic candidate",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-GRAPHS-040",
+      "revisionId": "LUX-MATH-Y9-GRAPHS-040-REVIEW-20261129-GEOMETRY2",
+      "sourceDisposition": "QUARANTINE_TAUGHT_SCOPE",
+      "topicId": "math-y9-straight-line-graphs",
+      "stem": "The perpendicular bisector of $A(1, 5)$ and $B(5, 7)$ meets $y=2 \\left(2 x - 9\\right)$ at $P$. Find the gradient of the line from the origin to P.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "\\frac{5}{2}",
+          "errorPath": "Invert rise over run: 5/2."
+        },
+        {
+          "id": "B",
+          "latex": "-\\frac{2}{5}",
+          "errorPath": "Reverse the sign of the rise only: −2/5."
+        },
+        {
+          "id": "C",
+          "latex": "2",
+          "errorPath": "Report rise without dividing by run."
+        },
+        {
+          "id": "D",
+          "latex": "-2",
+          "errorPath": "Use the perpendicular bisector gradient instead of the origin-to-P gradient."
+        },
+        {
+          "id": "E",
+          "latex": "\\frac{1}{2}",
+          "errorPath": "Use the gradient of AB instead of the origin-to-P gradient."
+        },
+        {
+          "id": "F",
+          "latex": "\\frac{2}{5}"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "\\frac{2}{5}",
+      "workedSolutionSteps": [
+        "The midpoint is $(3,6)$, and the perpendicular-bisector gradient is $-2$. Hence its equation is $y=- 2 \\left(x - 6\\right)$.",
+        "Intersect with $y=2 \\left(2 x - 9\\right)$ to obtain $P=(5,2)$. The gradient is 2 ÷ 5 = 2/5.",
+        "Verify that P lies on the bisector by checking squared distances. Both PA² and PB² equal $25$."
+      ],
+      "revisionBasis": "QA-only diagnostic candidate",
+      "dailyEligible": false
+    }
+  ]
+}

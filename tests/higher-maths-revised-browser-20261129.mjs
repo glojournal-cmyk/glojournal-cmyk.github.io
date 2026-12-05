@@ -21,6 +21,10 @@ async function session(browser,goal){
     let page=await newPage();
     await page.goto(url+'/');
     await page.waitForFunction(()=>window.__luxStore?.getState().daily?.length>0);
+    // Home finishes its own client-side route update (~0.6 s after the plan appears; seen in
+    // WebKit). Navigating away before it settles intermittently aborts the next goto.
+    await page.waitForFunction(()=>window.__luxAppReady===true);
+    await page.waitForLoadState('networkidle');
     await page.goto(url+'/study/maths/higher-practice/?topic=math-y9-indices');
     await page.locator('article[data-question="'+keys[0][0]+'"]').waitFor({state:'attached'});
     assert.equal(await page.locator('article').count(),200);

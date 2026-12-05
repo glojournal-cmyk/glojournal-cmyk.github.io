@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
+import {V3_START_DATE} from '../assets/daily-tasks-v3-20261122.js';
+// Real-clock Home test: before the V3 go-live day the plan has 10 Daily tasks, from it 11.
+const londonToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const DAILY_TASKS=londonToday>=V3_START_DATE?11:10;
 const root=process.cwd();
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
  '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8',
@@ -62,10 +66,10 @@ try{
       assert.equal(ui.greetCount,1,'exactly one RPG greeting control');
       assert.equal(ui.petLink,'/pet/','Pet navigation remains functional');
       assert.equal(ui.navPosition,'fixed','PWA bottom navigation must be viewport-fixed');
-      await page.waitForFunction(()=>{
-        try{return JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'{}')?.state?.daily?.length===10}
+      await page.waitForFunction(expected=>{
+        try{return JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'{}')?.state?.daily?.length===expected}
         catch{return false}
-      },null,{timeout:15000});
+      },DAILY_TASKS,{timeout:15000});
       // Pet care initializes independently after the Home becomes visible.
       // Wait for its initial default record before taking a baseline: a
       // concurrent first-load normalization is not caused by Say hello.
@@ -90,7 +94,7 @@ try{
             actionCounts:p.care.daily?.actionCounts,
             rewardLedger:p.care.rewardLedger}:null};
       });
-      // The initial Home hydration may rebuild its ten-task plan after the
+      // The initial Home hydration may rebuild its eleven-task plan after the
       // shell becomes visible. Baseline only after the actual persisted plan
       // settles; Settings must still leave that settled record untouched.
       let previousSnapshot=await snapshot();

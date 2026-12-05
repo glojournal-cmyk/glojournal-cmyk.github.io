@@ -146,6 +146,11 @@
      .then(()=>{loaded=true;return true;});
    return readyPromise;
  }
+ function londonDay(at){
+   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
+     year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
+   return ['year','month','day'].map(type=>parts.find(part=>part.type===type).value).join('-');
+ }
  function key(subject,year,size,topic,daily,mode){
    const u=new URL(location.href);
    // A locked Daily assignment is one continuous sitting. Its remaining
@@ -153,7 +158,7 @@
    // the draft identity (e.g. Biology 15 -> 10 on re-entry).
    const locked=!!daily&&u.searchParams.get("daily")==="1"&&
      u.searchParams.get("locked")==="1";
-   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London"}).format(new Date());
+   const today=londonDay(Date.now());
    const taskDay=locked?(u.searchParams.get("recover")||today):(daily?today:"");
    return JSON.stringify([subject,year,locked?"locked-task":size,topic||"",daily||"",
      mode||u.searchParams.get("mode")||"standard",u.searchParams.get("task")||"",
@@ -164,14 +169,17 @@
    try{identity=JSON.parse(k)}catch{return []}
    if(!Array.isArray(identity)||identity.length!==9||identity[2]!=="locked-task")
      return [];
+   const [year,month,day]=String(identity[8]).split('-');
+   const oldSlashDate=month+'/'+day+'/'+year;
    const candidates=new Set([...cache.keys(),...Object.keys(legacy),...(tab?[tab.key]:[])]);
    return [...candidates].filter(previousKey=>{
      if(previousKey===k)return false;
      let prior;
      try{prior=JSON.parse(previousKey)}catch{return false}
      return Array.isArray(prior)&&prior.length===9&&
-       Number.isInteger(prior[2])&&prior[2]>=1&&
-       prior.every((value,index)=>index===2||value===identity[index]);
+       (prior[2]==='locked-task'||(Number.isInteger(prior[2])&&prior[2]>=1))&&
+       prior.every((value,index)=>index===2||value===identity[index]||
+         (index===8&&value===oldSlashDate));
    });
  }
  function read(k){
@@ -194,7 +202,7 @@
  }
  function recoveryReceipt(d){
    try{
-     const href=String(d.href||""),today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London"}).format(new Date());
+     const href=String(d.href||""),today=londonDay(Date.now());
      const date=(href.match(/[?&]recover=(\d{4}-\d{2}-\d{2})/)||[])[1]||
        (d.planDate&&d.planDate!==today?d.planDate:null);
      const task=decodeURIComponent((href.match(/[?&]task=([^&]+)/)||[])[1]||d.dailyTaskId||"");
@@ -256,7 +264,14 @@
      }
    });
  }
- root.LuxPracticeDrafts={key,read,save,clear,ready,isReady:()=>loaded};
+ function entries(){
+   const rows=new Map(cache);
+   for(const [key,draft] of Object.entries(oldMap()))rows.set(key,newer(rows.get(key),draft));
+   const tab=inTab();
+   if(tab)rows.set(tab.key,newer(rows.get(tab.key),tab.record));
+   return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
+ }
+ root.LuxPracticeDrafts={key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});

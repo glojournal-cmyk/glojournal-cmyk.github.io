@@ -26,6 +26,19 @@ test('Recovery never overlays ordinary Home and does not observe all animated DO
 });
 
 test('iPad module bootstrap cache versions match after Recovery fix', () => {
+ // Compare actual shell-to-restorer-to-RPG cache stamps, not an obsolete
+ // hard-coded version. A mixed version is unsafe for iPad offline resume.
+ const versionFor=(source,stem)=>{
+   const marker=stem+'.js?v=';
+   const at=source.indexOf(marker);
+   return at<0?null:source.slice(at+marker.length).split(/["'<>\s]/)[0];
+ };
+ const shellBoot=versionFor(html,'home-extras-restorer-20261023');
+ const restorerNext=versionFor(restorer,'home-continue-20261010');
+ const continueNext=versionFor(continueJS,'home-rpg-live-20261019');
+ assert.ok(shellBoot,'root must specify Recovery bootstrap cache version');
+ assert.equal(restorerNext,shellBoot,'Recovery restorer and continuation must have one version');
+ assert.equal(continueNext,shellBoot,'Home RPG must have the same continuation version');
  assert.match(html, /home-extras-restorer-20261023\.js\?v=20261115-school-assess2-nav1/);
  assert.match(restorer, /home-continue-20261010\.js\?v=20261115-school-assess2-nav1/);
  assert.match(continueJS, /home-rpg-live-20261019\.js\?v=20261115-school-assess2-nav1/);
@@ -40,7 +53,8 @@ test('no result is credited merely by opening a Recovery modal', () => {
  assert.doesNotMatch(home, /\bstore\.setState\s*\(/);
  const ledger=read('assets/recovery-task-ledger-20261017.js');
  assert.match(ledger, /return n===1\|\|n===2/);
- assert.match(ledger, /if\(!task\|\|Number\(task\.target\)<=0/);
+ // #306: a V3-owned historical task is also never credited by the legacy Recovery ledger.
+ assert.match(ledger, /if\(!task\|\|task\.dailyV3===true\|\|Number\(task\.target\)<=0/);
  const engine=read('assets/index-BLVOhKhN.js');
  assert.match(engine, /const supported = \["mistake-review","adaptive-focus","study-session",\.\.\.YEAR8_RECOVERY_TASKS\]/);
  assert.match(engine, /const YEAR8_RECOVERY_TASKS=\[/);

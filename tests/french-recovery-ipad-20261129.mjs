@@ -11,10 +11,11 @@ const questions=topics.flatMap(t=>JSON.parse(fs.readFileSync('content/topics/'+t
 const families=new Map();
 for(const q of questions)families.set(q.conceptId,(families.get(q.conceptId)||0)+1);
 const available=new Map();
+const topicOf=new Map();
 for(const [id,n] of [[topic,2],[extra,8]]){
  const mc=questions.filter(q=>q.topicId===id&&q.status==='enabled'&&q.format==='mc_single'&&families.get(q.conceptId)===1);
  assert.ok(mc.length>=n);
- for(const q of mc.slice(0,n))available.set(q.id,q.answer.accepted[0]);
+ for(const q of mc.slice(0,n)){available.set(q.id,q.answer.accepted[0]);topicOf.set(q.id,id);}
 }
 const seen=Object.fromEntries(questions.filter(q=>!available.has(q.id)).map(q=>[q.id,1]));
 const engine=process.argv[2]||'chromium';
@@ -40,25 +41,32 @@ try{
  assert.match(await card.innerText(),/Question\s+1\s*\/\s*10/);
  const today=()=>page.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,!!t.done]));
  const before=await today(),answered=new Set();
- for(let i=0;i<10;i++){
+ // #306 rule (accepted for all dates): Recovery replay credits only answers that match the
+ // task's explicit dated assignment (subject, topic, year). Off-topic fallback answers are
+ // saved as evidence but never counted toward the missed date.
+ const ANSWERS=4;
+ for(let i=0;i<ANSWERS;i++){
    const id=await card.getAttribute('data-question-id');
    assert.ok(available.has(id)&&!answered.has(id),'Expected a distinct, uncredited Year 8 French item: '+id);
    answered.add(id);
    await card.getByRole('button',{name:available.get(id),exact:true}).click();
-   await card.getByRole('button',{name:i===9?'Finish':'Next question',exact:true}).click();
-   if(i===3){
-     await page.waitForFunction(({date,taskId})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
-       t=>t.id===taskId&&t.progress===4&&!t.done),{date,taskId});
-     await page.reload();
-     await card.waitFor();
-   }
-   if(i<9)await page.waitForFunction(prev=>document.querySelector('[data-question-id]')?.dataset.questionId!==prev,id);
+   await card.getByRole('button',{name:'Next question',exact:true}).click();
+   await page.waitForFunction(prev=>document.querySelector('[data-question-id]')?.dataset.questionId!==prev,id);
  }
- await page.waitForFunction(({date,taskId})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
-   t=>t.id===taskId&&t.progress===10&&t.done),{date,taskId});
+ const onTopic=[...answered].filter(x=>topicOf.get(x)===topic).length;
+ assert.ok(onTopic>=1&&onTopic<ANSWERS,'mix of assigned-topic and fallback answers: '+onTopic);
+ await page.waitForFunction(({date,taskId,onTopic})=>window.__luxStore.getState().dailyLog[date]?.tasks?.some(
+   t=>t.id===taskId&&t.progress===onTopic&&!t.done),{date,taskId,onTopic});
+ await page.waitForFunction(({date,n})=>(window.__luxStore.getState().formalAttemptLog||[])
+   .filter(e=>e.recoveryFor===date&&e.formal!==false).length===n,{date,n:ANSWERS});
+ // Reopening the depleted Recovery set must not crash or award anything.
+ await page.reload();
+ await page.locator('[data-question-id]').or(page.getByText('Not enough fresh Year 8 questions')).first().waitFor();
  await page.goto(url);
- await page.waitForFunction(({date,taskId})=>window.__luxStore?.getState()?.dailyLog?.[date]?.tasks?.some(
-   t=>t.id===taskId&&t.progress===10&&t.done),{date,taskId});
+ await page.waitForFunction(({date,taskId,onTopic})=>window.__luxStore?.getState()?.dailyLog?.[date]?.tasks?.some(
+   t=>t.id===taskId&&t.progress===onTopic&&!t.done),{date,taskId,onTopic});
+ assert.equal(await page.evaluate(({date})=>(window.__luxStore.getState().formalAttemptLog||[])
+   .filter(e=>e.recoveryFor===date&&e.formal!==false).length,{date}),ANSWERS,'every Recovery answer stays saved');
  // Home restores the archived ledger before the canonical Daily planner finishes.
  await page.waitForFunction(expected=>{
    const s=window.__luxStore?.getState();
@@ -66,5 +74,5 @@ try{
      s.daily.every(t=>expected.some(([id])=>id===t.id));
  },before);
  assert.deepEqual((await today()).sort(),before.sort());
- console.log(engine+': two assigned + eight fallback, ten submitted, original date 10/10 after reopen; today unchanged.');
+ console.log(engine+': '+ANSWERS+' submitted ('+onTopic+' on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.');
 }finally{await browser.close()}

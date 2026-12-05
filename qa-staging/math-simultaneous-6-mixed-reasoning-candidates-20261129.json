@@ -1,0 +1,283 @@
+{
+  "sourceSHA256": "cb26ea0dd961228dd95e47c29b5ce210f7261e9cb06eadb7b9c6a4824f2419ae",
+  "baseBlob": "0655fbc1b796bff68f533c060a43339dff6664be",
+  "status": "QA_ONLY_HOLD",
+  "questions": [
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-002",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-002-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The lines 3x+4y=17 and 4x−3y=6 intersect at P. Find the squared distance from P to (−1,4).",
+      "options": [
+        {
+          "id": "A",
+          "latex": "20"
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Use 3−1 instead of 3+1: 2²+2²."
+        },
+        {
+          "id": "C",
+          "latex": "16",
+          "errorPath": "Omit vertical displacement."
+        },
+        {
+          "id": "D",
+          "latex": "4",
+          "errorPath": "Omit horizontal displacement."
+        },
+        {
+          "id": "E",
+          "latex": "52",
+          "errorPath": "Add both coordinates instead of subtracting: 4²+6²."
+        },
+        {
+          "id": "F",
+          "latex": "6",
+          "errorPath": "Add absolute displacements rather than squares."
+        }
+      ],
+      "correctOptionId": "A",
+      "correctAnswerLatex": "20",
+      "workedSolutionSteps": [
+        "Elimination gives x=3,y=2.",
+        "Distance squared=(3+1)^2+(2−4)^2=20."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-004",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-004-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The solution of 5x+6y=49 and 6x−5y=10 is also on the line y=mx−6. Find m.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-0.4",
+          "errorPath": "Subtract 6 instead of adding it: (4−6)/5."
+        },
+        {
+          "id": "B",
+          "latex": "2"
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Omit division by 5."
+        },
+        {
+          "id": "D",
+          "latex": "0.8",
+          "errorPath": "Ignore intercept: 4/5."
+        },
+        {
+          "id": "E",
+          "latex": "2.5",
+          "errorPath": "Divide 10 by y=4."
+        },
+        {
+          "id": "F",
+          "latex": "0.5",
+          "errorPath": "Invert the correct ratio."
+        }
+      ],
+      "correctOptionId": "B",
+      "correctAnswerLatex": "2",
+      "workedSolutionSteps": [
+        "Elimination gives x=5,y=4.",
+        "4=5m−6, so m=2."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-021",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-021-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 2x+3y=13 and 3x−2y=0 define P. A line through P has gradient −2. Find its y-intercept.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "-1",
+          "errorPath": "Use b=y−2x."
+        },
+        {
+          "id": "B",
+          "latex": "8",
+          "errorPath": "Swap coordinates: 2+2×3."
+        },
+        {
+          "id": "C",
+          "latex": "7"
+        },
+        {
+          "id": "D",
+          "latex": "3",
+          "errorPath": "Use y coordinate as intercept."
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Omit y: 2×2."
+        },
+        {
+          "id": "F",
+          "latex": "5",
+          "errorPath": "Use gradient −1."
+        }
+      ],
+      "correctOptionId": "C",
+      "correctAnswerLatex": "7",
+      "workedSolutionSteps": [
+        "Solve to obtain P=(2,3).",
+        "b=y+2x=7."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-024",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-024-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The solution of 5x+3y=37 and 3x−5y=−5 is P. Find the area of the triangle with vertices O=(0,0), P and (8,0).",
+      "options": [
+        {
+          "id": "A",
+          "latex": "32",
+          "errorPath": "Omit factor one half."
+        },
+        {
+          "id": "B",
+          "latex": "20",
+          "errorPath": "Use x coordinate as height."
+        },
+        {
+          "id": "C",
+          "latex": "10",
+          "errorPath": "Use x coordinate as base and y as height."
+        },
+        {
+          "id": "D",
+          "latex": "16"
+        },
+        {
+          "id": "E",
+          "latex": "4",
+          "errorPath": "Report height."
+        },
+        {
+          "id": "F",
+          "latex": "8",
+          "errorPath": "Report base."
+        }
+      ],
+      "correctOptionId": "D",
+      "correctAnswerLatex": "16",
+      "workedSolutionSteps": [
+        "Solve to obtain P=(5,4).",
+        "Base 8, perpendicular height 4, area=16."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-030",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-030-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "Without solving separately for x and y, use 2x+3y=12 and 3x−2y=5 to find 7x+4y.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "19",
+          "errorPath": "Subtract the second constant from twice the first."
+        },
+        {
+          "id": "B",
+          "latex": "17",
+          "errorPath": "Add constants without doubling."
+        },
+        {
+          "id": "C",
+          "latex": "22",
+          "errorPath": "Double the second constant instead."
+        },
+        {
+          "id": "D",
+          "latex": "34",
+          "errorPath": "Double both constants."
+        },
+        {
+          "id": "E",
+          "latex": "29"
+        },
+        {
+          "id": "F",
+          "latex": "24",
+          "errorPath": "Omit the second constant."
+        }
+      ],
+      "correctOptionId": "E",
+      "correctAnswerLatex": "29",
+      "workedSolutionSteps": [
+        "Double the first equation and add the second.",
+        "7x+4y=24+5=29."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    },
+    {
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-032",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-032-REVIEW-20261129-MIXED1",
+      "sourceDisposition": "UPGRADE_STEM_FOR_G7PLUS",
+      "topicId": "math-y9-simultaneous-equations",
+      "stem": "The equations 2x+3y=22 and 3x−2y=7 are satisfied by P. Find the value of t such that 8x+ty=52 at P.",
+      "options": [
+        {
+          "id": "A",
+          "latex": "12",
+          "errorPath": "Omit division by y."
+        },
+        {
+          "id": "B",
+          "latex": "13",
+          "errorPath": "Ignore 8x: 52/4."
+        },
+        {
+          "id": "C",
+          "latex": "23",
+          "errorPath": "Add 40 rather than subtract: 92/4."
+        },
+        {
+          "id": "D",
+          "latex": "2.4",
+          "errorPath": "Divide 12 by x."
+        },
+        {
+          "id": "E",
+          "latex": "-3",
+          "errorPath": "Reverse subtraction."
+        },
+        {
+          "id": "F",
+          "latex": "3"
+        }
+      ],
+      "correctOptionId": "F",
+      "correctAnswerLatex": "3",
+      "workedSolutionSteps": [
+        "Elimination gives x=5,y=4.",
+        "40+4t=52, so t=3."
+      ],
+      "revisionBasis": "QA-only varied reasoning candidate; independent difficulty review pending",
+      "dailyEligible": false
+    }
+  ]
+}
