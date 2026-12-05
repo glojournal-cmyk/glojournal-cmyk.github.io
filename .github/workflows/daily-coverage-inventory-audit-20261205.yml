@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/audit-daily-question-inventory-20261205.mjs'
       - 'qa-staging/daily-coverage/coverage-simulation-20261205.mjs'
+      - 'qa-staging/daily-coverage/version-marking-triage-20261205.mjs'
       - 'qa-staging/daily-coverage/audit-vocabulary-route-20261205.mjs'
       - 'scripts/render-daily-coverage-dashboard-20261205.mjs'
       - 'qa-staging/daily-coverage/eligibility-engine-20261205*'
