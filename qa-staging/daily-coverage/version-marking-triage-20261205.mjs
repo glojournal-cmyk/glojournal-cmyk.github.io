@@ -29,7 +29,7 @@ export function reconcileVersions({inventory,idGroups,conflicts,payloads,bundleM
  }
  return {rows,resolved,summary:{differentVersionIds:rows.length,byDisposition:count(rows,r=>r.disposition),singleCoreSourceCandidates:rows.filter(r=>r.loadedCore===1).length,exactMarkerInput:rows.filter(r=>r.exactMarkerInput).length,resolvedHypothetical:resolved.length,release:0}};
 }
-export function auditMarkingRules({targetRows,payloads,markers,existingCases,unitPolicy='legacy'}){
+export function auditMarkingRules({targetRows,payloads,markers,existingCases,unitPolicy='legacy',structuredUI=false}){
  const rows=[],numericPass=[];
  const numericPolicy=[];
  if(!['legacy','schema-aware'].includes(unitPolicy))throw Error('Invalid unit policy');
@@ -78,11 +78,29 @@ export function auditMarkingRules({targetRows,payloads,markers,existingCases,uni
    else if(a.categories)kind='SORTING_UI_ROUTE';
    else if(a.modelAnswer)kind='MODEL_ANSWER_REVIEW';
   }
+  // Marker-level replay of legal structured selections; not browser acceptance.
+  if(structuredUI&&q&&!trials.length){
+   let pairs=null;
+   if(q.format==='matching'&&Array.isArray(a.pairs)&&a.pairs.length&&a.pairs.every(p=>typeof p.left==='string'&&typeof p.right==='string')&&new Set(a.pairs.map(p=>p.left)).size===a.pairs.length)pairs=Object.fromEntries(a.pairs.map(p=>[p.left,p.right]));
+   if(q.format==='diagram_label'&&a.labelMap&&Object.values(a.labelMap).every(v=>typeof v==='string'))pairs={...a.labelMap};
+   if(q.format==='sorting'&&a.categories&&Object.values(a.categories).every(v=>Array.isArray(v)&&v.every(w=>typeof w==='string'))){
+    const entries=Object.entries(a.categories).flatMap(([c,v])=>v.map(w=>[w,c]));
+    if(new Set(entries.map(e=>e[0])).size===entries.length)pairs=Object.fromEntries(entries);
+   }
+   if(pairs&&Object.keys(pairs).length){
+    const keys=Object.keys(pairs),values=Object.values(pairs);
+    kind='STRUCTURED_UI_'+q.format.toUpperCase();
+    probe('',true,{pairs},'all structured selections');
+    probe('',false,{pairs:{}},'empty structured selections');
+    for(const k of keys){const omit={...pairs};delete omit[k];probe('',false,{pairs:omit},'missing structured selection');}
+    for(const k of keys){const other=values.find(v=>v!==pairs[k]);if(other!==undefined)probe('',false,{pairs:{...pairs,[k]:other}},'wrong structured selection');}
+   }
+  }
   const failures=trials.filter(t=>!t.pass),outcome=!trials.length?'NO_EXECUTABLE_PROBE':failures.length?'PROBE_NEEDS_REVIEW':'TARGETED_PROBES_PASS';
   // Never auto-release from generated tests. Numeric tests can support a
   // hypothetical pool only after all probes pass, and exact academic QA is still absent.
   if(finiteNumeric&&outcome==='TARGETED_PROBES_PASS')numericPass.push(r);
-  rows.push({id:r.id,source:r.source,payloadSHA256:r.payloadSHA256,subject:r.subject,year:r.year,topicId:r.topicId,format:r.format,kind,outcome,curatedCase:!!curated,probes:trials.length,failures,trials,release:'HOLD'});
+  rows.push({id:r.id,source:r.source,payloadSHA256:r.payloadSHA256,subject:r.subject,year:r.year,topicId:r.topicId,format:r.format,answerKeys:Object.keys(a).sort(),kind,outcome,curatedCase:!!curated,probes:trials.length,failures,trials,release:'HOLD'});
  }
- return {rows,numericPass,numericPolicy,summary:{unitPolicy,unitInPromptRows:numericPolicy.filter(r=>r.unitInPrompt).length,targetOccurrences:rows.length,uniqueIds:new Set(rows.map(r=>r.id)).size,byKind:count(rows,r=>r.kind),byOutcome:count(rows,r=>r.outcome),curatedOccurrences:rows.filter(r=>r.curatedCase).length,probes:rows.reduce((n,r)=>n+r.probes,0),failedProbes:rows.reduce((n,r)=>n+r.failures.length,0),failureByLabel:count(rows.flatMap(r=>r.failures),r=>r.label),numericHypotheticalPass:numericPass.length,release:0}};
+ return {rows,numericPass,numericPolicy,summary:{unitPolicy,structuredUI,unitInPromptRows:numericPolicy.filter(r=>r.unitInPrompt).length,targetOccurrences:rows.length,uniqueIds:new Set(rows.map(r=>r.id)).size,byKind:count(rows,r=>r.kind),byOutcome:count(rows,r=>r.outcome),curatedOccurrences:rows.filter(r=>r.curatedCase).length,probes:rows.reduce((n,r)=>n+r.probes,0),failedProbes:rows.reduce((n,r)=>n+r.failures.length,0),failureByLabel:count(rows.flatMap(r=>r.failures),r=>r.label),numericHypotheticalPass:numericPass.length,release:0}};
 }
