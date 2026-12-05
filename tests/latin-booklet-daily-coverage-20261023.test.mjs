@@ -4,6 +4,9 @@ import {LATIN_BOOKLET_RECORDS,LATIN_BOOKLET_GROUPS,latinBookletKey}
  from '../assets/latin-vocabulary-booklet-20261023.js';
 import {year9DailyVocabulary} from '../assets/daily-vocab-y9-20261021.js';
 import {selectDailyVocabulary} from '../assets/daily-vocab-20261003.js';
+import {V3_START_DATE} from '../assets/daily-tasks-v3-20261122.js';
+import {approvedDailyWords} from '../assets/daily-v3-approved-words.js';
+const approvedLatin=new Set(approvedDailyWords.latin.filter(w=>w.academicQA==='approved'&&w.taughtVerified===true).map(w=>latinBookletKey(w.term)));
 
 const expected={'1':40,'2':45,'3':45,'4':45,'5':50,'6':40,Numbers:12};
 test('all 277 source records exactly by booklet chapter',()=>{
@@ -50,7 +53,7 @@ test('all Chapter 3–6 dictionary entries and full English meanings mapped to Y
      'Natural English answer must count: '+word+' → '+synonym);
  }
 });
-test('Chapter 1–2 plus Numbers enter Year 7–8; new Year 9 remains exactly three per 30',()=>{
+test('Chapter 1–2 plus Numbers enter Year 7–8; new Year 9 is three per 30 before V3, then ten approved',()=>{
  const sourceGroups=LATIN_BOOKLET_GROUPS.filter(g=>g.chapters.some(c=>c===1||c===2||c==='Numbers'));
  const y9=year9DailyVocabulary('latin');
  const visitedOld=new Set(),visitedNew=new Set();
@@ -65,8 +68,10 @@ test('Chapter 1–2 plus Numbers enter Year 7–8; new Year 9 remains exactly th
   const qs=selectDailyVocabulary({subject:'latin',items:[],year9Items:y9,
     ledger,seenCorrect,day,seed:day});
   assert.equal(qs.length,30,'Daily 30 questions round '+i);
-  assert.equal(qs.filter(x=>x._dailyYear9).length,3,'Daily exactly 3 Year 9 round '+i);
-  assert.equal(qs.filter(x=>!x._dailyYear9).length,27,'Daily 27 older words round '+i);
+  // Daily V3 (from V3_START_DATE, 6 Dec 2026) issues 20 older + 10 approved Year 9 words.
+  const v3=day>=V3_START_DATE;
+  assert.equal(qs.filter(x=>x._dailyYear9).length,v3?10:3,'Daily Year 9 quota round '+i);
+  assert.equal(qs.filter(x=>!x._dailyYear9).length,v3?20:27,'Daily older-word quota round '+i);
   assert.equal(new Set(qs.map(q=>q.conceptId)).size,30,'Daily unique concepts '+i);
   assert.ok(qs.every(x=>x._bookletCanonical||x._dailyYear9),
     'Old daily questions should use textbook for this isolated test');
@@ -83,8 +88,12 @@ test('Chapter 1–2 plus Numbers enter Year 7–8; new Year 9 remains exactly th
  for(const group of LATIN_BOOKLET_GROUPS.filter(g=>g.chapters.some(c=>Number(c)>=3))){
    // The selector legitimately suppresses words already covered as Year 7–8.
    const k=latinBookletKey(group.headword);
-   assert.ok(visitedNew.has(k)||visitedOld.has(k),'Year 9 book word never selected '+k);
+   // From V3_START_DATE only independently approved Year 9 words are issued, so an
+   // unapproved booklet word may legitimately stay unselected after that date.
+   assert.ok(visitedNew.has(k)||visitedOld.has(k)||!approvedLatin.has(k),'Year 9 book word never selected '+k);
  }
+ // Every approved Year 9 Latin word is reached by the V3 rotation.
+ for(const k of approvedLatin)assert.ok(visitedNew.has(k)||visitedOld.has(k),'approved Year 9 word never selected '+k);
  for(const word of ['quattuor','septem','mille'])
    assert.ok(visitedOld.has(word),'Numbers not in rotation: '+word);
 });
