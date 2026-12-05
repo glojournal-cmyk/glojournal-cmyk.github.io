@@ -1,0 +1,40 @@
+name: School biology source review and physics application drafts
+on:
+  push:
+    branches: [audit/daily-coverage-current-main-20261205]
+    paths:
+      - 'scripts/audit-current-main-science-school-20261205.mjs'
+      - 'scripts/audit-current-main-science-new-draft-batch2-20261205.mjs'
+      - 'qa-staging/current-main-science-new-draft-batch2-20261205.json'
+      - '.github/workflows/current-main-science-batch3-20261205.yml'
+permissions:
+  contents: read
+jobs:
+  school:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-current-main-science-school-20261205.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: science-school-review
+          path: test-results/science-school-audit-20261205.json
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-current-main-science-new-draft-batch2-20261205.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: science-new-draft-batch2
+          path: test-results/current-main-science-new-draft-batch2.json
