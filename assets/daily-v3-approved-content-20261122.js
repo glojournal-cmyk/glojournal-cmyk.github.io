@@ -1114,7 +1114,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-22",
       "reviewScope": "only the explicitly listed question IDs; school-topic evidence and independently checked answer keys, not the full topic",
       "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
-      "bankSourceSha": "504c72b28175fca93d35e47c30113d52ae332849",
+      "bankSourceSha": "aa2a6b3d0e09a42b2e73e6a68870411b2ab96675",
       "concepts": [
         {
           "conceptId": "fr-y9-u1-perfect-tense-001-conjugate-write-the-je-perfect-tense-form-of-v-concept",
@@ -1226,7 +1226,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "controlled_translation",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-012-translate-into-french-she-went-to-paris-concept",
@@ -1238,7 +1238,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "controlled_translation",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-013-translate-into-french-we-saw-the-monument-concept",
@@ -1250,7 +1250,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "controlled_translation",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-014-translate-into-french-they-took-the-train-concept",
@@ -1262,7 +1262,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "controlled_translation",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-015-translate-into-french-they-arrived-yesterday-a-concept",
@@ -1274,7 +1274,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "controlled_translation",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-019-conjugate-give-the-past-participle-of-prendre-concept",
@@ -1286,7 +1286,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-020-conjugate-give-the-past-participle-of-voir-concept",
@@ -1298,7 +1298,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-021-conjugate-give-the-past-participle-of-faire-concept",
@@ -1310,7 +1310,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-022-conjugate-give-the-past-participle-of-avoir-concept",
@@ -1322,7 +1322,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-023-conjugate-give-the-past-participle-of-etre-concept",
@@ -1334,7 +1334,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-u1-perfect-tense-024-conjugate-give-the-past-participle-of-finir-concept",
@@ -1346,7 +1346,43 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-016-translate-into-french-he-did-a-visit-tour-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-016-translate-into-french-he-did-a-visit-tour"
+          ],
+          "label": "translate: He went sailing.",
+          "expectedAnswer": "Il a fait de la voile.",
+          "format": "controlled_translation",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05; item revised 2026-12-05 and re-QA'd): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-017-conjugate-give-the-past-participle-of-aller-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-017-conjugate-give-the-past-participle-of-aller"
+          ],
+          "label": "past participle allé (base form)",
+          "expectedAnswer": "allé",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05; item revised 2026-12-05 and re-QA'd): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-018-conjugate-give-the-past-participle-of-venir-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-018-conjugate-give-the-past-participle-of-venir"
+          ],
+          "label": "past participle venu (base form)",
+          "expectedAnswer": "venu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05; item revised 2026-12-05 and re-QA'd): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         }
       ]
     },
@@ -1772,7 +1808,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-278-concept",
@@ -1784,7 +1820,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-280-concept",
@@ -1796,7 +1832,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-281-concept",
@@ -1808,7 +1844,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-282-concept",
@@ -1820,7 +1856,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-284-concept",
@@ -1832,7 +1868,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-285-concept",
@@ -1844,7 +1880,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-286-concept",
@@ -1856,7 +1892,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-288-concept",
@@ -1868,7 +1904,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y9-oct17-future-tense-holidays-289-concept",
@@ -1880,7 +1916,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         }
       ],
       "expandedAt": "2026-11-28",
@@ -2208,7 +2244,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-05-concept",
@@ -2220,7 +2256,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-06-concept",
@@ -2232,7 +2268,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-07-concept",
@@ -2244,7 +2280,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-08-concept",
@@ -2256,7 +2292,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-10-concept",
@@ -2268,7 +2304,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-11-concept",
@@ -2280,7 +2316,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-15-concept",
@@ -2292,7 +2328,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-17-concept",
@@ -2304,7 +2340,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-18-concept",
@@ -2316,7 +2352,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-19-concept",
@@ -2328,7 +2364,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-22-concept",
@@ -2340,7 +2376,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-24-concept",
@@ -2352,7 +2388,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-25-concept",
@@ -2364,7 +2400,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
-          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+          "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         }
       ]
     }
