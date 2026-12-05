@@ -1430,7 +1430,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-28",
       "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
       "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
-      "bankSourceSha": "c3f26db29f2741764df7f0b192a5674dfbfc3b6a",
+      "bankSourceSha": "43d7cc68bfc90f54e5fd203bf46d8de5d2c396be",
       "concepts": [
         {
           "conceptId": "fr-y8-source-fr-08-0056-give-the-past-participle-of-avoir",
