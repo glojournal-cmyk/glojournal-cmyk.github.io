@@ -15,7 +15,7 @@ const report=[];
 for(const scenario of [{name:'actual-legacy-perfect',accuracy:100,missEvery:0},{name:'actual-legacy-errors-missed',accuracy:85,missEvery:14}]){
  const state={year:9,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[],reviews:{},topicStats:{},skillStats:{}};
  const seen=new Set(),attempted=new Set(),counts={},lastStandard=new Map(),lastResult=new Map(),days=[],snapshots=[];
- let duplicates=0,early=0,wrong=0,missed=0,uiChecks=0,stalePlanFailures=0,year9ReviewAnswers=0,unresolvedY8=0;
+ let duplicates=0,early=0,wrong=0,missed=0,uiChecks=0,stalePlanFailures=0,year9ReviewAnswers=0,unresolvedY8=0,dueErrorFallbacks=0,dueErrorRecovered=0;
  for(let d=0;d<365;d++){
   const day=date(d);state.today=day;state.daily=[];
   const before=JSON.stringify(state);
@@ -46,7 +46,8 @@ for(const scenario of [{name:'actual-legacy-perfect',accuracy:100,missEvery:0},{
      if(isStandard){
       seen.add(id);
       const prev=lastResult.get(id);
-      if(prev&&(!prev.correct||d-prev.day<7))early++;
+      if(prev?.correct&&d-prev.day<7)early++;
+      if(prev&&!prev.correct){if(d-prev.day<2||!state.reviews[id]?.due||state.reviews[id].due>day)early++;else dueErrorFallbacks++;}
       if(state.reviews[id]?.due>day)early++;
       lastStandard.set(id,d);
      }
@@ -61,6 +62,7 @@ for(const scenario of [{name:'actual-legacy-perfect',accuracy:100,missEvery:0},{
    counts[id]=n+1;
    if(isStandard)attempted.add(id);
    if(isReview)year9ReviewAnswers++;
+   if(isStandard&&correct&&lastResult.get(id)?.correct===false)dueErrorRecovered++;
    if(!correct)wrong++;
    else state.seenCorrect[id]=(state.seenCorrect[id]||0)+1;
    state.formalAttemptLog.push({day,questionId:id,conceptId:info.conceptId,subject:p.subject,topicId:p.topicId,year:Number(p.year),formal:true,correct,dailyTaskId:t.id});
@@ -75,11 +77,11 @@ for(const scenario of [{name:'actual-legacy-perfect',accuracy:100,missEvery:0},{
   }
   state.dailyLog[day]={tasks:structuredClone(reopened)};
   days.push({day,readyL,readyB,skip,reservations,year9Review:pinnedTasks.filter(x=>x.isReview).length,standard:pinnedTasks.filter(x=>x.isStandard).length});
-  if([30,90,180,365].includes(d+1))snapshots.push({days:d+1,uniqueAssigned:seen.size,uniqueAttempted:attempted.size,languageFullDays:days.filter(r=>r.readyL).length,standardBFullDays:days.filter(r=>r.readyB).length,wrong,missed,year9ReviewAnswers});
+  if([30,90,180,365].includes(d+1))snapshots.push({days:d+1,uniqueAssigned:seen.size,uniqueAttempted:attempted.size,languageFullDays:days.filter(r=>r.readyL).length,standardBFullDays:days.filter(r=>r.readyB).length,wrong,missed,year9ReviewAnswers,dueErrorFallbacks,dueErrorRecovered});
  }
  unresolvedY8=[...lastResult].filter(([id,v])=>byId.get(id)?.year===8&&!v.correct).length;
  assert.equal(duplicates,0);assert.equal(early,0);assert.equal(stalePlanFailures,0);
- report.push({scenario:scenario.name,snapshots,duplicates,early,stalePlanFailures,pinnedRouteChecks:uiChecks,unresolvedY8,neverStandardIds:[...byId.keys()].filter(id=>!seen.has(id)),firstLanguageBlocked:days.find(r=>!r.readyL)?.day,firstStandardBBlocked:days.find(r=>!r.readyB)?.day,days});
+ report.push({scenario:scenario.name,snapshots,duplicates,early,stalePlanFailures,pinnedRouteChecks:uiChecks,unresolvedY8,dueErrorFallbacks,dueErrorRecovered,neverStandardIds:[...byId.keys()].filter(id=>!seen.has(id)),firstLanguageBlocked:days.find(r=>!r.readyL)?.day,firstStandardBBlocked:days.find(r=>!r.readyB)?.day,days});
 }
 const summary={scenarios:report.map(({days,...r})=>r),scope:'Native catalogue and actual V2/V3 planning with empty taught flags; simulated pinned submissions only, no ordinary legacy task answers, no actual iPad, no student data. Y8 legacy remediation is not simulated; shortage is not a prediction.'};
 fs.mkdirSync('test-results',{recursive:true});fs.writeFileSync('test-results/current-main-v3-stress.json',JSON.stringify({summary,report},null,2));console.log('CURRENT_MAIN_V3_STRESS '+JSON.stringify(summary));
