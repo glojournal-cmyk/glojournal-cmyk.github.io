@@ -64,6 +64,11 @@ test('the runtime router, preload map and static French/Latin pages all use the 
  }
  // Science's longstanding dependency-map entry is not the dynamic route import.
 });
+test('Recovery fallback questions are described as extra practice that do not count toward the missed date',()=>{
+ const script=fs.readFileSync(new URL('../assets/study._subject.practise-y8fix-20260920.js',import.meta.url),'utf8');
+ assert.match(script,/The assigned topic has too few fresh questions, so other uncredited Year 8 \$\{e\} questions are offered as extra practice\. They do not count towards making up this missed date\./);
+ assert.doesNotMatch(script,/may be used for this missed date/);
+});
 test('dated Recovery cannot accidentally adopt the current date unfinished retry receipt',()=>{
  const script=fs.readFileSync(new URL('../assets/study._subject.practise-y8fix-20260920.js',import.meta.url),'utf8');
  assert.match(script,/state:dailyParams\.has\('recover'\)\?null:s\.getState\(\),receipt:retryData/);
