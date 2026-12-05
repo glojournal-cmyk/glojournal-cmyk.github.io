@@ -1,0 +1,29 @@
+name: Daily coverage inventory audit (read only)
+on:
+  push:
+    branches: [audit/daily-coverage-20261205]
+    paths:
+      - 'scripts/audit-daily-question-inventory-20261205.mjs'
+      - '.github/workflows/daily-coverage-inventory-audit-20261205.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and read-only inventory
+        run: |
+          node --check scripts/audit-daily-question-inventory-20261205.mjs
+          node scripts/audit-daily-question-inventory-20261205.mjs daily-coverage-output
+          cat daily-coverage-output/summary.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-coverage-inventory
+          path: daily-coverage-output/
+          retention-days: 30
