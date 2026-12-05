@@ -1,0 +1,40 @@
+{
+  "sourcePackageSHA256": "c2962c953b8f131a2c2f2e309019e4b1397e57926139b9ee08b99d114797fcd8",
+  "round": 5,
+  "secondContentReview": {
+    "previous": 88,
+    "new": 269,
+    "total": 357,
+    "newSupported": 262,
+    "newClarifications": 7,
+    "newGuided": 241,
+    "newNonGuided": 28,
+    "bySubject": {
+      "Biology": 16,
+      "Latin": 253
+    },
+    "figuresInspected": [
+      "BIOL-T01-A",
+      "BIOL-T07-A",
+      "BIOL-T09-B",
+      "BIOL-T15-A",
+      "LAT-GREECE"
+    ],
+    "proposedRevisionIds": [
+      "L8-R03-PROD-10",
+      "L8-B6-29-08",
+      "L8-B6-16-11",
+      "L8-B6-16-12",
+      "L8-B6-16-14",
+      "L8-B6-16-20",
+      "L8-B6-44-20"
+    ],
+    "qualification": "Second AI content check only; no school original authentication, formal academic signoff, marking activation, or changes to source. Compiled teacher-coverage notes pp48–51 are derivative support, not original."
+  },
+  "browser": {
+    "scope": "Separate existing 452-item Batch6 device-preview rehearsal requested on audit branch; NOT full Round4 standalone module browser acceptance.",
+    "status": "NOT_YET_VERIFIED"
+  },
+  "newDailyEligible": 0,
+  "release": "HOLD"
+}
