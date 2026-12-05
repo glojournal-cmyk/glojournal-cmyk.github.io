@@ -1,0 +1,60 @@
+{
+  "sourceRun": 47545844437,
+  "artifact": 15942789863,
+  "guardCommit": "19ef962b40e272cc763ca7269709af6386983142",
+  "previous": {
+    "rows": 2315,
+    "probes": 6904,
+    "failed": 1390,
+    "affectedRows": 695
+  },
+  "sameProbeGuarded": {
+    "probes": 6904,
+    "failed": 136,
+    "affectedRows": 68,
+    "improvedProbes": 1254,
+    "improvedIds": 627,
+    "newFailures": 0,
+    "additionalReviewDeferrals": 1300,
+    "additionalReviewDeferralIds": 650
+  },
+  "existingRegression": {
+    "checks": 3931,
+    "failures": 0,
+    "caseCount": 334,
+    "selfMarked": 36,
+    "scopeHold": 35
+  },
+  "extended": {
+    "probes": 9060,
+    "failed": 96,
+    "rowsPassingTargetedTests": 916,
+    "rowsWithFailures": 48,
+    "unprobedRows": 1351,
+    "structuredRows": 122,
+    "structuredProbes": 2156,
+    "structuredFailures": 0,
+    "numericUnitDiagnostic": {
+      "unitInPromptRows": 20,
+      "explicitBareNumberPolicyInPrompt": 19,
+      "clarifyWording": [
+        "phys-y8-moments-levers-challenge"
+      ],
+      "originalMissingUnitFailures": 40
+    }
+  },
+  "nextMarkerReplay": {
+    "commit": "676628cc4695b5f6f43a4ee2554c2817ec7d6d7f",
+    "run": 47546102668,
+    "statusAtCheckpoint": "IN_PROGRESS",
+    "scope": "legal tile arrangements and listening transcription marker; not audio or real device validation"
+  },
+  "release": "HOLD",
+  "newDailyEligible": 0,
+  "limitations": [
+    "Guard is audit-only; explicit denial routes to review, not a fully correct semantic scorer.",
+    "Same-probe reduction measures technical handling, not independent academic approval.",
+    "No new numeric candidates added on revised unit expectation.",
+    "No production imports, browser/iPad acceptance, or student state change."
+  ]
+}
