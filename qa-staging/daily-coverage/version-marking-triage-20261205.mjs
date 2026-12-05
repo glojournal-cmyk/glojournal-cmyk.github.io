@@ -29,8 +29,10 @@ export function reconcileVersions({inventory,idGroups,conflicts,payloads,bundleM
  }
  return {rows,resolved,summary:{differentVersionIds:rows.length,byDisposition:count(rows,r=>r.disposition),singleCoreSourceCandidates:rows.filter(r=>r.loadedCore===1).length,exactMarkerInput:rows.filter(r=>r.exactMarkerInput).length,resolvedHypothetical:resolved.length,release:0}};
 }
-export function auditMarkingRules({targetRows,payloads,markers,existingCases}){
+export function auditMarkingRules({targetRows,payloads,markers,existingCases,unitPolicy='legacy'}){
  const rows=[],numericPass=[];
+ const numericPolicy=[];
+ if(!['legacy','schema-aware'].includes(unitPolicy))throw Error('Invalid unit policy');
  const judge=(q,subject,value,expected,extra={},label='')=>markers.map((mark,i)=>{try{
   const v=mark({...q,feedback:q.feedback||{short:''},stimulus:q.stimulus||{}},String(value),subject,extra);
   const full=v.ok===true&&!v.reviewOnly&&Number(v.score)>=Number(v.total||1);
@@ -47,11 +49,12 @@ export function auditMarkingRules({targetRows,payloads,markers,existingCases}){
   if(q&&finiteNumeric){
    kind=curated?'NUMERIC_PLUS_CURATED':'NUMERIC_SCHEMA';
    const unit=a.units?.[0]||'',p=String(a.value)+(unit?' '+unit:'');
+   numericPolicy.push({id:r.id,source:r.source,prompt:q.prompt,units:a.units||[],unitInPrompt:a.unitInPrompt===true,requireRequestedUnit:a.requireRequestedUnit===true,checkFinalQuantity:a.checkFinalQuantity===true,unitlessExpectedBySchema:a.unitInPrompt===true});
    const delta=Math.max(1,Math.abs(a.value)*.1,(Number(a.tolerance)||0)*4,0.001);
    const wrong=String(a.value+delta)+(unit?' '+unit:'');
    probe(p,true,{},'exact stored number/unit');probe(wrong,false,{},'outside tolerance');
    probe('',false,{},'blank');probe('not a number',false,{},'non-numeric');
-   if(unit){probe(String(a.value)+' invalidunit',false,{},'wrong unit');probe(String(a.value),false,{},'missing unit');}
+   if(unit){probe(String(a.value)+' invalidunit',false,{},'wrong unit');probe(String(a.value),unitPolicy==='schema-aware'&&a.unitInPrompt===true,{},'missing unit');}
    // Two contradictory values are not an unambiguous final response.
    probe(p+'; '+wrong,false,{},'contradictory two values');
    probe('not '+p,false,{},'negated answer');
@@ -81,5 +84,5 @@ export function auditMarkingRules({targetRows,payloads,markers,existingCases}){
   if(finiteNumeric&&outcome==='TARGETED_PROBES_PASS')numericPass.push(r);
   rows.push({id:r.id,source:r.source,payloadSHA256:r.payloadSHA256,subject:r.subject,year:r.year,topicId:r.topicId,format:r.format,kind,outcome,curatedCase:!!curated,probes:trials.length,failures,trials,release:'HOLD'});
  }
- return {rows,numericPass,summary:{targetOccurrences:rows.length,uniqueIds:new Set(rows.map(r=>r.id)).size,byKind:count(rows,r=>r.kind),byOutcome:count(rows,r=>r.outcome),curatedOccurrences:rows.filter(r=>r.curatedCase).length,probes:rows.reduce((n,r)=>n+r.probes,0),failedProbes:rows.reduce((n,r)=>n+r.failures.length,0),failureByLabel:count(rows.flatMap(r=>r.failures),r=>r.label),numericHypotheticalPass:numericPass.length,release:0}};
+ return {rows,numericPass,numericPolicy,summary:{unitPolicy,unitInPromptRows:numericPolicy.filter(r=>r.unitInPrompt).length,targetOccurrences:rows.length,uniqueIds:new Set(rows.map(r=>r.id)).size,byKind:count(rows,r=>r.kind),byOutcome:count(rows,r=>r.outcome),curatedOccurrences:rows.filter(r=>r.curatedCase).length,probes:rows.reduce((n,r)=>n+r.probes,0),failedProbes:rows.reduce((n,r)=>n+r.failures.length,0),failureByLabel:count(rows.flatMap(r=>r.failures),r=>r.label),numericHypotheticalPass:numericPass.length,release:0}};
 }
