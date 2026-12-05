@@ -411,6 +411,12 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  if(routed.some(r=>r.scenarioRoutes.length!==1)||sim.register.some(r=>r.dailyEligible))throw Error('Recognition or release policy breach');
  save('structured-evidence-route-audit.json',linkedRoutes);
  console.log('LINKED_ROUTES '+JSON.stringify({eligibleForHypotheticalStandard:routed.length,byFormat:countBy(routed,r=>r.format),notRouted:linkedRoutes.length-routed.length,release:0}));
+ const {replayStructuredPreview}=await import('../qa-staging/daily-coverage/structured-standard-preview-20261205.mjs');
+ const previewReport=replayStructuredPreview({register:sim.register,inventory:linked.rows,payloads,hash,markers:guardedMarkers,extended});
+ save('structured-standard-preview-replay.json',previewReport);
+ console.log('STRUCTURED_STANDARD_PREVIEW '+JSON.stringify(previewReport));
+ if(previewReport.questions!==routed.length||previewReport.productionCredit!==0)throw Error('Preview replay count or credit mismatch');
+
 
  save('daily-eligibility-register.json',sim.register);
  save('daily-coverage-simulation.json',sim.summary);
