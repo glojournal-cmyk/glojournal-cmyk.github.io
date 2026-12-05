@@ -19,24 +19,26 @@ function routes(r,mode,reviewed){
  if(r.kind==='generated-vocab-route'&&r.finiteKey)return ['HYPOTHETICAL_RECONSTRUCTED_VOCAB_NOT_TAUGHT_VERIFIED',['vocab']];
  if(r.kind==='generated-y9-vocab'&&r.finiteKey)return ['HYPOTHETICAL_Y9_VOCAB_TAUGHT_NOT_VERIFIED',['vocab']];
  if(!core.has(r.kind)||r.status!=='enabled'||![8,9].includes(r.year)||!subjects.includes(r.subject))return ['SOURCE_OR_SCOPE_UNRESOLVED',[]];
- if(!finite.has(r.format)||!r.finiteKey)return ['MARKING_RULE_REVIEW_REQUIRED',[]];
+ if(!r.scenarioNumericVerified&&(!finite.has(r.format)||!r.finiteKey))return ['MARKING_RULE_REVIEW_REQUIRED',[]];
  if(r.vocabCandidate)return ['HYPOTHETICAL_VOCAB',['vocab']];
  if(mode==='prior'&&!reviewed.has(identity(r)))return ['NO_PRIOR_EXACT_REVIEW',[]];
  if(mode==='static'&&!['Y8_STATIC_TOPIC_CANDIDATE','Y9_STATIC_TOPIC_CANDIDATE'].includes(r.routeStatus))return ['CURRENT_STATIC_GATE',[]];
  return ['HYPOTHETICAL_FINITE_KEY', ['standard','weakness','due',...(r.year===8&&(mode==='expanded'||r.masteryStaticCandidate)?['mastery']:[])]];
 }
-export function runCoverageSimulation({inventory,exactReview,conflicts,scopeOpen}){
+export function runCoverageSimulation({inventory,exactReview,conflicts,scopeOpen,registerOnly=false,resolvedVersions=[]}){
  const byId=new Map();for(const r of inventory){const a=byId.get(r.id)||[];a.push(r);byId.set(r.id,a);}
  const reviewed=new Set(exactReview.map(identity)),scope=new Set(scopeOpen);
  // Any differing version of the same raw ID remains excluded pending canonical resolution.
  const unresolved=new Set(conflicts.filter(c=>c.rawVariants>1).map(c=>c.id));
- const priority=new Set(conflicts.filter(c=>c.risk.startsWith('ACTIVE_CORE_')).map(c=>c.id));
+ const resolved=new Map(resolvedVersions.map(r=>[r.id,identity(r)]));
+ for(const id of resolved.keys())unresolved.delete(id);
  const canonical=new Map();
  for(const [id,rs] of byId){
   const main=rs.filter(r=>core.has(r.kind)||['generated-y9-vocab','generated-vocab-route','math-revised'].includes(r.kind));
   if(main.length===1)canonical.set(id,identity(main[0]));
   else if(main.length>1&&new Set(main.map(r=>r.payloadSHA256)).size===1)canonical.set(id,identity(main.slice().sort((a,b)=>a.source.localeCompare(b.source))[0]));
  }
+ for(const [id,k] of resolved)canonical.set(id,k);
  const register=inventory.map(r=>{
   let verdict,paths=[];
   if(scope.has(r.id))verdict='KNOWN_CURRICULUM_HOLD';
@@ -45,6 +47,7 @@ export function runCoverageSimulation({inventory,exactReview,conflicts,scopeOpen
   else [verdict,paths]=routes(r,'expanded',reviewed);
   return {id:r.id,source:r.source,kind:r.kind,payloadSHA256:r.payloadSHA256,sourceSHA256:r.sourceSHA256,subject:r.subject,year:r.year,topicId:r.topicId,conceptId:r.conceptId,format:r.format,routeStatus:r.routeStatus,priorExactReview:reviewed.has(identity(r)),academic:'NOT_INDEPENDENTLY_RELEASE_VERIFIED',curriculum:'NOT_CURRENT_LEARNER_TAUGHT_VERIFIED',marking:'NOT_FULL_ROUTE_VERIFIED',release:'HOLD',dailyEligible:false,scenarioReason:verdict,scenarioRoutes:paths};
  });
+ if(registerOnly)return {register};
  const regMap=new Map(register.map(r=>[identity(r),r]));
  const topics=new Map();
  for(const r of register){const k=JSON.stringify([r.subject,r.year,r.topicId]);const a=topics.get(k)||{subject:r.subject,year:r.year,topicId:r.topicId,occurrences:0,uniqueIds:new Set(),hypotheticalIds:new Set(),priorExactReviewIds:new Set()};a.occurrences++;a.uniqueIds.add(r.id);if(r.scenarioRoutes.length)a.hypotheticalIds.add(r.id);if(r.priorExactReview)a.priorExactReviewIds.add(r.id);topics.set(k,a);}
