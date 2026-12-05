@@ -1,5 +1,5 @@
 // Exact-byte intake for the 29 Nov upgraded Maths bank. QA only; no learner storage.
-const SHA=Object.freeze({bank:'ac5c99ea839b4b7d5d4b1c0eb3ec08cb1427b14ad2a59b5a6e18699997278724',manifest:'7269d4d86c4158a5b80cbc9e6dca2ae0714bae9705bf433445713be32f9e6c47',schedule:'08a9f4674e14e7e38e9ba5bd15bff1d831be1800862bc4a753b310f43227eadc'});
+const SHA=Object.freeze({bank:'ac5c99ea839b4b7d5d4b1c0eb3ec08cb1427b14ad2a59b5a6e18699997278724',manifest:'e6fc33dafcd1790922a0a6b32ae4cd54d8cb9bf2a11bfd64cf2f05d03f289d70',schedule:'08a9f4674e14e7e38e9ba5bd15bff1d831be1800862bc4a753b310f43227eadc'});
 const TOPICS=['math-y9-indices','math-y9-standard-form','math-y9-changing-subject','math-y9-straight-line-graphs','math-y9-simultaneous-equations'];
 const need=(ok,message)=>{if(!ok)throw Error(message)};
 const count=(rows,key,value)=>rows.filter(r=>r[key]===value).length;

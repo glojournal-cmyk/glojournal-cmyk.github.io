@@ -2,24 +2,39 @@
  "status": "OWNER_FORMAL_APPROVAL_RECORDED_20261202",
  "bankPath": "qa-staging/maths-academic-gate-20261129/bank.json",
  "bankSHA256": "ac5c99ea839b4b7d5d4b1c0eb3ec08cb1427b14ad2a59b5a6e18699997278724",
- "manifestSHA256": "7269d4d86c4158a5b80cbc9e6dca2ae0714bae9705bf433445713be32f9e6c47",
+ "manifestSHA256": "e6fc33dafcd1790922a0a6b32ae4cd54d8cb9bf2a11bfd64cf2f05d03f289d70",
  "approval": {
   "reviewer": "glojournal-cmyk (owner/parent approval)",
   "academicQAPerformedBy": "Grok Bot",
   "date": "2026-12-02",
   "sourceRef": "Tiffin School Year 9 Mathematics curriculum outline 2026-27",
-  "conceptFamilySignoff": "glojournal-cmyk (owner approval), 2026-12-02, for the 174 daily candidates (previewFamily labels)"
+  "conceptFamilySignoff": "glojournal-cmyk (owner approval), 2026-12-02, for the 174 daily candidates (previewFamily labels)",
+  "extensions": [
+   {
+    "date": "2026-12-05",
+    "reviewer": "glojournal-cmyk (owner approval)",
+    "academicQAPerformedBy": "Grok Bot",
+    "questionNumbers": [
+     123,
+     181,
+     182,
+     184
+    ],
+    "decision": "OWNER_ACCEPTED_FOR_YEAR9",
+    "note": "Taught-verified for these four items now rests on the 5 Dec owner ruling, not on the Tiffin outline. Daily-candidate status was already true for all four (INTERNAL_ACADEMIC_PASS_G7_PLUS_ESTIMATE); formal Daily-eligible count remains 174. Runtime dailyEligible flags on the bank and manifest stay false because V3_APPROVED.maths and mathsRuntimeReady are not set."
+   }
+  ]
  },
  "counts": {
   "academicQAApproved": 200,
   "taughtVerifiedInOutline": 133,
-  "taughtVerifiedViaOwnerAcceptedForYear9": 63,
-  "taughtNotEstablished": 4,
+  "taughtVerifiedViaOwnerAcceptedForYear9": 67,
+  "taughtNotEstablished": 0,
   "dailyEligible": 174,
   "notDaily_consolidationOrExtension": 26
  },
  "notes": [
-  "taughtVerified for the 63 OWNER_ACCEPTED_FOR_YEAR9 items rests on the owner ruling recorded in candidate_manifest.json, not on the Tiffin outline.",
+  "taughtVerified for the 67 OWNER_ACCEPTED_FOR_YEAR9 items rests on the owner ruling recorded in candidate_manifest.json (63 on 2026-12-02; #123, #181, #182 and #184 added on 2026-12-05), not on the Tiffin outline.",
   "Grade bands are internal editorial estimates; no independent examiner grade calibration exists. The V3.1 grade-demand gate (math-v311-grade-demand-gate.js) therefore still rejects these revision IDs, and V3_APPROVED.maths / mathsRuntimeReady are NOT set.",
   "Students receive these questions through the live Higher Maths Daily release (assets/math-study/higher-daily-20261125.js + higher-daily-150-candidate-20261129.js), which V3 uses as its maths-daily card.",
   "This record does not modify the SHA-pinned bank, manifest or schedule."
@@ -2722,14 +2737,16 @@
    "reviewer": "glojournal-cmyk (owner approval)",
    "reviewDate": "2026-12-02",
    "sourceRef": "Tiffin School Year 9 Mathematics curriculum outline 2026-27",
-   "taughtVerified": false,
-   "taughtVerifiedBasis": "NOT_ESTABLISHED_CURRICULUM_FIT_NOT_COVERED_BY_OWNER_RULING",
+   "taughtVerified": true,
+   "taughtVerifiedBasis": "OWNER_ACCEPTED_FOR_YEAR9",
    "conceptFamilyId": "bisector-intersection",
    "conceptFamilyEvidence": "previewFamily label in schedule-flexible-preview.json (internal editorial grouping)",
    "conceptFamilyReviewer": "glojournal-cmyk (owner approval)",
    "gradeBandEstimate": "G7",
    "gradeBandEvidence": "internal editorial estimate, not examiner calibration",
-   "dailyEligible": true
+   "dailyEligible": true,
+   "ownerScopeRulingDate": "2026-12-05",
+   "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)"
   },
   {
    "number": 124,
@@ -3998,14 +4015,16 @@
    "reviewer": "glojournal-cmyk (owner approval)",
    "reviewDate": "2026-12-02",
    "sourceRef": "Tiffin School Year 9 Mathematics curriculum outline 2026-27",
-   "taughtVerified": false,
-   "taughtVerifiedBasis": "NOT_ESTABLISHED_CURRICULUM_FIT_NOT_COVERED_BY_OWNER_RULING",
+   "taughtVerified": true,
+   "taughtVerifiedBasis": "OWNER_ACCEPTED_FOR_YEAR9",
    "conceptFamilyId": "line-parabola",
    "conceptFamilyEvidence": "previewFamily label in schedule-flexible-preview.json (internal editorial grouping)",
    "conceptFamilyReviewer": "glojournal-cmyk (owner approval)",
    "gradeBandEstimate": "G8",
    "gradeBandEvidence": "internal editorial estimate, not examiner calibration",
-   "dailyEligible": true
+   "dailyEligible": true,
+   "ownerScopeRulingDate": "2026-12-05",
+   "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)"
   },
   {
    "number": 182,
@@ -4020,14 +4039,16 @@
    "reviewer": "glojournal-cmyk (owner approval)",
    "reviewDate": "2026-12-02",
    "sourceRef": "Tiffin School Year 9 Mathematics curriculum outline 2026-27",
-   "taughtVerified": false,
-   "taughtVerifiedBasis": "NOT_ESTABLISHED_CURRICULUM_FIT_NOT_COVERED_BY_OWNER_RULING",
+   "taughtVerified": true,
+   "taughtVerifiedBasis": "OWNER_ACCEPTED_FOR_YEAR9",
    "conceptFamilyId": "line-parabola",
    "conceptFamilyEvidence": "previewFamily label in schedule-flexible-preview.json (internal editorial grouping)",
    "conceptFamilyReviewer": "glojournal-cmyk (owner approval)",
    "gradeBandEstimate": "G8",
    "gradeBandEvidence": "internal editorial estimate, not examiner calibration",
-   "dailyEligible": true
+   "dailyEligible": true,
+   "ownerScopeRulingDate": "2026-12-05",
+   "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)"
   },
   {
    "number": 183,
@@ -4064,14 +4085,16 @@
    "reviewer": "glojournal-cmyk (owner approval)",
    "reviewDate": "2026-12-02",
    "sourceRef": "Tiffin School Year 9 Mathematics curriculum outline 2026-27",
-   "taughtVerified": false,
-   "taughtVerifiedBasis": "NOT_ESTABLISHED_CURRICULUM_FIT_NOT_COVERED_BY_OWNER_RULING",
+   "taughtVerified": true,
+   "taughtVerifiedBasis": "OWNER_ACCEPTED_FOR_YEAR9",
    "conceptFamilyId": "line-parabola",
    "conceptFamilyEvidence": "previewFamily label in schedule-flexible-preview.json (internal editorial grouping)",
    "conceptFamilyReviewer": "glojournal-cmyk (owner approval)",
    "gradeBandEstimate": "G8-9",
    "gradeBandEvidence": "internal editorial estimate, not examiner calibration",
-   "dailyEligible": true
+   "dailyEligible": true,
+   "ownerScopeRulingDate": "2026-12-05",
+   "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)"
   },
   {
    "number": 185,
@@ -4425,5 +4448,43 @@
    "gradeBandEvidence": "internal editorial estimate, not examiner calibration",
    "dailyEligible": true
   }
- ]
+ ],
+ "dailyEligibilityRecompute_20261205": {
+  "formalDailyEligibleCount": 174,
+  "runtimeDailyEligibleOnBankOrManifest": 0,
+  "items123_181_182_184": [
+   {
+    "number": 123,
+    "sourceId": "LUX-MATH-Y9-GRAPHS-003",
+    "alreadyDailyCandidate": true,
+    "becomesFormalDailyEligible": "already was (counted in the 174); now also taughtVerified via OWNER_ACCEPTED_FOR_YEAR9",
+    "becomesRuntimeDailyEligible": false,
+    "reason": "classification INTERNAL_ACADEMIC_PASS_G7_PLUS_ESTIMATE / dailyCandidate true, already in the 174; runtime flags remain false because V3_APPROVED.maths and mathsRuntimeReady are unset and independent grade calibration is still unestablished"
+   },
+   {
+    "number": 181,
+    "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-021",
+    "alreadyDailyCandidate": true,
+    "becomesFormalDailyEligible": "already was (counted in the 174); now also taughtVerified via OWNER_ACCEPTED_FOR_YEAR9",
+    "becomesRuntimeDailyEligible": false,
+    "reason": "classification INTERNAL_ACADEMIC_PASS_G7_PLUS_ESTIMATE / dailyCandidate true, already in the 174; runtime flags remain false because V3_APPROVED.maths and mathsRuntimeReady are unset and independent grade calibration is still unestablished"
+   },
+   {
+    "number": 182,
+    "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-022",
+    "alreadyDailyCandidate": true,
+    "becomesFormalDailyEligible": "already was (counted in the 174); now also taughtVerified via OWNER_ACCEPTED_FOR_YEAR9",
+    "becomesRuntimeDailyEligible": false,
+    "reason": "classification INTERNAL_ACADEMIC_PASS_G7_PLUS_ESTIMATE / dailyCandidate true, already in the 174; runtime flags remain false because V3_APPROVED.maths and mathsRuntimeReady are unset and independent grade calibration is still unestablished"
+   },
+   {
+    "number": 184,
+    "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-024",
+    "alreadyDailyCandidate": true,
+    "becomesFormalDailyEligible": "already was (counted in the 174); now also taughtVerified via OWNER_ACCEPTED_FOR_YEAR9",
+    "becomesRuntimeDailyEligible": false,
+    "reason": "classification INTERNAL_ACADEMIC_PASS_G7_PLUS_ESTIMATE / dailyCandidate true, already in the 174; runtime flags remain false because V3_APPROVED.maths and mathsRuntimeReady are unset and independent grade calibration is still unestablished"
+   }
+  ]
+ }
 }

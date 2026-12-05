@@ -1430,7 +1430,11 @@
       "dailyCandidate": true,
       "dailyEligible": false,
       "masteryEligible": false,
-      "mpEligible": false
+      "mpEligible": false,
+      "ownerScopeRuling": "OWNER_ACCEPTED_FOR_YEAR9",
+      "ownerScopeRulingDate": "2026-12-05",
+      "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)",
+      "academicQAPerformedBy": "Grok Bot"
     },
     {
       "sourceId": "LUX-MATH-Y9-GRAPHS-004",
@@ -2124,7 +2128,11 @@
       "dailyCandidate": true,
       "dailyEligible": false,
       "masteryEligible": false,
-      "mpEligible": false
+      "mpEligible": false,
+      "ownerScopeRuling": "OWNER_ACCEPTED_FOR_YEAR9",
+      "ownerScopeRulingDate": "2026-12-05",
+      "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)",
+      "academicQAPerformedBy": "Grok Bot"
     },
     {
       "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-022",
@@ -2135,7 +2143,11 @@
       "dailyCandidate": true,
       "dailyEligible": false,
       "masteryEligible": false,
-      "mpEligible": false
+      "mpEligible": false,
+      "ownerScopeRuling": "OWNER_ACCEPTED_FOR_YEAR9",
+      "ownerScopeRulingDate": "2026-12-05",
+      "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)",
+      "academicQAPerformedBy": "Grok Bot"
     },
     {
       "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-023",
@@ -2159,7 +2171,11 @@
       "dailyCandidate": true,
       "dailyEligible": false,
       "masteryEligible": false,
-      "mpEligible": false
+      "mpEligible": false,
+      "ownerScopeRuling": "OWNER_ACCEPTED_FOR_YEAR9",
+      "ownerScopeRulingDate": "2026-12-05",
+      "ownerScopeRulingReviewer": "glojournal-cmyk (owner approval)",
+      "academicQAPerformedBy": "Grok Bot"
     },
     {
       "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-025",
@@ -2379,6 +2395,7 @@
       120,
       121,
       122,
+      123,
       124,
       125,
       126,
@@ -2407,14 +2424,33 @@
       178,
       179,
       180,
+      181,
+      182,
       183,
+      184,
       191,
       192
     ],
-    "count": 63,
+    "count": 67,
     "basis": "Independent manual QA (1-2 Dec 2026) found the maths correct but the topic beyond, or later than, the Tiffin Year 9 2026-27 Maths outline; owner ruled these acceptable for Year 9.",
     "effect": "Curriculum-scope ruling only. Does not set taughtVerified, academicQA approved, formal independent approval, dailyEligible, runtime eligibility or any release flag.",
     "formalIndependentApprovalCount": 0,
-    "runtimeEligibleCount": 0
+    "runtimeEligibleCount": 0,
+    "extensions": [
+      {
+        "date": "2026-12-05",
+        "decidedBy": "glojournal-cmyk (owner approval)",
+        "academicQAPerformedBy": "Grok Bot",
+        "questionNumbers": [
+          123,
+          181,
+          182,
+          184
+        ],
+        "count": 4,
+        "basis": "Owner extended OWNER_ACCEPTED_FOR_YEAR9 to gate-bank items #123, #181, #182 and #184, previously recorded as taught-not-established (outside the Tiffin Year 9 2026-27 outline and not in the 2 Dec ruling of 63). Academic QA by Grok Bot confirmed the mathematics; the owner accepted them for Year 9 on 5 Dec 2026.",
+        "effect": "Curriculum-scope ruling only. Sets taughtVerified via OWNER_ACCEPTED_FOR_YEAR9 in formal-approval-20261202.json. Does not set formal independent approval, runtime dailyEligible, V3_APPROVED.maths or mathsRuntimeReady."
+      }
+    ]
   }
 }
