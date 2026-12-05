@@ -380,6 +380,15 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  const unknown=extended.rows.filter(r=>r.outcome==='NO_EXECUTABLE_PROBE');
  const extensionSummary={...extended.summary,unitInPromptEvidence:unitRows,structuredRows:structured.length,structuredPass:structured.filter(r=>r.outcome==='TARGETED_PROBES_PASS').length,structuredProbes:structured.reduce((n,r)=>n+r.probes,0),structuredFailures:structured.reduce((n,r)=>n+r.failures.length,0),unprobedFormats:countBy(unknown,r=>String(r.format)),unprobedSchemas:countBy(unknown,r=>r.answerKeys.join('|')||'NO_KEYS')};
  console.log('EXTENDED_MARKING_AUDIT '+JSON.stringify(extensionSummary));
+ // Compact exact-source diagnostics for the remaining 130 items.
+ const pending=extended.rows.filter(r=>r.outcome!=='TARGETED_PROBES_PASS').map(r=>{
+  const q=payloads.get(rowKey(r));
+  return {id:r.id,source:r.source,payloadSHA256:r.payloadSHA256,subject:r.subject,format:r.format,kind:r.kind,outcome:r.outcome,prompt:q?.prompt,answer:q?.answer,tiles:q?.stimulus?.tiles,failures:r.failures.map(t=>({label:t.label,marker:t.marker,value:t.value,ok:t.ok,score:t.score,total:t.total,expected:t.expected,error:t.error}))};
+ });
+ save('remaining-marking-review.json',pending);
+ for(const p of pending)console.log('PENDING_MARKING '+JSON.stringify(p));
+ if(process.env.LUX_AUDIT_TRIAGE_ONLY==='1')process.exit(0);
+
  // Keep the original scenario denominator and release status until human
  // scope/marking policy and the actual UI have been verified.
  const verifiedNumeric=new Set(markingReview.numericPass.map(rowKey));
