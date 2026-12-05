@@ -1,0 +1,34 @@
+{
+  "auditRun": 47558679678,
+  "artifact": 15948763696,
+  "conflicts": 673,
+  "uniqueSource": 191,
+  "markerProbed": 187,
+  "markerReview": 4,
+  "ambiguousSource": 470,
+  "noActive": 12,
+  "probes": 4070,
+  "failures": 8,
+  "release": 0,
+  "mainSnapshot": "ca804cfe7f6681511684c65de290f8dfe8df5ad1",
+  "mainAheadOfOriginalBaseline": 808,
+  "mainV3Start": "2026-12-06",
+  "mainV3Whitelist": {
+    "topicBanks": 17,
+    "ids": 248,
+    "exactBankBlobs": 17,
+    "missingIds": 0,
+    "bySubjectYear": {
+      "latin Y8": 65,
+      "french Y8": 65,
+      "french Y9": 74,
+      "chemistry Y9": 44
+    }
+  },
+  "disposition": "STOP_OLD_BRANCH_MERGE_REBASE_EVIDENCE_ON_FRESH_MAIN_SNAPSHOT",
+  "limitations": [
+    "Old audit loader replay not current main or real device acceptance.",
+    "Whitelist source blob match is not independent academic or full runtime approval.",
+    "No changes to main, live app or learner records."
+  ]
+}
