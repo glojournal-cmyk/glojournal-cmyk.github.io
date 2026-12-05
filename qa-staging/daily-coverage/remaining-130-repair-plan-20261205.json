@@ -2161,41 +2161,147 @@
       "id": "chem-y8-conservation-equations-closed-mass-apply",
       "source": "content/topics/chem-y8-conservation-equations.json",
       "payloadSHA256": "7d2f095e432d849b836d8d6281ecfad7cf71a943311adc4bfaa1fcf5d2bb6321",
-      "kind": "numeric_method_hold",
-      "model": "10 g",
-      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+      "kind": "numeric_method",
+      "model": "6.4 + 3.6 = 10.0 g\n10.0 g",
+      "reason": "6.4+3.6=10.0 g; closed system. Make the originally implicit method mark explicit.",
+      "prompt": "A sealed vessel contains 6.4 g and 3.6 g of reactants. All reactants form products. On separate lines, (1) show the addition of the reactant masses, and (2) give the total product mass in g. A number on its own in the second field will be read in g.",
+      "parts": [
+        [
+          "6.4 + 3.6",
+          "3.6 + 6.4",
+          "6.4 + 3.6 = 10",
+          "3.6 + 6.4 = 10",
+          "6.4 + 3.6 = 10.0 g",
+          "3.6 + 6.4 = 10.0 g",
+          "6.4 g + 3.6 g",
+          "3.6 g + 6.4 g",
+          "6.4+3.6=10 g",
+          "3.6+6.4=10 g"
+        ],
+        [
+          "10 g",
+          "10",
+          "10.0 g",
+          "10.0",
+          "10 grams"
+        ]
+      ],
+      "sourceDisposition": "Original numeric final-value scorer did not establish both original method/explanation marks; revised prompt explicitly requests two components.",
+      "total": 2
     },
     {
       "id": "chem-y8-reactivity-displacement-rusting-oxidation-mass-apply",
       "source": "content/topics/chem-y8-reactivity-displacement-rusting.json",
       "payloadSHA256": "4f9007f83eee22e53997962621a699ebd1798e9c3681e4903a2eb967bf01a987",
-      "kind": "numeric_method_hold",
-      "model": "1.6 g",
-      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+      "kind": "numeric_method",
+      "model": "1.6 g\nOxygen from the surroundings combined with the metal",
+      "reason": "4.0−2.4=1.6 g. Separately assess result and scientific explanation.",
+      "prompt": "A 2.4 g metal sample forms 4.0 g oxide. On separate lines, (1) calculate the mass of oxygen added in g, and (2) explain why the mass increased. A number on its own in the first field will be read in g.",
+      "parts": [
+        [
+          "1.6 g",
+          "1.6",
+          "4.0 - 2.4 = 1.6 g",
+          "4 - 2.4 = 1.6 g",
+          "4.0 − 2.4 = 1.6 g",
+          "4.0 - 2.4 = 1.6"
+        ],
+        [
+          "Oxygen from the surroundings combined with the metal",
+          "Oxygen combined with the metal",
+          "The metal reacted with oxygen",
+          "Oxygen was added to the metal",
+          "Oxygen from the air reacted with the metal",
+          "The metal gained oxygen",
+          "The metal reacts with oxygen to form the oxide"
+        ]
+      ],
+      "sourceDisposition": "Original numeric final-value scorer did not establish both original method/explanation marks; revised prompt explicitly requests two components.",
+      "total": 2
     },
     {
       "id": "phys-y8-circuits-current-voltage-junction-current-apply",
       "source": "content/topics/phys-y8-circuits-current-voltage.json",
       "payloadSHA256": "e1d99c5f42203cfb66979e1817cf531048be4bfd094b2673827e5db3eb331a48",
-      "kind": "numeric_method_hold",
-      "model": "0.25 A",
-      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+      "kind": "numeric_method",
+      "model": "0.90 - 0.25 - 0.40 = 0.25 A\n0.25 A",
+      "reason": "Conservation of charge: incoming current equals total outgoing current. Explicit separate method and value.",
+      "prompt": "0.90 A enters a junction; 0.25 A and 0.40 A leave in two branches. On separate lines, (1) show the subtraction used to calculate the third outgoing branch current, and (2) give the third current in A. A number on its own in the second field will be read in A.",
+      "parts": [
+        [
+          "0.90 - 0.25 - 0.40",
+          "0.9 - 0.25 - 0.4",
+          "0.90 - 0.25 - 0.40 = 0.25 A",
+          "0.9 - 0.4 - 0.25 = 0.25 A",
+          "0.90 - (0.25 + 0.40) = 0.25 A",
+          "0.90 - 0.65 = 0.25 A",
+          "0.9 - 0.65"
+        ],
+        [
+          "0.25 A",
+          "0.25",
+          "0.250 A",
+          "0.25 amperes"
+        ]
+      ],
+      "sourceDisposition": "Original numeric final-value scorer did not establish both original method/explanation marks; revised prompt explicitly requests two components.",
+      "total": 2
     },
     {
       "id": "phys-y8-light-reflection-refraction-law-reflection-apply",
       "source": "content/topics/phys-y8-light-reflection-refraction.json",
       "payloadSHA256": "9583abbbd95a0f48fd0b612ce2079afc3ce3823d81ea3b5a7961e7d9459152a1",
-      "kind": "numeric_method_hold",
-      "model": "27 degrees",
-      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+      "kind": "numeric_method",
+      "model": "Angle of reflection = angle of incidence\n27 degrees",
+      "reason": "Both angles measured from normal. Explicitly request the law for the first mark.",
+      "prompt": "A ray strikes a plane mirror at 27 degrees to the normal. On separate lines, (1) state the law linking the angle of incidence and the angle of reflection, and (2) give the reflection angle in degrees. A number on its own in the second field will be read in degrees.",
+      "parts": [
+        [
+          "Angle of reflection = angle of incidence",
+          "Angle of incidence = angle of reflection",
+          "The angle of reflection equals the angle of incidence",
+          "The angle of incidence equals the angle of reflection",
+          "Angle of reflection is equal to angle of incidence",
+          "Angle of incidence is equal to angle of reflection",
+          "i = r",
+          "r = i"
+        ],
+        [
+          "27 degrees",
+          "27 degree",
+          "27",
+          "27°",
+          "27.0 degrees"
+        ]
+      ],
+      "sourceDisposition": "Original numeric final-value scorer did not establish both original method/explanation marks; revised prompt explicitly requests two components.",
+      "total": 2
     },
     {
       "id": "phys-y8-moments-levers-direction-apply",
       "source": "content/topics/phys-y8-moments-levers.json",
       "payloadSHA256": "2cc1d469a4fc7b175092b8f3357aa59f9fcc1964821a36fc6607cb9f0a33cd41",
-      "kind": "numeric_method_hold",
-      "model": "8 N m clockwise",
-      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+      "kind": "numeric_method",
+      "model": "8 N m\nclockwise",
+      "reason": "Same direction and same pivot: add magnitudes; separate magnitude and direction marks.",
+      "prompt": "Two moments are both 4 N m clockwise about the same pivot. On separate lines, give (1) the magnitude of their combined moment in N m, and (2) its direction.",
+      "parts": [
+        [
+          "8 N m",
+          "8 Nm",
+          "8 N·m",
+          "8 newton metres",
+          "8",
+          "4 + 4 = 8 N m",
+          "4 + 4 = 8 Nm"
+        ],
+        [
+          "clockwise",
+          "in the clockwise direction"
+        ]
+      ],
+      "sourceDisposition": "Original numeric final-value scorer did not establish both original method/explanation marks; revised prompt explicitly requests two components.",
+      "total": 2
     },
     {
       "id": "ch-y9-school-20260926-001",
