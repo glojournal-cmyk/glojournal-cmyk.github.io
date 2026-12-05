@@ -1,0 +1,2291 @@
+{
+  "sourceCommit": "b8c297b9bf534910ad532e71f5759b937efa1798",
+  "sourcePackageSHA256": "c2962c953b8f131a2c2f2e309019e4b1397e57926139b9ee08b99d114797fcd8",
+  "sourceManifestEntriesVerified": 142,
+  "sourceUniqueIDs": 3486,
+  "academicStatuses": {
+    "ACADEMIC_APPROVED_CONTENT": 2612,
+    "ACADEMIC_APPROVED": 562,
+    "ACADEMIC_APPROVED_HUMAN_MARKING": 12,
+    "SOURCE_MAPPED_REPLACEMENT_REVIEWED": 300
+  },
+  "routeCounts": {
+    "EXISTING_OR_COMPLEX_ADAPTER_REVIEW": 738,
+    "FIGURE_ROUTE_REQUIRED": 744,
+    "SECOND_REVIEW_REQUIRED": 357,
+    "NUMERIC_EXACT_UNIT_PROTOTYPE": 119,
+    "STIMULUS_ROUTE_REQUIRED": 976,
+    "MULTIMARK_OR_RUBRIC": 135,
+    "GUIDED_OR_NONINDEPENDENT": 215,
+    "LATIN_EXACT_PROTOTYPE": 202
+  },
+  "offlinePrototype": {
+    "ids": 321,
+    "arithmeticReplays": 147,
+    "arithmeticFailures": 0,
+    "probes": 3420,
+    "probeFailures": 0,
+    "byPriorMapping": {
+      "biology | marking rule needs an App adapter": 119,
+      "latin | candidate": 172,
+      "latin | marking rule needs an App adapter": 30
+    },
+    "records": [
+      {
+        "id": "BIO-Y8-V2-01-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-01-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-01-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-01-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-01-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-01-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-02-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-02-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-02-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-02-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-02-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-02-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-03-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-03-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-04-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-05-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-05-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-05-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-05-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-06-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-06-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-06-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-06-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-06-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-06-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-07-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-07-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-07-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-07-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-07-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-08-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-08-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-08-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-09-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-09-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-09-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-09-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-09-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-09-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-10-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-10-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-10-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-11-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-11-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-11-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-12-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-12-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-12-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-12-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-12-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-12-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-13-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-13-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-13-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-13-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-14-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-14-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-14-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-15-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-15-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-16-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-16-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-17-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-17-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-17-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-17-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-17-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-18-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-19-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-19-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-20-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-21-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-21-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-21-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-21-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-22-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-22-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-23-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-23-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-23-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-24-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-24-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-24-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-24-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-24-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-24-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-25-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-25-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-25-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-26-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-26-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-27-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-27-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-28-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-28-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-28-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-29-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-29-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-29-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-29-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-30-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-30-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-30-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-30-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-30-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-31-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-31-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-31-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-32-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-32-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-32-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-33-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-33-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-33-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-33-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-34-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-34-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-34-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "BIO-Y8-V2-34-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "numeric_exact_unit",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-01",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-02",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-03",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-04",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-05",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-06",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-07",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-08",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-09",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-10",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-11",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-12",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-13",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-14",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-15",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-16",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-17",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-19",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-20",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-21",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-22",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-23",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-24",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-25",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-26",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-27",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-28",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-01-29",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-01",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-02",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-03",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-04",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-05",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-06",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-07",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-08",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-09",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-10",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-11",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-12",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-13",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-14",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-15",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-16",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-17",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-18",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-19",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-20",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-21",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-22",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-23",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-24",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-25",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-26",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-27",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-28",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-29",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-02-30",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-01",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-02",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-03",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-04",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-05",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-06",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-07",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-08",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-09",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-10",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-11",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-12",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-13",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-14",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-15",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-16",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-17",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-18",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-19",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-20",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-21",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-22",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-23",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-24",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-25",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-26",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-27",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-28",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-29",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-12-30",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-01",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-02",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-04",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-05",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-06",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-07",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-08",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-09",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-10",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-11",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-12",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-13",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-14",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-16",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-17",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-18",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-19",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-20",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-21",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-22",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-23",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-24",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-25",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-26",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-28",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-29",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-13-30",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-01",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-02",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-03",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-04",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-06",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-07",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-08",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-09",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-10",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-11",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-12",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-13",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-14",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-15",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-16",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-17",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-18",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-19",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-20",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-21",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-22",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-23",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-24",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-25",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-26",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-27",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-28",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-29",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-14-30",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-01",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-02",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-03",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-04",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-05",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-06",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-07",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-08",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-09",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-10",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-11",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-12",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-13",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-14",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-15",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-16",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-17",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-18",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-19",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-20",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-21",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-22",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-23",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-24",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-25",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-26",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-27",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-28",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-29",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-38-30",
+        "priorMapping": "marking rule needs an App adapter",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-01",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-02",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-03",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-04",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-05",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-06",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-07",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-08",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-09",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-10",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-11",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-12",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-13",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-14",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-15",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-16",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-17",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-18",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-19",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-20",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-21",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-22",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-23",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-24",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-25",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-26",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-27",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      },
+      {
+        "id": "L8-42-28",
+        "priorMapping": "candidate",
+        "route": "latin_exact",
+        "final": null,
+        "dailyEligible": false
+      }
+    ]
+  },
+  "release": "HOLD",
+  "newDailyEligible": 0,
+  "limitations": [
+    "Local source-package verification and conservative offline matcher only; Python source and detailed tests are delivered in companion ZIP, not embedded in this checkpoint.",
+    "Positive provisional match is not final scoring; unknown or alternative responses defer to review.",
+    "57 corrected items and 300 replacements need independent second review.",
+    "No production routes, learner data, or iPad acceptance changed."
+  ]
+}
