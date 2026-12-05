@@ -156,11 +156,51 @@ const evidenceSummary={
 const byConflict=(key)=>Object.fromEntries([...conflicts.reduce((m,r)=>m.set(r[key],(m.get(r[key])||0)+1),new Map())].sort());
 const conflictSummary={duplicateIds:conflicts.length,differentPayloadIds:conflicts.filter(r=>r.rawVariants>1).length,byClassification:byConflict('classification'),byRisk:byConflict('risk'),samePresentationDifferentMarking:conflicts.filter(r=>r.presentationVariants===1&&r.markingVariants>1).length,activeCoreBothSamePresentationDifferentMarking:conflicts.filter(r=>r.activeCoreOccurrences>1&&r.risk==='ACTIVE_CORE_MARKING_DIFFERENCE'&&r.presentationVariants===1).length,evidenceSummary};
 
+
+ // Mirror only the actual catalogue metadata construction, not the browser selection.
+ const runtimeMeta=new Map(catalog.topics.map(t=>[t.topicId,{...t}]));
+ const bundleMap=new Map((raw.t||[]).map(t=>[t.id,t]));
+ for(const t of bundleMap.values())if(!runtimeMeta.has(t.id))runtimeMeta.set(t.id,{topicId:t.id,subject:t.s,year:t.y,status:'enabled',questions:t.q.length,enabled:t.q.length,source:'bundle'});
+ const deltaMap=new Map((read(delta).topics||[]).map(t=>[t.topicId,t]));
+ for(const t of deltaMap.values()){
+  const prev=runtimeMeta.get(t.topicId);
+  const c=(t.questions||[]).filter(q=>q.status==='enabled').length;
+  runtimeMeta.set(t.topicId,prev?{...prev,questions:(prev.questions||0)+t.questions.length,enabled:(prev.enabled||0)+c}:{topicId:t.topicId,subject:t.subject,year:t.year,status:'enabled',questions:t.questions.length,enabled:c,source:'delta'});
+ }
+ const releasedMap=new Map();
+ for(const [file,[subject,topicId]] of Object.entries(released)){
+  const data=read(file),qs=(file.includes('latin-creusa')?(data.groups||[]).flatMap(g=>g.questions||[]):data.questions||[]).filter(q=>q?.prompt&&q?.answer);
+  if(qs.length&&!runtimeMeta.has(topicId)){
+   runtimeMeta.set(topicId,{topicId,subject,year:9,status:'enabled',questions:qs.length,enabled:qs.length,source:'released-exam'});releasedMap.set(topicId,new Set(qs.map(q=>q.id)));
+  }
+ }
+ const runtimeY9=[];
+ for(const row of inventory.filter(r=>r.year===9&&['native-topic','school-bundle','school-delta','released-assessment'].includes(r.kind))){
+  const t=runtimeMeta.get(row.topicId);
+  const sourceResolved=row.kind==='released-assessment'?releasedMap.get(row.topicId)?.has(row.id)===true:row.kind==='school-bundle'?row.topicId?.includes('20260919')&&bundleMap.has(row.topicId):row.kind==='native-topic'?!(row.topicId?.includes('20260919')&&bundleMap.has(row.topicId)):row.kind==='school-delta'&&deltaMap.has(row.topicId);
+  const staticGate=!!t&&t.status==='enabled'&&t.enabled>=15&&subjects.has(row.subject);
+  const state=!sourceResolved?'SOURCE_ROUTE_NOT_RESOLVED':!row.active?'INACTIVE_OR_NONFORMAL':!staticGate?'RUNTIME_TOPIC_GATE':'RUNTIME_METADATA_CANDIDATE_NOT_APPROVED';
+  runtimeY9.push({id:row.id,topicId:row.topicId,source:row.source,subject:row.subject,state,staticGate,previousRoute:row.routeStatus});
+ }
+ const y9Summary={catalogTopics:runtimeMeta.size,addedTopics:runtimeMeta.size-meta.size,rows:runtimeY9.length,byState:Object.fromEntries([...runtimeY9.reduce((m,r)=>m.set(r.state,(m.get(r.state)||0)+1),new Map())].sort()),previousReconcileRows:runtimeY9.filter(r=>r.previousRoute==='Y9_RUNTIME_CATALOG_RECONCILE').length,previousReconcileNowCandidate:runtimeY9.filter(r=>r.previousRoute==='Y9_RUNTIME_CATALOG_RECONCILE'&&r.state==='RUNTIME_METADATA_CANDIDATE_NOT_APPROVED').length,scope:'Catalogue loader reconstruction only, not student eligibility or end-to-end browser proof'};
+ const priorityConflicts=conflicts.filter(r=>r.risk.startsWith('ACTIVE_CORE_'));
+ const priorityCompact=priorityConflicts.map(r=>({id:r.id,risk:r.risk,classification:r.classification,locations:r.locations.map(l=>({source:l.source,topicId:l.topicId,active:l.active,prompt:l.promptSample}))}));
+ console.log('PRIORITY_CONFLICTS '+JSON.stringify(priorityCompact));
+ console.log('Y9_RUNTIME_RECONCILIATION '+JSON.stringify(y9Summary));
+
 const countBy=(rows,key)=>Object.fromEntries([...rows.reduce((m,r)=>m.set(key(r),(m.get(key(r))||0)+1),new Map())].sort());
 const summary={scope:'Source occurrences, not unique app questions or proof of runtime reachability; raw duplicates retained',commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),catalogDeclaredTopics:catalog.totals.topics,catalogActualTopics:catalog.topics.length,catalogTotals:catalog.totals,sourceFiles:Object.keys(sourceStats).length,occurrences:inventory.length,distinctRawIds:idGroups.size,missingIds:inventory.filter(r=>!r.id).length,duplicateRawIds:collisions.length,conflictingPayloadIds:collisions.filter(r=>r.distinctPayloads>1).length,byKind:countBy(inventory,r=>r.kind),bySubjectYear:countBy(inventory,r=>r.subject+' Y'+(r.year??'?')),byRouteStatus:countBy(inventory,r=>r.routeStatus),mathScheduledIds:mathCurrent.size,mathScheduledMatched:inventory.filter(r=>r.mathScheduled).length,topicCountDrift:topicRows.filter(r=>r.catalogCount!==r.sourceUniqueIds).length,academicApprovalProven:0,sourceStats,warnings,limitations:['Legacy inline vocabulary/question arrays and HTML/JS-generated assessment items are not extracted by this pass.','Special routes, Year 9 runtime merged catalogue, exam converters, actual selection and question credit not verified.','Same raw ID may be an intentional shared item or a collision; investigate payload differences, never silently merge.','No current exact-payload independent academic evidence imported; zero proven in this inventory is not zero approved in the project.','No learner records read; no coverage by actual attempts.']};
 fs.mkdirSync(out,{recursive:true});
 const save=(name,data)=>fs.writeFileSync(path.join(out,name),JSON.stringify(data,null,2)+'\n');
 save('conflict-triage.json',conflicts);save('conflict-summary.json',conflictSummary);save('historical-evidence-summary.json',evidenceSummary);console.log('CONFLICT_TRIAGE '+JSON.stringify(conflictSummary));
+save('runtime-y9-reconciliation.json',runtimeY9);save('runtime-y9-summary.json',y9Summary);save('priority-conflicts.json',priorityConflicts);
 save('summary.json',summary);save('question-inventory.json',inventory);save('duplicate-ids.json',collisions);save('topic-reconciliation.json',topicRows);
 console.log(JSON.stringify({...summary,sourceStats:undefined},null,2));
 if(!inventory.length||!raw.t?.length||!revisedQuestions.length)throw Error('Required inventory source empty');
+
+ // Execute the existing positive/negative scorer regression independently of inventory status.
+ const {spawnSync}=await import('node:child_process');
+ const regression=spawnSync(process.execPath,['tests/academic-qa-open-405-20261130.mjs'],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
+ const regressionReport={exitCode:regression.status,signal:regression.signal,error:regression.error?.message||null,stdout:regression.stdout||'',stderr:regression.stderr||'',scope:'Existing targeted marking regression, not independent academic or iPad acceptance'};
+ save('existing-marking-regression.json',regressionReport);
+ console.log('MARKING_REGRESSION '+JSON.stringify({exitCode:regressionReport.exitCode,signal:regressionReport.signal,error:regressionReport.error,stdout:regressionReport.stdout.slice(-4000),stderr:regressionReport.stderr.slice(-6000)}));
