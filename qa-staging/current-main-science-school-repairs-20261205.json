@@ -1,0 +1,961 @@
+{
+  "mode": "ISOLATED_REPAIR_CANDIDATES",
+  "release": "HOLD",
+  "rows": [
+    {
+      "sourceBankBlob": "1537bbfd623e63e4f4934409cd03fc39f93a4bb4",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-009",
+        "conceptId": "bio-school-20260927-009",
+        "topic": "Cell structure",
+        "prompt": "Why should an onion bulb epidermal cell usually be drawn without chloroplasts?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "It grows underground and normally does not photosynthesise.",
+            "It grows underground and does not photosynthesise.",
+            "No light reaches it underground, so it cannot photosynthesise.",
+            "The bulb is underground and receives little light.",
+            "It is underground and gets no light."
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "It grows underground and normally does not photosynthesise.",
+        "markKeywords": [
+          "It grows underground and normally does not photosynthesise."
+        ],
+        "hint": "Do not put leaf-cell features into every plant cell.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-01",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Why should an onion bulb epidermal cell usually be drawn without chloroplasts?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Do not put leaf-cell features into every plant cell.",
+          "steps": [
+            "Do not put leaf-cell features into every plant cell.",
+            "It grows underground and normally does not photosynthesise."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-009",
+        "conceptId": "bio-school-20260927-009",
+        "topic": "Cell structure",
+        "prompt": "An onion bulb epidermal cell usually lacks the green organelles found in photosynthetic leaf cells. Name those organelles.",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "chloroplasts",
+            "chloroplast"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "chloroplasts",
+        "markKeywords": [
+          "chloroplasts"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-01",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "An onion bulb epidermal cell usually lacks the green organelles found in photosynthetic leaf cells. Name those organelles.",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Onion bulb epidermis normally lacks chloroplasts; do not assume every plant cell has them.",
+          "steps": [
+            "Onion bulb epidermis normally lacks chloroplasts; do not assume every plant cell has them."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "chlorophyll",
+        "mitochondria",
+        "nucleus"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Changed open explanation to bounded recall; overlaps Q010, keep one concept group"
+    },
+    {
+      "sourceBankBlob": "1537bbfd623e63e4f4934409cd03fc39f93a4bb4",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-010",
+        "conceptId": "bio-school-20260927-010",
+        "topic": "Cell structure",
+        "prompt": "Which structure in a green leaf cell absorbs light for photosynthesis?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "chloroplasts",
+            "chloroplast"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "chloroplasts",
+        "markKeywords": [
+          "chloroplasts"
+        ],
+        "hint": "Chlorophyll is inside chloroplasts.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-01",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Which structure in a green leaf cell absorbs light for photosynthesis?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Chlorophyll is inside chloroplasts.",
+          "steps": [
+            "Chlorophyll is inside chloroplasts.",
+            "chloroplasts"
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-010",
+        "conceptId": "bio-school-20260927-010",
+        "topic": "Cell structure",
+        "prompt": "Which organelle in a green leaf cell contains chlorophyll and is the site of photosynthesis?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "chloroplast",
+            "chloroplasts"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "chloroplast",
+        "markKeywords": [
+          "chloroplast"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-01",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Which organelle in a green leaf cell contains chlorophyll and is the site of photosynthesis?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Chloroplasts contain chlorophyll; chlorophyll itself is a pigment, not an organelle.",
+          "steps": [
+            "Chloroplasts contain chlorophyll; chlorophyll itself is a pigment, not an organelle."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "chlorophyll",
+        "cell wall",
+        "mitochondrion"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Bounded replacement; preserve source ID for traceability but no migration of learner history authorised"
+    },
+    {
+      "sourceBankBlob": "1537bbfd623e63e4f4934409cd03fc39f93a4bb4",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-011",
+        "conceptId": "bio-school-20260927-011",
+        "topic": "Cell structure",
+        "prompt": "Why does a plant cell wall help support the cell?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "keywords",
+          "accepted": [
+            "Its rigid cellulose wall resists changes in shape."
+          ],
+          "required": [
+            [
+              "rigid",
+              "strong",
+              "stiff"
+            ],
+            [
+              "cellulose",
+              "cell wall"
+            ]
+          ],
+          "normalization": {},
+          "requiredGroups": [
+            {
+              "alternatives": [
+                "rigid",
+                "strong",
+                "stiff"
+              ]
+            },
+            {
+              "alternatives": [
+                "cellulose",
+                "cell wall"
+              ]
+            }
+          ]
+        },
+        "modelAnswer": "Its rigid cellulose wall resists changes in shape.",
+        "markKeywords": [
+          "Its rigid cellulose wall resists changes in shape."
+        ],
+        "hint": "Connect rigidity to the wall material.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-01",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Why does a plant cell wall help support the cell?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Connect rigidity to the wall material.",
+          "steps": [
+            "Connect rigidity to the wall material.",
+            "Its rigid cellulose wall resists changes in shape."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-011",
+        "conceptId": "bio-school-20260927-011",
+        "topic": "Cell structure",
+        "prompt": "Which structural carbohydrate makes the plant cell wall strong and helps it resist deformation?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "cellulose"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "cellulose",
+        "markKeywords": [
+          "cellulose"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-01",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Which structural carbohydrate makes the plant cell wall strong and helps it resist deformation?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Cellulose fibres strengthen plant cell walls and help support the cell.",
+          "steps": [
+            "Cellulose fibres strengthen plant cell walls and help support the cell."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "starch",
+        "glycogen",
+        "chlorophyll",
+        "not cellulose"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Bounded replacement; preserve source ID for traceability but no migration of learner history authorised"
+    },
+    {
+      "sourceBankBlob": "009711a2be6ab9ece8680688714c2964b34642be",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-022",
+        "conceptId": "bio-school-20260927-022",
+        "topic": "Size and scale",
+        "prompt": "Why does enlarging a blurred microscope image not reveal new fine detail?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "keywords",
+          "accepted": [
+            "Magnification increases image size, but does not improve its resolution."
+          ],
+          "required": [
+            [
+              "magnification",
+              "enlarging",
+              "bigger"
+            ],
+            [
+              "resolution",
+              "detail",
+              "resolve"
+            ]
+          ],
+          "normalization": {},
+          "requiredGroups": [
+            {
+              "alternatives": [
+                "magnification",
+                "enlarging",
+                "bigger"
+              ]
+            },
+            {
+              "alternatives": [
+                "resolution",
+                "detail",
+                "resolve"
+              ]
+            }
+          ]
+        },
+        "modelAnswer": "Magnification increases image size, but does not improve its resolution.",
+        "markKeywords": [
+          "Magnification increases image size, but does not improve its resolution."
+        ],
+        "hint": "Distinguish enlargement from separation of two close points.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-02",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Why does enlarging a blurred microscope image not reveal new fine detail?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Distinguish enlargement from separation of two close points.",
+          "steps": [
+            "Distinguish enlargement from separation of two close points.",
+            "Magnification increases image size, but does not improve its resolution."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-022",
+        "conceptId": "bio-school-20260927-022",
+        "topic": "Size and scale",
+        "prompt": "An enlarged microscope image still cannot distinguish two closely spaced points. Which property has not improved: magnification or resolution?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "resolution",
+            "resolving power"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "resolution",
+        "markKeywords": [
+          "resolution"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-02",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "An enlarged microscope image still cannot distinguish two closely spaced points. Which property has not improved: magnification or resolution?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Magnification increases image size; resolution determines whether two close points can be distinguished.",
+          "steps": [
+            "Magnification increases image size; resolution determines whether two close points can be distinguished."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "magnification",
+        "both",
+        "not resolution"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Bounded replacement; preserve source ID for traceability but no migration of learner history authorised"
+    },
+    {
+      "sourceBankBlob": "db178cd751472365330b67b449186d1c2853b51e",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-032",
+        "conceptId": "bio-school-20260927-032",
+        "topic": "Microscopy practical",
+        "prompt": "Why must a biological drawing include a scale or magnification?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "keywords",
+          "accepted": [
+            "It lets the reader estimate the actual size of the cell."
+          ],
+          "required": [
+            [
+              "actual size",
+              "real size",
+              "how big",
+              "estimate size",
+              "size of the cell"
+            ]
+          ],
+          "normalization": {},
+          "requiredGroups": [
+            {
+              "alternatives": [
+                "actual size",
+                "real size",
+                "how big",
+                "estimate size",
+                "size of the cell"
+              ]
+            }
+          ]
+        },
+        "modelAnswer": "It lets the reader estimate the actual size of the cell.",
+        "markKeywords": [
+          "It lets the reader estimate the actual size of the cell."
+        ],
+        "hint": "The drawn size alone does not tell the real size.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-03",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Why must a biological drawing include a scale or magnification?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The drawn size alone does not tell the real size.",
+          "steps": [
+            "The drawn size alone does not tell the real size.",
+            "It lets the reader estimate the actual size of the cell."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-032",
+        "conceptId": "bio-school-20260927-032",
+        "topic": "Microscopy practical",
+        "prompt": "A biological drawing is 40 mm long at ×800 magnification. Calculate the actual length in micrometres. Include the unit.",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "50 μm",
+            "50 µm",
+            "50 um",
+            "50 micrometres",
+            "50 micrometers"
+          ],
+          "normalization": {},
+          "numericFinalForms": [
+            "50 μm",
+            "50 µm",
+            "50 um",
+            "50 micrometres",
+            "50 micrometers"
+          ]
+        },
+        "modelAnswer": "50 μm",
+        "markKeywords": [
+          "50 μm"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-03",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "A biological drawing is 40 mm long at ×800 magnification. Calculate the actual length in micrometres. Include the unit.",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Actual length = 40/800 mm = 0.05 mm = 50 μm.",
+          "steps": [
+            "Actual length = 40/800 mm = 0.05 mm = 50 μm."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "50",
+        "50 mm",
+        "0.05 μm",
+        "800 μm",
+        "49 μm"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Changed open explanation into numeric application; overlap with size-and-scale bank must be reviewed"
+    },
+    {
+      "sourceBankBlob": "3b7498810d1038568ae9385d026ca574f1107efb",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-043",
+        "conceptId": "bio-school-20260927-043",
+        "topic": "Specialised cells",
+        "prompt": "Why do phloem companion cells have many mitochondria?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "keywords",
+          "accepted": [
+            "They release energy for active transport of sugars."
+          ],
+          "required": [
+            [
+              "energy",
+              "atp",
+              "respiration"
+            ],
+            [
+              "active transport",
+              "loading",
+              "transport of sugars"
+            ]
+          ],
+          "normalization": {},
+          "requiredGroups": [
+            {
+              "alternatives": [
+                "energy",
+                "atp",
+                "respiration"
+              ]
+            },
+            {
+              "alternatives": [
+                "active transport",
+                "loading",
+                "transport of sugars"
+              ]
+            }
+          ]
+        },
+        "modelAnswer": "They release energy for active transport of sugars.",
+        "markKeywords": [
+          "They release energy for active transport of sugars."
+        ],
+        "hint": "Link respiration to sugar transport.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-04",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Why do phloem companion cells have many mitochondria?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Link respiration to sugar transport.",
+          "steps": [
+            "Link respiration to sugar transport.",
+            "They release energy for active transport of sugars."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-043",
+        "conceptId": "bio-school-20260927-043",
+        "topic": "Specialised cells",
+        "prompt": "Phloem companion cells use energy from respiration to load sugars against their concentration gradient. Name the transport process.",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "active transport"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "active transport",
+        "markKeywords": [
+          "active transport"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-04",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Phloem companion cells use energy from respiration to load sugars against their concentration gradient. Name the transport process.",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Active transport requires energy supplied by respiration; mitochondria support that energy demand.",
+          "steps": [
+            "Active transport requires energy supplied by respiration; mitochondria support that energy demand."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "diffusion",
+        "osmosis",
+        "passive transport",
+        "not active transport"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Changed causal explanation to named mechanism; original explanation not automatically approved"
+    },
+    {
+      "sourceBankBlob": "15e3d217941b876762a1038e70fc2fb337eb8693",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-053",
+        "conceptId": "bio-school-20260927-053",
+        "topic": "Bacteria and division",
+        "prompt": "Name one factor that can stop an ideal bacterial doubling pattern continuing indefinitely.",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "limited nutrients",
+            "lack of nutrients",
+            "limited space",
+            "lack of space",
+            "waste build-up",
+            "insufficient nutrients"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "limited nutrients",
+        "markKeywords": [
+          "limited nutrients"
+        ],
+        "hint": "Real populations face limiting conditions.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-05",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Name one factor that can stop an ideal bacterial doubling pattern continuing indefinitely.",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Real populations face limiting conditions.",
+          "steps": [
+            "Real populations face limiting conditions.",
+            "limited nutrients"
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-053",
+        "conceptId": "bio-school-20260927-053",
+        "topic": "Bacteria and division",
+        "prompt": "A bacterial population stops growing exponentially because the supply of glucose in its nutrient medium has run out. Which resource has become limiting?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "glucose",
+            "nutrients",
+            "nutrient supply",
+            "glucose supply",
+            "food",
+            "food supply"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "glucose",
+        "markKeywords": [
+          "glucose"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-05",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "A bacterial population stops growing exponentially because the supply of glucose in its nutrient medium has run out. Which resource has become limiting?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Growth may be limited when available nutrients are depleted; this question specifies glucose depletion.",
+          "steps": [
+            "Growth may be limited when available nutrients are depleted; this question specifies glucose depletion."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "unlimited nutrients",
+        "oxygen",
+        "space",
+        "temperature"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Bounded replacement; preserve source ID for traceability but no migration of learner history authorised"
+    },
+    {
+      "sourceBankBlob": "3f0b8d6c1ff787b789cb03c060b3c827422f1cfa",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-063",
+        "conceptId": "bio-school-20260927-063",
+        "topic": "Aseptic reasoning",
+        "prompt": "Is “burning your skin” a hazard or a risk from a Bunsen flame?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "risk",
+            "a risk"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "risk",
+        "markKeywords": [
+          "risk"
+        ],
+        "hint": "The flame is the source of harm.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-06",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Is “burning your skin” a hazard or a risk from a Bunsen flame?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The flame is the source of harm.",
+          "steps": [
+            "The flame is the source of harm.",
+            "risk"
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-063",
+        "conceptId": "bio-school-20260927-063",
+        "topic": "Aseptic reasoning",
+        "prompt": "In a school risk assessment, what term describes the likelihood and severity of harm from a hazard such as a hot object?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "risk",
+            "a risk"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "risk",
+        "markKeywords": [
+          "risk"
+        ],
+        "hint": "Read the question carefully.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-06",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "In a school risk assessment, what term describes the likelihood and severity of harm from a hazard such as a hot object?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A hazard is a potential source of harm; risk concerns the likelihood and severity of harm.",
+          "steps": [
+            "A hazard is a potential source of harm; risk concerns the likelihood and severity of harm."
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "hazard",
+        "control measure",
+        "injury",
+        "burn"
+      ],
+      "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "notes": "Bounded replacement; preserve source ID for traceability but no migration of learner history authorised"
+    }
+  ]
+}
