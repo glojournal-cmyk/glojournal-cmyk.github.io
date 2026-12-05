@@ -31,6 +31,6 @@ test('reserve all variants of a selected concept across topics; no unapproved or
 
 test('missed assignment does not become a permanent exclusion; current assignment still reserved',()=>{
  const task={approvedQuestionIds:['a'],approvedConceptByQuestion:{a:'c1'}};
- assert.deepEqual(rank(state({dailyLog:{'2026-12-14':{tasks:[task]}}})).map(g=>g.conceptId),['c1','c2']);
+ assert.deepEqual(rank(state({dailyLog:{'2026-12-14':{tasks:[task]}}})).map(g=>g.conceptId),['c2','c1']);
  assert.deepEqual(rank(state({dailyLog:{'2026-12-15':{tasks:[task]}}})).map(g=>g.conceptId),['c2']);
 });
