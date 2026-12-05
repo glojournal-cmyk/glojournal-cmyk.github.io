@@ -8,7 +8,7 @@ import {buildDailyV3,languageEvidence,V3_APPROVED} from '../assets/daily-tasks-v
 const entries=[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9];
 const load=t=>fs.readFileSync('content/topics/'+t.topicId+'.json','utf8');
 const sourceSha=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-const day='2026-11-23';
+const day='2026-12-06';
 const state=(extra={})=>({today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[],...extra});
 const syntheticLegacy=()=>[
  ['french-vocab',30,8],['latin-vocab',30,8],['latin-standard',10,8],
@@ -102,7 +102,7 @@ test('One subject cannot take the other subject’s marked ID, nor extra out-of-
 test('Eight consecutive fully correct days select distinct approved Standard questions and preserve dated assignments',()=>{
  const prior=state(),used=new Set();
  for(let i=0;i<8;i++){
-   const today=new Date(Date.UTC(2026,10,28+i)).toISOString().slice(0,10);
+   const today=new Date(Date.UTC(2026,11,11+i)).toISOString().slice(0,10);
    const before=JSON.stringify(prior.dailyLog);
    const plan=buildDailyV3({...prior,today},syntheticLegacy().map(t=>({...t,planDate:today})));
    assert.equal(plan.reduce((sum,t)=>sum+t.target,0),175);

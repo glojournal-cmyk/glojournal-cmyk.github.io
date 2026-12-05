@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildDailyV3,languageEvidence,v3ScopedQuestionEvidence,V3_TASK_SPEC,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
-const day='2026-11-23';
+const day='2026-12-06';
 const base=()=>({today:day,year:9,xp:1243,mp:89,streak:21,
-  topicStats:{'la-y8-saved':{attempted:50,correct:45,masteryV2:{stage:'check2',due:day,passedMasteryAt:'2026-11-21'}}},
-  recoveryTaskByDay:{'2026-11-22':{'y8-mastery-a':{items:{old:true}}}},
-  recoveryVocabByDay:{'2026-11-22':{french:{items:{'old-1':true}}}},
-  dailyLog:{'2026-11-21':{tasks:[{id:'latin-standard',target:10,progress:10,done:true}],done:10,total:10,complete:true}},
+  topicStats:{'la-y8-saved':{attempted:50,correct:45,masteryV2:{stage:'check2',due:day,passedMasteryAt:'2026-12-04'}}},
+  recoveryTaskByDay:{'2026-12-05':{'y8-mastery-a':{items:{old:true}}}},
+  recoveryVocabByDay:{'2026-12-05':{french:{items:{'old-1':true}}}},
+  dailyLog:{'2026-12-04':{tasks:[{id:'latin-standard',target:10,progress:10,done:true}],done:10,total:10,complete:true}},
   formalAttemptLog:[],seenCorrect:{},reviews:{}});
 const legacy=()=>[
   ['french-vocab',30,8],['latin-vocab',30,8],['latin-standard',10,8],
@@ -27,7 +27,7 @@ test('scope: only one genuine dated correct per independently approved Standard 
  const first=ids.map((id,i)=>entry(b,id,i!==0));
  const s={...base(),daily:plan(),formalAttemptLog:[...first,first[1],first[2],
     entry(b,ids[0],false),entry(b,'unapproved-y9',true),
-    entry(b,ids[1],true,{repair:true}),entry(b,ids[2],true,{recoveryFor:'2026-11-22'}),
+    entry(b,ids[1],true,{repair:true}),entry(b,ids[2],true,{recoveryFor:'2026-12-05'}),
     entry(b,ids[3],true,{assisted:true})]};
  const counted=v3ScopedQuestionEvidence(s,b,day);
  assert.equal(counted.attempts,10);
@@ -44,9 +44,9 @@ test('scope: only one genuine dated correct per independently approved Standard 
 test('wrong year, other subject, other topic, other day or different Daily task cannot leak credit to Standard B',()=>{
  const b=plan().find(x=>x.id==='y8-standard-b');
  const id=b.approvedQuestionIds[0];
- for(const bad of [{year:8},{subject:'latin'},{topicId:'wrong'},{day:'2026-11-22'},
+ for(const bad of [{year:8},{subject:'latin'},{topicId:'wrong'},{day:'2026-12-05'},
    {dailyTaskId:'year9-light'},{scaffolded:true},{hintUsed:true},{formal:false},
-   {repair:true},{recoveryFor:'2026-11-22'}]){
+   {repair:true},{recoveryFor:'2026-12-05'}]){
    assert.equal(v3ScopedQuestionEvidence({...base(),formalAttemptLog:[entry(b,id,true,bad)]},b,day).correct,0,JSON.stringify(bad));
  }
 });
@@ -134,7 +134,7 @@ test('missing or incomplete saved Language 5+5 concept assignments cannot count 
    {...task,languageSplit:{...task.languageSplit,french:{...task.languageSplit.french,
        approvedQuestionIds:task.languageSplit.french.approvedQuestionIds.slice(0,4)}}},
    {...task,dailyV3:false},
-   {...task,planDate:'2026-11-22'}
+   {...task,planDate:'2026-12-05'}
  ]){
    const changed=plan.map(t=>t.id===task.id?corrupted:t);
    const e=languageEvidence({...base(),daily:changed,formalAttemptLog:events},day);
@@ -148,7 +148,7 @@ test('Year 9 Due Review pins actual due member IDs and independently distinct co
    topicId:'chem-y9-synthetic-due',title:'Synthetic approved due',
    concepts:ids.map((id,i)=>({conceptId:'due-concept-'+i,
      ids:['not-due-primary-'+i,id]}))};
- const reviews=Object.fromEntries(ids.map(id=>[id,{due:'2026-11-22'}]));
+ const reviews=Object.fromEntries(ids.map(id=>[id,{due:'2026-12-05'}]));
  const state={...base(),reviews};
  const manifest={...V3_APPROVED,year9Due:[topic]};
  const tasks=buildDailyV3(state,legacy(),manifest);
@@ -176,7 +176,7 @@ test('blocked and malformed Year 9 Daily task cannot mint credit from replayed a
  assert.equal(v3ScopedQuestionEvidence(state,b,day).correct,10);
  for(const bad of [
    {...b,supplyBlocked:true},
-   {...b,planDate:'2026-11-22'},
+   {...b,planDate:'2026-12-05'},
    {...b,approvedConceptByQuestion:{}},
    {...b,approvedQuestionIds:b.approvedQuestionIds.slice(0,9)},
    {...b,dailyV3:false},

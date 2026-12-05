@@ -156,11 +156,12 @@ test('V3 ledger refuses historical task credit, direct recovery answers and proo
 });
 
 test('V3 unopened dates and orphaned proofs cannot construct retired Recovery plans',()=>{
- const today='2026-11-29';
+ // V3 starts on the fresh UK day 6 Dec 2026 (V3_START_DATE).
+ const today='2026-12-08';
  const fallbackIds=['latin-vocab','french-vocab','latin-standard','y8-standard-a',
    'y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
  const fallback=fallbackIds.map(id=>({id,target:10,assignedSubject:'latin',assignedTopic:'example'}));
- for(const date of ['2026-11-27','2026-11-28']){
+ for(const date of ['2026-12-06','2026-12-07']){
    const state={today,dailyLog:{},recoveryTaskByDay:{[date]:{'french-vocab':
      {completed:true,items:{a:true}}}}};
    const snapshot=JSON.stringify(state);
@@ -172,5 +173,14 @@ test('V3 unopened dates and orphaned proofs cannot construct retired Recovery pl
    }
    assert.deepEqual(reconcileRecoveredTaskHistory(state,state.dailyLog),{});
    assert.equal(JSON.stringify(state),snapshot);
+ }
+});
+
+test('pre-V3 unopened dates (4-5 Dec) follow the stricter #306 canonical-plan rule, never the retired fallback',()=>{
+ const today='2026-12-06';
+ for(const date of ['2026-12-04','2026-12-05']){
+   const state={today,dailyLog:{},recoveryTaskByDay:{}};
+   const r=prepareUnopenedRecovery(state,date,today,null);
+   assert.equal(r.created,false);assert.equal(r.reason,'catalog-or-plan-unavailable');assert.equal(r.state,state);
  }
 });

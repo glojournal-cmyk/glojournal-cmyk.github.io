@@ -98,7 +98,16 @@ test('an unopened future day creates ten dated assignments and recovery credits 
   const state={today:'2026-10-21',daily:[],dailyLog:{'2026-10-17':{date:'2026-10-17',done:10,total:10,tasks:[]}},
     topicStats:{},formalAttemptLog:[],dailyVocabByDay:{}};
   const plan=buildYear8DailyV2({...state,today:'2026-10-19'},get);
-  const prepared=prepareUnopenedRecovery(state,'2026-10-19','2026-10-21',plan);
+  // #306 rule (accepted for all dates): an unopened day's fallback must be the full canonical
+  // ten with every non-vocab task assigned a subject+topic. This synthetic catalog cannot
+  // supply Mastery B, so the incomplete plan is refused and nothing is written.
+  const refused=prepareUnopenedRecovery(state,'2026-10-19','2026-10-21',plan);
+  assert.equal(plan.filter(t=>!t.id.endsWith('-vocab')&&!(t.assignedSubject&&t.assignedTopic)).map(t=>t.id).join(),'y8-mastery-b');
+  assert.equal(refused.created,false);assert.equal(refused.reason,'catalog-or-plan-unavailable');
+  assert.equal(refused.state,state);assert.equal(Object.hasOwn(state.dailyLog,'2026-10-19'),false);
+  // With a complete assignment for every core task the same day is recoverable.
+  const complete=plan.map(t=>t.id==='y8-mastery-b'?{...t,assignedSubject:'chemistry',assignedTopic:'chemistry-y8-t2'}:t);
+  const prepared=prepareUnopenedRecovery(state,'2026-10-19','2026-10-21',complete);
   assert.equal(prepared.created,true);assert.equal(prepared.state.dailyLog['2026-10-19'].tasks.length,10);
   assert.equal(prepared.state.dailyLog['2026-10-17'].done,10);
   let progress=prepared.state;

@@ -2,10 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   V3_TASK_SPEC,V3_TARGET,V3_APPROVED,buildDailyV3,languageEvidence,
-  chooseApprovedTopic,distinctApprovedConcepts,validateMathQuestion,mathsEvidence
+  chooseApprovedTopic,distinctApprovedConcepts,validateMathQuestion,mathsEvidence,V3_START_DATE
 } from '../assets/daily-tasks-v3-20261122.js';
+import {V3_RECOVERY_START} from '../assets/recovery-task-ledger-20261017.js';
 
-const day='2026-11-23';
+const day='2026-12-06';
+
+test('V3 go-live is the fresh UK day 6 Dec 2026 and the Recovery ledger uses the same boundary',()=>{
+  assert.equal(V3_START_DATE,'2026-12-06');
+  assert.equal(V3_RECOVERY_START,V3_START_DATE);
+  assert.equal(buildDailyV3({today:'2026-12-05',daily:[],dailyLog:{}},['legacy']).length,1,'5 Dec keeps its legacy plan');
+});
 const prior=(id,target,extra={})=>({id,target,progress:0,planDate:day,assignedYear:8,...extra});
 const old=()=>[
   prior('french-vocab',30),prior('latin-vocab',30),prior('latin-standard',10),
@@ -55,7 +62,7 @@ test('unapproved supply cannot be invented and weakness review is retained',()=>
 });
 test('in-progress legacy tasks remain original until next day; no receipt migration',()=>{
   const priorDaily=old().map(x=>({...x}));priorDaily[3].progress=7;
-  const s=state({daily:priorDaily,dailyLog:{'2026-11-23':{tasks:priorDaily}}});
+  const s=state({daily:priorDaily,dailyLog:{'2026-12-06':{tasks:priorDaily}}});
   const r=buildDailyV3(s,old());
   assert.deepEqual(r,old());
   assert.equal(s.daily[3].progress,7);
@@ -63,7 +70,7 @@ test('in-progress legacy tasks remain original until next day; no receipt migrat
 });
 test('historical dates retain V2 plan, including original credit',()=>{
   const legacy=old();legacy[3].progress=10;
-  assert.equal(buildDailyV3({...state(),today:'2026-11-22'},legacy),legacy);
+  assert.equal(buildDailyV3({...state(),today:'2026-12-05'},legacy),legacy);
 });
 test('source QA check uses distinct eligible concepts rather than question ID variants',()=>{
   const t=topic('chemistry',9,'chem-y9-tested',10);
@@ -225,12 +232,14 @@ test('when all separately reviewed Year 9 topics are depleted, Standard B flags 
 });
 
 test('unapproved Maths card is never completed by arbitrary ten marked submissions',()=>{
- const initial=buildDailyV3(state(),old());
+ // Explicitly unapproved manifest (V3_APPROVED itself now carries the approved gate bank).
+ const UNAPPROVED={...V3_APPROVED,maths:[],mathsRuntimeReady:false};
+ const initial=buildDailyV3(state(),old(),UNAPPROVED);
  const fake=Array.from({length:10},(_,i)=>({
    questionId:'fabricated-'+i,day,subject:'maths',year:9,
    dailyTaskId:'maths-daily',correct:true,formal:true,submittedAt:day+'T12:00:00Z'
  }));
- const reb=buildDailyV3(state({daily:initial}),old(),V3_APPROVED,{mathAttempts:fake});
+ const reb=buildDailyV3(state({daily:initial}),old(),UNAPPROVED,{mathAttempts:fake});
  const card=reb.find(x=>x.id==='maths-daily');
  assert.equal(card.supplyBlocked,true);
  assert.equal(card.progress,0);
@@ -265,7 +274,7 @@ test('Maths task credit is scoped to ten pinned, unassisted, first submitted for
    {...task,approvedConceptByQuestion:{}},
    {...task,approvedCorrectOptionByQuestion:{}},
    {...task,approvedQuestionIds:task.approvedQuestionIds.slice(0,9)},
-   {...task,planDate:'2026-11-22'}
+   {...task,planDate:'2026-12-05'}
  ]){
    assert.equal(mathsEvidence(attempts,day,bad).submitted,0,
      'incorrectly signed task must never credit: '+bad.id);
@@ -273,7 +282,7 @@ test('Maths task credit is scoped to ten pinned, unassisted, first submitted for
  const oldStamp=attempts.map(e=>({...e,submittedAt:'2001-01-01T12:00:00Z'}));
  assert.equal(mathsEvidence(oldStamp,day,task).submitted,0,
    'forged task day cannot make a 2001 answer into a 2026 Daily result');
- const unstamped=attempts.map(e=>({...e,submittedAt:'2026-11-23T12:00:00'}));
+ const unstamped=attempts.map(e=>({...e,submittedAt:'2026-12-06T12:00:00'}));
  assert.equal(mathsEvidence(unstamped,day,task).submitted,0,
    'timezone-less timestamps do not prove the London submission day');
  const summerDay='2026-07-01',summerTask={...task,planDate:summerDay};
@@ -327,7 +336,7 @@ test('eleven-task history never treats ten Maths submissions with eight correct 
 test('Year 9 review uses unresolved earlier errors and saved due dates, reserving separate topics',()=>{
  const source=V3_APPROVED.year9Standard.filter(t=>t.subject==='french');
  const errors=source.flatMap(topic=>topic.concepts.map(g=>({
-   day:'2026-11-22',questionId:g.ids[0],dailyTaskId:'year9-light',topicId:topic.topicId,
+   day:'2026-12-05',questionId:g.ids[0],dailyTaskId:'year9-light',topicId:topic.topicId,
    formal:true,subject:topic.subject,year:9,correct:false
  })));
  const reviews=Object.fromEntries(source[1].concepts.slice(0,10).map(g=>[g.ids[0],{due:day}]));

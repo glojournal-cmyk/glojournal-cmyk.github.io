@@ -6,7 +6,7 @@ import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';
 import {mathsOriginalGradeDemandDecision} from './math-study/math-v311-grade-demand-gate.js';
 // Academic QA manifests start EMPTY. Absence of verification blocks supply;
 // it must never be interpreted as permission to select arbitrary catalog items.
-export const V3_START_DATE = '2026-11-23';
+export const V3_START_DATE = '2026-12-06';
 export const V3_TASK_SPEC = Object.freeze([
   ['french-vocab',30],['latin-vocab',30],['languages-standard',10],
   ['y8-standard-a',10],['y8-standard-b',10],

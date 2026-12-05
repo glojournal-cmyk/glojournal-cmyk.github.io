@@ -221,12 +221,14 @@ export const UNOPENED_FALLBACK_TASKS = Object.freeze([
 ]);
 // A fallback is a new recoverable plan, not a claim that this was assigned
 // on the unopened day. Do not overwrite a partial or complete historical log.
+// Must equal V3_START_DATE in daily-tasks-v3-20261122.js (asserted by the V3 contract test).
+export const V3_RECOVERY_START='2026-12-06';
 export function prepareUnopenedRecovery(state,date,today,assignedFallback=null) {
   if(!canRecover(today,date)) return {state,created:false,reason:'outside-window'};
   if(Object.prototype.hasOwnProperty.call(state?.dailyLog||{},date))
     return {state,created:false,reason:'existing-history'};
   // No legacy substitute for unopened V3 dates until their recovery scorer passes QA.
-  if(date>='2026-11-23')return {state,created:false,reason:'v3-recovery-pending'};
+  if(date>=V3_RECOVERY_START)return {state,created:false,reason:'v3-recovery-pending'};
   const v2=date>='2026-10-19';
   const canonical=v2&&Array.isArray(assignedFallback)&&
     [...CORE_DAILY_TASK_IDS].every(id=>assignedFallback.filter(t=>t.id===id).length===1)&&

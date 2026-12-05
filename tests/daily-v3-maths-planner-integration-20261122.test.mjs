@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildDailyV3,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+import {buildDailyV3,V3_APPROVED,V3_START_DATE} from '../assets/daily-tasks-v3-20261122.js';
 const topics=['math-y9-indices','math-y9-standard-form','math-y9-changing-subject',
  'math-y9-straight-line-graphs','math-y9-simultaneous-equations'];
 const slugs=['indices','standard-form','changing-subject','straight-line-graphs','simultaneous-equations'];
@@ -27,7 +27,7 @@ const legacy=day=>[
 test('actual V3 planner consumes 200 synthetic unique question IDs in 20 fixed 4/4/2 Daily assignments',()=>{
  const history={},seen=new Set();let previous=new Set();
  for(let i=0;i<20;i++){
-  const d=new Date('2026-11-23T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);
+  const d=new Date(V3_START_DATE+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);
   const day=d.toISOString().slice(0,10);
   const state={today:day,daily:[],dailyLog:history,formalAttemptLog:[],seenCorrect:{},reviews:{}};
   const tasks=buildDailyV3(state,legacy(day),{...V3_APPROVED,maths:bank,mathsRuntimeReady:true});
@@ -48,7 +48,8 @@ test('actual V3 planner consumes 200 synthetic unique question IDs in 20 fixed 4
   assert.equal(tasks.reduce((n,t)=>n+t.target,0),175);
  }
  assert.equal(seen.size,200);
- const date='2026-12-13';
+ const exhaustedDay=new Date(V3_START_DATE+'T12:00:00Z');exhaustedDay.setUTCDate(exhaustedDay.getUTCDate()+20);
+ const date=exhaustedDay.toISOString().slice(0,10);
  const exhausted=buildDailyV3({today:date,daily:[],dailyLog:history,formalAttemptLog:[],seenCorrect:{},reviews:{}},
     legacy(date),{...V3_APPROVED,maths:bank,mathsRuntimeReady:true}).find(t=>t.id==='maths-daily');
  assert.equal(exhausted.supplyBlocked,true);

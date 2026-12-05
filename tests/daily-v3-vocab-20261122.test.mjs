@@ -20,12 +20,12 @@ const select=day=>selectDailyVocabulary({
   ledger:{},seenCorrect:{},size:30,topicLearning:{}
 });
 test('historical pre-V3 vocabulary retains original 27+3 rule',()=>{
-  const q=select('2026-11-22');
+  const q=select('2026-12-05');
   assert.equal(q.length,30);
   assert.equal(q.filter(x=>x._dailyYear9).length,3);
 });
 test('V3 never assumes an internally stored Year 9 word has been taught',()=>{
-  const q=select('2026-11-23');
+  const q=select('2026-12-06');
   assert.equal(q.length,20);
   assert.equal(q.filter(x=>x._dailyYear9).length,0);
   assert.equal(q.filter(x=>x._dailyYear8).length,20);
@@ -36,7 +36,7 @@ test('alternate translation direction cannot double-credit the same word concept
     id:'reverse-0',stimulus:{text:'meaning0',direction:'English → French'},
     answer:{accepted:['motancien0'],mode:'exact_or_equivalent'}};
   const q=selectDailyVocabulary({
-    subject:'french',items:[...older,alt],year9Items:newer,day:'2026-11-23',
+    subject:'french',items:[...older,alt],year9Items:newer,day:'2026-12-06',
     ledger:{},seenCorrect:{},size:30,seed:'reverse-test',topicLearning:{}
   });
   assert.equal(new Set(q.map(x=>x._vocabConcept)).size,q.length);
@@ -45,7 +45,7 @@ test('alternate translation direction cannot double-credit the same word concept
 test('V3 20+10 requires explicitly approved Year 9 headwords; no substitution on short supply',()=>{
  const approved=newer.map(q=>({academicQA:'approved',taughtVerified:true,topicId:q.topicId,term:q._vocabTerm}));
  const run=words=>selectDailyVocabulary({subject:'french',items:older,year9Items:newer,
-   day:'2026-11-23',seed:'v3-split',ledger:{},size:30,
+   day:'2026-12-06',seed:'v3-split',ledger:{},size:30,
    approvedYear9Vocabulary:{french:words}});
  const full=run(approved);
  assert.equal(full.length,30);
@@ -57,7 +57,7 @@ test('V3 20+10 requires explicitly approved Year 9 headwords; no substitution on
  assert.equal(short.filter(q=>q._dailyYear9).length,4);
  const items=Object.fromEntries(full.filter(q=>q._dailyYear8).map(q=>[q.id,true]));
  const resumed=selectDailyVocabulary({subject:'french',items:older,year9Items:newer,
-   day:'2026-11-23',seed:'resume',ledger:{'2026-11-23':{french:{items}}},size:30,
+   day:'2026-12-06',seed:'resume',ledger:{'2026-12-06':{french:{items}}},size:30,
    approvedYear9Vocabulary:{french:approved}});
  assert.equal(resumed.filter(q=>q._dailyYear8).length,0);
  assert.equal(resumed.filter(q=>q._dailyYear9).length,10);
@@ -80,7 +80,7 @@ for(const subject of ['latin','french']){
    assert.equal(pair.length,2,entry.term);
    if(entry.english)assert.ok(entry.english.includes(pair[0].answer.accepted[0]),entry.term);
   }
-  const set=selectDailyVocabulary({subject,day:'2026-11-27',items,year9Items,size:30});
+  const set=selectDailyVocabulary({subject,day:'2026-12-10',items,year9Items,size:30});
   assert.equal(set.length,30);
   assert.equal(set.filter(q=>q._dailyYear9).length,10);
   assert.equal(new Set(set.map(q=>q._vocabConcept)).size,30);
@@ -90,7 +90,7 @@ for(const subject of ['latin','french']){
 
 import {dailyVocabTotal} from '../assets/daily-vocab-total-20261020.js';
 test('a V3 vocabulary pass requires correct independent words in both years after reopening',()=>{
- const subject='latin',day='2026-11-27';
+ const subject='latin',day='2026-12-10';
  const daily=[{id:'latin-vocab',planDate:day,vocabSplit:true,progress:0}];
  const answer=(year,i,extra={})=>({subject,year,day,dailyVocab:subject,dailyTaskId:'latin-vocab',
    formal:true,correct:true,questionId:'q'+year+'-'+i,vocabConcept:'latin-y'+year+'-vocab-word'+i,...extra});
