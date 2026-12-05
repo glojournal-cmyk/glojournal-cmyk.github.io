@@ -28,3 +28,9 @@ test('reserve all variants of a selected concept across topics; no unapproved or
  assert.equal(chooseRotatingStandard([{...entry,academicQA:'pending'}],standardRotationContext(state()),1,new Set(),new Map(),8,'latin'),null);
  assert.equal(chooseRotatingStandard([entry],standardRotationContext(state()),1,new Set(),new Map(),9,'latin'),null);
 });
+
+test('missed assignment does not become a permanent exclusion; current assignment still reserved',()=>{
+ const task={approvedQuestionIds:['a'],approvedConceptByQuestion:{a:'c1'}};
+ assert.deepEqual(rank(state({dailyLog:{'2026-12-14':{tasks:[task]}}})).map(g=>g.conceptId),['c1','c2']);
+ assert.deepEqual(rank(state({dailyLog:{'2026-12-15':{tasks:[task]}}})).map(g=>g.conceptId),['c2']);
+});
