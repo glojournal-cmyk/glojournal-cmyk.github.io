@@ -204,3 +204,37 @@ if(!inventory.length||!raw.t?.length||!revisedQuestions.length)throw Error('Requ
  const regressionReport={exitCode:regression.status,signal:regression.signal,error:regression.error?.message||null,stdout:regression.stdout||'',stderr:regression.stderr||'',scope:'Existing targeted marking regression, not independent academic or iPad acceptance'};
  save('existing-marking-regression.json',regressionReport);
  console.log('MARKING_REGRESSION '+JSON.stringify({exitCode:regressionReport.exitCode,signal:regressionReport.signal,error:regressionReport.error,stdout:regressionReport.stdout.slice(-4000),stderr:regressionReport.stderr.slice(-6000)}));
+
+const {classifyEligibility}=await import('../qa-staging/daily-coverage/eligibility-engine-20261205.mjs');
+const pronunciationTopic='fr-y9-20260919-pronunciation';
+const nativePron=read('content/topics/'+pronunciationTopic+'.json').questions;
+const compressedPron=bundleMap.get(pronunciationTopic).q;
+const coreSrc=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
+const norm=n=>new Function('return '+coreSrc.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
+const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=fs.readFileSync(p,'utf8');return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+const expected={
+ 'fr-y9-20260919-pronunciation-b45f96fd35be':{yes:['sh'],no:['ch','k','s'],reason:'French ch in chat is /ʃ/.'},
+ 'fr-y9-20260919-pronunciation-b7b2778d9cb6':{yes:['ny'],no:['g','n','ng'],reason:'gn in montagne represents /ɲ/, approximately ny.'},
+ 'fr-y9-20260919-pronunciation-8679b9310846':{yes:['No','No.'],no:['Yes','Always'],reason:'Final consonants are often silent, not always; exceptions and liaison exist.'},
+ 'fr-y9-20260919-pronunciation-55832799dd8f':{yes:['s'],no:['k','z','ch'],reason:'ç before a represents /s/.'}
+};
+const pronAudit=nativePron.map(n=>{
+ const b=compressedPron.find(q=>q.i===n.id);
+ if(!b)throw Error('missing compressed pronunciation '+n.id);
+ const compressed={id:b.i,conceptId:b.i,topicId:pronunciationTopic,subject:'french',year:9,format:b.f,prompt:b.p,answer:b.a,stimulus:b.s||{},options:[],status:'enabled'};
+ const exp=expected[n.id];
+ const attempts=[...exp.yes.map(answer=>({answer,expected:true})),...exp.no.map(answer=>({answer,expected:false})),{answer:'Nope',expected:n.id.endsWith('8679b9310846'),optional:true}];
+ const grades=[['native',n],['compressed',compressed]].flatMap(([source,q])=>attempts.flatMap(a=>markers.map((mark,i)=>{const v=mark(q,a.answer,'french',{});return {source,marker:i,answer:a.answer,expected:a.expected,optional:!!a.optional,correct:v.ok===true&&!v.reviewOnly&&(v.score||0)>=(v.total||1)};})));
+ return {id:n.id,prompt:n.prompt,reason:exp.reason,nativeAnswer:n.answer,compressedAnswer:b.a,samePrompt:n.prompt===b.p,sameRawAnswer:hash(n.answer)===hash(b.a),nativeFormat:n.format,compressedFormat:b.f,grades,requiredFailures:grades.filter(g=>!g.optional&&g.correct!==g.expected),optionalDifferences:grades.filter(g=>g.optional&&g.correct!==g.expected),runtimePreferred:'compressed when available; native fallback',daily:'HOLD: small topic, confirmed-taught and independent approval evidence not imported'};
+});
+save('pronunciation-version-audit.json',pronAudit);
+console.log('PRONUNCIATION_AUDIT '+JSON.stringify(pronAudit));
+const eligible=classifyEligibility(inventory,[],{resolvedSources:[],conflictingIds:priorityConflicts.map(r=>r.id)});
+const gateSummary={rows:eligible.length,eligible:eligible.filter(r=>r.eligibility==='ELIGIBLE').length,reasons:countBy(eligible,r=>r.eligibilityReason),scope:'No verified exact approvals or verified runtime source registry imported; no production activation'};
+save('eligibility-preview-summary.json',gateSummary);
+console.log('ELIGIBILITY_PREVIEW '+JSON.stringify(gateSummary));
+const fixture=spawnSync(process.execPath,['--test','qa-staging/daily-coverage/eligibility-engine-20261205.test.mjs'],{encoding:'utf8',timeout:60000});
+save('eligibility-fixture-tests.json',{exitCode:fixture.status,stdout:fixture.stdout,stderr:fixture.stderr});
+console.log('ELIGIBILITY_FIXTURES '+JSON.stringify({exitCode:fixture.status,stdout:fixture.stdout,stderr:fixture.stderr}));
+if(fixture.status!==0)throw Error('Eligibility fixture failure');
+if(regression.status!==0)throw Error('Existing marking regression failed');
