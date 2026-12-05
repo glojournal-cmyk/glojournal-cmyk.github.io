@@ -47,7 +47,7 @@ export function runCoverageSimulation({inventory,exactReview,conflicts,scopeOpen
  const topics=new Map();
  for(const r of register){const k=JSON.stringify([r.subject,r.year,r.topicId]);const a=topics.get(k)||{subject:r.subject,year:r.year,topicId:r.topicId,occurrences:0,uniqueIds:new Set(),hypotheticalIds:new Set(),priorExactReviewIds:new Set()};a.occurrences++;a.uniqueIds.add(r.id);if(r.scenarioRoutes.length)a.hypotheticalIds.add(r.id);if(r.priorExactReview)a.priorExactReviewIds.add(r.id);topics.set(k,a);}
  const reportTopics=[...topics.values()].map(t=>({...t,uniqueIds:t.uniqueIds.size,hypotheticalIds:t.hypotheticalIds.size,priorExactReviewIds:t.priorExactReviewIds.size}));
- const scenario=(mode,accuracy)=>{
+ const scenario=(mode,accuracy,rotation='legacy')=>{
   const selectedPool=inventory.filter(r=>regMap.get(identity(r))?.scenarioRoutes.length).flatMap(r=>{
    const [reason,paths]=routes(r,mode,reviewed);
    if(mode==='prior'&&!reviewed.has(identity(r)))return [];
@@ -62,22 +62,22 @@ export function runCoverageSimulation({inventory,exactReview,conflicts,scopeOpen
   let duplicateAttempts=0,wrong=0,attempted=0,repeat=0,firstSeenDays={};
   function rankGroup(rows){if(!rows.length)return Infinity;return rows.reduce((n,r)=>n+(seen.has(r.id)?1:0),0)/rows.length;}
   for(let d=0;d<365;d++){
-   const day=dayAt(d),usedIds=[],usedConcepts=[],assignments={};const perTask=Object.fromEntries(targets.map(([k])=>[k,0]));
+   const day=dayAt(d),usedIds=[],usedConcepts=[],usedIdSet=new Set(),usedConceptSet=new Set(),assignments={};const perTask=Object.fromEntries(targets.map(([k])=>[k,0]));
    // Review slots before ordinary slots, to reserve due items rather than consuming them twice.
    function take(task,route,subject,year,n){
     const rows=byRoute.get([route,subject,year].join('|'))||[];
     if(!rows.length||n<1)return 0;
     const topicIds=[...new Set(rows.map(r=>r.topicId))];
-    const s=selectDaily(rows,{subject,year,route,target:n,topicIds},{day,history,usedIds,usedConcepts});
-    for(const q of s.selected){if(usedIds.includes(q.id)||usedConcepts.includes(concept(q)))duplicateAttempts++;usedIds.push(q.id);usedConcepts.push(concept(q));(assignments[task]??=[]).push(q);}
+    const s=selectDaily(rows,{subject,year,route,target:n,topicIds},{day,history,usedIds,usedConcepts,rotation});
+    for(const q of s.selected){if(usedIdSet.has(q.id)||usedConceptSet.has(concept(q)))duplicateAttempts++;usedIds.push(q.id);usedConcepts.push(concept(q));usedIdSet.add(q.id);usedConceptSet.add(concept(q));(assignments[task]??=[]).push(q);}
     perTask[task]+=s.selected.length;return s.selected.length;
    }
    function chooseGroup(task,route,years,n,subjs=subjects){
     const groups=years.flatMap(y=>subjs.map(s=>({s,y,rows:byRoute.get([route,s,y].join('|'))||[]}))).filter(g=>g.rows.length);
     // Reviews choose actual due supply, ordinary slots favour least-covered subject/year pool.
-    const available=g=>g.rows.filter(r=>!usedIds.includes(r.id)&&!usedConcepts.includes(concept(r))&&history[r.id]?.lastDay!==day&&((route==='due'||route==='weakness')?history[r.id]?.dueDay<=day&&(route!=='weakness'||history[r.id]?.wrong===true):!history[r.id]?.wrong||history[r.id]?.dueDay<=day));
-    const ranked=groups.map(g=>({...g,available:available(g)})).filter(g=>g.available.length);
-    ranked.sort((a,b)=>route==='due'||route==='weakness'?b.available.length-a.available.length||a.s.localeCompare(b.s)||a.y-b.y:rankGroup(a.rows)-rankGroup(b.rows)||b.available.length-a.available.length||a.s.localeCompare(b.s));
+    const available=g=>g.rows.filter(r=>!usedIdSet.has(r.id)&&!usedConceptSet.has(concept(r))&&history[r.id]?.lastDay!==day&&((route==='due'||route==='weakness')?history[r.id]?.dueDay<=day&&(route!=='weakness'||history[r.id]?.wrong===true):!history[r.id]?.wrong||history[r.id]?.dueDay<=day));
+    const ranked=groups.map(g=>{const a=available(g);return {...g,available:a,unseen:a.filter(r=>!seen.has(r.id)).length,seenRatio:rankGroup(g.rows)};}).filter(g=>g.available.length);
+    ranked.sort((a,b)=>route==='due'||route==='weakness'?b.available.length-a.available.length||a.s.localeCompare(b.s)||a.y-b.y:(rotation==='coverage'?Number(b.unseen>0)-Number(a.unseen>0):0)||a.seenRatio-b.seenRatio||b.unseen-a.unseen||b.available.length-a.available.length||a.s.localeCompare(b.s));
     // One subject/year group per task; explicitly disclose short supply instead of cross-scope filler.
     if(ranked.length){const g=ranked.find(g=>new Set(g.available.map(concept)).size>=n)||ranked[0];take(task,route,g.s,g.y,n);}
    }
@@ -110,8 +110,8 @@ export function runCoverageSimulation({inventory,exactReview,conflicts,scopeOpen
    if(checkpoints.has(d+1))snapshots.push({days:d+1,uniqueSeen:seen.size,uniqueConceptsSeen:seenConcepts.size,pool:pool.length,coveragePct:pool.length?Math.round(seen.size/pool.length*10000)/100:0,attempted,repeat,wrong,shortfall:(d+1)*175-attempted,daysFull:dayTotals.filter(n=>n===175).length,taskCounts:structuredClone(taskCounts),subjectCounts:{...subjectCounts}});
   }
   const never=pool.filter(r=>!seen.has(r.id)).map(r=>({id:r.id,subject:r.subject,year:r.year,topicId:r.topicId,routes:r.approvedRoutes}));
-  return {summary:{mode,accuracy,model:'Prototype capacity scenario only; hypothetical approvals, same-subject/year pooled topics, synthetic results, no credit',pool:pool.length,bySubjectYear:count(pool,r=>r.subject+' Y'+r.year),byRoute:count(pool.flatMap(r=>r.approvedRoutes),r=>r),snapshots,neverCount:never.length,neverBySubject:count(never,r=>r.subject),duplicateAttempts},never};
+  return {summary:{mode,accuracy,rotation,model:'Prototype capacity scenario only; hypothetical approvals, same-subject/year pooled topics, synthetic results, no credit',pool:pool.length,bySubjectYear:count(pool,r=>r.subject+' Y'+r.year),byRoute:count(pool.flatMap(r=>r.approvedRoutes),r=>r),snapshots,neverCount:never.length,neverBySubject:count(never,r=>r.subject),duplicateAttempts},never};
  };
- const scenarios=[scenario('prior',100),scenario('static',100),scenario('expanded',100),scenario('expanded',85)];
- return {register,topics:reportTopics,unreached:scenarios.map(s=>({mode:s.summary.mode,accuracy:s.summary.accuracy,rows:s.never})),summary:{target,taskSpec:targets,inventoryOccurrences:register.length,uniqueIds:byId.size,strictReleased:0,strictReason:'No verified new-release authority and route acceptance; all rows HOLD',priorReviewed:reviewed.size,scenarioCandidates:register.filter(r=>r.scenarioRoutes.length).length,byScenarioReason:count(register,r=>r.scenarioReason),bySubjectYear:count(register,r=>r.subject+' Y'+r.year),scenarios:scenarios.map(s=>s.summary),limitations:['Source inventory plus generated Year 9 vocabulary; older inline vocabulary and dynamic assessment still not exhaustive.','All scenario candidates assumed available/taught for capacity exploration only; no learner records, no academic approval, no production eligibility.','V3 fixed draft 175-target contract; not proof of deployed workload, Mastery progression, grade demand, exact question equivalence, or real storage.','Generated Y9 vocabulary excludes runtime-added French rows; vocabulary concept identities may need cross-year semantic deduplication.','Topic pooling across same subject/year is a stress-test upper bound; curriculum-compatible grouping remains to be approved.','No due or weakness filler; early/empty review shortages intentional.']}};
+ const scenarios=[scenario('expanded',100,'coverage'),scenario('expanded',85,'coverage')];
+ return {register,topics:reportTopics,unreached:scenarios.map(s=>({mode:s.summary.mode,accuracy:s.summary.accuracy,rotation:s.summary.rotation,rows:s.never})),summary:{target,taskSpec:targets,inventoryOccurrences:register.length,uniqueIds:byId.size,strictReleased:0,strictReason:'No verified new-release authority and route acceptance; all rows HOLD',priorReviewed:reviewed.size,scenarioCandidates:register.filter(r=>r.scenarioRoutes.length).length,byScenarioReason:count(register,r=>r.scenarioReason),bySubjectYear:count(register,r=>r.subject+' Y'+r.year),scenarios:scenarios.map(s=>s.summary),limitations:['Comparison baseline preserved in workflow run 47530689842. This run repeats only the two expanded-pool scenarios with the new rotation.','Source inventory plus generated Year 9 vocabulary; older inline vocabulary and dynamic assessment still not exhaustive.','All scenario candidates assumed available/taught for capacity exploration only; no learner records, no academic approval, no production eligibility.','V3 fixed draft 175-target contract; not proof of deployed workload, Mastery progression, grade demand, exact question equivalence, or real storage.','Generated Y9 vocabulary excludes runtime-added French rows; vocabulary concept identities may need cross-year semantic deduplication.','Topic pooling across same subject/year is a stress-test upper bound; curriculum-compatible grouping remains to be approved.','No due or weakness filler; early/empty review shortages intentional.']}};
 }
