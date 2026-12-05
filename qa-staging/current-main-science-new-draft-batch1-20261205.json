@@ -1,0 +1,1537 @@
+{
+  "mode": "ISOLATED_AUTHOR_DRAFT",
+  "release": "HOLD",
+  "note": "Draft questions only; status enabled is a test fixture flag inside this isolated file, not production eligibility. Includes application variants of existing concepts; semantic distinctness and school scope must be reviewed before counting towards concept targets.",
+  "rows": [
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "topicId": "bio-y9-b3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b3-qa20261205-eyepiece-objective",
+        "conceptId": "bio-y9-b3-qa20261205-eyepiece-objective-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "calculation",
+        "prompt": "A microscope has a ×10 eyepiece and a ×40 objective. Calculate the total magnification. A number on its own will be read in ×.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 400,
+          "units": [
+            "×",
+            "x",
+            "times"
+          ],
+          "tolerance": 0,
+          "working": "Total magnification = 10 × 40 = 400.",
+          "modelAnswer": "400 ×",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Total magnification = 10 × 40 = 400.",
+          "steps": [
+            "Total magnification = 10 × 40 = 400."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Total magnification = 10 × 40 = 400."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "topicId": "bio-y9-b3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b3-qa20261205-scale-bar-image-ratio",
+        "conceptId": "bio-y9-b3-qa20261205-scale-bar-image-ratio-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "calculation",
+        "prompt": "On a micrograph, a 5 μm scale bar measures 10 mm on the printed page. A cell measures 36 mm on the same page. Calculate its actual length. A number on its own will be read in μm.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 18,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 0,
+          "working": "Actual length = 36 ÷ 10 × 5 = 18 μm.",
+          "modelAnswer": "18 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Actual length = 36 ÷ 10 × 5 = 18 μm.",
+          "steps": [
+            "Actual length = 36 ÷ 10 × 5 = 18 μm."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Actual length = 36 ÷ 10 × 5 = 18 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "topicId": "bio-y9-b3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b3-qa20261205-field-of-view",
+        "conceptId": "bio-y9-b3-qa20261205-field-of-view-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "calculation",
+        "prompt": "The diameter of a microscope field of view is 0.60 mm. Six identical cells fit exactly across the diameter, without gaps. Calculate the width of one cell in micrometres. A number on its own will be read in μm.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 100,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 0,
+          "working": "0.60 mm = 600 μm; 600 ÷ 6 = 100 μm.",
+          "modelAnswer": "100 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "0.60 mm = 600 μm; 600 ÷ 6 = 100 μm.",
+          "steps": [
+            "0.60 mm = 600 μm; 600 ÷ 6 = 100 μm."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "0.60 mm = 600 μm; 600 ÷ 6 = 100 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "topicId": "bio-y9-b3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b3-qa20261205-resolving-two-points",
+        "conceptId": "bio-y9-b3-qa20261205-resolving-two-points-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "A microscope can resolve points separated by at least 0.20 μm. Two points are 0.15 μm apart. Can it resolve them as two separate points? Answer yes or no.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "no",
+            "no it cannot"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The separation is below the minimum resolvable distance.",
+          "steps": [
+            "The separation is below the minimum resolvable distance."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "The separation is below the minimum resolvable distance."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "topicId": "bio-y9-b5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b5-qa20261205-daughter-chromosome-count",
+        "conceptId": "bio-y9-b5-qa20261205-daughter-chromosome-count-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "calculation",
+        "prompt": "A diploid body cell has 46 chromosomes. It completes one normal mitotic cell cycle. How many chromosomes are in each resulting daughter cell? A number on its own will be read in chromosomes.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 46,
+          "units": [
+            "chromosomes"
+          ],
+          "tolerance": 0,
+          "working": "Mitosis preserves chromosome number; each daughter has 46.",
+          "modelAnswer": "46 chromosomes",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Mitosis preserves chromosome number; each daughter has 46.",
+          "steps": [
+            "Mitosis preserves chromosome number; each daughter has 46."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Mitosis preserves chromosome number; each daughter has 46."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "topicId": "bio-y9-b5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b5-qa20261205-cell-number-doubling",
+        "conceptId": "bio-y9-b5-qa20261205-cell-number-doubling-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "calculation",
+        "prompt": "A culture starts with 8 cells. Each completes three successive mitotic cell cycles and no cells die. How many cells are present? A number on its own will be read in cells.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 64,
+          "units": [
+            "cells"
+          ],
+          "tolerance": 0,
+          "working": "8 × 2³ = 64 cells.",
+          "modelAnswer": "64 cells",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "8 × 2³ = 64 cells.",
+          "steps": [
+            "8 × 2³ = 64 cells."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "8 × 2³ = 64 cells."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "topicId": "bio-y9-b5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b5-qa20261205-mitotic-index-data",
+        "conceptId": "bio-y9-b5-qa20261205-mitotic-index-data-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "calculation",
+        "prompt": "In a root-tip sample, 18 of 120 observed cells are undergoing mitosis. Calculate the percentage undergoing mitosis. A number on its own will be read in %.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 15,
+          "units": [
+            "%",
+            "percent"
+          ],
+          "tolerance": 0,
+          "working": "18 ÷ 120 × 100 = 15%.",
+          "modelAnswer": "15 %",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "18 ÷ 120 × 100 = 15%.",
+          "steps": [
+            "18 ÷ 120 × 100 = 15%."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "18 ÷ 120 × 100 = 15%."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "topicId": "bio-y9-b5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b5-qa20261205-replicated-dna-quantity",
+        "conceptId": "bio-y9-b5-qa20261205-replicated-dna-quantity-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "calculation",
+        "prompt": "A cell contains 6 arbitrary units of DNA before DNA replication. What is its DNA content immediately after complete replication, before nuclear division? A number on its own will be read in arbitrary units.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 12,
+          "units": [
+            "arbitrary units",
+            "units"
+          ],
+          "tolerance": 0,
+          "working": "DNA content doubles: 6 × 2 = 12.",
+          "modelAnswer": "12 arbitrary units",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "DNA content doubles: 6 × 2 = 12.",
+          "steps": [
+            "DNA content doubles: 6 × 2 = 12."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "DNA content doubles: 6 × 2 = 12."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "topicId": "bio-y9-b5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b5-qa20261205-cytoplasm-division",
+        "conceptId": "bio-y9-b5-qa20261205-cytoplasm-division-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "typed_exact",
+        "prompt": "After the copied chromosomes have separated into two nuclei, the cell divides its cytoplasm. Name the process of cytoplasmic division.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "cytokinesis"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Cytokinesis separates the cytoplasm to form two cells.",
+          "steps": [
+            "Cytokinesis separates the cytoplasm to form two cells."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Cytokinesis separates the cytoplasm to form two cells."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022528f80304467c22c6fc100a9a73bc000355c9",
+      "topicId": "bio-y9-b7",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b7-qa20261205-complementary-sequence",
+        "conceptId": "bio-y9-b7-qa20261205-complementary-sequence-concept",
+        "topicId": "bio-y9-b7",
+        "topic": "DNA and the genome; DNA structure",
+        "format": "typed_exact",
+        "prompt": "One DNA strand contains the bases A G T C C in that order. Give the complementary bases directly opposite them, in the same left-to-right order. Write five letters without spaces.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "TCAGG"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A pairs with T, G with C, T with A, C with G.",
+          "steps": [
+            "A pairs with T, G with C, T with A, C with G."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "A pairs with T, G with C, T with A, C with G."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022528f80304467c22c6fc100a9a73bc000355c9",
+      "topicId": "bio-y9-b7",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b7-qa20261205-base-composition",
+        "conceptId": "bio-y9-b7-qa20261205-base-composition-concept",
+        "topicId": "bio-y9-b7",
+        "topic": "DNA and the genome; DNA structure",
+        "format": "calculation",
+        "prompt": "In a double-stranded DNA molecule, 30% of the bases are adenine. Calculate the percentage of bases that are guanine. A number on its own will be read in %.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 20,
+          "units": [
+            "%",
+            "percent"
+          ],
+          "tolerance": 0,
+          "working": "A = T = 30%; G + C = 40%; G = C = 20%.",
+          "modelAnswer": "20 %",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A = T = 30%; G + C = 40%; G = C = 20%.",
+          "steps": [
+            "A = T = 30%; G + C = 40%; G = C = 20%."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "A = T = 30%; G + C = 40%; G = C = 20%."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022528f80304467c22c6fc100a9a73bc000355c9",
+      "topicId": "bio-y9-b7",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b7-qa20261205-nucleotide-count",
+        "conceptId": "bio-y9-b7-qa20261205-nucleotide-count-concept",
+        "topicId": "bio-y9-b7",
+        "topic": "DNA and the genome; DNA structure",
+        "format": "calculation",
+        "prompt": "A double-stranded DNA segment contains 240 base pairs. How many nucleotides are present across both strands? A number on its own will be read in nucleotides.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 480,
+          "units": [
+            "nucleotides"
+          ],
+          "tolerance": 0,
+          "working": "Each base pair contains two nucleotides; 240 × 2 = 480.",
+          "modelAnswer": "480 nucleotides",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Each base pair contains two nucleotides; 240 × 2 = 480.",
+          "steps": [
+            "Each base pair contains two nucleotides; 240 × 2 = 480."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Each base pair contains two nucleotides; 240 × 2 = 480."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022528f80304467c22c6fc100a9a73bc000355c9",
+      "topicId": "bio-y9-b7",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "bio-y9-b7-qa20261205-base-substitution",
+        "conceptId": "bio-y9-b7-qa20261205-base-substitution-concept",
+        "topicId": "bio-y9-b7",
+        "topic": "DNA and the genome; DNA structure",
+        "format": "typed_exact",
+        "prompt": "In a DNA sequence, one base is replaced by a different base. Name this type of mutation.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "substitution",
+            "base substitution",
+            "substitution mutation"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "One base is substituted, with no insertion or deletion.",
+          "steps": [
+            "One base is substituted, with no insertion or deletion."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "One base is substituted, with no insertion or deletion."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "topicId": "phys-y9-p1",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p1-qa20261205-mass-conservation-sealed",
+        "conceptId": "phys-y9-p1-qa20261205-mass-conservation-sealed-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "calculation",
+        "prompt": "A sealed container contains 75 g of a liquid. All the liquid evaporates, and no matter escapes. What is the mass of the resulting gas? A number on its own will be read in g.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 75,
+          "units": [
+            "g",
+            "grams"
+          ],
+          "tolerance": 0,
+          "working": "A physical change does not change the total mass in a closed system.",
+          "modelAnswer": "75 g",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A physical change does not change the total mass in a closed system.",
+          "steps": [
+            "A physical change does not change the total mass in a closed system."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "A physical change does not change the total mass in a closed system."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "topicId": "phys-y9-p1",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p1-qa20261205-state-from-properties",
+        "conceptId": "phys-y9-p1-qa20261205-state-from-properties-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "An unknown substance has a fixed volume but takes the shape of its container. State its state of matter under ordinary conditions.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "liquid",
+            "a liquid"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Liquids have a fixed volume but no fixed shape.",
+          "steps": [
+            "Liquids have a fixed volume but no fixed shape."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Liquids have a fixed volume but no fixed shape."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "topicId": "phys-y9-p1",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p1-qa20261205-particle-size-model",
+        "conceptId": "phys-y9-p1-qa20261205-particle-size-model-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "A student draws larger individual particles after heating a solid. In the usual school particle model, does each particle itself become larger? Answer yes or no.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "no",
+            "no it does not"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The particles themselves do not enlarge; their average separation can change.",
+          "steps": [
+            "The particles themselves do not enlarge; their average separation can change."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "The particles themselves do not enlarge; their average separation can change."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "topicId": "phys-y9-p1",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p1-qa20261205-brownian-motion",
+        "conceptId": "phys-y9-p1-qa20261205-brownian-motion-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "Tiny suspended smoke particles move randomly because they are struck by moving air molecules. Name the observed random motion.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "Brownian motion"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Brownian motion is caused by uneven collisions with surrounding molecules.",
+          "steps": [
+            "Brownian motion is caused by uneven collisions with surrounding molecules."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Brownian motion is caused by uneven collisions with surrounding molecules."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "topicId": "phys-y9-p1",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p1-qa20261205-solid-particle-motion",
+        "conceptId": "phys-y9-p1-qa20261205-solid-particle-motion-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "A solid is held at room temperature. What type of motion do its particles make around their fixed positions?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "vibration",
+            "vibrations",
+            "vibrating",
+            "they vibrate"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Solid particles vibrate about fixed positions.",
+          "steps": [
+            "Solid particles vibrate about fixed positions."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Solid particles vibrate about fixed positions."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "topicId": "phys-y9-p1",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p1-qa20261205-gas-expansion-space",
+        "conceptId": "phys-y9-p1-qa20261205-gas-expansion-space-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "A gas expands to fill a larger sealed chamber without changing the number of particles. Does the average distance between particles increase or decrease?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "increase",
+            "increases"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The same particles occupy more space.",
+          "steps": [
+            "The same particles occupy more space."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "The same particles occupy more space."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "51770bc54024d07e86bb4d1335820ab1af726f6e",
+      "topicId": "phys-y9-p2",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p2-qa20261205-density-graph-slope",
+        "conceptId": "phys-y9-p2-qa20261205-density-graph-slope-concept",
+        "topicId": "phys-y9-p2",
+        "topic": "Density and Required Practical 5",
+        "format": "calculation",
+        "prompt": "A straight-line mass–volume graph passes through (0 cm³, 0 g) and (30 cm³, 81 g). Calculate the gradient, which equals the material's density. A number on its own will be read in g/cm³.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 2.7,
+          "units": [
+            "g/cm³",
+            "g/cm3",
+            "g cm−3"
+          ],
+          "tolerance": 0,
+          "working": "Gradient = change in mass ÷ change in volume = 81 ÷ 30 = 2.7 g/cm³.",
+          "modelAnswer": "2.7 g/cm³",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Gradient = change in mass ÷ change in volume = 81 ÷ 30 = 2.7 g/cm³.",
+          "steps": [
+            "Gradient = change in mass ÷ change in volume = 81 ÷ 30 = 2.7 g/cm³."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Gradient = change in mass ÷ change in volume = 81 ÷ 30 = 2.7 g/cm³."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "51770bc54024d07e86bb4d1335820ab1af726f6e",
+      "topicId": "phys-y9-p2",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p2-qa20261205-zero-error-correction",
+        "conceptId": "phys-y9-p2-qa20261205-zero-error-correction-concept",
+        "topicId": "phys-y9-p2",
+        "topic": "Density and Required Practical 5",
+        "format": "calculation",
+        "prompt": "An empty balance reads +0.40 g. A sample gives a reading of 32.70 g on that balance. Calculate the corrected mass. A number on its own will be read in g.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 32.3,
+          "units": [
+            "g",
+            "grams"
+          ],
+          "tolerance": 0,
+          "working": "Corrected reading = 32.70 − 0.40 = 32.30 g.",
+          "modelAnswer": "32.3 g",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Corrected reading = 32.70 − 0.40 = 32.30 g.",
+          "steps": [
+            "Corrected reading = 32.70 − 0.40 = 32.30 g."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Corrected reading = 32.70 − 0.40 = 32.30 g."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "51770bc54024d07e86bb4d1335820ab1af726f6e",
+      "topicId": "phys-y9-p2",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p2-qa20261205-buoyancy-prediction",
+        "conceptId": "phys-y9-p2-qa20261205-buoyancy-prediction-concept",
+        "topicId": "phys-y9-p2",
+        "topic": "Density and Required Practical 5",
+        "format": "typed_exact",
+        "prompt": "An insoluble solid has a density of 850 kg/m³. It is released in water of density 1000 kg/m³. Ignoring surface effects, will it float or sink?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "float",
+            "it will float",
+            "floats"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The solid is less dense than water.",
+          "steps": [
+            "The solid is less dense than water."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "The solid is less dense than water."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d3f3120c403e8838f72931ad68d3ead8138f13f2",
+      "topicId": "phys-y9-p8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p8-qa20261205-energy-from-power",
+        "conceptId": "phys-y9-p8-qa20261205-energy-from-power-concept",
+        "topicId": "phys-y9-p8",
+        "topic": "Power and energy",
+        "format": "calculation",
+        "prompt": "A 1.5 kW kettle runs for 40 seconds. Calculate the energy transferred in joules. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 60000,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "1.5 kW = 1500 W; E = Pt = 1500 × 40 = 60,000 J.",
+          "modelAnswer": "60000 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "1.5 kW = 1500 W; E = Pt = 1500 × 40 = 60,000 J.",
+          "steps": [
+            "1.5 kW = 1500 W; E = Pt = 1500 × 40 = 60,000 J."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "1.5 kW = 1500 W; E = Pt = 1500 × 40 = 60,000 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d3f3120c403e8838f72931ad68d3ead8138f13f2",
+      "topicId": "phys-y9-p8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p8-qa20261205-work-power",
+        "conceptId": "phys-y9-p8-qa20261205-work-power-concept",
+        "topicId": "phys-y9-p8",
+        "topic": "Power and energy",
+        "format": "calculation",
+        "prompt": "A hoist does 8400 J of mechanical work in 12 s. Calculate its average power. A number on its own will be read in W.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 700,
+          "units": [
+            "W",
+            "watts"
+          ],
+          "tolerance": 0,
+          "working": "P = work done ÷ time = 8400 ÷ 12 = 700 W.",
+          "modelAnswer": "700 W",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "P = work done ÷ time = 8400 ÷ 12 = 700 W.",
+          "steps": [
+            "P = work done ÷ time = 8400 ÷ 12 = 700 W."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "P = work done ÷ time = 8400 ÷ 12 = 700 W."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d3f3120c403e8838f72931ad68d3ead8138f13f2",
+      "topicId": "phys-y9-p8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p8-qa20261205-energy-time-graph",
+        "conceptId": "phys-y9-p8-qa20261205-energy-time-graph-concept",
+        "topicId": "phys-y9-p8",
+        "topic": "Power and energy",
+        "format": "calculation",
+        "prompt": "An energy–time graph is a straight line from (10 s, 500 J) to (30 s, 1700 J). Calculate the average power over this interval. A number on its own will be read in W.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 60,
+          "units": [
+            "W",
+            "watts"
+          ],
+          "tolerance": 0,
+          "working": "Gradient = (1700 − 500) ÷ (30 − 10) = 60 W.",
+          "modelAnswer": "60 W",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Gradient = (1700 − 500) ÷ (30 − 10) = 60 W.",
+          "steps": [
+            "Gradient = (1700 − 500) ÷ (30 − 10) = 60 W."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Gradient = (1700 − 500) ÷ (30 − 10) = 60 W."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d3f3120c403e8838f72931ad68d3ead8138f13f2",
+      "topicId": "phys-y9-p8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p8-qa20261205-mean-variable-power",
+        "conceptId": "phys-y9-p8-qa20261205-mean-variable-power-concept",
+        "topicId": "phys-y9-p8",
+        "topic": "Power and energy",
+        "format": "calculation",
+        "prompt": "A motor transfers 100 J in the first 4 s and 300 J in the next 6 s. Calculate its average power over the full 10 s. A number on its own will be read in W.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 40,
+          "units": [
+            "W",
+            "watts"
+          ],
+          "tolerance": 0,
+          "working": "Total energy = 400 J; total time = 10 s; P = 40 W.",
+          "modelAnswer": "40 W",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Total energy = 400 J; total time = 10 s; P = 40 W.",
+          "steps": [
+            "Total energy = 400 J; total time = 10 s; P = 40 W."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Total energy = 400 J; total time = 10 s; P = 40 W."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d3f3120c403e8838f72931ad68d3ead8138f13f2",
+      "topicId": "phys-y9-p8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p8-qa20261205-power-ratio-different-energy",
+        "conceptId": "phys-y9-p8-qa20261205-power-ratio-different-energy-concept",
+        "topicId": "phys-y9-p8",
+        "topic": "Power and energy",
+        "format": "calculation",
+        "prompt": "Motor A transfers 600 J in 10 s. Motor B transfers 900 J in 30 s. By what factor is motor A's average power greater than motor B's?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 2,
+          "units": [],
+          "tolerance": 0,
+          "working": "A = 60 W, B = 30 W; 60 ÷ 30 = 2.",
+          "modelAnswer": "2",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A = 60 W, B = 30 W; 60 ÷ 30 = 2.",
+          "steps": [
+            "A = 60 W, B = 30 W; 60 ÷ 30 = 2."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "A = 60 W, B = 30 W; 60 ÷ 30 = 2."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d3f3120c403e8838f72931ad68d3ead8138f13f2",
+      "topicId": "phys-y9-p8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p8-qa20261205-energy-equal-time",
+        "conceptId": "phys-y9-p8-qa20261205-energy-equal-time-concept",
+        "topicId": "phys-y9-p8",
+        "topic": "Power and energy",
+        "format": "calculation",
+        "prompt": "A 60 W lamp and a 15 W lamp operate for the same time. By what factor does the 60 W lamp transfer more energy?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 4,
+          "units": [],
+          "tolerance": 0,
+          "working": "E = Pt; the power ratio is 60 ÷ 15 = 4.",
+          "modelAnswer": "4",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "E = Pt; the power ratio is 60 ÷ 15 = 4.",
+          "steps": [
+            "E = Pt; the power ratio is 60 ÷ 15 = 4."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "E = Pt; the power ratio is 60 ÷ 15 = 4."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "890d5fdc183bc8e68e835a3ed267062aeecda39a",
+      "topicId": "phys-y9-p14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p14-qa20261205-find-mass",
+        "conceptId": "phys-y9-p14-qa20261205-find-mass-concept",
+        "topicId": "phys-y9-p14",
+        "topic": "Kinetic energy",
+        "format": "calculation",
+        "prompt": "An object moving at 4 m/s has kinetic energy 80 J. Calculate its mass. A number on its own will be read in kg.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 10,
+          "units": [
+            "kg",
+            "kilograms"
+          ],
+          "tolerance": 0,
+          "working": "m = 2Eₖ/v² = 160 ÷ 16 = 10 kg.",
+          "modelAnswer": "10 kg",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "m = 2Eₖ/v² = 160 ÷ 16 = 10 kg.",
+          "steps": [
+            "m = 2Eₖ/v² = 160 ÷ 16 = 10 kg."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "m = 2Eₖ/v² = 160 ÷ 16 = 10 kg."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "890d5fdc183bc8e68e835a3ed267062aeecda39a",
+      "topicId": "phys-y9-p14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p14-qa20261205-mass-conversion",
+        "conceptId": "phys-y9-p14-qa20261205-mass-conversion-concept",
+        "topicId": "phys-y9-p14",
+        "topic": "Kinetic energy",
+        "format": "calculation",
+        "prompt": "A 250 g ball moves at 8 m/s. Calculate its kinetic energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 8,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "250 g = 0.25 kg; Eₖ = ½ × 0.25 × 8² = 8 J.",
+          "modelAnswer": "8 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "250 g = 0.25 kg; Eₖ = ½ × 0.25 × 8² = 8 J.",
+          "steps": [
+            "250 g = 0.25 kg; Eₖ = ½ × 0.25 × 8² = 8 J."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "250 g = 0.25 kg; Eₖ = ½ × 0.25 × 8² = 8 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "890d5fdc183bc8e68e835a3ed267062aeecda39a",
+      "topicId": "phys-y9-p14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p14-qa20261205-energy-difference",
+        "conceptId": "phys-y9-p14-qa20261205-energy-difference-concept",
+        "topicId": "phys-y9-p14",
+        "topic": "Kinetic energy",
+        "format": "calculation",
+        "prompt": "A 2 kg object slows from 6 m/s to 2 m/s. Calculate the decrease in kinetic energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 32,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Initial Eₖ = 36 J; final Eₖ = 4 J; decrease = 32 J.",
+          "modelAnswer": "32 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Initial Eₖ = 36 J; final Eₖ = 4 J; decrease = 32 J.",
+          "steps": [
+            "Initial Eₖ = 36 J; final Eₖ = 4 J; decrease = 32 J."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Initial Eₖ = 36 J; final Eₖ = 4 J; decrease = 32 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "890d5fdc183bc8e68e835a3ed267062aeecda39a",
+      "topicId": "phys-y9-p14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p14-qa20261205-same-energy-speed-ratio",
+        "conceptId": "phys-y9-p14-qa20261205-same-energy-speed-ratio-concept",
+        "topicId": "phys-y9-p14",
+        "topic": "Kinetic energy",
+        "format": "calculation",
+        "prompt": "Two objects have equal kinetic energy. Object A has four times the mass of object B. By what factor is B's speed greater than A's?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 2,
+          "units": [],
+          "tolerance": 0,
+          "working": "Equal energy means mAvA² = mBvB², so vB/vA = √4 = 2.",
+          "modelAnswer": "2",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Equal energy means mAvA² = mBvB², so vB/vA = √4 = 2.",
+          "steps": [
+            "Equal energy means mAvA² = mBvB², so vB/vA = √4 = 2."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Equal energy means mAvA² = mBvB², so vB/vA = √4 = 2."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "890d5fdc183bc8e68e835a3ed267062aeecda39a",
+      "topicId": "phys-y9-p14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p14-qa20261205-mass-speed-combined-ratio",
+        "conceptId": "phys-y9-p14-qa20261205-mass-speed-combined-ratio-concept",
+        "topicId": "phys-y9-p14",
+        "topic": "Kinetic energy",
+        "format": "calculation",
+        "prompt": "Object B has twice the mass and three times the speed of object A. By what factor is B's kinetic energy greater?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 18,
+          "units": [],
+          "tolerance": 0,
+          "working": "Eₖ is proportional to mv², so 2 × 3² = 18.",
+          "modelAnswer": "18",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Eₖ is proportional to mv², so 2 × 3² = 18.",
+          "steps": [
+            "Eₖ is proportional to mv², so 2 × 3² = 18."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Eₖ is proportional to mv², so 2 × 3² = 18."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "890d5fdc183bc8e68e835a3ed267062aeecda39a",
+      "topicId": "phys-y9-p14",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p14-qa20261205-ke-speed-squared-gradient",
+        "conceptId": "phys-y9-p14-qa20261205-ke-speed-squared-gradient-concept",
+        "topicId": "phys-y9-p14",
+        "topic": "Kinetic energy",
+        "format": "calculation",
+        "prompt": "For one object, a graph of kinetic energy against speed squared is a straight line with gradient 3 kg. Calculate the object's mass. A number on its own will be read in kg.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 6,
+          "units": [
+            "kg",
+            "kilograms"
+          ],
+          "tolerance": 0,
+          "working": "Gradient = ½m; m = 2 × 3 = 6 kg.",
+          "modelAnswer": "6 kg",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Gradient = ½m; m = 2 × 3 = 6 kg.",
+          "steps": [
+            "Gradient = ½m; m = 2 × 3 = 6 kg."
+          ],
+          "commonError": "Check the required quantity and any units before submitting.",
+          "remember": "Gradient = ½m; m = 2 × 3 = 6 kg."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    }
+  ]
+}
