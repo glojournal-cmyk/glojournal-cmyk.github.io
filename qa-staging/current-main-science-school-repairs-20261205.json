@@ -57,19 +57,18 @@
         "id": "bio-school-20260927-009",
         "conceptId": "bio-school-20260927-009",
         "topic": "Cell structure",
-        "prompt": "An onion bulb epidermal cell usually lacks the green organelles found in photosynthetic leaf cells. Name those organelles.",
+        "prompt": "An onion bulb epidermal cell normally has no chloroplasts. Which process is it not specialised to carry out: respiration or photosynthesis?",
         "format": "typed_exact",
         "answer": {
           "mode": "exact_or_equivalent",
           "accepted": [
-            "chloroplasts",
-            "chloroplast"
+            "photosynthesis"
           ],
           "normalization": {}
         },
-        "modelAnswer": "chloroplasts",
+        "modelAnswer": "photosynthesis",
         "markKeywords": [
-          "chloroplasts"
+          "photosynthesis"
         ],
         "hint": "Read the question carefully.",
         "subject": "biology",
@@ -80,14 +79,14 @@
         "contentTier": "school_confirmed_current",
         "task": {
           "label": "WRITE YOUR ANSWER",
-          "instruction": "An onion bulb epidermal cell usually lacks the green organelles found in photosynthetic leaf cells. Name those organelles.",
+          "instruction": "An onion bulb epidermal cell normally has no chloroplasts. Which process is it not specialised to carry out: respiration or photosynthesis?",
           "answerFormat": "Type a short answer."
         },
         "stimulus": {},
         "feedback": {
-          "short": "Onion bulb epidermis normally lacks chloroplasts; do not assume every plant cell has them.",
+          "short": "Onion bulb epidermis normally lacks chloroplasts, so it is not specialised for photosynthesis. Its living cells still respire.",
           "steps": [
-            "Onion bulb epidermis normally lacks chloroplasts; do not assume every plant cell has them."
+            "Onion bulb epidermis normally lacks chloroplasts, so it is not specialised for photosynthesis. Its living cells still respire."
           ]
         },
         "review": {
@@ -99,15 +98,16 @@
         }
       },
       "negative": [
-        "chlorophyll",
-        "mitochondria",
-        "nucleus"
+        "respiration",
+        "aerobic respiration",
+        "both",
+        "not photosynthesis"
       ],
       "academicQA": "AUTHOR_REVISED_PENDING_SEPARATE_SIGNOFF",
       "taughtVerified": false,
       "dailyEligible": false,
       "masteryEligible": false,
-      "notes": "Changed open explanation to bounded recall; overlaps Q010, keep one concept group"
+      "notes": "Bounded application of the original onion epidermis concept; distinguish absence of photosynthesis from absence of respiration. Cross-topic semantic deduplication pending."
     },
     {
       "sourceBankBlob": "1537bbfd623e63e4f4934409cd03fc39f93a4bb4",
