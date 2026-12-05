@@ -25,7 +25,7 @@ export function standardRotationContext(state={}){
  const scan=(task,d)=>{
   if(!task||task.supplyBlocked||!Number.isFinite(d))return;
   for(const part of [task,...Object.values(task.languageSplit||{})]){
-   for(const id of part.approvedQuestionIds||[]){if(!validId(id))continue;seen.add(id);touch(id,d);if(d===today){reservedIds.add(id);const c=part.approvedConceptByQuestion?.[id];if(validId(c))reservedConcepts.add(c);}}
+   for(const id of part.approvedQuestionIds||[]){if(!validId(id))continue;touch(id,d);if(d===today){reservedIds.add(id);const c=part.approvedConceptByQuestion?.[id];if(validId(c))reservedConcepts.add(c);}}
   }
  };
  for(const [date,row] of Object.entries(state.dailyLog||{}))for(const task of row?.tasks||[])scan(task,dayNumber(date));
