@@ -1,0 +1,757 @@
+{
+  "sourceScope": "qa-staging/current-main-y9-source-scope-20261205.json",
+  "sourceSnapshot": "ca804cfe7f6681511684c65de290f8dfe8df5ad1",
+  "mode": "ISOLATED_TEST_ONLY",
+  "release": "HOLD",
+  "newFormalDailyEligible": 0,
+  "topics": [
+    {
+      "topicId": "la-y9-s01-regular-verbs",
+      "subject": "latin",
+      "year": 9,
+      "title": "Regular verb paradigms",
+      "bankSourceSha": "93cb374c37d727f5bb1423a568dfc24b22df694c",
+      "academicQA": "PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "documentScopeMatched": true,
+      "concepts": [
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-imperfect-1pl",
+          "ids": [
+            "la-y9-s01-verb-audio-imperfect-1pl-type"
+          ],
+          "expected": [
+            "audiebamus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-imperfect-1sg",
+          "ids": [
+            "la-y9-s01-verb-audio-imperfect-1sg-type"
+          ],
+          "expected": [
+            "audiebam"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-imperfect-2pl",
+          "ids": [
+            "la-y9-s01-verb-audio-imperfect-2pl-type"
+          ],
+          "expected": [
+            "audiebatis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-imperfect-2sg",
+          "ids": [
+            "la-y9-s01-verb-audio-imperfect-2sg-type"
+          ],
+          "expected": [
+            "audiebas"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-imperfect-3pl",
+          "ids": [
+            "la-y9-s01-verb-audio-imperfect-3pl-type"
+          ],
+          "expected": [
+            "audiebant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-imperfect-3sg",
+          "ids": [
+            "la-y9-s01-verb-audio-imperfect-3sg-type"
+          ],
+          "expected": [
+            "audiebat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-present-1pl",
+          "ids": [
+            "la-y9-s01-verb-audio-present-1pl-type"
+          ],
+          "expected": [
+            "audimus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-present-1sg",
+          "ids": [
+            "la-y9-s01-verb-audio-present-1sg-type"
+          ],
+          "expected": [
+            "audio"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-present-2pl",
+          "ids": [
+            "la-y9-s01-verb-audio-present-2pl-type"
+          ],
+          "expected": [
+            "auditis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-present-2sg",
+          "ids": [
+            "la-y9-s01-verb-audio-present-2sg-type"
+          ],
+          "expected": [
+            "audis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-present-3pl",
+          "ids": [
+            "la-y9-s01-verb-audio-present-3pl-type"
+          ],
+          "expected": [
+            "audiunt"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-audio-present-3sg",
+          "ids": [
+            "la-y9-s01-verb-audio-present-3sg-type"
+          ],
+          "expected": [
+            "audit"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-imperfect-1pl",
+          "ids": [
+            "la-y9-s01-verb-moneo-imperfect-1pl-type"
+          ],
+          "expected": [
+            "monebamus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-imperfect-1sg",
+          "ids": [
+            "la-y9-s01-verb-moneo-imperfect-1sg-type"
+          ],
+          "expected": [
+            "monebam"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-imperfect-2pl",
+          "ids": [
+            "la-y9-s01-verb-moneo-imperfect-2pl-type"
+          ],
+          "expected": [
+            "monebatis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-imperfect-2sg",
+          "ids": [
+            "la-y9-s01-verb-moneo-imperfect-2sg-type"
+          ],
+          "expected": [
+            "monebas"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-imperfect-3pl",
+          "ids": [
+            "la-y9-s01-verb-moneo-imperfect-3pl-type"
+          ],
+          "expected": [
+            "monebant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-imperfect-3sg",
+          "ids": [
+            "la-y9-s01-verb-moneo-imperfect-3sg-type"
+          ],
+          "expected": [
+            "monebat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-present-1pl",
+          "ids": [
+            "la-y9-s01-verb-moneo-present-1pl-type"
+          ],
+          "expected": [
+            "monemus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-present-1sg",
+          "ids": [
+            "la-y9-s01-verb-moneo-present-1sg-type"
+          ],
+          "expected": [
+            "moneo"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-present-2pl",
+          "ids": [
+            "la-y9-s01-verb-moneo-present-2pl-type"
+          ],
+          "expected": [
+            "monetis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-present-2sg",
+          "ids": [
+            "la-y9-s01-verb-moneo-present-2sg-type"
+          ],
+          "expected": [
+            "mones"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-present-3pl",
+          "ids": [
+            "la-y9-s01-verb-moneo-present-3pl-type"
+          ],
+          "expected": [
+            "monent"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-moneo-present-3sg",
+          "ids": [
+            "la-y9-s01-verb-moneo-present-3sg-type"
+          ],
+          "expected": [
+            "monet"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-imperfect-1pl",
+          "ids": [
+            "la-y9-s01-verb-porto-imperfect-1pl-type"
+          ],
+          "expected": [
+            "portabamus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-imperfect-1sg",
+          "ids": [
+            "la-y9-s01-verb-porto-imperfect-1sg-type"
+          ],
+          "expected": [
+            "portabam"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-imperfect-2pl",
+          "ids": [
+            "la-y9-s01-verb-porto-imperfect-2pl-type"
+          ],
+          "expected": [
+            "portabatis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-imperfect-2sg",
+          "ids": [
+            "la-y9-s01-verb-porto-imperfect-2sg-type"
+          ],
+          "expected": [
+            "portabas"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-imperfect-3pl",
+          "ids": [
+            "la-y9-s01-verb-porto-imperfect-3pl-type"
+          ],
+          "expected": [
+            "portabant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-imperfect-3sg",
+          "ids": [
+            "la-y9-s01-verb-porto-imperfect-3sg-type"
+          ],
+          "expected": [
+            "portabat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-present-1pl",
+          "ids": [
+            "la-y9-s01-verb-porto-present-1pl-type"
+          ],
+          "expected": [
+            "portamus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-present-1sg",
+          "ids": [
+            "la-y9-s01-verb-porto-present-1sg-type"
+          ],
+          "expected": [
+            "porto"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-present-2pl",
+          "ids": [
+            "la-y9-s01-verb-porto-present-2pl-type"
+          ],
+          "expected": [
+            "portatis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-present-2sg",
+          "ids": [
+            "la-y9-s01-verb-porto-present-2sg-type"
+          ],
+          "expected": [
+            "portas"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-present-3pl",
+          "ids": [
+            "la-y9-s01-verb-porto-present-3pl-type"
+          ],
+          "expected": [
+            "portant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-porto-present-3sg",
+          "ids": [
+            "la-y9-s01-verb-porto-present-3sg-type"
+          ],
+          "expected": [
+            "portat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-imperfect-1pl",
+          "ids": [
+            "la-y9-s01-verb-traho-imperfect-1pl-type"
+          ],
+          "expected": [
+            "trahebamus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-imperfect-1sg",
+          "ids": [
+            "la-y9-s01-verb-traho-imperfect-1sg-type"
+          ],
+          "expected": [
+            "trahebam"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-imperfect-2pl",
+          "ids": [
+            "la-y9-s01-verb-traho-imperfect-2pl-type"
+          ],
+          "expected": [
+            "trahebatis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-imperfect-2sg",
+          "ids": [
+            "la-y9-s01-verb-traho-imperfect-2sg-type"
+          ],
+          "expected": [
+            "trahebas"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-imperfect-3pl",
+          "ids": [
+            "la-y9-s01-verb-traho-imperfect-3pl-type"
+          ],
+          "expected": [
+            "trahebant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-imperfect-3sg",
+          "ids": [
+            "la-y9-s01-verb-traho-imperfect-3sg-type"
+          ],
+          "expected": [
+            "trahebat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-present-1pl",
+          "ids": [
+            "la-y9-s01-verb-traho-present-1pl-type"
+          ],
+          "expected": [
+            "trahimus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-present-1sg",
+          "ids": [
+            "la-y9-s01-verb-traho-present-1sg-type"
+          ],
+          "expected": [
+            "traho"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-present-2pl",
+          "ids": [
+            "la-y9-s01-verb-traho-present-2pl-type"
+          ],
+          "expected": [
+            "trahitis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-present-2sg",
+          "ids": [
+            "la-y9-s01-verb-traho-present-2sg-type"
+          ],
+          "expected": [
+            "trahis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-present-3pl",
+          "ids": [
+            "la-y9-s01-verb-traho-present-3pl-type"
+          ],
+          "expected": [
+            "trahunt"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-traho-present-3sg",
+          "ids": [
+            "la-y9-s01-verb-traho-present-3sg-type"
+          ],
+          "expected": [
+            "trahit"
+          ],
+          "format": "typed_exact"
+        }
+      ]
+    },
+    {
+      "topicId": "la-y9-s01-irregular-verbs",
+      "subject": "latin",
+      "year": 9,
+      "title": "Irregular verbs",
+      "bankSourceSha": "a31ee55718ea51efcf99965cdd904e438002b832",
+      "academicQA": "PENDING_SEPARATE_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "documentScopeMatched": true,
+      "concepts": [
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-imperfect-1pl",
+          "ids": [
+            "la-y9-s01-verb-possum-imperfect-1pl-type"
+          ],
+          "expected": [
+            "poteramus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-imperfect-1sg",
+          "ids": [
+            "la-y9-s01-verb-possum-imperfect-1sg-type"
+          ],
+          "expected": [
+            "poteram"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-imperfect-2pl",
+          "ids": [
+            "la-y9-s01-verb-possum-imperfect-2pl-type"
+          ],
+          "expected": [
+            "poteratis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-imperfect-2sg",
+          "ids": [
+            "la-y9-s01-verb-possum-imperfect-2sg-type"
+          ],
+          "expected": [
+            "poteras"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-imperfect-3pl",
+          "ids": [
+            "la-y9-s01-verb-possum-imperfect-3pl-type"
+          ],
+          "expected": [
+            "poterant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-imperfect-3sg",
+          "ids": [
+            "la-y9-s01-verb-possum-imperfect-3sg-type"
+          ],
+          "expected": [
+            "poterat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-present-1pl",
+          "ids": [
+            "la-y9-s01-verb-possum-present-1pl-type"
+          ],
+          "expected": [
+            "possumus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-present-1sg",
+          "ids": [
+            "la-y9-s01-verb-possum-present-1sg-type"
+          ],
+          "expected": [
+            "possum"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-present-2pl",
+          "ids": [
+            "la-y9-s01-verb-possum-present-2pl-type"
+          ],
+          "expected": [
+            "potestis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-present-2sg",
+          "ids": [
+            "la-y9-s01-verb-possum-present-2sg-type"
+          ],
+          "expected": [
+            "potes"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-present-3pl",
+          "ids": [
+            "la-y9-s01-verb-possum-present-3pl-type"
+          ],
+          "expected": [
+            "possunt"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-possum-present-3sg",
+          "ids": [
+            "la-y9-s01-verb-possum-present-3sg-type"
+          ],
+          "expected": [
+            "potest"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-imperfect-1pl",
+          "ids": [
+            "la-y9-s01-verb-sum-imperfect-1pl-type"
+          ],
+          "expected": [
+            "eramus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-imperfect-1sg",
+          "ids": [
+            "la-y9-s01-verb-sum-imperfect-1sg-type"
+          ],
+          "expected": [
+            "eram"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-imperfect-2pl",
+          "ids": [
+            "la-y9-s01-verb-sum-imperfect-2pl-type"
+          ],
+          "expected": [
+            "eratis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-imperfect-2sg",
+          "ids": [
+            "la-y9-s01-verb-sum-imperfect-2sg-type"
+          ],
+          "expected": [
+            "eras"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-imperfect-3pl",
+          "ids": [
+            "la-y9-s01-verb-sum-imperfect-3pl-type"
+          ],
+          "expected": [
+            "erant"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-imperfect-3sg",
+          "ids": [
+            "la-y9-s01-verb-sum-imperfect-3sg-type"
+          ],
+          "expected": [
+            "erat"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-present-1pl",
+          "ids": [
+            "la-y9-s01-verb-sum-present-1pl-type"
+          ],
+          "expected": [
+            "sumus"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-present-1sg",
+          "ids": [
+            "la-y9-s01-verb-sum-present-1sg-type"
+          ],
+          "expected": [
+            "sum"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-present-2pl",
+          "ids": [
+            "la-y9-s01-verb-sum-present-2pl-type"
+          ],
+          "expected": [
+            "estis"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-present-2sg",
+          "ids": [
+            "la-y9-s01-verb-sum-present-2sg-type"
+          ],
+          "expected": [
+            "es"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-present-3pl",
+          "ids": [
+            "la-y9-s01-verb-sum-present-3pl-type"
+          ],
+          "expected": [
+            "sunt"
+          ],
+          "format": "typed_exact"
+        },
+        {
+          "conceptId": "la-y9-s01-concept-verb-sum-present-3sg",
+          "ids": [
+            "la-y9-s01-verb-sum-present-3sg-type"
+          ],
+          "expected": [
+            "est"
+          ],
+          "format": "typed_exact"
+        }
+      ]
+    }
+  ]
+}
