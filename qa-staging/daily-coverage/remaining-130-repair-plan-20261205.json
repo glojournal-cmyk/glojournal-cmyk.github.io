@@ -1,0 +1,2355 @@
+{
+  "sourceRun": 47546425209,
+  "release": "HOLD",
+  "records": [
+    {
+      "id": "fr-y8-gen-fv-02-0034-j-adore-tiles",
+      "source": "content/topics/fr-y8-s02-weather-activities-and-opinions.json",
+      "payloadSHA256": "d1fe7dda77914018a702cc602bd5580bf11f22808c2322e0f6da78fb492538b1",
+      "kind": "tile",
+      "oldKey": "J’adore",
+      "oldTiles": [
+        "e",
+        "r",
+        "a",
+        "J",
+        "o",
+        "d"
+      ],
+      "newKey": "J’adore",
+      "newTiles": [
+        "e",
+        "r",
+        "a",
+        "J",
+        "o",
+        "d",
+        "’"
+      ],
+      "newPrompt": "Build the French for “I love” in Weather, activities and opinions.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-02-0035-j-aime-tiles",
+      "source": "content/topics/fr-y8-s02-weather-activities-and-opinions.json",
+      "payloadSHA256": "bfde54b8465c0991cd720eb7d6872934041ca49351e5ecb093a3e07a79b6ab04",
+      "kind": "tile",
+      "oldKey": "J’aime",
+      "oldTiles": [
+        "i",
+        "m",
+        "J",
+        "a",
+        "e"
+      ],
+      "newKey": "J’aime",
+      "newTiles": [
+        "i",
+        "m",
+        "J",
+        "a",
+        "e",
+        "’"
+      ],
+      "newPrompt": "Build the French for “I like” in Weather, activities and opinions.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-02-0044-c-est-tiles",
+      "source": "content/topics/fr-y8-s02-weather-activities-and-opinions.json",
+      "payloadSHA256": "df0b0217d69f9132b480d92ae0a9bfff01b0b38c1e5e6a739d08167b1a109a8a",
+      "kind": "tile",
+      "oldKey": "c’est",
+      "oldTiles": [
+        "s",
+        "t",
+        "e",
+        "c"
+      ],
+      "newKey": "c’est",
+      "newTiles": [
+        "s",
+        "t",
+        "e",
+        "c",
+        "’"
+      ],
+      "newPrompt": "Build the French for “it is” in Weather, activities and opinions.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0061-j-habite-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "7cb59714f41b316a1408aa9f59aeaa529dfc19d9f0f239c6a4897e27f69afcb9",
+      "kind": "tile",
+      "oldKey": "J’habite",
+      "oldTiles": [
+        "J",
+        "h",
+        "e",
+        "t",
+        "a",
+        "b",
+        "i"
+      ],
+      "newKey": "J’habite",
+      "newTiles": [
+        "J",
+        "h",
+        "e",
+        "t",
+        "a",
+        "b",
+        "i",
+        "’"
+      ],
+      "newPrompt": "Build the French for “I live” in Home, family and descriptions.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0105-amusant-e-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "692f5c9153930eda1c12a8df16a9ef8f97af6ff3287d057a6c9e29c76bd60038",
+      "kind": "tile",
+      "oldKey": "amusant(e)",
+      "oldTiles": [
+        "a",
+        "u",
+        "s",
+        "a",
+        "n",
+        "t",
+        "e",
+        "m"
+      ],
+      "newKey": "amusante",
+      "newTiles": [
+        "a",
+        "u",
+        "s",
+        "a",
+        "n",
+        "t",
+        "e",
+        "m"
+      ],
+      "newPrompt": "Build the feminine singular French form for “funny” in Home, family and descriptions.",
+      "reason": "Explicit feminine form matches supplied letters; no parenthetical dictionary notation."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0106-bavard-e-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "22b2c84a4f2cdeaa201fe5c335cf0210d9e5459235cae40c74f30c99dfc79552",
+      "kind": "tile",
+      "oldKey": "bavard(e)",
+      "oldTiles": [
+        "b",
+        "v",
+        "r",
+        "a",
+        "d",
+        "e",
+        "a"
+      ],
+      "newKey": "bavarde",
+      "newTiles": [
+        "b",
+        "v",
+        "r",
+        "a",
+        "d",
+        "e",
+        "a"
+      ],
+      "newPrompt": "Build the feminine singular French form for “chatty” in Home, family and descriptions.",
+      "reason": "Explicit feminine form matches supplied letters; no parenthetical dictionary notation."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0107-embetant-e-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "9e9f258221595c3092fd59b05201b8a99c1c84a7162d13abef3e7c138a7256fb",
+      "kind": "tile",
+      "oldKey": "embêtant(e)",
+      "oldTiles": [
+        "t",
+        "a",
+        "n",
+        "t",
+        "b",
+        "e",
+        "e",
+        "m",
+        "ê"
+      ],
+      "newKey": "embêtante",
+      "newTiles": [
+        "t",
+        "a",
+        "n",
+        "t",
+        "b",
+        "e",
+        "e",
+        "m",
+        "ê"
+      ],
+      "newPrompt": "Build the feminine singular French form for “annoying” in Home, family and descriptions.",
+      "reason": "Explicit feminine form matches supplied letters; no parenthetical dictionary notation."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0113-intelligent-e-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "72cfaf659019f207d9cf586fc3f9e31898b2f0ed282488f7905b0a27c6b0f24a",
+      "kind": "tile",
+      "oldKey": "intelligent(e)",
+      "oldTiles": [
+        "l",
+        "t",
+        "i",
+        "l",
+        "i",
+        "e",
+        "t",
+        "e",
+        "e",
+        "n",
+        "n",
+        "g"
+      ],
+      "newKey": "intelligente",
+      "newTiles": [
+        "l",
+        "t",
+        "i",
+        "l",
+        "i",
+        "e",
+        "t",
+        "e",
+        "e",
+        "n",
+        "n",
+        "g"
+      ],
+      "newPrompt": "Build the feminine singular French form for “clever” in Home, family and descriptions.",
+      "reason": "Explicit feminine form matches supplied letters; no parenthetical dictionary notation."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0117-petit-e-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "ce8e3149fe88d95efd47b8a9118cb46859bdcfcdb658101033bab60f4fa1b411",
+      "kind": "tile",
+      "oldKey": "petit(e)",
+      "oldTiles": [
+        "e",
+        "e",
+        "i",
+        "t",
+        "t",
+        "p"
+      ],
+      "newKey": "petite",
+      "newTiles": [
+        "e",
+        "e",
+        "i",
+        "t",
+        "t",
+        "p"
+      ],
+      "newPrompt": "Build the feminine singular French form for “small” in Home, family and descriptions.",
+      "reason": "Explicit feminine form matches supplied letters; no parenthetical dictionary notation."
+    },
+    {
+      "id": "fr-y8-gen-fv-03-0119-stresse-e-tiles",
+      "source": "content/topics/fr-y8-s03-home-family-and-descriptions.json",
+      "payloadSHA256": "dd0ecc8840a41adfabb9c20cf1dc7998aee42dc57ed2a39f061c1c952d0bbb93",
+      "kind": "tile",
+      "oldKey": "stressé(e)",
+      "oldTiles": [
+        "s",
+        "e",
+        "t",
+        "e",
+        "é",
+        "r",
+        "s",
+        "s"
+      ],
+      "newKey": "stressée",
+      "newTiles": [
+        "s",
+        "e",
+        "t",
+        "e",
+        "é",
+        "r",
+        "s",
+        "s"
+      ],
+      "newPrompt": "Build the feminine singular French form for “stressed” in Home, family and descriptions.",
+      "reason": "Explicit feminine form matches supplied letters; no parenthetical dictionary notation."
+    },
+    {
+      "id": "fr-y8-gen-fv-05-0193-d-habitude-tiles",
+      "source": "content/topics/fr-y8-s05-town-time-and-aller.json",
+      "payloadSHA256": "85936e8787f7131fd011fd7d4649521c1df37a1379bb7d5a7e581d4c7a0ac782",
+      "kind": "tile",
+      "oldKey": "d’habitude",
+      "oldTiles": [
+        "d",
+        "u",
+        "i",
+        "d",
+        "a",
+        "h",
+        "b",
+        "e",
+        "t"
+      ],
+      "newKey": "d’habitude",
+      "newTiles": [
+        "d",
+        "u",
+        "i",
+        "d",
+        "a",
+        "h",
+        "b",
+        "e",
+        "t",
+        "’"
+      ],
+      "newPrompt": "Build the French for “usually” in Town, time and aller.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-05-0195-d-abord-tiles",
+      "source": "content/topics/fr-y8-s05-town-time-and-aller.json",
+      "payloadSHA256": "2388107ec9fc13e6bbffc6af30b4d8c3ccb123d2a449a0c119fb7bb7f9ca3924",
+      "kind": "tile",
+      "oldKey": "d’abord",
+      "oldTiles": [
+        "a",
+        "o",
+        "d",
+        "d",
+        "b",
+        "r"
+      ],
+      "newKey": "d’abord",
+      "newTiles": [
+        "a",
+        "o",
+        "d",
+        "d",
+        "b",
+        "r",
+        "’"
+      ],
+      "newPrompt": "Build the French for “first” in Town, time and aller.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-07-0231-aujourd-hui-tiles",
+      "source": "content/topics/fr-y8-s07-passe-compose.json",
+      "payloadSHA256": "ee31434e8ea2d0a522a50b175d4d00005c35b41607d9d617d968a6bef39813a5",
+      "kind": "tile",
+      "oldKey": "aujourd’hui",
+      "oldTiles": [
+        "u",
+        "u",
+        "r",
+        "h",
+        "u",
+        "i",
+        "o",
+        "a",
+        "d",
+        "j"
+      ],
+      "newKey": "aujourd’hui",
+      "newTiles": [
+        "u",
+        "u",
+        "r",
+        "h",
+        "u",
+        "i",
+        "o",
+        "a",
+        "d",
+        "j",
+        "’"
+      ],
+      "newPrompt": "Build the French for “today” in Passé composé.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0300-dix-sept-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "521b58597b76380543ac75820f3eaa054e3c02f378f6694b0736ee0bd7eb2715",
+      "kind": "tile",
+      "oldKey": "dix-sept",
+      "oldTiles": [
+        "s",
+        "d",
+        "i",
+        "e",
+        "p",
+        "x",
+        "t"
+      ],
+      "newKey": "dix-sept",
+      "newTiles": [
+        "s",
+        "d",
+        "i",
+        "e",
+        "p",
+        "x",
+        "t",
+        "-"
+      ],
+      "newPrompt": "Build the French for “17” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0301-dix-huit-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "20b5241402b159be3f1305cd0fddaf544a8190e48bc797cac2d2938f16ef7afc",
+      "kind": "tile",
+      "oldKey": "dix-huit",
+      "oldTiles": [
+        "i",
+        "h",
+        "i",
+        "u",
+        "d",
+        "t",
+        "x"
+      ],
+      "newKey": "dix-huit",
+      "newTiles": [
+        "i",
+        "h",
+        "i",
+        "u",
+        "d",
+        "t",
+        "x",
+        "-"
+      ],
+      "newPrompt": "Build the French for “18” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0302-dix-neuf-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "2b07b84057b9d8c0e4b2ac8ecea0e0160db9832bb36820f0c4509425ca16ca65",
+      "kind": "tile",
+      "oldKey": "dix-neuf",
+      "oldTiles": [
+        "f",
+        "u",
+        "i",
+        "x",
+        "d",
+        "e",
+        "n"
+      ],
+      "newKey": "dix-neuf",
+      "newTiles": [
+        "f",
+        "u",
+        "i",
+        "x",
+        "d",
+        "e",
+        "n",
+        "-"
+      ],
+      "newPrompt": "Build the French for “19” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0304-vingt-et-un-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "e000c65bfb318ba64e85f9411a3ad73cad282ecae8a5854092d3e6b1e88881ab",
+      "kind": "tile",
+      "oldKey": "vingt-et-un",
+      "oldTiles": [
+        "i",
+        "g",
+        "n",
+        "t",
+        "t",
+        "u",
+        "n",
+        "v",
+        "e"
+      ],
+      "newKey": "vingt-et-un",
+      "newTiles": [
+        "i",
+        "g",
+        "n",
+        "t",
+        "t",
+        "u",
+        "n",
+        "v",
+        "e",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “21” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0305-vingt-deux-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "c9c324cf1d972a791927bc0cd754671eb5dbbe50bee579e421273135af5913e8",
+      "kind": "tile",
+      "oldKey": "vingt-deux",
+      "oldTiles": [
+        "v",
+        "i",
+        "n",
+        "t",
+        "u",
+        "e",
+        "d",
+        "x",
+        "g"
+      ],
+      "newKey": "vingt-deux",
+      "newTiles": [
+        "v",
+        "i",
+        "n",
+        "t",
+        "u",
+        "e",
+        "d",
+        "x",
+        "g",
+        "-"
+      ],
+      "newPrompt": "Build the French for “22” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0310-soixante-dix-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "733b2cc99057b5d8f2fd16c8029ebb432b1119d644fdb9e492c5f8d87a7041fb",
+      "kind": "tile",
+      "oldKey": "soixante-dix",
+      "oldTiles": [
+        "i",
+        "d",
+        "x",
+        "e",
+        "n",
+        "s",
+        "o",
+        "a",
+        "x",
+        "t",
+        "i"
+      ],
+      "newKey": "soixante-dix",
+      "newTiles": [
+        "i",
+        "d",
+        "x",
+        "e",
+        "n",
+        "s",
+        "o",
+        "a",
+        "x",
+        "t",
+        "i",
+        "-"
+      ],
+      "newPrompt": "Build the French for “70” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0311-soixante-et-onze-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "83ac77776f10c8908ea1c41fcb4533f91d26f9ef1ad79cfcd2aa5d130a39aebb",
+      "kind": "tile",
+      "oldKey": "soixante-et-onze",
+      "oldTiles": [
+        "s",
+        "i",
+        "t",
+        "a",
+        "o",
+        "t",
+        "e",
+        "z",
+        "n",
+        "o",
+        "e",
+        "e",
+        "n",
+        "x"
+      ],
+      "newKey": "soixante-et-onze",
+      "newTiles": [
+        "s",
+        "i",
+        "t",
+        "a",
+        "o",
+        "t",
+        "e",
+        "z",
+        "n",
+        "o",
+        "e",
+        "e",
+        "n",
+        "x",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “71” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0312-quatre-vingts-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "d476cdbdc88b216fa53c43b91b6330b58e5e174ba55d93776b332bcaa09c0b76",
+      "kind": "tile",
+      "oldKey": "quatre-vingts",
+      "oldTiles": [
+        "n",
+        "e",
+        "u",
+        "s",
+        "g",
+        "r",
+        "i",
+        "v",
+        "t",
+        "q",
+        "t",
+        "a"
+      ],
+      "newKey": "quatre-vingts",
+      "newTiles": [
+        "n",
+        "e",
+        "u",
+        "s",
+        "g",
+        "r",
+        "i",
+        "v",
+        "t",
+        "q",
+        "t",
+        "a",
+        "-"
+      ],
+      "newPrompt": "Build the French for “80” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0313-quatre-vingt-un-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "e6c56b7cb5b84aae0fdac08a8c21965a4d636fa07ed5638af5d00ab1834d31aa",
+      "kind": "tile",
+      "oldKey": "quatre-vingt-un",
+      "oldTiles": [
+        "u",
+        "a",
+        "u",
+        "n",
+        "i",
+        "q",
+        "e",
+        "g",
+        "t",
+        "r",
+        "v",
+        "n",
+        "t"
+      ],
+      "newKey": "quatre-vingt-un",
+      "newTiles": [
+        "u",
+        "a",
+        "u",
+        "n",
+        "i",
+        "q",
+        "e",
+        "g",
+        "t",
+        "r",
+        "v",
+        "n",
+        "t",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “81” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0314-quatre-vingt-dix-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "16b448792150501cd047c65ede402f53a1516d3547096ea297b87e9d700f2d5d",
+      "kind": "tile",
+      "oldKey": "quatre-vingt-dix",
+      "oldTiles": [
+        "q",
+        "n",
+        "t",
+        "v",
+        "r",
+        "x",
+        "i",
+        "g",
+        "e",
+        "d",
+        "a",
+        "i",
+        "u",
+        "t"
+      ],
+      "newKey": "quatre-vingt-dix",
+      "newTiles": [
+        "q",
+        "n",
+        "t",
+        "v",
+        "r",
+        "x",
+        "i",
+        "g",
+        "e",
+        "d",
+        "a",
+        "i",
+        "u",
+        "t",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “90” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-11-0315-quatre-vingt-onze-tiles",
+      "source": "content/topics/fr-y8-s11-master-vocabulary.json",
+      "payloadSHA256": "15faddf4eea0804a1517f537ad60b41745339088516649381c55167e93f8844b",
+      "kind": "tile",
+      "oldKey": "quatre-vingt-onze",
+      "oldTiles": [
+        "n",
+        "u",
+        "q",
+        "e",
+        "r",
+        "t",
+        "n",
+        "t",
+        "a",
+        "o",
+        "e",
+        "i",
+        "g",
+        "z",
+        "v"
+      ],
+      "newKey": "quatre-vingt-onze",
+      "newTiles": [
+        "n",
+        "u",
+        "q",
+        "e",
+        "r",
+        "t",
+        "n",
+        "t",
+        "a",
+        "o",
+        "e",
+        "i",
+        "g",
+        "z",
+        "v",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “91” in Master vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-13-0358-s-habiller-tiles",
+      "source": "content/topics/fr-y8-s13-reflexives-and-routine.json",
+      "payloadSHA256": "8b9f5b7bfcf1efa4bd8713b7656aa711cb46813a9377c0846ccdb9f75d4cde2f",
+      "kind": "tile",
+      "oldKey": "s'habiller",
+      "oldTiles": [
+        "s",
+        "r",
+        "l",
+        "i",
+        "e",
+        "b",
+        "l",
+        "h",
+        "a"
+      ],
+      "newKey": "s'habiller",
+      "newTiles": [
+        "s",
+        "r",
+        "l",
+        "i",
+        "e",
+        "b",
+        "l",
+        "h",
+        "a",
+        "'"
+      ],
+      "newPrompt": "Build the French for “to get dressed” in Reflexives and routine.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-16-0393-d-habitude-tiles",
+      "source": "content/topics/fr-y8-s16-daily-routine-toolkit.json",
+      "payloadSHA256": "e2e08e1024acf1c7455a35376360f86302eb9f7f51c8bf4fc6c1c20d08404b47",
+      "kind": "tile",
+      "oldKey": "d’habitude",
+      "oldTiles": [
+        "d",
+        "a",
+        "i",
+        "h",
+        "e",
+        "d",
+        "u",
+        "t",
+        "b"
+      ],
+      "newKey": "d’habitude",
+      "newTiles": [
+        "d",
+        "a",
+        "i",
+        "h",
+        "e",
+        "d",
+        "u",
+        "t",
+        "b",
+        "’"
+      ],
+      "newPrompt": "Build the French for “usually” in Daily routine toolkit.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-19-0426-l-eps-tiles",
+      "source": "content/topics/fr-y8-s19-subjects-opinions-and-reasons.json",
+      "payloadSHA256": "1da17413d00bad9f90b9dcecfe0f17dfc876ac58475bb6b6b5a8f2174c354617",
+      "kind": "tile",
+      "oldKey": "l’EPS",
+      "oldTiles": [
+        "l",
+        "P",
+        "S",
+        "E"
+      ],
+      "newKey": "l’EPS",
+      "newTiles": [
+        "l",
+        "P",
+        "S",
+        "E",
+        "’"
+      ],
+      "newPrompt": "Build the French for “PE” in Subjects, opinions and reasons.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-19-0427-l-histoire-tiles",
+      "source": "content/topics/fr-y8-s19-subjects-opinions-and-reasons.json",
+      "payloadSHA256": "fa9de61bd1b943640eb97734e4545aea0a69f1246aa7f429886017ced93d646d",
+      "kind": "tile",
+      "oldKey": "l’histoire",
+      "oldTiles": [
+        "i",
+        "r",
+        "t",
+        "i",
+        "l",
+        "s",
+        "e",
+        "o",
+        "h"
+      ],
+      "newKey": "l’histoire",
+      "newTiles": [
+        "i",
+        "r",
+        "t",
+        "i",
+        "l",
+        "s",
+        "e",
+        "o",
+        "h",
+        "’"
+      ],
+      "newPrompt": "Build the French for “history” in Subjects, opinions and reasons.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-19-0434-l-espagnol-tiles",
+      "source": "content/topics/fr-y8-s19-subjects-opinions-and-reasons.json",
+      "payloadSHA256": "21e09682dee85618d19d59d88a6b0a5c3672ea4d6a0244adfaf9b04c7a30464c",
+      "kind": "tile",
+      "oldKey": "l’espagnol",
+      "oldTiles": [
+        "l",
+        "g",
+        "n",
+        "p",
+        "s",
+        "e",
+        "a",
+        "o",
+        "l"
+      ],
+      "newKey": "l’espagnol",
+      "newTiles": [
+        "l",
+        "g",
+        "n",
+        "p",
+        "s",
+        "e",
+        "a",
+        "o",
+        "l",
+        "’"
+      ],
+      "newPrompt": "Build the French for “Spanish” in Subjects, opinions and reasons.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-19-0435-l-informatique-tiles",
+      "source": "content/topics/fr-y8-s19-subjects-opinions-and-reasons.json",
+      "payloadSHA256": "e7c358bbd30e270c82738761545bd0aaecee4e35e19c7bf7596a7c41ac500a99",
+      "kind": "tile",
+      "oldKey": "l’informatique",
+      "oldTiles": [
+        "i",
+        "t",
+        "f",
+        "e",
+        "a",
+        "l",
+        "q",
+        "n",
+        "r",
+        "u",
+        "o",
+        "m",
+        "i"
+      ],
+      "newKey": "l’informatique",
+      "newTiles": [
+        "i",
+        "t",
+        "f",
+        "e",
+        "a",
+        "l",
+        "q",
+        "n",
+        "r",
+        "u",
+        "o",
+        "m",
+        "i",
+        "’"
+      ],
+      "newPrompt": "Build the French for “computing” in Subjects, opinions and reasons.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0461-dix-sept-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "04291b74f4ebc6957860ffad1b17096b3626444ea2076f338f3f4016655e8ab2",
+      "kind": "tile",
+      "oldKey": "dix-sept",
+      "oldTiles": [
+        "t",
+        "i",
+        "e",
+        "p",
+        "x",
+        "s",
+        "d"
+      ],
+      "newKey": "dix-sept",
+      "newTiles": [
+        "t",
+        "i",
+        "e",
+        "p",
+        "x",
+        "s",
+        "d",
+        "-"
+      ],
+      "newPrompt": "Build the French for “17” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0462-dix-huit-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "511d32bf96f8494683efa503a7ce739306f5500b4a70dc63fca41ae738e844df",
+      "kind": "tile",
+      "oldKey": "dix-huit",
+      "oldTiles": [
+        "x",
+        "i",
+        "d",
+        "u",
+        "h",
+        "i",
+        "t"
+      ],
+      "newKey": "dix-huit",
+      "newTiles": [
+        "x",
+        "i",
+        "d",
+        "u",
+        "h",
+        "i",
+        "t",
+        "-"
+      ],
+      "newPrompt": "Build the French for “18” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0463-dix-neuf-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "078ff16f31dbd7dcde38eb7d63917d6e3dd9183ecc6aec788d7271509bd3c03c",
+      "kind": "tile",
+      "oldKey": "dix-neuf",
+      "oldTiles": [
+        "i",
+        "d",
+        "n",
+        "u",
+        "f",
+        "e",
+        "x"
+      ],
+      "newKey": "dix-neuf",
+      "newTiles": [
+        "i",
+        "d",
+        "n",
+        "u",
+        "f",
+        "e",
+        "x",
+        "-"
+      ],
+      "newPrompt": "Build the French for “19” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0465-cent-deux-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "8cfa253bc02d37ee8c3c3d801f3a4c87a38468f7f9e502d011f7759ac4ca1163",
+      "kind": "tile",
+      "oldKey": "cent-deux",
+      "oldTiles": [
+        "d",
+        "u",
+        "n",
+        "e",
+        "c",
+        "x",
+        "e",
+        "t"
+      ],
+      "newKey": "cent-deux",
+      "newTiles": [
+        "d",
+        "u",
+        "n",
+        "e",
+        "c",
+        "x",
+        "e",
+        "t",
+        "-"
+      ],
+      "newPrompt": "Build the French for “102” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0467-vingt-et-un-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "21e7401dc576be1f1f35f597421b1c72fe1e19250cdf330ec65016c6f4c2d89d",
+      "kind": "tile",
+      "oldKey": "vingt-et-un",
+      "oldTiles": [
+        "g",
+        "t",
+        "i",
+        "t",
+        "u",
+        "v",
+        "e",
+        "n",
+        "n"
+      ],
+      "newKey": "vingt-et-un",
+      "newTiles": [
+        "g",
+        "t",
+        "i",
+        "t",
+        "u",
+        "v",
+        "e",
+        "n",
+        "n",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “21” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0468-vingt-deux-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "c0f8f2013bb3dbfc211196e4650f60440723dd5703118234f3210b3d4e654f15",
+      "kind": "tile",
+      "oldKey": "vingt-deux",
+      "oldTiles": [
+        "v",
+        "d",
+        "e",
+        "x",
+        "t",
+        "i",
+        "n",
+        "g",
+        "u"
+      ],
+      "newKey": "vingt-deux",
+      "newTiles": [
+        "v",
+        "d",
+        "e",
+        "x",
+        "t",
+        "i",
+        "n",
+        "g",
+        "u",
+        "-"
+      ],
+      "newPrompt": "Build the French for “22” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0473-soixante-dix-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "ebfb38e4455b2308ec3eb4cb61bcc308bb367371e60f4f5c9869a56bedbbc9f7",
+      "kind": "tile",
+      "oldKey": "soixante-dix",
+      "oldTiles": [
+        "s",
+        "i",
+        "t",
+        "i",
+        "a",
+        "x",
+        "x",
+        "n",
+        "e",
+        "o",
+        "d"
+      ],
+      "newKey": "soixante-dix",
+      "newTiles": [
+        "s",
+        "i",
+        "t",
+        "i",
+        "a",
+        "x",
+        "x",
+        "n",
+        "e",
+        "o",
+        "d",
+        "-"
+      ],
+      "newPrompt": "Build the French for “70” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0474-quatre-vingts-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "7599dffb3290ee9e91215b57221fee9599fb8770f64ba9df751b5d60512f7584",
+      "kind": "tile",
+      "oldKey": "quatre-vingts",
+      "oldTiles": [
+        "r",
+        "e",
+        "n",
+        "v",
+        "q",
+        "t",
+        "i",
+        "g",
+        "a",
+        "s",
+        "t",
+        "u"
+      ],
+      "newKey": "quatre-vingts",
+      "newTiles": [
+        "r",
+        "e",
+        "n",
+        "v",
+        "q",
+        "t",
+        "i",
+        "g",
+        "a",
+        "s",
+        "t",
+        "u",
+        "-"
+      ],
+      "newPrompt": "Build the French for “80” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-24-0475-quatre-vingt-dix-tiles",
+      "source": "content/topics/fr-y8-s24-numbers-and-age.json",
+      "payloadSHA256": "3d9f6018f432ea67a63c9ddfb60d84cfd3c48469a912f49460fe9e931c390182",
+      "kind": "tile",
+      "oldKey": "quatre-vingt-dix",
+      "oldTiles": [
+        "u",
+        "a",
+        "n",
+        "i",
+        "t",
+        "d",
+        "i",
+        "q",
+        "t",
+        "v",
+        "g",
+        "x",
+        "e",
+        "r"
+      ],
+      "newKey": "quatre-vingt-dix",
+      "newTiles": [
+        "u",
+        "a",
+        "n",
+        "i",
+        "t",
+        "d",
+        "i",
+        "q",
+        "t",
+        "v",
+        "g",
+        "x",
+        "e",
+        "r",
+        "-",
+        "-"
+      ],
+      "newPrompt": "Build the French for “90” in Numbers and age.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "fr-y8-gen-fv-30-0562-s-amuser-tiles",
+      "source": "content/topics/fr-y8-s30-supplementary-teacher-vocabulary.json",
+      "payloadSHA256": "5e15c20ccf50a7ddcaf9ad1468c6df7e8143076b7eaf7af4118d5c1ce6240f42",
+      "kind": "tile",
+      "oldKey": "s’amuser",
+      "oldTiles": [
+        "s",
+        "m",
+        "e",
+        "a",
+        "r",
+        "u",
+        "s"
+      ],
+      "newKey": "s’amuser",
+      "newTiles": [
+        "s",
+        "m",
+        "e",
+        "a",
+        "r",
+        "u",
+        "s",
+        "’"
+      ],
+      "newPrompt": "Build the French for “to have fun” in Supplementary teacher vocabulary.",
+      "reason": "Supply missing orthographic punctuation tiles; retain original spelling."
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-01",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "b08d205050b581217fd27c6d50ee50fa22ad7b890edead2c15b22ff805931bf3",
+      "kind": "ordered",
+      "parts": [
+        [
+          "ambulamus"
+        ],
+        [
+          "1",
+          "1st",
+          "first",
+          "first conjugation",
+          "1st conjugation"
+        ]
+      ],
+      "model": "ambulamus\nfirst conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-02",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "63ea19f55f04d9383a5355fe8dc946bb84d7682d661e9ea0f25d8882f271cee6",
+      "kind": "ordered",
+      "parts": [
+        [
+          "habent"
+        ],
+        [
+          "2",
+          "2nd",
+          "second",
+          "second conjugation",
+          "2nd conjugation"
+        ]
+      ],
+      "model": "habent\nsecond conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-03",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "02486d921fe1ed8ac1040319fcb30c7752b52cb7d246fb45b4e0d4b5451a018f",
+      "kind": "ordered",
+      "parts": [
+        [
+          "scribis"
+        ],
+        [
+          "3",
+          "3rd",
+          "third",
+          "third conjugation",
+          "3rd conjugation"
+        ]
+      ],
+      "model": "scribis\nthird conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-04",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "cfee062726b6a2c1af18e67bb8ec234377768a327356e10c6271d7418acb45e6",
+      "kind": "ordered",
+      "parts": [
+        [
+          "laborabant"
+        ],
+        [
+          "1",
+          "1st",
+          "first",
+          "first conjugation",
+          "1st conjugation"
+        ]
+      ],
+      "model": "laborabant\nfirst conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-05",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "517e153d8a99e94707848ad5099c88bb7f32dcbb49ccd9ddfd9649a1862e2bd0",
+      "kind": "ordered",
+      "parts": [
+        [
+          "monetis"
+        ],
+        [
+          "2",
+          "2nd",
+          "second",
+          "second conjugation",
+          "2nd conjugation"
+        ]
+      ],
+      "model": "monetis\nsecond conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-06",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "08bf1f8bdf9deaf185636aee129dacb3a175e70cf4c27b95a75b53de303ad800",
+      "kind": "ordered",
+      "parts": [
+        [
+          "conspiciunt"
+        ],
+        [
+          "3",
+          "3rd",
+          "third",
+          "third conjugation",
+          "3rd conjugation",
+          "3rd -io",
+          "third -io",
+          "third conjugation -io",
+          "3rd conjugation -io"
+        ]
+      ],
+      "model": "conspiciunt\nthird conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-07",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "fa2a8e219afc5be3d0d297e0d577b5cafeb4c20f02b62f7bceeb8c2ae8b3c9b7",
+      "kind": "ordered",
+      "parts": [
+        [
+          "dant"
+        ],
+        [
+          "1",
+          "1st",
+          "first",
+          "first conjugation",
+          "1st conjugation",
+          "1st irregular stem",
+          "first conjugation irregular stem"
+        ]
+      ],
+      "model": "dant\nfirst conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-08",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "eacbb186e90ddcfd0bc3ed005ac3defb050514b2b11fc165317eea3edaeb31b8",
+      "kind": "ordered",
+      "parts": [
+        [
+          "terrebat"
+        ],
+        [
+          "2",
+          "2nd",
+          "second",
+          "second conjugation",
+          "2nd conjugation"
+        ]
+      ],
+      "model": "terrebat\nsecond conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-09",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "861731ccc2ac890bebc34804f01115021e3562cf598a3aa7d5c6b8ff76e92ac1",
+      "kind": "ordered",
+      "parts": [
+        [
+          "dormiunt"
+        ],
+        [
+          "4",
+          "4th",
+          "fourth",
+          "fourth conjugation",
+          "4th conjugation"
+        ]
+      ],
+      "model": "dormiunt\nfourth conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-10",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "3c833fde51e979748be8a5740c68918c28c7a5b24cca48726f35bd84cf50b3eb",
+      "kind": "ordered",
+      "parts": [
+        [
+          "ducebat"
+        ],
+        [
+          "3",
+          "3rd",
+          "third",
+          "third conjugation",
+          "3rd conjugation"
+        ]
+      ],
+      "model": "ducebat\nthird conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-11",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "61eecd6f771d8942affc61e228b860218a46688dd86a8cb63d61b6a0f1eac205",
+      "kind": "ordered",
+      "parts": [
+        [
+          "custodiebatis"
+        ],
+        [
+          "4",
+          "4th",
+          "fourth",
+          "fourth conjugation",
+          "4th conjugation"
+        ]
+      ],
+      "model": "custodiebatis\nfourth conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-12",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "ceae303930b997daed2d47e0f6df6465e22f84fc77ba38631039ec757d66fd66",
+      "kind": "ordered",
+      "parts": [
+        [
+          "navigabas"
+        ],
+        [
+          "1",
+          "1st",
+          "first",
+          "first conjugation",
+          "1st conjugation"
+        ]
+      ],
+      "model": "navigabas\nfirst conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-13",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "65eb3f277bc09586e5cf84a1352856aa9ef71038e1c0db0d0eb09ddd8e615346",
+      "kind": "ordered",
+      "parts": [
+        [
+          "iubebamus"
+        ],
+        [
+          "2",
+          "2nd",
+          "second",
+          "second conjugation",
+          "2nd conjugation"
+        ]
+      ],
+      "model": "iubebamus\nsecond conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-14",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "9a9ece3814fbc9cb9b8e3bec4fbc44a0f7413f8929085f4a98c8c77548e19f51",
+      "kind": "ordered",
+      "parts": [
+        [
+          "sedebam"
+        ],
+        [
+          "2",
+          "2nd",
+          "second",
+          "second conjugation",
+          "2nd conjugation"
+        ]
+      ],
+      "model": "sedebam\nsecond conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-conjugation-15",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "d556868b693438d5d9404b733b869a1b3eb22b0f6787c78c155449e30b4f5994",
+      "kind": "ordered",
+      "parts": [
+        [
+          "bibimus"
+        ],
+        [
+          "3",
+          "3rd",
+          "third",
+          "third conjugation",
+          "3rd conjugation"
+        ]
+      ],
+      "model": "bibimus\nthird conjugation",
+      "reason": "Re-derived person, number, tense and conjugation from supplied infinitive; accept equivalent class notation.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-022",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "930a2dab0374e0b1c1a8f2dc236064ee4e3223f158b230a989c73f580737b526",
+      "kind": "ordered",
+      "parts": [
+        [
+          "possum"
+        ],
+        [
+          "I can",
+          "I am able"
+        ]
+      ],
+      "model": "possum\nI can",
+      "reason": "Re-derived possum/poteram/poteras from explicit prompt; exact two fields.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-023",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "6522a6a8c5e1ed4ecafa0fd287d26c4ff9466c085b4dd2c81c0bcbe82edc1282",
+      "kind": "ordered",
+      "parts": [
+        [
+          "poteram"
+        ],
+        [
+          "I could",
+          "I was able"
+        ]
+      ],
+      "model": "poteram\nI could",
+      "reason": "Re-derived possum/poteram/poteras from explicit prompt; exact two fields.",
+      "manualFallback": true
+    },
+    {
+      "id": "la-y9-school-20260926-024",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "173869be2e8c5e7ed1c42c17adaeaaa02be54ec89851b1eb2799d7604e055296",
+      "kind": "ordered",
+      "parts": [
+        [
+          "poteras"
+        ],
+        [
+          "you could",
+          "you (singular) could",
+          "you were able",
+          "you (singular) were able"
+        ]
+      ],
+      "model": "poteras\nyou could",
+      "reason": "Re-derived possum/poteram/poteras from explicit prompt; exact two fields.",
+      "manualFallback": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-conservation-apply",
+      "source": "content/topics/phys-y8-energy-stores-transfers.json",
+      "payloadSHA256": "7bd25a237767fb298eb33721e0f48d7dc90e719a455340b34e4c07d1dba31dcb",
+      "kind": "existing_ordered",
+      "parts": [
+        [
+          "180",
+          "180 J",
+          "500 - 320 = 180 J",
+          "500 - 320 = 180",
+          "180 joules"
+        ],
+        [
+          "It is dissipated to the surroundings",
+          "It is transferred to the thermal stores of the surroundings",
+          "It is transferred to the surroundings as heat or sound",
+          "It is dissipated as heat or sound",
+          "It is transferred to other energy stores, not destroyed",
+          "The energy is dissipated to the surroundings, not destroyed"
+        ]
+      ],
+      "model": "180 J\nIt is dissipated to the surroundings",
+      "reason": "Test actual specified separate-line response; no content change."
+    },
+    {
+      "id": "phys-y8-forces-newton-motion-resultant-apply",
+      "source": "content/topics/phys-y8-forces-newton-motion.json",
+      "payloadSHA256": "c3b97fb228d12ce077a27c12b020d076944c3742e6fe59b4385d21da3e326373",
+      "kind": "existing_ordered",
+      "parts": [
+        [
+          "7",
+          "7 N",
+          "18 - 11 = 7 N",
+          "18 - 11 = 7",
+          "7 newtons"
+        ],
+        [
+          "east",
+          "to the east",
+          "eastwards"
+        ]
+      ],
+      "model": "7 N\neast",
+      "reason": "Test actual specified separate-line response; no content change."
+    },
+    {
+      "id": "phys-y8-power-efficiency-power-v-efficiency-apply",
+      "source": "content/topics/phys-y8-power-efficiency.json",
+      "payloadSHA256": "6082f9a443b244a7f64c3beaa5ee8b1df786be76a383d64b6e3ef8aa07bc31e5",
+      "kind": "existing_ordered",
+      "parts": [
+        [
+          "400",
+          "400 W",
+          "0.4 × 1000 = 400 W",
+          "0.40 x 1000 = 400 W"
+        ],
+        [
+          "400",
+          "400 W",
+          "0.8 × 500 = 400 W",
+          "0.80 x 500 = 400 W"
+        ],
+        [
+          "equal",
+          "the same",
+          "equal useful power",
+          "they have equal useful power",
+          "both have the same useful power"
+        ]
+      ],
+      "model": "400 W\n400 W\nThey have equal useful power",
+      "reason": "Test actual specified separate-line response; no content change."
+    },
+    {
+      "id": "fr-y9-school-20260926-032",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "e4119c161c41fbcfdb7e76895c7c81efdfa4788ff13c217adc02d18cabfb5e2e",
+      "kind": "existing_ordered",
+      "parts": [
+        [
+          "Elle est allée en France"
+        ],
+        [
+          "et elle a mangé dans un café",
+          "et elle a mangé au café",
+          "et elle a mangé dans un bistrot"
+        ]
+      ],
+      "model": "Elle est allée en France\net elle a mangé dans un café",
+      "reason": "Test actual specified separate-line response; no content change."
+    },
+    {
+      "id": "fr-y9-school-20260926-033",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "001bfa8323a64177a8b2a51887b86b98278f48901ead006870b2623a0ad42d4b",
+      "kind": "existing_ordered",
+      "parts": [
+        [
+          "Je me réveille"
+        ],
+        [
+          "Je ne me réveille pas tôt",
+          "Je ne me réveille pas de bonne heure"
+        ]
+      ],
+      "model": "Je me réveille\nJe ne me réveille pas tôt",
+      "reason": "Test actual specified separate-line response; no content change."
+    },
+    {
+      "id": "bio-y8-app-geno-pheno",
+      "source": "content/topics/bio-y8-fertilisation-inheritance.json",
+      "payloadSHA256": "bda7cf010fd9eecbeae6176809f1790bb4f17cb93bd78e2562eae13469a1cf4d",
+      "kind": "finite_groups",
+      "answers": [
+        "Tt is the genotype; tall is the phenotype",
+        "genotype Tt; phenotype tall",
+        "Tt is the genotype and tall is the phenotype",
+        "genotype: Tt; phenotype: tall",
+        "Tt = genotype; tall = phenotype",
+        "tall is the phenotype; Tt is the genotype"
+      ],
+      "caseSensitiveGenotype": true,
+      "negative": [
+        "tt is the genotype; tall is the phenotype",
+        "TT is the genotype; tall is the phenotype",
+        "Tt is the phenotype; tall is the genotype"
+      ],
+      "total": 2,
+      "reason": "Explicit complete answer variants; unmatched responses defer for review instead of substring credit."
+    },
+    {
+      "id": "fr-y8-src-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi",
+      "source": "content/topics/fr-y8-s29-mixed-assessment.json",
+      "payloadSHA256": "cc36e71aa5a611c94e8d38c70db211ece3de862a8bc6566c93864a419bb376b2",
+      "kind": "finite_groups",
+      "age": true,
+      "answers": [
+        "Quel âge as-tu ? J'ai treize ans.",
+        "Tu as quel âge ? J'ai quatorze ans.",
+        "Quel âge as-tu ? J'ai un an."
+      ],
+      "negative": [
+        "Quel âge as-tu ? Je suis treize ans.",
+        "Quel âge as-tu ? J'ai un ans.",
+        "Quel âge as-tu ? J'ai treize ans; unrelated answer 987zx"
+      ],
+      "total": 1,
+      "reason": "Explicit complete answer variants; unmatched responses defer for review instead of substring credit."
+    },
+    {
+      "id": "fr-y8-src-fr-29-0256-write-there-are-ninety-five-pencils-in-my",
+      "source": "content/topics/fr-y8-s29-mixed-assessment.json",
+      "payloadSHA256": "054e82dc59b95842d0daec13745e6b10ef5abd8ade09c3a0baf6ce88476db07d",
+      "kind": "finite_groups",
+      "answers": [
+        "Dans mon sac, il y a quatre-vingt-quinze crayons.",
+        "Il y a quatre-vingt-quinze crayons dans mon sac."
+      ],
+      "negative": [
+        "Dans mon sac, il y a quatre-vingt-cinq crayons.",
+        "Dans mon sac, il y a quatre-vingt-quinze crayon."
+      ],
+      "total": 1,
+      "reason": "Explicit complete answer variants; unmatched responses defer for review instead of substring credit."
+    },
+    {
+      "id": "fr-y8-src-fr-29-0257-conjugate-jouer-in-the-present-for-nous-an",
+      "source": "content/topics/fr-y8-s29-mixed-assessment.json",
+      "payloadSHA256": "24db21b9896b41dd57ee812f68c9aa7b6044fb531a5e87b9f5f9dff8e847cca8",
+      "kind": "finite_groups",
+      "answers": [
+        "Nous jouons; nous avons joué",
+        "Jouons; avons joué",
+        "Nous jouons; avons joué",
+        "Jouons; nous avons joué",
+        "Nous avons joué; nous jouons"
+      ],
+      "negative": [
+        "Nous jouons; nous avons jouer",
+        "Nous jouons; nous sommes joué"
+      ],
+      "total": 1,
+      "reason": "Explicit complete answer variants; unmatched responses defer for review instead of substring credit."
+    },
+    {
+      "id": "fr-y8-src-fr-29-0258-translate-yesterday-they-girls-went-to-tow",
+      "source": "content/topics/fr-y8-s29-mixed-assessment.json",
+      "payloadSHA256": "340aa532c14955dbe2ad9bc35a6dd5a6ec80f4eabd6e8b922de0e95294365f8c",
+      "kind": "finite_groups",
+      "answers": [
+        "Hier, elles sont allées en ville.",
+        "Elles sont allées en ville hier."
+      ],
+      "negative": [
+        "Hier, ils sont allés en ville.",
+        "Hier, elles sont allé en ville.",
+        "Hier, elles ont allé en ville."
+      ],
+      "total": 1,
+      "reason": "Explicit complete answer variants; unmatched responses defer for review instead of substring credit."
+    },
+    {
+      "id": "fr-y8-src-fr-29-0259-translate-we-did-not-write-anything-in-spa",
+      "source": "content/topics/fr-y8-s29-mixed-assessment.json",
+      "payloadSHA256": "29aeb4026e1a39a728b7d03111a25d06e2dbf758af728fb74ef2defec7d7e8d1",
+      "kind": "finite_groups",
+      "answers": [
+        "Nous n'avons rien écrit en espagnol.",
+        "En espagnol, nous n'avons rien écrit."
+      ],
+      "negative": [
+        "Nous avons écrit en espagnol.",
+        "Nous n'avons rien écrire en espagnol.",
+        "Nous n'avons rien écrit en français."
+      ],
+      "total": 1,
+      "reason": "Explicit complete answer variants; unmatched responses defer for review instead of substring credit."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-genre-014-original-practice-extract-at-six-each-morn",
+      "source": "content/topics/eng-y9-u1-dystopian-genre.json",
+      "payloadSHA256": "32ae3a1e9daf5aa193d185912895c5590c801639157b2aa17e215a302e5b9867",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-genre-015-original-practice-extract-mara-kept-the-fo",
+      "source": "content/topics/eng-y9-u1-dystopian-genre.json",
+      "payloadSHA256": "b9866833eadf0ce99d73354a433a53e99e30177621618fb88576f89b2dbef770",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-genre-016-original-practice-extract-change-is-chaos-",
+      "source": "content/topics/eng-y9-u1-dystopian-genre.json",
+      "payloadSHA256": "575fa305451d5b35959f2a6ec43b40f434ed3acdf37b915c2e307d88d9cebbf8",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-writing-008-original-opening-the-city-was-bad-people-w",
+      "source": "content/topics/eng-y9-u1-dystopian-writing.json",
+      "payloadSHA256": "dd72876faf054b05a262c40d879c736716aa0b7747b814cc0d07e3df25a755c6",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-writing-009-a-writer-reveals-the-regime-s-entire-histo",
+      "source": "content/topics/eng-y9-u1-dystopian-writing.json",
+      "payloadSHA256": "971c272ac8783c99a15fa1dbb7c35a7cdf20067c60204bb0e80dc40c5e09cdaf",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-writing-010-original-line-at-21-00-the-doors-locked-gi",
+      "source": "content/topics/eng-y9-u1-dystopian-writing.json",
+      "payloadSHA256": "619b5b0054f034d6ae946b0899adc393f23e2b9f7266699a6a8b514e1115ea62",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-writing-015-original-announcement-citizens-are-reminded",
+      "source": "content/topics/eng-y9-u1-dystopian-writing.json",
+      "payloadSHA256": "f264897209e1d7ec3fa91161376474e73d462a15fbed94dba0258f2366d85e2d",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u1-dystopian-writing-017-a-cracked-clock-appears-twice-in-the-opening",
+      "source": "content/topics/eng-y9-u1-dystopian-writing.json",
+      "payloadSHA256": "2a136a778300afaae9124cfe1ba7355dd1e819811c0e2b14f66db5b85c78e43d",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-analysis-argument-007-weak-claim-iago-uses-a-metaphor-give-two-f",
+      "source": "content/topics/eng-y9-u2-analysis-argument.json",
+      "payloadSHA256": "ea93e9b74dc49724c177c37eb8c42dded93e5b8fabce1463598187381de5d594",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-analysis-argument-008-a-paragraph-contains-three-quotations-but-",
+      "source": "content/topics/eng-y9-u2-analysis-argument.json",
+      "payloadSHA256": "42a1fa8cf3ecf82acdbf92edf6187e528a0a0bc4b15093e8713a04fa6b5aba06",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-analysis-argument-010-give-two-features-of-a-convincing-line-of-",
+      "source": "content/topics/eng-y9-u2-analysis-argument.json",
+      "payloadSHA256": "c44d1221cb25a3cac96eb4b0e53de21e332f7cea32359f31b6a5e9d35c9de803",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-analysis-argument-016-a-paragraph-says-this-shows-jealousy-after-a-quotation",
+      "source": "content/topics/eng-y9-u2-analysis-argument.json",
+      "payloadSHA256": "cacbdcffcb033a45e1a983b5cc6c415115758599e3c769626eff612bdd7242b6",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-analysis-argument-018-give-two-differences-between-an-assertion-and-supported-inference",
+      "source": "content/topics/eng-y9-u2-analysis-argument.json",
+      "payloadSHA256": "72e23d03b0741d4661a1de0eb62d693bd2e842957b6b89b09152d772fc60b051",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-othello-iago-015-a-character-repeatedly-presents-himself-as",
+      "source": "content/topics/eng-y9-u2-othello-iago.json",
+      "payloadSHA256": "12e2521546fa91deefaabb7bc5d5972a8ba843680f128eff6f791ff45925a9af",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u2-othello-iago-016-why-is-it-analytically-stronger-to-describ",
+      "source": "content/topics/eng-y9-u2-othello-iago.json",
+      "payloadSHA256": "7a9d078432f933df76ddf78646e3e9e8173ad46505de3ed58fe18c2399ab7df0",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-essay-007-give-two-relevant-contextual-areas-that-ca",
+      "source": "content/topics/eng-y9-u3-northanger-essay.json",
+      "payloadSHA256": "ae3dd0a5c8d7ea18e6e0a11d0efcd493b814b05454eff07ed6fb692ec662fa61",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-essay-008-how-can-general-tilney-s-response-to-cathe",
+      "source": "content/topics/eng-y9-u3-northanger-essay.json",
+      "payloadSHA256": "92c9aa450007fa89800a946f984301f82615b35fadd2e34aa3874a59f3d5d5e2",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-essay-009-why-is-it-useful-to-analyse-catherine-at-b",
+      "source": "content/topics/eng-y9-u3-northanger-essay.json",
+      "payloadSHA256": "06c99d50ab062042aad2d3ec77c2979e0dc2b4d908b24d7f1b79464b4b3e6dca",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-essay-010-give-two-ways-an-essay-can-integrate-conte",
+      "source": "content/topics/eng-y9-u3-northanger-essay.json",
+      "payloadSHA256": "9d779cdddbe4d8df82521e0d330376765c6c8eead67a6ba696501fb0c65083a3",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-essay-016-why-compare-catherine-early-and-late-in-the-novel",
+      "source": "content/topics/eng-y9-u3-northanger-essay.json",
+      "payloadSHA256": "92131935dec5702cf65d61c787273d35f7e5288f8f6e2e22ed1077a1463aa9c3",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-essay-018-expectation-of-the-abbey-versus-ordinary-reality",
+      "source": "content/topics/eng-y9-u3-northanger-essay.json",
+      "payloadSHA256": "62e806b2ea086fc82a80f8a09914a415156b3a1850595575afd451668174d04b",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-gothic-016-catherine-hears-a-harmless-noise-in-an-old",
+      "source": "content/topics/eng-y9-u3-northanger-gothic.json",
+      "payloadSHA256": "483e924c00311877095d7333b8e8aa8b714a7fd26d8b4da5c656eb70c038e2a0",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u3-northanger-gothic-017-give-two-reasons-catherine-s-mistakes-can-",
+      "source": "content/topics/eng-y9-u3-northanger-gothic.json",
+      "payloadSHA256": "d2c75087deefc77048e4d3a90dfd152c9e8b6bfbe1fb33fe6149077065b542c4",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u4-journalism-rhetoric-009-original-article-line-every-week-another-p",
+      "source": "content/topics/eng-y9-u4-journalism-rhetoric.json",
+      "payloadSHA256": "d35df616eb39ad9810603739e776702c983efef92bfe15f90e674766b01622a7",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u4-journalism-rhetoric-010-original-article-line-i-used-to-walk-this-",
+      "source": "content/topics/eng-y9-u4-journalism-rhetoric.json",
+      "payloadSHA256": "4d09feeeb2aa63224745a204cd1441eda9dcaf1c152cd958cb2b0cccd0fdf14b",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u4-journalism-rhetoric-011-writer-a-calls-a-new-rule-a-modest-safegua",
+      "source": "content/topics/eng-y9-u4-journalism-rhetoric.json",
+      "payloadSHA256": "281f2ac7ecc2641ada8570f880528abd3a43d2ee73673ec64ddf0569541c6e3c",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u4-journalism-rhetoric-012-why-can-acknowledging-a-counterargument-st",
+      "source": "content/topics/eng-y9-u4-journalism-rhetoric.json",
+      "payloadSHA256": "907ac68107d1c0d4cba065f68d4d287beca45693493608d0d45b99e64860529f",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u4-journalism-rhetoric-013-give-two-structural-choices-that-can-make-",
+      "source": "content/topics/eng-y9-u4-journalism-rhetoric.json",
+      "payloadSHA256": "7333426424cccaf6090a66c0edb6b99b47d32a27cf7f6e2f20a5d9b1a7a298b2",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u5-ww1-poetry-011-original-practice-line-the-morning-wore-a-",
+      "source": "content/topics/eng-y9-u5-ww1-poetry.json",
+      "payloadSHA256": "1e6bce02b2821fb139a2b33736edcecbc2a2f2777a515c60510a5fc2159fcdd8",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u5-ww1-poetry-012-original-practice-lines-we-marched-the-roa",
+      "source": "content/topics/eng-y9-u5-ww1-poetry.json",
+      "payloadSHA256": "e39747d82e48d3020aac8d67261955cea932d918c3aae7481b81d1dafe6a09eb",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u5-ww1-poetry-013-original-practice-line-they-promised-glory",
+      "source": "content/topics/eng-y9-u5-ww1-poetry.json",
+      "payloadSHA256": "583a571bcd72b9be6e3398d23a29f8a0f395ab7040a0449a7d3bb0e5dcc6fde4",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u5-ww1-poetry-014-why-might-a-poet-use-a-traditional-form-su",
+      "source": "content/topics/eng-y9-u5-ww1-poetry.json",
+      "payloadSHA256": "334b48719773397a5f9a714f262045dfb5c60b364b81762326dfd0bf2dd73ebe",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "eng-y9-u5-ww1-poetry-015-give-two-things-a-critical-commentary-on-y",
+      "source": "content/topics/eng-y9-u5-ww1-poetry.json",
+      "payloadSHA256": "02fcae8c016a5a2a9babe2ddcc5bec975b52febc7bfbfc3235a161c51e73c637",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "la-y9-20260919-dictionary-skills-7c10a4af96d9",
+      "source": "content/school-update-20260919/runtime-00..11.txt",
+      "payloadSHA256": "0782627e54d2b31e2751e9967278c0f8fd10078dba5e10d8339f5fa5effa7b86",
+      "kind": "denial",
+      "reason": "Explicit denial guard also needed for English and Latin indicative rubrics."
+    },
+    {
+      "id": "chem-y8-conservation-equations-closed-mass-apply",
+      "source": "content/topics/chem-y8-conservation-equations.json",
+      "payloadSHA256": "7d2f095e432d849b836d8d6281ecfad7cf71a943311adc4bfaa1fcf5d2bb6321",
+      "kind": "numeric_method_hold",
+      "model": "10 g",
+      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+    },
+    {
+      "id": "chem-y8-reactivity-displacement-rusting-oxidation-mass-apply",
+      "source": "content/topics/chem-y8-reactivity-displacement-rusting.json",
+      "payloadSHA256": "4f9007f83eee22e53997962621a699ebd1798e9c3681e4903a2eb967bf01a987",
+      "kind": "numeric_method_hold",
+      "model": "1.6 g",
+      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+    },
+    {
+      "id": "phys-y8-circuits-current-voltage-junction-current-apply",
+      "source": "content/topics/phys-y8-circuits-current-voltage.json",
+      "payloadSHA256": "e1d99c5f42203cfb66979e1817cf531048be4bfd094b2673827e5db3eb331a48",
+      "kind": "numeric_method_hold",
+      "model": "0.25 A",
+      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+    },
+    {
+      "id": "phys-y8-light-reflection-refraction-law-reflection-apply",
+      "source": "content/topics/phys-y8-light-reflection-refraction.json",
+      "payloadSHA256": "9583abbbd95a0f48fd0b612ce2079afc3ce3823d81ea3b5a7961e7d9459152a1",
+      "kind": "numeric_method_hold",
+      "model": "27 degrees",
+      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+    },
+    {
+      "id": "phys-y8-moments-levers-direction-apply",
+      "source": "content/topics/phys-y8-moments-levers.json",
+      "payloadSHA256": "2cc1d469a4fc7b175092b8f3357aa59f9fcc1964821a36fc6607cb9f0a33cd41",
+      "kind": "numeric_method_hold",
+      "model": "8 N m clockwise",
+      "reason": "Numeric result and method/explanation marks require separate validation; do not equate stored rubric notes with student input."
+    },
+    {
+      "id": "ch-y9-school-20260926-001",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "0ac24dcea86c686a96b5b4039dafb9216b1b558ed14bfd4ca9c1607378001447",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-002",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "f3d111619622e2ec2fa7bca3595070d27185ded9f1b5da8468b6e03cfcb711c1",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-003",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "56457521635c75934d7e887ffaf8f31ea2801c63809116415a5ee9a72cee0623",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-004",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "facc59498dd91671a016908fad8e82ec9be26509910f6055a82488ca29c9cf0e",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-005",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "066a067d7c7c695c4775a457555df9bac31ccfb414d044d9cd378008e0a1b06d",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-006",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "55f82c201843e9daf5514b77d10e1f967c477f0ddb693b358620c042a88a6ce2",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-007",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "14df9641a017f5230a10e26501b98e7110d11c878fb5df886d2e3f5af09f4756",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-008",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "004b7727d1c3ffc7a62ce40e37f2d564f89da079fc355b87fb90a9d03279eff4",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-009",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "4fd7519bd956944d343a7a794ba4a499895c9240c5e023250c67ed61090c4075",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-010",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "8ea13e97d71252bc0e5e3700f0b1b96e6251fe644daa88ef14521878fb35cfc5",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-011",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "c7bec495d74f7d8d86f86eb00db77246d6e3f69c38b54d7d861542111eb1b5f7",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-012",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "beb89d8882c74ee2384d07c8c729f791c0c4bf468ab610c0982bee36b61ee0a2",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-013",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "b59db1f4e8b39fc46252365c92f94f24f692e0191b34fa1b30c54ecb740a03e3",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "ch-y9-school-20260926-014",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "c7053a58394d9d858ed800080ce8c9c3fbe146a7175b78061750bae25f71cb14",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-025",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "616af04f849b8ea56f316a288dedcf998caa8cef02c95bb786f9350d9f431dbc",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-026",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "86571c7f00bdc8749d66cfbf1bf93a03e3f8bd91e9f329e498dcc841b9945a74",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-027",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "564e8f6ab4d8cd252e03ba65fcad9e81d69101e5e12cd88b099b0595b573dbb6",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-028",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "9cecb2878bbc756a819374ec4be6894b443b0d1f323da61490f0bd7b4094df62",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-029",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "6f3afb1f3d9436fe6c73924e43d588b518bfe235b5d666c5c983620982fc6392",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-030",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "64b15c0ba5fda45898c07779010fb02ca0cdfdae6e63eab2b924ae6627042a75",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "la-y9-school-20260926-031",
+      "source": "content/school-update-20260926/delta.json",
+      "payloadSHA256": "722d0c8dea34bf1d2ff1a8536fe9477a8506cf119dd3e115a278bf2ab3c28e32",
+      "kind": "manual_hold",
+      "reason": "Original object-form rubric explicitly specifies manual review fallback; preserve without coercing rubric into keyword matcher."
+    },
+    {
+      "id": "chem-y8-acids-indicators-ph-challenge",
+      "source": "content/topics/chem-y8-acids-indicators-ph.json",
+      "payloadSHA256": "31bd32a750f57dbeec5cce85292828e557ae61ffc0debf7b18f11d4f4e93ff22",
+      "kind": "numeric_sort",
+      "reason": "Use string keys for UI selection of numeric pH categories."
+    }
+  ]
+}
