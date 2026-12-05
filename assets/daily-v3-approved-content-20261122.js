@@ -1215,6 +1215,138 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "ils sont partis",
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-011-translate-into-french-i-visited-the-museum-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-011-translate-into-french-i-visited-the-museum"
+          ],
+          "label": "translate: “I visited the museum.”",
+          "expectedAnswer": "J'ai visité le musée.",
+          "format": "controlled_translation",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-012-translate-into-french-she-went-to-paris-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-012-translate-into-french-she-went-to-paris"
+          ],
+          "label": "translate: “She went to Paris.”",
+          "expectedAnswer": "Elle est allée à Paris.",
+          "format": "controlled_translation",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-013-translate-into-french-we-saw-the-monument-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-013-translate-into-french-we-saw-the-monument"
+          ],
+          "label": "translate: “We saw the monument.”",
+          "expectedAnswer": "Nous avons vu le monument.",
+          "format": "controlled_translation",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-014-translate-into-french-they-took-the-train-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-014-translate-into-french-they-took-the-train"
+          ],
+          "label": "translate: “They took the train.”",
+          "expectedAnswer": "Ils ont pris le train.",
+          "format": "controlled_translation",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-015-translate-into-french-they-arrived-yesterday-a-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-015-translate-into-french-they-arrived-yesterday-a"
+          ],
+          "label": "translate: “They arrived yesterday. (all girls)”",
+          "expectedAnswer": "Elles sont arrivées hier.",
+          "format": "controlled_translation",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-019-conjugate-give-the-past-participle-of-prendre-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-019-conjugate-give-the-past-participle-of-prendre"
+          ],
+          "label": "past participle pris",
+          "expectedAnswer": "pris",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-020-conjugate-give-the-past-participle-of-voir-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-020-conjugate-give-the-past-participle-of-voir"
+          ],
+          "label": "past participle vu",
+          "expectedAnswer": "vu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-021-conjugate-give-the-past-participle-of-faire-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-021-conjugate-give-the-past-participle-of-faire"
+          ],
+          "label": "past participle fait",
+          "expectedAnswer": "fait",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-022-conjugate-give-the-past-participle-of-avoir-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-022-conjugate-give-the-past-participle-of-avoir"
+          ],
+          "label": "past participle eu",
+          "expectedAnswer": "eu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-023-conjugate-give-the-past-participle-of-etre-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-023-conjugate-give-the-past-participle-of-etre"
+          ],
+          "label": "past participle été",
+          "expectedAnswer": "été",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-u1-perfect-tense-024-conjugate-give-the-past-participle-of-finir-concept",
+          "ids": [
+            "fr-y9-u1-perfect-tense-024-conjugate-give-the-past-participle-of-finir"
+          ],
+          "label": "past participle fini",
+          "expectedAnswer": "fini",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: perfect tense (avoir/être) and agreement; French Year9 curriculum autumn revision",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
         }
       ]
     },
@@ -1629,6 +1761,126 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "vous vous amuserez",
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27: futur simple and irregular stems, as recorded in the taught holiday topic."
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-277-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-277"
+          ],
+          "label": "futur simple tu visiteras",
+          "expectedAnswer": "tu visiteras",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-278-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-278"
+          ],
+          "label": "futur simple elle visitera",
+          "expectedAnswer": "elle visitera",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-280-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-280"
+          ],
+          "label": "futur simple vous visiterez",
+          "expectedAnswer": "vous visiterez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-281-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-281"
+          ],
+          "label": "futur simple ils visiteront",
+          "expectedAnswer": "ils visiteront",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-282-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-282"
+          ],
+          "label": "futur simple je voyagerai",
+          "expectedAnswer": "je voyagerai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-284-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-284"
+          ],
+          "label": "futur simple elle voyagera",
+          "expectedAnswer": "elle voyagera",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-285-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-285"
+          ],
+          "label": "futur simple nous voyagerons",
+          "expectedAnswer": "nous voyagerons",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-286-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-286"
+          ],
+          "label": "futur simple vous voyagerez",
+          "expectedAnswer": "vous voyagerez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-288-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-288"
+          ],
+          "label": "futur simple je finirai",
+          "expectedAnswer": "je finirai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "fr-y9-oct17-future-tense-holidays-289-concept",
+          "ids": [
+            "fr-y9-oct17-future-tense-holidays-289"
+          ],
+          "label": "futur simple tu finiras",
+          "expectedAnswer": "tu finiras",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Futur simple and irregular future stems, negatives; Year9 lesson '1. Future Tense' as recorded in topic source",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
         }
       ],
       "expandedAt": "2026-11-28",
@@ -1945,6 +2197,174 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "Pb(NO₃)₂ + 2KI → PbI₂ + 2KNO₃",
           "format": "typed_short",
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom."
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-02-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-02"
+          ],
+          "label": "balance H₂ + Cl₂",
+          "expectedAnswer": "H₂ + Cl₂ → 2HCl",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-05-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-05"
+          ],
+          "label": "balance 4Fe + 3O₂",
+          "expectedAnswer": "4Fe + 3O₂ → 2Fe₂O₃",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-06-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-06"
+          ],
+          "label": "balance 2Cu + O₂",
+          "expectedAnswer": "2Cu + O₂ → 2CuO",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-07-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-07"
+          ],
+          "label": "balance 4Na + O₂",
+          "expectedAnswer": "4Na + O₂ → 2Na₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-08-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-08"
+          ],
+          "label": "balance 4Li + O₂",
+          "expectedAnswer": "4Li + O₂ → 2Li₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-10-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-10"
+          ],
+          "label": "balance Zn + 2HCl",
+          "expectedAnswer": "Zn + 2HCl → ZnCl₂ + H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-11-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-11"
+          ],
+          "label": "balance Fe + 2HCl",
+          "expectedAnswer": "Fe + 2HCl → FeCl₂ + H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-15-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-15"
+          ],
+          "label": "balance 2K + 2H₂O",
+          "expectedAnswer": "2K + 2H₂O → 2KOH + H₂",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-17-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-17"
+          ],
+          "label": "balance 2HNO₃ + Ca(OH)₂",
+          "expectedAnswer": "2HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-18-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-18"
+          ],
+          "label": "balance 2HCl + Ca(OH)₂",
+          "expectedAnswer": "2HCl + Ca(OH)₂ → CaCl₂ + 2H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-19-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-19"
+          ],
+          "label": "balance 2HCl + Mg(OH)₂",
+          "expectedAnswer": "2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-22-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-22"
+          ],
+          "label": "balance C₂H₄ + 3O₂",
+          "expectedAnswer": "C₂H₄ + 3O₂ → 2CO₂ + 2H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-24-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-24"
+          ],
+          "label": "balance C₃H₈ + 5O₂",
+          "expectedAnswer": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
+        },
+        {
+          "conceptId": "chem-y9-c7-nov16-2026-balance-25-concept",
+          "ids": [
+            "chem-y9-c7-nov16-2026-balance-25"
+          ],
+          "label": "balance C₂H₅OH + 3O₂",
+          "expectedAnswer": "C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O",
+          "format": "typed_short",
+          "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y9 pool expansion batch 1: manual academic QA by Grok Bot with live scorer probes; owner approval pending"
         }
       ]
     }
