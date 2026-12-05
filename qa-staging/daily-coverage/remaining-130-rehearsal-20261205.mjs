@@ -56,6 +56,18 @@ export function rehearseRemaining({plan,inventory,payloads,markers}){
    for(let i=0;i<order.length;i++){const rest=order.filter((_,j)=>i!==j);probe(rest.join(''),false,{tiles:rest},'missing tile '+i);}
    for(let i=1;i<order.length;i++){if(order[i]===order[0])continue;const swap=[...order];[swap[0],swap[i]]=[swap[i],swap[0]];probe(swap.join(''),false,{tiles:swap},'wrong order');break;}
    note='Exact complete tile multiset plus underlying marker; revised punctuation or feminine prompt remains unapproved.';
+  }else if(p.kind==='numeric_method'){
+   q.prompt=p.prompt;q.format='mark_points';q.answer={mode:'ordered_parts',reviewedParts:p.parts,totalMarks:2,modelAnswer:p.model,manualReviewFallback:true};changed=true;
+   const key=value=>{const v=norm(value).replace(/[−–]/g,'-').replace(/×/g,'x').replace(/[.!?]$/,'').replace(/\s*([=+*/-])\s*/g,'$1');return /\d/.test(v)?v:v.toLowerCase();};
+   const partKeys=p.parts.map(part=>new Set(part.map(key)));
+   scorer=markers.map(()=> (_q,input)=>{const fields=orderedInput(input);if(fields.length!==partKeys.length)return review(q,'TWO_EXPLICIT_FIELDS_REQUIRED');const flags=partKeys.map((keys,i)=>keys.has(key(fields[i]))),score=flags.filter(Boolean).length;return {ok:score===2,score,total:2,reviewOnly:score!==2,pointResults:flags,errorKind:score===2?'none':'review'};});
+   const full=p.parts.map(v=>v[0]);probe(p.model,true,{},'derived model');
+   for(let i=0;i<2;i++)for(const v of p.parts[i]){const fields=[...full];fields[i]=v;probe(fields.join('\n'),true,{},'valid field alternative');}
+   for(let i=0;i<2;i++){const fields=[...full];fields[i]='unrelated response 987zx';probe(fields.join('\n'),false,{},'incorrect field',true);probe(full.filter((_,j)=>i!==j).join('\n'),false,{},'missing field',true);}
+   probe('',false,{},'blank',true);probe([...full,'wrong extra'].join('\n'),false,{},'extra field',true);probe([...full].reverse().join('\n'),false,{},'reversed fields',true);
+   if(p.id==='phys-y8-moments-levers-direction-apply'){probe('8 nm\nclockwise',false,{},'incorrect SI symbol',true);probe('8 N m\nanticlockwise',false,{},'wrong direction',true);}
+   if(p.id.includes('oxidation-mass'))probe('1.6 g\nOxygen did not combine with the metal',false,{},'contradiction',true);
+   note='Two-field finite prototype with case-sensitive numeric notation; unrecognised methods defer for review, not general algebra or prose grading.';
   }else if(p.kind==='ordered'||p.kind==='existing_ordered'){
    if(p.kind==='ordered'){
     q.answer={...q.answer,mode:'ordered_parts',reviewedParts:p.parts,modelAnswer:p.model};changed=true;
@@ -116,7 +128,7 @@ export function rehearseRemaining({plan,inventory,payloads,markers}){
    }catch(e){return {...t,marker:i,pass:false,error:e.message};}
   }));
   const failures=trials.filter(t=>!t.pass);
-  rows.push({id:p.id,kind:p.kind,status:failures.length?'TEST_NEEDS_REVIEW':p.kind==='manual_hold'?'MANUAL_HOLD_VERIFIED':'TARGETED_REHEARSAL_PASS',changed,sourcePayloadSHA256:p.payloadSHA256,proposedQuestion:changed&&['tile','ordered'].includes(p.kind)?q:null,tests:trials,failures,note});
+  rows.push({id:p.id,kind:p.kind,status:failures.length?'TEST_NEEDS_REVIEW':p.kind==='manual_hold'?'MANUAL_HOLD_VERIFIED':'TARGETED_REHEARSAL_PASS',changed,sourcePayloadSHA256:p.payloadSHA256,proposedQuestion:changed&&['tile','ordered','numeric_method'].includes(p.kind)?q:null,tests:trials,failures,note});
  }
  const count=(xs,key)=>Object.fromEntries([...xs.reduce((m,x)=>m.set(key(x),(m.get(key(x))||0)+1),new Map())].sort());
  return {rows,summary:{rows:rows.length,byKind:count(rows,r=>r.kind),byStatus:count(rows,r=>r.status),tests:rows.reduce((n,r)=>n+r.tests.length,0),failures:rows.reduce((n,r)=>n+(r.failures?.length||0),0),failuresByKind:count(rows.filter(r=>r.status==='TEST_NEEDS_REVIEW'),r=>r.kind),release:0,scope:'Isolated source-bound proposals and targeted marker replays; no production scores, no independent approval or real device verification.'}};
