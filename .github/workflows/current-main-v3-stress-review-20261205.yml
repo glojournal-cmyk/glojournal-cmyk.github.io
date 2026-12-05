@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/audit-current-main-v3-stress-20261205.mjs'
       - 'scripts/audit-current-main-whitelist-expansion-20261205.mjs'
+      - 'scripts/audit-current-main-y9-balanced-candidates-20261205.mjs'
       - '.github/workflows/current-main-v3-stress-review-20261205.yml'
 permissions:
   contents: read
@@ -32,8 +33,11 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/audit-current-main-whitelist-expansion-20261205.mjs
+      - run: node scripts/audit-current-main-y9-balanced-candidates-20261205.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: current-main-whitelist-expansion
-          path: test-results/current-main-whitelist-expansion-review.json
+          path: |
+            test-results/current-main-whitelist-expansion-review.json
+            test-results/current-main-y9-balanced-candidates.json
