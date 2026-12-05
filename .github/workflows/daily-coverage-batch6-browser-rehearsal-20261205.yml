@@ -1,0 +1,32 @@
+name: Audit branch Batch 6 native browser rehearsal
+on:
+  push:
+    branches: [audit/daily-coverage-20261205]
+    paths:
+      - '.github/workflows/daily-coverage-batch6-browser-rehearsal-20261205.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: [la-y8-accusative-forms, la-y8-choose-the-complete-translation]
+    env:
+      BATCH6_TOPIC: ${{ matrix.topic }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing isolated marker regression
+        run: node preview/year8-batch6/check.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - name: Browser and two cold restarts on isolated fixture
+        run: |
+          python -m http.server 8080 >/tmp/batch6-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://localhost:8080/preview/year8-batch6/ >/dev/null && break; sleep 1; done
+          python tests/year8-batch6-device.py
