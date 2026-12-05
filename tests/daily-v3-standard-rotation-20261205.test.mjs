@@ -34,3 +34,18 @@ test('missed assignment does not become a permanent exclusion; current assignmen
  assert.deepEqual(rank(state({dailyLog:{'2026-12-14':{tasks:[task]}}})).map(g=>g.conceptId),['c2','c1']);
  assert.deepEqual(rank(state({dailyLog:{'2026-12-15':{tasks:[task]}}})).map(g=>g.conceptId),['c2']);
 });
+
+test('due error fallback fills only a shortage, prioritises exact wrong variant, never early',()=>{
+ const wrong=attempt('a','2026-12-12',false);
+ const ctx=standardRotationContext(state({formalAttemptLog:[wrong],reviews:{a:{due:'2026-12-14'}}}));
+ const one=chooseRotatingStandard([entry],ctx,1,new Set(),new Map(),8,'latin');
+ assert.equal(one.groups[0].conceptId,'c2');assert.equal(one.repairs,0);
+ const both=chooseRotatingStandard([entry],ctx,2,new Set(),new Map(),8,'latin');
+ assert.equal(both.repairs,1);assert.equal(both.groups[1].ids[0],'a');assert.equal(both.groups[1].dueRepair,true);
+ for(const reviews of [{},{a:{due:'2026-12-16'}},{a:{due:'invalid'}}]){
+  const c=standardRotationContext(state({formalAttemptLog:[wrong],reviews}));
+  assert.equal(chooseRotatingStandard([entry],c,2,new Set(),new Map(),8,'latin'),null);
+ }
+ const tooEarly=standardRotationContext(state({formalAttemptLog:[attempt('a','2026-12-14',false)],reviews:{a:{due:'2026-12-15'}}}));
+ assert.equal(chooseRotatingStandard([entry],tooEarly,2,new Set(),new Map(),8,'latin'),null);
+});
