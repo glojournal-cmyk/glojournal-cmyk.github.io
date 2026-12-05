@@ -29,6 +29,19 @@ function add(q,ctx,source,kind){
  const subject=String(ctx.subject||q.subject||'unknown').toLowerCase(),year=Number(ctx.year||q.year)||null;
  const format=q.format||q.f||null, status=q.status||'unspecified';
  const row={source,kind,id:id==null?null:String(id),sourceId:q.sourceId||null,conceptId:q.conceptId||q.concept_id||id,subject,year,topicId:topic,format,status,formal:q.formal!==false,active:active(q),payloadSHA256:hash(q),sourceSHA256:sourceHashes.get(source)||null,academicQA:'UNVERIFIED_CURRENT_EXACT_PAYLOAD',curriculumQA:'UNVERIFIED',markingQA:'UNVERIFIED',dailyApproval:'HOLD_NO_EXACT_QA_EVIDENCE'};
+
+ // Compare separate content, marking and scope fingerprints. No linguistic equivalence inference.
+ const prompt=q.prompt??q.question??q.stem??q.original_question??null;
+ const stimulus=q.stimulus??(q.passage?{text:q.passage}:null);
+ const marking=q.answer??(q.key!=null?{key:q.key}:q.correctOptionId!=null?{key:q.correctOptionId}:q.fields?{fields:q.fields,max_marks:q.max_marks,full_answer_alternatives:q.full_answer_alternatives}:null);
+ const answerCore=marking&&typeof marking==='object'?Object.fromEntries(Object.entries(marking).filter(([k])=>!['modelAnswer','explanation','feedback','hint','remember'].includes(k))):marking;
+ row.promptSHA256=hash(prompt);
+ row.presentationSHA256=hash({prompt,stimulus,options:q.options??q.choices??null,diagram:q.diagram??null,format});
+ row.markingSHA256=hash({answerCore,answerSupport:q.answerSupport??null,gradingRequires:q.gradingRequires??null});
+ row.hasMarking=marking!=null;
+ row.scopeSHA256=hash({subject,year,topic,concept:row.conceptId});
+ row.policySHA256=hash({status,formal:row.formal,active:row.active});
+ row.promptSample=typeof prompt==='string'?prompt.slice(0,240):null;
  row.vocabCandidate=kind==='native-topic'&&year===8&&['latin','french'].includes(subject)&&active(q)&&vocabularyQuestion({...q,topicId:topic},subject);
  row.mathScheduled=kind==='math-revised'&&mathCurrent.has(row.id);
  row.manifestPresent=year===8&&kind==='native-topic'?!!manifestIds.get(topic)?.has(row.id):null;
@@ -99,10 +112,55 @@ for(const t of catalog.topics){
  const rows=inventory.filter(r=>r.topicId===t.topicId&&['native-topic','school-bundle','school-delta'].includes(r.kind));
  topicRows.push({topicId:t.topicId,subject:t.subject,year:t.year,catalogCount:t.questions,catalogEnabled:t.enabled,sourceOccurrences:rows.length,sourceUniqueIds:new Set(rows.map(r=>r.id).filter(Boolean)).size,sourceActive:rows.filter(r=>r.active).length,sourceFormalActiveIds:new Set(rows.filter(r=>r.active).map(r=>r.id).filter(Boolean)).size});
 }
+
+const distinct=(rows,key)=>new Set(rows.map(r=>r[key])).size;
+const priority={ 'native-topic':0,'school-bundle':0,'school-delta':0,'released-assessment':0,'math-revised':0,'assessment':1,'focused-practice':1,'extra-bank':1,'special-bank':1,'math-topic':1 };
+const conflicts=[];
+for(const [id,rows] of idGroups){
+ if(rows.length<2)continue;
+ const raw=distinct(rows,'payloadSHA256');
+ const p=distinct(rows,'promptSHA256'),v=distinct(rows,'presentationSHA256'),m=distinct(rows,'markingSHA256'),sc=distinct(rows,'scopeSHA256'),policy=distinct(rows,'policySHA256');
+ const activeCore=rows.filter(r=>r.active&&priority[r.kind]===0);
+ let classification=raw===1?'EXACT_PAYLOAD_DUPLICATE':p>1?'PROMPT_CHANGED':v>1?'PRESENTATION_CHANGED':m>1?'MARKING_CHANGED':sc>1?'SCOPE_CHANGED':policy>1?'POLICY_CHANGED':'OTHER_METADATA_CHANGED';
+ let risk=activeCore.length>1&&distinct(activeCore,'markingSHA256')>1?'ACTIVE_CORE_MARKING_DIFFERENCE':activeCore.length>1&&distinct(activeCore,'presentationSHA256')>1?'ACTIVE_CORE_PRESENTATION_DIFFERENCE':activeCore.length>1&&distinct(activeCore,'scopeSHA256')>1?'ACTIVE_CORE_SCOPE_DIFFERENCE':activeCore.length>1&&distinct(activeCore,'policySHA256')>1?'ACTIVE_CORE_POLICY_DIFFERENCE':classification==='EXACT_PAYLOAD_DUPLICATE'?'EXACT_COPY':'CROSS_ROUTE_OR_METADATA_REVIEW';
+ conflicts.push({id,classification,risk,rawVariants:raw,promptVariants:p,presentationVariants:v,markingVariants:m,scopeVariants:sc,policyVariants:policy,activeCoreOccurrences:activeCore.length,locations:rows.map(r=>({source:r.source,kind:r.kind,topicId:r.topicId,subject:r.subject,year:r.year,active:r.active,promptSample:r.promptSample,payloadSHA256:r.payloadSHA256,presentationSHA256:r.presentationSHA256,markingSHA256:r.markingSHA256,scopeSHA256:r.scopeSHA256,policySHA256:r.policySHA256}))});
+}
+const parseCsv=s=>{
+ const records=[];let row=[],field='',quoted=false;
+ for(let i=0;i<s.length;i++){
+  const c=s[i];
+  if(c==='"'){if(quoted&&s[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}
+  else if(c===','&&!quoted){row.push(field);field='';}
+  else if(c==='\n'&&!quoted){row.push(field.replace(/\r$/,''));records.push(row);row=[];field='';}
+  else field+=c;
+ }
+ if(field||row.length){row.push(field.replace(/\r$/,''));records.push(row);}
+ if(quoted)throw Error('Unclosed CSV quote');
+ const hdr=records.shift();return records.filter(r=>r.length===hdr.length).map(r=>Object.fromEntries(hdr.map((k,i)=>[k,r[i]])));
+};
+const historic=parseCsv(fs.readFileSync('qa-reports/reported-question-corrections-20261124.csv','utf8'));
+const probes=read('tests/academic-qa-open-405-20261130.cases.json').cases||{};
+const oldById=new Map();
+for(const h of historic){if(!h.question_id)continue;const a=oldById.get(h.question_id)||[];a.push(h);oldById.set(h.question_id,a);}
+for(const row of inventory){
+ const evidence=oldById.get(row.id)||[];
+ row.historicalQAEvidence=evidence.map(h=>({reportedStatus:h.reported_status,disposition:h.disposition,sourceLocations:h.source_locations}));
+ row.regressionProbePresent=Object.hasOwn(probes,row.id);
+ row.evidenceState=row.regressionProbePresent?'REGRESSION_CASE_EXISTS_NOT_EXECUTED':evidence.length?'HISTORICAL_REGISTER_MATCH_NOT_EXACT_APPROVAL':'NO_MATCH_IN_SCANNED_EVIDENCE';
+}
+const evidenceSummary={
+ historicRows:historic.length,historicUniqueIds:oldById.size,historicMatchedIds:[...oldById.keys()].filter(id=>idGroups.has(id)).length,historicUnmatchedIds:[...oldById.keys()].filter(id=>!idGroups.has(id)).length,
+ probeIds:Object.keys(probes).length,probeMatchedIds:Object.keys(probes).filter(id=>idGroups.has(id)).length,
+ exactIndependentApprovalIds:0,reason:'Historical correction register and scorer probes do not independently approve exact current question payloads.'
+};
+const byConflict=(key)=>Object.fromEntries([...conflicts.reduce((m,r)=>m.set(r[key],(m.get(r[key])||0)+1),new Map())].sort());
+const conflictSummary={duplicateIds:conflicts.length,differentPayloadIds:conflicts.filter(r=>r.rawVariants>1).length,byClassification:byConflict('classification'),byRisk:byConflict('risk'),samePresentationDifferentMarking:conflicts.filter(r=>r.presentationVariants===1&&r.markingVariants>1).length,activeCoreBothSamePresentationDifferentMarking:conflicts.filter(r=>r.activeCoreOccurrences>1&&r.risk==='ACTIVE_CORE_MARKING_DIFFERENCE'&&r.presentationVariants===1).length,evidenceSummary};
+
 const countBy=(rows,key)=>Object.fromEntries([...rows.reduce((m,r)=>m.set(key(r),(m.get(key(r))||0)+1),new Map())].sort());
 const summary={scope:'Source occurrences, not unique app questions or proof of runtime reachability; raw duplicates retained',commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),catalogDeclaredTopics:catalog.totals.topics,catalogActualTopics:catalog.topics.length,catalogTotals:catalog.totals,sourceFiles:Object.keys(sourceStats).length,occurrences:inventory.length,distinctRawIds:idGroups.size,missingIds:inventory.filter(r=>!r.id).length,duplicateRawIds:collisions.length,conflictingPayloadIds:collisions.filter(r=>r.distinctPayloads>1).length,byKind:countBy(inventory,r=>r.kind),bySubjectYear:countBy(inventory,r=>r.subject+' Y'+(r.year??'?')),byRouteStatus:countBy(inventory,r=>r.routeStatus),mathScheduledIds:mathCurrent.size,mathScheduledMatched:inventory.filter(r=>r.mathScheduled).length,topicCountDrift:topicRows.filter(r=>r.catalogCount!==r.sourceUniqueIds).length,academicApprovalProven:0,sourceStats,warnings,limitations:['Legacy inline vocabulary/question arrays and HTML/JS-generated assessment items are not extracted by this pass.','Special routes, Year 9 runtime merged catalogue, exam converters, actual selection and question credit not verified.','Same raw ID may be an intentional shared item or a collision; investigate payload differences, never silently merge.','No current exact-payload independent academic evidence imported; zero proven in this inventory is not zero approved in the project.','No learner records read; no coverage by actual attempts.']};
 fs.mkdirSync(out,{recursive:true});
 const save=(name,data)=>fs.writeFileSync(path.join(out,name),JSON.stringify(data,null,2)+'\n');
+save('conflict-triage.json',conflicts);save('conflict-summary.json',conflictSummary);save('historical-evidence-summary.json',evidenceSummary);console.log('CONFLICT_TRIAGE '+JSON.stringify(conflictSummary));
 save('summary.json',summary);save('question-inventory.json',inventory);save('duplicate-ids.json',collisions);save('topic-reconciliation.json',topicRows);
 console.log(JSON.stringify({...summary,sourceStats:undefined},null,2));
 if(!inventory.length||!raw.t?.length||!revisedQuestions.length)throw Error('Required inventory source empty');
