@@ -83,6 +83,11 @@ for(const dir of ['content/exam-practice','content/exam-revision','content/quest
 for(const f of walk('assets/math-study').filter(p=>/\/math-y9-.*\.json$/.test(p)))addSource(f,read(f),'math-topic',{subject:'maths',year:9});
 const revised='assets/math-study/higher-practice-revised-20261130.js';
 addSource(revised,{questions:revisedQuestions},'math-revised',{subject:'maths',year:9});
+// Batch 6 is an isolated device-preview bank, not a released student topic source.
+const batchPreviewPath='preview/year8-batch6/candidates.json';
+const batchPreviewStart=inventory.length;
+addSource(batchPreviewPath,{questions:read(batchPreviewPath)},'batch6-device-preview',{year:8});
+for(const row of inventory.slice(batchPreviewStart)){row.active=false;row.formal=false;row.previewContext='DEVICE_ACCEPTANCE_ONLY';}
 for(const row of inventory){
  const t=meta.get(row.topicId);
  const core=['native-topic','school-bundle','school-delta','released-assessment'].includes(row.kind);
@@ -114,7 +119,7 @@ for(const t of catalog.topics){
 }
 
 const distinct=(rows,key)=>new Set(rows.map(r=>r[key])).size;
-const priority={ 'native-topic':0,'school-bundle':0,'school-delta':0,'released-assessment':0,'math-revised':0,'assessment':1,'focused-practice':1,'extra-bank':1,'special-bank':1,'math-topic':1 };
+const priority={ 'native-topic':0,'school-bundle':0,'school-delta':0,'released-assessment':0,'math-revised':0,'assessment':1,'focused-practice':1,'extra-bank':1,'special-bank':1,'math-topic':1,'batch6-device-preview':1 };
 const conflicts=[];
 for(const [id,rows] of idGroups){
  if(rows.length<2)continue;
@@ -294,7 +299,7 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  const candidateIds=new Set(batchCandidates.map(r=>r.id));
  const batchRows=batchMap.map(r=>({...r,previewCandidate:candidateIds.has(r.batch6_id),inventoryRawIdMatch:idGroups.has(r.batch6_id),dailyApproval:'HOLD_PREVIEW_ONLY'}));
  const batchChecks=spawnSync(process.execPath,['preview/year8-batch6/check.mjs'],{encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024});
- const batchSummary={mapped:batchMap.length,uniqueMappedIds:batchById.size,previewCandidates:batchCandidates.length,uniqueCandidates:candidateIds.size,unmappedCandidates:batchCandidates.filter(r=>batchById.get(r.id)?.decision!=='candidate').length,byDecision:countBy(batchMap,r=>r.decision),candidateBySubject:countBy(batchCandidates,r=>r.subject),matchingInventoryRawIds:batchRows.filter(r=>r.inventoryRawIdMatch).length,checkerExit:batchChecks.status,stdout:batchChecks.stdout,stderr:batchChecks.stderr,approval:'PREVIEW_ONLY: mapping and marker tests do not supply original exact independent academic signoff or student release'};
+ const batchSummary={mapped:batchMap.length,uniqueMappedIds:batchById.size,previewCandidates:batchCandidates.length,uniqueCandidates:candidateIds.size,unmappedCandidates:batchCandidates.filter(r=>batchById.get(r.id)?.decision!=='candidate').length,byDecision:countBy(batchMap,r=>r.decision),candidateBySubject:countBy(batchCandidates,r=>r.subject),matchingInventoryRawIds:batchRows.filter(r=>r.inventoryRawIdMatch).length,matchingNonPreviewRawIds:batchRows.filter(r=>(idGroups.get(r.batch6_id)||[]).some(z=>z.kind!=='batch6-device-preview')).length,checkerExit:batchChecks.status,stdout:batchChecks.stdout,stderr:batchChecks.stderr,approval:'PREVIEW_ONLY: mapping and marker tests do not supply original exact independent academic signoff or student release'};
  save('batch6-intake.json',batchRows);save('batch6-intake-summary.json',batchSummary);console.log('BATCH6_INTAKE '+JSON.stringify(batchSummary));
  if(batchChecks.status!==0||batchSummary.unmappedCandidates!==0)throw Error('Batch6 intake regression failed');
  // Persist actual evidence for future review, but fail if anything was released.
