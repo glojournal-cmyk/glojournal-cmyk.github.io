@@ -387,6 +387,12 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  });
  save('remaining-marking-review.json',pending);
  for(const p of pending)console.log('PENDING_MARKING '+JSON.stringify(p));
+ const {rehearseRemaining}=await import('../qa-staging/daily-coverage/remaining-130-rehearsal-20261205.mjs');
+ const repairPlan=read('qa-staging/daily-coverage/remaining-130-repair-plan-20261205.json');
+ const repairs=rehearseRemaining({plan:repairPlan,inventory:combinedInventory,payloads,markers:guardedMarkers});
+ save('remaining-130-rehearsal.json',repairs.rows);save('remaining-130-rehearsal-summary.json',repairs.summary);
+ console.log('REMAINING_REHEARSAL '+JSON.stringify(repairs.summary));
+ for(const row of repairs.rows.filter(r=>r.status==='TEST_NEEDS_REVIEW'||r.status==='HOLD_MARK_TOTAL_OR_METHOD'))console.log('REMAINING_REPAIR_HOLD '+JSON.stringify({id:row.id,kind:row.kind,status:row.status,sourceTotal:row.sourceTotal,model:row.model,actualResults:row.actualResults,failures:row.failures}));
  if(process.env.LUX_AUDIT_TRIAGE_ONLY==='1')process.exit(0);
 
  // Keep the original scenario denominator and release status until human
