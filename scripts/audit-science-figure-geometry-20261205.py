@@ -42,7 +42,7 @@ assert "B" in q["compare-samples"]["answer"]["accepted"]
 # Read actual aligned letters and determine missing pair and GC count.
 letters=nodes("dna-pairing.svg","text")
 a=[e.text for e in letters if e.attrib.get("y")=="102"]
-b=[e.text for e in letters if e.attrib.get("y")=="236"]
+b=[e.text for e in letters if e.attrib.get("y")=="236" and e.text in {"A","C","G","T","?"}]
 assert len(a)==len(b)==5 and b.count("?")==1
 complement={"A":"T","T":"A","G":"C","C":"G"}
 missing=complement[a[b.index("?")]]
