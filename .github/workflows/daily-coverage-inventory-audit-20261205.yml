@@ -4,6 +4,7 @@ on:
     branches: [audit/daily-coverage-20261205]
     paths:
       - 'scripts/audit-daily-question-inventory-20261205.mjs'
+      - 'qa-staging/daily-coverage/coverage-simulation-20261205.mjs'
       - '.github/workflows/daily-coverage-inventory-audit-20261205.yml'
   workflow_dispatch:
 permissions:
@@ -11,7 +12,7 @@ permissions:
 jobs:
   inventory:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
