@@ -1,0 +1,1920 @@
+{
+  "mode": "ISOLATED_AUTHOR_DRAFT",
+  "release": "HOLD",
+  "note": "Not production eligibility. Application variants must be semantically deduplicated; topics P3, P12 extensions require exact school scope confirmation.",
+  "rows": [
+    {
+      "sourceBankBlob": "ab2cbb1a163c993ad9bb0f782078a1b6a374162a",
+      "topicId": "phys-y9-p3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p3-qa20261205b-equal-temp-masses",
+        "conceptId": "phys-y9-p3-qa20261205b-equal-temp-masses-concept",
+        "topicId": "phys-y9-p3",
+        "topic": "Internal energy and heating",
+        "format": "typed_exact",
+        "prompt": "Two copper blocks have the same temperature. Block A has twice the mass of block B. Which block has more internal energy, assuming they are in the same physical state?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "A",
+            "block A"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "More particles at the same temperature and state give a greater total internal energy.",
+          "steps": [
+            "More particles at the same temperature and state give a greater total internal energy."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "More particles at the same temperature and state give a greater total internal energy."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ab2cbb1a163c993ad9bb0f782078a1b6a374162a",
+      "topicId": "phys-y9-p3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p3-qa20261205b-energy-components",
+        "conceptId": "phys-y9-p3-qa20261205b-energy-components-concept",
+        "topicId": "phys-y9-p3",
+        "topic": "Internal energy and heating",
+        "format": "calculation",
+        "prompt": "A model assigns total microscopic kinetic energy of 240 J and total microscopic potential energy of 160 J to a system. Calculate its internal energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 400,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Internal energy = 240 + 160 = 400 J.",
+          "modelAnswer": "400 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Internal energy = 240 + 160 = 400 J.",
+          "steps": [
+            "Internal energy = 240 + 160 = 400 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Internal energy = 240 + 160 = 400 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ab2cbb1a163c993ad9bb0f782078a1b6a374162a",
+      "topicId": "phys-y9-p3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p3-qa20261205b-melting-energy",
+        "conceptId": "phys-y9-p3-qa20261205b-melting-energy-concept",
+        "topicId": "phys-y9-p3",
+        "topic": "Internal energy and heating",
+        "format": "typed_exact",
+        "prompt": "While pure ice melts at constant temperature, which microscopic energy component increases as energy is transferred to it: kinetic or potential?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "potential",
+            "potential energy",
+            "particle potential energy"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The average kinetic energy stays constant; particle potential energy increases.",
+          "steps": [
+            "The average kinetic energy stays constant; particle potential energy increases."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "The average kinetic energy stays constant; particle potential energy increases."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ab2cbb1a163c993ad9bb0f782078a1b6a374162a",
+      "topicId": "phys-y9-p3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p3-qa20261205b-warming-energy",
+        "conceptId": "phys-y9-p3-qa20261205b-warming-energy-concept",
+        "topicId": "phys-y9-p3",
+        "topic": "Internal energy and heating",
+        "format": "typed_exact",
+        "prompt": "A solid warms without changing state. Which microscopic energy component is directly related to its temperature increase?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "kinetic",
+            "kinetic energy",
+            "average kinetic energy",
+            "particle kinetic energy"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Temperature is related to average particle kinetic energy.",
+          "steps": [
+            "Temperature is related to average particle kinetic energy."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Temperature is related to average particle kinetic energy."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ab2cbb1a163c993ad9bb0f782078a1b6a374162a",
+      "topicId": "phys-y9-p3",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p3-qa20261205b-internal-energy-change",
+        "conceptId": "phys-y9-p3-qa20261205b-internal-energy-change-concept",
+        "topicId": "phys-y9-p3",
+        "topic": "Internal energy and heating",
+        "format": "calculation",
+        "prompt": "A closed system gains 500 J by heating and does 120 J of work on its surroundings. Calculate its increase in internal energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 380,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Net increase = 500 − 120 = 380 J.",
+          "modelAnswer": "380 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Net increase = 500 − 120 = 380 J.",
+          "steps": [
+            "Net increase = 500 − 120 = 380 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Net increase = 500 − 120 = 380 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "70b3958e2aafad294351d25e22f087ac912cf1be",
+      "topicId": "phys-y9-p4",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p4-qa20261205b-insulation-data",
+        "conceptId": "phys-y9-p4-qa20261205b-insulation-data-concept",
+        "topicId": "phys-y9-p4",
+        "topic": "Conduction and thermal insulation — Required Practical 2",
+        "format": "typed_exact",
+        "prompt": "Three identical cups of water start at 80 °C. After ten minutes, temperatures are: A 61 °C, B 69 °C, C 65 °C. Which cup has the lowest mean cooling rate?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "B",
+            "cup B"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Temperature falls are 19, 11 and 15 °C; B has the smallest fall in the same time.",
+          "steps": [
+            "Temperature falls are 19, 11 and 15 °C; B has the smallest fall in the same time."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Temperature falls are 19, 11 and 15 °C; B has the smallest fall in the same time."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "70b3958e2aafad294351d25e22f087ac912cf1be",
+      "topicId": "phys-y9-p4",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p4-qa20261205b-cooling-rate-data",
+        "conceptId": "phys-y9-p4-qa20261205b-cooling-rate-data-concept",
+        "topicId": "phys-y9-p4",
+        "topic": "Conduction and thermal insulation — Required Practical 2",
+        "format": "calculation",
+        "prompt": "A cup cools from 75 °C to 57 °C in 9 minutes. Calculate the mean cooling rate. A number on its own will be read in °C/min.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 2,
+          "units": [
+            "°C/min",
+            "degrees Celsius per minute"
+          ],
+          "tolerance": 0,
+          "working": "Temperature fall ÷ time = 18 ÷ 9 = 2 °C/min.",
+          "modelAnswer": "2 °C/min",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Temperature fall ÷ time = 18 ÷ 9 = 2 °C/min.",
+          "steps": [
+            "Temperature fall ÷ time = 18 ÷ 9 = 2 °C/min."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Temperature fall ÷ time = 18 ÷ 9 = 2 °C/min."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "70b3958e2aafad294351d25e22f087ac912cf1be",
+      "topicId": "phys-y9-p4",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p4-qa20261205b-controlled-variable",
+        "conceptId": "phys-y9-p4-qa20261205b-controlled-variable-concept",
+        "topicId": "phys-y9-p4",
+        "topic": "Conduction and thermal insulation — Required Practical 2",
+        "format": "typed_exact",
+        "prompt": "A student compares insulation thickness using identical cups and equal water volumes. One cup begins at 80 °C and another at 60 °C. Which additional variable should be kept the same?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "starting temperature",
+            "initial temperature",
+            "initial water temperature",
+            "starting water temperature"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Control initial water temperature so thickness is the independent variable.",
+          "steps": [
+            "Control initial water temperature so thickness is the independent variable."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Control initial water temperature so thickness is the independent variable."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "topicId": "phys-y9-p5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p5-qa20261205b-detector-distance",
+        "conceptId": "phys-y9-p5-qa20261205b-detector-distance-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "A student compares two faces of a Leslie cube using an infrared detector. One reading is taken at 3 cm and the other at 8 cm. Which variable has not been controlled?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "distance",
+            "detector distance",
+            "distance from the surface",
+            "distance between detector and surface"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The detector should be positioned at the same distance for a fair comparison.",
+          "steps": [
+            "The detector should be positioned at the same distance for a fair comparison."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "The detector should be positioned at the same distance for a fair comparison."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "topicId": "phys-y9-p5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p5-qa20261205b-radiation-vacuum",
+        "conceptId": "phys-y9-p5-qa20261205b-radiation-vacuum-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Energy from the Sun reaches Earth through the vacuum of space. Name the energy transfer mechanism.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "radiation",
+            "electromagnetic radiation"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Electromagnetic radiation can travel through a vacuum.",
+          "steps": [
+            "Electromagnetic radiation can travel through a vacuum."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Electromagnetic radiation can travel through a vacuum."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "topicId": "phys-y9-p5",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p5-qa20261205b-emitter-data",
+        "conceptId": "phys-y9-p5-qa20261205b-emitter-data-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Four equally hot surfaces give infrared detector readings A 0.8, B 2.6, C 1.1 and D 1.9 in the same units, with all other conditions controlled. Which surface is the strongest emitter?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "B",
+            "surface B"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "B produces the greatest detector reading.",
+          "steps": [
+            "B produces the greatest detector reading."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "B produces the greatest detector reading."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d117b255ac6dd5a360520e8aa95b7657a991af0c",
+      "topicId": "phys-y9-p6",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p6-qa20261205b-find-temperature-rise",
+        "conceptId": "phys-y9-p6-qa20261205b-find-temperature-rise-concept",
+        "topicId": "phys-y9-p6",
+        "topic": "Specific heat capacity — AQA Required Practical 1",
+        "format": "calculation",
+        "prompt": "A 0.80 kg block with specific heat capacity 500 J/kg°C absorbs 6000 J with negligible losses. Calculate its temperature rise. A number on its own will be read in °C.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 15,
+          "units": [
+            "°C",
+            "degrees Celsius"
+          ],
+          "tolerance": 0,
+          "working": "ΔT = E/(mc) = 6000/(0.80 × 500) = 15 °C.",
+          "modelAnswer": "15 °C",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "ΔT = E/(mc) = 6000/(0.80 × 500) = 15 °C.",
+          "steps": [
+            "ΔT = E/(mc) = 6000/(0.80 × 500) = 15 °C."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "ΔT = E/(mc) = 6000/(0.80 × 500) = 15 °C."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d117b255ac6dd5a360520e8aa95b7657a991af0c",
+      "topicId": "phys-y9-p6",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p6-qa20261205b-find-mass",
+        "conceptId": "phys-y9-p6-qa20261205b-find-mass-concept",
+        "topicId": "phys-y9-p6",
+        "topic": "Specific heat capacity — AQA Required Practical 1",
+        "format": "calculation",
+        "prompt": "A substance of specific heat capacity 400 J/kg°C absorbs 2400 J as its temperature rises by 12 °C. Calculate its mass. A number on its own will be read in kg.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.5,
+          "units": [
+            "kg",
+            "kilograms"
+          ],
+          "tolerance": 0,
+          "working": "m = E/(cΔT) = 2400/(400 × 12) = 0.5 kg.",
+          "modelAnswer": "0.5 kg",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "m = E/(cΔT) = 2400/(400 × 12) = 0.5 kg.",
+          "steps": [
+            "m = E/(cΔT) = 2400/(400 × 12) = 0.5 kg."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "m = E/(cΔT) = 2400/(400 × 12) = 0.5 kg."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "d117b255ac6dd5a360520e8aa95b7657a991af0c",
+      "topicId": "phys-y9-p6",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p6-qa20261205b-energy-loss-bias",
+        "conceptId": "phys-y9-p6-qa20261205b-energy-loss-bias-concept",
+        "topicId": "phys-y9-p6",
+        "topic": "Specific heat capacity — AQA Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "During a specific heat capacity experiment, some electrical energy heats the surroundings instead of the block. If all electrical energy is used in E/(mΔT), will the calculated specific heat capacity be too high or too low?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "too high",
+            "high",
+            "overestimated"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The numerator includes energy not absorbed by the block, so the calculated value is too high.",
+          "steps": [
+            "The numerator includes energy not absorbed by the block, so the calculated value is too high."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "The numerator includes energy not absorbed by the block, so the calculated value is too high."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "c5d042358071ddaba1d13fa5477a40726cc98c11",
+      "topicId": "phys-y9-p7",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p7-qa20261205b-deposition",
+        "conceptId": "phys-y9-p7-qa20261205b-deposition-concept",
+        "topicId": "phys-y9-p7",
+        "topic": "Changes of state",
+        "format": "typed_exact",
+        "prompt": "Water vapour forms ice directly on a surface without becoming liquid. Name the change of state.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "deposition"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Gas to solid without passing through the liquid state is deposition.",
+          "steps": [
+            "Gas to solid without passing through the liquid state is deposition."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Gas to solid without passing through the liquid state is deposition."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "c5d042358071ddaba1d13fa5477a40726cc98c11",
+      "topicId": "phys-y9-p7",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p7-qa20261205b-sublimation",
+        "conceptId": "phys-y9-p7-qa20261205b-sublimation-concept",
+        "topicId": "phys-y9-p7",
+        "topic": "Changes of state",
+        "format": "typed_exact",
+        "prompt": "Solid carbon dioxide changes directly into gas. Name the change of state.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "sublimation"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Solid to gas without passing through the liquid state is sublimation.",
+          "steps": [
+            "Solid to gas without passing through the liquid state is sublimation."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Solid to gas without passing through the liquid state is sublimation."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "68c2fef0126a566a0c39455ec46512416fa8084b",
+      "topicId": "phys-y9-p9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p9-qa20261205b-latent-find-mass",
+        "conceptId": "phys-y9-p9-qa20261205b-latent-find-mass-concept",
+        "topicId": "phys-y9-p9",
+        "topic": "Specific latent heat",
+        "format": "calculation",
+        "prompt": "A substance with specific latent heat of fusion 120000 J/kg absorbs 30000 J while melting at constant temperature. Calculate the mass melted. A number on its own will be read in kg.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.25,
+          "units": [
+            "kg",
+            "kilograms"
+          ],
+          "tolerance": 0,
+          "working": "m = E/L = 30000/120000 = 0.25 kg.",
+          "modelAnswer": "0.25 kg",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "m = E/L = 30000/120000 = 0.25 kg.",
+          "steps": [
+            "m = E/L = 30000/120000 = 0.25 kg."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "m = E/L = 30000/120000 = 0.25 kg."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "68c2fef0126a566a0c39455ec46512416fa8084b",
+      "topicId": "phys-y9-p9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p9-qa20261205b-heating-plateau-power",
+        "conceptId": "phys-y9-p9-qa20261205b-heating-plateau-power-concept",
+        "topicId": "phys-y9-p9",
+        "topic": "Specific latent heat",
+        "format": "calculation",
+        "prompt": "A 100 W heater melts a pure solid for 200 s at constant temperature with negligible losses. Calculate the energy transferred during melting. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 20000,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "E = Pt = 100 × 200 = 20000 J.",
+          "modelAnswer": "20000 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "E = Pt = 100 × 200 = 20000 J.",
+          "steps": [
+            "E = Pt = 100 × 200 = 20000 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "E = Pt = 100 × 200 = 20000 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "68c2fef0126a566a0c39455ec46512416fa8084b",
+      "topicId": "phys-y9-p9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p9-qa20261205b-plateau-duration",
+        "conceptId": "phys-y9-p9-qa20261205b-plateau-duration-concept",
+        "topicId": "phys-y9-p9",
+        "topic": "Specific latent heat",
+        "format": "calculation",
+        "prompt": "A 0.20 kg solid has specific latent heat of fusion 150000 J/kg. A 60 W heater melts it with negligible energy losses. Calculate the time spent melting. A number on its own will be read in s.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 500,
+          "units": [
+            "s",
+            "seconds"
+          ],
+          "tolerance": 0,
+          "working": "t = mL/P = 0.20 × 150000/60 = 500 s.",
+          "modelAnswer": "500 s",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "t = mL/P = 0.20 × 150000/60 = 500 s.",
+          "steps": [
+            "t = mL/P = 0.20 × 150000/60 = 500 s."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "t = mL/P = 0.20 × 150000/60 = 500 s."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1809942bc155a89b3866b4d3ee0adf014d1fcd33",
+      "topicId": "phys-y9-p10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p10-qa20261205b-evaporation-data",
+        "conceptId": "phys-y9-p10-qa20261205b-evaporation-data-concept",
+        "topicId": "phys-y9-p10",
+        "topic": "Evaporation",
+        "format": "typed_exact",
+        "prompt": "Identical open dishes initially contain 50 g of water. After one hour, A has 43 g, B 47 g and C 39 g. Which dish has the greatest mean evaporation rate?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "C",
+            "dish C"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "C loses 11 g, the greatest loss in equal time.",
+          "steps": [
+            "C loses 11 g, the greatest loss in equal time."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "C loses 11 g, the greatest loss in equal time."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1809942bc155a89b3866b4d3ee0adf014d1fcd33",
+      "topicId": "phys-y9-p10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p10-qa20261205b-mass-loss-rate",
+        "conceptId": "phys-y9-p10-qa20261205b-mass-loss-rate-concept",
+        "topicId": "phys-y9-p10",
+        "topic": "Evaporation",
+        "format": "calculation",
+        "prompt": "A dish and water have total mass 120 g at the start and 96 g after 6 hours. Calculate mean mass-loss rate. A number on its own will be read in g/h.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 4,
+          "units": [
+            "g/h",
+            "g per hour"
+          ],
+          "tolerance": 0,
+          "working": "(120 − 96)/6 = 4 g/h.",
+          "modelAnswer": "4 g/h",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "(120 − 96)/6 = 4 g/h.",
+          "steps": [
+            "(120 − 96)/6 = 4 g/h."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "(120 − 96)/6 = 4 g/h."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1809942bc155a89b3866b4d3ee0adf014d1fcd33",
+      "topicId": "phys-y9-p10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p10-qa20261205b-humidity-effect",
+        "conceptId": "phys-y9-p10-qa20261205b-humidity-effect-concept",
+        "topicId": "phys-y9-p10",
+        "topic": "Evaporation",
+        "format": "typed_exact",
+        "prompt": "Two identical wet cloths are exposed to equally warm air at the same speed. One is in air with higher relative humidity. Which humidity condition generally gives faster evaporation?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "lower humidity",
+            "low humidity",
+            "drier air"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Drier air generally maintains a larger water-vapour concentration gradient.",
+          "steps": [
+            "Drier air generally maintains a larger water-vapour concentration gradient."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Drier air generally maintains a larger water-vapour concentration gradient."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1809942bc155a89b3866b4d3ee0adf014d1fcd33",
+      "topicId": "phys-y9-p10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p10-qa20261205b-surface-area-effect",
+        "conceptId": "phys-y9-p10-qa20261205b-surface-area-effect-concept",
+        "topicId": "phys-y9-p10",
+        "topic": "Evaporation",
+        "format": "typed_exact",
+        "prompt": "Equal volumes of water are placed in a shallow wide tray and a narrow tall beaker under otherwise identical conditions. Which container will usually lose water faster?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "tray",
+            "wide tray",
+            "shallow tray",
+            "shallow wide tray"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The tray provides a larger exposed liquid surface area.",
+          "steps": [
+            "The tray provides a larger exposed liquid surface area."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "The tray provides a larger exposed liquid surface area."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1809942bc155a89b3866b4d3ee0adf014d1fcd33",
+      "topicId": "phys-y9-p10",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p10-qa20261205b-evaporative-cooling-particles",
+        "conceptId": "phys-y9-p10-qa20261205b-evaporative-cooling-particles-concept",
+        "topicId": "phys-y9-p10",
+        "topic": "Evaporation",
+        "format": "typed_exact",
+        "prompt": "During evaporation, higher-energy particles preferentially leave a liquid. Does the average kinetic energy of the remaining particles initially increase or decrease?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "decrease",
+            "decreases"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Preferential loss of higher-energy particles lowers the remaining average kinetic energy.",
+          "steps": [
+            "Preferential loss of higher-energy particles lowers the remaining average kinetic energy."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Preferential loss of higher-energy particles lowers the remaining average kinetic energy."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "be0ad4896cc6c20d72d662a9eb3730ed89f0ed76",
+      "topicId": "phys-y9-p11",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p11-qa20261205b-pressure-volume-product",
+        "conceptId": "phys-y9-p11-qa20261205b-pressure-volume-product-concept",
+        "topicId": "phys-y9-p11",
+        "topic": "Gas pressure and Boyle’s law",
+        "format": "calculation",
+        "prompt": "A fixed mass of gas at constant temperature has pressure 90 kPa and volume 80 cm³. Calculate the product pV. A number on its own will be read in kPa cm³.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 7200,
+          "units": [
+            "kPa cm³",
+            "kPa cm3"
+          ],
+          "tolerance": 0,
+          "working": "pV = 90 × 80 = 7200 kPa cm³.",
+          "modelAnswer": "7200 kPa cm³",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "pV = 90 × 80 = 7200 kPa cm³.",
+          "steps": [
+            "pV = 90 × 80 = 7200 kPa cm³."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "pV = 90 × 80 = 7200 kPa cm³."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "be0ad4896cc6c20d72d662a9eb3730ed89f0ed76",
+      "topicId": "phys-y9-p11",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p11-qa20261205b-volume-ratio",
+        "conceptId": "phys-y9-p11-qa20261205b-volume-ratio-concept",
+        "topicId": "phys-y9-p11",
+        "topic": "Gas pressure and Boyle’s law",
+        "format": "calculation",
+        "prompt": "A fixed mass of gas is compressed to one quarter of its initial volume at constant temperature. By what factor does its pressure increase?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 4,
+          "units": [],
+          "tolerance": 0,
+          "working": "p is inversely proportional to V, so pressure becomes four times as large.",
+          "modelAnswer": "4",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "p is inversely proportional to V, so pressure becomes four times as large.",
+          "steps": [
+            "p is inversely proportional to V, so pressure becomes four times as large."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "p is inversely proportional to V, so pressure becomes four times as large."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ae4ad288efe150285cbf6dd8fc7a43df6ffe8265",
+      "topicId": "phys-y9-p12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p12-qa20261205b-fixed-volume-temperature",
+        "conceptId": "phys-y9-p12-qa20261205b-fixed-volume-temperature-concept",
+        "topicId": "phys-y9-p12",
+        "topic": "Gas pressure and temperature",
+        "format": "typed_exact",
+        "prompt": "A sealed rigid gas container is warmed. Does the gas pressure usually increase or decrease?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "increase",
+            "increases"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Particles move faster and collide with the walls more often and with greater momentum change.",
+          "steps": [
+            "Particles move faster and collide with the walls more often and with greater momentum change."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Particles move faster and collide with the walls more often and with greater momentum change."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ae4ad288efe150285cbf6dd8fc7a43df6ffe8265",
+      "topicId": "phys-y9-p12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p12-qa20261205b-collision-frequency",
+        "conceptId": "phys-y9-p12-qa20261205b-collision-frequency-concept",
+        "topicId": "phys-y9-p12",
+        "topic": "Gas pressure and temperature",
+        "format": "typed_exact",
+        "prompt": "At a higher gas temperature in a rigid container, do particles generally strike the walls more or less frequently?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "more",
+            "more frequently",
+            "more often"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Higher average particle speeds increase collision frequency.",
+          "steps": [
+            "Higher average particle speeds increase collision frequency."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Higher average particle speeds increase collision frequency."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ae4ad288efe150285cbf6dd8fc7a43df6ffe8265",
+      "topicId": "phys-y9-p12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p12-qa20261205b-kelvin-conversion",
+        "conceptId": "phys-y9-p12-qa20261205b-kelvin-conversion-concept",
+        "topicId": "phys-y9-p12",
+        "topic": "Gas pressure and temperature",
+        "format": "calculation",
+        "prompt": "Convert 27 °C to kelvin, using 0 °C = 273 K. A number on its own will be read in K.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 300,
+          "units": [
+            "K",
+            "kelvin"
+          ],
+          "tolerance": 0,
+          "working": "27 + 273 = 300 K.",
+          "modelAnswer": "300 K",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "27 + 273 = 300 K.",
+          "steps": [
+            "27 + 273 = 300 K."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "27 + 273 = 300 K."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ae4ad288efe150285cbf6dd8fc7a43df6ffe8265",
+      "topicId": "phys-y9-p12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p12-qa20261205b-pressure-temperature-ratio",
+        "conceptId": "phys-y9-p12-qa20261205b-pressure-temperature-ratio-concept",
+        "topicId": "phys-y9-p12",
+        "topic": "Gas pressure and temperature",
+        "format": "calculation",
+        "prompt": "A fixed mass of ideal gas in a rigid container is warmed from 300 K to 450 K. Its initial pressure is 100 kPa. Calculate its new pressure. A number on its own will be read in kPa.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 150,
+          "units": [
+            "kPa"
+          ],
+          "tolerance": 0,
+          "working": "At constant volume p/T is constant; 100 × 450/300 = 150 kPa.",
+          "modelAnswer": "150 kPa",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "At constant volume p/T is constant; 100 × 450/300 = 150 kPa.",
+          "steps": [
+            "At constant volume p/T is constant; 100 × 450/300 = 150 kPa."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "At constant volume p/T is constant; 100 × 450/300 = 150 kPa."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "ae4ad288efe150285cbf6dd8fc7a43df6ffe8265",
+      "topicId": "phys-y9-p12",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p12-qa20261205b-absolute-temperature-use",
+        "conceptId": "phys-y9-p12-qa20261205b-absolute-temperature-use-concept",
+        "topicId": "phys-y9-p12",
+        "topic": "Gas pressure and temperature",
+        "format": "typed_exact",
+        "prompt": "When using the proportionality between pressure and absolute temperature for a fixed mass of ideal gas at constant volume, which temperature scale must be used?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "kelvin",
+            "K",
+            "kelvin scale"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Absolute temperature is measured in kelvin.",
+          "steps": [
+            "Absolute temperature is measured in kelvin."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Absolute temperature is measured in kelvin."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "987f405e616a5b6eebd42c79b40e2b60b17766e5",
+      "topicId": "phys-y9-p15",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p15-qa20261205b-find-gpe-mass",
+        "conceptId": "phys-y9-p15-qa20261205b-find-gpe-mass-concept",
+        "topicId": "phys-y9-p15",
+        "topic": "Gravitational potential energy and conversion between GPE and KE",
+        "format": "calculation",
+        "prompt": "An object gains 196 J of gravitational potential energy when raised 4 m where g = 9.8 N/kg. Calculate its mass. A number on its own will be read in kg.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 5,
+          "units": [
+            "kg",
+            "kilograms"
+          ],
+          "tolerance": 0,
+          "working": "m = ΔE/(gΔh) = 196/(9.8 × 4) = 5 kg.",
+          "modelAnswer": "5 kg",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "m = ΔE/(gΔh) = 196/(9.8 × 4) = 5 kg.",
+          "steps": [
+            "m = ΔE/(gΔh) = 196/(9.8 × 4) = 5 kg."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "m = ΔE/(gΔh) = 196/(9.8 × 4) = 5 kg."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "987f405e616a5b6eebd42c79b40e2b60b17766e5",
+      "topicId": "phys-y9-p15",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p15-qa20261205b-fall-energy-transfer",
+        "conceptId": "phys-y9-p15-qa20261205b-fall-energy-transfer-concept",
+        "topicId": "phys-y9-p15",
+        "topic": "Gravitational potential energy and conversion between GPE and KE",
+        "format": "calculation",
+        "prompt": "A 2 kg object falls 5 m where g = 9.8 N/kg. Neglect air resistance. Calculate its gain in kinetic energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 98,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Loss in gravitational potential energy = gain in kinetic energy = 2 × 9.8 × 5 = 98 J.",
+          "modelAnswer": "98 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Loss in gravitational potential energy = gain in kinetic energy = 2 × 9.8 × 5 = 98 J.",
+          "steps": [
+            "Loss in gravitational potential energy = gain in kinetic energy = 2 × 9.8 × 5 = 98 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Loss in gravitational potential energy = gain in kinetic energy = 2 × 9.8 × 5 = 98 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "987f405e616a5b6eebd42c79b40e2b60b17766e5",
+      "topicId": "phys-y9-p15",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p15-qa20261205b-gpe-reference-height",
+        "conceptId": "phys-y9-p15-qa20261205b-gpe-reference-height-concept",
+        "topicId": "phys-y9-p15",
+        "topic": "Gravitational potential energy and conversion between GPE and KE",
+        "format": "calculation",
+        "prompt": "A 3 kg object rises from a shelf 1 m above the floor to a shelf 4 m above the floor. Use g = 10 N/kg. Calculate its increase in gravitational potential energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 90,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Height change = 4 − 1 = 3 m; ΔE = 3 × 10 × 3 = 90 J.",
+          "modelAnswer": "90 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Height change = 4 − 1 = 3 m; ΔE = 3 × 10 × 3 = 90 J.",
+          "steps": [
+            "Height change = 4 − 1 = 3 m; ΔE = 3 × 10 × 3 = 90 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Height change = 4 − 1 = 3 m; ΔE = 3 × 10 × 3 = 90 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1364aa4776458737ab72b1b279b72f0f74cad522",
+      "topicId": "phys-y9-p16",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p16-qa20261205b-spring-gradient",
+        "conceptId": "phys-y9-p16-qa20261205b-spring-gradient-concept",
+        "topicId": "phys-y9-p16",
+        "topic": "Springs, force and Hooke’s law — AQA Required Practical 6",
+        "format": "calculation",
+        "prompt": "A force–extension graph for a spring passes through the origin and the point (0.050 m, 15 N). Calculate the spring constant. A number on its own will be read in N/m.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 300,
+          "units": [
+            "N/m",
+            "N m−1"
+          ],
+          "tolerance": 0,
+          "working": "The gradient of force against extension is k = 15/0.050 = 300 N/m.",
+          "modelAnswer": "300 N/m",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The gradient of force against extension is k = 15/0.050 = 300 N/m.",
+          "steps": [
+            "The gradient of force against extension is k = 15/0.050 = 300 N/m."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "The gradient of force against extension is k = 15/0.050 = 300 N/m."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1364aa4776458737ab72b1b279b72f0f74cad522",
+      "topicId": "phys-y9-p16",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p16-qa20261205b-spring-length",
+        "conceptId": "phys-y9-p16-qa20261205b-spring-length-concept",
+        "topicId": "phys-y9-p16",
+        "topic": "Springs, force and Hooke’s law — AQA Required Practical 6",
+        "format": "calculation",
+        "prompt": "An unstretched spring is 12 cm long. Under a force its length is 17 cm. Calculate its extension in metres. A number on its own will be read in m.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.05,
+          "units": [
+            "m",
+            "metres",
+            "meters"
+          ],
+          "tolerance": 0,
+          "working": "Extension = 17 − 12 = 5 cm = 0.05 m.",
+          "modelAnswer": "0.05 m",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Extension = 17 − 12 = 5 cm = 0.05 m.",
+          "steps": [
+            "Extension = 17 − 12 = 5 cm = 0.05 m."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Extension = 17 − 12 = 5 cm = 0.05 m."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1714d7179c9eca09bfa74ffcc66baf4c80f44a6a",
+      "topicId": "phys-y9-p17",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p17-qa20261205b-find-extension",
+        "conceptId": "phys-y9-p17-qa20261205b-find-extension-concept",
+        "topicId": "phys-y9-p17",
+        "topic": "Elastic potential energy",
+        "format": "calculation",
+        "prompt": "A spring with k = 100 N/m stores 2 J of elastic potential energy. Calculate its extension. A number on its own will be read in m.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.2,
+          "units": [
+            "m",
+            "metres",
+            "meters"
+          ],
+          "tolerance": 0,
+          "working": "e = √(2E/k) = √(4/100) = 0.2 m.",
+          "modelAnswer": "0.2 m",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "e = √(2E/k) = √(4/100) = 0.2 m.",
+          "steps": [
+            "e = √(2E/k) = √(4/100) = 0.2 m."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "e = √(2E/k) = √(4/100) = 0.2 m."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1714d7179c9eca09bfa74ffcc66baf4c80f44a6a",
+      "topicId": "phys-y9-p17",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p17-qa20261205b-extension-ratio",
+        "conceptId": "phys-y9-p17-qa20261205b-extension-ratio-concept",
+        "topicId": "phys-y9-p17",
+        "topic": "Elastic potential energy",
+        "format": "calculation",
+        "prompt": "A spring obeying Hooke's law is stretched to three times its original extension. By what factor does its stored elastic potential energy increase?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 9,
+          "units": [],
+          "tolerance": 0,
+          "working": "E is proportional to e²; 3² = 9.",
+          "modelAnswer": "9",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "E is proportional to e²; 3² = 9.",
+          "steps": [
+            "E is proportional to e²; 3² = 9."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "E is proportional to e²; 3² = 9."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1714d7179c9eca09bfa74ffcc66baf4c80f44a6a",
+      "topicId": "phys-y9-p17",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p17-qa20261205b-energy-change",
+        "conceptId": "phys-y9-p17-qa20261205b-energy-change-concept",
+        "topicId": "phys-y9-p17",
+        "topic": "Elastic potential energy",
+        "format": "calculation",
+        "prompt": "A spring with k = 200 N/m is stretched from an extension of 0.10 m to 0.20 m. Calculate the increase in elastic potential energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 3,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Initial E = 1 J, final E = 4 J, increase = 3 J.",
+          "modelAnswer": "3 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Initial E = 1 J, final E = 4 J, increase = 3 J.",
+          "steps": [
+            "Initial E = 1 J, final E = 4 J, increase = 3 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Initial E = 1 J, final E = 4 J, increase = 3 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "4cd90778e1c824437ceb50ea1654216ad0318d34",
+      "topicId": "phys-y9-p18",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p18-qa20261205b-wasted-energy",
+        "conceptId": "phys-y9-p18-qa20261205b-wasted-energy-concept",
+        "topicId": "phys-y9-p18",
+        "topic": "Efficiency",
+        "format": "calculation",
+        "prompt": "A device receives 500 J and transfers 375 J usefully. Calculate the wasted energy. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 125,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Wasted energy = 500 − 375 = 125 J.",
+          "modelAnswer": "125 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Wasted energy = 500 − 375 = 125 J.",
+          "steps": [
+            "Wasted energy = 500 − 375 = 125 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Wasted energy = 500 − 375 = 125 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "4cd90778e1c824437ceb50ea1654216ad0318d34",
+      "topicId": "phys-y9-p18",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p18-qa20261205b-input-from-efficiency",
+        "conceptId": "phys-y9-p18-qa20261205b-input-from-efficiency-concept",
+        "topicId": "phys-y9-p18",
+        "topic": "Efficiency",
+        "format": "calculation",
+        "prompt": "A machine is 80% efficient and provides 240 J of useful output. Calculate its total energy input. A number on its own will be read in J.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 300,
+          "units": [
+            "J",
+            "joules"
+          ],
+          "tolerance": 0,
+          "working": "Input = 240/0.80 = 300 J.",
+          "modelAnswer": "300 J",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Input = 240/0.80 = 300 J.",
+          "steps": [
+            "Input = 240/0.80 = 300 J."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Input = 240/0.80 = 300 J."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "4cd90778e1c824437ceb50ea1654216ad0318d34",
+      "topicId": "phys-y9-p18",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p18-qa20261205b-useful-power",
+        "conceptId": "phys-y9-p18-qa20261205b-useful-power-concept",
+        "topicId": "phys-y9-p18",
+        "topic": "Efficiency",
+        "format": "calculation",
+        "prompt": "A motor takes in 250 W and is 60% efficient. Calculate its useful output power. A number on its own will be read in W.",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 150,
+          "units": [
+            "W",
+            "watts"
+          ],
+          "tolerance": 0,
+          "working": "Useful power = 250 × 0.60 = 150 W.",
+          "modelAnswer": "150 W",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Useful power = 250 × 0.60 = 150 W.",
+          "steps": [
+            "Useful power = 250 × 0.60 = 150 W."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "Useful power = 250 × 0.60 = 150 W."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter the final numerical answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "4cd90778e1c824437ceb50ea1654216ad0318d34",
+      "topicId": "phys-y9-p18",
+      "academicQA": "AUTHOR_CHECKED_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "question": {
+        "id": "phys-y9-p18-qa20261205b-compare-efficiency",
+        "conceptId": "phys-y9-p18-qa20261205b-compare-efficiency-concept",
+        "topicId": "phys-y9-p18",
+        "topic": "Efficiency",
+        "format": "typed_exact",
+        "prompt": "Machine A transfers 45 J usefully from 60 J input. Machine B transfers 72 J usefully from 100 J input. Which machine is more efficient?",
+        "difficulty": 3,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "A",
+            "machine A"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A = 75%; B = 72%; A is more efficient.",
+          "steps": [
+            "A = 75%; B = 72%; A is more efficient."
+          ],
+          "commonError": "Check the requested quantity, conditions and units.",
+          "remember": "A = 75%; B = 72%; A is more efficient."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    }
+  ]
+}
