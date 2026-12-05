@@ -23,6 +23,7 @@ jobs:
         run: |
           node --check scripts/audit-daily-question-inventory-20261205.mjs
           node scripts/audit-daily-question-inventory-20261205.mjs daily-coverage-output
+          node scripts/render-daily-coverage-dashboard-20261205.mjs daily-coverage-output
           cat daily-coverage-output/summary.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
