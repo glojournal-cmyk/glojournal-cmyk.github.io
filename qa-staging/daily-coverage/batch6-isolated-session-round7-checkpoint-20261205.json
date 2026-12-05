@@ -1,0 +1,32 @@
+{
+  "round": 7,
+  "sourcePackageSHA256": "c2962c953b8f131a2c2f2e309019e4b1397e57926139b9ee08b99d114797fcd8",
+  "bridgeCommit": "e125099afefa5b51d38a0d739b709e695be51db8",
+  "deliveryZIP_SHA256": "8fc35b10fa65ff035762f148ba768cf307b3c9e4b5bab762f406e22e2afceda6",
+  "node": {
+    "rules": 2886,
+    "assets": 107,
+    "attempts": 5772,
+    "sessions": 580,
+    "checkpointRestores": 1160,
+    "additionalBoundaryChecks": 9,
+    "failures": 0,
+    "credit": 0
+  },
+  "browser": {
+    "environment": "Real Chromium offline DOM with simulated local file fetch and SHA transport; no HTTP origin, WebKit or physical iPad acceptance",
+    "cases": 20,
+    "ruleKinds": 9,
+    "checkpointDownloadReopenUpload": true,
+    "storageAccesses": 0,
+    "pageErrors": 0
+  },
+  "productionImport": false,
+  "newDailyEligible": 0,
+  "release": "HOLD",
+  "limitations": [
+    "Full UI and actual data in companion ZIP, not deployed; audit bridge source in branch.",
+    "Browser DOM harness is not real-origin storage or PWA acceptance.",
+    "No final marks, partial credit or automatic Daily release. Academic and curriculum signoff still required."
+  ]
+}
