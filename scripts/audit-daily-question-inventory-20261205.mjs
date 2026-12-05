@@ -398,8 +398,19 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
 
  // Keep the original scenario denominator and release status until human
  // scope/marking policy and the actual UI have been verified.
+ const {integrateMarkingEvidence}=await import('../qa-staging/daily-coverage/marking-evidence-intake-20261205.mjs');
+ const linked=integrateMarkingEvidence({inventory:combinedInventory,extended,repairs,plan:repairPlan,hash,markerVersions:['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(path=>({path,sha256:sha(fs.readFileSync(path))})),guardVersion:sha(fs.readFileSync('qa-staging/daily-coverage/science-denial-guard-20261205.mjs')),repairVersion:hash(['qa-staging/daily-coverage/remaining-130-repair-plan-20261205.json','qa-staging/daily-coverage/remaining-130-rehearsal-20261205.mjs'].map(path=>sha(fs.readFileSync(path))))});
+ save('exact-marking-evidence-ledger.json',linked.records);save('exact-marking-evidence-summary.json',linked.summary);
+ console.log('MARKING_EVIDENCE_LINKED '+JSON.stringify(linked.summary));
+ if(linked.summary.linked!==2315||linked.summary.release!==0)throw Error('Evidence binding failure');
  const verifiedNumeric=new Set(markingReview.numericPass.map(rowKey));
- const sim=runCoverageSimulation({...options,inventory:combinedInventory.map(r=>verifiedNumeric.has(rowKey(r))?{...r,scenarioNumericVerified:true}:r),resolvedVersions:versionReview.resolved});
+ const sim=runCoverageSimulation({...options,inventory:linked.rows.map(r=>verifiedNumeric.has(rowKey(r))?{...r,scenarioNumericVerified:true}:r),resolvedVersions:versionReview.resolved});
+ const registerByKey=new Map(sim.register.map(r=>[rowKey(r),r]));
+ const linkedRoutes=linked.records.filter(r=>r.scenarioOnlyRoutes.length).map(r=>({id:r.id,format:r.format,subject:r.subject,year:r.year,scenarioRoutes:registerByKey.get(rowKey(r))?.scenarioRoutes||[],release:'HOLD'}));
+ const routed=linkedRoutes.filter(r=>r.scenarioRoutes.includes('standard'));
+ if(routed.some(r=>r.scenarioRoutes.length!==1)||sim.register.some(r=>r.dailyEligible))throw Error('Recognition or release policy breach');
+ save('structured-evidence-route-audit.json',linkedRoutes);
+ console.log('LINKED_ROUTES '+JSON.stringify({eligibleForHypotheticalStandard:routed.length,byFormat:countBy(routed,r=>r.format),notRouted:linkedRoutes.length-routed.length,release:0}));
 
  save('daily-eligibility-register.json',sim.register);
  save('daily-coverage-simulation.json',sim.summary);
