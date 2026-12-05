@@ -39,6 +39,11 @@ try{
  const card=page.locator('[data-question-id]').first();
  await card.waitFor();
  assert.match(await card.innerText(),/Question\s+1\s*\/\s*10/);
+ await page.getByText('are offered as extra practice',{exact:false}).waitFor();
+ assert.match(await page.getByText('are offered as extra practice',{exact:false}).innerText(),
+  /other uncredited Year 8 french questions are offered as extra practice\. They do not count towards making up this missed date\./);
+ assert.equal(await page.getByText('may be used for this missed date',{exact:false}).count(),0);
+
  const today=()=>page.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,!!t.done]));
  const before=await today(),answered=new Set();
  // #306 rule (accepted for all dates): Recovery replay credits only answers that match the
