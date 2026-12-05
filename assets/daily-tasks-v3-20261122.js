@@ -1,4 +1,5 @@
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
+import {standardRotationContext,chooseRotatingStandard,reserveStandardPick} from './daily-v3-standard-rotation-20261205.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
@@ -347,15 +348,14 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     blocked(id,'Supply unavailable · '+id,V3_TASK_SPEC.find(e=>e[0]===id)?.[1]||10,8,'Existing planner source unavailable.',day);
   const reserved=new Set(['y8-standard-a','y8-mastery-a','y8-mastery-b','due-review','year9-light']
     .map(id=>old.get(id)?.assignedTopic).filter(Boolean));
-  const lastB=lastStandardUse(state,'y8-standard-b');
-  const stdB=(manifest.year9Standard||[]).flatMap(e=>
-    chooseApprovedTopic([e],state,9,e.subject,10,reserved)?[e]:[])
-    .sort((a,b)=>(lastB.get(a.topicId)||'').localeCompare(lastB.get(b.topicId)||'')||a.topicId.localeCompare(b.topicId))[0];
-  if(stdB)reserved.add(stdB.topicId);
-  const languagePicks={};
-  for(const s of ['latin','french']){
-    languagePicks[s]=chooseApprovedTopic(manifest.languageGrammar?.[s],state,8,s,5,reserved,lastStandardUse(state,'languages-standard',s));
-    if(languagePicks[s])reserved.add(languagePicks[s].topicId);
+  const rotation=standardRotationContext(state);
+  const standardPick=chooseRotatingStandard(manifest.year9Standard,rotation,10,reserved,lastStandardUse(state,'y8-standard-b'),9);
+  const stdB=standardPick?.entry;
+  if(stdB){reserved.add(stdB.topicId);reserveStandardPick(rotation,standardPick);}
+  const languagePicks={},languageGroups={};
+  for(const subject of ['latin','french']){
+    const pick=chooseRotatingStandard(manifest.languageGrammar?.[subject],rotation,5,reserved,lastStandardUse(state,'languages-standard',subject),8,subject);
+    if(pick){languagePicks[subject]=pick.entry;languageGroups[subject]=pick.groups;reserved.add(pick.entry.topicId);reserveStandardPick(rotation,pick);}
   }
   const languageReady=languagePicks.latin&&languagePicks.french;
   const language=languageReady?tagged({
@@ -364,8 +364,8 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     target:10,progress:0,done:false,xp:15,
     languageSplit:Object.fromEntries(['latin','french'].map(s=>[s,{
       subject:s,topicId:languagePicks[s].topicId,year:8,target:5,
-      approvedQuestionIds:distinctApprovedConcepts(languagePicks[s],state).slice(0,5).map(g=>g.ids[0]),
-      approvedConceptByQuestion:Object.fromEntries(distinctApprovedConcepts(languagePicks[s],state).slice(0,5).map(g=>[g.ids[0],g.conceptId]))
+      approvedQuestionIds:languageGroups[s].map(g=>g.ids[0]),
+      approvedConceptByQuestion:Object.fromEntries(languageGroups[s].map(g=>[g.ids[0],g.conceptId]))
     }])),
     href:'/study/languages/standard/?latin='+encodeURIComponent(languagePicks.latin.topicId)+
       '&french='+encodeURIComponent(languagePicks.french.topicId)
@@ -373,12 +373,12 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     'Academic QA: two taught, approved five-concept grammar pools are required. No automatic credit.',day);
   const standardB=stdB?tagged({
     id:'y8-standard-b',title:'Standard B · Year 9 · '+(stdB.title||stdB.topicId),
-    detail:'Ten distinct Academic-QA-approved Year 9 concepts.',
+    detail:'Ten approved Year 9 concepts: new concepts first, spaced successful revisits when needed.',
     href:'/study/'+stdB.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(stdB.topicId),
     target:10,progress:0,xp:15,assignedSubject:stdB.subject,
     assignedTopic:stdB.topicId,assignedLabel:stdB.title||stdB.topicId,assignedYear:9,
-    approvedQuestionIds:distinctApprovedConcepts(stdB,state).slice(0,10).map(g=>g.ids[0]),
-    approvedConceptByQuestion:Object.fromEntries(distinctApprovedConcepts(stdB,state).slice(0,10).map(g=>[g.ids[0],g.conceptId]))
+    approvedQuestionIds:standardPick.groups.map(g=>g.ids[0]),
+    approvedConceptByQuestion:Object.fromEntries(standardPick.groups.map(g=>[g.ids[0],g.conceptId]))
   },day):blocked('y8-standard-b','Standard B · Year 9',10,9,
     'Year 9 question supply: fewer than ten independently approved taught concepts. No Year 8 substitution.',day);
   const mathBank=(manifest.maths||[]).filter(q=>validateMathQuestion(q).valid);
