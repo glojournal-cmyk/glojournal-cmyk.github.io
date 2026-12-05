@@ -38,7 +38,7 @@ export function classifyEligibility(rows,evidence=[],{resolvedSources=[],conflic
 }
 // Explicit scope groups only; never mix subject/year or invent an approval.
 // A learner can see different variants on later days; concepts cannot repeat across today's slots.
-export function selectDaily(pool,slot,{day,history={},usedIds=[],usedConcepts=[]}={}){
+export function selectDaily(pool,slot,{day,history={},usedIds=[],usedConcepts=[],rotation='legacy'}={}){
  if(!validDay(day)||!slot||!SUBJECTS.has(slot.subject)||![7,8,9].includes(slot.year)||!ROUTES.has(slot.route)||!Number.isInteger(slot.target)||slot.target<1||!Array.isArray(slot.topicIds)||!slot.topicIds.length)throw Error('Invalid daily slot');
  const ids=new Set(usedIds), concepts=new Set(usedConcepts),topics=new Set(slot.topicIds);
  const candidates=pool.filter(r=>r.eligibility==='ELIGIBLE'&&r.approvedRoutes.includes(slot.route)&&r.subject===slot.subject&&r.year===slot.year&&topics.has(r.topicId)&&!ids.has(r.id)&&!concepts.has(concept(r))&&history[r.id]?.lastDay!==day);
@@ -47,9 +47,26 @@ export function selectDaily(pool,slot,{day,history={},usedIds=[],usedConcepts=[]
  const attempted=r=>Number(history[r.id]?.attempts)||0;
  const last=r=>history[r.id]?.lastDay||'';
  const filtered=candidates.filter(r=>slot.route==='due'?due(r):slot.route==='weakness'?wrong(r)&&due(r):!wrong(r)||due(r));
- // For ordinary slots, due mistakes first, then unseen, then least used; review slots are due-only.
- filtered.sort((a,b)=>Number(wrong(b)&&due(b))-Number(wrong(a)&&due(a))||Number(due(b))-Number(due(a))||attempted(a)-attempted(b)||last(a).localeCompare(last(b))||a.id.localeCompare(b.id));
+ // Cache ranks once per candidate. Review routes retain due-only semantics.
+ const review=slot.route==='due'||slot.route==='weakness';
+ if(!['legacy','coverage'].includes(rotation))throw Error('Invalid rotation policy');
+ const ranked=filtered.map(r=>({r,due:due(r),wrong:wrong(r),attempts:attempted(r),last:last(r),dueDay:history[r.id]?.dueDay||''}));
+ const tie=(a,b)=>a.attempts-b.attempts||a.last.localeCompare(b.last)||a.r.id.localeCompare(b.r.id);
+ const oldRank=(a,b)=>Number(b.wrong&&b.due)-Number(a.wrong&&a.due)||Number(b.due)-Number(a.due)||tie(a,b);
  const selected=[];
- for(const r of filtered){if(ids.has(r.id)||concepts.has(concept(r)))continue;selected.push(r);ids.add(r.id);concepts.add(concept(r));if(selected.length===slot.target)break;}
+ const append=(rows,limit=slot.target)=>{
+  let n=0;
+  for(const {r} of rows){if(selected.length>=slot.target||n>=limit)break;if(ids.has(r.id)||concepts.has(concept(r)))continue;selected.push(r);ids.add(r.id);concepts.add(concept(r));n++;}
+ };
+ if(rotation==='legacy')append(ranked.sort(oldRank));
+ else if(review)append(ranked.sort((a,b)=>Number(b.wrong)-Number(a.wrong)||a.dueDay.localeCompare(b.dueDay)||tie(a,b)));
+ else{
+  // Reserve a bounded portion for overdue wrong answers; do not let repeated
+  // correct reviews consume the entire ordinary learning allocation.
+  const repairs=ranked.filter(a=>a.wrong&&a.due).sort((a,b)=>a.dueDay.localeCompare(b.dueDay)||tie(a,b));
+  append(repairs,Math.max(1,Math.floor(slot.target*.2)));
+  append(ranked.filter(a=>a.attempts===0).sort(tie));
+  append(ranked.filter(a=>a.attempts>0).sort(oldRank));
+ }
  return {selected,completeSupply:selected.length===slot.target,shortfall:slot.target-selected.length,usedIds:[...ids],usedConcepts:[...concepts]};
 }
