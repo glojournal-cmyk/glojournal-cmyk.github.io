@@ -39,6 +39,10 @@ function add(q,ctx,source,kind){
  row.presentationSHA256=hash({prompt,stimulus,options:q.options??q.choices??null,diagram:q.diagram??null,format});
  row.markingSHA256=hash({answerCore,answerSupport:q.answerSupport??null,gradingRequires:q.gradingRequires??null});
  row.hasMarking=marking!=null;
+ row.reviewOnly=q.answer?.reviewOnly===true||q.answer?.practiceFeedbackOnly===true||q.reviewOnly===true||q.practiceFeedbackOnly===true;
+ row.guided=q.guided===true||q.assisted===true||q.counts_as_independent===false||q.gameplay?.eligibleForOrdinaryPlay===false;
+ row.finiteKey=Array.isArray(q.answer?.accepted)&&q.answer.accepted.length>0&&q.answer.accepted.every(a=>typeof a==='string'&&a.trim());
+ row.vocabTerm=q._vocabTerm||null;
  row.scopeSHA256=hash({subject,year,topic,concept:row.conceptId});
  row.policySHA256=hash({status,formal:row.formal,active:row.active});
  row.promptSample=typeof prompt==='string'?prompt.slice(0,240):null;
@@ -304,3 +308,22 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  if(batchChecks.status!==0||batchSummary.unmappedCandidates!==0)throw Error('Batch6 intake regression failed');
  // Persist actual evidence for future review, but fail if anything was released.
  if(intakeSummary.newlyReleased!==0)throw Error('Unintended release from historical intake');
+
+ // Audit-only source expansion: add real generated Year 9 vocabulary variants,
+ // keeping these separate from the previously reported source-occurrence totals.
+ const {year9DailyVocabulary}=await import('../assets/daily-vocab-y9-20261021.js');
+ const genVocab=[];
+ for(const subject of ['latin','french']){
+  for(const q of year9DailyVocabulary(subject)){
+   const source='assets/daily-vocab-y9-20261021.js';
+   genVocab.push({id:q.id,subject,year:9,topicId:q.topicId,conceptId:q.conceptId,kind:'generated-y9-vocab',source,sourceSHA256:sha(fs.readFileSync(source)),payloadSHA256:hash(q),format:q.format,status:q.status,formal:q.formal===true,active:true,finiteKey:q.answer?.accepted?.length>0,hasMarking:true,reviewOnly:false,guided:false,vocabCandidate:true,vocabTerm:q._vocabTerm,routeStatus:'GENERATED_Y9_VOCAB_NOT_TAUGHT_VERIFIED'});
+  }
+ }
+ save('generated-year9-vocabulary.json',genVocab);
+ const {runCoverageSimulation}=await import('../qa-staging/daily-coverage/coverage-simulation-20261205.mjs');
+ const sim=runCoverageSimulation({inventory:[...inventory,...genVocab],exactReview:intakeEvidence,conflicts,scopeOpen:[...scopeOpen]});
+ save('daily-eligibility-register.json',sim.register);
+ save('daily-coverage-simulation.json',sim.summary);
+ save('daily-coverage-unreached.json',sim.unreached);
+ save('daily-coverage-topics.json',sim.topics);
+ console.log('COVERAGE_SIMULATION '+JSON.stringify(sim.summary));
