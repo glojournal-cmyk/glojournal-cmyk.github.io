@@ -349,6 +349,39 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  const markingReview=auditMarkingRules({targetRows:combinedInventory.filter(r=>markingTargets.has(rowKey(r))),payloads,markers,existingCases:probes});
  save('complex-marking-audit.json',markingReview.rows);save('complex-marking-audit-summary.json',markingReview.summary);
  console.log('COMPLEX_MARKING_AUDIT '+JSON.stringify(markingReview.summary));
+ // Compare identical probes first, then extend route coverage and correct the
+ // unit-in-prompt test assumption. No new candidate approval from a guard.
+ const {guardScienceMarker}=await import('../qa-staging/daily-coverage/science-denial-guard-20261205.mjs');
+ const guardedMarkers=markers.map(guardScienceMarker);
+ const guardTests=spawnSync(process.execPath,['--test','qa-staging/daily-coverage/science-denial-guard-20261205.test.mjs'],{encoding:'utf8',timeout:60000});
+ save('science-guard-unit-tests.json',{exitCode:guardTests.status,stdout:guardTests.stdout,stderr:guardTests.stderr});
+ if(guardTests.status!==0)throw Error('Guard fixture failed: '+guardTests.stdout+' '+guardTests.stderr);
+ const guardedRegression=spawnSync(process.execPath,['tests/academic-qa-open-405-20261130.mjs'],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024,env:{...process.env,LUX_AUDIT_GUARDED_MARKERS:'1'}});
+ const guardedRegressionReport={exitCode:guardedRegression.status,stdout:guardedRegression.stdout,stderr:guardedRegression.stderr};
+ save('science-guard-existing-regression.json',guardedRegressionReport);
+ console.log('GUARDED_REGRESSION '+JSON.stringify({exitCode:guardedRegression.status,stdout:guardedRegression.stdout.slice(-2000),stderr:guardedRegression.stderr.slice(-4000)}));
+ const targetRows=combinedInventory.filter(r=>markingTargets.has(rowKey(r)));
+ const guardReview=auditMarkingRules({targetRows,payloads,markers:guardedMarkers,existingCases:probes});
+ save('guarded-marking-same-probes.json',guardReview.rows);
+ const paired=markingReview.rows.flatMap((row,i)=>{
+  const next=guardReview.rows[i];if(rowKey(row)!==rowKey(next)||row.trials.length!==next.trials.length)throw Error('Unaligned guard comparison');
+  return row.trials.map((t,j)=>({id:row.id,old:t,new:next.trials[j]}));
+ });
+ const newlyPassing=paired.filter(p=>!p.old.pass&&p.new.pass);
+ const newlyFailing=paired.filter(p=>p.old.pass&&!p.new.pass);
+ const deferred=paired.filter(p=>!p.old.reviewOnly&&p.new.reviewOnly);
+ const guardSummary={baseline:markingReview.summary,guarded:guardReview.summary,newlyPassingProbes:newlyPassing.length,newlyFailingProbes:newlyFailing.length,newlyPassingIds:new Set(newlyPassing.map(p=>p.id)).size,newlyDeferredProbes:deferred.length,newlyDeferredIds:new Set(deferred.map(p=>p.id)).size,guardRegressionExit:guardedRegression.status,guardFixturesExit:guardTests.status,scope:'Explicit denial held for review; no automatic marks, no full semantic repair'};
+ save('science-guard-comparison.json',guardSummary);save('science-guard-changed-probes.json',paired.filter(p=>p.old.pass!==p.new.pass||p.old.reviewOnly!==p.new.reviewOnly));
+ console.log('SCIENCE_GUARD_COMPARISON '+JSON.stringify(guardSummary));
+ const extended=auditMarkingRules({targetRows,payloads,markers:guardedMarkers,existingCases:probes,unitPolicy:'schema-aware',structuredUI:true});
+ save('extended-complex-marking-audit.json',extended.rows);save('extended-complex-marking-summary.json',extended.summary);save('numeric-unit-policy.json',extended.numericPolicy);
+ const unitRows=extended.numericPolicy.filter(r=>r.unitInPrompt);
+ const structured=extended.rows.filter(r=>r.kind.startsWith('STRUCTURED_UI_'));
+ const unknown=extended.rows.filter(r=>r.outcome==='NO_EXECUTABLE_PROBE');
+ const extensionSummary={...extended.summary,unitInPromptEvidence:unitRows,structuredRows:structured.length,structuredPass:structured.filter(r=>r.outcome==='TARGETED_PROBES_PASS').length,structuredProbes:structured.reduce((n,r)=>n+r.probes,0),structuredFailures:structured.reduce((n,r)=>n+r.failures.length,0),unprobedFormats:countBy(unknown,r=>String(r.format)),unprobedSchemas:countBy(unknown,r=>r.answerKeys.join('|')||'NO_KEYS')};
+ console.log('EXTENDED_MARKING_AUDIT '+JSON.stringify(extensionSummary));
+ // Keep the original scenario denominator and release status until human
+ // scope/marking policy and the actual UI have been verified.
  const verifiedNumeric=new Set(markingReview.numericPass.map(rowKey));
  const sim=runCoverageSimulation({...options,inventory:combinedInventory.map(r=>verifiedNumeric.has(rowKey(r))?{...r,scenarioNumericVerified:true}:r),resolvedVersions:versionReview.resolved});
 
