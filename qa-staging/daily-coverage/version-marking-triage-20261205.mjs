@@ -29,6 +29,30 @@ export function reconcileVersions({inventory,idGroups,conflicts,payloads,bundleM
  }
  return {rows,resolved,summary:{differentVersionIds:rows.length,byDisposition:count(rows,r=>r.disposition),singleCoreSourceCandidates:rows.filter(r=>r.loadedCore===1).length,exactMarkerInput:rows.filter(r=>r.exactMarkerInput).length,resolvedHypothetical:resolved.length,release:0}};
 }
+// Reconstruct a legal tile arrangement from the actual finite tile multiset.
+// No answer generation, no reordering beyond the stored key.
+const tileCompact=v=>String(v).normalize('NFKC').replace(/\s+/g,'');
+const tileCompare=v=>tileCompact(v).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function reconstructTiles(tiles,key){
+ if(!Array.isArray(tiles)||!tiles.length||tiles.length>150||tiles.some(v=>typeof v!=='string'))return null;
+ const target=tileCompact(key);
+ if(tiles.map(tileCompact).join('').length!==target.length)return null;
+ const groups=new Map(),blanks=[];
+ for(const v of tiles){const t=tileCompact(v);if(!t){blanks.push(v);continue;}const a=groups.get(t)||[];a.push(v);groups.set(t,a);}
+ let visits=0;const out=[];
+ const walk=offset=>{
+  if(++visits>10000)return false;
+  if(offset===target.length)return out.length===tiles.length-blanks.length;
+  for(const [t,remaining] of groups){
+   if(!remaining.length||!target.startsWith(t,offset))continue;
+   const v=remaining.pop();out.push(v);
+   if(walk(offset+t.length))return true;
+   out.pop();remaining.push(v);
+  }
+  return false;
+ };
+ return walk(0)?[...out,...blanks]:null;
+}
 export function auditMarkingRules({targetRows,payloads,markers,existingCases,unitPolicy='legacy',structuredUI=false}){
  const rows=[],numericPass=[];
  const numericPolicy=[];
@@ -95,6 +119,34 @@ export function auditMarkingRules({targetRows,payloads,markers,existingCases,uni
     for(const k of keys){const omit={...pairs};delete omit[k];probe('',false,{pairs:omit},'missing structured selection');}
     for(const k of keys){const other=values.find(v=>v!==pairs[k]);if(other!==undefined)probe('',false,{pairs:{...pairs,[k]:other}},'wrong structured selection');}
    }
+  }
+  if(structuredUI&&q&&!trials.length&&q.format==='word_tiles'){
+   kind='WORD_TILE_RECONSTRUCTION_REQUIRED';
+   const tiles=reconstructTiles(q.stimulus?.tiles,a.accepted?.[0]);
+   if(tiles&&a.accepted?.length){
+    kind='STRUCTURED_UI_WORD_TILES';
+    const submit=(ts,yes,label)=>probe(ts.join(''),yes,{tiles:ts},label);
+    submit(tiles,true,'correct complete tile arrangement');
+    submit([],false,'empty tile arrangement');
+    const ix=tiles.findIndex(t=>/[\p{L}\p{N}]/u.test(t));
+    if(ix>=0){
+     const omitted=tiles.filter((_,i)=>i!==ix);
+     if(!a.accepted.some(v=>tileCompare(v)===tileCompare(omitted.join(''))))submit(omitted,false,'missing tile');
+    }
+    let wrong=null;
+    for(let i=0;i<tiles.length&&!wrong;i++)for(let j=i+1;j<tiles.length;j++){
+     if(tileCompare(tiles[i])===tileCompare(tiles[j]))continue;
+     const swapped=[...tiles];[swapped[i],swapped[j]]=[swapped[j],swapped[i]];
+     if(!a.accepted.some(v=>tileCompare(v)===tileCompare(swapped.join('')))){wrong=swapped;break;}
+    }
+    if(wrong)submit(wrong,false,'incorrect tile order');
+   }
+  }
+  if(structuredUI&&q&&!trials.length&&q.format==='listen_type'&&Array.isArray(a.accepted)&&a.accepted.length&&a.accepted.every(v=>typeof v==='string'&&v.trim())){
+   kind='LISTEN_TYPE_MARKER_ONLY';
+   for(const v of a.accepted)probe(v,true,{},'stored listening transcription');
+   probe('',false,{},'blank listening transcription');
+   probe('unrelated answer 987zx',false,{},'wrong listening transcription');
   }
   const failures=trials.filter(t=>!t.pass),outcome=!trials.length?'NO_EXECUTABLE_PROBE':failures.length?'PROBE_NEEDS_REVIEW':'TARGETED_PROBES_PASS';
   // Never auto-release from generated tests. Numeric tests can support a
