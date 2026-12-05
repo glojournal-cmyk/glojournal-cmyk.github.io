@@ -321,7 +321,22 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  }
  save('generated-year9-vocabulary.json',genVocab);
  const {runCoverageSimulation}=await import('../qa-staging/daily-coverage/coverage-simulation-20261205.mjs');
- const sim=runCoverageSimulation({inventory:[...inventory,...genVocab],exactReview:intakeEvidence,conflicts,scopeOpen:[...scopeOpen]});
+ const {auditVocabulary}=await import('../qa-staging/daily-coverage/audit-vocabulary-route-20261205.mjs');
+ const vocabulary=await auditVocabulary();
+ save('vocabulary-route-inventory.json',vocabulary);
+ console.log('VOCAB_ROUTE_AUDIT '+JSON.stringify(vocabulary.summary));
+ const vocabById=new Map(vocabulary.records.filter(r=>!r.generated).map(r=>[r.id,r]));
+ const updatedInventory=inventory.map(r=>{
+  if(!r.vocabCandidate)return r;
+  const v=vocabById.get(r.id);
+  return v&&v.topicId===r.topicId?{...r,conceptId:v.conceptId}:{...r,vocabSuppressed:true};
+ });
+ const generated=vocabulary.records.filter(r=>r.generated);
+ const newIds=generated.filter(r=>!genVocab.some(g=>g.id===r.id));
+ const retired=genVocab.filter(r=>!generated.some(g=>g.id===r.id));
+ console.log('VOCAB_ROUTE_CHANGE '+JSON.stringify({generatedIds:generated.length,newGeneratedIds:newIds.length,previousGeneratedNotPreferred:retired.length,nativeSuppressed:updatedInventory.filter(r=>r.vocabSuppressed).length}));
+ save('vocabulary-route-change.json',{newGeneratedIds:newIds.map(r=>r.id),previousGeneratedNotPreferred:retired.map(r=>r.id),nativeSuppressed:updatedInventory.filter(r=>r.vocabSuppressed).map(r=>r.id)});
+ const sim=runCoverageSimulation({inventory:[...updatedInventory,...generated,...retired.map(r=>({...r,vocabSuppressed:true}))],exactReview:intakeEvidence,conflicts,scopeOpen:[...scopeOpen]});
  save('daily-eligibility-register.json',sim.register);
  save('daily-coverage-simulation.json',sim.summary);
  save('daily-coverage-unreached.json',sim.unreached);
