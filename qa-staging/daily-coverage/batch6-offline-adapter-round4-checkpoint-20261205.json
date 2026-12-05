@@ -1,0 +1,68 @@
+{
+  "sourcePackageSHA256": "c2962c953b8f131a2c2f2e309019e4b1397e57926139b9ee08b99d114797fcd8",
+  "round": 4,
+  "remainingRuleTriage": {
+    "total": 41,
+    "newProvisional": 8,
+    "humanRubric": 33,
+    "ids": [
+      "BIO-Y8-V2-16-08",
+      "BIO-Y8-V2-19-23",
+      "BIO-Y8-V2-20-09",
+      "BIO-Y8-V2-20-14",
+      "BIO-Y8-V2-22-14",
+      "BIO-Y8-V2-31-14",
+      "BIO-Y8-V2-25-05",
+      "L8-R03-PROD-27"
+    ],
+    "note": "New rules require another review before formal marks."
+  },
+  "recognition": {
+    "rules": 2881,
+    "probes": 30160,
+    "failures": 0,
+    "bindingChecks": 11060
+  },
+  "actualFileRuntime": {
+    "questionHashes": 2881,
+    "figureHashes": 106,
+    "positiveNegativeProbes": 5762,
+    "failures": 0
+  },
+  "secondContentCheck": {
+    "heldTotal": 357,
+    "checked": 88,
+    "remaining": 269,
+    "groups": [
+      {
+        "prefix": "L8-24-",
+        "count": 28
+      },
+      {
+        "prefix": "L8-B6-08-",
+        "count": 30
+      },
+      {
+        "prefix": "L8-B6-33-",
+        "count": 30
+      }
+    ],
+    "allCheckedGuided": true,
+    "sourceAuthenticityVerified": false
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "isolatedPreviewWritten": true,
+    "physicalIPadVerified": false
+  },
+  "rulesFileSHA256": "c081f22912a7b1512f1f1712d2f237f16ce1b79c44beafebe3649a886a014fc2",
+  "release": "HOLD",
+  "newDailyEligible": 0,
+  "limitations": [
+    "Local Node recognition and integrity tests, not browser or production grading.",
+    "Full preview and source files in companion ZIP only; not deployed.",
+    "No formal marks, partial credit, Daily or learner state changes.",
+    "88 guided answers rechecked by AI; not source-authenticated independent-assessment approval."
+  ]
+}
