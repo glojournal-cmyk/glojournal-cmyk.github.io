@@ -76,7 +76,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-22",
       "reviewScope": "only the explicitly listed question IDs; school-topic evidence and independently checked answer keys, not the full topic",
       "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
-      "bankSourceSha": "76a4ae953da7100700af49661e32a79898c5d812",
+      "bankSourceSha": "b00444f7fee4b1a476df6a66f8544e81ee1afffb",
       "concepts": [
         {
           "conceptId": "la-y8-concept-18aug-present-person-03",
@@ -106,7 +106,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "docemus first plural",
           "expectedAnswer": "first person plural",
           "format": "mc_single",
-          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx"
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "la-y8-concept-18aug-present-person-17",
@@ -116,7 +118,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "trahitis second plural",
           "expectedAnswer": "second person plural",
           "format": "mc_single",
-          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx"
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "la-y8-concept-18aug-present-person-24",
@@ -126,7 +130,129 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "audiunt third plural",
           "expectedAnswer": "third person plural",
           "format": "mc_single",
-          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx"
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-01",
+          "ids": [
+            "la-y8-src-18aug-present-person-01"
+          ],
+          "label": "porto — model: porto (carry)",
+          "expectedAnswer": "first person singular",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-02",
+          "ids": [
+            "la-y8-src-18aug-present-person-02"
+          ],
+          "label": "portas — model: porto (carry)",
+          "expectedAnswer": "second person singular",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-04",
+          "ids": [
+            "la-y8-src-18aug-present-person-04"
+          ],
+          "label": "portamus — model: porto (carry)",
+          "expectedAnswer": "first person plural",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-05",
+          "ids": [
+            "la-y8-src-18aug-present-person-05"
+          ],
+          "label": "portatis — model: porto (carry)",
+          "expectedAnswer": "second person plural",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-06",
+          "ids": [
+            "la-y8-src-18aug-present-person-06"
+          ],
+          "label": "portant — model: porto (carry)",
+          "expectedAnswer": "third person plural",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-07",
+          "ids": [
+            "la-y8-src-18aug-present-person-07"
+          ],
+          "label": "doceo — model: doceo (teach)",
+          "expectedAnswer": "first person singular",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-09",
+          "ids": [
+            "la-y8-src-18aug-present-person-09"
+          ],
+          "label": "docet — model: doceo (teach)",
+          "expectedAnswer": "third person singular",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-11",
+          "ids": [
+            "la-y8-src-18aug-present-person-11"
+          ],
+          "label": "docetis — model: doceo (teach)",
+          "expectedAnswer": "second person plural",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-12",
+          "ids": [
+            "la-y8-src-18aug-present-person-12"
+          ],
+          "label": "docent — model: doceo (teach)",
+          "expectedAnswer": "third person plural",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-18aug-present-person-13",
+          "ids": [
+            "la-y8-src-18aug-present-person-13"
+          ],
+          "label": "traho — model: traho (drag)",
+          "expectedAnswer": "first person singular",
+          "format": "mc_single",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide: regular verbs present tense; Year 9 Grammar Pack.docx",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         }
       ]
     },
@@ -268,7 +394,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-28",
       "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
       "teacherSource": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
-      "bankSourceSha": "748a149e65339d7b8a92cd6fe19d342f9f0fe765",
+      "bankSourceSha": "4ad4e40fc5afd43f95d37aa74b4db24111dbbeb9",
       "concepts": [
         {
           "conceptId": "la-y8-concept-vocab-misit-e88b7a4e18",
@@ -369,6 +495,126 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "mansit",
           "format": "typed_exact",
           "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement."
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-custodivit-f5c5c75055",
+          "ids": [
+            "la-y8-src-16aug-perfect-01"
+          ],
+          "label": "custodit (custodio) = guards",
+          "expectedAnswer": "custodivit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-fugit-1058babec5",
+          "ids": [
+            "la-y8-src-16aug-perfect-02"
+          ],
+          "label": "fugit (fugio) = runs away, flees",
+          "expectedAnswer": "fugit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-iacuit-1f39a899ef",
+          "ids": [
+            "la-y8-src-16aug-perfect-03"
+          ],
+          "label": "iacet = lies",
+          "expectedAnswer": "iacuit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-abiit-b3d45e60d9",
+          "ids": [
+            "la-y8-src-16aug-perfect-07"
+          ],
+          "label": "abit = goes away",
+          "expectedAnswer": "abiit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-accepit-9a8343a360",
+          "ids": [
+            "la-y8-src-16aug-perfect-08"
+          ],
+          "label": "accipit (accipio) = accepts",
+          "expectedAnswer": "accepit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-invenit-1f841f2820",
+          "ids": [
+            "la-y8-src-16aug-perfect-10"
+          ],
+          "label": "invenit (invenio) = finds",
+          "expectedAnswer": "invenit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-nuntiavit-07ff03e72a",
+          "ids": [
+            "la-y8-src-16aug-perfect-11"
+          ],
+          "label": "nuntiat = announces",
+          "expectedAnswer": "nuntiavit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-cepit-b368bcf64f",
+          "ids": [
+            "la-y8-src-16aug-perfect-14"
+          ],
+          "label": "capit (capio) = takes",
+          "expectedAnswer": "cepit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-convenit-faf688e22e",
+          "ids": [
+            "la-y8-src-16aug-perfect-15"
+          ],
+          "label": "convenit (convenio) = gathers, meets",
+          "expectedAnswer": "convenit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "la-y8-concept-vocab-favit-4e79d033a3",
+          "ids": [
+            "la-y8-src-16aug-perfect-17"
+          ],
+          "label": "favet = supports",
+          "expectedAnswer": "favit",
+          "format": "typed_exact",
+          "sourceRef": "TGS Year 9 November Latin Assessment Revision Guide, documented in study/latin/november-2026/ACADEMIC-QA-2026-11-14.md: noun cases, regular present/imperfect/perfect verbs and 2-1-2 adjective agreement.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         }
       ]
     },
@@ -640,7 +886,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-22",
       "reviewScope": "only the explicitly listed question IDs; school-topic evidence and independently checked answer keys, not the full topic",
       "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
-      "bankSourceSha": "b139a1b938dc759c5337b672c70051fe7bf89329",
+      "bankSourceSha": "2dffee53db304fd181d5b34854cf594f2c4c22a1",
       "concepts": [
         {
           "conceptId": "fr-y8-source-fr-06-0007-write-the-je-form-in-the-aller-column",
@@ -741,6 +987,126 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "expectedAnswer": "sommes",
           "format": "typed_equivalent",
           "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0021-write-the-il-elle-on-form-in-the-etre-colu",
+          "ids": [
+            "fr-y8-src-fr-06-0021-write-the-il-elle-on-form-in-the-etre-colu"
+          ],
+          "label": "Write the « il / elle / on » form in the être column.",
+          "expectedAnswer": "est",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0024-write-the-ils-elles-form-in-the-etre-colum",
+          "ids": [
+            "fr-y8-src-fr-06-0024-write-the-ils-elles-form-in-the-etre-colum"
+          ],
+          "label": "Write the « ils / elles » form in the être column.",
+          "expectedAnswer": "sont",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0009-write-the-il-elle-on-form-in-the-aller-col",
+          "ids": [
+            "fr-y8-src-fr-06-0009-write-the-il-elle-on-form-in-the-aller-col"
+          ],
+          "label": "Write the « il / elle / on » form in the aller column.",
+          "expectedAnswer": "va",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0011-write-the-vous-form-in-the-aller-column",
+          "ids": [
+            "fr-y8-src-fr-06-0011-write-the-vous-form-in-the-aller-column"
+          ],
+          "label": "Write the « vous » form in the aller column.",
+          "expectedAnswer": "allez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0012-write-the-ils-elles-form-in-the-aller-colu",
+          "ids": [
+            "fr-y8-src-fr-06-0012-write-the-ils-elles-form-in-the-aller-colu"
+          ],
+          "label": "Write the « ils / elles » form in the aller column.",
+          "expectedAnswer": "vont",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0013-write-the-je-form-in-the-avoir-column",
+          "ids": [
+            "fr-y8-src-fr-06-0013-write-the-je-form-in-the-avoir-column"
+          ],
+          "label": "Write the « je » form in the avoir column.",
+          "expectedAnswer": "ai",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0015-write-the-il-elle-on-form-in-the-avoir-col",
+          "ids": [
+            "fr-y8-src-fr-06-0015-write-the-il-elle-on-form-in-the-avoir-col"
+          ],
+          "label": "Write the « il / elle / on » form in the avoir column.",
+          "expectedAnswer": "a",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0017-write-the-vous-form-in-the-avoir-column",
+          "ids": [
+            "fr-y8-src-fr-06-0017-write-the-vous-form-in-the-avoir-column"
+          ],
+          "label": "Write the « vous » form in the avoir column.",
+          "expectedAnswer": "avez",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0019-write-the-je-form-in-the-etre-column",
+          "ids": [
+            "fr-y8-src-fr-06-0019-write-the-je-form-in-the-etre-column"
+          ],
+          "label": "Write the « je » form in the être column.",
+          "expectedAnswer": "suis",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-06-0020-write-the-tu-form-in-the-etre-column",
+          "ids": [
+            "fr-y8-src-fr-06-0020-write-the-tu-form-in-the-etre-column"
+          ],
+          "label": "Write the « tu » form in the être column.",
+          "expectedAnswer": "es",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27.docx: Year7–8 present-tense recapitulation tables",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         }
       ],
       "expandedAt": "2026-11-28",
@@ -870,7 +1236,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-28",
       "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
       "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
-      "bankSourceSha": "5f4260c11c17fa4fc059d76c99a21f5e7e212359",
+      "bankSourceSha": "772af2257a020d08b4570a83cd98a115eddcdf53",
       "concepts": [
         {
           "conceptId": "fr-y8-source-fr-07-0034-give-the-past-participle-of-arriver",
@@ -880,7 +1246,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "Give the past participle of « arriver ».",
           "expectedAnswer": "arrivé",
           "format": "typed_equivalent",
-          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y8-source-fr-07-0035-give-the-past-participle-of-partir",
@@ -890,7 +1258,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "Give the past participle of « partir ».",
           "expectedAnswer": "parti",
           "format": "typed_equivalent",
-          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y8-source-fr-07-0039-give-the-past-participle-of-descendre",
@@ -900,7 +1270,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "Give the past participle of « descendre ».",
           "expectedAnswer": "descendu",
           "format": "typed_equivalent",
-          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y8-source-fr-07-0040-give-the-past-participle-of-naitre",
@@ -910,7 +1282,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "Give the past participle of « naître ».",
           "expectedAnswer": "né",
           "format": "typed_equivalent",
-          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
         },
         {
           "conceptId": "fr-y8-source-fr-07-0041-give-the-past-participle-of-mourir",
@@ -920,7 +1294,129 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "label": "Give the past participle of « mourir ».",
           "expectedAnswer": "mort",
           "format": "typed_equivalent",
-          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables."
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Item revised 2026-12-05 (Y8 Languages batch 1 fixes) and re-QA'd by Grok Bot with the live scorer; approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0032-give-the-past-participle-of-aller",
+          "ids": [
+            "fr-y8-src-fr-07-0032-give-the-past-participle-of-aller"
+          ],
+          "label": "past participle allé (base form)",
+          "expectedAnswer": "allé",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0033-give-the-past-participle-of-venir",
+          "ids": [
+            "fr-y8-src-fr-07-0033-give-the-past-participle-of-venir"
+          ],
+          "label": "past participle venu (base form)",
+          "expectedAnswer": "venu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0036-give-the-past-participle-of-entrer",
+          "ids": [
+            "fr-y8-src-fr-07-0036-give-the-past-participle-of-entrer"
+          ],
+          "label": "past participle entré (base form)",
+          "expectedAnswer": "entré",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0037-give-the-past-participle-of-sortir",
+          "ids": [
+            "fr-y8-src-fr-07-0037-give-the-past-participle-of-sortir"
+          ],
+          "label": "past participle sorti (base form)",
+          "expectedAnswer": "sorti",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0038-give-the-past-participle-of-monter",
+          "ids": [
+            "fr-y8-src-fr-07-0038-give-the-past-participle-of-monter"
+          ],
+          "label": "past participle monté (base form)",
+          "expectedAnswer": "monté",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0042-give-the-past-participle-of-tomber",
+          "ids": [
+            "fr-y8-src-fr-07-0042-give-the-past-participle-of-tomber"
+          ],
+          "label": "past participle tombé (base form)",
+          "expectedAnswer": "tombé",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0043-give-the-past-participle-of-rester",
+          "ids": [
+            "fr-y8-src-fr-07-0043-give-the-past-participle-of-rester"
+          ],
+          "label": "past participle resté (base form)",
+          "expectedAnswer": "resté",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0044-give-the-past-participle-of-retourner",
+          "ids": [
+            "fr-y8-src-fr-07-0044-give-the-past-participle-of-retourner"
+          ],
+          "label": "past participle retourné (base form)",
+          "expectedAnswer": "retourné",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0045-give-the-past-participle-of-revenir",
+          "ids": [
+            "fr-y8-src-fr-07-0045-give-the-past-participle-of-revenir"
+          ],
+          "label": "past participle revenu (base form)",
+          "expectedAnswer": "revenu",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
+        },
+        {
+          "conceptId": "fr-y8-source-fr-07-0046-give-the-past-participle-of-rentrer",
+          "ids": [
+            "fr-y8-src-fr-07-0046-give-the-past-participle-of-rentrer"
+          ],
+          "label": "past participle rentré (base form)",
+          "expectedAnswer": "rentré",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
+          "reviewedAt": "2026-12-05",
+          "reviewNote": "Y8 Languages batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05; item revised and re-QA'd"
         }
       ]
     },
