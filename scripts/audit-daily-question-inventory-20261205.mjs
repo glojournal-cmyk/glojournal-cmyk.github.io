@@ -17,7 +17,8 @@ const walk=d=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).sort((a,b)
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
 const hash=v=>sha(JSON.stringify(stable(v)));
 const catalog=read('content/catalog.json'), meta=new Map(catalog.topics.map(t=>[t.topicId,t]));
-const inventory=[],sourceStats={},warnings=[],topicRows=[],sourceHashes=new Map();
+const inventory=[],sourceStats={},warnings=[],topicRows=[],sourceHashes=new Map(),payloads=new Map();
+const rowKey=r=>JSON.stringify([r.id,r.source,r.payloadSHA256]);
 const subjects=new Set(['latin','french','biology','chemistry','physics']);
 const active=q=>!['disabled','preview','draft','hold'].includes(q.status)&&q.preview!==true&&q.disabled!==true&&q.formal!==false&&!q._repair;
 const released={'assessment/latin-creusa-1.json':['latin','exam-latin-creusa'],'assessment/latin-verbs-1.json':['latin','exam-latin-verbs'],'assessment/chemistry-school-1.json':['chemistry','exam-chemistry-school'],'assessment/french-school-1.json':['french','exam-french-school']};
@@ -49,6 +50,7 @@ function add(q,ctx,source,kind){
  row.vocabCandidate=kind==='native-topic'&&year===8&&['latin','french'].includes(subject)&&active(q)&&vocabularyQuestion({...q,topicId:topic},subject);
  row.mathScheduled=kind==='math-revised'&&mathCurrent.has(row.id);
  row.manifestPresent=year===8&&kind==='native-topic'?!!manifestIds.get(topic)?.has(row.id):null;
+ payloads.set(rowKey(row),q);
  inventory.push(row);
  const stat=sourceStats[source]??={kind,records:0,withoutId:0};stat.records++;if(!id)stat.withoutId++;
 }
@@ -336,7 +338,20 @@ if(regression.status!==0)throw Error('Existing marking regression failed');
  const retired=genVocab.filter(r=>!generated.some(g=>g.id===r.id));
  console.log('VOCAB_ROUTE_CHANGE '+JSON.stringify({generatedIds:generated.length,newGeneratedIds:newIds.length,previousGeneratedNotPreferred:retired.length,nativeSuppressed:updatedInventory.filter(r=>r.vocabSuppressed).length}));
  save('vocabulary-route-change.json',{newGeneratedIds:newIds.map(r=>r.id),previousGeneratedNotPreferred:retired.map(r=>r.id),nativeSuppressed:updatedInventory.filter(r=>r.vocabSuppressed).map(r=>r.id)});
- const sim=runCoverageSimulation({inventory:[...updatedInventory,...generated,...retired.map(r=>({...r,vocabSuppressed:true}))],exactReview:intakeEvidence,conflicts,scopeOpen:[...scopeOpen]});
+ const combinedInventory=[...updatedInventory,...generated,...retired.map(r=>({...r,vocabSuppressed:true}))];
+ const options={inventory:combinedInventory,exactReview:intakeEvidence,conflicts,scopeOpen:[...scopeOpen]};
+ const {reconcileVersions,auditMarkingRules}=await import('../qa-staging/daily-coverage/version-marking-triage-20261205.mjs');
+ const versionReview=reconcileVersions({inventory,idGroups,conflicts,payloads,bundleMap,deltaMap,releasedMap,hash});
+ save('version-reconciliation.json',versionReview.rows);save('version-reconciliation-summary.json',versionReview.summary);
+ console.log('VERSION_RECONCILIATION '+JSON.stringify(versionReview.summary));
+ const before=runCoverageSimulation({...options,registerOnly:true});
+ const markingTargets=new Set(before.register.filter(r=>r.scenarioReason==='MARKING_RULE_REVIEW_REQUIRED').map(rowKey));
+ const markingReview=auditMarkingRules({targetRows:combinedInventory.filter(r=>markingTargets.has(rowKey(r))),payloads,markers,existingCases:probes});
+ save('complex-marking-audit.json',markingReview.rows);save('complex-marking-audit-summary.json',markingReview.summary);
+ console.log('COMPLEX_MARKING_AUDIT '+JSON.stringify(markingReview.summary));
+ const verifiedNumeric=new Set(markingReview.numericPass.map(rowKey));
+ const sim=runCoverageSimulation({...options,inventory:combinedInventory.map(r=>verifiedNumeric.has(rowKey(r))?{...r,scenarioNumericVerified:true}:r),resolvedVersions:versionReview.resolved});
+
  save('daily-eligibility-register.json',sim.register);
  save('daily-coverage-simulation.json',sim.summary);
  save('daily-coverage-unreached.json',sim.unreached);
