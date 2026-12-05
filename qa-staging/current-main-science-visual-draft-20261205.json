@@ -1,0 +1,609 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_VISUAL_DRAFT",
+  "note": "Original schematic diagrams and synthetic example datasets, not authentic micrographs. All rows require figure or equivalent accessible description. Shared concepts are not additional distinct supply.",
+  "rows": [
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/microscopy-scale.svg",
+      "question": {
+        "id": "bio-y9-b3-visual-20261205-scale-length-a",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "conceptId": "bio-y9-b3-visual-20261205-scale-measurement",
+        "format": "calculation",
+        "prompt": "Using the scale bar, estimate the horizontal length of cell A in micrometres. Give your answer to the nearest micrometre. A number on its own will be read in μm.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 26,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 0,
+          "working": "The length of A is 2.6 times the 10 μm bar: 26 μm.",
+          "modelAnswer": "26 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/microscopy-scale.svg",
+          "imageAlt": "A schematic field shows cell A's measurement line 2.6 times as long as the 10 μm scale bar, and B's line 1.5 times as long."
+        },
+        "feedback": {
+          "short": "The length of A is 2.6 times the 10 μm bar: 26 μm.",
+          "steps": [
+            "The length of A is 2.6 times the 10 μm bar: 26 μm."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The length of A is 2.6 times the 10 μm bar: 26 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/microscopy-scale.svg",
+      "question": {
+        "id": "bio-y9-b3-visual-20261205-scale-length-b",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "conceptId": "bio-y9-b3-visual-20261205-scale-measurement",
+        "format": "calculation",
+        "prompt": "Using the scale bar, estimate the horizontal length of cell B in micrometres. Give your answer to the nearest micrometre. A number on its own will be read in μm.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 15,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 0,
+          "working": "B is 1.5 times the 10 μm scale bar: 15 μm.",
+          "modelAnswer": "15 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/microscopy-scale.svg",
+          "imageAlt": "A schematic field shows cell A's measurement line 2.6 times as long as the 10 μm scale bar, and B's line 1.5 times as long."
+        },
+        "feedback": {
+          "short": "B is 1.5 times the 10 μm scale bar: 15 μm.",
+          "steps": [
+            "B is 1.5 times the 10 μm scale bar: 15 μm."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "B is 1.5 times the 10 μm scale bar: 15 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/mitosis-samples.svg",
+      "question": {
+        "id": "bio-y9-b5-visual-20261205-sample-a-index",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "conceptId": "bio-y9-b5-visual-20261205-mitosis-sample-percentage",
+        "format": "calculation",
+        "prompt": "Calculate the percentage of cells in sample A that are in mitosis, using the diagram key. A number on its own will be read in %.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 30,
+          "units": [
+            "%",
+            "percent"
+          ],
+          "tolerance": 0,
+          "working": "There are 3 dividing cells out of 10; 3/10 × 100 = 30%.",
+          "modelAnswer": "30 %",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/mitosis-samples.svg",
+          "imageAlt": "Sample A shows ten cells, three with condensed chromosomes; sample B shows ten cells, five with condensed chromosomes."
+        },
+        "feedback": {
+          "short": "There are 3 dividing cells out of 10; 3/10 × 100 = 30%.",
+          "steps": [
+            "There are 3 dividing cells out of 10; 3/10 × 100 = 30%."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "There are 3 dividing cells out of 10; 3/10 × 100 = 30%."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/mitosis-samples.svg",
+      "question": {
+        "id": "bio-y9-b5-visual-20261205-compare-samples",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "conceptId": "bio-y9-b5-visual-20261205-mitosis-sample-comparison",
+        "format": "typed_exact",
+        "prompt": "Which sample has the higher proportion of cells in mitosis? Type A or B.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "B",
+            "sample B"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/mitosis-samples.svg",
+          "imageAlt": "Sample A shows ten cells, three with condensed chromosomes; sample B shows ten cells, five with condensed chromosomes."
+        },
+        "feedback": {
+          "short": "A has 3 out of 10; B has 5 out of 10, a greater proportion.",
+          "steps": [
+            "A has 3 out of 10; B has 5 out of 10, a greater proportion."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "A has 3 out of 10; B has 5 out of 10, a greater proportion."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022528f80304467c22c6fc100a9a73bc000355c9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/dna-pairing.svg",
+      "question": {
+        "id": "bio-y9-b7-visual-20261205-missing-base",
+        "topicId": "bio-y9-b7",
+        "topic": "DNA and the genome; DNA structure",
+        "conceptId": "bio-y9-b7-visual-20261205-dna-complement",
+        "format": "typed_exact",
+        "prompt": "Which DNA base should replace the question mark? Give its letter or full name.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "C",
+            "cytosine"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/dna-pairing.svg",
+          "imageAlt": "Strand 1 A G C T A, strand 2 T question mark G A T, with corresponding positions vertically aligned."
+        },
+        "feedback": {
+          "short": "Guanine pairs with cytosine, so C belongs in the gap.",
+          "steps": [
+            "Guanine pairs with cytosine, so C belongs in the gap."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "Guanine pairs with cytosine, so C belongs in the gap."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "022528f80304467c22c6fc100a9a73bc000355c9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/dna-pairing.svg",
+      "question": {
+        "id": "bio-y9-b7-visual-20261205-gc-pairs",
+        "topicId": "bio-y9-b7",
+        "topic": "DNA and the genome; DNA structure",
+        "conceptId": "bio-y9-b7-visual-20261205-dna-base-count",
+        "format": "calculation",
+        "prompt": "After completing the missing base, how many of the five base pairs are G–C pairs?",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 2,
+          "units": [],
+          "tolerance": 0,
+          "working": "Positions 2 and 3 are G–C pairs; there are two.",
+          "modelAnswer": "2",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/dna-pairing.svg",
+          "imageAlt": "Strand 1 A G C T A, strand 2 T question mark G A T, with corresponding positions vertically aligned."
+        },
+        "feedback": {
+          "short": "Positions 2 and 3 are G–C pairs; there are two.",
+          "steps": [
+            "Positions 2 and 3 are G–C pairs; there are two."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "Positions 2 and 3 are G–C pairs; there are two."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1be25cf47ada791d881f0e09c410f70322e2338c",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/osmosis-graph.svg",
+      "question": {
+        "id": "bio-y9-b9-visual-20261205-isotonic-graph",
+        "topicId": "bio-y9-b9",
+        "topic": "Osmosis and Required Practical 3",
+        "conceptId": "bio-y9-b9-visual-20261205-osmosis-zero-crossing",
+        "format": "calculation",
+        "prompt": "Read the sucrose concentration at which the potato tissue has no net change in mass. A number on its own will be read in mol/dm³.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 0.3,
+          "units": [
+            "mol/dm³",
+            "mol/dm3"
+          ],
+          "tolerance": 0,
+          "working": "The graph crosses 0% mass change at 0.3 mol/dm³.",
+          "modelAnswer": "0.3 mol/dm³",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/osmosis-graph.svg",
+          "imageAlt": "Graph points (concentration, percentage mass change): 0,15; 0.1,10; 0.2,5; 0.3,0; 0.4,-5; 0.5,-10."
+        },
+        "feedback": {
+          "short": "The graph crosses 0% mass change at 0.3 mol/dm³.",
+          "steps": [
+            "The graph crosses 0% mass change at 0.3 mol/dm³."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The graph crosses 0% mass change at 0.3 mol/dm³."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "1be25cf47ada791d881f0e09c410f70322e2338c",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/osmosis-graph.svg",
+      "question": {
+        "id": "bio-y9-b9-visual-20261205-mass-change-graph",
+        "topicId": "bio-y9-b9",
+        "topic": "Osmosis and Required Practical 3",
+        "conceptId": "bio-y9-b9-visual-20261205-osmosis-reading",
+        "format": "calculation",
+        "prompt": "Read the percentage mass change at a sucrose concentration of 0.4 mol/dm³. Include the negative sign if appropriate. A number on its own will be read in %.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": -5,
+          "units": [
+            "%",
+            "percent"
+          ],
+          "tolerance": 0,
+          "working": "At 0.4 mol/dm³ the point is at −5%, meaning mass decreased.",
+          "modelAnswer": "-5 %",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/osmosis-graph.svg",
+          "imageAlt": "Graph points (concentration, percentage mass change): 0,15; 0.1,10; 0.2,5; 0.3,0; 0.4,-5; 0.5,-10."
+        },
+        "feedback": {
+          "short": "At 0.4 mol/dm³ the point is at −5%, meaning mass decreased.",
+          "steps": [
+            "At 0.4 mol/dm³ the point is at −5%, meaning mass decreased."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "At 0.4 mol/dm³ the point is at −5%, meaning mass decreased."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "5dc63840e4ac7acf7db46a550295ab50cfdabce9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/photosynthesis-graph.svg",
+      "question": {
+        "id": "bio-y9-b15-visual-20261205-photo-plateau",
+        "topicId": "bio-y9-b15",
+        "topic": "Rate of photosynthesis and Required Practical 6",
+        "conceptId": "bio-y9-b15-visual-20261205-photo-plateau-reading",
+        "format": "calculation",
+        "prompt": "At what light intensity does the graph first reach its maximum observed oxygen production rate?",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 30,
+          "units": [],
+          "tolerance": 0,
+          "working": "The oxygen production rate first reaches 6 cm³/min at light intensity 30.",
+          "modelAnswer": "30",
+          "checkFinalQuantity": true,
+          "unitInPrompt": false
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/photosynthesis-graph.svg",
+          "imageAlt": "Graph points (light intensity, oxygen rate): 0,0; 10,2; 20,4; 30,6; 40,6; 50,6."
+        },
+        "feedback": {
+          "short": "The oxygen production rate first reaches 6 cm³/min at light intensity 30.",
+          "steps": [
+            "The oxygen production rate first reaches 6 cm³/min at light intensity 30."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The oxygen production rate first reaches 6 cm³/min at light intensity 30."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "5dc63840e4ac7acf7db46a550295ab50cfdabce9",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/photosynthesis-graph.svg",
+      "question": {
+        "id": "bio-y9-b15-visual-20261205-photo-rate-difference",
+        "topicId": "bio-y9-b15",
+        "topic": "Rate of photosynthesis and Required Practical 6",
+        "conceptId": "bio-y9-b15-visual-20261205-photo-rate-change",
+        "format": "calculation",
+        "prompt": "Calculate the increase in oxygen production rate between light intensities 10 and 30. A number on its own will be read in cm³/min.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 4,
+          "units": [
+            "cm³/min",
+            "cm3/min",
+            "cm³ per minute"
+          ],
+          "tolerance": 0,
+          "working": "Rate increases from 2 to 6 cm³/min: 6 − 2 = 4 cm³/min.",
+          "modelAnswer": "4 cm³/min",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/photosynthesis-graph.svg",
+          "imageAlt": "Graph points (light intensity, oxygen rate): 0,0; 10,2; 20,4; 30,6; 40,6; 50,6."
+        },
+        "feedback": {
+          "short": "Rate increases from 2 to 6 cm³/min: 6 − 2 = 4 cm³/min.",
+          "steps": [
+            "Rate increases from 2 to 6 cm³/min: 6 − 2 = 4 cm³/min."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "Rate increases from 2 to 6 cm³/min: 6 − 2 = 4 cm³/min."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "934608bc6904d3450b590d260568ffb8e02155fb",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/specialised-cell.svg",
+      "question": {
+        "id": "bio-y9-b2-visual-20261205-specialised-cell-identify",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "conceptId": "bio-y9-b2-visual-20261205-sperm-identification",
+        "format": "typed_exact",
+        "prompt": "Identify the specialised cell shown.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "sperm",
+            "sperm cell",
+            "a sperm cell",
+            "spermatozoon"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/specialised-cell.svg",
+          "imageAlt": "A schematic animal cell has a broad head with nucleus, a short midpiece containing oval organelles and a long whip-like tail."
+        },
+        "feedback": {
+          "short": "A sperm has a head, mitochondria-rich midpiece and long flagellum.",
+          "steps": [
+            "A sperm has a head, mitochondria-rich midpiece and long flagellum."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "A sperm has a head, mitochondria-rich midpiece and long flagellum."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "934608bc6904d3450b590d260568ffb8e02155fb",
+      "academicQA": "AUTHOR_CHECKED_PENDING_SEPARATE_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/specialised-cell.svg",
+      "question": {
+        "id": "bio-y9-b2-visual-20261205-specialised-cell-tail",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "conceptId": "bio-y9-b2-visual-20261205-sperm-tail-label",
+        "format": "typed_exact",
+        "prompt": "Name the structure indicated by label C.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "flagellum",
+            "tail",
+            "sperm tail"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/specialised-cell.svg",
+          "imageAlt": "A schematic animal cell has a broad head, short midpiece and long whip-like tail. C points to the long whip-like structure."
+        },
+        "feedback": {
+          "short": "The flagellum (tail) propels the sperm cell.",
+          "steps": [
+            "The flagellum (tail) propels the sperm cell."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The flagellum (tail) propels the sperm cell."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    }
+  ]
+}
