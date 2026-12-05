@@ -14,3 +14,35 @@ test('wrong year and subject never accepted in slot; compatible short topics can
 test('due wrong prioritized and non-due wrong excluded',()=>{let rows=['a','b','c','d'].map(id=>q(id));let p=classifyEligibility(rows,rows.map(r=>proof(r)),{resolvedSources:rows});let history={a:{wrong:true,dueDay:'2026-12-06'},b:{wrong:true,dueDay:'2026-12-05',attempts:3},c:{attempts:5}};assert.deepEqual(selectDaily(p,slot,{day:'2026-12-05',history}).selected.map(r=>r.id),['b','d']);assert.deepEqual(selectDaily(p,{...slot,route:'due'},{day:'2026-12-05',history}).selected.map(r=>r.id),['b']);});
 test('cross-slot reservations prevent repeated concepts; no filler',()=>{let rows=[q('a',{conceptId:'shared'}),q('b',{conceptId:'shared'}),q('c')];let p=classifyEligibility(rows,rows.map(r=>proof(r)),{resolvedSources:rows});let a=selectDaily(p,{...slot,target:1},{day:'2026-12-05'});let b=selectDaily(p,slot,{day:'2026-12-05',usedIds:a.usedIds,usedConcepts:a.usedConcepts});assert.deepEqual(b.selected.map(r=>r.id),['c']);assert.equal(b.shortfall,1);});
 test('synthetic 365 day rotation covers all 100 IDs; 10 per day; no duplicates',()=>{let rows=Array.from({length:100},(_,i)=>q('q'+String(i).padStart(3,'0')));let p=classifyEligibility(rows,rows.map(r=>proof(r)),{resolvedSources:rows}),history={},seen=new Set();for(let i=0;i<365;i++){let day=new Date(Date.UTC(2026,11,5+i)).toISOString().slice(0,10);let s=selectDaily(p,{...slot,target:10},{day,history});assert.equal(s.selected.length,10);assert.equal(new Set(s.selected.map(r=>r.id)).size,10);for(let r of s.selected){seen.add(r.id);history[r.id]={attempts:(history[r.id]?.attempts||0)+1,lastDay:day};}if(i===9)assert.equal(seen.size,100);}assert.equal(seen.size,100);});
+
+test('coverage rotation cannot starve unseen IDs with perpetual correct-answer due dates',()=>{
+ const rows=Array.from({length:70},(_,i)=>q('q'+String(i).padStart(3,'0')));
+ const p=classifyEligibility(rows,rows.map(r=>proof(r)),{resolvedSources:rows});
+ for(const rotation of ['legacy','coverage']){
+  const history={},seen=new Set();
+  for(let i=0;i<7;i++){
+   const day=new Date(Date.UTC(2026,11,5+i)).toISOString().slice(0,10);
+   const tomorrow=new Date(Date.UTC(2026,11,6+i)).toISOString().slice(0,10);
+   const selection=selectDaily(p,{...slot,target:10},{day,history,rotation});
+   assert.equal(selection.selected.length,10);
+   for(const r of selection.selected){seen.add(r.id);history[r.id]={attempts:(history[r.id]?.attempts||0)+1,lastDay:day,dueDay:tomorrow,wrong:false};}
+  }
+  assert.equal(seen.size,rotation==='coverage'?70:10);
+ }
+});
+test('coverage protects fresh learning while reserving due errors and respecting due dates',()=>{
+ const rows=Array.from({length:24},(_,i)=>q('q'+String(i).padStart(2,'0')));
+ const p=classifyEligibility(rows,rows.map(r=>proof(r)),{resolvedSources:rows});
+ const day='2026-12-05',history={};
+ for(const r of rows.slice(0,8))history[r.id]={attempts:2,wrong:true,dueDay:day};
+ history.q08={attempts:2,wrong:true,dueDay:'2026-12-06'};
+ history.q09={attempts:2,wrong:false,dueDay:day};
+ const s=selectDaily(p,{...slot,target:10},{day,history,rotation:'coverage'});
+ assert.equal(s.selected.filter(r=>history[r.id]?.wrong).length,2);
+ assert.equal(s.selected.filter(r=>!history[r.id]).length,8);
+ assert.ok(!s.selected.some(r=>r.id==='q08'));
+ const due=selectDaily(p,{...slot,route:'due',target:10},{day,history,rotation:'coverage'});
+ assert.equal(due.selected.length,9);assert.ok(!due.selected.some(r=>r.id==='q08'));
+ const weak=selectDaily(p,{...slot,route:'weakness',target:10},{day,history,rotation:'coverage'});
+ assert.equal(weak.selected.length,8);assert.ok(weak.selected.every(r=>history[r.id]?.wrong));
+});
