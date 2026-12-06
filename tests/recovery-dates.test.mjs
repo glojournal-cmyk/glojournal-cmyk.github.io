@@ -976,3 +976,45 @@ test('Maths extras never consume neighboring original rotations or another saved
  assert.equal(f.score().reason,'conflicting-maths-recovery-reservation');
  assert.equal(f.prepare().reason,'conflicting-maths-recovery-reservation');
 });
+
+test('dynamic Recovery retry excludes a reserved concept even if another ledger uses a different question ID',()=>{
+ const f=realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard'),created=f.prepare();
+ assert.equal(created.eligible,true);
+ const items=created.record.allocation.items;
+ f.state.formalAttemptLog=items.map((q,i)=>f.event(q,{correct:i!==0&&i!==1}));
+ assert.equal(f.score().exhausted,true);
+ const reserved=f.topic.concepts.find(g=>!items.some(q=>q.conceptId===g.conceptId));
+ assert.ok(reserved);
+ const hold={date:v3Date,taskId:'y8-standard-b',allocation:{items:[{
+  questionId:'other-approved-catalog-variant',conceptId:reserved.conceptId
+ }]}};
+ f.data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify({[v3Date+'|y8-standard-b']:hold}));
+ const before=JSON.stringify(f.state);
+ const retry=extendV3PracticeRecovery({...f.input,now:v3Today+'T11:00:00Z'});
+ assert.equal(retry.eligible,true);assert.equal(retry.added,2);
+ assert.deepEqual(retry.record.allocation.items.slice(0,items.length),items);
+ assert.ok(retry.record.allocation.items.every(q=>q.conceptId!==reserved.conceptId));
+ assert.equal(f.score().eligible,true);
+ assert.equal(JSON.stringify(f.state),before);
+});
+
+test('both academic retry paths fail closed on a late reservation change before write',()=>{
+ for(const pinned of [false,true]){
+  const f=pinned?fixedRecoveryFixture(true):realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
+  const created=f.prepare();assert.equal(created.eligible,true);
+  const items=created.record.allocation.items;
+  f.state.formalAttemptLog=items.map((q,i)=>f.event(q,{correct:i!==0}));
+  assert.equal(f.score().exhausted,true);
+  const own=pinned?V3_PINNED_RECOVERY_KEY:V3_PRACTICE_RECOVERY_KEY;
+  const other=pinned?V3_PRACTICE_RECOVERY_KEY:V3_PINNED_RECOVERY_KEY;
+  const original=f.data.get(own);let reads=0,writes=0;
+  const storage={getItem:k=>{
+   if(k===other&&++reads>=3)return '{malformed';
+   return f.storage.getItem(k);
+  },setItem:(k,v)=>{writes++;f.storage.setItem(k,v)}};
+  const retry=(pinned?extendPinnedV3Recovery:extendV3PracticeRecovery)({...f.input,storage,now:v3Today+'T11:00:00Z'});
+  assert.equal(retry.eligible,false);
+  assert.match(retry.reason,/reservation-unavailable/);
+  assert.equal(writes,0);assert.equal(f.data.get(own),original);
+ }
+});
