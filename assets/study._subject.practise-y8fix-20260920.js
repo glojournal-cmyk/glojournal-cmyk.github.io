@@ -30,7 +30,14 @@ const DAILY30_CONFIRM_KEY=`lux-needs-confirmation-v1`;const DAILY30_LATIN_ORDER=
   ledger={...ledger,[recordDay]:{...(ledger[recordDay]||{}),
     [subject]:{...(ledger[recordDay]?.[subject]||{}),items:{...former,...seen}}}};
  }
-}return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day:R,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,ledger,reviews:A||{},spellingDue:spellingDue||{},seenCorrect:s.getState()?.seenCorrect||{},legacyVocabulary:subject===`french`?c:f,size:recoveryDate?35:(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('locked')==='1'?Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(s.getState(),subject,R).progress)):30),topicLearning:(()=>{try{return JSON.parse(localStorage.getItem("lux-topic-learning-v1")||"{}")}catch{return {}}})()})}
+}
+const dailyState=s.getState(),planDay=recoveryDate||R;
+const planRows=recoveryDate?dailyState.dailyLog?.[planDay]?.tasks:
+  (dailyState.daily||[]).filter(t=>t.planDate===planDay);
+const vocabAssignment=planRows?.find(t=>t.id===subject+'-vocab');
+const planVersion=vocabAssignment?(vocabAssignment.dailyV3===true||vocabAssignment.vocabSplit===true?3:2):
+  (recoveryDate?2:null);
+return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day:R,planVersion,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,ledger,reviews:A||{},spellingDue:spellingDue||{},seenCorrect:s.getState()?.seenCorrect||{},legacyVocabulary:subject===`french`?c:f,size:recoveryDate?35:(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('locked')==='1'?Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(s.getState(),subject,R).progress)):30),topicLearning:(()=>{try{return JSON.parse(localStorage.getItem("lux-topic-learning-v1")||"{}")}catch{return {}}})()})}
 // Wrong answers do not count. Remaining questions are correct answers still needed.
 function recoveryPracticeSize(subject,params,state){
  const date=params.get('recover');
