@@ -1,0 +1,147 @@
+// Private single-learner checkpoint vault. No credentials, public uploads or
+// destructive automatic restore. All snapshots stay on this device until the
+// existing authenticated AES-GCM cloud backup sends them.
+export const LINKED_KEYS=[
+ "lux-pet-companion-v1","lux-practice-drafts-v1","scholar-biology-cell-practice-v1",
+ "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1"
+];
+export const JOURNALS=[
+ ["lux-scholar-answer-evidence-v1","marked"],
+ ["lux-practice-drafts-v2","drafts"],
+ ["lux-daily-record-vault-v1","dated-rows"]
+];
+const MAIN="lux-scholar-garden-v1",DB="lux-private-progress-protection-v1",TABLE="snapshots";
+const record=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+export function captureLinked(storage){
+ const result={};
+ for(const key of LINKED_KEYS){
+  const raw=storage.getItem(key);
+  if(raw===null||raw===undefined)continue;
+  let value;try{value=JSON.parse(raw)}catch{throw Error("Unreadable linked progress: "+key)}
+  // Some older test adapters return the main wrapper for any key.
+  if(!record(value)||(!Object.keys(value).length&&key===MAIN))throw Error("Invalid linked progress: "+key);
+  result[key]=raw;
+ }
+ return result;
+}
+function readJournal(name,table){
+ return new Promise((resolve,reject)=>{
+  if(typeof indexedDB==="undefined")return reject(Error("IndexedDB unavailable"));
+  let db,done=false,absent=false;
+  const finish=(err,value)=>{if(done)return;done=true;clearTimeout(timer);try{db?.close()}catch{};err?reject(err):resolve(value)};
+  const timer=setTimeout(()=>finish(Error("Journal read timed out: "+name)),5000);
+  const req=indexedDB.open(name);
+  req.onupgradeneeded=()=>{absent=true;req.transaction.abort()};
+  req.onerror=()=>absent?finish(null,{status:"absent",rows:[]}):finish(req.error||Error("Journal unavailable"));
+  req.onblocked=()=>finish(Error("Journal blocked: "+name));
+  req.onsuccess=()=>{
+   db=req.result;if(done){db.close();return}
+   if(!db.objectStoreNames.contains(table)){finish(Error("Missing journal store: "+name));return}
+   const tx=db.transaction(table,"readonly"),rows=[];
+   const cursor=tx.objectStore(table).openCursor();
+   cursor.onsuccess=()=>{const item=cursor.result;if(item){rows.push({key:item.primaryKey,value:item.value});item.continue()}};
+   tx.oncomplete=()=>finish(null,{status:"read",rows});
+   tx.onerror=()=>finish(tx.error||Error("Journal read failed"));
+   tx.onabort=()=>finish(tx.error||Error("Journal read aborted"));
+  };
+ });
+}
+export async function captureFullProgress(storage=localStorage,read=readJournal){
+ const raw=storage.getItem(MAIN),native=JSON.parse(raw||"null"),state=native?.state;
+ if(!record(state)||!Number.isFinite(state.xp)||!Array.isArray(state.daily))throw Error("No validated current progress");
+ const linked=captureLinked(storage);
+ const journalEntries=await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}]));
+ if(storage.getItem(MAIN)!==raw||JSON.stringify(captureLinked(storage))!==JSON.stringify(linked))throw Error("Progress changed during checkpoint; retry");
+ return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,protectionVersion:1,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
+}
+export function regressionReasons(previous,current){
+ if(!previous)return [];
+ const a=previous.state||{},b=current.state||{},issues=[];
+ for(const key of ["xp","latinXp","frenchXp","bioXp","chemXp","physXp","engXp","bodyXp"])
+  if(Number(b[key]||0)<Number(a[key]||0))issues.push(key+" decreased");
+ for(const key of ["unlockedOutfits","unlockedScenes","collectibles","medals"])
+  if((a[key]||[]).some(x=>!(b[key]||[]).includes(x)))issues.push(key+" lost earned items");
+ for(const [day,done] of Object.entries(a.dailyCompleteAwarded||{}))
+  if(done===true&&b.dailyCompleteAwarded?.[day]!==true)issues.push("Completion receipt missing: "+day);
+ const old=previous.linkedStorage||{},next=current.linkedStorage||{};
+ for(const k of LINKED_KEYS)if(old[k]!=null&&next[k]==null)issues.push("Linked data missing: "+k);
+ try{
+  const p=JSON.parse(old[LINKED_KEYS[0]]||"{}"),q=JSON.parse(next[LINKED_KEYS[0]]||"{}");
+  for(const [id,n] of Object.entries(p.petLevels||{}))if(Number(q.petLevels?.[id]||1)<n)issues.push("Pet level decreased: "+id);
+  for(const [id,on] of Object.entries(p.unlockedSecrets||{}))if(on===true&&q.unlockedSecrets?.[id]!==true)issues.push("Pet unlock missing: "+id);
+  // MP is spendable; never compare balance alone. Preserve transaction evidence.
+  const receipts=new Set((q.mpTransactions||[]).map(x=>x.id).filter(Boolean));
+  if((p.mpTransactions||[]).some(x=>x.id&&!receipts.has(x.id)))issues.push("Pet transaction evidence missing");
+ }catch{issues.push("Pet wallet unreadable")}
+ for(const [name,oldJournal] of Object.entries(previous.journals||{})){
+  const fresh=current.journals?.[name],keys=new Set((fresh?.rows||[]).map(x=>JSON.stringify(x.key)));
+  // Drafts may legitimately be deleted on completion; answer and dated receipts may not.
+  if(name!=="lux-practice-drafts-v2"&&(oldJournal.rows||[]).some(x=>!keys.has(JSON.stringify(x.key))))issues.push("Journal evidence missing: "+name);
+ }
+ return [...new Set(issues)];
+}
+function openVault(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(TABLE))req.result.createObjectStore(TABLE)};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Checkpoint vault blocked"));
+ });
+}
+const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+export async function readProtectedCheckpoint(){
+ const db=await openVault();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,"readonly"),req=tx.objectStore(TABLE).get("last-good");
+  tx.oncomplete=()=>resolve(req.result||null);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+ })}finally{db.close()}
+}
+export async function protectCheckpoint(progress){
+ const db=await openVault(),day=localDay();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,"readwrite"),s=tx.objectStore(TABLE),req=s.get("last-good");
+  let result;
+  req.onsuccess=()=>{
+   const prior=req.result,issues=regressionReasons(prior,progress);
+   if(issues.length){s.put({savedAt:progress.savedAt,issues},"last-warning");result={status:"rollback-blocked",issues};return}
+   // Keep independent dated checkpoints. Only replace the same-day copy if
+   // no regression is detected; previous days are not deleted.
+   s.put(progress,"day:"+day);s.put(progress,"last-good");
+   result={status:"secured-local",savedAt:progress.savedAt};
+  };
+  tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+ })}finally{db.close()}
+}
+export async function verifyCheckpoint(progress){
+ const saved=await readProtectedCheckpoint();
+ if(!saved||saved.raw!==progress.raw||JSON.stringify(saved.linkedStorage)!==JSON.stringify(progress.linkedStorage)||JSON.stringify(saved.journals)!==JSON.stringify(progress.journals))throw Error("Local checkpoint readback failed");
+ return true;
+}
+let pending=null;
+export function checkpointCurrent(){
+ if(pending)return pending;
+ pending=(async()=>{
+  const progress=await captureFullProgress();
+  const outcome=await protectCheckpoint(progress);
+  if(outcome.status!=="secured-local")return outcome;
+  await verifyCheckpoint(progress);return outcome;
+ })().catch(e=>({status:"not-secured",reason:String(e?.message||e)})).finally(()=>{pending=null});
+ return pending;
+}
+export function startLocalProtection(){
+ if(typeof window==="undefined"||window.__luxPermanentProtectionStarted)return;
+ window.__luxPermanentProtectionStarted=true;
+ let timer;
+ const run=async()=>{
+  const status=await checkpointCurrent();window.__luxPermanentProtectionStatus=status;
+  window.dispatchEvent(new Event("lux:protection-status"));
+ };
+ const schedule=()=>{clearTimeout(timer);timer=setTimeout(run,3000)};
+ const attach=()=>{const store=window.__luxStore;if(store&&!window.__luxProtectionSubscribed){window.__luxProtectionSubscribed=true;store.subscribe(schedule)}schedule()};
+ window.addEventListener("lux:app-ready",attach);
+ window.addEventListener("scholar:pet-changed",schedule);
+ window.addEventListener("scholar:pet-care-changed",schedule);
+ window.addEventListener("pageshow",attach);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();else void run()});
+ setInterval(()=>{if(!document.hidden)schedule()},60000);
+ attach();
+}

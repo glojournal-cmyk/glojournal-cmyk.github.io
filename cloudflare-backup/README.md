@@ -2,7 +2,7 @@
 
 ## Current policy (2026-10-23)
 - Encrypted **learning progress only**: browser auto upload is due after 3 days since the last successful upload, when the enrolled iPad next opens/foregrounds Gloria or comes online. It does not run when Safari is closed or iPad is off.
-- Cloudflare R2 retention: keep the five newest, integrity-verified progress snapshots under `backups/YYYY-MM-DD/...` only. A new saved snapshot is verified in R2 before any cleanup; every snapshot selected for retention must also pass integrity checks. Invalid, incomplete or stale R2 state means **delete nothing**.
+- Cloudflare R2 retention: keep encrypted progress snapshots indefinitely; the Worker never automatically deletes a learning backup. Any bucket lifecycle rules must be verified separately by the owner.
 - The backup Worker never deletes `static-site/**`, `meta/**`, unknown legacy keys, any notes bucket or PDF notes. The independent `gloria-notes-library` R2 bucket has **permanent** retention.
 - Auto encryption verifies local decryptability before upload; server validates ciphertext digest, size and immutable object in R2. A full restored app state still requires a separate owner recovery drill.
 - The scheduled Worker cron checks Gmail once daily for a *new* accepted digest and retries deferred retention; it does **not** create a daily backup or email identical copies every day.
