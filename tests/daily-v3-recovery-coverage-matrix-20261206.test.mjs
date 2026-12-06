@@ -153,7 +153,7 @@ test('Recovery Home still links to all remaining repeated slots after first pres
 });
 
 
-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots} from '../assets/daily-approved-slot-evidence-20261206.js';
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from '../assets/daily-approved-slot-evidence-20261206.js';
 test('ordinary Daily repeated slots have distinct attempt identities but not invented independent concepts',()=>{
  const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
  const slots=buildApprovedDailySlots({entry,target:10});
@@ -171,4 +171,25 @@ test('ordinary Daily repeated slots have distinct attempt identities but not inv
  assert.equal(buildApprovedDailySlots({entry:{...entry,academicQA:'hold'},target:10}),null);
  const one=buildApprovedDailySlots({entry,target:10,reservedIds:['q1']});assert.equal(one.length,10);assert.ok(one.every(q=>q.questionId==='q2'));
  assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...journal[0],dailyTaskId:'other-task'}]}).completed,false);
+});
+
+
+test('ordinary Daily fixed slot player restores the next exact presentation after reload',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+ const slots=buildApprovedDailySlots({entry,target:10}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=['q1','q2'].map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}));
+ const event=q=>({day,dailyTaskId:taskId,attemptId:'attempt:'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true});
+ const args={entry,slots,target:10,day,taskId,questions};
+ assert.equal(approvedDailySlotSession(args).remaining,10);
+ const reopened=JSON.parse(JSON.stringify({...args,journal:slots.slice(0,3).map(event)}));
+ const session=approvedDailySlotSession(reopened);
+ assert.equal(session.remaining,7);
+ assert.deepEqual(session.items.map(q=>q.slotId),slots.slice(3).map(q=>q.slotId));
+ assert.equal(session.items[0].id,slots[3].questionId);
+ assert.equal(session.score.correct,3);
+ assert.equal(approvedDailySlotSession({...args,questions:questions.slice(0,1)}).eligible,false);
+ assert.equal(approvedDailySlotSession({...args,questions:[...questions,questions[0]]}).eligible,false);
+ assert.equal(approvedDailySlotSession({...args,questions:[{...questions[0],status:'preview'},questions[1]]}).eligible,false);
+ const complete=approvedDailySlotSession({...args,journal:slots.map(event)});
+ assert.equal(complete.remaining,0);assert.equal(complete.score.completed,true);
 });

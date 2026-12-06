@@ -54,9 +54,23 @@ export function validateApprovedDailySlots({entry,slots,target}={}){
  }
  return true;
 }
-export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[]}={}){
- const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
- if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
+// Rendering adapter: reject partial or ambiguous bank loads and stale scope.
+export function approvedDailySlotSession({entry,slots,target,day,taskId,questions,journal=[]}={}){
+ const score=scoreApprovedDailySlots({entry,slots,target,day,taskId,journal});
+ const stop=reason=>({eligible:false,reason,items:[]});
+ if(!score.valid||!Array.isArray(questions))return stop('invalid-assignment-or-bank');
+ const allowed=new Set(slots.map(q=>q.questionId)),bank=new Map();
+ for(const q of questions){
+  if(!q||!allowed.has(q.id))continue;
+  if(bank.has(q.id)||q.topicId!==entry.topicId||q.status!=='enabled'||q.formal===false||q._repair||q.preview===true||!q.answer||q.answer.reviewOnly||q.answer.practiceFeedbackOnly)return stop('invalid-approved-bank-item');
+  bank.set(q.id,q);
+ }
+ if([...allowed].some(id=>!bank.has(id)))return stop('approved-question-missing');
+ const first=markedDailySlots({slots,day,taskId,journal});
+ const items=slots.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
+ return {eligible:true,items,remaining:items.length,score};
+}
+function markedDailySlots({slots,day,taskId,journal}){
  const pins=new Map(slots.map(q=>[q.slotId,q])),first=new Map(),seenAttempts=new Set();
  const elsewhere=new Set(journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId).map(e=>base(e.questionId)));
  for(const e of journal){
@@ -66,6 +80,12 @@ export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[
   seenAttempts.add(e.attemptId);
   if(!first.has(q.slotId))first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
  }
+ return first;
+}
+export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[]}={}){
+ const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
+ if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
+ const first=markedDailySlots({slots,day,taskId,journal});
  const correct=[...first.values()].filter(Boolean).length;
  return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(slots.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
 }
