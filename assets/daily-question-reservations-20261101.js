@@ -113,6 +113,9 @@ export function otherYear8DailyReservations(state,loaded,options={}){
   }
  }
  const forbidden=new Set(recoveryFamilies);
+ // Same-topic ordinary Mastery A/B must not both borrow unowned spare families.
+ const sharedMastery=tasks.some(t=>t.id==='y8-mastery-a')&&tasks.some(t=>t.id==='y8-mastery-b')&&['y8-mastery-a','y8-mastery-b'].includes(taskId);
+ if(sharedMastery)for(const f of families)if(!owners.has(f))forbidden.add(f);
  // Historical Safari records can prove the SAME question was already marked
  // for two different pinned tasks. A future allocation must avoid this,
  // but do not revoke a previously marked question from BOTH original tasks.

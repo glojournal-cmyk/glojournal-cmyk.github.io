@@ -88,16 +88,20 @@ export function enforceDistinctYear8MasteryAfterRetry(items,loaded,options={}){
  const {locked=false,year=0,mode='',creditedIds=[],seenCorrect={}}=options;
  const original=Array.isArray(items)?items:[];
  if(!locked||Number(year)!==8||mode!=='mastery')return original;
- const id=q=>String(q?.id||'');
- const family=q=>String(q?.conceptId||q?.id||'');
- const credited=new Set(creditedIds||[]);
- for(const [qid,count] of Object.entries(seenCorrect||{}))if(Number(count)>0)credited.add(String(qid));
- const forbidden=new Set((Array.isArray(loaded)?loaded:[])
-   .filter(q=>credited.has(id(q))).map(family));
+ const base=value=>String(value||'').split('@')[0];
+ const id=q=>base(q?.id);
+ const family=q=>String(q?.conceptId||id(q));
+ const credited=new Set([...creditedIds].map(base));
+ for(const [qid,count] of Object.entries(seenCorrect||{}))if(Number(count)>0)credited.add(base(qid));
+ const bank=new Map((Array.isArray(loaded)?loaded:[]).filter(q=>id(q)).map(q=>[id(q),q]));
+ const forbidden=new Set([...bank.values()].filter(q=>credited.has(id(q))).map(family));
  const used=new Set(),seenIds=new Set();
+ const active=q=>q?.id&&q.status==='enabled'&&q.formal!==false&&!q._repair&&q.preview!==true&&
+  (!q.expansion||q.expansion.chatgptReview?.capacityCreditAuthorized===true);
  return original.filter(q=>{
-   if(!q?.id||q.formal===false||q._repair||q.status==='preview')return false;
-   const qid=id(q),concept=family(q);
+   const qid=id(q),source=bank.get(qid);
+   if(!active(q)||!active(source)||family(q)!==family(source)||q.topicId!==source.topicId)return false;
+   const concept=family(source);
    if(credited.has(qid)||forbidden.has(concept)||seenIds.has(qid)||used.has(concept))return false;
    seenIds.add(qid);used.add(concept);return true;
  });
