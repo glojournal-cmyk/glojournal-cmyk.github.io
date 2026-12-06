@@ -222,7 +222,11 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
   await page.waitForURL(url=>url.searchParams.get("v3recovery")==="1"&&url.searchParams.get("task")===taskId,{timeout:60000});
   const href=await page.evaluate(()=>location.pathname+location.search);
   const question=()=>page.locator(".lux-practice-view [data-question-id]");
-  await question().waitFor({state:"visible",timeout:60000});
+  try{await question().waitFor({state:"visible",timeout:60000})}
+  catch(error){
+   console.error("V3_VOCAB_FIRST_QUESTION_FAILURE",subject,engine.name(),page.url(),await page.locator("body").innerText(),errors);
+   throw error;
+  }
   const initial=await page.evaluate(({date,subject})=>{
    const state=window.__luxStore.getState();
    const plan=JSON.parse(localStorage.getItem("lux-v3-vocab-recovery-plans-v1"))[date+"|"+subject];

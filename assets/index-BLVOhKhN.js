@@ -1851,6 +1851,12 @@ function normalizeState() {
     const date = entry?.recoveryFor;
     if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date || "") || !entry.questionId ||
       typeof entry.correct !== "boolean" || entry.repair === true || entry.formal === false) continue;
+    // V3 evidence belongs exclusively to its immutable plan scorer. Do
+    // not replay it as a legacy receipt (extras could otherwise award XP).
+    if(String(entry.attemptId||"").startsWith("v3-pinned-recovery:")||
+       String(entry.attemptId||"").startsWith("maths-recovery:")||
+       String(entry.attemptId||"").startsWith("maths-recovery-extra:")||
+       state.dailyLog?.[date]?.tasks?.some(t=>t.dailyV3===true))continue;
     if (["french","latin"].includes(entry.subject) &&
         (entry.dailyTaskId === entry.subject+"-vocab" || (!entry.dailyTaskId && entry.dailyVocab === entry.subject))) {
       const existing = recoveryVocab[date] || {}, old = existing[entry.subject] || {};
@@ -1897,6 +1903,7 @@ function normalizeState() {
     for (const [id,proof] of Object.entries(tasks||{})) {
       if (!proof || !recoveredIds.has(id)) continue;
       const assigned=state.dailyLog?.[date]?.tasks?.find(t=>t.id===id);
+      if(assigned?.dailyV3===true)continue;
       const defaultTarget={"study-session":10,"adaptive-focus":4,"year8-long-review":25,
         "y8-practise":10,"y8-mastery":25,"mistake-review":1,
         "latin-standard":10,"y8-standard-a":10,"y8-standard-b":10,
@@ -1924,6 +1931,7 @@ function normalizeState() {
     let updated = subjects;
     for (const subject of ["french", "latin"]) {
       const proof = subjects?.[subject];
+      if(state.dailyLog?.[date]?.tasks?.some(t=>t.id===subject+"-vocab"&&t.dailyV3===true))continue;
       if (!proof || typeof proof !== "object") continue;
       const originalCount = Math.max(0, Math.min(30, Number(proof.originalCount) || 0));
       const needed = Math.max(1, 30 - originalCount);

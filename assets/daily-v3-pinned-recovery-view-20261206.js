@@ -49,7 +49,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     const questions=questionsForTopic(data,{includePreview:false});
     if(!Array.isArray(questions))throw Error('bank unavailable');
     setBank(questions);
-   }catch{if(alive)setError('Unable to load the assigned questions.')}
+   }catch(error){if(alive)setError('Unable to load the assigned questions. '+(error?.message||'Please retry.'))}
   })();
   return()=>{alive=false};
  },[date,taskId,subject,search,retry]);

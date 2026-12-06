@@ -7,7 +7,19 @@ import {year9DailyVocabulary} from './daily-vocab-y9-20261021.js';
 import {frenchY9PracticeVocab as FY9} from './french-y9-practice-vocab.js?ux=20261013-corrections2';
 export async function loadV3VocabRecoveryPool(subject,day){
  if(!['latin','french'].includes(subject))throw Error('Unsupported vocabulary subject');
- const topics=getTopicCatalog(subject,8);
+ // A standalone Practice navigation reloads the catalogue asynchronously.
+ // The Home page having a ready catalogue does not prove the new page does.
+ let topics;
+ for(let attempt=0;attempt<120;attempt++){
+  topics=getTopicCatalog(subject,8);
+  if(Array.isArray(topics)&&topics.length&&document.readyState!=='loading'){
+   // The app's full catalogue includes both language years and all sciences.
+   const ready=['latin','french','biology','chemistry','physics'].every(s=>[8,9].every(y=>getTopicCatalog(s,y)?.length));
+   if(ready)break;
+  }
+  topics=null;
+  await new Promise(resolve=>setTimeout(resolve,250));
+ }
  if(!Array.isArray(topics)||!topics.length)throw Error('Vocabulary catalogue is not ready');
  let topicLearning;
  try{topicLearning=JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}')}
