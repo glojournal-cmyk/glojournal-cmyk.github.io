@@ -24,9 +24,16 @@ export function slotKey(item){return item?.slotId||item?.questionId||''}
 // Derived from attempts that already exist. Missing history is omitted,
 // never invented.
 export function summariseQuestionAttempts(journal=[]){
- const byId=new Map();
+ const byId=new Map(),seenAttempts=new Set();
  for(const e of Array.isArray(journal)?journal:[]){
   if(!e||e.formal===false||typeof e.questionId!=='string'||!e.questionId)continue;
+  // An archived copy of a first mark is not a new presentation. Preserve
+  // distinct attempt IDs (including intentional repeats of the same question).
+  // Legacy events without an attempt ID cannot safely be deduplicated.
+  if(typeof e.attemptId==='string'&&e.attemptId){
+   if(seenAttempts.has(e.attemptId))continue;
+   seenAttempts.add(e.attemptId);
+  }
   const id=e.questionId.split('@')[0];
   const row=byId.get(id)||{questionId:id,subject:e.subject||null,topicId:e.topicId||null,attempts:0,correct:0,incorrect:0,firstAt:null,lastAt:null,daily:0,recovery:0,practice:0,slots:[]};
   row.attempts++;
