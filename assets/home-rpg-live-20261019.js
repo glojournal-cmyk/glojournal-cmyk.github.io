@@ -7,7 +7,7 @@ import { dailyHistorySummary } from './daily-history-display-20261030.js';
 import './practice-drafts-20261004.js?v=20261025-ipad-draft-failopen1';
 import './home-journey-v2-logic-20261010.js?v=20261023-no-zero-flicker1';
 import './journey-navigation-20261004.js?v=20261024-latin-ipad-date2';
-import { A as wardrobeOutfits, C as store, Z as scholarLevelProgress, B as rewardScenes } from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206a';
+import { A as wardrobeOutfits, C as store, Z as scholarLevelProgress, B as rewardScenes } from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b';
 import { selectedRewardScene } from './rpg-scene-selection-20261019.js?v=20261024-festival-scene-allowlist1';
 import { petArtUrl } from '/pet/pet-art-hd-20261009.js?v=20261019-baphomet1&ux=20261013-corrections2';
 import { getHomePersonality } from '/pet/home-personality-20261010.js?v=20261019-rpg-greeting1';
@@ -419,7 +419,8 @@ if (!window.__luxRpgLiveHome) {
     if (scholar.getAttribute('data-outfit-source') !== desiredScholarArt) {
       delete scholar.dataset.fallbackArt;
       scholar.dataset.outfitSource = desiredScholarArt;
-      scholar.style.visibility = 'hidden';
+      // Never keep the character hidden while WebKit restores a cached image.
+      scholar.style.visibility = 'visible';
       scholar.src = desiredScholarArt;
       if (scholar.complete && scholar.naturalWidth > 0) scholar.style.visibility = 'visible';
     }
@@ -520,7 +521,13 @@ if (!window.__luxRpgLiveHome) {
       petLevels: pet.petLevels, petStage: pet.highestStage,
       greetingMessage, greetingCount
     });
-    if (root.isConnected && signature === lastRenderSignature) return;
+    if (root.isConnected && signature === lastRenderSignature &&
+        document.documentElement.classList.contains('lux-rpg-live-active')) {
+      const img=root.querySelector('img.rpg-scholar-live');
+      if(img?.complete && img.naturalWidth>0) img.style.visibility='visible';
+      // A detached or failed cached sprite must not prevent a fresh render.
+      if(img && (!img.complete || img.naturalWidth>0))return;
+    }
     render(state);
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
@@ -542,10 +549,9 @@ if (!window.__luxRpgLiveHome) {
     if (event.key==='Escape' && gardenModal) { event.preventDefault();closeGardenModal(); }
   });
   window.addEventListener('lux:app-ready',()=>{ready=true;schedule();});
-  // Safari may freeze a scheduled animation frame while a page is in its
-  // back-forward cache. On return, do not leave Home waiting on that frame.
-  window.addEventListener('pageshow',()=>{
+  window.addEventListener('pageshow',event=>{
     if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+    if(onHome()&&event.persisted){lastRenderSignature='';}
     schedule();
   });
   window.addEventListener('storage',schedule);

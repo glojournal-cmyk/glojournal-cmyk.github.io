@@ -1,5 +1,6 @@
 // Safety checks for transferring old and new Scholar backup files.
 // This module is read-only and never fabricates missing daily completions.
+import {backupDailyPlanReady} from './full-progress-backup-guard-20261023.js';
 const isRecord=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""))?String(s):"";
 export function latestStudyEvidence(state={}) {
@@ -24,7 +25,7 @@ export function assessImport(backup,current={}) {
      !Number.isFinite(Number(backup.state.xp))||!Array.isArray(backup.state.daily))
     throw Error("Not a valid Scholar Garden progress backup.");
   const source=backup.state;
-  const legacy=source.daily.length!==10 || !isRecord(source.dailyLog) ||
+  const legacy=!backupDailyPlanReady(source) || !isRecord(source.dailyLog) ||
       !Array.isArray(source.formalAttemptLog);
   const savedDay=latestStudyEvidence(source);
   const liveDay=latestStudyEvidence(current);
@@ -192,8 +193,8 @@ export function mergeImportProgress(backup,current,mergeDailyHistory){
  // A newer current device keeps its current tasks and active streak/awards.
  // The incoming file's older six-task plan is never substituted for today's
  // ten-task progress when the device already has matching ten-task progress.
- if(current.today===saved.today && Array.isArray(current.daily) &&
-    current.daily.length===10 && saved.daily.length!==10)
+ if(current.today===saved.today && backupDailyPlanReady(current) &&
+    (!backupDailyPlanReady(saved)||current.daily.some(t=>t.dailyV3===true)!==saved.daily.some(t=>t.dailyV3===true)))
    result.daily=current.daily;
  // Never add two device XP totals; highest existing earned total is safer.
  return {backup:{...backup,state:result},report,merged:true};

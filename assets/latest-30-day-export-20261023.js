@@ -2,18 +2,19 @@
 // The app's memory is authoritative for today's work; the on-device persisted
 // store and independent IndexedDB journal can supply older dated evidence.
 // Missing dated records are labelled missing; no XP or completion is invented.
-import {readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
+import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261018-daily-record1";
 import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js?v=1";
-import {assertFullProgressBackup} from "./full-progress-backup-guard-20261023.js";
+import {assertFullProgressBackup,backupDailyPlanReady} from "./full-progress-backup-guard-20261023.js";
 import {includePetWalletBackup} from "./pet-wallet-backup-20261030.js";
+import {firstAnswerBackup,mergeProtectedIntoHistory,combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 const object=value=>value&&typeof value==="object"&&!Array.isArray(value);
 const dayValid=d=>DATE.test(String(d||""))&&
  !Number.isNaN(Date.parse(d+"T12:00:00Z"))&&
  new Date(d+"T12:00:00Z").toISOString().slice(0,10)===d;
 const countDone=tasks=>(Array.isArray(tasks)?tasks:[]).filter(t=>
- t?.done===true||(Number(t?.target)>0&&Number(t.progress)>=Number(t.target))).length;
+ t?.supplyBlocked!==true&&(t?.id==="maths-daily"?t.done===true:t?.done===true||(Number(t?.target)>0&&Number(t.progress)>=Number(t.target)))).length;
 const dayRange=through=>Array.from({length:30},(_,i)=>
  new Date(Date.parse(through+"T12:00:00Z")-(29-i)*86400000).toISOString().slice(0,10));
 const safeCopy=value=>JSON.parse(JSON.stringify(value));
@@ -62,9 +63,9 @@ function mergeSnapshot(live,stored,archived){
  if(restored?.dailyLog)merged={...merged,...restored};
  // Today's assignment is always the live ten-task plan, never a stale row
  // left in localStorage by an earlier home version or old export.
- const active=tasks.map(t=>({...t,done:t.done===true||
-   (Number(t.target)>0&&Number(t.progress)>=Number(t.target))}));
- if(active.length===10){
+ const active=tasks.map(t=>({...t,done:t.supplyBlocked!==true&&(t.id==="maths-daily"?t.done===true:t.done===true||
+   (Number(t.target)>0&&Number(t.progress)>=Number(t.target)))}));
+ if(backupDailyPlanReady(live)){
    const previous=merged.dailyLog?.[live.today]||{};
    // Today's Home state may temporarily lag behind a saved dated receipt.
    // Never erase an independently saved higher score during export. Keep
@@ -73,6 +74,9 @@ function mergeSnapshot(live,stored,archived){
      .filter(t=>t?.id).map(t=>[t.id,t]));
    const datedTasks=active.map(task=>{
      const old=datedById.get(task.id);
+     // V3 current assignments are evidence-scoped. A stale dated row
+     // must never replace the live plan or auto-pass Maths on progress.
+     if(task.dailyV3===true)return task;
      if(!old || Number(old.target)!==Number(task.target) ||
         (old.planDate && old.planDate!==live.today)) return task;
      const progress=Math.max(Number(task.progress)||0,Number(old.progress)||0);
@@ -129,24 +133,29 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
  const storage=options.storage===undefined?
    (typeof localStorage==="undefined"?null:localStorage):options.storage;
  const journal=await readJournal();
+ // Tests may inject a journal; real exports must read the full protected
+ // journal, not silently fall back to the 92-day ordinary replay.
+ const readFirst=options.readFirstAnswers||(options.readJournal?options.readJournal:readProtectedFirstAnswers);
+ const first=await readFirst();
  if(!Array.isArray(journal))throw Error("Could not verify saved answer journal.");
  for(let attempt=0;attempt<3;attempt++){
   const live=getState();
-  if(!object(live)||!dayValid(live.today)||!Array.isArray(live.daily)||
-     live.daily.length!==10)
-   throw Error("Full 30-day export unavailable: today's ten Daily Tasks are not ready.");
+  if(!object(live)||!dayValid(live.today)||!backupDailyPlanReady(live))
+   throw Error("Full 30-day export unavailable: today's ten Daily Tasks (V2) or eleven dated Daily Tasks (V3) are not ready.");
   if(options.isHydrated?.()===false)
    throw Error("Learning progress is still loading. Export was not started.");
   const before=snapshotKey(live);
   const base=JSON.parse(getBaseExport());
   const stored=persistedState(storage);
   const snapshot=mergeSnapshot(live,stored,journal);
+  const protectedRows=combineProtectedFirstAnswers(live.formalAttemptLog,stored?.formalAttemptLog,journal,first);
+  snapshot.formalAttemptLog=mergeProtectedIntoHistory(snapshot.formalAttemptLog,protectedRows);
   const capturedAt=new Date().toISOString();
   const manifest=thirtyDayManifest(snapshot,capturedAt);
   const file=includePetWalletBackup({...base,app:"lux-scholar-garden",version:10,
    exportedAt:capturedAt,
    state:safeCopy(snapshot),
-   recent30Days:manifest},storage);
+   recent30Days:manifest,firstAnswerBackup:firstAnswerBackup(protectedRows)},storage);
   assertFullProgressBackup(file,live);
   // Snapshot must include every available journal receipt. No fragile
   // array-length check: distinct attemptId is the durable answer identity.
@@ -164,7 +173,7 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
   const data=JSON.stringify(file,null,2);
   const parsed=JSON.parse(data);
   if(parsed.recent30Days.days.length!==30||
-     parsed.state.daily.length!==10||
+     !backupDailyPlanReady(parsed.state)||
      parsed.recent30Days.through!==parsed.state.today)
    throw Error("The 30-day export failed validation.");
   return data;

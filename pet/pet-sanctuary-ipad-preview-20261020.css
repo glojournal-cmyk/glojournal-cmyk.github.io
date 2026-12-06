@@ -583,3 +583,12 @@ body.pet-sanctuary-preview #petGrowth .pet-progress-head strong{
 body.pet-sanctuary-preview #petGrowth .pet-evo-track-head strong{
  -webkit-text-fill-color:#fff0d3!important;color:#fff0d3!important;
 }
+
+/* Safari-safe physical centering: do not combine translated fixed bars with logical insets. */
+body.pet-sanctuary-preview nav.pet-preview-bottom-bar{
+ left:0!important;right:0!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+ margin-left:auto!important;margin-right:auto!important;transform:none!important;
+}
+body.lux-shell-on.pet-sanctuary-preview #petGrowth #nextText{
+ color:rgb(255,240,211)!important;-webkit-text-fill-color:rgb(255,240,211)!important;
+}
