@@ -496,6 +496,7 @@ try{
    console.log("RECOVERY_TEN_TASKS_IPAD_PASS "+engine.name()+" current assignments and date-specific credit");
    await context.close();
    await checkRecoveryWriteLock(browser,engine);
+   await checkDailyDraftCollision(browser,engine);
    await checkBiologyRetry(browser,engine);
    await checkPinnedV3Recovery(browser,engine);
    await checkV3VocabularyRecovery(browser,engine,'french');
@@ -535,5 +536,33 @@ async function checkRecoveryWriteLock(browser,engine){
   assert.equal(next.eligible,true);
   assert.equal(await first.evaluate(()=>localStorage.getItem("qa-lock-owner")),"second");
   console.log("V3_RECOVERY_TWO_TAB_LOCK_PASS "+engine.name());
+ }finally{await context.close()}
+}
+
+async function checkDailyDraftCollision(browser,engine){
+ const context=await browser.newContext();
+ const key=JSON.stringify(["biology",9,"locked-task","qa-topic","year9-light","standard","year9-light","","2026-12-07"]);
+ try{
+  const first=await context.newPage(),second=await context.newPage();
+  const open=async page=>{
+   await page.goto(origin+"/__qa_recovery_lock__");
+   await page.addScriptTag({url:origin+"/assets/practice-drafts-20261004.js"});
+   await page.evaluate(()=>globalThis.LuxPracticeDrafts.ready());
+  };
+  await Promise.all([open(first),open(second)]);
+  const base=[{id:"qa1"},{id:"qa2"},{id:"qa3"}],one={questionId:"qa1",correct:true},two={questionId:"qa2",correct:false};
+  const older={base,j:0,G:{ok:true},sessionLog:[one],daily:true,planDate:"2026-12-07"};
+  const newer={...older,j:1,G:{ok:false},sessionLog:[one,two]};
+  const save=(page,draft)=>page.evaluate(({key,draft})=>globalThis.LuxPracticeDrafts.save(key,draft),{key,draft});
+  assert.equal(await save(first,older),true);
+  assert.equal(await save(first,newer),true);
+  assert.equal(await save(second,older),false,"stale second tab must not overwrite two checked answers");
+  assert.equal(await save(second,{...newer,sessionLog:[one,{...two,correct:true}]}),false,"conflicting second answer must not overwrite");
+  assert.equal(await save(second,{...newer,G:null}),false,"checked feedback cannot disappear at the same cursor");
+  const third=await context.newPage();await open(third);
+  const saved=await third.evaluate(key=>globalThis.LuxPracticeDrafts.read(key),key);
+  assert.deepEqual(saved.sessionLog,[one,two]);assert.equal(saved.j,1);assert.deepEqual(saved.G,{ok:false});
+  assert.equal(await save(third,{...newer,j:2,G:null,base:[...base.slice(0,2),{id:"qa4"}]}),true,"safe unchecked replacement can advance");
+  console.log("V3_DAILY_DRAFT_COLLISION_PASS "+engine.name());
  }finally{await context.close()}
 }
