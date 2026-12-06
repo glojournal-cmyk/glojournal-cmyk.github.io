@@ -233,7 +233,7 @@ async function openMathsRecovery(date){
 
 async function start() {
   if(params.has('recover')||params.has('v3recovery')){
-    if(params.size!==3||params.get('daily')!=='1'||params.get('v3recovery')!=='1'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(params.get('recover')||''))throw Error('Invalid Maths Recovery link.');
+    if(params.size!==3||params.get('daily')!=='1'||params.get('v3recovery')!=='1'||!/^\d{4}-\d{2}-\d{2}$/.test(params.get('recover')||''))throw Error('Invalid Maths Recovery link.');
     return openMathsRecovery(params.get('recover'));
   }
   if (formal) {
