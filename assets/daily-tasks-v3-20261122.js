@@ -317,7 +317,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -341,6 +341,15 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       ? {...t,progress:v3ScopedQuestionEvidence(state,t,day).correct,
           done:v3ScopedQuestionEvidence(state,t,day).completed}
       :refreshLegacyProgress(t,legacy));
+  }
+  // Only fresh plans are filtered. Never regenerate a saved dated plan.
+  const productionManifest=manifest===V3_APPROVED;
+  if(recoveryReservations){
+    const keep=g=>recoveryReservations.ready&&
+      !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
+    const filter=entries=>(entries||[]).map(entry=>({...entry,concepts:(entry.concepts||[]).filter(keep)}));
+    manifest={...manifest,languageGrammar:{latin:filter(manifest.languageGrammar?.latin),french:filter(manifest.languageGrammar?.french)},
+      year9Standard:filter(manifest.year9Standard),year9Due:filter(manifest.year9Due)};
   }
   const old=new Map(legacy.map(t=>[t.id,t]));
   const passthrough=id=>old.get(id)?tagged(old.get(id),day):
@@ -413,7 +422,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   const maths=mathsEvidence(mathAttempts,day,mathsAssignment||{supplyBlocked:true});
   const mathsTask=mathsAssignment?
     {...mathsAssignment,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
-    (manifest===V3_APPROVED && releasedMathsTask(day,mathAttempts)) || blocked('maths-daily','Maths Daily · GCSE Higher',10,9,
+    (productionManifest && releasedMathsTask(day,mathAttempts)) || blocked('maths-daily','Maths Daily · GCSE Higher',10,9,
       'Maths V3.1 awaiting individual taught/grade/distractor QA and a verified iPad quiz renderer. No practice or credit until approved.',day);
   // Year 9 Due requires question-level saved due evidence and QA approval.
   // Year 8 Mastery Day 2/7 recall always remains the priority.

@@ -1,3 +1,4 @@
+import {currentDailyRecoveryReservations,dailyQuestionReserved} from './recovery-cross-plan-reservations-20261206.js';
 import {v3RecoveryPending,recoveryCorrectCount} from './recovery-task-ledger-20261017.js';
 import {PinnedRecoveryView} from './daily-v3-pinned-recovery-view-20261206.js';
 import {loadFrenchRecoveryBank} from './french-recovery-bank-20261129.js';
@@ -30,7 +31,7 @@ const DAILY30_CONFIRM_KEY=`lux-needs-confirmation-v1`;const DAILY30_LATIN_ORDER=
   ledger={...ledger,[recordDay]:{...(ledger[recordDay]||{}),
     [subject]:{...(ledger[recordDay]?.[subject]||{}),items:{...former,...seen}}}};
  }
-}return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day:R,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,ledger,reviews:A||{},spellingDue:spellingDue||{},seenCorrect:s.getState()?.seenCorrect||{},legacyVocabulary:subject===`french`?c:f,size:recoveryDate?35:(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('locked')==='1'?Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(s.getState(),subject,R).progress)):30),topicLearning:(()=>{try{return JSON.parse(localStorage.getItem("lux-topic-learning-v1")||"{}")}catch{return {}}})()})}
+}return selectDailyVocabulary({subject,items,recoveryReservations:!recoveryDate&&R>='2026-12-06'&&typeof localStorage!=='undefined'?currentDailyRecoveryReservations(localStorage,R):null,year9Items:year9DailyVocabulary(subject,FY9),day:R,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,ledger,reviews:A||{},spellingDue:spellingDue||{},seenCorrect:s.getState()?.seenCorrect||{},legacyVocabulary:subject===`french`?c:f,size:recoveryDate?35:(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('locked')==='1'?Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(s.getState(),subject,R).progress)):30),topicLearning:(()=>{try{return JSON.parse(localStorage.getItem("lux-topic-learning-v1")||"{}")}catch{return {}}})()})}
 // Wrong answers do not count. Remaining questions are correct answers still needed.
 function recoveryPracticeSize(subject,params,state){
  const date=params.get('recover');
@@ -201,6 +202,8 @@ safeU=excludeOtherYear8Reservations(enforceDistinctYear8MasteryAfterRetry(select
  year:N,topicId:pinnedTopic,mode:E,remaining:W
 }),z,{locked:dailyLocked&&!dailyParams.has("recover"),year:N,mode:E,seenCorrect:s.getState().seenCorrect,
  creditedIds:dailyCorrectQuestionIds(s.getState(),{day:R,taskId:canonicalTask,subject:e,year:N,topicId:pinnedTopic})}),dailyReservations),
+freshRecoverySafeU=dailyLocked&&assignment?.dailyV3===true&&!dailyParams.has('recover')&&typeof localStorage!=='undefined'
+ ?(()=>{const holds=currentDailyRecoveryReservations(localStorage,R);return safeU.filter(q=>!dailyQuestionReserved(q,holds))})():safeU,
 sessionSnapshot=(0,w.useRef)(null),
 sessionKey=[frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
 intendedMode=dailyParams.get(`mode`);
@@ -208,10 +211,10 @@ if(sessionSnapshot.current?.key!==sessionKey)sessionSnapshot.current=null;
 const fullFrenchSetReady=!frenchRecovery||(loadedReview===frenchBankKey&&safeU.length>=W);
 const keepSession=E!=='y8vocab'||(assignment?.vocabSplit&&!dailyParams.has('recover'));
 const assignedBankReady=!biologyRecoveryKey||failedBank!==biologyRecoveryKey;
-if(assignedBankReady&&fullFrenchSetReady&&dailyLocked&&keepSession&&(!intendedMode||E===intendedMode)&&!V&&retryReady&&safeU.length&&!sessionSnapshot.current)
- sessionSnapshot.current={key:sessionKey,items:N===8?safeU.map(q=>({...q,_dailyYear8:!0})):safeU};
+if(assignedBankReady&&fullFrenchSetReady&&dailyLocked&&keepSession&&(!intendedMode||E===intendedMode)&&!V&&retryReady&&freshRecoverySafeU.length&&!sessionSnapshot.current)
+ sessionSnapshot.current={key:sessionKey,items:N===8?freshRecoverySafeU.map(q=>({...q,_dailyYear8:!0})):freshRecoverySafeU};
 const sessionItemsRaw=dailyLocked&&keepSession&&sessionSnapshot.current?.key===sessionKey
- ?sessionSnapshot.current.items:!retryReady?[]:dailyLocked&&N===8?safeU.map(q=>({...q,_dailyYear8:!0})):safeU;
+ ?sessionSnapshot.current.items:!retryReady?[]:dailyLocked&&N===8?freshRecoverySafeU.map(q=>({...q,_dailyYear8:!0})):freshRecoverySafeU;
 const sessionItems=v3Pin.applicable?v3Pin.items.map(q=>N===8?{...q,_dailyYear8:!0}:q):sessionItemsRaw;
 
 // Capacity shortfall is a content/assignment problem, never evidence of Mastery.

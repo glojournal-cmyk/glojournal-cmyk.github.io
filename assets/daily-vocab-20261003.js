@@ -57,7 +57,7 @@ const wordKey = text => String(text || '').normalize('NFD').replace(/[\u0300-\u0
 
 export function selectDailyVocabulary({subject, items = [], year9Items = [], day, seed = day,
   ledger = {}, reviews = {}, spellingDue = {}, seenCorrect = {}, legacyVocabulary = [], size = 30,
-  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false}) {
+  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false, recoveryReservations = null}) {
   const words=new Map(),byId=new Map(),year8Terms=new Set();
   const add=(q,year9=false)=>{
     if(!q?.id||!Array.isArray(q.answer?.accepted)||!q.answer.accepted.length)return;
@@ -223,6 +223,7 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   // refreshed device retains the cycle; historical dated ledgers are a fallback.
   const rows=[];
   for(const [concept,variants] of words){
+    if(v3&&recoveryReservations&&(!recoveryReservations.ready||recoveryReservations.vocab.has(concept)||variants.some(q=>recoveryReservations.ids.has(q.id)||recoveryReservations.concepts.has(q.conceptId))))continue;
     const last=latest.get(concept);
     const correctInQuestions=variants.reduce((sum,q)=>sum+Math.max(0,Number(seenCorrect[q.id])||0),0);
     const correctInDaily=encounters.get(concept)||0;
