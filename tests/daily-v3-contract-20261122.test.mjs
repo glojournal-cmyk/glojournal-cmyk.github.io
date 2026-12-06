@@ -68,6 +68,27 @@ test('in-progress legacy tasks remain original until next day; no receipt migrat
   assert.equal(s.daily[3].progress,7);
   assert.equal(s.dailyLog[day].tasks[3].progress,7);
 });
+test('a saved V2 day is not replaced when the live list was already rewritten as V3',()=>{
+  const saved=old().map(x=>({...x}));saved[0].progress=12;saved[0].done=false;
+  const v3=V3_TASK_SPEC.map(([id,target])=>({id,target,progress:0,planDate:day,dailyV3:true,planVersion:3}));
+  const legacy=old();
+  const r=buildDailyV3(state({daily:v3,dailyLog:{[day]:{tasks:saved}}}),legacy);
+  assert.equal(r,legacy);
+  assert.ok(!r.some(t=>t.id==='languages-standard'||t.id==='maths-daily'));
+  assert.equal(r.find(t=>t.id==='latin-standard').id,'latin-standard');
+});
+test('an already saved untouched V2 assignment stays fixed for that study date',()=>{
+  const saved=old();
+  const legacy=old();
+  const r=buildDailyV3(state({daily:saved,dailyLog:{[day]:{tasks:saved}}}),legacy);
+  assert.equal(r,legacy);
+  assert.equal(r.length,10);
+});
+test('a brand-new study date with no saved plan still receives the V3 contract',()=>{
+  const r=buildDailyV3(state(),old());
+  assert.equal(r.length,11);
+  assert.equal(r.reduce((n,t)=>n+t.target,0),175);
+});
 test('historical dates retain V2 plan, including original credit',()=>{
   const legacy=old();legacy[3].progress=10;
   assert.equal(buildDailyV3({...state(),today:'2026-12-05'},legacy),legacy);
