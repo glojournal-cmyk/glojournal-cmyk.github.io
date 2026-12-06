@@ -86,9 +86,11 @@ test('twelve approved concepts supply a twenty-slot Year 9 Light recovery withou
   assert.equal(state.mp,40);
   const stats=summariseQuestionAttempts(state.formalAttemptLog);
   const row=stats.find(item=>item.questionId===first.questionId);
-  assert.equal(row.attempts,state.formalAttemptLog.filter(e=>e.questionId===first.questionId).length);
+  assert.equal(row.attempts,new Set(state.formalAttemptLog.filter(e=>e.questionId===first.questionId).map(e=>e.attemptId)).size);
   assert.equal(row.recovery,row.attempts);
-  assert.ok(row.attempts>=2);
+  assert.equal(row.correct,1);
+  assert.equal(row.incorrect,repeat.questionId===first.questionId?1:0);
+  assert.equal(stats.reduce((n,item)=>n+item.attempts,0),2);
 });
 
 test('Mastery recovery repeats an approved 20-concept topic to supply 25 slots',()=>{
@@ -101,4 +103,19 @@ test('Mastery recovery repeats an approved 20-concept topic to supply 25 slots',
   assert.equal(plan.items.length,25);
   assert.equal(plan.items.filter(q=>q.repeated).length,5);
   assert.equal(plan.masteryAwarded,false);
+});
+
+
+test('question attempt totals count each identified presentation once, retaining legitimate repeats and legacy events',()=>{
+  const base={questionId:'q1',subject:'latin',topicId:'topic',formal:true,correct:true,at:'2026-12-06T09:00:00.000Z',dailyTaskId:'y8-standard-a'};
+  const first={...base,attemptId:'first',slotId:'q1'};
+  const repeat={...base,attemptId:'second',slotId:'q1#2',correct:false,recoveryFor:'2026-12-06',at:'2026-12-07T09:00:00.000Z'};
+  const rows=summariseQuestionAttempts([first,{...first,correct:false},repeat,{...repeat},base]);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].attempts,3);
+  assert.equal(rows[0].correct,2);
+  assert.equal(rows[0].incorrect,1);
+  assert.equal(rows[0].daily,2);
+  assert.equal(rows[0].recovery,1);
+  assert.equal(rows[0].lastAt,repeat.at);
 });
