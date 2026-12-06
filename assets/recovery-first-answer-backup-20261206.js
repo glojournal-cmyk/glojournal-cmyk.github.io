@@ -3,6 +3,7 @@
 const prefixes=['v3-pinned-recovery:','maths-recovery:','maths-recovery-extra:','maths-daily:','v3-daily-slot:'];
 export const protectedFirstAnswer=e=>typeof e?.attemptId==='string'&&prefixes.some(p=>e.attemptId.startsWith(p));
 const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
+const validSlot=(slot,question)=>typeof slot==='string'&&(slot===question||(slot.startsWith(question+'#')&&/^(?:[2-9]|[1-9][0-9]+)$/.test(slot.slice(question.length+1))));
 const fields=['attemptId','questionId','slotId','at','day','recoveryFor','dailyTaskId','subject','year','topicId','mode','format','vocabConcept','bankVersion','selectedOptionId','correct','formal','repair','assisted','hintUsed','scaffolded','dailyVocab'];
 function normalize(e){
  if(!protectedFirstAnswer(e)||!day(e.day)||typeof e.at!=='string'||!Number.isFinite(Date.parse(e.at))||
@@ -16,8 +17,7 @@ function normalize(e){
  if(ordinary){
   if(!['latin','french','biology','chemistry','physics'].includes(e.subject)||![8,9].includes(e.year)||
     !['languages-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(e.dailyTaskId)||
-    !e.topicId||!e.mode||typeof e.slotId!=='string'||!(e.slotId===e.questionId||(
-      e.slotId.startsWith(e.questionId+'#')&&/^(?:[2-9]|[1-9][0-9]+)$/.test(e.slotId.slice(e.questionId.length+1))))||
+    !e.topicId||!e.mode||!validSlot(e.slotId,e.questionId)||
     id!==[prefix,e.day,e.dailyTaskId,e.slotId].join(':'))throw Error('Invalid protected ordinary Daily answer');
  }else if(maths){
   if(e.subject!=='maths'||e.year!==9||e.dailyTaskId!=='maths-daily'||typeof e.bankVersion!=='string'||!e.bankVersion||
@@ -25,7 +25,7 @@ function normalize(e){
    throw Error('Invalid protected Maths answer');
  }else if(!['latin','french','biology','chemistry','physics'].includes(e.subject)||![8,9].includes(e.year)||
    !['french-vocab','latin-vocab','languages-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(e.dailyTaskId)||
-   !e.topicId||!e.mode||id!==[prefix,e.recoveryFor,e.dailyTaskId,e.slotId||e.questionId].join(':'))
+   !e.topicId||!e.mode||(e.slotId!=null&&!validSlot(e.slotId,e.questionId))||id!==[prefix,e.recoveryFor,e.dailyTaskId,e.slotId||e.questionId].join(':'))
   throw Error('Invalid protected Recovery answer');
  const out={};
  for(const k of fields)if(e[k]!=null)out[k]=e[k];

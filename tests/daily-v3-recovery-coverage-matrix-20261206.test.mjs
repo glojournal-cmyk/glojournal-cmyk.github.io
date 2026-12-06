@@ -239,3 +239,17 @@ test('ordinary Daily reserves a whole semantic family across runtime aliases and
  assert.equal(score.correct,slots.filter(q=>q.family==='c3').length);
  assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...other,day:'2026-12-05'}]}).completed,true);
 });
+
+
+test('protected Recovery backup rejects mismatched or malformed slot identity but retains legacy records',()=>{
+ const answer={at:'2026-12-07T10:00:00Z',day:'2026-12-07',recoveryFor:'2026-12-06',attemptId:'v3-pinned-recovery:2026-12-06:year9-light:q1',questionId:'q1',dailyTaskId:'year9-light',subject:'chemistry',year:9,topicId:'topic',mode:'standard',formal:true,correct:true};
+ assert.equal(readFirstAnswerBackup(firstAnswerBackup([answer]))[0].questionId,'q1');
+ for(const slotId of ['q2','q2#2','q1#1','q1#02','q1#0','',17]){
+  const attemptId='v3-pinned-recovery:2026-12-06:year9-light:'+(slotId||'q1');
+  assert.throws(()=>firstAnswerBackup([{...answer,slotId,attemptId}]),/Invalid protected Recovery answer/);
+ }
+ for(const slotId of ['q1','q1#2','q1#10']){
+  const attemptId='v3-pinned-recovery:2026-12-06:year9-light:'+slotId;
+  assert.equal(readFirstAnswerBackup(firstAnswerBackup([{...answer,slotId,attemptId}]))[0].slotId,slotId);
+ }
+});
