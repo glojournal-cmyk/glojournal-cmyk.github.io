@@ -11,7 +11,7 @@ import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recov
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
 import {prepareV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
 import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
-import {prepareV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
+import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
 import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
 const mathsTask=task=>task?.dailyV3===true&&task.id==='maths-daily'&&task.href==='/study/maths/higher-practice/?daily=1';
@@ -504,7 +504,20 @@ function mount(){
              for(const part of links.sections.filter(p=>p.remaining>0)){
                const a=document.createElement('a');a.href=part.href;a.textContent='Continue '+part.subject+' Recovery ('+part.remaining+' left)';item.append(a);
              }
-             if(links.exhausted)status.textContent+=' · Additional approved questions required.';
+             if(links.exhausted){
+               status.textContent+=' · Additional approved questions required.';
+               if(dynamicRecoveryTask(task)){
+                 const retry=document.createElement('button');retry.type='button';retry.textContent='Prepare fresh Recovery questions';
+                 retry.addEventListener('click',()=>{
+                   retry.disabled=true;
+                   try{
+                     const result=extendV3PracticeRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()});
+                     if(!result.eligible){status.textContent='Recovery unavailable: '+result.reason;retry.disabled=false;return}
+                     host.dataset.signature='';mount();
+                   }catch{status.textContent='Could not save additional questions. Original answers retained.';retry.disabled=false}
+                 });item.append(retry);
+               }
+             }
              return;
            }
            const dynamic=dynamicRecoveryTask(task),preview=dynamic?planV3PracticeRecovery(input):planPinnedV3Recovery(input);
