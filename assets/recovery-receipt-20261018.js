@@ -13,6 +13,27 @@ const TASKS = new Set([
 const VOCAB = new Set(["french-vocab", "latin-vocab"]);
 const dayOk = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || "");
 
+function assignmentScope(task) {
+  let url=null;
+  try { url=new URL(task?.href||"/","https://local.invalid"); } catch {}
+  return {
+    subject:task?.assignedSubject||task?.reviewSubject||task?.focusSubject||
+      url?.pathname.match(/^\/study\/(french|latin|biology|chemistry|physics)\/practise/)?.[1]||
+      (VOCAB.has(task?.id)?task.id.split("-")[0]:null),
+    topic:task?.assignedTopic||task?.reviewTopic||task?.focusTopic||url?.searchParams.get("topic")||null,
+    year:Number(task?.assignedYear||task?.reviewYear||url?.searchParams.get("year"))||null
+  };
+}
+function recoveryDayAllowed(today,date) {
+  if (!dayOk(today)||!dayOk(date)) return false;
+  const a=Date.parse(today+"T12:00:00Z"),b=Date.parse(date+"T12:00:00Z");
+  if (!Number.isFinite(a)||!Number.isFinite(b)||
+      new Date(a).toISOString().slice(0,10)!==today||
+      new Date(b).toISOString().slice(0,10)!==date) return false;
+  return a-b===86400000||a-b===172800000;
+}
+
+
 function readAll() {
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -104,7 +125,11 @@ export function applyRecoveryReceipts(dailyLog) {
     const row = log[receipt.date];
     if (!row?.tasks?.length) continue;
     const task = row.tasks.find((item) => item.id === receipt.taskId);
-    if (!task) continue;
+    if (!task || task.dailyV3===true) continue;
+    const scope=assignmentScope(task);
+    // Reject a conflicting receipt; preserve historical receipts without metadata.
+    if ((scope.subject&&receipt.subject&&scope.subject!==receipt.subject)||
+        (scope.topic&&receipt.topicId&&scope.topic!==receipt.topicId)) continue;
     const target = Math.max(1, Number(task.target) || 1);
     const vocab = VOCAB.has(receipt.taskId);
     const gameOrGarden=receipt.taskId==="play-game"||receipt.taskId==="tend-garden";
@@ -132,19 +157,24 @@ export function applyRecoveryReceipts(dailyLog) {
 }
 
 export function commitRecoverySession(input) {
-  const answers = Array.isArray(input?.answers) ? input.answers : [];
-  const questionIds = answers
-    .filter((answer) => answer && answer.questionId && answer.correct === true &&
-      answer.formal !== false && !answer.repair)
-    .map((answer) => answer.questionId);
+  // Production Finish must carry the original dated assignment, not a
+  // topic inferred from a supplemental question or today's plan.
+  const task=input?.assignment;
+  if (!task||task.id!==input?.taskId||task.dailyV3===true||
+      !recoveryDayAllowed(input.today,input.date)) return false;
+  const scope=assignmentScope(task);
+  if ((scope.subject&&scope.subject!==input.subject)||
+      (scope.year&&scope.year!==Number(input.year))) return false;
+  const answers=Array.isArray(input.answers)?input.answers:[];
+  const questionIds=answers
+    .filter(answer=>answer&&answer.questionId&&answer.correct===true&&
+      answer.formal!==false&&!answer.repair&&
+      (!scope.topic||answer.topicId===scope.topic))
+    .map(answer=>String(answer.questionId).split("@")[0]);
   return saveRecoveryReceipt({
-    date: input?.date,
-    taskId: input?.taskId,
-    subject: input?.subject,
-    topicId: input?.topicId,
-    questionIds,
-    verifiedCorrect:true,
-    baseline:input?.baseline
+    date:input.date,taskId:input.taskId,subject:input.subject,
+    topicId:scope.topic||input.topicId,questionIds,
+    verifiedCorrect:true,baseline:input.baseline
   });
 }
 

@@ -1,7 +1,7 @@
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
 import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b";
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a';
-import {eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
+import {canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
@@ -79,9 +79,11 @@ function commitCompletedRecoverySession(input){
   if(expectedYear&&Number(input.year)!==expectedYear)return false;
   // A real session is authoritative. Only the distinct, CORRECT, formally
   // marked base questions can repair an incomplete iPad Recovery ledger.
+  const assignedTopic=target.assignedTopic||target.reviewTopic||target.focusTopic||
+    new URL(target.href||"/",location.origin).searchParams.get("topic");
   const checked=Array.isArray(input.answers)?input.answers.filter(a=>
     a&&a.questionId&&a.correct===true&&a.formal!==false&&!a.repair&&
-    matchesAssignedPracticeEvidence({
+    (!assignedTopic||a.topicId===assignedTopic)&&matchesAssignedPracticeEvidence({
       ...a,subject:input.subject,year:Number(input.year)||8,
       dailyTaskId:taskId,formal:true,repair:false
     },target,taskId)):[];
@@ -390,7 +392,7 @@ function mount(){
    const query=new URLSearchParams({daily:'1',locked:'1',year:String(year),task:task.id,recover:date});
    const stages=['y8-mastery','year8-long-review'];
    const proof=state.recoveryTaskByDay?.[date]?.[task.id];
-   const evidence=Object.keys(proof?.items||{}).length;
+   const evidence=recoveryCorrectCount(proof?.items);
    const baseline=Math.max(0,Number(proof?.originalCount??task.progress)||0);
    const nextMode=stages.includes(task.id)
      ? (baseline+evidence>=10?'year8long':'standard') : 'standard';
@@ -443,13 +445,11 @@ function mount(){
        const item=document.createElement('div');item.className='lux-recovery-item';
        const name=document.createElement('strong');name.textContent=task.title;item.append(name);
        const proof=state.recoveryTaskByDay?.[date]?.[task.id];
-       const current=task.id==='mistake-review'
-         ? Object.values(proof?.items||{}).filter(Boolean).length
-         : Object.keys(proof?.items||{}).length;
+       const current=recoveryCorrectCount(proof?.items);
        const status=document.createElement('span');
        const needed=Math.max(1,Number(task.target)-Number(proof?.originalCount??task.progress));
        const remaining=Math.max(0,needed-current);
-       status.textContent=task.done?'Completed ✓ · credited to '+date:current+' marked recovery answers · '+remaining+' still needed';
+       status.textContent=task.done?'Completed ✓ · credited to '+date:Math.min(current,needed)+' correct recovery answers · '+remaining+' still needed';
        item.append(status);
        if(!task.done){
          const url=taskLink(task,date);

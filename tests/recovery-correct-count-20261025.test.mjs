@@ -51,10 +51,10 @@ test('Only verified correct-answer receipts replay credit on iPad; legacy wrong-
  try {
    assert.equal(saveRecoveryReceipt({date,taskId:'year9-light',questionIds:['wrong','unknown']}),true);
    assert.equal(applyRecoveryReceipts(fixture().dailyLog)[date].tasks[0].progress,0);
-   const answers=Array.from({length:10},(_,i)=>({questionId:'correct-'+i,correct:true,formal:true,repair:false}));
+   const answers=Array.from({length:10},(_,i)=>({questionId:'correct-'+i,topicId:'bio-y9-cell-structure',correct:true,formal:true,repair:false}));
    answers.push({questionId:'wrong',correct:false,formal:true,repair:false});
    answers.push({questionId:'repair',correct:true,formal:true,repair:true});
-   assert.equal(commitRecoverySession({date,taskId:'year9-light',subject:'biology',answers,baseline:5}),true);
+   assert.equal(commitRecoverySession({date,today,taskId:'year9-light',subject:'biology',year:9,assignment:task(5),answers,baseline:5}),true);
    const saved=JSON.parse(mem.get('lux-recovery-receipts-v1'))[date+':year9-light'];
    assert.equal(saved.correctQuestionIds.length,10);
    assert.equal(saved.questionIds.includes('wrong'),true,'legacy proof kept only for audit');
