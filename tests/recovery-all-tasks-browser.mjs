@@ -270,6 +270,72 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
 }
 
 
+
+async function checkPortableRecoveryBackup(browser,engine){
+ const date="2026-12-06",today="2026-12-07";
+ const options={viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London"};
+ const source=await browser.newContext(options),target=await browser.newContext(options);
+ const open=async context=>{
+  const p=await context.newPage();await p.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+  await p.goto(origin+"/",{waitUntil:"networkidle"});
+  await p.waitForFunction(day=>window.__luxAppReady===true&&window.__luxStore?.getState().today===day&&
+   window.__luxStore.getState().daily?.length===11&&window.__luxStore.getState().daily.every(t=>t.planDate===day),today,{timeout:60000});
+  return p;
+ };
+ try{
+  const from=await open(source);
+  const exported=await from.evaluate(async({date,today})=>{
+   const {releasedMathsTask}=await import("/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206");
+   const {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryAnswer}=await import("/assets/math-study/higher-recovery-20261206.js");
+   const {saveFirstMathsRecoveryAnswer}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
+   const {prepareLatest30DayExport}=await import("/assets/latest-30-day-export-20261023.js?v=1");
+   const store=window.__luxStore,live=store.getState(),task=releasedMathsTask(date,[]);
+   store.setState({dailyLog:{...live.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
+   const input={state:store.getState(),date,today,storage:localStorage};
+   const prepared=prepareMathsRecovery({...input,now:new Date().toISOString()});
+   if(!prepared.eligible)throw Error(prepared.reason);
+   const first=scoreMathsRecovery(input).remainingItems[0];
+   const wrong=first.key==="A"?"B":"A",mark=mathsRecoveryAnswer(input,first.questionId,wrong,new Date().toISOString());
+   await saveFirstMathsRecoveryAnswer(mark);
+   const data=await prepareLatest30DayExport(()=>store.getState(),()=>store.getState().exportProgress(),{isHydrated:()=>true});
+   return {data,mark,first,assignment:prepared.record.assignment};
+  },{date,today});
+  const payload=JSON.parse(exported.data);
+  assert.ok(payload.firstAnswerBackup.answers.some(e=>e.attemptId===exported.mark.attemptId&&e.correct===false));
+  assert.ok(payload.v3RecoveryPlans.plans["lux-v3-maths-recovery-plans-v1"][date]);
+  await from.close();
+  const to=await open(target);
+  to.on("dialog",dialog=>dialog.accept());
+  // Use the actual Import from Files UI and existing safety-copy flow.
+  await to.locator("#daily-backup-file").setInputFiles({name:"portable-recovery.json",mimeType:"application/json",buffer:Buffer.from(exported.data)});
+  await to.locator("#daily-restore-apply").waitFor({state:"attached",timeout:30000});
+  await to.waitForFunction(()=>document.getElementById("daily-restore-preview")?.hidden===false);
+  await to.evaluate(()=>document.getElementById("daily-restore-apply").click());
+  await to.waitForFunction(async({date,attemptId})=>{
+   const {readProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   return window.__luxAppReady===true&&!!window.__luxStore?.getState().dailyLog?.[date]&&
+    (await readProtectedFirstAnswers()).some(e=>e.attemptId===attemptId&&e.correct===false);
+  },{date,attemptId:exported.mark.attemptId},{timeout:60000});
+  await to.reload({waitUntil:"networkidle"});
+  await to.waitForFunction(()=>window.__luxAppReady===true);
+  const restored=await to.evaluate(async({date,today,mark})=>{
+   const {readProtectedFirstAnswers,restoreProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const {scoreMathsRecovery}=await import("/assets/math-study/higher-recovery-20261206.js");
+   const rows=await readProtectedFirstAnswers(),state=window.__luxStore.getState();
+   const score=scoreMathsRecovery({state,date,today,storage:localStorage});
+   const before=JSON.stringify(rows);
+   let conflict=false;try{await restoreProtectedFirstAnswers([{...mark,correct:true,selectedOptionId:mark.selectedOptionId==="A"?"B":"A"}])}
+   catch{conflict=true}
+   return {eligible:score.eligible,submitted:score.submitted,correct:score.correct,remaining:score.remainingItems?.map(q=>q.questionId),
+    complete:score.complete,first:rows.find(e=>e.attemptId===mark.attemptId),conflict,unchanged:before===JSON.stringify(await readProtectedFirstAnswers())};
+  },{date,today,mark:exported.mark});
+  assert.equal(restored.eligible,true);assert.equal(restored.submitted,1);assert.equal(restored.correct,0);
+  assert.equal(restored.complete,false);assert.equal(restored.first.correct,false);assert.ok(!restored.remaining.includes(exported.first.questionId));
+  assert.equal(restored.conflict,true);assert.equal(restored.unchanged,true);
+  console.log("V3_PORTABLE_RECOVERY_BACKUP_PASS "+engine.name()+" real JSON import, independent IndexedDB, first wrong retained and conflict refused");
+ }finally{await source.close();await target.close()}
+}
+
 async function checkV3MathsRecovery(browser,engine){
  const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London"});
  const date="2026-12-06",today="2026-12-07";
@@ -406,6 +472,7 @@ try{
    await checkPinnedV3Recovery(browser,engine);
    await checkV3VocabularyRecovery(browser,engine,'french');
    await checkV3VocabularyRecovery(browser,engine,'latin');
+   await checkPortableRecoveryBackup(browser,engine);
    await checkV3MathsRecovery(browser,engine);
   }finally{await browser.close()}
  }
