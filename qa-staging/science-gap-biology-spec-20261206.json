@@ -41,9 +41,10 @@
     [
       "bio-y9-b12",
       "pulse-recovery",
-      "A student's resting heart rate is 72 beats/min. Immediately after exercise it is 144 beats/min and after two minutes it is 90 beats/min. Calculate the mean fall in heart rate per minute over those two minutes.",
+      "A student's resting heart rate is 72 beats/min. Immediately after exercise it is 144 beats/min and after two minutes it is 90 beats/min. Calculate the mean fall in heart rate in beats/min for each minute of recovery.",
       27,
       [
+        "beats/min per minute",
         "beats/min²",
         "beats/min^2"
       ],
@@ -198,11 +199,11 @@
     [
       "bio-y9-school-20260927-06",
       "negative-control-interpretation",
-      "A supplied set of results shows growth on a test plate but no growth on its sterile-water negative control. Was growth detected on the negative control? Answer yes or no.",
-      "no|no it was not|no growth",
+      "A class reports colony counts of 0, 0, 3 and 1 on four separate sterile-water negative controls. How many of these controls show evidence of unwanted microbial growth?",
+      2,
       [],
-      "No growth was detected on the negative control. This does not establish that every source of contamination was excluded.",
-      "negative-control-observation"
+      "Two controls have non-zero colony counts. Those results indicate a possible contamination problem; the controls without growth do not prove complete sterility.",
+      "negative-control-data"
     ]
   ]
 }
