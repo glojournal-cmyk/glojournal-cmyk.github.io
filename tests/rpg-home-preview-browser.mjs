@@ -134,7 +134,7 @@ for (const run of runs) {
         'Scholar should occupy a clear center-left floor location');
     }
     const rowSizes=await page.locator('#lux-rpg-live-home .rpg-quests-live .rpg-task-live').evaluateAll(rows=>rows.map(row=>Math.round(row.getBoundingClientRect().height)));
-    assert.ok(rowSizes.every(size=>size<=42),'quest rows must stay compact: '+rowSizes.join(','));
+    assert.ok(rowSizes.length>0&&rowSizes.every(size=>size>=44&&size<=60),'quest rows must have a 44–60px touch target: '+rowSizes.join(','));
     await page.screenshot({path:`test-results/rpg-home/${run.label}.png`,fullPage:true});
     // Recovery control must open the original recovery engine without awarding credit.
     const original=await page.evaluate(()=>{

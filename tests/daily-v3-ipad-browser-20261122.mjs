@@ -3,9 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
-import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
-const standardKeys=new Map(['latin','french','y9'].flatMap(kind=>V3_ACADEMIC_WHITELIST[kind]
- .flatMap(topic=>topic.concepts.map(q=>[q.ids[0],q]))));
+import {V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+// Use the actual released academic manifest, including hash-pinned Science Standard B.
+const standardKeys=new Map([...V3_APPROVED.languageGrammar.latin,...V3_APPROVED.languageGrammar.french,...V3_APPROVED.year9Standard]
+ .filter(topic=>topic.academicQA==='approved'&&topic.taughtVerified===true)
+ .flatMap(topic=>topic.concepts.flatMap(q=>q.ids.map(id=>[topic.subject+'|'+topic.topicId+'|'+id,q]))));
 const root=process.cwd(), out='test-results/daily-v3-ipad';
 fs.mkdirSync(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -101,10 +103,19 @@ async function completeVocabFromHome(browser,subject,events){
    assert.equal(words.filter(q=>q._dailyYear9).length,10);
    assert.equal(words.filter(q=>q._dailyYear8&&!q._dailyYear9).length,20);
    assert.equal(new Set(words.map(q=>q._vocabConcept)).size,30);
+   await page.getByRole('button',{name:'Submit',exact:true}).tap();
+   await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+   assert.equal(await card.getAttribute('data-question-id'),words[0].id);
    for(const [index,word] of words.entries()){
      assert.equal(await card.getAttribute('data-question-id'),word.id);
+     assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
+     assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
+     assert.equal(await page.getByText(/Question.*· step \d/).count(),0);
      await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(word.answer.accepted[0]);
      await page.getByRole('button',{name:'Submit',exact:true}).click();
+     await page.getByRole('button',{name:'Submit',exact:true}).waitFor();
+     assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
+     assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
      if(index===29)break;
      await page.getByRole('button',{name:/^Next/}).first().click();
      await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')===id,words[index+1].id);
@@ -169,18 +180,28 @@ async function verifyStandardRotation(browser,events){
        const card=page.locator('[data-question-id]').first();
        for(let j=0;j<ids.length;j++){
          await card.waitFor();
-         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get(id);
+         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get((subject||task.assignedSubject)+'|'+(subject?lang.languageSplit[subject].topicId:task.assignedTopic)+'|'+id);
          assert.ok(ids.includes(id)&&approved&&!seen.has(id),day+' unexpected or repeated '+id);
          seen.add(id);
-         if(approved.format==='mc_single'){
-           await page.getByRole('button',{name:approved.expectedAnswer,exact:true}).click();
-         }else{
-           await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(approved.expectedAnswer);
-           await page.getByRole('button',{name:'Submit',exact:true}).click();
-         }
-         if(j+1<ids.length){
-           await page.getByRole('button',{name:/^Next/}).first().click();
-           await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')!==id,id);
+         try{
+           if(approved.format==='mc_single'){
+             await card.getByRole('button',{name:approved.expectedAnswer,exact:true}).tap();
+           }else{
+             const editor=card.locator('textarea:visible,input:not([type=hidden]):visible').first();
+             assert.ok(typeof approved.expectedAnswer==='string'&&approved.expectedAnswer.trim(),id+' missing approved answer');
+             await editor.fill(approved.expectedAnswer);
+             assert.equal(await editor.inputValue(),approved.expectedAnswer);
+             await card.getByRole('button',{name:'Submit',exact:true}).tap();
+           }
+           await card.getByText(/^(Well done!|Correct — watch the accents\.)$/).waitFor();
+           if(j+1<ids.length){
+             await card.getByRole('button',{name:/^Next/}).first().tap();
+             await page.waitForFunction(id=>{const next=document.querySelector('[data-question-id]')?.getAttribute('data-question-id');return next&&next!==id;},id);
+           }
+         }catch(error){
+           console.error('STANDARD_ROTATION_FAILURE',JSON.stringify({day,taskId:task.id,subject:subject||task.assignedSubject,id,index:j,format:approved.format,url:page.url(),card:await card.innerText().catch(()=>''),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,3500)}));
+           await page.screenshot({path:out+'/standard-rotation-failure-'+day+'.png'}).catch(()=>{});
+           throw error;
          }
        }
        await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
@@ -230,6 +251,16 @@ async function run(kind,browserType){
      return [display,stars.weekOf(date),window.LuxJourney.day(date)];
    }),['12/11/2026','2026-12-07',day]);
    await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
+   for(const viewport of [{width:1024,height:1366},{width:1366,height:1024}]){
+     await page.setViewportSize(viewport);
+     const rows=page.locator('.rpg-quests-live [data-daily-quest="true"]');
+     assert.equal(await rows.count(),11,'All eleven Daily rows remain present');
+     for(const row of await rows.all()){
+       const box=await row.boundingBox();
+       assert.ok(box&&box.height>=44,kind+' Daily row must be at least 44 CSS px in '+viewport.width+'x'+viewport.height);
+     }
+   }
+   await page.setViewportSize({width:1024,height:1366});
    const jsonResourceProbes=await probeJSON(page);
    const start=await page.evaluate(()=>({today:window.__luxStore.getState().today,
      tasks:window.__luxStore.getState().daily.map(t=>({id:t.id,target:t.target,progress:t.progress,
