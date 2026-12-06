@@ -13,6 +13,8 @@ import {prepareV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3
 import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
 import {prepareV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
+import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
+const mathsTask=task=>task?.dailyV3===true&&task.id==='maths-daily'&&task.href==='/study/maths/higher-practice/?daily=1';
 const vocabTask=task=>task?.dailyV3===true&&task.vocabSplit===true&&['french-vocab','latin-vocab'].includes(task.id);
 const pinnedTask=task=>task?.dailyV3===true&&(task.id==='languages-standard'||
  (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
@@ -377,7 +379,7 @@ function mount(){
  host.dataset.signature=signature;
  host.replaceChildren();
  const unfinished=dates.reduce((sum,date)=>sum+(v3Rows[date].length?
- v3Rows[date].filter(t=>(pinnedTask(t)||vocabTask(t)||dynamicRecoveryTask(t))&&!t.done&&!t.supplyBlocked).length:
+ v3Rows[date].filter(t=>(pinnedTask(t)||vocabTask(t)||dynamicRecoveryTask(t)||mathsTask(t))&&!t.done&&!t.supplyBlocked).length:
  byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
  // A completed answer must NOT collapse or hide Recovery on return Home.
  // Respect a user's deliberate open/closed choice across rerenders.
@@ -452,6 +454,23 @@ function mount(){
        const status=document.createElement('span');item.append(status);
        if(task.done===true){
          status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
+       }else if(mathsTask(task)&&task.supplyBlocked!==true){
+         status.textContent='Finish the original 10 first answers (9 correct to pass) + five separate practice questions.';
+         const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue Maths Recovery';
+         start.addEventListener('click',async()=>{
+           if(start.disabled)return;start.disabled=true;
+           try{
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+             const archived=await readMarkedAnswers(),current=store.getState();
+             const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
+             const history=reconcileMathsRecoveryHistory({state,today:todayKey(),storage:localStorage});
+             if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+             if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
+             const prepared=prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()});
+             if(!prepared.eligible){status.textContent='Maths Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             location.assign(mathsRecoveryHref(date));
+           }catch{status.textContent='Could not verify the original Maths assignment. Your saved progress is retained.';start.disabled=false}
+         });item.append(start);
        }else if(vocabTask(task)&&task.supplyBlocked!==true){
          const subject=task.id.slice(0,-6);
          status.textContent=Number(task.progress||0)+'/30 original correct · separate 20+10 quotas and five extra practice questions';

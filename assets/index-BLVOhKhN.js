@@ -15,6 +15,7 @@ import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018
 import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js";
 import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js";
 import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js";
+import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js";
 import "./journey-navigation-20261004.js?v=20261024-latin-ipad-date2&ux=20261013-corrections2";
 import "./weekly-evidence-20261004.js?ux=20261013-corrections2";
 import {mistakeReviewTask,creditMistakeReview,retainMistakeReview} from "./mistake-review-plan-20261003.js?v=20261011-storage-qa1&ux=20261013-corrections2";
@@ -1971,6 +1972,9 @@ function normalizeState() {
       state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
     });
     if(typeof localStorage!=="undefined")receiptLog=reconcileV3PracticeRecoveryHistory({
+      state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
+    });
+    if(typeof localStorage!=="undefined")receiptLog=reconcileMathsRecoveryHistory({
       state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
     });
   }catch(error){console.warn("V3 Recovery history reconciliation skipped",error);}
