@@ -1,0 +1,112 @@
+{
+  "release": "HOLD",
+  "mode": "MICROGRAPH_SOURCE_SHORTLIST",
+  "asOf": "2026-12-06",
+  "notes": "Original photographs opened and visually inspected; source descriptions and reuse licences checked. No binary asset vendored; direct download failed. No scale bar calibration established; objective magnification alone cannot establish displayed magnification. Proposed overlays and crops must be verified against original pixels before constructing question payloads. Not independent approval or taught verification.",
+  "sources": [
+    {
+      "id": "onion-epidermis-155",
+      "topicIds": [
+        "bio-y9-b1",
+        "bio-y9-b3"
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Onion_Epidermis_Cells_W.M._40x_-_155.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Onion_Epidermis_Cells_W.M._40x_-_155.jpg",
+      "credit": "loganrickert",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "nativeSize": [
+        2560,
+        1920
+      ],
+      "observation": "Distinct thick cell boundaries and dark oval intracellular bodies; no calibrated scale bar established.",
+      "proposals": [
+        {
+          "prompt": "Name the structure indicated by arrow A.",
+          "expected": [
+            "cell wall",
+            "cellulose cell wall"
+          ],
+          "target": {
+            "normalizedXY": [
+              0.165,
+              0.4
+            ],
+            "description": "dark wall at left side of the central elongated cell; confirm on original pixels"
+          },
+          "hold": "NEEDS_LOCAL_ASSET_AND_ARROW_INSPECTION"
+        },
+        {
+          "prompt": "Name the type of cell boundary shown by the thick lines separating adjacent cells.",
+          "expected": [
+            "cell wall",
+            "cell walls"
+          ],
+          "hold": "NEEDS_LOCAL_ASSET_AND_SEMANTIC_DEDUP"
+        }
+      ]
+    },
+    {
+      "id": "onion-root-tip-23581049708",
+      "topicIds": [
+        "bio-y9-b5"
+      ],
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mitotic_Stages_in_Apical_Meristem_of_Allium_Root_Tip_(23581049708).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Mitotic_Stages_in_Apical_Meristem_of_Allium_Root_Tip_(23581049708).jpg",
+      "credit": "Berkshire Community College Bioscience Image Library",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "nativeSize": [
+        3264,
+        1840
+      ],
+      "sourceRawSha1": "58bb1cc05f0cc96829a6dd6f57f4d4611cf7e30d",
+      "observation": "Plant root tip with several distinct condensed-chromosome figures and cells with diffuse nuclear material; no scale calibration established.",
+      "proposals": [
+        {
+          "prompt": "Which labelled cell contains clearly visible condensed chromosomes: A or B?",
+          "expected": [
+            "A",
+            "cell A"
+          ],
+          "targets": [
+            {
+              "label": "A",
+              "normalizedXY": [
+                0.49,
+                0.38
+              ],
+              "description": "central conspicuous condensed chromosome figure"
+            },
+            {
+              "label": "B",
+              "normalizedXY": [
+                0.33,
+                0.28
+              ],
+              "description": "nearby cell with single round nucleus"
+            }
+          ],
+          "hold": "NEEDS_LOCAL_ASSET_OVERLAY_AND_SCHOOL_SCOPE"
+        },
+        {
+          "prompt": "Name the structures visible as condensed strands in the indicated dividing cell.",
+          "expected": [
+            "chromosomes",
+            "chromosome"
+          ],
+          "target": {
+            "normalizedXY": [
+              0.49,
+              0.38
+            ]
+          },
+          "hold": "NEEDS_LOCAL_ASSET_OVERLAY_AND_SCHOOL_SCOPE"
+        }
+      ]
+    }
+  ],
+  "formalNew": 0,
+  "independentApproved": 0,
+  "taughtVerified": 0
+}
