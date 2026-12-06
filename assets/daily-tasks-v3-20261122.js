@@ -1,6 +1,7 @@
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups} from './science-standard-b-runtime-20261206.js';
+import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
@@ -62,6 +63,27 @@ export function chooseApprovedTopic(entries,state,year,subject,count,reserved=ne
     .map(e=>({entry:e,available:distinctApprovedConcepts(e,state).length}))
     .filter(e=>e.available>=count)
     .sort((a,b)=>(last.get(a.entry.topicId)||'').localeCompare(last.get(b.entry.topicId)||'')||b.available-a.available||a.entry.topicId.localeCompare(b.entry.topicId))[0]?.entry||null;
+}
+// Parent-approved fallback for exhausted fresh pools. Reuse only explicitly
+// approved items on another date; retain distinct concepts per sitting and
+// all same-day reservations. Science release keeps its existing rotation gate.
+function repeatApprovedPick(entries,state,year,subject,count,reserved,last){
+ const ctx=standardRotationContext(state);
+ const choices=[];
+ for(const entry of entries||[]){
+  if(entry.scienceStandardB||!approveTopic(entry,year,subject||entry.subject)||reserved.has(entry.topicId))continue;
+  const groups=[],usedIds=new Set(),usedConcepts=new Set();
+  for(const g of entry.concepts){
+   if(typeof g?.conceptId!=='string'||!g.conceptId||usedConcepts.has(g.conceptId)||ctx.reservedConcepts.has(g.conceptId)||!Array.isArray(g.ids)||!g.ids.length||g.ids.some(id=>typeof id!=='string'||!id||ctx.reservedIds.has(id)||usedIds.has(id)))continue;
+   const ids=[...new Set(g.ids)].sort((a,b)=>Number(ctx.seen.has(a))-Number(ctx.seen.has(b))||Math.max(ctx.counts.get(a)||0,Number(state.seenCorrect?.[a])||0)-Math.max(ctx.counts.get(b)||0,Number(state.seenCorrect?.[b])||0)||a.localeCompare(b));
+   if(ids.length!==g.ids.length)continue;
+   usedConcepts.add(g.conceptId);for(const id of ids)usedIds.add(id);
+   groups.push({...g,ids,fresh:!ids.some(id=>ctx.seen.has(id)),attempts:ids.reduce((n,id)=>n+Math.max(ctx.counts.get(id)||0,Number(state.seenCorrect?.[id])||0),0),lastExposure:Math.max(...ids.map(id=>ctx.exposed.get(id)??-Infinity))});
+  }
+  groups.sort((a,b)=>Number(b.fresh)-Number(a.fresh)||a.attempts-b.attempts||a.lastExposure-b.lastExposure||a.conceptId.localeCompare(b.conceptId));
+  if(groups.length>=count)choices.push({entry,groups:groups.slice(0,count),reused:true,fresh:groups.slice(0,count).filter(g=>g.fresh).length,attempts:groups.slice(0,count).reduce((n,g)=>n+g.attempts,0)});
+ }
+ return choices.sort((a,b)=>b.fresh-a.fresh||a.attempts-b.attempts||(last.get(a.entry.topicId)||'').localeCompare(last.get(b.entry.topicId)||'')||a.entry.topicId.localeCompare(b.entry.topicId))[0]||null;
 }
 // A composite or Y9 Daily cannot earn credit from generic button presses.
 // All counted answers must be dated, assigned, formal, unassisted and match
@@ -378,28 +400,33 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   const reserved=new Set(['y8-standard-a','y8-mastery-a','y8-mastery-b','due-review','year9-light']
     .map(id=>old.get(id)?.assignedTopic).filter(Boolean));
   const lastB=lastStandardUse(state,'y8-standard-b');
-  const stdBPick=(manifest.year9Standard||[]).flatMap(e=>{
+  const strictStdBPick=(manifest.year9Standard||[]).flatMap(e=>{
     const groups=e.scienceStandardB===true?scienceStandardGroups(e,state,manifest.year9Standard,10,reserved):
       chooseApprovedTopic([e],state,9,e.subject,10,reserved)?distinctApprovedConcepts(e,state).slice(0,10):[];
     return groups.length===10?[{entry:e,groups}]:[];
   }).sort((a,b)=>(lastB.get(a.entry.topicId)||'').localeCompare(lastB.get(b.entry.topicId)||'')||a.entry.topicId.localeCompare(b.entry.topicId))[0];
+  const stdBPick=strictStdBPick||repeatApprovedPick(manifest.year9Standard,state,9,null,10,reserved,lastB);
   const stdB=stdBPick?.entry;
   const stdBGroups=stdBPick?.groups||[];
   if(stdB)reserved.add(stdB.topicId);
-  const languagePicks={};
+  const languagePicks={},languageGroups={},languageReused={};
   for(const s of ['latin','french']){
-    languagePicks[s]=chooseApprovedTopic(manifest.languageGrammar?.[s],state,8,s,5,reserved,lastStandardUse(state,'languages-standard',s));
-    if(languagePicks[s])reserved.add(languagePicks[s].topicId);
+    const last=lastStandardUse(state,'languages-standard',s);
+    const fresh=chooseApprovedTopic(manifest.languageGrammar?.[s],state,8,s,5,reserved,last);
+    const pick=fresh?{entry:fresh,groups:distinctApprovedConcepts(fresh,state).slice(0,5)}:repeatApprovedPick(manifest.languageGrammar?.[s],state,8,s,5,reserved,last);
+    if(pick){languagePicks[s]=pick.entry;languageGroups[s]=pick.groups;languageReused[s]=pick.reused===true;reserved.add(pick.entry.topicId);}
   }
   const languageReady=languagePicks.latin&&languagePicks.french;
   const language=languageReady?tagged({
     id:'languages-standard',title:'Languages Standard · Latin 5 + French 5',
-    detail:'Grammar and application; each language is credited independently.',
+    detail:'Grammar and application; each language is credited independently.'+(Object.values(languageReused).some(Boolean)?' Previously approved questions reused because fresh supply is exhausted.':''),
+    ...(Object.values(languageReused).some(Boolean)?{approvedReuse:true}:{}),
     target:10,progress:0,done:false,xp:15,
     languageSplit:Object.fromEntries(['latin','french'].map(s=>[s,{
       subject:s,topicId:languagePicks[s].topicId,year:8,target:5,
-      approvedQuestionIds:distinctApprovedConcepts(languagePicks[s],state).slice(0,5).map(g=>g.ids[0]),
-      approvedConceptByQuestion:Object.fromEntries(distinctApprovedConcepts(languagePicks[s],state).slice(0,5).map(g=>[g.ids[0],g.conceptId]))
+      approvedQuestionIds:languageGroups[s].map(g=>g.ids[0]),
+      approvedConceptByQuestion:Object.fromEntries(languageGroups[s].map(g=>[g.ids[0],g.conceptId])),
+      ...(languageReused[s]?{approvedReuse:true}:{})
     }])),
     href:'/study/languages/standard/?latin='+encodeURIComponent(languagePicks.latin.topicId)+
       '&french='+encodeURIComponent(languagePicks.french.topicId)
@@ -407,7 +434,8 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     'Academic QA: two taught, approved five-concept grammar pools are required. No automatic credit.',day);
   const standardB=stdB?tagged({
     id:'y8-standard-b',title:'Standard B · Year 9 · '+(stdB.title||stdB.topicId),
-    detail:'Ten distinct Academic-QA-approved Year 9 concepts.',
+    detail:'Ten distinct Academic-QA-approved Year 9 concepts.'+(stdBPick.reused?' Previously approved questions reused because fresh supply is exhausted.':''),
+    ...(stdBPick.reused?{approvedReuse:true}:{}),
     href:'/study/'+stdB.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(stdB.topicId),
     target:10,progress:0,xp:15,assignedSubject:stdB.subject,
     assignedTopic:stdB.topicId,assignedLabel:stdB.title||stdB.topicId,assignedYear:9,
