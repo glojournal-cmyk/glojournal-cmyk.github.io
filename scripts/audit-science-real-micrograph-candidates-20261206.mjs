@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const hash=q=>createHash('sha256').update(JSON.stringify(q)).digest('hex');
+const core=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
+const norm=n=>new Function('return '+core.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
+const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=fs.readFileSync(p,'utf8');return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),v=>v.normalize('NFC').trim());});
+const m=read('qa-staging/science-real-micrograph-candidates-20261206.json');
+const source=read('qa-staging/science-real-micrograph-source-shortlist-20261206.json');
+assert.equal(m.release,'HOLD');assert.equal(m.rows.length,3);
+const ids=new Set(),assets=new Map(),rows=[];
+for(const r of m.rows){
+ const q=r.question;assert.ok(!ids.has(q.id));ids.add(q.id);
+ assert.ok(!r.dailyEligible&&!r.taughtVerified&&!r.masteryEligible&&r.visualRequired&&r.semanticDedupPending);
+ const bytes=fs.readFileSync('content/topics/'+q.topicId+'.json'),bank=JSON.parse(bytes);
+ assert.equal(blob(bytes),r.sourceBankBlob);assert.ok(!bank.questions.some(x=>x.id===q.id));
+ const src=source.sources.find(x=>x.id===r.assetId);assert.ok(src);
+ assert.equal(src.license,r.license);assert.equal(src.credit,r.credit);assert.equal(src.sourcePage,r.sourcePage);
+ const path='qa-staging/science-real-micrographs-20261206/'+r.assetId+'-annotated.svg';
+ assert.equal(q.stimulus.image,'/'+path);
+ const svg=fs.readFileSync(path,'utf8');
+ assert.ok(svg.includes('viewBox="0 0 '+r.size.join(' ')+'"')&&svg.includes(src.credit)&&svg.includes(src.licenseUrl)&&svg.includes(src.sourcePage));
+ const data=svg.match(/xlink:href="data:image\/jpeg;base64,([A-Za-z0-9+/=]+)"/);
+ assert.ok(data);
+ const jpg=Buffer.from(data[1],'base64');
+ assert.equal(createHash('sha256').update(jpg).digest('hex'),r.annotatedSha256);
+ assert.ok(jpg[0]===255&&jpg[1]===216&&jpg.at(-2)===255&&jpg.at(-1)===217);
+ assert.ok(!q.stimulus.text);
+ assets.set(r.assetId,r.annotatedSha256);
+ const probes=[...q.answer.accepted.map(v=>[v,true]),...r.negative.map(v=>[v,false]),['',false],['unrelated 987zx',false],[q.answer.accepted[0]+'; unrelated 987zx',false]].flatMap(([v,want])=>markers.map((marker,i)=>{try{const z=marker(q,v,bank.subject,{});const got=z.ok===true&&!z.reviewOnly&&Number(z.score)>=Number(z.total||1);return {v,want,got,marker:i,pass:got===want};}catch(e){return {v,want,marker:i,pass:false,error:String(e)}}}));
+ rows.push({id:q.id,conceptId:q.conceptId,payloadSHA256:hash(q),assetSha256:r.annotatedSha256,sourceScope:r.sourceScope,probes,failed:probes.filter(p=>!p.pass)});
+}
+assert.equal(assets.size,2);assert.equal(new Set(rows.map(r=>r.conceptId)).size,2);
+const summary={genuinePhotoAssets:assets.size,candidates:rows.length,conceptFamilies:2,newIndependentSkillsCredited:0,markerPass:rows.filter(r=>!r.failed.length).length,probes:rows.reduce((n,r)=>n+r.probes.length,0),failedProbes:rows.reduce((n,r)=>n+r.failed.length,0),formalNew:0,taughtVerified:0,independentApproved:0,deviceRender:'NOT_TESTED'};
+fs.mkdirSync('test-results',{recursive:true});fs.writeFileSync('test-results/science-real-micrograph-candidate-audit-20261206.json',JSON.stringify({summary,rows},null,2));
+console.log('REAL_MICROGRAPH_CANDIDATES '+JSON.stringify(summary));for(const r of rows.filter(r=>r.failed.length))console.log('REAL_MICROGRAPH_HOLD '+JSON.stringify({id:r.id,failed:r.failed}));assert.equal(summary.failedProbes,0);
