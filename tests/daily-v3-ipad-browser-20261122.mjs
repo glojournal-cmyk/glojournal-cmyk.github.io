@@ -209,6 +209,11 @@ async function verifyStandardRotation(browser,events){
        // first language can return to the split-task chooser automatically.
        if(subject==='latin')await page.waitForURL(url=>url.pathname==='/study/languages/standard/');
        const home=page.getByRole('link',{name:/^(Today’s journey|← Back to Daily Tasks)$/});
+       // A real reward celebration can appear after the last marked answer.
+       // Dismiss through its normal UI, without equipping/spending any reward.
+       const celebration=page.locator('#companion-goal-reveal[open]');
+       await home.first().waitFor();
+       if(await celebration.isVisible())await celebration.getByRole('button',{name:'Skip celebration'}).tap();
        await home.first().click();
        const correct=subject==='latin'?5:10;
        await page.waitForFunction(([id,correct])=>{
