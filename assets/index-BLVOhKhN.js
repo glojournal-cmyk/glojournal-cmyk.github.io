@@ -14,6 +14,7 @@ import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-2026101
 import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b";
 import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js";
 import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js";
+import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js";
 import "./journey-navigation-20261004.js?v=20261024-latin-ipad-date2&ux=20261013-corrections2";
 import "./weekly-evidence-20261004.js?ux=20261013-corrections2";
 import {mistakeReviewTask,creditMistakeReview,retainMistakeReview} from "./mistake-review-plan-20261003.js?v=20261011-storage-qa1&ux=20261013-corrections2";
@@ -1969,7 +1970,10 @@ function normalizeState() {
     if(typeof localStorage!=="undefined")receiptLog=reconcilePinnedV3RecoveryHistory({
       state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
     });
-  }catch(error){console.warn("Pinned V3 Recovery history reconciliation skipped",error);}
+    if(typeof localStorage!=="undefined")receiptLog=reconcileV3PracticeRecoveryHistory({
+      state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
+    });
+  }catch(error){console.warn("V3 Recovery history reconciliation skipped",error);}
   // The 30-day record can retain three verified completions while a rebuilt
   // Home plan temporarily displays zero. Reuse only identical same-day
   // assignments; never create XP or replace correct-only answer evidence.

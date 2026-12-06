@@ -7,6 +7,7 @@ import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence} fro
 import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js';
 import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
 import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from './daily-v3-vocab-recovery-submit-20261206.js';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js';
 const allowedFormats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
@@ -29,7 +30,8 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     // Rehydrate durable first marks before deciding which allocated item is next.
     const archived=await readMarkedAnswers();if(!alive)return;
     const live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archived);
-    const history=reconcilePinnedV3RecoveryHistory({state:{...live,formalAttemptLog:journal},today:today(),storage:localStorage});
+    const pinnedHistory=reconcilePinnedV3RecoveryHistory({state:{...live,formalAttemptLog:journal},today:today(),storage:localStorage});
+    const history=reconcileV3PracticeRecoveryHistory({state:{...live,formalAttemptLog:journal},history:pinnedHistory,today:today(),storage:localStorage});
     if(journal!==live.formalAttemptLog||history!==live.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
     if(vocab){
      if(search!=='?'+vocabRecoveryHref(date,subject).split('?')[1])throw Error('Invalid vocabulary recovery route');
@@ -58,7 +60,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const home=h('a',{href:'/',className:'btn-primary',children:'Return to Recovery'});
  const card=children=>hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
-  links.eligible?h('p',{children:(vocab?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/10')+' · Extra practice '+links.extraSubmitted+'/5'}):null]});
+  links.eligible?h('p',{children:(vocab?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(links.target||10))+' · Extra practice '+links.extraSubmitted+'/5'}):null]});
  const submit=async value=>{
   if(lock.current||!q||!allowedFormats.has(q.format))return;
   lock.current=true;setBusy(true);setError('');

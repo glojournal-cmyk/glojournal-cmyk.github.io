@@ -148,7 +148,7 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
    answer.mode==='y8vocab'&&typeof answer.vocabConcept==='string'&&
    answer.vocabConcept.startsWith(answer.subject+'-y'+answer.year+'-vocab-')&&
    answer.vocabConcept.length>(answer.subject+'-y'+answer.year+'-vocab-').length&&!answer.dailyVocab;
- if(!valid(answer)||!(validVocab||['languages-standard','y8-standard-b','weakness-review','due-review'].includes(answer.dailyTaskId))||
+ if(!valid(answer)||!(validVocab||['languages-standard','y8-standard-b','weakness-review','due-review','y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(answer.dailyTaskId))||
     !day(answer.recoveryFor)||!day(answer.day)||answer.formal!==true||answer.repair!==false||
     answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
     !['latin','french','chemistry','biology','physics'].includes(answer.subject)||

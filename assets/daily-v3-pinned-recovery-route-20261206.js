@@ -1,15 +1,27 @@
 // Dedicated pinned V3 Recovery route adapter. No writes or UI enablement.
 // A quiz must use an existing persisted allocation, never V2 adaptive filler.
 import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {scoreV3PracticeRecovery} from './daily-v3-practice-recovery-ledger-20261206.js';
+export function dynamicRecoveryTask(task){
+ return task?.dailyV3===true&&(['y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(task.id)||
+  (['weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===8));
+}
+export const dynamicRecoveryInput=input=>dynamicRecoveryTask(input?.state?.dailyLog?.[input.date]?.tasks?.find(t=>t.id===input.taskId));
 const fail=reason=>({eligible:false,reason,items:[],required:0});
 const modes={'languages-standard':'standard','y8-standard-b':'standard','weakness-review':'weak','due-review':'due'};
 const keys=['daily','locked','year','mode','task','topic','recover','v3recovery'];
 const encode=(k,v)=>encodeURIComponent(k)+'='+encodeURIComponent(v);
 const route=(date,id,part)=>'/study/'+part.subject+'/practise?'+[
- ['daily','1'],['locked','1'],['year',String(part.year)],['mode',modes[id]],
+ ['daily','1'],['locked','1'],['year',String(part.year)],['mode',part.mode||modes[id]],
  ['task',id],['topic',part.topicId],['recover',date],['v3recovery','1']
 ].map(([k,v])=>encode(k,v)).join('&');
 function context(input){
+ if(dynamicRecoveryInput(input)){
+  const dynamic=scoreV3PracticeRecovery(input);
+  if(!dynamic.eligible)return fail(dynamic.reason);
+  const p=dynamic.record.allocation;
+  return {eligible:true,score:{...dynamic,record:{...dynamic.record,scope:[{subject:p.subject,year:p.year,topicId:p.topicId,mode:p.mode}]}}};
+ }
  if(!Object.hasOwn(modes,input?.taskId||''))return fail('unsupported-pinned-task');
  const score=scorePinnedV3Recovery(input);
  if(!score.eligible)return fail(score.reason);
@@ -28,7 +40,7 @@ export function pinnedV3RecoveryLinks(input){
     href:route(record.date,record.taskId,part),allocated:items.length,
     remaining:items.filter(q=>pending.has(q.questionId)).length};
  });
- return {eligible:true,sections,progress:score.progress,extraSubmitted:score.extraSubmitted,
+ return {eligible:true,sections,progress:score.progress,target:score.target||10,extraSubmitted:score.extraSubmitted,
    complete:score.complete,exhausted:score.exhausted};
 }
 function parse(search){
@@ -51,7 +63,7 @@ export function pinnedV3RecoverySession(input){
  if(!ctx.eligible)return ctx;
  const {score}=ctx,{record}=score,q=parse(input.search);
  if(!q||q.daily!=='1'||q.locked!=='1'||q.v3recovery!=='1'||
-    q.task!==record.taskId||q.recover!==record.date||q.mode!==modes[record.taskId])
+    q.task!==record.taskId||q.recover!==record.date||q.mode!==(record.scope[0]?.mode||modes[record.taskId]))
   return fail('invalid-recovery-route');
  const part=record.scope.find(p=>p.subject===input.subject&&String(p.year)===q.year&&p.topicId===q.topic);
  if(!part)return fail('incorrect-recovery-section');
@@ -71,7 +83,7 @@ export function pinnedV3RecoverySession(input){
  }
  if(remaining.some(p=>!found.has(p.questionId)))return fail('approved-question-missing');
  return {eligible:true,reason:'fixed-recovery-section',date:record.date,taskId:record.taskId,
-  subject:part.subject,year:part.year,topicId:part.topicId,mode:modes[record.taskId],
+  subject:part.subject,year:part.year,topicId:part.topicId,mode:part.mode||modes[record.taskId],
   // Only unanswered pinned IDs may be loaded; no implicit replay or replacement.
   items:remaining.map(p=>({...found.get(p.questionId),_v3RecoveryPurpose:p.purpose,_v3RecoveryDate:record.date})),
   required:remaining.length,allocatedIds:allocated.map(p=>p.questionId),
