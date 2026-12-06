@@ -1,0 +1,540 @@
+{
+  "release": "HOLD",
+  "mode": "AUTHOR_SOURCE_AND_ANSWER_REVIEW",
+  "asOf": "2026-12-06",
+  "notes": "Directly reopened source files; source references are page numbers in supplied documents. The specialisation slide deck contains a 2024 date, so content match is not proof of 2026 completion. Numerical applications independently recalculated by author, not separate reviewer. No formal eligibility.",
+  "sources": {
+    "special": "6. cell specialisation and cell differentiation student.pptx",
+    "special-ho": "Specialised cells HANDOUT.docx",
+    "size": "2.cells and cell size - student.pptx",
+    "rp1": "Required practical 1_ microscopy student .docx"
+  },
+  "sourceIds": [
+    "special",
+    "special-ho",
+    "size",
+    "rp1"
+  ],
+  "columns": [
+    "selector",
+    "expectedAcceptedOrNumeric",
+    "source",
+    "pages",
+    "decision",
+    "rationale"
+  ],
+  "rows": [
+    [
+      "b2:animal-cell-differentiation",
+      "differentiation|cell differentiation",
+      "special",
+      "3,43–44",
+      "DIRECT",
+      "Name the process becoming specialised."
+    ],
+    [
+      "b2:long-axon",
+      "axon",
+      "special",
+      "17",
+      "DIRECT",
+      "Long axon carries impulses."
+    ],
+    [
+      "b2:many-sperm-cell-mitochondria",
+      "mitochondria",
+      "special",
+      "25",
+      "DIRECT",
+      "Mitochondria in midpiece supply energy through respiration; plural requested."
+    ],
+    [
+      "b2:phloem",
+      "phloem",
+      "special",
+      "37",
+      "DIRECT",
+      "Phloem carries sugars."
+    ],
+    [
+      "b2:root-hair-surface",
+      3,
+      "special",
+      "29",
+      "APPLICATION",
+      "240/80=3; exposed surface increases."
+    ],
+    [
+      "b2:specialised-cell",
+      "specialised cell",
+      "special",
+      "3–4",
+      "ANSWER_REVIEW_HOLD",
+      "Accept specialized cell US spelling as equivalent."
+    ],
+    [
+      "b2:specialised-cell-identify",
+      "sperm|sperm cell|a sperm cell|spermatozoon",
+      "special",
+      "25–27",
+      "VISUAL_QA_PENDING",
+      "Cell recognition supported, actual diagram needs visual check."
+    ],
+    [
+      "b2:specialised-cell-tail",
+      "flagellum|tail|sperm tail",
+      "special",
+      "25",
+      "VISUAL_QA_PENDING",
+      "Label C requires separate visual check."
+    ],
+    [
+      "b2:sperm-cell-tail",
+      "flagellum|tail|sperm tail",
+      "special",
+      "25",
+      "DIRECT",
+      "Tail propels sperm."
+    ],
+    [
+      "b2:xylem",
+      "xylem",
+      "special",
+      "34",
+      "DIRECT",
+      "Dead hollow water transport tissue."
+    ],
+    [
+      "b2:semantic-gap-20261206-plant-differentiation",
+      "more|more capacity|greater capacity",
+      "special",
+      "3,20,44",
+      "APPLICATION",
+      "Many adult plant cells retain capacity; compared with most mature animal cells."
+    ],
+    [
+      "b3:app-magnification-1",
+      800,
+      "size",
+      "34–35",
+      "APPLICATION",
+      "40/0.05=800."
+    ],
+    [
+      "b3:app-real-size-1",
+      50,
+      "size",
+      "35–36",
+      "APPLICATION",
+      "30/600=0.05 mm=50 µm."
+    ],
+    [
+      "b3:biological-drawing",
+      "biological drawing",
+      "rp1",
+      "1,3,12",
+      "CORE_CONTEXT",
+      "Drawing and scale are explicit; no-shading and ruled-label detail not established by inspected text."
+    ],
+    [
+      "b3:coverslip",
+      "coverslip",
+      "rp1",
+      "2",
+      "ANSWER_REVIEW_HOLD",
+      "Accept cover slip and cover glass; function is supported."
+    ],
+    [
+      "b3:electron-microscope",
+      "electron microscope",
+      "rp1",
+      "1",
+      "DIRECT",
+      "Higher resolving power and magnification."
+    ],
+    [
+      "b3:eyepiece-objective",
+      400,
+      "rp1",
+      "3,10",
+      "APPLICATION",
+      "10×40=400."
+    ],
+    [
+      "b3:field-of-view",
+      100,
+      "rp1",
+      "3,11",
+      "APPLICATION",
+      "0.60/6 mm=100 µm."
+    ],
+    [
+      "b3:light-microscope",
+      "light microscope",
+      "rp1",
+      "1",
+      "DIRECT",
+      "Visible light and lenses."
+    ],
+    [
+      "b3:magnification",
+      "magnification",
+      "size",
+      "25–27,34–35",
+      "DIRECT",
+      "Image-to-object size ratio."
+    ],
+    [
+      "b3:resolution",
+      "resolution",
+      "rp1",
+      "1",
+      "ANSWER_REVIEW_HOLD",
+      "Source uses resolving power as equivalent; exact set currently only resolution."
+    ],
+    [
+      "b3:resolving-two-points",
+      "no|no it cannot",
+      "rp1",
+      "1",
+      "APPLICATION",
+      "0.15 µm below 0.20 µm minimum separation."
+    ],
+    [
+      "b3:scale-bar-image-ratio",
+      18,
+      "rp1",
+      "1,5,12",
+      "APPLICATION",
+      "36/10×5=18 µm."
+    ],
+    [
+      "b3:scale-length-a",
+      26,
+      "rp1",
+      "1,5,12",
+      "VISUAL_QA_PENDING",
+      "Geometry audit supports 26 µm but visual display remains unverified."
+    ],
+    [
+      "b3:scale-length-b",
+      15,
+      "rp1",
+      "1,5,12",
+      "VISUAL_QA_PENDING",
+      "Geometry audit supports 15 µm but visual display remains unverified."
+    ],
+    [
+      "b3:standard-form",
+      "standard form",
+      "size",
+      "30–32",
+      "DIRECT",
+      "Number multiplied by power of ten."
+    ],
+    [
+      "s2:012",
+      "46 μm|46 um|46 µm|46 micrometres|46 micrometers",
+      "size",
+      "30–31",
+      "APPLICATION",
+      "0.046×1000=46 µm."
+    ],
+    [
+      "s2:013",
+      "0.75 mm|0.750 mm|0.75 millimetres",
+      "size",
+      "30–31",
+      "APPLICATION",
+      "750/1000=0.75 mm."
+    ],
+    [
+      "s2:014",
+      "4 nm|4 nanometres",
+      "size",
+      "30–31",
+      "APPLICATION",
+      "0.004×1000=4 nm."
+    ],
+    [
+      "s2:015",
+      "30 μm|30 um|30 µm|30 micrometres",
+      "size",
+      "35–36",
+      "APPLICATION",
+      "24/800 mm=30 µm."
+    ],
+    [
+      "s2:016",
+      "×500|500|x500|500 times",
+      "size",
+      "34–39",
+      "APPLICATION",
+      "20 mm=20000 µm; /40=500."
+    ],
+    [
+      "s2:017",
+      "×300|300|x300|300 times",
+      "size",
+      "34–35",
+      "APPLICATION",
+      "15/0.05=300."
+    ],
+    [
+      "s2:018",
+      "0.03 mm|0.030 mm",
+      "size",
+      "35",
+      "APPLICATION",
+      "18/600=0.03 mm."
+    ],
+    [
+      "s2:019",
+      "8000 nm|8,000 nm|8000 nanometres|8,000 nanometres",
+      "size",
+      "30–31",
+      "APPLICATION",
+      "8×1000=8000 nm."
+    ],
+    [
+      "s2:020",
+      "resolution|resolving power",
+      "rp1",
+      "1",
+      "DIRECT",
+      "Distinguish two points."
+    ],
+    [
+      "s2:021",
+      "electron microscope|an electron microscope",
+      "rp1",
+      "1",
+      "DIRECT",
+      "Electron microscope higher resolution."
+    ],
+    [
+      "s2:022",
+      "resolution|resolving power",
+      "rp1",
+      "1",
+      "APPLICATION",
+      "Repaired question distinguishes enlargement from resolution."
+    ],
+    [
+      "s2:standard-form",
+      "0.000002 m|0.000002 metres|0.000002 meters",
+      "size",
+      "30–32",
+      "APPLICATION",
+      "2 µm=2×10⁻⁶ m; decimal requested."
+    ],
+    [
+      "s2:semantic-gap-20261206-image-size",
+      30,
+      "rp1",
+      "11",
+      "APPLICATION",
+      "60×500 µm=30 mm."
+    ],
+    [
+      "s2:semantic-gap-20261206-standard-form-exponent",
+      -7,
+      "size",
+      "30–32",
+      "APPLICATION",
+      "0.0000008=8×10⁻⁷."
+    ],
+    [
+      "s2:semantic-gap-20261206-resolution-comparison",
+      "B|microscope B",
+      "rp1",
+      "1",
+      "APPLICATION",
+      "0.05 µm smaller resolvable separation than 0.20."
+    ],
+    [
+      "s3:023",
+      "×400|400|x400|400 times",
+      "rp1",
+      "3,10",
+      "APPLICATION",
+      "10×40=400."
+    ],
+    [
+      "s3:024",
+      "lowest magnification|lowest|low power|low-power objective",
+      "rp1",
+      "3",
+      "DIRECT",
+      "Choose lowest objective first."
+    ],
+    [
+      "s3:025",
+      "fine focus|fine adjustment|fine focusing knob|fine focussing knob",
+      "rp1",
+      "3",
+      "DIRECT",
+      "Fine focus sharpens after coarse."
+    ],
+    [
+      "s3:026",
+      "to improve contrast|improve contrast|make cell structures easier to see|to make structures more visible|to make the nucleus easier to see",
+      "rp1",
+      "2,11",
+      "APPLICATION",
+      "Stain makes structures easier to see; source asks purpose."
+    ],
+    [
+      "s3:027",
+      "air bubbles|trapped air bubbles|bubbles",
+      "rp1",
+      "2",
+      "APPLICATION",
+      "Slow angled lowering reduces bubbles."
+    ],
+    [
+      "s3:028",
+      "100 μm|100 um|100 µm|100 micrometres",
+      "rp1",
+      "3,11",
+      "APPLICATION",
+      "0.50/5 mm=100 µm."
+    ],
+    [
+      "s3:029",
+      "200 μm|200 um|200 µm|200 micrometres",
+      "rp1",
+      "3,11",
+      "APPLICATION",
+      "1.2/6 mm=200 µm."
+    ],
+    [
+      "s3:030",
+      "×400|400|x400|400 times",
+      "rp1",
+      "5,10",
+      "APPLICATION",
+      "32000/80=400."
+    ],
+    [
+      "s3:031",
+      "clear single lines|single clear lines|clean single lines|clear lines|single lines",
+      "rp1",
+      "1,3",
+      "CORE_CONTEXT",
+      "Drawing required; precise no-shading instruction not in text."
+    ],
+    [
+      "s3:032",
+      "50 μm|50 µm|50 um|50 micrometres|50 micrometers",
+      "rp1",
+      "5,10",
+      "APPLICATION",
+      "Repaired 40/800 mm=50 µm."
+    ],
+    [
+      "s3:033",
+      "field of view diameter|field diameter|diameter of the field of view",
+      "rp1",
+      "3",
+      "DIRECT",
+      "Field diameter used for width estimate."
+    ],
+    [
+      "s4:034",
+      "differentiation|cell differentiation",
+      "special-ho",
+      "1",
+      "DIRECT",
+      "Process becoming specialised."
+    ],
+    [
+      "s4:035",
+      "haemoglobin|hemoglobin",
+      "special-ho",
+      "2",
+      "DIRECT",
+      "Oxygen-binding molecule."
+    ],
+    [
+      "s4:036",
+      "more space for haemoglobin|space for haemoglobin|more room for haemoglobin|allows more haemoglobin|more space for hemoglobin",
+      "special-ho",
+      "2",
+      "APPLICATION",
+      "Lack of nucleus gives more space for oxygen-carrying haemoglobin."
+    ],
+    [
+      "s4:037",
+      "biconcave disc|biconcave disk|biconcave",
+      "special-ho",
+      "2",
+      "DIRECT",
+      "RBC shape."
+    ],
+    [
+      "s4:038",
+      "axon|the axon",
+      "special-ho",
+      "3",
+      "DIRECT",
+      "Long axon."
+    ],
+    [
+      "s4:039",
+      "acrosome|the acrosome",
+      "special-ho",
+      "5",
+      "DIRECT",
+      "Contains enzymes to aid entry into egg."
+    ],
+    [
+      "s4:040",
+      "long hair-like extension|root hair|long projection|hair-like projection|long extension",
+      "special-ho",
+      "6",
+      "DIRECT",
+      "Long extension increases surface area."
+    ],
+    [
+      "s4:041",
+      "xylem|xylem tissue",
+      "special-ho",
+      "8",
+      "DIRECT",
+      "Dead hollow tubes transport water."
+    ],
+    [
+      "s4:042",
+      "phloem|phloem tissue",
+      "special-ho",
+      "9",
+      "APPLICATION",
+      "Sugar transport; source asks function."
+    ],
+    [
+      "s4:043",
+      "active transport",
+      "special-ho",
+      "9",
+      "CORE_CONTEXT",
+      "Companion-cell mitochondria taught; active transport mechanism explicitly named later in curriculum. Repaired stem supplies condition but retain hold."
+    ],
+    [
+      "s4:044",
+      "palisade cells|palisade mesophyll cells|palisade mesophyll",
+      "special-ho",
+      "7",
+      "DIRECT",
+      "Photosynthetic cells with many chloroplasts."
+    ],
+    [
+      "s4:045",
+      "root and shoot tips|tips of roots and shoots|root tips and shoot tips",
+      "special-ho",
+      "1",
+      "DIRECT",
+      "Meristems at tips."
+    ]
+  ]
+}
