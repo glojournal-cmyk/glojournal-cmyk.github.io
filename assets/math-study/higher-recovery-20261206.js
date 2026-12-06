@@ -18,7 +18,11 @@ const copy=x=>JSON.parse(JSON.stringify(x));
 // tomorrow's assessment. Use the same release and exact published keys.
 // At a release boundary with insufficient eligible supply, hold Recovery.
 function extraPool(date,today){
- const release=releaseForDay(date),reserved=new Set([...assignment(date),...assignment(today),...assignment(dateAt(today,1)),...assignment(dateAt(today,2))].map(([id])=>id));
+ const release=releaseForDay(date),reserved=new Set();
+ // Other missed dates may not have prepared their plans yet. Protect
+ // their entire released sets, as well as today's and upcoming sets.
+ for(let offset=-2;offset<=age(today,date)+2;offset++)
+  for(const [id] of assignment(dateAt(date,offset)))reserved.add(id);
  const found=new Map();
  for(let back=1;back<=35;back++){
   const d=dateAt(date,-back);
@@ -26,6 +30,19 @@ function extraPool(date,today){
   for(const [id,key] of assignment(d))if(!reserved.has(id)&&!found.has(id))found.set(id,{questionId:id,key,sourceDate:d});
  }
  return found;
+}
+function conflictingMathsPlans(record,all){
+ const ids=new Set([...record.assignment.map(([id])=>id),...record.extra.map(q=>q.questionId)]);
+ for(const [d,other] of Object.entries(all)){
+  if(d===record.date)continue;
+  if(!dayOk(d)||other?.date!==d)throw Error('invalid-maths-reservation');
+  if(Math.abs(age(d,record.date))>2)continue;
+  if(!Array.isArray(other.assignment)||other.assignment.length!==10||!Array.isArray(other.extra)||other.extra.length!==5||
+   other.assignment.some(q=>!Array.isArray(q)||typeof q[0]!=='string')||
+   other.extra.some(q=>typeof q?.questionId!=='string'))throw Error('invalid-maths-reservation');
+  if([...other.assignment.map(([id])=>id),...other.extra.map(q=>q.questionId)].some(id=>ids.has(id)))return true;
+ }
+ return false;
 }
 function validate(record,input){
  try{
@@ -50,7 +67,12 @@ export function prepareMathsRecovery(input={}){
  const {state={},date,today,storage,now}=input;
  if(![1,2].includes(age(today,date))||atDay(now)!==today)return fail('outside-window');
  const all=read(storage);if(!all)return fail('maths-plan-storage-unavailable');
- if(Object.hasOwn(all,date))return validate(all[date],input);
+ if(Object.hasOwn(all,date)){
+  const checked=validate(all[date],input);if(!checked.eligible)return checked;
+  try{if(conflictingMathsPlans(checked.record,all))return fail('conflicting-maths-recovery-reservation')}
+  catch{return fail('maths-reservation-unavailable')}
+  return checked;
+ }
  const p=proof(input);if(!p.eligible)return p;
  if(p.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
  if(p.originalSubmitted===10||p.originalSubmitted-p.originalCorrect>1)return fail('original-first-attempt-cannot-pass');
@@ -65,6 +87,8 @@ export function prepareMathsRecovery(input={}){
  const record={version:1,date,createdOn:today,createdAt:now,releaseId:releaseForDay(date),assignment:assignment(date),
   originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra};
  const checked=validate(record,input);if(!checked.eligible)return checked;
+ try{if(conflictingMathsPlans(record,all))return fail('conflicting-maths-recovery-reservation')}
+ catch{return fail('maths-reservation-unavailable')}
  const payload=JSON.stringify({...all,[date]:record});
  try{storage.setItem(MATHS_RECOVERY_KEY,payload);if(storage.getItem(MATHS_RECOVERY_KEY)!==payload)return fail('maths-plan-write-not-verified')}
  catch{return fail('maths-plan-write-failed')}
@@ -76,6 +100,8 @@ export function scoreMathsRecovery(input={}){
  const all=read(storage);if(!all)return fail('maths-plan-storage-unavailable');
  const checked=validate(all[date],input);if(!checked.eligible)return checked;
  const record=checked.record,p=proof(input);if(!p.eligible)return p;
+ try{if(conflictingMathsPlans(record,all))return fail('conflicting-maths-recovery-reservation')}
+ catch{return fail('maths-reservation-unavailable')}
  const extra=new Map(record.extra.map(q=>[q.questionId,q])),first=new Map(),conflicts=new Set();
  for(const e of state.formalAttemptLog||[]){
   const q=extra.get(e?.questionId);
@@ -89,7 +115,7 @@ export function scoreMathsRecovery(input={}){
   if(!prior||time<prior.time)first.set(q.questionId,{time,choice:e.selectedOptionId});
   else if(time===prior.time&&prior.choice!==e.selectedOptionId)first.set(q.questionId,{time,choice:null});
  }
- for(const id of conflicts)first.delete(id);
+ for(const id of conflicts)first.set(id,{choice:null,conflict:true});
  const extraSubmitted=[...first.values()].filter(q=>q.choice!==null).length;
  const remainingOriginal=p.remainingQuestionIds.map(id=>({questionId:id,key:record.assignment.find(q=>q[0]===id)[1],purpose:'original'}));
  const remainingExtra=record.extra.filter(q=>!first.has(q.questionId)).map(q=>({...q,purpose:'extra'}));
