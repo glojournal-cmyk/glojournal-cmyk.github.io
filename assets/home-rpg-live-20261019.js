@@ -542,7 +542,12 @@ if (!window.__luxRpgLiveHome) {
     if (event.key==='Escape' && gardenModal) { event.preventDefault();closeGardenModal(); }
   });
   window.addEventListener('lux:app-ready',()=>{ready=true;schedule();});
-  window.addEventListener('pageshow',schedule);
+  // Safari may freeze a scheduled animation frame while a page is in its
+  // back-forward cache. On return, do not leave Home waiting on that frame.
+  window.addEventListener('pageshow',()=>{
+    if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+    schedule();
+  });
   window.addEventListener('storage',schedule);
   window.addEventListener('scholar:pet-changed',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();});
