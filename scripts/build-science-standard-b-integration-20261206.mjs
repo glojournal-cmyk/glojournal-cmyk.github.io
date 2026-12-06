@@ -48,9 +48,9 @@ const prior=read('test-results/science-grok-review-reconciliation-20261206.json'
 assert.equal(prior.summary.markerPass,35);
 assert.equal(prior.summary.failedProbes,0);
 const revised=new Map(prior.rows.map(x=>[x.id,x]));
-const vector='PPPPRPPPPRPPPPPPPPPRPPPRPPPPRPPPPPPPRPRRPPPPRPRPPPPPPPPPPRRPRPPPPPPPRPPPPPPPPPPRRRPRRPPPPRPPPPPPPPPPPPPRPPPPPPPPPPPPPPPPPPPPRRPRRPPPPRRPRPRRPPPPRPPRPPPPPPPPRPPPRRPPPPPPPPPPPPPPPP';
-assert.equal(vector.length,180);
-assert.equal([...vector].filter(x=>x==='P').length,145);
+const decisionPairs=packet.rows.map(p=>[p.id,p.payloadSHA256,revised.has(p.id)?'REVISE':'ACADEMIC_PASS']);
+assert.equal(sha(decisionPairs),'618a67a4986dbe27b2bef918e6dbfb5e98329af13c46b281489d00c8e849c0bc','Exact Grok return decision mapping');
+assert.equal(decisionPairs.filter(r=>r[2]==='ACADEMIC_PASS').length,145);
 const changed=new Set(prior.rows.filter(x=>x.changedOperation).map(x=>x.id));
 assert.equal(changed.size,6);
 const items=[],byTopic=new Map(),byRuntime=new Map();
@@ -58,7 +58,7 @@ const rawQueue=new Map(queue.rows.map(r=>[r.id,r]));
 for(const [i,p] of packet.rows.entries()){
  const rec=records.get(p.id),fix=revised.get(p.id),original=rec.q;
  assert.equal(sha(original),p.payloadSHA256);
- assert.equal(vector[i]==='R',!!fix,'decision mismatch '+p.id);
+ assert.equal(decisionPairs[i][2]==='REVISE',!!fix,'decision mismatch '+p.id);
  const q=fix?fix.question:original, payload=sha(q);
  assert.equal(q.id,p.id);
  if(fix)assert.equal(payload,fix.payloadSHA256);
