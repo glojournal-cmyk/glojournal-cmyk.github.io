@@ -1,8 +1,7 @@
 // The vocabulary route has its own lexical quota and does not invoke
 // the legacy vocabulary award or the ordinary Daily question counter.
-import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
+import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory,renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js';
 const fail=reason=>({saved:false,reason});
-const formats=new Set(['typed_exact','typed_equivalent','controlled_translation']);
 export function vocabRecoveryHref(date,subject){
  return '/study/'+subject+'/practise?daily=1&locked=1&year=8&mode=y8vocab&task='+subject+'-vocab&recover='+encodeURIComponent(date)+'&v3recovery=1';
 }
@@ -15,9 +14,7 @@ export function vocabRecoverySession(input){
  if(!next)return {...score,finished:true};
  const row=pool.find(p=>p.questionId===next.questionId&&p.concept===next.concept&&p.topicId===next.topicId&&p.year===next.year);
  const q=row?.question;
- if(!q||q.id!==next.questionId||q.topicId!==next.topicId||!formats.has(q.format)||
-   q.formal===false||q.status==='preview'||q.status==='disabled'||q._repair||q.answer?.reviewOnly||q.answer?.practiceFeedbackOnly||
-   !Array.isArray(q.answer?.accepted)||!q.answer.accepted.length)
+ if(!renderableVocabRecoveryQuestion(q)||q.id!==next.questionId||q.topicId!==next.topicId)
    return {eligible:false,reason:'ineligible-vocab-bank-question'};
  return {...score,question:q,pin:next};
 }

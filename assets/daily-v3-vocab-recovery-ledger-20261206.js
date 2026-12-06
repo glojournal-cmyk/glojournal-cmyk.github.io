@@ -23,6 +23,17 @@ function original(input){
  const {state={},date}=input;
  return evaluateV3VocabularyRecovery({...input,state:{...state,formalAttemptLog:(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor)}});
 }
+// Keep the full selector pool for historical proof, but allocate only
+// questions that the actual Recovery player can render and mark.
+export function renderableVocabRecoveryQuestion(q){
+ return !!q&&['typed_exact','typed_equivalent','controlled_translation'].includes(q.format)&&
+  q.formal!==false&&q.status!=='preview'&&q.status!=='disabled'&&!q._repair&&
+  !q.answer?.reviewOnly&&!q.answer?.practiceFeedbackOnly&&
+  Array.isArray(q.answer?.accepted)&&q.answer.accepted.length>0&&
+  typeof q.prompt==='string'&&q.prompt.trim().length>0&&
+  Object.entries(q.stimulus||{}).every(([k,value])=>['text','direction'].includes(k)||value==null||value==='');
+}
+const allocatable=p=>!Object.hasOwn(p,'question')||renderableVocabRecoveryQuestion(p.question);
 const pin=p=>({questionId:p.questionId,concept:p.concept,topicId:p.topicId,year:Number(p.year)});
 const samePin=(a,b)=>a.questionId===b.questionId&&a.concept===b.concept&&a.topicId===b.topicId&&Number(a.year)===Number(b.year);
 function validate(record,input){
@@ -40,7 +51,7 @@ function validate(record,input){
   const concepts=new Set(),ids=new Set(),originals=new Set(proof.originalConcepts);
   const pins=new Map(pool.map(p=>[p.questionId,p]));
   for(const q of record.items){
-   if(!q||!pins.has(q.questionId)||!samePin(q,pins.get(q.questionId))||originals.has(q.concept)||
+   if(!q||!pins.has(q.questionId)||!samePin(q,pins.get(q.questionId))||!allocatable(pins.get(q.questionId))||originals.has(q.concept)||
       concepts.has(q.concept)||ids.has(q.questionId)||!['missing-credit','extra-practice'].includes(q.purpose))return fail('invalid-saved-vocab-item');
    concepts.add(q.concept);ids.add(q.questionId);
   }
@@ -80,7 +91,7 @@ export function prepareV3VocabRecovery(input={}){
  }
  const available={8:[],9:[]},added=new Set();
  for(const q of pool){
-  if(used.has(q.concept)||added.has(q.concept))continue;
+  if(used.has(q.concept)||added.has(q.concept)||!allocatable(q))continue;
   added.add(q.concept);available[Number(q.year)].push(pin(q));
  }
  const items=[],take=(year,purpose)=>{
@@ -173,7 +184,7 @@ export function extendV3VocabRecovery(input={}){
   for(const q of other.items||[])if(q?.concept)used.add(q.concept);
  }
  const additions=[],take=(year,purpose)=>{
-  const q=pool.find(q=>Number(q.year)===year&&!used.has(q.concept));if(!q)return false;
+  const q=pool.find(q=>Number(q.year)===year&&!used.has(q.concept)&&allocatable(q));if(!q)return false;
   used.add(q.concept);additions.push({...pin(q),purpose,allocatedAt:now});return true;
  };
  for(const [year,n] of [[8,20-score.older],[9,10-score.newer]])for(let i=0;i<n;i++)if(!take(year,'missing-credit'))return fail('insufficient-fresh-year-'+year+'-vocab');
