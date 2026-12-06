@@ -336,3 +336,22 @@ test('ordinary Daily wrong answers get additional immutable slots only after a f
  const noEarlyCredit=approvedDailySlotSession({...args,journal:[journal[0],event(retry.items[0])]});
  assert.equal(noEarlyCredit.score.correct,0);assert.equal(noEarlyCredit.remaining,3);
 });
+
+
+test('ordinary Daily does not credit preplayed future rounds after earlier slots are completed',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']}]};
+ const slots=buildApprovedDailySlots({entry,target:2}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=[{id:'q1',topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}];
+ const event=(slotId,correct=true)=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+slotId,slotId,questionId:'q1',subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct});
+ const args={entry,slots,target:2,day,taskId,questions};
+ const first=event('q1',false),last=event('q1#2'),premature=event('q1#3');
+ const valid=approvedDailySlotSession({...args,journal:[first,last,premature]});
+ assert.equal(valid.score.completed,true);assert.equal(valid.score.correct,2);
+ for(const journal of [[first,premature,last],[first,premature,last,premature],[premature,first,last]]){
+  const session=approvedDailySlotSession({...args,journal});
+  assert.equal(session.score.completed,false);
+  assert.equal(session.score.correct,1);
+  assert.equal(session.score.attempts,2);
+  assert.equal(session.items[0].slotId,'q1#3');
+ }
+});

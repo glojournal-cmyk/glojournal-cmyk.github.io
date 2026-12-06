@@ -79,19 +79,26 @@ export function approvedDailySlotSession({entry,slots,target,day,taskId,question
  const items=all.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
  return {eligible:true,items,remaining:items.length,score};
 }
-function markedDailySlots({entry,slots,day,taskId,journal}){
+function markedDailySlots({entry,slots,day,taskId,journal,after=-1}){
  const pins=new Map(slots.map(q=>[q.slotId,q])),first=new Map(),seenAttempts=new Set();
+ let lastIndex=after;
  const other=journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId);
  const elsewhere=new Set(other.map(e=>base(e.questionId)));
  const blockedFamilies=reservedFamilies(entry,elsewhere,new Set(other.filter(e=>e.subject===entry.subject&&Number(e.year)===Number(entry.year)&&valid(e.conceptId)).map(e=>e.conceptId)));
- for(const e of journal){
+ for(const [index,e] of journal.entries()){
   if(e?.day!==day||e.dailyTaskId!==taskId||e.formal!==true||e.repair===true||e.recoveryFor||typeof e.correct!=='boolean'||!valid(e.attemptId)||seenAttempts.has(e.attemptId))continue;
+  // An attempt already present before this round opened cannot be replayed
+  // later to obtain credit for a slot that had not yet been allocated.
+  seenAttempts.add(e.attemptId);
+  if(index<=after)continue;
   const q=pins.get(e.slotId);
   if(!q||!scope(e,q)||base(e.questionId)!==q.questionId||elsewhere.has(q.questionId)||blockedFamilies.has(q.family))continue;
-  seenAttempts.add(e.attemptId);
-  if(!first.has(q.slotId))first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
+  if(!first.has(q.slotId)){
+   first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
+   lastIndex=index;
+  }
  }
- return first;
+ return {first,lastIndex};
 }
 // The initial assignment never changes. A completed round's wrong first
 // marks deterministically authorise exactly one new presentation each.
@@ -100,7 +107,9 @@ function markedDailySlots({entry,slots,day,taskId,journal}){
 function deriveDailySlotRounds({entry,slots,day,taskId,journal}){
  const all=[...slots],uses=new Map();
  for(const q of all)uses.set(q.questionId,Math.max(uses.get(q.questionId)||0,q.presentation));
- let round=[...slots],first=markedDailySlots({entry,slots:all,day,taskId,journal});
+ let round=[...slots];
+ const initial=markedDailySlots({entry,slots:round,day,taskId,journal});
+ const first=new Map(initial.first);let lastIndex=initial.lastIndex;
  // Each finished round requires new distinct attempt IDs. This bound is
  // based on evidence length, not a cap on the learner's permitted retries.
  for(let step=0;step<=journal.length;step++){
@@ -114,7 +123,9 @@ function deriveDailySlotRounds({entry,slots,day,taskId,journal}){
   }
   all.push(...next);
   round=next;
-  first=markedDailySlots({entry,slots:all,day,taskId,journal});
+  const marks=markedDailySlots({entry,slots:round,day,taskId,journal,after:lastIndex});
+  for(const [id,correct] of marks.first)first.set(id,correct);
+  lastIndex=marks.lastIndex;
  }
  return {all,first};
 }
