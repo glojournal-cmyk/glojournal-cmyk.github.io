@@ -1,3 +1,4 @@
+import {mergeDailyHistory} from '../assets/daily-record-integrity-20261018.js';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {recoveryTask,legacyRecoveryMatches,recoveryReplay} from '../assets/recovery-session-20261012.js';
 test('10 Oct, 11 Oct and today use independent drafts',()=>{const keys=['?recover=2026-10-10','?recover=2026-10-11',''].map(s=>recoveryTask('french-vocab',s));assert.equal(new Set(keys).size,3)});
@@ -687,6 +688,22 @@ test('released Maths fixed recovery resumes only unanswered slots and requires f
  const before=JSON.stringify(f.state),history=reconcileMathsRecoveryHistory({...f.input,today:'2026-12-10'});
  assert.equal(history[v3Date].tasks[0].progress,10);assert.equal(history[v3Date].tasks[0].v3RecoveryMathsCorrect,9);
  assert.equal(history[v3Date].tasks[0].done,true);assert.equal(JSON.stringify(f.state),before);
+ // Simulate the WebKit vault restoring its older row over the freshly
+ // reconciled row; keep the full verified receipt in either merge order.
+ for(const [older,newer] of [[f.state.dailyLog,history],[history,f.state.dailyLog]]){
+  const merged=mergeDailyHistory(older,newer),task=merged[v3Date].tasks[0];
+  assert.equal(task.v3RecoveryCompleted,true);
+  assert.equal(task.v3RecoveryOriginalCorrect,4);assert.equal(task.v3RecoveryCorrect,5);
+  assert.equal(task.v3RecoveryMathsCorrect,9);assert.equal(task.v3RecoveryExtraSubmitted,5);
+  assert.equal(task.recovered,true);assert.equal(task.done,true);assert.equal(task.progress,10);
+  assert.match(task.detail,/9\/10 first answers correct/);
+ }
+ const incompatible=JSON.parse(JSON.stringify(history));
+ incompatible[v3Date].tasks[0].approvedQuestionIds.reverse();
+ assert.equal(mergeDailyHistory(f.state.dailyLog,incompatible)[v3Date].tasks[0].v3RecoveryCompleted,undefined);
+ const invalid=JSON.parse(JSON.stringify(history));
+ invalid[v3Date].tasks[0].v3RecoveryExtraSubmitted=4;
+ assert.equal(mergeDailyHistory(f.state.dailyLog,invalid)[v3Date].tasks[0].v3RecoveryCompleted,undefined);
 });
 test('Maths fixed recovery cannot reopen a failed completed assessment or replace its wrong answer',()=>{
  const f=fixedMathsRecoveryFixture();f.task.progress=8;
