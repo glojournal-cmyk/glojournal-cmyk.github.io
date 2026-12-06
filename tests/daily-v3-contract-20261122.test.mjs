@@ -64,7 +64,8 @@ test('in-progress legacy tasks remain original until next day; no receipt migrat
   const priorDaily=old().map(x=>({...x}));priorDaily[3].progress=7;
   const s=state({daily:priorDaily,dailyLog:{'2026-12-06':{tasks:priorDaily}}});
   const r=buildDailyV3(s,old());
-  assert.deepEqual(r,old());
+  assert.deepEqual(r.map(t=>t.id),old().map(t=>t.id));
+  assert.equal(r[3].progress,7);
   assert.equal(s.daily[3].progress,7);
   assert.equal(s.dailyLog[day].tasks[3].progress,7);
 });
@@ -370,4 +371,25 @@ test('WebKit hydration cannot add empty shell tasks to the V3 archive',()=>{
  assert.deepEqual(mergeDailyRecordRow(archived,shell,day),archived);
  const earned={date:day,tasks:[{...shell.tasks[0],progress:1}]};
  assert.equal(mergeDailyRecordRow(original,earned,day).tasks.find(t=>t.id==='study-session').progress,1);
+});
+
+
+test('same-day persisted unstarted V2 plan survives late V3 hydration, but a fresh next day upgrades',()=>{
+ const original=old();
+ const stale=buildDailyV3(state(),old());
+ const restored=buildDailyV3(state({daily:stale,dailyLog:{[day]:{tasks:original}}}),old());
+ assert.deepEqual(restored.map(t=>t.id),original.map(t=>t.id));
+ assert.ok(restored.every(t=>t.dailyV3!==true));
+ assert.equal(restored.find(t=>t.id==='y8-standard-a').assignedTopic,'chem-y8-example');
+ const tomorrow='2026-12-07';
+ const next=buildDailyV3(state({today:tomorrow,daily:restored,dailyLog:{[day]:{tasks:original}}}),old().map(t=>({...t,planDate:tomorrow})));
+ assert.equal(next.length,11);assert.ok(next.every(t=>t.dailyV3===true));
+});
+test('V3 dated record restores its pinned plan after stale V2 hydration',()=>{
+ const original=buildDailyV3(state(),old());
+ const saved=original.map(({planDate,...t})=>t);
+ const restored=buildDailyV3(state({daily:old(),dailyLog:{[day]:{tasks:saved}}}),old());
+ assert.deepEqual(restored.map(t=>t.id),original.map(t=>t.id));
+ assert.ok(restored.every(t=>t.dailyV3===true&&t.planDate===day));
+ assert.deepEqual(restored.find(t=>t.id==='languages-standard').languageSplit,original.find(t=>t.id==='languages-standard').languageSplit);
 });
