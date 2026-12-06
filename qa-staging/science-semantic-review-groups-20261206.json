@@ -1,7 +1,7 @@
 {
   "release": "HOLD",
   "mode": "AUTHOR_SEMANTIC_CLUSTER_REVIEW",
-  "notes": "Explicit conservative skill clusters: same assessed operation or very close recall target; cross-topic clusters are global anti-repetition groups, not removal from topic bank. Unlisted IDs are unclassified, not certified independent. Some selectors may refer to held source candidates and are reported as unmatched. No student data or formal whitelist writes. Round 2 separates distinct assessed operations (including recall vs calculation where material); explicit singleton tags are classified but not independent academic approval. Five missing selectors traced to actual source state.",
+  "notes": "Explicit conservative skill clusters: same assessed operation or very close recall target; cross-topic clusters are global anti-repetition groups, not removal from topic bank. Unlisted IDs are unclassified, not certified independent. Some selectors may refer to held source candidates and are reported as unmatched. No student data or formal whitelist writes. Round 2 separates distinct assessed operations (including recall vs calculation where material); explicit singleton tags are classified but not independent academic approval. Five missing selectors traced to actual source state. Round 3: all 211 previously unclassified source-pinned prompts explicitly assigned to assessed-operation groups; not independent academic approval. Singleton means an operation label was reviewed, not that all possible conceptual similarity is excluded.",
   "groups": [
     {
       "key": "cell.eukaryote",
@@ -465,7 +465,8 @@
       "selectors": [
         "b4:app-binary-growth",
         "s5:047",
-        "s5:050"
+        "s5:050",
+        "b5:cell-number-doubling"
       ]
     },
     {
@@ -497,7 +498,8 @@
       "reason": "Identify resolving power from its definition",
       "selectors": [
         "b3:resolution",
-        "s2:020"
+        "s2:020",
+        "s2:022"
       ]
     },
     {
@@ -1044,6 +1046,1439 @@
       "reason": "Calculate cooling rate ratio from equal-time drops",
       "selectors": [
         "p4:cooling-rate-comparison"
+      ]
+    },
+    {
+      "key": "biology.definition-cell",
+      "reason": "Identify basic unit of life",
+      "selectors": [
+        "b1:cell"
+      ]
+    },
+    {
+      "key": "biology.prokaryote",
+      "reason": "Identify prokaryotic cell without enclosed nucleus",
+      "selectors": [
+        "b1:prokaryotic-cell"
+      ]
+    },
+    {
+      "key": "biology.cytoplasm-function",
+      "reason": "Identify site of many cellular reactions, not DNA location",
+      "selectors": [
+        "b1:cytoplasm"
+      ]
+    },
+    {
+      "key": "biology.vacuole",
+      "reason": "Identify cell sap compartment that maintains rigidity",
+      "selectors": [
+        "b1:permanent-vacuole"
+      ]
+    },
+    {
+      "key": "biology.circular-dna",
+      "reason": "Identify bacterial main chromosome form, distinct from location and copying",
+      "selectors": [
+        "b1:circular-dna-loop"
+      ]
+    },
+    {
+      "key": "microscopy.light",
+      "reason": "Identify light microscope by operating principle",
+      "selectors": [
+        "b3:light-microscope"
+      ]
+    },
+    {
+      "key": "microscopy.magnification-definition",
+      "reason": "Define magnification",
+      "selectors": [
+        "b3:magnification"
+      ]
+    },
+    {
+      "key": "microscopy.drawing",
+      "reason": "Recognise scientific drawing conventions",
+      "selectors": [
+        "b3:biological-drawing",
+        "s3:031"
+      ]
+    },
+    {
+      "key": "microscopy.standard-form-definition",
+      "reason": "Name standard form notation",
+      "selectors": [
+        "b3:standard-form"
+      ]
+    },
+    {
+      "key": "biology.chromosome",
+      "reason": "Identify chromosome carrying many genes",
+      "selectors": [
+        "b5:chromosome"
+      ]
+    },
+    {
+      "key": "biology.cell-cycle",
+      "reason": "Identify growth replication and division sequence",
+      "selectors": [
+        "b5:cell-cycle"
+      ]
+    },
+    {
+      "key": "biology.organelle-category",
+      "reason": "Identify collective name for cell organelles",
+      "selectors": [
+        "b5:organelle-increase"
+      ]
+    },
+    {
+      "key": "biology.mitosis-definition",
+      "reason": "Name nuclear division separating copied chromosomes",
+      "selectors": [
+        "b5:mitosis"
+      ]
+    },
+    {
+      "key": "biology.dna-molecule",
+      "reason": "Identify DNA as genetic information molecule",
+      "selectors": [
+        "b7:dna"
+      ]
+    },
+    {
+      "key": "biology.gene",
+      "reason": "Identify protein-coding DNA section",
+      "selectors": [
+        "b7:gene"
+      ]
+    },
+    {
+      "key": "biology.genome",
+      "reason": "Identify entire genetic material",
+      "selectors": [
+        "b7:genome"
+      ]
+    },
+    {
+      "key": "biology.polymer",
+      "reason": "Identify polymer from repeat-unit structure",
+      "selectors": [
+        "b7:polymer"
+      ]
+    },
+    {
+      "key": "biology.double-helix",
+      "reason": "Name DNA double helix",
+      "selectors": [
+        "b7:double-helix"
+      ]
+    },
+    {
+      "key": "biology.nucleotide",
+      "reason": "Identify nucleotide by sugar phosphate base",
+      "selectors": [
+        "b7:nucleotide"
+      ]
+    },
+    {
+      "key": "biology.dna-backbone",
+      "reason": "Identify alternating sugar phosphate backbone",
+      "selectors": [
+        "b7:sugar-phosphate-backbone"
+      ]
+    },
+    {
+      "key": "biology.specialised-cell",
+      "reason": "Identify specialised cell definition",
+      "selectors": [
+        "b2:specialised-cell"
+      ]
+    },
+    {
+      "key": "biology.sterility",
+      "reason": "Define sterile",
+      "selectors": [
+        "b4:sterile"
+      ]
+    },
+    {
+      "key": "biology.aseptic-definition",
+      "reason": "Identify aseptic technique as contamination reduction",
+      "selectors": [
+        "b4:aseptic-technique"
+      ]
+    },
+    {
+      "key": "biology.pathogen",
+      "reason": "Identify disease-causing microorganism",
+      "selectors": [
+        "b4:school-incubation-temperature"
+      ]
+    },
+    {
+      "key": "biology.streak-plating",
+      "reason": "Recognise streak plating concept from description",
+      "selectors": [
+        "b4:streak-plating"
+      ]
+    },
+    {
+      "key": "biology.stem-cell-definition",
+      "reason": "Define stem cell by self-renewal and differentiation",
+      "selectors": [
+        "b6:stem-cell"
+      ]
+    },
+    {
+      "key": "biology.adult-stem-cell",
+      "reason": "Identify adult stem cell with restricted potency",
+      "selectors": [
+        "b6:adult-stem-cell"
+      ]
+    },
+    {
+      "key": "biology.meristem-tissue",
+      "reason": "Identify plant stem cell tissue",
+      "selectors": [
+        "b6:meristem"
+      ]
+    },
+    {
+      "key": "biology.viral-risk",
+      "reason": "Recognise viral infection in donor tissue scenario",
+      "selectors": [
+        "b6:viral-infection-risk"
+      ]
+    },
+    {
+      "key": "biology.clones",
+      "reason": "Identify genetically identical copies",
+      "selectors": [
+        "b6:rare-species-cloning"
+      ]
+    },
+    {
+      "key": "biology.mutation-general",
+      "reason": "Identify mutation as genetic change",
+      "selectors": [
+        "b6:crop-mass-production"
+      ]
+    },
+    {
+      "key": "biology.diffusion-definition",
+      "reason": "Name net movement from high to low concentration",
+      "selectors": [
+        "b8:diffusion"
+      ]
+    },
+    {
+      "key": "biology.concentration-gradient",
+      "reason": "Name concentration difference per distance",
+      "selectors": [
+        "b8:larger-concentration-gradient"
+      ]
+    },
+    {
+      "key": "biology.diffusion-distance",
+      "reason": "Identify shorter path as diffusion adaptation",
+      "selectors": [
+        "b8:shorter-diffusion-distance"
+      ]
+    },
+    {
+      "key": "biology.ventilation",
+      "reason": "Identify exchange-surface ventilation",
+      "selectors": [
+        "b8:ventilation"
+      ]
+    },
+    {
+      "key": "biology.permeability",
+      "reason": "Name partially permeable membrane",
+      "selectors": [
+        "b9:partially-permeable-membrane"
+      ]
+    },
+    {
+      "key": "biology.interpolation",
+      "reason": "Identify within-range graph estimate",
+      "selectors": [
+        "b9:interpolation"
+      ]
+    },
+    {
+      "key": "biology.respiration-definition",
+      "reason": "Name cellular energy-transferring reaction",
+      "selectors": [
+        "b11:respiration"
+      ]
+    },
+    {
+      "key": "biology.fermentation-definition",
+      "reason": "Name fermentation",
+      "selectors": [
+        "b11:fermentation"
+      ]
+    },
+    {
+      "key": "biology.fermentation-ethanol",
+      "reason": "Identify ethanol product",
+      "selectors": [
+        "b11:yeast-anaerobic-equation"
+      ]
+    },
+    {
+      "key": "biology.muscle-contraction",
+      "reason": "Name shortening of muscle",
+      "selectors": [
+        "b11:respiration-for-movement"
+      ]
+    },
+    {
+      "key": "biology.thermoregulation",
+      "reason": "Identify body temperature maintained using respiration energy",
+      "selectors": [
+        "b11:respiration-for-temperature"
+      ]
+    },
+    {
+      "key": "biology.heart-rate-factor",
+      "reason": "Compute relative increase in heart rate",
+      "selectors": [
+        "b12:increased-heart-rate"
+      ]
+    },
+    {
+      "key": "biology.lactate",
+      "reason": "Identify anaerobic muscle respiration product",
+      "selectors": [
+        "b12:lactic-acid-accumulation"
+      ]
+    },
+    {
+      "key": "biology.lactate-liver",
+      "reason": "Identify organ converting lactate",
+      "selectors": [
+        "b12:liver-conversion"
+      ]
+    },
+    {
+      "key": "biology.metabolism-definition",
+      "reason": "Define metabolism",
+      "selectors": [
+        "b13:metabolism"
+      ]
+    },
+    {
+      "key": "biology.glycogen-storage",
+      "reason": "Identify animal storage polysaccharide",
+      "selectors": [
+        "b13:glucose-storage-conversion"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-definition",
+      "reason": "Identify photosynthesis from energy and product description",
+      "selectors": [
+        "b14:photosynthesis"
+      ]
+    },
+    {
+      "key": "biology.endothermic",
+      "reason": "Name energy-absorbing process",
+      "selectors": [
+        "b14:endothermic"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-glucose",
+      "reason": "Identify glucose as product",
+      "selectors": [
+        "b14:photosynthesis-products"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-co2-limiting",
+      "reason": "Identify carbon dioxide concentration as limiting variable",
+      "selectors": [
+        "b15:carbon-dioxide-concentration"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-temperature-control",
+      "reason": "Identify temperature as rate factor or confound in experiment",
+      "selectors": [
+        "b15:temperature",
+        "b15:temperature-confound"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-limiting-plateau",
+      "reason": "Infer light no longer limiting at plateau",
+      "selectors": [
+        "b15:photosynthesis-plateau"
+      ]
+    },
+    {
+      "key": "biology.mean-measurement",
+      "reason": "Compute mean of repeated measurements",
+      "selectors": [
+        "b15:repeats-and-mean",
+        "p4:insulation-repeat"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-gas-rate",
+      "reason": "Compute oxygen volume per time",
+      "selectors": [
+        "b15:app-photo-rate"
+      ]
+    },
+    {
+      "key": "biology.plant-nitrate",
+      "reason": "Identify nitrate ions needed for amino acid production",
+      "selectors": [
+        "b16:glucose-plus-nitrate-ions"
+      ]
+    },
+    {
+      "key": "biology.protein-product",
+      "reason": "Identify proteins from amino acid monomers; reverse direction distinct",
+      "selectors": [
+        "b16:amino-acids-to-proteins"
+      ]
+    },
+    {
+      "key": "biology.plant-cell-identification",
+      "reason": "Identify plant cell by wall and vacuole",
+      "selectors": [
+        "s1:005"
+      ]
+    },
+    {
+      "key": "microscopy.fine-focus",
+      "reason": "Identify fine focus adjustment",
+      "selectors": [
+        "s3:025"
+      ]
+    },
+    {
+      "key": "microscopy.staining",
+      "reason": "Explain stain improves contrast",
+      "selectors": [
+        "s3:026"
+      ]
+    },
+    {
+      "key": "microscopy.field-diameter",
+      "reason": "Identify measurement needed to calculate cell width",
+      "selectors": [
+        "s3:033"
+      ]
+    },
+    {
+      "key": "biology.haemoglobin",
+      "reason": "Identify oxygen-binding molecule",
+      "selectors": [
+        "s4:035"
+      ]
+    },
+    {
+      "key": "biology.rbc-no-nucleus",
+      "reason": "Explain lack of nucleus allows more haemoglobin",
+      "selectors": [
+        "s4:036"
+      ]
+    },
+    {
+      "key": "biology.rbc-shape",
+      "reason": "Name biconcave shape",
+      "selectors": [
+        "s4:037"
+      ]
+    },
+    {
+      "key": "biology.acrosome",
+      "reason": "Identify sperm enzyme-containing structure",
+      "selectors": [
+        "s4:039"
+      ]
+    },
+    {
+      "key": "biology.root-hair-shape",
+      "reason": "Identify surface-increasing root hair projection",
+      "selectors": [
+        "s4:040"
+      ]
+    },
+    {
+      "key": "biology.palisade-cell",
+      "reason": "Identify chloroplast-rich leaf cell",
+      "selectors": [
+        "s4:044"
+      ]
+    },
+    {
+      "key": "biology.bacterial-dna-copy",
+      "reason": "Identify material copied before binary fission",
+      "selectors": [
+        "s5:051"
+      ]
+    },
+    {
+      "key": "biology.agar-label",
+      "reason": "Identify appropriate label location on culture dish",
+      "selectors": [
+        "s6:058"
+      ]
+    },
+    {
+      "key": "biology.agar-condensation",
+      "reason": "Recognise condensation issue in school method",
+      "selectors": [
+        "s6:059"
+      ]
+    },
+    {
+      "key": "biology.autoclave",
+      "reason": "Identify pressurised steam as sterilising mechanism",
+      "selectors": [
+        "s6:060"
+      ]
+    },
+    {
+      "key": "biology.onion-photosynthesis",
+      "reason": "Infer onion bulb cells not specialised for photosynthesis",
+      "selectors": [
+        "s1:009"
+      ]
+    },
+    {
+      "key": "biology.bacterial-resource",
+      "reason": "Recognise nutrient limitation from depleted glucose",
+      "selectors": [
+        "s5:053"
+      ]
+    },
+    {
+      "key": "biology.mitosis-chromosomes",
+      "reason": "Determine daughter chromosome count in mitosis",
+      "selectors": [
+        "b5:daughter-chromosome-count"
+      ]
+    },
+    {
+      "key": "biology.cytokinesis",
+      "reason": "Name cytoplasmic division",
+      "selectors": [
+        "b5:cytoplasm-division"
+      ]
+    },
+    {
+      "key": "biology.substitution",
+      "reason": "Identify single-base substitution",
+      "selectors": [
+        "b7:base-substitution"
+      ]
+    },
+    {
+      "key": "biology.atp-inhibition",
+      "reason": "Predict effect of reduced ATP on active transport",
+      "selectors": [
+        "b10:energy-inhibitor"
+      ]
+    },
+    {
+      "key": "biology.respiration-energy-yield",
+      "reason": "Compare aerobic and anaerobic energy yields",
+      "selectors": [
+        "b11:energy-per-glucose"
+      ]
+    },
+    {
+      "key": "biology.lactate-transport",
+      "reason": "Identify blood as lactate transport medium",
+      "selectors": [
+        "b12:recovery-transport"
+      ]
+    },
+    {
+      "key": "biology.lipid-synthesis",
+      "reason": "Identify product made from fatty acids and glycerol",
+      "selectors": [
+        "b13:lipid-building"
+      ]
+    },
+    {
+      "key": "biology.anabolism",
+      "reason": "Identify synthesis as building larger molecules",
+      "selectors": [
+        "b13:anabolism-example"
+      ]
+    },
+    {
+      "key": "biology.inverse-square",
+      "reason": "Calculate light intensity ratio using inverse square",
+      "selectors": [
+        "b15:inverse-square"
+      ]
+    },
+    {
+      "key": "biology.gas-volume-validity",
+      "reason": "Choose gas volume over bubbles due to variable size",
+      "selectors": [
+        "b15:gas-volume-reliability"
+      ]
+    },
+    {
+      "key": "biology.mitosis-sample-comparison",
+      "reason": "Compare proportions in two samples from diagram",
+      "selectors": [
+        "b5:compare-samples"
+      ]
+    },
+    {
+      "key": "biology.osmosis-graph-value",
+      "reason": "Read signed graph ordinate",
+      "selectors": [
+        "b9:mass-change-graph"
+      ]
+    },
+    {
+      "key": "biology.uptake-ratio",
+      "reason": "Compare uptake under different oxygen conditions",
+      "selectors": [
+        "b10:uptake-data"
+      ]
+    },
+    {
+      "key": "biology.uptake-control",
+      "reason": "Identify unequal concentration confound",
+      "selectors": [
+        "b10:transport-control"
+      ]
+    },
+    {
+      "key": "biology.net-ion-flux",
+      "reason": "Calculate inward minus outward ion amount",
+      "selectors": [
+        "b10:net-accumulation"
+      ]
+    },
+    {
+      "key": "biology.pulse-recovery",
+      "reason": "Calculate mean rate of heart rate recovery",
+      "selectors": [
+        "b12:pulse-recovery"
+      ]
+    },
+    {
+      "key": "biology.exercise-independent",
+      "reason": "Identify manipulated exercise speed",
+      "selectors": [
+        "b12:ventilation-independent-variable"
+      ]
+    },
+    {
+      "key": "biology.urea-excretion",
+      "reason": "Identify kidneys as removal organ",
+      "selectors": [
+        "b13:urea-transport"
+      ]
+    },
+    {
+      "key": "biology.starch-test",
+      "reason": "Interpret iodine test, not just recall storage carbohydrate",
+      "selectors": [
+        "b16:storage-test"
+      ]
+    },
+    {
+      "key": "biology.root-hair-area-ratio",
+      "reason": "Calculate surface area factor",
+      "selectors": [
+        "b2:root-hair-surface"
+      ]
+    },
+    {
+      "key": "biology.zone-radius",
+      "reason": "Convert diameter to radius from supplied dataset",
+      "selectors": [
+        "b4:zone-diameter"
+      ]
+    },
+    {
+      "key": "biology.zone-area",
+      "reason": "Compute circular zone area from radius",
+      "selectors": [
+        "b4:zone-area"
+      ]
+    },
+    {
+      "key": "biology.zone-compare",
+      "reason": "Compare measured zone diameters",
+      "selectors": [
+        "b4:zone-comparison"
+      ]
+    },
+    {
+      "key": "biology.stem-potency",
+      "reason": "Compare embryonic and adult differentiation range",
+      "selectors": [
+        "b6:embryonic-potency"
+      ]
+    },
+    {
+      "key": "biology.stem-rejection",
+      "reason": "Predict rejection from tissue matching",
+      "selectors": [
+        "b6:rejection-matching"
+      ]
+    },
+    {
+      "key": "biology.stem-tumour",
+      "reason": "Identify tumour from uncontrolled division",
+      "selectors": [
+        "b6:uncontrolled-division"
+      ]
+    },
+    {
+      "key": "biology.diffusion-distance-rate",
+      "reason": "Calculate observed distance over time",
+      "selectors": [
+        "b8:diffusion-rate-data"
+      ]
+    },
+    {
+      "key": "physics.particle-model-definition",
+      "reason": "Identify model of moving particles",
+      "selectors": [
+        "p1:particle-model"
+      ]
+    },
+    {
+      "key": "physics.density-definition",
+      "reason": "Identify density as mass per volume",
+      "selectors": [
+        "p2:density"
+      ]
+    },
+    {
+      "key": "physics.cuboid-volume",
+      "reason": "Calculate cuboid volume",
+      "selectors": [
+        "p2:regular-solid-volume"
+      ]
+    },
+    {
+      "key": "physics.displacement-volume",
+      "reason": "Find irregular object volume by subtraction",
+      "selectors": [
+        "p2:irregular-solid-volume"
+      ]
+    },
+    {
+      "key": "physics.tare-mass",
+      "reason": "Subtract container mass",
+      "selectors": [
+        "p2:liquid-mass"
+      ]
+    },
+    {
+      "key": "physics.parallax",
+      "reason": "Identify angled scale reading error",
+      "selectors": [
+        "p2:parallax-error",
+        "p16:spring-practical-quality"
+      ]
+    },
+    {
+      "key": "physics.power-definition",
+      "reason": "Identify rate of energy transfer",
+      "selectors": [
+        "p8:power"
+      ]
+    },
+    {
+      "key": "physics.power-time",
+      "reason": "Rearrange power equation to find time",
+      "selectors": [
+        "p8:app-power-time"
+      ]
+    },
+    {
+      "key": "physics.ke-speed-squared",
+      "reason": "Recall exponent in kinetic energy dependence",
+      "selectors": [
+        "p14:speed-squared-dependence"
+      ]
+    },
+    {
+      "key": "physics.ke-speed-ratio",
+      "reason": "Calculate kinetic energy factor from speed ratio",
+      "selectors": [
+        "p14:doubling-speed"
+      ]
+    },
+    {
+      "key": "physics.ke-speed",
+      "reason": "Rearrange kinetic energy equation to find speed",
+      "selectors": [
+        "p14:app-ke-speed"
+      ]
+    },
+    {
+      "key": "physics.internal-energy-definition",
+      "reason": "Name microscopic KE plus PE",
+      "selectors": [
+        "p3:internal-energy"
+      ]
+    },
+    {
+      "key": "physics.conduction-definition",
+      "reason": "Name thermal conduction",
+      "selectors": [
+        "p4:thermal-conduction"
+      ]
+    },
+    {
+      "key": "physics.metal-electrons",
+      "reason": "Identify mobile electrons transferring energy",
+      "selectors": [
+        "p4:metal-free-electrons"
+      ]
+    },
+    {
+      "key": "physics.conductor",
+      "reason": "Identify thermal conductor",
+      "selectors": [
+        "p4:thermal-conductor"
+      ]
+    },
+    {
+      "key": "physics.insulator",
+      "reason": "Identify thermal insulator",
+      "selectors": [
+        "p4:thermal-insulator"
+      ]
+    },
+    {
+      "key": "physics.trapped-air-convection",
+      "reason": "Identify convection suppressed by trapped air",
+      "selectors": [
+        "p4:trapped-air-insulation"
+      ]
+    },
+    {
+      "key": "physics.infrared-emission",
+      "reason": "Name giving out infrared",
+      "selectors": [
+        "p5:infrared-emission"
+      ]
+    },
+    {
+      "key": "physics.infrared-absorption",
+      "reason": "Name taking in infrared",
+      "selectors": [
+        "p5:infrared-absorption"
+      ]
+    },
+    {
+      "key": "physics.shiny-surface",
+      "reason": "Identify poor emitter and absorber / good reflector",
+      "selectors": [
+        "p5:light-shiny-surface"
+      ]
+    },
+    {
+      "key": "physics.leslie-cube",
+      "reason": "Identify apparatus from purpose",
+      "selectors": [
+        "p5:leslie-cube"
+      ]
+    },
+    {
+      "key": "physics.infrared-detector",
+      "reason": "Identify EM spectrum region measured",
+      "selectors": [
+        "p5:infrared-detector"
+      ]
+    },
+    {
+      "key": "physics.temperature-difference",
+      "reason": "Calculate temperature rise by subtraction",
+      "selectors": [
+        "p6:temperature-change"
+      ]
+    },
+    {
+      "key": "physics.insulation-surroundings",
+      "reason": "Identify surroundings as unwanted energy destination",
+      "selectors": [
+        "p6:block-insulation"
+      ]
+    },
+    {
+      "key": "physics.shc-proportionality",
+      "reason": "Predict energy ratio from temperature rise",
+      "selectors": [
+        "p6:shc-graph"
+      ]
+    },
+    {
+      "key": "physics.shc-energy",
+      "reason": "Calculate energy mc delta T",
+      "selectors": [
+        "p6:app-shc-energy"
+      ]
+    },
+    {
+      "key": "physics.shc-c",
+      "reason": "Calculate c from energy mass and temperature",
+      "selectors": [
+        "p6:app-shc-find-c"
+      ]
+    },
+    {
+      "key": "physics.melting",
+      "reason": "Name solid-to-liquid transition",
+      "selectors": [
+        "p7:melting"
+      ]
+    },
+    {
+      "key": "physics.freezing",
+      "reason": "Name liquid-to-solid transition",
+      "selectors": [
+        "p7:freezing"
+      ]
+    },
+    {
+      "key": "physics.evaporation-name",
+      "reason": "Name liquid-to-gas surface transition",
+      "selectors": [
+        "p7:evaporation"
+      ]
+    },
+    {
+      "key": "physics.condensation",
+      "reason": "Name gas-to-liquid transition",
+      "selectors": [
+        "p7:condensation"
+      ]
+    },
+    {
+      "key": "physics.heating-plateau-temperature",
+      "reason": "Predict constant temperature during phase change",
+      "selectors": [
+        "p7:heating-graph-plateau"
+      ]
+    },
+    {
+      "key": "physics.latent-definition",
+      "reason": "Define specific latent heat",
+      "selectors": [
+        "p9:specific-latent-heat"
+      ]
+    },
+    {
+      "key": "physics.latent-fusion",
+      "reason": "Name latent heat of fusion",
+      "selectors": [
+        "p9:latent-heat-of-fusion"
+      ]
+    },
+    {
+      "key": "physics.latent-vaporisation",
+      "reason": "Name latent heat of vaporisation",
+      "selectors": [
+        "p9:latent-heat-of-vaporisation"
+      ]
+    },
+    {
+      "key": "physics.latent-find-l",
+      "reason": "Rearrange E=mL for L",
+      "selectors": [
+        "p9:app-latent-find-l"
+      ]
+    },
+    {
+      "key": "physics.gas-pressure-definition",
+      "reason": "Define gas pressure",
+      "selectors": [
+        "p11:gas-pressure"
+      ]
+    },
+    {
+      "key": "physics.wall-collisions",
+      "reason": "Identify collisions as force source",
+      "selectors": [
+        "p11:wall-collision"
+      ]
+    },
+    {
+      "key": "physics.boyle-law",
+      "reason": "Identify Boyle law from pV relation",
+      "selectors": [
+        "p11:boyle-s-law"
+      ]
+    },
+    {
+      "key": "physics.boyle-pressure",
+      "reason": "Calculate final pressure",
+      "selectors": [
+        "p11:app-boyle-calc"
+      ]
+    },
+    {
+      "key": "physics.boyle-volume",
+      "reason": "Calculate final volume",
+      "selectors": [
+        "p11:app-boyle-volume"
+      ]
+    },
+    {
+      "key": "physics.momentum-rate",
+      "reason": "Identify momentum in force rate relation",
+      "selectors": [
+        "p12:greater-momentum-change"
+      ]
+    },
+    {
+      "key": "physics.chemical-store",
+      "reason": "Identify chemical energy store",
+      "selectors": [
+        "p13:chemical-energy-store"
+      ]
+    },
+    {
+      "key": "physics.magnetic-store",
+      "reason": "Identify magnetic energy store",
+      "selectors": [
+        "p13:magnetic-energy-store"
+      ]
+    },
+    {
+      "key": "physics.electrostatic-store",
+      "reason": "Identify electrostatic energy store",
+      "selectors": [
+        "p13:electrostatic-energy-store"
+      ]
+    },
+    {
+      "key": "physics.nuclear-store",
+      "reason": "Identify nuclear energy store",
+      "selectors": [
+        "p13:nuclear-energy-store"
+      ]
+    },
+    {
+      "key": "physics.conservation",
+      "reason": "Name conservation of energy",
+      "selectors": [
+        "p13:energy-conservation"
+      ]
+    },
+    {
+      "key": "physics.dissipation",
+      "reason": "Identify energy spreading to less useful stores",
+      "selectors": [
+        "p13:dissipation"
+      ]
+    },
+    {
+      "key": "physics.height-unit",
+      "reason": "Recall SI length unit for GPE",
+      "selectors": [
+        "p15:height-change"
+      ]
+    },
+    {
+      "key": "physics.gpe-height",
+      "reason": "Calculate vertical height change from GPE",
+      "selectors": [
+        "p15:app-height-calc"
+      ]
+    },
+    {
+      "key": "physics.hooke-law",
+      "reason": "Identify Hooke law and equation",
+      "selectors": [
+        "p16:hooke-s-law"
+      ]
+    },
+    {
+      "key": "physics.extension-definition",
+      "reason": "Recall extension as length difference",
+      "selectors": [
+        "p16:extension"
+      ]
+    },
+    {
+      "key": "physics.hooke-origin",
+      "reason": "Identify straight line origin",
+      "selectors": [
+        "p16:linear-force-extension-graph"
+      ]
+    },
+    {
+      "key": "physics.elastic-limit",
+      "reason": "Name elastic limit from permanent deformation",
+      "selectors": [
+        "p16:elastic-limit"
+      ]
+    },
+    {
+      "key": "physics.hooke-force",
+      "reason": "Calculate force from spring constant and extension",
+      "selectors": [
+        "p16:app-hooke-force"
+      ]
+    },
+    {
+      "key": "physics.hooke-extension",
+      "reason": "Calculate extension using Hooke law",
+      "selectors": [
+        "p16:app-hooke-extension"
+      ]
+    },
+    {
+      "key": "physics.elastic-direct",
+      "reason": "Calculate energy 0.5ke²",
+      "selectors": [
+        "p17:app-elastic-calc"
+      ]
+    },
+    {
+      "key": "physics.elastic-k",
+      "reason": "Rearrange spring energy for k",
+      "selectors": [
+        "p17:app-elastic-find-k"
+      ]
+    },
+    {
+      "key": "physics.efficiency-definition",
+      "reason": "Define efficiency",
+      "selectors": [
+        "p18:efficiency"
+      ]
+    },
+    {
+      "key": "physics.lubrication",
+      "reason": "Name lubrication",
+      "selectors": [
+        "p18:lubrication"
+      ]
+    },
+    {
+      "key": "physics.thermal-insulation",
+      "reason": "Name insulation to reduce energy transfer",
+      "selectors": [
+        "p18:thermal-insulation"
+      ]
+    },
+    {
+      "key": "physics.friction",
+      "reason": "Name resisting force reduced by lubricant",
+      "selectors": [
+        "p18:efficient-design"
+      ]
+    },
+    {
+      "key": "physics.efficiency-ratio",
+      "reason": "Calculate useful divided by total, power or energy and percent variants",
+      "selectors": [
+        "p18:app-efficiency-energy",
+        "p18:app-efficiency-power"
+      ]
+    },
+    {
+      "key": "physics.liquid-properties",
+      "reason": "Identify liquid from shape and volume",
+      "selectors": [
+        "p1:state-from-properties"
+      ]
+    },
+    {
+      "key": "physics.particle-size-heating",
+      "reason": "Recognise particle size unchanged during heating",
+      "selectors": [
+        "p1:particle-size-model"
+      ]
+    },
+    {
+      "key": "physics.brownian-motion",
+      "reason": "Name observed Brownian motion",
+      "selectors": [
+        "p1:brownian-motion"
+      ]
+    },
+    {
+      "key": "physics.solid-vibration",
+      "reason": "Name solid particles' vibration",
+      "selectors": [
+        "p1:solid-particle-motion"
+      ]
+    },
+    {
+      "key": "physics.gas-spacing",
+      "reason": "Predict spacing after expansion",
+      "selectors": [
+        "p1:gas-expansion-space"
+      ]
+    },
+    {
+      "key": "physics.density-gradient",
+      "reason": "Find density from mass-volume gradient",
+      "selectors": [
+        "p2:density-graph-slope"
+      ]
+    },
+    {
+      "key": "physics.zero-error",
+      "reason": "Correct systematic balance zero error",
+      "selectors": [
+        "p2:zero-error-correction"
+      ]
+    },
+    {
+      "key": "physics.buoyancy",
+      "reason": "Predict flotation from density comparison",
+      "selectors": [
+        "p2:buoyancy-prediction"
+      ]
+    },
+    {
+      "key": "physics.power-interval-gradient",
+      "reason": "Calculate interval slope of energy-time graph",
+      "selectors": [
+        "p8:energy-time-graph"
+      ]
+    },
+    {
+      "key": "physics.power-combined-interval",
+      "reason": "Calculate overall average power from several intervals",
+      "selectors": [
+        "p8:mean-variable-power"
+      ]
+    },
+    {
+      "key": "physics.power-compare",
+      "reason": "Calculate and compare two power values",
+      "selectors": [
+        "p8:power-ratio-different-energy"
+      ]
+    },
+    {
+      "key": "physics.power-equal-time-ratio",
+      "reason": "Compare energy ratio at fixed time",
+      "selectors": [
+        "p8:energy-equal-time"
+      ]
+    },
+    {
+      "key": "physics.ke-mass",
+      "reason": "Rearrange kinetic energy for mass",
+      "selectors": [
+        "p14:find-mass"
+      ]
+    },
+    {
+      "key": "physics.ke-change",
+      "reason": "Calculate difference of kinetic energies",
+      "selectors": [
+        "p14:energy-difference"
+      ]
+    },
+    {
+      "key": "physics.ke-equal-energy",
+      "reason": "Infer speed ratio at equal kinetic energy",
+      "selectors": [
+        "p14:same-energy-speed-ratio"
+      ]
+    },
+    {
+      "key": "physics.ke-combined-ratio",
+      "reason": "Calculate ratio when mass and speed both change",
+      "selectors": [
+        "p14:mass-speed-combined-ratio"
+      ]
+    },
+    {
+      "key": "physics.ke-gradient",
+      "reason": "Infer mass from KE against speed squared gradient",
+      "selectors": [
+        "p14:ke-speed-squared-gradient"
+      ]
+    },
+    {
+      "key": "physics.internal-energy-mass",
+      "reason": "Compare internal energy at equal state temperature and different mass",
+      "selectors": [
+        "p3:equal-temp-masses"
+      ]
+    },
+    {
+      "key": "physics.internal-energy-sum",
+      "reason": "Sum microscopic KE and PE values",
+      "selectors": [
+        "p3:energy-components"
+      ]
+    },
+    {
+      "key": "physics.cooling-rate",
+      "reason": "Calculate temperature fall per unit time",
+      "selectors": [
+        "p4:cooling-rate-data"
+      ]
+    },
+    {
+      "key": "physics.insulation-start-temp",
+      "reason": "Identify initial temperature confound",
+      "selectors": [
+        "p4:controlled-variable"
+      ]
+    },
+    {
+      "key": "physics.detector-distance",
+      "reason": "Identify detector distance confound",
+      "selectors": [
+        "p5:detector-distance"
+      ]
+    },
+    {
+      "key": "physics.radiation-vacuum",
+      "reason": "Identify radiation as vacuum transfer mechanism",
+      "selectors": [
+        "p5:radiation-vacuum"
+      ]
+    },
+    {
+      "key": "physics.emitter-data",
+      "reason": "Read largest detector measurement",
+      "selectors": [
+        "p5:emitter-data"
+      ]
+    },
+    {
+      "key": "physics.shc-temperature-rise",
+      "reason": "Rearrange SHC equation for delta T",
+      "selectors": [
+        "p6:find-temperature-rise"
+      ]
+    },
+    {
+      "key": "physics.shc-mass",
+      "reason": "Rearrange SHC equation for mass",
+      "selectors": [
+        "p6:find-mass"
+      ]
+    },
+    {
+      "key": "physics.deposition",
+      "reason": "Name gas-to-solid transition",
+      "selectors": [
+        "p7:deposition"
+      ]
+    },
+    {
+      "key": "physics.sublimation",
+      "reason": "Name solid-to-gas transition",
+      "selectors": [
+        "p7:sublimation"
+      ]
+    },
+    {
+      "key": "physics.evaporation-humidity",
+      "reason": "Predict effect of relative humidity",
+      "selectors": [
+        "p10:humidity-effect"
+      ]
+    },
+    {
+      "key": "physics.evaporation-area",
+      "reason": "Predict effect of exposed surface area",
+      "selectors": [
+        "p10:surface-area-effect"
+      ]
+    },
+    {
+      "key": "physics.gas-pressure-temperature-direction",
+      "reason": "Predict pressure change with temperature at fixed volume",
+      "selectors": [
+        "p12:fixed-volume-temperature"
+      ]
+    },
+    {
+      "key": "physics.gas-collision-frequency",
+      "reason": "Predict wall collision frequency at higher temperature",
+      "selectors": [
+        "p12:collision-frequency"
+      ]
+    },
+    {
+      "key": "physics.gpe-mass",
+      "reason": "Rearrange GPE formula for mass",
+      "selectors": [
+        "p15:find-gpe-mass"
+      ]
+    },
+    {
+      "key": "physics.gpe-to-ke",
+      "reason": "Calculate kinetic energy gain from GPE loss",
+      "selectors": [
+        "p15:fall-energy-transfer"
+      ]
+    },
+    {
+      "key": "physics.spring-length-extension",
+      "reason": "Calculate extension with cm-to-m conversion",
+      "selectors": [
+        "p16:spring-length"
+      ]
+    },
+    {
+      "key": "physics.elastic-extension",
+      "reason": "Rearrange spring energy for extension",
+      "selectors": [
+        "p17:find-extension"
+      ]
+    },
+    {
+      "key": "physics.elastic-energy-change",
+      "reason": "Compute difference between two elastic energies",
+      "selectors": [
+        "p17:energy-change"
+      ]
+    },
+    {
+      "key": "physics.gas-random-motion",
+      "reason": "Identify missing random direction in particle model",
+      "selectors": [
+        "p1:gas-particle-diagram-error"
+      ]
+    },
+    {
+      "key": "physics.evaporation-temperature-control",
+      "reason": "Identify temperature confound in evaporation experiment",
+      "selectors": [
+        "p10:evaporation-fair-test"
+      ]
+    },
+    {
+      "key": "physics.evaporation-spillage",
+      "reason": "Predict bias from spillage",
+      "selectors": [
+        "p10:evaporation-bias"
+      ]
+    },
+    {
+      "key": "physics.mechanical-work",
+      "reason": "Identify mechanical work pathway",
+      "selectors": [
+        "p3:heating-work-transfer"
       ]
     }
   ],
