@@ -1513,6 +1513,13 @@ function compactDailyTasks(daily) {
       ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
       ...(task.dailyV3===true&&task.masteryCheck===true?{masteryCheck:true}:{}),
+      // Keep immutable Standard B slot and released Science identity in the
+      // dated history; never recreate an assignment from answer evidence.
+      ...(task.dailyV3===true&&task.scienceStandardB===true&&typeof task.scienceReleaseId==='string'?{scienceStandardB:true,scienceReleaseId:task.scienceReleaseId}:{}),
+      ...(task.dailyV3===true&&task.approvedReuse===true?{approvedReuse:true}:{}),
+      ...(task.dailyV3===true&&task.id==='y8-standard-b'&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===10?{
+        approvedSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))
+      }:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
         approvedConceptByQuestion:Object.fromEntries(Object.entries(task.approvedConceptByQuestion||{})

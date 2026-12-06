@@ -174,6 +174,12 @@ try{
      const live=state.daily.find(t=>t.id==='y8-standard-b'),saved=state.dailyLog?.[day]?.tasks?.find(t=>t.id==='y8-standard-b');
      return live?.approvedSlotVersion===1&&saved?.approvedSlotVersion===1&&JSON.stringify(live.approvedSlots)===JSON.stringify(slots)&&JSON.stringify(saved.approvedSlots)===JSON.stringify(slots);
    },{day,slots},{timeout:15000});
+   await page.waitForTimeout(600);
+   const dated=await page.evaluate(day=>window.__luxStore.getState().dailyLog?.[day]?.tasks?.find(t=>t.id==='y8-standard-b'),day);
+   assert.equal(dated?.approvedSlotVersion,1);
+   assert.equal(dated?.scienceStandardB,true);
+   assert.equal(dated?.scienceReleaseId,fixed.scienceReleaseId);
+   assert.deepEqual(dated?.approvedSlots,fixed.approvedSlots);
    const before=await stats(page);
    assert.equal(before.marks.length,0);assert.equal(before.progress,0);assert.equal(before.done,false);
    await page.goto(origin+fixed.href,{waitUntil:'networkidle'});
