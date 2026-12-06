@@ -483,3 +483,65 @@ test('pinned submit bridge commits only missed-date completion after all fifteen
  assert.equal(g.state.dailyLog[g.date].tasks[0].progress,10);
  assert.equal(g.state.daily[0].progress,3);assert.equal(g.state.xp,100);assert.equal(g.state.mp,20);
 });
+
+
+import {prepareV3VocabRecovery,scoreV3VocabRecovery,V3_VOCAB_RECOVERY_KEY} from '../assets/daily-v3-vocab-recovery-ledger-20261206.js';
+function fixedVocabFixture(subject='french'){
+ const f=v3VocabFixture(subject),data=new Map(),storage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,v)};
+ const input={state:f.state,date:v3Date,today:v3Today,subject,pool:f.pool,storage,now:v3Today+'T09:00:00Z'};
+ const event=(q,changes={})=>({questionId:q.questionId,vocabConcept:q.concept,topicId:q.topicId,year:q.year,subject,
+  dailyTaskId:subject+'-vocab',recoveryFor:v3Date,day:v3Today,at:v3Today+'T10:00:00Z',attemptId:'vocab:'+q.questionId,
+  formal:true,repair:false,correct:true,assisted:false,hintUsed:false,scaffolded:false,...changes});
+ return {...f,data,storage,input,event,prepare:(overrides={})=>prepareV3VocabRecovery({...input,...overrides}),score:(overrides={})=>scoreV3VocabRecovery({...input,...overrides})};
+}
+test('fixed French and Latin Recovery allocate 20+10 missing lexical credits and five separate items, survive reopen',()=>{
+ for(const subject of ['french','latin']){
+  const f=fixedVocabFixture(subject);f.task.progress=18;
+  f.state.formalAttemptLog=[...Array.from({length:15},(_,i)=>f.e(8,i,{day:v3Date,at:v3Date+'T12:00:00Z',dailyVocab:subject,recoveryFor:null})),
+   ...Array.from({length:3},(_,i)=>f.e(9,i,{day:v3Date,at:v3Date+'T12:00:00Z',dailyVocab:subject,recoveryFor:null}))];
+  const before=JSON.stringify(f.state),created=f.prepare();
+  assert.equal(created.eligible,true);const items=created.record.items;
+  assert.equal(items.length,17);assert.equal(items.filter(q=>q.year===8&&q.purpose==='missing-credit').length,5);
+  assert.equal(items.filter(q=>q.year===9&&q.purpose==='missing-credit').length,7);
+  assert.equal(new Set(items.map(q=>q.concept)).size,17);assert.equal(JSON.stringify(f.state),before);
+  const payload=f.data.get(V3_VOCAB_RECOVERY_KEY);
+  assert.deepEqual(f.prepare({today:'2026-12-08',now:'2026-12-08T09:00:00Z',storage:{getItem:()=>payload,setItem(){throw Error('no rewrite')}}}).record,created.record);
+  f.state.formalAttemptLog.push(...items.filter(q=>q.purpose==='missing-credit').map(q=>f.event(q)));
+  assert.equal(f.score().progress,30);assert.equal(f.score().complete,false);
+  f.state.formalAttemptLog.push(...items.filter(q=>q.purpose==='extra-practice').map(q=>f.event(q,{correct:false})));
+  assert.equal(f.score().complete,true);assert.equal(f.score().older,20);assert.equal(f.score().newer,10);
+  assert.equal(f.task.progress,18);assert.equal(f.state.daily[0].progress,7);
+ }
+});
+test('fixed vocabulary Recovery rejects first-wrong replay, reverse variants, wrong year and other task credit',()=>{
+ const f=fixedVocabFixture(),created=f.prepare();assert.equal(created.eligible,true);
+ const q=created.record.items;
+ f.state.formalAttemptLog=[f.event(q[0],{correct:false}),f.event(q[0],{at:v3Today+'T11:00:00Z',attemptId:'later'}),
+  f.event(q[1],{year:9}),f.event(q[2],{hintUsed:true}),f.event(q[3]),f.event(q[3],{dailyTaskId:'today-task',recoveryFor:null}),
+  f.event(q[4]),f.event(q[4]),f.event(q[0],{questionId:f.pool.at(-1).questionId}),
+  f.event(q[5],{topicId:'unapproved'}),f.event(q[6],{day:'2026-12-09',at:'2026-12-09T12:00:00Z'})];
+ assert.equal(f.score().progress,1);assert.equal(f.score().complete,false);
+ assert.equal(f.score({today:'2026-12-09'}).eligible,false);
+});
+test('fixed vocabulary Recovery fails closed on quota shortage and storage failure, reserves other dates',()=>{
+ const f=fixedVocabFixture('latin');
+ assert.equal(f.prepare({pool:f.pool.filter(p=>p.year===8||Number(p.questionId.split('-').at(-1))<9)}).reason,'insufficient-year-9-approved-vocab');
+ assert.equal(f.prepare({storage:{getItem:()=>null,setItem(){throw Error('quota')}}}).reason,'vocab-plan-write-failed');
+ assert.equal(f.prepare().eligible,true);
+ const second='2026-12-05';
+ // Second missed day must be a real V3 date; use the following day instead.
+ const next='2026-12-07',today='2026-12-08';
+ f.state.dailyLog[next]={date:next,tasks:[{...f.task,planDate:next}]};
+ assert.equal(f.prepare({date:next,today,now:today+'T09:00:00Z'}).reason,'insufficient-year-8-approved-vocab');
+ const data=JSON.parse(f.data.get(V3_VOCAB_RECOVERY_KEY));data[v3Date+'|latin'].items[0].concept='forged';
+ f.data.set(V3_VOCAB_RECOVERY_KEY,JSON.stringify(data));assert.equal(f.score().eligible,false);
+});
+test('Recovery question pool returns the actual checked Daily question objects, not fabricated word prompts',()=>{
+ for(const subject of ['french','latin']){
+  const args={subject,year9Items:year9DailyVocabulary(subject),day:v3Date};
+  const metadata=selectDailyVocabulary({...args,evidencePoolOnly:true});
+  const questions=selectDailyVocabulary({...args,recoveryQuestionPoolOnly:true});
+  assert.deepEqual(questions.map(({question,...p})=>p),metadata);
+  assert.ok(questions.every(p=>p.question.id===p.questionId&&p.question.topicId===p.topicId&&p.question.answer.accepted.length));
+ }
+});
