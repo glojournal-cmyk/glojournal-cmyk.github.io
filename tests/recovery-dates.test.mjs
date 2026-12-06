@@ -545,3 +545,45 @@ test('Recovery question pool returns the actual checked Daily question objects, 
   assert.ok(questions.every(p=>p.question.id===p.questionId&&p.question.topicId===p.topicId&&p.question.answer.accepted.length));
  }
 });
+
+
+import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from '../assets/daily-v3-vocab-recovery-submit-20261206.js';
+import {reconcileV3VocabRecoveryHistory} from '../assets/daily-v3-vocab-recovery-ledger-20261206.js';
+test('vocabulary submit bridge saves each first lexical mark and completes only original-date 20+10 plus five',async()=>{
+ for(const subject of ['latin','french']){
+  const f=fixedVocabFixture(subject);
+  f.input.pool=f.pool.map(p=>({...p,question:{id:p.questionId,topicId:p.topicId,format:'typed_exact',formal:true,answer:{accepted:['correct']}}}));
+  const prepared=f.prepare();assert.equal(prepared.eligible,true);
+  const search='?'+vocabRecoveryHref(v3Date,subject).split('?')[1];
+  const state=f.state,initial=JSON.stringify(state.daily);state.xp=100;state.mp=20;
+  const store={getState:()=>state,setState:patch=>Object.assign(state,patch)},durable=new Map();
+  const args={...f.input,store,search,now:v3Today+'T10:00:00Z',answer:'correct',
+   markQuestion:(q,answer)=>({ok:answer==='correct',model:'correct'}),
+   saveFirstAnswer:async e=>{if(!durable.has(e.attemptId))durable.set(e.attemptId,e);return durable.get(e.attemptId)},
+   mergeEvidence:(rows,extra)=>[...rows,...extra.filter(e=>!rows.some(r=>r.attemptId===e.attemptId))]};
+  const submit=(q,changes={})=>submitV3VocabRecovery({...args,questionId:q.questionId,...changes});
+  const items=prepared.record.items;
+  assert.equal(vocabRecoverySession({...f.input,search:search+'&redo=1'}).eligible,false);
+  assert.equal((await submit(items[1])).saved,false);
+  assert.equal((await submit(items[0],{saveFirstAnswer:async()=>{throw Error('quota')}})).reason,'answer-not-durably-saved');
+  assert.equal(state.formalAttemptLog.length,0);
+  for(let i=0;i<items.length;i++){
+   const q=items[i],result=await submit(q,{answer:q.purpose==='extra-practice'?'wrong':'correct'});
+   assert.equal(result.saved,true);assert.equal(result.complete,i===items.length-1);
+   assert.equal(durable.size,i+1);assert.equal(state.formalAttemptLog.at(-1).year,q.year);
+   assert.equal(state.formalAttemptLog.at(-1).vocabConcept,q.concept);
+   assert.equal(state.formalAttemptLog.at(-1).dailyVocab,undefined);
+  }
+  const task=state.dailyLog[v3Date].tasks[0];assert.equal(task.progress,30);assert.equal(task.done,true);
+  assert.equal(task.v3RecoveryOlder,20);assert.equal(task.v3RecoveryNewer,10);assert.equal(task.v3RecoveryExtraSubmitted,5);
+  assert.equal(JSON.stringify(state.daily),initial);assert.equal(state.xp,100);assert.equal(state.mp,20);
+ }
+});
+test('vocabulary history reconciliation never completes a task before extra practice',()=>{
+ const f=fixedVocabFixture(),p=f.prepare();assert.equal(p.eligible,true);
+ f.state.formalAttemptLog=p.record.items.filter(q=>q.purpose==='missing-credit').map(q=>f.event(q));
+ assert.equal(reconcileV3VocabRecoveryHistory(f.input),f.state.dailyLog);
+ f.state.formalAttemptLog.push(...p.record.items.filter(q=>q.purpose==='extra-practice').map(q=>f.event(q)));
+ const history=reconcileV3VocabRecoveryHistory(f.input);
+ assert.equal(history[v3Date].tasks[0].done,true);assert.equal(f.state.dailyLog[v3Date].tasks[0].done,false);
+});
