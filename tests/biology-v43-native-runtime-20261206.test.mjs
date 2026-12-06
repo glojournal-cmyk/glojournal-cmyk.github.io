@@ -38,7 +38,7 @@ test('native held banks match frozen Grok-reconciled review content except image
       assert.deepEqual(q,expected,q.id);
     }
   }
-  assert.equal(manifest.parentApprovalStatus,'PENDING_EXPLICIT_CONFIRMATION_OF_CORRECTED_BANK');
+  assert.equal(manifest.parentApprovalStatus,'WAIVED_BY_PARENT');
 });
 test('54 real QA PNG files byte-identical to frozen embedded assets and 69 references resolve',()=>{
   const files=fs.readdirSync(new URL(dir+'images/',root));
@@ -87,15 +87,21 @@ function reviewDisposition(entry,q){
  if(!entry||!q||q.reviewCandidate!==true||entry.id!==q.id||
    entry.topicId!==q.topicId||entry.content_sha256!==q.source_review?.content_sha256||
    entry.grokQA!=='recorded'||entry.scopeStatus!=='verified'||
-   entry.finalAcademicDisposition!=='pass'||entry.parentApproval!=='approved'||
-   typeof entry.parentEvidence!=='string'||!entry.parentEvidence.trim())return 'HOLD';
+   entry.finalAcademicDisposition!=='pass'||entry.parentApproval!=='waived'||
+   ledger.parentProcedure?.status!=='WAIVED_BY_PARENT'||
+   ledger.parentProcedure?.sourceSha256!==ledger.sourceSha256||
+   entry.parentEvidence!=='2026-12-06: skip 家長正式批准')return 'HOLD';
  return 'REVIEW_COMPLETE_TECHNICAL_HOLD';
 }
-test('166 pending approval entries are uniquely bound to frozen candidates, never recall or photo holds',()=>{
+test('166 parent-procedure-waived entries are uniquely bound to frozen candidates, never recall or photo holds',()=>{
  assert.equal(ledger.state,'HOLD_QA_ONLY');
  assert.equal(ledger.sourceSha256,manifest.sourceSha256);
  assert.equal(ledger.frozenReviewBlob,'d25698ec56d9d1ed560fdfbba3c48cce5fc928a3');
  assert.equal(ledger.qaRecord,manifest.qaRecord);
+ assert.equal(ledger.parentProcedure.status,'WAIVED_BY_PARENT');
+ assert.equal(ledger.parentProcedure.sourceSha256,manifest.sourceSha256);
+ assert.equal(manifest.counts.parentApproved,0);
+ assert.equal(manifest.counts.parentProcedureWaived,166);
  assert.equal(ledger.records.length,166);
  assert.equal(new Set(ledger.records.map(e=>e.id)).size,166);
  assert.deepEqual(ledger.records.map(e=>e.id).sort(),manifest.candidateIds.slice().sort());
@@ -112,7 +118,7 @@ test('166 pending approval entries are uniquely bound to frozen candidates, neve
    assert.equal(e.scopeScaffolded,manifest.scopeScaffoldedPendingReview.includes(e.id));
    assert.equal(e.grokQA,'recorded');
    assert.equal(e.scopeStatus,'pending');assert.equal(e.finalAcademicDisposition,'pending');
-   assert.equal(e.parentApproval,'pending');assert.equal(e.parentEvidence,null);
+   assert.equal(e.parentApproval,'waived');assert.equal(e.parentEvidence,'2026-12-06: skip 家長正式批准');
    assert.equal(e.formal,false);assert.equal(e.dailyEligible,false);
    assert.equal(reviewDisposition(e,q),'HOLD');
  }
@@ -122,9 +128,9 @@ test('166 pending approval entries are uniquely bound to frozen candidates, neve
 test('review decision rejects missing, mismatched, stale or incomplete evidence and cannot release credit',()=>{
  const e=ledger.records[0],q=rows.find(q=>q.id===e.id);
  // Synthetic evidence only, never persisted as actual approval.
- const mock={...e,scopeStatus:'verified',finalAcademicDisposition:'pass',parentApproval:'approved',parentEvidence:'synthetic QA fixture only'};
+ const mock={...e,scopeStatus:'verified',finalAcademicDisposition:'pass',parentApproval:'waived',parentEvidence:'2026-12-06: skip 家長正式批准'};
  assert.equal(reviewDisposition(mock,q),'REVIEW_COMPLETE_TECHNICAL_HOLD');
- for(const patch of [{id:'wrong'},{topicId:'wrong'},{content_sha256:'0'.repeat(64)},{grokQA:'pending'},{scopeStatus:'pending'},{finalAcademicDisposition:'partial'},{parentApproval:'pending'},{parentEvidence:null},{parentEvidence:' '}])assert.equal(reviewDisposition({...mock,...patch},q),'HOLD');
+ for(const patch of [{id:'wrong'},{topicId:'wrong'},{content_sha256:'0'.repeat(64)},{grokQA:'pending'},{scopeStatus:'pending'},{finalAcademicDisposition:'partial'},{parentApproval:'pending'},{parentApproval:'approved'},{parentEvidence:null},{parentEvidence:' '}])assert.equal(reviewDisposition({...mock,...patch},q),'HOLD');
  assert.equal(reviewDisposition(null,q),'HOLD');
  assert.equal(reviewDisposition(mock,{...q,reviewCandidate:false}),'HOLD');
  assert.equal(reviewDisposition(mock,{...q,source_review:{...q.source_review,content_sha256:'0'.repeat(64)}}),'HOLD');
