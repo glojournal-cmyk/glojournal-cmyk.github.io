@@ -72,3 +72,41 @@ export function dailySubmissionReservation({storage,day,taskId,state,question,re
  if(!held.ready)return {allowed:false,reason:'reservation-unavailable'};
  return dailyQuestionReserved(question,held)?{allowed:false,reason:'reserved-for-recovery'}:{allowed:true};
 }
+
+// A replacement is permitted only from the current route's eligible pool,
+// and only for an unchecked adaptive slot. Immutable pinned assignments
+// must never be substituted by a client-side draft operation.
+export function replaceReservedDailySlot({storage,day,taskId,state,base,question,candidates,sessionLog=[],approvedTopics=[],checked=false}={}){
+ const fail=reason=>({replaced:false,reason});
+ const task=state?.daily?.find(t=>t.id===taskId&&t.planDate===day);
+ if(task?.dailyV3!==true||task.done||task.supplyBlocked||checked||
+   !Array.isArray(base)||!Array.isArray(candidates)||!Array.isArray(sessionLog)||
+   !question?.id||question._repair||question.formal===false)return fail('not-replaceable');
+ if(task.languageSplit||task.approvedQuestionIds?.length||task.approvedConceptByQuestion&&Object.keys(task.approvedConceptByQuestion).length)
+   return fail('pinned-assignment');
+ const id=q=>String(q?.id||q?.questionId||'').split('@')[0];
+ const index=base.findIndex(q=>q===question);
+ if(index<0||base.filter(q=>id(q)===id(question)).length!==1||
+   sessionLog.some(e=>id(e)===id(question)))return fail('already-checked-or-ambiguous');
+ const held=currentDailyRecoveryReservations(storage,day);
+ if(!held.ready)return fail('reservation-unavailable');
+ if(!dailyQuestionReserved(question,held))return fail('no-longer-reserved');
+ const vocab=question._dailyVocab;
+ if(vocab&&(!['latin','french'].includes(vocab)||taskId!==vocab+'-vocab'||!question._vocabConcept||
+   Boolean(question._dailyYear8)===Boolean(question._dailyYear9)))return fail('invalid-vocab-scope');
+ const topic=!vocab&&approvedTopics.find(t=>t.topicId===task.assignedTopic&&t.subject===task.assignedSubject&&Number(t.year)===Number(task.assignedYear));
+ if(!vocab&&(!topic||question.topicId!==topic.topicId))return fail('unverified-topic');
+ const concepts=new Map((topic?.concepts||[]).flatMap(g=>g.ids.map(x=>[x,g.conceptId])));
+ const concept=q=>vocab?(q?._vocabConcept||q?.vocabConcept):concepts.get(id(q));
+ if(!concept(question))return fail('unverified-question');
+ const prior=[...base,...sessionLog,...(state.formalAttemptLog||[]).filter(e=>e.day===day&&e.formal===true&&!e.repair)];
+ const usedIds=new Set(prior.map(id)),usedConcepts=new Set(prior.map(concept).filter(Boolean));
+ const replacement=candidates.find(q=>q?.id&&q.formal!==false&&!q._repair&&q.answer&&typeof q.answer==='object'&&
+  !q.answer.reviewOnly&&!q.answer.practiceFeedbackOnly&&!['preview','disabled'].includes(q.status)&&
+  (vocab?q._dailyVocab===vocab&&Boolean(q._dailyYear8)===Boolean(question._dailyYear8)&&Boolean(q._dailyYear9)===Boolean(question._dailyYear9):
+   q.topicId===topic.topicId)&&
+  concept(q)&&!usedIds.has(id(q))&&!usedConcepts.has(concept(q))&&
+  !dailyQuestionReserved({...q,conceptId:vocab?q.conceptId:concept(q)},held));
+ if(!replacement)return fail('no-eligible-replacement');
+ return {replaced:true,base:base.map((q,i)=>i===index?replacement:q),question:replacement};
+}
