@@ -74,8 +74,19 @@ try{
       nav:getComputedStyle(document.querySelector('.pet-preview-bottom-bar')).backgroundColor,
       petLink:getComputedStyle(document.querySelector('.pet-preview-bottom-bar a[href="/pet/"]')).color
     }));
-    assert.ok(visibleColours.need==='rgb(255, 240, 211)' || visibleColours.needFill==='rgb(255, 240, 211)',
-      'MP requirement glyph fill is visibly light on navy Evolution panel');
+    // Compare the actual sRGB channels, not engine-specific CSS serialization.
+    // The original approved colour is unchanged; dark or transparent fill fails.
+    const needRGB=await page.evaluate(()=>{
+      const style=getComputedStyle(document.querySelector('#nextText'));
+      const css=style.getPropertyValue('-webkit-text-fill-color')||style.color;
+      const ctx=document.createElement('canvas').getContext('2d');
+      ctx.fillStyle='rgba(0,0,0,0)';ctx.fillStyle=css;
+      ctx.fillRect(0,0,1,1);
+      return [...ctx.getImageData(0,0,1,1).data];
+    });
+    console.log(engine.name()+' viewport '+viewport.width+' computed colours '+JSON.stringify({...visibleColours,needRGB}));
+    assert.deepEqual(needRGB,[255,240,211,255],
+      'Actual MP glyph fill must retain the exact approved opaque cream colour: '+JSON.stringify(visibleColours));
     assert.equal(visibleColours.nav,'rgba(26, 51, 64, 0.965)','Bottom nav matches Study/Play dark navy');
     const inactiveNavColour=await page.locator('.pet-preview-bottom-bar a[href="/study/"]').evaluate(el=>getComputedStyle(el).color);
     assert.equal(inactiveNavColour,'rgb(255, 244, 222)','Inactive bottom tabs must be readable on dark navy');
