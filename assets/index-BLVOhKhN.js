@@ -3445,6 +3445,14 @@ async function restoreDurableMarkedAnswers(){
      dailyLog=writeDailyLog(dailyLog,date,earned);
      reconstructed=true;
    }
+   // Standalone Maths Recovery saves first answers to IndexedDB, not to
+   // the SPA's store. Reconcile its verified original-date receipt in the
+   // same state update as the journal replay, even if normalization is not
+   // enabled yet or the journal was already merged by another startup path.
+   if(typeof localStorage!=="undefined"){
+     const verified=reconcileMathsRecoveryHistory({state:{...state,formalAttemptLog:merged,dailyLog},history:dailyLog,today:todayKey(),storage:localStorage});
+     if(verified!==dailyLog){dailyLog=verified;reconstructed=true;}
+   }
    if(merged!==state.formalAttemptLog||reconstructed){
      const patch={};
      if(merged!==state.formalAttemptLog)patch.formalAttemptLog=merged;
