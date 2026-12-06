@@ -2,11 +2,12 @@
 // The app's memory is authoritative for today's work; the on-device persisted
 // store and independent IndexedDB journal can supply older dated evidence.
 // Missing dated records are labelled missing; no XP or completion is invented.
-import {readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
+import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261018-daily-record1";
 import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js?v=1";
 import {assertFullProgressBackup,backupDailyPlanReady} from "./full-progress-backup-guard-20261023.js";
 import {includePetWalletBackup} from "./pet-wallet-backup-20261030.js";
+import {firstAnswerBackup,mergeProtectedIntoHistory,combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 const object=value=>value&&typeof value==="object"&&!Array.isArray(value);
 const dayValid=d=>DATE.test(String(d||""))&&
@@ -132,6 +133,10 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
  const storage=options.storage===undefined?
    (typeof localStorage==="undefined"?null:localStorage):options.storage;
  const journal=await readJournal();
+ // Tests may inject a journal; real exports must read the full protected
+ // journal, not silently fall back to the 92-day ordinary replay.
+ const readFirst=options.readFirstAnswers||(options.readJournal?options.readJournal:readProtectedFirstAnswers);
+ const first=await readFirst();
  if(!Array.isArray(journal))throw Error("Could not verify saved answer journal.");
  for(let attempt=0;attempt<3;attempt++){
   const live=getState();
@@ -143,12 +148,14 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
   const base=JSON.parse(getBaseExport());
   const stored=persistedState(storage);
   const snapshot=mergeSnapshot(live,stored,journal);
+  const protectedRows=combineProtectedFirstAnswers(live.formalAttemptLog,stored?.formalAttemptLog,journal,first);
+  snapshot.formalAttemptLog=mergeProtectedIntoHistory(snapshot.formalAttemptLog,protectedRows);
   const capturedAt=new Date().toISOString();
   const manifest=thirtyDayManifest(snapshot,capturedAt);
   const file=includePetWalletBackup({...base,app:"lux-scholar-garden",version:10,
    exportedAt:capturedAt,
    state:safeCopy(snapshot),
-   recent30Days:manifest},storage);
+   recent30Days:manifest,firstAnswerBackup:firstAnswerBackup(protectedRows)},storage);
   assertFullProgressBackup(file,live);
   // Snapshot must include every available journal receipt. No fragile
   // array-length check: distinct attemptId is the durable answer identity.

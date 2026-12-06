@@ -4,6 +4,7 @@ import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
 import {dailyVocabTotal} from "./daily-vocab-total-20261020.js?v=20261026-vocabqa7";
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
 import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
+import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js";
 import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1";
@@ -2583,6 +2584,16 @@ function patchedImportProgress(text) {
   let recoveryPlans;
   try { recoveryPlans = stageV3RecoveryPlanRestore(localStorage, parsed?.v3RecoveryPlans); }
   catch (error) { return { ok:false, error:"Restore stopped: " + (error?.message || "Recovery plan data could not be verified.") + ". Existing progress is retained." }; }
+
+  try {
+    if(parsed?.state){
+      parsed.state.formalAttemptLog=mergeProtectedIntoHistory(parsed.state.formalAttemptLog,
+        store.getState().formalAttemptLog,readFirstAnswerBackup(parsed.firstAnswerBackup));
+      text=JSON.stringify(parsed);
+    }
+  } catch(error) {
+    return {ok:false,error:"Restore stopped: "+error.message+". Existing first answers retained."};
+  }
 
   // Stage and verify linked progress BEFORE replacing the main Scholar state.
   // If quota prevents any linked save, undo all staged writes instead of
