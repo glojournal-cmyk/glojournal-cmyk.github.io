@@ -18,7 +18,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Mon école est un collège de filles à Kingston qui s’appelle Tiffin."
+          "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
+          "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin."
         ],
         "requiredGroups": [
           {
@@ -87,7 +88,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Il y a une chorale et un orchestre, mais il n’y a pas d’internat."
+          "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
+          "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat."
         ],
         "requiredGroups": [
           {
@@ -156,7 +158,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Mon école primaire était plus petite et plus tranquille."
+          "Mon école primaire était plus petite et plus tranquille.",
+          "Mon école primaire était plus petite et plus calme."
         ],
         "requiredGroups": [
           {
@@ -219,7 +222,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Ma matière préférée, c’est l’histoire parce que c’est passionnant."
+          "Ma matière préférée, c’est l’histoire parce que c’est passionnant.",
+          "Ma matière préférée est l’histoire car c’est passionnant.",
+          "Ma matière préférée, c’est l’histoire parce que c’est captivant."
         ],
         "requiredGroups": [
           {
@@ -285,7 +290,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Je suis forte en musique, mais je ne comprends rien en français."
+          "Je suis forte en musique, mais je ne comprends rien en français.",
+          "Je suis fort en musique, mais je ne comprends rien en français.",
+          "Je suis forte en musique, mais je ne comprends rien en cours de français."
         ],
         "requiredGroups": [
           {
@@ -349,7 +356,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "En biologie, on fait des expériences et on travaille dur."
+          "En biologie, on fait des expériences et on travaille dur.",
+          "En biologie, nous faisons des expériences et nous travaillons dur."
         ],
         "requiredGroups": [
           {
@@ -410,7 +418,10 @@
         "accepted": [
           "Hier, on a lu un roman et on a écouté le / la prof.",
           "Hier, on a lu un roman et on a écouté le prof.",
-          "Hier, on a lu un roman et on a écouté la prof."
+          "Hier, on a lu un roman et on a écouté la prof.",
+          "Hier, nous avons lu un roman et nous avons écouté le prof.",
+          "Hier, nous avons lu un roman et nous avons écouté la prof.",
+          "Hier, on a lu un roman et on a écouté le professeur."
         ],
         "requiredGroups": [
           {
@@ -471,7 +482,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite."
+          "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite.",
+          "Ce matin, je me suis réveillé à six heures trente et je me suis habillé tout de suite.",
+          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée immédiatement."
         ],
         "requiredGroups": [
           {
@@ -542,7 +555,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Les enfants ne parlent jamais car le prof est trop sévère."
+          "Les enfants ne parlent jamais car le prof est trop sévère.",
+          "Les enfants ne parlent jamais parce que le prof est trop sévère.",
+          "Les enfants ne parlent jamais parce que la prof est trop stricte."
         ],
         "requiredGroups": [
           {
@@ -607,7 +622,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Nous n’avons rien écrit en espagnol."
+          "Nous n’avons rien écrit en espagnol.",
+          "On n’a rien écrit en espagnol."
         ],
         "requiredGroups": [
           {
@@ -664,7 +680,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Après avoir fini mes devoirs, je me suis détendue le soir."
+          "Après avoir fini mes devoirs, je me suis détendue le soir.",
+          "Après avoir fini mes devoirs, je me suis détendu le soir.",
+          "Après avoir terminé mes devoirs, je me suis détendue le soir."
         ],
         "requiredGroups": [
           {
@@ -728,7 +746,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Mon école est un collège de filles à Kingston qui s’appelle Tiffin."
+          "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
+          "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin."
         ],
         "requiredGroups": [
           {
@@ -839,7 +858,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Il y a une chorale et un orchestre, mais il n’y a pas d’internat."
+          "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
+          "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat."
         ],
         "requiredGroups": [
           {
@@ -959,7 +979,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Mon école primaire était plus petite et plus tranquille."
+          "Mon école primaire était plus petite et plus tranquille.",
+          "Mon école primaire était plus petite et plus calme."
         ],
         "requiredGroups": [
           {
@@ -1064,7 +1085,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Ma matière préférée, c’est l’histoire parce que c’est passionnant."
+          "Ma matière préférée, c’est l’histoire parce que c’est passionnant.",
+          "Ma matière préférée est l’histoire car c’est passionnant.",
+          "Ma matière préférée, c’est l’histoire parce que c’est captivant."
         ],
         "requiredGroups": [
           {
@@ -1179,7 +1202,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Je suis forte en musique, mais je ne comprends rien en français."
+          "Je suis forte en musique, mais je ne comprends rien en français.",
+          "Je suis fort en musique, mais je ne comprends rien en français.",
+          "Je suis forte en musique, mais je ne comprends rien en cours de français."
         ],
         "requiredGroups": [
           {
@@ -1285,7 +1310,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "En biologie, on fait des expériences et on travaille dur."
+          "En biologie, on fait des expériences et on travaille dur.",
+          "En biologie, nous faisons des expériences et nous travaillons dur."
         ],
         "requiredGroups": [
           {
@@ -1391,7 +1417,10 @@
         "accepted": [
           "Hier, on a lu un roman et on a écouté le / la prof.",
           "Hier, on a lu un roman et on a écouté le prof.",
-          "Hier, on a lu un roman et on a écouté la prof."
+          "Hier, on a lu un roman et on a écouté la prof.",
+          "Hier, nous avons lu un roman et nous avons écouté le prof.",
+          "Hier, nous avons lu un roman et nous avons écouté la prof.",
+          "Hier, on a lu un roman et on a écouté le professeur."
         ],
         "requiredGroups": [
           {
@@ -1494,7 +1523,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite."
+          "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite.",
+          "Ce matin, je me suis réveillé à six heures trente et je me suis habillé tout de suite.",
+          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée immédiatement."
         ],
         "requiredGroups": [
           {
@@ -1610,7 +1641,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Les enfants ne parlent jamais car le prof est trop sévère."
+          "Les enfants ne parlent jamais car le prof est trop sévère.",
+          "Les enfants ne parlent jamais parce que le prof est trop sévère.",
+          "Les enfants ne parlent jamais parce que la prof est trop stricte."
         ],
         "requiredGroups": [
           {
@@ -1717,7 +1750,8 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Nous n’avons rien écrit en espagnol."
+          "Nous n’avons rien écrit en espagnol.",
+          "On n’a rien écrit en espagnol."
         ],
         "requiredGroups": [
           {
@@ -1823,7 +1857,9 @@
       "answer": {
         "mode": "semantic_groups",
         "accepted": [
-          "Après avoir fini mes devoirs, je me suis détendue le soir."
+          "Après avoir fini mes devoirs, je me suis détendue le soir.",
+          "Après avoir fini mes devoirs, je me suis détendu le soir.",
+          "Après avoir terminé mes devoirs, je me suis détendue le soir."
         ],
         "requiredGroups": [
           {
