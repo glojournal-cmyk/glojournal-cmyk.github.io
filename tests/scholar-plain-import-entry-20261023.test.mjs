@@ -76,3 +76,25 @@ test('Private level repair writes only the XP floor and keeps normal import avai
  code='LUX1:1500:'+'03'.repeat(12)+':'+'04'.repeat(12);fire();await until(3);assert.equal(writes.length,1);assert.match(alerts[2],/does not match/);
  confirm=false;fire();assert.equal(route,'/import-progress.html');
 });
+
+test('Automatic verified XP restoration preserves all other fields and fails closed',async()=>{
+ const {createHash}=await import('node:crypto');
+ const {restoreVerifiedLevel}=await import('../assets/verified-level-recovery-20261206.js');
+ const rows=[1,2].map(n=>({attemptId:'auto-fixture-'+n,at:'time-'+n,questionId:'q-'+n}));
+ const digest=async e=>createHash('sha256').update(JSON.stringify([e.attemptId,e.at,e.questionId])).digest('hex').slice(0,24);
+ const proof=await Promise.all(rows.map(digest));
+ const initial={xp:2650,formalAttemptLog:rows,daily:[{id:'task',progress:4}],studyDays:['2026-12-05'],reviews:{q:{correct:3}},mp:47};
+ let state=structuredClone(initial),raw=JSON.stringify({state,version:10}),writes=[],fail=false,retries=0;
+ const store={getState:()=>state,persist:{hasHydrated:()=>true},setState:p=>{writes.push(p);state={...state,...p};if(!fail)raw=JSON.stringify({state,version:10})}};
+ const opts={store,storage:{getItem:()=>raw},proof,digest,floor:7902,retry:async()=>{retries++;raw=JSON.stringify({state,version:10})},wait:async()=>{}};
+ assert.equal(await restoreVerifiedLevel({...opts,proof:['wrong','wrong2']}),'not-matched');assert.equal(writes.length,0);
+ assert.equal(await restoreVerifiedLevel(opts),'restored');assert.equal(state.xp,7902);
+ assert.deepEqual({...state,xp:2650},initial);assert.deepEqual(writes,[{xp:7902}]);
+ assert.equal(await restoreVerifiedLevel(opts),'already-restored');assert.equal(writes.length,1);
+ state={...state,xp:8500};raw=JSON.stringify({state,version:10});assert.equal(await restoreVerifiedLevel(opts),'already-restored');assert.equal(state.xp,8500);
+ state=structuredClone(initial);raw=JSON.stringify({state,version:10});fail=true;
+ assert.equal(await restoreVerifiedLevel(opts),'restored');assert.equal(retries,1);assert.equal(JSON.parse(raw).state.xp,7902);
+ state=structuredClone(initial);raw=JSON.stringify({state,version:10});
+ assert.equal(await restoreVerifiedLevel({...opts,retry:async()=>{}}),'not-saved');assert.equal(JSON.parse(raw).state.xp,2650);
+ for(const shell of ['index.html','404.html','scholar/index.html'])assert.ok(read(shell).includes('/assets/verified-level-recovery-20261206.js?v=1'),shell);
+});
