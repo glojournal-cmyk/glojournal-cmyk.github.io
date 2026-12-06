@@ -71,7 +71,7 @@
     if (!button || button.textContent?.trim() !== 'Import progress') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if(window.confirm('Restore level ONLY using a parent recovery code? OK = level recovery; Cancel = normal JSON import.')){
+    if(typeof window.confirm==='function'&&typeof window.prompt==='function'&&window.confirm('Restore level ONLY using a parent recovery code? OK = level recovery; Cancel = normal JSON import.')){
       const input=window.prompt('Paste the private parent level recovery code. No backup file is needed.');
       if(input!==null)void repair(input);
       return;
