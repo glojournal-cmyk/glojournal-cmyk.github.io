@@ -34,7 +34,7 @@ export function scienceReleaseEntries(release=SCIENCE_STANDARD_B_RELEASE){
            !digest(g.sourceHashById?.[id])||!validId(g.originalById?.[id])))return [];
       concepts.add(g.conceptId);for(const id of g.ids)ids.add(id);
     }
-    topics.add(e.topicId);entries.push(e);
+    topics.add(e.topicId);entries.push({...e,releaseId:release.releaseId});
   }
   return entries;
 }
