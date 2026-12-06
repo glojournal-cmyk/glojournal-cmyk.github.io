@@ -1,0 +1,610 @@
+{
+  "asOf": "2026-12-06",
+  "release": "HOLD",
+  "sources": {
+    "bio": {
+      "url": "https://fra1.digitaloceanspaces.com/tiffingirls.org/wp-content/uploads/2026/07/14114039/Bio-Y9-curriculum-outline-2026-27.pdf",
+      "year": "2026-27",
+      "pagesInspected": [
+        1,
+        2,
+        3
+      ],
+      "type": "official_curriculum"
+    },
+    "physics": {
+      "url": "https://fra1.digitaloceanspaces.com/tiffingirls.org/wp-content/uploads/2026/07/10125830/Year-9-Physics-Curriculum-outline-2027-26.pdf",
+      "year": "2026-27",
+      "pagesInspected": [
+        1,
+        2
+      ],
+      "type": "official_curriculum"
+    },
+    "termDates": {
+      "url": "https://www.tiffingirls.org/our-community/term-dates/",
+      "autumnEnd": "2026-12-18",
+      "springStart": "2027-01-04"
+    },
+    "classMaterials": [
+      {
+        "id": "cells",
+        "title": "1. intro to cells - student.pptx",
+        "evidence": "Organelle names and functions, plant walls and genetic material."
+      },
+      {
+        "id": "size",
+        "title": "2.cells and cell size - student.pptx",
+        "evidence": "Image size, actual size, magnification and micrometre conversion questions."
+      },
+      {
+        "id": "mag",
+        "title": "Magnification practice questions.docx",
+        "evidence": "Mark scheme covers root hair, magnification and conversion."
+      },
+      {
+        "id": "special",
+        "title": "6. cell specialisation and cell differentiation student.pptx",
+        "evidence": "Definitions and microscopy of specialised cells; stem cell terminology."
+      },
+      {
+        "id": "special-ho",
+        "title": "Specialised cells HANDOUT.docx",
+        "evidence": "Adult stem cells, specialisation, meristem cells, RBC oxygen transport."
+      },
+      {
+        "id": "aseptic",
+        "title": "Aseptic technique practical WTO.pptx",
+        "evidence": "Aseptic technique learning goals and hazard/risk/control measure vocabulary."
+      },
+      {
+        "id": "aseptic-method",
+        "title": "Aseptic technique practical year 9 method sheet.docx",
+        "evidence": "School practical reasoning, negative control and reducing contamination risk. Do not interpret 25°C as guarantee of no pathogens."
+      },
+      {
+        "id": "dna",
+        "title": "WTO Intro to DNA and chromosomes.pptx",
+        "evidence": "DNA vocabulary, nucleotides, base pairing, chromosomes and genetic code; correction exercise contains deliberately false statements."
+      },
+      {
+        "id": "dna-ho",
+        "title": "DNA and chromosomes HO WTO.docx",
+        "evidence": "Base pairs, chromosome pairs, DNA polymer, nucleotide components."
+      },
+      {
+        "id": "ap1",
+        "title": "AP1 feedback - cells .pptx",
+        "evidence": "Title identifies November cells test feedback; item contents not used."
+      },
+      {
+        "id": "conduction",
+        "title": "L1 Internal Energy with Conduction.pptx",
+        "evidence": "Dated 20 October 2026; objectives cover heat transfer and conduction."
+      },
+      {
+        "id": "density",
+        "title": "4. Measuring Density (1).pptx",
+        "evidence": "Density and conversion exercises; convection example."
+      },
+      {
+        "id": "radiation",
+        "title": "L3 Radiation.pptx",
+        "evidence": "Vacuum flask and reflection; confirms material exists, not completion or full assessment scope."
+      },
+      {
+        "id": "physics-revision",
+        "title": "Y9_Physics_Revision (1)(1).pptx",
+        "evidence": "Revision deck describes particle model, density, conduction, RP2 and RP5; excludes radiation/convection from that test, not necessarily from taught content. Authorship not independently authenticated."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "topicId": "bio-y9-b1",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.1–1.1.2",
+      "materialRefs": [
+        "cells"
+      ],
+      "phase": "AP1_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b2",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.3–1.1.4",
+      "materialRefs": [
+        "special",
+        "special-ho"
+      ],
+      "phase": "AP1_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b3",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.5 / RP1",
+      "materialRefs": [
+        "size",
+        "mag"
+      ],
+      "phase": "AP1_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b4",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.6 / RP2",
+      "materialRefs": [
+        "aseptic",
+        "aseptic-method"
+      ],
+      "phase": "AP1_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b5",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.2.1–1.2.2",
+      "materialRefs": [
+        "dna",
+        "dna-ho",
+        "ap1"
+      ],
+      "phase": "AP1_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b6",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 2,
+      "scope": "1.2.3",
+      "materialRefs": [
+        "special",
+        "special-ho"
+      ],
+      "phase": "AFTER_AP1_AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b7",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 2,
+      "scope": "6.1.4–6.1.5",
+      "materialRefs": [
+        "dna",
+        "dna-ho"
+      ],
+      "phase": "AFTER_AP1_AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "bio-y9-b8",
+      "subject": "biology",
+      "term": "SPRING_1",
+      "officialPage": 3,
+      "scope": "1.3.1",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b9",
+      "subject": "biology",
+      "term": "SPRING_1",
+      "officialPage": 3,
+      "scope": "1.3.2 / RP3",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b10",
+      "subject": "biology",
+      "term": "SPRING_1",
+      "officialPage": 3,
+      "scope": "1.3.3",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b11",
+      "subject": "biology",
+      "term": "SPRING_2",
+      "officialPage": 3,
+      "scope": "4.4.2.1",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b12",
+      "subject": "biology",
+      "term": "SPRING_2",
+      "officialPage": 3,
+      "scope": "4.4.2.2",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b13",
+      "subject": "biology",
+      "term": "SPRING_2",
+      "officialPage": 3,
+      "scope": "4.4.2.3",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b14",
+      "subject": "biology",
+      "term": "SPRING_2",
+      "officialPage": 3,
+      "scope": "4.4.1.1",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b15",
+      "subject": "biology",
+      "term": "SPRING_2",
+      "officialPage": 3,
+      "scope": "4.4.1.2 / RP6",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-b16",
+      "subject": "biology",
+      "term": "SPRING_2",
+      "officialPage": 3,
+      "scope": "4.4.1.3",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p1",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Particle model",
+      "materialRefs": [
+        "physics-revision"
+      ],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p2",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Density / RP5",
+      "materialRefs": [
+        "density",
+        "physics-revision"
+      ],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p3",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Internal energy",
+      "materialRefs": [
+        "conduction"
+      ],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p4",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Conduction / insulation RP2",
+      "materialRefs": [
+        "conduction",
+        "physics-revision"
+      ],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p5",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Radiation / Leslie cube",
+      "materialRefs": [
+        "radiation"
+      ],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p6",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Specific heat capacity",
+      "materialRefs": [],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p7",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Changes of state",
+      "materialRefs": [
+        "physics-revision"
+      ],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p8",
+      "subject": "physics",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "Power and energy",
+      "materialRefs": [],
+      "phase": "AUTUMN_PLANNED"
+    },
+    {
+      "topicId": "phys-y9-p9",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 1,
+      "scope": "Specific latent heat",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p10",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 1,
+      "scope": "Evaporation",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p11",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 2,
+      "scope": "Boyle's law",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p12",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 2,
+      "scope": "Gas pressure and temperature",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p13",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 2,
+      "scope": "Energy stores and pathways",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p14",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 2,
+      "scope": "Kinetic energy",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p15",
+      "subject": "physics",
+      "term": "SPRING",
+      "officialPage": 2,
+      "scope": "GPE and KE conversion",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p16",
+      "subject": "physics",
+      "term": "SUMMER",
+      "officialPage": 2,
+      "scope": "Hooke's law",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p17",
+      "subject": "physics",
+      "term": "SUMMER",
+      "officialPage": 2,
+      "scope": "Elastic energy",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "phys-y9-p18",
+      "subject": "physics",
+      "term": "SUMMER",
+      "officialPage": 2,
+      "scope": "Efficiency",
+      "materialRefs": [],
+      "phase": "FUTURE_TERM"
+    },
+    {
+      "topicId": "bio-y9-school-20260927-01",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.1–1.1.2",
+      "materialRefs": [
+        "cells"
+      ],
+      "phase": "SCHOOL_SUPPLEMENT_MAPPED_NOT_AUTHENTICATED_WHOLE_BANK"
+    },
+    {
+      "topicId": "bio-y9-school-20260927-02",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.5",
+      "materialRefs": [
+        "size",
+        "mag"
+      ],
+      "phase": "SCHOOL_SUPPLEMENT_MAPPED_NOT_AUTHENTICATED_WHOLE_BANK"
+    },
+    {
+      "topicId": "bio-y9-school-20260927-03",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.5 / RP1",
+      "materialRefs": [
+        "size",
+        "mag"
+      ],
+      "phase": "SCHOOL_SUPPLEMENT_MAPPED_NOT_AUTHENTICATED_WHOLE_BANK"
+    },
+    {
+      "topicId": "bio-y9-school-20260927-04",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.3–1.1.4",
+      "materialRefs": [
+        "special",
+        "special-ho"
+      ],
+      "phase": "SCHOOL_SUPPLEMENT_MAPPED_NOT_AUTHENTICATED_WHOLE_BANK"
+    },
+    {
+      "topicId": "bio-y9-school-20260927-05",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.6 / 1.2.2",
+      "materialRefs": [
+        "aseptic",
+        "dna"
+      ],
+      "phase": "SCHOOL_SUPPLEMENT_MAPPED_NOT_AUTHENTICATED_WHOLE_BANK"
+    },
+    {
+      "topicId": "bio-y9-school-20260927-06",
+      "subject": "biology",
+      "term": "AUTUMN",
+      "officialPage": 1,
+      "scope": "1.1.6 / RP2",
+      "materialRefs": [
+        "aseptic",
+        "aseptic-method"
+      ],
+      "phase": "SCHOOL_SUPPLEMENT_MAPPED_NOT_AUTHENTICATED_WHOLE_BANK"
+    }
+  ],
+  "notes": [
+    "Curriculum mapping is not proof that a student has completed lessons. Classroom material match is evidence of supplied learning material, not teacher confirmation of completion. No source copied verbatim beyond short labels. No student identifiers or learner records. Formal approval remains zero.",
+    "All extension flags are review holds, not claims of being outside AQA. Explicit school exclusion: detailed meiosis deferred to Year 11; stem cell techniques not required."
+  ],
+  "extensionSelectors": [
+    [
+      "b5:cytoplasm-division",
+      "Cytokinesis term not explicitly evidenced in inspected lesson excerpts."
+    ],
+    [
+      "b6:uncontrolled-division",
+      "Tumour risk not specifically listed in school outline; school lists viral infection and ethical objections."
+    ],
+    [
+      "b6:rejection-matching",
+      "Tissue antigen matching broader than school therapeutic cloning statement."
+    ],
+    [
+      "b7:base-substitution",
+      "Mutation classification not established by autumn DNA structure materials."
+    ],
+    [
+      "b7:base-composition",
+      "Numerical base-composition inference is an application, not explicitly in supplied excerpts."
+    ],
+    [
+      "p1:brownian-motion",
+      "Brownian motion name not explicitly listed in curriculum outline."
+    ],
+    [
+      "p3:internal-energy-change",
+      "First-law net work/heat calculation not explicitly listed."
+    ],
+    [
+      "p3:thermal-energy-out",
+      "Energy-balance calculation with work condition needs scope verification."
+    ],
+    [
+      "p3:heating-work-transfer",
+      "Mechanical work pathway extends autumn heating description."
+    ],
+    [
+      "p12:pressure-temperature-ratio",
+      "Quantitative ideal-gas pressure/absolute-temperature law not explicitly specified."
+    ],
+    [
+      "p12:pressure-temperature-initial",
+      "Quantitative ideal-gas pressure/absolute-temperature law not explicitly specified."
+    ],
+    [
+      "p12:pressure-temp-graph-gradient",
+      "Quantitative absolute-temperature gradient application needs teacher verification."
+    ],
+    [
+      "p12:absolute-temperature-use",
+      "Absolute temperature scale requirement needs teacher verification."
+    ],
+    [
+      "p12:kelvin-conversion",
+      "Kelvin conversion taught scope not established."
+    ],
+    [
+      "p12:pressure-force-data",
+      "Force/area equation taught scope not established."
+    ],
+    [
+      "p12:greater-momentum-change",
+      "Momentum formalism not explicitly specified in Year 9 outline."
+    ],
+    [
+      "p12:semantic-gap-20261206-collision-momentum",
+      "Elastic rebound momentum comparison needs teacher scope verification."
+    ],
+    [
+      "p17:semantic-gap-20261206-nonlinear-area",
+      "Piecewise non-Hookean work area beyond explicit outline; keep held."
+    ],
+    [
+      "b13:urea-transport",
+      "Kidney excretion extension not explicitly in metabolism heading."
+    ],
+    [
+      "b15:inverse-square",
+      "AQA-linked inverse-square application requires teacher scope check."
+    ],
+    [
+      "b10:energy-inhibitor",
+      "ATP terminology and rate response require teacher scope check."
+    ],
+    [
+      "b16:semantic-gap-20261206-storage-osmotic-effect",
+      "Water potential reasoning requires teacher scope check."
+    ]
+  ]
+}
