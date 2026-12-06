@@ -151,3 +151,25 @@ test('Recovery Home still links to all remaining repeated slots after first pres
   assert.equal(complete.sections[0].remaining,0);
   assert.equal(state.xp,7902);assert.equal(state.mp,40);
 });
+
+
+import {combineProtectedFirstAnswers,firstAnswerBackup,readFirstAnswerBackup} from '../assets/recovery-first-answer-backup-20261206.js';
+test('portable backup preserves repeated academic and Maths Recovery slots and accepts old base-slot snapshots',()=>{
+ const day='2026-12-07',recoveryFor='2026-12-06',at=day+'T10:00:00Z';
+ const common={day,recoveryFor,at,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:true};
+ const academic={...common,attemptId:'v3-pinned-recovery:'+recoveryFor+':year9-light:q1',questionId:'q1',slotId:'q1',dailyTaskId:'year9-light',subject:'chemistry',year:9,topicId:'topic',mode:'standard'};
+ const repeat={...academic,attemptId:academic.attemptId+'#2',slotId:'q1#2'};
+ const maths={...common,attemptId:'maths-recovery-extra:'+recoveryFor+':m1',questionId:'m1',dailyTaskId:'maths-daily',subject:'maths',year:9,bankVersion:'released',selectedOptionId:'A'};
+ const mathRepeat={...maths,attemptId:maths.attemptId+'#2',slotId:'m1#2'};
+ const old={...academic};delete old.slotId;
+ assert.equal(combineProtectedFirstAnswers([old],[academic]).length,1);
+ const rows=[academic,repeat,maths,mathRepeat];
+ const restored=readFirstAnswerBackup(JSON.parse(JSON.stringify(firstAnswerBackup(rows))));
+ assert.equal(restored.length,4);
+ assert.equal(restored.find(e=>e.attemptId===repeat.attemptId).slotId,'q1#2');
+ assert.equal(restored.find(e=>e.attemptId===mathRepeat.attemptId).slotId,'m1#2');
+ assert.equal(combineProtectedFirstAnswers(restored,rows).length,4);
+ assert.throws(()=>combineProtectedFirstAnswers(rows,[{...mathRepeat,correct:false}]),/Conflicting first answer/);
+ assert.throws(()=>firstAnswerBackup([{...repeat,slotId:'q2#2'}]),/Invalid protected answer slot/);
+ assert.throws(()=>firstAnswerBackup([{...mathRepeat,slotId:undefined}]),/Invalid protected Maths answer/);
+});
