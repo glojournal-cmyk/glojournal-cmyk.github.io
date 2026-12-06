@@ -30,7 +30,7 @@ try{
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await page.goto(url+'/pet/',{waitUntil:'domcontentloaded'});
+    await page.goto(url+'/pet/',{waitUntil:'load'});
     await page.locator('body.pet-sanctuary-preview').waitFor({timeout:15000});
     await page.locator('#petCareActions [data-pet-action]').first().waitFor({timeout:30000});
     await page.locator('#petFormGrid .pet-form').first().waitFor();
@@ -54,6 +54,17 @@ try{
     assert.ok(await page.locator('#petGrowth #evolvePet').count()===1,'Original functional Evolve button stays with the explanation');
     assert.equal(await page.locator('.pet-page-intro').isVisible(),false,'Remove redundant top report heading');
 
+    // Wait for the real approved visual theme to finish applying. In WebKit
+    // a stylesheet may exist in document.styleSheets before its final computed
+    // styles have settled, particularly on the second portrait navigation.
+    // Fail if the actual glyph colour never becomes the approved cream.
+    await page.waitForFunction(()=>{
+      const el=document.querySelector('#nextText');
+      if(!el)return false;
+      const style=getComputedStyle(el);
+      return style.color==='rgb(255, 240, 211)' &&
+        style.getPropertyValue('-webkit-text-fill-color')==='rgb(255, 240, 211)';
+    },null,{timeout:10000});
     const sizes=await page.evaluate(()=>{
       const box=selector=>{
        const b=document.querySelector(selector).getBoundingClientRect();
@@ -71,11 +82,25 @@ try{
     const visibleColours=await page.evaluate(()=>({
       need:getComputedStyle(document.querySelector('#nextText')).color,
       needFill:getComputedStyle(document.querySelector('#nextText')).webkitTextFillColor,
+      needTag:document.querySelector('#nextText').tagName,
+      needInline:document.querySelector('#nextText').getAttribute('style'),
+      needBackground:getComputedStyle(document.querySelector('#petGrowth')).backgroundColor,
       nav:getComputedStyle(document.querySelector('.pet-preview-bottom-bar')).backgroundColor,
       petLink:getComputedStyle(document.querySelector('.pet-preview-bottom-bar a[href="/pet/"]')).color
     }));
-    assert.ok(visibleColours.need==='rgb(255, 240, 211)' || visibleColours.needFill==='rgb(255, 240, 211)',
-      'MP requirement glyph fill is visibly light on navy Evolution panel');
+    // Compare the actual sRGB channels, not engine-specific CSS serialization.
+    // The original approved colour is unchanged; dark or transparent fill fails.
+    const needRGB=await page.evaluate(()=>{
+      const style=getComputedStyle(document.querySelector('#nextText'));
+      const css=style.getPropertyValue('-webkit-text-fill-color')||style.color;
+      const ctx=document.createElement('canvas').getContext('2d');
+      ctx.fillStyle='rgba(0,0,0,0)';ctx.fillStyle=css;
+      ctx.fillRect(0,0,1,1);
+      return [...ctx.getImageData(0,0,1,1).data];
+    });
+    console.log(engine.name()+' viewport '+viewport.width+' computed colours '+JSON.stringify({...visibleColours,needRGB}));
+    assert.deepEqual(needRGB,[255,240,211,255],
+      'Actual MP glyph fill must retain the exact approved opaque cream colour: '+JSON.stringify(visibleColours));
     assert.equal(visibleColours.nav,'rgba(26, 51, 64, 0.965)','Bottom nav matches Study/Play dark navy');
     const inactiveNavColour=await page.locator('.pet-preview-bottom-bar a[href="/study/"]').evaluate(el=>getComputedStyle(el).color);
     assert.equal(inactiveNavColour,'rgb(255, 244, 222)','Inactive bottom tabs must be readable on dark navy');

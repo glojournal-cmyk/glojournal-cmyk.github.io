@@ -308,7 +308,13 @@ function render(){
   document.getElementById("glowStatus").textContent=glowLabel(state);
   document.getElementById("growthBar").style.width=`${progress}%`;
   document.getElementById("growthPct").textContent=stage>=MAX_PET_LEVEL?"Level 10":`${progress}%`;
-  document.getElementById("nextText").textContent=stage>=MAX_PET_LEVEL
+  const mpRequirement=document.getElementById("nextText");
+  // Restore the intended paint on every wallet render, including Safari re-entry.
+  if(document.body.classList.contains("pet-sanctuary-preview")){
+    mpRequirement.style.setProperty("color","#fff0d3","important");
+    mpRequirement.style.setProperty("-webkit-text-fill-color","#fff0d3","important");
+  }
+  mpRequirement.textContent=stage>=MAX_PET_LEVEL
     ?"Level 10 reached. New MP stays in your shared wallet."
     :`${Math.max(0,cost-balance)} MP more needed for Level ${stage+1}.`;
   const evolveButton=document.getElementById("evolvePet");
