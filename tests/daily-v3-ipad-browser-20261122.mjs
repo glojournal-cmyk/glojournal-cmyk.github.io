@@ -183,15 +183,25 @@ async function verifyStandardRotation(browser,events){
          const id=await card.getAttribute('data-question-id'),approved=standardKeys.get((subject||task.assignedSubject)+'|'+(subject?lang.languageSplit[subject].topicId:task.assignedTopic)+'|'+id);
          assert.ok(ids.includes(id)&&approved&&!seen.has(id),day+' unexpected or repeated '+id);
          seen.add(id);
-         if(approved.format==='mc_single'){
-           await page.getByRole('button',{name:approved.expectedAnswer,exact:true}).click();
-         }else{
-           await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(approved.expectedAnswer);
-           await page.getByRole('button',{name:'Submit',exact:true}).click();
-         }
-         if(j+1<ids.length){
-           await page.getByRole('button',{name:/^Next/}).first().click();
-           await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')!==id,id);
+         try{
+           if(approved.format==='mc_single'){
+             await card.getByRole('button',{name:approved.expectedAnswer,exact:true}).tap();
+           }else{
+             const editor=card.locator('textarea:visible,input:not([type=hidden]):visible').first();
+             assert.ok(typeof approved.expectedAnswer==='string'&&approved.expectedAnswer.trim(),id+' missing approved answer');
+             await editor.fill(approved.expectedAnswer);
+             assert.equal(await editor.inputValue(),approved.expectedAnswer);
+             await card.getByRole('button',{name:'Submit',exact:true}).tap();
+           }
+           await card.getByText(/^(Well done!|Correct — watch the accents\.)$/).waitFor();
+           if(j+1<ids.length){
+             await card.getByRole('button',{name:/^Next/}).first().tap();
+             await page.waitForFunction(id=>{const next=document.querySelector('[data-question-id]')?.getAttribute('data-question-id');return next&&next!==id;},id);
+           }
+         }catch(error){
+           console.error('STANDARD_ROTATION_FAILURE',JSON.stringify({day,taskId:task.id,subject:subject||task.assignedSubject,id,index:j,format:approved.format,url:page.url(),card:await card.innerText().catch(()=>''),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,3500)}));
+           await page.screenshot({path:out+'/standard-rotation-failure-'+day+'.png'}).catch(()=>{});
+           throw error;
          }
        }
        await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
