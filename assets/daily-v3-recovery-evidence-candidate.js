@@ -261,5 +261,7 @@ export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,
  const correct=[...combined].filter(([id,a])=>a.choice===keys.get(id)).length;
  return {eligible:true,reason:'released-maths-first-submission-only',originalSubmitted:original.size,
   originalCorrect,submitted,correct,remaining:10-combined.size,attemptFinished:submitted===10,
+  originalQuestionIds:[...original.keys()],remainingQuestionIds:[...keys.keys()].filter(id=>!combined.has(id)&&!reserved.has(id)),
+  blockedQuestionIds:[...keys.keys()].filter(id=>!original.has(id)&&reserved.has(id)),
   complete:submitted===10&&correct>=9,masteryAwarded:false};
 }
