@@ -491,6 +491,7 @@ try{
    assert.deepEqual(errors,[],"No browser exceptions");
    console.log("RECOVERY_TEN_TASKS_IPAD_PASS "+engine.name()+" current assignments and date-specific credit");
    await context.close();
+   await checkRecoveryWriteLock(browser,engine);
    await checkBiologyRetry(browser,engine);
    await checkPinnedV3Recovery(browser,engine);
    await checkV3VocabularyRecovery(browser,engine,'french');
@@ -500,3 +501,35 @@ try{
   }finally{await browser.close()}
  }
 }finally{await new Promise(resolve=>server.close(resolve))}
+
+async function checkRecoveryWriteLock(browser,engine){
+ const context=await browser.newContext();
+ try{
+  // Navigate to a static same-origin document with no learner store.
+  const first=await context.newPage(),second=await context.newPage();
+  await Promise.all([first.goto(origin+"/assets/recovery-cross-plan-reservations-20261206.js"),second.goto(origin+"/assets/recovery-cross-plan-reservations-20261206.js")]);
+  await first.evaluate(async()=>{
+   const {withV3RecoveryWriteLock}=await import("/assets/recovery-cross-plan-reservations-20261206.js");
+   window.qaLockResult=withV3RecoveryWriteLock(async()=>{
+    localStorage.setItem("qa-lock-owner","first");
+    await new Promise(resolve=>{window.qaReleaseLock=resolve});
+    return {eligible:true};
+   });
+  });
+  await first.waitForFunction(()=>typeof window.qaReleaseLock==="function");
+  const blocked=await second.evaluate(async()=>{
+   const {withV3RecoveryWriteLock}=await import("/assets/recovery-cross-plan-reservations-20261206.js");
+   return withV3RecoveryWriteLock(()=>{localStorage.setItem("qa-lock-owner","second");return {eligible:true}});
+  });
+  assert.equal(blocked.eligible,false);assert.equal(blocked.reason,"recovery-write-busy");
+  assert.equal(await second.evaluate(()=>localStorage.getItem("qa-lock-owner")),"first");
+  assert.equal((await first.evaluate(async()=>{window.qaReleaseLock();return await window.qaLockResult})).eligible,true);
+  const next=await second.evaluate(async()=>{
+   const {withV3RecoveryWriteLock}=await import("/assets/recovery-cross-plan-reservations-20261206.js");
+   return withV3RecoveryWriteLock(()=>{localStorage.setItem("qa-lock-owner","second");return {eligible:true}});
+  });
+  assert.equal(next.eligible,true);
+  assert.equal(await first.evaluate(()=>localStorage.getItem("qa-lock-owner")),"second");
+  console.log("V3_RECOVERY_TWO_TAB_LOCK_PASS "+engine.name());
+ }finally{await context.close()}
+}
