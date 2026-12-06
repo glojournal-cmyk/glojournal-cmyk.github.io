@@ -306,7 +306,7 @@ test('pinned recovery blocks insufficient approved supply, inconsistent historic
 });
 
 
-import {preparePinnedV3Recovery,readPinnedV3Recovery,scorePinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+import {preparePinnedV3Recovery,readPinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory,V3_PINNED_RECOVERY_KEY} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
 function fixedRecoveryFixture(language=false){
  const f=pinnedRecoveryPlanFixture(language),data=new Map();
  const storage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,String(v))};
@@ -370,4 +370,31 @@ test('fixed Recovery ledger refuses corrupted or unavailable saves without touch
  f.data.set(V3_PINNED_RECOVERY_KEY,'{broken');
  assert.equal(f.prepare().reason,'plan-storage-unavailable');
  assert.equal(JSON.stringify(f.state),before);
+});
+
+test('pinned V3 reconciliation commits only fully evidenced original-date completion and restores it after expiry',()=>{
+ const f=fixedRecoveryFixture(),out=f.prepare();assert.equal(out.eligible,true);
+ const q=out.record.allocation.items;
+ const other={id:'maths-daily',progress:10,target:10,done:false,dailyV3:true};
+ f.state.dailyLog[f.date].tasks.push(other);
+ const currentDay=[{id:f.task.id,progress:4,target:10}];f.state.daily=currentDay;
+ const reconcile=today=>reconcilePinnedV3RecoveryHistory({state:f.state,today,storage:f.storage});
+ f.state.formalAttemptLog=q.filter(x=>x.purpose==='missing-credit').map(x=>f.event(x));
+ assert.equal(reconcile(f.today),f.state.dailyLog,'five extra answers still outstanding');
+ f.state.formalAttemptLog.push(...q.filter(x=>x.purpose==='extra-practice').map(x=>f.event(x)));
+ const before=JSON.stringify(f.state),log=reconcile('2026-12-10');
+ assert.equal(log[f.date].tasks[0].done,true);assert.equal(log[f.date].tasks[0].progress,10);
+ assert.equal(log[f.date].tasks[0].v3RecoveryExtraSubmitted,5);
+ assert.equal(log[f.date].tasks[1],other);assert.equal(log[f.date].done,1);assert.equal(log[f.date].complete,false);
+ assert.equal(JSON.stringify(f.state),before);assert.equal(f.state.daily,currentDay);
+ assert.equal(reconcilePinnedV3RecoveryHistory({state:{...f.state,dailyLog:log},today:'2026-12-10',storage:f.storage}),log);
+});
+test('archive reconciliation does not accept new work after expiry or malformed stored items',()=>{
+ const f=fixedRecoveryFixture(),out=f.prepare();assert.equal(out.eligible,true);
+ f.state.formalAttemptLog=out.record.allocation.items.map(q=>f.event(q,{day:'2026-12-09',at:'2026-12-09T12:00:00Z'}));
+ assert.equal(reconcilePinnedV3RecoveryHistory({state:f.state,today:'2026-12-10',storage:f.storage}),f.state.dailyLog);
+ const data=JSON.parse(f.data.get(V3_PINNED_RECOVERY_KEY));data[f.date+'|'+f.task.id].allocation.items[0]=null;
+ f.data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify(data));
+ assert.equal(f.score().eligible,false);
+ assert.equal(reconcilePinnedV3RecoveryHistory({state:f.state,today:f.today,storage:f.storage}),f.state.dailyLog);
 });
