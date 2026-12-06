@@ -1,5 +1,5 @@
 {
-  "status": "HOLD_GROK_QA_RECORDED_PARENT_CONFIRMATION_PENDING",
+  "status": "HOLD_GROK_QA_RECORDED_PARENT_PROCEDURE_WAIVED",
   "sourceVersion": "V4.3 Grok QA handoff reconciled",
   "sourceSha256": "2eff8ed3331e0d18e6cfa6806b78fb86bf63b6122563fc476ef71f79e2290218",
   "privateRegisterSha256": "3374cbd5a192be1b7d1a4242d02fca01d6427a7b51fbe46714c467610041e405",
@@ -9,7 +9,8 @@
     "grokQARecorded": 166,
     "redundantRecallHold": 25,
     "photoRightsHold": 9,
-    "parentApproved": 0
+    "parentApproved": 0,
+    "parentProcedureWaived": 166
   },
   "schoolScopeFlags": [
     "Y9BIO-CELLDNA-005",
@@ -204,7 +205,7 @@
   "notes": [
     "Frozen source updated locally with exactly 15 Grok corrections; 166 keys retain index. V4.1/V4.2 prompt fingerprints historical only.",
     "No candidate bank or images uploaded or registered by this manifest.",
-    "Parent confirmation, school scope, actual production runtime/credit/rotation and physical iPad acceptance remain mandatory; do not merge."
+    "Parent confirmation procedure explicitly waived; school scope, final academic disposition, actual production runtime/credit/rotation and physical iPad acceptance remain mandatory; do not merge."
   ],
   "scopeScaffoldedPendingReview": [
     "Y9BIO-CELLDNA-011",
@@ -217,7 +218,7 @@
   "supersedes": "qa-staging/biology-v42-academic-review-queue-20261206.json",
   "heldIntegrationZipSha256": "e0d3c4ae90af4a83e5d8b8654410aa80b7329bd4d09666af96f9822f07b71400",
   "qaRecord": "QA by Grok Bot, parent approval by glojournal-cmyk",
-  "parentApprovalStatus": "PENDING_EXPLICIT_CONFIRMATION_OF_CORRECTED_BANK",
+  "parentApprovalStatus": "WAIVED_BY_PARENT",
   "grokOriginalVerdicts": {
     "pass": 164,
     "partial": 2,
@@ -302,5 +303,11 @@
     "066",
     "109",
     "162"
-  ]
+  ],
+  "parentProcedure": {
+    "date": "2026-12-06",
+    "instruction": "skip 家長正式批准",
+    "sourceSha256": "2eff8ed3331e0d18e6cfa6806b78fb86bf63b6122563fc476ef71f79e2290218",
+    "scope": "166 frozen candidate IDs only; no individual approval or release claim"
+  }
 }
