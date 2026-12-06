@@ -86,6 +86,23 @@ function mergeTask(previous,incoming,date){
 export function mergeDailyRecordRow(previous,incoming,date){
  const oldTasks=tasksOf(previous),newTasks=tasksOf(incoming);
  if(!oldTasks.length&&!newTasks.length)return previous||incoming||null;
+ // V2 and V3 overlap in task IDs but use different assignments and scoring.
+ // Never union their records or borrow progress between their shared IDs.
+ const planVersion=tasks=>{
+   const ids=new Set(tasks.map(t=>t.id));
+   const v2=['french-vocab','latin-vocab','latin-standard','y8-standard-a',
+     'y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
+   const v3=v2.filter(id=>id!=='latin-standard').concat('languages-standard');
+   if(tasks.length===10&&ids.size===10&&v2.every(id=>ids.has(id))&&
+      tasks.every(t=>t.dailyV3!==true&&t.planVersion!==3))return 2;
+   if((tasks.length===10||tasks.length===11)&&ids.size===tasks.length&&
+      v3.every(id=>ids.has(id))&&(tasks.length===10||ids.has('maths-daily'))&&
+      tasks.every(t=>t.dailyV3===true))return 3;
+   return 0;
+ };
+ const previousVersion=planVersion(oldTasks),incomingVersion=planVersion(newTasks);
+ if(previousVersion&&incomingVersion&&previousVersion!==incomingVersion)
+   return previous;
  // A fully verified, originally TEN-of-TEN day is an immutable historic
  // assignment. Regenerating the new planner must not append renamed or extra
  // task IDs and silently downgrade 10/10 into 10/11 or 10/12.
