@@ -54,7 +54,7 @@ export async function enrollAutoBackup(token,passphrase){
 export async function disableAutoBackup(){await setting('device',null,true);return true;}
 export async function backupStatus(){
  const config=await setting('device');
- return {enabled:!!(config?.token&&config?.passphrase),lastSuccess:config?.lastSuccess||null,nextDue:config?.lastSuccess?config.lastSuccess+INTERVAL:null,lastError:(await setting('lastError'))||null};
+ return {enabled:!!(config?.token&&config?.passphrase),lastSuccess:config?.lastSuccess||null,nextDue:config?.lastSuccess?config.lastSuccess+INTERVAL:null,fullVerified:config?.protectionVersion===1,lastError:(await setting('lastError'))||null};
 }
 let running=null;
 export async function runAutoBackup(now=Date.now()){
@@ -72,7 +72,7 @@ export async function runAutoBackup(now=Date.now()){
   // If enrollment disabled during upload, never silently re-enable it.
   const current=await setting('device');
   if(current?.token===config.token&&current?.passphrase===config.passphrase){
-   await setting('device',{...current,lastSuccess:Date.now(),digest:receipt.digest},true);
+   await setting('device',{...current,lastSuccess:Date.now(),digest:receipt.digest,protectionVersion:1},true);
    await setting('lastError',null,true);
   }
   return {status:'uploaded',uploadedAt:receipt.uploadedAt};
@@ -89,12 +89,12 @@ export function startAutomaticBackup(){
   if(!panel){
    panel=document.createElement("aside");panel.id="lux-protection-status";panel.setAttribute("role","status");
    panel.style.cssText="font:12px system-ui;color:#294638;background:#f6f5ed;padding:8px 12px;margin:8px auto;max-width:680px;border:1px solid #ccc;border-radius:10px";
-   const host=document.querySelector("main")||document.body;host.append(panel);
+   document.body.append(panel);
   }
   const local=window.__luxPermanentProtectionStatus,cloud=window.__luxCloudProtectionStatus;
   let s;try{s=await backupStatus()}catch{s={enabled:false}}
   const text=local?.status==="secured-local"?"Local progress secured: "+new Date(local.savedAt).toLocaleString():local?.status==="rollback-blocked"?"Possible progress loss — previous safe backup retained":local?.status==="not-secured"?"Local backup not verified":"Checking local progress…";
-  const cloudText=!s.enabled?"Private cloud backup not enabled":cloud?.status==="retry-later"?"Cloud backup failed — retry pending":s.lastSuccess&&s.nextDue&&Date.now()<s.nextDue?"Last cloud upload: "+new Date(s.lastSuccess).toLocaleString():"Daily cloud backup due";
+  const cloudText=!s.enabled?"Private cloud backup not enabled":cloud?.status==="retry-later"?"Cloud backup failed — retry pending":s.fullVerified&&s.lastSuccess&&s.nextDue&&Date.now()<s.nextDue?"Last verified full cloud backup: "+new Date(s.lastSuccess).toLocaleString():"Daily cloud backup due";
   panel.replaceChildren(document.createTextNode(text+" · "+cloudText+" "));
   const link=document.createElement("a");link.href="/cloud-backup.html";link.textContent="Backup settings";panel.append(link);
  };
