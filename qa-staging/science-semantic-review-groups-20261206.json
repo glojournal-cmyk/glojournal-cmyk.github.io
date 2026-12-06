@@ -1,7 +1,7 @@
 {
   "release": "HOLD",
   "mode": "AUTHOR_SEMANTIC_CLUSTER_REVIEW",
-  "notes": "Explicit conservative skill clusters: same assessed operation or very close recall target; cross-topic clusters are global anti-repetition groups, not removal from topic bank. Unlisted IDs are unclassified, not certified independent. Some selectors may refer to held source candidates and are reported as unmatched. No student data or formal whitelist writes.",
+  "notes": "Explicit conservative skill clusters: same assessed operation or very close recall target; cross-topic clusters are global anti-repetition groups, not removal from topic bank. Unlisted IDs are unclassified, not certified independent. Some selectors may refer to held source candidates and are reported as unmatched. No student data or formal whitelist writes. Round 2 separates distinct assessed operations (including recall vs calculation where material); explicit singleton tags are classified but not independent academic approval. Five missing selectors traced to actual source state.",
   "groups": [
     {
       "key": "cell.eukaryote",
@@ -150,7 +150,6 @@
       "reason": "Image length divided by actual length, with conversion where necessary",
       "selectors": [
         "b3:app-magnification-1",
-        "b3:aqa-exam-20261024-microscopy-units-calc",
         "s2:016",
         "s2:017",
         "s3:030"
@@ -169,7 +168,6 @@
       "key": "microscopy.low-objective",
       "reason": "Start with lowest-power objective",
       "selectors": [
-        "b3:lowest-power-objective-first",
         "s3:024"
       ]
     },
@@ -201,7 +199,6 @@
       "key": "biology.base-complement",
       "reason": "Apply complementary base pairing to missing or opposite bases",
       "selectors": [
-        "b7:complementary-base-pairing",
         "b7:complementary-sequence",
         "b7:missing-base"
       ]
@@ -226,7 +223,6 @@
       "key": "biology.osmosis-isotonic",
       "reason": "Zero net mass change identifies isotonic concentration",
       "selectors": [
-        "b9:isotonic-point",
         "b9:isotonic-graph"
       ]
     },
@@ -299,7 +295,6 @@
       "key": "biology.photosynthesis-light",
       "reason": "Identify photosynthesis as light-dependent process",
       "selectors": [
-        "s1:009",
         "b14:photosynthesis-dark"
       ]
     },
@@ -321,9 +316,8 @@
     },
     {
       "key": "biology.aseptic-contamination",
-      "reason": "Identify unwanted microbial contamination from context",
+      "reason": "Recognise negative control contamination and its purpose; these source variants already share a concept ID.",
       "selectors": [
-        "b4:brief-lid-opening",
         "s6:056",
         "s6:061"
       ]
@@ -333,8 +327,7 @@
       "reason": "Direct density calculation mass divided by volume; unit changes do not create new concept",
       "selectors": [
         "p2:app-density-calc",
-        "p2:app-density-si",
-        "p2:aqa-exam-20261024-density-conversion-calc"
+        "p2:app-density-si"
       ]
     },
     {
@@ -523,6 +516,562 @@
         "p1:temperature-particle-speed",
         "p3:temperature"
       ]
+    },
+    {
+      "key": "cell.sperm-identification",
+      "reason": "Recognise specialised sperm cell, not merely flagellum",
+      "selectors": [
+        "b2:specialised-cell-identify"
+      ]
+    },
+    {
+      "key": "cell.wall-material",
+      "reason": "Cellulose in plant cell walls; distinguish naming material from naming whole wall",
+      "selectors": [
+        "b1:cellulose-cell-wall"
+      ]
+    },
+    {
+      "key": "microscopy.resolution-limit",
+      "reason": "Use numerical resolving threshold to judge separability; not equivalent to recalling the term",
+      "selectors": [
+        "b3:resolving-two-points"
+      ]
+    },
+    {
+      "key": "microscopy.mm-um",
+      "reason": "Millimetre to micrometre and reverse unit conversion",
+      "selectors": [
+        "s2:012",
+        "s2:013"
+      ]
+    },
+    {
+      "key": "microscopy.um-m",
+      "reason": "Micrometre to metre, larger conversion factor and decimal precision",
+      "selectors": [
+        "s2:standard-form"
+      ]
+    },
+    {
+      "key": "biology.mitosis-dna-copy",
+      "reason": "DNA replication before mitosis versus quantitative doubling of DNA amount; linked but different operation",
+      "selectors": [
+        "b5:dna-replication"
+      ]
+    },
+    {
+      "key": "biology.dna-content-doubling",
+      "reason": "Calculate DNA content after replication",
+      "selectors": [
+        "b5:replicated-dna-quantity"
+      ]
+    },
+    {
+      "key": "biology.dna-base-composition",
+      "reason": "Compute base percentages from pairing and total",
+      "selectors": [
+        "b7:base-composition"
+      ]
+    },
+    {
+      "key": "biology.dna-base-count",
+      "reason": "Count number of G–C pairs vs total nucleotides; distinct targets",
+      "selectors": [
+        "b7:gc-pairs"
+      ]
+    },
+    {
+      "key": "biology.dna-nucleotide-count",
+      "reason": "Count nucleotides from number of base pairs",
+      "selectors": [
+        "b7:nucleotide-count"
+      ]
+    },
+    {
+      "key": "biology.bacterial-reverse-rounds",
+      "reason": "Find rounds from population ratio, log2; distinguish from forward doubling",
+      "selectors": [
+        "s5:055"
+      ]
+    },
+    {
+      "key": "biology.bacterial-generation-time",
+      "reason": "Calculate doubling interval from total time and number of rounds",
+      "selectors": [
+        "s5:049"
+      ]
+    },
+    {
+      "key": "biology.bacterial-total-time",
+      "reason": "Calculate elapsed time given doubling time and number of rounds",
+      "selectors": [
+        "s5:048"
+      ]
+    },
+    {
+      "key": "biology.bacterial-growth-factor",
+      "reason": "Calculate observed final-to-initial population ratio",
+      "selectors": [
+        "s5:growth-ratio"
+      ]
+    },
+    {
+      "key": "biology.aseptic-open-lid",
+      "reason": "Identify contamination prevention reason for short opening",
+      "selectors": [
+        "b4:brief-lid-opening",
+        "s6:057"
+      ]
+    },
+    {
+      "key": "biology.aseptic-hazard",
+      "reason": "Name potential source of harm, not likelihood",
+      "selectors": [
+        "s6:062"
+      ]
+    },
+    {
+      "key": "biology.aseptic-risk",
+      "reason": "Likelihood and severity of harm",
+      "selectors": [
+        "s6:063"
+      ]
+    },
+    {
+      "key": "biology.aseptic-control-measure",
+      "reason": "Identify intervention reducing risk",
+      "selectors": [
+        "s6:064"
+      ]
+    },
+    {
+      "key": "biology.aseptic-agar",
+      "reason": "Nutrient provision by agar",
+      "selectors": [
+        "s6:065"
+      ]
+    },
+    {
+      "key": "biology.aseptic-negative-data",
+      "reason": "Count contaminated controls from dataset, not just name contamination",
+      "selectors": [
+        "s6:negative-control-interpretation"
+      ]
+    },
+    {
+      "key": "biology.diffusion-surface",
+      "reason": "Surface area as factor affecting rate, distinguish arithmetic of area ratio",
+      "selectors": [
+        "b8:larger-surface-area"
+      ]
+    },
+    {
+      "key": "biology.diffusion-sa-v-scaling",
+      "reason": "Predict SA/V change when cube doubles",
+      "selectors": [
+        "b8:cube-scaling"
+      ]
+    },
+    {
+      "key": "biology.diffusion-sa-v-calc",
+      "reason": "Calculate SA/V from cube dimensions",
+      "selectors": [
+        "b8:cube-sa-volume"
+      ]
+    },
+    {
+      "key": "biology.diffusion-rate-ratio",
+      "reason": "Use supplied proportionality to compare gradient-driven rates",
+      "selectors": [
+        "b8:gradient-data"
+      ]
+    },
+    {
+      "key": "biology.diffusion-equilibrium",
+      "reason": "Random particle movement continues at equilibrium",
+      "selectors": [
+        "b8:equilibrium-motion"
+      ]
+    },
+    {
+      "key": "biology.osmosis-mass-comparison",
+      "reason": "Calculate and compare relative mass gains, distinct from single signed percentage",
+      "selectors": [
+        "b9:mass-change-comparison"
+      ]
+    },
+    {
+      "key": "biology.osmosis-final-mass",
+      "reason": "Reverse percentage change to find final mass",
+      "selectors": [
+        "b9:mass-gain-from-percent"
+      ]
+    },
+    {
+      "key": "biology.osmosis-blot-bias",
+      "reason": "Direction of error from surface liquid",
+      "selectors": [
+        "b9:blotting-bias"
+      ]
+    },
+    {
+      "key": "biology.respiration-yeast",
+      "reason": "Fermentation CO2 product used in dough",
+      "selectors": [
+        "b11:yeast-gas"
+      ]
+    },
+    {
+      "key": "biology.exercise-ventilation",
+      "reason": "Ventilation as breathing rate times volume, direct and proportional variants",
+      "selectors": [
+        "b12:ventilation-volume",
+        "b12:ventilation-comparison"
+      ]
+    },
+    {
+      "key": "biology.metabolism-amino-nitrogen",
+      "reason": "Nitrogen from nitrate for amino acid synthesis; name element vs name ion is a separate retrieval target",
+      "selectors": [
+        "b13:nitrate-protein"
+      ]
+    },
+    {
+      "key": "biology.metabolism-urea",
+      "reason": "Identify urea as nitrogen-containing waste product",
+      "selectors": [
+        "b13:urea-product"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-rate-plateau",
+      "reason": "Graph plateau threshold compared with conceptual limiting-factor question: different operation",
+      "selectors": [
+        "b15:photo-plateau"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-rate-delta",
+      "reason": "Read two graph values and subtract",
+      "selectors": [
+        "b15:photo-rate-difference"
+      ]
+    },
+    {
+      "key": "physics.particle-conservation",
+      "reason": "Count/mass conservation in closed-system compression or phase change; retain separate numerical targets",
+      "selectors": [
+        "p1:compression-number"
+      ]
+    },
+    {
+      "key": "physics.mass-conservation",
+      "reason": "Mass conservation through phase change",
+      "selectors": [
+        "p1:mass-conservation-sealed"
+      ]
+    },
+    {
+      "key": "physics.internal-energy-heat-work",
+      "reason": "Calculate net internal energy transfer",
+      "selectors": [
+        "p3:internal-energy-change"
+      ]
+    },
+    {
+      "key": "physics.internal-energy-cooling",
+      "reason": "Calculate energy lost by heating in absence of work",
+      "selectors": [
+        "p3:thermal-energy-out"
+      ]
+    },
+    {
+      "key": "physics.evaporative-mass-data",
+      "reason": "Compare observed evaporation from equal initial mass and duration",
+      "selectors": [
+        "p10:evaporation-data"
+      ]
+    },
+    {
+      "key": "physics.evaporative-rate",
+      "reason": "Compute mass-loss rate",
+      "selectors": [
+        "p10:mass-loss-rate"
+      ]
+    },
+    {
+      "key": "physics.evaporative-percent",
+      "reason": "Percentage initial water lost",
+      "selectors": [
+        "p10:evaporation-percent"
+      ]
+    },
+    {
+      "key": "physics.gas-temperature-pressure-gradient",
+      "reason": "Read pressure versus absolute temperature gradient, not pressure prediction",
+      "selectors": [
+        "p12:pressure-temp-graph-gradient"
+      ]
+    },
+    {
+      "key": "physics.gas-temperature-scale",
+      "reason": "Recognise Kelvin as absolute scale, not perform conversion",
+      "selectors": [
+        "p12:absolute-temperature-use"
+      ]
+    },
+    {
+      "key": "physics.gas-kelvin-convert",
+      "reason": "Convert Celsius to Kelvin",
+      "selectors": [
+        "p12:kelvin-conversion"
+      ]
+    },
+    {
+      "key": "physics.gas-pressure-force",
+      "reason": "Pressure from force and area",
+      "selectors": [
+        "p12:pressure-force-data"
+      ]
+    },
+    {
+      "key": "physics.gas-pressure-varying-condition",
+      "reason": "Recognise varying volume in flexible balloon, not constant-volume gas",
+      "selectors": [
+        "p12:pressure-condition-contrast"
+      ]
+    },
+    {
+      "key": "physics.gas-boyle-inverse",
+      "reason": "Predict pressure ratio from inverse volume ratio",
+      "selectors": [
+        "p11:volume-ratio"
+      ]
+    },
+    {
+      "key": "physics.gas-boyle-linearisation",
+      "reason": "Identify reciprocal volume axis",
+      "selectors": [
+        "p11:inverse-graph"
+      ]
+    },
+    {
+      "key": "physics.gas-boyle-product",
+      "reason": "Compute pV product",
+      "selectors": [
+        "p11:pressure-volume-product"
+      ]
+    },
+    {
+      "key": "physics.spring-permanent-extension",
+      "reason": "Calculate residual extension, evidence of plastic deformation",
+      "selectors": [
+        "p16:residual-extension"
+      ]
+    },
+    {
+      "key": "physics.spring-elastic-condition",
+      "reason": "Identify limit of proportionality condition, not elastic limit",
+      "selectors": [
+        "p17:elastic-condition"
+      ]
+    },
+    {
+      "key": "physics.spring-extension-squared",
+      "reason": "Elastic energy proportional to squared extension",
+      "selectors": [
+        "p17:extension-ratio"
+      ]
+    },
+    {
+      "key": "physics.spring-k-proportion",
+      "reason": "Elastic energy proportional to spring constant",
+      "selectors": [
+        "p17:same-extension-stiffness"
+      ]
+    },
+    {
+      "key": "physics.energy-pathway-electrical",
+      "reason": "Identify electrical transfer pathway",
+      "selectors": [
+        "p13:energy-pathway"
+      ]
+    },
+    {
+      "key": "physics.gpe-ideal-speed",
+      "reason": "Solve for speed from GPE and kinetic energy conservation",
+      "selectors": [
+        "p15:ideal-fall-speed"
+      ]
+    },
+    {
+      "key": "physics.gpe-energy-loss",
+      "reason": "Energy dissipated as difference between GPE lost and KE gained",
+      "selectors": [
+        "p15:gpe-ke-loss"
+      ]
+    },
+    {
+      "key": "physics.gpe-height-ratio",
+      "reason": "Use proportionality to compare GPE for different heights",
+      "selectors": [
+        "p15:gpe-ratio"
+      ]
+    },
+    {
+      "key": "physics.latent-duration",
+      "reason": "Combine latent heat and power to find time",
+      "selectors": [
+        "p9:plateau-duration"
+      ]
+    },
+    {
+      "key": "physics.latent-mass",
+      "reason": "Rearrange latent heat equation to find mass",
+      "selectors": [
+        "p9:latent-find-mass"
+      ]
+    },
+    {
+      "key": "physics.latent-ratio",
+      "reason": "Compare energy demands by specific latent heat ratio",
+      "selectors": [
+        "p9:latent-heat-comparison"
+      ]
+    },
+    {
+      "key": "physics.shc-graph-gradient",
+      "reason": "Infer specific heat capacity from graph gradient/mass",
+      "selectors": [
+        "p6:shc-graph-gradient"
+      ]
+    },
+    {
+      "key": "physics.shc-loss-bias",
+      "reason": "Determine bias in c when losses ignored",
+      "selectors": [
+        "p6:energy-loss-bias"
+      ]
+    },
+    {
+      "key": "physics.heat-curve-duration",
+      "reason": "Read time difference during plateau",
+      "selectors": [
+        "p7:heating-curve-time"
+      ]
+    },
+    {
+      "key": "physics.heat-curve-kinetic",
+      "reason": "Kinetic energy and temperature link during warming",
+      "selectors": [
+        "p7:heating-graph-slope",
+        "p3:warming-energy"
+      ]
+    },
+    {
+      "key": "physics.energy-stiffness-graph",
+      "reason": "Determine spring constant from gradient of force-extension graph",
+      "selectors": [
+        "p16:spring-gradient"
+      ]
+    },
+    {
+      "key": "physics.energy-remaining",
+      "reason": "Find wasted energy from total minus useful; keep GPE transfer context separately",
+      "selectors": [
+        "p18:wasted-energy"
+      ]
+    },
+    {
+      "key": "physics.efficiency-input",
+      "reason": "Rearrange efficiency to find input",
+      "selectors": [
+        "p18:input-from-efficiency"
+      ]
+    },
+    {
+      "key": "physics.efficiency-output",
+      "reason": "Calculate useful output from input and efficiency",
+      "selectors": [
+        "p18:useful-power"
+      ]
+    },
+    {
+      "key": "physics.efficiency-compare",
+      "reason": "Calculate and compare two efficiencies",
+      "selectors": [
+        "p18:compare-efficiency"
+      ]
+    },
+    {
+      "key": "cell.plasmid-identification",
+      "reason": "Identify additional bacterial DNA rings",
+      "selectors": [
+        "s1:006"
+      ]
+    },
+    {
+      "key": "cell.plasmid-universality",
+      "reason": "Recognise plasmids are not universal",
+      "selectors": [
+        "s5:052"
+      ]
+    },
+    {
+      "key": "microscopy.coverslip-identify",
+      "reason": "Identify coverslip",
+      "selectors": [
+        "b3:coverslip"
+      ]
+    },
+    {
+      "key": "microscopy.coverslip-bubbles",
+      "reason": "Name artefact avoided by lowering coverslip",
+      "selectors": [
+        "s3:027"
+      ]
+    },
+    {
+      "key": "physics.cooling-rate-order",
+      "reason": "Compare cooling rates by equal-time temperature drops",
+      "selectors": [
+        "p4:insulation-data"
+      ]
+    },
+    {
+      "key": "physics.cooling-rate-ratio",
+      "reason": "Calculate cooling rate ratio from equal-time drops",
+      "selectors": [
+        "p4:cooling-rate-comparison"
+      ]
+    }
+  ],
+  "excludedSelectors": [
+    {
+      "group": "microscopy.image-magnification",
+      "selector": "b3:aqa-exam-20261024-microscopy-units-calc",
+      "reason": "formal=false; existing calculated key is correct but formal admission remains blocked"
+    },
+    {
+      "group": "microscopy.low-objective",
+      "selector": "b3:lowest-power-objective-first",
+      "reason": "selected restore variant formal=false and practiceFeedbackOnly=true; also asks wider field rather than choosing initial objective"
+    },
+    {
+      "group": "biology.base-complement",
+      "selector": "b7:complementary-base-pairing",
+      "reason": "all source variants status=preview; no formal candidate"
+    },
+    {
+      "group": "biology.osmosis-isotonic",
+      "selector": "b9:isotonic-point",
+      "reason": "enabled typed variant was not included in prior scoring review; do not silently admit it"
+    },
+    {
+      "group": "physics.density-direct",
+      "selector": "p2:aqa-exam-20261024-density-conversion-calc",
+      "reason": "formal=false; correct arithmetic does not grant eligibility"
     }
   ]
 }
