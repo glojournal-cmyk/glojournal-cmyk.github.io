@@ -1,4 +1,4 @@
-import {recoveryCorrectCount} from './recovery-task-ledger-20261017.js';
+import {recoveryCorrectCount,v3RecoveryUnavailable,V3_RECOVERY_UNAVAILABLE_MESSAGE} from './recovery-task-ledger-20261017.js';
 import {loadFrenchRecoveryBank} from './french-recovery-bank-20261129.js';
 import {otherYear8DailyReservations,excludeOtherYear8Reservations} from './daily-question-reservations-20261101.js?v=20261101-reservations1';
 import {selectUnfinishedDailyQuestions} from './daily-unfinished-retry-20261025.js?v=20261026-bio-year9-savefix2';
@@ -304,6 +304,9 @@ return dailyLocked&&!retryReady?(0,T.jsx)(`div`,{className:`p-6 text-sm text-mut
  },children:`Excuse unavailable task (0 XP)`})
 ]}):(!O&&!dailyLocked&&![`engmix`,`biomix`,`chemmix`,`physmix`,`cellstructure`].includes(E)?(0,T.jsx)(x,{className:`p-5 text-sm text-muted`,children:`Choose a topic above. All topics is there if you want a mix.`}):(0,T.jsx)(o,{key:`${e}:${N}:${E}:${O}:${dailyParams.get(`recover`)||`today`}`,title:t.name+(E===`y8vocab`?` vocabulary test`:` practise`),kicker:E===`year8long`?`Year 8 topic mastery`:E===`due`?`Due review`:E===`weak`?`Weak areas`:E===`exam`?`Year 9 exam practice`:E===`engmix`?`Year 9 English mixed check`:E===`biomix`?`Year 9 Biology mixed check`:E===`chemmix`?`Year 9 Chemistry mixed check`:E===`physmix`?`Year 9 Physics mixed check`:E===`y8vocab`?(dailyParams.has(`recover`)?`Recovery vocabulary · remaining words`:`Daily vocabulary · 30 words`):`Easy → hard`,repairItems:dailyLocked?[]:z,items:sessionItems,subject:e,dailyTaskId:dailyLocked?canonicalTask:void 0,resumeMode:E,dailyId:dailyLocked&&[`y8-practise`,`y8-mastery`,`year8-long-review`].includes(canonicalTask)?canonicalTask:E===`year8long`?`year8-long-review`:void 0,fold:e===`french`?`french`:`latin`,backHref:`/study/${e}`,size:W,topicId:O===`all`||E===`due`||E===`weak`||E===`exam`||E===`engmix`||E===`biomix`||E===`chemmix`||E===`physmix`||E===`y8vocab`?void 0:O}))]})}let Batch6Device;
 function PracticeEntry(){
+ const history=s(state=>state.dailyLog);
+ const date=readParams().get('recover');
+ if(date&&v3RecoveryUnavailable(history?.[date],date))return (0,T.jsxs)('section',{className:'p-6',children:[(0,T.jsx)('h1',{children:'Recovery not available'}),(0,T.jsx)('p',{role:'status',children:V3_RECOVERY_UNAVAILABLE_MESSAGE}),(0,T.jsx)('a',{href:'/',children:'Return to Daily Tasks'})]});
  if(new URLSearchParams(location.search).get('batch6')!=='device'||!localStorage.getItem('lux-batch6-device-fixture-v1'))return (0,T.jsx)(E,{});
  Batch6Device??=w.lazy(()=>import('../preview/year8-batch6/session.js').then(m=>({default:m.DeviceSession})));
  return (0,T.jsx)(w.Suspense,{fallback:(0,T.jsx)('p',{children:'Opening device test…'}),children:(0,T.jsx)(Batch6Device,{react:w,jsx:T.jsx,store:s,Quiz:o,today:l})});
