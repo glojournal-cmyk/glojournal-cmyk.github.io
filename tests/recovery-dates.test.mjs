@@ -250,3 +250,57 @@ test('Maths Recovery preserves first wrong answer even if journal order changes 
  f.state.formalAttemptLog=[f.event(0,{at:v3Today+'T13:00:00Z'}),f.event(0,{wrong:true}),f.event(1),f.event(1,{recoveryFor:null}),f.event(2,{day:'2026-12-09',at:'2026-12-09T12:00:00Z'}),f.event(3)];
  const out=f.run();assert.equal(out.submitted,2);assert.equal(out.correct,1);assert.equal(f.run({today:'2026-12-09'}).eligible,false);
 });
+
+
+import {planPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-plan-20261206.js';
+import {V3_ACADEMIC_WHITELIST as recoveryPlanWhitelist} from '../assets/daily-v3-approved-content-20261122.js';
+function pinnedRecoveryPlanFixture(language=false){
+ const date='2026-12-06',today='2026-12-07';
+ const part=(entry,count)=>({subject:entry.subject,year:entry.year,topicId:entry.topicId,target:count,
+  approvedQuestionIds:entry.concepts.slice(0,count).map(g=>g.ids[0]),
+  approvedConceptByQuestion:Object.fromEntries(entry.concepts.slice(0,count).map(g=>[g.ids[0],g.conceptId]))});
+ const latin=part(recoveryPlanWhitelist.latin.find(t=>t.concepts.length>=15),5);
+ const french=part(recoveryPlanWhitelist.french.find(t=>t.concepts.length>=15),5);
+ const y9=part(recoveryPlanWhitelist.y9[0],10);
+ const task={id:language?'languages-standard':'y8-standard-b',dailyV3:true,planDate:date,target:10,progress:0,done:false,
+  ...(language?{languageSplit:{latin,french}}:{assignedSubject:y9.subject,assignedYear:9,assignedTopic:y9.topicId,
+    approvedQuestionIds:y9.approvedQuestionIds,approvedConceptByQuestion:y9.approvedConceptByQuestion})};
+ const state={daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],seenCorrect:{}};
+ const event=(p,i,correct)=>({questionId:p.approvedQuestionIds[i],day:date,at:date+'T12:00:00Z',subject:p.subject,year:p.year,topicId:p.topicId,dailyTaskId:task.id,correct,formal:true,repair:false});
+ return {date,today,task,state,latin,french,y9,event,run:()=>planPinnedV3Recovery({state,date,today,taskId:task.id})};
+}
+test('pinned recovery allocates new approved concepts after original wrong answers plus exactly five non-credit items',()=>{
+ const f=pinnedRecoveryPlanFixture();
+ f.state.formalAttemptLog=Array.from({length:10},(_,i)=>f.event(f.y9,i,i<7));
+ f.task.progress=7;
+ const before=JSON.stringify(f.state),out=f.run();
+ assert.equal(out.eligible,true);assert.equal(out.remainingCredit,3);assert.equal(out.items.length,8);
+ assert.equal(out.items.filter(x=>x.purpose==='extra-practice').length,5);
+ assert.equal(out.items.filter(x=>x.purpose==='missing-credit').length,3);
+ assert.equal(new Set(out.items.map(x=>x.conceptId)).size,8);
+ assert.ok(out.items.every(x=>!f.y9.approvedQuestionIds.includes(x.questionId)&&x.topicId===f.y9.topicId));
+ assert.equal(JSON.stringify(f.state),before);
+});
+test('pinned recovery preserves missing language quotas and excludes other tasks reserved concepts',()=>{
+ const f=pinnedRecoveryPlanFixture(true);
+ f.state.formalAttemptLog=[f.event(f.latin,0,true),f.event(f.latin,1,false),f.event(f.french,0,true),f.event(f.french,1,true),f.event(f.french,2,true)];
+ f.task.progress=4;
+ const reserved=f.latin.approvedQuestionIds[2];
+ f.state.daily=[{id:'another-task',approvedQuestionIds:[reserved],approvedConceptByQuestion:{[reserved]:f.latin.approvedConceptByQuestion[reserved]}}];
+ const out=f.run();assert.equal(out.eligible,true);
+ assert.equal(out.items.filter(x=>x.subject==='latin'&&x.purpose==='missing-credit').length,4);
+ assert.equal(out.items.filter(x=>x.subject==='french'&&x.purpose==='missing-credit').length,2);
+ assert.equal(out.items.filter(x=>x.purpose==='extra-practice').length,5);
+ assert.ok(out.items.every(x=>x.questionId!==reserved));
+});
+test('pinned recovery blocks insufficient approved supply, inconsistent historical credit and regeneration after a wrong recovery answer',()=>{
+ const f=pinnedRecoveryPlanFixture(true);
+ const narrow=recoveryPlanWhitelist.latin.find(t=>t.concepts.length===5);
+ f.task.languageSplit.latin={subject:'latin',year:8,topicId:narrow.topicId,target:5,
+  approvedQuestionIds:narrow.concepts.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(narrow.concepts.map(g=>[g.ids[0],g.conceptId]))};
+ f.state.formalAttemptLog=[f.event(f.task.languageSplit.latin,0,false)];
+ assert.equal(f.run().reason,'insufficient-approved-credit-supply');
+ const g=pinnedRecoveryPlanFixture();g.task.progress=1;assert.equal(g.run().reason,'historical-evidence-mismatch');
+ g.task.progress=0;g.state.formalAttemptLog=[{...g.event(g.y9,0,false),day:g.today,at:g.today+'T12:00:00Z',recoveryFor:g.date}];
+ assert.equal(g.run().reason,'existing-recovery-requires-saved-plan');
+});
