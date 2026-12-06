@@ -98,6 +98,12 @@ async function completeVocabFromHome(browser,subject,events){
    await page.getByRole('link',{name:new RegExp('^'+subject+' Vocab','i')}).first().click();
    const card=page.locator('[data-question-id]').first();
    await card.waitFor();
+   // Protected Daily drafts reach sessionStorage only after IndexedDB ACK.
+   // Require the actual saved assignment before inspecting it, not merely a rendered card.
+   await page.waitForFunction(()=>{
+     const saved=JSON.parse(sessionStorage.getItem('lux-practice-draft-tab-v2')||'null');
+     return Array.isArray(saved?.record?.base)&&saved.record.base.length>0;
+   },undefined,{timeout:15000});
    const words=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('lux-practice-draft-tab-v2')).record.base);
    assert.equal(words.length,30);
    assert.equal(words.filter(q=>q._dailyYear9).length,10);

@@ -333,9 +333,11 @@ async function checkPortableRecoveryBackup(browser,engine){
    return window.__luxAppReady===true&&!!window.__luxStore?.getState().dailyLog?.[date]&&
     (await readProtectedFirstAnswers()).some(e=>e.attemptId===attemptId&&e.correct===false);
   },{date,attemptId:exported.mark.attemptId},{timeout:60000});
-  await to.reload({waitUntil:"networkidle"});
-  await to.waitForFunction(()=>window.__luxAppReady===true);
-  const restored=await to.evaluate(async({date,today,mark})=>{
+  // Close the imported document and open a new one, as a learner would.
+  // This avoids racing a second reload against the import navigation in WebKit.
+  await to.close();
+  const reopened=await open(target);
+  const restored=await reopened.evaluate(async({date,today,mark})=>{
    const {readProtectedFirstAnswers,restoreProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
    const {scoreMathsRecovery}=await import("/assets/math-study/higher-recovery-20261206.js");
    const rows=await readProtectedFirstAnswers(),state=window.__luxStore.getState();
