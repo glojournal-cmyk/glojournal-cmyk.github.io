@@ -85,15 +85,24 @@ assert.deepEqual(diff.keyFail,[]);
 // Every app-only acceptance is a formatting variant of the correct answer, never a different value.
 assert.ok(diff.lenient.every(l=>/(\.\"|MM\"|CM\"|Rf = |R=|\(l\))/.test(l)),'unexpected lenient marking');
 
-// Daily V3: structure unchanged; a fresh synthetic profile gets chemistry c4 in Standard B.
-const day='2026-12-07';
-const legacy=[['french-vocab',30,8],['latin-vocab',30,8],['latin-standard',10,8],['y8-standard-a',10,8],['y8-standard-b',10,8],['y8-mastery-a',20,8],['y8-mastery-b',20,8],['weakness-review',10,8],['due-review',10,8],['year9-light',15,9]].map(([id,target,assignedYear])=>({id,target,assignedYear,progress:0,planDate:day}));
-const plan=buildDailyV3({today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]},legacy);
-assert.equal(plan.length,11);assert.equal(V3_TASK_SPEC.length,11);
-assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
-const b=plan.find(t=>t.id==='y8-standard-b');
-assert.equal(b.assignedSubject,'chemistry');assert.equal(b.assignedTopic,'chem-y9-c4');
+// Daily V3: structure unchanged; c4 enters the Standard B rotation (after the
+// never-used science topics released by PR #335, which sort first alphabetically).
+const legacyFor=day=>[['french-vocab',30,8],['latin-vocab',30,8],['latin-standard',10,8],['y8-standard-a',10,8],['y8-standard-b',10,8],['y8-mastery-a',20,8],['y8-mastery-b',20,8],['weakness-review',10,8],['due-review',10,8],['year9-light',15,9]].map(([id,target,assignedYear])=>({id,target,assignedYear,progress:0,planDate:day}));
+const prior={daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]};
+let c4Day=null,b=null;
+for(let i=0;i<20&&!c4Day;i++){
+ const day=new Date(Date.UTC(2026,11,7+i)).toISOString().slice(0,10);
+ const plan=buildDailyV3({...prior,today:day},legacyFor(day));
+ assert.equal(plan.length,11);assert.equal(V3_TASK_SPEC.length,11);
+ assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
+ const t=plan.find(t=>t.id==='y8-standard-b');
+ if(t.assignedTopic==='chem-y9-c4'){c4Day=day;b=t;}
+ for(const id of t.approvedQuestionIds||[])prior.seenCorrect[id]=1;
+ prior.dailyLog[day]={tasks:plan};
+}
+assert.ok(c4Day,'chem-y9-c4 must enter the Standard B rotation');
+assert.equal(b.assignedSubject,'chemistry');
 assert.equal(b.approvedQuestionIds.length,10);
 assert.ok(b.approvedQuestionIds.every(id=>id.startsWith('chem-y9-c4-r16-')));
 assert.equal(new Set(Object.values(b.approvedConceptByQuestion)).size,10);
-console.log('chem-y9-repair16-daily: 17 included, 32 excluded, '+checks+' marking checks, Standard B = chem-y9-c4');
+console.log('chem-y9-repair16-daily: 17 included, 32 excluded, '+checks+' marking checks, Standard B = chem-y9-c4 on '+c4Day);
