@@ -22,6 +22,17 @@ const key=JSON.stringify(['latin',8,30,'','latin-vocab','y8vocab','latin-vocab',
 const draft={version:1,base:[{id:'l1'},{id:'l2'}],rr:[],j:1,N:'saved answer',G:{ok:false},ce:false,savedAt:at,title:'Latin · Vocabulary',daily:true,dailyTaskId:'latin-vocab',planDate:'2026-10-04',href:url};
 write('lux-practice-drafts-v1',{[key]:draft});assert.equal(J.resumeCandidates(state,at).length,1,'Completed daily tasks are not advertised as unfinished');
 state.daily[0].progress=15;rows=J.resumeCandidates(state,at);assert.equal(rows[0].title,draft.title);assert.equal(rows[0].index,1);assert.equal(rows[0].href,J.navigationHref(url));
+// Reopening another quest creates a draft before the learner answers.
+const freshKey=JSON.stringify(['french',8,'locked-task','','french-vocab','y8vocab','french-vocab','','2026-10-04']);
+state.daily[1].progress=0;
+const fresh={...draft,dailyTaskId:'french-vocab',href:state.daily[1].href,j:0,N:'',G:null,savedAt:at+1};
+write('lux-practice-drafts-v1',{[key]:draft,[freshKey]:fresh});
+assert.deepEqual(Array.from(J.resumeCandidates(state,at).filter(d=>d.daily),d=>d.dailyTaskId),['latin-vocab']);
+for(const stale of [url.replace('/latin/','/french/'),url+'&topic=old',url+'&recover=2026-10-03']){
+ write('lux-practice-drafts-v1',{[key]:{...draft,href:stale}});
+ assert.ok(!J.resumeCandidates(state,at).some(d=>d.daily),'reject mismatched saved route '+stale);
+}
+state.daily[1].progress=30;
 write('lux-practice-drafts-v1',{[key]:{...draft,planDate:'2026-10-03'}});assert.equal(J.resumeCandidates(state,at).length,1,'Expired daily assignment stays out of Continue');
 write('lux-practice-drafts-v1',{[key]:{...draft,ce:true}});assert.equal(J.resumeCandidates(state,at).length,1);
 write('lux-practice-drafts-v1',{[key]:{...draft,savedAt:at-8*86400000}});assert.equal(J.resumeCandidates(state,at).length,1);
