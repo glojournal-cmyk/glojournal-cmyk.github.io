@@ -8,6 +8,10 @@ const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".json
 const server=createServer((req,res)=>{
  try{
   let name=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+  if(name==="/__qa_recovery_lock__"){
+   res.writeHead(200,{"content-type":"text/html","cache-control":"no-store"});
+   res.end("<!doctype html><title>Isolated recovery lock fixture</title>");return;
+  }
   if(name.endsWith("/"))name+="index.html";
   const file=path.resolve(root,"."+name);
   if(!file.startsWith(root+path.sep))throw Error("outside web root");
@@ -507,7 +511,7 @@ async function checkRecoveryWriteLock(browser,engine){
  try{
   // Navigate to a static same-origin document with no learner store.
   const first=await context.newPage(),second=await context.newPage();
-  await Promise.all([first.goto(origin+"/assets/recovery-cross-plan-reservations-20261206.js"),second.goto(origin+"/assets/recovery-cross-plan-reservations-20261206.js")]);
+  await Promise.all([first.goto(origin+"/__qa_recovery_lock__"),second.goto(origin+"/__qa_recovery_lock__")]);
   await first.evaluate(async()=>{
    const {withV3RecoveryWriteLock}=await import("/assets/recovery-cross-plan-reservations-20261206.js");
    window.qaLockResult=withV3RecoveryWriteLock(async()=>{
