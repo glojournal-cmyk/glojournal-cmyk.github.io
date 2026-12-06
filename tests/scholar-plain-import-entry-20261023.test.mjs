@@ -116,3 +116,19 @@ test('Single learner startup restores XP before hydration without requiring Octo
  assert.equal(await restoreVerifiedLevel({store,storage:{getItem:()=>raw},singleLearner:true}),'restored');
  assert.deepEqual(state,{...initial,xp:7902});
 });
+
+test('Recovered wardrobe, scenes and pet evolutions preserve later records and never unlock unearned secret pets',()=>{
+ const initial={xp:7902,daily:[{id:'task',progress:8}],studyDays:['2026-12-06'],unlockedOutfits:['day','later-outfit'],unlockedScenes:['dusk','later-scene'],collectibles:['herb'],medals:['first-mastery'],equippedOutfit:'later-outfit',equippedScene:'later-scene',look:{top:'jumper'}};
+ const pet={species:'moon-puff',masteryPoints:67,petLevels:{'moon-puff':4,'snow-owl':1},unlockedSecrets:{},careByPet:{'moon-puff':{bond:70}},mpLedger:{keep:{amount:10}},mpTransactions:[{amount:-10}]};
+ const m=new Map([['lux-scholar-garden-v1',JSON.stringify({state:initial,version:10})],['lux-pet-companion-v1',JSON.stringify(pet)]]);
+ let writes=0;const storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>{writes++;m.set(k,v)}};
+ const sandbox={module:{exports:{}}};runInNewContext(read('assets/restore-earned-rewards-20261206.js'),sandbox);
+ const {restore}=sandbox.module.exports;assert.equal(restore(storage).main,'restored');assert.equal(restore(storage).pet,'restored');
+ const s=JSON.parse(m.get('lux-scholar-garden-v1')).state,p=JSON.parse(m.get('lux-pet-companion-v1'));
+ assert.equal(s.unlockedOutfits.length,20);assert.equal(s.unlockedScenes.length,9);assert.equal(s.collectibles.length,9);assert.equal(s.medals.length,6);
+ assert.deepEqual({...s,unlockedOutfits:initial.unlockedOutfits,unlockedScenes:initial.unlockedScenes,collectibles:initial.collectibles,medals:initial.medals},initial);
+ assert.equal(p.unlockedSecrets['snow-owl'],true);assert.equal(p.unlockedSecrets['night-spider'],undefined);assert.equal(p.petLevels['snow-owl'],2);assert.equal(p.petLevels['pebble-wisp'],2);
+ assert.deepEqual({...p,unlockedSecrets:pet.unlockedSecrets,petLevels:pet.petLevels},pet);assert.equal(writes,2);restore(storage);assert.equal(writes,2);
+ m.set('lux-scholar-garden-v1',JSON.stringify({state:{xp:0,daily:[]}}));restore(storage);assert.equal(writes,2);
+ for(const shell of ['index.html','404.html','scholar/index.html','pet/index.html'])assert.ok(read(shell).includes('/assets/restore-earned-rewards-20261206.js?v=1'),shell);
+});

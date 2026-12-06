@@ -1,0 +1,30 @@
+{
+ "status": "PARENT_APPROVAL_RECORDED_20261206",
+ "attribution": "QA by Grok Bot, parent approval by glojournal-cmyk",
+ "scope": "49 Repair 16 preview items approved by the parent; 17 integrated into Daily, 32 excluded with reasons (records.json)",
+ "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+ "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+ "recordsPath": "qa-staging/chem-y9-repair16-daily-20261206/records.json",
+ "approval": {
+  "reviewer": "glojournal-cmyk (parent/owner approval)",
+  "academicQAPerformedBy": "Grok Bot (AI academic QA; not an independent human examiner)",
+  "decision_2026-12-06_13:10_GMT": {
+   "taught": "ALL",
+   "approved": "ALL approve",
+   "release": "批准，但要全部通過先 (conditional: release only after all checks pass)"
+  },
+  "update_2026-12-06_13:31_GMT": "唔搞咁多嘢啦總之你 對到啲題目冇問題 用虛擬 iPad用到 出佢入去 做Parent approval",
+  "update_2026-12-06_13:32_GMT": "唔使發俾我啦，直接 upload上去 個app度啦 係每日有冇到可以中就得啦",
+  "conditionMet": "Emulated iPad run (Playwright WebKit, iPad gen 11 + iPad Pro 11): 49/49 PASS on both devices; manual question check 49/49 MATCH; zero FAIL, zero mismatch.",
+  "physicalIpad": "NOT_TESTED (waived by parent 13:31 GMT). Emulation is not physical acceptance."
+ },
+ "conceptPolicy": "Repair 17 crosswalk decisions (VARIANT / RELATED_HOLD) settled conservatively: every integrated item shares the conceptId of its crosswalk family reference, at most one item per family, and no item whose family reference is already an approved Daily concept. Topics with fewer than 10 independent families (c3, c5, c6) are not integrated because Daily V3 requires 10 distinct concepts per Year 9 topic (unchanged).",
+ "marking": "Each item is typed_short / exact_or_equivalent using existing app marker modes (numericFinalForms, chemicalNotation, strictScienceForms, exactScienceResponse). Differential check against the preview marker on 2059 candidate responses: no wrong answer accepted; the app is more lenient only on formatting of correct answers (trailing full stop, unit capitalisation, 'Rf =' prefix, state symbol). The app is stricter on 7 forms: bare lower-case letters for the three letter answers (app rule: element-like chemistry answers are case-sensitive) and extra trailing zeros (e.g. 60.00).",
+ "unchanged": [
+  "learner state / localStorage keys and schema",
+  "XP and MP award logic",
+  "Daily V3 structure (11 tasks, 175 questions)",
+  "other subjects",
+  "existing records"
+ ]
+}

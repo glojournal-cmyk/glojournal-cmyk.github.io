@@ -1,0 +1,33 @@
+name: Chemistry Y9 Repair 16 Daily
+on:
+  pull_request:
+    paths:
+      - 'content/topics/chem-y9-c4.json'
+      - 'content/topics/chem-y9-c7.json'
+      - 'content/diagrams/chem-y9-repair16/**'
+      - 'assets/daily-v3-approved-content-20261122.js'
+      - 'assets/daily-tasks-v3-20261122.js'
+      - 'qa-staging/chem-y9-repair16-daily-20261206/**'
+      - 'tests/chem-y9-repair16-daily-*.mjs'
+      - '.github/workflows/chem-y9-repair16-daily-20261206.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'content/topics/chem-y9-c4.json'
+      - 'content/topics/chem-y9-c7.json'
+      - 'assets/daily-v3-approved-content-20261122.js'
+      - 'tests/chem-y9-repair16-daily-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bank-whitelist-marking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/chem-y9-repair16-daily-20261206.mjs
+      - run: node --test tests/daily-v3-academic-approved-20261122.test.mjs
