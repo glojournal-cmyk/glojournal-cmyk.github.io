@@ -381,6 +381,13 @@ function reviewedMark(q, input, model) {
   return {ok:score===total,score,total,model,accentOnly:false,errorKind:score===total?'none':score?'partial':'wrong'};
  }
  if (!a.checkFinalQuantity) return null;
+ const bareWords={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+ const wordAnswer=plain(text).toLowerCase().match(/^(one|two|three|four|five|six|seven|eight|nine|ten)(?:\s+times)?$/);
+ if(wordAnswer){
+  const spoken=bareWords[wordAnswer[1]];
+  const spokenOK=[a.value,...(a.roundedValues||[])].some(expected=>Math.abs(spoken-expected)<=Math.max(1e-10,a.tolerance||0));
+  return mark(spokenOK);
+ }
  const last = plain(text.split(/=|→|\n/).pop()).replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'');
  const required = a.direction || (/classif/i.test(q.prompt) ? (a.value<0 ? 'exothermic' : 'endothermic') : '');
  const words = text.toLowerCase().match(/\b(?:exothermic|endothermic|clockwise|anticlockwise|counterclockwise)\b/g)||[];
@@ -400,6 +407,8 @@ function reviewedMark(q, input, model) {
  ];
  const original = normU(unit);
  let factor = units.some(u=>normU(u)===original) || (!unit && (a.unitInPrompt || !units.length)) ? 1 : null;
+ // "3 times" is a ratio, not a scientific unit. Do not treat it as a unit conversion.
+ if (factor===null && /^(?:times|time)$/.test(original) && (a.unitInPrompt || !units.length)) factor=1;
  if (factor===null && !a.requireRequestedUnit) {
   for (const conversion of conversions) {
    const target=units.map(normU).find(u=>Object.hasOwn(conversion,u));

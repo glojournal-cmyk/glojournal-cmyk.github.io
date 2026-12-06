@@ -1,0 +1,125 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {createServer} from "node:http";
+import {chromium,webkit} from "playwright";
+import {counterfactualScienceEntries} from "../scripts/science-standard-b-preview-manifest-20261206.mjs";
+import {SCIENCE_STANDARD_B_PAYLOADS as payloads} from "../assets/science-standard-b-candidate-payloads-20261206.js";
+import {buildDailyV3,V3_APPROVED} from "../assets/daily-tasks-v3-20261122.js";
+const entries=counterfactualScienceEntries().filter(e=>e.topicId==="bio-y9-b1");
+const fixture=JSON.stringify(entries);
+const day="2026-12-07";
+const plan=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{},reviews:{}},[],{...V3_APPROVED,year9Standard:entries});
+const assignment=plan.find(t=>t.id==="y8-standard-b");
+assert.ok(assignment?.scienceStandardB&&!assignment.supplyBlocked);
+const root=process.cwd();
+const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".png":"image/png",".svg":"image/svg+xml",".webp":"image/webp",".woff2":"font/woff2"};
+const server=createServer((req,res)=>{
+ try{
+  let name=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+  // Test-only HTTP response on localhost. Repository release switch is untouched.
+  if(name==="/assets/science-standard-b-release-20261206.js"){
+   res.writeHead(200,{"content-type":"text/javascript","cache-control":"no-store"});
+   res.end("export const RELEASED_SCIENCE_STANDARD_B="+fixture+";");
+   return;
+  }
+  if(name.endsWith("/"))name+="index.html";
+  const file=path.resolve(root,"."+name);
+  if(!file.startsWith(root+path.sep))throw Error("outside web root");
+  const served=fs.statSync(file).isDirectory()?path.join(file,"index.html"):file;
+  const buf=fs.readFileSync(served);
+  res.writeHead(200,{"content-type":mime[path.extname(served)]||"application/octet-stream","cache-control":"no-store"});
+  res.end(buf);
+ }catch{res.writeHead(404);res.end("Not Found");}
+});
+await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+const origin="http://127.0.0.1:"+server.address().port;
+
+async function snapshot(page){
+ return page.evaluate(({day,ids})=>{
+  const s=window.__luxStore.getState();
+  const rows=(s.formalAttemptLog||[]).filter(x=>x.day===day&&x.dailyTaskId==="y8-standard-b"&&ids.includes(String(x.questionId).split("@")[0]));
+  const task=s.daily.find(t=>t.id==="y8-standard-b");
+  return {rows,task:{progress:task?.progress,done:task?.done,approvedQuestionIds:task?.approvedQuestionIds,scienceReleaseId:task?.scienceReleaseId}};
+ },{day,ids:assignment.approvedQuestionIds});
+}
+async function waitCount(page,n){
+ await page.waitForFunction(({day,ids,n})=>{
+  const s=window.__luxStore?.getState();
+  return s?.formalAttemptLog?.filter(x=>x.day===day&&x.dailyTaskId==="y8-standard-b"&&ids.includes(String(x.questionId).split("@")[0])&&x.correct&&x.formal).length===n;
+ },{day,ids:assignment.approvedQuestionIds,n},{timeout:20000});
+}
+async function nextQuestion(page){
+ const selector=".lux-practice-view [data-question-id]";
+ const previous=await page.locator(selector).first().getAttribute("data-question-id");
+ await page.getByRole("button",{name:"Next question",exact:true}).click();
+ await page.waitForFunction(({selector,previous})=>{
+   const el=document.querySelector(selector);
+   return el&&el.getAttribute("data-question-id")!==previous;
+ },{selector,previous},{timeout:15000});
+}
+async function answer(page,answered){
+ const item=page.locator(".lux-practice-view [data-question-id]").first();
+ await item.waitFor({state:"visible",timeout:30000});
+ const id=await item.getAttribute("data-question-id");
+ assert.ok(assignment.approvedQuestionIds.includes(id),"unexpected question "+id);
+ assert.ok(!answered.has(id),"unexpected replay "+id);
+ const q=payloads[id];assert.ok(q.answer.accepted?.length,id);
+ if(q.stimulus?.image){
+  const img=item.locator("img").first();await img.waitFor({state:"visible"});
+  await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+ }
+ await item.locator("input:not([type=hidden]), textarea").first().fill(q.answer.accepted[0]);
+ await item.getByRole("button",{name:"Submit",exact:true}).click();
+ await item.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:15000});
+ answered.add(id);await waitCount(page,answered.size);
+}
+try{
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London",serviceWorkers:"block"});
+  const errors=[],answered=new Set();
+  let page=await context.newPage();
+  const configure=async p=>{p.on("pageerror",e=>errors.push(e.message));await p.clock.setFixedTime(new Date(day+"T12:00:00Z"));};
+  try{
+   await configure(page);await page.goto(origin+"/",{waitUntil:"networkidle"});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
+   await page.evaluate(({day,plan})=>{
+    const st=window.__luxStore,s=st.getState();
+    st.setState({today:day,daily:plan,dailyLog:{...s.dailyLog,[day]:{date:day,tasks:plan,done:0,total:plan.length,complete:false}}});
+   },{day,plan});
+   await page.waitForFunction(id=>JSON.parse(localStorage.getItem("lux-scholar-garden-v1")||"{}").state?.daily?.some(t=>t.id==="y8-standard-b"&&t.scienceReleaseId===id),assignment.scienceReleaseId);
+   await page.goto(origin+assignment.href,{waitUntil:"networkidle"});
+   for(let i=0;i<5;i++){
+    await answer(page,answered);
+    if(i<4)await nextQuestion(page);
+   }
+   // Close the page, not the entire browser context (storage belongs to context).
+   const savedId=await page.locator(".lux-practice-view [data-question-id]").first().getAttribute("data-question-id");
+   await page.waitForTimeout(1200);
+   await page.close();page=await context.newPage();await configure(page);
+   await page.goto(origin+assignment.href,{waitUntil:"networkidle"});
+   await page.locator(".lux-practice-view [data-question-id]").first().waitFor({state:"visible",timeout:30000});
+   const restored=await snapshot(page);assert.equal(restored.rows.length,5,"five attempts persist");
+   assert.equal(restored.task.progress,5,"five Daily credits persist");
+   assert.deepEqual(restored.task.approvedQuestionIds,assignment.approvedQuestionIds);
+   assert.equal(await page.locator(".lux-practice-view [data-question-id]").first().getAttribute("data-question-id"),savedId);
+   await page.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:10000});
+   await nextQuestion(page);
+   for(let i=5;i<10;i++){
+    await answer(page,answered);
+    if(i<9)await nextQuestion(page);
+   }
+   const finalButton=page.getByRole("button",{name:/^(Finish|Save & continue Daily)$/});
+   await finalButton.click();
+   await page.waitForFunction(()=>window.__luxStore.getState().daily.find(t=>t.id==="y8-standard-b")?.done===true,{}, {timeout:20000});
+   await page.waitForTimeout(1200);await page.close();page=await context.newPage();await configure(page);
+   await page.goto(origin+"/",{waitUntil:"networkidle"});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
+   await waitCount(page,10);
+   const final=await snapshot(page);assert.equal(final.rows.length,10);assert.equal(final.task.progress,10);assert.equal(final.task.done,true);
+   assert.equal(answered.size,10);assert.deepEqual(errors,[]);
+   console.log("SCIENCE_STANDARD_B_UI_PASS "+JSON.stringify({engine:engine.name(),answers:10,firstReopen:5,secondReopen:10,duplicateCredits:0,physicalIpad:false,fixture:"local HTTP only"}));
+  }finally{await context.close();await browser.close();}
+ }
+}finally{await new Promise(resolve=>server.close(resolve))}

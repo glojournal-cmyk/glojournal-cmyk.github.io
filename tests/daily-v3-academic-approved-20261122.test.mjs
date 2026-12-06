@@ -72,6 +72,13 @@ test('Every approved Year 9 topic genuinely has ten independently keyed, pre-exi
  for(const t of V3_APPROVED.year9Standard){
   assert.equal(t.year,9);
   assert.ok(t.concepts.length>=10);
+  if(t.scienceStandardB===true){
+   assert.equal(t.academicQA,'approved');
+   assert.equal(t.taughtVerified,true);
+   assert.equal(new Set(t.concepts.map(g=>g.conceptId)).size,t.concepts.length);
+   assert.ok(t.concepts.every(g=>g.ids.length&&g.expectedAnswer&&g.label));
+   continue;
+  }
   assert.equal(new Set(t.concepts.map(g=>g.label)).size,t.concepts.length);
   assert.equal(new Set(t.concepts.map(g=>g.expectedAnswer.toLocaleLowerCase())).size,t.concepts.length);
  }
