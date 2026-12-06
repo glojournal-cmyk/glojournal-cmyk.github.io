@@ -70,7 +70,7 @@ function validateRecord(record,state,date,today,taskId){
  const parts=scope(task);
  if(p.parts.length!==parts.length)return fail('invalid-saved-parts');
  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&e.formal===true&&e.repair!==true);
- const usedIds=new Set(),usedConcepts=new Set();
+ const slots=new Set();
  for(const part of parts){
   const pp=p.parts.find(x=>x.subject===part.subject&&x.topicId===part.topicId);
   const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
@@ -89,13 +89,15 @@ function validateRecord(record,state,date,today,taskId){
   const items=p.items.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year);
   if(initial.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
   for(const q of items){
-   if(!['missing-credit','extra-practice'].includes(q.purpose)||usedIds.has(q.questionId)||usedConcepts.has(q.conceptId)||
-      first.has(q.conceptId)||!entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)))
+   const slot=q.slotId||q.questionId;
+   if(!['missing-credit','extra-practice'].includes(q.purpose)||slots.has(slot)||
+      !entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)))
     return fail('invalid-or-repeated-saved-question');
-   usedIds.add(q.questionId);usedConcepts.add(q.conceptId);
+   if(!q.repeated&&(first.has(q.conceptId)||slots.has(q.questionId)))return fail('invalid-or-repeated-saved-question');
+   slots.add(slot);
   }
  }
- if(usedIds.size!==p.items.length||initial.filter(q=>q.purpose==='extra-practice').length!==5||
+ if(slots.size!==p.items.length||initial.filter(q=>q.purpose==='extra-practice').length!==5||
     p.parts.reduce((n,x)=>n+x.originalCorrect,0)!==record.originalCorrect)return fail('invalid-saved-allocation');
  return {eligible:true,record:copy(record)};
 }
@@ -149,37 +151,42 @@ export function readPinnedV3Recovery({state={},date,today,taskId,storage}={}){
 export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const checked=readPinnedV3Recovery({state,date,today,taskId,storage});
  if(!checked.eligible)return checked;
- const {record}=checked,plan=record.allocation,byId=new Map(plan.items.map(q=>[q.questionId,q]));
+ const {record}=checked,plan=record.allocation;
+ const slotOf=q=>q.slotId||q.questionId;
+ const bySlot=new Map(plan.items.map(q=>[slotOf(q),q]));
+ const byQuestion=new Map();
+ for(const q of plan.items){const list=byQuestion.get(q.questionId)||[];list.push(q);byQuestion.set(q.questionId,list)}
  try{
   if(academicRecoveryReservationConflict(plan.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))
    return fail('conflicting-recovery-reservation');
  }catch{return fail('plan-reservation-unavailable')}
- const conceptById=new Map([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9].flatMap(t=>t.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId]))));
- const allocatedByConcept=new Map(plan.items.map(q=>[q.conceptId,q]));
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
  const first=new Map(),conflicts=new Set();
  for(const e of journal){
-  const id=baseId(e?.questionId),q=byId.get(id),allocated=allocatedByConcept.get(conceptById.get(id));
-  if(!allocated||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
+  const id=baseId(e?.questionId);
+  const owners=byQuestion.get(id)||[];
+  const slot=e?.slotId&&bySlot.has(e.slotId)?e.slotId:owners.length===1?slotOf(owners[0]):null;
+  const q=slot?bySlot.get(slot):null;
+  if(!q||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
     londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
-  if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(allocated.questionId);continue}
-  if(!q||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
+  if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(slot);continue}
+  if(Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
-  const prior=first.get(id),time=Date.parse(e.at);
+  const prior=first.get(slot),time=Date.parse(e.at);
   const mark={time,correct:e.correct===true&&independent,independent,attemptId:e.attemptId};
-  if(!prior||time<prior.time)first.set(id,mark);
+  if(!prior||time<prior.time)first.set(slot,mark);
   else if(time===prior.time&&(prior.attemptId!==mark.attemptId||prior.correct!==mark.correct||prior.independent!==mark.independent))
-   first.set(id,{time,correct:false,independent:false,attemptId:null});
+   first.set(slot,{time,correct:false,independent:false,attemptId:null});
  }
- for(const id of conflicts)first.set(id,{correct:false,independent:false,conflict:true});
+ for(const slot of conflicts)first.set(slot,{correct:false,independent:false,conflict:true});
  const parts=plan.parts.map(p=>{
-  const credit=plan.items.filter(q=>q.subject===p.subject&&q.topicId===p.topicId&&q.purpose==='missing-credit'&&first.get(q.questionId)?.correct===true).length;
+  const credit=plan.items.filter(q=>q.subject===p.subject&&q.topicId===p.topicId&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true).length;
   return {...p,recoveryCorrect:Math.min(p.remainingCredit,credit),progress:p.originalCorrect+Math.min(p.remainingCredit,credit)};
  });
  const recoveryCorrect=parts.reduce((n,p)=>n+p.recoveryCorrect,0),progress=record.originalCorrect+recoveryCorrect;
- const extraSubmitted=Math.min(5,plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.questionId)?.independent===true).length);
- const remainingItems=plan.items.filter(q=>!first.has(q.questionId)).map(q=>q.questionId);
+ const extraSubmitted=Math.min(5,plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(slotOf(q))?.independent===true).length);
+ const remainingItems=plan.items.filter(q=>!first.has(slotOf(q))).map(slotOf);
  return {eligible:true,record,parts,originalCorrect:record.originalCorrect,recoveryCorrect,progress,
    extraSubmitted,extraRequired:5,remainingItems,complete:progress===10&&extraSubmitted===5,
    exhausted:remainingItems.length===0&&!(progress===10&&extraSubmitted===5)};

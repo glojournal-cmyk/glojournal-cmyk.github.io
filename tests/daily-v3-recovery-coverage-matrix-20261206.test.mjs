@@ -5,6 +5,8 @@ import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-2026112
 import {RELEASED_SCIENCE_STANDARD_B} from '../assets/science-standard-b-release-20261206.js';
 import {planV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-plan-20261206.js';
 import {planPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-plan-20261206.js';
+import {prepareV3PracticeRecovery,scoreV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
+import {summariseQuestionAttempts} from '../assets/approved-repetition-20261206.js';
 
 const EXTRA=5;
 const rows=[
@@ -43,7 +45,7 @@ test('published pools that cannot supply five extra approved questions are named
   ]);
 });
 
-test('a 10-concept science topic does not receive invented extra questions',()=>{
+test('a 10-concept science topic supplies 15 Recovery slots by repeating approved questions',()=>{
   const topic=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
   assert.equal(concepts(topic),10);
   const ids=topic.concepts.slice(0,10).map(g=>g.ids[0]);
@@ -53,16 +55,50 @@ test('a 10-concept science topic does not receive invented extra questions',()=>
     approvedConceptByQuestion:Object.fromEntries(topic.concepts.slice(0,10).map(g=>[g.ids[0],g.conceptId])),
     href:'/study/'+topic.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(topic.topicId)};
   const plan=planPinnedV3Recovery({state:{dailyLog:{'2026-12-06':{date:'2026-12-06',tasks:[task]}},formalAttemptLog:[],daily:[]},date:'2026-12-06',today:'2026-12-07',taskId:'y8-standard-b'});
-  assert.equal(plan.eligible,false);
-  assert.equal(plan.reason,'insufficient-five-extra-items');
-  assert.equal(plan.items.length,0);
+  assert.equal(plan.eligible,true);
+  assert.equal(plan.items.length,15);
+  assert.equal(plan.items.filter(q=>q.purpose==='extra-practice').length,5);
+  assert.equal(new Set(plan.items.map(q=>q.slotId)).size,15);
+  assert.ok(plan.items.every(q=>ids.includes(q.questionId)));
 });
 
-test('Mastery still fails closed when the largest approved Year 8 topic has only 20 concepts',()=>{
+test('twelve approved concepts supply a twenty-slot Year 9 Light recovery without a second reward',()=>{
+  const topic=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId==='chem-y9-c4');
+  assert.equal(concepts(topic),12);
+  const task={id:'year9-light',dailyV3:true,planDate:'2026-12-06',target:15,progress:0,done:false,
+    assignedSubject:'chemistry',assignedYear:9,assignedTopic:topic.topicId,
+    href:'/study/chemistry/practise?daily=1&locked=1&year=9&mode=standard&task=year9-light&topic='+topic.topicId};
+  const state={xp:7902,mp:40,daily:[{id:'year9-light',progress:0}],dailyLog:{'2026-12-06':{date:'2026-12-06',tasks:[task]}},formalAttemptLog:[]};
+  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  const prepared=prepareV3PracticeRecovery({state,date:'2026-12-06',today:'2026-12-07',taskId:'year9-light',storage,now:'2026-12-07T09:00:00.000Z'});
+  assert.equal(prepared.eligible,true);
+  assert.equal(prepared.record.allocation.items.length,20);
+  assert.equal(new Set(prepared.record.allocation.items.map(q=>q.questionId)).size,12);
+  const [first,repeat]=[prepared.record.allocation.items[0],prepared.record.allocation.items.find(q=>q.repeated)];
+  const event=(q,changes={})=>({questionId:q.questionId,slotId:q.slotId,day:'2026-12-07',at:'2026-12-07T10:00:00.000Z',attemptId:'slot:'+q.slotId,
+    recoveryFor:'2026-12-06',dailyTaskId:'year9-light',subject:'chemistry',topicId:topic.topicId,year:9,mode:'standard',formal:true,repair:false,correct:true,...changes});
+  state.formalAttemptLog=[event(first),event(first,{at:'2026-12-07T10:05:00.000Z',attemptId:'slot:'+first.slotId,correct:false}),event(repeat,{correct:false})];
+  const score=scoreV3PracticeRecovery({state,date:'2026-12-06',today:'2026-12-07',taskId:'year9-light',storage});
+  assert.equal(score.recoveryCorrect,1);
+  assert.equal(score.extraSubmitted,repeat.purpose==='extra-practice'?1:0);
+  assert.equal(score.masteryAwarded,false);
+  assert.equal(state.xp,7902);
+  assert.equal(state.mp,40);
+  const stats=summariseQuestionAttempts(state.formalAttemptLog);
+  const row=stats.find(item=>item.questionId===first.questionId);
+  assert.equal(row.attempts,state.formalAttemptLog.filter(e=>e.questionId===first.questionId).length);
+  assert.equal(row.recovery,row.attempts);
+  assert.ok(row.attempts>=2);
+});
+
+test('Mastery recovery repeats an approved 20-concept topic to supply 25 slots',()=>{
   const topic=V3_ACADEMIC_WHITELIST.latin.find(e=>e.topicId==='la-y8-perfect-cues');
   const task={id:'y8-mastery-a',dailyV3:true,planDate:'2026-12-06',target:20,progress:0,done:false,
     assignedSubject:'latin',assignedYear:8,assignedTopic:topic.topicId,
     href:'/study/latin/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&topic='+topic.topicId};
   const plan=planV3PracticeRecovery({state:{dailyLog:{'2026-12-06':{date:'2026-12-06',tasks:[task]}},formalAttemptLog:[],daily:[]},date:'2026-12-06',today:'2026-12-07',taskId:'y8-mastery-a'});
-  assert.equal(plan.reason,'insufficient-five-extra-items');
+  assert.equal(plan.eligible,true);
+  assert.equal(plan.items.length,25);
+  assert.equal(plan.items.filter(q=>q.repeated).length,5);
+  assert.equal(plan.masteryAwarded,false);
 });

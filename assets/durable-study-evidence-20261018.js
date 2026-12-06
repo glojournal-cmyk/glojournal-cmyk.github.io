@@ -12,7 +12,7 @@ const key=e=>String(e.attemptId||[e.at,e.subject,e.questionId,e.dailyTaskId||"",
 const FALLBACK="lux-marked-answer-fallback-v1";
 const FIELD_NAMES=["at","day","attemptId","questionId","correct","subject","year",
  "topicId","formal","repair","format","mode","dailyTaskId","dailyVocab",
- "vocabConcept","recoveryFor",
+ "vocabConcept","recoveryFor","slotId",
  // Preserve Maths first-A-F-attempt and assistance flags even when IndexedDB
  // is unavailable and Safari falls back to its compact local answer journal.
  "bankVersion","selectedOptionId","assisted","hintUsed","scaffolded"];
@@ -156,7 +156,8 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
     ![8,9].includes(answer.year)||!answer.topicId||!answer.mode||
     ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z')))
    throw Error('Invalid pinned Recovery answer.');
- const attemptId=['v3-pinned-recovery',answer.recoveryFor,answer.dailyTaskId,answer.questionId].join(':');
+ const slot=answer.slotId||answer.questionId;
+ const attemptId=['v3-pinned-recovery',answer.recoveryFor,answer.dailyTaskId,slot].join(':');
  const entry={...answer,attemptId,id:attemptId};
  const db=await deadline(open());
  return deadline(new Promise((resolve,reject)=>{
@@ -177,11 +178,12 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
 // First answer for a released Maths Recovery slot. Separate key namespace
 // from ordinary Maths Daily and from the five non-credit extra questions.
 export async function saveFirstMathsRecoveryAnswer(answer){
+ const slot=answer.slotId||answer.questionId;
  if(!valid(answer)||answer.subject!=='maths'||answer.year!==9||answer.dailyTaskId!=='maths-daily'||
   answer.formal!==true||answer.repair!==false||answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
   !day(answer.day)||!day(answer.recoveryFor)||!answer.bankVersion||!['A','B','C','D','E','F'].includes(answer.selectedOptionId)||
   ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z'))||
-  !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,answer.questionId].join(':')))
+  !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,slot].join(':')))
   throw Error('Invalid Maths Recovery answer.');
  const entry={...answer,id:answer.attemptId},db=await deadline(open());
  return deadline(new Promise((resolve,reject)=>{
