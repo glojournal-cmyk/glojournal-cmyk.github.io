@@ -1,0 +1,79 @@
+// Dedicated pinned V3 Recovery route adapter. No writes or UI enablement.
+// A quiz must use an existing persisted allocation, never V2 adaptive filler.
+import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js';
+const fail=reason=>({eligible:false,reason,items:[],required:0});
+const modes={'languages-standard':'standard','y8-standard-b':'standard','weakness-review':'weak','due-review':'due'};
+const keys=['daily','locked','year','mode','task','topic','recover','v3recovery'];
+const encode=(k,v)=>encodeURIComponent(k)+'='+encodeURIComponent(v);
+const route=(date,id,part)=>'/study/'+part.subject+'/practise?'+[
+ ['daily','1'],['locked','1'],['year',String(part.year)],['mode',modes[id]],
+ ['task',id],['topic',part.topicId],['recover',date],['v3recovery','1']
+].map(([k,v])=>encode(k,v)).join('&');
+function context(input){
+ if(!Object.hasOwn(modes,input?.taskId||''))return fail('unsupported-pinned-task');
+ const score=scorePinnedV3Recovery(input);
+ if(!score.eligible)return fail(score.reason);
+ return {eligible:true,score};
+}
+// Generate links for the exact persisted part; a language task may have
+// two independent sections but both share one original dated allocation.
+export function pinnedV3RecoveryLinks(input){
+ const ctx=context(input);
+ if(!ctx.eligible)return ctx;
+ const {score}=ctx,{record}=score;
+ const pending=new Set(score.remainingItems);
+ const sections=record.scope.map(part=>{
+  const items=record.allocation.items.filter(q=>q.subject===part.subject&&q.year===part.year&&q.topicId===part.topicId);
+  return {subject:part.subject,year:part.year,topicId:part.topicId,
+    href:route(record.date,record.taskId,part),allocated:items.length,
+    remaining:items.filter(q=>pending.has(q.questionId)).length};
+ });
+ return {eligible:true,sections,progress:score.progress,extraSubmitted:score.extraSubmitted,
+   complete:score.complete,exhausted:score.exhausted};
+}
+function parse(search){
+ if(typeof search!=='string')return null;
+ const parts=search.replace(/^\?/,'').split('&'),out={};
+ try{
+  for(const piece of parts){
+   const i=piece.indexOf('=');
+   if(i<1)return null;
+   const k=decodeURIComponent(piece.slice(0,i).replace(/\+/g,' '));
+   const v=decodeURIComponent(piece.slice(i+1).replace(/\+/g,' '));
+   if(!keys.includes(k)||Object.hasOwn(out,k))return null;
+   out[k]=v;
+  }
+ }catch{return null}
+ return keys.every(k=>Object.hasOwn(out,k))?out:null;
+}
+export function pinnedV3RecoverySession(input){
+ const ctx=context(input);
+ if(!ctx.eligible)return ctx;
+ const {score}=ctx,{record}=score,q=parse(input.search);
+ if(!q||q.daily!=='1'||q.locked!=='1'||q.v3recovery!=='1'||
+    q.task!==record.taskId||q.recover!==record.date||q.mode!==modes[record.taskId])
+  return fail('invalid-recovery-route');
+ const part=record.scope.find(p=>p.subject===input.subject&&String(p.year)===q.year&&p.topicId===q.topic);
+ if(!part)return fail('incorrect-recovery-section');
+ const allocated=record.allocation.items.filter(p=>p.subject===part.subject&&p.year===part.year&&p.topicId===part.topicId);
+ const pending=new Set(score.remainingItems);
+ const remaining=allocated.filter(p=>pending.has(p.questionId));
+ if(!remaining.length)return {...fail('section-finished'),finished:true,progress:score.progress,extraSubmitted:score.extraSubmitted};
+ if(!Array.isArray(input.questions))return fail('bank-not-loaded');
+ const found=new Map(),allowed=new Set(remaining.map(p=>p.questionId));
+ for(const item of input.questions){
+  if(!item||!allowed.has(item.id))continue;
+  if(found.has(item.id))return fail('ambiguous-bank-question');
+  if(item.topicId!==part.topicId||item.formal===false||item._repair||item.status==='preview'||
+     item.status==='disabled'||!item.answer||item.answer.reviewOnly||item.answer.practiceFeedbackOnly)
+    return fail('ineligible-bank-question');
+  found.set(item.id,item);
+ }
+ if(remaining.some(p=>!found.has(p.questionId)))return fail('approved-question-missing');
+ return {eligible:true,reason:'fixed-recovery-section',date:record.date,taskId:record.taskId,
+  subject:part.subject,year:part.year,topicId:part.topicId,mode:modes[record.taskId],
+  // Only unanswered pinned IDs may be loaded; no implicit replay or replacement.
+  items:remaining.map(p=>({...found.get(p.questionId),_v3RecoveryPurpose:p.purpose,_v3RecoveryDate:record.date})),
+  required:remaining.length,allocatedIds:allocated.map(p=>p.questionId),
+  remainingIds:remaining.map(p=>p.questionId),progress:score.progress,extraSubmitted:score.extraSubmitted};
+}
