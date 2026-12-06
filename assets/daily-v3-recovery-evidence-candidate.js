@@ -199,7 +199,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
   const c=family(e);
   if(!orig.has(c)&&!reservations.has(c))recover.add(c);
  }
- const originalCorrect=orig.size,recoveryCorrect=Math.min(spec.target-originalCorrect,recover.size);
+ const originalCorrect=Math.min(spec.target,orig.size),recoveryCorrect=Math.min(spec.target-originalCorrect,recover.size);
  const progress=originalCorrect+recoveryCorrect;
  return {eligible:true,reason:'approved-practice-evidence-only',originalCorrect,recoveryCorrect,progress,
    remaining:spec.target-progress,complete:progress===spec.target,masteryAwarded:false};
