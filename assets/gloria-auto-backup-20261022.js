@@ -92,6 +92,8 @@ export function startAutomaticBackup(){
  // A truthful status indicator, not a simulated "all secured" badge.
  const render=async()=>{
   let panel=document.getElementById("lux-protection-status");
+  // Status belongs to Scholar, never the Home or Pet scene layout.
+  if(!/^\/scholar\/?$/.test(location.pathname)){panel?.remove();return;}
   if(!panel){
    panel=document.createElement("aside");panel.id="lux-protection-status";panel.setAttribute("role","status");
    panel.style.cssText="font:12px system-ui;color:#294638;background:#f6f5ed;padding:8px 12px;margin:8px auto;max-width:680px;border:1px solid #ccc;border-radius:10px";
@@ -106,6 +108,8 @@ export function startAutomaticBackup(){
   const recovery=document.createElement("a");recovery.href="/progress-recovery.html";recovery.textContent="Recover protected progress";panel.append(recovery);
  };
  window.addEventListener("lux:protection-status",()=>void render());
+ window.addEventListener("pageshow",()=>void render());
+ window.addEventListener("popstate",()=>void render());
  void render();
  // Never block the app, never overwrite the progress store.
  const trigger=()=>{if(!document.hidden)void runAutoBackup().then(status=>{window.__luxCloudProtectionStatus=status;window.dispatchEvent(new Event('lux:protection-status'))});};
