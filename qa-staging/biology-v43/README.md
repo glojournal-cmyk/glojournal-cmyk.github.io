@@ -1,0 +1,7 @@
+# Biology V4.3 — QA only / RELEASE HOLD
+
+This self-contained review page contains the exact validated 191 held mapped items and 54 PNG assets; 166 are rotation candidates, 25 are recall holds. The nine school-photo items are excluded. It is not an app bank registration, a formal credit route, or a deployed runtime. No learner records are accessed or saved. Parent confirmation of this corrected bank is still pending. QA by Grok Bot, parent approval by glojournal-cmyk (parent approval not yet recorded as given). Do not link this page from student routes or merge it into production.
+
+Exact review HTML Git blob: d25698ec56d9d1ed560fdfbba3c48cce5fc928a3. Source SHA-256: 2eff8ed3331e0d18e6cfa6806b78fb86bf63b6122563fc476ef71f79e2290218.
+
+Run `node --test tests/biology-v43-held-preview-20261206.test.mjs` to check the actual held payload against the draft marker. Physical iPad, official runtime assignment/credit, scope and parent approval remain gates. The independent third-party label is not applicable.
