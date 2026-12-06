@@ -34,7 +34,7 @@ assert.equal(byConcept.size,419);
 function key(q){
  if(q.topicId.startsWith('bio-y9-school-20260927-')){
   const i=Number(q.topicId.split('-').at(-1));
-  const m=q.id.match(/^bio-school-20260927-(\\d+)$/);
+  const m=q.id.match(/^bio-school-20260927-(\d+)$/);
   if(m)return 's'+i+':'+m[1];
   return 's'+i+':'+q.id.slice(q.topicId.length+1).replace(/^gap-20261206-/,'');
  }
@@ -53,7 +53,7 @@ for(const g of groups.groups){
  review.push({...g,matchedIds:matches,unmatchedSelectors:unmatched});
 }
 // Exact duplicates use question text, full stimulus and target answers; not answer-only matching.
-const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\\s+/g,' ').trim();
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const fingerprint=q=>JSON.stringify([norm(q.prompt),q.format,q.stimulus||{},q.answer?.mode,q.answer?.value,q.answer?.units||[],(q.answer?.accepted||[]).map(norm).sort()]);
 const fp=new Map(),exactDuplicates=[];
 for(const {q} of records.values()){const f=fingerprint(q);if(fp.has(f)){const first=fp.get(f);union(first,q.id);exactDuplicates.push([first,q.id]);}else fp.set(f,q.id);}
