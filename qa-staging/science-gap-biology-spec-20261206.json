@@ -1,0 +1,208 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_SPEC",
+  "columns": [
+    "topic",
+    "slug",
+    "prompt",
+    "answer",
+    "units",
+    "feedback",
+    "skillTag"
+  ],
+  "rows": [
+    [
+      "bio-y9-b10",
+      "uptake-data",
+      "Two sets of identical root cells are exposed to the same mineral ion solution. After 20 minutes, the mean mineral uptake is 18 units in a well-oxygenated treatment and 6 units in a low-oxygen treatment. By what factor is uptake greater in the well-oxygenated treatment?",
+      3,
+      [],
+      "18 ÷ 6 = 3. The result is consistent with a role for energy from respiration, but does not prove the mechanism by itself.",
+      "compare-uptake-rates"
+    ],
+    [
+      "bio-y9-b10",
+      "transport-control",
+      "To investigate the effect of oxygen availability on mineral ion uptake, two otherwise identical groups of root cells are exposed to mineral solutions. One solution contains twice the mineral ion concentration of the other. Which variable should be made equal to isolate the oxygen effect?",
+      "mineral ion concentration|mineral concentration|concentration of mineral ions|ion concentration",
+      [],
+      "Different starting ion concentrations could affect uptake independently of oxygen availability.",
+      "experimental-control"
+    ],
+    [
+      "bio-y9-b10",
+      "net-accumulation",
+      "A cell contains 40 units of a mineral ion at the start of a test. During the test 12 units enter and 5 units leave. Calculate the net increase in the amount inside the cell.",
+      7,
+      [],
+      "Net increase = 12 − 5 = 7 units. This calculation alone does not identify the transport mechanism.",
+      "net-flux"
+    ],
+    [
+      "bio-y9-b12",
+      "pulse-recovery",
+      "A student's resting heart rate is 72 beats/min. Immediately after exercise it is 144 beats/min and after two minutes it is 90 beats/min. Calculate the mean fall in heart rate per minute over those two minutes.",
+      27,
+      [
+        "beats/min²",
+        "beats/min^2"
+      ],
+      "(144 − 90)/2 = 27 beats/min per minute.",
+      "recovery-rate"
+    ],
+    [
+      "bio-y9-b12",
+      "ventilation-independent-variable",
+      "A student measures breathing rate after walking at three different treadmill speeds for the same length of time. What is the independent variable?",
+      "treadmill speed|walking speed|speed|exercise speed",
+      [],
+      "The independent variable is the speed deliberately changed by the student.",
+      "exercise-investigation-variable"
+    ],
+    [
+      "bio-y9-b13",
+      "storage-molecule-comparison",
+      "A plant and an animal both convert glucose to storage polysaccharides. The animal makes glycogen. Which storage polysaccharide does the plant make?",
+      "starch",
+      [],
+      "Plants commonly store glucose as starch; animals store it as glycogen.",
+      "plant-animal-storage-comparison"
+    ],
+    [
+      "bio-y9-b13",
+      "urea-transport",
+      "Urea is produced in the liver and removed from the blood by organs that form urine. Name those organs.",
+      "kidneys|kidney|the kidneys",
+      [],
+      "The kidneys remove urea from blood and excrete it in urine. Check this extension against school scope.",
+      "urea-excretion-pathway"
+    ],
+    [
+      "bio-y9-b16",
+      "storage-test",
+      "A sample from a leaf turns iodine solution blue-black. Which glucose-derived storage substance does this result indicate?",
+      "starch",
+      [],
+      "A blue-black iodine test indicates starch. Test interpretation is an application of glucose storage.",
+      "starch-test"
+    ],
+    [
+      "bio-y9-b2",
+      "root-hair-surface",
+      "A model root hair cell has an exposed surface area of 240 arbitrary units, while an otherwise identical cell without its extension has 80 units. By what factor is the exposed area increased?",
+      3,
+      [],
+      "240 ÷ 80 = 3. A greater exposed area can support absorption.",
+      "root-hair-area-comparison"
+    ],
+    [
+      "bio-y9-b4",
+      "zone-diameter",
+      "A supplied photograph of an agar plate is represented by measurements: the circular clear region has diameter 24 mm. Calculate its radius.",
+      12,
+      [
+        "mm",
+        "millimetres",
+        "millimeters"
+      ],
+      "Radius = diameter ÷ 2 = 12 mm. This is analysis of supplied measurements only.",
+      "clear-zone-radius"
+    ],
+    [
+      "bio-y9-b4",
+      "zone-area",
+      "A circular clear region around a test disc has radius 10 mm. Use π = 3.14 to calculate the area of the full circular region, including the disc.",
+      314,
+      [
+        "mm²",
+        "mm2"
+      ],
+      "Area = πr² = 3.14 × 10² = 314 mm².",
+      "clear-zone-area"
+    ],
+    [
+      "bio-y9-b4",
+      "zone-comparison",
+      "In a supplied dataset, two equal-size test discs have clear-zone diameters of 14 mm and 20 mm. Which disc has the larger measured clear zone: the first or the second?",
+      "second|the second|disc 2|second disc",
+      [],
+      "20 mm is larger than 14 mm. Zone size is an observation, not proof of clinical effectiveness.",
+      "clear-zone-comparison"
+    ],
+    [
+      "bio-y9-b6",
+      "embryonic-potency",
+      "Which type of human stem cell can normally differentiate into a wider range of specialised cell types: an embryonic stem cell or an adult bone marrow stem cell?",
+      "embryonic stem cell|embryonic|embryonic stem cells",
+      [],
+      "Embryonic stem cells can differentiate into most cell types; adult marrow stem cells have a more limited range.",
+      "stem-cell-potency-comparison"
+    ],
+    [
+      "bio-y9-b6",
+      "rejection-matching",
+      "A tissue transplant is made using cells with closely matched tissue antigens. Is immune rejection generally more or less likely than for poorly matched cells?",
+      "less likely|less|lower|reduced",
+      [],
+      "Closer tissue matching generally reduces the risk of immune rejection; it does not guarantee acceptance.",
+      "transplant-rejection"
+    ],
+    [
+      "bio-y9-b6",
+      "uncontrolled-division",
+      "A proposed stem-cell treatment is assessed for the risk that transplanted cells divide uncontrollably and form an abnormal mass. What is that mass called?",
+      "tumour|tumor|a tumour|a tumor",
+      [],
+      "Uncontrolled proliferation may form a tumour; the risk varies with cell type and treatment.",
+      "stem-cell-tumour-risk"
+    ],
+    [
+      "bio-y9-b6",
+      "meristem-location",
+      "A student wants to identify a region of a growing plant containing actively dividing meristem cells. Which region of the root normally contains them: the tip or a mature root hair region?",
+      "tip|root tip|the tip|the root tip",
+      [],
+      "Meristem cells occur near growing root and shoot tips.",
+      "meristem-location"
+    ],
+    [
+      "bio-y9-b8",
+      "diffusion-rate-data",
+      "A dissolved dye spreads 18 mm in 6 minutes in a model experiment. Calculate its mean observed spreading distance per minute.",
+      3,
+      [
+        "mm/min",
+        "mm per minute"
+      ],
+      "18 ÷ 6 = 3 mm/min. This is a mean observed spreading rate, not a constant molecular speed.",
+      "diffusion-spreading-rate"
+    ],
+    [
+      "bio-y9-school-20260927-02",
+      "standard-form",
+      "A bacterium is 2 μm long. Express its length in metres as a decimal, including the unit.",
+      "0.000002 m|0.000002 metres|0.000002 meters",
+      [],
+      "2 μm = 2 × 10⁻⁶ m = 0.000002 m.",
+      "micro-to-metre-conversion"
+    ],
+    [
+      "bio-y9-school-20260927-05",
+      "growth-ratio",
+      "In a provided dataset, a bacterial population increases from 80 to 320 cells. Calculate the final population divided by the initial population.",
+      4,
+      [],
+      "320 ÷ 80 = 4. The data show a fourfold increase.",
+      "population-growth-factor"
+    ],
+    [
+      "bio-y9-school-20260927-06",
+      "negative-control-interpretation",
+      "A supplied set of results shows growth on a test plate but no growth on its sterile-water negative control. Was growth detected on the negative control? Answer yes or no.",
+      "no|no it was not|no growth",
+      [],
+      "No growth was detected on the negative control. This does not establish that every source of contamination was excluded.",
+      "negative-control-observation"
+    ]
+  ]
+}
