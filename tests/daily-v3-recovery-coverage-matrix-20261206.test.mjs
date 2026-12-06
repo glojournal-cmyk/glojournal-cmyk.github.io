@@ -161,7 +161,7 @@ test('ordinary Daily repeated slots have distinct attempt identities but not inv
  assert.equal(slots.length,10);assert.equal(new Set(slots.map(q=>q.slotId)).size,10);assert.equal(new Set(slots.map(q=>q.questionId)).size,2);
  assert.ok(slots.every((q,i)=>i===0||q.questionId!==slots[i-1].questionId));
  const day='2026-12-06',taskId='y8-standard-b';
- const event=q=>({day,dailyTaskId:taskId,attemptId:'attempt:'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true});
+ const event=q=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true});
  const input={entry,slots,target:10,day,taskId};
  assert.equal(scoreApprovedDailySlots({...input,journal:[event(slots[0]),event(slots[0])]}).correct,1);
  const journal=slots.map(event);
@@ -179,7 +179,7 @@ test('ordinary Daily fixed slot player restores the next exact presentation afte
  const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
  const slots=buildApprovedDailySlots({entry,target:10}),day='2026-12-06',taskId='y8-standard-b';
  const questions=['q1','q2'].map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}));
- const event=q=>({day,dailyTaskId:taskId,attemptId:'attempt:'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true});
+ const event=q=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true});
  const args={entry,slots,target:10,day,taskId,questions};
  assert.equal(approvedDailySlotSession(args).remaining,10);
  const reopened=JSON.parse(JSON.stringify({...args,journal:slots.slice(0,3).map(event)}));
@@ -230,7 +230,7 @@ test('ordinary Daily reserves a whole semantic family across runtime aliases and
   assert.ok(slots.every(q=>q.questionId==='q3'));
  }
  const day='2026-12-06',taskId='y8-standard-b',slots=buildApprovedDailySlots({entry,target:3});
- const journal=slots.map(q=>({day,dailyTaskId:taskId,attemptId:'attempt:'+q.slotId,slotId:q.slotId,questionId:q.questionId,conceptId:q.conceptId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true}));
+ const journal=slots.map(q=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,conceptId:q.conceptId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true}));
  const input={entry,slots,target:3,day,taskId,journal};
  assert.equal(scoreApprovedDailySlots(input).completed,true);
  const other={day,dailyTaskId:'other-task',attemptId:'other',questionId:'q1-original',subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true};
@@ -417,4 +417,16 @@ test('ordinary slot journal replay detects conflicting saved first marks and pre
  assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,[{...first,correct:true}]),/Conflicting first answer/);
  assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,[legacy]),/Unexpected Daily slot archive entry/);
  assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,null),/Invalid Daily slot archive/);
+});
+
+
+test('ordinary repeated Daily marks cannot credit legacy or forged attempt identities',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']}]};
+ const slots=buildApprovedDailySlots({entry,target:2}),day='2026-12-07',taskId='y8-standard-b';
+ const row={day,dailyTaskId:taskId,slotId:'q1',questionId:'q1',subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true};
+ const input={entry,slots,target:2,day,taskId};
+ for(const attemptId of ['legacy','v3-daily-slot:'+day+':other-task:q1','v3-daily-slot:'+day+':'+taskId+':q1#2'])assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId}]}).correct,0);
+ const attemptId='v3-daily-slot:'+day+':'+taskId+':q1';
+ assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId}]}).correct,1);
+ assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId,questionId:'q1@repair'}]}).correct,0);
 });

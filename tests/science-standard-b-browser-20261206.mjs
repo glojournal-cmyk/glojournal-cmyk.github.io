@@ -55,13 +55,29 @@ async function nextQuestion(page){
  const selector=".lux-practice-view [data-question-id]";
  const previous=await page.locator(selector).first().getAttribute("data-question-id");
  try{
-  await page.getByRole("button",{name:"Next question",exact:true}).click();
+  const next=page.getByRole("button",{name:"Next question",exact:true});
+  await next.scrollIntoViewIfNeeded();
+  // The iPad layout reacts to editor blur and scrolling on the next frame.
+  // Wait for the same real button to remain positioned before a native click.
+  await next.evaluate(async el=>{
+    const rect=()=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height].join('|')};
+    let last=rect(),stable=0;
+    for(let i=0;i<60&&stable<3;i++){
+      await new Promise(requestAnimationFrame);
+      const now=rect();stable=now===last?stable+1:0;last=now;
+    }
+    window.__scienceNextEvents=[];
+    for(const type of ['pointerdown','pointerup','mousedown','mouseup','click']){
+      document.addEventListener(type,e=>{window.__scienceNextEvents.push({type,target:e.target.closest?.('button')?.textContent?.trim(),x:e.clientX,y:e.clientY})},{capture:true,once:true});
+    }
+  });
+  await next.click();
   await page.waitForFunction(({selector,previous})=>{
     const el=document.querySelector(selector);
     return el&&el.getAttribute("data-question-id")!==previous;
   },{selector,previous},{timeout:15000});
  }catch(error){
-  const evidence=await page.evaluate(()=>({body:document.body.innerText.slice(0,4000),drafts:globalThis.LuxPracticeDrafts?.entries().map(([key,draft])=>({key,cursor:draft.j,checked:!!draft.G,answers:draft.sessionLog?.length})),buttons:[...document.querySelectorAll("button")].filter(b=>/Next question|Saving your place/.test(b.textContent)).map(b=>({text:b.textContent,disabled:b.disabled}))})).catch(()=>null);
+  const evidence=await page.evaluate(()=>({body:document.body.innerText.slice(0,4000),activation:window.__scienceNextEvents,drafts:globalThis.LuxPracticeDrafts?.entries().map(([key,draft])=>({key,cursor:draft.j,checked:!!draft.G,answers:draft.sessionLog?.length})),buttons:[...document.querySelectorAll("button")].filter(b=>/Next question|Saving your place/.test(b.textContent)).map(b=>({text:b.textContent,disabled:b.disabled}))})).catch(()=>null);
   console.error("SCIENCE_NEXT_FAILURE "+JSON.stringify({previous,evidence}));
   throw error;
  }
@@ -83,7 +99,7 @@ async function answer(page,answered){
  answered.add(id);await waitCount(page,answered.size);
 }
 try{
- for(const engine of [chromium,webkit]){
+ if(process.env.SCIENCE_BROWSER_SUITE!=='slots') for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
   const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London",serviceWorkers:"block"});
   const errors=[],answered=new Set();
@@ -132,6 +148,7 @@ try{
  }
  // Unlike the existing counterfactual rotation test, the slot test below
  // serves the actual published release module and uses its real payload.
+ if(process.env.SCIENCE_BROWSER_SUITE!=='rotation'){
  useCounterfactual=false;
  const released=V3_APPROVED.year9Standard.find(e=>e.scienceStandardB&&e.topicId==='phys-y9-p5');
  assert.ok(released);
@@ -212,5 +229,6 @@ try{
    console.error('SCIENCE_DAILY_SLOT_UI_FAIL '+JSON.stringify({engine:engine.name(),diagnostic,errors}));
    throw error;
   }finally{await context.close();await browser.close()}
+ }
  }
 }finally{await new Promise(resolve=>server.close(resolve))}

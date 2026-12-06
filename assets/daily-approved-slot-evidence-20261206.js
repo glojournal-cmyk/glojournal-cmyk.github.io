@@ -92,7 +92,7 @@ function markedDailySlots({entry,slots,day,taskId,journal,after=-1}){
   seenAttempts.add(e.attemptId);
   if(index<=after)continue;
   const q=pins.get(e.slotId);
-  if(!q||!scope(e,q)||base(e.questionId)!==q.questionId||elsewhere.has(q.questionId)||blockedFamilies.has(q.family))continue;
+  if(!q||e.attemptId!==['v3-daily-slot',day,taskId,q.slotId].join(':')||!scope(e,q)||e.questionId!==q.questionId||elsewhere.has(q.questionId)||blockedFamilies.has(q.family))continue;
   if(!first.has(q.slotId)){
    first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
    lastIndex=index;
