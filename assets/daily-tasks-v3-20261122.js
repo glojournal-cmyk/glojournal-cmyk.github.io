@@ -321,14 +321,39 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
-  const dated=(state.daily||[]).filter(t=>t?.planDate===day);
-  // Never overwrite an already-started V2 date. Historical ledgers remain
-  // wholly owned by the existing planner/recovery implementation.
-  if(dated.length&&!dated.every(t=>t.dailyV3===true)&&
+  const live=(state.daily||[]).filter(t=>t?.planDate===day);
+  const saved=Array.isArray(state.dailyLog?.[day]?.tasks)
+    ? state.dailyLog[day].tasks.filter(t=>!t.planDate||t.planDate===day)
+      .map(t=>({...t,planDate:day})) : [];
+  const v2Ids=V3_TASK_SPEC.map(([id])=>id)
+    .filter(id=>id!=='languages-standard'&&id!=='maths-daily').concat('latin-standard');
+  const v3Ids=V3_TASK_SPEC.map(([id])=>id);
+  const exact=(rows,ids)=>rows.length===ids.length&&
+    new Set(rows.map(t=>t.id)).size===ids.length&&ids.every(id=>rows.some(t=>t.id===id));
+  const version=rows=>exact(rows,v2Ids)&&rows.every(t=>t.dailyV3!==true&&t.planVersion!==3)
+    ? 2 : (exact(rows,v3Ids)||exact(rows,v3Ids.filter(id=>id!=='maths-daily')))&&
+      rows.every(t=>t.dailyV3===true)?3:0;
+  // A persisted complete assignment list (even 0/10) is the day's contract.
+  // Prefer its version over a late core-store hydration from another version.
+  // Preserve the full live descriptors when they are the SAME version.
+  const savedVersion=version(saved),liveVersion=version(live);
+  const dated=savedVersion&&savedVersion!==liveVersion?saved:
+    liveVersion?live:savedVersion?saved:live;
+  const lockedVersion=savedVersion||liveVersion;
+  if(lockedVersion===2){
+    return dated.map(t=>{
+      const current=legacy.find(x=>x.id===t.id&&x.target===t.target&&
+        x.assignedTopic===t.assignedTopic&&x.assignedSubject===t.assignedSubject&&
+        Number(x.assignedYear||0)===Number(t.assignedYear||0));
+      return current?refreshLegacyProgress({...current,...t},legacy):t;
+    });
+  }
+  // Preserve the pre-existing guard for incomplete older snapshots.
+  if(!lockedVersion&&dated.length&&!dated.every(t=>t.dailyV3===true)&&
      (dated.some(isStarted)||(state.formalAttemptLog||[]).some(e=>
        e.day===day&&e.dailyTaskId)))return legacy;
-  if([10,11].includes(dated.length)&&dated.every(t=>t.dailyV3===true)){
-    const languages=languageEvidence(state,day);
+  if(lockedVersion===3||([10,11].includes(dated.length)&&dated.every(t=>t.dailyV3===true))){
+    const languages=languageEvidence({...state,daily:dated},day);
     const assignedMath=dated.find(t=>t.id==='maths-daily');
     const maths=mathsEvidence(mathAttempts,day,assignedMath||{supplyBlocked:true});
     const released=assignedMath?.href===dailyURL ? includeEarnedMaths(dated,mathAttempts,day).find(t=>t.id==='maths-daily') : null;
