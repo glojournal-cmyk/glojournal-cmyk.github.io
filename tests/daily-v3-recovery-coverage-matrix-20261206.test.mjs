@@ -355,3 +355,28 @@ test('ordinary Daily does not credit preplayed future rounds after earlier slots
   assert.equal(session.items[0].slotId,'q1#3');
  }
 });
+
+
+test('opt-in production Standard B pilot fills ten slots from a genuinely short approved pool, preserving default and saved plans',()=>{
+ const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
+ assert.ok(entry);
+ const day='2026-12-07',kept=new Set(entry.concepts.slice(0,2).flatMap(g=>g.ids));
+ const entries=V3_APPROVED.year9Standard;
+ const seenCorrect=Object.fromEntries(entries.flatMap(e=>e.concepts.flatMap(g=>g.ids.map(id=>[id,1]))));
+ const formalAttemptLog=entries.flatMap(e=>e.concepts.flatMap(g=>g.ids.filter(id=>e.topicId!==entry.topicId||!kept.has(id)).map(id=>({day,dailyTaskId:'other-task',questionId:id,conceptId:g.conceptId,subject:e.subject,year:9,topicId:e.topicId,formal:true,correct:true}))));
+ const state={today:day,daily:[],dailyLog:{},formalAttemptLog,seenCorrect};
+ const defaultPlan=buildDailyV3(state);
+ assert.equal(defaultPlan.find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+ const plan=buildDailyV3(state,[],V3_APPROVED,{ordinarySlotPilot:true});
+ const task=plan.find(t=>t.id==='y8-standard-b');
+ assert.equal(task.approvedSlotVersion,1);
+ assert.equal(task.assignedTopic,entry.topicId);
+ assert.equal(task.approvedSlots.length,10);
+ assert.ok(task.approvedSlots.every(q=>kept.has(q.questionId)));
+ assert.ok(resolveOrdinaryDailySlotTask(task,day));
+ assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
+ const restored=buildDailyV3({...state,daily:JSON.parse(JSON.stringify(plan))});
+ assert.deepEqual(restored.find(t=>t.id==='y8-standard-b').approvedSlots,task.approvedSlots);
+ const held=buildDailyV3(state,[],V3_APPROVED,{ordinarySlotPilot:true,recoveryReservations:{ready:false,ids:new Set(),concepts:new Set()}});
+ assert.equal(held.find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+});

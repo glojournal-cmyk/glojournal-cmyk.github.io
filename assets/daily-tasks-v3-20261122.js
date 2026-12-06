@@ -3,6 +3,7 @@ import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
 import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
+import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
@@ -343,7 +344,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -507,8 +508,39 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   if(weak.assignedTopic)reserved.add(weak.assignedTopic);
   const stdBPick=strictStdBPick||repeatApprovedPick(manifest.year9Standard,state,9,null,10,reserved,lastB)||
     (productionManifest?reuseReleasedScienceGroups(manifest.year9Standard,state,10,reserved,lastB):null);
+  // Opt-in acceptance path only: do not issue fixed slots on production
+  // until the new player, reward handling and Recovery have passed QA.
+  let slotTask=null;
+  if(!stdBPick&&productionManifest&&ordinarySlotPilot===true&&(!recoveryReservations||recoveryReservations.ready)){
+    const ctx=standardRotationContext(state);
+    const ids=new Set(ctx.reservedIds),concepts=new Set(ctx.reservedConcepts);
+    for(const task of [language,weak,due,...legacy]){
+      if(!task||task.id==='y8-standard-b')continue;
+      for(const part of [task,...Object.values(task.languageSplit||{})]){
+        for(const id of part.approvedQuestionIds||[])ids.add(id);
+        for(const concept of Object.values(part.approvedConceptByQuestion||{}))concepts.add(concept);
+      }
+    }
+    for(const id of recoveryReservations?.ids||[])ids.add(id);
+    for(const concept of recoveryReservations?.concepts||[])concepts.add(concept);
+    const choices=(manifest.year9Standard||[]).filter(e=>!e.scienceStandardB&&approveTopic(e,9,e.subject)&&!reserved.has(e.topicId))
+      .map(entry=>({entry,slots:buildApprovedDailySlots({entry,state,target:10,reservedIds:ids,reservedConcepts:concepts})}))
+      .filter(c=>c.slots?.length===10)
+      .sort((a,b)=>new Set(b.slots.map(q=>q.family)).size-new Set(a.slots.map(q=>q.family)).size||
+        (lastB.get(a.entry.topicId)||'').localeCompare(lastB.get(b.entry.topicId)||'')||a.entry.topicId.localeCompare(b.entry.topicId));
+    if(choices.length){
+      const {entry,slots}=choices[0];
+      slotTask=tagged({id:'y8-standard-b',title:'Standard B · Year 9 · '+(entry.title||entry.topicId),
+        detail:'Approved repeated practice: ten correct answers; repeated presentations are not new independent concepts.',
+        href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1',
+        target:10,progress:0,done:false,xp:15,assignedSubject:entry.subject,assignedTopic:entry.topicId,assignedLabel:entry.title||entry.topicId,assignedYear:9,
+        approvedReuse:true,approvedSlotVersion:1,approvedSlots:slots,
+        approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],
+        approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]))},day);
+    }
+  }
   const stdB=stdBPick?.entry, stdBGroups=stdBPick?.groups||[];
-  const standardB=stdB?tagged({
+  const standardB=slotTask||(stdB?tagged({
     id:'y8-standard-b',title:'Standard B · Year 9 · '+(stdB.title||stdB.topicId),
     detail:'Ten distinct Academic-QA-approved Year 9 concepts.'+(stdBPick.reused?' Previously approved questions reused because fresh supply is exhausted.':''),
     ...(stdBPick.reused?{approvedReuse:true}:{}),
@@ -519,7 +551,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     approvedQuestionIds:stdBGroups.map(g=>g.ids[0]),
     approvedConceptByQuestion:Object.fromEntries(stdBGroups.map(g=>[g.ids[0],g.conceptId]))
   },day):blocked('y8-standard-b','Standard B · Year 9',10,9,
-    'Year 9 question supply: fewer than ten independently approved taught concepts. No Year 8 substitution.',day);
+    'Year 9 question supply: fewer than ten independently approved taught concepts. No Year 8 substitution.',day));
   const vocab=id=>({...passthrough(id),title:id==='latin-vocab'?'Latin Vocab':'French Vocab',vocabSplit:true,correctOnlyEvidence:true,detail:'30 vocabulary words: target 20 Year 7–8 + 10 independently approved Year 9; short supply must be disclosed; no sentences.'});
   const plan=[vocab('french-vocab'),vocab('latin-vocab'),language,
     passthrough('y8-standard-a'),standardB,
