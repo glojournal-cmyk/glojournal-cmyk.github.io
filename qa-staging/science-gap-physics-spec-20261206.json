@@ -1,0 +1,326 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_SPEC",
+  "columns": [
+    "topic",
+    "slug",
+    "prompt",
+    "answer",
+    "units",
+    "feedback",
+    "skillTag"
+  ],
+  "rows": [
+    [
+      "phys-y9-p1",
+      "gas-particle-diagram-error",
+      "A student models a gas using particles that all move at the same speed in the same direction. Which feature of the direction of motion is missing from the model?",
+      "random motion|random directions|random|random movement",
+      [],
+      "Gas particles move in random directions; their speeds also vary.",
+      "gas-random-direction"
+    ],
+    [
+      "phys-y9-p1",
+      "compression-number",
+      "A sealed syringe contains 60 model gas particles. Its volume is halved without leakage. How many particles remain?",
+      60,
+      [],
+      "Compression decreases the spacing between particles but not their number.",
+      "compression-conservation"
+    ],
+    [
+      "phys-y9-p1",
+      "temperature-particle-speed",
+      "Two samples of the same gas are at different temperatures. Sample A has greater average particle kinetic energy. Which sample has the higher temperature?",
+      "A|sample A",
+      [],
+      "Temperature is related to the average kinetic energy of particles.",
+      "temperature-from-particle-energy"
+    ],
+    [
+      "phys-y9-p10",
+      "evaporation-fair-test",
+      "A student compares the rate of evaporation from two containers with different exposed surface areas. One container is warmer than the other. Which variable should be controlled?",
+      "temperature|water temperature|liquid temperature",
+      [],
+      "Temperature can independently affect the rate of evaporation.",
+      "evaporation-temperature-control"
+    ],
+    [
+      "phys-y9-p10",
+      "evaporation-percent",
+      "A dish initially contains 80 g of water; after an investigation it contains 60 g. Calculate the percentage of the initial water mass that has evaporated.",
+      25,
+      [
+        "%",
+        "percent"
+      ],
+      "(80 − 60)/80 × 100 = 25%.",
+      "evaporation-percentage-loss"
+    ],
+    [
+      "phys-y9-p10",
+      "evaporation-bias",
+      "A student weighs an open dish to measure evaporation, but some water spills during the investigation. Would the calculated evaporated mass be too high or too low?",
+      "too high|high|overestimated",
+      [],
+      "The mass lost through spilling would wrongly be attributed to evaporation.",
+      "evaporation-spillage-bias"
+    ],
+    [
+      "phys-y9-p11",
+      "inverse-graph",
+      "For a fixed mass of gas at constant temperature, a graph of pressure against reciprocal volume is a straight line. If pressure is plotted vertically, what is the horizontal-axis quantity?",
+      "reciprocal volume|1/V|1/v|inverse volume|one divided by volume",
+      [],
+      "Boyle’s law gives p = constant × (1/V). This is an extension to graph interpretation.",
+      "boyle-linearisation"
+    ],
+    [
+      "phys-y9-p11",
+      "nonconstant-temperature",
+      "A student compresses a fixed mass of gas so quickly that its temperature rises. Which condition of Boyle’s law is not met?",
+      "constant temperature|temperature is constant|temperature|fixed temperature",
+      [],
+      "Boyle’s law applies to a fixed mass at constant temperature.",
+      "boyle-temperature-condition"
+    ],
+    [
+      "phys-y9-p12",
+      "pressure-temperature-initial",
+      "An ideal gas in a rigid sealed container has a pressure of 150 kPa at 450 K. It is cooled to 300 K. Calculate its final pressure.",
+      100,
+      [
+        "kPa"
+      ],
+      "p₂ = p₁T₂/T₁ = 150 × 300/450 = 100 kPa. Ideal-gas proportionality requires taught-scope verification.",
+      "gas-constant-volume-ratio"
+    ],
+    [
+      "phys-y9-p12",
+      "pressure-temp-graph-gradient",
+      "For a fixed mass of ideal gas at constant volume, a straight-line pressure–absolute temperature graph passes through (300 K, 90 kPa) and (400 K, 120 kPa). Calculate its gradient.",
+      0.3,
+      [
+        "kPa/K"
+      ],
+      "(120 − 90)/(400 − 300) = 0.3 kPa/K. This extension requires taught-scope verification.",
+      "gas-pressure-temperature-gradient"
+    ],
+    [
+      "phys-y9-p12",
+      "pressure-condition-contrast",
+      "A flexible balloon expands when warmed at approximately constant external pressure. Which quantity is not held constant, unlike in a rigid sealed container: volume or mass?",
+      "volume|the volume",
+      [],
+      "A flexible balloon can expand while the amount of enclosed gas remains fixed.",
+      "gas-variable-condition"
+    ],
+    [
+      "phys-y9-p12",
+      "pressure-force-data",
+      "In a model of gas pressure, collisions exert a mean force of 24 N over a wall area of 0.12 m². Calculate the pressure.",
+      200,
+      [
+        "Pa",
+        "pascals"
+      ],
+      "p = F/A = 24/0.12 = 200 Pa. The equation may require school-scope confirmation.",
+      "pressure-force-area"
+    ],
+    [
+      "phys-y9-p13",
+      "energy-pathway",
+      "A battery powers a lamp through a closed circuit. By which transfer pathway does energy leave the battery and reach the lamp?",
+      "electrically|electrical transfer|electrical work|electrical",
+      [],
+      "Energy is transferred electrically when charge flows through the circuit.",
+      "electrical-energy-pathway"
+    ],
+    [
+      "phys-y9-p15",
+      "ideal-fall-speed",
+      "An object is released from rest and falls 5 m. Take g = 10 N/kg and neglect air resistance. Calculate its speed just before reaching the lower level.",
+      10,
+      [
+        "m/s",
+        "m s−1"
+      ],
+      "mgh = ½mv², so v = √(2gh) = √100 = 10 m/s.",
+      "gpe-to-speed"
+    ],
+    [
+      "phys-y9-p15",
+      "gpe-ke-loss",
+      "An object loses 100 J of gravitational potential energy during a fall but gains only 75 J of kinetic energy. Calculate the energy transferred to other stores.",
+      25,
+      [
+        "J",
+        "joules"
+      ],
+      "100 − 75 = 25 J; energy is conserved.",
+      "fall-energy-dissipation"
+    ],
+    [
+      "phys-y9-p15",
+      "gpe-ratio",
+      "Two identical objects rise through vertical heights of 2 m and 6 m in the same gravitational field. By what factor is the second object's gravitational potential energy gain greater?",
+      3,
+      [],
+      "ΔE = mgΔh, so the ratio is 6/2 = 3.",
+      "gpe-height-proportionality"
+    ],
+    [
+      "phys-y9-p16",
+      "residual-extension",
+      "A spring is originally 10 cm long. After removing a load it remains 12 cm long. Calculate its permanent extension in centimetres.",
+      2,
+      [
+        "cm",
+        "centimetres",
+        "centimeters"
+      ],
+      "12 − 10 = 2 cm. A permanent extension indicates inelastic deformation.",
+      "permanent-extension"
+    ],
+    [
+      "phys-y9-p17",
+      "area-triangle",
+      "A spring obeys Hooke’s law up to a force of 18 N at an extension of 0.04 m. Calculate the area under its straight-line force–extension graph up to that point.",
+      0.36,
+      [
+        "J",
+        "joules",
+        "N m",
+        "Nm"
+      ],
+      "Area = ½ × 0.04 × 18 = 0.36 J; this equals work done stretching the spring.",
+      "elastic-graph-area"
+    ],
+    [
+      "phys-y9-p17",
+      "force-extension-energy",
+      "A spring is stretched from zero extension to 0.06 m, where the force is 12 N. It obeys Hooke’s law throughout. Calculate its elastic energy using the mean force.",
+      0.36,
+      [
+        "J",
+        "joules"
+      ],
+      "Mean force = 6 N; work = 6 × 0.06 = 0.36 J.",
+      "elastic-mean-force-work"
+    ],
+    [
+      "phys-y9-p17",
+      "elastic-condition",
+      "A spring is stretched beyond the limit of proportionality. Is its force–extension graph necessarily a straight line over that entire range? Answer yes or no.",
+      "no|no it is not",
+      [],
+      "Hooke’s law no longer applies throughout the range. The linear-spring energy formula is not generally valid there.",
+      "elastic-formula-condition"
+    ],
+    [
+      "phys-y9-p17",
+      "same-extension-stiffness",
+      "Two springs obey Hooke’s law and have the same extension. Spring A has three times the spring constant of spring B. By what factor is A's stored elastic energy greater?",
+      3,
+      [],
+      "E = ½ke²; at fixed extension the stored energy is proportional to k.",
+      "elastic-stiffness-proportionality"
+    ],
+    [
+      "phys-y9-p3",
+      "heating-work-transfer",
+      "A sealed gas is compressed by a piston. Energy is transferred to the gas by a force moving the piston. Name this energy transfer pathway.",
+      "mechanical work|work done|mechanically|mechanical transfer",
+      [],
+      "Work is done on the gas; this can increase internal energy.",
+      "internal-energy-work-pathway"
+    ],
+    [
+      "phys-y9-p3",
+      "thermal-energy-out",
+      "A closed object transfers 160 J to its surroundings by heating. No work is done. By how many joules does its internal energy decrease?",
+      160,
+      [
+        "J",
+        "joules"
+      ],
+      "With no other energy transfers, the internal energy decreases by 160 J.",
+      "internal-energy-loss"
+    ],
+    [
+      "phys-y9-p3",
+      "temperature-during-freezing",
+      "Pure water freezes at constant pressure and constant temperature. Which microscopic energy component decreases: the average kinetic energy or the potential energy of its particles?",
+      "potential energy|potential|particle potential energy",
+      [],
+      "During freezing at constant temperature, average kinetic energy is unchanged while potential energy decreases.",
+      "freezing-potential-energy"
+    ],
+    [
+      "phys-y9-p4",
+      "cooling-rate-comparison",
+      "Two identical cups start at the same temperature. After five minutes cup A has lost 12 °C and cup B has lost 3 °C. By what factor is A's mean cooling rate greater than B's?",
+      4,
+      [],
+      "Equal times give a rate ratio of 12/3 = 4.",
+      "insulation-rate-ratio"
+    ],
+    [
+      "phys-y9-p5",
+      "equal-temperature-radiation",
+      "Two otherwise identical metal surfaces are at the same temperature, one matt black and the other polished silver. Which is the better emitter of infrared radiation?",
+      "matt black|black|matt black surface|the matt black surface",
+      [],
+      "At the same temperature, a matt black surface is generally a better infrared emitter.",
+      "infrared-emissivity-comparison"
+    ],
+    [
+      "phys-y9-p6",
+      "shc-graph-gradient",
+      "A graph of energy absorbed against temperature rise for a 2 kg block has a gradient of 800 J/°C. Calculate the block's specific heat capacity.",
+      400,
+      [
+        "J/kg°C",
+        "J/(kg °C)",
+        "J kg−1 °C−1"
+      ],
+      "Gradient = mc, so c = 800/2 = 400 J/kg°C.",
+      "shc-graph-gradient"
+    ],
+    [
+      "phys-y9-p7",
+      "heating-curve-time",
+      "A heating-curve dataset shows a pure substance remains at its melting temperature from 4 minutes to 9 minutes. Calculate the duration of the melting plateau.",
+      5,
+      [
+        "min",
+        "minutes"
+      ],
+      "9 − 4 = 5 minutes.",
+      "heating-curve-plateau-duration"
+    ],
+    [
+      "phys-y9-p9",
+      "latent-heat-comparison",
+      "Equal masses of two substances undergo state changes at constant temperature. Substance A has twice the specific latent heat of substance B. By what factor is A's required energy greater?",
+      2,
+      [],
+      "E = mL. At equal mass, energy is proportional to specific latent heat.",
+      "latent-heat-proportionality"
+    ],
+    [
+      "phys-y9-p9",
+      "latent-heat-release",
+      "A 0.10 kg sample of water freezes. Its specific latent heat of fusion is 334000 J/kg. Calculate the magnitude of the energy released.",
+      33400,
+      [
+        "J",
+        "joules"
+      ],
+      "E = mL = 0.10 × 334000 = 33400 J; energy is transferred out during freezing.",
+      "latent-freezing-energy"
+    ]
+  ]
+}
