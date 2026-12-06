@@ -49,6 +49,15 @@ async function waitCount(page,n){
   return s?.formalAttemptLog?.filter(x=>x.day===day&&x.dailyTaskId==="y8-standard-b"&&ids.includes(String(x.questionId).split("@")[0])&&x.correct&&x.formal).length===n;
  },{day,ids:assignment.approvedQuestionIds,n},{timeout:20000});
 }
+async function nextQuestion(page){
+ const selector=".lux-practice-view [data-question-id]";
+ const previous=await page.locator(selector).first().getAttribute("data-question-id");
+ await page.getByRole("button",{name:"Next question",exact:true}).click();
+ await page.waitForFunction(({selector,previous})=>{
+   const el=document.querySelector(selector);
+   return el&&el.getAttribute("data-question-id")!==previous;
+ },{selector,previous},{timeout:15000});
+}
 async function answer(page,answered){
  const item=page.locator(".lux-practice-view [data-question-id]").first();
  await item.waitFor({state:"visible",timeout:30000});
@@ -83,7 +92,7 @@ try{
    await page.goto(origin+assignment.href,{waitUntil:"networkidle"});
    for(let i=0;i<5;i++){
     await answer(page,answered);
-    if(i<4)await page.getByRole("button",{name:"Next question",exact:true}).click();
+    if(i<4)await nextQuestion(page);
    }
    // Close the page, not the entire browser context (storage belongs to context).
    const savedId=await page.locator(".lux-practice-view [data-question-id]").first().getAttribute("data-question-id");
@@ -96,10 +105,10 @@ try{
    assert.deepEqual(restored.task.approvedQuestionIds,assignment.approvedQuestionIds);
    assert.equal(await page.locator(".lux-practice-view [data-question-id]").first().getAttribute("data-question-id"),savedId);
    await page.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:10000});
-   await page.getByRole("button",{name:"Next question",exact:true}).click();
+   await nextQuestion(page);
    for(let i=5;i<10;i++){
     await answer(page,answered);
-    if(i<9)await page.getByRole("button",{name:"Next question",exact:true}).click();
+    if(i<9)await nextQuestion(page);
    }
    const finalButton=page.getByRole("button",{name:/^(Finish|Save & continue Daily)$/});
    await finalButton.click();
