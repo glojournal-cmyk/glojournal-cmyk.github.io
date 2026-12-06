@@ -171,3 +171,24 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
    tx.onerror=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
  }));
 }
+
+
+// First answer for a released Maths Recovery slot. Separate key namespace
+// from ordinary Maths Daily and from the five non-credit extra questions.
+export async function saveFirstMathsRecoveryAnswer(answer){
+ if(!valid(answer)||answer.subject!=='maths'||answer.year!==9||answer.dailyTaskId!=='maths-daily'||
+  answer.formal!==true||answer.repair!==false||answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
+  !day(answer.day)||!day(answer.recoveryFor)||!answer.bankVersion||!['A','B','C','D','E','F'].includes(answer.selectedOptionId)||
+  ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z'))||
+  !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,answer.questionId].join(':')))
+  throw Error('Invalid Maths Recovery answer.');
+ const entry={...answer,id:answer.attemptId},db=await deadline(open());
+ return deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE),request=table.get(entry.id);
+  let first;
+  request.onsuccess=()=>{first=request.result||entry;if(!request.result)table.add(entry)};
+  tx.oncomplete=()=>resolve(first);
+  tx.onabort=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
+  tx.onerror=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
+ }));
+}
