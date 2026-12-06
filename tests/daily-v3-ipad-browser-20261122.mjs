@@ -109,8 +109,24 @@ async function completeVocabFromHome(browser,subject,events){
    assert.equal(words.filter(q=>q._dailyYear9).length,10);
    assert.equal(words.filter(q=>q._dailyYear8&&!q._dailyYear9).length,20);
    assert.equal(new Set(words.map(q=>q._vocabConcept)).size,30);
-   await page.getByRole('button',{name:'Submit',exact:true}).tap();
-   await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+   const submit=page.getByRole('button',{name:'Submit',exact:true});
+   await submit.scrollIntoViewIfNeeded();
+   // Capture the actual vocabulary page, not the unrelated Home page from
+   // the outer browser runner, if the native touch activation fails.
+   await page.evaluate(()=>{
+     window.__blankSubmitEvents=[];
+     for(const type of ['touchstart','touchend','pointerdown','pointerup','click','submit'])
+       document.addEventListener(type,e=>{const b=e.target.closest?.('button,form');window.__blankSubmitEvents.push({type,target:b?.textContent?.trim().slice(0,100),x:e.clientX,y:e.clientY,prevented:e.defaultPrevented})},true);
+   });
+   try{
+     await submit.tap();
+     await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+   }catch(error){
+     const diagnostic=await page.evaluate(()=>({url:location.href,text:document.body.innerText.slice(0,5000),events:window.__blankSubmitEvents,editor:[...document.querySelectorAll('main textarea,main input:not([type=hidden])')].map(e=>({value:e.value,disabled:e.disabled})),buttons:[...document.querySelectorAll('button')].filter(e=>e.textContent.trim()==='Submit').map(e=>{const r=e.getBoundingClientRect();return {disabled:e.disabled,rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300)}})})).catch(()=>null);
+     console.error('VOCAB_BLANK_TOUCH_FAILURE',JSON.stringify({subject,diagnostic}));
+     await page.screenshot({path:path.join(out,'blank-submit-'+subject+'-failure.png'),fullPage:true}).catch(()=>{});
+     throw error;
+   }
    assert.equal(await card.getAttribute('data-question-id'),words[0].id);
    for(const [index,word] of words.entries()){
      assert.equal(await card.getAttribute('data-question-id'),word.id);
