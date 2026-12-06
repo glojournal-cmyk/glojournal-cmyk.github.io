@@ -137,3 +137,32 @@ export async function saveFirstMathsAnswer(answer){
    tx.onerror=()=>reject(tx.error||Error('Could not save the Maths answer.'));
  }));
 }
+
+
+// Atomic first answer for a fixed, separately allocated V3 Recovery item.
+// Unlike the legacy put() journal, this never replaces a marked answer.
+// Do not fall back to an unverified overwrite if IndexedDB is unavailable.
+export async function saveFirstPinnedRecoveryAnswer(answer){
+ if(!valid(answer)||!['languages-standard','y8-standard-b','weakness-review','due-review'].includes(answer.dailyTaskId)||
+    !day(answer.recoveryFor)||!day(answer.day)||answer.formal!==true||answer.repair!==false||
+    answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
+    !['latin','french','chemistry','biology','physics'].includes(answer.subject)||
+    ![8,9].includes(answer.year)||!answer.topicId||!answer.mode||
+    ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z')))
+   throw Error('Invalid pinned Recovery answer.');
+ const attemptId=['v3-pinned-recovery',answer.recoveryFor,answer.dailyTaskId,answer.questionId].join(':');
+ const entry={...answer,attemptId,id:attemptId};
+ const db=await deadline(open());
+ return deadline(new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+   const read=table.get(attemptId);
+   let first;
+   read.onsuccess=()=>{
+     first=read.result||entry;
+     if(!read.result)table.add(entry);
+   };
+   tx.oncomplete=()=>resolve(first);
+   tx.onabort=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
+   tx.onerror=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
+ }));
+}
