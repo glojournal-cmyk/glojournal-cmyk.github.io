@@ -33,7 +33,10 @@ function validate(record,input){
      ![1,2].includes(age(record.createdOn,date))||record.createdOn>today||londonDay(record.createdAt)!==record.createdOn||
      record.originalCorrect!==proof.originalCorrect||record.originalOlder!==proof.older||record.originalNewer!==proof.newer||
      JSON.stringify(record.originalConcepts)!==JSON.stringify(proof.originalConcepts))return fail('original-vocab-baseline-changed');
-  if(!Array.isArray(record.items)||record.items.length!==proof.remainingOlder+proof.remainingNewer+5)return fail('invalid-saved-vocab-plan');
+  if(!Array.isArray(record.items)||record.items.length<proof.remainingOlder+proof.remainingNewer+5)return fail('invalid-saved-vocab-plan');
+  const initial=record.items.slice(0,proof.remainingOlder+proof.remainingNewer+5),retries=record.items.slice(initial.length);
+  if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||![1,2].includes(age(londonDay(q.allocatedAt),date))||
+    londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
   const concepts=new Set(),ids=new Set(),originals=new Set(proof.originalConcepts);
   const pins=new Map(pool.map(p=>[p.questionId,p]));
   for(const q of record.items){
@@ -41,9 +44,9 @@ function validate(record,input){
       concepts.has(q.concept)||ids.has(q.questionId)||!['missing-credit','extra-practice'].includes(q.purpose))return fail('invalid-saved-vocab-item');
    concepts.add(q.concept);ids.add(q.questionId);
   }
-  if(record.items.filter(q=>q.purpose==='missing-credit'&&q.year===8).length!==proof.remainingOlder||
-     record.items.filter(q=>q.purpose==='missing-credit'&&q.year===9).length!==proof.remainingNewer||
-     record.items.filter(q=>q.purpose==='extra-practice').length!==5)return fail('invalid-saved-vocab-quota');
+  if(initial.filter(q=>q.purpose==='missing-credit'&&q.year===8).length!==proof.remainingOlder||
+     initial.filter(q=>q.purpose==='missing-credit'&&q.year===9).length!==proof.remainingNewer||
+     initial.filter(q=>q.purpose==='extra-practice').length!==5)return fail('invalid-saved-vocab-quota');
   return {eligible:true,record:clone(record)};
  }catch{return fail('invalid-saved-vocab-plan')}
 }
@@ -110,7 +113,7 @@ export function scoreV3VocabRecovery(input={}){
   const p=byId.get(idOf(e));if(!p)continue;
   if(e.dailyTaskId!==taskId||e.recoveryFor!==date){conflicts.add(p.concept);continue}
   const q=pins.get(idOf(e));
-  if(!q||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId)continue;
+  if(!q||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
   const prior=first.get(q.concept);
@@ -122,10 +125,10 @@ export function scoreV3VocabRecovery(input={}){
   if(![1,2].includes(age(d,date))||d>today)continue;
   for(const [concept,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true)conflicts.add(concept);
  }
- for(const concept of conflicts)first.delete(concept);
+ for(const concept of conflicts)first.set(concept,{correct:false,independent:false,conflict:true});
  const credits=year=>record.items.filter(q=>q.year===year&&q.purpose==='missing-credit'&&first.get(q.concept)?.correct).length;
  const older=Math.min(20,record.originalOlder+credits(8)),newer=Math.min(10,record.originalNewer+credits(9));
- const extraSubmitted=record.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.concept)?.independent).length;
+ const extraSubmitted=Math.min(5,record.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.concept)?.independent).length);
  const remainingItems=record.items.filter(q=>!first.has(q.concept)).map(q=>q.questionId);
  const complete=older===20&&newer===10&&extraSubmitted===5;
  return {eligible:true,record,older,newer,progress:older+newer,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length};
@@ -147,4 +150,38 @@ export function reconcileV3VocabRecoveryHistory(input={}){
  const done=tasks.filter(t=>!t.supplyBlocked&&(t.id==='maths-daily'?t.done===true:t.done===true||
     (Number(t.target)>0&&Number(t.progress)>=Number(t.target)))).length;
  return {...history,[date]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
+}
+
+export function extendV3VocabRecovery(input={}){
+ const {state={},date,today,subject,pool,storage,now}=input;
+ if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ const score=scoreV3VocabRecovery(input);if(!score.eligible)return score;
+ if(score.complete)return fail('already-complete');
+ if(!score.exhausted)return fail('finish-current-allocation-first');
+ const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
+ const record=score.record,used=new Set([...record.originalConcepts,...record.items.map(q=>q.concept)]),byId=new Map(pool.map(q=>[q.questionId,q]));
+ for(const e of state.formalAttemptLog||[]){
+  if(e?.subject!==subject||e.formal!==true||e.repair===true||e.day<date||e.day>today||londonDay(e.at)!==e.day)continue;
+  const q=byId.get(idOf(e));if(q)used.add(q.concept);
+ }
+ for(const [d,rows] of Object.entries(state.dailyVocabByDay||{})){
+  if(d<date||d>today)continue;
+  for(const [c,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true)used.add(c);
+ }
+ for(const other of Object.values(all)){
+  if(other?.subject!==subject||!dayOk(other.date)||Math.abs(age(other.date,date))>2)continue;
+  for(const q of other.items||[])if(q?.concept)used.add(q.concept);
+ }
+ const additions=[],take=(year,purpose)=>{
+  const q=pool.find(q=>Number(q.year)===year&&!used.has(q.concept));if(!q)return false;
+  used.add(q.concept);additions.push({...pin(q),purpose,allocatedAt:now});return true;
+ };
+ for(const [year,n] of [[8,20-score.older],[9,10-score.newer]])for(let i=0;i<n;i++)if(!take(year,'missing-credit'))return fail('insufficient-fresh-year-'+year+'-vocab');
+ for(let i=score.extraSubmitted;i<5;i++)if(!take(i%2?9:8,'extra-practice')&&!take(i%2?8:9,'extra-practice'))return fail('insufficient-fresh-extra-vocab');
+ const next={...record,items:[...record.items,...additions]},checked=validate(next,input);
+ if(!checked.eligible)return checked;
+ const payload=JSON.stringify({...all,[key(date,subject)]:next});
+ try{storage.setItem(V3_VOCAB_RECOVERY_KEY,payload);if(storage.getItem(V3_VOCAB_RECOVERY_KEY)!==payload)return fail('vocab-retry-write-not-verified')}
+ catch{return fail('vocab-retry-write-failed')}
+ return {...checked,added:additions.length};
 }

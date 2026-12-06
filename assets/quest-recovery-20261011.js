@@ -6,10 +6,10 @@ import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
-import {preparePinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
 import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js';
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
-import {prepareV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
+import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
 import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
 import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
@@ -490,6 +490,11 @@ function mount(){
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
              const prepared=prepareV3VocabRecovery({...input,state:store.getState(),now:new Date().toISOString()});
              if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
+             if(score.eligible&&score.exhausted){
+               const extension=extendV3VocabRecovery({...savedInput,now:new Date().toISOString()});
+               if(!extension.eligible){status.textContent='Recovery unavailable: '+extension.reason;start.disabled=false;return}
+             }
              location.assign(vocabRecoveryHref(date,subject));
            }catch(error){status.textContent='Vocabulary could not load or save. Retry; your original progress is kept.';start.disabled=false}
          });item.append(start);
@@ -506,12 +511,13 @@ function mount(){
              }
              if(links.exhausted){
                status.textContent+=' · Additional approved questions required.';
-               if(dynamicRecoveryTask(task)){
+               {
                  const retry=document.createElement('button');retry.type='button';retry.textContent='Prepare fresh Recovery questions';
                  retry.addEventListener('click',()=>{
                    retry.disabled=true;
                    try{
-                     const result=extendV3PracticeRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()});
+                     const extend=dynamicRecoveryTask(task)?extendV3PracticeRecovery:extendPinnedV3Recovery;
+                     const result=extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()});
                      if(!result.eligible){status.textContent='Recovery unavailable: '+result.reason;retry.disabled=false;return}
                      host.dataset.signature='';mount();
                    }catch{status.textContent='Could not save additional questions. Original answers retained.';retry.disabled=false}

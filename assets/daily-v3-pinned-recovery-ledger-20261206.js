@@ -61,7 +61,10 @@ function validateRecord(record,state,date,today,taskId){
  if(!p||p.eligible!==true||p.date!==date||p.today!==record.createdOn||p.taskId!==taskId||
     p.originalCorrect!==record.originalCorrect||p.remainingCredit!==10-record.originalCorrect||
     p.extraItems!==V3_RECOVERY_EXTRA_ITEMS||!Array.isArray(p.parts)||!Array.isArray(p.items)||
-    p.items.length!==p.remainingCredit+V3_RECOVERY_EXTRA_ITEMS)return fail('invalid-saved-allocation');
+    p.items.length<p.remainingCredit+V3_RECOVERY_EXTRA_ITEMS)return fail('invalid-saved-allocation');
+ const initial=p.items.slice(0,p.remainingCredit+V3_RECOVERY_EXTRA_ITEMS),retries=p.items.slice(initial.length);
+ if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||![1,2].includes(age(londonDay(q.allocatedAt),date))||
+  londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
  const parts=scope(task);
  if(p.parts.length!==parts.length)return fail('invalid-saved-parts');
  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&e.formal===true&&e.repair!==true);
@@ -82,7 +85,7 @@ function validateRecord(record,state,date,today,taskId){
   const correct=[...first.values()].filter(Boolean).length;
   if(pp.originalCorrect!==correct||pp.remainingCredit!==part.target-correct)return fail('saved-part-credit-mismatch');
   const items=p.items.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year);
-  if(items.filter(q=>q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
+  if(initial.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
   for(const q of items){
    if(!['missing-credit','extra-practice'].includes(q.purpose)||usedIds.has(q.questionId)||usedConcepts.has(q.conceptId)||
       first.has(q.conceptId)||!entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)))
@@ -90,7 +93,7 @@ function validateRecord(record,state,date,today,taskId){
    usedIds.add(q.questionId);usedConcepts.add(q.conceptId);
   }
  }
- if(usedIds.size!==p.items.length||p.items.filter(q=>q.purpose==='extra-practice').length!==5||
+ if(usedIds.size!==p.items.length||initial.filter(q=>q.purpose==='extra-practice').length!==5||
     p.parts.reduce((n,x)=>n+x.originalCorrect,0)!==record.originalCorrect)return fail('invalid-saved-allocation');
  return {eligible:true,record:copy(record)};
 }
@@ -134,7 +137,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  for(const e of journal){
   const id=baseId(e?.questionId),q=byId.get(id);
   if(!q||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
-    londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
+    londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(id);continue}
   if(e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
@@ -145,13 +148,13 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   else if(time===prior.time&&(prior.attemptId!==mark.attemptId||prior.correct!==mark.correct||prior.independent!==mark.independent))
    first.set(id,{time,correct:false,independent:false,attemptId:null});
  }
- for(const id of conflicts)first.delete(id);
+ for(const id of conflicts)first.set(id,{correct:false,independent:false,conflict:true});
  const parts=plan.parts.map(p=>{
   const credit=plan.items.filter(q=>q.subject===p.subject&&q.topicId===p.topicId&&q.purpose==='missing-credit'&&first.get(q.questionId)?.correct===true).length;
   return {...p,recoveryCorrect:Math.min(p.remainingCredit,credit),progress:p.originalCorrect+Math.min(p.remainingCredit,credit)};
  });
  const recoveryCorrect=parts.reduce((n,p)=>n+p.recoveryCorrect,0),progress=record.originalCorrect+recoveryCorrect;
- const extraSubmitted=plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.questionId)?.independent===true).length;
+ const extraSubmitted=Math.min(5,plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.questionId)?.independent===true).length);
  const remainingItems=plan.items.filter(q=>!first.has(q.questionId)).map(q=>q.questionId);
  return {eligible:true,record,parts,originalCorrect:record.originalCorrect,recoveryCorrect,progress,
    extraSubmitted,extraRequired:5,remainingItems,complete:progress===10&&extraSubmitted===5,
@@ -187,4 +190,51 @@ export function reconcilePinnedV3RecoveryHistory({state={},history=state.dailyLo
   result={...result,[date]:{...row,tasks:updated,done,total:updated.length,complete:done===updated.length}};
  }
  return result;
+}
+
+// Append only the remaining deficits, never replace a first answer.
+export function extendPinnedV3Recovery(input={}){
+ const {state={},date,today,taskId,storage,now}=input;
+ if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ const score=scorePinnedV3Recovery(input);if(!score.eligible)return score;
+ if(score.complete)return fail('already-complete');
+ if(!score.exhausted)return fail('finish-current-allocation-first');
+ const all=read(storage);if(!all)return fail('plan-storage-unavailable');
+ let dynamic;
+ try{dynamic=JSON.parse(storage.getItem('lux-v3-practice-recovery-plans-v1')||'{}');if(!dynamic||typeof dynamic!=='object'||Array.isArray(dynamic))throw Error()}catch{return fail('plan-storage-unavailable')}
+ const record=score.record,plan=record.allocation,used=new Set(plan.items.map(q=>q.conceptId));
+ const allTasks=[...(state.daily||[]),...Object.entries(state.dailyLog||{}).filter(([d])=>d>=date&&d<=today).flatMap(([,row])=>row?.tasks||[])];
+ const reservedIds=new Set();
+ for(const t of allTasks){
+  for(const id of [...(t?.approvedQuestionIds||[]),...['latin','french'].flatMap(s=>t?.languageSplit?.[s]?.approvedQuestionIds||[])])reservedIds.add(id);
+ }
+ for(const other of [...Object.values(all),...Object.values(dynamic)]){
+  if(!dayOk(other?.date)||Math.abs(age(other.date,date))>2)continue;
+  for(const q of other.allocation?.items||[])if(q?.conceptId)used.add(q.conceptId);
+ }
+ const additions=[],pools=[];
+ for(const part of record.scope){
+  const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId);
+  const byId=new Map(entry.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
+  for(const id of reservedIds){const c=byId.get(id);if(c)used.add(c)}
+  for(const e of state.formalAttemptLog||[]){
+   if(e?.subject!==part.subject||e.topicId!==part.topicId||e.formal!==true||e.repair===true||e.day<date||e.day>today||londonDay(e.at)!==e.day)continue;
+   const c=byId.get(baseId(e.questionId));if(c)used.add(c);
+  }
+  const progress=score.parts.find(p=>p.subject===part.subject&&p.topicId===part.topicId).progress;
+  pools.push({part,groups:entry.concepts,missing:part.target-progress});
+ }
+ const take=(pool,purpose)=>{
+  const g=pool.groups.find(g=>!used.has(g.conceptId));if(!g)return false;
+  used.add(g.conceptId);const p=pool.part;
+  additions.push({questionId:g.ids[0],conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,purpose,allocatedAt:now});return true;
+ };
+ for(const pool of pools)for(let i=0;i<pool.missing;i++)if(!take(pool,'missing-credit'))return fail('insufficient-fresh-approved-retry-supply');
+ for(let i=score.extraSubmitted;i<5;i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');
+ const next={...record,allocation:{...plan,items:[...plan.items,...additions]}};
+ const checked=validate(next,state,date,today,taskId);if(!checked.eligible)return checked;
+ const payload=JSON.stringify({...all,[key(date,taskId)]:next});
+ try{storage.setItem(V3_PINNED_RECOVERY_KEY,payload);if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-retry-write-not-verified')}
+ catch{return fail('plan-retry-write-failed')}
+ return {...checked,added:additions.length};
 }
