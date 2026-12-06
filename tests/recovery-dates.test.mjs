@@ -839,7 +839,7 @@ test('full V3 backup accepts eleven dated tasks and includes IndexedDB-only Reco
  daily.at(-1).progress=10; // Progress alone does not pass Maths.
  const live={today,daily,xp:100,dailyLog:{[today]:{date:today,tasks:daily,done:0,total:11,complete:false}},dailyCompleteAwarded:{},dailyVocabByDay:{},formalAttemptLog:[]};
  const entry={questionId:'saved-recovery-only',attemptId:'maths-recovery:'+date+':saved-recovery-only',day:today,recoveryFor:date,
-  subject:'maths',year:9,dailyTaskId:'maths-daily',at:today+'T09:00:00Z',correct:true,formal:true,repair:false};
+  subject:'maths',year:9,dailyTaskId:'maths-daily',at:today+'T09:00:00Z',correct:true,formal:true,repair:false,bankVersion:'higher-150-20261129',selectedOptionId:'A'};
  const before=JSON.stringify(live);
  const payload=JSON.parse(await prepareLatest30DayExport(()=>live,()=>JSON.stringify({app:'lux-scholar-garden',state:live}),{storage:null,readJournal:async()=>[entry]}));
  assert.equal(backupDailyPlanReady(payload.state),true);
@@ -853,4 +853,23 @@ test('full V3 backup accepts eleven dated tasks and includes IndexedDB-only Reco
  const imported=mergeImportProgress(old,live,(a,b)=>({...b,...a}));
  assert.equal(imported.backup.state.daily.length,11);
  assert.equal(backupDailyPlanReady({...live,daily:daily.slice(0,10)}),false);
+});
+
+
+import {combineProtectedFirstAnswers,firstAnswerBackup,readFirstAnswerBackup,mergeProtectedIntoHistory} from '../assets/recovery-first-answer-backup-20261206.js';
+test('protected first-answer backup rejects conflicting marks and keeps first answers across a partial restore',()=>{
+ const day='2026-12-07',date='2026-12-06';
+ const q={attemptId:'maths-recovery:'+date+':q1',questionId:'q1',day,at:day+'T09:00:00Z',recoveryFor:date,subject:'maths',year:9,dailyTaskId:'maths-daily',bankVersion:'higher-150-20261129',selectedOptionId:'B',correct:false,formal:true,repair:false};
+ const newMark={...q,attemptId:'maths-recovery-extra:'+date+':q2',questionId:'q2',correct:true,selectedOptionId:'C'};
+ const pinned={attemptId:'v3-pinned-recovery:'+date+':french-vocab:q3',questionId:'q3',day,at:day+'T10:00:00Z',recoveryFor:date,subject:'french',year:8,dailyTaskId:'french-vocab',topicId:'fr-y8-s05',mode:'y8vocab',vocabConcept:'french-y8-vocab-word',correct:false,formal:true};
+ const ordinary={attemptId:'ordinary',questionId:'q4',at:day+'T08:00:00Z',correct:true};
+ const before=JSON.stringify([q,newMark,pinned,ordinary]);
+ const backup=firstAnswerBackup([q,pinned,ordinary]);
+ assert.equal(backup.answers.length,2);
+ const recovered=mergeProtectedIntoHistory([ordinary,newMark],readFirstAnswerBackup(backup));
+ assert.equal(recovered.length,4);assert.equal(recovered.find(e=>e.attemptId===q.attemptId).correct,false);
+ assert.equal(combineProtectedFirstAnswers([q],[{...q,hintUsed:false,assisted:false,scaffolded:false,id:q.attemptId}]).length,1);
+ assert.throws(()=>combineProtectedFirstAnswers([q],[{...q,correct:true,selectedOptionId:'A'}]),/Conflicting first answer/);
+ assert.throws(()=>readFirstAnswerBackup({version:1,answers:[ordinary]}),/Invalid first-answer backup/);
+ assert.equal(JSON.stringify([q,newMark,pinned,ordinary]),before);
 });
