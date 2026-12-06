@@ -304,3 +304,70 @@ test('pinned recovery blocks insufficient approved supply, inconsistent historic
  g.task.progress=0;g.state.formalAttemptLog=[{...g.event(g.y9,0,false),day:g.today,at:g.today+'T12:00:00Z',recoveryFor:g.date}];
  assert.equal(g.run().reason,'existing-recovery-requires-saved-plan');
 });
+
+
+import {preparePinnedV3Recovery,readPinnedV3Recovery,scorePinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+function fixedRecoveryFixture(language=false){
+ const f=pinnedRecoveryPlanFixture(language),data=new Map();
+ const storage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,String(v))};
+ const now=f.today+'T09:00:00Z';
+ const input={state:f.state,date:f.date,today:f.today,taskId:f.task.id,storage};
+ const prepare=()=>preparePinnedV3Recovery({...input,now});
+ const score=(changes={})=>scorePinnedV3Recovery({...input,...changes});
+ const event=(q,changes={})=>({questionId:q.questionId,at:f.today+'T10:00:00Z',day:f.today,
+   attemptId:'recovery-'+q.questionId,dailyTaskId:f.task.id,recoveryFor:f.date,subject:q.subject,year:q.year,topicId:q.topicId,
+   formal:true,repair:false,correct:true,assisted:false,hintUsed:false,scaffolded:false,...changes});
+ return {...f,data,storage,input,prepare,score,event};
+}
+test('fixed Recovery allocation survives a new store instance and does not rewrite original marks or current tasks',()=>{
+ const f=fixedRecoveryFixture();
+ f.task.progress=7;
+ // Use original-day fixture, not the recovery event helper.
+ f.state.formalAttemptLog=f.y9.approvedQuestionIds.map((questionId,i)=>({
+  questionId,day:f.date,at:f.date+'T12:00:00Z',subject:f.y9.subject,year:9,topicId:f.y9.topicId,
+  dailyTaskId:f.task.id,correct:i<7,formal:true,repair:false
+ }));
+ const initial=JSON.stringify(f.state),out=f.prepare();
+ assert.equal(out.eligible,true);assert.equal(out.record.allocation.items.length,8);
+ const serialized=f.data.get(V3_PINNED_RECOVERY_KEY);
+ const reloaded={getItem:k=>k===V3_PINNED_RECOVERY_KEY?serialized:null,setItem(){throw Error('must not rewrite')}};
+ assert.deepEqual(preparePinnedV3Recovery({...f.input,today:'2026-12-08',now:'2026-12-08T09:00:00Z',storage:reloaded}).record,out.record);
+ assert.equal(JSON.stringify(f.state),initial);
+ const items=out.record.allocation.items;
+ f.state.formalAttemptLog.push(...items.filter(q=>q.purpose==='missing-credit').map(q=>f.event(q)));
+ let result=f.score();assert.equal(result.progress,10);assert.equal(result.complete,false);assert.equal(result.extraSubmitted,0);
+ f.state.formalAttemptLog.push(...items.filter(q=>q.purpose==='extra-practice').map(q=>f.event(q,{correct:false})));
+ const before=JSON.stringify(f.state);result=f.score();
+ assert.equal(result.complete,true);assert.equal(result.progress,10);assert.equal(result.recoveryCorrect,3);
+ assert.equal(result.extraSubmitted,5);assert.equal(JSON.stringify(f.state),before);
+ assert.equal(f.data.get(V3_PINNED_RECOVERY_KEY),serialized);
+});
+test('fixed Recovery ledger rejects cross-date, wrong-topic, replay, hints, conflicting credit and expired attempts',()=>{
+ const f=fixedRecoveryFixture(),out=f.prepare();
+ assert.equal(out.eligible,true);const q=out.record.allocation.items;
+ f.state.formalAttemptLog=[
+  f.event(q[0],{correct:false}),f.event(q[0],{at:f.today+'T11:00:00Z',attemptId:'later'}),
+  f.event(q[1],{topicId:'wrong-topic'}),
+  f.event(q[2],{hintUsed:true}),
+  f.event(q[3],{recoveryFor:'2026-12-05'}),
+  f.event(q[4],{at:f.today+'T08:00:00Z'}),
+  f.event(q[5]),f.event(q[5],{dailyTaskId:'today-task',recoveryFor:null}),
+  f.event(q[6]),f.event(q[6]),
+  f.event(q[7],{day:'2026-12-09',at:'2026-12-09T12:00:00Z'})
+ ];
+ const score=f.score();assert.equal(score.recoveryCorrect,1);assert.equal(score.complete,false);
+ assert.equal(f.score({today:'2026-12-09'}).eligible,false);
+});
+test('fixed Recovery ledger refuses corrupted or unavailable saves without touching the main learner record',()=>{
+ const f=fixedRecoveryFixture();const before=JSON.stringify(f.state);
+ assert.equal(preparePinnedV3Recovery({...f.input,now:f.today+'T09:00:00Z',storage:{getItem:()=>null,setItem(){throw Error('quota')}}}).reason,'plan-write-failed');
+ assert.equal(JSON.stringify(f.state),before);
+ assert.equal(f.prepare().eligible,true);
+ const data=JSON.parse(f.data.get(V3_PINNED_RECOVERY_KEY)),k=f.date+'|'+f.task.id;
+ data[k].allocation.items[0].questionId='unapproved-item';
+ f.data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify(data));
+ assert.equal(f.score().reason,'invalid-or-repeated-saved-question');
+ f.data.set(V3_PINNED_RECOVERY_KEY,'{broken');
+ assert.equal(f.prepare().reason,'plan-storage-unavailable');
+ assert.equal(JSON.stringify(f.state),before);
+});
