@@ -509,3 +509,27 @@ test('same-day hydrate drops V3 cards that were appended onto a started V2 plan'
  assert.deepEqual(result.map(task=>task.id),ids);
  assert.equal(result.find(task=>task.id==='latin-vocab').progress,15);
 });
+
+test('same-day hydrate drops appended V3 cards when the fresh plan is the retired shell',()=>{
+ const code=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
+ const start=code.indexOf('function KT('),end=code.indexOf('function qT(',start);
+ const ids=['latin-vocab','french-vocab','latin-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
+ const v2=ids.map((id,i)=>({id,planDate:'2026-12-06',target:i<2?30:10,progress:i===0?15:0,done:false}));
+ const corrupted=[
+  ...v2,
+  {id:'languages-standard',planDate:'2026-12-06',target:10,progress:0,dailyV3:true},
+  {id:'maths-daily',planDate:'2026-12-06',target:10,progress:0,dailyV3:true}
+ ];
+ const shell=()=>[
+  {id:'study-session',target:10,progress:0},
+  {id:'french-vocab',target:30,progress:0},
+  {id:'latin-vocab',target:30,progress:0},
+  {id:'year8-long-review',target:15,progress:0},
+  {id:'tend-garden',target:1,progress:0},
+  {id:'play-game',target:1,progress:0}
+ ];
+ const hydrate=new Function('AT','TT',code.slice(start,end)+';return KT;')(shell,{});
+ const result=hydrate(corrupted.map(task=>({...task})));
+ assert.deepEqual(result.map(task=>task.id),ids);
+ assert.equal(result.find(task=>task.id==='latin-vocab').progress,15);
+});
