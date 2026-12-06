@@ -1,0 +1,307 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_VISUAL_REPAIR",
+  "notes": "Original questions retained. Revised asset and prompts pending render, source and marker QA. The two measurement-tolerance questions are not modified in this batch.",
+  "rows": [
+    {
+      "sourceBankBlob": "934608bc6904d3450b590d260568ffb8e02155fb",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261206/specialised-cell-repair.svg",
+      "question": {
+        "id": "bio-y9-b2-visual-20261205-specialised-cell-identify",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "conceptId": "bio-y9-b2-visual-20261205-sperm-identification",
+        "format": "typed_exact",
+        "prompt": "Identify the specialised cell shown.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "sperm",
+            "sperm cell",
+            "a sperm cell",
+            "spermatozoon"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261206/specialised-cell-repair.svg",
+          "imageAlt": "A schematic animal cell has a broad head with nucleus, a short midpiece containing oval organelles and a long whip-like tail."
+        },
+        "feedback": {
+          "short": "A sperm has a head, mitochondria-rich midpiece and long flagellum.",
+          "steps": [
+            "A sperm has a head, mitochondria-rich midpiece and long flagellum."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "A sperm has a head, mitochondria-rich midpiece and long flagellum."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceQuestion": {
+        "id": "bio-y9-b2-visual-20261205-specialised-cell-identify",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "conceptId": "bio-y9-b2-visual-20261205-sperm-identification",
+        "format": "typed_exact",
+        "prompt": "Identify the specialised cell shown.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "sperm",
+            "sperm cell",
+            "a sperm cell",
+            "spermatozoon"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/specialised-cell.svg",
+          "imageAlt": "A schematic animal cell has a broad head with nucleus, a short midpiece containing oval organelles and a long whip-like tail."
+        },
+        "feedback": {
+          "short": "A sperm has a head, mitochondria-rich midpiece and long flagellum.",
+          "steps": [
+            "A sperm has a head, mitochondria-rich midpiece and long flagellum."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "A sperm has a head, mitochondria-rich midpiece and long flagellum."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceManifestBlob": "2e2a4c9fe3e03364cda72257c1f4d67b1224bfe1"
+    },
+    {
+      "sourceBankBlob": "934608bc6904d3450b590d260568ffb8e02155fb",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261206/specialised-cell-repair.svg",
+      "question": {
+        "id": "bio-y9-b2-visual-20261205-specialised-cell-tail",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "conceptId": "bio-y9-b2-visual-20261205-sperm-tail-label",
+        "format": "typed_exact",
+        "prompt": "Name the structure indicated by label C.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "flagellum",
+            "tail",
+            "sperm tail"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261206/specialised-cell-repair.svg",
+          "imageAlt": "A schematic animal cell has a broad head, short midpiece and long whip-like tail. C points to the long whip-like structure."
+        },
+        "feedback": {
+          "short": "The flagellum (tail) propels the sperm cell.",
+          "steps": [
+            "The flagellum (tail) propels the sperm cell."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The flagellum (tail) propels the sperm cell."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceQuestion": {
+        "id": "bio-y9-b2-visual-20261205-specialised-cell-tail",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "conceptId": "bio-y9-b2-visual-20261205-sperm-tail-label",
+        "format": "typed_exact",
+        "prompt": "Name the structure indicated by label C.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "flagellum",
+            "tail",
+            "sperm tail"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/specialised-cell.svg",
+          "imageAlt": "A schematic animal cell has a broad head, short midpiece and long whip-like tail. C points to the long whip-like structure."
+        },
+        "feedback": {
+          "short": "The flagellum (tail) propels the sperm cell.",
+          "steps": [
+            "The flagellum (tail) propels the sperm cell."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The flagellum (tail) propels the sperm cell."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceManifestBlob": "2e2a4c9fe3e03364cda72257c1f4d67b1224bfe1"
+    },
+    {
+      "sourceBankBlob": "db178cd751472365330b67b449186d1c2853b51e",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-028",
+        "conceptId": "bio-school-20260927-028",
+        "topic": "Microscopy practical",
+        "prompt": "Five onion cells span a field of view with a diameter of 0.50 mm. Estimate one cell width in μm.",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "100 μm",
+            "100 um",
+            "100 µm",
+            "100 micrometres"
+          ],
+          "normalization": {},
+          "numericFinalForms": [
+            "100 μm",
+            "100 um",
+            "100 µm",
+            "100 micrometres"
+          ]
+        },
+        "modelAnswer": "100 μm",
+        "markKeywords": [
+          "100 μm"
+        ],
+        "hint": "0.50 mm = 500 μm; divide by five.",
+        "diagram": "biology-field-20260927.svg",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-03",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Five onion cells span a field of view with a diameter of 0.50 mm. Estimate one cell width in μm.",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {
+          "image": "/assessment/diagrams/biology-field-20260927.svg"
+        },
+        "feedback": {
+          "short": "0.50 mm = 500 μm; divide by five.",
+          "steps": [
+            "0.50 mm = 500 μm; divide by five.",
+            "100 μm"
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "topicId": "bio-y9-school-20260927-03",
+      "asset": "qa-staging/science-visuals-20261206/biology-field-repair.svg",
+      "question": {
+        "id": "bio-school-20260927-028",
+        "conceptId": "bio-school-20260927-028",
+        "topic": "Microscopy practical",
+        "prompt": "Using the diagram, estimate the mean width of one onion epidermal cell in micrometres. Include the unit.",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "100 μm",
+            "100 um",
+            "100 µm",
+            "100 micrometres"
+          ],
+          "normalization": {},
+          "numericFinalForms": [
+            "100 μm",
+            "100 um",
+            "100 µm",
+            "100 micrometres"
+          ]
+        },
+        "modelAnswer": "100 μm",
+        "markKeywords": [
+          "100 μm"
+        ],
+        "hint": "0.50 mm = 500 μm; divide by five.",
+        "diagram": "biology-field-20260927.svg",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-03",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "Five onion cells span a field of view with a diameter of 0.50 mm. Estimate one cell width in μm.",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261206/biology-field-repair.svg",
+          "imageAlt": "Schematic circular microscope field with five equal cells arranged across its horizontal diameter, marked 0.50 mm."
+        },
+        "feedback": {
+          "short": "Convert 0.50 mm to 500 μm, then divide by five: 100 μm.",
+          "steps": [
+            "0.50 mm = 500 μm",
+            "500 μm ÷ 5 = 100 μm"
+          ],
+          "commonError": "Use the width of one cell, not the whole field diameter.",
+          "remember": "Mean cell width = field diameter ÷ number of cells across."
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false
+    }
+  ]
+}
