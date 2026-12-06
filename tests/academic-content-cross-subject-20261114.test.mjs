@@ -79,7 +79,7 @@ assert.ok(given('chem-nov16-2026-formula-applied-06').markScheme.join(' ').inclu
 assert.ok(given('chem-nov16-2026-balance-applied-20').markScheme.join(' ').includes('Fe₂O₃ + 3CO → 2Fe + 3CO₂'));
 
 const chemTopic=JSON.parse(read('content/topics/chem-y9-c7.json'));
-assert.equal(chemTopic.questions.length,90);
+assert.equal(chemTopic.questions.length,95); // 90 + 5 Repair 16 Daily items (2026-12-06)
 for(const q of chemTopic.questions){
  assert.ok(q.id&&q.prompt&&q.answer?.mode,q.id);
  if(q.answer.mode==='choice')assert.ok(q.options?.includes(q.answer.accepted?.[0]),q.id);

@@ -2428,7 +2428,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-28",
       "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
       "teacherSource": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
-      "bankSourceSha": "cd67fa231053b0f552a221e5dac968da49e8b187",
+      "bankSourceSha": "a1ebe53f2813e22349da6b392bf0e4b26c0b5b9a",
       "concepts": [
         {
           "conceptId": "chem-y9-c7-nov16-2026-balance-01-concept",
@@ -2897,6 +2897,224 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "sourceRef": "TGS Year 9 Chemistry Assessment 2 scope, assessment/CHEMISTRY-ASSESSMENT2-INDEPENDENT-ACADEMIC-QA-2026-11-15.md: formulae and equations, history and structure of the atom.",
           "reviewedAt": "2026-12-05",
           "reviewNote": "Y9 pool expansion batch 1 (2026-12-05): academic QA by Grok Bot (manual, one item at a time, live scorer probes); approved by reviewer glojournal-cmyk (parent approval) 2026-12-05"
+        },
+        {
+          "conceptId": "chem-y9-c7-chemical-formula-cb4b3c16cf-concept",
+          "ids": [
+            "chem-y9-c7-r16-eq-001"
+          ],
+          "label": "Give the molecular formula of the particle shown.",
+          "expectedAnswer": "H₂O",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 33; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-EQ-001",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c7-chemical-formula-cb4b3c16cf-mc-term: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c7-subscript-1168a7e18f-concept",
+          "ids": [
+            "chem-y9-c7-r16-eq-002"
+          ],
+          "label": "Count the total oxygen atoms in box A.",
+          "expectedAnswer": "6",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 33; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-EQ-002",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c7-subscript-1168a7e18f-mc-term: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c7-app-balance-water-concept",
+          "ids": [
+            "chem-y9-c7-r16-eq-004"
+          ],
+          "label": "All the hydrogen molecules shown react completely with oxygen to form water. Give the number of oxygen molecules consumed and water molecules formed, in that order.",
+          "expectedAnswer": "2; 4",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 34; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-EQ-004",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c7-app-balance-water: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c7-atom-rearrangement-d63b868c1e-concept",
+          "ids": [
+            "chem-y9-c7-r16-eq-007"
+          ],
+          "label": "All carbon atoms shown react. Exactly two CO molecules form; all remaining carbon forms CO₂. How many O₂ molecules are consumed?",
+          "expectedAnswer": "2",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 35; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-EQ-007",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c7-atom-rearrangement-d63b868c1e-mc-term: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c7-conservation-of-mass-64d357116c-concept",
+          "ids": [
+            "chem-y9-c7-r16-eq-009"
+          ],
+          "label": "In the proposed before-and-after diagrams, the number of atoms of one element is not conserved. Give its chemical symbol.",
+          "expectedAnswer": "O",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 35; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-EQ-009",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c7-conservation-of-mass-64d357116c-mc-definition: shares that family's conceptId; one item per family."
+        }
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "year": 9,
+      "topicId": "chem-y9-c4",
+      "title": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-06",
+      "reviewScope": "Only the named unassisted Repair 16 questions, their answers and marking formats were reviewed.",
+      "teacherSource": "Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx), via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06.",
+      "bankSourceSha": "d1757a5d692aeee4f5bb206066e829df8dc5aebb",
+      "concepts": [
+        {
+          "conceptId": "chem-y9-c4-app-rf-calc-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-001"
+          ],
+          "label": "Use the ruler in the chromatogram. Calculate Rf for spot P to two decimal places.",
+          "expectedAnswer": "0.50",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 6; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-001",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk VARIANT of chem-y9-c4-app-rf-calc: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-031-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-002"
+          ],
+          "label": "Calculate the Rf of the higher spot in sample A to two decimal places.",
+          "expectedAnswer": "0.75",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 7; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-002",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk VARIANT of chem-g8-20261101-sep-031: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-015-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-003"
+          ],
+          "label": "Which reference dye has no matching spot in M? Give its letter and the smallest vertical distance between its spot and a spot in M, in mm.",
+          "expectedAnswer": "A; 10 mm",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 7; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-003",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-g8-20261101-sep-015: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-school-aqa-component-set",
+          "ids": [
+            "chem-y9-c4-r16-ch-007"
+          ],
+          "label": "Which reference dye is not detected as a matching spot in mixture Q under these conditions?",
+          "expectedAnswer": "C",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 9; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-007",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk VARIANT of chem-aqa-20260930-040-practice: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-036-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-008"
+          ],
+          "label": "Which sample provides clear evidence that it contains more than one coloured component?",
+          "expectedAnswer": "B",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 10; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-008",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk VARIANT of chem-g8-20261101-sep-036: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-008-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-010"
+          ],
+          "label": "Give the Rf of the spot nearest the baseline to two decimal places.",
+          "expectedAnswer": "0.17",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 11; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-010",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk VARIANT of chem-g8-20261101-sep-008: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-school-aqa-rf-difference-offset",
+          "ids": [
+            "chem-y9-c4-r16-ch-013"
+          ],
+          "label": "Identify the two reference spots with the greatest vertical separation and calculate the difference between their Rf values to two decimal places. Use the measured distances and round only your final answer.",
+          "expectedAnswer": "A and C; 0.67",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 12; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-013",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-aqa-20260930-058-practice: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-school-aqa-front-normalisation",
+          "ids": [
+            "chem-y9-c4-r16-ch-014"
+          ],
+          "label": "A second run of Q under comparable conditions has a solvent front of 120 mm and a spot distance of 75 mm. Calculate the Rf in each run and state whether the values agree.",
+          "expectedAnswer": "0.625; 0.625; yes",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 13; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-014",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-aqa-20260930-043-practice: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-032-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-015"
+          ],
+          "label": "Which sample has a spot with Rf = 0.25?",
+          "expectedAnswer": "A",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 13; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-015",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk VARIANT of chem-g8-20261101-sep-032: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-school-aqa-centre-bias",
+          "ids": [
+            "chem-y9-c4-r16-ch-016"
+          ],
+          "label": "A student uses the distance between the two spots as the numerator for the upper spot. Calculate the correct upper-spot Rf exactly.",
+          "expectedAnswer": "0.875",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 14; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-016",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-aqa-20260930-038-practice: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-school-aqa-front-gap-prediction",
+          "ids": [
+            "chem-y9-c4-r16-ch-018"
+          ],
+          "label": "Lane B is repeated using the same solvent and paper, but the solvent front travels 90 mm. Assuming the Rf values remain unchanged, calculate the expected distance between its two spots.",
+          "expectedAnswer": "60",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 15; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-018",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-aqa-20260930-057-practice: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c4-app-rf-impossible-concept",
+          "ids": [
+            "chem-y9-c4-r16-ch-023"
+          ],
+          "label": "A student measures a spot at 54 mm and the solvent front at 45 mm from the baseline. After checking the ruler, both measurements are found to include an extra 10 mm, but the order is unchanged. Calculate the corrected apparent Rf to two decimal places and state whether it is physically valid.",
+          "expectedAnswer": "1.26; invalid",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 16; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-CH-023",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c4-app-rf-impossible: shares that family's conceptId; one item per family."
         }
       ]
     }
