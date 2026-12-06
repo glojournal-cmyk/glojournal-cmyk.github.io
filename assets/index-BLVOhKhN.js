@@ -1504,7 +1504,7 @@ function compactDailyTasks(daily) {
       done: task.dailyV3===true && task.id==='maths-daily'
         ? task.done===true : progress >= target,
       ...(task.correctOnlyEvidence===true?{correctOnlyEvidence:true}:{}),
-      ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true}:{}),
+      ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
@@ -4009,13 +4009,18 @@ function mountDailyRecord() {
           const recoveryTasks = fallback
             ? (unopenedPlan(state,day)||(day<"2026-10-19"?UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({id,title,target,progress:0,done:false,recoveryFallback:true})):[]))
             : row.tasks;
-          if (fallback) {
+          const pendingV3=(fallback&&day>=V3_START_DATE)||recoveryTasks.some(t=>t.dailyV3===true&&!t.done);
+          if (pendingV3) {
+            const hint=document.createElement("p");
+            hint.textContent="Daily V3 Recovery is not yet available for this date. Saved progress is retained; no replacement V2 tasks or automatic credit will be issued.";
+            detail.append(hint);
+          } else if (fallback&&recoveryTasks.length) {
             const hint=document.createElement("p");
             hint.textContent="Recovery replacement plan · 10 tasks. This does not claim you opened the app that day.";
             detail.append(hint);
           }
           for (const task of recoveryTasks) {
-            if (!RECOVERY_IDS.has(task.id) || task.done || Number(task.progress)>=Number(task.target)) continue;
+            if (task.dailyV3===true || !RECOVERY_IDS.has(task.id) || task.done || Number(task.progress)>=Number(task.target)) continue;
             const vocabSubject=task.id==="french-vocab"?"french":task.id==="latin-vocab"?"latin":null;
             if (vocabSubject && !fallback) {
               const source=findRecoveryVocabSource(state,day,vocabSubject);
