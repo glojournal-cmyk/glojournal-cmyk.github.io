@@ -132,7 +132,7 @@ if (!window.__luxRpgLiveHome) {
     // Recovery was paused during the iPad memory emergency, so a DOM-only
     // poll reported "no tasks" even when the feature had never been loaded.
     // Import on demand: no background Recovery observer on ordinary Home.
-    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1')
+    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206c')
       .then(module => {
         if (gardenModal !== 'recovery' || !onHome()) return;
         module.mountRecoveryPanel();
@@ -419,7 +419,6 @@ if (!window.__luxRpgLiveHome) {
     if (scholar.getAttribute('data-outfit-source') !== desiredScholarArt) {
       delete scholar.dataset.fallbackArt;
       scholar.dataset.outfitSource = desiredScholarArt;
-      // Never keep the character hidden while WebKit restores a cached image.
       scholar.style.visibility = 'visible';
       scholar.src = desiredScholarArt;
       if (scholar.complete && scholar.naturalWidth > 0) scholar.style.visibility = 'visible';
@@ -525,7 +524,6 @@ if (!window.__luxRpgLiveHome) {
         document.documentElement.classList.contains('lux-rpg-live-active')) {
       const img=root.querySelector('img.rpg-scholar-live');
       if(img?.complete && img.naturalWidth>0) img.style.visibility='visible';
-      // A detached or failed cached sprite must not prevent a fresh render.
       if(img && (!img.complete || img.naturalWidth>0))return;
     }
     render(state);

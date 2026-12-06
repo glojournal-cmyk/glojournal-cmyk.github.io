@@ -4,10 +4,11 @@ import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from 
 // The production route must not open a quiz before prepare() succeeds.
 import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
 export const V3_PINNED_RECOVERY_KEY='lux-v3-pinned-recovery-plans-v1';
 const manifest={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
- year9Standard:V3_ACADEMIC_WHITELIST.y9,year9Due:V3_ACADEMIC_WHITELIST.y9};
+ year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const dayOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(a,b)=>dayOk(a)&&dayOk(b)?(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000:NaN;
 const londonDay=stamp=>{

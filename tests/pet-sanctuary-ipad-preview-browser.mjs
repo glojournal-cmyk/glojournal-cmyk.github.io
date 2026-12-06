@@ -71,6 +71,9 @@ try{
     const visibleColours=await page.evaluate(()=>({
       need:getComputedStyle(document.querySelector('#nextText')).color,
       needFill:getComputedStyle(document.querySelector('#nextText')).webkitTextFillColor,
+      needTag:document.querySelector('#nextText').tagName,
+      needInline:document.querySelector('#nextText').getAttribute('style'),
+      needBackground:getComputedStyle(document.querySelector('#petGrowth')).backgroundColor,
       nav:getComputedStyle(document.querySelector('.pet-preview-bottom-bar')).backgroundColor,
       petLink:getComputedStyle(document.querySelector('.pet-preview-bottom-bar a[href="/pet/"]')).color
     }));

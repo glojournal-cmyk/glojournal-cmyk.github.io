@@ -592,3 +592,10 @@ body.pet-sanctuary-preview nav.pet-preview-bottom-bar{
 body.lux-shell-on.pet-sanctuary-preview #petGrowth #nextText{
  color:rgb(255,240,211)!important;-webkit-text-fill-color:rgb(255,240,211)!important;
 }
+
+/* The MP requirement is not a generic strong element; keep it independent
+   of inherited theme emphasis and Safari's automatic colour adjustments. */
+body.pet-sanctuary-preview #petGrowth .pet-mp-requirement{
+ color:#fff0d3!important;-webkit-text-fill-color:#fff0d3!important;
+ font-weight:700;color-scheme:only light;forced-color-adjust:none;
+}

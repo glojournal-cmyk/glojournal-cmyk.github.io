@@ -15,6 +15,16 @@ import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
 import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
 import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
+const recoveryHoldMessage=reason=>({
+ 'insufficient-five-extra-items':'This saved topic does not have five additional approved questions left. No substitute was added. Original answers stay saved.',
+ 'insufficient-approved-credit-supply':'Not enough unused approved questions remain for the original target. No substitute was added.',
+ 'insufficient-five-extra-vocab':'Not enough unused approved vocabulary remains for the five extra practice words.',
+ 'insufficient-five-released-maths-extras':'Not enough earlier released Maths questions remain for the five extra items.',
+ 'unapproved-topic':'This assignment is not on the approved Recovery list, so it was not replaced.',
+ 'outside-window':'This date is outside the next two calendar dates. That is not a rolling 48-hour clock.',
+ 'missing-original-plan':'No saved assignment exists for this date. A replacement plan was not created.',
+ 'retention-requires-separate-policy':'Day 2/7 recall is not ordinary Recovery and was left unchanged.'
+}[reason]||('Recovery unavailable: '+(reason||'not-available')));
 const mathsTask=task=>task?.dailyV3===true&&task.id==='maths-daily'&&task.href==='/study/maths/higher-practice/?daily=1';
 const vocabTask=task=>task?.dailyV3===true&&task.vocabSplit===true&&['french-vocab','latin-vocab'].includes(task.id);
 const pinnedTask=task=>task?.dailyV3===true&&(task.id==='languages-standard'||
@@ -468,7 +478,7 @@ function mount(){
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
              const prepared=await withV3RecoveryWriteLock(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}));
-             if(!prepared.eligible){status.textContent='Maths Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             if(!prepared.eligible){status.textContent='Maths Recovery: '+recoveryHoldMessage(prepared.reason);start.disabled=false;return}
              location.assign(mathsRecoveryHref(date));
            }catch{status.textContent='Could not verify the original Maths assignment. Your saved progress is retained.';start.disabled=false}
          });item.append(start);
@@ -490,11 +500,11 @@ function mount(){
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
              const prepared=await withV3RecoveryWriteLock(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
-             if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             if(!prepared.eligible){status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;return}
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
              if(score.eligible&&score.exhausted){
                const extension=await withV3RecoveryWriteLock(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
-               if(!extension.eligible){status.textContent='Recovery unavailable: '+extension.reason;start.disabled=false;return}
+               if(!extension.eligible){status.textContent=recoveryHoldMessage(extension.reason);start.disabled=false;return}
              }
              location.assign(vocabRecoveryHref(date,subject));
            }catch(error){status.textContent='Vocabulary could not load or save. Retry; your original progress is kept.';start.disabled=false}
@@ -519,7 +529,7 @@ function mount(){
                    try{
                      const extend=dynamicRecoveryTask(task)?extendV3PracticeRecovery:extendPinnedV3Recovery;
                      const result=await withV3RecoveryWriteLock(()=>extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
-                     if(!result.eligible){status.textContent='Recovery unavailable: '+result.reason;retry.disabled=false;return}
+                     if(!result.eligible){status.textContent=recoveryHoldMessage(result.reason);retry.disabled=false;return}
                      host.dataset.signature='';mount();
                    }catch{status.textContent='Could not save additional questions. Original answers retained.';retry.disabled=false}
                  });item.append(retry);
@@ -528,7 +538,7 @@ function mount(){
              return;
            }
            const dynamic=dynamicRecoveryTask(task),preview=dynamic?planV3PracticeRecovery(input):planPinnedV3Recovery(input);
-           if(!preview.eligible){status.textContent='Recovery unavailable: '+preview.reason;return}
+           if(!preview.eligible){status.textContent=recoveryHoldMessage(preview.reason);return}
            status.textContent=preview.remainingCredit+' missing correct answers + 5 extra practice questions';
            const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
            start.addEventListener('click',async()=>{
@@ -536,7 +546,7 @@ function mount(){
              try{
                const prepare=dynamic?prepareV3PracticeRecovery:preparePinnedV3Recovery;
                const prepared=await withV3RecoveryWriteLock(()=>prepare({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
-               if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+               if(!prepared.eligible){status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;return}
                host.dataset.signature='';mount();
              }catch{status.textContent='Recovery storage unavailable. Saved progress retained.';start.disabled=false}
            });item.append(start);
