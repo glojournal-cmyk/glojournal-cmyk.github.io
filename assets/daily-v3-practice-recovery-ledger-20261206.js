@@ -31,7 +31,7 @@ function validate(record,{state={},date,today,taskId}){
   const mode=new URL(task.href,'https://local.invalid').searchParams.get('mode');
   if(record.href!==task.href||!p||p.date!==date||p.today!==record.createdOn||p.taskId!==taskId||p.subject!==topic.subject||p.year!==Number(topic.year)||p.topicId!==topic.topicId||
     p.mode!==mode||p.target!==Number(task.target)||p.originalCorrect!==proof.originalCorrect||p.remainingCredit!==p.target-proof.originalCorrect||p.extraItems!==5||
-    !Array.isArray(p.items)||p.items.length!==p.remainingCredit+5)return fail('original-practice-assignment-changed');
+    !Array.isArray(p.items)||p.items.length<p.remainingCredit+5)return fail('original-practice-assignment-changed');
   const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
   const attempted=new Set(),correct=new Set(),ids=new Set(),concepts=new Set();
   for(const e of originalJournal){
@@ -40,12 +40,16 @@ function validate(record,{state={},date,today,taskId}){
    if(e.dailyTaskId===taskId&&e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true)correct.add(c);
   }
   if(JSON.stringify([...correct].sort())!==JSON.stringify(p.originalConcepts))return fail('original-practice-concepts-changed');
+  const initial=p.items.slice(0,p.remainingCredit+5),retries=p.items.slice(initial.length);
+  if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||londonDay(q.allocatedAt)===null||
+    ![1,2].includes(age(londonDay(q.allocatedAt),date))||londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))
+   return fail('invalid-retry-allocation-time');
   for(const q of p.items){
    if(!q||q.subject!==p.subject||q.year!==p.year||q.topicId!==p.topicId||byId.get(q.questionId)!==q.conceptId||
     ids.has(q.questionId)||concepts.has(q.conceptId)||attempted.has(q.conceptId)||!['missing-credit','extra-practice'].includes(q.purpose))return fail('invalid-saved-practice-item');
    ids.add(q.questionId);concepts.add(q.conceptId);
   }
-  if(p.items.filter(q=>q.purpose==='missing-credit').length!==p.remainingCredit||p.items.filter(q=>q.purpose==='extra-practice').length!==5)return fail('invalid-saved-practice-quota');
+  if(initial.filter(q=>q.purpose==='missing-credit').length!==p.remainingCredit||initial.filter(q=>q.purpose==='extra-practice').length!==5)return fail('invalid-saved-practice-quota');
   return {eligible:true,record:clone(record)};
  }catch{return fail('invalid-saved-practice-plan')}
 }
@@ -82,16 +86,16 @@ export function scoreV3PracticeRecovery(input={}){
   const c=byId.get(baseId(e.questionId));if(!c)continue;
   if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(c);continue}
   const q=pins.get(baseId(e.questionId));
-  if(!q||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.mode!==p.mode||typeof e.correct!=='boolean'||!e.attemptId)continue;
+  if(!q||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.mode!==p.mode||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
   const prior=first.get(c);
   if(!prior||mark.time<prior.time)first.set(c,mark);
   else if(mark.time===prior.time&&(mark.id!==prior.id||mark.correct!==prior.correct||mark.independent!==prior.independent))first.set(c,{time:mark.time,correct:false,independent:false,id:null});
  }
- for(const c of conflicts)first.delete(c);
- const recoveryCorrect=p.items.filter(q=>q.purpose==='missing-credit'&&first.get(q.conceptId)?.correct).length;
- const progress=p.originalCorrect+recoveryCorrect,extraSubmitted=p.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.conceptId)?.independent).length;
+ for(const c of conflicts)first.set(c,{correct:false,independent:false,conflict:true});
+ const recoveryCorrect=Math.min(p.remainingCredit,p.items.filter(q=>q.purpose==='missing-credit'&&first.get(q.conceptId)?.correct).length);
+ const progress=p.originalCorrect+recoveryCorrect,extraSubmitted=Math.min(5,p.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.conceptId)?.independent).length);
  const remainingItems=p.items.filter(q=>!first.has(q.conceptId)).map(q=>q.questionId);
  const complete=progress===p.target&&extraSubmitted===5;
  return {eligible:true,record,progress,target:p.target,recoveryCorrect,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length,masteryAwarded:false};
@@ -113,4 +117,48 @@ export function reconcileV3PracticeRecoveryHistory({state={},history=state.daily
   next={...next,[date]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
  }
  return next;
+}
+
+// Append fresh, independently approved concepts ONLY after every previously
+// assigned item has a first mark (or a conflicting credit that blocks it).
+// Never erase the original allocation or change a marked answer. A retry
+// fills only the remaining deficits; the five extras are not credit.
+export function extendV3PracticeRecovery(input={}){
+ const {state={},date,today,taskId,storage,now}=input;
+ if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ const score=scoreV3PracticeRecovery(input);
+ if(!score.eligible)return score;
+ if(score.complete)return fail('already-complete');
+ if(!score.exhausted)return fail('finish-current-allocation-first');
+ const all=read(storage),pinned=read(storage,V3_PINNED_RECOVERY_KEY);
+ if(!all||!pinned)return fail('practice-plan-storage-unavailable');
+ const record=score.record,p=record.allocation;
+ const topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===p.topicId&&t.subject===p.subject&&Number(t.year)===p.year);
+ const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
+ const used=new Set(p.items.map(q=>q.conceptId));
+ for(const e of state.formalAttemptLog||[]){
+  if(e?.formal!==true||e.repair===true||e.subject!==p.subject||e.topicId!==p.topicId||e.day<date||e.day>today||londonDay(e.at)!==e.day)continue;
+  const c=byId.get(baseId(e.questionId));if(c)used.add(c);
+ }
+ const others=[...(state.daily||[]),...Object.entries(state.dailyLog||{}).filter(([d])=>d>=date&&d<=today).flatMap(([,row])=>row?.tasks||[])];
+ for(const t of others){
+  for(const id of [...(t?.approvedQuestionIds||[]),...['latin','french'].flatMap(s=>t?.languageSplit?.[s]?.approvedQuestionIds||[])]){const c=byId.get(id);if(c)used.add(c)}
+ }
+ for(const other of [...Object.values(all),...Object.values(pinned)]){
+  if(!dayOk(other?.date)||Math.abs(age(other.date,date))>2)continue;
+  for(const q of other.allocation?.items||[]){const c=byId.get(q.questionId);if(c)used.add(c)}
+ }
+ const missing=p.target-score.progress,extras=5-score.extraSubmitted;
+ const available=topic.concepts.filter(g=>!used.has(g.conceptId));
+ if(available.length<missing+extras)return fail('insufficient-fresh-approved-retry-supply');
+ const additions=available.slice(0,missing+extras).map((g,i)=>({
+  questionId:g.ids[0],conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,
+  purpose:i<missing?'missing-credit':'extra-practice',allocatedAt:now
+ }));
+ const next={...record,allocation:{...p,items:[...p.items,...additions]}};
+ const verified=validate(next,input);if(!verified.eligible)return verified;
+ const payload=JSON.stringify({...all,[key(date,taskId)]:next});
+ try{storage.setItem(V3_PRACTICE_RECOVERY_KEY,payload);if(storage.getItem(V3_PRACTICE_RECOVERY_KEY)!==payload)return fail('practice-retry-write-not-verified')}
+ catch{return fail('practice-retry-write-failed')}
+ return {...verified,added:additions.length};
 }
