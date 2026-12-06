@@ -1,7 +1,7 @@
 {
   "release": "HOLD",
   "mode": "ISOLATED_REAL_MICROGRAPH_CANDIDATE_DRAFT",
-  "notes": "Three non-MC candidates from two genuine photos. Two root-tip questions deliberately share the same concept ID. Cell wall proposal without an arrow omitted as redundant. No new independent skills credited until comparison with existing bank. Root-tip classroom scope remains unverified. Asset paths are intended, not yet usable until exact image is staged and inspected.",
+  "notes": "Three non-MC candidates from two genuine photos. Annotated previews inspected from successful CI artifacts, and byte-derived SVG wrappers staged. Root-tip variants share one concept ID. No new independent skill credit, taught verification, independent approval, browser or iPad acceptance. All remain HOLD.",
   "rows": [
     {
       "sourceBankBlob": "6f1336dfaaf7bd21ddcb43d1604ce9a1246f8912",
@@ -9,7 +9,7 @@
       "license": "CC BY 2.0",
       "credit": "loganrickert",
       "assetId": "onion-epidermis-155",
-      "assetStatus": "PENDING_REPOSITORY_ASSET_AND_RENDER_REVIEW",
+      "assetStatus": "STAGED_EMBEDDED_JPEG_PENDING_REPOSITORY_QA",
       "visualRequired": true,
       "semanticDedupPending": true,
       "academicQA": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SIGNOFF",
@@ -60,7 +60,15 @@
         },
         "preview": true,
         "ordinary": true
-      }
+      },
+      "annotatedSha256": "e67ac4b0c670e9b73ed205f9a13095be37b30b47e5a84358e73edceae47537a8",
+      "size": [
+        960,
+        775
+      ],
+      "visualReview": "AUTHOR_PREVIEW_INSPECTED",
+      "visualObservation": "Arrow A terminates on the dark double boundary between adjoining elongated epidermal cells.",
+      "sourceScope": "RP1_AND_CELL_STRUCTURE_SOURCE_SUPPORTED"
     },
     {
       "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
@@ -68,7 +76,7 @@
       "license": "CC0 1.0",
       "credit": "Berkshire Community College Bioscience Image Library",
       "assetId": "onion-root-tip-23581049708",
-      "assetStatus": "PENDING_REPOSITORY_ASSET_AND_RENDER_REVIEW",
+      "assetStatus": "STAGED_EMBEDDED_JPEG_PENDING_REPOSITORY_QA",
       "visualRequired": true,
       "semanticDedupPending": true,
       "academicQA": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SIGNOFF",
@@ -118,7 +126,15 @@
         },
         "preview": true,
         "ordinary": true
-      }
+      },
+      "annotatedSha256": "8bbd39b54f6dfc9845cac8a5660f061a9025e9967406a389e88d6ee3c78f8e40",
+      "size": [
+        960,
+        596
+      ],
+      "visualReview": "AUTHOR_PREVIEW_INSPECTED",
+      "visualObservation": "A terminates in conspicuous condensed red-purple chromosome material; B terminates in a rounded dark nuclear region.",
+      "sourceScope": "MITOSIS_CLASSROOM_SOURCE_PENDING"
     },
     {
       "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
@@ -126,7 +142,7 @@
       "license": "CC0 1.0",
       "credit": "Berkshire Community College Bioscience Image Library",
       "assetId": "onion-root-tip-23581049708",
-      "assetStatus": "PENDING_REPOSITORY_ASSET_AND_RENDER_REVIEW",
+      "assetStatus": "STAGED_EMBEDDED_JPEG_PENDING_REPOSITORY_QA",
       "visualRequired": true,
       "semanticDedupPending": true,
       "academicQA": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SIGNOFF",
@@ -175,7 +191,15 @@
         },
         "preview": true,
         "ordinary": true
-      }
+      },
+      "annotatedSha256": "8bbd39b54f6dfc9845cac8a5660f061a9025e9967406a389e88d6ee3c78f8e40",
+      "size": [
+        960,
+        596
+      ],
+      "visualReview": "AUTHOR_PREVIEW_INSPECTED",
+      "visualObservation": "A terminates in conspicuous condensed red-purple chromosome material; B terminates in a rounded dark nuclear region.",
+      "sourceScope": "MITOSIS_CLASSROOM_SOURCE_PENDING"
     }
   ]
 }
