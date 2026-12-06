@@ -265,6 +265,71 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
  }finally{await context.close()}
 }
 
+
+async function checkV3MathsRecovery(browser,engine){
+ const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London"});
+ const date="2026-12-06",today="2026-12-07";
+ let page=await context.newPage();const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+ try{
+  await page.goto(origin+"/",{waitUntil:"networkidle"});
+  await page.waitForFunction(day=>{
+   const st=window.__luxStore?.getState();
+   return window.__luxAppReady===true&&st?.today===day&&st.daily?.length===11&&st.daily.every(t=>t.planDate===day);
+  },today,{timeout:60000});
+  const initial=await page.evaluate(async({date,today})=>{
+   const {assignment,releaseForDay,releasedMathsTask}=await import("/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206");
+   const store=window.__luxStore,state=store.getState(),keys=assignment(date);
+   const marks=keys.slice(0,5).map(([questionId,key],i)=>({
+    questionId,selectedOptionId:i===0?(key==='A'?'B':'A'):key,correct:i!==0,day:date,at:date+"T12:00:00Z",
+    attemptId:"maths-daily:"+date+":"+questionId,subject:"maths",year:9,dailyTaskId:"maths-daily",bankVersion:releaseForDay(date),
+    formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,recoveryFor:null
+   }));
+   const task=releasedMathsTask(date,marks);
+   store.setState({formalAttemptLog:[...(state.formalAttemptLog||[]),...marks],dailyLog:{...state.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
+   return {keys,daily:state.daily.map(t=>[t.id,t.progress,t.done]),xp:state.xp,mp:state.mp};
+  },{date,today});
+  await openRecovery(page);await page.locator("#lux-recovery-date").selectOption(date);
+  await page.getByRole("button",{name:"Prepare or continue Maths Recovery",exact:true}).click();
+  await page.waitForURL(url=>url.pathname.includes("/maths/higher-practice")&&url.searchParams.get("v3recovery")==="1",{timeout:60000});
+  const href=await page.evaluate(()=>location.pathname+location.search);
+  const card=()=>page.locator("#questions article:visible");
+  await card().waitFor({state:"visible",timeout:60000});
+  const plan=await page.evaluate(date=>JSON.parse(localStorage.getItem("lux-v3-maths-recovery-plans-v1"))[date],date);
+  const items=[...initial.keys.slice(5).map(([questionId,key])=>({questionId,key})),...plan.extra];
+  assert.equal(items.length,10);assert.equal(plan.extra.length,5);
+  for(let i=0;i<items.length;i++){
+   const q=items[i];await card().waitFor({state:"visible",timeout:30000});
+   assert.equal(await card().getAttribute("data-question"),q.questionId);
+   assert.equal(await card().locator("[data-choice]").count(),6);
+   await card().locator('[data-choice="'+q.key+'"]').click();
+   await card().getByText("Correct. First answer saved.",{exact:true}).waitFor({state:"visible",timeout:30000});
+   await card().getByRole("heading",{name:"Worked solution"}).waitFor({state:"visible"});
+   if(i===3){
+    await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
+    await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));await page.goto(origin+href,{waitUntil:"networkidle"});
+   }else await page.getByRole("button",{name:"Continue",exact:true}).click();
+  }
+  await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
+  await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));await page.goto(origin+href,{waitUntil:"networkidle"});
+  await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  const after=await page.evaluate(async date=>{
+   const {C:store}=await import("/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b");
+   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
+   const state=store.getState(),journal=await readMarkedAnswers();
+   return {daily:state.daily.map(t=>[t.id,t.progress,t.done]),xp:state.xp,mp:state.mp,
+    task:state.dailyLog[date].tasks.find(t=>t.id==="maths-daily"),marks:journal.filter(e=>e.recoveryFor===date&&e.dailyTaskId==="maths-daily")};
+  },date);
+  assert.deepEqual({daily:after.daily,xp:after.xp,mp:after.mp},{daily:initial.daily,xp:initial.xp,mp:initial.mp});
+  assert.equal(after.task.done,true);assert.equal(after.task.v3RecoveryMathsCorrect,9);assert.equal(after.task.v3RecoveryExtraSubmitted,5);
+  assert.equal(after.marks.length,10);assert.equal(new Set(after.marks.map(e=>e.attemptId)).size,10);
+  assert.deepEqual(errors,[]);
+  console.log("V3_MATHS_RECOVERY_ROUTE_PASS "+engine.name()+" released A-F first answers, worked solution, reopen and 9/10 plus 5");
+ }finally{await context.close()}
+}
+
 try{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
@@ -332,6 +397,7 @@ try{
    await checkPinnedV3Recovery(browser,engine);
    await checkV3VocabularyRecovery(browser,engine,'french');
    await checkV3VocabularyRecovery(browser,engine,'latin');
+   await checkV3MathsRecovery(browser,engine);
   }finally{await browser.close()}
  }
 }finally{await new Promise(resolve=>server.close(resolve))}
