@@ -1,0 +1,94 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_REPAIR",
+  "notes": "Correct scientific term; exact school classroom source remains unverified. Do not admit merely because marker passes.",
+  "rows": [
+    {
+      "topicId": "phys-y9-p2",
+      "sourceBankBlob": "51770bc54024d07e86bb4d1335820ab1af726f6e",
+      "sourceQuestion": {
+        "id": "phys-y9-p2-parallax-error-742e1f2661-typed",
+        "conceptId": "phys-y9-p2-parallax-error-742e1f2661-concept",
+        "topicId": "phys-y9-p2",
+        "topic": "Density and Required Practical 5",
+        "format": "typed_exact",
+        "prompt": "Name the physics term or rule described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "parallax error"
+          ]
+        },
+        "stimulus": {
+          "text": "a reading error caused by viewing a scale from an angle"
+        },
+        "feedback": {
+          "short": "a reading error caused by viewing a scale from an angle",
+          "steps": [
+            "Key idea: parallax error.",
+            "a reading error caused by viewing a scale from an angle",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: parallax error"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "parallax error → a reading error caused by viewing a scale from an angle"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "phys-y9-p2-parallax-error-742e1f2661-typed",
+        "conceptId": "phys-y9-p2-parallax-error-742e1f2661-concept",
+        "topicId": "phys-y9-p2",
+        "topic": "Density and Required Practical 5",
+        "format": "typed_exact",
+        "prompt": "A student reads a measuring-cylinder scale while looking at it from above rather than at eye level. Name the type of reading error that can result.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "parallax",
+            "parallax error"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Parallax is an apparent change in the reading caused by viewing the scale from a different angle.",
+          "steps": [
+            "Read the scale at eye level to reduce parallax."
+          ],
+          "commonError": "A zero error is an instrument offset, not an error caused by viewing angle.",
+          "remember": "Parallax: apparent displacement due to viewing angle."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise term."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "zero error",
+        "random error",
+        "systematic error",
+        "meniscus",
+        "resolution",
+        "not parallax"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    }
+  ]
+}
