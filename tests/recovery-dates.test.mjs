@@ -641,3 +641,22 @@ test('dynamic practice fixed plan excludes historical wrong concepts, rejects du
  const raw=JSON.parse(f.data.get(V3_PRACTICE_RECOVERY_KEY));raw[v3Date+'|year9-light'].allocation.items[0].conceptId='bad';
  f.data.set(V3_PRACTICE_RECOVERY_KEY,JSON.stringify(raw));assert.equal(f.score().eligible,false);
 });
+
+
+test('shared Recovery route and mark bridge respect dynamic Year 9 Light target, original mode and extra practice',async()=>{
+ const f=realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard'),p=f.prepare();assert.equal(p.eligible,true);
+ const links=pinnedV3RecoveryLinks(f.input);assert.equal(links.eligible,true);assert.equal(links.target,15);
+ const link=links.sections[0],items=p.record.allocation.items;
+ const questions=items.map(q=>({id:q.questionId,topicId:q.topicId,format:'typed_exact',formal:true,answer:{accepted:['correct']}}));
+ const search='?'+link.href.split('?')[1],store={getState:()=>f.state,setState:patch=>Object.assign(f.state,patch)},durable=new Map();
+ const args={...f.input,store,subject:link.subject,search,questions,now:v3Today+'T10:00:00Z',answer:'correct',
+  markQuestion:(q,answer)=>({ok:answer==='correct',model:'correct'}),saveFirstAnswer:async e=>{if(!durable.has(e.attemptId))durable.set(e.attemptId,e);return durable.get(e.attemptId)},
+  mergeEvidence:(rows,extra)=>[...rows,...extra.filter(e=>!rows.some(r=>r.attemptId===e.attemptId))]};
+ assert.equal(pinnedV3RecoverySession({...args,search:search.replace('mode=standard','mode=quick')}).eligible,false);
+ for(let i=0;i<items.length;i++){
+  const result=await submitPinnedV3Recovery({...args,questionId:items[i].questionId,answer:items[i].purpose==='extra-practice'?'wrong':'correct'});
+  assert.equal(result.saved,true);assert.equal(result.complete,i===items.length-1);
+ }
+ assert.equal(f.state.dailyLog[v3Date].tasks[0].progress,15);assert.equal(f.state.dailyLog[v3Date].tasks[0].done,true);
+ assert.equal(f.state.daily[0].progress,4);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);assert.equal(durable.size,20);
+});
