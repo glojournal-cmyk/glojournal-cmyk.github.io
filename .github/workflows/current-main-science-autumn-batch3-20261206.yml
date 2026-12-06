@@ -1,0 +1,45 @@
+name: Autumn Biology source review batch 3 and answer repairs
+on:
+  push:
+    branches: [audit/daily-coverage-current-main-20261205]
+    paths:
+      - 'qa-staging/science-autumn-item-source-review-batch3-20261206.json'
+      - 'qa-staging/science-autumn-answer-repairs-batch2-20261206.json'
+      - 'scripts/audit-science-autumn-item-source-review-batch3-20261206.mjs'
+      - 'scripts/audit-science-autumn-answer-repairs-batch2-20261206.mjs'
+      - '.github/workflows/current-main-science-autumn-batch3-20261206.yml'
+permissions:
+  contents: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-current-main-y9-balanced-candidates-20261205.mjs
+      - run: node scripts/audit-current-main-science-candidate-batch2-20261205.mjs
+      - run: node scripts/audit-current-main-science-school-20261205.mjs
+      - run: node scripts/audit-current-main-science-new-draft-batch1-20261205.mjs
+      - run: node scripts/audit-current-main-science-new-draft-batch2-20261205.mjs
+      - run: node scripts/audit-current-main-science-new-draft-batch3-20261205.mjs
+      - run: python3 scripts/audit-science-figure-geometry-20261205.py
+      - run: node scripts/audit-current-main-science-visual-repair-20261205.mjs
+      - run: node scripts/audit-current-main-science-gap-20261206.mjs
+      - run: node scripts/audit-current-main-science-consolidated-supply-20261206.mjs
+      - run: node scripts/audit-science-semantic-triage-20261206.mjs
+      - run: node scripts/audit-science-semantic-gap-round2-20261206.mjs
+      - run: node scripts/audit-science-semantic-triage-round2-20261206.mjs
+      - run: node scripts/audit-science-tgs-scope-20261206.mjs
+      - run: node scripts/audit-science-autumn-item-source-review-20261206.mjs
+      - run: node scripts/audit-science-autumn-answer-repairs-20261206.mjs
+      - run: node scripts/audit-science-autumn-item-source-review-batch2-20261206.mjs
+      - run: node scripts/audit-science-autumn-answer-repairs-batch2-20261206.mjs
+      - run: node scripts/audit-science-autumn-item-source-review-batch3-20261206.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: science-autumn-batch3-evidence
+          path: test-results/*.json
