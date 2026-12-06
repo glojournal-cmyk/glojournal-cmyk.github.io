@@ -1,0 +1,58 @@
+// The immutable first-answer identities used by Maths and V3 Recovery.
+// Backup merge must never choose the later/correct answer on a conflict.
+const prefixes=['v3-pinned-recovery:','maths-recovery:','maths-recovery-extra:','maths-daily:'];
+export const protectedFirstAnswer=e=>typeof e?.attemptId==='string'&&prefixes.some(p=>e.attemptId.startsWith(p));
+const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
+const fields=['attemptId','questionId','at','day','recoveryFor','dailyTaskId','subject','year','topicId','mode','format','vocabConcept','bankVersion','selectedOptionId','correct','formal','repair','assisted','hintUsed','scaffolded','dailyVocab'];
+function normalize(e){
+ if(!protectedFirstAnswer(e)||!day(e.day)||typeof e.at!=='string'||!Number.isFinite(Date.parse(e.at))||
+  typeof e.questionId!=='string'||!e.questionId||typeof e.correct!=='boolean'||e.formal!==true||
+  e.repair===true||e.assisted===true||e.hintUsed===true||e.scaffolded===true||e.dailyVocab)
+  throw Error('Invalid protected first-answer record');
+ const id=e.attemptId,prefix=id.split(':')[0],maths=prefix!=='v3-pinned-recovery',recovery=prefix!=='maths-daily';
+ if(recovery&&(!day(e.recoveryFor)||![86400000,172800000].includes(Date.parse(e.day+'T12:00:00Z')-Date.parse(e.recoveryFor+'T12:00:00Z'))))
+  throw Error('Invalid protected Recovery date');
+ if(!recovery&&e.recoveryFor)throw Error('Invalid ordinary Maths date');
+ if(maths){
+  if(e.subject!=='maths'||e.year!==9||e.dailyTaskId!=='maths-daily'||typeof e.bankVersion!=='string'||!e.bankVersion||
+    !/^[A-F]$/.test(e.selectedOptionId||'')||id!==[prefix,recovery?e.recoveryFor:e.day,e.questionId].join(':'))
+   throw Error('Invalid protected Maths answer');
+ }else if(!['latin','french','biology','chemistry','physics'].includes(e.subject)||![8,9].includes(e.year)||
+   !['french-vocab','latin-vocab','languages-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(e.dailyTaskId)||
+   !e.topicId||!e.mode||id!==[prefix,e.recoveryFor,e.dailyTaskId,e.questionId].join(':'))
+  throw Error('Invalid protected Recovery answer');
+ const out={};
+ for(const k of fields)if(e[k]!=null)out[k]=e[k];
+ for(const k of ['repair','assisted','hintUsed','scaffolded'])out[k]=false;
+ return out;
+}
+export function combineProtectedFirstAnswers(...sources){
+ const rows=new Map();
+ for(const source of sources){
+  if(source==null)continue;
+  if(!Array.isArray(source))throw Error('Invalid protected answer collection');
+  for(const e of source){
+   if(!protectedFirstAnswer(e))continue;
+   const clean=normalize(e),prior=rows.get(clean.attemptId);
+   if(prior&&JSON.stringify(prior)!==JSON.stringify(clean))throw Error('Conflicting first answer: '+clean.attemptId);
+   if(!prior)rows.set(clean.attemptId,clean);
+  }
+ }
+ return [...rows.values()].sort((a,b)=>a.at.localeCompare(b.at)||a.attemptId.localeCompare(b.attemptId));
+}
+export function firstAnswerBackup(rows){
+ return {version:1,answers:combineProtectedFirstAnswers(rows)};
+}
+export function readFirstAnswerBackup(payload){
+ if(payload==null)return [];
+ if(payload.version!==1||!Array.isArray(payload.answers)||payload.answers.some(e=>!protectedFirstAnswer(e)))
+  throw Error('Invalid first-answer backup');
+ return combineProtectedFirstAnswers(payload.answers);
+}
+// Keep non-protected history intact. Protected IDs have precisely one
+// answer. Never sum or alter reward balances.
+export function mergeProtectedIntoHistory(history,...sources){
+ const base=Array.isArray(history)?history:[];
+ const protectedRows=combineProtectedFirstAnswers(base,...sources);
+ return [...base.filter(e=>!protectedFirstAnswer(e)),...protectedRows].sort((a,b)=>String(a?.at||'').localeCompare(String(b?.at||'')));
+}
