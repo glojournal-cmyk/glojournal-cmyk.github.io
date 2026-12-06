@@ -7,7 +7,7 @@ import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-s
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1";
 import {saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
-import {recordRecoveryAnswer,canRecover,reconcileRecoveredTaskHistory,prepareUnopenedRecovery,UNOPENED_FALLBACK_TASKS,RECOVERY_IDS,matchesAssignedPracticeEvidence} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1";
+import {V3_RECOVERY_START,recordRecoveryAnswer,canRecover,reconcileRecoveredTaskHistory,prepareUnopenedRecovery,UNOPENED_FALLBACK_TASKS,RECOVERY_IDS,matchesAssignedPracticeEvidence} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1";
 import {applyRecoveryReceipts, saveRecoveryReceipt} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {curriculumRank,curriculumTopics,curriculumFrontier,curriculumAssignment,curriculumHref,creditCurriculumAttempt} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-20261018.js?v=20261023-mastery-count20-v1";
@@ -4009,12 +4009,17 @@ function mountDailyRecord() {
           const recoveryTasks = fallback
             ? (unopenedPlan(state,day)||(day<"2026-10-19"?UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({id,title,target,progress:0,done:false,recoveryFallback:true})):[]))
             : row.tasks;
-          if (fallback) {
+          const v3Unavailable=row?.tasks?.some(t=>t.dailyV3===true)||(!row?.tasks?.length&&day>=V3_RECOVERY_START);
+          if(v3Unavailable){
+            const hint=document.createElement("p");
+            hint.textContent="Daily V3 Recovery is not available yet. Your saved answers are retained; do not repeat this task for Recovery credit.";
+            detail.append(hint);
+          }else if (fallback) {
             const hint=document.createElement("p");
             hint.textContent="Recovery replacement plan · 10 tasks. This does not claim you opened the app that day.";
             detail.append(hint);
           }
-          for (const task of recoveryTasks) {
+          for (const task of v3Unavailable?[]:recoveryTasks) {
             if (!RECOVERY_IDS.has(task.id) || task.done || Number(task.progress)>=Number(task.target)) continue;
             const vocabSubject=task.id==="french-vocab"?"french":task.id==="latin-vocab"?"latin":null;
             if (vocabSubject && !fallback) {
