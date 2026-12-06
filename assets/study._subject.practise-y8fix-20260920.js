@@ -1,4 +1,4 @@
-import {recoveryCorrectCount} from './recovery-task-ledger-20261017.js';
+import {v3RecoveryPending,recoveryCorrectCount} from './recovery-task-ledger-20261017.js';
 import {loadFrenchRecoveryBank} from './french-recovery-bank-20261129.js';
 import {otherYear8DailyReservations,excludeOtherYear8Reservations} from './daily-question-reservations-20261101.js?v=20261101-reservations1';
 import {selectUnfinishedDailyQuestions} from './daily-unfinished-retry-20261025.js?v=20261026-bio-year9-savefix2';
@@ -241,6 +241,10 @@ const G=[{id:`quick`,label:`Quick 5`,hint:`Warm-up`},{id:`standard`,label:`Stand
   detail:`Available previous mistakes are assigned for revision.`
  })});
 },[E,dailyLocked,canonicalTask,V,loadedReview,I,z,assignment,A,R,e]);
+if(v3RecoveryPending(historyPlan,dailyParams.get('recover')))
+ return (0,T.jsxs)(x,{className:'p-6 space-y-3',children:[
+   (0,T.jsx)('p',{role:'status',children:'Daily V3 Recovery is not yet available for this date. Your saved progress is kept.'}),
+   (0,T.jsx)('a',{href:'/',className:'btn-primary',children:'Return home'})]});
 if(biologyRecoveryKey&&failedBank===biologyRecoveryKey)
  return (0,T.jsxs)(x,{className:'p-6',children:[
    (0,T.jsx)('p',{role:'status',children:V?'Loading your assigned Biology questions…':'The assigned Biology questions could not load. Your saved answers are kept.'}),
