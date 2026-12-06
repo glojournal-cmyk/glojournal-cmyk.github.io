@@ -310,7 +310,9 @@ async function checkPortableRecoveryBackup(browser,engine){
   await to.locator("#daily-backup-file").setInputFiles({name:"portable-recovery.json",mimeType:"application/json",buffer:Buffer.from(exported.data)});
   await to.locator("#daily-restore-apply").waitFor({state:"attached",timeout:30000});
   await to.waitForFunction(()=>document.getElementById("daily-restore-preview")?.hidden===false);
-  await to.evaluate(()=>document.getElementById("daily-restore-apply").click());
+  // Import itself reloads Home after verifying both stores. Wait for that
+  // navigation before inspecting evidence or forcing a second reload.
+  await Promise.all([to.waitForNavigation({waitUntil:"load",timeout:60000}),to.evaluate(()=>document.getElementById("daily-restore-apply").click())]);
   await to.waitForFunction(async({date,attemptId})=>{
    const {readProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
    return window.__luxAppReady===true&&!!window.__luxStore?.getState().dailyLog?.[date]&&
@@ -326,10 +328,13 @@ async function checkPortableRecoveryBackup(browser,engine){
    const before=JSON.stringify(rows);
    let conflict=false;try{await restoreProtectedFirstAnswers([{...mark,correct:true,selectedOptionId:mark.selectedOptionId==="A"?"B":"A"}])}
    catch{conflict=true}
-   return {eligible:score.eligible,submitted:score.submitted,correct:score.correct,remaining:score.remainingItems?.map(q=>q.questionId),
+   return {eligible:score.eligible,reason:score.reason,submitted:score.submitted,correct:score.correct,remaining:score.remainingItems?.map(q=>q.questionId),
+    originalTask:state.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily'),
+    savedPlan:JSON.parse(localStorage.getItem('lux-v3-maths-recovery-plans-v1')||'{}')[date]||null,
+    mainEvidence:state.formalAttemptLog?.filter(e=>e.attemptId===mark.attemptId),
     complete:score.complete,first:rows.find(e=>e.attemptId===mark.attemptId),conflict,unchanged:before===JSON.stringify(await readProtectedFirstAnswers())};
   },{date,today,mark:exported.mark});
-  assert.equal(restored.eligible,true);assert.equal(restored.submitted,1);assert.equal(restored.correct,0);
+  assert.equal(restored.eligible,true,'Restored Maths Recovery eligibility: '+JSON.stringify(restored));assert.equal(restored.submitted,1);assert.equal(restored.correct,0);
   assert.equal(restored.complete,false);assert.equal(restored.first.correct,false);assert.ok(!restored.remaining.includes(exported.first.questionId));
   assert.equal(restored.conflict,true);assert.equal(restored.unchanged,true);
   console.log("V3_PORTABLE_RECOVERY_BACKUP_PASS "+engine.name()+" real JSON import, independent IndexedDB, first wrong retained and conflict refused");
