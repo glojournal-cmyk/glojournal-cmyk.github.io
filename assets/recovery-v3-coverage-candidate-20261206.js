@@ -37,15 +37,19 @@ function quotas(task,proof){
 // a separate obligation, not a twelfth historical Daily task.
 export function verifyRecoveryCoverage(row,plan,verifiedByTask,reviewedSupply){
  if(!row||row.date!==plan?.date||!Array.isArray(row.tasks)||row.tasks.length!==11||new Set(row.tasks.map(t=>t.id)).size!==11||!ids.every(id=>row.tasks.some(t=>t.id===id&&t.dailyV3===true&&t.target===expected[id]&&(!t.planDate||t.planDate===row.date)))||!verifiedByTask||!(reviewedSupply instanceof Map))return fail('missing-original-v3-assignment');
- const missing=[];
+ const missing=[],originalConcepts=new Set();
  for(const task of row.tasks){
    if(!own(verifiedByTask,task.id))return fail('missing-original-evidence:'+task.id);
    const req=quotas(task,verifiedByTask[task.id]);
    if(!req)return fail('unverified-original-quota:'+task.id);
+   const proof=verifiedByTask[task.id],credited=task.id==='maths-daily'?proof.correct:task.progress;
+   if(!Array.isArray(proof.correctConceptIds)||proof.correctConceptIds.length!==credited||new Set(proof.correctConceptIds).size!==credited||proof.correctConceptIds.some(x=>typeof x!=='string'||!x.trim()))return fail('missing-original-concepts:'+task.id);
+   for(const concept of proof.correctConceptIds)originalConcepts.add(concept);
    if(req.length&&task.supplyBlocked===true)return fail('original-supply-blocked:'+task.id);
    missing.push(...req);
  }
  if(!missing.length)return fail('already-complete');
+ if(!Array.isArray(plan.originalCorrectConceptIds)||plan.originalCorrectConceptIds.length!==originalConcepts.size||new Set(plan.originalCorrectConceptIds).size!==originalConcepts.size||plan.originalCorrectConceptIds.some(x=>!originalConcepts.has(x)))return fail('original-concept-evidence-mismatch');
  const wanted=new Map(missing.map(x=>[x.key,x]));
  wanted.set(EXTRA_ID,{key:EXTRA_ID,taskId:EXTRA_ID,requiredCorrect:5});
  if(!Array.isArray(plan.slots)||plan.slots.length!==wanted.size)return fail('missing-or-extra-slots');
