@@ -1,0 +1,280 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_REPAIR",
+  "rows": [
+    {
+      "topicId": "bio-y9-b2",
+      "sourceBankBlob": "934608bc6904d3450b590d260568ffb8e02155fb",
+      "sourceQuestion": {
+        "id": "bio-y9-b2-specialised-cell-e382763f57-typed",
+        "conceptId": "bio-y9-b2-specialised-cell-e382763f57-concept",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "specialised cell"
+          ]
+        },
+        "stimulus": {
+          "text": "a cell with particular structures that allow it to perform a particular function"
+        },
+        "feedback": {
+          "short": "a cell with particular structures that allow it to perform a particular function",
+          "steps": [
+            "Key idea: specialised cell.",
+            "a cell with particular structures that allow it to perform a particular function",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: specialised cell"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "specialised cell → a cell with particular structures that allow it to perform a particular function"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b2-specialised-cell-e382763f57-typed",
+        "conceptId": "bio-y9-b2-specialised-cell-e382763f57-concept",
+        "topicId": "bio-y9-b2",
+        "topic": "Cell specialisation and differentiation",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "specialised cell",
+            "specialized cell"
+          ]
+        },
+        "stimulus": {
+          "text": "a cell with particular structures that allow it to perform a particular function"
+        },
+        "feedback": {
+          "short": "a cell with particular structures that allow it to perform a particular function",
+          "steps": [
+            "Key idea: specialised cell.",
+            "a cell with particular structures that allow it to perform a particular function",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: specialised cell"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "specialised cell → a cell with particular structures that allow it to perform a particular function"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "stem cell",
+        "unspecialised cell",
+        "unspecialized cell"
+      ],
+      "source": "special",
+      "pages": "3–4",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "bio-y9-b3",
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "sourceQuestion": {
+        "id": "bio-y9-b3-coverslip-c50d9d0723-typed",
+        "conceptId": "bio-y9-b3-coverslip-c50d9d0723-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "coverslip"
+          ]
+        },
+        "stimulus": {
+          "text": "a thin cover lowered carefully onto a specimen to avoid trapping air bubbles"
+        },
+        "feedback": {
+          "short": "a thin cover lowered carefully onto a specimen to avoid trapping air bubbles",
+          "steps": [
+            "Key idea: coverslip.",
+            "a thin cover lowered carefully onto a specimen to avoid trapping air bubbles",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: coverslip"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "coverslip → a thin cover lowered carefully onto a specimen to avoid trapping air bubbles"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b3-coverslip-c50d9d0723-typed",
+        "conceptId": "bio-y9-b3-coverslip-c50d9d0723-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "coverslip",
+            "cover slip",
+            "cover glass"
+          ]
+        },
+        "stimulus": {
+          "text": "a thin cover lowered carefully onto a specimen to avoid trapping air bubbles"
+        },
+        "feedback": {
+          "short": "a thin cover lowered carefully onto a specimen to avoid trapping air bubbles",
+          "steps": [
+            "Key idea: coverslip.",
+            "a thin cover lowered carefully onto a specimen to avoid trapping air bubbles",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: coverslip"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "coverslip → a thin cover lowered carefully onto a specimen to avoid trapping air bubbles"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "slide",
+        "objective lens",
+        "eyepiece"
+      ],
+      "source": "rp1",
+      "pages": "2",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "bio-y9-b3",
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "sourceQuestion": {
+        "id": "bio-y9-b3-resolution-cc67fd4da1-typed",
+        "conceptId": "bio-y9-b3-resolution-cc67fd4da1-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "resolution"
+          ]
+        },
+        "stimulus": {
+          "text": "the ability to distinguish two close points as separate"
+        },
+        "feedback": {
+          "short": "the ability to distinguish two close points as separate",
+          "steps": [
+            "Key idea: resolution.",
+            "the ability to distinguish two close points as separate",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: resolution"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "resolution → the ability to distinguish two close points as separate"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b3-resolution-cc67fd4da1-typed",
+        "conceptId": "bio-y9-b3-resolution-cc67fd4da1-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "resolution",
+            "resolving power"
+          ]
+        },
+        "stimulus": {
+          "text": "the ability to distinguish two close points as separate"
+        },
+        "feedback": {
+          "short": "the ability to distinguish two close points as separate",
+          "steps": [
+            "Key idea: resolution.",
+            "the ability to distinguish two close points as separate",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: resolution"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "resolution → the ability to distinguish two close points as separate"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "magnification",
+        "contrast",
+        "brightness"
+      ],
+      "source": "rp1",
+      "pages": "1",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    }
+  ]
+}
