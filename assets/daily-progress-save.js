@@ -1,12 +1,15 @@
+import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js';
 import {backupPreview} from "./progress-backup-preview-20261004.js?ux=20261013-corrections2";
 import {readBackup,putBackup,migrateOldBackups,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY} from "./backup-vault-20261011.js?v=20261020-quota-retry1&ux=20261013-corrections2";
-import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206a";
-import { assertFullProgressBackup } from "./full-progress-backup-guard-20261023.js";
+import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b";
+import { assertFullProgressBackup,backupDailyPlanReady } from "./full-progress-backup-guard-20261023.js";
 import {prepareLatest30DayExport} from "./latest-30-day-export-20261023.js?v=1";
 import {assessImport,mergeImportProgress} from "./backup-import-safety-20261023.js";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
 import {requestJsonDownload,nextAutoBackupDelay,verifiedDailyDone} from "./backup-download-reliable-20261023.js";
 
+import {readProtectedFirstAnswers,restoreProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
+import {readFirstAnswerBackup,firstAnswerBackup,combineProtectedFirstAnswers,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js";
 const SNAPSHOT_KEY = "lux-daily-manual-backup-v1";
 const AUTO_KEY = "lux-progress-auto-v1";
 const BEFORE_RESTORE_KEY = "lux-progress-before-restore-v1";
@@ -272,10 +275,28 @@ async function refreshCopies(){
  }
 }
 async function restore(data, name, externalSafetyConfirmed=false) {
-  const live=store.getState();
-  let plan;
-  try {plan=mergeImportProgress(JSON.parse(data),live,mergeDailyHistory);}
-  catch(error) {return status("Import failed: "+(error?.message||"Unreadable JSON"),"error");}
+  // Imports carrying Recovery allocations use the same lock as the plan
+  // creation/retry UI. Keep the lock through the safety copy, linked writes
+  // and protected answer journal verification. Legacy imports contain no
+  // Recovery plan maps and do not need this particular lock.
+  let linked=false;
+  try{linked=JSON.parse(data)?.v3RecoveryPlans!=null}catch{}
+  if(!linked)return restoreUnlocked(data,name,externalSafetyConfirmed);
+  const outcome=await withV3RecoveryWriteLock(()=>restoreUnlocked(data,name,externalSafetyConfirmed));
+  if(outcome?.eligible===false)return status("Import blocked: "+outcome.reason+". Close the other active Recovery window or retry in a supported browser. Existing progress retained.","error");
+}
+async function restoreUnlocked(data, name, externalSafetyConfirmed=false) {
+  let live=store.getState();
+  let plan,firstRows;
+  try {
+    const incoming=JSON.parse(data),archived=await readProtectedFirstAnswers();
+    live=store.getState();
+    firstRows=combineProtectedFirstAnswers(live.formalAttemptLog,archived,incoming.state?.formalAttemptLog,readFirstAnswerBackup(incoming.firstAnswerBackup));
+    plan=mergeImportProgress(incoming,live,mergeDailyHistory);
+    plan.backup.state={...plan.backup.state,formalAttemptLog:mergeProtectedIntoHistory(plan.backup.state.formalAttemptLog,firstRows)};
+    plan.backup.firstAnswerBackup=firstAnswerBackup(firstRows);
+  }
+  catch(error) {return status("Import failed: "+(error?.message||"Unreadable JSON")+". Existing first answers retained.","error");}
   const {backup,report}=plan;
   const text=report.legacy ? " This is a legacy PARTIAL backup: it cannot bring back missing dated study evidence." : "";
   if(!confirm("Import "+name+" and safely combine learning progress? Existing saved completion dates and higher XP are preserved."+text))return;
@@ -283,11 +304,11 @@ async function restore(data, name, externalSafetyConfirmed=false) {
     // An existing learner's progress ALWAYS needs a verified safety copy.
     let currentData;
     try {
-      currentData=live.exportProgress();
+      currentData=await prepareLatest30DayExport(()=>store.getState(),()=>store.getState().exportProgress(),{isHydrated:()=>store.persist?.hasHydrated?.()!==false});
       const parsed=JSON.parse(currentData);
       if(parsed?.app!=="lux-scholar-garden" ||
         !Array.isArray(parsed?.state?.daily))throw Error("Invalid live snapshot");
-      if(parsed.state.daily.length!==10 || !parsed.state.dailyLog) {
+      if(!backupDailyPlanReady(parsed.state) || !parsed.state.dailyLog) {
         // Even if full export fails, keep *all* serializable live state in
         // the safety copy. This must not be used as a regular full backup.
         currentData=JSON.stringify({
@@ -297,6 +318,8 @@ async function restore(data, name, externalSafetyConfirmed=false) {
         });
       }
     } catch(error) {
+      if(live.daily?.some(t=>t.dailyV3===true)||firstRows.length)
+        return status("Import blocked: full safety backup could not be verified. "+(error?.message||"")+". Nothing changed.","error");
       try {
         currentData=JSON.stringify({app:"lux-scholar-garden",version:10,
           exportedAt:new Date().toISOString(),state:live,safetyCopyFallback:true});
@@ -334,7 +357,16 @@ async function restore(data, name, externalSafetyConfirmed=false) {
     hasReceipts&&hasRows;
   if(!correct)return status("Import reached memory but could not be VERIFIED on this device. "+
     "Do NOT reload or delete the JSON. Device storage may be full; your safety copy is preserved.","error");
-  status("Import successful: progress verified in device storage, with earlier records preserved.","success");
+  try {
+    const ids=new Set((durable.formalAttemptLog||[]).map(e=>e.attemptId));
+    if(firstRows.some(e=>!ids.has(e.attemptId)))throw Error("Imported first marks missing from main saved progress");
+    combineProtectedFirstAnswers(durable.formalAttemptLog,firstRows);
+    await restoreProtectedFirstAnswers(firstRows);
+  }catch(error){
+    return status("Progress imported, but the first-answer journal could not be verified: "+(error?.message||"storage error")+
+      ". Do NOT reload or delete your JSON. Safety copy retained.","error");
+  }
+  status("Import successful: progress and first-answer journal verified in device storage, with earlier records preserved.","success");
   selectedRestore=null;
   location.reload();
 }

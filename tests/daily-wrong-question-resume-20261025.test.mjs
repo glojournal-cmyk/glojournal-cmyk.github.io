@@ -92,7 +92,13 @@ test('Both deployed Science and Latin/French Practice wait for saved original wr
   const s=readFileSync(new URL('../'+file,import.meta.url),'utf8');
   assert.match(s,/selectUnfinishedDailyQuestions\(selectDiverseRecoveryQuestions\(/);
   assert.match(s,/readDailyRetryReceipt\(retryConfig\)/);
-  assert.match(s,/retryReady&&safeU.length&&!sessionSnapshot.current/);
+  if(file.endsWith('y8fix-20260920.js')){
+   // The V3 snapshot must still wait for original receipts, and must use
+   // the post-Recovery-reservation question pool, not the unfiltered pool.
+   assert.match(s,/freshRecoverySafeU=dailyLocked&&assignment\?\.dailyV3===true[\s\S]*?safeU\.filter\(q=>!dailyQuestionReserved\(q,holds\)\)/);
+   assert.match(s,/retryReady&&freshRecoverySafeU\.length&&!sessionSnapshot\.current/);
+   assert.match(s,/sessionSnapshot\.current=\{key:sessionKey,items:N===8\?freshRecoverySafeU\.map\([\s\S]*?\):freshRecoverySafeU\}/);
+  }else assert.match(s,/retryReady&&safeU.length&&!sessionSnapshot.current/);
   assert.match(s,/Restoring your unfinished Daily questions/);
  }
  const quiz=readFileSync(new URL('../assets/quiz-session-y8fix-20260920.js',import.meta.url),'utf8');
