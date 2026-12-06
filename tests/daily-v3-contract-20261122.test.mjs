@@ -243,13 +243,29 @@ test('when future tense question supply is depleted, Standard B falls back to in
   assert.equal(b.assignedTopic,perfect.topicId);
   assert.equal(b.approvedQuestionIds.length,10);
 });
-test('when all separately reviewed Year 9 topics are depleted, Standard B flags shortage without Year 8 substitution',()=>{
-  const seen=Object.fromEntries(V3_APPROVED.year9Standard.flatMap(t=>t.concepts).map(c=>[c.ids[0],1]));
-  const plan=buildDailyV3(state({seenCorrect:seen}),old());
-  const b=plan.find(t=>t.id==='y8-standard-b');
-  assert.equal(b.assignedYear,9);
-  assert.equal(b.progress,0);
-  assert.equal(b.supplyBlocked,true);
+test('when fresh Year 9 supply is exhausted, Standard B reuses approved Year 9 questions without inventing credit',()=>{
+  const seen=Object.fromEntries(V3_APPROVED.year9Standard.flatMap(t=>t.concepts).flatMap(c=>c.ids.map(id=>[id,1])));
+  const b=buildDailyV3(state({seenCorrect:seen}),old()).find(t=>t.id==='y8-standard-b');
+  assert.equal(b.assignedYear,9);assert.equal(b.progress,0);assert.equal(b.done,undefined);
+  assert.equal(b.supplyBlocked,undefined);assert.equal(b.approvedReuse,true);
+  assert.equal(new Set(b.approvedQuestionIds).size,10);
+  const entry=V3_APPROVED.year9Standard.find(e=>e.topicId===b.assignedTopic);
+  assert.ok(b.approvedQuestionIds.every(id=>entry.concepts.some(g=>g.ids.includes(id))));
+});
+test('exhausted grammar and non-science Standard B reuse only approved items and retain same-day reservations',()=>{
+  const latin=topic('latin',8,'latin-reuse',6),french=topic('french',8,'french-reuse',5),year9=topic('biology',9,'biology-reuse',11);
+  const manifest={...V3_APPROVED,languageGrammar:{latin:[latin],french:[french]},year9Standard:[year9]};
+  const seen=Object.fromEntries([latin,french,year9].flatMap(e=>e.concepts.map(g=>[g.ids[0],1])));
+  const prior=[latin,year9].map(e=>({day,formal:true,questionId:e.concepts[0].ids[0],conceptId:e.concepts[0].conceptId,dailyTaskId:'another-task'}));
+  const plan=buildDailyV3(state({seenCorrect:seen,formalAttemptLog:prior}),old(),manifest);
+  const lang=plan.find(t=>t.id==='languages-standard'),b=plan.find(t=>t.id==='y8-standard-b');
+  assert.equal(lang.approvedReuse,true);assert.equal(b.approvedReuse,true);
+  assert.equal(lang.languageSplit.latin.approvedQuestionIds.length,5);assert.equal(lang.languageSplit.french.approvedQuestionIds.length,5);
+  assert.ok(!lang.languageSplit.latin.approvedQuestionIds.includes(latin.concepts[0].ids[0]));
+  assert.ok(!b.approvedQuestionIds.includes(year9.concepts[0].ids[0]));
+  assert.equal(b.approvedQuestionIds.length,10);assert.equal(b.progress,0);assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
+  const blocked=buildDailyV3(state({seenCorrect:seen,formalAttemptLog:[...prior,{day,formal:true,questionId:year9.concepts[1].ids[0],dailyTaskId:'other'}]}),old(),manifest).find(t=>t.id==='y8-standard-b');
+  assert.equal(blocked.supplyBlocked,true);
 });
 
 test('unapproved Maths card is never completed by arbitrary ten marked submissions',()=>{

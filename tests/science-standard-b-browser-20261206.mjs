@@ -52,11 +52,17 @@ async function waitCount(page,n){
 async function nextQuestion(page){
  const selector=".lux-practice-view [data-question-id]";
  const previous=await page.locator(selector).first().getAttribute("data-question-id");
- await page.getByRole("button",{name:"Next question",exact:true}).click();
- await page.waitForFunction(({selector,previous})=>{
-   const el=document.querySelector(selector);
-   return el&&el.getAttribute("data-question-id")!==previous;
- },{selector,previous},{timeout:15000});
+ try{
+  await page.getByRole("button",{name:"Next question",exact:true}).click();
+  await page.waitForFunction(({selector,previous})=>{
+    const el=document.querySelector(selector);
+    return el&&el.getAttribute("data-question-id")!==previous;
+  },{selector,previous},{timeout:15000});
+ }catch(error){
+  const evidence=await page.evaluate(()=>({body:document.body.innerText.slice(0,4000),drafts:globalThis.LuxPracticeDrafts?.entries().map(([key,draft])=>({key,cursor:draft.j,checked:!!draft.G,answers:draft.sessionLog?.length})),buttons:[...document.querySelectorAll("button")].filter(b=>/Next question|Saving your place/.test(b.textContent)).map(b=>({text:b.textContent,disabled:b.disabled}))})).catch(()=>null);
+  console.error("SCIENCE_NEXT_FAILURE "+JSON.stringify({previous,evidence}));
+  throw error;
+ }
 }
 async function answer(page,answered){
  const item=page.locator(".lux-practice-view [data-question-id]").first();
