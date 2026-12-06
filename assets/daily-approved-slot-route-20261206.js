@@ -3,6 +3,7 @@
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 export function resolveOrdinaryDailySlotTask(task,day){
  if(task?.id!=='y8-standard-b'||task.dailyV3!==true||task.planDate!==day||
@@ -68,4 +69,21 @@ export async function loadOrdinaryDailySlotBank({task,day,subject,readTopic,ques
  const questions=questionsForTopic(data,{includePreview:false});
  if(!Array.isArray(questions))throw Error('Question bank unavailable.');
  return questions;
+}
+
+
+// Preserve other learning evidence and reject conflicting first answers. This
+// deliberately does not use the generic best-effort/truncated journal merge.
+export function mergeOrdinaryDailySlotJournal(history,archived){
+ const base=Array.isArray(history)?history:[];
+ if(!Array.isArray(archived))throw Error('Invalid Daily slot archive');
+ const ordinary=e=>String(e?.attemptId||'').startsWith('v3-daily-slot:');
+ if(archived.some(e=>!ordinary(e)))throw Error('Unexpected Daily slot archive entry');
+ const verified=combineProtectedFirstAnswers(base.filter(ordinary),archived);
+ const existing=new Set(base.filter(ordinary).map(e=>e.attemptId));
+ const extras=verified.filter(e=>!existing.has(e.attemptId));
+ // Existing journal order is kept on a normal successful save. If some
+ // records were missing, insert recovered rows chronologically, preserving
+ // the relative order of equal-time existing events.
+ return extras.length?[...base,...extras].sort((a,b)=>String(a?.at||'').localeCompare(String(b?.at||''))):base;
 }

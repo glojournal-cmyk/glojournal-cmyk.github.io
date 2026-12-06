@@ -278,7 +278,7 @@ test('portable backup preserves repeated academic and Maths Recovery slots and a
 });
 
 
-import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank} from '../assets/daily-approved-slot-route-20261206.js';
+import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal} from '../assets/daily-approved-slot-route-20261206.js';
 ;
 test('saved Standard B slot plan uses trusted live whitelist and projects exact daily credit, not fresh assignments',()=>{
  const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
@@ -399,4 +399,22 @@ test('published Science short-pool slot player verifies actual runtime hashes an
  await assert.rejects(loadOrdinaryDailySlotBank({task:{...task,scienceReleaseId:'unreleased'},day,subject:entry.subject}));
  const forged={...task,approvedSlots:slots.map((q,i)=>i?q:{...q,questionId:'unapproved'})};
  await assert.rejects(loadOrdinaryDailySlotBank({task:forged,day,subject:entry.subject}));
+});
+
+
+test('ordinary slot journal replay detects conflicting saved first marks and preserves other learning records',()=>{
+ const day='2026-12-07',taskId='y8-standard-b';
+ const mark=(slot,minute,correct)=>({at:day+'T12:0'+minute+':00Z',day,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+slot,questionId:'q1',slotId:slot,dailyTaskId:taskId,subject:'physics',year:9,topicId:'approved-topic',mode:'standard',format:'typed_exact',formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct});
+ const first=mark('q1',1,false),second=mark('q1#2',2,true),third=mark('q1#3',3,true);
+ const legacy={at:day+'T12:00:00Z',questionId:'other',correct:true,subject:'latin'};
+ const base=[legacy,first,third];
+ const restored=mergeOrdinaryDailySlotJournal(base,[first,second,third]);
+ assert.deepEqual(restored.map(e=>e.questionId),['other','q1','q1','q1']);
+ assert.deepEqual(restored.slice(1).map(e=>e.slotId),['q1','q1#2','q1#3']);
+ assert.equal(restored[1].correct,false);
+ assert.equal(restored[0],legacy);assert.equal(base.length,3);
+ assert.equal(mergeOrdinaryDailySlotJournal(restored,[first,second,third]),restored);
+ assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,[{...first,correct:true}]),/Conflicting first answer/);
+ assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,[legacy]),/Unexpected Daily slot archive entry/);
+ assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,null),/Invalid Daily slot archive/);
 });

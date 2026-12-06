@@ -217,6 +217,19 @@ export async function saveFirstApprovedDailySlot(answer){
    tx.onerror=()=>reject(tx.error||Error('Could not save the Daily slot answer.'));
  }));
 }
+// The ordinary fixed-slot player must not interpret a failed IndexedDB
+// read as an empty journal. Restrict the read to its own namespace so an
+// unrelated historical Recovery row cannot prevent this task from opening.
+export async function readFirstApprovedDailySlots(){
+ const db=await deadline(open());
+ const rows=await deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
+  request.onsuccess=()=>resolve(request.result||[]);
+  request.onerror=()=>reject(request.error||Error('Daily slot journal read failed'));
+  tx.onabort=()=>reject(tx.error||Error('Daily slot journal read aborted'));
+ }),6000);
+ return combineProtectedFirstAnswers(rows.filter(e=>String(e?.attemptId||'').startsWith('v3-daily-slot:')));
+}
 export async function readProtectedFirstAnswers(){
  const db=await deadline(open());
  const rows=await deadline(new Promise((resolve,reject)=>{

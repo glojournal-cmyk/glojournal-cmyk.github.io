@@ -1,8 +1,8 @@
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank} from './daily-approved-slot-route-20261206.js';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal} from './daily-approved-slot-route-20261206.js';
 import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js';
-import {saveFirstApprovedDailySlot,readMarkedAnswers,mergeMarkedEvidence} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
+import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
@@ -17,8 +17,8 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
   (async()=>{
    try{
     if(!resolved||resolved.entry.subject!==subject||state.today!==day||new URLSearchParams(search).toString()!==resolved.href.split('?')[1])throw Error('No verified fixed Daily assignment.');
-    const archived=await readMarkedAnswers();if(!active)return;
-    const live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day);
+    const archived=await readFirstApprovedDailySlots();if(!active)return;
+    const live=store.getState(),journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day);
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');
     store.setState({formalAttemptLog:journal,...patch});
     const questions=await loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic});if(!active)return;
@@ -43,8 +43,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    if(!current.eligible||current.items[0]?.slotId!==q.slotId)throw Error('Assignment changed. Reopen Daily Tasks.');
    const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:live.formalAttemptLog||[],slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:saveFirstApprovedDailySlot});
    if(!result.saved)throw Error(result.reason);
-   const latest=store.getState(),journal=mergeMarkedEvidence(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day);
-   store.setState({formalAttemptLog:journal,...(patch||{})});
+   const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day);
+   if(!patch){store.setState({formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
+   store.setState({formalAttemptLog:journal,...patch});
    if(mounted.current)setFeedback({correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});
   }catch(e){if(mounted.current)setError(e?.message||'Answer could not be saved.')}
   finally{lock.current=false;if(mounted.current)setBusy(false)}
