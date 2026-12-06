@@ -57,7 +57,7 @@ const wordKey = text => String(text || '').normalize('NFD').replace(/[\u0300-\u0
 
 export function selectDailyVocabulary({subject, items = [], year9Items = [], day, seed = day,
   ledger = {}, reviews = {}, spellingDue = {}, seenCorrect = {}, legacyVocabulary = [], size = 30,
-  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary}) {
+  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, planVersion = null}) {
   const words=new Map(),byId=new Map(),year8Terms=new Set();
   const add=(q,year9=false)=>{
     if(!q?.id||!Array.isArray(q.answer?.accepted)||!q.answer.accepted.length)return;
@@ -133,7 +133,7 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   }
   // V3 requires explicit teacher-taught and independently QA-approved headwords.
   // An internal Year 9 bank entry is NOT by itself evidence of teaching.
-  const v3=day>=V3_START_DATE;
+  const v3=planVersion===2?false:planVersion===3?true:day>=V3_START_DATE;
   const approvedYear9=new Map((approvedYear9Vocabulary?.[subject]||[])
     .filter(x=>x?.academicQA==='approved'&&x?.taughtVerified===true&&x?.topicId)
     .map(x=>[x.topicId+'|'+wordKey(x.term),x]));
