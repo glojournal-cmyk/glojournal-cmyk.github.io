@@ -37,8 +37,8 @@ test('Other Scholar buttons and all buttons on Home are not intercepted',()=>{
  assert.deepEqual(makeHarness('/').fire(),{url:null,prevented:false,stopped:false});
 });
 test('Both SPA entry shells install the safe import route fix',()=>{
- for(const file of ['index.html','404.html']){
-  assert.ok(read(file).includes('/assets/scholar-plain-import-entry-20261023.js?v=20261023-standalone2'),file);
+ for(const file of ['index.html','404.html','scholar/index.html']){
+  assert.ok(read(file).includes('/assets/scholar-plain-import-entry-20261023.js?v=20261206-inapp-level1'),file);
  }
 });
 test('Plain JSON Import is user-triggered and appears above the RPG Home on iPad',()=>{
@@ -54,4 +54,25 @@ test('Existing encrypted restore remains a separate path',()=>{
  const source=read('encrypted-backup-restore.html');
  assert.match(source,/gloria-encrypted-v1/);
  assert.ok(!handlerSource.includes('localStorage.setItem'));
+});
+
+test('Private level repair writes only the XP floor and keeps normal import available',async()=>{
+ const {webcrypto,createHash}=await import('node:crypto');
+ const rows=[1,2].map(n=>({attemptId:'fixture-'+n,at:'fixture-time-'+n,questionId:'fixture-question-'+n}));
+ const hash=e=>createHash('sha256').update(JSON.stringify([e.attemptId,e.at,e.questionId])).digest('hex').slice(0,24);
+ let state={xp:100,formalAttemptLog:rows,daily:[{id:'task',progress:4}],other:{keep:true}};
+ const original=JSON.stringify(state), alerts=[], writes=[];
+ let raw=JSON.stringify({state,version:10}),handler,route;
+ let code='LUX1:900:'+rows.map(hash).join(':'),confirm=true;
+ const window={
+  confirm:()=>confirm,prompt:()=>code,alert:m=>alerts.push(m),location:{assign:v=>route=v},
+  __luxStore:{getState:()=>state,setState:p=>{writes.push(p);state={...state,...p};raw=JSON.stringify({state,version:10})},persist:{hasHydrated:()=>true}}
+ };
+ runInNewContext(handlerSource,{globalThis:{},window,document:{addEventListener:(_,fn)=>handler=fn},location:{pathname:'/scholar'},localStorage:{getItem:()=>raw},crypto:webcrypto,TextEncoder,setTimeout});
+ const fire=()=>handler({target:{closest:()=>({textContent:'Import progress'})},preventDefault(){},stopImmediatePropagation(){}});
+ const until=async count=>{for(let i=0;i<100&&alerts.length<count;i++)await new Promise(r=>setTimeout(r,10));assert.equal(alerts.length,count)};
+ fire();await until(1);assert.equal(state.xp,900);assert.equal(JSON.stringify({...state,xp:100}),original);assert.equal(writes.length,1);assert.deepEqual(Object.keys(writes[0]),['xp']);assert.match(alerts[0],/restored and saved/);
+ fire();await until(2);assert.equal(writes.length,1);
+ code='LUX1:1500:'+'03'.repeat(12)+':'+'04'.repeat(12);fire();await until(3);assert.equal(writes.length,1);assert.match(alerts[2],/does not match/);
+ confirm=false;fire();assert.equal(route,'/import-progress.html');
 });
