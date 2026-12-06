@@ -1,0 +1,464 @@
+{
+  "release": "HOLD",
+  "mode": "AUTHOR_SOURCE_AND_ANSWER_REVIEW",
+  "asOf": "2026-12-06",
+  "notes": "Source headings and author-derived data applications are distinguished from direct classroom evidence. No cultivation instructions added. For source text that overstates sterility at school incubation temperatures, no such claim is accepted. Independent QA and taught verification remain pending.",
+  "sourceIds": [
+    "official-bio",
+    "aseptic",
+    "aseptic-method",
+    "dna",
+    "special-ho",
+    "cells"
+  ],
+  "sources": {
+    "official-bio": "TGS Biology 2026–27 curriculum outline, pages 1–2",
+    "aseptic": "Aseptic technique practical WTO.pptx",
+    "aseptic-method": "Aseptic technique practical year 9 method sheet.docx",
+    "dna": "WTO Intro to DNA and chromosomes.pptx",
+    "special-ho": "Specialised cells HANDOUT.docx",
+    "cells": "1. intro to cells - student.pptx"
+  },
+  "columns": [
+    "selector",
+    "expectedAcceptedOrNumeric",
+    "source",
+    "pages",
+    "decision",
+    "rationale"
+  ],
+  "rows": [
+    [
+      "b4:app-binary-growth",
+      64,
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "6 ideal doublings: 2⁶=64. Curriculum heading covers microorganisms; exact classroom exercise not verified."
+    ],
+    [
+      "b4:aseptic-technique",
+      "aseptic technique",
+      "aseptic",
+      "2,6",
+      "DIRECT",
+      "Reducing unwanted microbial contamination."
+    ],
+    [
+      "b4:binary-fission",
+      "binary fission",
+      "official-bio",
+      "1",
+      "CORE_CONTEXT",
+      "Correct bacterial division term; topic heading alone does not establish exact classroom coverage."
+    ],
+    [
+      "b4:brief-lid-opening",
+      "contamination",
+      "aseptic",
+      "6,13",
+      "DIRECT",
+      "Presence of unwanted microorganisms is contamination."
+    ],
+    [
+      "b4:school-incubation-temperature",
+      "pathogen|a pathogen",
+      "aseptic",
+      "2",
+      "DIRECT",
+      "Pathogen is disease-causing microorganism; source lists term, not a temperature claim."
+    ],
+    [
+      "b4:sterile",
+      "sterile",
+      "aseptic",
+      "6,8",
+      "DIRECT",
+      "Free from living microorganisms, not merely visibly clean."
+    ],
+    [
+      "b4:streak-plating",
+      "streak plating",
+      "aseptic",
+      "4,13",
+      "ANSWER_REVIEW_HOLD",
+      "Correct technique; accept streak plate method or streaking as equivalent in this context."
+    ],
+    [
+      "b4:zone-area",
+      314,
+      "aseptic",
+      "6",
+      "APPLICATION",
+      "π×10²=314 mm², full circle including disc; source supports interpreting test results, not clinical effectiveness."
+    ],
+    [
+      "b4:zone-comparison",
+      "second|the second|disc 2|second disc",
+      "aseptic",
+      "6",
+      "APPLICATION",
+      "20 mm exceeds 14 mm; no claim about clinical effect."
+    ],
+    [
+      "b4:zone-diameter",
+      12,
+      "aseptic",
+      "6",
+      "APPLICATION",
+      "24/2=12 mm; supplied measurements only."
+    ],
+    [
+      "b5:cell-cycle",
+      "cell cycle",
+      "official-bio",
+      "1",
+      "CORE_CONTEXT",
+      "Correct sequence in mitotic cycle; no detailed class slide verified here."
+    ],
+    [
+      "b5:cell-number-doubling",
+      64,
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "8×2³=64 under stated assumptions."
+    ],
+    [
+      "b5:chromosome",
+      "chromosome",
+      "dna",
+      "11,21",
+      "DIRECT",
+      "DNA structure carrying genes."
+    ],
+    [
+      "b5:compare-samples",
+      "B|sample B",
+      "official-bio",
+      "1",
+      "VISUAL_QA_PENDING",
+      "Geometry reports 5/10 versus 3/10; actual figure still needs inspection."
+    ],
+    [
+      "b5:cytoplasm-division",
+      "cytokinesis",
+      "official-bio",
+      "1",
+      "EXTENSION_HOLD",
+      "Correct term, but explicit teaching not evidenced."
+    ],
+    [
+      "b5:daughter-chromosome-count",
+      46,
+      "dna",
+      "11–12",
+      "APPLICATION",
+      "Normal mitotic division maintains chromosome number; cell-cycle heading also supports this."
+    ],
+    [
+      "b5:dna-replication",
+      "DNA replication",
+      "official-bio",
+      "1",
+      "ANSWER_REVIEW_HOLD",
+      "Copying before mitosis correct, but DNA duplication is also valid wording; stem should distinguish chromatids from chromosome count."
+    ],
+    [
+      "b5:mitosis",
+      "mitosis",
+      "official-bio",
+      "1",
+      "CORE_CONTEXT",
+      "Nuclear division producing two genetically equivalent chromosome sets; source heading only."
+    ],
+    [
+      "b5:mitotic-index-data",
+      15,
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "18/120×100=15%; data-handling application."
+    ],
+    [
+      "b5:organelle-increase",
+      "organelles|cell organelles",
+      "dna",
+      "3",
+      "CORE_CONTEXT",
+      "Organelle classification is core; this source does not establish organelle replication stage."
+    ],
+    [
+      "b5:replicated-dna-quantity",
+      12,
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "6×2=12 DNA units, no claim of doubled chromosome count."
+    ],
+    [
+      "b5:sample-a-index",
+      30,
+      "official-bio",
+      "1",
+      "VISUAL_QA_PENDING",
+      "Geometry reports 3/10=30%; actual display pending."
+    ],
+    [
+      "b6:adult-stem-cell",
+      "adult stem cell",
+      "official-bio",
+      "2",
+      "DIRECT",
+      "Limited range including bone marrow blood cells."
+    ],
+    [
+      "b6:crop-mass-production",
+      "mutation|a mutation",
+      "official-bio",
+      "2",
+      "EXTENSION_HOLD",
+      "Clonal identity is correct in school model, but mutation wording not explicit in stem-cell outline."
+    ],
+    [
+      "b6:embryonic-potency",
+      "embryonic stem cell|embryonic|embryonic stem cells",
+      "official-bio",
+      "1–2",
+      "DIRECT",
+      "Embryonic stem cells have wider differentiation potential."
+    ],
+    [
+      "b6:meristem",
+      "meristem|plant meristem",
+      "official-bio",
+      "2",
+      "DIRECT",
+      "Plant tissue containing cells capable of differentiation throughout life."
+    ],
+    [
+      "b6:meristem-location",
+      "tip|root tip|the tip|the root tip",
+      "special-ho",
+      "1",
+      "DIRECT",
+      "Root tip meristems."
+    ],
+    [
+      "b6:rare-species-cloning",
+      "clones",
+      "official-bio",
+      "2",
+      "CORE_CONTEXT",
+      "Plant meristem potential supports application, rare species example not specifically listed."
+    ],
+    [
+      "b6:rejection-matching",
+      "less likely|less|lower|reduced",
+      "official-bio",
+      "2",
+      "EXTENSION_HOLD",
+      "School covers therapeutic cloning; antigen matching comparison is additional scope."
+    ],
+    [
+      "b6:stem-cell",
+      "stem cell",
+      "official-bio",
+      "1",
+      "DIRECT",
+      "Self-renewal and differentiation."
+    ],
+    [
+      "b6:uncontrolled-division",
+      "tumour|tumor|a tumour|a tumor",
+      "official-bio",
+      "2",
+      "EXTENSION_HOLD",
+      "Biologically correct risk, not explicitly listed in source."
+    ],
+    [
+      "b6:viral-infection-risk",
+      "viral|viral infection|virus infection",
+      "official-bio",
+      "2",
+      "DIRECT",
+      "Viral transmission specifically identified."
+    ],
+    [
+      "s5:046",
+      "binary fission|fission",
+      "official-bio",
+      "1",
+      "CORE_CONTEXT",
+      "Bacterial division term, detailed class material not located."
+    ],
+    [
+      "s5:047",
+      "8|8 cells",
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "2³=8."
+    ],
+    [
+      "s5:048",
+      "3.5 hours|3.5 h|210 minutes|210 min|3 hours 30 minutes",
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "128=2⁷; 7×30=210 min."
+    ],
+    [
+      "s5:049",
+      "45 minutes|45 min|0.75 hours",
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "270/6=45 min."
+    ],
+    [
+      "s5:050",
+      "32|32 bacteria|32 cells",
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "4×2³=32."
+    ],
+    [
+      "s5:051",
+      "circular DNA|the main circular DNA|its DNA|main DNA",
+      "cells",
+      "25,27",
+      "CORE_CONTEXT",
+      "Bacterial DNA structure evidenced; copying before division is correct but not directly shown."
+    ],
+    [
+      "s5:052",
+      "no|not all|no, only some",
+      "cells",
+      "25,27",
+      "CORE_CONTEXT",
+      "Plasmids may occur in bacteria; universality not explicitly addressed by slides."
+    ],
+    [
+      "s5:053",
+      "glucose|nutrients|nutrient supply|glucose supply|food|food supply",
+      "aseptic",
+      "7",
+      "APPLICATION",
+      "Repaired stem specifies glucose depletion, nutrient limitation."
+    ],
+    [
+      "s5:054",
+      "cytoplasm|the cytoplasm",
+      "cells",
+      "25,27",
+      "DIRECT",
+      "Main bacterial DNA location."
+    ],
+    [
+      "s5:055",
+      "8|8 rounds|eight",
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "256=2⁸."
+    ],
+    [
+      "s5:growth-ratio",
+      4,
+      "official-bio",
+      "1",
+      "APPLICATION",
+      "320/80=4."
+    ],
+    [
+      "s6:056",
+      "contamination|the control was contaminated|contaminated control",
+      "aseptic",
+      "2,6",
+      "APPLICATION",
+      "Growth in negative control suggests contamination."
+    ],
+    [
+      "s6:057",
+      "to reduce contamination|reduce contamination|to prevent airborne microbes entering|to reduce entry of airborne microorganisms",
+      "aseptic-method",
+      "2–3",
+      "DIRECT",
+      "Limiting exposure reduces contamination risk."
+    ],
+    [
+      "s6:058",
+      "base|the base|agar side",
+      "aseptic-method",
+      "2",
+      "DIRECT",
+      "Label base rather than lid."
+    ],
+    [
+      "s6:059",
+      "to prevent condensation dripping onto the agar|prevent condensation dripping on the agar|to stop water droplets falling on the culture|to prevent condensate dripping on the culture",
+      "aseptic-method",
+      "2–3",
+      "DIRECT",
+      "Inversion prevents condensation dripping."
+    ],
+    [
+      "s6:060",
+      "steam under pressure|high-temperature steam under pressure|pressurised steam",
+      "aseptic",
+      "8",
+      "CORE_CONTEXT",
+      "Source specifies high temperature and pressure; steam mechanism not explicit in text."
+    ],
+    [
+      "s6:061",
+      "to check for contamination|check for contamination|to show no growth is expected without bacteria|to check that the method is sterile",
+      "aseptic",
+      "2,6",
+      "ANSWER_REVIEW_HOLD",
+      "Negative control detects possible contamination; absence of growth cannot prove sterility. Remove overstrong accepted wording and clarify feedback."
+    ],
+    [
+      "s6:062",
+      "hazard|a hazard",
+      "aseptic",
+      "3–4",
+      "DIRECT",
+      "Potential source of harm."
+    ],
+    [
+      "s6:063",
+      "risk|a risk",
+      "aseptic",
+      "3–4",
+      "DIRECT",
+      "Repaired question asks likelihood and severity, not source."
+    ],
+    [
+      "s6:064",
+      "control measure|a control measure|precaution",
+      "aseptic",
+      "3–4",
+      "DIRECT",
+      "Risk-reducing measure."
+    ],
+    [
+      "s6:065",
+      "nutrients|food|nutrients and water|a nutrient medium",
+      "aseptic",
+      "7",
+      "ANSWER_REVIEW_HOLD",
+      "Nutrients and food appropriate; a nutrient medium is tautological and does not identify what is provided."
+    ],
+    [
+      "s6:negative-control-interpretation",
+      2,
+      "aseptic",
+      "2,6",
+      "APPLICATION",
+      "Two of four controls have non-zero counts; no claim of absolute sterility."
+    ]
+  ]
+}
