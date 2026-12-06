@@ -3,6 +3,7 @@ import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-
 import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
 import {dailyVocabTotal} from "./daily-vocab-total-20261020.js?v=20261026-vocabqa7";
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
+import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
 import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1";
@@ -2538,6 +2539,7 @@ function patchedExportProgress() {
       // store schema. Individual malformed optional JSON keys must never cause
       // the entire dated learning record to be silently discarded.
       state: store.getState(),
+      v3RecoveryPlans: exportV3RecoveryPlans(localStorage),
       practiceDrafts: linked("lux-practice-drafts-v1"),
       biologyPractice: linked("scholar-biology-cell-practice-v1"),
       topicLearning: linked("lux-topic-learning-v1"),
@@ -2578,6 +2580,10 @@ function patchedImportProgress(text) {
     return { ok: false, error: "Invalid pet progress in the backup." };
   if (typeof window === "undefined") return originalImportProgress(text);
 
+  let recoveryPlans;
+  try { recoveryPlans = stageV3RecoveryPlanRestore(localStorage, parsed?.v3RecoveryPlans); }
+  catch (error) { return { ok:false, error:"Restore stopped: " + (error?.message || "Recovery plan data could not be verified.") + ". Existing progress is retained." }; }
+
   // Stage and verify linked progress BEFORE replacing the main Scholar state.
   // If quota prevents any linked save, undo all staged writes instead of
   // reporting a failed restore after the original progress was already replaced.
@@ -2589,6 +2595,7 @@ function patchedImportProgress(text) {
     ["lux-maths-draft-v1", parsed?.mathsDrafts],
     ["lux-assessment-v1", parsed?.assessmentProgress],
     [PET_REWARD_KEY, parsed?.petCompanion],
+    ...recoveryPlans,
   ].filter(([, value]) => value != null);
   const original = new Map(), written = [];
   const rollback = () => {
