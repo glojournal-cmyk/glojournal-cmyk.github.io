@@ -30,3 +30,20 @@ export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
    params.toString()!==resolved.href.split('?')[1])return {eligible:false,reason:'invalid-ordinary-daily-slot-route',items:[]};
  return {...approvedDailySlotSession({...resolved,questions,journal:state.formalAttemptLog||[]}),resolved};
 }
+
+// Re-read the current saved assignment after an asynchronous journal write.
+// Never replace other tasks, other dates or a concurrently changed assignment.
+export function reconcileOrdinaryDailySlotState(state,day){
+ const task=state?.daily?.find(t=>t.id==='y8-standard-b'&&t.planDate===day);
+ const resolved=resolveOrdinaryDailySlotTask(task,day);
+ if(!resolved||state.today!==day)return null;
+ const proof=ordinaryDailySlotEvidence(state,task,day);
+ if(!proof.valid)return null;
+ const row=state.dailyLog?.[day],saved=row?.tasks?.find(t=>t.id===task.id);
+ if(saved&&(!resolveOrdinaryDailySlotTask(saved,day)||JSON.stringify(saved.approvedSlots)!==JSON.stringify(task.approvedSlots)))return null;
+ const updated={...task,progress:proof.correct,done:proof.completed};
+ const daily=state.daily.map(t=>t===task?updated:t);
+ const tasks=row?.tasks?.map(t=>t===saved?{...t,progress:proof.correct,done:proof.completed}:t);
+ const history=tasks&&saved?{...state.dailyLog,[day]:{...row,tasks,done:tasks.filter(t=>t.done===true).length,total:tasks.length,complete:tasks.every(t=>t.done===true)}}:state.dailyLog;
+ return {daily,dailyLog:history};
+}

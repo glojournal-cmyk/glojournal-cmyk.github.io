@@ -2,6 +2,7 @@ import {dailyLockedTopicTitle} from './daily-locked-topic-title-20261206.js?v=20
 import {currentDailyRecoveryReservations,dailyQuestionReserved} from './recovery-cross-plan-reservations-20261206.js';
 import {v3RecoveryPending,recoveryCorrectCount} from './recovery-task-ledger-20261017.js';
 import {PinnedRecoveryView} from './daily-v3-pinned-recovery-view-20261206.js';
+import {ApprovedDailySlotView} from './daily-approved-slot-view-20261206.js';
 import {loadFrenchRecoveryBank} from './french-recovery-bank-20261129.js';
 import {otherYear8DailyReservations,excludeOtherYear8Reservations} from './daily-question-reservations-20261101.js?v=20261101-reservations1';
 import {selectUnfinishedDailyQuestions} from './daily-unfinished-retry-20261025.js?v=20261026-bio-year9-savefix2';
@@ -316,7 +317,12 @@ function V3PinnedRecoveryEntry(){
  const {subject}=g.useParams();
  return (0,T.jsx)(PinnedRecoveryView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
 }
+function ApprovedDailySlotEntry(){
+ const {subject}=g.useParams();
+ return (0,T.jsx)(ApprovedDailySlotView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
+}
 function PracticeEntry(){
+ if(new URLSearchParams(location.search).has('v3slots'))return (0,T.jsx)(ApprovedDailySlotEntry,{});
  // Separate component boundary: the legacy quiz must not mount or restore a
  // V2 draft for a V3 fixed allocation, even for an invalid recovery URL.
  if(new URLSearchParams(location.search).has('v3recovery'))return (0,T.jsx)(V3PinnedRecoveryEntry,{});

@@ -278,7 +278,7 @@ test('portable backup preserves repeated academic and Maths Recovery slots and a
 });
 
 
-import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute} from '../assets/daily-approved-slot-route-20261206.js';
+import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState} from '../assets/daily-approved-slot-route-20261206.js';
 ;
 test('saved Standard B slot plan uses trusted live whitelist and projects exact daily credit, not fresh assignments',()=>{
  const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
@@ -303,4 +303,13 @@ test('saved Standard B slot plan uses trusted live whitelist and projects exact 
  assert.ok(normal.every(t=>t.approvedSlotVersion==null),'feature remains unissued until player/reward integration');
  const reopened=buildDailyV3({...state,daily:normal.map(t=>t.id===id?task:t)});
  assert.equal(reopened.find(t=>t.id===id).progress,4);
+ const history={date:day,tasks:reopened,done:0,total:11,complete:false};
+ const savedState={...state,daily:reopened,dailyLog:{[day]:history,'2026-12-05':{tasks:[]}},xp:7902,mp:40};
+ const patch=reconcileOrdinaryDailySlotState({...savedState,formalAttemptLog:journal},day);
+ assert.equal(patch.daily.find(t=>t.id===id).progress,10);
+ assert.equal(patch.dailyLog[day].tasks.find(t=>t.id===id).done,true);
+ assert.equal(patch.dailyLog['2026-12-05'],savedState.dailyLog['2026-12-05']);
+ assert.equal(patch.xp,undefined);assert.equal(patch.mp,undefined);
+ assert.equal(reconcileOrdinaryDailySlotState({...savedState,today:'2026-12-07'},day),null);
+
 });
