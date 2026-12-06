@@ -1,0 +1,568 @@
+{
+  "release": "HOLD",
+  "mode": "AUTHOR_SOURCE_AND_ANSWER_REVIEW",
+  "asOf": "2026-12-06",
+  "notes": "Source pages reopened this turn. DIRECT and APPLICATION are author assessments, not taught verification or independent sign-off. Official heading is not a detailed lesson. Answer review holds do not alter existing runtime. Visual QA not claimed from text. Exact answer sets are checked against reconstructed candidate payloads.",
+  "sourceIds": [
+    "cells",
+    "dna",
+    "conduction",
+    "radiation",
+    "official-bio",
+    "official-physics"
+  ],
+  "columns": [
+    "selector",
+    "expectedAcceptedOrNumeric",
+    "source",
+    "pages",
+    "decision",
+    "rationale"
+  ],
+  "rows": [
+    [
+      "b1:cell",
+      "cell",
+      "cells",
+      "9,12",
+      "CORE_CONTEXT",
+      "Basic unit of living organisms; slide 9 poses the question rather than displaying a complete definition."
+    ],
+    [
+      "b1:eukaryotic-cell",
+      "eukaryotic cell|eukaryote",
+      "cells",
+      "25,27",
+      "DIRECT",
+      "Membrane-bound nucleus differentiates eukaryotic cells."
+    ],
+    [
+      "b1:prokaryotic-cell",
+      "prokaryotic cell|prokaryote",
+      "cells",
+      "25,27",
+      "DIRECT",
+      "Main DNA not enclosed in nucleus; size is typical rather than a universal defining condition."
+    ],
+    [
+      "b1:nucleus",
+      "nucleus",
+      "cells",
+      "15–16,19",
+      "DIRECT",
+      "Nucleus contains genetic material."
+    ],
+    [
+      "b1:cytoplasm",
+      "cytoplasm",
+      "cells",
+      "15–16",
+      "DIRECT",
+      "Most cellular chemical reactions occur in cytoplasm."
+    ],
+    [
+      "b1:cell-membrane",
+      "cell membrane",
+      "cells",
+      "15–16,19",
+      "DIRECT",
+      "Regulates passage into and out of cell."
+    ],
+    [
+      "b1:mitochondrion",
+      "mitochondrion|mitochondria",
+      "cells",
+      "16,19",
+      "DIRECT",
+      "Aerobic respiration."
+    ],
+    [
+      "b1:ribosome",
+      "ribosome|ribosomes",
+      "cells",
+      "15–16,19",
+      "DIRECT",
+      "Protein synthesis."
+    ],
+    [
+      "b1:cellulose-cell-wall",
+      "cellulose cell wall|cell wall",
+      "cells",
+      "15–16",
+      "DIRECT",
+      "Cell wall gives structural support."
+    ],
+    [
+      "b1:chloroplast",
+      "chloroplast|chloroplasts",
+      "cells",
+      "16,19",
+      "DIRECT",
+      "Organelle absorbs light energy for photosynthesis."
+    ],
+    [
+      "b1:permanent-vacuole",
+      "permanent vacuole|vacuole",
+      "cells",
+      "15–16",
+      "DIRECT",
+      "Cell sap and rigidity."
+    ],
+    [
+      "b1:circular-dna-loop",
+      "circular DNA loop",
+      "cells",
+      "25,27",
+      "ANSWER_REVIEW_HOLD",
+      "Correct key but circular DNA/circular chromosome may also be valid; exact accepted set too narrow."
+    ],
+    [
+      "b1:cellulose",
+      "cellulose",
+      "cells",
+      "15,22",
+      "DIRECT",
+      "Plant and algal wall material."
+    ],
+    [
+      "s1:001",
+      "eukaryotic|eukaryote",
+      "cells",
+      "25,27",
+      "DIRECT",
+      "Nuclear DNA distinguishes eukaryotic cells."
+    ],
+    [
+      "s1:002",
+      "nucleus|the nucleus",
+      "cells",
+      "15–16",
+      "DIRECT",
+      "Animal cell nuclear DNA."
+    ],
+    [
+      "s1:003",
+      "mitochondria|mitochondrion",
+      "cells",
+      "16,19",
+      "DIRECT",
+      "Main site of aerobic respiration."
+    ],
+    [
+      "s1:004",
+      "ribosomes|ribosome",
+      "cells",
+      "15–16",
+      "DIRECT",
+      "Protein synthesis."
+    ],
+    [
+      "s1:005",
+      "plant cell|a plant cell",
+      "cells",
+      "13,15–16,25",
+      "APPLICATION",
+      "Infer from cellulose wall and large vacuole among given alternatives."
+    ],
+    [
+      "s1:006",
+      "plasmids|plasmid",
+      "cells",
+      "27",
+      "DIRECT",
+      "Additional small DNA rings."
+    ],
+    [
+      "s1:007",
+      "cytoplasm|in the cytoplasm",
+      "cells",
+      "25,27",
+      "DIRECT",
+      "Bacterial DNA in cytoplasm."
+    ],
+    [
+      "s1:008",
+      "cell membrane|the cell membrane|membrane",
+      "cells",
+      "15–16,19",
+      "DIRECT",
+      "Movement in/out."
+    ],
+    [
+      "s1:009",
+      "photosynthesis",
+      "cells",
+      "14,16,19",
+      "APPLICATION",
+      "Stipulated absence of chloroplasts supports photosynthetic specialisation comparison; no claim that every onion tissue lacks chloroplasts."
+    ],
+    [
+      "s1:010",
+      "chloroplast|chloroplasts",
+      "cells",
+      "16,19",
+      "DIRECT",
+      "Repaired organelle question distinguishes chlorophyll."
+    ],
+    [
+      "s1:011",
+      "cellulose",
+      "cells",
+      "15–16",
+      "DIRECT",
+      "Repaired wall carbohydrate question."
+    ],
+    [
+      "b7:dna",
+      "DNA",
+      "dna",
+      "5,11,21",
+      "DIRECT",
+      "Genetic material."
+    ],
+    [
+      "b7:gene",
+      "gene",
+      "dna",
+      "23–24",
+      "DIRECT",
+      "Protein-coding sequence at GCSE level."
+    ],
+    [
+      "b7:genome",
+      "genome",
+      "official-bio",
+      "2",
+      "CORE_CONTEXT",
+      "School heading includes genome, but exact definition not located in inspected slide text."
+    ],
+    [
+      "b7:polymer",
+      "polymer",
+      "dna",
+      "13–14,21",
+      "DIRECT",
+      "Repeating units."
+    ],
+    [
+      "b7:double-helix",
+      "double helix",
+      "dna",
+      "13–14,21",
+      "DIRECT",
+      "Two intertwined strands."
+    ],
+    [
+      "b7:nucleotide",
+      "nucleotide",
+      "dna",
+      "15,21",
+      "DIRECT",
+      "Sugar, phosphate and base."
+    ],
+    [
+      "b7:sugar-phosphate-backbone",
+      "sugar-phosphate backbone",
+      "dna",
+      "15",
+      "CORE_CONTEXT",
+      "Components evidenced, exact backbone term/structure not stated in inspected text."
+    ],
+    [
+      "b7:complementary-sequence",
+      "TCAGG",
+      "dna",
+      "17,19–20",
+      "APPLICATION",
+      "A G T C C maps to T C A G G as explicitly specified in same direction."
+    ],
+    [
+      "b7:base-composition",
+      20,
+      "dna",
+      "17,19",
+      "EXTENSION_HOLD",
+      "30% A implies 30% T and remaining 40% split C/G; numerical composition not directly evidenced."
+    ],
+    [
+      "b7:nucleotide-count",
+      480,
+      "dna",
+      "13–17,19",
+      "APPLICATION",
+      "240 pairs × 2 nucleotides; arithmetic application of structure."
+    ],
+    [
+      "b7:base-substitution",
+      "substitution|base substitution|substitution mutation",
+      "dna",
+      "17–24",
+      "EXTENSION_HOLD",
+      "Mutation category not established in inspected source."
+    ],
+    [
+      "b7:missing-base",
+      "C|cytosine",
+      "dna",
+      "17,19–20",
+      "VISUAL_QA_PENDING",
+      "Complementary base pairing supported, visual asset separately requires actual image inspection."
+    ],
+    [
+      "b7:gc-pairs",
+      2,
+      "dna",
+      "17,19–20",
+      "VISUAL_QA_PENDING",
+      "Pair counting supported, image and completed sequence need visual check."
+    ],
+    [
+      "p3:internal-energy",
+      "internal energy",
+      "conduction",
+      "4–5",
+      "DIRECT",
+      "Sum of microscopic kinetic and potential energy."
+    ],
+    [
+      "p3:temperature",
+      "temperature",
+      "conduction",
+      "13",
+      "CORE_CONTEXT",
+      "Slide links hotter particles with motion; average KE definition not explicit in this slide."
+    ],
+    [
+      "p3:energy-components",
+      400,
+      "conduction",
+      "5",
+      "APPLICATION",
+      "240+160=400 J."
+    ],
+    [
+      "p3:equal-temp-masses",
+      "A|block A",
+      "conduction",
+      "4–5,13",
+      "APPLICATION",
+      "Same material, state and temperature; larger sample has more particles, greater total internal energy in standard school model."
+    ],
+    [
+      "p3:melting-energy",
+      "potential|potential energy|particle potential energy",
+      "official-physics",
+      "1",
+      "CORE_CONTEXT",
+      "Changes of state scheduled; precise energy partition not directly covered in inspected conduction text."
+    ],
+    [
+      "p3:warming-energy",
+      "kinetic|kinetic energy|average kinetic energy|particle kinetic energy",
+      "conduction",
+      "13",
+      "APPLICATION",
+      "Increasing temperature linked with microscopic motion."
+    ],
+    [
+      "p3:internal-energy-change",
+      380,
+      "conduction",
+      "5",
+      "EXTENSION_HOLD",
+      "500−120=380 J; first-law work/heat balance not shown in inspected lesson."
+    ],
+    [
+      "p3:thermal-energy-out",
+      160,
+      "conduction",
+      "5–6",
+      "EXTENSION_HOLD",
+      "Signed heat/work accounting needs separate scope review."
+    ],
+    [
+      "p3:temperature-during-freezing",
+      "potential energy|potential|particle potential energy",
+      "official-physics",
+      "1",
+      "CORE_CONTEXT",
+      "Constant-temperature freezing energy partition is standard model; heading alone not proof of classroom coverage."
+    ],
+    [
+      "p3:heating-work-transfer",
+      "mechanical work|work done|mechanically|mechanical transfer",
+      "conduction",
+      "5–6",
+      "EXTENSION_HOLD",
+      "Mechanical work pathway not established in this lesson."
+    ],
+    [
+      "p4:thermal-conduction",
+      "thermal conduction",
+      "conduction",
+      "6,11–14",
+      "DIRECT",
+      "Energy transfer from hotter to cooler via material; conduction is topic."
+    ],
+    [
+      "p4:metal-free-electrons",
+      "electrons|free electrons|delocalised electrons|delocalized electrons",
+      "conduction",
+      "12–14",
+      "DIRECT",
+      "Mobile electrons help transfer energy."
+    ],
+    [
+      "p4:thermal-conductor",
+      "thermal conductor",
+      "conduction",
+      "12–14",
+      "DIRECT",
+      "Good conductors transfer energy readily."
+    ],
+    [
+      "p4:thermal-insulator",
+      "thermal insulator",
+      "conduction",
+      "15,17,19",
+      "DIRECT",
+      "Reduces energy transfer."
+    ],
+    [
+      "p4:trapped-air-insulation",
+      "convection|convection currents",
+      "radiation",
+      "10–11",
+      "CORE_CONTEXT",
+      "Convection and trapped air mentioned; suppression of circulation in small pockets not explicitly explained."
+    ],
+    [
+      "p4:insulation-repeat",
+      "6|6 °C|6 degrees Celsius",
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "Arithmetic mean 6°C; general experimental data skill."
+    ],
+    [
+      "p4:insulation-data",
+      "B|cup B",
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "Equal initial temperature/time; cup B has smallest fall."
+    ],
+    [
+      "p4:cooling-rate-data",
+      2,
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "(75−57)/9=2°C/min."
+    ],
+    [
+      "p4:controlled-variable",
+      "starting temperature|initial temperature|initial water temperature|starting water temperature",
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "Fair comparison requires same initial temperature."
+    ],
+    [
+      "p4:cooling-rate-comparison",
+      4,
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "Equal times, 12/3=4."
+    ],
+    [
+      "p5:infrared-emission",
+      "infrared emission",
+      "radiation",
+      "1,6",
+      "ANSWER_REVIEW_HOLD",
+      "Stem says all objects without temperature qualification; source says warm/hot objects. Revise to objects above absolute zero or use 'giving out infrared'."
+    ],
+    [
+      "p5:infrared-absorption",
+      "infrared absorption",
+      "radiation",
+      "1,7",
+      "DIRECT",
+      "Taking in infrared radiation."
+    ],
+    [
+      "p5:dark-matt-surface",
+      "dark matt surface",
+      "radiation",
+      "1,7",
+      "ANSWER_REVIEW_HOLD",
+      "Key too narrow for valid dull black/black matt synonyms; relative emissivity depends on material/finish."
+    ],
+    [
+      "p5:light-shiny-surface",
+      "light shiny surface",
+      "radiation",
+      "1,7",
+      "ANSWER_REVIEW_HOLD",
+      "Valid bright shiny/polished silver alternatives not explicitly accepted."
+    ],
+    [
+      "p5:leslie-cube",
+      "Leslie cube",
+      "official-physics",
+      "1",
+      "ANSWER_REVIEW_HOLD",
+      "School spells Lesley Cube; permit both spellings."
+    ],
+    [
+      "p5:infrared-detector",
+      "infrared|infrared radiation|IR",
+      "radiation",
+      "11,13",
+      "APPLICATION",
+      "Detector intended for infrared."
+    ],
+    [
+      "p5:detector-distance",
+      "distance|detector distance|distance from the surface|distance between detector and surface",
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "Detector distance confound."
+    ],
+    [
+      "p5:radiation-vacuum",
+      "radiation|electromagnetic radiation",
+      "radiation",
+      "1–3",
+      "DIRECT",
+      "Radiation can cross vacuum."
+    ],
+    [
+      "p5:emitter-data",
+      "B|surface B",
+      "official-physics",
+      "1",
+      "APPLICATION",
+      "B has largest detector reading under stated controls."
+    ],
+    [
+      "p5:equal-temperature-radiation",
+      "matt black|black|matt black surface|the matt black surface",
+      "radiation",
+      "1,7",
+      "APPLICATION",
+      "School comparison of dull black and shiny silver under matched conditions."
+    ],
+    [
+      "p5:semantic-gap-20261206-infrared-absorption-comparison",
+      "matt black|black|matt black surface|the matt black surface",
+      "radiation",
+      "1,7",
+      "APPLICATION",
+      "Matched incident radiation; school model identifies better absorber."
+    ]
+  ]
+}
