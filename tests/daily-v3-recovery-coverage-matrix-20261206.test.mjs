@@ -151,3 +151,24 @@ test('Recovery Home still links to all remaining repeated slots after first pres
   assert.equal(complete.sections[0].remaining,0);
   assert.equal(state.xp,7902);assert.equal(state.mp,40);
 });
+
+
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots} from '../assets/daily-approved-slot-evidence-20261206.js';
+test('ordinary Daily repeated slots have distinct attempt identities but not invented independent concepts',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+ const slots=buildApprovedDailySlots({entry,target:10});
+ assert.equal(slots.length,10);assert.equal(new Set(slots.map(q=>q.slotId)).size,10);assert.equal(new Set(slots.map(q=>q.questionId)).size,2);
+ assert.ok(slots.every((q,i)=>i===0||q.questionId!==slots[i-1].questionId));
+ const day='2026-12-06',taskId='y8-standard-b';
+ const event=q=>({day,dailyTaskId:taskId,attemptId:'attempt:'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true});
+ const input={entry,slots,target:10,day,taskId};
+ assert.equal(scoreApprovedDailySlots({...input,journal:[event(slots[0]),event(slots[0])]}).correct,1);
+ const journal=slots.map(event);
+ assert.deepEqual(scoreApprovedDailySlots({...input,journal}),{valid:true,attempts:10,correct:10,completed:true,independentConcepts:2});
+ const wrong=[{...journal[0],correct:false},...journal];assert.equal(scoreApprovedDailySlots({...input,journal:wrong}).correct,9);
+ const forged=structuredClone(slots);forged[1].questionId='unapproved';assert.equal(validateApprovedDailySlots({entry,slots:forged,target:10}),false);
+ assert.equal(buildApprovedDailySlots({entry,target:10,reservedIds:['q1','q2']}),null);
+ assert.equal(buildApprovedDailySlots({entry:{...entry,academicQA:'hold'},target:10}),null);
+ const one=buildApprovedDailySlots({entry,target:10,reservedIds:['q1']});assert.equal(one.length,10);assert.ok(one.every(q=>q.questionId==='q2'));
+ assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...journal[0],dailyTaskId:'other-task'}]}).completed,false);
+});

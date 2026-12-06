@@ -1,0 +1,71 @@
+// Pure helpers for explicit, immutable Daily repetition allocations.
+// Not yet connected to the ordinary Daily planner, player or reward code.
+// Only the caller's trusted approved topic may supply questions.
+import {summariseQuestionAttempts} from './approved-repetition-20261206.js';
+const valid=x=>typeof x==='string'&&x.length>0;
+const base=x=>String(x||'').split('@')[0];
+const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
+function candidates({entry,state={},reservedIds=[],reservedConcepts=[]}={}){
+ if(entry?.academicQA!=='approved'||entry.taughtVerified!==true||!valid(entry.subject)||!valid(entry.topicId)||![8,9].includes(Number(entry.year))||!Array.isArray(entry.concepts))return [];
+ const counts=new Map(summariseQuestionAttempts(state.formalAttemptLog).map(x=>[x.questionId,x.attempts]));
+ const ids=new Set(reservedIds),concepts=new Set(reservedConcepts),used=new Set(),groups=new Set(),rows=[];
+ for(const g of entry.concepts){
+  if(!valid(g?.conceptId)||groups.has(g.conceptId)||concepts.has(g.conceptId)||!Array.isArray(g.ids)||!g.ids.length||g.ids.some(id=>!valid(id)||ids.has(id)||used.has(id)||ids.has(g.originalById?.[id]))||new Set(g.ids).size!==g.ids.length)continue;
+  groups.add(g.conceptId);
+  const attempts=id=>Math.max(counts.get(id)||0,Number(state.seenCorrect?.[id])||0);
+  const selected=[...g.ids].sort((a,b)=>attempts(a)-attempts(b)||a.localeCompare(b))[0];
+  for(const id of g.ids)used.add(id);
+  rows.push({questionId:selected,conceptId:g.conceptId,family:g.sessionFamily||g.conceptId,subject:entry.subject,year:Number(entry.year),topicId:entry.topicId,attempts:attempts(selected)});
+ }
+ return rows;
+}
+export function buildApprovedDailySlots(input={}){
+ const {target}=input;
+ if(!Number.isInteger(target)||target<1||target>200)return null;
+ const rows=candidates(input);
+ if(!rows.length)return null;
+ // First use as many distinct semantic families as possible. Then fill
+ // only from the same approved topic. Avoid adjacent repeats if possible.
+ const ranked=[...rows].sort((a,b)=>a.attempts-b.attempts||a.questionId.localeCompare(b.questionId));
+ const first=[],families=new Set();
+ for(const q of ranked){if(families.has(q.family))continue;families.add(q.family);first.push(q);if(first.length===target)break;}
+ const slots=first.map(q=>({...q,slotId:q.questionId,presentation:1,repeated:false}));
+ const uses=new Map(slots.map(q=>[q.questionId,1]));
+ const rest=target-slots.length;
+ for(let i=0;i<rest;i++){
+  const last=slots.at(-1)?.questionId;
+  const sorted=[...ranked].sort((a,b)=>(a.attempts+(uses.get(a.questionId)||0))-(b.attempts+(uses.get(b.questionId)||0))||a.questionId.localeCompare(b.questionId));
+  const q=sorted.find(x=>x.questionId!==last)||sorted[0];
+  const n=(uses.get(q.questionId)||0)+1;uses.set(q.questionId,n);
+  slots.push({...q,slotId:n===1?q.questionId:q.questionId+'#'+n,presentation:n,repeated:n>1});
+ }
+ return slots.map(({attempts,...q})=>q);
+}
+export function validateApprovedDailySlots({entry,slots,target}={}){
+ if(!Number.isInteger(target)||target<1||target>200||!Array.isArray(slots)||slots.length!==target||entry?.academicQA!=='approved'||entry.taughtVerified!==true||!Array.isArray(entry.concepts))return false;
+ const seen=new Map(),keys=new Set();
+ for(const q of slots){
+  if(!q||!scope(q,entry)||!valid(q.questionId)||!valid(q.conceptId)||!valid(q.slotId)||keys.has(q.slotId))return false;
+  const group=entry.concepts.find(g=>g.conceptId===q.conceptId&&g.ids?.includes(q.questionId));
+  if(!group||q.family!==(group.sessionFamily||group.conceptId))return false;
+  const n=(seen.get(q.questionId)||0)+1;
+  if(q.presentation!==n||q.repeated!==(n>1)||q.slotId!==(n===1?q.questionId:q.questionId+'#'+n))return false;
+  seen.set(q.questionId,n);keys.add(q.slotId);
+ }
+ return true;
+}
+export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[]}={}){
+ const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
+ if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
+ const pins=new Map(slots.map(q=>[q.slotId,q])),first=new Map(),seenAttempts=new Set();
+ const elsewhere=new Set(journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId).map(e=>base(e.questionId)));
+ for(const e of journal){
+  if(e?.day!==day||e.dailyTaskId!==taskId||e.formal!==true||e.repair===true||e.recoveryFor||typeof e.correct!=='boolean'||!valid(e.attemptId)||seenAttempts.has(e.attemptId))continue;
+  const q=pins.get(e.slotId);
+  if(!q||!scope(e,q)||base(e.questionId)!==q.questionId||elsewhere.has(q.questionId))continue;
+  seenAttempts.add(e.attemptId);
+  if(!first.has(q.slotId))first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
+ }
+ const correct=[...first.values()].filter(Boolean).length;
+ return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(slots.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
+}
