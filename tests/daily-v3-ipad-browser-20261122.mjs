@@ -101,10 +101,19 @@ async function completeVocabFromHome(browser,subject,events){
    assert.equal(words.filter(q=>q._dailyYear9).length,10);
    assert.equal(words.filter(q=>q._dailyYear8&&!q._dailyYear9).length,20);
    assert.equal(new Set(words.map(q=>q._vocabConcept)).size,30);
+   await page.getByRole('button',{name:'Submit',exact:true}).tap();
+   await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+   assert.equal(await card.getAttribute('data-question-id'),words[0].id);
    for(const [index,word] of words.entries()){
      assert.equal(await card.getAttribute('data-question-id'),word.id);
+     assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
+     assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
+     assert.equal(await page.getByText(/Question.*· step \d/).count(),0);
      await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(word.answer.accepted[0]);
      await page.getByRole('button',{name:'Submit',exact:true}).click();
+     await page.getByRole('button',{name:'Submit',exact:true}).waitFor();
+     assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
+     assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
      if(index===29)break;
      await page.getByRole('button',{name:/^Next/}).first().click();
      await page.waitForFunction(id=>document.querySelector('[data-question-id]')?.getAttribute('data-question-id')===id,words[index+1].id);
