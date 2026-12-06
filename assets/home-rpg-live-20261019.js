@@ -441,7 +441,10 @@ if (!window.__luxRpgLiveHome) {
     panel.append(make('p','rpg-kicker-live',`RAISE YOUR SCHOLAR · ${progress.ready ? progress.count : '–'}/${progress.total || 10}`));
     panel.append(make('h1',null,"Today's quests"));
     if (progress.ready) {
-      for (const row of progress.rows) task(panel,row,/vocab/i.test(row.title) ? '⚑' : '▣');
+      for (const row of progress.rows) {
+        task(panel,row,/vocab/i.test(row.title) ? '⚑' : '▣');
+        panel.lastElementChild.setAttribute('data-daily-quest','true');
+      }
     } else {
       panel.append(make('p','rpg-loading-live',"Waiting for today's Daily Tasks…"));
       const link = make('a','rpg-open-study-live','Open Study →');link.href='/study';panel.append(link);
