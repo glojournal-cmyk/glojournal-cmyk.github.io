@@ -48,3 +48,54 @@ test('restoration cannot credit a conflicting topic receipt or a V3 task via leg
  const v3={...bioTask,dailyV3:true,assignedTopic:'bio-y8-other'};
  assert.deepEqual(applyRecoveryReceipts(row(v3)),row(v3));
 }));
+
+
+import {evaluateV3PinnedRecovery} from '../assets/daily-v3-recovery-evidence-candidate.js';
+const v3Date='2026-12-06',v3Today='2026-12-07';
+function v3Fixture(language=false){
+ const make=(subject,year,n)=>({subject,year,topicId:subject+'-topic',target:n,
+ approvedQuestionIds:Array.from({length:n},(_,i)=>subject+'-q'+i),
+ approvedConceptByQuestion:Object.fromEntries(Array.from({length:n},(_,i)=>[subject+'-q'+i,subject+'-c'+i]))});
+ const approved=p=>({subject:p.subject,year:p.year,topicId:p.topicId,academicQA:'approved',taughtVerified:true,
+ concepts:p.approvedQuestionIds.map(id=>({ids:[id],conceptId:p.approvedConceptByQuestion[id]}))});
+ const b=make('biology',9,10),l=make('latin',8,5),f=make('french',8,5);
+ const task={id:language?'languages-standard':'y8-standard-b',dailyV3:true,planDate:v3Date,target:10,progress:0,done:false,
+ ...(language?{languageSplit:{latin:l,french:f}}:{...b,assignedSubject:b.subject,assignedYear:b.year,assignedTopic:b.topicId})};
+ const manifest={year9Standard:[approved(b)],languageGrammar:{latin:[approved(l)],french:[approved(f)]}};
+ const state={daily:[{id:'today',progress:3}],dailyLog:{[v3Date]:{date:v3Date,tasks:[task]}},formalAttemptLog:[]};
+ const e=(i,overrides={})=>{const part=language?(i<5?l:f):b;const day=v3Today;return {day,at:day+'T12:00:00Z',recoveryFor:v3Date,dailyTaskId:task.id,
+ questionId:part.approvedQuestionIds[language?i%5:i],subject:part.subject,year:part.year,topicId:part.topicId,formal:true,correct:true,...overrides}};
+ const run=(overrides={})=>evaluateV3PinnedRecovery({state,date:v3Date,today:v3Today,taskId:task.id,manifest,...overrides});
+ return {state,task,manifest,e,run};
+}
+test('V3 candidate verifies 10 pinned correct answers without mutating today or history',()=>{
+ const f=v3Fixture();f.task.progress=3;
+ f.state.formalAttemptLog=Array.from({length:3},(_,i)=>f.e(i,{day:v3Date,at:v3Date+'T12:00:00Z',recoveryFor:null}));
+ f.state.formalAttemptLog.push(...Array.from({length:7},(_,i)=>f.e(i+3)));
+ const before=JSON.stringify(f.state);
+ assert.deepEqual(f.run(),{eligible:true,reason:'pinned-evidence-only',originalCorrect:3,recoveryCorrect:7,complete:true,remaining:0});
+ assert.equal(JSON.stringify(f.state),before);
+});
+test('V3 candidate blocks wrong topic, wrong date, replay, repair, assisted and previously wrong concepts',()=>{
+ const f=v3Fixture();
+ f.state.formalAttemptLog=[f.e(0,{day:v3Date,at:v3Date+'T12:00:00Z',recoveryFor:null,correct:false}),
+ f.e(0),f.e(1,{topicId:'other'}),f.e(2,{recoveryFor:'2026-12-05'}),f.e(3,{repair:true}),
+ f.e(4,{hintUsed:true}),f.e(4),f.e(5),f.e(5,{questionId:'biology-q5@replay'}),f.e(6,{at:'2026-12-08T12:00:00Z'}),
+ f.e(7,{dailyTaskId:'today-other',recoveryFor:null}),f.e(7)];
+ assert.equal(f.run().recoveryCorrect,1);assert.equal(f.run().complete,false);
+});
+test('V3 candidate enforces language split, dates, QA and historical evidence',()=>{
+ const f=v3Fixture(true);f.state.formalAttemptLog=Array.from({length:5},(_,i)=>f.e(i));
+ assert.equal(f.run().recoveryCorrect,5);assert.equal(f.run().complete,false);
+ f.state.formalAttemptLog.push(...Array.from({length:5},(_,i)=>f.e(i+5)));
+ assert.equal(f.run().complete,true);
+ assert.equal(f.run({today:'2026-12-09'}).eligible,false);
+ f.task.progress=1;assert.equal(f.run().reason,'historical-evidence-mismatch');f.task.progress=0;
+ f.manifest.languageGrammar.latin[0].taughtVerified=false;assert.equal(f.run().reason,'unapproved-topic');
+});
+test('V3 candidate refuses missing dates, blocked tasks, and unsupported legacy or Maths assignments',()=>{
+ const f=v3Fixture();f.task.supplyBlocked=true;assert.equal(f.run().eligible,false);f.task.supplyBlocked=false;
+ f.task.id='maths-daily';assert.equal(f.run().reason,'unsupported-task');
+ f.task.dailyV3=false;assert.equal(f.run().eligible,false);
+ delete f.state.dailyLog[v3Date];assert.equal(f.run().reason,'missing-original-plan');
+});
