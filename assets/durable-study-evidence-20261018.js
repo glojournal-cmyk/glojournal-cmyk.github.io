@@ -1,3 +1,4 @@
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";let opening=null;
@@ -191,4 +192,46 @@ export async function saveFirstMathsRecoveryAnswer(answer){
   tx.onabort=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
   tx.onerror=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
  }));
+}
+
+
+// Strict snapshot for portable first answers, independent of the rolling
+// 92-day ordinary replay limit. A failed database read cannot be called a
+// complete backup. No generic put() is used for immutable first marks.
+export async function readProtectedFirstAnswers(){
+ const db=await deadline(open());
+ const rows=await deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
+  request.onsuccess=()=>resolve(request.result||[]);
+  request.onerror=()=>reject(request.error||Error('Could not read first-answer journal'));
+  tx.onabort=()=>reject(tx.error||Error('First-answer read aborted'));
+ }),6000);
+ return combineProtectedFirstAnswers(rows,fallbackRead());
+}
+export async function restoreProtectedFirstAnswers(entries){
+ const incoming=combineProtectedFirstAnswers(entries);
+ if(!incoming.length)return [];
+ const db=await deadline(open());
+ // One transaction: either all missing first marks are added, or none.
+ // Existing answers cannot be overwritten by backup restore.
+ await deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+  let conflict=null;
+  const req=table.getAll();
+  req.onsuccess=()=>{
+   try{
+    const existing=req.result||[],merged=combineProtectedFirstAnswers(existing,fallbackRead(),incoming);
+    const ids=new Set(existing.map(key));
+    for(const e of merged)if(!ids.has(e.attemptId))table.add({...e,id:e.attemptId});
+   }catch(error){conflict=error;tx.abort()}
+  };
+  tx.oncomplete=()=>resolve(true);
+  tx.onabort=()=>reject(conflict||tx.error||Error('First-answer restore aborted'));
+  tx.onerror=()=>reject(conflict||tx.error||Error('First-answer restore failed'));
+ }),10000);
+ const readback=await readProtectedFirstAnswers();
+ const verified=combineProtectedFirstAnswers(readback,incoming);
+ const ids=new Set(readback.map(e=>e.attemptId));
+ if(verified.some(e=>!ids.has(e.attemptId)))throw Error('First-answer restore readback incomplete');
+ return readback;
 }
