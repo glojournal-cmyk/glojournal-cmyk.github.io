@@ -10,6 +10,13 @@ on:
       - 'assets/home-extras-restorer-20261023.js'
       - 'tests/recovery-all-tasks-browser.mjs'
       - '.github/workflows/recovery-rpg-browser-on-demand-20261024.yml'
+  pull_request:
+    paths:
+      - 'assets/daily-v3-pinned-recovery-*.js'
+      - 'assets/daily-v3-vocab-recovery-*.js'
+      - 'assets/daily-v3-practice-recovery-*.js'
+      - 'tests/recovery-all-tasks-browser.mjs'
+      - '.github/workflows/recovery-rpg-browser-on-demand-20261024.yml'
   workflow_dispatch:
 permissions:
   contents: read

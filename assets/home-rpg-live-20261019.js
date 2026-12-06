@@ -419,7 +419,7 @@ if (!window.__luxRpgLiveHome) {
     if (scholar.getAttribute('data-outfit-source') !== desiredScholarArt) {
       delete scholar.dataset.fallbackArt;
       scholar.dataset.outfitSource = desiredScholarArt;
-      scholar.style.visibility = 'hidden';
+      scholar.style.visibility = 'visible';
       scholar.src = desiredScholarArt;
       if (scholar.complete && scholar.naturalWidth > 0) scholar.style.visibility = 'visible';
     }
@@ -523,13 +523,11 @@ if (!window.__luxRpgLiveHome) {
       petLevels: pet.petLevels, petStage: pet.highestStage,
       greetingMessage, greetingCount
     });
-    if (root.isConnected && signature === lastRenderSignature) {
-      const image=root.querySelector('img.rpg-scholar-live');
-      // Safari can restore a decoded image without dispatching another load.
-      if(image?.complete&&image.naturalWidth>0)image.style.visibility='visible';
-      document.documentElement.classList.add('lux-rpg-live-active');
-      root.classList.remove('show-native');
-      return;
+    if (root.isConnected && signature === lastRenderSignature &&
+        document.documentElement.classList.contains('lux-rpg-live-active')) {
+      const img=root.querySelector('img.rpg-scholar-live');
+      if(img?.complete && img.naturalWidth>0) img.style.visibility='visible';
+      if(img && (!img.complete || img.naturalWidth>0))return;
     }
     render(state);
     lastRenderSignature = signature;
@@ -552,14 +550,10 @@ if (!window.__luxRpgLiveHome) {
     if (event.key==='Escape' && gardenModal) { event.preventDefault();closeGardenModal(); }
   });
   window.addEventListener('lux:app-ready',()=>{ready=true;schedule();});
-  window.addEventListener('pageshow',()=>{
-    if(onHome()){
-      originalVisible=false;
-      lastRenderSignature='';
-      // A suspended animation frame may never run after iPad back-forward restore.
-      if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
-      schedule();
-    }else schedule();
+  window.addEventListener('pageshow',event=>{
+    if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+    if(onHome()&&event.persisted){lastRenderSignature='';}
+    schedule();
   });
   window.addEventListener('storage',schedule);
   window.addEventListener('scholar:pet-changed',schedule);

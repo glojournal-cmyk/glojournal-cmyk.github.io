@@ -29,7 +29,7 @@ test('automatic snapshots are spaced by one day and tested for local decryptabil
  assert.match(script,/await encryptVerifiedProgress\(source,passphrase\)/);
 });
 
-test('full checkpoints include exact linked wallet, assessments and all three journal stores; never credentials',async()=>{
+test('full checkpoints include exact linked wallet, assessments and all five journal stores; never credentials',async()=>{
  const {captureFullProgress,regressionReasons,LINKED_KEYS,JOURNALS}=await import('../assets/permanent-progress-protection-20261206.js');
  const main={state:{xp:7902,daily:[],unlockedOutfits:['a'],dailyCompleteAwarded:{'2026-12-05':true}},version:10};
  const wallet={masteryPoints:100,petLevels:{'snow-owl':2},unlockedSecrets:{'snow-owl':true},mpTransactions:[{id:'one',amount:10}]};
@@ -47,4 +47,39 @@ test('full backup must decrypt and verify the exact cloud object',()=>{
  assert.match(script,/verifyUploadedBackup\(receipt,config\.token,config\.passphrase,progress\)/);
  assert.match(script,/verifyCheckpoint\(second\)/);
  assert.match(script,/Possible progress rollback/);
+});
+
+test('full restore plans exact main, linked and journal recovery; existing conflicting data cannot be replaced',async()=>{
+ const {LINKED_KEYS,JOURNALS}=await import('../assets/permanent-progress-protection-20261206.js');
+ const {validateCheckpoint,planFullRestore,restoreFullCheckpoint,permanentAwardPatch,permanentPetPatch}=await import('../assets/full-checkpoint-restore-20261206.js');
+ const state={xp:7902,daily:[{id:'test',progress:5}],unlockedOutfits:['earned'],medals:['medal']};
+ const raw=JSON.stringify({state,version:10});
+ const journals=Object.fromEntries(JOURNALS.map(([name,table])=>[name,{table,status:'absent',rows:[]}]));
+ journals[JOURNALS[0][0]]={table:JOURNALS[0][1],status:'read',rows:[{key:'answer',value:{id:'answer',correct:true}}]};
+ journals[JOURNALS[3][0]]={table:JOURNALS[3][1],status:'read',rows:[{key:'receipt',value:{key:'receipt'}}]};
+ const pet={masteryPoints:24,petLevels:{'snow-owl':2},unlockedSecrets:{'snow-owl':true}};
+ const candidate={app:'lux-scholar-garden',storageKey:'lux-scholar-garden-v1',raw,state,protectionVersion:2,linkedStorage:{[LINKED_KEYS[0]]:JSON.stringify(pet)},journals};
+ assert.equal(validateCheckpoint(candidate),candidate);
+ const empty={raw:null,state:null,linkedStorage:{},journals:{}};
+ assert.equal(planFullRestore(candidate,empty).writes.length,2);
+ assert.equal(planFullRestore(candidate,empty).journalAdds.reduce((n,g)=>n+g.rows.length,0),2);
+ const conflict={...empty,raw:JSON.stringify({state:{xp:8000,daily:[]}}),state:{xp:8000,daily:[]}};
+ assert.throws(()=>planFullRestore(candidate,conflict),/replacement blocked/);
+ assert.throws(()=>planFullRestore(candidate,{...empty,linkedStorage:{[LINKED_KEYS[0]]:'{"masteryPoints":999}'}}),/linked record differs/);
+ const inconsistent=structuredClone(candidate);inconsistent.state.xp=42;assert.throws(()=>validateCheckpoint(inconsistent),/disagree/);
+ const broken=structuredClone(candidate);delete broken.journals[JOURNALS[0][0]];assert.throws(()=>validateCheckpoint(broken),/manifest/);
+ const memory=new Map(),records=new Map();let fail=false,safetyCopies=0;
+ const storage={getItem:k=>memory.get(k)??null,setItem(k,v){if(fail&&k===LINKED_KEYS[0])throw Error('quota');memory.set(k,v)},removeItem:k=>memory.delete(k)};
+ const read=async(name)=>({status:records.has(name)?'read':'absent',rows:structuredClone(records.get(name)||[])});
+ const add=async g=>records.set(g.name,[...(records.get(g.name)||[]),...structuredClone(g.rows)]);
+ const undo=async g=>records.set(g.name,(records.get(g.name)||[]).filter(r=>!g.rows.some(x=>x.key===r.key)));
+ const safety=async()=>{safetyCopies++};
+ fail=true;await assert.rejects(()=>restoreFullCheckpoint(candidate,{storage,read,add,undo,safety}),/rolled back/);
+ assert.equal(memory.size,0);assert.equal([...records.values()].flat().length,0);assert.equal(safetyCopies,1);
+ fail=false;const result=await restoreFullCheckpoint(candidate,{storage,read,add,undo,safety});
+ assert.equal(result.status,'restored');assert.equal(result.journals,2);assert.equal(memory.get(candidate.storageKey),raw);assert.equal(memory.get(LINKED_KEYS[0]),JSON.stringify(pet));
+ assert.equal((await restoreFullCheckpoint(candidate,{storage,read,add,undo,safety})).status,'restored');assert.equal([...records.values()].flat().length,2);
+ assert.deepEqual(permanentAwardPatch(candidate,{xp:5000,unlockedOutfits:['later'],medals:[]}),{xp:7902,unlockedOutfits:['later','earned'],medals:['medal']});
+ const currentPet={masteryPoints:3,petLevels:{'snow-owl':1,'moon-puff':4},unlockedSecrets:{},species:'moon-puff'};
+ assert.deepEqual(permanentPetPatch(candidate,currentPet),{...currentPet,petLevels:{'snow-owl':2,'moon-puff':4},unlockedSecrets:{'snow-owl':true}});
 });
