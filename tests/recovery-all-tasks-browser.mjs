@@ -57,7 +57,13 @@ async function checkBiologyRetry(browser,engine){
    const s=window.__luxStore.getState();
    return {history:s.dailyLog[date],today:s.daily.map(t=>[t.id,t.progress])};
   },date);
+  // Restore connectivity but do not click immediately. The Retry control
+  // must remain visible and the bank must not reload through unrelated
+  // catalogue/store updates before the learner chooses to retry.
   fail=false;
+  await page.waitForTimeout(800);
+  assert.equal(loaded,0,"restored connectivity alone must not silently restart the failed task");
+  assert.equal(await retry.isVisible(),true,"Retry remains visible until the learner clicks");
   const oldUrl=page.url();
   await retry.click();
   await page.locator(".lux-practice-view [data-question-id]").first().waitFor({state:"visible",timeout:45000});
