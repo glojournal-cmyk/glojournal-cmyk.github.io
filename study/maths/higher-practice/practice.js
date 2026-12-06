@@ -104,6 +104,8 @@ async function openDaily() {
     return card;
   });
   if (cards.length!==10) throw Error('Today’s question set could not be loaded.');
+  // Keep only the assigned active card in the live DOM; detached cards retain their content.
+  panel.replaceChildren();
   let active;
   let busy=false;
   let score;
@@ -119,11 +121,13 @@ async function openDaily() {
       switcher.href='/';switcher.textContent='Back to Daily Tasks';
       return;
     }
+    panel.replaceChildren(active);
     active.hidden=false;
     progress.textContent='Question '+(score.submitted+1)+' of 10 · '+score.correct+' correct';
   }
-  panel.addEventListener('click',async event => {
-    const button=event.target.closest('[data-choice]');
+  async function submitChoice(event) {
+    // Use the actual HTML button, not a nested MathML/SVG touch target.
+    const button=event.currentTarget;
     if (!active||!button||!active.contains(button)||busy||button.disabled) return;
     busy=true;
     const card=active, buttons=[...card.querySelectorAll('[data-choice]')];
@@ -139,13 +143,18 @@ async function openDaily() {
       card.querySelector('.result').textContent=first.correct?'Correct. First answer saved.':
         'Your first choice was '+first.selectedOptionId+'. The correct answer is '+card.dataset.correct+'.';
       card.querySelector('.solution').hidden=false;
+      progress.textContent='Question '+(score.submitted+1)+' of 10 · '+(score.correct+(first.correct?1:0))+' correct · Answer saved';
       next.textContent=score.submitted===9?'See Daily result':'Next question';
       next.hidden=false;
+      next.focus();
     } catch(e) {
       progress.textContent='Could not confirm your Daily answer. '+e.message;
       buttons.forEach(b=>b.disabled=false);
     } finally {busy=false;}
-  });
+  }
+  for(const card of cards) for(const button of card.querySelectorAll('[data-choice]')) {
+    button.addEventListener('click',submitChoice);
+  }
   next.addEventListener('click',()=>show().catch(fail));
   await show();
 }
