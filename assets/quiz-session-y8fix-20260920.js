@@ -287,6 +287,19 @@ function reviewedMark(q, input, model) {
  const plain = s => s.normalize('NFKC').replace(/−/g, '-').replace(/[’‘]/g, "'").trim().replace(/[.!?]$/, '').trim();
  if (a.reviewOnly) return {ok:false,score:0,total:0,reviewOnly:true,model:a.modelAnswer||model,errorKind:'review',accentOnly:false};
 
+ // Narrowly scoped list marking: four different stores, or all four pathways.
+ if (q.id==='phys-y8-energy-stores-transfers-store-list-typed'||q.id==='phys-y8-energy-stores-transfers-pathways-typed') {
+  const stores=q.id.endsWith('store-list-typed');
+  const aliases=stores?[
+   ['kinetic'],['thermal','internal'],['chemical'],['gravitational potential','gravitational'],['elastic potential','elastic'],['magnetic'],['electrostatic'],['nuclear']
+  ]:[['mechanically','mechanical','mechanical working','mechanical transfer','by mechanical working'],['electrically','electrical','electrical working','electrical transfer','by electrical working'],['heating','by heating','heat transfer'],['radiation','by radiation','radiative transfer']];
+  const normal=s=>s.toLowerCase().normalize('NFKC').trim().replace(/\s+/g,' ').replace(stores?/\s+(?:energy(?:\s+stores?)?|stores?)$/:/\s+(?:energy\s+transfer|transfer pathway|pathway)$/,'').trim();
+  const input=text.replace(/[.!?]+$/,'').trim();
+  const pieces=input.split(/\s*(?:[,;\/|&]|\band\b|\r?\n)\s*/i).filter(s=>s.trim());
+  const ids=pieces.map(s=>aliases.findIndex(group=>group.includes(normal(s))));
+  return mark(ids.length===4&&ids.every(i=>i>=0)&&new Set(ids).size===4);
+ }
+
  // Audited one-mark formulae, SI units and definitions. Match complete responses,
  // never a substring or a token-overlap score. Symbols retain their case.
  if (a.strictScienceForms) {
