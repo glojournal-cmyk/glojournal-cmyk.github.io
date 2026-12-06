@@ -133,7 +133,7 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
  const older=Math.min(20,c.older),newer=Math.min(10,c.newer);
  const used=totals(original),progress=older+newer;
  return {eligible:true,reason:'split-vocab-evidence-only',originalCorrect:used,recoveryCorrect:progress-used,
-  progress,older,newer,remainingOlder:20-older,remainingNewer:10-newer,complete:progress===30};
+  progress,older,newer,originalConcepts:[...original].sort(),recoveredConcepts:[...recovered].sort(),remainingOlder:20-older,remainingNewer:10-newer,complete:progress===30};
 }
 
 
