@@ -1,0 +1,23 @@
+name: Biology V4.3 held review regression (no deploy)
+on:
+  pull_request:
+    paths:
+      - 'qa-staging/biology-v43/**'
+      - 'qa-staging/biology-v43-grok-review-queue-20261206.json'
+      - 'assets/biology-v41-exact-choice-20261206.js'
+      - 'assets/quiz-session-y8fix-20260920.js'
+      - 'assets/daily-tasks-v3-20261122.js'
+      - 'tests/biology-v4*-*.test.mjs'
+      - '.github/workflows/biology-v43-held-review-20261206.yml'
+permissions:
+  contents: read
+jobs:
+  held-biology-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact held payload, images, marker and Daily credit isolation
+        run: node --test tests/biology-v43-held-preview-20261206.test.mjs tests/biology-v41-exact-choice-20261206.test.mjs tests/biology-v41-daily-hold-20261206.test.mjs
