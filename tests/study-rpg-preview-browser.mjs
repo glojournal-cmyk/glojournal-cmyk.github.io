@@ -171,38 +171,37 @@ try{
           // Home mounts both the original React nav and the RPG nav.
           // Only the RPG nav is frontmost/tappable; a generic :visible match
           // can select an underlying original link behind the new Home.
-          const homeLive=target.name==='Home' && await page.locator('html.lux-rpg-live-active #lux-rpg-live-home .rpg-nav-live a[href="/study"]:visible').count()>0;
-          const studyNav=homeLive
-            ? page.locator('html.lux-rpg-live-active #lux-rpg-live-home .rpg-nav-live a[href="/study"]:visible')
-            : page.locator('a[href="/study"]:visible, a[href="/study/"]:visible');
-          // On first Home paint the RPG nav exists but is hidden until the
-          // approved scene takes over. Do not click its invisible placeholder.
-          await studyNav.last().waitFor({state:'visible',timeout:30000});
-          // Home's floating rail animates continuously; Playwright's
-          // default "stable box" check can stall despite a visible, tappable
-          // link. Keep the :visible requirement, but don't require a motionless
-          // rectangle before dispatching the real pointer event.
+          // Home's floating rail can report :visible for one frame and then
+          // hide the same node. Waiting on that flash times out before the
+          // real frontmost tap check. Require a link that is actually under
+          // the pointer, which is the same condition the click uses.
           if (target.name === 'Home') {
-            // Exercise a real pointer tap on the frontmost visible navigation
-            // rather than force-clicking a possibly occluded React link.
             await page.waitForFunction(() => {
-              const live=document.querySelector('html.lux-rpg-live-active #lux-rpg-live-home .rpg-nav-live a[href="/study"]');
-              return Boolean(live && live.getBoundingClientRect().width > 0);
-            },null,{timeout:15000}).catch(()=>{});
-            await page.locator('a[href="/study"]:visible').last().scrollIntoViewIfNeeded().catch(()=>{});
+              const anchors=[...document.querySelectorAll('a[href="/study"],a[href="/study/"]')];
+              for (const a of anchors.reverse()) {
+                const r=a.getBoundingClientRect();
+                if (r.width<4||r.height<4) continue;
+                const x=r.left+r.width/2, y=r.top+Math.min(r.height/2, innerHeight-2);
+                if (x<1||y<1||x>=innerWidth-1||y>=innerHeight-1) continue;
+                const top=document.elementFromPoint(x,y);
+                if (top && (top===a || a.contains(top))) return true;
+              }
+              return false;
+            }, null, {timeout:30000});
             const coordinates=await page.evaluate(() => {
               const anchors=[...document.querySelectorAll('a[href="/study"],a[href="/study/"]')];
               for(const a of anchors.reverse()){
                 const r=a.getBoundingClientRect();
                 if(r.width<4||r.height<4)continue;
                 const x=r.left+r.width/2,y=r.top+r.height/2;
+                if(x<1||y<1||x>=innerWidth-1||y>=innerHeight-1)continue;
                 const top=document.elementFromPoint(x,y);
                 if(top && (a===top||a.contains(top)))return {x,y};
               }
               return null;
             });
             assert.ok(coordinates,'Home Study link must be frontmost and tappable');
-            await page.mouse.click(coordinates.x,coordinates.y);
+            await page.mouse.click(coordinates.x, coordinates.y);
           } else if (target.name === 'Scholar') {
             // Check the real on-screen, frontmost Study link. A stale
             // WebKit navigation node can be visible but outside the viewport.
@@ -226,6 +225,8 @@ try{
             }
             assert.ok(clicked,'Scholar must expose a pointer-tappable Study navigation link');
           } else {
+            const studyNav=page.locator('a[href="/study"]:visible, a[href="/study/"]:visible');
+            await studyNav.last().waitFor({state:'visible',timeout:30000});
             await studyNav.last().click({force:true,timeout:20000});
           }
         }
