@@ -41,6 +41,27 @@
    Array.isArray(d.base)&&d.base.length&&Number.isInteger(d.j)&&d.j>=0&&
    d.j<d.base.length+(d.rr?.length||0)&&!d.ce;}
 
+ // For locked V3 sittings, an older tab must never replace already checked
+ // work. The check is performed inside the same IndexedDB write transaction.
+ function protectedDailyKey(k){
+   try{const id=JSON.parse(k);return Array.isArray(id)&&id[2]==="locked-task"&&
+     /^\d{4}-\d{2}-\d{2}$/.test(id[8])&&id[8]>="2026-12-06"}catch{return false}
+ }
+ function advancesCheckedDraft(previous,next){
+   if(!valid(previous))return true;
+   if(!Array.isArray(previous.sessionLog)||!Array.isArray(next.sessionLog))return false;
+   const old=previous.sessionLog,log=next.sessionLog;
+   if(log.length<old.length||old.some((entry,i)=>JSON.stringify(entry)!==JSON.stringify(log[i])))return false;
+   if(Number(next.j)<Number(previous.j))return false;
+   // A checked card at the same cursor cannot become unchecked or acquire
+   // different feedback. An unchecked slot may still be safely replaced.
+   if(next.j===previous.j&&previous.G&&JSON.stringify(next.G)!==JSON.stringify(previous.G))return false;
+   const checked=new Set(old.map(e=>e?.questionId).filter(Boolean));
+   const oldBase=(previous.base||[]).filter(q=>checked.has(q.id)).map(q=>q.id);
+   const newBase=(next.base||[]).filter(q=>checked.has(q.id)).map(q=>q.id);
+   return JSON.stringify(oldBase)===JSON.stringify(newBase);
+ }
+ function draftConflict(){const e=Error("A newer Daily draft contains different checked work");e.name="DraftConflictError";return e;}
  function openDB(){
    if(dbPromise)return dbPromise;
    dbPromise=new Promise((resolve,reject)=>{
@@ -76,11 +97,18 @@
  async function dbWrite(k,d){
    const db=await openDB();
    await new Promise((resolve,reject)=>{
-     const tx=db.transaction(STORE,"readwrite");
-     tx.objectStore(STORE).put(d,k);
+     const tx=db.transaction(STORE,"readwrite"),st=tx.objectStore(STORE);
+     let conflict=false;
+     if(protectedDailyKey(k)){
+       const req=st.get(k);
+       req.onsuccess=()=>{
+         if(!advancesCheckedDraft(req.result,d)){conflict=true;tx.abort();return}
+         st.put(d,k);
+       };
+     }else st.put(d,k);
      tx.oncomplete=resolve;
-     tx.onerror=()=>reject(tx.error||Error("Draft save failed"));
-     tx.onabort=()=>reject(tx.error||Error("Draft save aborted"));
+     tx.onerror=()=>reject(conflict?draftConflict():tx.error||Error("Draft save failed"));
+     tx.onabort=()=>reject(conflict?draftConflict():tx.error||Error("Draft save aborted"));
    });
    const verified=await dbRead(k);
    if(!verified||JSON.stringify(verified)!==JSON.stringify(d))
@@ -245,15 +273,23 @@
    if(d.ce){recoveryReceipt(d);return clear(k);}
    completedKeys.delete(k);
    const snapshot={...d,version:1,savedAt:Date.now()};
-   cache.set(k,snapshot);
-   tabSave(k,snapshot); // Small same-tab rescue while the IndexedDB transaction is in flight.
+   const protectedDaily=protectedDailyKey(k);
+   // Do not make a rejected competing snapshot appear newer on the next
+   // read. Protected drafts become resumable only after a shared save ACK.
+   if(!protectedDaily){cache.set(k,snapshot);tabSave(k,snapshot);}
    return enqueue(k,async()=>{
      await ready();
      try{
        if(!root.indexedDB||idbTimedOut)throw Error("Draft storage unresponsive");
-       return await withDeadline(dbWrite(k,snapshot),"Draft save");
+       const ok=await withDeadline(dbWrite(k,snapshot),"Draft save");
+       if(ok&&protectedDaily){cache.set(k,snapshot);tabSave(k,snapshot);}
+       return ok;
      }
      catch{
+       // A conflicting or uncertain protected Daily write must not bypass
+       // its transaction via the uncoordinated legacy localStorage map.
+       // The open quiz keeps its current answer in memory and shows failure.
+       if(protectedDaily)return false;
        // Fallback must be a VERIFIED persistent write, not only sessionStorage.
        try{
          const legacy=oldMap();legacy[k]=snapshot;

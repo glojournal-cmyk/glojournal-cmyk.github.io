@@ -3,6 +3,8 @@ import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-
 import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
 import {dailyVocabTotal} from "./daily-vocab-total-20261020.js?v=20261026-vocabqa7";
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
+import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
+import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js";
 import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1";
@@ -13,11 +15,15 @@ import {curriculumRank,curriculumTopics,curriculumFrontier,curriculumAssignment,
 import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-20261018.js?v=20261023-mastery-count20-v1";
 import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b";
 import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261206-assignment-freeze1";
+import {currentDailyRecoveryReservations} from "./recovery-cross-plan-reservations-20261206.js";
+import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js";
+import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js";
+import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js";
 import "./journey-navigation-20261004.js?v=20261024-latin-ipad-date2&ux=20261013-corrections2";
 import "./weekly-evidence-20261004.js?ux=20261013-corrections2";
 import {mistakeReviewTask,creditMistakeReview,retainMistakeReview} from "./mistake-review-plan-20261003.js?v=20261011-storage-qa1&ux=20261013-corrections2";
 import("/pet/pet-care-global.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1").catch(()=>{});
-export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206a";
+export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b";
 import {
   C as store,
   A as medicalOutfitCatalog,
@@ -33,7 +39,7 @@ import {
   Dt as frenchLegacyQuestions,
   Nt as biologyLegacyQuestions,
   st as getTopicCatalog,
-} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206a";
+} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b";
 
 // festival-xp-rewards-v2: Halloween free, nine paired XP rewards.
 // Migrate auto-granted Festival items without changing XP, study or mastery history.
@@ -1306,7 +1312,7 @@ function buildAdaptiveDaily(state) {
     // next pass then treats a saved 10/10 as a brand-new task.
     if(!dailyCatalogReady())return Array.isArray(state.daily)?state.daily:[];
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1504,8 +1510,9 @@ function compactDailyTasks(daily) {
       done: task.dailyV3===true && task.id==='maths-daily'
         ? task.done===true : progress >= target,
       ...(task.correctOnlyEvidence===true?{correctOnlyEvidence:true}:{}),
-      ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true}:{}),
+      ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
+      ...(task.dailyV3===true&&task.masteryCheck===true?{masteryCheck:true}:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
         approvedConceptByQuestion:Object.fromEntries(Object.entries(task.approvedConceptByQuestion||{})
@@ -1847,6 +1854,12 @@ function normalizeState() {
     const date = entry?.recoveryFor;
     if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date || "") || !entry.questionId ||
       typeof entry.correct !== "boolean" || entry.repair === true || entry.formal === false) continue;
+    // V3 evidence belongs exclusively to its immutable plan scorer. Do
+    // not replay it as a legacy receipt (extras could otherwise award XP).
+    if(String(entry.attemptId||"").startsWith("v3-pinned-recovery:")||
+       String(entry.attemptId||"").startsWith("maths-recovery:")||
+       String(entry.attemptId||"").startsWith("maths-recovery-extra:")||
+       state.dailyLog?.[date]?.tasks?.some(t=>t.dailyV3===true))continue;
     if (["french","latin"].includes(entry.subject) &&
         (entry.dailyTaskId === entry.subject+"-vocab" || (!entry.dailyTaskId && entry.dailyVocab === entry.subject))) {
       const existing = recoveryVocab[date] || {}, old = existing[entry.subject] || {};
@@ -1893,6 +1906,7 @@ function normalizeState() {
     for (const [id,proof] of Object.entries(tasks||{})) {
       if (!proof || !recoveredIds.has(id)) continue;
       const assigned=state.dailyLog?.[date]?.tasks?.find(t=>t.id===id);
+      if(assigned?.dailyV3===true)continue;
       const defaultTarget={"study-session":10,"adaptive-focus":4,"year8-long-review":25,
         "y8-practise":10,"y8-mastery":25,"mistake-review":1,
         "latin-standard":10,"y8-standard-a":10,"y8-standard-b":10,
@@ -1920,6 +1934,7 @@ function normalizeState() {
     let updated = subjects;
     for (const subject of ["french", "latin"]) {
       const proof = subjects?.[subject];
+      if(state.dailyLog?.[date]?.tasks?.some(t=>t.id===subject+"-vocab"&&t.dailyV3===true))continue;
       if (!proof || typeof proof !== "object") continue;
       const originalCount = Math.max(0, Math.min(30, Number(proof.originalCount) || 0));
       const needed = Math.max(1, 30 - originalCount);
@@ -1959,7 +1974,21 @@ function normalizeState() {
     {...stateForDaily,dailyLog:nextLog},getTopicCatalog);
   if(verifiedHistoricOct23)
     nextLog={...nextLog,"2026-10-23":verifiedHistoricOct23};
-  const receiptLog = archiveZeroCreditLegacyDailyV2History(applyRecoveryReceipts(nextLog));
+  let receiptLog = archiveZeroCreditLegacyDailyV2History(applyRecoveryReceipts(nextLog));
+  // The new ledger is intentionally separate from V2 credit. Only a saved
+  // immutable plan plus independently marked answers in its original
+  // window can complete the original V3 date. No new route is enabled here.
+  try {
+    if(typeof localStorage!=="undefined")receiptLog=reconcilePinnedV3RecoveryHistory({
+      state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
+    });
+    if(typeof localStorage!=="undefined")receiptLog=reconcileV3PracticeRecoveryHistory({
+      state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
+    });
+    if(typeof localStorage!=="undefined")receiptLog=reconcileMathsRecoveryHistory({
+      state:stateForDaily,history:receiptLog,today:calendarToday,storage:localStorage
+    });
+  }catch(error){console.warn("V3 Recovery history reconciliation skipped",error);}
   // The 30-day record can retain three verified completions while a rebuilt
   // Home plan temporarily displays zero. Reuse only identical same-day
   // assignments; never create XP or replace correct-only answer evidence.
@@ -2512,6 +2541,7 @@ function patchedExportProgress() {
       // store schema. Individual malformed optional JSON keys must never cause
       // the entire dated learning record to be silently discarded.
       state: store.getState(),
+      v3RecoveryPlans: exportV3RecoveryPlans(localStorage),
       practiceDrafts: linked("lux-practice-drafts-v1"),
       biologyPractice: linked("scholar-biology-cell-practice-v1"),
       topicLearning: linked("lux-topic-learning-v1"),
@@ -2552,6 +2582,20 @@ function patchedImportProgress(text) {
     return { ok: false, error: "Invalid pet progress in the backup." };
   if (typeof window === "undefined") return originalImportProgress(text);
 
+  let recoveryPlans;
+  try { recoveryPlans = stageV3RecoveryPlanRestore(localStorage, parsed?.v3RecoveryPlans); }
+  catch (error) { return { ok:false, error:"Restore stopped: " + (error?.message || "Recovery plan data could not be verified.") + ". Existing progress is retained." }; }
+
+  try {
+    if(parsed?.state){
+      parsed.state.formalAttemptLog=mergeProtectedIntoHistory(parsed.state.formalAttemptLog,
+        store.getState().formalAttemptLog,readFirstAnswerBackup(parsed.firstAnswerBackup));
+      text=JSON.stringify(parsed);
+    }
+  } catch(error) {
+    return {ok:false,error:"Restore stopped: "+error.message+". Existing first answers retained."};
+  }
+
   // Stage and verify linked progress BEFORE replacing the main Scholar state.
   // If quota prevents any linked save, undo all staged writes instead of
   // reporting a failed restore after the original progress was already replaced.
@@ -2563,6 +2607,7 @@ function patchedImportProgress(text) {
     ["lux-maths-draft-v1", parsed?.mathsDrafts],
     ["lux-assessment-v1", parsed?.assessmentProgress],
     [PET_REWARD_KEY, parsed?.petCompanion],
+    ...recoveryPlans,
   ].filter(([, value]) => value != null);
   const original = new Map(), written = [];
   const rollback = () => {
@@ -3400,6 +3445,14 @@ async function restoreDurableMarkedAnswers(){
      dailyLog=writeDailyLog(dailyLog,date,earned);
      reconstructed=true;
    }
+   // Standalone Maths Recovery saves first answers to IndexedDB, not to
+   // the SPA's store. Reconcile its verified original-date receipt in the
+   // same state update as the journal replay, even if normalization is not
+   // enabled yet or the journal was already merged by another startup path.
+   if(typeof localStorage!=="undefined"){
+     const verified=reconcileMathsRecoveryHistory({state:{...state,formalAttemptLog:merged,dailyLog},history:dailyLog,today:todayKey(),storage:localStorage});
+     if(verified!==dailyLog){dailyLog=verified;reconstructed=true;}
+   }
    if(merged!==state.formalAttemptLog||reconstructed){
      const patch={};
      if(merged!==state.formalAttemptLog)patch.formalAttemptLog=merged;
@@ -4009,13 +4062,18 @@ function mountDailyRecord() {
           const recoveryTasks = fallback
             ? (unopenedPlan(state,day)||(day<"2026-10-19"?UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({id,title,target,progress:0,done:false,recoveryFallback:true})):[]))
             : row.tasks;
-          if (fallback) {
+          const pendingV3=(fallback&&day>=V3_START_DATE)||recoveryTasks.some(t=>t.dailyV3===true&&!t.done);
+          if (pendingV3) {
+            const hint=document.createElement("p");
+            hint.textContent="Daily V3 Recovery is not yet available for this date. Saved progress is retained; no replacement V2 tasks or automatic credit will be issued.";
+            detail.append(hint);
+          } else if (fallback&&recoveryTasks.length) {
             const hint=document.createElement("p");
             hint.textContent="Recovery replacement plan · 10 tasks. This does not claim you opened the app that day.";
             detail.append(hint);
           }
           for (const task of recoveryTasks) {
-            if (!RECOVERY_IDS.has(task.id) || task.done || Number(task.progress)>=Number(task.target)) continue;
+            if (task.dailyV3===true || !RECOVERY_IDS.has(task.id) || task.done || Number(task.progress)>=Number(task.target)) continue;
             const vocabSubject=task.id==="french-vocab"?"french":task.id==="latin-vocab"?"latin":null;
             if (vocabSubject && !fallback) {
               const source=findRecoveryVocabSource(state,day,vocabSubject);

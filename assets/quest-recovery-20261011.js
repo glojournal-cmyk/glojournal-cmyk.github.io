@@ -1,11 +1,24 @@
+import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js';
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
-import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206a";
+import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b";
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a';
-import {canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
+import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
+import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js';
+import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
+import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
+import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
+import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
+import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
+import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
+const mathsTask=task=>task?.dailyV3===true&&task.id==='maths-daily'&&task.href==='/study/maths/higher-practice/?daily=1';
+const vocabTask=task=>task?.dailyV3===true&&task.vocabSplit===true&&['french-vocab','latin-vocab'].includes(task.id);
+const pinnedTask=task=>task?.dailyV3===true&&(task.id==='languages-standard'||
+ (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
 const DAY_MS=86400000;
 const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
 const dateAt=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*DAY_MS).toISOString().slice(0,10);
@@ -356,14 +369,19 @@ function mount(){
  const state=store.getState(),today=todayKey(),rows=recoveryRows(state);
  const dates=[dateAt(today,-1),dateAt(today,-2)];
  const byDate=Object.fromEntries(dates.map(date=>[date,eligibleRecoveryTasks(state,date,today)]));
- const signature=JSON.stringify([dates,rows,byDate]);
+ const v3Rows=Object.fromEntries(dates.map(date=>[date,(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.dailyV3===true)]));
+ let pinnedStorageSignature='';
+ try{pinnedStorageSignature=(localStorage.getItem(V3_PINNED_RECOVERY_KEY)||'')+'|'+(localStorage.getItem(V3_PRACTICE_RECOVERY_KEY)||'')}catch{}
+ const signature=JSON.stringify([dates,rows,byDate,v3Rows,pinnedStorageSignature,state.formalAttemptLog?.length||0]);
  if(host.dataset.signature===signature)return;
  const hadRendered=host.dataset.recoveryRendered==="1";
  const keptOpen=host.open;
  const previous=host.querySelector('select')?.value;
  host.dataset.signature=signature;
  host.replaceChildren();
- const unfinished=dates.reduce((sum,date)=>sum+(byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
+ const unfinished=dates.reduce((sum,date)=>sum+(v3Rows[date].length?
+ v3Rows[date].filter(t=>(pinnedTask(t)||vocabTask(t)||dynamicRecoveryTask(t)||mathsTask(t))&&!t.done&&!t.supplyBlocked).length:
+ byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
  // A completed answer must NOT collapse or hide Recovery on return Home.
  // Respect a user's deliberate open/closed choice across rerenders.
  host.open=hadRendered?keptOpen:unfinished>0;
@@ -427,6 +445,108 @@ function mount(){
  function showDate(){
    list.replaceChildren();const date=select.value;
    const existing=state.dailyLog?.[date];
+   if(v3RecoveryPending(state.dailyLog,date)){
+     const note=document.createElement('p');
+     note.textContent=existing?.tasks?.length?'Daily V3 · only verified fixed-plan Recovery sections are available. Other tasks remain on hold.':'No saved V3 assignment for this date. No replacement V2 tasks will be issued.';
+     list.append(note);
+     for(const task of v3Rows[date]){
+       const item=document.createElement('div');item.className='lux-recovery-item';
+       const name=document.createElement('strong');name.textContent=task.title||task.id;item.append(name);
+       const status=document.createElement('span');item.append(status);
+       if(task.done===true){
+         status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
+       }else if(mathsTask(task)&&task.supplyBlocked!==true){
+         status.textContent='Finish the original 10 first answers (9 correct to pass) + five separate practice questions.';
+         const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue Maths Recovery';
+         start.addEventListener('click',async()=>{
+           if(start.disabled)return;start.disabled=true;
+           try{
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+             const archived=await readMarkedAnswers(),current=store.getState();
+             const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
+             const history=reconcileMathsRecoveryHistory({state,today:todayKey(),storage:localStorage});
+             if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+             if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
+             const prepared=await withV3RecoveryWriteLock(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}));
+             if(!prepared.eligible){status.textContent='Maths Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             location.assign(mathsRecoveryHref(date));
+           }catch{status.textContent='Could not verify the original Maths assignment. Your saved progress is retained.';start.disabled=false}
+         });item.append(start);
+       }else if(vocabTask(task)&&task.supplyBlocked!==true){
+         const subject=task.id.slice(0,-6);
+         status.textContent=Number(task.progress||0)+'/30 original correct · separate 20+10 quotas and five extra practice questions';
+         const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue '+subject+' vocabulary Recovery';
+         start.addEventListener('click',async()=>{
+           if(start.disabled)return;
+           start.disabled=true;status.textContent='Checking saved vocabulary and loading learned words…';
+           try{
+             const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js');
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+             const pool=await loadV3VocabRecoveryPool(subject,date);
+             const archived=await readMarkedAnswers(),current=store.getState();
+             const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
+             const input={state,date,today:todayKey(),subject,pool,storage:localStorage};
+             const history=reconcileV3VocabRecoveryHistory(input);
+             if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+             if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
+             const prepared=await withV3RecoveryWriteLock(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+             if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
+             if(score.eligible&&score.exhausted){
+               const extension=await withV3RecoveryWriteLock(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+               if(!extension.eligible){status.textContent='Recovery unavailable: '+extension.reason;start.disabled=false;return}
+             }
+             location.assign(vocabRecoveryHref(date,subject));
+           }catch(error){status.textContent='Vocabulary could not load or save. Retry; your original progress is kept.';start.disabled=false}
+         });item.append(start);
+       }else if((!pinnedTask(task)&&!dynamicRecoveryTask(task))||task.supplyBlocked===true){
+         status.textContent='Recovery not enabled for this task. Saved progress retained.';
+       }else{
+         const draw=()=>{
+           const current=store.getState(),input={state:current,date,today:todayKey(),taskId:task.id,storage:localStorage};
+           const links=pinnedV3RecoveryLinks(input);
+           if(links.eligible){
+             status.textContent='Correct credit '+links.progress+'/'+(links.target||10)+' · Extra practice '+links.extraSubmitted+'/5';
+             for(const part of links.sections.filter(p=>p.remaining>0)){
+               const a=document.createElement('a');a.href=part.href;a.textContent='Continue '+part.subject+' Recovery ('+part.remaining+' left)';item.append(a);
+             }
+             if(links.exhausted){
+               status.textContent+=' · Additional approved questions required.';
+               {
+                 const retry=document.createElement('button');retry.type='button';retry.textContent='Prepare fresh Recovery questions';
+                 retry.addEventListener('click',async()=>{
+                   if(retry.disabled)return;retry.disabled=true;
+                   try{
+                     const extend=dynamicRecoveryTask(task)?extendV3PracticeRecovery:extendPinnedV3Recovery;
+                     const result=await withV3RecoveryWriteLock(()=>extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+                     if(!result.eligible){status.textContent='Recovery unavailable: '+result.reason;retry.disabled=false;return}
+                     host.dataset.signature='';mount();
+                   }catch{status.textContent='Could not save additional questions. Original answers retained.';retry.disabled=false}
+                 });item.append(retry);
+               }
+             }
+             return;
+           }
+           const dynamic=dynamicRecoveryTask(task),preview=dynamic?planV3PracticeRecovery(input):planPinnedV3Recovery(input);
+           if(!preview.eligible){status.textContent='Recovery unavailable: '+preview.reason;return}
+           status.textContent=preview.remainingCredit+' missing correct answers + 5 extra practice questions';
+           const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
+           start.addEventListener('click',async()=>{
+             if(start.disabled)return;start.disabled=true;
+             try{
+               const prepare=dynamic?prepareV3PracticeRecovery:preparePinnedV3Recovery;
+               const prepared=await withV3RecoveryWriteLock(()=>prepare({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+               if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+               host.dataset.signature='';mount();
+             }catch{status.textContent='Recovery storage unavailable. Saved progress retained.';start.disabled=false}
+           });item.append(start);
+         };
+         try{draw()}catch{status.textContent='Recovery storage unavailable. Saved progress retained.'}
+       }
+       list.append(item);
+     }
+     return;
+   }
    if(!existing){
      const note=document.createElement('p');note.textContent='No saved daily assignment for this date. Create an alternative ten-task recovery plan; original personalised topics cannot be reconstructed.';
      list.append(note);

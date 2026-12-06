@@ -2,10 +2,8 @@
 // A mistaken Recovery code change must not lose credited work on a reload.
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-const load=async name=>{
- const raw=await readFile(new URL("../assets/"+name,import.meta.url));
- return import("data:text/javascript;base64,"+raw.toString("base64"));
-};
+// Use real file URLs so the durable journal can resolve its first-answer module.
+const load=name=>import(new URL("../assets/"+name,import.meta.url).href);
 const ledger=await load("recovery-task-ledger-20261017.js");
 const integrity=await load("daily-record-integrity-20261018.js");
 const journal=await load("durable-study-evidence-20261018.js");

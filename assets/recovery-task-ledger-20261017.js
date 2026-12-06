@@ -36,6 +36,14 @@ export function recoveryAge(today, date) {
   if (!validDay(today)||!validDay(date)) return null;
   return Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/DAY_MS);
 }
+// 48-hour Recovery means the next two calendar dates only (age 1 or 2).
+// It is not a rolling 48 elapsed hours from an arbitrary clock time.
+// The additional five questions are extra practice on a prepared V3
+// vocabulary plan or a released Maths plan. They do not raise the original
+// credit target: vocabulary still completes at 20 older + 10 Year 9, and
+// Maths still needs 10 first submissions with 9 correct. Other saved tasks
+// still finish at their original remaining target. If the approved extra
+// pool is short, that plan fails closed. No question is invented.
 export function canRecover(today,date) {
   const n=recoveryAge(today,date);
   return n===1||n===2;
@@ -223,6 +231,15 @@ export const UNOPENED_FALLBACK_TASKS = Object.freeze([
 // on the unopened day. Do not overwrite a partial or complete historical log.
 // Must equal V3_START_DATE in daily-tasks-v3-20261122.js (asserted by the V3 contract test).
 export const V3_RECOVERY_START='2026-12-06';
+// Until durable V3 Recovery has passed acceptance, prevent stale/deep links
+// from launching a legacy quiz. A genuinely saved V2 plan remains eligible
+// even on the cutover date; unknown or mixed-version history fails closed.
+export function v3RecoveryPending(history,date){
+ if(!validDay(date)||date<V3_RECOVERY_START)return false;
+ const tasks=history?.[date]?.tasks;
+ return !Array.isArray(tasks)||!tasks.length||tasks.some(t=>t?.dailyV3===true);
+}
+
 export function prepareUnopenedRecovery(state,date,today,assignedFallback=null) {
   if(!canRecover(today,date)) return {state,created:false,reason:'outside-window'};
   if(Object.prototype.hasOwnProperty.call(state?.dailyLog||{},date))
