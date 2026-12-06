@@ -32,11 +32,22 @@ test('all 180 exact runtime payloads and referenced assets match hashes; old ban
  }
  assert.equal(versions,100);
 });
-test('production release is empty and held candidate metadata cannot satisfy the planner',()=>{
- assert.equal(SCIENCE_STANDARD_B_RELEASE.enabled,false);assert.deepEqual(RELEASED_SCIENCE_STANDARD_B,[]);
- assert.ok(!V3_APPROVED.year9Standard.some(e=>e.scienceStandardB));
+test('parent-authorised release is live and an unapproved candidate still cannot open Daily',()=>{
+ assert.equal(SCIENCE_STANDARD_B_RELEASE.enabled,true);
+ assert.equal(SCIENCE_STANDARD_B_RELEASE.parentAuthorized,true);
+ assert.equal(SCIENCE_STANDARD_B_RELEASE.nonblindReviewAccepted,true);
+ assert.equal(SCIENCE_STANDARD_B_RELEASE.physicalIpadAccepted,false);
+ assert.equal(SCIENCE_STANDARD_B_RELEASE.parentWaivedPhysicalDevice,true);
+ assert.ok(RELEASED_SCIENCE_STANDARD_B.length>=7);
+ assert.ok(V3_APPROVED.year9Standard.some(e=>e.scienceStandardB&&e.academicQA==='approved'));
  assert.ok(buildDailyV3(base(),[],{...manifest,year9Standard:scienceCandidateManifest({includeRepaired:true})}).find(t=>t.id==='y8-standard-b').supplyBlocked);
- assert.deepEqual(scienceReleaseEntries({...SCIENCE_STANDARD_B_RELEASE,enabled:true}),[]);
+ assert.deepEqual(scienceReleaseEntries({...SCIENCE_STANDARD_B_RELEASE,enabled:false}),[]);
+ assert.deepEqual(scienceReleaseEntries({...SCIENCE_STANDARD_B_RELEASE,parentAuthorized:false}),[]);
+ assert.deepEqual(scienceReleaseEntries({...SCIENCE_STANDARD_B_RELEASE,parentWaivedPhysicalDevice:false,physicalIpadAccepted:false}),[]);
+ const live=buildDailyV3(base()).find(t=>t.id==='y8-standard-b');
+ assert.equal(live.scienceStandardB,true);
+ assert.equal(live.supplyBlocked,undefined);
+ assert.equal(live.approvedQuestionIds.length,10);
 });
 test('counterfactual planner pins ten exact Science questions, overlay and actual scoped counting',async()=>{
  const state=base(),a=task(state);
