@@ -523,7 +523,12 @@ if (!window.__luxRpgLiveHome) {
       petLevels: pet.petLevels, petStage: pet.highestStage,
       greetingMessage, greetingCount
     });
-    if (root.isConnected && signature === lastRenderSignature) return;
+    if (root.isConnected && signature === lastRenderSignature) {
+      const image=root.querySelector('img.rpg-scholar-live');
+      // Safari can restore a decoded image without dispatching another load.
+      if(image?.complete&&image.naturalWidth>0)image.style.visibility='visible';
+      return;
+    }
     render(state);
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
@@ -545,7 +550,15 @@ if (!window.__luxRpgLiveHome) {
     if (event.key==='Escape' && gardenModal) { event.preventDefault();closeGardenModal(); }
   });
   window.addEventListener('lux:app-ready',()=>{ready=true;schedule();});
-  window.addEventListener('pageshow',schedule);
+  window.addEventListener('pageshow',()=>{
+    if(onHome()){
+      originalVisible=false;
+      lastRenderSignature='';
+      // A suspended animation frame may never run after iPad back-forward restore.
+      if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+      schedule();
+    }else schedule();
+  });
   window.addEventListener('storage',schedule);
   window.addEventListener('scholar:pet-changed',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();});
