@@ -25,12 +25,172 @@ async function openRecovery(page){
  await page.locator("#lux-recovery-date").waitFor({state:"visible",timeout:15000});
 }
 const expectedIds=["french-vocab","latin-vocab","latin-standard","y8-standard-a","y8-standard-b","y8-mastery-a","y8-mastery-b","weakness-review","due-review","year9-light"];
+// App-ready means the shell has mounted, not that the asynchronous
+// catalogue has replaced the retired startup cards with the dated V2 plan.
+async function waitCanonicalV2(page){
+ await page.waitForFunction(ids=>{
+   const st=window.__luxStore?.getState();
+   const tasks=st?.daily;
+   return window.__luxAppReady===true&&st.today==="2026-12-05"&&Array.isArray(tasks)&&
+     tasks.length===ids.length&&new Set(tasks.map(t=>t.id)).size===ids.length&&
+     tasks.every(t=>ids.includes(t.id)&&t.planDate===st.today&&t.dailyV3!==true);
+ },expectedIds,{timeout:45000});
+}
+async function recoverySnapshot(page,date){
+ return page.evaluate(date=>{
+   const s=window.__luxStore.getState();
+   return {history:s.dailyLog[date],today:s.daily.map(t=>({
+     id:t.id,progress:t.progress,target:t.target,done:!!t.done,
+     planDate:t.planDate,assignedSubject:t.assignedSubject,assignedTopic:t.assignedTopic,
+     assignedYear:t.assignedYear,href:t.href
+   })).sort((a,b)=>a.id.localeCompare(b.id)),attemptCount:(s.formalAttemptLog||[]).length};
+ },date);
+}
+// Reproduce the reported failure at the real learner-facing route, with a
+// fresh isolated context. No test data is written to the production origin.
+async function checkBiologyRetry(browser,engine){
+ const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London"});
+ const page=await context.newPage(),errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const date="2026-12-04",topic="bio-y9-b1";
+ const href="/study/biology/practise?daily=1&locked=1&year=9&mode=standard&task=year9-light&topic="+topic;
+ try{
+  await page.clock.setFixedTime(new Date("2026-12-05T12:00:00Z"));
+  await page.goto(origin+"/",{waitUntil:"networkidle"});
+  await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
+  await page.evaluate(({date,topic,href})=>{
+   const store=window.__luxStore,state=store.getState();
+   const task={id:"year9-light",title:"Biology Recovery QA",target:10,progress:0,done:false,assignedSubject:"biology",assignedYear:9,assignedTopic:topic,href};
+   store.setState({dailyLog:{...state.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
+  },{date,topic,href});
+  await page.waitForFunction(date=>JSON.parse(localStorage.getItem("lux-scholar-garden-v1")||"{}").state?.dailyLog?.[date]?.tasks?.[0]?.assignedTopic==="bio-y9-b1",date);
+  await waitCanonicalV2(page);
+  const homeBaseline=await recoverySnapshot(page,date);
+  let fail=true,blocked=0,loaded=0;
+  await page.route("**/content/topics/bio-y9-b1.json*",async route=>{
+   if(fail){blocked++;await route.abort("failed");}
+   else {loaded++;await route.continue();}
+  });
+  await page.goto(origin+href+"&recover="+date,{waitUntil:"domcontentloaded"});
+  const retry=page.getByRole("button",{name:"Retry loading questions"});
+  await retry.waitFor({state:"visible",timeout:45000});
+  assert.ok(blocked>0,"must actually fail the assigned Biology bank request");
+  assert.equal(await page.locator(".lux-practice-view [data-question-id]").count(),0,"failed assigned bank cannot mount a substitute quiz");
+  await waitCanonicalV2(page);
+  const before=await recoverySnapshot(page,date);
+  assert.deepEqual(before,homeBaseline,"entering Recovery must preserve the settled Home assignment and history");
+  // Restore connectivity but do not click immediately. The Retry control
+  // must remain visible and the bank must not reload through unrelated
+  // catalogue/store updates before the learner chooses to retry.
+  fail=false;
+  await page.waitForTimeout(800);
+  assert.equal(loaded,0,"restored connectivity alone must not silently restart the failed task");
+  assert.equal(await retry.isVisible(),true,"Retry remains visible until the learner clicks");
+  const oldUrl=page.url();
+  await retry.click();
+  await page.locator(".lux-practice-view [data-question-id]").first().waitFor({state:"visible",timeout:45000});
+  assert.ok(loaded>0,"Retry must request the assigned topic again");
+  assert.equal(page.url(),oldUrl,"no sign-out, page navigation or new task needed");
+  assert.equal(await page.getByRole("button",{name:"Start a fresh set"}).count(),0,"untouched recovered set is not a resumed draft");
+  await waitCanonicalV2(page);
+  const after=await recoverySnapshot(page,date);
+  assert.deepEqual(after,before,"loading/retrying alone must not award or erase credit");
+  assert.deepEqual(errors,[],"retry must not cause uncaught browser exceptions");
+  console.log("BIOLOGY_RECOVERY_RETRY_PASS "+engine.name());
+ }finally{await context.close();}
+}
+
+// Actual app route, production marker and IndexedDB first-mark journal.
+// The fixture uses synthetic historical assignments in a fresh context,
+// never the student's production profile.
+async function checkPinnedV3Recovery(browser,engine){
+ const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London"});
+ const date="2026-12-06",today="2026-12-07",topic="chem-y9-c7",taskId="y8-standard-b";
+ let page=await context.newPage();const errors=[];
+ page.on("pageerror",error=>errors.push(error.message));
+ await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+ try{
+  await page.goto(origin+"/",{waitUntil:"networkidle"});
+  await page.waitForFunction(day=>{
+   const st=window.__luxStore?.getState();
+   return window.__luxAppReady===true&&st?.today===day&&st.daily?.length===11&&
+    st.daily.every(t=>t.planDate===day);
+  },today,{timeout:60000});
+  const fixture=await page.evaluate(async({date,today,topic,taskId})=>{
+   const {V3_ACADEMIC_WHITELIST}=await import("/assets/daily-v3-approved-content-20261122.js");
+   const {preparePinnedV3Recovery}=await import("/assets/daily-v3-pinned-recovery-ledger-20261206.js");
+   const {pinnedV3RecoveryLinks}=await import("/assets/daily-v3-pinned-recovery-route-20261206.js");
+   const store=window.__luxStore,live=store.getState(),entry=V3_ACADEMIC_WHITELIST.y9.find(t=>t.topicId===topic);
+   const groups=entry.concepts.slice(0,10);
+   const task={id:taskId,dailyV3:true,planDate:date,title:"Pinned Recovery QA",target:10,progress:0,done:false,
+    assignedSubject:"chemistry",assignedYear:9,assignedTopic:topic,
+    href:"/study/chemistry/practise?daily=1&locked=1&year=9&mode=standard&task="+taskId+"&topic="+topic,
+    approvedQuestionIds:groups.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(groups.map(g=>[g.ids[0],g.conceptId]))};
+   store.setState({dailyLog:{...live.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
+   const input={state:store.getState(),date,today,taskId,storage:localStorage};
+   const prepared=preparePinnedV3Recovery({...input,now:new Date().toISOString()});
+   if(!prepared.eligible)throw Error(prepared.reason);
+   const links=pinnedV3RecoveryLinks(input);
+   if(!links.eligible)throw Error(links.reason);
+   return {href:links.sections[0].href,ids:prepared.record.allocation.items.map(q=>q.questionId)};
+  },{date,today,topic,taskId});
+  assert.equal(fixture.ids.length,15);
+  const raw=JSON.parse(fs.readFileSync(path.join(root,"content/topics/"+topic+".json"),"utf8")).questions;
+  const bank=new Map(raw.map(q=>[q.id,q]));
+  await page.goto(origin+fixture.href,{waitUntil:"networkidle"});
+  const question=()=>page.locator(".lux-practice-view [data-question-id]");
+  await question().waitFor({state:"visible",timeout:60000});
+  const baseline=await page.evaluate(()=>{
+   const st=window.__luxStore.getState();return {daily:st.daily.map(t=>[t.id,t.progress,t.done,t.assignedTopic]),xp:st.xp,mp:st.mp};
+  });
+  for(let i=0;i<fixture.ids.length;i++){
+   const id=fixture.ids[i],q=bank.get(id);
+   assert.ok(q?.answer?.accepted?.length,id+" has a real checked answer");
+   await question().waitFor({state:"visible",timeout:30000});
+   assert.equal(await question().getAttribute("data-question-id"),id,"exact persisted question order");
+   await page.getByLabel("Your answer",{exact:true}).fill(q.answer.accepted[0]);
+   await page.getByRole("button",{name:"Check answer",exact:true}).click();
+   await page.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:30000});
+   const credit=await page.evaluate(({date,taskId})=>{
+    const s=window.__luxStore.getState();
+    return {task:s.dailyLog[date].tasks.find(t=>t.id===taskId),count:s.formalAttemptLog.filter(e=>e.recoveryFor===date&&e.dailyTaskId===taskId).length};
+   },{date,taskId});
+   assert.equal(credit.count,i+1,"exactly one saved formal answer per item");
+   assert.equal(credit.task.done,i===14,"all five extra submissions required before original-date completion");
+   if(i===4){
+    await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
+    await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+    await page.goto(origin+fixture.href,{waitUntil:"networkidle"});
+   }else await page.getByRole("button",{name:i===14?"View result":"Continue",exact:true}).click();
+  }
+  await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
+  await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+  await page.goto(origin+fixture.href,{waitUntil:"networkidle"});
+  await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  const after=await page.evaluate(async({date,taskId})=>{
+   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const archived=await readMarkedAnswers(),st=window.__luxStore.getState();
+   return {daily:st.daily.map(t=>[t.id,t.progress,t.done,t.assignedTopic]),xp:st.xp,mp:st.mp,
+    task:st.dailyLog[date].tasks.find(t=>t.id===taskId),ids:archived.filter(e=>e.recoveryFor===date&&e.dailyTaskId===taskId).map(e=>e.questionId)};
+  },{date,taskId});
+  assert.deepEqual({daily:after.daily,xp:after.xp,mp:after.mp},baseline,"no current Daily or reward changes");
+  assert.equal(after.task.done,true);assert.equal(after.task.progress,10);
+  assert.equal(after.task.v3RecoveryExtraSubmitted,5);
+  assert.equal(after.ids.length,15);assert.equal(new Set(after.ids).size,15);
+  assert.deepEqual(errors,[],"no uncaught browser errors");
+  console.log("V3_PINNED_RECOVERY_ROUTE_PASS "+engine.name()+" actual marking, atomic journal, reopen, original date only");
+ }finally{await context.close()}
+}
+
 try{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
   try{
    const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:engine===webkit,timezoneId:"Europe/London"});
    const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+   // Historical V2 test: never derive a V3 replacement from wall-clock time.
+   await page.clock.setFixedTime(new Date("2026-12-06T12:00:00Z"));
    await page.goto(origin+"/",{waitUntil:"networkidle"});
    await openRecovery(page);
    const date=await page.evaluate(async()=>{
@@ -86,6 +246,8 @@ try{
    assert.deepEqual(errors,[],"No browser exceptions");
    console.log("RECOVERY_TEN_TASKS_IPAD_PASS "+engine.name()+" current assignments and date-specific credit");
    await context.close();
+   await checkBiologyRetry(browser,engine);
+   await checkPinnedV3Recovery(browser,engine);
   }finally{await browser.close()}
  }
 }finally{await new Promise(resolve=>server.close(resolve))}
