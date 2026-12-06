@@ -929,7 +929,7 @@ test('academic recovery reservation checks adjacent dates and malformed plans wi
 });
 
 
-import {currentDailyRecoveryReservations,dailyQuestionReserved,dailySubmissionReservation,replaceReservedDailySlot} from '../assets/recovery-cross-plan-reservations-20261206.js';
+import {currentDailyRecoveryReservations,dailyQuestionReserved,dailySubmissionReservation,replaceReservedDailySlot,withV3RecoveryWriteLock,V3_RECOVERY_WRITE_LOCK} from '../assets/recovery-cross-plan-reservations-20261206.js';
 import {buildDailyV3,V3_TASK_SPEC,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
 test('fresh V3 Daily avoids active academic Recovery reservations but leaves saved current assignments intact',()=>{
  const today='2026-12-07',date='2026-12-06';
@@ -1133,4 +1133,29 @@ test('unchecked vocabulary replacement preserves exact year and lexical quota',(
  const result=replaceReservedDailySlot(input);
  assert.equal(result.replaced,true);assert.equal(result.base[1].id,'q6');assert.equal(result.base[1]._dailyYear9,true);
  assert.equal(result.base[0],base[0]);assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).replaced,false);
+});
+
+test('shared Recovery write lock fails closed when busy or unsupported and releases on failure',async()=>{
+ let busy=false,entered=0,release,started;
+ const ready=new Promise(resolve=>{started=resolve});
+ const locks={async request(name,options,cb){
+  assert.equal(name,V3_RECOVERY_WRITE_LOCK);
+  assert.equal(options.mode,'exclusive');assert.equal(options.ifAvailable,true);
+  if(busy)return cb(null);
+  busy=true;try{return await cb({name})}finally{busy=false}
+ }};
+ const first=withV3RecoveryWriteLock(async()=>{
+  entered++;await new Promise(resolve=>{release=resolve;started()});return {eligible:true};
+ },locks);
+ await ready;
+ const blocked=await withV3RecoveryWriteLock(()=>{entered++;return {eligible:true}},locks);
+ assert.equal(blocked.reason,'recovery-write-busy');assert.equal(entered,1);
+ release();assert.equal((await first).eligible,true);
+ assert.equal((await withV3RecoveryWriteLock(()=>{entered++;return {eligible:true}},locks)).eligible,true);
+ assert.equal(entered,2);
+ assert.equal((await withV3RecoveryWriteLock(()=>{entered++},null)).reason,'recovery-write-lock-unavailable');
+ assert.equal((await withV3RecoveryWriteLock(()=>{entered++},{request(){throw Error('not supported')}})).reason,'recovery-write-lock-unavailable');
+ await assert.rejects(withV3RecoveryWriteLock(()=>{throw Error('write failed')},locks),/write failed/);
+ assert.equal((await withV3RecoveryWriteLock(()=>({eligible:true}),locks)).eligible,true);
+ assert.equal(entered,2);
 });
