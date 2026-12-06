@@ -1,6 +1,7 @@
+import {V3_TASK_SPEC,V3_APPROVED,buildDailyV3,v3ScopedQuestionEvidence} from '../assets/daily-tasks-v3-20261122.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {V3_TASK_SPEC} from '../assets/daily-tasks-v3-20261122.js';
+;
 import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
 import {RELEASED_SCIENCE_STANDARD_B} from '../assets/science-standard-b-release-20261206.js';
 import {planV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-plan-20261206.js';
@@ -274,4 +275,32 @@ test('portable backup preserves repeated academic and Maths Recovery slots and a
  assert.throws(()=>combineProtectedFirstAnswers(rows,[{...mathRepeat,correct:false}]),/Conflicting first answer/);
  assert.throws(()=>firstAnswerBackup([{...repeat,slotId:'q2#2'}]),/Invalid protected Recovery answer/);
  assert.throws(()=>firstAnswerBackup([{...mathRepeat,slotId:undefined}]),/Invalid protected Maths answer/);
+});
+
+
+import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute} from '../assets/daily-approved-slot-route-20261206.js';
+;
+test('saved Standard B slot plan uses trusted live whitelist and projects exact daily credit, not fresh assignments',()=>{
+ const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
+ assert.ok(entry);
+ const blocked=entry.concepts.slice(2).flatMap(g=>g.ids);
+ const slots=buildApprovedDailySlots({entry,target:10,reservedIds:blocked});
+ assert.equal(slots.length,10);assert.ok(slots.some(q=>q.repeated));
+ const day='2026-12-06',id='y8-standard-b',href='/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1';
+ const task={id,dailyV3:true,planDate:day,target:10,progress:0,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,href,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]))};
+ assert.ok(resolveOrdinaryDailySlotTask(task,day));
+ const journal=slots.map(q=>({day,dailyTaskId:id,attemptId:'v3-daily-slot:'+day+':'+id+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true}));
+ const state={today:day,daily:[task],formalAttemptLog:journal.slice(0,4)};
+ const questions=task.approvedQuestionIds.map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['test']}}));
+ assert.equal(ordinaryDailySlotEvidence(state,task,day).correct,4);
+ assert.equal(v3ScopedQuestionEvidence(state,task,day).correct,4);
+ assert.equal(ordinaryDailySlotRoute({state,day,subject:entry.subject,search:'?'+href.split('?')[1],questions}).remaining,6);
+ assert.equal(ordinaryDailySlotRoute({state,day,subject:entry.subject,search:'?'+href.split('?')[1]+'&recover=2026-12-05',questions}).eligible,false);
+ assert.equal(v3ScopedQuestionEvidence({...state,formalAttemptLog:journal},task,day).completed,true);
+ assert.equal(v3ScopedQuestionEvidence(state,{...task,approvedSlotVersion:2},day).correct,0);
+ assert.equal(v3ScopedQuestionEvidence(state,{...task,approvedSlots:slots.map((q,i)=>i? q:{...q,questionId:'unapproved'})},day).correct,0);
+ const normal=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{}});
+ assert.ok(normal.every(t=>t.approvedSlotVersion==null),'feature remains unissued until player/reward integration');
+ const reopened=buildDailyV3({...state,daily:normal.map(t=>t.id===id?task:t)});
+ assert.equal(reopened.find(t=>t.id===id).progress,4);
 });

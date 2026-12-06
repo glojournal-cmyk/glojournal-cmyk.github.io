@@ -2,6 +2,7 @@
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
+import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
@@ -93,6 +94,7 @@ export function v3ScopedQuestionEvidence(state,task,day){
   // A blocked/stale/partially restored card must never credit tagged replay
   // answers, even if its old approvedQuestionIds survived a partial save.
   const none={attempts:0,correct:0,completed:false};
+  if(task?.approvedSlotVersion!=null)return ordinaryDailySlotEvidence(state,task,day);
   const ids=task?.approvedQuestionIds,concepts=task?.approvedConceptByQuestion||{};
   if(!task||task.supplyBlocked===true||task.dailyV3!==true||
      task.planDate!==day||Number(task.assignedYear)!==9||
