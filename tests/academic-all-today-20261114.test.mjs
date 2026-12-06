@@ -116,8 +116,8 @@ test('Chemistry: 14 independent equation keys conserve every element',()=>{
   assert.match(chemById.get('chem-nov16-2026-calc-applied-01').answer.accepted[0],/12 neutrons/);
   assert.match(chemById.get('chem-nov16-2026-calc-applied-02').answer.accepted[0],/20/);
 });
-test('Chemistry main topic: 90 distinct, markable Year 9 formula/equation items',()=>{
-  assert.equal(chemTopic.questions.length,90);
+test('Chemistry main topic: 95 distinct, markable Year 9 formula/equation items',()=>{
+  assert.equal(chemTopic.questions.length,95); // 90 + 5 Repair 16 Daily items (2026-12-06)
   assert.ok(unique(chemTopic.questions));
   for(const q of chemTopic.questions){
     assert.ok(q.prompt&&q.answer,q.id);

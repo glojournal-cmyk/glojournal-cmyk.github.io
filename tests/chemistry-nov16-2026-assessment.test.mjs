@@ -98,8 +98,8 @@ test('catalog totals, topic counts and enabled counts stay in sync', () => {
   assert.equal(catalog.totals.questions, catalog.bySubjectYear.reduce((sum,row)=>sum+row.questions,0));
   assert.equal(catalog.totals.enabled, catalog.bySubjectYear.reduce((sum,row)=>sum+row.enabled,0));
   const summary = catalog.bySubjectYear.find(x => x.subject === 'chemistry' && x.year === 9);
-  assert.equal(summary.questions, 1222);
-  assert.equal(summary.enabled, 1212);
+  assert.equal(summary.questions, 1239); // +17 Repair 16 Daily items (2026-12-06)
+  assert.equal(summary.enabled, 1229);
   for (const doc of topics) {
     const meta = catalog.topics.find(x => x.topicId === doc.topicId);
     assert.ok(meta, doc.topicId);

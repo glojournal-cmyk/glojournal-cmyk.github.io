@@ -3,8 +3,8 @@
   "buildDate": "2026-11-16",
   "totals": {
     "topics": 282,
-    "questions": 16731,
-    "enabled": 15588,
+    "questions": 16748,
+    "enabled": 15605,
     "preview": 266,
     "disabled": 877
   },
@@ -85,10 +85,10 @@
       "subject": "chemistry",
       "year": 9,
       "topics": 17,
-      "enabled": 1212,
+      "enabled": 1229,
       "preview": 10,
       "disabled": 0,
-      "questions": 1222
+      "questions": 1239
     },
     {
       "subject": "physics",
@@ -4452,8 +4452,8 @@
       "topicId": "chem-y9-c4",
       "title": "Paper chromatography, Rf and reproducibility — Required Practical 6",
       "status": "enabled",
-      "questions": 144,
-      "enabled": 144,
+      "questions": 156,
+      "enabled": 156,
       "preview": 0,
       "disabled": 0,
       "formats": {
@@ -4461,7 +4461,7 @@
         "typed_exact": 11,
         "spelling_restore": 14,
         "mark_points": 50,
-        "typed_short": 6,
+        "typed_short": 18,
         "matching": 3,
         "calculation": 19,
         "word_tiles": 1,
@@ -4472,7 +4472,7 @@
       "gated": false,
       "unitId": "chemistry-y9-u02",
       "unitName": "Unit 2",
-      "diagramQuestions": 3
+      "diagramQuestions": 14
     },
     {
       "subject": "chemistry",
@@ -4529,13 +4529,13 @@
       "topicId": "chem-y9-c7",
       "title": "Chemical formulae, conservation of mass and balanced equations",
       "status": "enabled",
-      "questions": 90,
-      "enabled": 90,
+      "questions": 95,
+      "enabled": 95,
       "preview": 0,
       "disabled": 0,
       "formats": {
         "mc_single": 16,
-        "typed_short": 49,
+        "typed_short": 54,
         "spelling_restore": 8,
         "mark_points": 10,
         "typed_exact": 5,
@@ -4544,7 +4544,7 @@
       "gated": false,
       "unitId": "chemistry-y9-u03",
       "unitName": "Unit 3",
-      "diagramQuestions": 0
+      "diagramQuestions": 5
     },
     {
       "subject": "chemistry",
