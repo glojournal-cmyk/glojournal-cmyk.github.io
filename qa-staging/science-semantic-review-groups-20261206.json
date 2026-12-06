@@ -1,0 +1,528 @@
+{
+  "release": "HOLD",
+  "mode": "AUTHOR_SEMANTIC_CLUSTER_REVIEW",
+  "notes": "Explicit conservative skill clusters: same assessed operation or very close recall target; cross-topic clusters are global anti-repetition groups, not removal from topic bank. Unlisted IDs are unclassified, not certified independent. Some selectors may refer to held source candidates and are reported as unmatched. No student data or formal whitelist writes.",
+  "groups": [
+    {
+      "key": "cell.eukaryote",
+      "reason": "Eukaryotic cell identified by a nucleus",
+      "selectors": [
+        "b1:eukaryotic-cell",
+        "s1:001"
+      ]
+    },
+    {
+      "key": "cell.nucleus",
+      "reason": "Nucleus as DNA-containing organelle",
+      "selectors": [
+        "b1:nucleus",
+        "s1:002"
+      ]
+    },
+    {
+      "key": "cell.mitochondria",
+      "reason": "Identify mitochondria as site of aerobic respiration; specialised-cell examples still ask same organelle",
+      "selectors": [
+        "b1:mitochondrion",
+        "b2:many-sperm-cell-mitochondria",
+        "b11:mitochondria",
+        "s1:003"
+      ]
+    },
+    {
+      "key": "cell.ribosome",
+      "reason": "Ribosomes as protein synthesis site",
+      "selectors": [
+        "b1:ribosome",
+        "s1:004"
+      ]
+    },
+    {
+      "key": "cell.cytoplasm",
+      "reason": "Bacterial DNA location in cytoplasm (school variants share original ID)",
+      "selectors": [
+        "s1:007",
+        "s5:054"
+      ]
+    },
+    {
+      "key": "cell.membrane",
+      "reason": "Membrane controls substance movement",
+      "selectors": [
+        "b1:cell-membrane",
+        "s1:008"
+      ]
+    },
+    {
+      "key": "cell.chloroplast",
+      "reason": "Identify organelle for photosynthesis",
+      "selectors": [
+        "b1:chloroplast",
+        "b14:chloroplast",
+        "s1:010"
+      ]
+    },
+    {
+      "key": "cell.cellulose",
+      "reason": "Cellulose as structural plant wall carbohydrate",
+      "selectors": [
+        "b1:cellulose",
+        "b16:glucose-to-cellulose",
+        "s1:011"
+      ]
+    },
+    {
+      "key": "cell.differentiation",
+      "reason": "Name differentiation from unspecialised to specialised",
+      "selectors": [
+        "b2:animal-cell-differentiation",
+        "s4:034"
+      ]
+    },
+    {
+      "key": "cell.axon",
+      "reason": "Identify axon carrying nerve impulses away from cell body",
+      "selectors": [
+        "b2:long-axon",
+        "s4:038"
+      ]
+    },
+    {
+      "key": "cell.xylem",
+      "reason": "Identify water-carrying xylem tissue",
+      "selectors": [
+        "b2:xylem",
+        "s4:041"
+      ]
+    },
+    {
+      "key": "cell.phloem",
+      "reason": "Identify sugar-carrying phloem tissue",
+      "selectors": [
+        "b2:phloem",
+        "s4:042"
+      ]
+    },
+    {
+      "key": "cell.sperm-tail",
+      "reason": "Name sperm flagellum, including labelled diagram",
+      "selectors": [
+        "b2:sperm-cell-tail",
+        "b2:specialised-cell-tail"
+      ]
+    },
+    {
+      "key": "cell.meristem-location",
+      "reason": "Location of meristems at root tips",
+      "selectors": [
+        "b6:meristem-location",
+        "s4:045"
+      ]
+    },
+    {
+      "key": "microscopy.electron",
+      "reason": "Electron microscope higher resolution than light microscope",
+      "selectors": [
+        "b3:electron-microscope",
+        "s2:021"
+      ]
+    },
+    {
+      "key": "microscopy.magnification-product",
+      "reason": "Multiply eyepiece and objective magnification",
+      "selectors": [
+        "b3:eyepiece-objective",
+        "s3:023"
+      ]
+    },
+    {
+      "key": "microscopy.actual-size",
+      "reason": "Rearrange magnification to actual length, including conversion",
+      "selectors": [
+        "b3:app-real-size-1",
+        "s3:032",
+        "s2:015",
+        "s2:018"
+      ]
+    },
+    {
+      "key": "microscopy.image-magnification",
+      "reason": "Image length divided by actual length, with conversion where necessary",
+      "selectors": [
+        "b3:app-magnification-1",
+        "b3:aqa-exam-20261024-microscopy-units-calc",
+        "s2:016",
+        "s2:017",
+        "s3:030"
+      ]
+    },
+    {
+      "key": "microscopy.scale-bar",
+      "reason": "Use proportional scale bar to infer real size; diagram and text variants",
+      "selectors": [
+        "b3:scale-bar-image-ratio",
+        "b3:scale-length-a",
+        "b3:scale-length-b"
+      ]
+    },
+    {
+      "key": "microscopy.low-objective",
+      "reason": "Start with lowest-power objective",
+      "selectors": [
+        "b3:lowest-power-objective-first",
+        "s3:024"
+      ]
+    },
+    {
+      "key": "microscopy.um-nm",
+      "reason": "Micrometre to nanometre conversion",
+      "selectors": [
+        "s2:014",
+        "s2:019"
+      ]
+    },
+    {
+      "key": "biology.binary-fission",
+      "reason": "Name binary fission",
+      "selectors": [
+        "b4:binary-fission",
+        "s5:046"
+      ]
+    },
+    {
+      "key": "biology.mitosis-index",
+      "reason": "Compute fraction of dividing cells as percentage",
+      "selectors": [
+        "b5:mitotic-index-data",
+        "b5:sample-a-index"
+      ]
+    },
+    {
+      "key": "biology.base-complement",
+      "reason": "Apply complementary base pairing to missing or opposite bases",
+      "selectors": [
+        "b7:complementary-base-pairing",
+        "b7:complementary-sequence",
+        "b7:missing-base"
+      ]
+    },
+    {
+      "key": "biology.osmosis",
+      "reason": "Identify osmosis from definition or water-only membrane scenario",
+      "selectors": [
+        "b9:osmosis",
+        "b10:water-selectivity"
+      ]
+    },
+    {
+      "key": "biology.osmosis-water",
+      "reason": "Identify water as substance moved by osmosis",
+      "selectors": [
+        "b9:water-gain-in-plant-tissue",
+        "b10:osmosis-restriction"
+      ]
+    },
+    {
+      "key": "biology.osmosis-isotonic",
+      "reason": "Zero net mass change identifies isotonic concentration",
+      "selectors": [
+        "b9:isotonic-point",
+        "b9:isotonic-graph"
+      ]
+    },
+    {
+      "key": "biology.osmosis-percentage",
+      "reason": "Calculate signed percentage mass change from initial and final mass",
+      "selectors": [
+        "b9:app-osmosis-percent",
+        "b9:app-osmosis-negative"
+      ]
+    },
+    {
+      "key": "biology.active-transport-identification",
+      "reason": "Identify active transport against concentration gradient in roots, intestine or companion cells",
+      "selectors": [
+        "b10:root-mineral-direction",
+        "b10:intestinal-gradient",
+        "s4:043"
+      ]
+    },
+    {
+      "key": "biology.anaerobic-muscle",
+      "reason": "Identify anaerobic respiration in muscle when oxygen insufficient",
+      "selectors": [
+        "b11:anaerobic-respiration-in-muscle",
+        "b12:oxygen-shortfall"
+      ]
+    },
+    {
+      "key": "biology.aerobic-co2",
+      "reason": "Carbon dioxide as product of aerobic respiration, including exercising muscle",
+      "selectors": [
+        "b11:aerobic-product-test",
+        "b12:blood-flow-cargo"
+      ]
+    },
+    {
+      "key": "biology.respiration-energy",
+      "reason": "Respiration supplies energy for cellular processes",
+      "selectors": [
+        "b13:metabolism-energy-source",
+        "b16:glucose-for-respiration"
+      ]
+    },
+    {
+      "key": "biology.starch-solubility",
+      "reason": "Starch insoluble in cold water",
+      "selectors": [
+        "b16:insoluble-starch",
+        "b16:starch-storage-osmosis"
+      ]
+    },
+    {
+      "key": "biology.lipid-storage",
+      "reason": "Identify oil as lipid",
+      "selectors": [
+        "b16:glucose-to-lipids",
+        "b16:seed-energy-store"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-carbon",
+      "reason": "Carbon dioxide reactant and carbon source",
+      "selectors": [
+        "b14:photosynthesis-reactants",
+        "b14:carbon-source"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-light",
+      "reason": "Identify photosynthesis as light-dependent process",
+      "selectors": [
+        "s1:009",
+        "b14:photosynthesis-dark"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-pigment",
+      "reason": "Identify chlorophyll as light-absorbing pigment",
+      "selectors": [
+        "b14:chlorophyll",
+        "b15:chlorophyll-amount"
+      ]
+    },
+    {
+      "key": "biology.photosynthesis-coefficient",
+      "reason": "Read six as oxygen stoichiometric coefficient or ratio to one glucose",
+      "selectors": [
+        "b14:photosynthesis-symbol-equation",
+        "b14:oxygen-coefficient"
+      ]
+    },
+    {
+      "key": "biology.aseptic-contamination",
+      "reason": "Identify unwanted microbial contamination from context",
+      "selectors": [
+        "b4:brief-lid-opening",
+        "s6:056",
+        "s6:061"
+      ]
+    },
+    {
+      "key": "physics.density-direct",
+      "reason": "Direct density calculation mass divided by volume; unit changes do not create new concept",
+      "selectors": [
+        "p2:app-density-calc",
+        "p2:app-density-si",
+        "p2:aqa-exam-20261024-density-conversion-calc"
+      ]
+    },
+    {
+      "key": "physics.power-unit",
+      "reason": "Watt and joule per second equivalence",
+      "selectors": [
+        "p8:watt",
+        "p8:joule-per-second"
+      ]
+    },
+    {
+      "key": "physics.power-calculation",
+      "reason": "Average power from energy or work divided by time, same equation",
+      "selectors": [
+        "p8:app-power-calc",
+        "p8:work-power"
+      ]
+    },
+    {
+      "key": "physics.power-energy",
+      "reason": "Energy from constant power and elapsed time, in heating or other context",
+      "selectors": [
+        "p8:energy-from-power",
+        "p6:heater-energy",
+        "p9:heating-plateau-power"
+      ]
+    },
+    {
+      "key": "physics.ke-direct",
+      "reason": "Calculate kinetic energy directly from mass and speed",
+      "selectors": [
+        "p14:app-ke-calc",
+        "p14:mass-conversion"
+      ]
+    },
+    {
+      "key": "physics.internal-energy-component",
+      "reason": "During constant-temperature phase change, potential energy changes; melting/freezing direction variants",
+      "selectors": [
+        "p3:melting-energy",
+        "p3:temperature-during-freezing"
+      ]
+    },
+    {
+      "key": "physics.evaporation-cooling",
+      "reason": "Evaporative cooling due to preferential high energy particle escape",
+      "selectors": [
+        "p10:evaporative-cooling",
+        "p10:evaporative-cooling-particles"
+      ]
+    },
+    {
+      "key": "physics.evaporation-boiling",
+      "reason": "Identify boiling by gas formation throughout liquid",
+      "selectors": [
+        "p7:boiling",
+        "p10:boiling"
+      ]
+    },
+    {
+      "key": "physics.gas-boyle-control",
+      "reason": "Constant temperature required by Boyle law",
+      "selectors": [
+        "p11:pressure-volume-experiment",
+        "p11:nonconstant-temperature"
+      ]
+    },
+    {
+      "key": "physics.gas-pressure-temperature",
+      "reason": "Pressure ratio at constant volume and absolute temperature, warming/cooling variants",
+      "selectors": [
+        "p12:pressure-temperature-ratio",
+        "p12:pressure-temperature-initial"
+      ]
+    },
+    {
+      "key": "physics.gpe-direct",
+      "reason": "GPE change using m g delta h, including shelf height difference",
+      "selectors": [
+        "p15:app-gpe-calc",
+        "p15:gpe-reference-height"
+      ]
+    },
+    {
+      "key": "physics.elastic-energy-graph",
+      "reason": "Area triangle / mean force times extension, same linear spring work calculation",
+      "selectors": [
+        "p17:area-triangle",
+        "p17:force-extension-energy"
+      ]
+    },
+    {
+      "key": "physics.elastic-energy-identify",
+      "reason": "Energy stored in stretched/compressed elastic object",
+      "selectors": [
+        "p13:elastic-potential-store",
+        "p17:elastic-potential-energy"
+      ]
+    },
+    {
+      "key": "physics.gpe-identify",
+      "reason": "Energy due to position in gravitational field",
+      "selectors": [
+        "p13:gravitational-potential-store",
+        "p15:gravitational-potential-energy"
+      ]
+    },
+    {
+      "key": "physics.kinetic-identify",
+      "reason": "Energy store due to motion",
+      "selectors": [
+        "p13:kinetic-energy-store",
+        "p14:kinetic-energy"
+      ]
+    },
+    {
+      "key": "physics.infrared-emissivity",
+      "reason": "Matt black as good emitter compared with shiny surface",
+      "selectors": [
+        "p5:dark-matt-surface",
+        "p5:equal-temperature-radiation"
+      ]
+    },
+    {
+      "key": "physics.latent-energy",
+      "reason": "Find energy for state change from mass and specific latent heat; melting and freezing magnitude variants",
+      "selectors": [
+        "p9:app-latent-energy",
+        "p9:latent-heat-release"
+      ]
+    },
+    {
+      "key": "biology.binary-doubling",
+      "reason": "Repeated binary fission forward population calculation",
+      "selectors": [
+        "b4:app-binary-growth",
+        "s5:047",
+        "s5:050"
+      ]
+    },
+    {
+      "key": "biology.active-energy-source",
+      "reason": "Energy requirement of active transport (bounded direct recall)",
+      "selectors": [
+        "b10:respiration-energy",
+        "b10:active-transport-need"
+      ]
+    },
+    {
+      "key": "biology.protein-building-blocks",
+      "reason": "Identify amino acids as building blocks of proteins",
+      "selectors": [
+        "b11:respiration-for-synthesis",
+        "b13:protein-formation"
+      ]
+    },
+    {
+      "key": "biology.plant-starch-storage",
+      "reason": "Identify starch as storage polysaccharide in plants",
+      "selectors": [
+        "b13:storage-molecule-comparison",
+        "b16:glucose-to-starch"
+      ]
+    },
+    {
+      "key": "microscopy.resolution-name",
+      "reason": "Identify resolving power from its definition",
+      "selectors": [
+        "b3:resolution",
+        "s2:020"
+      ]
+    },
+    {
+      "key": "microscopy.field-width-calc",
+      "reason": "Field diameter divided by cell count, numerical variants",
+      "selectors": [
+        "b3:field-of-view",
+        "s3:028",
+        "s3:029"
+      ]
+    },
+    {
+      "key": "physics.temperature-recall",
+      "reason": "Identify temperature from average particle kinetic energy relationship",
+      "selectors": [
+        "p1:temperature-particle-speed",
+        "p3:temperature"
+      ]
+    }
+  ]
+}
