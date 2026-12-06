@@ -134,7 +134,7 @@ for (const run of runs) {
         'Scholar should occupy a clear center-left floor location');
     }
     const rowSizes=await page.locator('#lux-rpg-live-home .rpg-quests-live .rpg-task-live').evaluateAll(rows=>rows.map(row=>Math.round(row.getBoundingClientRect().height)));
-    assert.ok(rowSizes.every(size=>size<=42),'quest rows must stay compact: '+rowSizes.join(','));
+    assert.ok(rowSizes.length>0&&rowSizes.every(size=>size>=44&&size<=60),'quest rows must have a 44–60px touch target: '+rowSizes.join(','));
     await page.screenshot({path:`test-results/rpg-home/${run.label}.png`,fullPage:true});
     // Recovery control must open the original recovery engine without awarding credit.
     const original=await page.evaluate(()=>{
@@ -225,7 +225,7 @@ for (const run of runs) {
       await homeLinks.first().click();
       await page.waitForURL(url => url.pathname === '/',{timeout:15000});
       await page.locator('#lux-rpg-live-home .rpg-quests-live h1').waitFor({timeout:25000});
-      await page.waitForFunction(() => {
+      try { await page.waitForFunction(() => {
         const app = document.querySelector('#lux-rpg-live-home');
         const img = app?.querySelector('.rpg-scholar-live');
         const rail = app?.querySelector('.rpg-rail-live');
@@ -234,7 +234,15 @@ for (const run of runs) {
         return s.width > 45 && s.height > 100 && s.left < r.left &&
           getComputedStyle(app).visibility !== 'hidden' &&
           document.documentElement.classList.contains('lux-rpg-live-active');
-      }, {timeout:25000});
+      }, null, {timeout:25000}); } catch(error) {
+        console.error('PET_RETURN_LAYOUT',JSON.stringify(await page.evaluate(()=>{
+          const app=document.querySelector('#lux-rpg-live-home'),img=app?.querySelector('.rpg-scholar-live'),rail=app?.querySelector('.rpg-rail-live');
+          const bounds=el=>el?el.getBoundingClientRect().toJSON():null;
+          return {url:location.href,viewport:[innerWidth,innerHeight],active:document.documentElement.classList.contains('lux-rpg-live-active'),image:img?{src:img.currentSrc,complete:img.complete,naturalWidth:img.naturalWidth,visibility:getComputedStyle(img).visibility,rect:bounds(img)}:null,rail:bounds(rail),app:bounds(app)};
+        })));
+        await page.screenshot({path:'test-results/rpg-home/ipad-pet-return-failure.png'}).catch(()=>{});
+        throw error;
+      }
       assert.equal(await page.locator('#lux-rpg-live-home').count(),1,'Pet return must show exactly one RPG home, not the old Home');
       await page.screenshot({path:'test-results/rpg-home/ipad-pet-return-scholar.png',fullPage:true});
     }

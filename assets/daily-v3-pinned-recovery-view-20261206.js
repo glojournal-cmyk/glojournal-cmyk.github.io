@@ -15,6 +15,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const vocab=['latin','french'].includes(subject)&&taskId===subject+'-vocab';
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);
  const [answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false);
+ const [loadedDiagram,setLoadedDiagram]=useState(''),[failedDiagram,setFailedDiagram]=useState('');
  const lock=useRef(false),mounted=useRef(false);
  const state=store(s=>s);
  const day=today();
@@ -62,7 +63,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
   links.eligible?h('p',{children:(vocab?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(links.target||10))+' · Extra practice '+links.extraSubmitted+'/5'}):null]});
  const submit=async value=>{
-  if(lock.current||!q||!allowedFormats.has(q.format))return;
+  if(lock.current||!q||!allowedFormats.has(q.format)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+q.stimulus.image))return;
   lock.current=true;setBusy(true);setError('');
   try{
    const args={store,storage:localStorage,date,today:today(),taskId,subject,search,
@@ -86,21 +87,28 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  if(!q)return card([header,h('p',{role:'status',children:session?.finished?(links.exhausted?'Section finished. More approved recovery work is required.':'Section finished. Continue any remaining section.'):'Recovery unavailable: '+(session?.reason||'assignment missing')}),
   ...(links.eligible&&!vocab?links.sections.filter(p=>p.subject!==subject&&p.remaining>0).map(p=>h('a',{href:p.href,children:'Continue '+p.subject+' Recovery'},p.subject)):[]),home]);
  if(!allowedFormats.has(q.format))return card([header,h('p',{children:'This question format is not enabled in Recovery.'}),home]);
- // The current academic whitelist contains text/MC items only. Fail closed
- // on unrendered diagrams or interactive stimuli instead of omitting context.
+ // Approved diagram questions must display their original stimulus before
+ // any response can be marked. Unknown interactive formats still fail closed.
  const stimulus=q.stimulus||{};
- if(Object.keys(stimulus).some(k=>!['text','direction'].includes(k)&&stimulus[k]!=null&&stimulus[k]!==''))return card([header,h('p',{children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
+ const diagram=typeof stimulus.image==='string'&&/^\/content\/diagrams\/[A-Za-z0-9_./-]+\.(?:svg|png|webp|jpe?g)$/i.test(stimulus.image)&&!stimulus.image.includes('..')?stimulus.image:'';
+ if(Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')||
+   (stimulus.image&&!diagram))return card([header,h('p',{role:'alert',children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
+ const diagramKey=q.id+'|'+diagram,diagramReady=!diagram||loadedDiagram===diagramKey;
+ const controlsDisabled=busy||!diagramReady;
  return card([header,hs('div',{'data-question-id':q.id,children:[
   h('p',{children:(vocab?session.pin?.purpose:q._v3RecoveryPurpose)==='extra-practice'?'Extra practice':'Missing credit'}),
   h('p',{children:(vocab?session.remainingItems.length:session.required)+' questions remaining in this section'}),
   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,
+  diagram?h('img',{key:diagramKey,src:diagram,alt:stimulus.imageAlt||'Diagram for this question',className:'block max-w-full h-auto mx-auto',onLoad:()=>{setLoadedDiagram(diagramKey);setFailedDiagram('')},onError:()=>{setLoadedDiagram('');setFailedDiagram(diagramKey)}}):null,
+  diagram&&!diagramReady?h('p',{role:'status',children:failedDiagram===diagramKey?'Diagram failed to load. Retry before answering.':'Loading the question diagram…'}):null,
+  failedDiagram===diagramKey?h('button',{type:'button',onClick:()=>{setFailedDiagram('');setLoadedDiagram('');setRetry(n=>n+1)},children:'Retry loading questions'}):null,
   h('h2',{className:'whitespace-pre-wrap font-medium',children:q.prompt}),
   q.task?.instruction?h('p',{className:'text-sm',children:q.task.instruction}):null,
-  q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled:busy,className:'block w-full rounded-lg border p-3 text-left',onClick:()=>submit(option),children:option},option))}):
+  q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled:controlsDisabled,className:'block w-full rounded-lg border p-3 text-left',onClick:()=>submit(option),children:option},option))}):
    hs('form',{onSubmit:event=>{event.preventDefault();void submit(answer)},children:[
     h('label',{htmlFor:'v3-recovery-answer',children:'Your answer'}),
-    h('textarea',{id:'v3-recovery-answer',value:answer,disabled:busy,className:'w-full rounded-lg border p-3',onChange:event=>setAnswer(event.target.value)}),
-    h('button',{type:'submit',className:'btn-primary',disabled:busy||!answer.trim(),children:busy?'Saving answer…':'Check answer'})]})]}),
+    h('textarea',{id:'v3-recovery-answer',value:answer,disabled:controlsDisabled,className:'w-full rounded-lg border p-3',onChange:event=>setAnswer(event.target.value)}),
+    h('button',{type:'submit',className:'btn-primary',disabled:controlsDisabled||!answer.trim(),children:busy?'Saving answer…':'Check answer'})]})]}),
   busy?h('p',{role:'status',children:'Saving your first answer…'}):null,
   error?h('p',{role:'alert',children:error}):null,home]);
 }

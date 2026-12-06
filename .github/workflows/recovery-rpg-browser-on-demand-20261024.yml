@@ -5,6 +5,9 @@ on:
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/quest-recovery-20261011.js'
+      - 'assets/daily-v3-pinned-recovery-*.js'
+      - 'assets/daily-v3-vocab-recovery-*.js'
+      - 'assets/daily-v3-practice-recovery-*.js'
       - 'assets/home-rpg-live-20261019.js'
       - 'assets/home-rpg-live-20261019.css'
       - 'assets/home-extras-restorer-20261023.js'
@@ -15,6 +18,9 @@ on:
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/quest-recovery-20261011.js'
+      - 'assets/daily-v3-pinned-recovery-*.js'
+      - 'assets/daily-v3-vocab-recovery-*.js'
+      - 'assets/daily-v3-practice-recovery-*.js'
       - 'assets/home-rpg-live-20261019.js'
       - 'assets/home-rpg-live-20261019.css'
       - 'assets/home-extras-restorer-20261023.js'

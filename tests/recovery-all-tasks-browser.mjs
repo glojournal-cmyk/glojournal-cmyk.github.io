@@ -156,9 +156,20 @@ async function checkPinnedV3Recovery(browser,engine){
   for(let i=0;i<fixture.ids.length;i++){
    const id=fixture.ids[i],q=bank.get(id);
    assert.ok(q?.answer?.accepted?.length,id+" has a real checked answer");
-   await question().waitFor({state:"visible",timeout:30000});
-   assert.equal(await question().getAttribute("data-question-id"),id,"exact persisted question order");
-   await page.getByLabel("Your answer",{exact:true}).fill(q.answer.accepted[0]);
+   try{
+    await question().waitFor({state:"visible",timeout:30000});
+    assert.equal(await question().getAttribute("data-question-id"),id,"exact persisted question order");
+    if(q.stimulus?.image){
+     const image=question().locator('img');
+     assert.equal(await image.getAttribute('src'),q.stimulus.image);
+     await page.waitForFunction(()=>{const img=document.querySelector('.lux-practice-view [data-question-id] img');return img?.complete&&img.naturalWidth>0;});
+     console.log("RECOVERY_APPROVED_DIAGRAM_PASS",engine.name(),id);
+    }
+    await page.getByLabel("Your answer",{exact:true}).fill(q.answer.accepted[0]);
+   }catch(error){
+    console.error('PINNED_V3_CARD_FAILURE',JSON.stringify({engine:engine.name(),index:i,id,stimulus:q.stimulus,url:page.url(),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,4000),errors}));
+    throw error;
+   }
    await page.getByRole("button",{name:"Check answer",exact:true}).click();
    await page.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:30000});
    const credit=await page.evaluate(({date,taskId})=>{
@@ -322,9 +333,11 @@ async function checkPortableRecoveryBackup(browser,engine){
    return window.__luxAppReady===true&&!!window.__luxStore?.getState().dailyLog?.[date]&&
     (await readProtectedFirstAnswers()).some(e=>e.attemptId===attemptId&&e.correct===false);
   },{date,attemptId:exported.mark.attemptId},{timeout:60000});
-  await to.reload({waitUntil:"networkidle"});
-  await to.waitForFunction(()=>window.__luxAppReady===true);
-  const restored=await to.evaluate(async({date,today,mark})=>{
+  // Close the imported document and open a new one, as a learner would.
+  // This avoids racing a second reload against the import navigation in WebKit.
+  await to.close();
+  const reopened=await open(target);
+  const restored=await reopened.evaluate(async({date,today,mark})=>{
    const {readProtectedFirstAnswers,restoreProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
    const {scoreMathsRecovery}=await import("/assets/math-study/higher-recovery-20261206.js");
    const rows=await readProtectedFirstAnswers(),state=window.__luxStore.getState();
@@ -357,6 +370,8 @@ async function checkV3MathsRecovery(browser,engine){
    const st=window.__luxStore?.getState();
    return window.__luxAppReady===true&&st?.today===day&&st.daily?.length===11&&st.daily.every(t=>t.planDate===day);
   },today,{timeout:60000});
+  // Hydration can materialise an omitted done flag as false. Compare the
+  // semantic completion state, keeping exact task IDs, progress, XP and MP.
   const initial=await page.evaluate(async({date,today})=>{
    const {assignment,releaseForDay,releasedMathsTask}=await import("/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206");
    const store=window.__luxStore,state=store.getState(),keys=assignment(date);
@@ -534,6 +549,10 @@ async function checkRecoveryWriteLock(browser,engine){
    return withV3RecoveryWriteLock(()=>{localStorage.setItem("qa-lock-owner","second");return {eligible:true}});
   });
   assert.equal(next.eligible,true);
+  assert.equal(await second.evaluate(()=>localStorage.getItem("qa-lock-owner")),"second");
+  // Cross-document storage visibility can lag the releasing Web Lock.
+  // Still require the other tab to observe the exact new owner.
+  await first.waitForFunction(()=>localStorage.getItem("qa-lock-owner")==="second",undefined,{timeout:5000});
   assert.equal(await first.evaluate(()=>localStorage.getItem("qa-lock-owner")),"second");
   console.log("V3_RECOVERY_TWO_TAB_LOCK_PASS "+engine.name());
  }finally{await context.close()}

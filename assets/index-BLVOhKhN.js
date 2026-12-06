@@ -4403,31 +4403,57 @@ if(typeof document!=='undefined') {
 }
 
 
-// Keep the CURRENT Home task in sync with verified Daily Vocabulary evidence.
-// Older same-day Daily Record snapshots can overwrite normalized progress
-// during React/Zustand updates; never allow a 30-answer journal to show 13/30.
-// The subscription only touches the Home projection. It never creates a
-// correct answer, awards XP, changes the ledger, or alters another date.
+// Keep CURRENT Home and its same-day dated record in sync with verified
+// Daily Vocabulary evidence. Update only matching assignments, atomically.
+// Never create a correct answer, award XP, alter another date or change a plan.
 let reconcilingVocabHome=false;
 store.subscribe((next,previous)=>{
   if(reconcilingVocabHome || !next || !Array.isArray(next.daily) ||
      (previous && next.daily===previous.daily &&
+      next.dailyLog===previous.dailyLog &&
       next.formalAttemptLog===previous.formalAttemptLog &&
       next.dailyVocabByDay===previous.dailyVocabByDay &&
       next.today===previous.today))return;
   const day=next.today;
   if(day!==todayKey())return;
+  const proofs=new Map();
   let changed=false;
   const daily=next.daily.map(task=>{
     if(task?.planDate!==day || !["french-vocab","latin-vocab"].includes(task?.id))return task;
-    const proof=dailyVocabTotal(next,task.id.slice(0,-6),day).progress;
-    if(proof<=Number(task.progress)||0)return task;
+    const target=Number(task.target);
+    if(!Number.isFinite(target)||target<=0)return task;
+    const proof=Math.min(target,dailyVocabTotal(next,task.id.slice(0,-6),day).progress);
+    if(!Number.isFinite(proof))return task;
+    proofs.set(task.id,{task,proof});
+    if(proof<=(Number(task.progress)||0))return task;
     changed=true;
-    return {...task,progress:proof,...(proof>=Number(task.target)?{done:true}:{})};
+    return {...task,progress:proof,...(proof>=target?{done:true}:{})};
   });
-  if(changed){
+  const row=next.dailyLog?.[day];
+  let logChanged=false;
+  const tasks=Array.isArray(row?.tasks)?row.tasks.map(saved=>{
+    const match=proofs.get(saved?.id);
+    if(!match)return saved;
+    const {task,proof}=match;
+    if(saved.planDate!==day || Number(saved.target)!==Number(task.target) ||
+       !!saved.vocabSplit!==!!task.vocabSplit ||
+       (saved.href||"")!==(task.href||"") ||
+       (saved.assignedTopic||"")!==(task.assignedTopic||"") ||
+       (saved.assignedSubject||"")!==(task.assignedSubject||"") ||
+       (saved.assignedYear||0)!==(task.assignedYear||0) ||
+       proof<=(Number(saved.progress)||0))return saved;
+    logChanged=true;
+    return {...saved,progress:proof,...(proof>=Number(saved.target)?{done:true}:{})};
+  }):null;
+  if(changed||logChanged){
+    const patch={};
+    if(changed)patch.daily=daily;
+    if(logChanged){
+      const done=tasks.filter(task=>task.done===true).length;
+      patch.dailyLog={...next.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
+    }
     reconcilingVocabHome=true;
-    try{store.setState({daily});}finally{reconcilingVocabHome=false;}
+    try{store.setState(patch);}finally{reconcilingVocabHome=false;}
   }
 });
 
