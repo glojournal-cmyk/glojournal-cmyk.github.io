@@ -139,3 +139,21 @@ test('V3 vocabulary requires original split evidence and verified pool',()=>{
  assert.equal(f.run({today:'2026-12-09'}).eligible,false);
  f.task.supplyBlocked=true;assert.equal(f.run().eligible,false);
 });
+
+
+import {selectDailyVocabulary} from '../assets/daily-vocab-20261003.js';
+import {year9DailyVocabulary} from '../assets/daily-vocab-y9-20261021.js';
+import {approvedDailyWords} from '../assets/daily-v3-approved-words.js';
+test('Recovery evidence pool uses the actual Daily selector and taught Year 9 whitelist',()=>{
+ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase().replace(/\([^)]*\)/g,'').replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+ for(const subject of ['french','latin']){
+  const args={subject,year9Items:year9DailyVocabulary(subject),day:v3Date,evidencePoolOnly:true};
+  const pool=selectDailyVocabulary(args),newer=pool.filter(p=>p.year===9);
+  const approved=new Set(approvedDailyWords[subject].filter(x=>x.academicQA==='approved'&&x.taughtVerified===true).map(x=>x.topicId+'|'+subject+'-y9-vocab-'+norm(x.term)));
+  assert.ok(new Set(newer.map(x=>x.concept)).size>=10);
+  assert.ok(newer.every(x=>approved.has(x.topicId+'|'+x.concept)));
+  assert.equal(new Set(pool.map(x=>x.questionId)).size,pool.length);
+  assert.equal(selectDailyVocabulary({...args,approvedYear9Vocabulary:{}}).filter(p=>p.year===9).length,0);
+  assert.ok(selectDailyVocabulary({...args,evidencePoolOnly:false,size:30}).every(q=>pool.some(p=>p.questionId===q.id&&p.concept===q._vocabConcept)));
+ }
+});
