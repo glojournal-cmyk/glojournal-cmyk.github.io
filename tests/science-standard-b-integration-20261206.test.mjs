@@ -106,8 +106,9 @@ test('365-day counterfactual supply audit; no repeated group within seven days, 
 
 test('released Science shortage fallback preserves exact payloads, distinct families and same-day reservations',async()=>{
  const state=base();
- const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
+ const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='bio-y9-b2');
  assert.ok(entry);
+ assert.equal(new Set(entry.concepts.map(g=>g.sessionFamily||g.conceptId)).size,10);
  state.seenCorrect=Object.fromEntries(entry.concepts.flatMap(g=>g.ids.map(id=>[id,1])));
  assert.equal(scienceStandardGroups(entry,state,[entry],10).length,0);
  const pick=reuseReleasedScienceGroups([entry],state);
@@ -115,8 +116,9 @@ test('released Science shortage fallback preserves exact payloads, distinct fami
  const a={id:'y8-standard-b',dailyV3:true,planDate:state.today,target:10,progress:0,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,approvedQuestionIds:pick.groups.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(pick.groups.map(g=>[g.ids[0],g.conceptId]))};
  const overlay=await loadScienceStandardBOverlay(opts(a));
  assert.equal(overlay.issue,null);assert.deepEqual(overlay.items.map(q=>q.id),a.approvedQuestionIds);
- const first=entry.concepts[0];
- state.formalAttemptLog=[{day:state.today,formal:true,questionId:first.originalById?.[first.ids[0]]||first.ids[0],dailyTaskId:'another-task'}];
+ const first=entry.concepts.find(g=>g.ids.some(id=>g.originalById?.[id]&&g.originalById[id]!==id));
+ assert.ok(first,'fixture must exercise a versioned original ID');
+ state.formalAttemptLog=[{day:state.today,formal:true,questionId:first.originalById[first.ids.find(id=>first.originalById[id]!==id)],dailyTaskId:'another-task'}];
  assert.equal(reuseReleasedScienceGroups([entry],state),null);
  assert.equal(reuseReleasedScienceGroups([{...entry,releaseId:'unpublished'}],base()),null);
  assert.equal(reuseReleasedScienceGroups([entry],base(),10,new Set([entry.topicId])),null);
@@ -129,4 +131,12 @@ test('production planner can use released Science after fresh and non-science po
  assert.equal(a.scienceStandardB,true);assert.equal(a.approvedReuse,true);assert.equal(a.progress,0);
  assert.equal(new Set(a.approvedQuestionIds).size,10);
  assert.equal(new Set(Object.values(a.approvedConceptByQuestion)).size,10);
+});
+
+
+test('a released Physics topic with ten IDs but nine semantic families still needs the separate within-session repetition policy',()=>{
+ const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
+ assert.equal(entry.concepts.length,10);
+ assert.equal(new Set(entry.concepts.map(g=>g.sessionFamily||g.conceptId)).size,9);
+ assert.equal(reuseReleasedScienceGroups([entry],base()),null);
 });
