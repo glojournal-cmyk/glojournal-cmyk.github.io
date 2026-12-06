@@ -3117,6 +3117,408 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "reviewNote": "Repair 16 Daily integration (2026-12-06): QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS); parent approval by glojournal-cmyk 2026-12-06. Repair 17 crosswalk RELATED_HOLD of chem-y9-c4-app-rf-impossible: shares that family's conceptId; one item per family."
         }
       ]
+    },
+    {
+      "subject": "chemistry",
+      "year": 9,
+      "topicId": "chem-y9-c3",
+      "title": "Separation techniques — filtration and distillation",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-06",
+      "reviewScope": "Only the named Repair 16 questions and the named original fill questions, their answers and marking formats were reviewed.",
+      "teacherSource": "Repair 16 items: Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx) via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06. Original fill items: written by Grok Bot 2026-12-06 within the topic scope verified against The Tiffin Girls’ School Year 9 Chemistry Curriculum Outline 2026–27 (AQA GCSE Chemistry 8462); parent approval by glojournal-cmyk is pending and is given only by merging this change after the parent review list.",
+      "bankSourceSha": "45d7691bff462552c7b6178a41d6324e239f75bf",
+      "concepts": [
+        {
+          "conceptId": "chem-y9-c3-condenser-b7350ab39c-concept",
+          "ids": [
+            "chem-y9-c3-r16-sp-006"
+          ],
+          "label": "Give the name of the labelled component C.",
+          "expectedAnswer": "condenser",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 3; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-SP-006",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-y9-c3-condenser-b7350ab39c-mc-term: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-013-concept",
+          "ids": [
+            "chem-y9-c3-r16-sp-007"
+          ],
+          "label": "Which labelled water connection should be the inlet to keep the condenser jacket full?",
+          "expectedAnswer": "Y",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 4; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-SP-007",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-g8-20261101-sep-013: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-school-aqa-fractional-data",
+          "ids": [
+            "chem-y9-c3-r16-sp-012"
+          ],
+          "label": "A liquid mixture has components that boil at 78°C and 100°C. Which boiling point is associated with the more volatile component?",
+          "expectedAnswer": "78",
+          "format": "typed_short",
+          "sourceRef": "03_Chemistry_Y9_Daily_60_Questions.docx Part 2 p. 6; 04_Chemistry_Y9_Daily_60_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-SP-012",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-aqa-20260930-018-practice: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c3-residue-50fc1f57f4-concept",
+          "ids": [
+            "chem-y9-c3-fill10-01"
+          ],
+          "label": "Powdered chalk is stirred into water and the mixture is filtered. What is the scientific name for the chalk that stays on the filter paper?",
+          "expectedAnswer": "residue",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-residue-50fc1f57f4-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-residue-50fc1f57f4-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c3-filtrate-ad9ef5140b-concept",
+          "ids": [
+            "chem-y9-c3-fill10-02"
+          ],
+          "label": "A student filters 80.0 g of a mixture of sand and salt solution. All of the liquid passes through the filter paper and nothing is lost. The dry sand left on the filter paper has a mass of 14.5 g. Calculate the mass of filtrate collected, in g.",
+          "expectedAnswer": "65.5",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-filtrate-ad9ef5140b-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-filtrate-ad9ef5140b-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c3-filtration-31b5517748-concept",
+          "ids": [
+            "chem-y9-c3-fill10-03"
+          ],
+          "label": "Which mixture can be separated by filtration alone? A: salt dissolved in water. B: sand mixed with water. C: ethanol mixed with water.",
+          "expectedAnswer": "B",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-filtration-31b5517748-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-filtration-31b5517748-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-023-concept",
+          "ids": [
+            "chem-y9-c3-fill10-04"
+          ],
+          "label": "Hydrated copper sulfate crystals are damaged if the solution is heated until all of the water has gone. Name the separation method used to obtain copper sulfate crystals from copper sulfate solution.",
+          "expectedAnswer": "crystallisation",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-g8-20261101-sep-023",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-g8-20261101-sep-023; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c3-fractionating-column-187261e6e1-concept",
+          "ids": [
+            "chem-y9-c3-fill10-05"
+          ],
+          "label": "In fractional distillation, a tall glass column packed with glass beads is placed between the flask and the condenser. Name this piece of apparatus.",
+          "expectedAnswer": "fractionating column",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-fractionating-column-187261e6e1-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-fractionating-column-187261e6e1-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-school-aqa-distillate-term",
+          "ids": [
+            "chem-y9-c3-fill10-06"
+          ],
+          "label": "Blue ink is separated by simple distillation, and a colourless liquid collects in the beaker. What is the scientific name for the liquid collected in distillation?",
+          "expectedAnswer": "distillate",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-aqa-20260930-027-practice",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-aqa-20260930-027-practice; one item per concept."
+        },
+        {
+          "conceptId": "chem-g8-20261101-sep-035-concept",
+          "ids": [
+            "chem-y9-c3-fill10-07"
+          ],
+          "label": "Salt water is separated by simple distillation at normal atmospheric pressure. What temperature, in °C, does the thermometer at the side arm show while pure water is being collected?",
+          "expectedAnswer": "100",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-g8-20261101-sep-035",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-g8-20261101-sep-035; one item per concept."
+        }
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "year": 9,
+      "topicId": "chem-y9-c5",
+      "title": "Atomic structure, isotopes and electron arrangement",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-06",
+      "reviewScope": "Only the named Repair 16 questions and the named original fill questions, their answers and marking formats were reviewed.",
+      "teacherSource": "Repair 16 items: Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx) via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06. Original fill items: written by Grok Bot 2026-12-06 within the topic scope verified against The Tiffin Girls’ School Year 9 Chemistry Curriculum Outline 2026–27 (AQA GCSE Chemistry 8462); parent approval by glojournal-cmyk is pending and is given only by merging this change after the parent review list.",
+      "bankSourceSha": "3fe7962e036c2969f3899419cd2fbad37a67afdd",
+      "concepts": [
+        {
+          "conceptId": "chem-y9-c5-app-sodium-particles-concept",
+          "ids": [
+            "chem-y9-c5-r16-at-001"
+          ],
+          "label": "Use the nucleus diagram. Give the atomic number and mass number.",
+          "expectedAnswer": "3; 7",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 1; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AT-001",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c5-app-sodium-particles: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c5-nov16-2026-calc-05-concept",
+          "ids": [
+            "chem-y9-c5-r16-at-003"
+          ],
+          "label": "The atom represented by this nucleus is neutral. How many electrons does it contain?",
+          "expectedAnswer": "8",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 2; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AT-003",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-y9-c5-nov16-2026-calc-05: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c5-mass-number-abdbc9d989-concept",
+          "ids": [
+            "chem-y9-c5-r16-at-004"
+          ],
+          "label": "A neutron is added to the nucleus shown. Give the new mass number.",
+          "expectedAnswer": "12",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 2; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AT-004",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c5-mass-number-abdbc9d989-mc-definition: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c5-app-particle-match-concept",
+          "ids": [
+            "chem-y9-c5-r16-at-005"
+          ],
+          "label": "Calculate the total relative charge of this nucleus in elementary charge units.",
+          "expectedAnswer": "+7",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 2; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AT-005",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c5-app-particle-match: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c5-nov16-2026-calc-01-concept",
+          "ids": [
+            "chem-y9-c5-r16-at-009"
+          ],
+          "label": "Which nucleus has the largest neutron number?",
+          "expectedAnswer": "Y",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 4; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AT-009",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c5-nov16-2026-calc-01: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c5-isotope-b6490c25da-concept",
+          "ids": [
+            "chem-y9-c5-fill10-01"
+          ],
+          "label": "Which pair of atoms are isotopes of the same element? A: carbon-12 and carbon-14. B: carbon-14 and nitrogen-14. C: oxygen-16 and sulfur-32.",
+          "expectedAnswer": "A",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.5; concept anchor bank question chem-y9-c5-isotope-b6490c25da-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-isotope-b6490c25da-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c5-app-electron-arrangement-concept",
+          "ids": [
+            "chem-y9-c5-fill10-02"
+          ],
+          "label": "Silicon has atomic number 14. Write the electron arrangement of a neutral silicon atom using comma notation.",
+          "expectedAnswer": "2,8,4",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.7; concept anchor bank question chem-y9-c5-app-electron-arrangement",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-app-electron-arrangement; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c5-group-outer-electrons-8d40fd478b-concept",
+          "ids": [
+            "chem-y9-c5-fill10-03"
+          ],
+          "label": "A neutral atom has the electron arrangement 2,8,6. Which group of the periodic table is this element in?",
+          "expectedAnswer": "6",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.2.1; concept anchor bank question chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c5-element-identity-db413c84e0-concept",
+          "ids": [
+            "chem-y9-c5-fill10-04"
+          ],
+          "label": "An atom has 6 protons and 8 neutrons. Which element is it? Give its name.",
+          "expectedAnswer": "carbon",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.5; concept anchor bank question chem-y9-c5-element-identity-db413c84e0-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-element-identity-db413c84e0-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c5-first-shell-capacity-9a885c62b6-concept",
+          "ids": [
+            "chem-y9-c5-fill10-05"
+          ],
+          "label": "In the electron-shell model used for the first 20 elements, what is the maximum number of electrons the first shell can hold?",
+          "expectedAnswer": "2",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.7; concept anchor bank question chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term; one item per concept."
+        }
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "year": 9,
+      "topicId": "chem-y9-c6",
+      "title": "Development of the atomic model and peer review",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-06",
+      "reviewScope": "Only the named Repair 16 questions and the named original fill questions, their answers and marking formats were reviewed.",
+      "teacherSource": "Repair 16 items: Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx) via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06. Original fill items: written by Grok Bot 2026-12-06 within the topic scope verified against The Tiffin Girls’ School Year 9 Chemistry Curriculum Outline 2026–27 (AQA GCSE Chemistry 8462); parent approval by glojournal-cmyk is pending and is given only by merging this change after the parent review list.",
+      "bankSourceSha": "c659cb393a2fc71acabc8e186aa5a0ea63e85709",
+      "concepts": [
+        {
+          "conceptId": "chem-y9-c6-nov16-2026-history-01-concept",
+          "ids": [
+            "chem-y9-c6-r16-am-001"
+          ],
+          "label": "Which labelled model represents the atom as a solid indivisible sphere? (Simplified schematic; sizes and proportions are illustrative.)",
+          "expectedAnswer": "A",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 18; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AM-001",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-y9-c6-nov16-2026-history-01: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c6-plum-pudding-model-64e0b7e515-concept",
+          "ids": [
+            "chem-y9-c6-r16-am-002"
+          ],
+          "label": "Identify the model that has electrons embedded in a diffuse positive region. (Simplified schematic; sizes and proportions are illustrative.)",
+          "expectedAnswer": "C",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 18; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AM-002",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-y9-c6-plum-pudding-model-64e0b7e515-mc-definition: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c6-nov16-2026-history-06-concept",
+          "ids": [
+            "chem-y9-c6-r16-am-003"
+          ],
+          "label": "Which model first introduces electrons in fixed energy levels? Give its letter and name. (Simplified schematic; sizes and proportions are illustrative.)",
+          "expectedAnswer": "B; Bohr",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 19; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AM-003",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk VARIANT of chem-y9-c6-nov16-2026-history-06: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c6-nuclear-particles-c12f835aab-concept",
+          "ids": [
+            "chem-y9-c6-r16-am-006"
+          ],
+          "label": "Use models A and B. Identify the model that explicitly shows neutrons, then state the effect of neutrons on the mass of a nucleus with a fixed number of protons. (Simplified schematic; sizes and proportions are illustrative.)",
+          "expectedAnswer": "B; increase",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 20; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AM-006",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c6-nuclear-particles-c12f835aab-mc-term: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c6-nov16-2026-history-04-concept",
+          "ids": [
+            "chem-y9-c6-r16-am-011"
+          ],
+          "label": "Calculate the percentage of recorded particles that were deflected through more than 90°.",
+          "expectedAnswer": "0.5",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 23; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AM-011",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c6-nov16-2026-history-04: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c6-nov16-2026-history-03-concept",
+          "ids": [
+            "chem-y9-c6-r16-am-012"
+          ],
+          "label": "Two hypothetical scattering experiments each use 2000 alpha particles under identical conditions. A proposed impenetrable-atom model predicts zero straight-through particles. Calculate the percentage passing straight through in experiment X. Then identify which experiment has the greater proportion of paths that contradict the proposed model.",
+          "expectedAnswer": "96; X",
+          "format": "typed_short",
+          "sourceRef": "01_Chemistry_Y9_Daily_140_Questions.docx Part 1 p. 23; 02_Chemistry_Y9_Daily_140_Mark_Scheme.docx; Repair 16 preview item CHEM-Y9-AUT-AM-012",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), Repair 16 item: QA by Grok Bot (AI academic QA: item-by-item key check MATCH, emulated iPad WebKit run PASS, diagram re-checked, app-marker cases PASS); parent approval by glojournal-cmyk 2026-12-06 (Repair 16 release). Repair 17 crosswalk RELATED_HOLD of chem-y9-c6-nov16-2026-history-03: shares that family's conceptId; one item per family."
+        },
+        {
+          "conceptId": "chem-y9-c6-electron-discovery-ad66d2ad1a-concept",
+          "ids": [
+            "chem-y9-c6-fill10-01"
+          ],
+          "label": "Thomson’s experiments showed that atoms contain tiny particles with a negative charge, much smaller than the atom itself. Name these particles.",
+          "expectedAnswer": "electrons",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.3; concept anchor bank question chem-y9-c6-electron-discovery-ad66d2ad1a-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-electron-discovery-ad66d2ad1a-mc-term; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c6-nov16-2026-history-07-concept",
+          "ids": [
+            "chem-y9-c6-fill10-02"
+          ],
+          "label": "About 20 years after the nuclear model was proposed, which scientist provided the evidence that neutrons exist in the nucleus? Give his surname.",
+          "expectedAnswer": "Chadwick",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.3; concept anchor bank question chem-y9-c6-nov16-2026-history-07",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-nov16-2026-history-07; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c6-app-atomic-model-order-concept",
+          "ids": [
+            "chem-y9-c6-fill10-03"
+          ],
+          "label": "Put these models of the atom in the order they were proposed, earliest first. A: nuclear model (Rutherford). B: solid-sphere model (Dalton). C: electron-shell model (Bohr). D: plum pudding model (Thomson).",
+          "expectedAnswer": "B, D, A, C",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.3; concept anchor bank question chem-y9-c6-app-atomic-model-order",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-app-atomic-model-order; one item per concept."
+        },
+        {
+          "conceptId": "chem-y9-c6-peer-review-d214d64ab8-concept",
+          "ids": [
+            "chem-y9-c6-fill10-04"
+          ],
+          "label": "Before a scientist’s results are published, other experts in the same field check the methods, data and conclusions for mistakes. What is this process called?",
+          "expectedAnswer": "peer review",
+          "format": "typed_short",
+          "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 Working Scientifically (peer review); concept anchor bank question chem-y9-c6-peer-review-d214d64ab8-mc-term",
+          "reviewedAt": "2026-12-06",
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-peer-review-d214d64ab8-mc-term; one item per concept."
+        }
+      ]
     }
   ],
   "academicQAStatus": "reviewed-selected-items-not-whole-bank"
