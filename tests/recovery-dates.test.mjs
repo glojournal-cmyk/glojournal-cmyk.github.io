@@ -99,3 +99,43 @@ test('V3 candidate refuses missing dates, blocked tasks, and unsupported legacy 
  f.task.dailyV3=false;assert.equal(f.run().eligible,false);
  delete f.state.dailyLog[v3Date];assert.equal(f.run().reason,'missing-original-plan');
 });
+
+
+import {evaluateV3VocabularyRecovery} from '../assets/daily-v3-recovery-evidence-candidate.js';
+function v3VocabFixture(subject='french'){
+ const taskId=subject+'-vocab',task={id:taskId,dailyV3:true,planDate:v3Date,vocabSplit:true,target:30,progress:0,done:false};
+ const pool=[8,9].flatMap(year=>Array.from({length:25},(_,i)=>({questionId:subject+'-'+year+'-'+i,concept:subject+'-y'+year+'-vocab-'+year+'word'+i,topicId:subject+'-y'+year+'-words',year})));
+ const reverse={...pool[0],questionId:pool[0].questionId+'-reverse'};pool.push(reverse);
+ const state={daily:[{id:taskId,progress:7}],dailyLog:{[v3Date]:{date:v3Date,tasks:[task]}},formalAttemptLog:[]};
+ const e=(year,i,overrides={})=>{const p=pool.find(p=>p.questionId===subject+'-'+year+'-'+i);return {day:v3Today,at:v3Today+'T12:00:00Z',recoveryFor:v3Date,dailyTaskId:taskId,questionId:p.questionId,vocabConcept:p.concept,topicId:p.topicId,subject,year:8,formal:true,correct:true,...overrides}};
+ const run=(overrides={})=>evaluateV3VocabularyRecovery({state,date:v3Date,today:v3Today,subject,pool,...overrides});
+ return {state,task,pool,e,run};
+}
+test('French and Latin Recovery fill only the remaining 20+10 quotas',()=>{
+ for(const subject of ['french','latin']){
+  const f=v3VocabFixture(subject);f.task.progress=18;
+  f.state.formalAttemptLog=[...Array.from({length:15},(_,i)=>f.e(8,i,{day:v3Date,at:v3Date+'T12:00:00Z',dailyVocab:subject,recoveryFor:null})),
+   ...Array.from({length:3},(_,i)=>f.e(9,i,{day:v3Date,at:v3Date+'T12:00:00Z',dailyVocab:subject,recoveryFor:null})),
+   ...Array.from({length:5},(_,i)=>f.e(8,i+15)),...Array.from({length:7},(_,i)=>f.e(9,i+3))];
+  const before=JSON.stringify(f.state);assert.equal(f.run().complete,true);assert.equal(f.run().recoveryCorrect,12);assert.equal(f.run().older,20);assert.equal(f.run().newer,10);assert.equal(JSON.stringify(f.state),before);
+ }
+});
+test('V3 vocabulary cannot substitute extra Year 8 words for missing Year 9 words',()=>{
+ const f=v3VocabFixture();
+ f.state.formalAttemptLog=[...Array.from({length:25},(_,i)=>f.e(8,i)),...Array.from({length:5},(_,i)=>f.e(9,i))];
+ assert.equal(f.run().progress,25);assert.equal(f.run().remainingNewer,5);assert.equal(f.run().complete,false);
+});
+test('V3 vocabulary rejects forged concepts, wrong topic/date, replay, hints and same-day other credit',()=>{
+ const f=v3VocabFixture();
+ f.state.formalAttemptLog=[f.e(8,0),f.e(8,0,{questionId:f.pool.at(-1).questionId}),f.e(8,0,{questionId:f.pool[0].questionId+'@replay'}),f.e(8,1,{correct:false}),f.e(8,2,{hintUsed:true}),f.e(8,3,{topicId:'unapproved'}),f.e(8,4,{vocabConcept:'french-y9-vocab-fake'}),f.e(8,5,{recoveryFor:'2026-12-05'}),f.e(8,6,{repair:true}),f.e(8,7,{recoveryFor:null,dailyVocab:'french'}),f.e(8,7),f.e(8,8,{at:'2026-12-08T12:00:00Z'}),f.e(8,9,{questionId:'not-in-pool'})];
+ assert.equal(f.run().progress,1);assert.equal(f.run().complete,false);
+});
+test('V3 vocabulary requires original split evidence and verified pool',()=>{
+ const f=v3VocabFixture('latin');f.task.progress=1;
+ assert.equal(f.run().reason,'historical-evidence-mismatch');
+ f.state.dailyVocabByDay={[v3Date]:{latin:{splitConcepts:{[f.pool[0].concept]:true}}}};
+ assert.equal(f.run().originalCorrect,1);
+ assert.equal(f.run({pool:[]}).reason,'missing-verified-pool');
+ assert.equal(f.run({today:'2026-12-09'}).eligible,false);
+ f.task.supplyBlocked=true;assert.equal(f.run().eligible,false);
+});
