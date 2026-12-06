@@ -313,3 +313,26 @@ test('saved Standard B slot plan uses trusted live whitelist and projects exact 
  assert.equal(reconcileOrdinaryDailySlotState({...savedState,today:'2026-12-07'},day),null);
 
 });
+
+
+test('ordinary Daily wrong answers get additional immutable slots only after a full round, then finish at original target',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+ const slots=buildApprovedDailySlots({entry,target:4}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=['q1','q2'].map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}));
+ const event=(q,correct=true)=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId||q.id,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct});
+ const args={entry,slots,target:4,day,taskId,questions};
+ const journal=slots.map((q,i)=>event(q,i!==0));
+ const partial=approvedDailySlotSession({...args,journal:journal.slice(0,3)});
+ assert.equal(partial.remaining,1);assert.equal(partial.items[0].slotId,slots[3].slotId);
+ const retry=approvedDailySlotSession({...args,journal});
+ assert.equal(retry.remaining,1);assert.equal(retry.score.correct,3);assert.equal(retry.items[0].slotId,slots[0].questionId+'#3');
+ assert.equal(approvedDailySlotSession(JSON.parse(JSON.stringify({...args,journal}))).items[0].slotId,retry.items[0].slotId);
+ const wrongAgain=[...journal,event(retry.items[0],false)];
+ const next=approvedDailySlotSession({...args,journal:wrongAgain});
+ assert.equal(next.remaining,1);assert.equal(next.items[0].slotId,slots[0].questionId+'#4');
+ const complete=approvedDailySlotSession({...args,journal:[...wrongAgain,event(next.items[0]),event(next.items[0])]});
+ assert.equal(complete.remaining,0);assert.deepEqual(complete.score,{valid:true,attempts:6,correct:4,completed:true,independentConcepts:2});
+ assert.equal(slots.length,4);
+ const noEarlyCredit=approvedDailySlotSession({...args,journal:[journal[0],event(retry.items[0])]});
+ assert.equal(noEarlyCredit.score.correct,0);assert.equal(noEarlyCredit.remaining,3);
+});

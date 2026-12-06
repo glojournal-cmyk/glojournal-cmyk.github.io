@@ -75,8 +75,8 @@ export function approvedDailySlotSession({entry,slots,target,day,taskId,question
   bank.set(q.id,q);
  }
  if([...allowed].some(id=>!bank.has(id)))return stop('approved-question-missing');
- const first=markedDailySlots({entry,slots,day,taskId,journal});
- const items=slots.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
+ const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,journal});
+ const items=all.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
  return {eligible:true,items,remaining:items.length,score};
 }
 function markedDailySlots({entry,slots,day,taskId,journal}){
@@ -93,12 +93,37 @@ function markedDailySlots({entry,slots,day,taskId,journal}){
  }
  return first;
 }
+// The initial assignment never changes. A completed round's wrong first
+// marks deterministically authorise exactly one new presentation each.
+// Never expose a new round until all earlier slots have a real first mark.
+// Reload derives the same sequence from the protected journal.
+function deriveDailySlotRounds({entry,slots,day,taskId,journal}){
+ const all=[...slots],uses=new Map();
+ for(const q of all)uses.set(q.questionId,Math.max(uses.get(q.questionId)||0,q.presentation));
+ let round=[...slots],first=markedDailySlots({entry,slots:all,day,taskId,journal});
+ // Each finished round requires new distinct attempt IDs. This bound is
+ // based on evidence length, not a cap on the learner's permitted retries.
+ for(let step=0;step<=journal.length;step++){
+  if(round.some(q=>!first.has(q.slotId)))break;
+  const wrong=round.filter(q=>first.get(q.slotId)===false);
+  if(!wrong.length)break;
+  const next=[];
+  for(const q of wrong){
+   const n=(uses.get(q.questionId)||0)+1;uses.set(q.questionId,n);
+   next.push({...q,slotId:q.questionId+'#'+n,presentation:n,repeated:true});
+  }
+  all.push(...next);
+  round=next;
+  first=markedDailySlots({entry,slots:all,day,taskId,journal});
+ }
+ return {all,first};
+}
 export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[]}={}){
  const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
  if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
- const first=markedDailySlots({entry,slots,day,taskId,journal});
+ const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,journal});
  const correct=[...first.values()].filter(Boolean).length;
- return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(slots.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
+ return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(all.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
 }
 
 // Submit bridge. The caller must supply a currently trusted topic and persisted
