@@ -2,6 +2,7 @@
 // source questions, grade changes, fresh Daily credits or reward awards.
 import {assignment,releaseForDay,schoolDay} from './higher-daily-20261125.js?v=word-papers-20261206';
 import {evaluateV3MathsRecovery} from '../daily-v3-recovery-evidence-candidate.js';
+import {allocateApprovedSlots} from '../approved-repetition-20261206.js';
 export const MATHS_RECOVERY_KEY='lux-v3-maths-recovery-plans-v1';
 const fail=reason=>({eligible:false,reason,complete:false});
 const dateAt=(day,n)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -56,9 +57,12 @@ function validate(record,input){
    !Array.isArray(record.extra)||record.extra.length!==5)return fail('invalid-saved-maths-plan');
   const pool=extraPool(date,record.createdOn),seen=new Set();
   for(const q of record.extra){
-   const p=pool.get(q?.questionId);
-   if(!p||p.key!==q.key||p.sourceDate!==q.sourceDate||seen.has(q.questionId))return fail('invalid-saved-maths-extra');
-   seen.add(q.questionId);
+   const slot=q?.slotId||q?.questionId;
+   const fromPool=pool.get(q?.questionId);
+   const fromAssignment=record.assignment.find(item=>item[0]===q?.questionId);
+   const known=fromPool&&fromPool.key===q.key&&fromPool.sourceDate===q.sourceDate||fromAssignment&&fromAssignment[1]===q.key;
+   if(!known||seen.has(slot)||(seen.has(q.questionId)&&!q.repeated))return fail('invalid-saved-maths-extra');
+   seen.add(slot);seen.add(q.questionId);
   }
   return {eligible:true,record:copy(record)};
  }catch{return fail('invalid-saved-maths-plan')}
@@ -82,8 +86,17 @@ export function prepareMathsRecovery(input={}){
   if(!dayOk(plan?.date)||Math.abs(age(plan.date,date))>2)continue;
   for(const q of plan.extra||[])used.add(q.questionId);
  }
- const extra=[...extraPool(date,today).values()].filter(q=>!used.has(q.questionId)).slice(0,5);
- if(extra.length!==5)return fail('insufficient-five-released-maths-extras');
+ const fresh=[...extraPool(date,today).values()].filter(q=>!used.has(q.questionId));
+ let extra=fresh.slice(0,5);
+ if(extra.length<5){
+  const candidates=[
+   ...[...extraPool(date,today).values()].map(q=>({...q,attempts:used.has(q.questionId)?1000:0})),
+   ...assignment(date).map(([questionId,key])=>({questionId,key,sourceDate:date,attempts:used.has(questionId)?5000:50}))
+  ];
+  const slots=allocateApprovedSlots(candidates,5);
+  if(!slots)return fail('insufficient-five-released-maths-extras');
+  extra=slots.map(q=>({questionId:q.questionId,key:q.key,sourceDate:q.sourceDate,slotId:q.slotId,repeated:q.repeated,presentation:q.presentation}));
+ }
  const record={version:1,date,createdOn:today,createdAt:now,releaseId:releaseForDay(date),assignment:assignment(date),
   originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra};
  const checked=validate(record,input);if(!checked.eligible)return checked;
@@ -102,23 +115,25 @@ export function scoreMathsRecovery(input={}){
  const record=checked.record,p=proof(input);if(!p.eligible)return p;
  try{if(conflictingMathsPlans(record,all))return fail('conflicting-maths-recovery-reservation')}
  catch{return fail('maths-reservation-unavailable')}
- const extra=new Map(record.extra.map(q=>[q.questionId,q])),first=new Map(),conflicts=new Set();
+ const extra=new Map(record.extra.map(q=>[q.slotId||q.questionId,q])),first=new Map(),conflicts=new Set();
  for(const e of state.formalAttemptLog||[]){
-  const q=extra.get(e?.questionId);
+  const slot=e?.slotId||e?.questionId;
+  const q=extra.get(slot)||(record.extra.filter(item=>item.questionId===e?.questionId).length===1?extra.get(record.extra.find(item=>item.questionId===e.questionId).slotId||e.questionId):null);
   if(!q||e.subject!=='maths'||e.formal!==true||![1,2].includes(age(e.day,date))||e.day>today||
    atDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
-  if(e.dailyTaskId!=='maths-daily'||e.recoveryFor!==date){conflicts.add(q.questionId);continue}
-  if(e.attemptId!==['maths-recovery-extra',date,q.questionId].join(':')||
+  const slotKey=q.slotId||q.questionId;
+  if(e.dailyTaskId!=='maths-daily'||e.recoveryFor!==date){conflicts.add(slotKey);continue}
+  if(e.attemptId!==['maths-recovery-extra',date,slotKey].join(':')||
    e.year!==9||e.bankVersion!==record.releaseId||e.repair!==false||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false||
    !/^[A-F]$/.test(e.selectedOptionId)||e.correct!==(e.selectedOptionId===q.key))continue;
-  const time=Date.parse(e.at),prior=first.get(q.questionId);
-  if(!prior||time<prior.time)first.set(q.questionId,{time,choice:e.selectedOptionId});
-  else if(time===prior.time&&prior.choice!==e.selectedOptionId)first.set(q.questionId,{time,choice:null});
+  const time=Date.parse(e.at),prior=first.get(slotKey);
+  if(!prior||time<prior.time)first.set(slotKey,{time,choice:e.selectedOptionId});
+  else if(time===prior.time&&prior.choice!==e.selectedOptionId)first.set(slotKey,{time,choice:null});
  }
  for(const id of conflicts)first.set(id,{choice:null,conflict:true});
  const extraSubmitted=[...first.values()].filter(q=>q.choice!==null).length;
  const remainingOriginal=p.remainingQuestionIds.map(id=>({questionId:id,key:record.assignment.find(q=>q[0]===id)[1],purpose:'original'}));
- const remainingExtra=record.extra.filter(q=>!first.has(q.questionId)).map(q=>({...q,purpose:'extra'}));
+ const remainingExtra=record.extra.filter(q=>!first.has(q.slotId||q.questionId)).map(q=>({...q,purpose:'extra'}));
  return {...p,record,extraSubmitted,remainingItems:[...remainingOriginal,...remainingExtra],complete:p.complete&&extraSubmitted===5,
   exhausted:remainingOriginal.length+remainingExtra.length===0&&!(p.complete&&extraSubmitted===5)};
 }
@@ -126,8 +141,9 @@ export function mathsRecoveryAnswer(input,questionId,choice,now){
  const score=scoreMathsRecovery(input),q=score.remainingItems?.[0];
  if(!score.eligible||!q||q.questionId!==questionId||!['A','B','C','D','E','F'].includes(choice)||
    atDay(now)!==input.today||Date.parse(now)<Date.parse(score.record.createdAt))throw Error('Recovery answer or date no longer valid');
- return {attemptId:[q.purpose==='extra'?'maths-recovery-extra':'maths-recovery',input.date,questionId].join(':'),
-  questionId,selectedOptionId:choice,correct:choice===q.key,at:now,day:input.today,subject:'maths',year:9,dailyTaskId:'maths-daily',
+ const slot=q.slotId&&q.slotId!==questionId?q.slotId:questionId;
+ return {attemptId:[q.purpose==='extra'?'maths-recovery-extra':'maths-recovery',input.date,slot].join(':'),
+  questionId,...(slot===questionId?{}:{slotId:slot}),selectedOptionId:choice,correct:choice===q.key,at:now,day:input.today,subject:'maths',year:9,dailyTaskId:'maths-daily',
   bankVersion:score.record.releaseId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,recoveryFor:input.date};
 }
 export function reconcileMathsRecoveryHistory({state={},history=state.dailyLog,today,storage}={}){

@@ -197,7 +197,7 @@ test('V3 practice rejects alternate concept duplicates, unrelated answers and ot
 test('V3 practice blocks missing QA, shortage, missing original evidence and invalid route',()=>{
  const f=practiceRecoveryFixture();
  assert.equal(f.run({approvedTopics:[]}).reason,'unapproved-topic');
- f.approvedTopics[0].concepts=f.approvedTopics[0].concepts.slice(0,9);
+ f.approvedTopics[0].concepts=[];
  assert.equal(f.run().reason,'insufficient-approved-concepts');
  const g=practiceRecoveryFixture();g.task.progress=2;assert.equal(g.run().reason,'historical-evidence-mismatch');g.task.progress=0;
  g.task.href=g.task.href.replace('locked=1','locked=0');assert.equal(g.run().reason,'invalid-original-route');
@@ -300,7 +300,10 @@ test('pinned recovery blocks insufficient approved supply, inconsistent historic
  f.task.languageSplit.latin={subject:'latin',year:8,topicId:narrow.topicId,target:5,
   approvedQuestionIds:narrow.concepts.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(narrow.concepts.map(g=>[g.ids[0],g.conceptId]))};
  f.state.formalAttemptLog=[f.event(f.task.languageSplit.latin,0,false)];
- assert.equal(f.run().reason,'insufficient-approved-credit-supply');
+ const repeated=f.run();
+ assert.equal(repeated.eligible,true);
+ assert.equal(repeated.items.filter(q=>q.purpose==='missing-credit'&&q.subject==='latin').length,5);
+ assert.ok(repeated.items.some(q=>q.repeated===true));
  const g=pinnedRecoveryPlanFixture();g.task.progress=1;assert.equal(g.run().reason,'historical-evidence-mismatch');
  g.task.progress=0;g.state.formalAttemptLog=[{...g.event(g.y9,0,false),day:g.today,at:g.today+'T12:00:00Z',recoveryFor:g.date}];
  assert.equal(g.run().reason,'existing-recovery-requires-saved-plan');
@@ -526,14 +529,14 @@ test('fixed vocabulary Recovery rejects first-wrong replay, reverse variants, wr
 });
 test('fixed vocabulary Recovery fails closed on quota shortage and storage failure, reserves other dates',()=>{
  const f=fixedVocabFixture('latin');
- assert.equal(f.prepare({pool:f.pool.filter(p=>p.year===8||Number(p.questionId.split('-').at(-1))<9)}).reason,'insufficient-year-9-approved-vocab');
+ assert.equal(f.prepare({pool:f.pool.filter(p=>p.year===8)}).reason,'insufficient-year-9-approved-vocab');
  assert.equal(f.prepare({storage:{getItem:()=>null,setItem(){throw Error('quota')}}}).reason,'vocab-plan-write-failed');
  assert.equal(f.prepare().eligible,true);
  const second='2026-12-05';
  // Second missed day must be a real V3 date; use the following day instead.
  const next='2026-12-07',today='2026-12-08';
  f.state.dailyLog[next]={date:next,tasks:[{...f.task,planDate:next}]};
- assert.equal(f.prepare({date:next,today,now:today+'T09:00:00Z'}).reason,'insufficient-year-8-approved-vocab');
+ assert.equal(f.prepare({date:next,today,now:today+'T09:00:00Z'}).eligible,true);
  const data=JSON.parse(f.data.get(V3_VOCAB_RECOVERY_KEY));data[v3Date+'|latin'].items[0].concept='forged';
  f.data.set(V3_VOCAB_RECOVERY_KEY,JSON.stringify(data));assert.equal(f.score().eligible,false);
 });
@@ -619,13 +622,19 @@ test('actual approved Standard A, Year 8 review and Year 9 Light allocate fresh 
   assert.equal(f.task.done,false);assert.equal(f.state.daily[0].progress,4);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);
  }
 });
-test('actual Mastery topics without 25 available approved concepts remain blocked, retention is never treated as ordinary Recovery',()=>{
+test('actual Mastery topics repeat approved questions to supply the five extras and never award Mastery',()=>{
  for(const id of ['y8-mastery-a','y8-mastery-b']){
   const f=realPracticeRecoveryFixture(id,'la-y8-perfect-cues','mastery');
-  assert.equal(f.prepare().reason,'insufficient-five-extra-items');
-  f.task.masteryCheck=true;assert.equal(f.prepare().reason,'retention-requires-separate-policy');
-  f.task.masteryCheck=false;f.task.assignedTopic='bio-y8-unapproved';f.task.href=f.task.href.replace('la-y8-perfect-cues','bio-y8-unapproved');
-  assert.equal(f.prepare().reason,'unapproved-topic');
+  const p=f.prepare();
+  assert.equal(p.eligible,true);
+  assert.equal(p.record.allocation.items.length,25);
+  assert.equal(p.record.allocation.items.filter(q=>q.repeated).length,5);
+  assert.equal(new Set(p.record.allocation.items.map(q=>q.slotId)).size,25);
+  const blocked=realPracticeRecoveryFixture(id,'la-y8-perfect-cues','mastery');
+  blocked.task.masteryCheck=true;assert.equal(blocked.prepare().reason,'retention-requires-separate-policy');
+  const unknown=realPracticeRecoveryFixture(id,'la-y8-perfect-cues','mastery');
+  unknown.task.masteryCheck=false;unknown.task.assignedTopic='bio-y8-unapproved';unknown.task.href=unknown.task.href.replace('la-y8-perfect-cues','bio-y8-unapproved');
+  assert.equal(unknown.prepare().reason,'unapproved-topic');
  }
 });
 test('dynamic practice fixed plan excludes historical wrong concepts, rejects duplicate marks and wrong scope',()=>{

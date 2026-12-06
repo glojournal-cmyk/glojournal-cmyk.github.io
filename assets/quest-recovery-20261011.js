@@ -16,10 +16,10 @@ import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
 import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
 const recoveryHoldMessage=reason=>({
- 'insufficient-five-extra-items':'This saved topic does not have five additional approved questions left. No substitute was added. Original answers stay saved.',
- 'insufficient-approved-credit-supply':'Not enough unused approved questions remain for the original target. No substitute was added.',
- 'insufficient-five-extra-vocab':'Not enough unused approved vocabulary remains for the five extra practice words.',
- 'insufficient-five-released-maths-extras':'Not enough earlier released Maths questions remain for the five extra items.',
+ 'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
+ 'insufficient-approved-credit-supply':'This topic has no approved question left for the original target.',
+ 'insufficient-five-extra-vocab':'There is no approved vocabulary left to repeat for the five extra words.',
+ 'insufficient-five-released-maths-extras':'There is no released Maths question left to repeat for the five extra items.',
  'unapproved-topic':'This assignment is not on the approved Recovery list, so it was not replaced.',
  'outside-window':'This date is outside the next two calendar dates. That is not a rolling 48-hour clock.',
  'missing-original-plan':'No saved assignment exists for this date. A replacement plan was not created.',
