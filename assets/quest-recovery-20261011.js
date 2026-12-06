@@ -6,6 +6,11 @@ import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
+import {preparePinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {pinnedV3RecoveryLinks} from './daily-v3-pinned-recovery-route-20261206.js';
+import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
+const pinnedTask=task=>task?.dailyV3===true&&(task.id==='languages-standard'||
+ (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
 const DAY_MS=86400000;
 const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
 const dateAt=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*DAY_MS).toISOString().slice(0,10);
@@ -356,14 +361,19 @@ function mount(){
  const state=store.getState(),today=todayKey(),rows=recoveryRows(state);
  const dates=[dateAt(today,-1),dateAt(today,-2)];
  const byDate=Object.fromEntries(dates.map(date=>[date,eligibleRecoveryTasks(state,date,today)]));
- const signature=JSON.stringify([dates,rows,byDate]);
+ const v3Rows=Object.fromEntries(dates.map(date=>[date,(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.dailyV3===true)]));
+ let pinnedStorageSignature='';
+ try{pinnedStorageSignature=localStorage.getItem(V3_PINNED_RECOVERY_KEY)||''}catch{}
+ const signature=JSON.stringify([dates,rows,byDate,v3Rows,pinnedStorageSignature,state.formalAttemptLog?.length||0]);
  if(host.dataset.signature===signature)return;
  const hadRendered=host.dataset.recoveryRendered==="1";
  const keptOpen=host.open;
  const previous=host.querySelector('select')?.value;
  host.dataset.signature=signature;
  host.replaceChildren();
- const unfinished=dates.reduce((sum,date)=>sum+(byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
+ const unfinished=dates.reduce((sum,date)=>sum+(v3Rows[date].length?
+ v3Rows[date].filter(t=>pinnedTask(t)&&!t.done&&!t.supplyBlocked).length:
+ byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
  // A completed answer must NOT collapse or hide Recovery on return Home.
  // Respect a user's deliberate open/closed choice across rerenders.
  host.open=hadRendered?keptOpen:unfinished>0;
@@ -428,8 +438,47 @@ function mount(){
    list.replaceChildren();const date=select.value;
    const existing=state.dailyLog?.[date];
    if(v3RecoveryPending(state.dailyLog,date)){
-     const note=document.createElement('p');note.textContent='Daily V3 Recovery is not yet available for this date. Saved progress is retained; no replacement V2 tasks will be issued.';
-     list.append(note);return;
+     const note=document.createElement('p');
+     note.textContent=existing?.tasks?.length?'Daily V3 · only verified fixed-plan Recovery sections are available. Other tasks remain on hold.':'No saved V3 assignment for this date. No replacement V2 tasks will be issued.';
+     list.append(note);
+     for(const task of v3Rows[date]){
+       const item=document.createElement('div');item.className='lux-recovery-item';
+       const name=document.createElement('strong');name.textContent=task.title||task.id;item.append(name);
+       const status=document.createElement('span');item.append(status);
+       if(task.done===true){
+         status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
+       }else if(!pinnedTask(task)||task.supplyBlocked===true){
+         status.textContent='Recovery not enabled for this task. Saved progress retained.';
+       }else{
+         const draw=()=>{
+           const current=store.getState(),input={state:current,date,today:todayKey(),taskId:task.id,storage:localStorage};
+           const links=pinnedV3RecoveryLinks(input);
+           if(links.eligible){
+             status.textContent='Correct credit '+links.progress+'/10 · Extra practice '+links.extraSubmitted+'/5';
+             for(const part of links.sections.filter(p=>p.remaining>0)){
+               const a=document.createElement('a');a.href=part.href;a.textContent='Continue '+part.subject+' Recovery ('+part.remaining+' left)';item.append(a);
+             }
+             if(links.exhausted)status.textContent+=' · Additional approved questions required.';
+             return;
+           }
+           const preview=planPinnedV3Recovery(input);
+           if(!preview.eligible){status.textContent='Recovery unavailable: '+preview.reason;return}
+           status.textContent=preview.remainingCredit+' missing correct answers + 5 extra practice questions';
+           const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
+           start.addEventListener('click',()=>{
+             start.disabled=true;
+             try{
+               const prepared=preparePinnedV3Recovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()});
+               if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+               host.dataset.signature='';mount();
+             }catch{status.textContent='Recovery storage unavailable. Saved progress retained.';start.disabled=false}
+           });item.append(start);
+         };
+         try{draw()}catch{status.textContent='Recovery storage unavailable. Saved progress retained.'}
+       }
+       list.append(item);
+     }
+     return;
    }
    if(!existing){
      const note=document.createElement('p');note.textContent='No saved daily assignment for this date. Create an alternative ten-task recovery plan; original personalised topics cannot be reconstructed.';
