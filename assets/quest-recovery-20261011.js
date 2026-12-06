@@ -9,6 +9,9 @@ import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20
 import {preparePinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
 import {pinnedV3RecoveryLinks} from './daily-v3-pinned-recovery-route-20261206.js';
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
+import {prepareV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
+import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
+const vocabTask=task=>task?.dailyV3===true&&task.vocabSplit===true&&['french-vocab','latin-vocab'].includes(task.id);
 const pinnedTask=task=>task?.dailyV3===true&&(task.id==='languages-standard'||
  (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
 const DAY_MS=86400000;
@@ -372,7 +375,7 @@ function mount(){
  host.dataset.signature=signature;
  host.replaceChildren();
  const unfinished=dates.reduce((sum,date)=>sum+(v3Rows[date].length?
- v3Rows[date].filter(t=>pinnedTask(t)&&!t.done&&!t.supplyBlocked).length:
+ v3Rows[date].filter(t=>(pinnedTask(t)||vocabTask(t))&&!t.done&&!t.supplyBlocked).length:
  byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
  // A completed answer must NOT collapse or hide Recovery on return Home.
  // Respect a user's deliberate open/closed choice across rerenders.
@@ -447,6 +450,28 @@ function mount(){
        const status=document.createElement('span');item.append(status);
        if(task.done===true){
          status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
+       }else if(vocabTask(task)&&task.supplyBlocked!==true){
+         const subject=task.id.slice(0,-6);
+         status.textContent=Number(task.progress||0)+'/30 original correct · separate 20+10 quotas and five extra practice questions';
+         const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue '+subject+' vocabulary Recovery';
+         start.addEventListener('click',async()=>{
+           if(start.disabled)return;
+           start.disabled=true;status.textContent='Checking saved vocabulary and loading learned words…';
+           try{
+             const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js');
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+             const pool=await loadV3VocabRecoveryPool(subject,date);
+             const archived=await readMarkedAnswers(),current=store.getState();
+             const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
+             const input={state,date,today:todayKey(),subject,pool,storage:localStorage};
+             const history=reconcileV3VocabRecoveryHistory(input);
+             if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+             if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
+             const prepared=prepareV3VocabRecovery({...input,state:store.getState(),now:new Date().toISOString()});
+             if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
+             location.assign(vocabRecoveryHref(date,subject));
+           }catch(error){status.textContent='Vocabulary could not load or save. Retry; your original progress is kept.';start.disabled=false}
+         });item.append(start);
        }else if(!pinnedTask(task)||task.supplyBlocked===true){
          status.textContent='Recovery not enabled for this task. Saved progress retained.';
        }else{
