@@ -1,3 +1,4 @@
+import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js';
 // Immutable non-pinned V3 Recovery plan, independent first-mark evidence,
 // and dated completion. Never awards mastery, XP, MP or today's credit.
 import {approvedPracticeRecoveryTopics,planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
@@ -60,8 +61,9 @@ export function prepareV3PracticeRecovery(input={}){
  if(!all||!pinned)return fail('practice-plan-storage-unavailable');
  const k=key(date,taskId);
  if(Object.hasOwn(all,k))return validate(all[k],input);
- const reservedItems=[...Object.values(all),...Object.values(pinned)].filter(p=>p&&dayOk(p.date)&&Math.abs(age(p.date,date))<=2)
-   .flatMap(p=>Array.isArray(p.allocation?.items)?p.allocation.items.filter(q=>q&&q.questionId&&q.conceptId):[]);
+ let reservedItems;
+ try{reservedItems=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})}
+ catch{return fail('practice-plan-reservation-unavailable')}
  const allocation=planV3PracticeRecovery({...input,reservedItems});
  if(!allocation.eligible)return allocation;
  const task=state.dailyLog[date].tasks.find(t=>t.id===taskId);
@@ -78,6 +80,10 @@ export function scoreV3PracticeRecovery(input={}){
  const all=read(storage);if(!all)return fail('practice-plan-storage-unavailable');
  const checked=validate(all[key(date,taskId)],input);if(!checked.eligible)return checked;
  const record=checked.record,p=record.allocation,topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===p.topicId&&t.subject===p.subject&&Number(t.year)===p.year);
+ try{
+  if(academicRecoveryReservationConflict(p.items,reservedAcademicRecoveryItems({storage,date,today,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))
+   return fail('conflicting-recovery-reservation');
+ }catch{return fail('practice-plan-reservation-unavailable')}
  const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId]))),pins=new Map(p.items.map(q=>[q.questionId,q]));
  const first=new Map(),conflicts=new Set();
  for(const e of state.formalAttemptLog||[]){

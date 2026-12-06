@@ -1,3 +1,4 @@
+import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js';
 // Fixed-plan V3 Recovery ledger. Separate from legacy receipts and the
 // learner's main store. No XP/MP, no mutation of today's Daily or original row.
 // The production route must not open a quiz before prepare() succeeds.
@@ -105,7 +106,13 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
  if(!all)return fail('plan-storage-unavailable');
  const k=key(date,taskId);
  if(Object.hasOwn(all,k))return validate(all[k],state,date,today,taskId);
- const plan=planPinnedV3Recovery({state:{...state,daily:[...(state.daily||[]),...priorPlansAsTasks(all)]},date,today,taskId});
+ let reserved;
+ try{reserved=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})}
+ catch{return fail('plan-reservation-unavailable')}
+ const plan=planPinnedV3Recovery({state:{...state,daily:[...(state.daily||[]),{
+  approvedQuestionIds:reserved.map(q=>q.questionId),
+  approvedConceptByQuestion:Object.fromEntries(reserved.map(q=>[q.questionId,q.conceptId]))
+ }]},date,today,taskId});
  if(!plan.eligible)return plan;
  const task=tasksFor(state,date,taskId)[0];
  const record={version:1,date,taskId,createdOn:today,createdAt:now,originalCorrect:plan.originalCorrect,scope:copy(scope(task)),allocation:copy(plan)};
@@ -132,14 +139,20 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const checked=readPinnedV3Recovery({state,date,today,taskId,storage});
  if(!checked.eligible)return checked;
  const {record}=checked,plan=record.allocation,byId=new Map(plan.items.map(q=>[q.questionId,q]));
+ try{
+  if(academicRecoveryReservationConflict(plan.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))
+   return fail('conflicting-recovery-reservation');
+ }catch{return fail('plan-reservation-unavailable')}
+ const conceptById=new Map([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9].flatMap(t=>t.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId]))));
+ const allocatedByConcept=new Map(plan.items.map(q=>[q.conceptId,q]));
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
  const first=new Map(),conflicts=new Set();
  for(const e of journal){
-  const id=baseId(e?.questionId),q=byId.get(id);
-  if(!q||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
-    londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
-  if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(id);continue}
-  if(e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
+  const id=baseId(e?.questionId),q=byId.get(id),allocated=allocatedByConcept.get(conceptById.get(id));
+  if(!allocated||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
+    londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
+  if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(allocated.questionId);continue}
+  if(!q||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const prior=first.get(id),time=Date.parse(e.at);
