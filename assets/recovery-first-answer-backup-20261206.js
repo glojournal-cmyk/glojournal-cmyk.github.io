@@ -12,7 +12,7 @@ function normalize(e){
   throw Error('Invalid protected first-answer record');
  const id=e.attemptId,prefix=id.split(':')[0],ordinary=prefix==='v3-daily-slot',maths=prefix!=='v3-pinned-recovery'&&!ordinary,recovery=prefix!=='maths-daily'&&!ordinary;
  const slot=e.slotId??e.questionId;
- if(!validSlot(slot,e.questionId))throw Error(ordinary?'Invalid protected ordinary Daily answer':maths?'Invalid protected Maths answer':'Invalid protected Recovery answer');
+ if(!validSlot(slot,e.questionId))throw Error(ordinary?'Invalid protected ordinary Daily answer':'Invalid protected answer slot');
  if(slot!==e.questionId&&!ordinary&&!['v3-pinned-recovery','maths-recovery-extra'].includes(prefix))throw Error('Unexpected repeated first-answer slot');
  if(recovery&&(!day(e.recoveryFor)||![86400000,172800000].includes(Date.parse(e.day+'T12:00:00Z')-Date.parse(e.recoveryFor+'T12:00:00Z'))))
   throw Error('Invalid protected Recovery date');

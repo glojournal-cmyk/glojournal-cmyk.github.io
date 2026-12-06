@@ -247,7 +247,7 @@ test('protected Recovery backup rejects mismatched or malformed slot identity bu
  assert.equal(readFirstAnswerBackup(firstAnswerBackup([answer]))[0].questionId,'q1');
  for(const slotId of ['q2','q2#2','q1#1','q1#02','q1#0','',17]){
   const attemptId='v3-pinned-recovery:2026-12-06:year9-light:'+(slotId||'q1');
-  assert.throws(()=>firstAnswerBackup([{...answer,slotId,attemptId}]),/Invalid protected Recovery answer/);
+  assert.throws(()=>firstAnswerBackup([{...answer,slotId,attemptId}]),/Invalid protected answer slot|Invalid protected Recovery answer/);
  }
  for(const slotId of ['q1','q1#2','q1#10']){
   const attemptId='v3-pinned-recovery:2026-12-06:year9-light:'+slotId;
@@ -273,7 +273,7 @@ test('portable backup preserves repeated academic and Maths Recovery slots and a
  assert.equal(restored.find(e=>e.attemptId===mathRepeat.attemptId).slotId,'m1#2');
  assert.equal(combineProtectedFirstAnswers(restored,rows).length,4);
  assert.throws(()=>combineProtectedFirstAnswers(rows,[{...mathRepeat,correct:false}]),/Conflicting first answer/);
- assert.throws(()=>firstAnswerBackup([{...repeat,slotId:'q2#2'}]),/Invalid protected Recovery answer/);
+ assert.throws(()=>firstAnswerBackup([{...repeat,slotId:'q2#2'}]),/Invalid protected answer slot/);
  assert.throws(()=>firstAnswerBackup([{...mathRepeat,slotId:undefined}]),/Invalid protected Maths answer/);
 });
 
