@@ -398,3 +398,40 @@ test('archive reconciliation does not accept new work after expiry or malformed 
  assert.equal(f.score().eligible,false);
  assert.equal(reconcilePinnedV3RecoveryHistory({state:f.state,today:f.today,storage:f.storage}),f.state.dailyLog);
 });
+
+
+import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
+test('pinned route resumes exact remaining IDs and rejects substituted or altered routes',()=>{
+ const f=fixedRecoveryFixture(),created=f.prepare();assert.equal(created.eligible,true);
+ const link=pinnedV3RecoveryLinks(f.input).sections[0];
+ const allocated=created.record.allocation.items;
+ const questions=allocated.map(q=>({id:q.questionId,topicId:q.topicId,formal:true,answer:{accepted:['answer']}}));
+ const input={...f.input,subject:link.subject,search:link.href.split('?')[1],questions};
+ const opened=pinnedV3RecoverySession(input);
+ assert.equal(opened.eligible,true);assert.equal(opened.required,15);
+ assert.deepEqual(opened.items.map(q=>q.id),allocated.map(q=>q.questionId));
+ f.state.formalAttemptLog=[f.event(allocated[0],{correct:false}),f.event(allocated[1])];
+ const resumed=pinnedV3RecoverySession(input);
+ assert.equal(resumed.required,13);assert.deepEqual(resumed.items.map(q=>q.id),allocated.slice(2).map(q=>q.questionId));
+ assert.equal(pinnedV3RecoverySession({...input,search:input.search+'&task=y8-standard-a'}).reason,'invalid-recovery-route');
+ assert.equal(pinnedV3RecoverySession({...input,search:input.search.replace('v3recovery=1','v3recovery=0')}).reason,'invalid-recovery-route');
+ assert.equal(pinnedV3RecoverySession({...input,subject:'physics'}).reason,'incorrect-recovery-section');
+ assert.equal(pinnedV3RecoverySession({...input,questions:questions.slice(0,-1)}).reason,'approved-question-missing');
+ assert.equal(pinnedV3RecoverySession({...input,questions:[...questions,questions.at(-1)]}).reason,'ambiguous-bank-question');
+ assert.equal(pinnedV3RecoverySession({...input,questions:questions.map((q,i)=>i===2?{...q,formal:false}:q)}).reason,'ineligible-bank-question');
+});
+test('language Recovery route separates Latin and French without changing shared dated credit',()=>{
+ const f=fixedRecoveryFixture(true),created=f.prepare();assert.equal(created.eligible,true);
+ const links=pinnedV3RecoveryLinks(f.input);assert.equal(links.sections.length,2);
+ const questions=created.record.allocation.items.map(q=>({id:q.questionId,topicId:q.topicId,formal:true,answer:{accepted:['answer']}}));
+ for(const link of links.sections){
+  const session=pinnedV3RecoverySession({...f.input,subject:link.subject,search:link.href.split('?')[1],questions});
+  assert.equal(session.eligible,true);assert.equal(session.required,link.allocated);
+  assert.ok(session.items.every(q=>q.topicId===link.topicId));
+ }
+ const latin=links.sections.find(s=>s.subject==='latin');
+ f.state.formalAttemptLog=created.record.allocation.items.filter(q=>q.subject==='latin').map(q=>f.event(q));
+ assert.equal(pinnedV3RecoverySession({...f.input,subject:'latin',search:latin.href.split('?')[1],questions}).reason,'section-finished');
+ assert.equal(pinnedV3RecoveryLinks(f.input).complete,false);
+ assert.equal(pinnedV3RecoveryLinks(f.input).sections.find(s=>s.subject==='french').remaining>0,true);
+});
