@@ -1,0 +1,181 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_REAL_MICROGRAPH_CANDIDATE_DRAFT",
+  "notes": "Three non-MC candidates from two genuine photos. Two root-tip questions deliberately share the same concept ID. Cell wall proposal without an arrow omitted as redundant. No new independent skills credited until comparison with existing bank. Root-tip classroom scope remains unverified. Asset paths are intended, not yet usable until exact image is staged and inspected.",
+  "rows": [
+    {
+      "sourceBankBlob": "6f1336dfaaf7bd21ddcb43d1604ce9a1246f8912",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Onion_Epidermis_Cells_W.M._40x_-_155.jpg",
+      "license": "CC BY 2.0",
+      "credit": "loganrickert",
+      "assetId": "onion-epidermis-155",
+      "assetStatus": "PENDING_REPOSITORY_ASSET_AND_RENDER_REVIEW",
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "academicQA": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "negative": [
+        "cell membrane",
+        "nucleus",
+        "cytoplasm",
+        "chloroplast",
+        "cellulose"
+      ],
+      "question": {
+        "id": "bio-y9-b1-real-micrograph-20261206-wall-label",
+        "topicId": "bio-y9-b1",
+        "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+        "conceptId": "science-real-micrograph-20261206-micrograph-cell-wall-identification",
+        "format": "typed_exact",
+        "prompt": "Name the structure indicated by arrow A.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "cell wall",
+            "plant cell wall",
+            "cellulose cell wall",
+            "the cell wall"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-real-micrographs-20261206/onion-epidermis-155-annotated.svg",
+          "imageAlt": "A points to the thick boundary between adjacent elongated cells."
+        },
+        "feedback": {
+          "short": "A marks the wall between neighbouring onion epidermal cells.",
+          "steps": [
+            "A marks the wall between neighbouring onion epidermal cells."
+          ],
+          "commonError": "Follow the indicated arrow and identify only the requested structure.",
+          "remember": "A marks the wall between neighbouring onion epidermal cells."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Use the photograph to answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mitotic_Stages_in_Apical_Meristem_of_Allium_Root_Tip_(23581049708).jpg",
+      "license": "CC0 1.0",
+      "credit": "Berkshire Community College Bioscience Image Library",
+      "assetId": "onion-root-tip-23581049708",
+      "assetStatus": "PENDING_REPOSITORY_ASSET_AND_RENDER_REVIEW",
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "academicQA": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "negative": [
+        "B",
+        "cell B",
+        "region B",
+        "both",
+        "neither"
+      ],
+      "question": {
+        "id": "bio-y9-b5-real-micrograph-20261206-condensed-chromosome-compare",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "conceptId": "science-real-micrograph-20261206-micrograph-condensed-chromosome-recognition",
+        "format": "typed_exact",
+        "prompt": "Which labelled region shows clearly visible condensed chromosomes: A or B?",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "A",
+            "cell A",
+            "region A"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-real-micrographs-20261206/onion-root-tip-23581049708-annotated.svg",
+          "imageAlt": "A points to a region containing several distinct dark elongated strands; B points to a single rounded dark region without similarly distinct strands."
+        },
+        "feedback": {
+          "short": "A shows visibly condensed chromosomes, whereas B has a rounded nuclear region without clearly separated condensed chromosomes.",
+          "steps": [
+            "A shows visibly condensed chromosomes, whereas B has a rounded nuclear region without clearly separated condensed chromosomes."
+          ],
+          "commonError": "Follow the indicated arrow and identify only the requested structure.",
+          "remember": "A shows visibly condensed chromosomes, whereas B has a rounded nuclear region without clearly separated condensed chromosomes."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Use the photograph to answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    },
+    {
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mitotic_Stages_in_Apical_Meristem_of_Allium_Root_Tip_(23581049708).jpg",
+      "license": "CC0 1.0",
+      "credit": "Berkshire Community College Bioscience Image Library",
+      "assetId": "onion-root-tip-23581049708",
+      "assetStatus": "PENDING_REPOSITORY_ASSET_AND_RENDER_REVIEW",
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "academicQA": "AUTHOR_DRAFT_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "negative": [
+        "nucleus",
+        "nuclei",
+        "spindle fibres",
+        "cell walls",
+        "genes"
+      ],
+      "question": {
+        "id": "bio-y9-b5-real-micrograph-20261206-condensed-chromosome-name",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "conceptId": "science-real-micrograph-20261206-micrograph-condensed-chromosome-recognition",
+        "format": "typed_exact",
+        "prompt": "Name the structures visible as condensed strands at arrow A.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "chromosomes",
+            "chromosome"
+          ]
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-real-micrographs-20261206/onion-root-tip-23581049708-annotated.svg",
+          "imageAlt": "A points to a region containing several dark, distinct elongated strands; B points to a rounded dark region."
+        },
+        "feedback": {
+          "short": "The visible condensed strands are chromosomes.",
+          "steps": [
+            "The visible condensed strands are chromosomes."
+          ],
+          "commonError": "Follow the indicated arrow and identify only the requested structure.",
+          "remember": "The visible condensed strands are chromosomes."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Use the photograph to answer."
+        },
+        "preview": true,
+        "ordinary": true
+      }
+    }
+  ]
+}
