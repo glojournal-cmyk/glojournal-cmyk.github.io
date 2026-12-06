@@ -21,7 +21,9 @@
           "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
           "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin.",
           "Mon école est un collège de filles à Kingston appelé Tiffin.",
-          "Mon école est un collège pour filles à Kingston appelé Tiffin."
+          "Mon école est un collège pour filles à Kingston appelé Tiffin.",
+          "Mon école est un collège de jeunes filles à Kingston qui s’appelle Tiffin.",
+          "Mon école est un collège de jeunes filles à Kingston appelé Tiffin."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -69,7 +71,8 @@
           "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
           "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat.",
           "Il y a une chorale et un orchestre mais il n’y a pas d’internat.",
-          "Il y a une chorale et un orchestre, mais pas d’internat."
+          "Il y a une chorale et un orchestre, mais pas d’internat.",
+          "Il y a une chorale et un orchestre, mais pas de pensionnat."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -116,7 +119,8 @@
         "accepted": [
           "Mon école primaire était plus petite et plus tranquille.",
           "Mon école primaire était plus petite et plus calme.",
-          "Mon école primaire était plus petite et plus silencieuse."
+          "Mon école primaire était plus petite et plus silencieuse.",
+          "Mon école primaire était plus petite et moins bruyante."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -166,7 +170,17 @@
           "Ma matière préférée, c’est l’histoire parce que c’est captivant.",
           "Ma matière préférée est l’histoire parce que c’est passionnant.",
           "Ma matière préférée, c’est l’histoire car c’est passionnant.",
-          "Ma matière préférée est l’histoire parce que c’est captivant."
+          "Ma matière préférée est l’histoire parce que c’est captivant.",
+          "Ma matière préférée, c’est l’histoire car c’est captivant.",
+          "Ma matière préférée est l’histoire car c’est captivant.",
+          "Ma matière préférée, c’est l’histoire parce qu’elle est passionnante.",
+          "Ma matière préférée, c’est l’histoire parce qu’elle est captivante.",
+          "Ma matière préférée, c’est l’histoire car elle est passionnante.",
+          "Ma matière préférée, c’est l’histoire car elle est captivante.",
+          "Ma matière préférée est l’histoire parce qu’elle est passionnante.",
+          "Ma matière préférée est l’histoire parce qu’elle est captivante.",
+          "Ma matière préférée est l’histoire car elle est passionnante.",
+          "Ma matière préférée est l’histoire car elle est captivante."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -215,7 +229,10 @@
           "Je suis fort en musique, mais je ne comprends rien en français.",
           "Je suis forte en musique, mais je ne comprends rien en cours de français.",
           "Je suis fort en musique mais je ne comprends rien en français.",
-          "Je suis forte en musique mais je ne comprends rien en français."
+          "Je suis forte en musique mais je ne comprends rien en français.",
+          "Je suis forte en musique, mais je ne comprends rien au français.",
+          "Je suis fort en musique, mais je ne comprends rien en cours de français.",
+          "Je suis fort en musique, mais je ne comprends rien au français."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -264,7 +281,8 @@
           "En biologie, nous faisons des expériences et nous travaillons dur.",
           "En biologie, nous faisons des expériences et travaillons dur.",
           "En biologie, on fait des expériences et on travaille beaucoup.",
-          "En biologie, nous faisons des expériences et nous travaillons beaucoup."
+          "En biologie, nous faisons des expériences et nous travaillons beaucoup.",
+          "En biologie, nous faisons des expériences et travaillons beaucoup."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -319,7 +337,26 @@
           "Hier, nous avons lu un roman et avons écouté le professeur.",
           "Hier, nous avons lu un roman et nous avons écouté le professeur.",
           "Hier, on a lu un roman et écouté le prof.",
-          "Hier, on a lu un roman et écouté la prof."
+          "Hier, on a lu un roman et écouté la prof.",
+          "Hier, on a lu un roman et on a écouté la professeure.",
+          "Hier, on a lu un roman et on a écouté la professeur.",
+          "Hier, on a lu un roman et écouté le professeur.",
+          "Hier, on a lu un roman et écouté la professeure.",
+          "Hier, on a lu un roman et écouté la professeur.",
+          "Hier, on a lu un roman et a écouté le prof.",
+          "Hier, on a lu un roman et a écouté la prof.",
+          "Hier, on a lu un roman et a écouté le professeur.",
+          "Hier, on a lu un roman et a écouté la professeure.",
+          "Hier, on a lu un roman et a écouté la professeur.",
+          "Hier, nous avons lu un roman et nous avons écouté la professeure.",
+          "Hier, nous avons lu un roman et nous avons écouté la professeur.",
+          "Hier, nous avons lu un roman et écouté le professeur.",
+          "Hier, nous avons lu un roman et écouté la professeure.",
+          "Hier, nous avons lu un roman et écouté la professeur.",
+          "Hier, nous avons lu un roman et avons écouté le prof.",
+          "Hier, nous avons lu un roman et avons écouté la prof.",
+          "Hier, nous avons lu un roman et avons écouté la professeure.",
+          "Hier, nous avons lu un roman et avons écouté la professeur."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -371,7 +408,11 @@
           "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé tout de suite.",
           "Ce matin, je me suis réveillée à six heures trente et je me suis habillée immédiatement.",
           "Ce matin, je me suis réveillé à six heures trente et je me suis habillé immédiatement.",
-          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé immédiatement."
+          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé immédiatement.",
+          "Ce matin, je me suis réveillée à 6h30 et je me suis habillée tout de suite.",
+          "Ce matin, je me suis réveillée à 6h30 et je me suis habillée immédiatement.",
+          "Ce matin, je me suis réveillé à 6h30 et je me suis habillé tout de suite.",
+          "Ce matin, je me suis réveillé à 6h30 et je me suis habillé immédiatement."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -423,7 +464,15 @@
           "Les enfants ne parlent jamais parce que la prof est trop sévère.",
           "Les enfants ne parlent jamais car le professeur est trop strict.",
           "Les enfants ne parlent jamais parce que le professeur est trop strict.",
-          "Les enfants ne parlent jamais car la prof est trop stricte."
+          "Les enfants ne parlent jamais car la prof est trop stricte.",
+          "Les enfants ne parlent jamais car le prof est trop strict.",
+          "Les enfants ne parlent jamais car le professeur est trop sévère.",
+          "Les enfants ne parlent jamais car la professeure est trop sévère.",
+          "Les enfants ne parlent jamais car la professeure est trop stricte.",
+          "Les enfants ne parlent jamais parce que le prof est trop strict.",
+          "Les enfants ne parlent jamais parce que le professeur est trop sévère.",
+          "Les enfants ne parlent jamais parce que la professeure est trop sévère.",
+          "Les enfants ne parlent jamais parce que la professeure est trop stricte."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -469,7 +518,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Nous n’avons rien écrit en espagnol.",
-          "On n’a rien écrit en espagnol."
+          "On n’a rien écrit en espagnol.",
+          "En espagnol, nous n’avons rien écrit.",
+          "En espagnol, on n’a rien écrit."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -517,7 +568,11 @@
           "Après avoir fini mes devoirs, je me suis détendue le soir.",
           "Après avoir fini mes devoirs, je me suis détendu le soir.",
           "Après avoir terminé mes devoirs, je me suis détendue le soir.",
-          "Après avoir terminé mes devoirs, je me suis détendu le soir."
+          "Après avoir terminé mes devoirs, je me suis détendu le soir.",
+          "Après avoir fini mes devoirs, je me suis relaxée le soir.",
+          "Après avoir fini mes devoirs, je me suis relaxé le soir.",
+          "Après avoir terminé mes devoirs, je me suis relaxée le soir.",
+          "Après avoir terminé mes devoirs, je me suis relaxé le soir."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -565,7 +620,9 @@
           "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
           "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin.",
           "Mon école est un collège de filles à Kingston appelé Tiffin.",
-          "Mon école est un collège pour filles à Kingston appelé Tiffin."
+          "Mon école est un collège pour filles à Kingston appelé Tiffin.",
+          "Mon école est un collège de jeunes filles à Kingston qui s’appelle Tiffin.",
+          "Mon école est un collège de jeunes filles à Kingston appelé Tiffin."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -655,7 +712,8 @@
           "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
           "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat.",
           "Il y a une chorale et un orchestre mais il n’y a pas d’internat.",
-          "Il y a une chorale et un orchestre, mais pas d’internat."
+          "Il y a une chorale et un orchestre, mais pas d’internat.",
+          "Il y a une chorale et un orchestre, mais pas de pensionnat."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -753,7 +811,8 @@
         "accepted": [
           "Mon école primaire était plus petite et plus tranquille.",
           "Mon école primaire était plus petite et plus calme.",
-          "Mon école primaire était plus petite et plus silencieuse."
+          "Mon école primaire était plus petite et plus silencieuse.",
+          "Mon école primaire était plus petite et moins bruyante."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -845,7 +904,17 @@
           "Ma matière préférée, c’est l’histoire parce que c’est captivant.",
           "Ma matière préférée est l’histoire parce que c’est passionnant.",
           "Ma matière préférée, c’est l’histoire car c’est passionnant.",
-          "Ma matière préférée est l’histoire parce que c’est captivant."
+          "Ma matière préférée est l’histoire parce que c’est captivant.",
+          "Ma matière préférée, c’est l’histoire car c’est captivant.",
+          "Ma matière préférée est l’histoire car c’est captivant.",
+          "Ma matière préférée, c’est l’histoire parce qu’elle est passionnante.",
+          "Ma matière préférée, c’est l’histoire parce qu’elle est captivante.",
+          "Ma matière préférée, c’est l’histoire car elle est passionnante.",
+          "Ma matière préférée, c’est l’histoire car elle est captivante.",
+          "Ma matière préférée est l’histoire parce qu’elle est passionnante.",
+          "Ma matière préférée est l’histoire parce qu’elle est captivante.",
+          "Ma matière préférée est l’histoire car elle est passionnante.",
+          "Ma matière préférée est l’histoire car elle est captivante."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -943,7 +1012,10 @@
           "Je suis fort en musique, mais je ne comprends rien en français.",
           "Je suis forte en musique, mais je ne comprends rien en cours de français.",
           "Je suis fort en musique mais je ne comprends rien en français.",
-          "Je suis forte en musique mais je ne comprends rien en français."
+          "Je suis forte en musique mais je ne comprends rien en français.",
+          "Je suis forte en musique, mais je ne comprends rien au français.",
+          "Je suis fort en musique, mais je ne comprends rien en cours de français.",
+          "Je suis fort en musique, mais je ne comprends rien au français."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1034,7 +1106,8 @@
           "En biologie, nous faisons des expériences et nous travaillons dur.",
           "En biologie, nous faisons des expériences et travaillons dur.",
           "En biologie, on fait des expériences et on travaille beaucoup.",
-          "En biologie, nous faisons des expériences et nous travaillons beaucoup."
+          "En biologie, nous faisons des expériences et nous travaillons beaucoup.",
+          "En biologie, nous faisons des expériences et travaillons beaucoup."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1134,7 +1207,26 @@
           "Hier, nous avons lu un roman et avons écouté le professeur.",
           "Hier, nous avons lu un roman et nous avons écouté le professeur.",
           "Hier, on a lu un roman et écouté le prof.",
-          "Hier, on a lu un roman et écouté la prof."
+          "Hier, on a lu un roman et écouté la prof.",
+          "Hier, on a lu un roman et on a écouté la professeure.",
+          "Hier, on a lu un roman et on a écouté la professeur.",
+          "Hier, on a lu un roman et écouté le professeur.",
+          "Hier, on a lu un roman et écouté la professeure.",
+          "Hier, on a lu un roman et écouté la professeur.",
+          "Hier, on a lu un roman et a écouté le prof.",
+          "Hier, on a lu un roman et a écouté la prof.",
+          "Hier, on a lu un roman et a écouté le professeur.",
+          "Hier, on a lu un roman et a écouté la professeure.",
+          "Hier, on a lu un roman et a écouté la professeur.",
+          "Hier, nous avons lu un roman et nous avons écouté la professeure.",
+          "Hier, nous avons lu un roman et nous avons écouté la professeur.",
+          "Hier, nous avons lu un roman et écouté le professeur.",
+          "Hier, nous avons lu un roman et écouté la professeure.",
+          "Hier, nous avons lu un roman et écouté la professeur.",
+          "Hier, nous avons lu un roman et avons écouté le prof.",
+          "Hier, nous avons lu un roman et avons écouté la prof.",
+          "Hier, nous avons lu un roman et avons écouté la professeure.",
+          "Hier, nous avons lu un roman et avons écouté la professeur."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1228,7 +1320,11 @@
           "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé tout de suite.",
           "Ce matin, je me suis réveillée à six heures trente et je me suis habillée immédiatement.",
           "Ce matin, je me suis réveillé à six heures trente et je me suis habillé immédiatement.",
-          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé immédiatement."
+          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé immédiatement.",
+          "Ce matin, je me suis réveillée à 6h30 et je me suis habillée tout de suite.",
+          "Ce matin, je me suis réveillée à 6h30 et je me suis habillée immédiatement.",
+          "Ce matin, je me suis réveillé à 6h30 et je me suis habillé tout de suite.",
+          "Ce matin, je me suis réveillé à 6h30 et je me suis habillé immédiatement."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1325,7 +1421,15 @@
           "Les enfants ne parlent jamais parce que la prof est trop sévère.",
           "Les enfants ne parlent jamais car le professeur est trop strict.",
           "Les enfants ne parlent jamais parce que le professeur est trop strict.",
-          "Les enfants ne parlent jamais car la prof est trop stricte."
+          "Les enfants ne parlent jamais car la prof est trop stricte.",
+          "Les enfants ne parlent jamais car le prof est trop strict.",
+          "Les enfants ne parlent jamais car le professeur est trop sévère.",
+          "Les enfants ne parlent jamais car la professeure est trop sévère.",
+          "Les enfants ne parlent jamais car la professeure est trop stricte.",
+          "Les enfants ne parlent jamais parce que le prof est trop strict.",
+          "Les enfants ne parlent jamais parce que le professeur est trop sévère.",
+          "Les enfants ne parlent jamais parce que la professeure est trop sévère.",
+          "Les enfants ne parlent jamais parce que la professeure est trop stricte."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1413,7 +1517,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Nous n’avons rien écrit en espagnol.",
-          "On n’a rien écrit en espagnol."
+          "On n’a rien écrit en espagnol.",
+          "En espagnol, nous n’avons rien écrit.",
+          "En espagnol, on n’a rien écrit."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1510,7 +1616,11 @@
           "Après avoir fini mes devoirs, je me suis détendue le soir.",
           "Après avoir fini mes devoirs, je me suis détendu le soir.",
           "Après avoir terminé mes devoirs, je me suis détendue le soir.",
-          "Après avoir terminé mes devoirs, je me suis détendu le soir."
+          "Après avoir terminé mes devoirs, je me suis détendu le soir.",
+          "Après avoir fini mes devoirs, je me suis relaxée le soir.",
+          "Après avoir fini mes devoirs, je me suis relaxé le soir.",
+          "Après avoir terminé mes devoirs, je me suis relaxée le soir.",
+          "Après avoir terminé mes devoirs, je me suis relaxé le soir."
         ],
         "normalization": {
           "ignoreCase": true,

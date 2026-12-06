@@ -1,0 +1,100 @@
+scope,id,verdict,credit,reason,pr365_decision
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-store-list,INDEPENDENT,1,Recall of the names of the recognised stores.,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-pathways,INDEPENDENT,1,Recall of the four pathways.,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-conservation,INDEPENDENT,1,Conservation principle (not created/destroyed; closed-system total constant).,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-falling-object,INDEPENDENT,1,GPE decrease / KE increase for a falling object; applied store change.,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-elastic,INDEPENDENT,1,Deformation stores energy in the elastic potential store (applied identification beyond the store list).,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-chemical,INDEPENDENT,1,"Examples of chemical stores (fuels, foods, batteries).",retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-dissipation,INDEPENDENT,1,"Meaning of dissipation (spreading to surroundings' thermal stores, less useful).",retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-energy-chain,INDEPENDENT,1,"Structure of a complete energy description (initial store, pathway, final useful + dissipated stores).",retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-synthesis,COMPOSITE_NO_CREDIT,0,"Matching/extended/calculation items re-assess store-list, pathways, conservation and dissipation; the 750-420-95 J item duplicates the conservation subtraction item.",exclude_from_new_independent_credit
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-kinetic-faster,INDEPENDENT,1,Kinetic store increases with speed (single MC item).,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-raising-backpack,REVERSE_DUPLICATE_NO_CREDIT,0,Lifting increases GPE: the reverse of the falling-object relation (GPE depends on height); no new idea.,review_overlap
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-hot-water-cold-spoon,INDEPENDENT,1,Direction of heating: hotter to cooler.,retain_for_further_QA
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-sunlight-vacuum,INDEPENDENT,1,Radiation is the only pathway that crosses a vacuum (a property not tested by naming the pathways).,review_overlap
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-lamp-electrical-pathway,VARIANT_NO_CREDIT,0,Identifying 'electrically' in a battery–lamp circuit is the same skill as the pathways family's 'heater through wires: electrically' item.,review_overlap
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-thermal-insulation,INDEPENDENT,1,"Insulation reduces the rate of unwanted heating transfer (a way to reduce dissipation, distinct from defining it).",review_overlap
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-brake-friction,DUPLICATE_NO_CREDIT,0,Same scenario and idea as the dissipation family's 'Why do brakes become hot?' item.,review_overlap
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-efficiency-40-percent,CROSS_TOPIC_DUPLICATE_NO_CREDIT,0,Efficiency calculation belongs to phys-y8-power-efficiency.,exclude_from_new_independent_credit
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-sankey-width,CROSS_TOPIC_DUPLICATE_NO_CREDIT,0,Sankey arrow width belongs to phys-y8-power-efficiency.,exclude_from_new_independent_credit
+existing Energy Stores family,phys-y8-energy-stores-transfers-concept-joule-unit,INDEPENDENT,1,"SI unit of energy (joule, J).",retain_for_further_QA
+#365 proposal,proposal-phys-y8-energy-store-vs-pathway,DUPLICATE_NO_NEW_CREDIT,0,"DUPLICATE: the same store-vs-pathway misconception is already assessed by the store-list correction item ('light, sound, electricity and force') and the lamp/pathways items.",proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-mechanical-working,DUPLICATE_NO_NEW_CREDIT,0,VARIANT of the pathways family (applied pathway identification); a different scenario is not a new concept.,proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-mass-at-equal-speed,SOURCE_HOLD,0,"POTENTIALLY INDEPENDENT of kinetic-faster (different variable: mass), but the TGS Year 8 outline does not show that the dependence of kinetic energy on mass is taught at Year 8.",proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-magnetic-repulsion-store,SOURCE_HOLD,0,"POTENTIALLY INDEPENDENT (store change from work against repulsion), but the specific magnetic-store scenario is not confirmed as taught; the TGS outline only says 'different energy scenarios'.",proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-electrostatic-repulsion-store,DUPLICATE_NO_NEW_CREDIT,0,"PARALLEL DUPLICATE of the magnetic-repulsion candidate (same reasoning, different field); at most one of the pair could earn credit.",proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-thermal-mass-compare,SOURCE_HOLD,0,"POTENTIALLY INDEPENDENT (thermal store depends on mass as well as temperature), but the temperature-versus-thermal-energy distinction is not in the TGS Year 8 Energy outline and may belong to another unit.",proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-thermal-equilibrium,DUPLICATE_NO_NEW_CREDIT,0,VARIANT of hot-water-cold-spoon: heating transfer is driven by a temperature difference; the end-point is the same principle.,proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-closed-system-accounting,DUPLICATE_NO_NEW_CREDIT,0,VARIANT of the conservation family (direct application of the principle).,proposed (HOLD)
+#365 proposal,proposal-phys-y8-energy-system-boundary,DUPLICATE_NO_NEW_CREDIT,0,COMPOSITE of conservation + dissipation + hot-to-cold heating; no new idea.,proposed (HOLD)
+French s12,fr-y8-src-fr-12-0935-i-do-my-homework-after-school,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-fais-mes-devoirs-apres-le-c78f090eea,
+French s12,fr-y8-src-fr-12-0937-i-can-go-to-the-cinema-this-weekend,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-peux-aller-au-cinema-ce-w-887a15c424,
+French s12,fr-y8-src-fr-12-0938-je-peux-aller-au-cinema-ce-week-end,SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT,0,fr-y8-concept-vocab-je-peux-aller-au-cinema-ce-w-887a15c424,
+French s12,fr-y8-src-fr-12-0941-i-must-finish-my-work,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-dois-finir-mon-travail-638dbb5eed,
+French s12,fr-y8-src-fr-12-0942-je-dois-finir-mon-travail,SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT,0,fr-y8-concept-vocab-je-dois-finir-mon-travail-638dbb5eed,
+French s12,fr-y8-src-fr-12-0943-i-have-breakfast-at-seven-o-clock,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-prends-le-petit-dejeuner--27f21e4788,
+French s12,fr-y8-src-fr-12-0945-i-drink-water-not-cola,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-bois-de-l-eau-pas-du-coca-c93f6fb4e2,
+French s12,fr-y8-src-fr-12-0946-je-bois-de-l-eau-pas-du-coca,SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT,0,fr-y8-concept-vocab-je-bois-de-l-eau-pas-du-coca-c93f6fb4e2,
+French s12,fr-y8-src-fr-12-0947-i-read-a-book-in-the-evening,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-lis-un-livre-le-soir-858ad927e9,
+French s12,fr-y8-src-fr-12-0949-i-say-hello-to-the-teacher,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-dis-bonjour-au-professeur-7551089efe,
+French s12,fr-y8-src-fr-12-0950-je-dis-bonjour-au-professeur,SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT,0,fr-y8-concept-vocab-je-dis-bonjour-au-professeur-7551089efe,
+French s12,fr-y8-src-fr-12-0951-i-come-to-school-by-bus,INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable),1,fr-y8-concept-vocab-je-viens-a-l-ecole-en-bus-1242b667d5,
+French s21,fr-y8-src-frv3-21-0708-reflexive-translate-on-s-est-amuse,INDEPENDENT,1,fr-y8-source-frv3-21-0708-reflexive-translate-on-s-est-amuse,
+French s23,fr-y8-src-fr-23-0228-my-school-is-a-girls-middle-school-in-king,INDEPENDENT,1,fr-y8-concept-vocab-mon-ecole-est-un-college-de--e84f9dc87f,
+French s23,fr-y8-src-fr-23-0229-there-is-a-choir-and-an-orchestra-but-ther,INDEPENDENT,1,fr-y8-concept-vocab-il-y-a-une-chorale-et-un-orc-afcd95bbf5,
+French s23,fr-y8-src-fr-23-0230-my-primary-school-was-smaller-and-quieter,INDEPENDENT,1,fr-y8-concept-vocab-mon-ecole-primaire-etait-plu-9442c9c597,
+French s23,fr-y8-src-fr-23-0231-my-favourite-subject-is-history-because-it,INDEPENDENT,1,fr-y8-concept-vocab-ma-matiere-preferee-c-est-l--19f6240779,
+French s23,fr-y8-src-fr-23-0232-i-am-strong-in-music-but-i-do-not-understa,INDEPENDENT,1,fr-y8-concept-vocab-je-suis-forte-en-musique-mai-6db70032ee,
+French s23,fr-y8-src-fr-23-0233-in-biology-we-do-experiments-and-we-work-h,INDEPENDENT,1,fr-y8-concept-vocab-en-biologie-on-fait-des-expe-36b78b4916,
+French s23,fr-y8-src-fr-23-0234-yesterday-we-read-a-novel-and-listened-to,INDEPENDENT,1,fr-y8-concept-vocab-hier-on-a-lu-un-roman-et-on--6a9aa33050,
+French s23,fr-y8-src-fr-23-0235-this-morning-i-woke-up-at-six-thirty-and-g,INDEPENDENT,1,fr-y8-concept-vocab-ce-matin-je-me-suis-reveille-994e180c49,
+French s23,fr-y8-src-fr-23-0236-the-children-never-talk-because-the-teache,INDEPENDENT,1,fr-y8-concept-vocab-les-enfants-ne-parlent-jamai-d4d90e378b,
+French s23,fr-y8-src-fr-23-0237-we-did-not-write-anything-in-spanish,INDEPENDENT,1,fr-y8-concept-vocab-nous-n-avons-rien-ecrit-en-e-b1166cefcd,
+French s23,fr-y8-src-fr-23-0238-after-finishing-my-homework-i-relaxed-in-t,INDEPENDENT,1,fr-y8-concept-vocab-apres-avoir-fini-mes-devoirs-d02aff6819,
+French s23,fr-y8-src-fr-23-1475-my-school-is-a-girls-middle-school-in-king,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0228),0,dup-of-s23-0228,
+French s23,fr-y8-src-fr-23-1477-there-is-a-choir-and-an-orchestra-but-ther,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0229),0,dup-of-s23-0229,
+French s23,fr-y8-src-fr-23-1479-my-primary-school-was-smaller-and-quieter,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0230),0,dup-of-s23-0230,
+French s23,fr-y8-src-fr-23-1481-my-favourite-subject-is-history-because-it,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0231),0,dup-of-s23-0231,
+French s23,fr-y8-src-fr-23-1483-i-am-strong-in-music-but-i-do-not-understa,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0232),0,dup-of-s23-0232,
+French s23,fr-y8-src-fr-23-1485-in-biology-we-do-experiments-and-we-work-h,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0233),0,dup-of-s23-0233,
+French s23,fr-y8-src-fr-23-1487-yesterday-we-read-a-novel-and-listened-to,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0234),0,dup-of-s23-0234,
+French s23,fr-y8-src-fr-23-1489-this-morning-i-woke-up-at-six-thirty-and-g,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0235),0,dup-of-s23-0235,
+French s23,fr-y8-src-fr-23-1491-the-children-never-talk-because-the-teache,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0236),0,dup-of-s23-0236,
+French s23,fr-y8-src-fr-23-1493-we-did-not-write-anything-in-spanish,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0237),0,dup-of-s23-0237,
+French s23,fr-y8-src-fr-23-1495-after-finishing-my-homework-i-relaxed-in-t,DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0238),0,dup-of-s23-0238,
+French s27,fr-y8-src-fr-27-0183-tu-finir-les-devoirs,INDEPENDENT (rule representative),1,s27-avoir-regular-participle,
+French s27,fr-y8-src-fr-27-0184-elle-aller-a-la-cantine,INDEPENDENT (rule representative),1,s27-etre-verb-agreement,
+French s27,fr-y8-src-fr-27-0185-nous-girls-se-lever-tot,INDEPENDENT (rule representative),1,s27-reflexive-perfect-agreement,
+French s27,fr-y8-src-fr-27-0186-ils-lire-un-article,INDEPENDENT (rule representative),1,s27-avoir-irregular-participle-lu,
+French s27,fr-y8-src-fr-27-0187-elles-arriver,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement),0,s27-etre-verb-agreement,
+French s27,fr-y8-src-fr-27-0188-vous-one-girl-sortir,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement),0,s27-etre-verb-agreement,
+French s27,fr-y8-src-fr-27-0189-ils-partir,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement),0,s27-etre-verb-agreement,
+French s27,fr-y8-src-fr-27-0190-elle-naitre,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement),0,s27-etre-verb-agreement,
+French s27,fr-y8-src-fr-27-0191-nous-mixed-rentrer,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement),0,s27-etre-verb-agreement,
+French s27,fr-y8-src-fr-27-0192-elles-se-depecher,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-reflexive-perfect-agreement),0,s27-reflexive-perfect-agreement,
+French s27,fr-y8-src-fr-27-0197-change-this-taught-form-to-the-perfect-ten,VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-reflexive-perfect-agreement),0,s27-reflexive-perfect-agreement,
+French s28,fr-y8-src-fr-28-0239-how-old-is-camille,INDEPENDENT,1,fr-y8-source-fr-28-0239-how-old-is-camille,
+French s28,fr-y8-src-fr-28-0240-where-does-she-eat-at-midday,INDEPENDENT,1,fr-y8-source-fr-28-0240-where-does-she-eat-at-midday,
+French s28,fr-y8-src-fr-28-0241-which-subject-is-her-favourite,INDEPENDENT,1,fr-y8-source-fr-28-0241-which-subject-is-her-favourite,
+French s28,fr-y8-src-fr-28-0242-name-two-facilities-or-clubs-give-both-in,INDEPENDENT,1,fr-y8-source-fr-28-0242-name-two-facilities-or-clubs-give-both-in,
+French s28,fr-y8-src-fr-28-0243-give-the-two-perfect-tense-verb-phrases-in,INDEPENDENT,1,fr-y8-source-fr-28-0243-give-the-two-perfect-tense-verb-phrases-in,
+French s28,fr-y8-src-fr-28-0244-which-school-level-is-emile-in,INDEPENDENT,1,fr-y8-source-fr-28-0244-which-school-level-is-emile-in,
+French s28,fr-y8-src-fr-28-0245-why-does-he-like-science,INDEPENDENT,1,fr-y8-source-fr-28-0245-why-does-he-like-science,
+French s28,fr-y8-src-fr-28-0246-how-does-he-travel-to-school,INDEPENDENT,1,fr-y8-source-fr-28-0246-how-does-he-travel-to-school,
+French s28,fr-y8-src-fr-28-0247-what-two-things-does-he-do-after-lessons-g,INDEPENDENT,1,fr-y8-source-fr-28-0247-what-two-things-does-he-do-after-lessons-g,
+French s28,fr-y8-src-fr-28-0248-where-did-his-sister-go-after-secondary-sc,INDEPENDENT,1,fr-y8-source-fr-28-0248-where-did-his-sister-go-after-secondary-sc,
+French s28,fr-y8-src-fr-28-0249-how-is-awa-s-school-described,INDEPENDENT,1,fr-y8-source-fr-28-0249-how-is-awa-s-school-described,
+French s28,fr-y8-src-fr-28-0250-why-does-she-like-biology,INDEPENDENT,1,fr-y8-source-fr-28-0250-why-does-she-like-biology,
+French s28,fr-y8-src-fr-28-0251-who-travels-with-her,INDEPENDENT,1,fr-y8-source-fr-28-0251-who-travels-with-her,
+French s28,fr-y8-src-fr-28-0252-what-did-the-class-study-yesterday,INDEPENDENT,1,fr-y8-source-fr-28-0252-what-did-the-class-study-yesterday,
+French s28,fr-y8-src-fr-28-0253-which-verb-phrase-uses-etre-at-the-end,VARIANT_NO_NEW_CREDIT (same perfect-tense identification skill as 0243),0,s28-perfect-phrase-identification,
+French s29,fr-y8-src-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi,INDEPENDENT,1,fr-y8-source-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi,
+French s29,fr-y8-src-fr-29-0256-write-there-are-ninety-five-pencils-in-my,INDEPENDENT,1,fr-y8-source-fr-29-0256-write-there-are-ninety-five-pencils-in-my,
+French s29,fr-y8-src-fr-29-0258-translate-yesterday-they-girls-went-to-tow,CROSS_TOPIC_VARIANT_NO_NEW_CREDIT (être agreement rule assessed in s27),0,s27-etre-verb-agreement,
+French s29,fr-y8-src-fr-29-0259-translate-we-did-not-write-anything-in-spa,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (same sentence as s23 0237),0,dup-of-s23-0237,
+French s29,fr-y8-src-frv3-29-1006-mixed-fr-23-0228-my-school-is-a-girls-middle-school-in-kin,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0228),0,dup-of-s23-0228,
+French s29,fr-y8-src-frv3-29-1016-mixed-fr-23-0229-there-is-a-choir-and-an-orchestra-but-the,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0229),0,dup-of-s23-0229,
+French s29,fr-y8-src-frv3-29-1026-mixed-fr-23-0230-my-primary-school-was-smaller-and-quieter,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0230),0,dup-of-s23-0230,
+French s29,fr-y8-src-frv3-29-1036-mixed-fr-23-0231-my-favourite-subject-is-history-because-i,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0231),0,dup-of-s23-0231,
+French s29,fr-y8-src-frv3-29-1045-mixed-fr-23-0232-i-am-strong-in-music-but-i-do-not-underst,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0232),0,dup-of-s23-0232,
+French s29,fr-y8-src-frv3-29-1054-mixed-fr-23-0233-in-biology-we-do-experiments-and-we-work,CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0233),0,dup-of-s23-0233,

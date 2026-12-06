@@ -291,7 +291,7 @@ function reviewedMark(q, input, model) {
   const stores=q.id.endsWith('store-list-typed');
   const aliases=stores?[
    ['kinetic'],['thermal','internal'],['chemical'],['gravitational potential','gravitational'],['elastic potential','elastic'],['magnetic'],['electrostatic'],['nuclear']
-  ]:[['mechanically','mechanical','mechanical working','mechanical transfer','by mechanical working'],['electrically','electrical','electrical working','electrical transfer','by electrical working'],['heating','by heating','heat transfer'],['radiation','by radiation','radiative transfer']];
+  ]:[['mechanically','mechanical','mechanical working','mechanical transfer','by mechanical working','mechanical work','by mechanical work'],['electrically','electrical','electrical working','electrical transfer','by electrical working','electrical work','by electrical work'],['heating','by heating','heat transfer'],['radiation','by radiation','radiative transfer']];
   const normal=s=>s.toLowerCase().normalize('NFKC').trim().replace(/\s+/g,' ').replace(stores?/\s+(?:energy(?:\s+stores?)?|stores?)$/:/\s+(?:energy\s+transfer|transfer pathway|pathway)$/,'').trim();
   const input=text.replace(/[.!?]+$/,'').trim();
   const pieces=input.split(/\s*(?:[,;\/|&]|\band\b|\r?\n)\s*/i).filter(s=>s.trim());
