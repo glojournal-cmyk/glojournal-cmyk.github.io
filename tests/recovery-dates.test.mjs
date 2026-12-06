@@ -435,3 +435,51 @@ test('language Recovery route separates Latin and French without changing shared
  assert.equal(pinnedV3RecoveryLinks(f.input).complete,false);
  assert.equal(pinnedV3RecoveryLinks(f.input).sections.find(s=>s.subject==='french').remaining>0,true);
 });
+
+
+import {submitPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-submit-20261206.js';
+function pinnedSubmitFixture(){
+ const f=fixedRecoveryFixture(),allocation=f.prepare().record.allocation.items,link=pinnedV3RecoveryLinks(f.input).sections[0];
+ const questions=allocation.map(q=>({id:q.questionId,topicId:q.topicId,format:'typed_exact',formal:true,answer:{accepted:['correct']}}));
+ const state=f.state;state.daily=[{id:'todays-task',progress:3}];state.xp=100;state.mp=20;
+ const durable=new Map(),patches=[];
+ const store={getState:()=>state,setState:patch=>{patches.push(Object.keys(patch));Object.assign(state,patch)}};
+ const input={...f.input,store,subject:link.subject,search:link.href.split('?')[1],questions,now:f.today+'T10:00:00Z',
+  markQuestion:(q,answer)=>({ok:answer===q.answer.accepted[0],model:q.answer.accepted[0]}),
+  saveFirstAnswer:async e=>{if(!durable.has(e.attemptId))durable.set(e.attemptId,{...e});return durable.get(e.attemptId)},
+  mergeEvidence:(rows,extra)=>[...(rows||[]),...extra.filter(e=>!(rows||[]).some(r=>r.attemptId===e.attemptId))]};
+ const submit=(i,answer='correct',changes={})=>submitPinnedV3Recovery({...input,questionId:questions[i].id,answer,...changes});
+ return {...f,allocation,questions,state,durable,patches,store,input,submit};
+}
+test('actual pinned submit bridge saves first mark before credit, rejects stale replay and never updates ordinary Daily or rewards',async()=>{
+ const f=pinnedSubmitFixture(),today=JSON.stringify(f.state.daily);
+ assert.equal((await f.submit(1)).reason,'not-next-approved-question');
+ assert.equal((await f.submit(0,'correct',{saveFirstAnswer:async()=>{throw Error('quota')}})).reason,'answer-not-durably-saved');
+ assert.equal(f.state.formalAttemptLog.length,0);
+ const first=await f.submit(0,'wrong');assert.equal(first.saved,true);assert.equal(first.correct,false);
+ assert.equal(first.progress,0);assert.equal(f.durable.size,1);
+ assert.equal((await f.submit(0)).reason,'not-next-approved-question');
+ for(let i=1;i<f.questions.length;i++)assert.equal((await f.submit(i)).saved,true);
+ assert.equal(f.state.dailyLog[f.date].tasks[0].done,false);
+ assert.equal(f.state.formalAttemptLog.length,15);assert.equal(f.durable.size,15);
+ assert.equal(JSON.stringify(f.state.daily),today);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);
+ assert.ok(f.patches.flat().every(k=>['formalAttemptLog','dailyLog'].includes(k)));
+});
+test('pinned submit bridge commits only missed-date completion after all fifteen items and restores atomic first mark',async()=>{
+ const f=pinnedSubmitFixture();
+ // Simulate a first wrong answer saved by another tab before its journal
+ // update reaches this view; the new submission must not overwrite it.
+ const q=f.questions[0];
+ const stale=await f.submit(0,'correct',{saveFirstAnswer:async e=>({...e,correct:false,at:f.today+'T09:59:00Z'})});
+ assert.equal(stale.reason,'already-marked');assert.equal(stale.correct,false);assert.equal(stale.feedback,null);
+ assert.equal(f.state.formalAttemptLog[0].correct,false);
+ const g=pinnedSubmitFixture();
+ for(let i=0;i<g.questions.length;i++){
+  const result=await g.submit(i,i<10?'correct':'wrong');
+  assert.equal(result.saved,true);
+  assert.equal(result.complete,i===g.questions.length-1);
+ }
+ assert.equal(g.state.dailyLog[g.date].tasks[0].v3RecoveryCompleted,true);
+ assert.equal(g.state.dailyLog[g.date].tasks[0].progress,10);
+ assert.equal(g.state.daily[0].progress,3);assert.equal(g.state.xp,100);assert.equal(g.state.mp,20);
+});
