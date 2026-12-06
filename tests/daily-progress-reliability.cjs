@@ -201,9 +201,18 @@ test('restore requires durable safeguard and verified primary persistence',async
   BEFORE_RESTORE_KEY:'lux-progress-before-restore-v1',
   summary:x=>({day:x.today,done:x.daily.filter(t=>t.progress>=t.target).length,total:x.daily.length}),
   confirm:()=>true,status:()=>{},location:{reload:()=>{reloaded=true}},Date,JSON});
+ // Use the real ESM backup dependencies. The VM executes the actual
+ // restore function with a deliberately empty simulated answer journal.
+ Object.assign(ctx,await import('../assets/backup-import-safety-20261023.js'),
+   await import('../assets/full-progress-backup-guard-20261023.js'),
+   await import('../assets/recovery-first-answer-backup-20261206.js'));
+ const {prepareLatest30DayExport}=await import('../assets/latest-30-day-export-20261023.js');
  ctx.mergeDailyHistory=(a={},b={})=>({...a,...b});
- vm.runInContext(file('assets/backup-import-safety-20261023.js')
-   .replace(/\bexport /g,'')+'\nthis.mergeImportProgress=mergeImportProgress;',ctx,{timeout:4000});
+ ctx.readProtectedFirstAnswers=async()=>[];
+ ctx.restoreProtectedFirstAnswers=async rows=>{assert.equal(rows.length,0);return []};
+ ctx.prepareLatest30DayExport=(getState,getExport,options)=>prepareLatest30DayExport(getState,getExport,{
+  ...options,storage:disk,readJournal:async()=>[],readFirstAnswers:async()=>[]
+ });
  vm.runInContext(source.slice(i,j)+'\nthis.restoreTest=restore',ctx,{timeout:4000});
  await ctx.restoreTest(payload(state(0)),'Backup');
  assert.equal(protectedCopy.done,2);
@@ -216,7 +225,7 @@ test('restore requires durable safeguard and verified primary persistence',async
  assert.equal(reloaded,false);
 });
 
-test('linked progress restore is atomic when one secondary save fails',()=>{
+test('linked progress restore is atomic when one secondary save fails',async()=>{
  const source=file('assets/index-BLVOhKhN.js');
  const i=source.indexOf('function patchedImportProgress(text) {');
  const j=source.indexOf('\nfunction patchedResetAll()',i);
@@ -235,7 +244,10 @@ test('linked progress restore is atomic when one secondary save fails',()=>{
  };
  const ctx=vm.createContext({localStorage:storage,window:{dispatchEvent:()=>{}},
   originalImportProgress:()=>{coreImports++;return {ok:true}},
+  store:{getState:()=>state(2)},
   PET_REWARD_KEY:'lux-pet-companion-test',CustomEvent:class{},Date,JSON});
+ Object.assign(ctx,await import('../assets/daily-v3-recovery-backup-20261206.js'),
+  await import('../assets/recovery-first-answer-backup-20261206.js'));
  vm.runInContext(source.slice(i,j)+'\nthis.importTest=patchedImportProgress',ctx,{timeout:4000});
  const backup=JSON.stringify({
   app:'lux-scholar-garden',version:10,state:state(2),
