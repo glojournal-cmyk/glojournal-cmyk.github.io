@@ -81,6 +81,25 @@ export async function runAutoBackup(now=Date.now()){
 }
 export function startAutomaticBackup(){
  startLocalProtection();
+ if(window.__luxFullCloudProtectionStarted)return;
+ window.__luxFullCloudProtectionStarted=true;
+ // A truthful status indicator, not a simulated "all secured" badge.
+ const render=async()=>{
+  let panel=document.getElementById("lux-protection-status");
+  if(!panel){
+   panel=document.createElement("aside");panel.id="lux-protection-status";panel.setAttribute("role","status");
+   panel.style.cssText="font:12px system-ui;color:#294638;background:#f6f5ed;padding:8px 12px;margin:8px auto;max-width:680px;border:1px solid #ccc;border-radius:10px";
+   const host=document.querySelector("main")||document.body;host.append(panel);
+  }
+  const local=window.__luxPermanentProtectionStatus,cloud=window.__luxCloudProtectionStatus;
+  let s;try{s=await backupStatus()}catch{s={enabled:false}}
+  const text=local?.status==="secured-local"?"Local progress secured: "+new Date(local.savedAt).toLocaleString():local?.status==="rollback-blocked"?"Possible progress loss — previous safe backup retained":local?.status==="not-secured"?"Local backup not verified":"Checking local progress…";
+  const cloudText=!s.enabled?"Private cloud backup not enabled":cloud?.status==="retry-later"?"Cloud backup failed — retry pending":s.lastSuccess&&s.nextDue&&Date.now()<s.nextDue?"Last cloud upload: "+new Date(s.lastSuccess).toLocaleString():"Daily cloud backup due";
+  panel.replaceChildren(document.createTextNode(text+" · "+cloudText+" "));
+  const link=document.createElement("a");link.href="/cloud-backup.html";link.textContent="Backup settings";panel.append(link);
+ };
+ window.addEventListener("lux:protection-status",()=>void render());
+ void render();
  // Never block the app, never overwrite the progress store.
  const trigger=()=>{if(!document.hidden)void runAutoBackup().then(status=>{window.__luxCloudProtectionStatus=status;window.dispatchEvent(new Event('lux:protection-status'))});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',trigger,{once:true});else trigger();
