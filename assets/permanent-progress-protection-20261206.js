@@ -124,8 +124,22 @@ let pending=null;
 export function checkpointCurrent(){
  if(pending)return pending;
  pending=(async()=>{
-  const progress=await captureFullProgress();
-  const outcome=await protectCheckpoint(progress);
+  let progress=await captureFullProgress();
+  let outcome=await protectCheckpoint(progress);
+  if(outcome.status==="rollback-blocked"){
+   const store=typeof window!=="undefined"?window.__luxStore:null;
+   if(store?.persist?.hasHydrated?.()===true){
+    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?v=1");
+    const recovery=await restorePermanentAwards({store});
+    if(recovery.status==="awards-restored"){
+     progress=await captureFullProgress();
+     outcome=await protectCheckpoint(progress);
+     if(outcome.status!=="secured-local")return {...outcome,awardsRepaired:true};
+     await verifyCheckpoint(progress);return {...outcome,awardsRepaired:true};
+    }
+   }
+   return outcome;
+  }
   if(outcome.status!=="secured-local")return outcome;
   await verifyCheckpoint(progress);return outcome;
  })().catch(e=>({status:"not-secured",reason:String(e?.message||e)})).finally(()=>{pending=null});
