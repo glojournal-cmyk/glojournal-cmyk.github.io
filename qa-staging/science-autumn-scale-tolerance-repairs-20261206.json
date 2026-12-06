@@ -1,0 +1,259 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_MEASUREMENT_REPAIR",
+  "notes": "Absolute ±1 μm is a proposed author-level measurement allowance, not a curriculum or exam-board rule. Explicit wrong units must fail; bare values allowed as prompt says. Original 2.6:1 and 1.5:1 geometry unchanged. Test boundaries on both existing markers, device reading still pending.",
+  "rows": [
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/microscopy-scale.svg",
+      "question": {
+        "id": "bio-y9-b3-visual-20261205-scale-length-a",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "conceptId": "bio-y9-b3-visual-20261205-scale-measurement",
+        "format": "calculation",
+        "prompt": "Using the scale bar, estimate the horizontal length of cell A in micrometres. Give your answer to the nearest micrometre. A number on its own will be read in μm.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 26,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 1,
+          "working": "The length of A is 2.6 times the 10 μm bar: 26 μm.",
+          "modelAnswer": "26 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true,
+          "requireRequestedUnit": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/microscopy-scale.svg",
+          "imageAlt": "A schematic field shows cell A's measurement line 2.6 times as long as the 10 μm scale bar, and B's line 1.5 times as long."
+        },
+        "feedback": {
+          "short": "The length of A is 2.6 times the 10 μm bar: 26 μm. Measurements within 1 μm of the target are accepted.",
+          "steps": [
+            "The length of A is 2.6 times the 10 μm bar: 26 μm."
+          ],
+          "commonError": "Compare the marked cell length with the scale bar; use micrometres.",
+          "remember": "The length of A is 2.6 times the 10 μm bar: 26 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceQuestion": {
+        "id": "bio-y9-b3-visual-20261205-scale-length-a",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "conceptId": "bio-y9-b3-visual-20261205-scale-measurement",
+        "format": "calculation",
+        "prompt": "Using the scale bar, estimate the horizontal length of cell A in micrometres. Give your answer to the nearest micrometre. A number on its own will be read in μm.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 26,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 0,
+          "working": "The length of A is 2.6 times the 10 μm bar: 26 μm.",
+          "modelAnswer": "26 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/microscopy-scale.svg",
+          "imageAlt": "A schematic field shows cell A's measurement line 2.6 times as long as the 10 μm scale bar, and B's line 1.5 times as long."
+        },
+        "feedback": {
+          "short": "The length of A is 2.6 times the 10 μm bar: 26 μm.",
+          "steps": [
+            "The length of A is 2.6 times the 10 μm bar: 26 μm."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "The length of A is 2.6 times the 10 μm bar: 26 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceManifestBlob": "2e2a4c9fe3e03364cda72257c1f4d67b1224bfe1",
+      "reviewProbes": {
+        "positive": [
+          "25",
+          "26",
+          "27",
+          "25 μm",
+          "27 µm",
+          "26 um",
+          "26 micrometres",
+          "26 micrometers"
+        ],
+        "negative": [
+          "24",
+          "28",
+          "24.9 μm",
+          "27.1 μm",
+          "26 mm",
+          "26 cm",
+          "26 nm",
+          "0.026 mm",
+          "-26",
+          "not 26",
+          "",
+          "unrelated"
+        ]
+      }
+    },
+    {
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "masteryEligible": false,
+      "visualRequired": true,
+      "semanticDedupPending": true,
+      "asset": "qa-staging/science-visuals-20261205/microscopy-scale.svg",
+      "question": {
+        "id": "bio-y9-b3-visual-20261205-scale-length-b",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "conceptId": "bio-y9-b3-visual-20261205-scale-measurement",
+        "format": "calculation",
+        "prompt": "Using the scale bar, estimate the horizontal length of cell B in micrometres. Give your answer to the nearest micrometre. A number on its own will be read in μm.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 15,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 1,
+          "working": "B is 1.5 times the 10 μm scale bar: 15 μm.",
+          "modelAnswer": "15 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true,
+          "requireRequestedUnit": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/microscopy-scale.svg",
+          "imageAlt": "A schematic field shows cell A's measurement line 2.6 times as long as the 10 μm scale bar, and B's line 1.5 times as long."
+        },
+        "feedback": {
+          "short": "B is 1.5 times the 10 μm scale bar: 15 μm. Measurements within 1 μm of the target are accepted.",
+          "steps": [
+            "B is 1.5 times the 10 μm scale bar: 15 μm."
+          ],
+          "commonError": "Compare the marked cell length with the scale bar; use micrometres.",
+          "remember": "B is 1.5 times the 10 μm scale bar: 15 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceQuestion": {
+        "id": "bio-y9-b3-visual-20261205-scale-length-b",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "conceptId": "bio-y9-b3-visual-20261205-scale-measurement",
+        "format": "calculation",
+        "prompt": "Using the scale bar, estimate the horizontal length of cell B in micrometres. Give your answer to the nearest micrometre. A number on its own will be read in μm.",
+        "status": "enabled",
+        "difficulty": 3,
+        "options": null,
+        "answer": {
+          "mode": "numeric",
+          "value": 15,
+          "units": [
+            "μm",
+            "um",
+            "micrometres",
+            "micrometers"
+          ],
+          "tolerance": 0,
+          "working": "B is 1.5 times the 10 μm scale bar: 15 μm.",
+          "modelAnswer": "15 μm",
+          "checkFinalQuantity": true,
+          "unitInPrompt": true
+        },
+        "stimulus": {
+          "image": "/qa-staging/science-visuals-20261205/microscopy-scale.svg",
+          "imageAlt": "A schematic field shows cell A's measurement line 2.6 times as long as the 10 μm scale bar, and B's line 1.5 times as long."
+        },
+        "feedback": {
+          "short": "B is 1.5 times the 10 μm scale bar: 15 μm.",
+          "steps": [
+            "B is 1.5 times the 10 μm scale bar: 15 μm."
+          ],
+          "commonError": "Read the figure and check its scale or labels.",
+          "remember": "B is 1.5 times the 10 μm scale bar: 15 μm."
+        },
+        "task": {
+          "label": "CALCULATE",
+          "instruction": "Enter your final answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "sourceManifestBlob": "2e2a4c9fe3e03364cda72257c1f4d67b1224bfe1",
+      "reviewProbes": {
+        "positive": [
+          "14",
+          "15",
+          "16",
+          "14 μm",
+          "16 µm",
+          "15 um",
+          "15 micrometres",
+          "15 micrometers"
+        ],
+        "negative": [
+          "13",
+          "17",
+          "13.9 μm",
+          "16.1 μm",
+          "15 mm",
+          "15 cm",
+          "15 nm",
+          "0.015 mm",
+          "-15",
+          "not 15",
+          "",
+          "unrelated"
+        ]
+      }
+    }
+  ]
+}
