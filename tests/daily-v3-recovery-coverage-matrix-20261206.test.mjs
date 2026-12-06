@@ -7,6 +7,7 @@ import {planV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-plan-
 import {planPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-plan-20261206.js';
 import {prepareV3PracticeRecovery,scoreV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
 import {summariseQuestionAttempts} from '../assets/approved-repetition-20261206.js';
+import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
 
 const EXTRA=5;
 const rows=[
@@ -118,4 +119,35 @@ test('question attempt totals count each identified presentation once, retaining
   assert.equal(rows[0].daily,2);
   assert.equal(rows[0].recovery,1);
   assert.equal(rows[0].lastAt,repeat.at);
+});
+
+
+test('Recovery Home still links to all remaining repeated slots after first presentations are checked',()=>{
+  const date='2026-12-06',today='2026-12-07',taskId='year9-light';
+  const topic=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId==='chem-y9-c4');
+  const task={id:taskId,dailyV3:true,planDate:date,target:15,progress:0,done:false,assignedSubject:'chemistry',assignedYear:9,assignedTopic:topic.topicId,href:'/study/chemistry/practise?daily=1&locked=1&year=9&mode=standard&task='+taskId+'&topic='+topic.topicId};
+  const state={xp:7902,mp:40,daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[]};
+  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  const input={state,date,today,taskId,storage};
+  const prepared=prepareV3PracticeRecovery({...input,now:today+'T09:00:00.000Z'});
+  assert.equal(prepared.eligible,true);
+  const items=prepared.record.allocation.items;
+  const mark=q=>({questionId:q.questionId,slotId:q.slotId,attemptId:'slot:'+q.slotId,day:today,at:today+'T10:00:00.000Z',recoveryFor:date,dailyTaskId:taskId,subject:'chemistry',topicId:topic.topicId,year:9,mode:'standard',formal:true,repair:false,correct:true});
+  assert.equal(pinnedV3RecoveryLinks(input).sections[0].remaining,20);
+  state.formalAttemptLog=items.filter(q=>!q.repeated).map(mark);
+  const remaining=items.filter(q=>q.repeated);
+  assert.equal(remaining.length,8);
+  const links=pinnedV3RecoveryLinks(input);
+  assert.equal(links.eligible,true);
+  assert.equal(links.sections[0].remaining,8);
+  assert.equal(links.exhausted,false);
+  const questions=[...new Set(items.map(q=>q.questionId))].map(id=>({id,topicId:topic.topicId,status:'enabled',formal:true,answer:{accepted:['example']}}));
+  const session=pinnedV3RecoverySession({...input,subject:'chemistry',search:new URL(links.sections[0].href,'https://example.invalid').search,questions});
+  assert.equal(session.eligible,true);
+  assert.deepEqual(session.remainingIds,remaining.map(q=>q.slotId));
+  state.formalAttemptLog.push(...remaining.map(mark));
+  const complete=pinnedV3RecoveryLinks(input);
+  assert.equal(complete.complete,true);
+  assert.equal(complete.sections[0].remaining,0);
+  assert.equal(state.xp,7902);assert.equal(state.mp,40);
 });
