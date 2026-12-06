@@ -5,3 +5,6 @@ This self-contained review page contains the exact validated 191 held mapped ite
 Exact review HTML Git blob: d25698ec56d9d1ed560fdfbba3c48cce5fc928a3. Source SHA-256: 2eff8ed3331e0d18e6cfa6806b78fb86bf63b6122563fc476ef71f79e2290218.
 
 Run `node --test tests/biology-v43-held-preview-20261206.test.mjs` to check the actual held payload against the draft marker. Physical iPad, official runtime assignment/credit, scope and parent approval remain gates. The independent third-party label is not applicable.
+
+## Native bank staging
+Six native-schema topic fixtures in `native-banks/`, with 54 exact standalone PNG files in `images/`. Only the image transport path changes. All question flags stay disabled, and neither catalog nor daily whitelist is updated. The test executes the actual production bank filter, progression selector, scoped grading entrypoint and pinned assignment guard. This is a source-level runtime fixture test, not a live route, full browser/PWA session, or physical iPad acceptance. Do not merge these fixtures into production.

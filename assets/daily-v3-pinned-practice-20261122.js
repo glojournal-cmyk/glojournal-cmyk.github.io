@@ -37,6 +37,10 @@ export function pinnedV3DailyPractice({dailyLocked=false,taskId=null,assignment=
    !Array.isArray(allowed)||allowed.length!==required||
    new Set(allowed).size!==required||allowed.some(id=>!nonEmpty(id)))
    return blocked('invalid-pinned-v3-question-ids-or-topic');
+ // Biology V4.3 is staged for review only: even a restored or forged pin
+ // must not open these held IDs. Remove only with approved runtime release.
+ if(allowed.some(id=>/^Y9BIO-CELLDNA-\d{3}(?:@.*)?$/.test(id)))
+   return blocked('biology-v43-academic-runtime-hold');
  const byId=new Map();
  for(const question of questions){
    if(!question||!nonEmpty(question.id)||question.topicId!==topicId)continue;

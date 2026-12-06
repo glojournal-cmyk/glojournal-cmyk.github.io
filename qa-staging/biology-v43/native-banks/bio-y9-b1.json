@@ -1,0 +1,1524 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-b1",
+  "title": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+  "status": "disabled",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "conceptId": "Y9BIO-CELLDNA-001",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A model membrane is damaged. Before damage, the cell maintains different concentrations inside and outside; afterwards they become more similar. Which conclusion best links the observation to the membrane?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The change demonstrates that the cell has become a prokaryote.",
+        "The damage may reduce the membrane’s control of movement of substances.",
+        "The damage proves that ribosomes have stopped making proteins.",
+        "The concentrations prove that the cell wall controls all transport.",
+        "The damage establishes that the nucleus no longer contains DNA.",
+        "The concentrations prove that mitochondria have increased in number."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The damage may reduce the membrane’s control of movement of substances."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The cell membrane controls movement of substances. Convergence of concentrations is consistent with impaired control, but does not establish changes in other organelles.",
+        "steps": [
+          "The cell membrane controls movement of substances. Convergence of concentrations is consistent with impaired control, but does not establish changes in other organelles."
+        ],
+        "remember": "The damage may reduce the membrane’s control of movement of substances."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-001",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-001",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b9f354c15106891854fafea53ade22ecf849739456d9d25b0e52c63ad6d7e2ff",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-cell-membrane-fae9fbdf9d-concept",
+        "family:Y9BIO-CELLDNA-001"
+      ],
+      "family": "Y9BIO-CELLDNA-001"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-002",
+      "conceptId": "Y9BIO-CELLDNA-002",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which structure is the site of protein synthesis?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Vacuole",
+        "Ribosome",
+        "Chloroplast",
+        "Mitochondrion",
+        "Nucleus",
+        "Cell membrane"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Ribosome"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Ribosomes assemble proteins.",
+        "steps": [
+          "Ribosomes assemble proteins."
+        ],
+        "remember": "Ribosome"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-002",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-002",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "1e4c5e9b992bc86f08611cb1d4cfd34c75dc3191bfb110131d38d01f36a8c043"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-002"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-003",
+      "conceptId": "Y9BIO-CELLDNA-003",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which structure contains most of the DNA in a typical animal cell?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Cytoplasm",
+        "Ribosome",
+        "Cell membrane",
+        "Nucleus",
+        "Mitochondrion",
+        "Cell wall"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Nucleus"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Most genetic material in a typical animal cell is enclosed in the nucleus.",
+        "steps": [
+          "Most genetic material in a typical animal cell is enclosed in the nucleus."
+        ],
+        "remember": "Nucleus"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-003",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-003",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "3e5f8a1cab3ee4ad8f16f07571f0c45e24de14912d0205fabe4fe5c336735a42"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-003"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-004",
+      "conceptId": "mitochondria-count-versus-rate",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Two otherwise comparable muscle cells contain 30 and 10 functional mitochondria. A student concludes that the first releases exactly three times as much energy per second. Which evaluation is best?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Its energy release must be exactly one third as great.",
+        "Equal cell type guarantees identical energy release rates.",
+        "Mitochondrial number establishes the rate of protein synthesis.",
+        "It has three times as many mitochondria, but energy release rate also depends on their activity.",
+        "The count proves that neither cell carries out aerobic respiration.",
+        "Its energy release must be exactly three times greater."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It has three times as many mitochondria, but energy release rate also depends on their activity."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "30 ÷ 10 = 3, but organelle counts do not measure respiration rates. Mitochondria are the main site of aerobic respiration.",
+        "steps": [
+          "30 ÷ 10 = 3, but organelle counts do not measure respiration rates. Mitochondria are the main site of aerobic respiration."
+        ],
+        "remember": "It has three times as many mitochondria, but energy release rate also depends on their activity."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-004",
+        "stimulus_group": null,
+        "variant_family": "mitochondria-count-versus-rate",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "49c9d9d3cef37cc9e42c76dac24982e079217dd406f508cdb57230c389478c3f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "family:mitochondria-count-versus-rate"
+      ],
+      "family": "mitochondria-count-versus-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-005",
+      "conceptId": "Y9BIO-CELLDNA-005",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "What strengthens a typical plant cell wall?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Cellulose",
+        "Haemoglobin",
+        "Chitin",
+        "Glycogen",
+        "Starch",
+        "Protein"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Cellulose"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Cellulose is a structural component of plant cell walls.",
+        "steps": [
+          "Cellulose is a structural component of plant cell walls."
+        ],
+        "remember": "Cellulose"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-005",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-005",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6086d22057473f1398f2fe6b36b57a712df94a0dcf48e4835ae5d73b5ce4ef8c"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-005"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "conceptId": "nonphotosynthetic-plant-identification",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A cell has a cellulose wall and a large permanent vacuole but no chloroplasts. Which identification is best?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "A mature red blood cell",
+        "A mature xylem vessel element with no living contents",
+        "A bacterial cell",
+        "A non-photosynthetic plant cell",
+        "A fungal cell",
+        "A palisade cell with many chloroplasts"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A non-photosynthetic plant cell"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A cellulose wall and large permanent vacuole support plant identity; not all plant cells contain chloroplasts.",
+        "steps": [
+          "A cellulose wall and large permanent vacuole support plant identity; not all plant cells contain chloroplasts."
+        ],
+        "remember": "A non-photosynthetic plant cell"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-006",
+        "stimulus_group": null,
+        "variant_family": "nonphotosynthetic-plant-identification",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c52df9ad8472ab073bf28f1b39c2c8e7af98d7630012c4282e33965368ebc9c5",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:nonphotosynthetic-plant-identification"
+      ],
+      "family": "nonphotosynthetic-plant-identification"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-007",
+      "conceptId": "Y9BIO-CELLDNA-007",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which pair of structures is present in both a typical bacterial cell and a typical animal cell?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Cellulose wall and ribosomes",
+        "Cell membrane and ribosomes",
+        "Chloroplasts and cytoplasm",
+        "Nucleus and ribosomes",
+        "Nucleus and mitochondria",
+        "Plasmids and mitochondria"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Cell membrane and ribosomes"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Both have membranes and ribosomes; bacteria lack nuclei and mitochondria.",
+        "steps": [
+          "Both have membranes and ribosomes; bacteria lack nuclei and mitochondria."
+        ],
+        "remember": "Cell membrane and ribosomes"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-007",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-007",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "24b75c4c71f9ad9542e9be6c1717cb324e827d1dc0508917ad03adfee4e56f5e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-ribosome-c7ecda93cd-concept",
+        "family:Y9BIO-CELLDNA-007"
+      ],
+      "family": "Y9BIO-CELLDNA-007"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-008",
+      "conceptId": "Y9BIO-CELLDNA-008",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which cell is best identified as a plant cell?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S",
+        "P and Q",
+        "Q and S"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_008.png",
+        "imageAlt": "Model cell observations; Cell | Nucleus | Cellulose wall | Main DNA loop outside nucleus; P | Yes | No | Not observed; Q | No | No | Observed; R | Yes | Yes | Not observed; S | Yes | No | Not observed"
+      },
+      "feedback": {
+        "short": "R has a nucleus and cellulose wall, which together support plant cell identification.",
+        "steps": [
+          "R has a nucleus and cellulose wall, which together support plant cell identification."
+        ],
+        "remember": "R"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-008",
+        "stimulus_group": "figure_008.png",
+        "variant_family": "Y9BIO-CELLDNA-008",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "72ea67722263314e0dd6af6a6073de359f02fe223a2ebd0e9d5b4337ee1caa66",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:Y9BIO-CELLDNA-008",
+        "stimulus:figure_008.png"
+      ],
+      "family": "Y9BIO-CELLDNA-008"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-009",
+      "conceptId": "bacterial-diagram-labels",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which labelled region represents the main bacterial chromosome?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "T",
+        "S",
+        "Q",
+        "R",
+        "P",
+        "P and Q"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/diagram_009.png",
+        "imageAlt": "Schematic elongated rounded cell. P points to the outer boundary; Q to the inner boundary; R to a large tangled loop; S to a small ring; T to a small dot."
+      },
+      "feedback": {
+        "short": "The large tangled DNA loop is the main chromosome; S is a smaller plasmid.",
+        "steps": [
+          "The large tangled DNA loop is the main chromosome; S is a smaller plasmid."
+        ],
+        "remember": "R"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-009",
+        "stimulus_group": "bacterial-diagram-v3",
+        "variant_family": "bacterial-diagram-labels",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "5bbe90f38bb236e7ed4ea8ed4e64c556980a96bc6b3aa7f11b38e70c689abe36",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-circular-dna-loop-24e6ed41f0-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:bacterial-diagram-labels",
+        "stimulus:bacterial-diagram-v3"
+      ],
+      "family": "bacterial-diagram-labels"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-010",
+      "conceptId": "bacterial-diagram-labels",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which labelled structure represents a plasmid?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P",
+        "Q",
+        "S",
+        "R",
+        "T",
+        "R and T"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "S"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/diagram_010.png",
+        "imageAlt": "Schematic elongated rounded cell. P points to the outer boundary; Q to the inner boundary; R to a large tangled loop; S to a small ring; T to a small dot."
+      },
+      "feedback": {
+        "short": "S points to the small additional circular DNA molecule.",
+        "steps": [
+          "S points to the small additional circular DNA molecule."
+        ],
+        "remember": "S"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-010",
+        "stimulus_group": "bacterial-diagram-v3",
+        "variant_family": "bacterial-diagram-labels",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "4e297ae03ec9b0fc5808227fcceed037a111466670f391820047bd9e178b2db6",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "concept:bio-y9-b1-plasmid-07b37e41b0-concept",
+        "family:bacterial-diagram-labels",
+        "stimulus:bacterial-diagram-v3"
+      ],
+      "family": "bacterial-diagram-labels"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "conceptId": "Y9BIO-CELLDNA-011",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A hypothetical test detects cellulose in the wall of a known plant cell P but not in the wall of a known bacterial cell Q. Both cells have a wall. Which conclusion is justified by these results alone?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Both walls must be made entirely of cellulose.",
+        "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall.",
+        "Q cannot have a cell wall.",
+        "Q must have a wall made of chitin.",
+        "P must contain chloroplasts.",
+        "All bacterial species must have exactly the same wall composition."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Cellulose was detected in P but not Q. Both have walls by the premise; the test does not establish Q’s wall composition or the composition of every bacterial species.",
+        "steps": [
+          "Cellulose was detected in P but not Q. Both have walls by the premise; the test does not establish Q’s wall composition or the composition of every bacterial species."
+        ],
+        "remember": "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v42_scaffolded_candidate_pending_independent_review",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-011",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-011",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "AP1 feedback slides 14–16: cell structure comparison; hypothetical cellulose-test results are supplied, so bacterial wall chemistry is not required.",
+        "content_sha256": "c17484cee70496c1082782c6b2532c5877cd366de6e2514b997eed9cd079c9fe",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-cellulose-6e711e5223-concept",
+        "family:Y9BIO-CELLDNA-011"
+      ],
+      "family": "Y9BIO-CELLDNA-011"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-012",
+      "conceptId": "plant-diagram-labels",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A permanent vacuole is the large compartment containing cell sap. When water is lost from it, its volume can decrease and the plant cell can become less firm. In the diagram, which labelled compartment is directly involved in this change?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "T",
+        "Q",
+        "S",
+        "P",
+        "R",
+        "R and T"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "S"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/diagram_012.png",
+        "imageAlt": "Rectangular cell with P at thick outer boundary, Q at thin inner boundary, R at oval with stacked lines, S at large central compartment, T at shaded circular body."
+      },
+      "feedback": {
+        "short": "S indicates the large central compartment, the permanent vacuole. The supplied information links water loss from this compartment to reduced firmness.",
+        "steps": [
+          "S indicates the large central compartment, the permanent vacuole. The supplied information links water loss from this compartment to reduced firmness."
+        ],
+        "remember": "S"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v42_scaffolded_candidate_pending_independent_review",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-012",
+        "stimulus_group": "plant-diagram",
+        "variant_family": "plant-diagram-labels",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "AP1 feedback slide 14: permanent vacuole; diagram_012 inspected. Cell sap and firmness relationship supplied in stem.",
+        "content_sha256": "d95d3e2ea3db9e012fc1770a06b8caf1789094b19f587b2d429bb5dbacd7bd9e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "concept:bio-y9-b1-permanent-vacuole-6840460f86-concept",
+        "family:plant-diagram-labels",
+        "stimulus:plant-diagram"
+      ],
+      "family": "plant-diagram-labels"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-013",
+      "conceptId": "Y9BIO-CELLDNA-013",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Using only the lengths shown, why can R not fit entirely inside P when their lengths are aligned?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "R is half as long as P",
+        "R is twice as long as P",
+        "R is 1.25 times as long as P",
+        "R and P are equal in length",
+        "R is 1.5 times as long as P",
+        "R is 3 times as long as P"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R is twice as long as P"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_013.png",
+        "imageAlt": "Measured lengths; Structure | Length (µm); Bacterium P | 1.5; Bacterium Q | 2.4; Mitochondrion R | 3.0"
+      },
+      "feedback": {
+        "short": "R is 3.0 µm and P is 1.5 µm. 3.0 ÷ 1.5 = 2, so R is twice as long as P and cannot fit inside it lengthwise.",
+        "steps": [
+          "R is 3.0 µm and P is 1.5 µm. 3.0 ÷ 1.5 = 2, so R is twice as long as P and cannot fit inside it lengthwise."
+        ],
+        "remember": "R is twice as long as P"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-013",
+        "stimulus_group": "figure_013.png",
+        "variant_family": "Y9BIO-CELLDNA-013",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "204c2497096c7ca52ba27ee4b33833541580cf5ab95a2eaf0c34fcdb0c006d1a",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-013",
+        "stimulus:figure_013.png"
+      ],
+      "family": "Y9BIO-CELLDNA-013"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-014",
+      "conceptId": "Y9BIO-CELLDNA-014",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which classification is justified from this evidence alone?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "A is eukaryotic; B is prokaryotic",
+        "A and B are necessarily bacteria",
+        "B is eukaryotic; A cannot yet be classified",
+        "All three must be animal cells",
+        "C is necessarily a plant cell",
+        "All three must be prokaryotic"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "B is eukaryotic; A cannot yet be classified"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_014.png",
+        "imageAlt": "Model cell observations; Sample | Membrane | Ribosomes | DNA location; A | Present | Present | Not resolved; B | Present | Present | Inside nucleus; C | Present | Present | Outside nucleus"
+      },
+      "feedback": {
+        "short": "A membrane and ribosomes occur in both groups. B has a nucleus; A lacks sufficient evidence.",
+        "steps": [
+          "A membrane and ribosomes occur in both groups. B has a nucleus; A lacks sufficient evidence."
+        ],
+        "remember": "B is eukaryotic; A cannot yet be classified"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-014",
+        "stimulus_group": "figure_014.png",
+        "variant_family": "Y9BIO-CELLDNA-014",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "654e19d207fa1d1a4e97182dc32482e24e5ad02e3a5e19d1ad4c607a7d2a625b",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:Y9BIO-CELLDNA-014",
+        "stimulus:figure_014.png"
+      ],
+      "family": "Y9BIO-CELLDNA-014"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-015",
+      "conceptId": "Y9BIO-CELLDNA-015",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A model of a photosynthetic plant cell shows a cellulose wall, a nucleus and chloroplasts, but omits the cell membrane. Where should the missing membrane be shown?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Immediately inside the cell wall",
+        "Only around the chloroplasts",
+        "Across the middle of the vacuole",
+        "Around each ribosome",
+        "Outside the cell wall",
+        "Around the nucleus only"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Immediately inside the cell wall"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The cell membrane lies inside the cellulose wall and controls movement of substances into and out of the cell.",
+        "steps": [
+          "The cell membrane lies inside the cellulose wall and controls movement of substances into and out of the cell."
+        ],
+        "remember": "Immediately inside the cell wall"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-015",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-015",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "54d410476e9a9b67f784ad6f605875093498631959bb54bc073c04c1933c072f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-cell-membrane-fae9fbdf9d-concept",
+        "family:Y9BIO-CELLDNA-015"
+      ],
+      "family": "Y9BIO-CELLDNA-015"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-016",
+      "conceptId": "bacterial-diagram-labels",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which labelled structure provides evidence that this bacterium can synthesise proteins?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "T",
+        "P and Q",
+        "R",
+        "Q",
+        "S",
+        "P"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "T"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/diagram_016.png",
+        "imageAlt": "Schematic elongated rounded cell. P points to the outer boundary; Q to the inner boundary; R to a large tangled loop; S to a small ring; T to a small dot."
+      },
+      "feedback": {
+        "short": "T points to one of the ribosomes (small dots), where proteins are made.",
+        "steps": [
+          "T points to one of the ribosomes (small dots), where proteins are made."
+        ],
+        "remember": "T"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-016",
+        "stimulus_group": "bacterial-diagram-v3",
+        "variant_family": "bacterial-diagram-labels",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "9347caeca76fd0bc941c5e1284c89b1644b3e2105bf01e6142342f7fffb88cbd",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-ribosome-c7ecda93cd-concept",
+        "family:bacterial-diagram-labels",
+        "stimulus:bacterial-diagram-v3"
+      ],
+      "family": "bacterial-diagram-labels"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-017",
+      "conceptId": "Y9BIO-CELLDNA-017",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which conclusion best uses the evidence without overclaiming?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P must be a bacterium",
+        "Q has no capacity for aerobic respiration",
+        "R cannot respire because it has chloroplasts",
+        "P may have higher aerobic respiratory demand than Q; R is adapted for photosynthesis",
+        "P has exactly eight times the respiration rate of Q",
+        "Q must be a mature red blood cell"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P may have higher aerobic respiratory demand than Q; R is adapted for photosynthesis"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_017.png",
+        "imageAlt": "Relative organelle counts in equal volumes; Cell | Mitochondria | Chloroplasts; P | 24 | 0; Q | 3 | 0; R | 5 | 18"
+      },
+      "feedback": {
+        "short": "More mitochondria suggest greater potential aerobic respiratory activity, but counts do not establish actual rates. Chloroplasts support photosynthesis.",
+        "steps": [
+          "More mitochondria suggest greater potential aerobic respiratory activity, but counts do not establish actual rates. Chloroplasts support photosynthesis."
+        ],
+        "remember": "P may have higher aerobic respiratory demand than Q; R is adapted for photosynthesis"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-017",
+        "stimulus_group": "figure_017.png",
+        "variant_family": "Y9BIO-CELLDNA-017",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2d4353f579e2c81fb516b9c959287adefe0af6c607f5e62aae78f8be5744cfde",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "family:Y9BIO-CELLDNA-017",
+        "stimulus:figure_017.png"
+      ],
+      "family": "Y9BIO-CELLDNA-017"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-018",
+      "conceptId": "Y9BIO-CELLDNA-018",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which feature is most useful for distinguishing a typical eukaryotic cell from a bacterium?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "A cell membrane",
+        "A cell wall",
+        "Cytoplasm",
+        "Circular DNA in the cytoplasm",
+        "A membrane-bound nucleus",
+        "Ribosomes"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A membrane-bound nucleus"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A nucleus distinguishes typical eukaryotes from prokaryotes.",
+        "steps": [
+          "A nucleus distinguishes typical eukaryotes from prokaryotes."
+        ],
+        "remember": "A membrane-bound nucleus"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-018",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-018",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "428fdbb8f916b174fcda7918317ee06b5201f56fd6ae7881d6fb431f50fa59dd"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-018"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-019",
+      "conceptId": "nonphotosynthetic-plant-identification",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which conclusion is most defensible?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Q must be a photosynthetic plant cell",
+        "Both must be bacterial",
+        "Neither can be eukaryotic",
+        "P must be a mature red blood cell",
+        "P can be a non-photosynthetic plant cell; Q cannot be identified precisely",
+        "P must be bacterial"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P can be a non-photosynthetic plant cell; Q cannot be identified precisely"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_019.png",
+        "imageAlt": "Cell observations; Feature | P | Q; Nucleus | Yes | Yes; Cellulose wall | Yes | No; Chloroplasts | No | No; Ribosomes | Yes | Yes"
+      },
+      "feedback": {
+        "short": "A cellulose wall and nucleus support plant identity even without chloroplasts. Q lacks a diagnostic feature.",
+        "steps": [
+          "A cellulose wall and nucleus support plant identity even without chloroplasts. Q lacks a diagnostic feature."
+        ],
+        "remember": "P can be a non-photosynthetic plant cell; Q cannot be identified precisely"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-019",
+        "stimulus_group": "figure_019.png",
+        "variant_family": "nonphotosynthetic-plant-identification",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f33b944a19c39c7d2f9e0929b281cc3114c35278b419e074350de472d6f46457",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:nonphotosynthetic-plant-identification",
+        "stimulus:figure_019.png"
+      ],
+      "family": "nonphotosynthetic-plant-identification"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-020",
+      "conceptId": "plant-diagram-labels",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which label identifies the structure containing chlorophyll?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "S",
+        "P and Q",
+        "P",
+        "T",
+        "Q",
+        "R"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/diagram_020.png",
+        "imageAlt": "Rectangular cell with P at thick outer boundary, Q at thin inner boundary, R at oval with stacked lines, S at large central compartment, T at shaded circular body."
+      },
+      "feedback": {
+        "short": "R points to an oval organelle with internal stacked membranes, representing a chloroplast.",
+        "steps": [
+          "R points to an oval organelle with internal stacked membranes, representing a chloroplast."
+        ],
+        "remember": "R"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-020",
+        "stimulus_group": "plant-diagram",
+        "variant_family": "plant-diagram-labels",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "e3b6d3e70b0df2d256b0737e263a0f7b9822874db17bb9011789f9da9227f361",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:plant-diagram-labels",
+        "stimulus:plant-diagram"
+      ],
+      "family": "plant-diagram-labels"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "conceptId": "red-cell-nucleus-adaptation",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A student sees no nucleus in a mature human red blood cell. Why is it not a prokaryote?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "It is a prokaryote because it lacks mitochondria",
+        "It has a circular bacterial chromosome",
+        "It is a specialised cell of a eukaryotic organism that lost its nucleus during development",
+        "It is a bacterium that has lost its chromosome",
+        "Every cell without a nucleus is a bacterium",
+        "It has a chitin wall"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is a specialised cell of a eukaryotic organism that lost its nucleus during development"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Mature mammalian red cells lose the nucleus during differentiation; this does not make them bacteria.",
+        "steps": [
+          "Mature mammalian red cells lose the nucleus during differentiation; this does not make them bacteria."
+        ],
+        "remember": "It is a specialised cell of a eukaryotic organism that lost its nucleus during development"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-021",
+        "stimulus_group": null,
+        "variant_family": "red-cell-nucleus-adaptation",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "acdf23820e8c0e8cbe534fcf40ce6ba5fe7d38ae42fcad1ac314bfa1ce6d6241",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-nucleus-14d84707fa-concept",
+        "family:red-cell-nucleus-adaptation"
+      ],
+      "family": "red-cell-nucleus-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-022",
+      "conceptId": "Y9BIO-CELLDNA-022",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which pair of cell structures is directly involved in making proteins and releasing energy by aerobic respiration, respectively?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Mitochondria and ribosomes",
+        "Ribosomes and mitochondria",
+        "Nucleus and vacuole",
+        "Cell membrane and cytoplasm",
+        "Nucleus and chloroplasts",
+        "Chloroplasts and cell wall"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Ribosomes and mitochondria"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Ribosomes make proteins; mitochondria are a main site of aerobic respiration.",
+        "steps": [
+          "Ribosomes make proteins; mitochondria are a main site of aerobic respiration."
+        ],
+        "remember": "Ribosomes and mitochondria"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-022",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-022",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "d0538aadbfc86526dbe3e6f717e3bd019a9733530261974da72f78bf543fb7f1"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-022"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-024",
+      "conceptId": "Y9BIO-CELLDNA-024",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "Which comparison combines two pieces of evidence correctly?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Q is one twentieth of P’s length and lacks a nucleus",
+        "P is forty times Q’s length and has a nucleus",
+        "R is half Q’s length and lacks a nucleus",
+        "P is one fortieth of Q’s length and has a nucleus",
+        "P is one twentieth of Q’s length and lacks a nucleus",
+        "P and Q are the same length but differ in nucleus presence"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P is one twentieth of Q’s length and lacks a nucleus"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_024.png",
+        "imageAlt": "Sizes and structures of model cells; Cell | Length (µm) | Nucleus; P | 2 | No; Q | 40 | Yes; R | 80 | Yes"
+      },
+      "feedback": {
+        "short": "40 ÷ 2 = 20. P lacks a nucleus; Q has one.",
+        "steps": [
+          "40 ÷ 2 = 20. P lacks a nucleus; Q has one."
+        ],
+        "remember": "P is one twentieth of Q’s length and lacks a nucleus"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-024",
+        "stimulus_group": "figure_024.png",
+        "variant_family": "Y9BIO-CELLDNA-024",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "77044b0a420528807928412da6d4719c7a1ffee850b01198833e80ed2bb99a5c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:Y9BIO-CELLDNA-024",
+        "stimulus:figure_024.png"
+      ],
+      "family": "Y9BIO-CELLDNA-024"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-025",
+      "conceptId": "nonphotosynthetic-plant-identification",
+      "topicId": "bio-y9-b1",
+      "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+      "format": "mc_single",
+      "prompt": "A student uses a single cell photograph to claim every plant cell has chloroplasts. What is the main flaw?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "All plant cells must have identical organelles",
+        "Chloroplasts are found only in bacteria",
+        "One photosynthetic cell cannot establish a property of all plant cell types",
+        "Photographs cannot show any organelles",
+        "A single photograph establishes all cell types",
+        "Plant cells never contain chloroplasts"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "One photosynthetic cell cannot establish a property of all plant cell types"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "One photograph of a photosynthetic cell cannot show a property of all plant cell types; for example, root hair cells have no chloroplasts.",
+        "steps": [
+          "One photograph of a photosynthetic cell cannot show a property of all plant cell types; for example, root hair cells have no chloroplasts."
+        ],
+        "remember": "One photosynthetic cell cannot establish a property of all plant cell types"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-025",
+        "stimulus_group": null,
+        "variant_family": "nonphotosynthetic-plant-identification",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f094c5f947fd48fc4098552dd266f1c5e0582304d7fb9b43246b4e2da6a900bb",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:nonphotosynthetic-plant-identification"
+      ],
+      "family": "nonphotosynthetic-plant-identification"
+    }
+  ]
+}

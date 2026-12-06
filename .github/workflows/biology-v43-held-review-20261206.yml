@@ -7,6 +7,7 @@ on:
       - 'assets/biology-v41-exact-choice-20261206.js'
       - 'assets/quiz-session-y8fix-20260920.js'
       - 'assets/daily-tasks-v3-20261122.js'
+      - 'assets/daily-v3-pinned-practice-20261122.js'
       - 'tests/biology-v4*-*.test.mjs'
       - '.github/workflows/biology-v43-held-review-20261206.yml'
 permissions:
@@ -20,4 +21,4 @@ jobs:
         with:
           node-version: '22'
       - name: Exact held payload, images, marker and Daily credit isolation
-        run: node --test tests/biology-v43-held-preview-20261206.test.mjs tests/biology-v41-exact-choice-20261206.test.mjs tests/biology-v41-daily-hold-20261206.test.mjs
+        run: node --test tests/biology-v43-held-preview-20261206.test.mjs tests/biology-v41-exact-choice-20261206.test.mjs tests/biology-v41-daily-hold-20261206.test.mjs tests/biology-v43-native-runtime-20261206.test.mjs

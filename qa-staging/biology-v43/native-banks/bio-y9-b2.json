@@ -1,0 +1,1527 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-b2",
+  "title": "Cell specialisation and differentiation",
+  "status": "disabled",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "conceptId": "Y9BIO-CELLDNA-026",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Two model red blood cells have equal haemoglobin concentration. P has twice the cytoplasmic volume of Q. Assume both are fully saturated and oxygen capacity is proportional to haemoglobin amount. Which prediction follows?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P could carry four times as much oxygen as Q.",
+        "P could carry twice as much oxygen as Q when fully saturated.",
+        "P and Q must carry equal amounts because concentrations match.",
+        "P could carry half as much oxygen as Q.",
+        "Q could carry twice as much oxygen as P.",
+        "P could carry no oxygen because its cytoplasm is larger."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P could carry twice as much oxygen as Q when fully saturated."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Equal concentration means haemoglobin amount is proportional to cytoplasmic volume. Twice the volume gives twice the amount and, under the stated model, twice the oxygen capacity.",
+        "steps": [
+          "Equal concentration means haemoglobin amount is proportional to cytoplasmic volume. Twice the volume gives twice the amount and, under the stated model, twice the oxygen capacity."
+        ],
+        "remember": "P could carry twice as much oxygen as Q when fully saturated."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-026",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-026",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b2b23c2f3f40065bff72413793606aeccdb6e94cfeb389c7658879f237d44c17",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-026"
+      ],
+      "family": "Y9BIO-CELLDNA-026"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "conceptId": "red-cell-oxygen-adaptation",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "In a simplified red blood cell model, oxygen enters across the cell surface. For equal cell volumes, more surface area and a shorter diffusion distance favour faster oxygen exchange, all else equal. Model P has a surface area of 150 µm² and a maximum diffusion distance of 1 µm. Model Q has 120 µm² and 2 µm. Which conclusion is justified?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P has less surface area and a shorter diffusion distance.",
+        "Q has more surface area and a shorter diffusion distance.",
+        "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P.",
+        "Q must exchange oxygen faster because its diffusion distance is longer.",
+        "P has exactly twice the exchange rate of Q.",
+        "The two models have equal surface area because their volumes are equal."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "150 > 120 µm² and 1 < 2 µm. Both stated factors favour P. The data do not establish a numerical exchange rate.",
+        "steps": [
+          "150 > 120 µm² and 1 < 2 µm. Both stated factors favour P. The data do not establish a numerical exchange rate."
+        ],
+        "remember": "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v42_scaffolded_candidate_pending_independent_review",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-027",
+        "stimulus_group": null,
+        "variant_family": "red-cell-oxygen-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "AP1 feedback slides 13–14: red cell shape and haemoglobin; DNA intro slide 3: surface area adaptation. Diffusion rule and hypothetical dimensions supplied.",
+        "content_sha256": "9eb4aa124fd1f9516f231d0af5f7ae0ce415185634ed18beedcca49aaf56890a",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:red-cell-oxygen-adaptation"
+      ],
+      "family": "red-cell-oxygen-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-028",
+      "conceptId": "red-cell-nucleus-adaptation",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Why is the absence of a nucleus useful in mature human red blood cells?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "It makes ribosomes produce more oxygen",
+        "More space is available for haemoglobin",
+        "It provides a cellulose wall",
+        "It allows photosynthesis",
+        "It allows chromosomes to replicate more quickly",
+        "It increases the number of chloroplasts"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "More space is available for haemoglobin"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Loss of the nucleus makes more room for haemoglobin.",
+        "steps": [
+          "Loss of the nucleus makes more room for haemoglobin."
+        ],
+        "remember": "More space is available for haemoglobin"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-028",
+        "stimulus_group": null,
+        "variant_family": "red-cell-nucleus-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "3e9f9449d554f8097e848cb46693bcba6ab329698cf31ddeb85b1e37a9c5729e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-nucleus-14d84707fa-concept",
+        "family:red-cell-nucleus-adaptation"
+      ],
+      "family": "red-cell-nucleus-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-029",
+      "conceptId": "mitochondria-count-versus-rate",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Two muscle cells contain equal numbers of mitochondria. Cell A contracts repeatedly while B rests. A student says their aerobic respiration rates must be equal. Which evaluation is best?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The count proves A has more mitochondria than B.",
+        "Equal mitochondria counts do not establish equal rates; energy demand can differ.",
+        "Equal mitochondria counts prove equal respiration rates.",
+        "The count establishes that both cells use no energy.",
+        "B cannot respire because it is resting.",
+        "A must have a lower rate because it is contracting."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Equal mitochondria counts do not establish equal rates; energy demand can differ."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Mitochondria support aerobic respiration, but the rate depends on demand and activity, not just organelle count.",
+        "steps": [
+          "Mitochondria support aerobic respiration, but the rate depends on demand and activity, not just organelle count."
+        ],
+        "remember": "Equal mitochondria counts do not establish equal rates; energy demand can differ."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-029",
+        "stimulus_group": null,
+        "variant_family": "mitochondria-count-versus-rate",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "3c97d8e3a80852f124801c5c92665f3c302732bea7bdeb14737b04f92ce56ab6",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "family:mitochondria-count-versus-rate"
+      ],
+      "family": "mitochondria-count-versus-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-030",
+      "conceptId": "muscle-contraction-adaptation",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "A muscle cell repeatedly contracts and relaxes. Which change would most directly reduce its capacity to release energy by aerobic respiration for contraction?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "A change in cell outline with unchanged respiration",
+        "A greater supply of oxygen with unchanged mitochondria",
+        "An increase in functional mitochondria",
+        "An increase in the availability of respiratory substrate",
+        "A reduction in functional mitochondria",
+        "A reduction in cell length with unchanged respiratory demand"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A reduction in functional mitochondria"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Mitochondria are the main site of aerobic respiration in typical muscle cells. Fewer functional mitochondria can reduce their capacity to release energy for contraction.",
+        "steps": [
+          "Mitochondria are the main site of aerobic respiration in typical muscle cells. Fewer functional mitochondria can reduce their capacity to release energy for contraction."
+        ],
+        "remember": "A reduction in functional mitochondria"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-030",
+        "stimulus_group": null,
+        "variant_family": "muscle-contraction-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "088b32e2d1cf97e95ab2edce429f0166c3b07280dba548f177b87fb26acae1a8",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-concept",
+        "family:muscle-contraction-adaptation"
+      ],
+      "family": "muscle-contraction-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-031",
+      "conceptId": "muscle-contraction-adaptation",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Contractile proteins allow a cell to shorten. Use the table. Which cell is best adapted for repeated contraction, and which feature helps meet its energy demand?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "B — many chloroplasts for absorbing light",
+        "C — a long extension for absorption",
+        "A — contractile proteins absorb light for contraction",
+        "A — many mitochondria release energy through aerobic respiration",
+        "B — elongated shape alone proves it contracts",
+        "C — absence of chloroplasts means it releases more energy"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A — many mitochondria release energy through aerobic respiration"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_031.png",
+        "imageAlt": "Three specialised cell models; Cell | Feature 1 | Feature 2; A | Many mitochondria | Contractile proteins; B | Many chloroplasts | Elongated shape; C | Long extension | No chloroplasts"
+      },
+      "feedback": {
+        "short": "A contains contractile proteins, which allow shortening, and many mitochondria, which release energy through aerobic respiration. The table does not show that B or C can contract.",
+        "steps": [
+          "A contains contractile proteins, which allow shortening, and many mitochondria, which release energy through aerobic respiration. The table does not show that B or C can contract."
+        ],
+        "remember": "A — many mitochondria release energy through aerobic respiration"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-031",
+        "stimulus_group": "figure_031.png",
+        "variant_family": "muscle-contraction-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "293fcb75d315aebe6725f005a31734a1e04be05e7f7b926b16e54e05692b2b57",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-concept",
+        "family:muscle-contraction-adaptation",
+        "stimulus:figure_031.png"
+      ],
+      "family": "muscle-contraction-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-032",
+      "conceptId": "Y9BIO-CELLDNA-032",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Assuming equal uptake per unit area, how much greater is P’s total uptake than Q’s?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "About 42% greater",
+        "About 171% greater",
+        "About 133% greater",
+        "50% greater",
+        "About 71% greater",
+        "About 58% greater"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "About 71% greater"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_032.png",
+        "imageAlt": "Model cells with equal volume; Cell | Surface area (units²) | Main feature; P | 120 | Long extension; Q | 70 | No extension; R | 90 | No extension"
+      },
+      "feedback": {
+        "short": "(120 − 70) ÷ 70 × 100 = 71.43%. Equal uptake per unit area is a stated model assumption.",
+        "steps": [
+          "(120 − 70) ÷ 70 × 100 = 71.43%. Equal uptake per unit area is a stated model assumption."
+        ],
+        "remember": "About 71% greater"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-032",
+        "stimulus_group": "figure_032.png",
+        "variant_family": "Y9BIO-CELLDNA-032",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "1efcd301c9a86e0df53c748db345b07f61588c06b5419673c248c63ccdfaacbc",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-app-adaptation-chain-concept",
+        "concept:bio-y9-b2-root-hair-extension-00a2a8da48-concept",
+        "family:Y9BIO-CELLDNA-032",
+        "stimulus:figure_032.png"
+      ],
+      "family": "Y9BIO-CELLDNA-032"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-033",
+      "conceptId": "Y9BIO-CELLDNA-033",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Assume all other factors are equal, including oxygen availability and cell volume. Which pair isolates the effect of surface area in this model?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "A and B",
+        "A and C",
+        "B and C",
+        "B alone",
+        "All three together",
+        "A alone"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A and B"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_033.png",
+        "imageAlt": "Relative oxygen transport model; Cell | Relative haemoglobin amount | Relative surface area; A | 100 | 12; B | 100 | 8; C | 60 | 12"
+      },
+      "feedback": {
+        "short": "A and B have equal haemoglobin amounts but different surface areas. Other factors are assumed equal in the model.",
+        "steps": [
+          "A and B have equal haemoglobin amounts but different surface areas. Other factors are assumed equal in the model."
+        ],
+        "remember": "A and B"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-033",
+        "stimulus_group": "figure_033.png",
+        "variant_family": "Y9BIO-CELLDNA-033",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "48fd96e35e5d78e79914c93fd264339ab54ffed2ea0cb44321d3d1deef26febb",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-app-adaptation-chain-concept",
+        "concept:bio-y9-b2-root-hair-extension-00a2a8da48-concept",
+        "family:Y9BIO-CELLDNA-033",
+        "stimulus:figure_033.png"
+      ],
+      "family": "Y9BIO-CELLDNA-033"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-035",
+      "conceptId": "Y9BIO-CELLDNA-035",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "A root hair cell has no chloroplasts. Which explanation is most appropriate?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "It is a prokaryotic cell",
+        "It has no genetic material",
+        "It must be a fungal cell",
+        "It has no nucleus and therefore cannot make proteins",
+        "It is adapted to obtain light rather than mineral ions",
+        "It is specialised for absorption in soil rather than photosynthesis"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is specialised for absorption in soil rather than photosynthesis"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Root hair cells normally receive little light and are specialised for absorption.",
+        "steps": [
+          "Root hair cells normally receive little light and are specialised for absorption."
+        ],
+        "remember": "It is specialised for absorption in soil rather than photosynthesis"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-035",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-035",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "e423616b27c365befd6e203b1b0f7bdaf7fdcd706c60704d9df17dc6f90eb094",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-palisade-link-concept",
+        "concept:bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "family:Y9BIO-CELLDNA-035"
+      ],
+      "family": "Y9BIO-CELLDNA-035"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-036",
+      "conceptId": "chloroplast-light-model",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Model P has 24 chloroplasts and Q has 16. Each chloroplast in P receives half as much light as one in Q. Assume total light captured is proportional to chloroplast count × light per chloroplast. Compare P with Q.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P captures 25% as much light as Q.",
+        "P captures 200% as much light as Q.",
+        "P captures 150% as much light as Q.",
+        "P captures 75% as much light as Q.",
+        "P captures 100% as much light as Q.",
+        "P captures 50% as much light as Q."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P captures 75% as much light as Q."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Use Q light per chloroplast = 1 unit. P = 24 × 0.5 = 12; Q = 16 × 1 = 16; 12/16 × 100 = 75%. This is a simplified model.",
+        "steps": [
+          "Use Q light per chloroplast = 1 unit. P = 24 × 0.5 = 12; Q = 16 × 1 = 16; 12/16 × 100 = 75%. This is a simplified model."
+        ],
+        "remember": "P captures 75% as much light as Q."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-036",
+        "stimulus_group": null,
+        "variant_family": "chloroplast-light-model",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "9535872391439df7e241dcfb2bbd27eef22d3b4179bd4e724e1a8c09134fb250",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-palisade-link-concept",
+        "concept:bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "family:chloroplast-light-model"
+      ],
+      "family": "chloroplast-light-model"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-037",
+      "conceptId": "Y9BIO-CELLDNA-037",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Two palisade cell samples receive equal light intensity. P has 40 chloroplasts per cell on average and Q has 30. The measured photosynthesis rates are identical. Which inference is justified?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Equal rates prove that chloroplasts do not absorb light.",
+        "Equal rates prove equal chloroplast counts.",
+        "P must photosynthesise exactly one third faster.",
+        "Q must photosynthesise exactly one quarter slower.",
+        "P must have been exposed to more light than Q.",
+        "Chloroplast number alone is insufficient to predict the measured photosynthesis rate."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Chloroplast number alone is insufficient to predict the measured photosynthesis rate."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Counts differ (40 vs 30) but observed rates do not. Other factors may influence rates; the data do not show which.",
+        "steps": [
+          "Counts differ (40 vs 30) but observed rates do not. Other factors may influence rates; the data do not show which."
+        ],
+        "remember": "Chloroplast number alone is insufficient to predict the measured photosynthesis rate."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-037",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-037",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "19d05e5f8d83a28641ef5d1fb625c6627a134fbcbbdaaa0256cd481253b7e944",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-palisade-link-concept",
+        "concept:bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "family:Y9BIO-CELLDNA-037"
+      ],
+      "family": "Y9BIO-CELLDNA-037"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-038",
+      "conceptId": "muscle-contraction-adaptation",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Contractile proteins allow a cell to shorten. Use the table. Which comparison best links both P and R to their functions?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P contracts; R carries oxygen",
+        "P makes sugars; R absorbs minerals",
+        "P carries oxygen; R can shorten to produce movement",
+        "P conducts water; R carries oxygen",
+        "P and R both mainly photosynthesise",
+        "P absorbs minerals; R makes sugars"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P carries oxygen; R can shorten to produce movement"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_038.png",
+        "imageAlt": "Features of specialised cells; Cell | Nucleus | Key feature; P | Absent | Haemoglobin; Q | Present | Many chloroplasts; R | Present | Contractile proteins"
+      },
+      "feedback": {
+        "short": "P contains haemoglobin and lacks a nucleus, consistent with a mature red blood cell that transports oxygen. R contains contractile proteins, which allow shortening to produce movement.",
+        "steps": [
+          "P contains haemoglobin and lacks a nucleus, consistent with a mature red blood cell that transports oxygen. R contains contractile proteins, which allow shortening to produce movement."
+        ],
+        "remember": "P carries oxygen; R can shorten to produce movement"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-038",
+        "stimulus_group": "figure_038.png",
+        "variant_family": "muscle-contraction-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b970ad48d3508ef780b788518bb13c3d9fd26bff7798909ef92764421d5d3e4c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-concept",
+        "family:muscle-contraction-adaptation",
+        "stimulus:figure_038.png"
+      ],
+      "family": "muscle-contraction-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-039",
+      "conceptId": "chloroplast-light-model",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Assume total light absorption = chloroplast count × light per chloroplast. Which inference follows?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P and R have equal absorption; both exceed Q",
+        "All three have equal absorption",
+        "R exceeds P and Q",
+        "Q exceeds P and R",
+        "P and Q have equal predicted absorption; both exceed R",
+        "P exceeds Q and R"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P and Q have equal predicted absorption; both exceed R"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_039.png",
+        "imageAlt": "Model leaf cell light absorption; Cell | Chloroplasts | Relative light per chloroplast; P | 30 | 2; Q | 20 | 3; R | 15 | 2"
+      },
+      "feedback": {
+        "short": "P = 60; Q = 60; R = 30. This is a simplified model, not a measurement of photosynthesis.",
+        "steps": [
+          "P = 60; Q = 60; R = 30. This is a simplified model, not a measurement of photosynthesis."
+        ],
+        "remember": "P and Q have equal predicted absorption; both exceed R"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-039",
+        "stimulus_group": "figure_039.png",
+        "variant_family": "chloroplast-light-model",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "8a8254ee30b3a46cc8213b8c23a4213e4da7f627d8a69b46fb055ab8b373ea92",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-palisade-link-concept",
+        "concept:bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "family:chloroplast-light-model",
+        "stimulus:figure_039.png"
+      ],
+      "family": "chloroplast-light-model"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-040",
+      "conceptId": "plant-transport-comparison",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Which comparison best distinguishes P and Q?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P carries sugars; Q carries water only",
+        "P and Q both carry oxygen",
+        "P carries water and mineral ions; Q carries dissolved sugars",
+        "P and Q both mainly absorb light",
+        "P carries oxygen; Q carries minerals only",
+        "P absorbs soil water directly; Q is a muscle cell"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P carries water and mineral ions; Q carries dissolved sugars"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_040.png",
+        "imageAlt": "Four model transport cells; Cell | Living? | Structure; P | No | Hollow, broken end walls; Q | Yes | Sieve plates; companion cells; R | Yes | Long surface extension; S | Yes | Many chloroplasts"
+      },
+      "feedback": {
+        "short": "P is a xylem vessel element and Q a phloem sieve tube element.",
+        "steps": [
+          "P is a xylem vessel element and Q a phloem sieve tube element."
+        ],
+        "remember": "P carries water and mineral ions; Q carries dissolved sugars"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-040",
+        "stimulus_group": "figure_040.png",
+        "variant_family": "plant-transport-comparison",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "88522555cdd5522a264fc8b6ce451c8bbca38fef7dda18bc12dd1526662eda3e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-phloem-cfb20290c6-concept",
+        "concept:bio-y9-b2-xylem-a2a2e0ba30-concept",
+        "family:plant-transport-comparison",
+        "stimulus:figure_040.png"
+      ],
+      "family": "plant-transport-comparison"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-041",
+      "conceptId": "xylem-open-tube",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Which feature of mature xylem vessel elements allows water to flow through them?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Living cells packed with nuclei",
+        "Sieve tubes carrying sugars",
+        "Intact end walls and a densely packed cytoplasm",
+        "Hollow tubes formed from dead cells with end walls broken down",
+        "A thick layer of cytoplasm blocking the central lumen",
+        "Biconcave discs"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Hollow tubes formed from dead cells with end walls broken down"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Hollow continuous vessels provide a pathway for water.",
+        "steps": [
+          "Hollow continuous vessels provide a pathway for water."
+        ],
+        "remember": "Hollow tubes formed from dead cells with end walls broken down"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-041",
+        "stimulus_group": null,
+        "variant_family": "xylem-open-tube",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "58df52a2125bdd00974e15633ea1d47ac633550f00b9eb36973ec964de03b687",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-xylem-a2a2e0ba30-concept",
+        "family:xylem-open-tube"
+      ],
+      "family": "xylem-open-tube"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-042",
+      "conceptId": "xylem-open-tube",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Two model transport tissues have identical length. P forms a continuous hollow tube with no end walls; Q has intact solid partitions between cells. Why is P better suited to the movement of water along its length?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The absence of end walls means P can transport dissolved sugars only.",
+        "P can carry water only if every cell contains a nucleus.",
+        "Water must cross more intact end walls in P.",
+        "Water can flow along the continuous lumen without having to cross end walls.",
+        "Solid partitions in Q provide a wider continuous lumen.",
+        "P has no pathway along its length because its end walls are absent."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Water can flow along the continuous lumen without having to cross end walls."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The school material describes mature xylem as hollow tubes made of dead cells with end walls broken down. A continuous lumen supports water transport.",
+        "steps": [
+          "The school material describes mature xylem as hollow tubes made of dead cells with end walls broken down. A continuous lumen supports water transport."
+        ],
+        "remember": "Water can flow along the continuous lumen without having to cross end walls."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-042",
+        "stimulus_group": null,
+        "variant_family": "xylem-open-tube",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "e928a4ba2452be2b1be0e61a9d431d2ea2f4b67796e27cf3d8a2ec0440b48290",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-xylem-a2a2e0ba30-concept",
+        "family:xylem-open-tube"
+      ],
+      "family": "xylem-open-tube"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-043",
+      "conceptId": "plant-transport-comparison",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "What do xylem vessels mainly transport?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Dissolved sugars only",
+        "Water and mineral ions",
+        "Electrical impulses",
+        "Oxygen bound to haemoglobin",
+        "Dissolved sugars and haemoglobin",
+        "Water and oxygen bound to haemoglobin"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Water and mineral ions"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Xylem transports water and mineral ions from roots towards leaves.",
+        "steps": [
+          "Xylem transports water and mineral ions from roots towards leaves."
+        ],
+        "remember": "Water and mineral ions"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-043",
+        "stimulus_group": null,
+        "variant_family": "plant-transport-comparison",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3; 4.2.3.2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "11c8ed776fe4b2c957ec73afdcd554aa86e83fca5e03f246a686693e8d78903f"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "plant-transport-comparison"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-044",
+      "conceptId": "plant-transport-comparison",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "What do phloem sieve tubes mainly transport?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Mineral ions only",
+        "Haemoglobin",
+        "Bacterial chromosomes",
+        "Water only",
+        "Water vapour only",
+        "Dissolved sugars"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Dissolved sugars"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Phloem translocates dissolved sugars between sources and sinks.",
+        "steps": [
+          "Phloem translocates dissolved sugars between sources and sinks."
+        ],
+        "remember": "Dissolved sugars"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-044",
+        "stimulus_group": null,
+        "variant_family": "plant-transport-comparison",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3; 4.2.3.2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "610377d190a19cfa6e571ca6060854f22a64827ee87b19244c750da6cf4ed015"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "plant-transport-comparison"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-045",
+      "conceptId": "plant-transport-comparison",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Which statement correctly compares mature xylem vessel elements and phloem sieve tube elements?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Xylem vessel elements are dead; phloem sieve tube elements are living and supported by companion cells",
+        "Both are dead",
+        "Xylem transports sugar while phloem carries water only",
+        "Phloem sieve elements are dead and xylem vessels are living",
+        "Both are mature red blood cells",
+        "Both have hollow dead vessel elements"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Xylem vessel elements are dead; phloem sieve tube elements are living and supported by companion cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The tissues differ in structure, living status and transport role.",
+        "steps": [
+          "The tissues differ in structure, living status and transport role."
+        ],
+        "remember": "Xylem vessel elements are dead; phloem sieve tube elements are living and supported by companion cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-045",
+        "stimulus_group": null,
+        "variant_family": "plant-transport-comparison",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7e43472f67938c197a064a0e0e5f2c242be7b8afd521b938a029ad7a4bc25b2c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-phloem-cfb20290c6-concept",
+        "concept:bio-y9-b2-xylem-a2a2e0ba30-concept",
+        "family:plant-transport-comparison"
+      ],
+      "family": "plant-transport-comparison"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-046",
+      "conceptId": "Y9BIO-CELLDNA-046",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Which statement is supported by these observations?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P has exactly three times R’s respiration rate",
+        "Q cannot respire",
+        "R has more mitochondria than P",
+        "P has chloroplasts",
+        "P has three times as many mitochondria as R; Q has structures for photosynthesis",
+        "Q has no mitochondria"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P has three times as many mitochondria as R; Q has structures for photosynthesis"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_046.png",
+        "imageAlt": "Relative cell organelle counts; Cell | Mitochondria | Chloroplasts; P | 45 | 0; Q | 10 | 35; R | 15 | 0"
+      },
+      "feedback": {
+        "short": "45 ÷ 15 = 3. Counts alone cannot prove respiration rates; Q contains chloroplasts.",
+        "steps": [
+          "45 ÷ 15 = 3. Counts alone cannot prove respiration rates; Q contains chloroplasts."
+        ],
+        "remember": "P has three times as many mitochondria as R; Q has structures for photosynthesis"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-046",
+        "stimulus_group": "figure_046.png",
+        "variant_family": "Y9BIO-CELLDNA-046",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6c14c019518300bb09ba6957ef6e1ffc29aa19b3f3c8a3c3ae1d426908de97aa",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "family:Y9BIO-CELLDNA-046",
+        "stimulus:figure_046.png"
+      ],
+      "family": "Y9BIO-CELLDNA-046"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-047",
+      "conceptId": "Y9BIO-CELLDNA-047",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "If uptake per unit area is unchanged, what percentage of the intact cell’s uptake is predicted for the shortened cell?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "37.5%",
+        "6.25%",
+        "62.5%",
+        "100%",
+        "60%",
+        "160%"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "62.5%"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_047.png",
+        "imageAlt": "Model root hair cells of equal volume; Cell | Area (units²); Intact | 160; Shortened | 100"
+      },
+      "feedback": {
+        "short": "100 ÷ 160 × 100 = 62.5%. The stated assumption links area and predicted uptake.",
+        "steps": [
+          "100 ÷ 160 × 100 = 62.5%. The stated assumption links area and predicted uptake."
+        ],
+        "remember": "62.5%"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-047",
+        "stimulus_group": "figure_047.png",
+        "variant_family": "Y9BIO-CELLDNA-047",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "3663dc287aeba90316a8c622fb604750c0ffc7b315180aa8571f6a868c70ac89",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-app-adaptation-chain-concept",
+        "concept:bio-y9-b2-root-hair-extension-00a2a8da48-concept",
+        "family:Y9BIO-CELLDNA-047",
+        "stimulus:figure_047.png"
+      ],
+      "family": "Y9BIO-CELLDNA-047"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-048",
+      "conceptId": "red-cell-oxygen-adaptation",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Which explanation links both the red blood cell shape and its contents to oxygen transport?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "A cellulose wall speeds diffusion and a nucleus stores oxygen",
+        "The cell has a tail and chloroplasts",
+        "Biconcavity decreases surface area and haemoglobin releases energy",
+        "Biconcavity creates glucose and haemoglobin digests oxygen",
+        "Biconcavity aids diffusion and haemoglobin binds oxygen",
+        "A nucleus increases oxygen-carrying capacity and a cell wall aids diffusion"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Biconcavity aids diffusion and haemoglobin binds oxygen"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The shape supports exchange; haemoglobin carries oxygen.",
+        "steps": [
+          "The shape supports exchange; haemoglobin carries oxygen."
+        ],
+        "remember": "Biconcavity aids diffusion and haemoglobin binds oxygen"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-048",
+        "stimulus_group": null,
+        "variant_family": "red-cell-oxygen-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "fcc0cea45b339d1fa8e17fd53a4318d0f8b9c249ac40cb2053d4544c1c9ecf9c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:red-cell-oxygen-adaptation"
+      ],
+      "family": "red-cell-oxygen-adaptation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-049",
+      "conceptId": "Y9BIO-CELLDNA-049",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "A phloem sieve tube element lacks a nucleus but remains alive. Which nearby cell helps maintain it?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Mature xylem vessel element",
+        "Root hair cell",
+        "Red blood cell",
+        "Companion cell",
+        "Palisade mesophyll cell",
+        "A guard cell"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Companion cell"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Companion cells support the metabolism of living sieve tube elements.",
+        "steps": [
+          "Companion cells support the metabolism of living sieve tube elements."
+        ],
+        "remember": "Companion cell"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-049",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-049",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2608aac3ad6213574d839cef72a813f8cc5c40c0f09ebe06cc54b4419a126da9",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-phloem-cfb20290c6-concept",
+        "family:Y9BIO-CELLDNA-049"
+      ],
+      "family": "Y9BIO-CELLDNA-049"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-050",
+      "conceptId": "Y9BIO-CELLDNA-050",
+      "topicId": "bio-y9-b2",
+      "topic": "Cell specialisation and differentiation",
+      "format": "mc_single",
+      "prompt": "Which is the strongest direct comparison of a palisade cell and a root hair cell?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Root hair cells photosynthesise more because they have a long extension",
+        "Both cells have identical adaptations",
+        "Palisade cells transport oxygen using haemoglobin",
+        "Palisade cells absorb soil minerals whereas root hair cells absorb light",
+        "Palisade cells have many chloroplasts for photosynthesis, whereas root hair cells normally lack them and have a long extension for absorption",
+        "Both cells lack chloroplasts and have identical shapes"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Palisade cells have many chloroplasts for photosynthesis, whereas root hair cells normally lack them and have a long extension for absorption"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Comparative language links each cell's structure to its distinct function.",
+        "steps": [
+          "Comparative language links each cell's structure to its distinct function."
+        ],
+        "remember": "Palisade cells have many chloroplasts for photosynthesis, whereas root hair cells normally lack them and have a long extension for absorption"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-050",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-050",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b8ea69b667131f6af3610285d0031e52e59ee01521897c238c334c177b299966",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-palisade-link-concept",
+        "concept:bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "concept:bio-y9-b2-app-adaptation-chain-concept",
+        "concept:bio-y9-b2-root-hair-extension-00a2a8da48-concept",
+        "family:Y9BIO-CELLDNA-050"
+      ],
+      "family": "Y9BIO-CELLDNA-050"
+    }
+  ]
+}

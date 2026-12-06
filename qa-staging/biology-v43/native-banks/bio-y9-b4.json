@@ -1,0 +1,4086 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-b4",
+  "title": "Culturing microorganisms and aseptic technique — Required Practical 2",
+  "status": "disabled",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-101",
+      "conceptId": "Y9BIO-CELLDNA-101",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What is the name for the simple cell division by which bacteria reproduce?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Mitosis in a nucleus",
+        "Photosynthesis",
+        "Fertilisation",
+        "Cell differentiation",
+        "Osmosis",
+        "Binary fission"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Binary fission"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Bacteria reproduce by binary fission, not by division of a nucleus.",
+        "steps": [
+          "Bacteria reproduce by binary fission, not by division of a nucleus."
+        ],
+        "remember": "Binary fission"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-101",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-101",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "d391432f5e88fc0f37ca4cb38d2f48eb90f9a59273fe4c937fd8a049d8fec90f"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-101"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-102",
+      "conceptId": "binary-fission-DNA-distribution",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What happens to the bacterial chromosome before a normal division?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "It is separated before any replication",
+        "It disappears permanently",
+        "It is copied",
+        "It moves into a nucleus",
+        "It is replaced by a cell wall",
+        "Only a protein copy is produced"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is copied"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "DNA replication provides a copy for each daughter cell.",
+        "steps": [
+          "DNA replication provides a copy for each daughter cell."
+        ],
+        "remember": "It is copied"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-102",
+        "stimulus_group": null,
+        "variant_family": "binary-fission-DNA-distribution",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "092370bb347889b596d32d5adc6139165cbd5a2ef74d641cddabe0d15fbaf1b8",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:binary-fission-DNA-distribution"
+      ],
+      "family": "binary-fission-DNA-distribution"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-103",
+      "conceptId": "Y9BIO-CELLDNA-103",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A simplified division model begins with three cells. Each divides once, but one of the resulting cells is lost from the live count. What is the live count and why does it differ from exact doubling?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "7; the loss adds one cell.",
+        "4; each original cell produces only one cell.",
+        "6; loss does not affect the live count.",
+        "9; three cells each produce three cells.",
+        "5; one cell is no longer counted as live.",
+        "3; the starting count never changes."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "5; one cell is no longer counted as live."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Three cells each produce two, giving six; subtract the one lost cell to give five. The example separates division from net population change.",
+        "steps": [
+          "Three cells each produce two, giving six; subtract the one lost cell to give five. The example separates division from net population change."
+        ],
+        "remember": "5; one cell is no longer counted as live."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-103",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-103",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "70d5c8bb1a0cff1f15d9a93b06845ee61f8006c84a57b7b9cd4709be25b431ab",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-103"
+      ],
+      "family": "Y9BIO-CELLDNA-103"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-104",
+      "conceptId": "growth-limits-interpretation",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Why is the doubling model not a reliable prediction of indefinite population growth?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "All bacteria stop dividing after exactly two generations",
+        "Doubling is linear rather than exponential",
+        "Bacteria lose all DNA at each division",
+        "The initial population is always one",
+        "The generation time is guaranteed to remain constant forever",
+        "Resources become limited and cells can die"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Resources become limited and cells can die"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The model assumes repeated division without losses, which does not continue indefinitely.",
+        "steps": [
+          "The model assumes repeated division without losses, which does not continue indefinitely."
+        ],
+        "remember": "Resources become limited and cells can die"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-104",
+        "stimulus_group": null,
+        "variant_family": "growth-limits-interpretation",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "39ba8e4dde9d4cf958aa44dc6a17c067113bf9def5ffac1fddc9a07398681ae3",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-limits-interpretation"
+      ],
+      "family": "growth-limits-interpretation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-105",
+      "conceptId": "binary-fission-DNA-distribution",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In a simplified model, a bacterium divides but one daughter cell receives no copy of the main chromosome. Which conclusion follows?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The missing chromosome proves that the cell gained a nucleus.",
+        "The result establishes that the parent was a eukaryotic cell.",
+        "Both daughter cells must contain two full chromosomes.",
+        "The daughter without a chromosome has only inherited a larger chromosome.",
+        "The division failed to distribute the main genetic material to both daughter cells.",
+        "The daughter cells necessarily have identical genetic material."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The division failed to distribute the main genetic material to both daughter cells."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A normal binary fission model distributes copies of the main chromosome to daughter cells. A missing copy contradicts that model.",
+        "steps": [
+          "A normal binary fission model distributes copies of the main chromosome to daughter cells. A missing copy contradicts that model."
+        ],
+        "remember": "The division failed to distribute the main genetic material to both daughter cells."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-105",
+        "stimulus_group": null,
+        "variant_family": "binary-fission-DNA-distribution",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "57bbda3ce1a35ae87b34d6306c737e940ca21b0faac738ea798fb1e17be6fb13",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:binary-fission-DNA-distribution"
+      ],
+      "family": "binary-fission-DNA-distribution"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-106",
+      "conceptId": "growth-exponential-model",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A population doubles at every complete generation. What makes this exponential rather than linear?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The population never changes",
+        "The same fixed number is added each generation",
+        "The number added per generation increases as the population grows",
+        "The count doubles only at the first generation",
+        "The number added is independent of population size",
+        "The number added always falls"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The number added per generation increases as the population grows"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Doubling acts on the entire current population.",
+        "steps": [
+          "Doubling acts on the entire current population."
+        ],
+        "remember": "The number added per generation increases as the population grows"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-106",
+        "stimulus_group": null,
+        "variant_family": "growth-exponential-model",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "61126ed802a6ca04d320420aab52bb73bf68fbb773d5b7086cde65a15e3b27c5",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-exponential-model"
+      ],
+      "family": "growth-exponential-model"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-107",
+      "conceptId": "growth-exponential-model",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Two students predict bacterial population using 2^n and 2n. Why does the first expression fit one starting bacterium?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Repeated doubling multiplies by two each generation",
+        "The population is multiplied by n once",
+        "The starting population is always zero",
+        "Each generation adds two bacteria",
+        "The population has two nuclei",
+        "The count increases by a constant one each generation"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Repeated doubling multiplies by two each generation"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The expression 2^n represents repeated multiplication.",
+        "steps": [
+          "The expression 2^n represents repeated multiplication."
+        ],
+        "remember": "Repeated doubling multiplies by two each generation"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-107",
+        "stimulus_group": null,
+        "variant_family": "growth-exponential-model",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "045f22d09f3106febeae86ecdf6832ab24f79d77fe24d835577f73bf891faa6f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-exponential-model"
+      ],
+      "family": "growth-exponential-model"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-108",
+      "conceptId": "Y9BIO-CELLDNA-108",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A model predicts 512 cells but only 350 live cells are observed. Which interpretation is justified?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Some model assumptions may not hold; the count alone does not establish the cause",
+        "The cells cannot contain DNA",
+        "The difference proves the exact division interval",
+        "Exactly 162 cells must have died and no other explanation is possible",
+        "The observed count proves the starting value was zero",
+        "The arithmetic rule of doubling is false"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Some model assumptions may not hold; the count alone does not establish the cause"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Slower division, cell death or measurement differences could explain the discrepancy.",
+        "steps": [
+          "Slower division, cell death or measurement differences could explain the discrepancy."
+        ],
+        "remember": "Some model assumptions may not hold; the count alone does not establish the cause"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-108",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-108",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "58abd3d681b1bdf01a03acfdbc419aac11d3a2dc37bac48adc4aecc146dea43b",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-108"
+      ],
+      "family": "Y9BIO-CELLDNA-108"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-109",
+      "conceptId": "Y9BIO-CELLDNA-109",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "At which time point is the proportional shortfall from the model largest?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "A",
+        "D",
+        "B",
+        "C",
+        "A and B",
+        "C and D equally"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "D"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_109.png",
+        "imageAlt": "Hypothetical live-cell counts; Time point | Model count | Observed count; A | 16 | 16; B | 32 | 32; C | 64 | 48; D | 128 | 72"
+      },
+      "feedback": {
+        "short": "C: (64−48)/64 = 25%; D: (128−72)/128 = 43.75%. A and B have no shortfall.",
+        "steps": [
+          "C: (64−48)/64 = 25%; D: (128−72)/128 = 43.75%. A and B have no shortfall."
+        ],
+        "remember": "D"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-109",
+        "stimulus_group": "figure_109.png",
+        "variant_family": "Y9BIO-CELLDNA-109",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "5454116a1f3db0699e686cdb29e84410b0908d53075d1b17b379a651a3fc618b",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-109",
+        "stimulus:figure_109.png"
+      ],
+      "family": "Y9BIO-CELLDNA-109"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-110",
+      "conceptId": "doubling-relative-population",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In a simplified doubling model, population A starts at 4 cells and B starts at 16 cells. Both follow the same number of complete generations without losses. A reaches 128 cells. What is B’s final count?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "1,024 cells",
+        "512 cells",
+        "256 cells",
+        "32 cells",
+        "128 cells",
+        "2,048 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "512 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A grows by 128/4 = 32 times. B has the same multiplier: 16 × 32 = 512.",
+        "steps": [
+          "A grows by 128/4 = 32 times. B has the same multiplier: 16 × 32 = 512."
+        ],
+        "remember": "512 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-110",
+        "stimulus_group": null,
+        "variant_family": "doubling-relative-population",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "83504be472a1d4ba03033acd43e12a31173f1ba1d369138a2309ab64c39872b9",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-relative-population"
+      ],
+      "family": "doubling-relative-population"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-111",
+      "conceptId": "doubling-time",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In an abstract doubling model, the initial count is 3. There are 30 time units per generation and 150 time units elapse. Assuming synchronised complete generations and no losses, what is the final count?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "48 cells",
+        "192 cells",
+        "96 cells",
+        "15 cells",
+        "35 cells",
+        "8 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "96 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Number of generations = 150 ÷ 30 = 5. Final count = 3 × 2^5 = 96.",
+        "steps": [
+          "Number of generations = 150 ÷ 30 = 5. Final count = 3 × 2^5 = 96."
+        ],
+        "remember": "96 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-111",
+        "stimulus_group": null,
+        "variant_family": "doubling-time",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "0ef5060e1774ae5c03deb63b69cbeef562b3e14f571cd1b46b18572dd2260c60",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-time"
+      ],
+      "family": "doubling-time"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-112",
+      "conceptId": "doubling-time",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In an abstract doubling model, the initial count is 5. There are 30 time units per generation and 120 time units elapse. Assuming synchronised complete generations and no losses, what is the final count?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "80 cells",
+        "160 cells",
+        "21 cells",
+        "9 cells",
+        "20 cells",
+        "40 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "80 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Number of generations = 120 ÷ 30 = 4. Final count = 5 × 2^4 = 80.",
+        "steps": [
+          "Number of generations = 120 ÷ 30 = 4. Final count = 5 × 2^4 = 80."
+        ],
+        "remember": "80 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-112",
+        "stimulus_group": null,
+        "variant_family": "doubling-time",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "aa86c6f90019e4d0fba04ed8374d84031eae9e65016db5a46b3084e00e6434a3",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-time"
+      ],
+      "family": "doubling-time"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-113",
+      "conceptId": "doubling-time",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In an abstract doubling model, the initial count is 8. There are 30 time units per generation and 180 time units elapse. Assuming synchronised complete generations and no losses, what is the final count?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "512 cells",
+        "14 cells",
+        "48 cells",
+        "1,024 cells",
+        "72 cells",
+        "256 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "512 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Number of generations = 180 ÷ 30 = 6. Final count = 8 × 2^6 = 512.",
+        "steps": [
+          "Number of generations = 180 ÷ 30 = 6. Final count = 8 × 2^6 = 512."
+        ],
+        "remember": "512 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-113",
+        "stimulus_group": null,
+        "variant_family": "doubling-time",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c40c6cbf3761e418a81d128d9b69827758f6026f4dd2d95b29c2f9a9ba5323dc",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-time"
+      ],
+      "family": "doubling-time"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-114",
+      "conceptId": "doubling-time",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In an abstract doubling model, the initial count is 12. There are 30 time units per generation and 90 time units elapse. Assuming synchronised complete generations and no losses, what is the final count?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "20 cells",
+        "192 cells",
+        "36 cells",
+        "15 cells",
+        "96 cells",
+        "48 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "96 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Number of generations = 90 ÷ 30 = 3. Final count = 12 × 2^3 = 96.",
+        "steps": [
+          "Number of generations = 90 ÷ 30 = 3. Final count = 12 × 2^3 = 96."
+        ],
+        "remember": "96 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-114",
+        "stimulus_group": null,
+        "variant_family": "doubling-time",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ca5a0a6e8fccf0a4b490d31b03586d8164ac2534bfccd17af1e6717678f1621e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-time"
+      ],
+      "family": "doubling-time"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-115",
+      "conceptId": "doubling-time",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "In an abstract doubling model, the initial count is 2. There are 30 time units per generation and 210 time units elapse. Assuming synchronised complete generations and no losses, what is the final count?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "9 cells",
+        "14 cells",
+        "256 cells",
+        "512 cells",
+        "130 cells",
+        "128 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "256 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Number of generations = 210 ÷ 30 = 7. Final count = 2 × 2^7 = 256.",
+        "steps": [
+          "Number of generations = 210 ÷ 30 = 7. Final count = 2 × 2^7 = 256."
+        ],
+        "remember": "256 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-115",
+        "stimulus_group": null,
+        "variant_family": "doubling-time",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "05d13420a26086bf2321405193dd0810d6bdf9171f1159bd09aff11586aabb5a",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-time"
+      ],
+      "family": "doubling-time"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-116",
+      "conceptId": "doubling-net-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A mathematical model starts with 4 bacteria and doubles for 4 complete generations with no deaths. By how many cells has the population increased?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "64 cells",
+        "32 cells",
+        "4 cells",
+        "16 cells",
+        "56 cells",
+        "60 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "60 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Final = 4 × 2^4 = 64; increase = final − initial = 60.",
+        "steps": [
+          "Final = 4 × 2^4 = 64; increase = final − initial = 60."
+        ],
+        "remember": "60 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-116",
+        "stimulus_group": null,
+        "variant_family": "doubling-net-increase",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "4a2d8f6e8f660f512d06faa49ae4a1e78493274946c4ba6a1b976904b2add3b7",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-net-increase"
+      ],
+      "family": "doubling-net-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-117",
+      "conceptId": "doubling-net-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A mathematical model starts with 7 bacteria and doubles for 5 complete generations with no deaths. By how many cells has the population increased?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "210 cells",
+        "112 cells",
+        "224 cells",
+        "217 cells",
+        "35 cells",
+        "231 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "217 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Final = 7 × 2^5 = 224; increase = final − initial = 217.",
+        "steps": [
+          "Final = 7 × 2^5 = 224; increase = final − initial = 217."
+        ],
+        "remember": "217 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-117",
+        "stimulus_group": null,
+        "variant_family": "doubling-net-increase",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7fbedb505233cf53755ae1ad3ea943416b738b344ea515b6d0f76aa4fee91cea",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-net-increase"
+      ],
+      "family": "doubling-net-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-118",
+      "conceptId": "doubling-net-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A mathematical model starts with 6 bacteria and doubles for 3 complete generations with no deaths. By how many cells has the population increased?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "36 cells",
+        "48 cells",
+        "24 cells",
+        "42 cells",
+        "18 cells",
+        "54 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "42 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Final = 6 × 2^3 = 48; increase = final − initial = 42.",
+        "steps": [
+          "Final = 6 × 2^3 = 48; increase = final − initial = 42."
+        ],
+        "remember": "42 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-118",
+        "stimulus_group": null,
+        "variant_family": "doubling-net-increase",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ad261917fc39fb4859f999166c2ed3eff77007717858f77d9d8fbfcdc40c2536",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-net-increase"
+      ],
+      "family": "doubling-net-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-119",
+      "conceptId": "doubling-net-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A mathematical model starts with 9 bacteria and doubles for 6 complete generations with no deaths. By how many cells has the population increased?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "54 cells",
+        "576 cells",
+        "558 cells",
+        "288 cells",
+        "585 cells",
+        "567 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "567 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Final = 9 × 2^6 = 576; increase = final − initial = 567.",
+        "steps": [
+          "Final = 9 × 2^6 = 576; increase = final − initial = 567."
+        ],
+        "remember": "567 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-119",
+        "stimulus_group": null,
+        "variant_family": "doubling-net-increase",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7ae25cfa112aba8bec9e91e0794e86a3198c9e8e9c41bdeff0033e0736286622",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-net-increase"
+      ],
+      "family": "doubling-net-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-120",
+      "conceptId": "doubling-net-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A mathematical model starts with 10 bacteria and doubles for 7 complete generations with no deaths. By how many cells has the population increased?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "640 cells",
+        "1,270 cells",
+        "1,280 cells",
+        "1,260 cells",
+        "1,290 cells",
+        "70 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1,270 cells"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Final = 10 × 2^7 = 1280; increase = final − initial = 1270.",
+        "steps": [
+          "Final = 10 × 2^7 = 1280; increase = final − initial = 1270."
+        ],
+        "remember": "1,270 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-120",
+        "stimulus_group": null,
+        "variant_family": "doubling-net-increase",
+        "school_source": "AP1 feedback - cells, slide 9",
+        "syllabus_ref": "AQA 8461 4.1.1.6",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "1037ebe45644f40a2858424ea3add0c29cf36f4f666ea0a6da182227077b58f4",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-binary-growth-concept",
+        "family:doubling-net-increase"
+      ],
+      "family": "doubling-net-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-121",
+      "conceptId": "growth-limits-interpretation",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph of a hypothetical closed population (no cells enter or leave). After the maximum, which interpretation is best supported?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The count falls from 80,000 to 50,000; no cells can be dividing.",
+        "The count falls from 80,000 to 30,000; all cells die.",
+        "The count falls from 80,000 to 50,000; the graph proves a specific toxin is present.",
+        "The count rises from 50,000 to 80,000; new cells exceed deaths.",
+        "The count falls from 80,000 to 50,000; deaths exceed new cells, possibly because resources become limited.",
+        "The count remains at 80,000; division and death balance throughout."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The count falls from 80,000 to 50,000; deaths exceed new cells, possibly because resources become limited."
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_1.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 20), (12, 80), (16, 80), (20, 80), (24, 50). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "The plateau is 80 thousand and the final value is 50 thousand. In the usual closed-population model, a decline means deaths exceed new cells; limited resources are a possible cause, not proven by the graph.",
+        "steps": [
+          "The plateau is 80 thousand and the final value is 50 thousand. In the usual closed-population model, a decline means deaths exceed new cells; limited resources are a possible cause, not proven by the graph."
+        ],
+        "remember": "The count falls from 80,000 to 50,000; deaths exceed new cells, possibly because resources become limited."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-121",
+        "stimulus_group": "growth_1.png",
+        "variant_family": "growth-limits-interpretation",
+        "school_source": "AP1 feedback - cells, slides 10–12; original hypothetical graph, not measured school data",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6ce5dd5e6b5aefc3c7df256b7e492462a0084a6eb8bfd245b507135513f6ff31",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-limits-interpretation",
+        "stimulus:growth_1.png"
+      ],
+      "family": "growth-limits-interpretation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-122",
+      "conceptId": "growth-percent-loss",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What percentage of the population at hour 20 has been lost by hour 24?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "30 %",
+        "3.75 %",
+        "60 %",
+        "62.5 %",
+        "37.5 %",
+        "150 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "37.5 %"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_1.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 20), (12, 80), (16, 80), (20, 80), (24, 50). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Percentage decrease = (80 − 50) ÷ 80 × 100 = 37.5%. The starting value is the denominator.",
+        "steps": [
+          "Percentage decrease = (80 − 50) ÷ 80 × 100 = 37.5%. The starting value is the denominator."
+        ],
+        "remember": "37.5 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-122",
+        "stimulus_group": "growth_1.png",
+        "variant_family": "growth-percent-loss",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "736da3268a6760173f1855271ad3fccd9d7284e458ba6837e0a064751f4bbd69",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-percent-loss",
+        "stimulus:growth_1.png"
+      ],
+      "family": "growth-percent-loss"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-123",
+      "conceptId": "growth-plateau",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. During which complete interval is the population highest and constant?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "0–4 hours",
+        "4–8 hours",
+        "12–20 hours",
+        "20–24 hours",
+        "4–12 hours",
+        "8–12 hours"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "12–20 hours"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_1.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 20), (12, 80), (16, 80), (20, 80), (24, 50). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "The maximum is 80 thousand; it is constant from hour 12 to hour 20.",
+        "steps": [
+          "The maximum is 80 thousand; it is constant from hour 12 to hour 20."
+        ],
+        "remember": "12–20 hours"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-123",
+        "stimulus_group": "growth_1.png",
+        "variant_family": "growth-plateau",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b56c21f2ffe9c0ab6344f48ce1c9112a1a3c75a6fe226bc0f933208771ba9106",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-plateau",
+        "stimulus:growth_1.png"
+      ],
+      "family": "growth-plateau"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-124",
+      "conceptId": "growth-mean-rate",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Calculate the mean rate of population change between hour 20 and hour 24.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "7,500 cells/h",
+        "-7.5 cells/h",
+        "-7,500 cells/h",
+        "-30,000 cells/h",
+        "-75,000 cells/h",
+        "-1,875 cells/h"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "-7,500 cells/h"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_1.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 20), (12, 80), (16, 80), (20, 80), (24, 50). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Change = (50 − 80) × 1000 cells over 4 h; rate = -7500 cells per hour. The negative sign denotes decrease.",
+        "steps": [
+          "Change = (50 − 80) × 1000 cells over 4 h; rate = -7500 cells per hour. The negative sign denotes decrease."
+        ],
+        "remember": "-7,500 cells/h"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-124",
+        "stimulus_group": "growth_1.png",
+        "variant_family": "growth-mean-rate",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "158a97bc9ac6524d51afffc5b3bc9fd7b200c9b17e6fab8a5e15353574863612",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-mean-rate",
+        "stimulus:growth_1.png"
+      ],
+      "family": "growth-mean-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-125",
+      "conceptId": "growth-decline-interpretation",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Which comparison of hours 8–12 and 20–24 is correct, without assuming a specific cause?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The live count falls by 90,000 in the first interval and rises by 30,000 in the second.",
+        "The live count rises by 90,000 in the first interval and falls by 90,000 in the second.",
+        "The live count rises by 30,000 in the first interval and falls by 90,000 in the second.",
+        "The live count rises by 90,000 in the first interval and falls by 30,000 because a specific toxin is proven to be present.",
+        "The live count rises by 90,000 in the first interval and falls by 30,000 in the second.",
+        "The live count rises by 120,000 in the first interval and falls by 90,000 in the second."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The live count rises by 90,000 in the first interval and falls by 30,000 in the second."
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_2.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 30), (12, 120), (16, 120), (20, 120), (24, 90). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "From the graph: (120 − 30) × 1,000 = 90,000 increase; (120 − 90) × 1,000 = 30,000 decrease. The graph alone cannot establish a cause.",
+        "steps": [
+          "From the graph: (120 − 30) × 1,000 = 90,000 increase; (120 − 90) × 1,000 = 30,000 decrease. The graph alone cannot establish a cause."
+        ],
+        "remember": "The live count rises by 90,000 in the first interval and falls by 30,000 in the second."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-125",
+        "stimulus_group": "growth_2.png",
+        "variant_family": "growth-decline-interpretation",
+        "school_source": "AP1 feedback - cells, slides 10–12; original hypothetical graph, not measured school data",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "21572f38d25342912759fcbd5a0b55d1ffbb7c070a88999cb78abd6e9fa6aa3e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-decline-interpretation",
+        "stimulus:growth_2.png"
+      ],
+      "family": "growth-decline-interpretation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-126",
+      "conceptId": "growth-percent-loss",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What percentage of the population at hour 20 has been lost by hour 24?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "133.3 %",
+        "25 %",
+        "30 %",
+        "75 %",
+        "33.3 %",
+        "2.5 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "25 %"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_2.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 30), (12, 120), (16, 120), (20, 120), (24, 90). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Percentage decrease = (120 − 90) ÷ 120 × 100 = 25%. The starting value is the denominator.",
+        "steps": [
+          "Percentage decrease = (120 − 90) ÷ 120 × 100 = 25%. The starting value is the denominator."
+        ],
+        "remember": "25 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-126",
+        "stimulus_group": "growth_2.png",
+        "variant_family": "growth-percent-loss",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "0249ec2469be51062c08bfcb96ce25eeb2e2375d13992657274cfda76701a5bf",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-percent-loss",
+        "stimulus:growth_2.png"
+      ],
+      "family": "growth-percent-loss"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-127",
+      "conceptId": "growth-initial-count",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A student says there are no live cells during the first four hours. Which observation contradicts this?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The population is 5,000 only at 12 hours",
+        "The population is zero at both 0 and 4 hours",
+        "The population is 120,000 at 12 hours",
+        "The final population is 90,000",
+        "The graph has labelled axes",
+        "The population is 5,000 at both 0 and 4 hours"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The population is 5,000 at both 0 and 4 hours"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_2.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 30), (12, 120), (16, 120), (20, 120), (24, 90). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "The first two plotted counts are 5 thousand, not zero.",
+        "steps": [
+          "The first two plotted counts are 5 thousand, not zero."
+        ],
+        "remember": "The population is 5,000 at both 0 and 4 hours"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-127",
+        "stimulus_group": "growth_2.png",
+        "variant_family": "growth-initial-count",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "96379d39ef3675be9da1d310d1389333c88d9103a108d86c4d618b78f12ffd19",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-initial-count",
+        "stimulus:growth_2.png"
+      ],
+      "family": "growth-initial-count"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-128",
+      "conceptId": "growth-mean-rate",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Calculate the mean rate of population change between hour 20 and hour 24.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "-75,000 cells/h",
+        "7,500 cells/h",
+        "-7.5 cells/h",
+        "-30,000 cells/h",
+        "-1,875 cells/h",
+        "-7,500 cells/h"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "-7,500 cells/h"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_2.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 30), (12, 120), (16, 120), (20, 120), (24, 90). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Change = (90 − 120) × 1000 cells over 4 h; rate = -7500 cells per hour. The negative sign denotes decrease.",
+        "steps": [
+          "Change = (90 − 120) × 1000 cells over 4 h; rate = -7500 cells per hour. The negative sign denotes decrease."
+        ],
+        "remember": "-7,500 cells/h"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-128",
+        "stimulus_group": "growth_2.png",
+        "variant_family": "growth-mean-rate",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7bb52b1cd9a5f40aa785333a53a7b28db433d1f17decc886a5a9622b74662167",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-mean-rate",
+        "stimulus:growth_2.png"
+      ],
+      "family": "growth-mean-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-129",
+      "conceptId": "growth-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What is the increase in live cell count from hour 8 to hour 12?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "120,000 cells",
+        "160,000 cells",
+        "12,000 cells",
+        "200,000 cells",
+        "40,000 cells",
+        "120 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "120,000 cells"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_3.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 40), (12, 160), (16, 160), (20, 160), (24, 100). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "At 8 h: 40 thousand; at 12 h: 160 thousand. Difference = 120 thousand = 120,000 cells.",
+        "steps": [
+          "At 8 h: 40 thousand; at 12 h: 160 thousand. Difference = 120 thousand = 120,000 cells."
+        ],
+        "remember": "120,000 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-129",
+        "stimulus_group": "growth_3.png",
+        "variant_family": "growth-increase",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f659966b0ae0033192869acd9cc3c1f41d4b0f04382ead7b70ca225045e70898",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-increase",
+        "stimulus:growth_3.png"
+      ],
+      "family": "growth-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-130",
+      "conceptId": "growth-percent-loss",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What percentage of the population at hour 20 has been lost by hour 24?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "6 %",
+        "160 %",
+        "62.5 %",
+        "37.5 %",
+        "3.75 %",
+        "60 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "37.5 %"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_3.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 40), (12, 160), (16, 160), (20, 160), (24, 100). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Percentage decrease = (160 − 100) ÷ 160 × 100 = 37.5%. The starting value is the denominator.",
+        "steps": [
+          "Percentage decrease = (160 − 100) ÷ 160 × 100 = 37.5%. The starting value is the denominator."
+        ],
+        "remember": "37.5 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-130",
+        "stimulus_group": "growth_3.png",
+        "variant_family": "growth-percent-loss",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ec3b7664014788e6b0a0b15ee5276815eb1bdc6754eb8bbdedf90d021ba3b0e4",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-percent-loss",
+        "stimulus:growth_3.png"
+      ],
+      "family": "growth-percent-loss"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-131",
+      "conceptId": "growth-plateau",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Which interval supports the claim that the net change in the live population was zero while at its highest recorded value?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "12–20 hours",
+        "20–24 hours",
+        "0–4 hours",
+        "4–12 hours",
+        "8–12 hours",
+        "4–8 hours"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "12–20 hours"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_3.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 40), (12, 160), (16, 160), (20, 160), (24, 100). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "At hours 12, 16 and 20 the graph remains at 160,000 live cells. Net zero change does not imply that no cells divide.",
+        "steps": [
+          "At hours 12, 16 and 20 the graph remains at 160,000 live cells. Net zero change does not imply that no cells divide."
+        ],
+        "remember": "12–20 hours"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-131",
+        "stimulus_group": "growth_3.png",
+        "variant_family": "growth-plateau",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "94f088f2b02b08e233f0e1add4ce79be279090f1ed615b9feaeb46441c65320e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-plateau",
+        "stimulus:growth_3.png"
+      ],
+      "family": "growth-plateau"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-132",
+      "conceptId": "growth-mean-rate",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Calculate the mean rate of population change between hour 20 and hour 24.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "15,000 cells/h",
+        "-60,000 cells/h",
+        "-150,000 cells/h",
+        "-15,000 cells/h",
+        "-15 cells/h",
+        "-3,750 cells/h"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "-15,000 cells/h"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_3.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 40), (12, 160), (16, 160), (20, 160), (24, 100). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Change = (100 − 160) × 1000 cells over 4 h; rate = -15000 cells per hour. The negative sign denotes decrease.",
+        "steps": [
+          "Change = (100 − 160) × 1000 cells over 4 h; rate = -15000 cells per hour. The negative sign denotes decrease."
+        ],
+        "remember": "-15,000 cells/h"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-132",
+        "stimulus_group": "growth_3.png",
+        "variant_family": "growth-mean-rate",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f814b5fcb4e47df47b794f18fbc3639d0d2da814e6d156ab88bc1b44ff7e9e57",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-mean-rate",
+        "stimulus:growth_3.png"
+      ],
+      "family": "growth-mean-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-133",
+      "conceptId": "growth-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What is the increase in live cell count from hour 8 to hour 12?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "15,000 cells",
+        "150,000 cells",
+        "50,000 cells",
+        "200,000 cells",
+        "250,000 cells",
+        "150 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "150,000 cells"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_4.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 50), (12, 200), (16, 200), (20, 200), (24, 120). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "At 8 h: 50 thousand; at 12 h: 200 thousand. Difference = 150 thousand = 150,000 cells.",
+        "steps": [
+          "At 8 h: 50 thousand; at 12 h: 200 thousand. Difference = 150 thousand = 150,000 cells."
+        ],
+        "remember": "150,000 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-133",
+        "stimulus_group": "growth_4.png",
+        "variant_family": "growth-increase",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "772a0ef6f2e3a7fce178eda1ab156b2213d778e8f031971e7e6da584e24c5fe8",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-increase",
+        "stimulus:growth_4.png"
+      ],
+      "family": "growth-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-134",
+      "conceptId": "growth-percent-loss",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What percentage of the population at hour 20 has been lost by hour 24?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "80 %",
+        "40 %",
+        "4 %",
+        "60 %",
+        "166.7 %",
+        "66.7 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "40 %"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_4.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 50), (12, 200), (16, 200), (20, 200), (24, 120). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Percentage decrease = (200 − 120) ÷ 200 × 100 = 40%. The starting value is the denominator.",
+        "steps": [
+          "Percentage decrease = (200 − 120) ÷ 200 × 100 = 40%. The starting value is the denominator."
+        ],
+        "remember": "40 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-134",
+        "stimulus_group": "growth_4.png",
+        "variant_family": "growth-percent-loss",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ebeb7c546ea7942fb3a203ffbb025eff2bcbbead4d0a280c9e4e9969f95a241d",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-percent-loss",
+        "stimulus:growth_4.png"
+      ],
+      "family": "growth-percent-loss"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-135",
+      "conceptId": "growth-description",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which statement describes the population in the first 12 hours using evidence from the graph?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "It is zero for 4 h then rises to 200 cells",
+        "It remains constant at 200,000 for all 12 h",
+        "It falls to 50,000 by 8 h",
+        "It rises steadily from 200,000 to 240,000",
+        "It is 5,000 from 0 to 4 h, then rises to 200,000 by 12 h",
+        "It remains at 50,000 from hour 0 to hour 12"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is 5,000 from 0 to 4 h, then rises to 200,000 by 12 h"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_4.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 50), (12, 200), (16, 200), (20, 200), (24, 120). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Read both the time and the vertical-axis units: 5 thousand initially, 200 thousand by 12 h.",
+        "steps": [
+          "Read both the time and the vertical-axis units: 5 thousand initially, 200 thousand by 12 h."
+        ],
+        "remember": "It is 5,000 from 0 to 4 h, then rises to 200,000 by 12 h"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-135",
+        "stimulus_group": "growth_4.png",
+        "variant_family": "growth-description",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "36a9c7786d953304c31248fcdfae6232a08e33895bac1b66bf26056e3aaba0d5",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-description",
+        "stimulus:growth_4.png"
+      ],
+      "family": "growth-description"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-136",
+      "conceptId": "growth-mean-rate",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Calculate the mean rate of population change between hour 20 and hour 24.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "-200,000 cells/h",
+        "20,000 cells/h",
+        "-5,000 cells/h",
+        "-80,000 cells/h",
+        "-20 cells/h",
+        "-20,000 cells/h"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "-20,000 cells/h"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_4.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 50), (12, 200), (16, 200), (20, 200), (24, 120). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Change = (120 − 200) × 1000 cells over 4 h; rate = -20000 cells per hour. The negative sign denotes decrease.",
+        "steps": [
+          "Change = (120 − 200) × 1000 cells over 4 h; rate = -20000 cells per hour. The negative sign denotes decrease."
+        ],
+        "remember": "-20,000 cells/h"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-136",
+        "stimulus_group": "growth_4.png",
+        "variant_family": "growth-mean-rate",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7dea57e537c1ae1aed6067bce12947bc1c93b0dfc65e8210f6700a942406c161",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-mean-rate",
+        "stimulus:growth_4.png"
+      ],
+      "family": "growth-mean-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-137",
+      "conceptId": "growth-increase",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What is the increase in live cell count from hour 8 to hour 12?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "300,000 cells",
+        "180,000 cells",
+        "18,000 cells",
+        "240,000 cells",
+        "60,000 cells",
+        "180 cells"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "180,000 cells"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_5.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 60), (12, 240), (16, 240), (20, 240), (24, 180). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "At 8 h: 60 thousand; at 12 h: 240 thousand. Difference = 180 thousand = 180,000 cells.",
+        "steps": [
+          "At 8 h: 60 thousand; at 12 h: 240 thousand. Difference = 180 thousand = 180,000 cells."
+        ],
+        "remember": "180,000 cells"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-137",
+        "stimulus_group": "growth_5.png",
+        "variant_family": "growth-increase",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "13ff18b5c65d3739dfcaeecbb466741a4e5efaa1216d6e7e225248b2a777dbc0",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-increase",
+        "stimulus:growth_5.png"
+      ],
+      "family": "growth-increase"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-138",
+      "conceptId": "growth-percent-loss",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. What percentage of the population at hour 20 has been lost by hour 24?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "25 %",
+        "75 %",
+        "2.5 %",
+        "33.3333 %",
+        "60 %",
+        "133.3333 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "25 %"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_5.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 60), (12, 240), (16, 240), (20, 240), (24, 180). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Percentage decrease = (240 − 180) ÷ 240 × 100 = 25%. The starting value is the denominator.",
+        "steps": [
+          "Percentage decrease = (240 − 180) ÷ 240 × 100 = 25%. The starting value is the denominator."
+        ],
+        "remember": "25 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-138",
+        "stimulus_group": "growth_5.png",
+        "variant_family": "growth-percent-loss",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "14b1a247463629fa3211dd946d035d9054672cff93513abd3d68cfc1335436ce",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-percent-loss",
+        "stimulus:growth_5.png"
+      ],
+      "family": "growth-percent-loss"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-139",
+      "conceptId": "growth-interpretation",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Which statement correctly describes the change after hour 20 and avoids inferring a cause?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "All cells die by hour 24",
+        "The live count rises by 60,000",
+        "The live count decreases by 180,000; the cause is known",
+        "The live count decreases by 240,000",
+        "The live count falls by 25 cells",
+        "The live count decreases by 60,000; the cause is not established"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The live count decreases by 60,000; the cause is not established"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_5.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 60), (12, 240), (16, 240), (20, 240), (24, 180). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "240,000 − 180,000 = 60,000. The graph alone cannot determine the cause.",
+        "steps": [
+          "240,000 − 180,000 = 60,000. The graph alone cannot determine the cause."
+        ],
+        "remember": "The live count decreases by 60,000; the cause is not established"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-139",
+        "stimulus_group": "growth_5.png",
+        "variant_family": "growth-interpretation",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "880ee631bdd843cf50ae5d91498ac077cf10858069206b0fee7aa874fd669db3",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-interpretation",
+        "stimulus:growth_5.png"
+      ],
+      "family": "growth-interpretation"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-140",
+      "conceptId": "growth-mean-rate",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the graph. Calculate the mean rate of population change between hour 20 and hour 24.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "15,000 cells/h",
+        "-15 cells/h",
+        "-60,000 cells/h",
+        "-150,000 cells/h",
+        "-15,000 cells/h",
+        "-3,750 cells/h"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "-15,000 cells/h"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/growth_5.png",
+        "imageAlt": "Line graph. Horizontal axis time in hours; vertical axis live cells in thousands. Plotted values (hour, thousands of cells): (0, 5), (4, 5), (8, 60), (12, 240), (16, 240), (20, 240), (24, 180). Points joined by straight lines."
+      },
+      "feedback": {
+        "short": "Change = (180 − 240) × 1000 cells over 4 h; rate = -15000 cells per hour. The negative sign denotes decrease.",
+        "steps": [
+          "Change = (180 − 240) × 1000 cells over 4 h; rate = -15000 cells per hour. The negative sign denotes decrease."
+        ],
+        "remember": "-15,000 cells/h"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-140",
+        "stimulus_group": "growth_5.png",
+        "variant_family": "growth-mean-rate",
+        "school_source": "AP1 feedback - cells, slides 10–12",
+        "syllabus_ref": "AQA 8461 4.1.1.6; working scientifically",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "28882e618616d13beeb17401bd9b84355d818a144f0f36ed2ffe529dace0fe28",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:growth-mean-rate",
+        "stimulus:growth_5.png"
+      ],
+      "family": "growth-mean-rate"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-141",
+      "conceptId": "Y9BIO-CELLDNA-141",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What does contamination mean in a school microbiology investigation?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "The intended microorganism alone is present",
+        "A sample is measured repeatedly",
+        "Unwanted microorganisms are present in the sample or culture",
+        "The removal of all cells",
+        "The presence of any microscope",
+        "The measurement of cell size"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Unwanted microorganisms are present in the sample or culture"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Contamination introduces unwanted organisms, which may affect safety and validity.",
+        "steps": [
+          "Contamination introduces unwanted organisms, which may affect safety and validity."
+        ],
+        "remember": "Unwanted microorganisms are present in the sample or culture"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-141",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-141",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "10c7aa180cff62b1968fdf95eae6950bf5d21aa6b508765f84fcb1ff7df1a047"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-141"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-142",
+      "conceptId": "Y9BIO-CELLDNA-142",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What is the purpose of aseptic technique?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "To ensure all observations have the same numerical value",
+        "To remove the need for a negative control",
+        "To minimise contamination and exposure to microorganisms",
+        "To guarantee that every microorganism is harmless",
+        "To increase the size of a nucleus",
+        "To make all cells photosynthesise"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "To minimise contamination and exposure to microorganisms"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Aseptic technique reduces unwanted transfer and exposure; it cannot guarantee zero risk.",
+        "steps": [
+          "Aseptic technique reduces unwanted transfer and exposure; it cannot guarantee zero risk."
+        ],
+        "remember": "To minimise contamination and exposure to microorganisms"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-142",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-142",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "96afd8948cde02f51d644bfb1dce9cde4674c96c51bc6c3282e9cea5b8e1f830"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-142"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-143",
+      "conceptId": "Y9BIO-CELLDNA-143",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Why are sterile materials important in an investigation of microorganisms?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "They remove every need for safety precautions",
+        "They guarantee every result is correct",
+        "They identify the species by themselves",
+        "They eliminate the need for controls",
+        "They increase microscope magnification",
+        "They reduce the chance that observed growth comes from unintended organisms"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "They reduce the chance that observed growth comes from unintended organisms"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Unwanted organisms can confound results, so sterile materials help maintain validity.",
+        "steps": [
+          "Unwanted organisms can confound results, so sterile materials help maintain validity."
+        ],
+        "remember": "They reduce the chance that observed growth comes from unintended organisms"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-143",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-143",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ea71391c88b7a866c49b1b37f9d04966be5b33bade51d97f48c2d477a8d970c4",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-sterile-334447377c-concept",
+        "family:Y9BIO-CELLDNA-143"
+      ],
+      "family": "Y9BIO-CELLDNA-143"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-144",
+      "conceptId": "Y9BIO-CELLDNA-144",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What is the function of nutrient agar?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "It is a nutrient-free support designed to prevent growth",
+        "It is a microscope lens",
+        "It contains no nutrients by definition",
+        "It is solely a stain for nuclei",
+        "It is a chromosome stain",
+        "It provides a solid medium containing nutrients"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It provides a solid medium containing nutrients"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Nutrient agar is a nutrient-containing gel medium; it is not simply a stain.",
+        "steps": [
+          "Nutrient agar is a nutrient-containing gel medium; it is not simply a stain."
+        ],
+        "remember": "It provides a solid medium containing nutrients"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-144",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-144",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b52943a9d7eab3c128cf94d0d731c5754fb6e72a77b26afe86cb2a5d3b826074"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-144"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-145",
+      "conceptId": "Y9BIO-CELLDNA-145",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What is the purpose of an inoculating loop in school practical terminology?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "To transfer a small sample under supervised aseptic conditions",
+        "To identify a species by colour",
+        "To measure magnification",
+        "To cut a chromosome",
+        "To count cells under a microscope",
+        "To measure the temperature of a sample"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "To transfer a small sample under supervised aseptic conditions"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "An inoculating loop is a transfer tool; its use requires teacher supervision.",
+        "steps": [
+          "An inoculating loop is a transfer tool; its use requires teacher supervision."
+        ],
+        "remember": "To transfer a small sample under supervised aseptic conditions"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-145",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-145",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7636fd867cceb87047db5c414806d22feae2e88853373a2ad43b2fc9838cd535",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-why-cool-loop-concept",
+        "concept:bio-y9-b4-sterilised-inoculating-loop-a91d75534b-concept",
+        "family:Y9BIO-CELLDNA-145"
+      ],
+      "family": "Y9BIO-CELLDNA-145"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-146",
+      "conceptId": "Y9BIO-CELLDNA-146",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A risk assessment lists a hazard as broken glass, a possible injury as a cut, and teacher-directed safe disposal as a control. A student claims the control removes the hazard entirely. Which evaluation is best?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The control reduces the chance of injury; the broken glass remains a hazard until safely removed.",
+        "The control increases the severity of every cut.",
+        "The control and hazard are interchangeable terms.",
+        "The control means broken glass is harmless in all circumstances.",
+        "The control changes a cut into a hazard.",
+        "The control proves the likelihood of injury is exactly zero."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The control reduces the chance of injury; the broken glass remains a hazard until safely removed."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A precaution reduces risk; it does not necessarily eliminate the underlying hazard. The school risk assessment distinguishes the source of harm, potential harm and control.",
+        "steps": [
+          "A precaution reduces risk; it does not necessarily eliminate the underlying hazard. The school risk assessment distinguishes the source of harm, potential harm and control."
+        ],
+        "remember": "The control reduces the chance of injury; the broken glass remains a hazard until safely removed."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-146",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-146",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "56b1554e134cff04dcdac07807231996d1c951273f98018af62139d3e8d0b505",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-146"
+      ],
+      "family": "Y9BIO-CELLDNA-146"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-147",
+      "conceptId": "Y9BIO-CELLDNA-147",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which entry correctly matches a hazard and a possible harm?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Iodine solution — deep cuts",
+        "Open flame — infection",
+        "Microorganisms — burns",
+        "Broken glass — poisonous vapour",
+        "Sterile water — infection",
+        "Microorganisms — infection"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Microorganisms — infection"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Some microorganisms may cause infection; this is a biological hazard.",
+        "steps": [
+          "Some microorganisms may cause infection; this is a biological hazard."
+        ],
+        "remember": "Microorganisms — infection"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-147",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-147",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "5809074b5664c7277450f0aa91da42b35451d5b3f8e20f192b3a46c6484403e8",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-147"
+      ],
+      "family": "Y9BIO-CELLDNA-147"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-148",
+      "conceptId": "school-containment-safety",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A school culture dish has a secured lid, but the teacher notices that the lid is cracked. Which assessment correctly identifies the hazard, possible harm and appropriate student response?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Potential microorganisms; no risk because the lid was secured; ignore it.",
+        "The teacher; the lid; continue without reporting the damage.",
+        "Potentially harmful microorganisms; possible infection; alert the teacher without handling the dish.",
+        "The cracked lid; guaranteed infection; treat the dish as safe.",
+        "Infection; microorganisms; continue handling the dish.",
+        "Visible growth; guaranteed harmless organism; inspect more closely."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Potentially harmful microorganisms; possible infection; alert the teacher without handling the dish."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Potentially harmful microorganisms are a hazard and infection is a possible harm. A cracked lid can compromise containment. Students should alert the teacher and avoid handling the dish. A secured lid is not a guarantee of safety.",
+        "steps": [
+          "Potentially harmful microorganisms are a hazard and infection is a possible harm. A cracked lid can compromise containment. Students should alert the teacher and avoid handling the dish. A secured lid is not a guarantee of safety."
+        ],
+        "remember": "Potentially harmful microorganisms; possible infection; alert the teacher without handling the dish."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-148",
+        "stimulus_group": null,
+        "variant_family": "school-containment-safety",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "0ff820a680ccffc2ab2ba6a016fae3b0e174ac401205eb6678a2bfecb0948f77",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-why-not-seal-concept",
+        "concept:bio-y9-b4-taping-at-a-few-points-34be8586f5-concept",
+        "family:school-containment-safety"
+      ],
+      "family": "school-containment-safety"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-149",
+      "conceptId": "sample-identity-validity",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A teacher discovers that the identifying labels of two closed school culture dishes may have been mixed up. The two dishes contain different recorded results. Which conclusion is most defensible?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The larger recorded result must belong to the first sample.",
+        "The results are reliable because the dishes remained closed.",
+        "The results cannot reliably be assigned to the original samples.",
+        "The smaller recorded result proves that its sample was uncontaminated.",
+        "The uncertainty disappears if the two recorded results are averaged.",
+        "The two original samples must have had identical results."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The results cannot reliably be assigned to the original samples."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A valid comparison requires a reliable link between each result and its original sample. If labels may be mixed up, the teacher cannot confidently assign the results. Closed dishes do not resolve the identification error.",
+        "steps": [
+          "A valid comparison requires a reliable link between each result and its original sample. If labels may be mixed up, the teacher cannot confidently assign the results. Closed dishes do not resolve the identification error."
+        ],
+        "remember": "The results cannot reliably be assigned to the original samples."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-149",
+        "stimulus_group": null,
+        "variant_family": "sample-identity-validity",
+        "school_source": "Aseptic technique practical WTO, slide 13 (sample identification); original hypothetical evaluation scenario",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "1c7008ce2ec3c0a8862985cd82cabfb7f5e789e105f1b62a880f8f6d3ede8bb9",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:sample-identity-validity"
+      ],
+      "family": "sample-identity-validity"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-150",
+      "conceptId": "Y9BIO-CELLDNA-150",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Why must school cultures remain under teacher supervision?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Students can identify all microbes by sight",
+        "All microorganisms are known to be safe",
+        "Cultures never pose exposure risks",
+        "Supervision guarantees the identity of every microbe",
+        "Some microorganisms may be harmful or unexpected contamination may occur",
+        "Supervision makes negative controls unnecessary"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Some microorganisms may be harmful or unexpected contamination may occur"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Supervision and approved procedures help manage biological risks.",
+        "steps": [
+          "Supervision and approved procedures help manage biological risks."
+        ],
+        "remember": "Some microorganisms may be harmful or unexpected contamination may occur"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-150",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-150",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "8a0bae5140bec66bebbc19a2c13f65815ca24d51d4855703d237a961510dc4a2",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-150"
+      ],
+      "family": "Y9BIO-CELLDNA-150"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-151",
+      "conceptId": "Y9BIO-CELLDNA-151",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which statement correctly explains the AQA school-laboratory temperature limit of 25°C for microbial cultures?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "It sterilises all materials",
+        "It guarantees that pathogens cannot survive",
+        "It reduces the risk of growth of harmful microorganisms; it does not guarantee safety",
+        "It prevents every bacterium from dividing",
+        "It removes the need for teacher supervision",
+        "It guarantees an uncontaminated culture"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It reduces the risk of growth of harmful microorganisms; it does not guarantee safety"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The school safety limit is risk reduction, not sterilisation or a guarantee of safety.",
+        "steps": [
+          "The school safety limit is risk reduction, not sterilisation or a guarantee of safety."
+        ],
+        "remember": "It reduces the risk of growth of harmful microorganisms; it does not guarantee safety"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-151",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-151",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c98c45b9506753b06a8ac836fc9e8b3e467166a5b26cfa9311542fa16d6b257c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-school-incubation-temperature-b68a178730-concept",
+        "family:Y9BIO-CELLDNA-151"
+      ],
+      "family": "Y9BIO-CELLDNA-151"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-152",
+      "conceptId": "Y9BIO-CELLDNA-152",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Why does the school safety guidance specify inverted storage of closed agar plates?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "To eliminate every risk of contamination",
+        "To prevent any condensation forming",
+        "To remove the need for a lid",
+        "To reduce condensation droplets falling onto the agar",
+        "To identify the species from its colour",
+        "To sterilise the culture medium"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "To reduce condensation droplets falling onto the agar"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Inversion reduces droplets falling onto the medium; condensation can still form.",
+        "steps": [
+          "Inversion reduces droplets falling onto the medium; condensation can still form."
+        ],
+        "remember": "To reduce condensation droplets falling onto the agar"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-152",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-152",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "22a28f086e750302f66b7b90f4e3bdea2d1ac6e0018eb8fa8e24dfd822888d69"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-152"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-153",
+      "conceptId": "Y9BIO-CELLDNA-153",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A class uses a sterile-water comparison sample. What is the intended role of this control?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "To measure the effect of microscope resolution",
+        "To measure the length of a chromosome",
+        "To help detect unintended contamination from the materials or handling",
+        "To provide evidence of the expected growth of the intended organism",
+        "To prove a named bacterium is pathogenic",
+        "To ensure all treatments give identical results"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "To help detect unintended contamination from the materials or handling"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A negative control helps detect background contamination.",
+        "steps": [
+          "A negative control helps detect background contamination."
+        ],
+        "remember": "To help detect unintended contamination from the materials or handling"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-153",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-153",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "1138af6a4f448d140bbf5ad9669798009400705dc18cfeb2d1eff8c2926d1a39",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-153"
+      ],
+      "family": "Y9BIO-CELLDNA-153"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-154",
+      "conceptId": "Y9BIO-CELLDNA-154",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "What is the most defensible conclusion?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Q must be rejected solely because it shows growth",
+        "P proves Q is harmless",
+        "Unexpected growth in P weakens confidence in Q; the teacher should review the result",
+        "P proves all observations are incorrect",
+        "P identifies the species in Q",
+        "Q is proven uncontaminated"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Unexpected growth in P weakens confidence in Q; the teacher should review the result"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_154.png",
+        "imageAlt": "Hypothetical classroom observations; Sample | Intended role | Visible growth; P | Negative control | Yes; Q | Comparison sample | Yes"
+      },
+      "feedback": {
+        "short": "Visible growth in a negative control raises possible contamination or another validity problem; it does not identify organisms.",
+        "steps": [
+          "Visible growth in a negative control raises possible contamination or another validity problem; it does not identify organisms."
+        ],
+        "remember": "Unexpected growth in P weakens confidence in Q; the teacher should review the result"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-154",
+        "stimulus_group": "figure_154.png",
+        "variant_family": "Y9BIO-CELLDNA-154",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "5fe19b6b50a5d9709cc7f5fa43bb8b954af5d0d6b8e602dcd2a207a0690f22b6",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-154",
+        "stimulus:figure_154.png"
+      ],
+      "family": "Y9BIO-CELLDNA-154"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-155",
+      "conceptId": "Y9BIO-CELLDNA-155",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Use the control observations. Which statement gives the strongest justified interpretation of all three trials?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "No visible growth was detected in the three controls; undetected contamination remains possible.",
+        "The three controls establish that every comparison sample is free from contamination.",
+        "The controls show visible growth in one trial, suggesting possible contamination.",
+        "The three controls establish that colony counts in comparison samples are identical.",
+        "The three controls establish that all microorganisms in the samples are harmless.",
+        "No visible growth was detected in two controls; one trial is inconclusive."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "No visible growth was detected in the three controls; undetected contamination remains possible."
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_155.png",
+        "imageAlt": "Hypothetical negative-control observations; Trial | Visible growth; 1 | None; 2 | None; 3 | None"
+      },
+      "feedback": {
+        "short": "All three controls show no visible growth. This supports the controls but does not prove sterility, organism identity, safety or the accuracy of other samples.",
+        "steps": [
+          "All three controls show no visible growth. This supports the controls but does not prove sterility, organism identity, safety or the accuracy of other samples."
+        ],
+        "remember": "No visible growth was detected in the three controls; undetected contamination remains possible."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-155",
+        "stimulus_group": "figure_155.png",
+        "variant_family": "Y9BIO-CELLDNA-155",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "cb3458b5bae78888471a969e814c48c5b4b15234fe7551211db3bc532f1c1818",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-155",
+        "stimulus:figure_155.png"
+      ],
+      "family": "Y9BIO-CELLDNA-155"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-156",
+      "conceptId": "Y9BIO-CELLDNA-156",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which statement best compares these data?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The difference proves a causal effect",
+        "P has a mean one higher than Q",
+        "Q has a mean three higher than P",
+        "Q has a mean one higher than P, but the observed ranges overlap",
+        "Q has twice the mean of P",
+        "The ranges do not overlap"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Q has a mean one higher than P, but the observed ranges overlap"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_156.png",
+        "imageAlt": "Hypothetical repeat counts; Group | Repeat 1 | Repeat 2 | Repeat 3; P | 12 | 14 | 16; Q | 13 | 15 | 17"
+      },
+      "feedback": {
+        "short": "P mean = 14; Q mean = 15. Ranges 12–16 and 13–17 overlap.",
+        "steps": [
+          "P mean = 14; Q mean = 15. Ranges 12–16 and 13–17 overlap."
+        ],
+        "remember": "Q has a mean one higher than P, but the observed ranges overlap"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-156",
+        "stimulus_group": "figure_156.png",
+        "variant_family": "Y9BIO-CELLDNA-156",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "02f1ab9f59272181b7077b6e82fa956771a796a0d450bf16c1ec1b333c0136e1",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-156",
+        "stimulus:figure_156.png"
+      ],
+      "family": "Y9BIO-CELLDNA-156"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-157",
+      "conceptId": "Y9BIO-CELLDNA-157",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A student claims a colony's colour proves its species. Which evaluation is best?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Colour alone determines whether a microorganism is harmful",
+        "Colour always identifies a species uniquely",
+        "Every white colony is harmless",
+        "All colonies have identical DNA",
+        "Colour alone is insufficient for reliable species identification",
+        "The largest colony always belongs to a different species"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Colour alone is insufficient for reliable species identification"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Colony appearance can be similar across species; it does not establish identity or safety.",
+        "steps": [
+          "Colony appearance can be similar across species; it does not establish identity or safety."
+        ],
+        "remember": "Colour alone is insufficient for reliable species identification"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-157",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-157",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "35b367a69081434367ae379869e16bff89b769c9d47310027ce368f0e910e6f2",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-157"
+      ],
+      "family": "Y9BIO-CELLDNA-157"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-158",
+      "conceptId": "Y9BIO-CELLDNA-158",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which quantity is the dependent variable in the comparison?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Condition A or B",
+        "Colony colour",
+        "Number of visible colonies",
+        "Diameter of the largest colony",
+        "Time taken for colonies to appear",
+        "Incubation temperature"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Number of visible colonies"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_158.png",
+        "imageAlt": "Hypothetical classroom results; Condition | Recorded outcome; A | 12 visible colonies; B | 20 visible colonies"
+      },
+      "feedback": {
+        "short": "The dependent variable is the outcome measured, here the colony count.",
+        "steps": [
+          "The dependent variable is the outcome measured, here the colony count."
+        ],
+        "remember": "Number of visible colonies"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-158",
+        "stimulus_group": "figure_158.png",
+        "variant_family": "Y9BIO-CELLDNA-158",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "1cc7066585c566cd217da69c0f8f6e69d2e1b648a94db9020aefc696e3e715b8",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-158",
+        "stimulus:figure_158.png"
+      ],
+      "family": "Y9BIO-CELLDNA-158"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-159",
+      "conceptId": "Y9BIO-CELLDNA-159",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Why is a causal conclusion about treatment alone weak?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Both groups received the same treatment, so no treatment effect can be tested",
+        "Only the treatment differs between P and Q, so the comparison is fair",
+        "The other condition is the same in both groups, so only the number of groups limits the conclusion",
+        "Treatment and another condition differ together",
+        "P and Q differ only in their group labels",
+        "Setting 1 is used for both groups, so the setting cannot explain any difference"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Treatment and another condition differ together"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_159.png",
+        "imageAlt": "Records from a hypothetical comparison; Group | Treatment | Other condition; P | A | Setting 1; Q | B | Setting 2"
+      },
+      "feedback": {
+        "short": "The other condition is a confounder; the data cannot isolate treatment alone.",
+        "steps": [
+          "The other condition is a confounder; the data cannot isolate treatment alone."
+        ],
+        "remember": "Treatment and another condition differ together"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-159",
+        "stimulus_group": "figure_159.png",
+        "variant_family": "Y9BIO-CELLDNA-159",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "55bcbd94d7d8a03e75fb1bf0dc037c7418557d0a14bfac1cafdbc7851757fec2",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-159",
+        "stimulus:figure_159.png"
+      ],
+      "family": "Y9BIO-CELLDNA-159"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-160",
+      "conceptId": "Y9BIO-CELLDNA-160",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "By what percentage is Q’s mean greater than P’s mean?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "9%",
+        "37.5%",
+        "160%",
+        "40%",
+        "6%",
+        "60%"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "60%"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_160.png",
+        "imageAlt": "Hypothetical counts; Group | Repeat 1 | Repeat 2 | Repeat 3; P | 12 | 15 | 18; Q | 20 | 24 | 28"
+      },
+      "feedback": {
+        "short": "P mean = 15; Q mean = 24. (24−15) ÷ 15 × 100 = 60%.",
+        "steps": [
+          "P mean = 15; Q mean = 24. (24−15) ÷ 15 × 100 = 60%."
+        ],
+        "remember": "60%"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-160",
+        "stimulus_group": "figure_160.png",
+        "variant_family": "Y9BIO-CELLDNA-160",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "38eef9ea6fb6469d369ae27c64cd578507ab8c883dc1452a99a4df773a96ff83",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-160",
+        "stimulus:figure_160.png"
+      ],
+      "family": "Y9BIO-CELLDNA-160"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-161",
+      "conceptId": "Y9BIO-CELLDNA-161",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which statement is both numerically correct and scientifically cautious?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The range is 43; automatically discard repeat 4",
+        "The range is 29; the unusually high result should be investigated",
+        "The range is 14; keep only repeat 4",
+        "The range is 28; repeat 4 must be false",
+        "The range is 29; repeat 4 proves contamination",
+        "The range is 1; ignore repeat 4 without explanation"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The range is 29; the unusually high result should be investigated"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_161.png",
+        "imageAlt": "Hypothetical repeat counts; Repeat | Count; 1 | 14; 2 | 15; 3 | 14; 4 | 43"
+      },
+      "feedback": {
+        "short": "43−14 = 29. A high result warrants investigation, not automatic removal or a definite diagnosis.",
+        "steps": [
+          "43−14 = 29. A high result warrants investigation, not automatic removal or a definite diagnosis."
+        ],
+        "remember": "The range is 29; the unusually high result should be investigated"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-161",
+        "stimulus_group": "figure_161.png",
+        "variant_family": "Y9BIO-CELLDNA-161",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "034a71475c9f771af246d96645f46b820b6d56d615dc50544b40d44d01c976ad",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-161",
+        "stimulus:figure_161.png"
+      ],
+      "family": "Y9BIO-CELLDNA-161"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-162",
+      "conceptId": "Y9BIO-CELLDNA-162",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Which comparison is most defensible?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The means are equal",
+        "The ranges are disjoint",
+        "B’s mean is twice A’s",
+        "The result proves a large causal effect",
+        "A has a mean 2 higher than B",
+        "The means differ by 2 and the observed ranges overlap"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The means differ by 2 and the observed ranges overlap"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_162.png",
+        "imageAlt": "Hypothetical repeated observations; Group | Mean | Observed range; A | 18 | 12–24; B | 20 | 14–26"
+      },
+      "feedback": {
+        "short": "20−18=2; the ranges overlap from 14 to 24. The data do not establish a strong effect.",
+        "steps": [
+          "20−18=2; the ranges overlap from 14 to 24. The data do not establish a strong effect."
+        ],
+        "remember": "The means differ by 2 and the observed ranges overlap"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-162",
+        "stimulus_group": "figure_162.png",
+        "variant_family": "Y9BIO-CELLDNA-162",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6b8003ea0b2a393756757407dcd63710faad92600d511bd9dfd25068aa301863",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-162",
+        "stimulus:figure_162.png"
+      ],
+      "family": "Y9BIO-CELLDNA-162"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-163",
+      "conceptId": "Y9BIO-CELLDNA-163",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "Why should a student not open an incubated school culture to inspect it more closely?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Opening can expose people or the environment to microorganisms",
+        "Opening guarantees better identification",
+        "Opening turns the cells into viruses",
+        "Opening proves whether a colony is pure",
+        "Opening makes the observed result more reliable automatically",
+        "Opening increases the number of lenses"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Opening can expose people or the environment to microorganisms"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Unknown growth may present biological risks; leave the culture closed and follow teacher instructions.",
+        "steps": [
+          "Unknown growth may present biological risks; leave the culture closed and follow teacher instructions."
+        ],
+        "remember": "Opening can expose people or the environment to microorganisms"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-163",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-163",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "59b92f46c90e62ba9e3f3c31911f8496134a2703c0f6c25d92b9d389e628f9cd",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-why-not-seal-concept",
+        "concept:bio-y9-b4-taping-at-a-few-points-34be8586f5-concept",
+        "family:Y9BIO-CELLDNA-163"
+      ],
+      "family": "Y9BIO-CELLDNA-163"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-164",
+      "conceptId": "Y9BIO-CELLDNA-164",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "A student describes a closed plate as safe because growth is not visible. What is the flaw?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "All microorganisms are visible individually to the naked eye",
+        "Absence of visible growth proves absence of DNA",
+        "Microorganisms can be present without visible colonies",
+        "A transparent lid sterilises a culture",
+        "A closed lid guarantees sterility",
+        "All microorganisms immediately form visible colonies"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Microorganisms can be present without visible colonies"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Visibility is not a guarantee of sterility or safety.",
+        "steps": [
+          "Visibility is not a guarantee of sterility or safety."
+        ],
+        "remember": "Microorganisms can be present without visible colonies"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-164",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-164",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "60237f1532bc4bdf9d1708289007fa544cc043b6e2e670caa5bbf79a97b64a34",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-164"
+      ],
+      "family": "Y9BIO-CELLDNA-164"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-165",
+      "conceptId": "school-containment-safety",
+      "topicId": "bio-y9-b4",
+      "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+      "format": "mc_single",
+      "prompt": "The school safety guidance states that a culture dish lid must be secured but not completely sealed. Which explanation best distinguishes the two purposes?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Securing increases the magnification; avoiding a seal changes the scale.",
+        "Securing helps prevent accidental opening; avoiding a complete seal reduces the risk of conditions favouring unwanted anaerobic microorganisms.",
+        "Securing stops condensation forming; avoiding a seal makes cells visible.",
+        "Securing proves the culture is sterile; avoiding a seal identifies the species.",
+        "Securing eliminates all risk; avoiding a seal guarantees all bacteria die.",
+        "Securing prevents every microorganism from growing; avoiding a seal proves the culture is harmless."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Securing helps prevent accidental opening; avoiding a complete seal reduces the risk of conditions favouring unwanted anaerobic microorganisms."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The school guidance addresses containment and reducing the risk of conditions favouring unwanted anaerobic organisms. Neither precaution guarantees safety. This is conceptual review of teacher-supervised safety guidance, not a practical protocol.",
+        "steps": [
+          "The school guidance addresses containment and reducing the risk of conditions favouring unwanted anaerobic organisms. Neither precaution guarantees safety. This is conceptual review of teacher-supervised safety guidance, not a practical protocol."
+        ],
+        "remember": "Securing helps prevent accidental opening; avoiding a complete seal reduces the risk of conditions favouring unwanted anaerobic microorganisms."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-165",
+        "stimulus_group": null,
+        "variant_family": "school-containment-safety",
+        "school_source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+        "syllabus_ref": "AQA 8461 4.1.1.6; RP2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "5aad89452f137808cdda5dab4168eb2b5025a4a39b14c6ba0e1f7a28be4b1b14",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b4-app-why-not-seal-concept",
+        "concept:bio-y9-b4-taping-at-a-few-points-34be8586f5-concept",
+        "family:school-containment-safety"
+      ],
+      "family": "school-containment-safety"
+    }
+  ]
+}

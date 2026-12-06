@@ -1,0 +1,1829 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-b7",
+  "title": "DNA and the genome; DNA structure",
+  "status": "disabled",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-166",
+      "conceptId": "Y9BIO-CELLDNA-166",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "What does DNA stand for?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Deoxyribose amino acid",
+        "Dinitrogen acid",
+        "Double nucleotide antigen",
+        "Deoxyribonucleotide acid",
+        "Deoxyribose nucleic antigen",
+        "Deoxyribonucleic acid"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Deoxyribonucleic acid"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "DNA is short for deoxyribonucleic acid.",
+        "steps": [
+          "DNA is short for deoxyribonucleic acid."
+        ],
+        "remember": "Deoxyribonucleic acid"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-166",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-166",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f6cfbd8e23db345dc217fa98ccfc7b878cce22a3fa73f518b69963af4e8d2554",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-166"
+      ],
+      "family": "Y9BIO-CELLDNA-166"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-167",
+      "conceptId": "Y9BIO-CELLDNA-167",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "What is the shape of a typical double-stranded DNA molecule?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "A chain of amino acids",
+        "Single flat ring",
+        "Single straight strand of amino acids",
+        "Triple helix",
+        "A double chain of proteins",
+        "Double helix"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Double helix"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Two nucleotide strands coil around each other.",
+        "steps": [
+          "Two nucleotide strands coil around each other."
+        ],
+        "remember": "Double helix"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-167",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-167",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f76d01dbcea55c1fe807d4224abf46144cc47c58381dc7af16a3c4807d855bb9"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-167"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-168",
+      "conceptId": "DNA-complement-count",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "A model of a double-stranded DNA fragment has 90 nucleotides in total. One strand contains 12 adenine bases. Which conclusion necessarily follows from these facts?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The opposite strand contains 12 thymine bases and has 45 nucleotides.",
+        "The opposite strand has 45 thymine bases and 90 nucleotides.",
+        "The opposite strand has 24 thymine bases and 45 nucleotides.",
+        "The opposite strand contains 12 cytosine bases and has 90 nucleotides.",
+        "The opposite strand contains 12 adenine bases and has 45 nucleotides.",
+        "The opposite strand has 12 thymine bases and 90 nucleotides."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The opposite strand contains 12 thymine bases and has 45 nucleotides."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Two equal strands contain 90/2 = 45 nucleotides each. A pairs with T, so the opposite strand contains exactly 12 thymine bases.",
+        "steps": [
+          "Two equal strands contain 90/2 = 45 nucleotides each. A pairs with T, so the opposite strand contains exactly 12 thymine bases."
+        ],
+        "remember": "The opposite strand contains 12 thymine bases and has 45 nucleotides."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-168",
+        "stimulus_group": null,
+        "variant_family": "DNA-complement-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "89a9137450618db4a6ca9a4cfb2fa6b635f2973e711f66758d30b77e3b2f8b58",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:DNA-complement-count"
+      ],
+      "family": "DNA-complement-count"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-169",
+      "conceptId": "Y9BIO-CELLDNA-169",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Which three components form one DNA nucleotide?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Glucose, protein and a base",
+        "Phosphate, amino acid and a base",
+        "Ribose sugar, phosphate and a base",
+        "Deoxyribose sugar and two bases without phosphate",
+        "Two bases and a protein",
+        "Phosphate, deoxyribose sugar and a base"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Phosphate, deoxyribose sugar and a base"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Each DNA nucleotide contains one phosphate, one deoxyribose and one base.",
+        "steps": [
+          "Each DNA nucleotide contains one phosphate, one deoxyribose and one base."
+        ],
+        "remember": "Phosphate, deoxyribose sugar and a base"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-169",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-169",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6b40f714c632224e9b8ef924f058ec4306f3dc9dded1585a0a070a31e8c09d29"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-169"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-170",
+      "conceptId": "DNA-complement-count",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "A double-stranded DNA fragment contains 80 base pairs, 30 of which are A–T pairs. How many cytosine bases and total nucleotides are present?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "50 cytosine; 160 nucleotides",
+        "30 cytosine; 80 nucleotides",
+        "100 cytosine; 160 nucleotides",
+        "30 cytosine; 160 nucleotides",
+        "80 cytosine; 160 nucleotides",
+        "50 cytosine; 80 nucleotides"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "50 cytosine; 160 nucleotides"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "80 − 30 = 50 G–C pairs, each containing one C. Each pair has two nucleotides, so there are 160 nucleotides.",
+        "steps": [
+          "80 − 30 = 50 G–C pairs, each containing one C. Each pair has two nucleotides, so there are 160 nucleotides."
+        ],
+        "remember": "50 cytosine; 160 nucleotides"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-170",
+        "stimulus_group": null,
+        "variant_family": "DNA-complement-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "96f1b1c2a12c6d4a8efc28a6867fdc6b6b3e9b3555b0658cfc4c4ad72935b02c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:DNA-complement-count"
+      ],
+      "family": "DNA-complement-count"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-171",
+      "conceptId": "DNA-base-count",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "A double-stranded DNA model contains 100 nucleotides in total. It contains 18 guanine bases. How many adenine bases are present?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "50",
+        "18",
+        "36",
+        "32",
+        "82",
+        "64"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "32"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "G = C = 18, so G + C = 36. Remaining A + T = 64; A = 32.",
+        "steps": [
+          "G = C = 18, so G + C = 36. Remaining A + T = 64; A = 32."
+        ],
+        "remember": "32"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-171",
+        "stimulus_group": null,
+        "variant_family": "DNA-base-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "d283dec1d59a9e9c51173d9ac7872658e9ca6e9a6610841fb3a5c3448f94feec",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:DNA-base-count"
+      ],
+      "family": "DNA-base-count"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-172",
+      "conceptId": "DNA-nucleotide-count",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "A student has a DNA model containing 120 base pairs. Each nucleotide contributes one sugar and one phosphate group to the backbone. How many sugar groups are represented in the two strands together?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "480",
+        "180",
+        "60",
+        "360",
+        "240",
+        "120"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "240"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Each base pair contains two nucleotides, one per strand. Each nucleotide has one sugar. 120 × 2 = 240.",
+        "steps": [
+          "Each base pair contains two nucleotides, one per strand. Each nucleotide has one sugar. 120 × 2 = 240."
+        ],
+        "remember": "240"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-172",
+        "stimulus_group": null,
+        "variant_family": "DNA-nucleotide-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a6ba2a69772415cd9e95db8f9ece3f54b42d0e4f384bb868a935312439c97364",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-structure-nucleotide",
+        "concept:bio-y9-b7-app-nucleotide-parts-concept",
+        "concept:bio-y9-b7-nucleotide-0c238b1c8c-concept",
+        "family:DNA-nucleotide-count"
+      ],
+      "family": "DNA-nucleotide-count"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-173",
+      "conceptId": "Y9BIO-CELLDNA-173",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "In a simplified double-stranded DNA model, each A–T pair has two hydrogen bonds and each C–G pair has three. A fragment contains eight base pairs, including three A–T pairs. A student counts 16 hydrogen bonds by giving every pair two. What is the corrected total?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "16",
+        "21",
+        "24",
+        "19",
+        "13",
+        "40"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "21"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Eight minus three gives five C–G pairs. Total = (3 × 2) + (5 × 3) = 6 + 15 = 21 hydrogen bonds. The bond counts were supplied in the question.",
+        "steps": [
+          "Eight minus three gives five C–G pairs. Total = (3 × 2) + (5 × 3) = 6 + 15 = 21 hydrogen bonds. The bond counts were supplied in the question."
+        ],
+        "remember": "21"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v42_scaffolded_candidate_pending_independent_review",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-173",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-173",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "DNA intro slides 17–20: complementary base pairing. Hydrogen-bond counts are supplied as an application rule, not claimed taught.",
+        "content_sha256": "1f91279d902af4ef58000911912ceaff5a2a27356377787f9796dffacb0ca68d",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-173"
+      ],
+      "family": "Y9BIO-CELLDNA-173"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-175",
+      "conceptId": "gene-protein-definition",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Which definition is the GCSE model for a protein-coding gene?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "A section of DNA that codes for a sequence of amino acids",
+        "A sequence of amino acids in a protein",
+        "A pair of chromosomes",
+        "The entire set of DNA of an organism",
+        "An entire cell nucleus",
+        "A single phosphate group"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A section of DNA that codes for a sequence of amino acids"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A protein-coding gene contains instructions for an amino acid sequence.",
+        "steps": [
+          "A protein-coding gene contains instructions for an amino acid sequence."
+        ],
+        "remember": "A section of DNA that codes for a sequence of amino acids"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-175",
+        "stimulus_group": null,
+        "variant_family": "gene-protein-definition",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "0a7bef64208da207b0761376e524875a5b031c7c13181f5642cb6ebc92dfa5e1"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "gene-protein-definition"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-176",
+      "conceptId": "Y9BIO-CELLDNA-176",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "What is a genome?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "One cell membrane",
+        "One inherited version of a gene",
+        "A single protein molecule",
+        "The complete genetic material of an organism",
+        "A single base pair",
+        "All proteins produced by an organism"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The complete genetic material of an organism"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A genome includes all genetic material, not just one gene.",
+        "steps": [
+          "A genome includes all genetic material, not just one gene."
+        ],
+        "remember": "The complete genetic material of an organism"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-176",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-176",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "03d465ba2eaead99861c047ed42c456a714f9ab1c9a6ad025a0b70ba52de2085"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-176"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-177",
+      "conceptId": "Y9BIO-CELLDNA-177",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "What is an allele?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "A version of a gene",
+        "A type of cell wall",
+        "An entire genome",
+        "A type of ribosome",
+        "A base pair in every nucleotide",
+        "One complete chromosome pair"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A version of a gene"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Different versions of a gene are alleles.",
+        "steps": [
+          "Different versions of a gene are alleles."
+        ],
+        "remember": "A version of a gene"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-177",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-177",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6ea5333014676892d2a1112ca0696b4983d9f2a6cbb715ae43270f8277491a96"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-177"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-183",
+      "conceptId": "gene-protein-definition",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "The model shows an entire chromosome (P) and an enlarged region of its DNA. Which label could represent part of a protein-coding gene, rather than the whole chromosome or a single base?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P and R only",
+        "P",
+        "R",
+        "Q and R only",
+        "Q",
+        "P and Q only"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Q"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_183.png",
+        "imageAlt": "P whole chromosome, Q bracket across multiple DNA base positions, R individual base."
+      },
+      "feedback": {
+        "short": "Q spans several bases within the DNA, which could form part of a protein-coding gene. The figure does not identify a complete gene or establish its coding function.",
+        "steps": [
+          "Q spans several bases within the DNA, which could form part of a protein-coding gene. The figure does not identify a complete gene or establish its coding function."
+        ],
+        "remember": "Q"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-183",
+        "stimulus_group": "figure_183.png",
+        "variant_family": "gene-protein-definition",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a76f92ba754f1422d9cb62d24de023370969f82ba000fc928a7da91c3eee5490",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-genes-gene",
+        "concept:bio-y9-b7-app-gene-v-chromosome-concept",
+        "concept:bio-y9-b7-gene-c1bdd1d72a-concept",
+        "family:gene-protein-definition",
+        "stimulus:figure_183.png"
+      ],
+      "family": "gene-protein-definition"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-184",
+      "conceptId": "Y9BIO-CELLDNA-184",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Two DNA molecules have the same kinds of bases but in different orders. What may differ?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The chemical identity of deoxyribose",
+        "The genetic information encoded in the base sequence",
+        "The base-pairing rule itself",
+        "Whether phosphate is a component of DNA",
+        "The number of strands must be different",
+        "The molecule must stop containing nucleotides"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The genetic information encoded in the base sequence"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The order of the bases carries genetic information.",
+        "steps": [
+          "The order of the bases carries genetic information."
+        ],
+        "remember": "The genetic information encoded in the base sequence"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-184",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-184",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "769555c9a5635d7899dbf0434f6fd0b8c6bd25412867282fef37c7e3edb8433b",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-genes-gene",
+        "concept:bio-y9-b7-app-gene-v-chromosome-concept",
+        "concept:bio-y9-b7-gene-c1bdd1d72a-concept",
+        "family:Y9BIO-CELLDNA-184"
+      ],
+      "family": "Y9BIO-CELLDNA-184"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-185",
+      "conceptId": "gene-protein-definition",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Which statement links a protein-coding gene to a protein most accurately?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "The DNA base sequence specifies the amino acid sequence of the protein",
+        "DNA is physically converted into amino acids",
+        "The protein sequence determines the inherited DNA sequence in every case",
+        "The protein-coding sequence is a chain of phosphate groups only",
+        "Every protein is made from four DNA bases joined together",
+        "The gene specifies only the number of chromosomes"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The DNA base sequence specifies the amino acid sequence of the protein"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Genetic instructions specify amino acid sequence; DNA and proteins are different molecules.",
+        "steps": [
+          "Genetic instructions specify amino acid sequence; DNA and proteins are different molecules."
+        ],
+        "remember": "The DNA base sequence specifies the amino acid sequence of the protein"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-185",
+        "stimulus_group": null,
+        "variant_family": "gene-protein-definition",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "73542d63ee4a2552940431a20dbb5babe0f6c49267170b1beafc6e982ee66348"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "gene-protein-definition"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-186",
+      "conceptId": "Y9BIO-CELLDNA-186",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Which conclusion follows without any additional information about the genetic code?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P and Q must specify different amino acid sequences",
+        "P and Q must specify identical amino acid sequences",
+        "Q has no genetic information",
+        "P and Q have different numbers of chromosomes",
+        "P has more bases than Q",
+        "P and Q have different base sequences; the amino acid difference cannot be established"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P and Q have different base sequences; the amino acid difference cannot be established"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_186.png",
+        "imageAlt": "Hypothetical coding DNA fragments; Fragment | Base sequence; P | ATG CCA; Q | ATG CCT"
+      },
+      "feedback": {
+        "short": "The sequences differ at one position. Without a translation key, these data alone cannot establish the protein consequence.",
+        "steps": [
+          "The sequences differ at one position. Without a translation key, these data alone cannot establish the protein consequence."
+        ],
+        "remember": "P and Q have different base sequences; the amino acid difference cannot be established"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-186",
+        "stimulus_group": "figure_186.png",
+        "variant_family": "Y9BIO-CELLDNA-186",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "dcb607dfb9612d7f58b0e3415a0b1eae0ef250e83a82374611a04eaf84e5ecfb",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b7-gene-c1bdd1d72a-concept",
+        "concept:bio-y9-b7-three-base-code-254fdb09f6-concept",
+        "family:Y9BIO-CELLDNA-186",
+        "stimulus:figure_186.png"
+      ],
+      "family": "Y9BIO-CELLDNA-186"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-187",
+      "conceptId": "Y9BIO-CELLDNA-187",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Using only this key, compare AAA CCA and AAG GCA. Which statement is correct?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Only the first amino acid differs",
+        "Both amino acids differ",
+        "Both amino acids are unchanged",
+        "The second sequence has no amino acids",
+        "The first amino acid is unchanged and the second differs",
+        "The first sequence has more amino acids"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The first amino acid is unchanged and the second differs"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_187.png",
+        "imageAlt": "Provided DNA coding-strand key; DNA triplet | Amino acid; AAA | Lysine; AAG | Lysine; CCA | Proline; GCA | Alanine"
+      },
+      "feedback": {
+        "short": "AAA and AAG both specify lysine; CCA specifies proline and GCA specifies alanine. The supplied key is sufficient; memorising triplets is not required.",
+        "steps": [
+          "AAA and AAG both specify lysine; CCA specifies proline and GCA specifies alanine. The supplied key is sufficient; memorising triplets is not required."
+        ],
+        "remember": "The first amino acid is unchanged and the second differs"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-187",
+        "stimulus_group": "figure_187.png",
+        "variant_family": "Y9BIO-CELLDNA-187",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c62cda4e61066f2c9a6f9a5e1bd35b7cb1f37ef55d0ca95fd9a868ad90c095f1",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b7-gene-c1bdd1d72a-concept",
+        "concept:bio-y9-b7-three-base-code-254fdb09f6-concept",
+        "family:Y9BIO-CELLDNA-187",
+        "stimulus:figure_187.png"
+      ],
+      "family": "Y9BIO-CELLDNA-187"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-188",
+      "conceptId": "DNA-nucleotide-count",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "How many more nucleotides does P contain than Q, counting both strands?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "35",
+        "240",
+        "70",
+        "205",
+        "410",
+        "170"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "70"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_188.png",
+        "imageAlt": "Two double-stranded DNA models; Model | Base pairs; P | 120; Q | 85"
+      },
+      "feedback": {
+        "short": "(120−85) × 2 = 70 nucleotides.",
+        "steps": [
+          "(120−85) × 2 = 70 nucleotides."
+        ],
+        "remember": "70"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-188",
+        "stimulus_group": "figure_188.png",
+        "variant_family": "DNA-nucleotide-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a73c6b15adc6a17afcebdddd59ea5a90ab403e99ea5e47e36b7087c5ba1b41b3",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-structure-nucleotide",
+        "concept:bio-y9-b7-app-nucleotide-parts-concept",
+        "concept:bio-y9-b7-nucleotide-0c238b1c8c-concept",
+        "family:DNA-nucleotide-count",
+        "stimulus:figure_188.png"
+      ],
+      "family": "DNA-nucleotide-count"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-189",
+      "conceptId": "nucleotide-labels",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Which labelled component differs between the four types of DNA nucleotide?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "P and Q",
+        "P and R",
+        "P",
+        "R",
+        "Q and R",
+        "Q"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/diagram_189.png",
+        "imageAlt": "Three connected shapes: P circle, Q pentagon, R rectangle."
+      },
+      "feedback": {
+        "short": "The rectangular base (R) varies; the phosphate (P) and deoxyribose sugar (Q) are the same types of component in all four.",
+        "steps": [
+          "The rectangular base (R) varies; the phosphate (P) and deoxyribose sugar (Q) are the same types of component in all four."
+        ],
+        "remember": "R"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-189",
+        "stimulus_group": "diagram_189.png",
+        "variant_family": "nucleotide-labels",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "96ae8181251761911861a063f1b2c3f454bc02263f5a22f0ccfef1c40b4f863f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-structure-nucleotide",
+        "concept:bio-y9-b7-app-nucleotide-parts-concept",
+        "concept:bio-y9-b7-nucleotide-0c238b1c8c-concept",
+        "family:nucleotide-labels",
+        "stimulus:diagram_189.png"
+      ],
+      "family": "nucleotide-labels"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-190",
+      "conceptId": "Y9BIO-CELLDNA-190",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "A DNA model pairs A with C and T with G. What correction is needed?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "A should pair with T and C with T",
+        "Bases should be replaced by amino acids",
+        "A should pair with A and C with C",
+        "All four bases should pair with themselves",
+        "A should pair with G and C with T",
+        "A should pair with T and C with G"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A should pair with T and C with G"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Complementary pairing follows A–T and C–G.",
+        "steps": [
+          "Complementary pairing follows A–T and C–G."
+        ],
+        "remember": "A should pair with T and C with G"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-190",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-190",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ec59e5a942e2535bdd28f7377f7f6230a158e8dc427577a8d74ad02ed8b89ef7"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-190"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-191",
+      "conceptId": "dna-complement-gaps",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Use the diagram. Which three bases fill the question marks from left to right?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "TGA",
+        "AGA",
+        "CGA",
+        "ATA",
+        "GGA",
+        "AAA"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "AGA"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/dna_191.png",
+        "imageAlt": "Top row ATGCCGTT; bottom row T?CG?C?A"
+      },
+      "feedback": {
+        "short": "A pairs with T; C pairs with G. The full aligned complementary sequence is TACGGCAA; the missing bases are AGA.",
+        "steps": [
+          "A pairs with T; C pairs with G. The full aligned complementary sequence is TACGGCAA; the missing bases are AGA."
+        ],
+        "remember": "AGA"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-191",
+        "stimulus_group": "dna_191.png",
+        "variant_family": "dna-complement-gaps",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "cc0d6b0e5f96d9c5d7e45671a004079e026bd464ce2dc749cbba33d4e624be47",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-complement-gaps",
+        "stimulus:dna_191.png"
+      ],
+      "family": "dna-complement-gaps"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-192",
+      "conceptId": "dna-complement-gaps",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Use the diagram. Which three bases fill the question marks from left to right?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "TAC",
+        "CTC",
+        "CCC",
+        "GAC",
+        "AAC",
+        "CAC"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "CAC"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/dna_192.png",
+        "imageAlt": "Top row CGTATAGG; bottom row G?AT?T?C"
+      },
+      "feedback": {
+        "short": "A pairs with T; C pairs with G. The full aligned complementary sequence is GCATATCC; the missing bases are CAC.",
+        "steps": [
+          "A pairs with T; C pairs with G. The full aligned complementary sequence is GCATATCC; the missing bases are CAC."
+        ],
+        "remember": "CAC"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-192",
+        "stimulus_group": "dna_192.png",
+        "variant_family": "dna-complement-gaps",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "5a1ca130147329e8658890018360dfa95ad22059271f9db6b242cfa791108617",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-complement-gaps",
+        "stimulus:dna_192.png"
+      ],
+      "family": "dna-complement-gaps"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-193",
+      "conceptId": "dna-complement-gaps",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Use the diagram. Which three bases fill the question marks from left to right?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "TGC",
+        "CGC",
+        "GGC",
+        "AAC",
+        "AGC",
+        "ATC"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "AGC"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/dna_193.png",
+        "imageAlt": "Top row TTAACGGC; bottom row A?TT?C?G"
+      },
+      "feedback": {
+        "short": "A pairs with T; C pairs with G. The full aligned complementary sequence is AATTGCCG; the missing bases are AGC.",
+        "steps": [
+          "A pairs with T; C pairs with G. The full aligned complementary sequence is AATTGCCG; the missing bases are AGC."
+        ],
+        "remember": "AGC"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-193",
+        "stimulus_group": "dna_193.png",
+        "variant_family": "dna-complement-gaps",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f459c13cc9852474e3c2d44f1c82d49b059b2515890ba28e0fdf7eb32ddf309f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-complement-gaps",
+        "stimulus:dna_193.png"
+      ],
+      "family": "dna-complement-gaps"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-194",
+      "conceptId": "dna-complement-gaps",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Use the diagram. Which three bases fill the question marks from left to right?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "TAT",
+        "AAT",
+        "CAT",
+        "GAT",
+        "TTT",
+        "TCT"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "TAT"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/dna_194.png",
+        "imageAlt": "Top row GACTTCAA; bottom row C?GA?G?T"
+      },
+      "feedback": {
+        "short": "A pairs with T; C pairs with G. The full aligned complementary sequence is CTGAAGTT; the missing bases are TAT.",
+        "steps": [
+          "A pairs with T; C pairs with G. The full aligned complementary sequence is CTGAAGTT; the missing bases are TAT."
+        ],
+        "remember": "TAT"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-194",
+        "stimulus_group": "dna_194.png",
+        "variant_family": "dna-complement-gaps",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "92b797e0d375aa54df5256edd9735160cef38547f604c5dd694c58207fdf6737",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-complement-gaps",
+        "stimulus:dna_194.png"
+      ],
+      "family": "dna-complement-gaps"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-195",
+      "conceptId": "dna-complement-gaps",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "Use the diagram. Which three bases fill the question marks from left to right?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "GTA",
+        "GCA",
+        "AAA",
+        "TAA",
+        "GAA",
+        "CAA"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "GAA"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/dna_195.png",
+        "imageAlt": "Top row ACGGTCTA; bottom row T?CC?G?T"
+      },
+      "feedback": {
+        "short": "A pairs with T; C pairs with G. The full aligned complementary sequence is TGCCAGAT; the missing bases are GAA.",
+        "steps": [
+          "A pairs with T; C pairs with G. The full aligned complementary sequence is TGCCAGAT; the missing bases are GAA."
+        ],
+        "remember": "GAA"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-195",
+        "stimulus_group": "dna_195.png",
+        "variant_family": "dna-complement-gaps",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f7ff9ac5e9c6c1f015a3c67554e774da50112d98a089d9370990a77885bcdcdf",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-complement-gaps",
+        "stimulus:dna_195.png"
+      ],
+      "family": "dna-complement-gaps"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-196",
+      "conceptId": "dna-base-percentages",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "In a double-stranded DNA sample, adenine accounts for 18% of all bases. What percentage is cytosine?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "50 %",
+        "64 %",
+        "82 %",
+        "18 %",
+        "16 %",
+        "32 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "32 %"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "T = A = 18%. C + G = 100 − 36 = 64%. Because C = G, C = 32%.",
+        "steps": [
+          "T = A = 18%. C + G = 100 − 36 = 64%. Because C = G, C = 32%."
+        ],
+        "remember": "32 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-196",
+        "stimulus_group": null,
+        "variant_family": "dna-base-percentages",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "93cfd9a8527626a03303fb708321c20b55d6cf7e9513d6bfb1c2eea7879daa9c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-base-percentages"
+      ],
+      "family": "dna-base-percentages"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-197",
+      "conceptId": "dna-base-percentages",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "In a double-stranded DNA sample, adenine accounts for 23% of all bases. What percentage is cytosine?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "50 %",
+        "54 %",
+        "77 %",
+        "27 %",
+        "13.5 %",
+        "23 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "27 %"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "T = A = 23%. C + G = 100 − 46 = 54%. Because C = G, C = 27%.",
+        "steps": [
+          "T = A = 23%. C + G = 100 − 46 = 54%. Because C = G, C = 27%."
+        ],
+        "remember": "27 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-197",
+        "stimulus_group": null,
+        "variant_family": "dna-base-percentages",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6857a6d139c61448f35ae04e11847bae87929cbb28206623fbe5f9fee443425a",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-base-percentages"
+      ],
+      "family": "dna-base-percentages"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-198",
+      "conceptId": "dna-base-percentages",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "In a double-stranded DNA sample, adenine accounts for 31% of all bases. What percentage is cytosine?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "69 %",
+        "38 %",
+        "19 %",
+        "50 %",
+        "9.5 %",
+        "31 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "19 %"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "T = A = 31%. C + G = 100 − 62 = 38%. Because C = G, C = 19%.",
+        "steps": [
+          "T = A = 31%. C + G = 100 − 62 = 38%. Because C = G, C = 19%."
+        ],
+        "remember": "19 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-198",
+        "stimulus_group": null,
+        "variant_family": "dna-base-percentages",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a7930c44a682abda52ad29e75c57ad0fbdccc3a62b0403d0163541402fcb64fc",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-base-percentages"
+      ],
+      "family": "dna-base-percentages"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-199",
+      "conceptId": "dna-base-percentages",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "In a double-stranded DNA sample, adenine accounts for 36% of all bases. What percentage is cytosine?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "28 %",
+        "50 %",
+        "36 %",
+        "7 %",
+        "64 %",
+        "14 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "14 %"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "T = A = 36%. C + G = 100 − 72 = 28%. Because C = G, C = 14%.",
+        "steps": [
+          "T = A = 36%. C + G = 100 − 72 = 28%. Because C = G, C = 14%."
+        ],
+        "remember": "14 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-199",
+        "stimulus_group": null,
+        "variant_family": "dna-base-percentages",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ce3bd002d6a38442b133059b7e3df1d1008d401969cfb0dcc06d126c5ca5bf1b",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-base-percentages"
+      ],
+      "family": "dna-base-percentages"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-200",
+      "conceptId": "dna-base-percentages",
+      "topicId": "bio-y9-b7",
+      "topic": "DNA and the genome; DNA structure",
+      "format": "mc_single",
+      "prompt": "In a double-stranded DNA sample, adenine accounts for 42% of all bases. What percentage is cytosine?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "4 %",
+        "50 %",
+        "58 %",
+        "8 %",
+        "42 %",
+        "16 %"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "8 %"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "T = A = 42%. C + G = 100 − 84 = 16%. Because C = G, C = 8%.",
+        "steps": [
+          "T = A = 42%. C + G = 100 − 84 = 16%. Because C = G, C = 8%."
+        ],
+        "remember": "8 %"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-200",
+        "stimulus_group": null,
+        "variant_family": "dna-base-percentages",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "d88aeda0d821202234b3bcb9580e375dddc565bb6a6eebb49e839b163b183b5a",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:dna-base-percentages"
+      ],
+      "family": "dna-base-percentages"
+    }
+  ]
+}
