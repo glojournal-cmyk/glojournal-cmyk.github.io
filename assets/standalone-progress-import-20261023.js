@@ -366,7 +366,33 @@ function performImport(){
     updateApply();
   }
 }
+// Restore the verified XP floor while preserving the entire current-device record.
+async function restoreLevel(){
+  const status=$("status"),file=$("backup-file").files?.[0];
+  if(!file){status.textContent="Choose your previous Scholar Garden backup first.";return;}
+  try{
+    const backup=validatePlainBackup(await file.text()).state;
+    const raw=localStorage.getItem(KEY),native=parseNativeState(raw);
+    if(!native)throw Error("Open this page from the Scholar app that holds your current progress.");
+    const state=native.state;
+    const attemptKey=e=>JSON.stringify([e.attemptId,e.at,e.questionId]);
+    const attempts=events=>(Array.isArray(events)?events:[]).filter(e=>e?.attemptId&&e.at&&e.questionId);
+    const old=new Set(attempts(backup.formalAttemptLog).map(attemptKey));
+    if(!attempts(state.formalAttemptLog).some(e=>old.has(attemptKey(e))))
+      throw Error("The backup and this device have no matching saved answer.");
+    if(state.xp>=backup.xp){status.textContent="Your XP already reaches this backup level.";return;}
+    if(!confirm("Restore total XP from "+state.xp+" to "+backup.xp+" and keep today's answers?"))return;
+    if(localStorage.getItem(KEY)!==raw)throw Error("Progress changed. Try again with the latest record.");
+    state.xp=backup.xp;
+    const next=JSON.stringify(native);
+    localStorage.setItem(KEY,next);
+    if(localStorage.getItem(KEY)!==next)throw Error("Could not verify the saved XP.");
+    reset();
+    status.textContent="Level restored. Saved "+state.xp+" XP. Return to Scholar.";
+  }catch(error){status.textContent=error?.message||String(error);}
+}
 if(typeof document!=="undefined"){
+  $("restore-level")?.addEventListener("click",restoreLevel);
   $("preview-button").addEventListener("click",previewFile);
   $("backup-file").addEventListener("change",()=>{reset();$("status").textContent="File chosen. Press Preview backup to inspect it.";});
   $("download-safety").addEventListener("click",safetyDownload);
