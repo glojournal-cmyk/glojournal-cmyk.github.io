@@ -1,0 +1,470 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_REPAIR",
+  "notes": "Preserve question IDs and original payloads; no production replacement or learner history migration. Black and silver questions are inverse contrasts, shared semantic anti-repeat cluster to review.",
+  "rows": [
+    {
+      "topicId": "bio-y9-b1",
+      "sourceBankBlob": "6f1336dfaaf7bd21ddcb43d1604ce9a1246f8912",
+      "sourceQuestion": {
+        "id": "bio-y9-b1-circular-dna-loop-24e6ed41f0-typed",
+        "conceptId": "bio-y9-b1-circular-dna-loop-24e6ed41f0-concept",
+        "topicId": "bio-y9-b1",
+        "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "circular DNA loop"
+          ],
+          "reviewedEquivalents": [
+            "circular DNA",
+            "loop of DNA",
+            "single circular chromosome",
+            "circular chromosome"
+          ]
+        },
+        "stimulus": {
+          "text": "the usual form of a bacterium's main genetic material"
+        },
+        "feedback": {
+          "short": "the usual form of a bacterium's main genetic material",
+          "steps": [
+            "Key idea: circular DNA loop.",
+            "the usual form of a bacterium's main genetic material",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: circular DNA loop"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "circular DNA loop → the usual form of a bacterium's main genetic material"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b1-circular-dna-loop-24e6ed41f0-typed",
+        "conceptId": "bio-y9-b1-circular-dna-loop-24e6ed41f0-concept",
+        "topicId": "bio-y9-b1",
+        "topic": "Eukaryotic and prokaryotic cells; animal and plant cell structure",
+        "format": "typed_exact",
+        "prompt": "Name the usual shape of the main chromosome of a typical bacterium.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "circular DNA loop",
+            "circular DNA",
+            "loop of DNA",
+            "single circular chromosome",
+            "circular chromosome",
+            "circular",
+            "ring of DNA",
+            "DNA loop"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Most bacteria have a main circular DNA chromosome; plasmids are additional DNA molecules.",
+          "steps": [
+            "Most bacteria have a main circular DNA chromosome; plasmids are additional DNA molecules."
+          ],
+          "commonError": "Answer the precise comparison or term requested.",
+          "remember": "Most bacteria have a main circular DNA chromosome; plasmids are additional DNA molecules."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "linear DNA",
+        "plasmid",
+        "nucleus"
+      ],
+      "source": "cells",
+      "pages": "25,27",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "phys-y9-p5",
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "sourceQuestion": {
+        "id": "phys-y9-p5-infrared-emission-0b0e83426e-typed",
+        "conceptId": "phys-y9-p5-infrared-emission-0b0e83426e-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Name the physics term or rule described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "infrared emission"
+          ]
+        },
+        "stimulus": {
+          "text": "infrared radiation given out by all objects"
+        },
+        "feedback": {
+          "short": "infrared radiation given out by all objects",
+          "steps": [
+            "Key idea: infrared emission.",
+            "infrared radiation given out by all objects",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: infrared emission"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "infrared emission → infrared radiation given out by all objects"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "phys-y9-p5-infrared-emission-0b0e83426e-typed",
+        "conceptId": "phys-y9-p5-infrared-emission-0b0e83426e-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "What is the term for giving out infrared radiation?",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "infrared emission",
+            "emission of infrared radiation",
+            "emission"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Emission is giving out radiation. Objects above absolute zero emit thermal radiation.",
+          "steps": [
+            "Emission is giving out radiation. Objects above absolute zero emit thermal radiation."
+          ],
+          "commonError": "Answer the precise comparison or term requested.",
+          "remember": "Emission is giving out radiation. Objects above absolute zero emit thermal radiation."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "absorption",
+        "reflection",
+        "conduction"
+      ],
+      "source": "radiation",
+      "pages": "1,6",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "phys-y9-p5",
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "sourceQuestion": {
+        "id": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed",
+        "conceptId": "phys-y9-p5-dark-matt-surface-6d6b27193d-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Name the physics term or rule described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "dark matt surface"
+          ]
+        },
+        "stimulus": {
+          "text": "a surface that is a good absorber and emitter of infrared"
+        },
+        "feedback": {
+          "short": "a surface that is a good absorber and emitter of infrared",
+          "steps": [
+            "Key idea: dark matt surface.",
+            "a surface that is a good absorber and emitter of infrared",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: dark matt surface"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "dark matt surface → a surface that is a good absorber and emitter of infrared"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed",
+        "conceptId": "phys-y9-p5-dark-matt-surface-6d6b27193d-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Two otherwise identical surfaces are at the same temperature: one dull black and one polished silver. Which is normally the better emitter of infrared radiation?",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "dull black",
+            "matt black",
+            "matte black",
+            "black",
+            "dark matt surface",
+            "dark matte surface",
+            "dull black surface",
+            "matt black surface",
+            "the dull black surface",
+            "the black surface"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "For the school comparison of these surfaces, dull black is the better emitter.",
+          "steps": [
+            "For the school comparison of these surfaces, dull black is the better emitter."
+          ],
+          "commonError": "Answer the precise comparison or term requested.",
+          "remember": "For the school comparison of these surfaces, dull black is the better emitter."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "silver",
+        "polished silver",
+        "shiny surface",
+        "both equally"
+      ],
+      "source": "radiation",
+      "pages": "1,7",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "phys-y9-p5",
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "sourceQuestion": {
+        "id": "phys-y9-p5-light-shiny-surface-ff1ca413e7-typed",
+        "conceptId": "phys-y9-p5-light-shiny-surface-ff1ca413e7-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Name the physics term or rule described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "light shiny surface"
+          ]
+        },
+        "stimulus": {
+          "text": "a poorer absorber and emitter but a better reflector of infrared"
+        },
+        "feedback": {
+          "short": "a poorer absorber and emitter but a better reflector of infrared",
+          "steps": [
+            "Key idea: light shiny surface.",
+            "a poorer absorber and emitter but a better reflector of infrared",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: light shiny surface"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "light shiny surface → a poorer absorber and emitter but a better reflector of infrared"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "phys-y9-p5-light-shiny-surface-ff1ca413e7-typed",
+        "conceptId": "phys-y9-p5-light-shiny-surface-ff1ca413e7-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Two otherwise identical surfaces are at the same temperature: one dull black and one polished silver. Which is normally the poorer emitter of infrared radiation?",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "polished silver",
+            "silver",
+            "shiny silver",
+            "bright shiny surface",
+            "light shiny surface",
+            "polished silver surface",
+            "the polished silver surface",
+            "the silver surface",
+            "shiny surface"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "For the school comparison of these surfaces, polished silver is the poorer emitter.",
+          "steps": [
+            "For the school comparison of these surfaces, polished silver is the poorer emitter."
+          ],
+          "commonError": "Answer the precise comparison or term requested.",
+          "remember": "For the school comparison of these surfaces, polished silver is the poorer emitter."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "black",
+        "dull black",
+        "matt black",
+        "both equally"
+      ],
+      "source": "radiation",
+      "pages": "1,7",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "phys-y9-p5",
+      "sourceBankBlob": "c9b65a61655b0ff7d8f145c9d7594cb9a393015b",
+      "sourceQuestion": {
+        "id": "phys-y9-p5-leslie-cube-7c4b70bdfd-typed",
+        "conceptId": "phys-y9-p5-leslie-cube-7c4b70bdfd-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Name the physics term or rule described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "Leslie cube"
+          ]
+        },
+        "stimulus": {
+          "text": "a demonstration comparing infrared emission from surfaces with different finishes at similar temperature"
+        },
+        "feedback": {
+          "short": "a demonstration comparing infrared emission from surfaces with different finishes at similar temperature",
+          "steps": [
+            "Key idea: Leslie cube.",
+            "a demonstration comparing infrared emission from surfaces with different finishes at similar temperature",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: Leslie cube"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "Leslie cube → a demonstration comparing infrared emission from surfaces with different finishes at similar temperature"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "phys-y9-p5-leslie-cube-7c4b70bdfd-typed",
+        "conceptId": "phys-y9-p5-leslie-cube-7c4b70bdfd-concept",
+        "topicId": "phys-y9-p5",
+        "topic": "Infrared radiation — absorption, emission and reflection; Leslie cube",
+        "format": "typed_exact",
+        "prompt": "Name the apparatus with differently finished faces used to compare infrared emission from surfaces at similar temperatures.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "Leslie cube",
+            "Lesley's cube",
+            "Leslie's cube",
+            "Lesley cube",
+            "Leslie's radiation cube"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A Leslie cube is used to compare radiation emitted by different surface finishes. Lesley is accepted as a spelling variant.",
+          "steps": [
+            "A Leslie cube is used to compare radiation emitted by different surface finishes. Lesley is accepted as a spelling variant."
+          ],
+          "commonError": "Answer the precise comparison or term requested.",
+          "remember": "A Leslie cube is used to compare radiation emitted by different surface finishes. Lesley is accepted as a spelling variant."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "measuring cylinder",
+        "Bunsen burner",
+        "infrared thermometer"
+      ],
+      "source": "official-physics",
+      "pages": "1",
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    }
+  ]
+}
