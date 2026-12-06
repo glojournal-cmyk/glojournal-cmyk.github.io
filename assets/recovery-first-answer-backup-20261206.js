@@ -24,7 +24,7 @@ function normalize(e){
  const out={};
  for(const k of fields)if(e[k]!=null)out[k]=e[k];
  for(const k of ['repair','assisted','hintUsed','scaffolded'])out[k]=false;
- return out;
+ return Object.fromEntries(Object.keys(out).sort().map(k=>[k,out[k]]));
 }
 export function combineProtectedFirstAnswers(...sources){
  const rows=new Map();
