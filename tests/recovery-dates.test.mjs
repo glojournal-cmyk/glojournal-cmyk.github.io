@@ -708,3 +708,33 @@ test('Maths fixed recovery blocks corrupted storage, forged extra keys, cross-da
  const data=JSON.parse(f.data.get(MATHS_RECOVERY_KEY));data[v3Date].extra[0].key='Z';
  f.data.set(MATHS_RECOVERY_KEY,JSON.stringify(data));assert.equal(f.score().eligible,false);
 });
+
+
+import {extendV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
+test('exhausted dynamic Recovery appends only new approved concepts for actual deficits and keeps all first marks',()=>{
+ const f=realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard'),created=f.prepare();
+ assert.equal(created.eligible,true);
+ const extend=(changes={})=>extendV3PracticeRecovery({...f.input,now:v3Today+'T11:00:00Z',...changes});
+ assert.equal(extend().reason,'finish-current-allocation-first');
+ const items=created.record.allocation.items;
+ f.state.formalAttemptLog=items.map((q,i)=>f.event(q,{correct:i!==0&&i!==1}));
+ assert.equal(f.score().progress,13);assert.equal(f.score().extraSubmitted,5);assert.equal(f.score().exhausted,true);
+ const before=JSON.stringify(f.state),stored=f.data.get(V3_PRACTICE_RECOVERY_KEY);
+ const failure=extend({storage:{getItem:k=>f.storage.getItem(k),setItem(){throw Error('quota')}}});
+ assert.equal(failure.reason,'practice-retry-write-failed');assert.equal(f.data.get(V3_PRACTICE_RECOVERY_KEY),stored);
+ const retry=extend();assert.equal(retry.eligible,true);assert.equal(retry.added,2);
+ assert.deepEqual(retry.record.allocation.items.slice(0,items.length),items);
+ assert.equal(JSON.stringify(f.state),before);
+ const additions=retry.record.allocation.items.slice(items.length);
+ assert.ok(additions.every(q=>q.purpose==='missing-credit'&&!items.some(p=>p.conceptId===q.conceptId)));
+ assert.equal(extend().reason,'finish-current-allocation-first');
+ // A mark preceding this additional allocation must not earn credit.
+ f.state.formalAttemptLog.push(f.event(additions[0],{at:v3Today+'T10:30:00Z'}));
+ assert.equal(f.score().progress,13);
+ f.state.formalAttemptLog.push(...additions.map(q=>f.event(q,{at:v3Today+'T11:30:00Z'})));
+ assert.equal(f.score().progress,15);assert.equal(f.score().complete,true);
+ assert.equal(extend().reason,'already-complete');
+ const history=reconcileV3PracticeRecoveryHistory({...f.input,today:'2026-12-10'});
+ assert.equal(history[v3Date].tasks[0].done,true);assert.equal(history[v3Date].tasks[0].progress,15);
+ assert.equal(f.state.daily[0].progress,4);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);
+});
