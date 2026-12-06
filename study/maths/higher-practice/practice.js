@@ -1,4 +1,4 @@
-import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank} from '/assets/math-study/higher-daily-20261125.js';
+import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
 import {readMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?maths=20261125';
 
 function openPractice(reserved) {
@@ -158,6 +158,10 @@ async function start() {
     if(usesRevisedBank(day)) {
       const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
       installRevisedPractice();
+    }
+    else if(usesWordPaperBank(day)) {
+      const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js');
+      installWordPaperDaily(plan.map(([id])=>id));
     }
     return openDaily();
   }

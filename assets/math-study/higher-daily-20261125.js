@@ -1,4 +1,5 @@
 import {candidateAssignment,release as revisedRelease} from './higher-daily-150-candidate-20261129.js';
+import {wordPaperAssignment,release as wordPaperRelease} from './y9-word-papers-daily-20261216.js';
 // This dated release pins the exact 35 published revisions and their marking keys.
 const topics = [
   [
@@ -158,7 +159,9 @@ const legacyRelease = 'higher-35-20261125';
 // Scheduled cutover: London calendar day, preserving prior dates. Release branch only until merged.
 export const activationDay = '2026-12-01';
 export function usesRevisedBank(day, start=activationDay){return candidateAssignment(day,start).length===10;}
-export function releaseForDay(day,start=activationDay){return usesRevisedBank(day,start)?revisedRelease:legacyRelease;}
+// Y9 Word papers (200 items) follow the 15 revised days: 2026-12-16 to 2027-01-04.
+export function usesWordPaperBank(day, start=activationDay){return !usesRevisedBank(day,start)&&wordPaperAssignment(day).length===10;}
+export function releaseForDay(day,start=activationDay){return usesRevisedBank(day,start)?revisedRelease:usesWordPaperBank(day,start)?wordPaperRelease:legacyRelease;}
 const london = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'});
 export function schoolDay(instant = new Date()) {
   const parts = Object.fromEntries(london.formatToParts(instant).map(p => [p.type,p.value]));
@@ -167,6 +170,8 @@ export function schoolDay(instant = new Date()) {
 export function assignment(day,start=activationDay) {
   const revised=candidateAssignment(day,start);
   if(revised.length===10)return revised;
+  const wordPapers=wordPaperAssignment(day);
+  if(wordPapers.length===10)return wordPapers;
   return legacyAssignment(day);
 }
 function legacyAssignment(day) {

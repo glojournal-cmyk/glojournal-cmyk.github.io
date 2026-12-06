@@ -1,0 +1,59 @@
+{
+ "status": "OWNER_APPROVAL_RECORDED_20261206",
+ "decision": "OWNER_ACCEPTED_FOR_YEAR9",
+ "option": "A: all 200 corrected items are Daily-eligible",
+ "bankPath": "assets/math-study/y9-word-papers-bank-20261205.js",
+ "bankSHA256": "ec5756d995a342b060f908cf7bb7d5bcbc1b899efb6b2e2ab951ddf14f8c5268",
+ "recordsPath": "qa-staging/maths-y9-word-papers-20261205/records.json",
+ "approval": {
+  "reviewer": "glojournal-cmyk (parent/owner approval)",
+  "academicQAPerformedBy": "Grok Bot",
+  "academicQADate": "2026-12-05",
+  "decisionDate": "2026-12-05 (decision card)",
+  "confirmedDate": "2026-12-06",
+  "extensionItems": "All 79 Extension items (GCSE Higher-tier-only content) accepted as OWNER_ACCEPTED_FOR_YEAR9",
+  "note": "The owner accepted items whose grade estimate is below the previous G7+ Daily-eligibility rule (142 of 200). The honest Grok Bot grade estimates are kept per item (gradeEstimate, belowPreviousG7Rule). Grade estimates are internal, not examiner-calibrated."
+ },
+ "source": "Two Year 9 Word papers (Quadratic expressions; Non-linear graphs), 100 items each, corrected by Grok Bot 2026-12-05 (74 non-pass items fixed; corrections-log.xlsx in this folder).",
+ "counts": {
+  "items": 200,
+  "dailyEligible": 200,
+  "extension": 79,
+  "extensionByPaper": {
+   "Quadratic expressions": 33,
+   "Non-linear graphs": 46
+  },
+  "belowPreviousG7Rule": 142,
+  "g7PlusEstimate": 58,
+  "gradeMix": {
+   "Quadratic expressions": {
+    "3": 3,
+    "4": 8,
+    "5": 26,
+    "6": 25,
+    "7": 26,
+    "8": 12
+   },
+   "Non-linear graphs": {
+    "3": 1,
+    "4": 9,
+    "5": 35,
+    "6": 35,
+    "7": 18,
+    "8": 2
+   }
+  }
+ },
+ "schedule": {
+  "release": "y9-word-papers-200-20261216",
+  "firstDay": "2026-12-16",
+  "lastDay": "2027-01-04",
+  "days": 20,
+  "questionsPerDay": 10,
+  "passMark": "9/10",
+  "mix": "5 Quadratic expressions + 5 Non-linear graphs per day, exactly one six-panel graph-matching item per day, at most 2 of any answer letter per day, 2-3 G7+ items per day",
+  "before": "2026-12-01 to 2026-12-15 unchanged (higher-150-20261129)",
+  "after": "from 2027-01-05 the existing legacy higher-35 rotation (unchanged behaviour)"
+ },
+ "runtime": "Served by the live Higher Maths Daily (assets/math-study/higher-daily-20261125.js), which V3 uses as its maths-daily card. V3_APPROVED.maths and mathsRuntimeReady are unchanged (still unset)."
+}

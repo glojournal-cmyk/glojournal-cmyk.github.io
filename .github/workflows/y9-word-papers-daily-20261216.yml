@@ -1,0 +1,47 @@
+name: Y9 Word papers Maths Daily
+on:
+  pull_request:
+    paths:
+      - 'assets/math-study/**'
+      - 'study/maths/higher-practice/**'
+      - 'qa-staging/maths-y9-word-papers-20261205/**'
+      - 'tests/y9-word-papers-*.mjs'
+      - '.github/workflows/y9-word-papers-daily-20261216.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/math-study/**'
+      - 'study/maths/higher-practice/**'
+      - 'tests/y9-word-papers-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bank-and-rotation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/y9-word-papers-daily-20261216.mjs
+      - run: node tests/higher-maths-versioned-credit-20261129.mjs
+      - run: node tests/higher-maths-150-candidate-20261129.mjs
+  student-path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Student path on the first and last word-paper days (Chromium + WebKit)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/maths-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          WORD_PAPER_DAY=2026-12-16 node tests/y9-word-papers-browser-20261216.mjs
+          WORD_PAPER_DAY=2027-01-04 node tests/y9-word-papers-browser-20261216.mjs
