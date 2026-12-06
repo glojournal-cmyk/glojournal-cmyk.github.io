@@ -660,3 +660,51 @@ test('shared Recovery route and mark bridge respect dynamic Year 9 Light target,
  assert.equal(f.state.dailyLog[v3Date].tasks[0].progress,15);assert.equal(f.state.dailyLog[v3Date].tasks[0].done,true);
  assert.equal(f.state.daily[0].progress,4);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);assert.equal(durable.size,20);
 });
+
+import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from '../assets/math-study/higher-recovery-20261206.js';
+function fixedMathsRecoveryFixture(){
+ const f=mathsRecoveryFixture(),data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state:f.state,date:v3Date,today:v3Today,storage,now:v3Today+'T09:00:00Z'};
+ return {...f,data,storage,input,prepare:(changes={})=>prepareMathsRecovery({...input,...changes}),score:(changes={})=>scoreMathsRecovery({...input,...changes})};
+}
+test('released Maths fixed recovery resumes only unanswered slots and requires five additional submissions',()=>{
+ const f=fixedMathsRecoveryFixture();
+ f.task.progress=4;f.state.formalAttemptLog=Array.from({length:5},(_,i)=>f.event(i,{original:true,wrong:i===0}));
+ const created=f.prepare();assert.equal(created.eligible,true);assert.equal(created.record.extra.length,5);
+ assert.ok(created.record.extra.every(q=>q.sourceDate<v3Date));
+ assert.ok(created.record.extra.every(q=>!f.releasedAssignment.some(([id])=>id===q.questionId)));
+ const payload=f.data.get(MATHS_RECOVERY_KEY);
+ assert.deepEqual(f.prepare({today:'2026-12-08',now:'2026-12-08T09:00:00Z'}).record,created.record);
+ assert.equal(f.data.get(MATHS_RECOVERY_KEY),payload);
+ for(let i=5;i<10;i++){
+  const [id,key]=f.releasedAssignment[i];f.state.formalAttemptLog.push(mathsRecoveryAnswer(f.input,id,key,v3Today+'T10:00:00Z'));
+ }
+ assert.equal(f.score().correct,9);assert.equal(f.score().submitted,10);assert.equal(f.score().complete,false);
+ for(const q of created.record.extra){
+  const wrong=q.key==='A'?'B':'A';f.state.formalAttemptLog.push(mathsRecoveryAnswer(f.input,q.questionId,wrong,v3Today+'T11:00:00Z'));
+ }
+ const result=f.score();assert.equal(result.correct,9);assert.equal(result.extraSubmitted,5);assert.equal(result.complete,true);
+ const before=JSON.stringify(f.state),history=reconcileMathsRecoveryHistory({...f.input,today:'2026-12-10'});
+ assert.equal(history[v3Date].tasks[0].progress,10);assert.equal(history[v3Date].tasks[0].v3RecoveryMathsCorrect,9);
+ assert.equal(history[v3Date].tasks[0].done,true);assert.equal(JSON.stringify(f.state),before);
+});
+test('Maths fixed recovery cannot reopen a failed completed assessment or replace its wrong answer',()=>{
+ const f=fixedMathsRecoveryFixture();f.task.progress=8;
+ f.state.formalAttemptLog=Array.from({length:10},(_,i)=>f.event(i,{original:true,wrong:i<2}));
+ assert.equal(f.prepare().reason,'original-first-attempt-cannot-pass');
+ const g=fixedMathsRecoveryFixture();g.task.progress=0;g.state.formalAttemptLog=[g.event(0,{original:true,wrong:true})];
+ const created=g.prepare();assert.equal(created.eligible,true);
+ assert.throws(()=>mathsRecoveryAnswer(g.input,g.releasedAssignment[0][0],g.releasedAssignment[0][1],v3Today+'T10:00:00Z'));
+ assert.equal(g.score().remainingItems[0].questionId,g.releasedAssignment[1][0]);
+});
+test('Maths fixed recovery blocks corrupted storage, forged extra keys, cross-date and outside-window submissions',()=>{
+ const f=fixedMathsRecoveryFixture();
+ assert.equal(f.prepare({storage:{getItem:()=>null,setItem(){throw Error('quota')}}}).reason,'maths-plan-write-failed');
+ const p=f.prepare();assert.equal(p.eligible,true);
+ const first=f.releasedAssignment[0],event=mathsRecoveryAnswer(f.input,first[0],first[1],v3Today+'T10:00:00Z');
+ f.state.formalAttemptLog=[event,{...event,recoveryFor:null,attemptId:'maths-daily:'+v3Today+':'+first[0]}];
+ assert.equal(f.score().correct,0);assert.ok(f.score().blockedQuestionIds.includes(first[0]));
+ assert.equal(f.score({today:'2026-12-09'}).eligible,false);
+ const data=JSON.parse(f.data.get(MATHS_RECOVERY_KEY));data[v3Date].extra[0].key='Z';
+ f.data.set(MATHS_RECOVERY_KEY,JSON.stringify(data));assert.equal(f.score().eligible,false);
+});
