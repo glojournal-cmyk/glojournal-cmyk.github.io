@@ -3496,14 +3496,336 @@
       },
       "preview": false,
       "ordinary": true
+    },
+    {
+      "id": "chem-y9-c7-r16-eq-001",
+      "conceptId": "chem-y9-c7-chemical-formula-cb4b3c16cf-concept",
+      "topicId": "chem-y9-c7",
+      "topic": "Chemical formulae, conservation of mass and balanced equations",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Give the molecular formula of the particle shown.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "H₂O"
+        ],
+        "chemicalNotation": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/eq-001.svg",
+        "imageAlt": "Reconstructed scientific diagram for EQ-001. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "Two H symbols joined to one O; H₂O.",
+        "steps": [
+          "Two H symbols joined to one O; H₂O."
+        ],
+        "remember": "Two H symbols joined to one O; H₂O."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the formula or symbol only. Subscript numbers may be typed as ordinary digits."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-EQ-001",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "c8bb60fa562a2cc05e3570d4ccbc3ad469cb6af3d888e7ccd4b6080938b6c2f4",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 33",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c7-chemical-formula-cb4b3c16cf-mc-term",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c7-r16-eq-002",
+      "conceptId": "chem-y9-c7-subscript-1168a7e18f-concept",
+      "topicId": "chem-y9-c7",
+      "topic": "Chemical formulae, conservation of mass and balanced equations",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Count the total oxygen atoms in box A.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "6"
+        ],
+        "numericFinalForms": [
+          "6",
+          "6.0",
+          "six",
+          "6 atoms",
+          "6.0 atoms",
+          "six atoms"
+        ]
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/eq-002.svg",
+        "imageAlt": "Reconstructed scientific diagram for EQ-002. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "Three O₂ molecules, six oxygen atoms.",
+        "steps": [
+          "Three O₂ molecules, six oxygen atoms."
+        ],
+        "remember": "Three O₂ molecules, six oxygen atoms."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-EQ-002",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "e5120ff106892082a697cb4b7a079f75805d587759bc110394682e071e1a17cd",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 33",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c7-subscript-1168a7e18f-mc-term",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c7-r16-eq-004",
+      "conceptId": "chem-y9-c7-app-balance-water-concept",
+      "topicId": "chem-y9-c7",
+      "topic": "Chemical formulae, conservation of mass and balanced equations",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "All the hydrogen molecules shown react completely with oxygen to form water. Give the number of oxygen molecules consumed and water molecules formed, in that order.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "2; 4",
+          "O₂=2; H₂O=4",
+          "2,4",
+          "O2=2; H2O=4"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "2; 4",
+            "O₂=2; H₂O=4",
+            "2,4",
+            "O2=2; H2O=4"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/eq-004.svg",
+        "imageAlt": "Reconstructed scientific diagram for EQ-004. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "Four H₂ consume two O₂, form four H₂O.",
+        "steps": [
+          "Four H₂ consume two O₂, form four H₂O."
+        ],
+        "remember": "Four H₂ consume two O₂, form four H₂O."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give each answer in the order asked, separated by a semicolon (;)."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-EQ-004",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "d645c8911e81aa6722ec46308f9b22b69ada9af2ea0ac71558436ad689a92429",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 34",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c7-app-balance-water",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c7-r16-eq-007",
+      "conceptId": "chem-y9-c7-atom-rearrangement-d63b868c1e-concept",
+      "topicId": "chem-y9-c7",
+      "topic": "Chemical formulae, conservation of mass and balanced equations",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "All carbon atoms shown react. Exactly two CO molecules form; all remaining carbon forms CO₂. How many O₂ molecules are consumed?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "2"
+        ],
+        "numericFinalForms": [
+          "2",
+          "2.0",
+          "two",
+          "2 molecules",
+          "2.0 molecules",
+          "two molecules"
+        ]
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/eq-007.svg",
+        "imageAlt": "Reconstructed scientific diagram for EQ-007. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "3 carbon atoms: 2 form CO and the remaining 1 forms CO₂. Oxygen atoms needed = 2 × 1 + 1 × 2 = 4 = 2 O₂ molecules.",
+        "steps": [
+          "3 carbon atoms: 2 form CO and the remaining 1 forms CO₂.",
+          "Oxygen atoms needed = 2 × 1 + 1 × 2 = 4 = 2 O₂ molecules."
+        ],
+        "remember": "3 carbon atoms: 2 form CO and the remaining 1 forms CO₂. Oxygen atoms needed = 2 × 1 + 1 × 2 = 4 = 2 O₂ molecules."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-EQ-007",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "6b8abb9c85f3ed34f66a64d238576ea48eadc8bebb601eaeca3566e64b9a98c0",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 35",
+          "revision": "repair01",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c7-atom-rearrangement-d63b868c1e-mc-term",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c7-r16-eq-009",
+      "conceptId": "chem-y9-c7-conservation-of-mass-64d357116c-concept",
+      "topicId": "chem-y9-c7",
+      "topic": "Chemical formulae, conservation of mass and balanced equations",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "In the proposed before-and-after diagrams, the number of atoms of one element is not conserved. Give its chemical symbol.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "O"
+        ],
+        "chemicalNotation": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/eq-009.svg",
+        "imageAlt": "Reconstructed scientific diagram for EQ-009. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "Count atoms before and after. Carbon stays at 2, but oxygen changes from 4 to 2. The proposed model has omitted oxygen atoms; the chemical symbol is O.",
+        "steps": [
+          "Count atoms before and after. Carbon stays at 2, but oxygen changes from 4 to 2. The proposed model has omitted oxygen atoms; the chemical symbol is O."
+        ],
+        "remember": "Count atoms before and after. Carbon stays at 2, but oxygen changes from 4 to 2. The proposed model has omitted oxygen atoms; the chemical symbol is O."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the formula or symbol only. Subscript numbers may be typed as ordinary digits."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-EQ-009",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "19461d8cf686bc2d08a714a7d0e1fe7a611a088c7ec518edaf0e6620e424ecc5",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 35",
+          "revision": "repair09",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c7-conservation-of-mass-64d357116c-mc-definition",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
     }
   ],
-  "enabled": 90,
+  "enabled": 95,
   "preview": 0,
   "disabled": 0,
   "formats": {
     "mc_single": 16,
-    "typed_short": 49,
+    "typed_short": 54,
     "spelling_restore": 8,
     "mark_points": 10,
     "typed_exact": 5,

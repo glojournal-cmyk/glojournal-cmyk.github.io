@@ -7110,9 +7110,918 @@
         "sourceId": "CHEM-SEP-040",
         "markScheme": "Measure from the baseline to the centre of the diffuse spot for consistency (1), reducing bias from the outer edges when estimating Rf (1)."
       }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-001",
+      "conceptId": "chem-y9-c4-app-rf-calc-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Use the ruler in the chromatogram. Calculate Rf for spot P to two decimal places.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "0.50"
+        ],
+        "numericFinalForms": [
+          "0.50",
+          ".50"
+        ]
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-001.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-001. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "Rf = distance travelled by spot ÷ distance travelled by solvent front = 30/60 = 0.50. Rf has no units.",
+        "steps": [
+          "Rf = distance travelled by spot ÷ distance travelled by solvent front = 30/60 = 0.50. Rf has no units."
+        ],
+        "remember": "Rf = distance travelled by spot ÷ distance travelled by solvent front = 30/60 = 0.50. Rf has no units."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-001",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "9eee518e4243ecd44f9277b048a866a4c9e67c4272f0f1d74a7d319a2e5fb4e9",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 6",
+          "revision": "repair09",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-y9-c4-app-rf-calc",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-002",
+      "conceptId": "chem-g8-20261101-sep-031-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Calculate the Rf of the higher spot in sample A to two decimal places.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "0.75"
+        ],
+        "numericFinalForms": [
+          "0.75",
+          ".75"
+        ]
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-002.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-002. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "The higher spot travels 60 mm and the solvent front travels 80 mm. Rf = 60/80 = 0.75.",
+        "steps": [
+          "The higher spot travels 60 mm and the solvent front travels 80 mm. Rf = 60/80 = 0.75."
+        ],
+        "remember": "The higher spot travels 60 mm and the solvent front travels 80 mm. Rf = 60/80 = 0.75."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-002",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "21d991ee3acd624ffd34dea03c5dbe36b218a99c8f0a22ced64bd4ca5123f6c1",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 7",
+          "revision": "repair09",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-g8-20261101-sep-031",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-003",
+      "conceptId": "chem-g8-20261101-sep-015-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which reference dye has no matching spot in M? Give its letter and the smallest vertical distance between its spot and a spot in M, in mm.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "A; 10 mm",
+          "A; 10",
+          "A; 1 cm",
+          "A, 10 mm",
+          "A, 10",
+          "A; 10mm",
+          "A, 10mm",
+          "A; 10 millimetres",
+          "A; 10 millimeters"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "A; 10 mm",
+            "a; 10 mm",
+            "A; 10 MM",
+            "A; 10 Mm",
+            "A; 10",
+            "a; 10",
+            "A; 1 cm",
+            "a; 1 cm",
+            "A; 1 CM",
+            "A; 1 Cm",
+            "A, 10 mm",
+            "a, 10 mm",
+            "A, 10 MM",
+            "A, 10 Mm",
+            "A, 10",
+            "a, 10",
+            "A; 10mm",
+            "a; 10mm",
+            "A; 10MM",
+            "A; 10Mm",
+            "A, 10mm",
+            "a, 10mm",
+            "A, 10MM",
+            "A, 10Mm",
+            "A; 10 millimetres",
+            "a; 10 millimetres",
+            "A; 10 MILLIMETRES",
+            "A; 10 Millimetres",
+            "A; 10 millimeters",
+            "a; 10 millimeters",
+            "A; 10 MILLIMETERS",
+            "A; 10 Millimeters"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-003.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-003. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "A spot at 40 mm; M at 20 and 50 mm, nearest difference 10 mm; B matches M at 20 mm.",
+        "steps": [
+          "A spot at 40 mm; M at 20 and 50 mm, nearest difference 10 mm; B matches M at 20 mm."
+        ],
+        "remember": "A spot at 40 mm; M at 20 and 50 mm, nearest difference 10 mm; B matches M at 20 mm."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give each answer in the order asked, separated by a semicolon (;)."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-003",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "9a519823ac65951b4cd163dc094d77e575c252413ad56fe88aa7ba5b37b10277",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 7",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-g8-20261101-sep-015",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-007",
+      "conceptId": "chem-school-aqa-component-set",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which reference dye is not detected as a matching spot in mixture Q under these conditions?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "C",
+          "dye C",
+          "the dye C"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/ch-007.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-007. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "C at 50 mm absent from Q; A and B match Q.",
+        "steps": [
+          "C at 50 mm absent from Q; A and B match Q."
+        ],
+        "remember": "C at 50 mm absent from Q; A and B match Q."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-007",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "f201d6b1b71f1c61c9eb587559c744801ea3f9bfdca7771ca781b85963fa00bb",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 9",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-aqa-20260930-040-practice",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-008",
+      "conceptId": "chem-g8-20261101-sep-036-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which sample provides clear evidence that it contains more than one coloured component?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "B",
+          "sample B",
+          "the sample B"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/ch-008.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-008. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "B has two distinct resolved spots; A one.",
+        "steps": [
+          "B has two distinct resolved spots; A one."
+        ],
+        "remember": "B has two distinct resolved spots; A one."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-008",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "e7711df89f13b6bc86f5bca91c55568ade2bad8c5326f5e3dfd66d2fbf603284",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 10",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-g8-20261101-sep-036",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-010",
+      "conceptId": "chem-g8-20261101-sep-008-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Give the Rf of the spot nearest the baseline to two decimal places.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "0.17"
+        ],
+        "numericFinalForms": [
+          "0.17",
+          ".17"
+        ]
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-010.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-010. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "The lower spot travels 10 mm and the solvent front travels 60 mm. Rf = 10/60 = 0.1666…, which rounds to 0.17.",
+        "steps": [
+          "The lower spot travels 10 mm and the solvent front travels 60 mm. Rf = 10/60 = 0.1666…, which rounds to 0.17."
+        ],
+        "remember": "The lower spot travels 10 mm and the solvent front travels 60 mm. Rf = 10/60 = 0.1666…, which rounds to 0.17."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-010",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "af465bfa96a77f5fec1b949f90582f79093b00d77fc12839715b8ed31303456f",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 11",
+          "revision": "repair09",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-g8-20261101-sep-008",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-013",
+      "conceptId": "chem-school-aqa-rf-difference-offset",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Identify the two reference spots with the greatest vertical separation and calculate the difference between their Rf values to two decimal places. Use the measured distances and round only your final answer.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "A and C; 0.67",
+          "C and A; 0.67",
+          "A and C, 0.67",
+          "C and A, 0.67",
+          "A & C; 0.67",
+          "A, C; 0.67"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "A and C; 0.67",
+            "a and c; 0.67",
+            "A AND C; 0.67",
+            "A And C; 0.67",
+            "C and A; 0.67",
+            "c and a; 0.67",
+            "C AND A; 0.67",
+            "C And A; 0.67",
+            "A and C, 0.67",
+            "a and c, 0.67",
+            "A AND C, 0.67",
+            "A And C, 0.67",
+            "C and A, 0.67",
+            "c and a, 0.67",
+            "C AND A, 0.67",
+            "C And A, 0.67",
+            "A & C; 0.67",
+            "a & c; 0.67",
+            "A, C; 0.67",
+            "a, c; 0.67"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-013.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-013. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "A is at 10 mm and C at 50 mm, the greatest separation; the solvent front is at 60 mm. Difference = 50/60 − 10/60 = 40/60 = 0.666… = 0.67. Rounding each Rf first (0.83 − 0.17 = 0.66) introduces rounding error.",
+        "steps": [
+          "A is at 10 mm and C at 50 mm, the greatest separation; the solvent front is at 60 mm.",
+          "Difference = 50/60 − 10/60 = 40/60 = 0.666… = 0.67.",
+          "Rounding each Rf first (0.83 − 0.17 = 0.66) introduces rounding error."
+        ],
+        "remember": "A is at 10 mm and C at 50 mm, the greatest separation; the solvent front is at 60 mm. Difference = 50/60 − 10/60 = 40/60 = 0.666… = 0.67. Rounding each Rf first (0.83 − 0.17 = 0.66) introduces rounding error."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give each answer in the order asked, separated by a semicolon (;)."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-013",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "7d379e86f735b09c81e76e32bfa9c5976eec072cf8f645b6aa2be6cb24e41e7f",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 12",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-aqa-20260930-058-practice",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-014",
+      "conceptId": "chem-school-aqa-front-normalisation",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A second run of Q under comparable conditions has a solvent front of 120 mm and a spot distance of 75 mm. Calculate the Rf in each run and state whether the values agree.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "0.625; 0.625; yes",
+          "5/8; 5/8; equal",
+          "5/8; 5/8; yes",
+          "0.625; 0.625; equal",
+          "0.625; 0.625; agree",
+          "0.625, 0.625, yes",
+          "0.63; 0.63; yes",
+          "0.63; 0.63; equal",
+          "0.63; 0.63; agree"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "0.625; 0.625; yes",
+            "0.625; 0.625; YES",
+            "0.625; 0.625; Yes",
+            "5/8; 5/8; equal",
+            "5/8; 5/8; EQUAL",
+            "5/8; 5/8; Equal",
+            "5/8; 5/8; yes",
+            "5/8; 5/8; YES",
+            "5/8; 5/8; Yes",
+            "0.625; 0.625; equal",
+            "0.625; 0.625; EQUAL",
+            "0.625; 0.625; Equal",
+            "0.625; 0.625; agree",
+            "0.625; 0.625; AGREE",
+            "0.625; 0.625; Agree",
+            "0.625, 0.625, yes",
+            "0.625, 0.625, YES",
+            "0.625, 0.625, Yes",
+            "0.63; 0.63; yes",
+            "0.63; 0.63; YES",
+            "0.63; 0.63; Yes",
+            "0.63; 0.63; equal",
+            "0.63; 0.63; EQUAL",
+            "0.63; 0.63; Equal",
+            "0.63; 0.63; agree",
+            "0.63; 0.63; AGREE",
+            "0.63; 0.63; Agree"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 3,
+        "image": "/content/diagrams/chem-y9-repair16/ch-014.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-014. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "50/80=75/120=0.625; yes, values agree.",
+        "steps": [
+          "50/80=75/120=0.625; yes, values agree."
+        ],
+        "remember": "50/80=75/120=0.625; yes, values agree."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give each answer in the order asked, separated by a semicolon (;)."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-014",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "7addeb86a26e108bc8f300e8c2abd3202ed184e184bdb482738146fe318e00df",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 13",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-aqa-20260930-043-practice",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-015",
+      "conceptId": "chem-g8-20261101-sep-032-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which sample has a spot with Rf = 0.25?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "A",
+          "sample A",
+          "the sample A"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/ch-015.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-015. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "A at 20 mm with front 80 mm: 0.25.",
+        "steps": [
+          "A at 20 mm with front 80 mm: 0.25."
+        ],
+        "remember": "A at 20 mm with front 80 mm: 0.25."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-015",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "90786642e1ffb521169385451fa17a4382db59c9c1223f3f57896b4bd4fafd7f",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 13",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-g8-20261101-sep-032",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-016",
+      "conceptId": "chem-school-aqa-centre-bias",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A student uses the distance between the two spots as the numerator for the upper spot. Calculate the correct upper-spot Rf exactly.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "0.875"
+        ],
+        "numericFinalForms": [
+          "0.875",
+          ".875",
+          "0.8750",
+          "7/8"
+        ]
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-016.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-016. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "Upper spot 70 mm from baseline, front 80 mm: 7/8=0.875.",
+        "steps": [
+          "Upper spot 70 mm from baseline, front 80 mm: 7/8=0.875."
+        ],
+        "remember": "Upper spot 70 mm from baseline, front 80 mm: 7/8=0.875."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-016",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "13bd55df209ee931478c41fc81fa4b353c0237a0ff36a3e5a170705c0238f89e",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 14",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-aqa-20260930-038-practice",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-018",
+      "conceptId": "chem-school-aqa-front-gap-prediction",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Lane B is repeated using the same solvent and paper, but the solvent front travels 90 mm. Assuming the Rf values remain unchanged, calculate the expected distance between its two spots.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "60"
+        ],
+        "numericFinalForms": [
+          "60",
+          "60.0",
+          "60 mm",
+          "60 millimetres",
+          "60 millimeters",
+          "60.0 mm",
+          "60.0 millimetres",
+          "60.0 millimeters",
+          "6 cm",
+          "6.0 cm",
+          "6 centimetres",
+          "6 centimeters"
+        ]
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/ch-018.svg",
+        "imageAlt": "Reconstructed scientific diagram for CH-018. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "B gap 50−10=40 mm; 40/60×90=60 mm.",
+        "steps": [
+          "B gap 50−10=40 mm; 40/60×90=60 mm."
+        ],
+        "remember": "B gap 50−10=40 mm; 40/60×90=60 mm."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-018",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "1cabab6e2ca87538d80179fdc0f43df41f9653b5108a56763ea077328aed2eb9",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 15",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-aqa-20260930-057-practice",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c4-r16-ch-023",
+      "conceptId": "chem-y9-c4-app-rf-impossible-concept",
+      "topicId": "chem-y9-c4",
+      "topic": "Paper chromatography, Rf and reproducibility — Required Practical 6",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A student measures a spot at 54 mm and the solvent front at 45 mm from the baseline. After checking the ruler, both measurements are found to include an extra 10 mm, but the order is unchanged. Calculate the corrected apparent Rf to two decimal places and state whether it is physically valid.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "1.26; invalid"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "1.26; invalid",
+            "1.26; INVALID",
+            "1.26; Invalid",
+            "1.26, invalid",
+            "1.26, INVALID",
+            "1.26, Invalid",
+            "1.26; not valid",
+            "1.26; NOT VALID",
+            "1.26; Not Valid",
+            "1.26, not valid",
+            "1.26, NOT VALID",
+            "1.26, Not Valid",
+            "1.26; no",
+            "1.26; NO",
+            "1.26; No",
+            "1.26, no",
+            "1.26, NO",
+            "1.26, No",
+            "1.26; physically impossible",
+            "1.26; PHYSICALLY IMPOSSIBLE",
+            "1.26; Physically Impossible",
+            "1.26, physically impossible",
+            "1.26, PHYSICALLY IMPOSSIBLE",
+            "1.26, Physically Impossible",
+            "1.26; not physically valid",
+            "1.26; NOT PHYSICALLY VALID",
+            "1.26; Not Physically Valid",
+            "1.26, not physically valid",
+            "1.26, NOT PHYSICALLY VALID",
+            "1.26, Not Physically Valid",
+            "1.26; physically invalid",
+            "1.26; PHYSICALLY INVALID",
+            "1.26; Physically Invalid",
+            "1.26, physically invalid",
+            "1.26, PHYSICALLY INVALID",
+            "1.26, Physically Invalid",
+            "1.26; impossible",
+            "1.26; IMPOSSIBLE",
+            "1.26; Impossible",
+            "1.26, impossible",
+            "1.26, IMPOSSIBLE",
+            "1.26, Impossible",
+            "1.26; no, invalid",
+            "1.26; NO, INVALID",
+            "1.26; No, Invalid",
+            "1.26, no, invalid",
+            "1.26, NO, INVALID",
+            "1.26, No, Invalid"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 2
+      },
+      "feedback": {
+        "short": "Corrected distances 44 mm and 35 mm; 44/35 = 1.257… → 1.26. Spot still lies beyond the solvent front; the measurement is invalid.",
+        "steps": [
+          "Corrected distances 44 mm and 35 mm; 44/35 = 1.257… → 1.26. Spot still lies beyond the solvent front; the measurement is invalid."
+        ],
+        "remember": "Corrected distances 44 mm and 35 mm; 44/35 = 1.257… → 1.26. Spot still lies beyond the solvent front; the measurement is invalid."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give both answers in the order asked (corrected apparent Rf, then validity), separated by a semicolon (;)."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-CH-023",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "7815e3c3002d4d9812e17f4028794757ef0426360a3822771b7abca252fbd550",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 16",
+          "revision": "repair09",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c4-app-rf-impossible",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
     }
   ],
-  "enabled": 144,
+  "enabled": 156,
   "preview": 0,
   "disabled": 0,
   "formats": {
@@ -7120,7 +8029,7 @@
     "typed_exact": 11,
     "spelling_restore": 14,
     "mark_points": 50,
-    "typed_short": 6,
+    "typed_short": 18,
     "matching": 3,
     "calculation": 19,
     "word_tiles": 1,
