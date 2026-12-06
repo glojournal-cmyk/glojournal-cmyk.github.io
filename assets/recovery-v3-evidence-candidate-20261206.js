@@ -59,15 +59,16 @@ export function scoreRecoveryEvidence(plan,records=[]){
   const {q,slot}=entry,ms=Date.parse(r.at);
   if(!Number.isFinite(ms)||ms<window.opensAt||ms>=window.closesAt||r.day!==londonDay(ms)||r.dailyTaskId!==slot.taskId||r.subject!==q.subject||Number(r.year)!==q.year||r.topicId!==q.topicId)continue;
   let correct=r.correct===true&&r.assisted!==true&&r.hintUsed!==true&&r.scaffolded!==true;
-  if(slot.taskId==='maths-daily')correct=correct&&r.selectedOptionId===q.correctOptionId;
+  const submitted=slot.taskId!=='maths-daily'||(['A','B','C','D','E','F'].includes(r.selectedOptionId)&&r.correct===(r.selectedOptionId===q.correctOptionId));
+  if(slot.taskId==='maths-daily')correct=correct&&submitted&&r.selectedOptionId===q.correctOptionId;
   const previous=first.get(id);
-  if(!previous||ms<previous.ms)first.set(id,{ms,correct});
-  else if(ms===previous.ms&&previous.correct!==correct)first.set(id,{ms,correct:false});
+  if(!previous||ms<previous.ms)first.set(id,{ms,correct,submitted});
+  else if(ms===previous.ms&&(previous.correct!==correct||previous.submitted!==submitted))first.set(id,{ms,correct:false,submitted:false});
  }
- const results={};
+ const results=Object.create(null);
  for(const slot of plan.slots){
   const answers=slot.questions.map(q=>first.get(q.questionId)).filter(Boolean);
-  const correct=answers.filter(a=>a.correct).length,submitted=answers.length;
+  const correct=answers.filter(a=>a.correct).length,submitted=answers.filter(a=>a.submitted).length;
   results[slot.id]={taskId:slot.taskId,correct,submitted,requiredCorrect:slot.requiredCorrect,complete:correct>=slot.requiredCorrect&&submitted>=(slot.requiredSubmitted||0)};
  }
  return {valid:true,complete:Object.values(results).every(r=>r.complete),slots:results};
