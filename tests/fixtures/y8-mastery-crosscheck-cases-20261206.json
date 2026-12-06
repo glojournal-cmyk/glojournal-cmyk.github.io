@@ -1,0 +1,1868 @@
+{
+ "attribution": "Independent academic cross-check by Grok Bot",
+ "cases": [
+  {
+   "id": "fr-y8-src-fr-12-0935-i-do-my-homework-after-school",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je fais mes devoirs après l'école",
+    "je fais mes devoirs apres le college",
+    "Après les cours, je fais mes devoirs."
+   ],
+   "N": [
+    "Je fais mes devoirs avant l’école.",
+    "Je fait mes devoirs après l’école.",
+    "J’ai fait mes devoirs après l’école.",
+    "Je fais mes devoirs.",
+    "Je ne fais pas mes devoirs après l’école."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0937-i-can-go-to-the-cinema-this-weekend",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "je peux aller au cinema ce weekend",
+    "Ce week-end je peux aller au cinéma",
+    "Ce week end, je peux aller au cinema."
+   ],
+   "N": [
+    "Je veux aller au cinéma ce week-end.",
+    "Je peut aller au cinéma ce week-end.",
+    "Je peux aller au cinéma.",
+    "Je ne peux pas aller au cinéma ce week-end.",
+    "Je pourrai aller au cinéma ce week-end."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0938-je-peux-aller-au-cinema-ce-week-end",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "I can go to the cinema this weekend",
+    "this weekend, I can go to the cinema",
+    "I'm able to go to the cinema this weekend",
+    "I can go to the movies this weekend!"
+   ],
+   "N": [
+    "I want to go to the cinema this weekend.",
+    "I can go to the cinema.",
+    "I can't go to the cinema this weekend.",
+    "I could go to the cinema this weekend.",
+    "I went to the cinema this weekend."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0941-i-must-finish-my-work",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je dois finir mon travail",
+    "je dois terminer mon travail"
+   ],
+   "N": [
+    "Je veux finir mon travail.",
+    "Je doit finir mon travail.",
+    "Je dois finir.",
+    "Je ne dois pas finir mon travail.",
+    "J’ai dû finir mon travail."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0942-je-dois-finir-mon-travail",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "I have to finish my work",
+    "I've got to finish my work",
+    "I must complete my work."
+   ],
+   "N": [
+    "I want to finish my work.",
+    "I must finish.",
+    "I don't have to finish my work.",
+    "I finished my work.",
+    "I must finish my homework."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0943-i-have-breakfast-at-seven-o-clock",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je prends le petit-dejeuner a 7h",
+    "A sept heures, je prends mon petit dejeuner",
+    "Je prends mon petit déjeuner à 7 heures."
+   ],
+   "N": [
+    "Je prends le déjeuner à sept heures.",
+    "Je prend le petit déjeuner à sept heures.",
+    "Je prends le petit déjeuner à huit heures.",
+    "J’ai pris le petit déjeuner à sept heures.",
+    "Je prends le petit déjeuner."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0945-i-drink-water-not-cola",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je bois de l'eau, pas du coca.",
+    "Je bois de l’eau et je ne bois pas de coca",
+    "Je bois de l'eau mais pas de coca"
+   ],
+   "N": [
+    "Je bois du coca, pas de l’eau.",
+    "Je bois de l’eau et du coca.",
+    "Je bois de l’eau.",
+    "Je boit de l’eau, pas du coca.",
+    "Je bois de l’eau et je bois du coca."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0946-je-bois-de-l-eau-pas-du-coca",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "I drink water, not cola",
+    "I'm drinking water, not cola",
+    "I drink water but not cola",
+    "I drink water, not coke."
+   ],
+   "N": [
+    "I drink cola, not water.",
+    "I drink water and cola.",
+    "I drink water.",
+    "I drank water, not cola.",
+    "I don't drink water, not cola."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0947-i-read-a-book-in-the-evening",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je lis un livre le soir",
+    "Le soir je lis un livre"
+   ],
+   "N": [
+    "Je lis un livre le matin.",
+    "Je lit un livre le soir.",
+    "J’ai lu un livre le soir.",
+    "Je lis un livre.",
+    "Je ne lis pas de livre le soir."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0949-i-say-hello-to-the-teacher",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je dis bonjour au professeur",
+    "Je dis bonjour à la prof",
+    "je dis bonjour au prof",
+    "Je dis bonjour a la professeur"
+   ],
+   "N": [
+    "Je dis au revoir au professeur.",
+    "Je dit bonjour au professeur.",
+    "J’ai dit bonjour au professeur.",
+    "Je dis bonjour.",
+    "Je ne dis pas bonjour au professeur."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0950-je-dis-bonjour-au-professeur",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "I say hello to the teacher",
+    "I greet the teacher",
+    "I say good morning to the teacher"
+   ],
+   "N": [
+    "I say goodbye to the teacher.",
+    "I said hello to the teacher.",
+    "I say hello.",
+    "I don't say hello to the teacher.",
+    "I say hello to the student."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-12-0951-i-come-to-school-by-bus",
+   "bank": "content/topics/fr-y8-s12-ks3-extension-irregular-verbs.json",
+   "subject": "french",
+   "P": [
+    "Je viens a l'ecole en bus",
+    "Je viens au college en bus",
+    "Je viens à l’école en autobus."
+   ],
+   "N": [
+    "Je vais à l’école en bus.",
+    "Je viens à l’école à pied.",
+    "Je vient à l’école en bus.",
+    "Je suis venu à l’école en bus.",
+    "Je viens à l’école."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-21-0708-reflexive-translate-on-s-est-amuse",
+   "bank": "content/topics/fr-y8-s21-reflexives-and-negatives.json",
+   "subject": "french",
+   "P": [
+    "on s'est amusé",
+    "On s’est amusés.",
+    "on s'est amusees"
+   ],
+   "N": [
+    "nous nous sommes amusés",
+    "on a amusé",
+    "on s’amuse",
+    "on ne s’est pas amusé",
+    "je me suis amusé"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0228-my-school-is-a-girls-middle-school-in-king",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Mon ecole est un college de filles a Kingston qui s'appelle Tiffin",
+    "Mon école est un collège pour filles à Kingston appelé Tiffin.",
+    "Mon école est un collège de jeunes filles à Kingston qui s’appelle Tiffin."
+   ],
+   "N": [
+    "Mon école n’est pas un collège de filles à Kingston qui s’appelle Tiffin.",
+    "Mon école est un collège de garçons à Kingston qui s’appelle Tiffin.",
+    "Mon école est un collège de filles à Kingston.",
+    "Mon école est une école primaire de filles à Kingston qui s’appelle Tiffin."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0229-there-is-a-choir-and-an-orchestra-but-ther",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Il y a une chorale et un orchestre mais il n'y a pas d'internat",
+    "Il y a une chorale et un orchestre, mais pas d’internat.",
+    "Il y a une chorale et un orchestre, mais pas de pensionnat"
+   ],
+   "N": [
+    "Il y a une chorale et un orchestre, mais il y a un internat.",
+    "Il y a une chorale et un orchestre.",
+    "Il y a une chorale et un orchestre et un internat.",
+    "Il y a une chorale, mais il n’y a pas d’internat."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0230-my-primary-school-was-smaller-and-quieter",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Mon école primaire était plus petite et plus tranquille",
+    "Mon ecole primaire etait plus petite et plus calme",
+    "Mon école primaire était plus petite et moins bruyante."
+   ],
+   "N": [
+    "Mon école primaire était plus grande et plus tranquille.",
+    "Mon école primaire est plus petite et plus tranquille.",
+    "Mon école primaire était plus petit et plus tranquille.",
+    "Mon école primaire était plus petite."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0231-my-favourite-subject-is-history-because-it",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Ma matiere preferee c'est l'histoire parce que c'est passionnant",
+    "Ma matière préférée est l'histoire car c'est captivant",
+    "Ma matière préférée, c’est l’histoire parce qu’elle est passionnante."
+   ],
+   "N": [
+    "Ma matière préférée est l’histoire parce que c’est ennuyeux.",
+    "Ma matière préférée est la géographie parce que c’est passionnant.",
+    "Ma matière préférée est l’histoire.",
+    "Ma matière préférée était l’histoire parce que c’était passionnant."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0232-i-am-strong-in-music-but-i-do-not-understa",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Je suis fort en musique mais je ne comprends rien en français",
+    "Je suis forte en musique, mais je ne comprends rien au français",
+    "je suis fort en musique mais je ne comprends rien en cours de francais"
+   ],
+   "N": [
+    "Je suis forte en musique, mais je comprends tout en français.",
+    "Je suis faible en musique, mais je ne comprends rien en français.",
+    "Je suis forte en musique, mais je ne comprends pas en français.",
+    "Je suis forte en musique.",
+    "Je suis forte en musique, mais je n’ai rien compris en français."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0233-in-biology-we-do-experiments-and-we-work-h",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "En biologie on fait des experiences et on travaille dur",
+    "En biologie, nous faisons des expériences et travaillons beaucoup",
+    "En biologie, nous faisons des expériences et nous travaillons dur."
+   ],
+   "N": [
+    "En chimie, on fait des expériences et on travaille dur.",
+    "En biologie, on a fait des expériences et on a travaillé dur.",
+    "En biologie, on fait des expériences.",
+    "En biologie, on ne fait pas d’expériences et on travaille dur.",
+    "En biologie, on fait des expériences mais on travaille dur."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0234-yesterday-we-read-a-novel-and-listened-to",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Hier on a lu un roman et on a ecoute la prof",
+    "Hier, nous avons lu un roman et écouté le professeur",
+    "Hier, on a lu un roman et a écouté le prof.",
+    "Hier, nous avons lu un roman et nous avons écouté la professeure."
+   ],
+   "N": [
+    "Hier, on a lu un roman mais on a écouté le prof.",
+    "Hier, on lit un roman et on écoute le prof.",
+    "Hier, on a lu un roman.",
+    "Hier, on a écrit un roman et on a écouté le prof.",
+    "Hier, on n’a pas lu de roman et on a écouté le prof.",
+    "Hier, on a lu un roman et nous avons écouté le prof."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0235-this-morning-i-woke-up-at-six-thirty-and-g",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Ce matin je me suis reveillee a six heures et demie et je me suis habillee tout de suite",
+    "Ce matin, je me suis réveillé à 6h30 et je me suis habillé immédiatement."
+   ],
+   "N": [
+    "Ce matin, je me suis réveillé à six heures trente et je me suis habillée tout de suite.",
+    "Ce matin, je me réveille à six heures trente et je m’habille tout de suite.",
+    "Ce matin, je suis réveillée à six heures trente et je suis habillée tout de suite.",
+    "Ce matin, je me suis réveillée à sept heures trente et je me suis habillée tout de suite.",
+    "Ce matin, je me suis réveillée à six heures trente."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0236-the-children-never-talk-because-the-teache",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Les enfants ne parlent jamais car le prof est trop severe",
+    "Les enfants ne parlent jamais parce que le professeur est trop sévère",
+    "Les enfants ne parlent jamais car le prof est trop strict."
+   ],
+   "N": [
+    "Les enfants parlent toujours car le prof est trop sévère.",
+    "Les enfants ne parlent pas car le prof est trop sévère.",
+    "Les enfants ne parlent jamais car le prof est très sévère.",
+    "Les enfants ne parlent jamais car la prof est trop strict.",
+    "Les enfants ne parlent jamais.",
+    "Les enfants n’ont jamais parlé car le prof était trop sévère."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0237-we-did-not-write-anything-in-spanish",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Nous n'avons rien écrit en espagnol",
+    "On n’a rien ecrit en espagnol",
+    "En espagnol, nous n'avons rien écrit."
+   ],
+   "N": [
+    "Nous avons écrit en espagnol.",
+    "Nous n’avons écrit rien en espagnol.",
+    "Nous n’écrivons rien en espagnol.",
+    "Nous n’avons rien écrit en français.",
+    "Nous n’avons rien écrit.",
+    "Nous n’avons pas écrit en espagnol."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-0238-after-finishing-my-homework-i-relaxed-in-t",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Apres avoir fini mes devoirs, je me suis detendue le soir",
+    "Après avoir terminé mes devoirs, je me suis relaxé le soir."
+   ],
+   "N": [
+    "Avant de finir mes devoirs, je me suis détendue le soir.",
+    "Après avoir fini mes devoirs, je me détends le soir.",
+    "Après avoir fini mes devoirs, je suis détendue le soir.",
+    "Après finir mes devoirs, je me suis détendue le soir.",
+    "Après avoir fini mes devoirs, je me suis détendue le matin.",
+    "Après avoir fini mes devoirs, je ne me suis pas détendue le soir."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1475-my-school-is-a-girls-middle-school-in-king",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Mon ecole est un college de filles a Kingston qui s'appelle Tiffin",
+    "Mon école est un collège pour filles à Kingston appelé Tiffin.",
+    "Mon école est un collège de jeunes filles à Kingston qui s’appelle Tiffin."
+   ],
+   "N": [
+    "Mon école n’est pas un collège de filles à Kingston qui s’appelle Tiffin.",
+    "Mon école est un collège de garçons à Kingston qui s’appelle Tiffin.",
+    "Mon école est un collège de filles à Kingston.",
+    "Mon école est une école primaire de filles à Kingston qui s’appelle Tiffin."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1477-there-is-a-choir-and-an-orchestra-but-ther",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Il y a une chorale et un orchestre mais il n'y a pas d'internat",
+    "Il y a une chorale et un orchestre, mais pas d’internat.",
+    "Il y a une chorale et un orchestre, mais pas de pensionnat"
+   ],
+   "N": [
+    "Il y a une chorale et un orchestre, mais il y a un internat.",
+    "Il y a une chorale et un orchestre.",
+    "Il y a une chorale et un orchestre et un internat.",
+    "Il y a une chorale, mais il n’y a pas d’internat."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1479-my-primary-school-was-smaller-and-quieter",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Mon école primaire était plus petite et plus tranquille",
+    "Mon ecole primaire etait plus petite et plus calme",
+    "Mon école primaire était plus petite et moins bruyante."
+   ],
+   "N": [
+    "Mon école primaire était plus grande et plus tranquille.",
+    "Mon école primaire est plus petite et plus tranquille.",
+    "Mon école primaire était plus petit et plus tranquille.",
+    "Mon école primaire était plus petite."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1481-my-favourite-subject-is-history-because-it",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Ma matiere preferee c'est l'histoire parce que c'est passionnant",
+    "Ma matière préférée est l'histoire car c'est captivant",
+    "Ma matière préférée, c’est l’histoire parce qu’elle est passionnante."
+   ],
+   "N": [
+    "Ma matière préférée est l’histoire parce que c’est ennuyeux.",
+    "Ma matière préférée est la géographie parce que c’est passionnant.",
+    "Ma matière préférée est l’histoire.",
+    "Ma matière préférée était l’histoire parce que c’était passionnant."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1483-i-am-strong-in-music-but-i-do-not-understa",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Je suis fort en musique mais je ne comprends rien en français",
+    "Je suis forte en musique, mais je ne comprends rien au français",
+    "je suis fort en musique mais je ne comprends rien en cours de francais"
+   ],
+   "N": [
+    "Je suis forte en musique, mais je comprends tout en français.",
+    "Je suis faible en musique, mais je ne comprends rien en français.",
+    "Je suis forte en musique, mais je ne comprends pas en français.",
+    "Je suis forte en musique.",
+    "Je suis forte en musique, mais je n’ai rien compris en français."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1485-in-biology-we-do-experiments-and-we-work-h",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "En biologie on fait des experiences et on travaille dur",
+    "En biologie, nous faisons des expériences et travaillons beaucoup",
+    "En biologie, nous faisons des expériences et nous travaillons dur."
+   ],
+   "N": [
+    "En chimie, on fait des expériences et on travaille dur.",
+    "En biologie, on a fait des expériences et on a travaillé dur.",
+    "En biologie, on fait des expériences.",
+    "En biologie, on ne fait pas d’expériences et on travaille dur.",
+    "En biologie, on fait des expériences mais on travaille dur."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1487-yesterday-we-read-a-novel-and-listened-to",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Hier on a lu un roman et on a ecoute la prof",
+    "Hier, nous avons lu un roman et écouté le professeur",
+    "Hier, on a lu un roman et a écouté le prof.",
+    "Hier, nous avons lu un roman et nous avons écouté la professeure."
+   ],
+   "N": [
+    "Hier, on a lu un roman mais on a écouté le prof.",
+    "Hier, on lit un roman et on écoute le prof.",
+    "Hier, on a lu un roman.",
+    "Hier, on a écrit un roman et on a écouté le prof.",
+    "Hier, on n’a pas lu de roman et on a écouté le prof.",
+    "Hier, on a lu un roman et nous avons écouté le prof."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1489-this-morning-i-woke-up-at-six-thirty-and-g",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Ce matin je me suis reveillee a six heures et demie et je me suis habillee tout de suite",
+    "Ce matin, je me suis réveillé à 6h30 et je me suis habillé immédiatement."
+   ],
+   "N": [
+    "Ce matin, je me suis réveillé à six heures trente et je me suis habillée tout de suite.",
+    "Ce matin, je me réveille à six heures trente et je m’habille tout de suite.",
+    "Ce matin, je suis réveillée à six heures trente et je suis habillée tout de suite.",
+    "Ce matin, je me suis réveillée à sept heures trente et je me suis habillée tout de suite.",
+    "Ce matin, je me suis réveillée à six heures trente."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1491-the-children-never-talk-because-the-teache",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Les enfants ne parlent jamais car le prof est trop severe",
+    "Les enfants ne parlent jamais parce que le professeur est trop sévère",
+    "Les enfants ne parlent jamais car le prof est trop strict."
+   ],
+   "N": [
+    "Les enfants parlent toujours car le prof est trop sévère.",
+    "Les enfants ne parlent pas car le prof est trop sévère.",
+    "Les enfants ne parlent jamais car le prof est très sévère.",
+    "Les enfants ne parlent jamais car la prof est trop strict.",
+    "Les enfants ne parlent jamais.",
+    "Les enfants n’ont jamais parlé car le prof était trop sévère."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1493-we-did-not-write-anything-in-spanish",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Nous n'avons rien écrit en espagnol",
+    "On n’a rien ecrit en espagnol",
+    "En espagnol, nous n'avons rien écrit."
+   ],
+   "N": [
+    "Nous avons écrit en espagnol.",
+    "Nous n’avons écrit rien en espagnol.",
+    "Nous n’écrivons rien en espagnol.",
+    "Nous n’avons rien écrit en français.",
+    "Nous n’avons rien écrit.",
+    "Nous n’avons pas écrit en espagnol."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-23-1495-after-finishing-my-homework-i-relaxed-in-t",
+   "bank": "content/topics/fr-y8-s23-targeted-practice.json",
+   "subject": "french",
+   "P": [
+    "Apres avoir fini mes devoirs, je me suis detendue le soir",
+    "Après avoir terminé mes devoirs, je me suis relaxé le soir."
+   ],
+   "N": [
+    "Avant de finir mes devoirs, je me suis détendue le soir.",
+    "Après avoir fini mes devoirs, je me détends le soir.",
+    "Après avoir fini mes devoirs, je suis détendue le soir.",
+    "Après finir mes devoirs, je me suis détendue le soir.",
+    "Après avoir fini mes devoirs, je me suis détendue le matin.",
+    "Après avoir fini mes devoirs, je ne me suis pas détendue le soir."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0183-tu-finir-les-devoirs",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Tu as fini tes devoirs",
+    "tu as fini les devoirs"
+   ],
+   "N": [
+    "Tu es fini tes devoirs.",
+    "Tu finis tes devoirs.",
+    "Tu as finis tes devoirs.",
+    "Tu as fini.",
+    "Tu n’as pas fini tes devoirs."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0184-elle-aller-a-la-cantine",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Elle est allée à la cantine",
+    "elle est allee a la cantine"
+   ],
+   "N": [
+    "Elle a allé à la cantine.",
+    "Elle est allé à la cantine.",
+    "Elle va à la cantine.",
+    "Elle est allée.",
+    "Elle n’est pas allée à la cantine."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0185-nous-girls-se-lever-tot",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Nous nous sommes levées tôt",
+    "nous nous sommes levees tot"
+   ],
+   "N": [
+    "Nous nous sommes levés tôt.",
+    "Nous sommes levées tôt.",
+    "Nous nous levons tôt.",
+    "Nous nous avons levées tôt.",
+    "Nous nous sommes levées.",
+    "Nous ne nous sommes pas levées tôt."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0186-ils-lire-un-article",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Ils ont lu un article",
+    "ils ont lu un article !"
+   ],
+   "N": [
+    "Ils ont lit un article.",
+    "Ils sont lus un article.",
+    "Ils lisent un article.",
+    "Ils ont lu.",
+    "Ils n’ont pas lu d’article."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0187-elles-arriver",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Elles sont arrivées",
+    "elles sont arrivees"
+   ],
+   "N": [
+    "Elles ont arrivé.",
+    "Elles sont arrivés.",
+    "Elles sont arrivée.",
+    "Elles arrivent.",
+    "Elles ne sont pas arrivées."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0188-vous-one-girl-sortir",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Vous êtes sortie",
+    "vous etes sortie"
+   ],
+   "N": [
+    "Vous êtes sorti.",
+    "Vous êtes sorties.",
+    "Vous avez sorti.",
+    "Vous sortez.",
+    "Vous n’êtes pas sortie."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0189-ils-partir",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Ils sont partis",
+    "ils sont partis."
+   ],
+   "N": [
+    "Ils ont parti.",
+    "Ils sont parti.",
+    "Ils sont parties.",
+    "Ils partent.",
+    "Ils ne sont pas partis."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0190-elle-naitre",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Elle est née",
+    "elle est nee"
+   ],
+   "N": [
+    "Elle a né.",
+    "Elle est né.",
+    "Elle naît.",
+    "Elle est naître.",
+    "Elle n’est pas née."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0191-nous-mixed-rentrer",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Nous sommes rentrés",
+    "nous sommes rentres"
+   ],
+   "N": [
+    "Nous sommes rentrées.",
+    "Nous avons rentré.",
+    "Nous rentrons.",
+    "Nous sommes rentré.",
+    "Nous ne sommes pas rentrés."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0192-elles-se-depecher",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "Elles se sont dépêchées",
+    "elles se sont depechees"
+   ],
+   "N": [
+    "Elles se sont dépêché.",
+    "Elles sont dépêchées.",
+    "Elles se dépêchent.",
+    "Elles s’ont dépêchées.",
+    "Elles ne se sont pas dépêchées."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-27-0197-change-this-taught-form-to-the-perfect-ten",
+   "bank": "content/topics/fr-y8-s27-teacher-targets-extension-structures.json",
+   "subject": "french",
+   "P": [
+    "je me suis réveillé",
+    "je me suis reveillee",
+    "Je me suis réveillée."
+   ],
+   "N": [
+    "je me réveillais",
+    "je suis réveillé",
+    "je m’ai réveillé",
+    "je me réveille",
+    "je ne me suis pas réveillé"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0239-how-old-is-camille",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "13",
+    "Thirteen",
+    "13 years old",
+    "She is thirteen."
+   ],
+   "N": [
+    "12",
+    "30",
+    "she is not 13",
+    "8.30",
+    "huit"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0240-where-does-she-eat-at-midday",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "in the canteen",
+    "Canteen",
+    "At the canteen with her friends",
+    "the school canteen"
+   ],
+   "N": [
+    "at home",
+    "in the gym",
+    "with her friends",
+    "not in the canteen",
+    "canteen gym CDI choir"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0241-which-subject-is-her-favourite",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "History",
+    "history.",
+    "Her favourite subject is history"
+   ],
+   "N": [
+    "maths",
+    "history and maths",
+    "not history",
+    "geography"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0242-name-two-facilities-or-clubs-give-both-in",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "gym, CDI",
+    "choir and gym",
+    "library, choir",
+    "CDI; choir",
+    "Gymnasium and choir",
+    "CDI, gym"
+   ],
+   "N": [
+    "CDI",
+    "gym, gym",
+    "canteen, gym",
+    "history, maths",
+    "gym and not choir"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0243-give-the-two-perfect-tense-verb-phrases-in",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "a fait, a lu",
+    "a lu, a fait",
+    "on a fait et on a lu",
+    "on a lu un texte, on a fait une expérience"
+   ],
+   "N": [
+    "a fait",
+    "fait, lu",
+    "a fait, a fait",
+    "commencent, mange",
+    "a fait, a lu, je mange"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0244-which-school-level-is-emile-in",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "Secondaire II",
+    "secondary 2",
+    "Secondary two",
+    "Secondaire 2"
+   ],
+   "N": [
+    "Secondaire I",
+    "secondary 3",
+    "primary 2",
+    "cegep"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0245-why-does-he-like-science",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "because the experiments are interesting",
+    "Because they do interesting experiments.",
+    "interesting experiments",
+    "because he does interesting experiments"
+   ],
+   "N": [
+    "the experiments are boring",
+    "because he does experiments",
+    "because it is modern",
+    "the teacher is nice",
+    "interesting experiments are not done"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0246-how-does-he-travel-to-school",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "by bus",
+    "Bus",
+    "He goes by bus",
+    "he takes the bus"
+   ],
+   "N": [
+    "on foot",
+    "by car",
+    "by train",
+    "not by bus",
+    "by bus and car"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0247-what-two-things-does-he-do-after-lessons-g",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "hockey, homework",
+    "homework, hockey",
+    "He plays hockey and he does his homework",
+    "does his homework and plays hockey"
+   ],
+   "N": [
+    "hockey",
+    "hockey, football",
+    "homework, homework",
+    "plays football, does homework",
+    "watches TV, does homework"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0248-where-did-his-sister-go-after-secondary-sc",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "CEGEP",
+    "cégep",
+    "to cegep",
+    "college",
+    "She went to college"
+   ],
+   "N": [
+    "university",
+    "secondary school",
+    "Secondaire II",
+    "she finished secondary school",
+    "France"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0249-how-is-awa-s-school-described",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "not very big but lively",
+    "Not very large, but lively",
+    "small but lively",
+    "It is not very big but it is lively"
+   ],
+   "N": [
+    "very big and lively",
+    "big but lively",
+    "not very big",
+    "lively",
+    "not very big but boring",
+    "big and modern"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0250-why-does-she-like-biology",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "she wants to work in health",
+    "Because she would like to work in health.",
+    "she wants to work in healthcare"
+   ],
+   "N": [
+    "she wants to be a teacher",
+    "she likes plants",
+    "because it is easy",
+    "she does not want to work in health"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0251-who-travels-with-her",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "her cousin",
+    "cousin",
+    "with her cousin"
+   ],
+   "N": [
+    "her brother",
+    "her mother",
+    "her friends",
+    "her cousin and her sister"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0252-what-did-the-class-study-yesterday",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "plants",
+    "The plants",
+    "they studied plants"
+   ],
+   "N": [
+    "animals",
+    "biology",
+    "a summary",
+    "not plants"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-28-0253-which-verb-phrase-uses-etre-at-the-end",
+   "bank": "content/topics/fr-y8-s28-french-speaking-school-life-reading.json",
+   "subject": "french",
+   "P": [
+    "je suis rentrée",
+    "suis rentree",
+    "Je suis rentrée chez moi"
+   ],
+   "N": [
+    "suis rentré",
+    "avons étudié",
+    "avons écrit",
+    "je suis au collège",
+    "est animé",
+    "je me lève"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "fr-y8-src-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Quel age as-tu? J'ai treize ans.",
+    "Tu as quel âge ? J’ai 12 ans.",
+    "Quel âge tu as ? J’ai dix-huit ans",
+    "Quel âge as tu ? J’ai un an.",
+    "Quel âge as-tu ? J’ai dix sept ans."
+   ],
+   "N": [
+    "Quel âge as-tu ? J’ai un ans.",
+    "Quel âge as-tu ? J’ai deux an.",
+    "Quel âge as-tu ? Je suis treize ans.",
+    "Quel âge as-tu ? Je n’ai pas treize ans.",
+    "Quel âge as-tu ? J’ai trente ans.",
+    "J’ai treize ans.",
+    "Quel âge as-tu ? J’ai vingt et un ans.",
+    "Quel âge a-t-elle ? J’ai treize ans.",
+    "Comment t’appelles-tu ? J’ai treize ans."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-29-0256-write-there-are-ninety-five-pencils-in-my",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Il y a quatre-vingt-quinze crayons dans mon sac",
+    "Dans mon sac il y a 95 crayons",
+    "il y a quatre vingt quinze crayons dans mon sac"
+   ],
+   "N": [
+    "Il y a quatre-vingt-cinq crayons dans mon sac.",
+    "Il y a soixante-quinze crayons dans mon sac.",
+    "Il y a quatre-vingt-quinze stylos dans mon sac.",
+    "Il y a quatre-vingt-quinze crayons.",
+    "Il n’y a pas quatre-vingt-quinze crayons dans mon sac.",
+    "Il y a quatre-vingt-quinze crayons dans ma trousse."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-29-0258-translate-yesterday-they-girls-went-to-tow",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Hier, elles sont allées en ville",
+    "Elles sont allees en ville hier"
+   ],
+   "N": [
+    "Hier, elles sont allés en ville.",
+    "Hier, ils sont allés en ville.",
+    "Hier, elles ont allé en ville.",
+    "Hier, elles vont en ville.",
+    "Hier, elles sont allées.",
+    "Hier, elles ne sont pas allées en ville."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-fr-29-0259-translate-we-did-not-write-anything-in-spa",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Nous n'avons rien écrit en espagnol",
+    "En espagnol, on n’a rien écrit."
+   ],
+   "N": [
+    "Nous avons écrit en espagnol.",
+    "Nous n’avons écrit rien en espagnol.",
+    "Nous n’écrivons rien en espagnol.",
+    "Nous n’avons rien écrit en français.",
+    "Nous n’avons rien écrit."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-29-1006-mixed-fr-23-0228-my-school-is-a-girls-middle-school-in-kin",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Mon ecole est un college de filles a Kingston qui s'appelle Tiffin",
+    "Mon école est un collège pour filles à Kingston appelé Tiffin.",
+    "Mon école est un collège de jeunes filles à Kingston qui s’appelle Tiffin."
+   ],
+   "N": [
+    "Mon école n’est pas un collège de filles à Kingston qui s’appelle Tiffin.",
+    "Mon école est un collège de garçons à Kingston qui s’appelle Tiffin.",
+    "Mon école est un collège de filles à Kingston.",
+    "Mon école est une école primaire de filles à Kingston qui s’appelle Tiffin."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-29-1016-mixed-fr-23-0229-there-is-a-choir-and-an-orchestra-but-the",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Il y a une chorale et un orchestre mais il n'y a pas d'internat",
+    "Il y a une chorale et un orchestre, mais pas d’internat.",
+    "Il y a une chorale et un orchestre, mais pas de pensionnat"
+   ],
+   "N": [
+    "Il y a une chorale et un orchestre, mais il y a un internat.",
+    "Il y a une chorale et un orchestre.",
+    "Il y a une chorale et un orchestre et un internat.",
+    "Il y a une chorale, mais il n’y a pas d’internat."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-29-1026-mixed-fr-23-0230-my-primary-school-was-smaller-and-quieter",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Mon école primaire était plus petite et plus tranquille",
+    "Mon ecole primaire etait plus petite et plus calme",
+    "Mon école primaire était plus petite et moins bruyante."
+   ],
+   "N": [
+    "Mon école primaire était plus grande et plus tranquille.",
+    "Mon école primaire est plus petite et plus tranquille.",
+    "Mon école primaire était plus petit et plus tranquille.",
+    "Mon école primaire était plus petite."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-29-1036-mixed-fr-23-0231-my-favourite-subject-is-history-because-i",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Ma matiere preferee c'est l'histoire parce que c'est passionnant",
+    "Ma matière préférée est l'histoire car c'est captivant",
+    "Ma matière préférée, c’est l’histoire parce qu’elle est passionnante."
+   ],
+   "N": [
+    "Ma matière préférée est l’histoire parce que c’est ennuyeux.",
+    "Ma matière préférée est la géographie parce que c’est passionnant.",
+    "Ma matière préférée est l’histoire.",
+    "Ma matière préférée était l’histoire parce que c’était passionnant."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-29-1045-mixed-fr-23-0232-i-am-strong-in-music-but-i-do-not-underst",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "Je suis fort en musique mais je ne comprends rien en français",
+    "Je suis forte en musique, mais je ne comprends rien au français",
+    "je suis fort en musique mais je ne comprends rien en cours de francais"
+   ],
+   "N": [
+    "Je suis forte en musique, mais je comprends tout en français.",
+    "Je suis faible en musique, mais je ne comprends rien en français.",
+    "Je suis forte en musique, mais je ne comprends pas en français.",
+    "Je suis forte en musique.",
+    "Je suis forte en musique, mais je n’ai rien compris en français."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "fr-y8-src-frv3-29-1054-mixed-fr-23-0233-in-biology-we-do-experiments-and-we-work",
+   "bank": "content/topics/fr-y8-s29-mixed-assessment.json",
+   "subject": "french",
+   "P": [
+    "En biologie on fait des experiences et on travaille dur",
+    "En biologie, nous faisons des expériences et travaillons beaucoup",
+    "En biologie, nous faisons des expériences et nous travaillons dur."
+   ],
+   "N": [
+    "En chimie, on fait des expériences et on travaille dur.",
+    "En biologie, on a fait des expériences et on a travaillé dur.",
+    "En biologie, on fait des expériences.",
+    "En biologie, on ne fait pas d’expériences et on travaille dur.",
+    "En biologie, on fait des expériences mais on travaille dur."
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "fr"
+  },
+  {
+   "id": "phys-y8-energy-stores-transfers-store-list-typed",
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "subject": "physics",
+   "P": [
+    "kinetic, thermal, chemical, nuclear",
+    "Gravitational potential energy store; elastic potential energy store; magnetic; electrostatic",
+    "nuclear and kinetic and thermal and chemical",
+    "KINETIC / internal / elastic / gravitational",
+    "kinetic\nthermal\nchemical\nnuclear"
+   ],
+   "N": [
+    "heat, kinetic, chemical, nuclear",
+    "potential, kinetic, chemical, nuclear",
+    "light, sound, electrical, kinetic",
+    "kinetic, thermal, internal, chemical",
+    "kinetic, thermal, chemical",
+    "kinetic, thermal, chemical, nuclear, magnetic",
+    "kinetic, thermal, chemical, nuclear, not really",
+    "kinetic, thermal, chemical, electricity",
+    "Any four of kinetic, thermal, chemical, gravitational potential, elastic potential, magnetic, electrostatic and nuclear."
+   ],
+   "fromAccepted": false,
+   "autoDenial": false,
+   "target": "en"
+  },
+  {
+   "id": "phys-y8-energy-stores-transfers-pathways-typed",
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "subject": "physics",
+   "P": [
+    "mechanical work, electrical work, heating, radiation",
+    "by radiation; by heating; electrically; mechanically",
+    "Heating and radiation and mechanical work and electrical work",
+    "by mechanical work, by electrical work, by heating, by radiation"
+   ],
+   "N": [
+    "mechanical work, electrical work, heating",
+    "mechanical, mechanical work, heating, radiation",
+    "kinetic, chemical, light, sound",
+    "mechanical, electrical, heating, light",
+    "mechanical, electrical, heating, radiation, sound",
+    "mechanical, electrical, heating, radiation, not really",
+    "mechanical, electrical, heating, heating",
+    "Any four of kinetic, thermal, chemical, gravitational potential, elastic potential, magnetic, electrostatic and nuclear."
+   ],
+   "fromAccepted": false,
+   "autoDenial": false,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-store-vs-pathway",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-store-vs-pathway",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-store-vs-pathway",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "A pupil writes 'electrical energy store' for energy passing through the wires to a lamp. Is electrical a store or a transfer pathway in this description?",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "transfer pathway",
+      "a transfer pathway",
+      "pathway",
+      "it is a transfer pathway",
+      "it is a pathway",
+      "an energy transfer pathway",
+      "energy transfer pathway",
+      "a pathway",
+      "electrical is a transfer pathway"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "pathway",
+    "a transfer pathway",
+    "It is a pathway",
+    "energy transfer pathway",
+    "Transfer pathway."
+   ],
+   "N": [
+    "store",
+    "both",
+    "a store and a pathway",
+    "electrical store",
+    "chemical store",
+    "store",
+    "chemical store",
+    "both"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-mechanical-working",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-mechanical-working",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-mechanical-working",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "A person pushes a stationary trolley, causing it to speed up. Name the transfer pathway from the person to the trolley.",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "mechanically",
+      "mechanical working",
+      "mechanical transfer",
+      "by mechanical working",
+      "mechanical",
+      "mechanical work",
+      "by mechanical work"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "mechanically",
+    "mechanical work",
+    "by mechanical working",
+    "Mechanical."
+   ],
+   "N": [
+    "electrically",
+    "by heating",
+    "kinetic store",
+    "by radiation",
+    "electrically",
+    "by heating",
+    "kinetic store"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-mass-at-equal-speed",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-mass-at-equal-speed",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-mass-at-equal-speed",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "Two moving trolleys have the same speed. Trolley A has twice the mass of trolley B. Which trolley has the larger kinetic energy store?",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "A",
+      "trolley A",
+      "the heavier trolley",
+      "the trolley with twice the mass",
+      "trolley A has the larger kinetic energy store",
+      "trolley A has the larger kinetic store",
+      "the trolley with more mass"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "A",
+    "trolley A",
+    "the heavier trolley",
+    "Trolley A has the larger kinetic energy store"
+   ],
+   "N": [
+    "B",
+    "trolley B",
+    "both the same",
+    "neither",
+    "B",
+    "trolley B",
+    "both the same"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-magnetic-repulsion-store",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-magnetic-repulsion-store",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-magnetic-repulsion-store",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "Two bar magnets have like poles facing. They are pushed closer together and held still. Which energy store of the pair increases?",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "magnetic",
+      "magnetic energy store",
+      "magnetic store",
+      "magnetic potential",
+      "magnetic potential energy store",
+      "magnetic energy"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "magnetic",
+    "magnetic energy store",
+    "Magnetic store.",
+    "magnetic potential"
+   ],
+   "N": [
+    "kinetic",
+    "electrostatic",
+    "gravitational",
+    "chemical",
+    "kinetic",
+    "chemical",
+    "electrical"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-electrostatic-repulsion-store",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-electrostatic-repulsion-store",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-electrostatic-repulsion-store",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "Two small positively charged objects repel each other. They are moved closer and held still. Which energy store of this system increases?",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "electrostatic",
+      "electrostatic store",
+      "electrostatic energy store",
+      "electrostatic potential",
+      "electrostatic energy"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "electrostatic",
+    "electrostatic store",
+    "Electrostatic energy store.",
+    "electrostatic energy"
+   ],
+   "N": [
+    "magnetic",
+    "kinetic",
+    "electrical",
+    "electric",
+    "magnetic",
+    "kinetic",
+    "electrical pathway"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-thermal-mass-compare",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-thermal-mass-compare",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-thermal-mass-compare",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "Two containers hold the same kind of water at the same temperature. Container A holds twice as much water as B. Which water sample has the larger thermal energy store?",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "A",
+      "container A",
+      "sample A",
+      "the larger sample",
+      "container A has the larger thermal energy store",
+      "container A has the larger thermal store",
+      "the sample with more water"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "A",
+    "container A",
+    "the larger sample",
+    "Container A has the larger thermal energy store"
+   ],
+   "N": [
+    "B",
+    "container B",
+    "both the same",
+    "neither",
+    "B",
+    "container B",
+    "both the same"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-thermal-equilibrium",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-thermal-equilibrium",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-thermal-equilibrium",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "A warm object and a cooler object are in thermal contact inside an insulated box. Eventually they reach the same temperature. Is there any net energy transfer by heating between them at that point? Answer yes or no.",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "no",
+      "no net transfer",
+      "no net energy transfer",
+      "no net energy transfer by heating",
+      "no, there is no net transfer",
+      "no, there is no net energy transfer"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "no",
+    "No.",
+    "no net energy transfer",
+    "no, there is no net transfer"
+   ],
+   "N": [
+    "yes",
+    "from the warm object to the cool object",
+    "yes, from warm to cool",
+    "yes",
+    "from the warm object to the cool object"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-closed-system-accounting",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-closed-system-accounting",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-closed-system-accounting",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "A closed system has a total of 120 J across its energy stores. Energy moves between stores but none enters or leaves the system. What is the total afterwards, in joules?",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "120",
+      "120 J",
+      "120 joules",
+      "120J",
+      "120 joule"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "120",
+    "120 J",
+    "120J",
+    "120 joules"
+   ],
+   "N": [
+    "0",
+    "60",
+    "240",
+    "120 W",
+    "12",
+    "0",
+    "60",
+    "240",
+    "120 W"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  },
+  {
+   "id": "proposal-phys-y8-energy-system-boundary",
+   "question": {
+    "id": "phys-y8-energy-stores-transfers-proposed-system-boundary",
+    "conceptId": "phys-y8-energy-stores-transfers-proposed-system-boundary",
+    "topicId": "phys-y8-energy-stores-transfers",
+    "format": "typed_short",
+    "prompt": "A cup of hot tea cools by transferring energy to the surrounding air. Does the decrease in the tea's thermal energy store mean energy has been destroyed? Answer yes or no.",
+    "answer": {
+     "mode": "equivalent",
+     "accepted": [
+      "no",
+      "no energy is destroyed",
+      "no it has been transferred",
+      "no, it is transferred to the surroundings",
+      "no it has been transferred to the surroundings",
+      "no, energy is transferred to the air"
+     ]
+    },
+    "options": null,
+    "stimulus": {},
+    "status": "proposed"
+   },
+   "subject": "physics",
+   "P": [
+    "no",
+    "no energy is destroyed",
+    "No, it is transferred to the surroundings",
+    "no it has been transferred"
+   ],
+   "N": [
+    "yes",
+    "energy has been destroyed",
+    "yes it is used up",
+    "yes",
+    "energy has been destroyed"
+   ],
+   "fromAccepted": true,
+   "autoDenial": true,
+   "target": "en"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "attribution": "Independent academic cross-check by Grok Bot",
+ "rules": {
+  "preflight": "canAssignVerifiedYear8Mastery: row.concepts>=25 && row.independent>=3 (assets/year8-mastery-source-capacity-20261103.js)",
+  "round_size": "Math.max(15,Number(assignment?.target)||20) and label `Mastery ${assignment?.target||20}` for y8-mastery-(a|b|topup-a|topup-b) (assets/study._subject.practise-y8fix-20260920.js)",
+  "pass_mark": "UI text 'Mastery: 17/20 correct, 3 independent answers' (= 85%) in practise-y8fix; index-BLVOhKhN.js text 'Mastery needs ≥85% plus one independent typed or spelled answer' (wording inconsistency 1 vs 3 noted, not changed). The numeric 85% comparator for the Mastery round itself was not located by this review.",
+  "changed": "None — no requirement, constant, whitelist ID, Daily or Recovery rule was changed."
+ },
+ "topics": [
+  {
+   "topic": "fr-y8-s12-ks3-extension-irregular-verbs",
+   "enabled_questions": 126,
+   "raw_enabled_conceptIds_unverified": 72,
+   "reviewed_in_scope": 12,
+   "verified_independent_concepts": 8,
+   "potential_if_source_holds_cleared": 8,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "Only the in-scope questions of this topic were reviewed; the raw conceptId count is an UNVERIFIED upper bound and cannot be credited."
+  },
+  {
+   "topic": "fr-y8-s21-reflexives-and-negatives",
+   "enabled_questions": 62,
+   "raw_enabled_conceptIds_unverified": 62,
+   "reviewed_in_scope": 1,
+   "verified_independent_concepts": 1,
+   "potential_if_source_holds_cleared": 1,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "Only the in-scope questions of this topic were reviewed; the raw conceptId count is an UNVERIFIED upper bound and cannot be credited."
+  },
+  {
+   "topic": "fr-y8-s23-targeted-practice",
+   "enabled_questions": 107,
+   "raw_enabled_conceptIds_unverified": 47,
+   "reviewed_in_scope": 22,
+   "verified_independent_concepts": 11,
+   "potential_if_source_holds_cleared": 11,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "Only the in-scope questions of this topic were reviewed; the raw conceptId count is an UNVERIFIED upper bound and cannot be credited."
+  },
+  {
+   "topic": "fr-y8-s27-teacher-targets-extension-structures",
+   "enabled_questions": 54,
+   "raw_enabled_conceptIds_unverified": 54,
+   "reviewed_in_scope": 11,
+   "verified_independent_concepts": 4,
+   "potential_if_source_holds_cleared": 4,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "Only the in-scope questions of this topic were reviewed; the raw conceptId count is an UNVERIFIED upper bound and cannot be credited."
+  },
+  {
+   "topic": "fr-y8-s28-french-speaking-school-life-reading",
+   "enabled_questions": 54,
+   "raw_enabled_conceptIds_unverified": 54,
+   "reviewed_in_scope": 15,
+   "verified_independent_concepts": 14,
+   "potential_if_source_holds_cleared": 14,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "Only the in-scope questions of this topic were reviewed; the raw conceptId count is an UNVERIFIED upper bound and cannot be credited."
+  },
+  {
+   "topic": "fr-y8-s29-mixed-assessment",
+   "enabled_questions": 60,
+   "raw_enabled_conceptIds_unverified": 60,
+   "reviewed_in_scope": 10,
+   "verified_independent_concepts": 2,
+   "potential_if_source_holds_cleared": 2,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "Only the in-scope questions of this topic were reviewed; the raw conceptId count is an UNVERIFIED upper bound and cannot be credited."
+  },
+  {
+   "topic": "phys-y8-energy-stores-transfers",
+   "enabled_questions": 45,
+   "raw_enabled_conceptIds_unverified": 19,
+   "reviewed_in_scope": 19,
+   "verified_independent_concepts": 13,
+   "potential_if_source_holds_cleared": 16,
+   "preflight_required": 25,
+   "meets_preflight": false,
+   "listed_in_verifiedYear8MasteryConcepts": false,
+   "mastery_assignable_now": false,
+   "mastery_assignable_after_this_review": false,
+   "note": "All 19 existing families semantically reviewed: 13 independent. Code comment states 19 for Standard; 13 still >= 10 so Standard eligibility is unaffected; constant NOT changed."
+  }
+ ]
+}

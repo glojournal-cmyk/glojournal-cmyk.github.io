@@ -1,0 +1,794 @@
+[
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-store-list",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Recall of the names of the recognised stores.",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-pathways",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Recall of the four pathways.",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-conservation",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Conservation principle (not created/destroyed; closed-system total constant).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-falling-object",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "GPE decrease / KE increase for a falling object; applied store change.",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-elastic",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Deformation stores energy in the elastic potential store (applied identification beyond the store list).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-chemical",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Examples of chemical stores (fuels, foods, batteries).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-dissipation",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Meaning of dissipation (spreading to surroundings' thermal stores, less useful).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-energy-chain",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Structure of a complete energy description (initial store, pathway, final useful + dissipated stores).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-synthesis",
+  "verdict": "COMPOSITE_NO_CREDIT",
+  "credit": 0,
+  "reason": "Matching/extended/calculation items re-assess store-list, pathways, conservation and dissipation; the 750-420-95 J item duplicates the conservation subtraction item.",
+  "pr365_decision": "exclude_from_new_independent_credit"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-kinetic-faster",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Kinetic store increases with speed (single MC item).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-raising-backpack",
+  "verdict": "REVERSE_DUPLICATE_NO_CREDIT",
+  "credit": 0,
+  "reason": "Lifting increases GPE: the reverse of the falling-object relation (GPE depends on height); no new idea.",
+  "pr365_decision": "review_overlap"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-hot-water-cold-spoon",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Direction of heating: hotter to cooler.",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-sunlight-vacuum",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Radiation is the only pathway that crosses a vacuum (a property not tested by naming the pathways).",
+  "pr365_decision": "review_overlap"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-lamp-electrical-pathway",
+  "verdict": "VARIANT_NO_CREDIT",
+  "credit": 0,
+  "reason": "Identifying 'electrically' in a battery–lamp circuit is the same skill as the pathways family's 'heater through wires: electrically' item.",
+  "pr365_decision": "review_overlap"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-thermal-insulation",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "Insulation reduces the rate of unwanted heating transfer (a way to reduce dissipation, distinct from defining it).",
+  "pr365_decision": "review_overlap"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-brake-friction",
+  "verdict": "DUPLICATE_NO_CREDIT",
+  "credit": 0,
+  "reason": "Same scenario and idea as the dissipation family's 'Why do brakes become hot?' item.",
+  "pr365_decision": "review_overlap"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-efficiency-40-percent",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_CREDIT",
+  "credit": 0,
+  "reason": "Efficiency calculation belongs to phys-y8-power-efficiency.",
+  "pr365_decision": "exclude_from_new_independent_credit"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-sankey-width",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_CREDIT",
+  "credit": 0,
+  "reason": "Sankey arrow width belongs to phys-y8-power-efficiency.",
+  "pr365_decision": "exclude_from_new_independent_credit"
+ },
+ {
+  "scope": "existing Energy Stores family",
+  "id": "phys-y8-energy-stores-transfers-concept-joule-unit",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "SI unit of energy (joule, J).",
+  "pr365_decision": "retain_for_further_QA"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-store-vs-pathway",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "DUPLICATE: the same store-vs-pathway misconception is already assessed by the store-list correction item ('light, sound, electricity and force') and the lamp/pathways items.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-mechanical-working",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "VARIANT of the pathways family (applied pathway identification); a different scenario is not a new concept.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-mass-at-equal-speed",
+  "verdict": "SOURCE_HOLD",
+  "credit": 0,
+  "reason": "POTENTIALLY INDEPENDENT of kinetic-faster (different variable: mass), but the TGS Year 8 outline does not show that the dependence of kinetic energy on mass is taught at Year 8.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-magnetic-repulsion-store",
+  "verdict": "SOURCE_HOLD",
+  "credit": 0,
+  "reason": "POTENTIALLY INDEPENDENT (store change from work against repulsion), but the specific magnetic-store scenario is not confirmed as taught; the TGS outline only says 'different energy scenarios'.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-electrostatic-repulsion-store",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "PARALLEL DUPLICATE of the magnetic-repulsion candidate (same reasoning, different field); at most one of the pair could earn credit.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-thermal-mass-compare",
+  "verdict": "SOURCE_HOLD",
+  "credit": 0,
+  "reason": "POTENTIALLY INDEPENDENT (thermal store depends on mass as well as temperature), but the temperature-versus-thermal-energy distinction is not in the TGS Year 8 Energy outline and may belong to another unit.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-thermal-equilibrium",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "VARIANT of hot-water-cold-spoon: heating transfer is driven by a temperature difference; the end-point is the same principle.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-closed-system-accounting",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "VARIANT of the conservation family (direct application of the principle).",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "#365 proposal",
+  "id": "proposal-phys-y8-energy-system-boundary",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "COMPOSITE of conservation + dissipation + hot-to-cold heating; no new idea.",
+  "pr365_decision": "proposed (HOLD)"
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0935-i-do-my-homework-after-school",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-fais-mes-devoirs-apres-le-c78f090eea",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0937-i-can-go-to-the-cinema-this-weekend",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-peux-aller-au-cinema-ce-w-887a15c424",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0938-je-peux-aller-au-cinema-ce-week-end",
+  "verdict": "SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "fr-y8-concept-vocab-je-peux-aller-au-cinema-ce-w-887a15c424",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0941-i-must-finish-my-work",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-dois-finir-mon-travail-638dbb5eed",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0942-je-dois-finir-mon-travail",
+  "verdict": "SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "fr-y8-concept-vocab-je-dois-finir-mon-travail-638dbb5eed",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0943-i-have-breakfast-at-seven-o-clock",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-prends-le-petit-dejeuner--27f21e4788",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0945-i-drink-water-not-cola",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-bois-de-l-eau-pas-du-coca-c93f6fb4e2",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0946-je-bois-de-l-eau-pas-du-coca",
+  "verdict": "SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "fr-y8-concept-vocab-je-bois-de-l-eau-pas-du-coca-c93f6fb4e2",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0947-i-read-a-book-in-the-evening",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-lis-un-livre-le-soir-858ad927e9",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0949-i-say-hello-to-the-teacher",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-dis-bonjour-au-professeur-7551089efe",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0950-je-dis-bonjour-au-professeur",
+  "verdict": "SAME_CONCEPT_REVERSE_DIRECTION_NO_NEW_CREDIT",
+  "credit": 0,
+  "reason": "fr-y8-concept-vocab-je-dis-bonjour-au-professeur-7551089efe",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s12",
+  "id": "fr-y8-src-fr-12-0951-i-come-to-school-by-bus",
+  "verdict": "INDEPENDENT (shares conceptId with approved Daily MC sibling where applicable)",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-viens-a-l-ecole-en-bus-1242b667d5",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s21",
+  "id": "fr-y8-src-frv3-21-0708-reflexive-translate-on-s-est-amuse",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-frv3-21-0708-reflexive-translate-on-s-est-amuse",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0228-my-school-is-a-girls-middle-school-in-king",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-mon-ecole-est-un-college-de--e84f9dc87f",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0229-there-is-a-choir-and-an-orchestra-but-ther",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-il-y-a-une-chorale-et-un-orc-afcd95bbf5",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0230-my-primary-school-was-smaller-and-quieter",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-mon-ecole-primaire-etait-plu-9442c9c597",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0231-my-favourite-subject-is-history-because-it",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-ma-matiere-preferee-c-est-l--19f6240779",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0232-i-am-strong-in-music-but-i-do-not-understa",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-je-suis-forte-en-musique-mai-6db70032ee",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0233-in-biology-we-do-experiments-and-we-work-h",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-en-biologie-on-fait-des-expe-36b78b4916",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0234-yesterday-we-read-a-novel-and-listened-to",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-hier-on-a-lu-un-roman-et-on--6a9aa33050",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0235-this-morning-i-woke-up-at-six-thirty-and-g",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-ce-matin-je-me-suis-reveille-994e180c49",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0236-the-children-never-talk-because-the-teache",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-les-enfants-ne-parlent-jamai-d4d90e378b",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0237-we-did-not-write-anything-in-spanish",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-nous-n-avons-rien-ecrit-en-e-b1166cefcd",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-0238-after-finishing-my-homework-i-relaxed-in-t",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-concept-vocab-apres-avoir-fini-mes-devoirs-d02aff6819",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1475-my-school-is-a-girls-middle-school-in-king",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0228)",
+  "credit": 0,
+  "reason": "dup-of-s23-0228",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1477-there-is-a-choir-and-an-orchestra-but-ther",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0229)",
+  "credit": 0,
+  "reason": "dup-of-s23-0229",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1479-my-primary-school-was-smaller-and-quieter",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0230)",
+  "credit": 0,
+  "reason": "dup-of-s23-0230",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1481-my-favourite-subject-is-history-because-it",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0231)",
+  "credit": 0,
+  "reason": "dup-of-s23-0231",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1483-i-am-strong-in-music-but-i-do-not-understa",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0232)",
+  "credit": 0,
+  "reason": "dup-of-s23-0232",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1485-in-biology-we-do-experiments-and-we-work-h",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0233)",
+  "credit": 0,
+  "reason": "dup-of-s23-0233",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1487-yesterday-we-read-a-novel-and-listened-to",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0234)",
+  "credit": 0,
+  "reason": "dup-of-s23-0234",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1489-this-morning-i-woke-up-at-six-thirty-and-g",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0235)",
+  "credit": 0,
+  "reason": "dup-of-s23-0235",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1491-the-children-never-talk-because-the-teache",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0236)",
+  "credit": 0,
+  "reason": "dup-of-s23-0236",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1493-we-did-not-write-anything-in-spanish",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0237)",
+  "credit": 0,
+  "reason": "dup-of-s23-0237",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s23",
+  "id": "fr-y8-src-fr-23-1495-after-finishing-my-homework-i-relaxed-in-t",
+  "verdict": "DUPLICATE_NO_NEW_CREDIT (disabled duplicate of 0238)",
+  "credit": 0,
+  "reason": "dup-of-s23-0238",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0183-tu-finir-les-devoirs",
+  "verdict": "INDEPENDENT (rule representative)",
+  "credit": 1,
+  "reason": "s27-avoir-regular-participle",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0184-elle-aller-a-la-cantine",
+  "verdict": "INDEPENDENT (rule representative)",
+  "credit": 1,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0185-nous-girls-se-lever-tot",
+  "verdict": "INDEPENDENT (rule representative)",
+  "credit": 1,
+  "reason": "s27-reflexive-perfect-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0186-ils-lire-un-article",
+  "verdict": "INDEPENDENT (rule representative)",
+  "credit": 1,
+  "reason": "s27-avoir-irregular-participle-lu",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0187-elles-arriver",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement)",
+  "credit": 0,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0188-vous-one-girl-sortir",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement)",
+  "credit": 0,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0189-ils-partir",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement)",
+  "credit": 0,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0190-elle-naitre",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement)",
+  "credit": 0,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0191-nous-mixed-rentrer",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-etre-verb-agreement)",
+  "credit": 0,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0192-elles-se-depecher",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-reflexive-perfect-agreement)",
+  "credit": 0,
+  "reason": "s27-reflexive-perfect-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s27",
+  "id": "fr-y8-src-fr-27-0197-change-this-taught-form-to-the-perfect-ten",
+  "verdict": "VARIANT_SAME_RULE_NO_NEW_CREDIT (s27-reflexive-perfect-agreement)",
+  "credit": 0,
+  "reason": "s27-reflexive-perfect-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0239-how-old-is-camille",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0239-how-old-is-camille",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0240-where-does-she-eat-at-midday",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0240-where-does-she-eat-at-midday",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0241-which-subject-is-her-favourite",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0241-which-subject-is-her-favourite",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0242-name-two-facilities-or-clubs-give-both-in",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0242-name-two-facilities-or-clubs-give-both-in",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0243-give-the-two-perfect-tense-verb-phrases-in",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0243-give-the-two-perfect-tense-verb-phrases-in",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0244-which-school-level-is-emile-in",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0244-which-school-level-is-emile-in",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0245-why-does-he-like-science",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0245-why-does-he-like-science",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0246-how-does-he-travel-to-school",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0246-how-does-he-travel-to-school",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0247-what-two-things-does-he-do-after-lessons-g",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0247-what-two-things-does-he-do-after-lessons-g",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0248-where-did-his-sister-go-after-secondary-sc",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0248-where-did-his-sister-go-after-secondary-sc",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0249-how-is-awa-s-school-described",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0249-how-is-awa-s-school-described",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0250-why-does-she-like-biology",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0250-why-does-she-like-biology",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0251-who-travels-with-her",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0251-who-travels-with-her",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0252-what-did-the-class-study-yesterday",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-28-0252-what-did-the-class-study-yesterday",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s28",
+  "id": "fr-y8-src-fr-28-0253-which-verb-phrase-uses-etre-at-the-end",
+  "verdict": "VARIANT_NO_NEW_CREDIT (same perfect-tense identification skill as 0243)",
+  "credit": 0,
+  "reason": "s28-perfect-phrase-identification",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-fr-29-0256-write-there-are-ninety-five-pencils-in-my",
+  "verdict": "INDEPENDENT",
+  "credit": 1,
+  "reason": "fr-y8-source-fr-29-0256-write-there-are-ninety-five-pencils-in-my",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-fr-29-0258-translate-yesterday-they-girls-went-to-tow",
+  "verdict": "CROSS_TOPIC_VARIANT_NO_NEW_CREDIT (être agreement rule assessed in s27)",
+  "credit": 0,
+  "reason": "s27-etre-verb-agreement",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-fr-29-0259-translate-we-did-not-write-anything-in-spa",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (same sentence as s23 0237)",
+  "credit": 0,
+  "reason": "dup-of-s23-0237",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-frv3-29-1006-mixed-fr-23-0228-my-school-is-a-girls-middle-school-in-kin",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0228)",
+  "credit": 0,
+  "reason": "dup-of-s23-0228",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-frv3-29-1016-mixed-fr-23-0229-there-is-a-choir-and-an-orchestra-but-the",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0229)",
+  "credit": 0,
+  "reason": "dup-of-s23-0229",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-frv3-29-1026-mixed-fr-23-0230-my-primary-school-was-smaller-and-quieter",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0230)",
+  "credit": 0,
+  "reason": "dup-of-s23-0230",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-frv3-29-1036-mixed-fr-23-0231-my-favourite-subject-is-history-because-i",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0231)",
+  "credit": 0,
+  "reason": "dup-of-s23-0231",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-frv3-29-1045-mixed-fr-23-0232-i-am-strong-in-music-but-i-do-not-underst",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0232)",
+  "credit": 0,
+  "reason": "dup-of-s23-0232",
+  "pr365_decision": ""
+ },
+ {
+  "scope": "French s29",
+  "id": "fr-y8-src-frv3-29-1054-mixed-fr-23-0233-in-biology-we-do-experiments-and-we-work",
+  "verdict": "CROSS_TOPIC_DUPLICATE_NO_NEW_CREDIT (Mixed Assessment mirror of s23 0233)",
+  "credit": 0,
+  "reason": "dup-of-s23-0233",
+  "pr365_decision": ""
+ }
+]
