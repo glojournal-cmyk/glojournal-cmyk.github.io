@@ -1018,3 +1018,43 @@ test('both academic retry paths fail closed on a late reservation change before 
   assert.equal(writes,0);assert.equal(f.data.get(own),original);
  }
 });
+
+test('resumed academic allocations refuse a conflicting other ledger without rewriting',()=>{
+ for(const pinned of [true,false]){
+  const f=pinned?fixedRecoveryFixture(true):realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
+  const created=f.prepare();assert.equal(created.eligible,true);
+  const own=pinned?V3_PINNED_RECOVERY_KEY:V3_PRACTICE_RECOVERY_KEY;
+  const other=pinned?V3_PRACTICE_RECOVERY_KEY:V3_PINNED_RECOVERY_KEY;
+  const hold={date:v3Date,taskId:'other-task',allocation:{items:[created.record.allocation.items[0]]}};
+  f.data.set(other,JSON.stringify({[v3Date+'|other-task']:hold}));
+  const before=f.data.get(own);
+  assert.equal(f.prepare().reason,'conflicting-recovery-reservation');
+  assert.equal(f.data.get(own),before);
+ }
+});
+test('fresh and retry academic plans do not overwrite a changed same-ledger map observed before write',()=>{
+ for(const pinned of [true,false])for(const retry of [false,true]){
+  const f=pinned?fixedRecoveryFixture(true):realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
+  const own=pinned?V3_PINNED_RECOVERY_KEY:V3_PRACTICE_RECOVERY_KEY;
+  if(retry){
+   const p=f.prepare();assert.equal(p.eligible,true);
+   f.state.formalAttemptLog=p.record.allocation.items.map((q,i)=>f.event(q,{correct:i!==0}));
+   assert.equal(f.score().exhausted,true);
+  }
+  const before=f.data.get(own),base=JSON.parse(before||'{}');
+  // Another tab inserts an unrelated dated reservation after the initial map read.
+  const other={date:'2026-12-05',taskId:'other-task',allocation:{items:[{questionId:'unrelated-id',conceptId:'unrelated-concept'}]}};
+  const changed=JSON.stringify({...base,['2026-12-05|other-task']:other});
+  let reads=0,writes=0;
+  const storage={getItem:k=>{
+   if(k===own&&++reads>=2)f.data.set(own,changed);
+   return f.storage.getItem(k);
+  },setItem:(k,v)=>{writes++;f.storage.setItem(k,v)}};
+  const action=retry?(pinned?extendPinnedV3Recovery:extendV3PracticeRecovery):(pinned?preparePinnedV3Recovery:prepareV3PracticeRecovery);
+  // For retry, the score reads the map before extension captures it; simulate a later change.
+  if(retry)reads=-2;
+  const out=action({...f.input,storage,now:v3Today+'T11:00:00Z'});
+  assert.equal(out.reason,'plan-changed-reopen');
+  assert.equal(writes,0);assert.equal(f.data.get(own),changed);
+ }
+});
