@@ -1,0 +1,757 @@
+{
+  "release": "HOLD",
+  "reviewer": "Grok Bot (xAI)",
+  "mode": "AUTHOR_RECONCILIATION_OF_NONBLIND_REVIEW",
+  "packetSHA256": "67a250d5c5a9988c37adaafcf9a0782ce2e96671ee1a9d5ba9a3f50966751d15",
+  "solutionsSHA256": "ba6b0ec2db3e5c4d328abe590ba4c70609421c28c6bf4c94f63ce3a0334049af",
+  "reviewSHA256": "4904327b5e914d2fe57a0c087880101ff193b07ed10ec7960277fdf9142b5781",
+  "originalProposalSHA256": "a4591840a8a366503c3d715741a97b5422dbedaddf3005090c52d29455b534e6",
+  "attestsSolvedBeforeKey": false,
+  "reportedDecisions": {
+    "ACADEMIC_PASS": 145,
+    "REVISE": 35,
+    "HOLD": 0
+  },
+  "classroomMaterialRequirement": "Waived by parent",
+  "formalNew": 0,
+  "notes": "Local original return matched all 180 packet IDs and payload hashes, all 35 repair IDs and hashes, unchanged Stage A bytes. This spec is author reconciliation, not reviewer approval of new payloads. Null prompt/stimulus means preserve; empty string means remove text. For numeric answers preserve number-entry contract, test bare values and wrong explicit units. Alternative alt text encodes raw endpoints or cell symbols rather than computed ratios/counts; verify against exact asset. Changed assessed operations require semantic reclassification and legacy credit isolation before release. All original decisions preserved in local return. No taught verification or approval.",
+  "columns": [
+    "id",
+    "originalPayloadSHA256",
+    "promptOverride",
+    "stimulusTextOverride",
+    "acceptedOrNumeric",
+    "mustFail",
+    "feedback",
+    "imageAltOverride"
+  ],
+  "rows": [
+    [
+      "bio-y9-b1-cell-membrane-fae9fbdf9d-typed",
+      "37b5df0386cf5bedad8a5907b762df83dd98fa03863c93e22b3e444043ac940f",
+      null,
+      null,
+      [
+        "cell membrane",
+        "the cell membrane",
+        "cell-surface membrane",
+        "cell surface membrane",
+        "plasma membrane"
+      ],
+      [
+        "membrane",
+        "cell wall",
+        "nuclear membrane",
+        "nuclear envelope"
+      ],
+      "The cell-surface or plasma membrane regulates movement of substances into and out of a cell."
+    ],
+    [
+      "bio-y9-b1-permanent-vacuole-6840460f86-typed",
+      "84c18f5bfaaabe3ded28d237f6056c3a92d7cb295de46e337f9d4993cb73e6e9",
+      null,
+      null,
+      [
+        "permanent vacuole",
+        "large permanent vacuole",
+        "vacuole",
+        "the permanent vacuole"
+      ],
+      [
+        "cytoplasm",
+        "vesicle",
+        "chloroplast",
+        "cell wall"
+      ],
+      "The permanent vacuole contains cell sap and helps maintain turgor."
+    ],
+    [
+      "bio-school-20260927-008",
+      "d858473c7e6b4c272402ebf2419b194c10f86e1173a24ef71f2b37890382c1fd",
+      null,
+      null,
+      [
+        "cell membrane",
+        "the cell membrane",
+        "cell-surface membrane",
+        "cell surface membrane",
+        "plasma membrane"
+      ],
+      [
+        "membrane",
+        "nuclear membrane",
+        "nuclear envelope",
+        "cell wall"
+      ],
+      "The cell membrane controls movement into and out of a cell. The general word membrane is not sufficiently specific."
+    ],
+    [
+      "bio-y9-b7-dna-7dd22c54cd-typed",
+      "4c2f9c29f3dd5e2f47bd1acd88eadb9207a60c9b3c9c355df8155bd803528548",
+      "Name the molecule that stores genetic information in the chromosomes of animal and plant cells.",
+      "",
+      [
+        "DNA",
+        "deoxyribonucleic acid"
+      ],
+      [
+        "RNA",
+        "gene",
+        "chromosome",
+        "protein"
+      ],
+      "DNA (deoxyribonucleic acid) stores the genetic information in these chromosomes."
+    ],
+    [
+      "bio-y9-b7-qa20261205-complementary-sequence",
+      "a3a386380ba703d0c2cc0bc5436e74daf9f4fe840b20f733cde4f44bdc210299",
+      "One DNA strand has bases A G T C C. Give the complementary bases directly opposite them in the same left-to-right order. Type the five letters; spaces and letter case do not affect the answer.",
+      "",
+      [
+        "TCAGG",
+        "tcagg",
+        "T C A G G",
+        "t c a g g"
+      ],
+      [
+        "GGACT",
+        "AGTCC",
+        "UCAGG",
+        "TCAG"
+      ],
+      "A pairs with T, G with C, T with A, and C with G: TCAGG."
+    ],
+    [
+      "phys-y9-p4-thermal-conduction-30c79ff82e-typed",
+      "3bd85495bd2ef75fbc5023e82a73935d80bb8195feab759052e104ad64dc3de7",
+      null,
+      "energy transfer through a solid from hotter to cooler regions by particle interactions (and mobile electrons in metals), without bulk movement of the material",
+      [
+        "conduction",
+        "thermal conduction",
+        "heat conduction"
+      ],
+      [
+        "convection",
+        "radiation",
+        "insulation"
+      ],
+      "Conduction transfers energy without bulk movement; convection involves movement of a fluid."
+    ],
+    [
+      "phys-y9-p4-thermal-conductor-ee968deb8f-typed",
+      "d339b971216601f21391fbc8b3f38e2c1b4fdb465e9bde72d5c5fe3da7d1ed3f",
+      null,
+      "a material through which energy is transferred rapidly by thermal conduction",
+      [
+        "thermal conductor",
+        "conductor",
+        "good conductor of heat",
+        "good thermal conductor"
+      ],
+      [
+        "insulator",
+        "electrical conductor",
+        "convection"
+      ],
+      "A thermal conductor transfers energy readily by conduction."
+    ],
+    [
+      "phys-y9-p4-thermal-insulator-ead3a7bc37-typed",
+      "52cb9575931a4cccb04b63d7ee2016a2469da031ff839ffb07157cf5faba9d50",
+      null,
+      "a material with a low thermal conductivity that reduces the rate of energy transfer by conduction",
+      [
+        "thermal insulator",
+        "insulator",
+        "heat insulator",
+        "poor conductor of heat"
+      ],
+      [
+        "conductor",
+        "thermal conductor",
+        "radiation"
+      ],
+      "A thermal insulator reduces energy transfer by conduction."
+    ],
+    [
+      "phys-y9-p4-gap-20261206-cooling-rate-comparison",
+      "e8591d79ca1342d31e4518d68ed0ac039cf3a2b8e5731740ad80b8aff8b82eaa",
+      "Two identical cups start at the same temperature. After five minutes cup A has cooled by 12 °C and cup B by 3 °C. How many times as large is A's mean cooling rate as B's? Enter a numerical ratio.",
+      "",
+      {
+        "value": 4,
+        "units": [],
+        "tolerance": 0,
+        "unitInPrompt": false
+      },
+      [
+        "3",
+        "9",
+        "12",
+        "15",
+        "4 °C"
+      ],
+      "A: 12/5 = 2.4 °C/min. B: 3/5 = 0.6 °C/min. Their rate ratio is 4."
+    ],
+    [
+      "phys-y9-p5-infrared-absorption-ae9fa93d58-typed",
+      "4463831e73b8dd60b52d45f62249698c1876cdb07d15c98eb82028b73dbd5293",
+      null,
+      null,
+      [
+        "absorption",
+        "infrared absorption",
+        "absorption of infrared",
+        "absorption of infrared radiation"
+      ],
+      [
+        "emission",
+        "reflection",
+        "conduction"
+      ],
+      "Taking in infrared radiation is absorption."
+    ],
+    [
+      "bio-y9-b2-long-axon-8b40ce7182-typed",
+      "178f7fd2bd3847ca92bbeb87b66a207b16d3d310726ca519d1867838df9eaa13",
+      null,
+      null,
+      [
+        "axon",
+        "the axon",
+        "an axon"
+      ],
+      [
+        "dendrite",
+        "nerve",
+        "nerve fibre",
+        "nerve fiber",
+        "myelin"
+      ],
+      "An axon carries impulses away from the neurone cell body."
+    ],
+    [
+      "bio-y9-b2-many-sperm-cell-mitochondria-3c12ca2095-typed",
+      "27a0eba18fe103827b4e1ea7b1b206dd69e2f573fb3d96d823369f3ca7ecbfc3",
+      null,
+      null,
+      [
+        "mitochondria",
+        "mitochondrion",
+        "the mitochondria"
+      ],
+      [
+        "ribosomes",
+        "chloroplasts",
+        "nucleus",
+        "acrosome"
+      ],
+      "Mitochondria are the site of aerobic respiration, which supplies energy for movement."
+    ],
+    [
+      "bio-y9-b2-gap-20261206-root-hair-surface",
+      "645659b16d3c96f40d52e994fdaa6aa0898ee60be441fb4a91f2523e04417392",
+      "A model root hair cell has an exposed surface area of 240 arbitrary units. An otherwise identical cell without the extension has an exposed area of 80 units. How many times as large is the first area as the second? Enter a numerical ratio.",
+      "",
+      {
+        "value": 3,
+        "units": [],
+        "tolerance": 0,
+        "unitInPrompt": false
+      },
+      [
+        "2",
+        "160",
+        "4",
+        "240",
+        "3 μm"
+      ],
+      "240 ÷ 80 = 3. The extension increases the available surface area for absorption."
+    ],
+    [
+      "bio-y9-b3-app-real-size-1",
+      "2b56d8f8c8401ca62abfef14e47250dd9c8395164ac42d62087f3644fb09b487",
+      null,
+      null,
+      {
+        "value": 50,
+        "units": [
+          "μm",
+          "µm",
+          "um",
+          "micrometres",
+          "micrometers"
+        ],
+        "tolerance": 0,
+        "unitInPrompt": true,
+        "requireRequestedUnit": true
+      },
+      [
+        "0.05",
+        "0.05 mm",
+        "18000",
+        "50000",
+        "50 mm"
+      ],
+      "30 mm ÷ 600 = 0.05 mm = 50 μm. A bare number is accepted in the requested unit; an explicitly different unit is not."
+    ],
+    [
+      "bio-y9-b3-visual-20261205-scale-length-a",
+      "22a05e132e9b7721e5d7621c76dfc1d3dd5feb55e557d45d2a1cd4d11d915aaf",
+      null,
+      null,
+      {
+        "value": 26,
+        "units": [
+          "μm",
+          "µm",
+          "um",
+          "micrometres",
+          "micrometers"
+        ],
+        "tolerance": 1,
+        "unitInPrompt": true,
+        "requireRequestedUnit": true
+      },
+      [
+        "260",
+        "2.6",
+        "15",
+        "10",
+        "24",
+        "28",
+        "26 mm"
+      ],
+      "Cell A's line is 260 drawing units and the scale bar is 100 drawing units = 10 μm. 260 ÷ 100 × 10 = 26 μm.",
+      "Schematic field, not a micrograph. In the drawing's coordinate units, cell A's measurement line runs from x=72 to x=332, cell B's from x=372 to x=522, and the bar labelled 10 μm from x=80 to x=180."
+    ],
+    [
+      "bio-y9-b3-visual-20261205-scale-length-b",
+      "31aa1358226af6f3537522f5a98d8c35e2974119b596311dcfad7b4fcc8d0c70",
+      null,
+      null,
+      {
+        "value": 15,
+        "units": [
+          "μm",
+          "µm",
+          "um",
+          "micrometres",
+          "micrometers"
+        ],
+        "tolerance": 1,
+        "unitInPrompt": true,
+        "requireRequestedUnit": true
+      },
+      [
+        "150",
+        "1.5",
+        "26",
+        "10",
+        "13",
+        "17",
+        "15 mm"
+      ],
+      "Cell B's line is 150 drawing units and the scale bar is 100 drawing units = 10 μm. 150 ÷ 100 × 10 = 15 μm.",
+      "Schematic field, not a micrograph. In the drawing's coordinate units, cell A's measurement line runs from x=72 to x=332, cell B's from x=372 to x=522, and the bar labelled 10 μm from x=80 to x=180."
+    ],
+    [
+      "bio-y9-b3-standard-form-99966c5886-typed",
+      "cf357283454ef453a23922ff493f453eaf60658ddd6aefd7ea5f364fde44d6e1",
+      "Name the mathematical notation described below.",
+      "a number expressed as a value at least 1 and less than 10 multiplied by an integer power of ten, for example 2.5 × 10⁻⁶",
+      [
+        "standard form",
+        "standard index form",
+        "scientific notation"
+      ],
+      [
+        "significant figures",
+        "decimal",
+        "ordinary form",
+        "rounding"
+      ],
+      "Standard form (scientific notation) writes a positive number as a × 10ⁿ with 1 ≤ a < 10."
+    ],
+    [
+      "bio-school-20260927-013",
+      "7618a27fd7157b55fd278045de6c08a2a0b34a8b79b1e7865ddbef9b0185649f",
+      null,
+      null,
+      [
+        "0.75 mm",
+        "0.750 mm",
+        "0.75 millimetres",
+        "0.75 millimeters",
+        "0.750 millimetres",
+        "0.750 millimeters"
+      ],
+      [
+        "750 mm",
+        "7.5 mm",
+        "0.75 μm",
+        "0.75"
+      ],
+      "750 μm ÷ 1000 = 0.75 mm."
+    ],
+    [
+      "bio-school-20260927-014",
+      "26c20870e88357a98ee7f71ba07da32665db88443d9dab9f4b942beddadaf2b3",
+      null,
+      null,
+      [
+        "4 nm",
+        "4 nanometres",
+        "4 nanometers"
+      ],
+      [
+        "4000 nm",
+        "0.004 nm",
+        "4 μm",
+        "4"
+      ],
+      "0.004 μm × 1000 = 4 nm."
+    ],
+    [
+      "bio-school-20260927-019",
+      "46aa35d9c843170c304e3302eafd8e6f16a511b78af82de85a9f752520638cc6",
+      "A structure is 8 μm across. What is its width in nanometres? Include the unit.",
+      null,
+      [
+        "8000 nm",
+        "8,000 nm",
+        "8000 nanometres",
+        "8,000 nanometres",
+        "8000 nanometers",
+        "8,000 nanometers"
+      ],
+      [
+        "8 nm",
+        "0.008 nm",
+        "8000 μm",
+        "8",
+        "8000"
+      ],
+      "8 μm × 1000 = 8000 nm."
+    ],
+    [
+      "bio-school-20260927-031",
+      "c8255c20ec5081d6ada082714d53a09f433c484fafd200c88700fbcae00d7ac1",
+      null,
+      null,
+      [
+        "clear single lines",
+        "single clear lines",
+        "clean single lines",
+        "clear lines",
+        "single lines",
+        "no shading",
+        "without shading",
+        "clear single lines without shading"
+      ],
+      [
+        "shading",
+        "shaded",
+        "cross-hatching",
+        "colour it in"
+      ],
+      "A biological drawing uses clear single lines and avoids shading."
+    ],
+    [
+      "bio-y9-b4-gap-20261206-zone-comparison",
+      "83461fdcf17c5d629a238e164cc0fb011897ab06e54d127cf457e38abdfcf570",
+      "Two equal-size discs containing different antimicrobial substances produce clear-zone diameters of 14 mm (disc A) and 20 mm (disc B) on the same bacterial lawn under otherwise identical conditions. Which disc produced the greater observed zone of growth inhibition in this test?",
+      "",
+      [
+        "B",
+        "disc B",
+        "the 20 mm disc",
+        "20 mm",
+        "the second disc",
+        "second disc"
+      ],
+      [
+        "A",
+        "disc A",
+        "14 mm",
+        "they are the same"
+      ],
+      "Disc B has the larger observed inhibition zone. This comparison alone does not establish intrinsic antimicrobial potency."
+    ],
+    [
+      "bio-y9-b4-gap-20261206-zone-diameter",
+      "12ced84ad8ea61a04ace0d5f6571dd9d637dcf9ea1f043ff4357b95cfab3dc30",
+      "A circular clear zone has an outer diameter of 24 mm. The disc at its centre has a diameter of 6 mm. Calculate the radial width of the clear ring from the disc edge to the zone edge. A number alone is read in mm.",
+      "",
+      {
+        "value": 9,
+        "units": [
+          "mm",
+          "millimetres",
+          "millimeters"
+        ],
+        "tolerance": 0,
+        "unitInPrompt": true,
+        "requireRequestedUnit": true
+      },
+      [
+        "12",
+        "18",
+        "24",
+        "3",
+        "9 cm"
+      ],
+      "Outer radius = 12 mm; disc radius = 3 mm; ring width = 12 − 3 = 9 mm."
+    ],
+    [
+      "bio-y9-b5-chromosome-24d3935ce9-typed",
+      "bb2ade40b20ea88241e6dca78d30a3e0dcc211755ebb8bb7484ce29fe3ff9b2d",
+      null,
+      null,
+      [
+        "chromosome",
+        "chromosomes",
+        "a chromosome"
+      ],
+      [
+        "gene",
+        "DNA",
+        "nucleus",
+        "chromatin",
+        "chromatid"
+      ],
+      "A chromosome is a DNA-containing structure carrying many genes."
+    ],
+    [
+      "bio-y9-b5-visual-20261205-compare-samples",
+      "98a20a7d28eae67907a3a644d64c0c99056105cf1829d5cb93a6bab5658105b7",
+      null,
+      null,
+      [
+        "B",
+        "sample B"
+      ],
+      [
+        "A",
+        "sample A",
+        "they are equal"
+      ],
+      "A has 3 dividing cells out of 10; B has 5 out of 10. B has the greater proportion.",
+      "Schematic counting model. Key: N = round nucleus, not in mitosis; X = crossed condensed chromosomes, in mitosis. Read each sample left to right in two rows. A: N X N N X; N N X N N. B: X N X N X; N X N X N."
+    ],
+    [
+      "bio-y9-b5-visual-20261205-sample-a-index",
+      "3e10a2ce3daa73fb64647b11751553d5f0068f8850ed9a33f3a2fc0bad8d55bd",
+      null,
+      null,
+      {
+        "value": 30,
+        "units": [
+          "%",
+          "percent"
+        ],
+        "tolerance": 0,
+        "unitInPrompt": true,
+        "requireRequestedUnit": true
+      },
+      [
+        "3",
+        "50",
+        "40",
+        "8",
+        "30 mm"
+      ],
+      "3 of the 10 cells in A are in mitosis. 3 ÷ 10 × 100 = 30%.",
+      "Schematic counting model. Key: N = round nucleus, not in mitosis; X = crossed condensed chromosomes, in mitosis. Read each sample left to right in two rows. A: N X N N X; N N X N N. B: X N X N X; N X N X N."
+    ],
+    [
+      "bio-y9-b6-adult-stem-cell-01d8095fbc-typed",
+      "1ec8b4423e750ef93cbd38dbcd9e30f1803b71c53e3b8bed8df1f841e224cae6",
+      null,
+      null,
+      [
+        "adult stem cell",
+        "adult stem cells",
+        "an adult stem cell"
+      ],
+      [
+        "embryonic stem cell",
+        "meristem",
+        "red blood cell"
+      ],
+      "Adult stem cells can differentiate into a limited range of cell types."
+    ],
+    [
+      "bio-y9-b6-meristem-32c6b788b4-typed",
+      "c0225b4a6572e9ccccae8c3b0e0a3c9ed3e70dffee711e027613487b5602476d",
+      null,
+      null,
+      [
+        "meristem",
+        "meristems",
+        "meristem tissue",
+        "meristematic tissue",
+        "plant meristem"
+      ],
+      [
+        "stem cell",
+        "embryo",
+        "bone marrow",
+        "root hair"
+      ],
+      "Meristems are plant tissues containing dividing cells that can differentiate."
+    ],
+    [
+      "bio-y9-b6-stem-cell-4da705e0b2-typed",
+      "9146085733ec5d19a4bcd02b3056e3dd8091ae9e06a8a5decc8cf370836b5c27",
+      null,
+      null,
+      [
+        "stem cell",
+        "stem cells",
+        "a stem cell"
+      ],
+      [
+        "differentiated cell",
+        "red blood cell",
+        "zygote",
+        "gamete"
+      ],
+      "Stem cells are undifferentiated cells that can self-renew and differentiate."
+    ],
+    [
+      "bio-y9-b6-viral-infection-risk-68fbfd3d38-typed",
+      "e574950095cb494120f4ca044bfe25938eb1c0e8ad82025fb6ae6a34f914822a",
+      "A donor-cell transplant is contaminated with an infectious agent that can reproduce only inside living host cells. What type of infection could be transmitted to the recipient?",
+      "",
+      [
+        "viral",
+        "viral infection",
+        "virus infection",
+        "infection by a virus",
+        "transfer of a viral infection",
+        "transmission of a virus",
+        "transfer of a virus"
+      ],
+      [
+        "rejection",
+        "bacterial infection",
+        "fungal infection"
+      ],
+      "A virus reproduces inside host cells; contaminated donor material could transmit a viral infection."
+    ],
+    [
+      "bio-school-20260927-053",
+      "20c277a77f7674efd5cc129c25daeace2a1d42458b96d0967a1685c2e9854dda",
+      "A bacterial culture supplied with glucose and mineral ions stops growing. Temperature and oxygen remain suitable. Adding mineral ions does not restart growth, but adding glucose does. Which resource was limiting growth?",
+      "",
+      [
+        "glucose",
+        "the glucose supply",
+        "glucose supply"
+      ],
+      [
+        "oxygen",
+        "temperature",
+        "mineral ions",
+        "space",
+        "food",
+        "nutrients"
+      ],
+      "Only supplying glucose restarts growth under the stated conditions, identifying glucose as the limiting resource."
+    ],
+    [
+      "bio-y9-school-20260927-05-gap-20261206-growth-ratio",
+      "50adc1b7c65147d730584790dad0d697d475831614c7ca725889558b2515b1e7",
+      "A bacterial population rises from 80 to 320 cells by repeated synchronous doubling, with no deaths. How many rounds of division took place? Enter a number.",
+      "",
+      {
+        "value": 2,
+        "units": [],
+        "tolerance": 0,
+        "unitInPrompt": false
+      },
+      [
+        "4",
+        "240",
+        "320",
+        "8",
+        "2 mm"
+      ],
+      "80 → 160 → 320. There were two rounds of division."
+    ],
+    [
+      "bio-school-20260927-065",
+      "6dff269132a7b2d4096a38b62fe1df3c5d072073109a511c56d4dfcdcd5d5bec",
+      "A nutrient medium for bacteria must supply substances for growth. Name one specific class of nutrient or named nutrient that a suitable medium can supply.",
+      "",
+      [
+        "carbohydrate source",
+        "a carbohydrate source",
+        "carbohydrate",
+        "carbohydrates",
+        "sugar",
+        "sugars",
+        "glucose",
+        "mineral ions",
+        "minerals",
+        "nitrogen source",
+        "a nitrogen source",
+        "amino acids",
+        "protein",
+        "proteins",
+        "vitamins",
+        "vitamin"
+      ],
+      [
+        "nutrients",
+        "food",
+        "agar",
+        "jelly"
+      ],
+      "Suitable nutrient media can supply a source of carbon and energy, mineral ions, nitrogen sources and other growth factors, depending on the organism and formulation."
+    ],
+    [
+      "phys-y9-p1-qa20261205-brownian-motion",
+      "4b816841d3343541f6f8885201fceca79f14387b123e662736f848015e9257f7",
+      null,
+      null,
+      [
+        "Brownian motion",
+        "Brownian movement"
+      ],
+      [
+        "diffusion",
+        "convection",
+        "evaporation"
+      ],
+      "Brownian motion is the random movement of suspended particles caused by collisions with molecules of the surrounding fluid."
+    ],
+    [
+      "phys-y9-p1-qa20261205-solid-particle-motion",
+      "5c29b71d99a6e6af00b0667340da83cc5c15a8cf319cabfbb2522cb572fae7e4",
+      null,
+      null,
+      [
+        "vibration",
+        "vibrations",
+        "vibrating",
+        "they vibrate",
+        "vibrate",
+        "oscillation",
+        "oscillations",
+        "oscillating",
+        "they oscillate",
+        "oscillate"
+      ],
+      [
+        "they move freely",
+        "translation",
+        "they stay completely still",
+        "Brownian motion"
+      ],
+      "Particles in a solid vibrate or oscillate about fixed positions."
+    ]
+  ]
+}
