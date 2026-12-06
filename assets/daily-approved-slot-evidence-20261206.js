@@ -89,3 +89,23 @@ export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[
  const correct=[...first.values()].filter(Boolean).length;
  return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(slots.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
 }
+
+// Submit bridge. The caller must supply a currently trusted topic and persisted
+// allocation; no fabricated answer, progress or rewards are written here.
+export async function submitApprovedDailySlot({entry,slots,target,day,taskId,questions,journal=[],slotId,answer,now,markQuestion,saveFirstAnswer,mode='standard'}={}){
+ const fail=reason=>({saved:false,reason});
+ const session=approvedDailySlotSession({entry,slots,target,day,taskId,questions,journal});
+ const q=session.items[0];
+ if(!session.eligible||!q||q.slotId!==slotId||!['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation'].includes(q.format))return fail('not-next-approved-slot');
+ if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&!q.options?.includes(answer)))return fail('invalid-answer');
+ if(typeof now!=='string'||!Number.isFinite(Date.parse(now)))return fail('invalid-answer-time');
+ const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
+ if([dateParts.year,dateParts.month,dateParts.day].join('-')!==day)return fail('answer-date-changed');
+ let mark;try{mark=markQuestion(q,answer,entry.subject,{})}catch{return fail('marking-failed')}
+ if(typeof mark?.ok!=='boolean')return fail('invalid-mark');
+ const proposed={at:now,day,attemptId:['v3-daily-slot',day,taskId,slotId].join(':'),questionId:q.id,slotId,subject:entry.subject,year:Number(entry.year),topicId:entry.topicId,mode,format:q.format,dailyTaskId:taskId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:mark.ok};
+ let saved;try{saved=await saveFirstAnswer(proposed)}catch{return fail('answer-not-durably-saved')}
+ if(!saved||['attemptId','day','dailyTaskId','slotId','questionId','subject','year','topicId','mode','format','formal','repair','assisted','hintUsed','scaffolded'].some(k=>saved[k]!==proposed[k])||saved.recoveryFor||typeof saved.correct!=='boolean')return fail('saved-answer-scope-mismatch');
+ const next=journal.some(e=>e.attemptId===saved.attemptId)?journal:[...journal,saved];
+ return {saved:true,reason:saved.at===proposed.at&&saved.correct===proposed.correct?'marked':'already-marked',entry:saved,journal:next,score:scoreApprovedDailySlots({entry,slots,target,day,taskId,journal:next})};
+}

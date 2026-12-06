@@ -153,7 +153,7 @@ test('Recovery Home still links to all remaining repeated slots after first pres
 });
 
 
-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from '../assets/daily-approved-slot-evidence-20261206.js';
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession,submitApprovedDailySlot} from '../assets/daily-approved-slot-evidence-20261206.js';
 test('ordinary Daily repeated slots have distinct attempt identities but not invented independent concepts',()=>{
  const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
  const slots=buildApprovedDailySlots({entry,target:10});
@@ -192,4 +192,30 @@ test('ordinary Daily fixed slot player restores the next exact presentation afte
  assert.equal(approvedDailySlotSession({...args,questions:[{...questions[0],status:'preview'},questions[1]]}).eligible,false);
  const complete=approvedDailySlotSession({...args,journal:slots.map(event)});
  assert.equal(complete.remaining,0);assert.equal(complete.score.completed,true);
+});
+
+
+import {combineProtectedFirstAnswers,firstAnswerBackup,readFirstAnswerBackup} from '../assets/recovery-first-answer-backup-20261206.js';
+test('ordinary Daily slot first marks are saved before credit and survive portable backup without overwriting',async()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']}]};
+ const slots=buildApprovedDailySlots({entry,target:2}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=[{id:'q1',topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}];
+ const saved=new Map(),saveFirstAnswer=async e=>{if(!saved.has(e.attemptId))saved.set(e.attemptId,e);return saved.get(e.attemptId)};
+ const args={entry,slots,target:2,day,taskId,questions,now:day+'T10:00:00Z',slotId:slots[0].slotId,answer:'answer',markQuestion:()=>({ok:true}),saveFirstAnswer};
+ const failed=await submitApprovedDailySlot({...args,saveFirstAnswer:async()=>{throw Error('unavailable')}});
+ assert.equal(failed.saved,false);assert.equal(saved.size,0);
+ const first=await submitApprovedDailySlot(args);assert.equal(first.saved,true);assert.equal(first.score.correct,1);
+ const replay=await submitApprovedDailySlot({...args,markQuestion:()=>({ok:false})});
+ assert.equal(replay.reason,'already-marked');assert.equal(replay.score.correct,1);assert.equal(saved.size,1);
+ const second=await submitApprovedDailySlot({...args,journal:first.journal,slotId:slots[1].slotId});
+ assert.equal(second.score.completed,true);assert.equal(second.score.independentConcepts,1);
+ const restored=readFirstAnswerBackup(JSON.parse(JSON.stringify(firstAnswerBackup(second.journal))));
+ assert.deepEqual(restored.map(e=>e.slotId),slots.map(q=>q.slotId));
+ assert.equal(scoreApprovedDailySlots({...args,journal:restored}).correct,2);
+ assert.throws(()=>combineProtectedFirstAnswers(restored,[{...restored[0],correct:false}]),/Conflicting first answer/);
+});
+test('existing repeated Recovery first mark retains slot identity in portable backup',()=>{
+ const answer={at:'2026-12-07T10:00:00Z',day:'2026-12-07',recoveryFor:'2026-12-06',attemptId:'v3-pinned-recovery:2026-12-06:year9-light:q1#2',questionId:'q1',slotId:'q1#2',dailyTaskId:'year9-light',subject:'chemistry',year:9,topicId:'topic',mode:'standard',formal:true,correct:true};
+ const restored=readFirstAnswerBackup(firstAnswerBackup([answer]));
+ assert.equal(restored[0].slotId,'q1#2');
 });

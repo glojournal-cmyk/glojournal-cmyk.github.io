@@ -66,7 +66,7 @@ function warn(error){try{window.dispatchEvent(new CustomEvent("scholar:storage-s
  detail:{saved:false,durableEvidence:false,error:String(error?.message||error)}
 }))}catch{}}
 export function saveMarkedAnswer(entry){
- if(!valid(entry))return Promise.resolve(false);
+ if(!valid(entry)||String(entry.attemptId||'').startsWith('v3-daily-slot:'))return Promise.resolve(false);
  // Vocabulary answers are checked synchronously before the async IDB write.
  // This prevents a correct word from being lost on Safari pagehide.
  const protectedVocab=!!entry.dailyVocab&&fallbackSave(entry);
@@ -200,6 +200,23 @@ export async function saveFirstMathsRecoveryAnswer(answer){
 // Strict snapshot for portable first answers, independent of the rolling
 // 92-day ordinary replay limit. A failed database read cannot be called a
 // complete backup. No generic put() is used for immutable first marks.
+// First-mark writer for an ordinary fixed Daily slot. No XP/MP or task mutation.
+// Validation is shared with portable backup, and the transaction is insert-only.
+export async function saveFirstApprovedDailySlot(answer){
+ const entry=combineProtectedFirstAnswers([answer])[0];
+ if(!entry||!entry.attemptId.startsWith('v3-daily-slot:')||answer.recoveryFor||
+   answer.formal!==true||answer.repair!==false||answer.assisted!==false||
+   answer.hintUsed!==false||answer.scaffolded!==false)throw Error('Invalid Daily slot answer');
+ const db=await deadline(open());
+ return deadline(new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE),read=table.get(entry.attemptId);
+   let first;
+   read.onsuccess=()=>{first=read.result||{...entry,id:entry.attemptId};if(!read.result)table.add(first)};
+   tx.oncomplete=()=>resolve(first);
+   tx.onabort=()=>reject(tx.error||Error('Could not save the Daily slot answer.'));
+   tx.onerror=()=>reject(tx.error||Error('Could not save the Daily slot answer.'));
+ }));
+}
 export async function readProtectedFirstAnswers(){
  const db=await deadline(open());
  const rows=await deadline(new Promise((resolve,reject)=>{
