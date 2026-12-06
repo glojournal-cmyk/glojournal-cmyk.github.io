@@ -1,0 +1,204 @@
+{
+  "release": "HOLD",
+  "mode": "AUTHOR_SOURCE_SUPPLEMENT",
+  "asOf": "2026-12-06",
+  "sources": {
+    "kinetic": {
+      "title": "Kinetic model of matter year 9.ppt",
+      "locatorType": "slide headings",
+      "provenance": "User-supplied Year 9 teaching material; completion not established."
+    },
+    "ap1": {
+      "title": "AP1 feedback - cells .pptx",
+      "locatorType": "page",
+      "provenance": "User-supplied November cells test teacher feedback. Page 2 explicitly says spelling mistake does not lose mark; page 13 fungal vs page 14 plant mismatch is not used."
+    }
+  },
+  "notes": "No independent approval. Supplements do not alter original scope audit or prior item reviews. Brownian motion is the only explicit extension exception; original flag retained for traceability. Earlier revision-deck-only claims are downgraded where the recovered original does not substantiate them.",
+  "columns": [
+    "selector",
+    "expectedAcceptedOrNumeric",
+    "source",
+    "locator",
+    "proposedLane",
+    "rationale"
+  ],
+  "rows": [
+    [
+      "p1:brownian-motion",
+      "Brownian motion",
+      "kinetic",
+      "Brownian Motion; Teacher notes – Brownian Motion",
+      "FIRST_REVIEW_QUEUE",
+      "Explicitly names random motion of suspended smoke particles caused by collisions with air particles. Supersedes only this earlier extension flag."
+    ],
+    [
+      "p1:solid-particle-motion",
+      "vibration|vibrations|vibrating|they vibrate",
+      "kinetic",
+      "Particles in a Solid – Movement",
+      "FIRST_REVIEW_QUEUE",
+      "Solid particles vibrate about fixed positions."
+    ],
+    [
+      "p1:state-from-properties",
+      "liquid|a liquid",
+      "kinetic",
+      "Recall: Properties of each state of matter; Particles in a Liquid – Movement",
+      "FIRST_REVIEW_QUEUE",
+      "Fixed volume and variable shape identifies liquid."
+    ],
+    [
+      "p1:gas-expansion-space",
+      "increase|increases",
+      "kinetic",
+      "Particles in a Gas – Arrangement",
+      "FIRST_REVIEW_QUEUE",
+      "Same number occupying greater volume gives greater characteristic separation; application of particle spacing."
+    ],
+    [
+      "p1:gas-particle-diagram-error",
+      "random motion|random directions|random|random movement",
+      "kinetic",
+      "Kinetic Model of Matter; Particles in a Gas – Movement",
+      "FIRST_REVIEW_QUEUE",
+      "Random directions directly supported."
+    ],
+    [
+      "p1:compression-number",
+      60,
+      "kinetic",
+      "Particles in a Gas – Movement; Properties of each state of matter",
+      "FIRST_REVIEW_QUEUE",
+      "Compressibility supported; with no leakage number stays 60 by conservation of particles."
+    ],
+    [
+      "p1:particle-model",
+      "particle model",
+      "kinetic",
+      "Kinetic Model of Matter (Kinetic Particle Theory)",
+      "SOURCE_EVIDENCE_HOLD",
+      "Source now supports content but also calls it kinetic model of matter and kinetic particle theory; current exact answer is too narrow. Needs answer repair."
+    ],
+    [
+      "p1:mass-conservation-sealed",
+      75,
+      "kinetic",
+      "Kinetic Model of Matter; A Summary",
+      "SOURCE_EVIDENCE_HOLD",
+      "Correct closed-system calculation but original supplied slide text does not explicitly discuss mass conservation during phase change. Earlier revision deck authorship unverified."
+    ],
+    [
+      "p1:particle-size-model",
+      "no|no it does not",
+      "kinetic",
+      "A Summary – Expansion on heating",
+      "SOURCE_EVIDENCE_HOLD",
+      "Expansion is covered, but individual particle size after heating not explicitly addressed in inspected lesson; earlier revision deck authorship unverified."
+    ],
+    [
+      "p1:temperature-particle-speed",
+      "A|sample A",
+      "kinetic",
+      "Kinetic Model of Matter – kinetic energy",
+      "SOURCE_EVIDENCE_HOLD",
+      "Source defines kinetic energy as motion, not quantitative link between temperature and mean kinetic energy. Keep hold."
+    ],
+    [
+      "s3:031",
+      "clear single lines|single clear lines|clean single lines|clear lines|single lines",
+      "ap1",
+      "7",
+      "FIRST_REVIEW_QUEUE",
+      "Teacher's exam feedback explicitly requires continuous lines and no shading; clear lines rather than shading is supported."
+    ],
+    [
+      "b3:biological-drawing",
+      "biological drawing",
+      "ap1",
+      "7",
+      "SOURCE_EVIDENCE_HOLD",
+      "Continuous lines, no shading, labels and scale supported; ruled labels and exact expected term scientific drawing/biological drawing need review."
+    ],
+    [
+      "b4:app-binary-growth",
+      64,
+      "ap1",
+      "9",
+      "FIRST_REVIEW_QUEUE",
+      "Teacher explicitly gives six doublings over three hours at 30-minute intervals as 2^6; same arithmetic applied to supplied 20-minute intervals over two hours."
+    ],
+    [
+      "s5:047",
+      "8|8 cells",
+      "ap1",
+      "9",
+      "FIRST_REVIEW_QUEUE",
+      "Three division rounds imply 2^3=8 under ideal assumptions."
+    ],
+    [
+      "s5:048",
+      "3.5 hours|3.5 h|210 minutes|210 min|3 hours 30 minutes",
+      "ap1",
+      "9",
+      "FIRST_REVIEW_QUEUE",
+      "128=2^7; seven 30-minute rounds=210 minutes; inverse application."
+    ],
+    [
+      "s5:049",
+      "45 minutes|45 min|0.75 hours",
+      "ap1",
+      "9",
+      "FIRST_REVIEW_QUEUE",
+      "270/6=45 min; inverse mean interval."
+    ],
+    [
+      "s5:050",
+      "32|32 bacteria|32 cells",
+      "ap1",
+      "9",
+      "FIRST_REVIEW_QUEUE",
+      "Four starting cells ×2^3=32; ideal population model."
+    ],
+    [
+      "s5:055",
+      "8|8 rounds|eight",
+      "ap1",
+      "9",
+      "FIRST_REVIEW_QUEUE",
+      "256=2^8; inverse doubling count."
+    ],
+    [
+      "s5:053",
+      "glucose|nutrients|nutrient supply|glucose supply|food|food supply",
+      "ap1",
+      "12",
+      "FIRST_REVIEW_QUEUE",
+      "Feedback explicitly identifies food/nutrient shortage as growth limiting; repaired question specifies depleted glucose."
+    ],
+    [
+      "s5:growth-ratio",
+      4,
+      "ap1",
+      "9–11",
+      "FIRST_REVIEW_QUEUE",
+      "Population data interpretation and growth supported; supplied 320/80=4."
+    ],
+    [
+      "b4:binary-fission",
+      "binary fission",
+      "ap1",
+      "9",
+      "SOURCE_EVIDENCE_HOLD",
+      "Cell division arithmetic evidenced; exact term binary fission is not stated in extracted feedback text. Do not infer term confirmation."
+    ],
+    [
+      "s5:046",
+      "binary fission|fission",
+      "ap1",
+      "9",
+      "SOURCE_EVIDENCE_HOLD",
+      "Doubling is explicit, but extracted text does not state named process; retain source hold."
+    ]
+  ]
+}
