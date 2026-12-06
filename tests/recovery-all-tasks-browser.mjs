@@ -189,6 +189,82 @@ async function checkPinnedV3Recovery(browser,engine){
  }finally{await context.close()}
 }
 
+
+async function checkV3VocabularyRecovery(browser,engine,subject){
+ const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:"Europe/London"});
+ const date="2026-12-06",today="2026-12-07",taskId=subject+"-vocab";
+ let page=await context.newPage();const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+ try{
+  await page.goto(origin+"/",{waitUntil:"networkidle"});
+  await page.waitForFunction(day=>{
+   const st=window.__luxStore?.getState();
+   return window.__luxAppReady===true&&st?.today===day&&st.daily?.length===11&&st.daily.every(t=>t.planDate===day);
+  },today,{timeout:60000});
+  const fixture=await page.evaluate(async({subject,date,taskId})=>{
+   const {loadV3VocabRecoveryPool}=await import("/assets/daily-v3-vocab-recovery-pool-20261206.js");
+   const pool=await loadV3VocabRecoveryPool(subject,date);
+   const unique=year=>[...new Map(pool.filter(p=>p.year===year).map(p=>[p.concept,p])).values()];
+   const older=unique(8),newer=unique(9);
+   if(older.length<23||newer.length<12)throw Error("Insufficient real vocabulary supply "+subject+" "+older.length+"/"+newer.length);
+   const store=window.__luxStore,state=store.getState();
+   const earned=[...older.slice(0,15),...newer.slice(0,3)];
+   const task={id:taskId,title:"Pinned "+subject+" vocab QA",dailyV3:true,vocabSplit:true,planDate:date,target:30,progress:18,done:false,assignedSubject:subject};
+   const splitConcepts=Object.fromEntries(earned.map(p=>[p.concept,true]));
+   store.setState({dailyLog:{...state.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}},
+    dailyVocabByDay:{...state.dailyVocabByDay,[date]:{[subject]:{splitConcepts,items:Object.fromEntries(earned.map(p=>[p.questionId,true]))}}}});
+   return {older:older.length,newer:newer.length,answers:Object.fromEntries(pool.map(p=>[p.questionId,p.question.answer.accepted[0]]))};
+  },{subject,date,taskId});
+  await openRecovery(page);await page.locator("#lux-recovery-date").selectOption(date);
+  const card=page.locator("#lux-recovery-quests .lux-recovery-item").filter({hasText:"Pinned "+subject+" vocab QA"});
+  await card.getByRole("button",{name:"Prepare or continue "+subject+" vocabulary Recovery",exact:true}).click();
+  await page.waitForURL(url=>url.searchParams.get("v3recovery")==="1"&&url.searchParams.get("task")===taskId,{timeout:60000});
+  const href=await page.evaluate(()=>location.pathname+location.search);
+  const question=()=>page.locator(".lux-practice-view [data-question-id]");
+  await question().waitFor({state:"visible",timeout:60000});
+  const initial=await page.evaluate(({date,subject})=>{
+   const state=window.__luxStore.getState();
+   const plan=JSON.parse(localStorage.getItem("lux-v3-vocab-recovery-plans-v1"))[date+"|"+subject];
+   return {items:plan.items,daily:state.daily.map(t=>[t.id,t.progress,t.done]),todayVocab:state.dailyVocabByDay?.[state.today]||null,xp:state.xp,mp:state.mp};
+  },{date,subject});
+  assert.equal(initial.items.length,17);
+  assert.equal(initial.items.filter(q=>q.year===8&&q.purpose==="missing-credit").length,5);
+  assert.equal(initial.items.filter(q=>q.year===9&&q.purpose==="missing-credit").length,7);
+  for(let i=0;i<initial.items.length;i++){
+   const item=initial.items[i];await question().waitFor({state:"visible",timeout:30000});
+   assert.equal(await question().getAttribute("data-question-id"),item.questionId);
+   assert.ok(fixture.answers[item.questionId],"actual accepted answer exists");
+   await page.getByLabel("Your answer",{exact:true}).fill(fixture.answers[item.questionId]);
+   await page.getByRole("button",{name:"Check answer",exact:true}).click();
+   await page.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:30000});
+   if(i===4){
+    await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
+    await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
+    await page.goto(origin+href,{waitUntil:"networkidle"});
+   }else await page.getByRole("button",{name:i===16?"View result":"Continue",exact:true}).click();
+  }
+  await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
+  await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));await page.goto(origin+href,{waitUntil:"networkidle"});
+  await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  const after=await page.evaluate(async({date,taskId})=>{
+   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const state=window.__luxStore.getState(),journal=await readMarkedAnswers();
+   return {daily:state.daily.map(t=>[t.id,t.progress,t.done]),todayVocab:state.dailyVocabByDay?.[state.today]||null,xp:state.xp,mp:state.mp,
+    task:state.dailyLog[date].tasks.find(t=>t.id===taskId),marks:journal.filter(e=>e.recoveryFor===date&&e.dailyTaskId===taskId)};
+  },{date,taskId});
+  assert.deepEqual({daily:after.daily,todayVocab:after.todayVocab,xp:after.xp,mp:after.mp},
+    {daily:initial.daily,todayVocab:initial.todayVocab,xp:initial.xp,mp:initial.mp});
+  assert.equal(after.task.done,true);assert.equal(after.task.progress,30);assert.equal(after.task.v3RecoveryOlder,20);
+  assert.equal(after.task.v3RecoveryNewer,10);assert.equal(after.task.v3RecoveryExtraSubmitted,5);
+  assert.equal(after.marks.length,17);assert.equal(new Set(after.marks.map(e=>e.vocabConcept)).size,17);
+  assert.ok(after.marks.every(e=>!e.dailyVocab&&e.formal===true&&e.correct===true));
+  assert.deepEqual(errors,[]);
+  console.log("V3_VOCAB_RECOVERY_ROUTE_PASS "+engine.name()+" "+subject+" real pool "+fixture.older+"/"+fixture.newer+" and reopen, 20+10+5, original date only");
+ }finally{await context.close()}
+}
+
 try{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
@@ -254,6 +330,8 @@ try{
    await context.close();
    await checkBiologyRetry(browser,engine);
    await checkPinnedV3Recovery(browser,engine);
+   await checkV3VocabularyRecovery(browser,engine,'french');
+   await checkV3VocabularyRecovery(browser,engine,'latin');
   }finally{await browser.close()}
  }
 }finally{await new Promise(resolve=>server.close(resolve))}
