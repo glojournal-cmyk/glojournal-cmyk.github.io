@@ -55,6 +55,9 @@ async function session(browser,name,goal){
     assert.equal((await page.locator('#progress').innerText()).includes('Counted into'),goal>=9);
     await page.locator('#switch-mode').click();
     await page.waitForFunction(r=>window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion===r).length===10,release);
+    // Allow Home's client-side route hydration to settle before reloading.
+    await page.waitForFunction(()=>window.__luxAppReady===true);
+    await page.waitForLoadState('networkidle');
     await page.reload();
     await page.waitForFunction(({day,goal})=>{
       const s=window.__luxStore?.getState(),log=s?.dailyLog?.[day];
