@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - 'assets/science-standard-b-*'
+      - 'assets/daily-approved-slot-*'
+      - 'tests/science-standard-b-browser-20261206.mjs'
       - 'assets/daily-tasks-v3-20261122.js'
       - 'tests/science-standard-b-integration-20261206.test.mjs'
 permissions:

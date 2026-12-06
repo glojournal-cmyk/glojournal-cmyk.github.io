@@ -6,8 +6,10 @@ import {chromium,webkit} from "playwright";
 import {counterfactualScienceEntries} from "../scripts/science-standard-b-preview-manifest-20261206.mjs";
 import {SCIENCE_STANDARD_B_PAYLOADS as payloads} from "../assets/science-standard-b-candidate-payloads-20261206.js";
 import {buildDailyV3,V3_APPROVED} from "../assets/daily-tasks-v3-20261122.js";
+import {buildApprovedDailySlots} from "../assets/daily-approved-slot-evidence-20261206.js";
 const entries=counterfactualScienceEntries().filter(e=>e.topicId==="bio-y9-b1");
 const fixture=JSON.stringify(entries);
+let useCounterfactual=true;
 const day="2026-12-07";
 const plan=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{},reviews:{}},[],{...V3_APPROVED,year9Standard:entries});
 const assignment=plan.find(t=>t.id==="y8-standard-b");
@@ -18,7 +20,7 @@ const server=createServer((req,res)=>{
  try{
   let name=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
   // Test-only HTTP response on localhost. Repository release switch is untouched.
-  if(name==="/assets/science-standard-b-release-20261206.js"){
+  if(useCounterfactual&&name==="/assets/science-standard-b-release-20261206.js"){
    res.writeHead(200,{"content-type":"text/javascript","cache-control":"no-store"});
    res.end("export const RELEASED_SCIENCE_STANDARD_B="+fixture+";");
    return;
@@ -127,5 +129,62 @@ try{
    assert.equal(answered.size,10);assert.deepEqual(errors,[]);
    console.log("SCIENCE_STANDARD_B_UI_PASS "+JSON.stringify({engine:engine.name(),answers:10,firstReopen:5,secondReopen:10,duplicateCredits:0,physicalIpad:false,fixture:"local HTTP only"}));
   }finally{await context.close();await browser.close();}
+ }
+ // Unlike the existing counterfactual rotation test, the slot test below
+ // serves the actual published release module and uses its real payload.
+ useCounterfactual=false;
+ const released=V3_APPROVED.year9Standard.find(e=>e.scienceStandardB&&e.topicId==='phys-y9-p5');
+ assert.ok(released);
+ const chosen=released.concepts.find(g=>g.ids.some(id=>id.startsWith('phys-y9-p5-infrared-emission-'))&&released.concepts.filter(x=>(x.sessionFamily||x.conceptId)===(g.sessionFamily||g.conceptId)).length===1);
+ assert.ok(chosen,'released isolated emission family');
+ const slots=buildApprovedDailySlots({entry:released,target:10,reservedIds:released.concepts.filter(g=>g!==chosen).flatMap(g=>g.ids)});
+ assert.equal(slots.length,10);assert.equal(new Set(slots.map(q=>q.questionId)).size,1);
+ const id=slots[0].questionId;
+ const fixed={...assignment,assignedSubject:released.subject,assignedTopic:released.topicId,assignedLabel:released.title||released.topicId,scienceReleaseId:released.releaseId,approvedReuse:true,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[id],approvedConceptByQuestion:{[id]:slots[0].conceptId},href:'/study/'+released.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(released.topicId)+'&v3slots=1'};
+ const fixedPlan=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{},reviews:{}}).map(t=>t.id===fixed.id?fixed:t);
+ const question=payloads[id];assert.ok(question.answer.accepted?.length);
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1024,height:1366},hasTouch:true,timezoneId:"Europe/London",serviceWorkers:"block"});
+  const errors=[];let page=await context.newPage();
+  const setup=async(p,minute=0)=>{p.on("pageerror",e=>errors.push(e.message));await p.clock.setFixedTime(new Date(Date.parse(day+'T12:00:00Z')+minute*60000))};
+  const stats=async p=>p.evaluate(({day,id})=>{
+    const s=window.__luxStore.getState(),task=s.daily.find(t=>t.id==='y8-standard-b');
+    const marks=s.formalAttemptLog.filter(e=>e.day===day&&e.dailyTaskId==='y8-standard-b'&&e.questionId===id);
+    return {marks,progress:task.progress,done:task.done,xp:s.xp,mp:s.mp,other:s.daily.filter(t=>t.id!=='y8-standard-b').map(t=>[t.id,t.progress,t.done])};
+  },{day,id});
+  try{
+   await setup(page);await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
+   await page.evaluate(({day,fixedPlan})=>{
+     const st=window.__luxStore,s=st.getState();st.setState({today:day,daily:fixedPlan,dailyLog:{...s.dailyLog,[day]:{date:day,tasks:fixedPlan,done:0,total:11,complete:false}}});
+   },{day,fixedPlan});
+   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'{}').state?.daily?.some(t=>t.approvedSlotVersion===1));
+   const before=await stats(page);
+   await page.goto(origin+fixed.href,{waitUntil:'networkidle'});
+   const item=()=>page.locator('.lux-practice-view [data-slot-id]').first();
+   for(let i=0;i<11;i++){
+    const slot=i===0?id:id+'#'+(i+1);
+    await item().waitFor({state:'visible',timeout:30000});
+    assert.equal(await item().getAttribute('data-slot-id'),slot);
+    await page.clock.setFixedTime(new Date(Date.parse(day+'T12:00:00Z')+(i+1)*60000));
+    await item().locator('textarea').fill(i===0?'deliberately incorrect test answer':question.answer.accepted[0]);
+    await item().getByRole('button',{name:'Check answer',exact:true}).click();
+    await page.getByText(i===0?'Not quite.':'Well done!',{exact:true}).waitFor({timeout:20000});
+    const saved=await stats(page);assert.equal(saved.marks.length,i+1);assert.equal(saved.progress,i);assert.equal(saved.done,i===10);
+    await page.getByRole('button',{name:'Continue',exact:true}).click();
+    if(i===4){
+     await page.close();page=await context.newPage();await setup(page,5);
+     await page.goto(origin+fixed.href,{waitUntil:'networkidle'});
+     const resumed=await stats(page);assert.equal(resumed.marks.length,5);assert.equal(resumed.progress,4);
+    }
+   }
+   await page.getByText('Daily task completed.',{exact:true}).waitFor();
+   await page.close();page=await context.newPage();await setup(page,12);
+   await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(()=>window.__luxStore?.getState().daily.find(t=>t.id==='y8-standard-b')?.done===true);
+   const final=await stats(page);assert.equal(final.marks.length,11);assert.equal(new Set(final.marks.map(e=>e.attemptId)).size,11);assert.equal(final.progress,10);assert.equal(final.xp,before.xp);assert.equal(final.mp,before.mp);assert.deepEqual(final.other,before.other);assert.deepEqual(errors,[]);
+   console.log('SCIENCE_DAILY_SLOT_UI_PASS '+JSON.stringify({engine:engine.name(),publishedPayload:true,correct:10,wrong:1,distinctSlots:11,reopened:true,xpUnchanged:true,mpUnchanged:true}));
+  }finally{await context.close();await browser.close()}
  }
 }finally{await new Promise(resolve=>server.close(resolve))}

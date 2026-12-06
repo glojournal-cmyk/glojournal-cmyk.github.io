@@ -60,7 +60,9 @@ export async function loadOrdinaryDailySlotBank({task,day,subject,readTopic,ques
  if(resolved.science){
    const result=await loadScienceStandardBOverlay({dailyLocked:true,taskId:task.id,assignment:task,subject,year:9,topicId:task.assignedTopic,day,ordinarySlots:true});
    if(result.issue||!result.items.length)throw Error(result.issue||'Science bank unavailable.');
-   return result.items;
+   // The signed release authorises these exact payloads despite their original
+   // candidate preview metadata. Only the verified in-memory copies are enabled.
+   return result.items.map(q=>({...q,preview:false,formal:true}));
  }
  const data=await readTopic(resolved.entry.topicId);
  const questions=questionsForTopic(data,{includePreview:false});
