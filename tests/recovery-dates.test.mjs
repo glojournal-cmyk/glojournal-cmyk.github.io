@@ -873,3 +873,40 @@ test('protected first-answer backup rejects conflicting marks and keeps first an
  assert.throws(()=>readFirstAnswerBackup({version:1,answers:[ordinary]}),/Invalid first-answer backup/);
  assert.equal(JSON.stringify([q,newMark,pinned,ordinary]),before);
 });
+
+
+import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from '../assets/recovery-cross-plan-reservations-20261206.js';
+test('pinned and dynamic recovery allocate disjoint approved concepts in either order, refuse old overlapping allocations',()=>{
+ for(const dynamicFirst of [true,false]){
+  const p=fixedRecoveryFixture(),d=realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
+  // Use the same real approved chemistry topic for both historical tasks.
+  const entry=d.topic,groups=entry.concepts.slice(0,10);
+  Object.assign(p.task,{assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,
+   approvedQuestionIds:groups.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(groups.map(g=>[g.ids[0],g.conceptId]))});
+  const state={...p.state,daily:[],dailyLog:{[v3Date]:{date:v3Date,tasks:[p.task,d.task]}}};
+  const pinnedInput={...p.input,state},dynamicInput={...d.input,state,storage:p.storage};
+  const preparePinned=()=>preparePinnedV3Recovery({...pinnedInput,now:v3Today+'T09:00:00Z'});
+  const prepareDynamic=()=>prepareV3PracticeRecovery(dynamicInput);
+  const first=dynamicFirst?prepareDynamic():preparePinned(),second=dynamicFirst?preparePinned():prepareDynamic();
+  assert.equal(first.eligible,true);assert.equal(second.eligible,true);
+  assert.equal(academicRecoveryReservationConflict(first.record.allocation.items,second.record.allocation.items),false);
+  assert.equal(first.record.allocation.items.length+second.record.allocation.items.length,35);
+  const stored=JSON.parse(p.data.get(V3_PRACTICE_RECOVERY_KEY)),id=v3Date+'|year9-light';
+  const originalPinned=dynamicFirst?second:first;
+  stored[id].allocation.items[0]={...stored[id].allocation.items[0],questionId:originalPinned.record.allocation.items[0].questionId,conceptId:originalPinned.record.allocation.items[0].conceptId};
+  p.data.set(V3_PRACTICE_RECOVERY_KEY,JSON.stringify(stored));
+  assert.equal(scorePinnedV3Recovery(pinnedInput).reason,'conflicting-recovery-reservation');
+  assert.equal(scoreV3PracticeRecovery(dynamicInput).reason,'conflicting-recovery-reservation');
+ }
+});
+test('academic recovery reservation checks adjacent dates and malformed plans without writing',()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null};
+ const item={questionId:'x',conceptId:'c'};
+ const record={date:v3Date,taskId:'year9-light',allocation:{items:[item]}};
+ data.set(V3_PRACTICE_RECOVERY_KEY,JSON.stringify({[v3Date+'|year9-light']:record}));
+ assert.deepEqual(reservedAcademicRecoveryItems({storage,date:'2026-12-07',taskId:'y8-standard-b',ownKey:V3_PINNED_RECOVERY_KEY}),[item]);
+ assert.equal(academicRecoveryReservationConflict([{questionId:'alternate-x',conceptId:'c'}],[item]),true);
+ assert.deepEqual(reservedAcademicRecoveryItems({storage,date:'2026-12-10',taskId:'y8-standard-b',ownKey:V3_PINNED_RECOVERY_KEY}),[]);
+ data.set(V3_PRACTICE_RECOVERY_KEY,'{bad');
+ assert.throws(()=>reservedAcademicRecoveryItems({storage,date:v3Date,taskId:'y8-standard-b',ownKey:V3_PINNED_RECOVERY_KEY}));
+});
