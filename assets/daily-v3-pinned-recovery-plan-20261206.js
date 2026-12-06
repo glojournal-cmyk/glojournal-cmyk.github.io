@@ -25,6 +25,8 @@ export function planPinnedV3Recovery({state={},date,today,taskId}={}){
  })): [{subject:task.assignedSubject,year:9,topicId:task.assignedTopic,target:10,
    ids:task.approvedQuestionIds,concepts:task.approvedConceptByQuestion,entries:MANIFEST.year9Standard}];
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
+ if(journal.some(e=>e?.dailyTaskId===taskId&&e.recoveryFor===date&&e.formal===true&&e.repair!==true))
+  return stop('existing-recovery-requires-saved-plan');
  // Reserve every current-day assignment and the other missed-day cards,
  // including unattempted pins. Do not steal another task's approved supply.
  const others=[...(state.daily||[]),...row.tasks.filter(t=>t.id!==taskId),
