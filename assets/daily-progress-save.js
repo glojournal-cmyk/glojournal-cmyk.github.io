@@ -1,3 +1,4 @@
+import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js';
 import {backupPreview} from "./progress-backup-preview-20261004.js?ux=20261013-corrections2";
 import {readBackup,putBackup,migrateOldBackups,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY} from "./backup-vault-20261011.js?v=20261020-quota-retry1&ux=20261013-corrections2";
 import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b";
@@ -274,6 +275,17 @@ async function refreshCopies(){
  }
 }
 async function restore(data, name, externalSafetyConfirmed=false) {
+  // Imports carrying Recovery allocations use the same lock as the plan
+  // creation/retry UI. Keep the lock through the safety copy, linked writes
+  // and protected answer journal verification. Legacy imports contain no
+  // Recovery plan maps and do not need this particular lock.
+  let linked=false;
+  try{linked=JSON.parse(data)?.v3RecoveryPlans!=null}catch{}
+  if(!linked)return restoreUnlocked(data,name,externalSafetyConfirmed);
+  const outcome=await withV3RecoveryWriteLock(()=>restoreUnlocked(data,name,externalSafetyConfirmed));
+  if(outcome?.eligible===false)return status("Import blocked: "+outcome.reason+". Close the other active Recovery window or retry in a supported browser. Existing progress retained.","error");
+}
+async function restoreUnlocked(data, name, externalSafetyConfirmed=false) {
   let live=store.getState();
   let plan,firstRows;
   try {
