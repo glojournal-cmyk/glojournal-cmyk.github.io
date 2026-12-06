@@ -11,7 +11,7 @@ assert.equal(rec.attribution,'QA by Grok Bot, parent approval by glojournal-cmyk
 assert.equal(rec.repair16.length,19);
 assert.equal(rec.counts.repair16Included,14);assert.equal(rec.counts.repair16Excluded,5);assert.equal(rec.original.length,16);
 assert.deepEqual(Object.fromEntries(T.map(t=>[t,rec.perTopic[t].total])),{'chem-y9-c3':10,'chem-y9-c5':10,'chem-y9-c6':10});
-assert.ok(rec.original.every(r=>r.markerCases==='PASS'&&r.workedSolution.length>10&&r.status==='INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL'));
+assert.ok(rec.original.every(r=>r.markerCases==='PASS'&&r.workedSolution.length>10&&r.status==='INCLUDED_IN_DAILY'));
 const blob=p=>{const b=fs.readFileSync(p);return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');};
 const wl=new Map(V3_ACADEMIC_WHITELIST.y9.map(t=>[t.topicId,t]));
 const allWl=V3_ACADEMIC_WHITELIST.y9.flatMap(t=>t.concepts.map(g=>g.conceptId));
@@ -33,7 +33,7 @@ for(const t of T){
   // Concept owner: Repair 16 family reference or an anchor question that is NOT a family reference.
   const owner=q.qaSource.previewItemId?q.qaSource.crosswalk.existingQuestionRef:q.qaSource.anchor.existingQuestionRef;
   assert.equal(qs.get(owner)?.conceptId,q.conceptId,q.id+' concept owner');
-  if(!q.qaSource.previewItemId){assert.ok(!fam.has(owner),q.id+' anchor must not be a family reference');assert.match(q.qaSource.parentApproval,/^PENDING/);assert.ok(!q.stimulus.image);}
+  if(!q.qaSource.previewItemId){assert.ok(!fam.has(owner),q.id+' anchor must not be a family reference');assert.match(q.qaSource.parentApproval,/批准，直接上/);assert.match(q.qaSource.parentApproval,/16:45 GMT/);assert.match(q.qaSource.parentApproval,/parent approval by glojournal-cmyk/i);assert.ok(!q.stimulus.image);}
   if(q.stimulus.image){const f=q.stimulus.image.replace(/^\//,'');assert.ok(f.startsWith('content/diagrams/chem-y9-repair16/'));const b=fs.readFileSync(f);
    assert.ok(/\.svg$/.test(f)?/^<svg[\s>]/.test(b.toString()):b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),f);assert.ok(q.stimulus.imageAlt.length>10);}
  }

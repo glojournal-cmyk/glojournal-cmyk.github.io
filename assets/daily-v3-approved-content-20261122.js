@@ -3128,7 +3128,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-12-06",
       "reviewScope": "Only the named Repair 16 questions and the named original fill questions, their answers and marking formats were reviewed.",
       "teacherSource": "Repair 16 items: Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx) via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06. Original fill items: written by Grok Bot 2026-12-06 within the topic scope verified against The Tiffin Girls’ School Year 9 Chemistry Curriculum Outline 2026–27 (AQA GCSE Chemistry 8462); parent approval by glojournal-cmyk is pending and is given only by merging this change after the parent review list.",
-      "bankSourceSha": "fe1b188c5a0d714522fccab3f5c91f6642835dbe",
+      "bankSourceSha": "45d7691bff462552c7b6178a41d6324e239f75bf",
       "concepts": [
         {
           "conceptId": "chem-y9-c3-condenser-b7350ab39c-concept",
@@ -3176,7 +3176,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-residue-50fc1f57f4-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c3-residue-50fc1f57f4-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-residue-50fc1f57f4-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-y9-c3-filtrate-ad9ef5140b-concept",
@@ -3188,7 +3188,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-filtrate-ad9ef5140b-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c3-filtrate-ad9ef5140b-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-filtrate-ad9ef5140b-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-y9-c3-filtration-31b5517748-concept",
@@ -3200,7 +3200,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-filtration-31b5517748-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c3-filtration-31b5517748-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-filtration-31b5517748-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-g8-20261101-sep-023-concept",
@@ -3212,7 +3212,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-g8-20261101-sep-023",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-g8-20261101-sep-023; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-g8-20261101-sep-023; one item per concept."
         },
         {
           "conceptId": "chem-y9-c3-fractionating-column-187261e6e1-concept",
@@ -3224,7 +3224,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-y9-c3-fractionating-column-187261e6e1-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c3-fractionating-column-187261e6e1-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c3-fractionating-column-187261e6e1-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-school-aqa-distillate-term",
@@ -3236,7 +3236,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-aqa-20260930-027-practice",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-aqa-20260930-027-practice; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-aqa-20260930-027-practice; one item per concept."
         },
         {
           "conceptId": "chem-g8-20261101-sep-035-concept",
@@ -3248,7 +3248,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.2; concept anchor bank question chem-g8-20261101-sep-035",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-g8-20261101-sep-035; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-g8-20261101-sep-035; one item per concept."
         }
       ]
     },
@@ -3262,7 +3262,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-12-06",
       "reviewScope": "Only the named Repair 16 questions and the named original fill questions, their answers and marking formats were reviewed.",
       "teacherSource": "Repair 16 items: Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx) via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06. Original fill items: written by Grok Bot 2026-12-06 within the topic scope verified against The Tiffin Girls’ School Year 9 Chemistry Curriculum Outline 2026–27 (AQA GCSE Chemistry 8462); parent approval by glojournal-cmyk is pending and is given only by merging this change after the parent review list.",
-      "bankSourceSha": "c37f6d0aabcad597219bd5501c71a17215ac577d",
+      "bankSourceSha": "3fe7962e036c2969f3899419cd2fbad37a67afdd",
       "concepts": [
         {
           "conceptId": "chem-y9-c5-app-sodium-particles-concept",
@@ -3334,7 +3334,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.5; concept anchor bank question chem-y9-c5-isotope-b6490c25da-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c5-isotope-b6490c25da-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-isotope-b6490c25da-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-y9-c5-app-electron-arrangement-concept",
@@ -3346,7 +3346,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.7; concept anchor bank question chem-y9-c5-app-electron-arrangement",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c5-app-electron-arrangement; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-app-electron-arrangement; one item per concept."
         },
         {
           "conceptId": "chem-y9-c5-group-outer-electrons-8d40fd478b-concept",
@@ -3358,7 +3358,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.2.1; concept anchor bank question chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-y9-c5-element-identity-db413c84e0-concept",
@@ -3370,7 +3370,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.5; concept anchor bank question chem-y9-c5-element-identity-db413c84e0-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c5-element-identity-db413c84e0-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-element-identity-db413c84e0-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-y9-c5-first-shell-capacity-9a885c62b6-concept",
@@ -3382,7 +3382,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.7; concept anchor bank question chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term; one item per concept."
         }
       ]
     },
@@ -3396,7 +3396,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-12-06",
       "reviewScope": "Only the named Repair 16 questions and the named original fill questions, their answers and marking formats were reviewed.",
       "teacherSource": "Repair 16 items: Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx) via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06. Original fill items: written by Grok Bot 2026-12-06 within the topic scope verified against The Tiffin Girls’ School Year 9 Chemistry Curriculum Outline 2026–27 (AQA GCSE Chemistry 8462); parent approval by glojournal-cmyk is pending and is given only by merging this change after the parent review list.",
-      "bankSourceSha": "4d238b97ae745dac7ca789200c2b630710b619f1",
+      "bankSourceSha": "c659cb393a2fc71acabc8e186aa5a0ea63e85709",
       "concepts": [
         {
           "conceptId": "chem-y9-c6-nov16-2026-history-01-concept",
@@ -3480,7 +3480,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.3; concept anchor bank question chem-y9-c6-electron-discovery-ad66d2ad1a-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c6-electron-discovery-ad66d2ad1a-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-electron-discovery-ad66d2ad1a-mc-term; one item per concept."
         },
         {
           "conceptId": "chem-y9-c6-nov16-2026-history-07-concept",
@@ -3492,7 +3492,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.3; concept anchor bank question chem-y9-c6-nov16-2026-history-07",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c6-nov16-2026-history-07; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-nov16-2026-history-07; one item per concept."
         },
         {
           "conceptId": "chem-y9-c6-app-atomic-model-order-concept",
@@ -3504,7 +3504,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 4.1.1.3; concept anchor bank question chem-y9-c6-app-atomic-model-order",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c6-app-atomic-model-order; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-app-atomic-model-order; one item per concept."
         },
         {
           "conceptId": "chem-y9-c6-peer-review-d214d64ab8-concept",
@@ -3516,7 +3516,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "format": "typed_short",
           "sourceRef": "Original item by Grok Bot (2026-12-06); AQA 8462 Working Scientifically (peer review); concept anchor bank question chem-y9-c6-peer-review-d214d64ab8-mc-term",
           "reviewedAt": "2026-12-06",
-          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk PENDING (given only by merging after the parent review list). Shares the conceptId of anchor chem-y9-c6-peer-review-d214d64ab8-mc-term; one item per concept."
+          "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-peer-review-d214d64ab8-mc-term; one item per concept."
         }
       ]
     }
