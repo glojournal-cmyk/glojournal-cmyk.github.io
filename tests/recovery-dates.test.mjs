@@ -552,7 +552,7 @@ import {reconcileV3VocabRecoveryHistory} from '../assets/daily-v3-vocab-recovery
 test('vocabulary submit bridge saves each first lexical mark and completes only original-date 20+10 plus five',async()=>{
  for(const subject of ['latin','french']){
   const f=fixedVocabFixture(subject);
-  f.input.pool=f.pool.map(p=>({...p,question:{id:p.questionId,topicId:p.topicId,format:'typed_exact',formal:true,answer:{accepted:['correct']}}}));
+  f.input.pool=f.pool.map(p=>({...p,question:{id:p.questionId,topicId:p.topicId,format:'typed_exact',formal:true,prompt:'Translate the word',answer:{accepted:['correct']}}}));
   const prepared=f.prepare();assert.equal(prepared.eligible,true);
   const search='?'+vocabRecoveryHref(v3Date,subject).split('?')[1];
   const state=f.state,initial=JSON.stringify(state.daily);state.xp=100;state.mp=20;
@@ -782,4 +782,16 @@ test('exhausted vocabulary appends only missing year quota and keeps original le
   assert.equal(f.score().complete,true);assert.equal(f.score().progress,30);
   assert.equal(f.task.progress,18);assert.equal(f.state.daily[0].progress,7);
  }
+});
+
+test('vocabulary allocation rejects an unrenderable first variant while preserving its lexical history',()=>{
+ const f=fixedVocabFixture();
+ const pool=f.pool.map(p=>({...p,question:{id:p.questionId,topicId:p.topicId,format:'typed_exact',formal:true,prompt:'Translate the word',stimulus:{text:'word'},answer:{accepted:['correct']}}}));
+ pool[0].question.stimulus.diagram={src:'unrendered.svg'};
+ const p=f.prepare({pool});assert.equal(p.eligible,true);
+ assert.ok(!p.record.items.some(q=>q.questionId===pool[0].questionId));
+ assert.ok(p.record.items.some(q=>q.concept===pool[0].concept&&q.questionId!==pool[0].questionId)||
+    p.record.items.filter(q=>q.year===8&&q.purpose==='missing-credit').length===20);
+ const corrupted=pool.map(p=>({...p,question:{...p.question,status:'preview'}}));
+ assert.equal(f.prepare({pool:corrupted}).eligible,false);
 });
