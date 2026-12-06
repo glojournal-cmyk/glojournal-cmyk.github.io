@@ -16,43 +16,21 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
-          "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin."
+          "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin.",
+          "Mon école est un collège de filles à Kingston appelé Tiffin.",
+          "Mon école est un collège pour filles à Kingston appelé Tiffin."
         ],
-        "requiredGroups": [
-          {
-            "label": "my school",
-            "alternatives": [
-              "mon école"
-            ]
-          },
-          {
-            "label": "is",
-            "alternatives": [
-              "est"
-            ]
-          },
-          {
-            "label": "girls middle school",
-            "alternatives": [
-              "un collège de filles"
-            ]
-          },
-          {
-            "label": "in Kingston",
-            "alternatives": [
-              "à kingston"
-            ]
-          },
-          {
-            "label": "called Tiffin",
-            "alternatives": [
-              "qui s'appelle tiffin"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "My school is a girls’ middle school in Kingston which is called Tiffin."
@@ -86,43 +64,21 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
-          "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat."
+          "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat.",
+          "Il y a une chorale et un orchestre mais il n’y a pas d’internat.",
+          "Il y a une chorale et un orchestre, mais pas d’internat."
         ],
-        "requiredGroups": [
-          {
-            "label": "there is",
-            "alternatives": [
-              "il y a"
-            ]
-          },
-          {
-            "label": "choir",
-            "alternatives": [
-              "une chorale"
-            ]
-          },
-          {
-            "label": "orchestra",
-            "alternatives": [
-              "un orchestre"
-            ]
-          },
-          {
-            "label": "contrast",
-            "alternatives": [
-              "mais"
-            ]
-          },
-          {
-            "label": "there is no boarding house",
-            "alternatives": [
-              "il n'y a pas d'internat"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "There is a choir and an orchestra, but there is not a boarding house."
@@ -156,37 +112,20 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Mon école primaire était plus petite et plus tranquille.",
-          "Mon école primaire était plus petite et plus calme."
+          "Mon école primaire était plus petite et plus calme.",
+          "Mon école primaire était plus petite et plus silencieuse."
         ],
-        "requiredGroups": [
-          {
-            "label": "my primary school",
-            "alternatives": [
-              "mon école primaire"
-            ]
-          },
-          {
-            "label": "was",
-            "alternatives": [
-              "était"
-            ]
-          },
-          {
-            "label": "smaller",
-            "alternatives": [
-              "plus petite"
-            ]
-          },
-          {
-            "label": "quieter",
-            "alternatives": [
-              "plus tranquille"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "My primary school was smaller and quieter."
@@ -220,41 +159,23 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Ma matière préférée, c’est l’histoire parce que c’est passionnant.",
           "Ma matière préférée est l’histoire car c’est passionnant.",
-          "Ma matière préférée, c’est l’histoire parce que c’est captivant."
+          "Ma matière préférée, c’est l’histoire parce que c’est captivant.",
+          "Ma matière préférée est l’histoire parce que c’est passionnant.",
+          "Ma matière préférée, c’est l’histoire car c’est passionnant.",
+          "Ma matière préférée est l’histoire parce que c’est captivant."
         ],
-        "requiredGroups": [
-          {
-            "label": "favourite subject",
-            "alternatives": [
-              "ma matière préférée"
-            ]
-          },
-          {
-            "label": "history",
-            "alternatives": [
-              "c'est l'histoire",
-              "est l'histoire"
-            ]
-          },
-          {
-            "label": "reason",
-            "alternatives": [
-              "parce que",
-              "car"
-            ]
-          },
-          {
-            "label": "exciting",
-            "alternatives": [
-              "c'est passionnant",
-              "est passionnant"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "My favourite subject is history because it is exciting."
@@ -288,39 +209,22 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Je suis forte en musique, mais je ne comprends rien en français.",
           "Je suis fort en musique, mais je ne comprends rien en français.",
-          "Je suis forte en musique, mais je ne comprends rien en cours de français."
+          "Je suis forte en musique, mais je ne comprends rien en cours de français.",
+          "Je suis fort en musique mais je ne comprends rien en français.",
+          "Je suis forte en musique mais je ne comprends rien en français."
         ],
-        "requiredGroups": [
-          {
-            "label": "strong in music",
-            "alternatives": [
-              "je suis forte en musique",
-              "je suis fort en musique"
-            ]
-          },
-          {
-            "label": "contrast",
-            "alternatives": [
-              "mais"
-            ]
-          },
-          {
-            "label": "understand nothing",
-            "alternatives": [
-              "je ne comprends rien"
-            ]
-          },
-          {
-            "label": "in French",
-            "alternatives": [
-              "en français"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "I am strong in music, but I do not understand anything in French."
@@ -354,33 +258,22 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "En biologie, on fait des expériences et on travaille dur.",
-          "En biologie, nous faisons des expériences et nous travaillons dur."
+          "En biologie, nous faisons des expériences et nous travaillons dur.",
+          "En biologie, nous faisons des expériences et travaillons dur.",
+          "En biologie, on fait des expériences et on travaille beaucoup.",
+          "En biologie, nous faisons des expériences et nous travaillons beaucoup."
         ],
-        "requiredGroups": [
-          {
-            "label": "in biology",
-            "alternatives": [
-              "en biologie"
-            ]
-          },
-          {
-            "label": "do experiments",
-            "alternatives": [
-              "on fait des expériences",
-              "nous faisons des expériences"
-            ]
-          },
-          {
-            "label": "work hard",
-            "alternatives": [
-              "on travaille dur",
-              "nous travaillons dur"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "In biology, we do experiments and we work hard."
@@ -414,39 +307,28 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
-          "Hier, on a lu un roman et on a écouté le / la prof.",
           "Hier, on a lu un roman et on a écouté le prof.",
           "Hier, on a lu un roman et on a écouté la prof.",
           "Hier, nous avons lu un roman et nous avons écouté le prof.",
           "Hier, nous avons lu un roman et nous avons écouté la prof.",
-          "Hier, on a lu un roman et on a écouté le professeur."
+          "Hier, on a lu un roman et on a écouté le professeur.",
+          "Hier, nous avons lu un roman et écouté le prof.",
+          "Hier, nous avons lu un roman et écouté la prof.",
+          "Hier, nous avons lu un roman et avons écouté le professeur.",
+          "Hier, nous avons lu un roman et nous avons écouté le professeur.",
+          "Hier, on a lu un roman et écouté le prof.",
+          "Hier, on a lu un roman et écouté la prof."
         ],
-        "requiredGroups": [
-          {
-            "label": "yesterday",
-            "alternatives": [
-              "hier"
-            ]
-          },
-          {
-            "label": "read a novel",
-            "alternatives": [
-              "on a lu un roman",
-              "nous avons lu un roman"
-            ]
-          },
-          {
-            "label": "listened to teacher",
-            "alternatives": [
-              "on a écouté le prof",
-              "on a écouté la prof",
-              "nous avons écouté le prof",
-              "nous avons écouté la prof"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "Yesterday, we read a novel and listened to the teacher."
@@ -480,46 +362,25 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite.",
           "Ce matin, je me suis réveillé à six heures trente et je me suis habillé tout de suite.",
-          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée immédiatement."
+          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée immédiatement.",
+          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée tout de suite.",
+          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé tout de suite.",
+          "Ce matin, je me suis réveillée à six heures trente et je me suis habillée immédiatement.",
+          "Ce matin, je me suis réveillé à six heures trente et je me suis habillé immédiatement.",
+          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé immédiatement."
         ],
-        "requiredGroups": [
-          {
-            "label": "this morning",
-            "alternatives": [
-              "ce matin"
-            ]
-          },
-          {
-            "label": "woke up",
-            "alternatives": [
-              "je me suis réveillée",
-              "je me suis réveillé"
-            ]
-          },
-          {
-            "label": "six thirty",
-            "alternatives": [
-              "à six heures trente"
-            ]
-          },
-          {
-            "label": "got dressed",
-            "alternatives": [
-              "je me suis habillée",
-              "je me suis habillé"
-            ]
-          },
-          {
-            "label": "immediately",
-            "alternatives": [
-              "tout de suite"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "This morning, I woke up at six thirty and got dressed immediately."
@@ -553,40 +414,25 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Les enfants ne parlent jamais car le prof est trop sévère.",
           "Les enfants ne parlent jamais parce que le prof est trop sévère.",
-          "Les enfants ne parlent jamais parce que la prof est trop stricte."
+          "Les enfants ne parlent jamais parce que la prof est trop stricte.",
+          "Les enfants ne parlent jamais car la prof est trop sévère.",
+          "Les enfants ne parlent jamais parce que la prof est trop sévère.",
+          "Les enfants ne parlent jamais car le professeur est trop strict.",
+          "Les enfants ne parlent jamais parce que le professeur est trop strict.",
+          "Les enfants ne parlent jamais car la prof est trop stricte."
         ],
-        "requiredGroups": [
-          {
-            "label": "children",
-            "alternatives": [
-              "les enfants"
-            ]
-          },
-          {
-            "label": "never talk",
-            "alternatives": [
-              "ne parlent jamais"
-            ]
-          },
-          {
-            "label": "reason",
-            "alternatives": [
-              "car",
-              "parce que"
-            ]
-          },
-          {
-            "label": "teacher too strict",
-            "alternatives": [
-              "le prof est trop sévère",
-              "la prof est trop sévère"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "The children never talk because the teacher is too strict."
@@ -620,31 +466,19 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Nous n’avons rien écrit en espagnol.",
           "On n’a rien écrit en espagnol."
         ],
-        "requiredGroups": [
-          {
-            "label": "we",
-            "alternatives": [
-              "nous"
-            ]
-          },
-          {
-            "label": "negative perfect",
-            "alternatives": [
-              "n'avons rien écrit"
-            ]
-          },
-          {
-            "label": "in Spanish",
-            "alternatives": [
-              "en espagnol"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "We did not write anything in Spanish."
@@ -678,39 +512,21 @@
       "status": "enabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Après avoir fini mes devoirs, je me suis détendue le soir.",
           "Après avoir fini mes devoirs, je me suis détendu le soir.",
-          "Après avoir terminé mes devoirs, je me suis détendue le soir."
+          "Après avoir terminé mes devoirs, je me suis détendue le soir.",
+          "Après avoir terminé mes devoirs, je me suis détendu le soir."
         ],
-        "requiredGroups": [
-          {
-            "label": "after finishing",
-            "alternatives": [
-              "après avoir fini"
-            ]
-          },
-          {
-            "label": "my homework",
-            "alternatives": [
-              "mes devoirs"
-            ]
-          },
-          {
-            "label": "I relaxed",
-            "alternatives": [
-              "je me suis détendue",
-              "je me suis détendu"
-            ]
-          },
-          {
-            "label": "in the evening",
-            "alternatives": [
-              "le soir"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "After finishing my homework, I relaxed in the evening."
@@ -744,43 +560,21 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
-          "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin."
+          "Mon école est un collège pour filles à Kingston qui s’appelle Tiffin.",
+          "Mon école est un collège de filles à Kingston appelé Tiffin.",
+          "Mon école est un collège pour filles à Kingston appelé Tiffin."
         ],
-        "requiredGroups": [
-          {
-            "label": "my school",
-            "alternatives": [
-              "mon école"
-            ]
-          },
-          {
-            "label": "is",
-            "alternatives": [
-              "est"
-            ]
-          },
-          {
-            "label": "girls middle school",
-            "alternatives": [
-              "un collège de filles"
-            ]
-          },
-          {
-            "label": "in Kingston",
-            "alternatives": [
-              "à kingston"
-            ]
-          },
-          {
-            "label": "called Tiffin",
-            "alternatives": [
-              "qui s'appelle tiffin"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "My school is a girls’ middle school in Kingston which is called Tiffin."
@@ -856,43 +650,21 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
-          "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat."
+          "Il y a une chorale et un orchestre, mais il n’y a pas de pensionnat.",
+          "Il y a une chorale et un orchestre mais il n’y a pas d’internat.",
+          "Il y a une chorale et un orchestre, mais pas d’internat."
         ],
-        "requiredGroups": [
-          {
-            "label": "there is",
-            "alternatives": [
-              "il y a"
-            ]
-          },
-          {
-            "label": "choir",
-            "alternatives": [
-              "une chorale"
-            ]
-          },
-          {
-            "label": "orchestra",
-            "alternatives": [
-              "un orchestre"
-            ]
-          },
-          {
-            "label": "contrast",
-            "alternatives": [
-              "mais"
-            ]
-          },
-          {
-            "label": "there is no boarding house",
-            "alternatives": [
-              "il n'y a pas d'internat"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "There is a choir and an orchestra, but there is not a boarding house."
@@ -977,37 +749,20 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Mon école primaire était plus petite et plus tranquille.",
-          "Mon école primaire était plus petite et plus calme."
+          "Mon école primaire était plus petite et plus calme.",
+          "Mon école primaire était plus petite et plus silencieuse."
         ],
-        "requiredGroups": [
-          {
-            "label": "my primary school",
-            "alternatives": [
-              "mon école primaire"
-            ]
-          },
-          {
-            "label": "was",
-            "alternatives": [
-              "était"
-            ]
-          },
-          {
-            "label": "smaller",
-            "alternatives": [
-              "plus petite"
-            ]
-          },
-          {
-            "label": "quieter",
-            "alternatives": [
-              "plus tranquille"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "My primary school was smaller and quieter."
@@ -1083,41 +838,23 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Ma matière préférée, c’est l’histoire parce que c’est passionnant.",
           "Ma matière préférée est l’histoire car c’est passionnant.",
-          "Ma matière préférée, c’est l’histoire parce que c’est captivant."
+          "Ma matière préférée, c’est l’histoire parce que c’est captivant.",
+          "Ma matière préférée est l’histoire parce que c’est passionnant.",
+          "Ma matière préférée, c’est l’histoire car c’est passionnant.",
+          "Ma matière préférée est l’histoire parce que c’est captivant."
         ],
-        "requiredGroups": [
-          {
-            "label": "favourite subject",
-            "alternatives": [
-              "ma matière préférée"
-            ]
-          },
-          {
-            "label": "history",
-            "alternatives": [
-              "c'est l'histoire",
-              "est l'histoire"
-            ]
-          },
-          {
-            "label": "reason",
-            "alternatives": [
-              "parce que",
-              "car"
-            ]
-          },
-          {
-            "label": "exciting",
-            "alternatives": [
-              "c'est passionnant",
-              "est passionnant"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "My favourite subject is history because it is exciting."
@@ -1200,39 +937,22 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Je suis forte en musique, mais je ne comprends rien en français.",
           "Je suis fort en musique, mais je ne comprends rien en français.",
-          "Je suis forte en musique, mais je ne comprends rien en cours de français."
+          "Je suis forte en musique, mais je ne comprends rien en cours de français.",
+          "Je suis fort en musique mais je ne comprends rien en français.",
+          "Je suis forte en musique mais je ne comprends rien en français."
         ],
-        "requiredGroups": [
-          {
-            "label": "strong in music",
-            "alternatives": [
-              "je suis forte en musique",
-              "je suis fort en musique"
-            ]
-          },
-          {
-            "label": "contrast",
-            "alternatives": [
-              "mais"
-            ]
-          },
-          {
-            "label": "understand nothing",
-            "alternatives": [
-              "je ne comprends rien"
-            ]
-          },
-          {
-            "label": "in French",
-            "alternatives": [
-              "en français"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "I am strong in music, but I do not understand anything in French."
@@ -1308,33 +1028,22 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "En biologie, on fait des expériences et on travaille dur.",
-          "En biologie, nous faisons des expériences et nous travaillons dur."
+          "En biologie, nous faisons des expériences et nous travaillons dur.",
+          "En biologie, nous faisons des expériences et travaillons dur.",
+          "En biologie, on fait des expériences et on travaille beaucoup.",
+          "En biologie, nous faisons des expériences et nous travaillons beaucoup."
         ],
-        "requiredGroups": [
-          {
-            "label": "in biology",
-            "alternatives": [
-              "en biologie"
-            ]
-          },
-          {
-            "label": "do experiments",
-            "alternatives": [
-              "on fait des expériences",
-              "nous faisons des expériences"
-            ]
-          },
-          {
-            "label": "work hard",
-            "alternatives": [
-              "on travaille dur",
-              "nous travaillons dur"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "In biology, we do experiments and we work hard."
@@ -1413,39 +1122,28 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
-          "Hier, on a lu un roman et on a écouté le / la prof.",
           "Hier, on a lu un roman et on a écouté le prof.",
           "Hier, on a lu un roman et on a écouté la prof.",
           "Hier, nous avons lu un roman et nous avons écouté le prof.",
           "Hier, nous avons lu un roman et nous avons écouté la prof.",
-          "Hier, on a lu un roman et on a écouté le professeur."
+          "Hier, on a lu un roman et on a écouté le professeur.",
+          "Hier, nous avons lu un roman et écouté le prof.",
+          "Hier, nous avons lu un roman et écouté la prof.",
+          "Hier, nous avons lu un roman et avons écouté le professeur.",
+          "Hier, nous avons lu un roman et nous avons écouté le professeur.",
+          "Hier, on a lu un roman et écouté le prof.",
+          "Hier, on a lu un roman et écouté la prof."
         ],
-        "requiredGroups": [
-          {
-            "label": "yesterday",
-            "alternatives": [
-              "hier"
-            ]
-          },
-          {
-            "label": "read a novel",
-            "alternatives": [
-              "on a lu un roman",
-              "nous avons lu un roman"
-            ]
-          },
-          {
-            "label": "listened to teacher",
-            "alternatives": [
-              "on a écouté le prof",
-              "on a écouté la prof",
-              "nous avons écouté le prof",
-              "nous avons écouté la prof"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "Yesterday, we read a novel and listened to the teacher."
@@ -1521,46 +1219,25 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite.",
           "Ce matin, je me suis réveillé à six heures trente et je me suis habillé tout de suite.",
-          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée immédiatement."
+          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée immédiatement.",
+          "Ce matin, je me suis réveillée à six heures et demie et je me suis habillée tout de suite.",
+          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé tout de suite.",
+          "Ce matin, je me suis réveillée à six heures trente et je me suis habillée immédiatement.",
+          "Ce matin, je me suis réveillé à six heures trente et je me suis habillé immédiatement.",
+          "Ce matin, je me suis réveillé à six heures et demie et je me suis habillé immédiatement."
         ],
-        "requiredGroups": [
-          {
-            "label": "this morning",
-            "alternatives": [
-              "ce matin"
-            ]
-          },
-          {
-            "label": "woke up",
-            "alternatives": [
-              "je me suis réveillée",
-              "je me suis réveillé"
-            ]
-          },
-          {
-            "label": "six thirty",
-            "alternatives": [
-              "à six heures trente"
-            ]
-          },
-          {
-            "label": "got dressed",
-            "alternatives": [
-              "je me suis habillée",
-              "je me suis habillé"
-            ]
-          },
-          {
-            "label": "immediately",
-            "alternatives": [
-              "tout de suite"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "This morning, I woke up at six thirty and got dressed immediately."
@@ -1639,40 +1316,25 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Les enfants ne parlent jamais car le prof est trop sévère.",
           "Les enfants ne parlent jamais parce que le prof est trop sévère.",
-          "Les enfants ne parlent jamais parce que la prof est trop stricte."
+          "Les enfants ne parlent jamais parce que la prof est trop stricte.",
+          "Les enfants ne parlent jamais car la prof est trop sévère.",
+          "Les enfants ne parlent jamais parce que la prof est trop sévère.",
+          "Les enfants ne parlent jamais car le professeur est trop strict.",
+          "Les enfants ne parlent jamais parce que le professeur est trop strict.",
+          "Les enfants ne parlent jamais car la prof est trop stricte."
         ],
-        "requiredGroups": [
-          {
-            "label": "children",
-            "alternatives": [
-              "les enfants"
-            ]
-          },
-          {
-            "label": "never talk",
-            "alternatives": [
-              "ne parlent jamais"
-            ]
-          },
-          {
-            "label": "reason",
-            "alternatives": [
-              "car",
-              "parce que"
-            ]
-          },
-          {
-            "label": "teacher too strict",
-            "alternatives": [
-              "le prof est trop sévère",
-              "la prof est trop sévère"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "The children never talk because the teacher is too strict."
@@ -1748,31 +1410,19 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Nous n’avons rien écrit en espagnol.",
           "On n’a rien écrit en espagnol."
         ],
-        "requiredGroups": [
-          {
-            "label": "we",
-            "alternatives": [
-              "nous"
-            ]
-          },
-          {
-            "label": "negative perfect",
-            "alternatives": [
-              "n'avons rien écrit"
-            ]
-          },
-          {
-            "label": "in Spanish",
-            "alternatives": [
-              "en espagnol"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "We did not write anything in Spanish."
@@ -1855,39 +1505,21 @@
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "semantic_groups",
+        "mode": "exact_or_equivalent",
         "accepted": [
           "Après avoir fini mes devoirs, je me suis détendue le soir.",
           "Après avoir fini mes devoirs, je me suis détendu le soir.",
-          "Après avoir terminé mes devoirs, je me suis détendue le soir."
+          "Après avoir terminé mes devoirs, je me suis détendue le soir.",
+          "Après avoir terminé mes devoirs, je me suis détendu le soir."
         ],
-        "requiredGroups": [
-          {
-            "label": "after finishing",
-            "alternatives": [
-              "après avoir fini"
-            ]
-          },
-          {
-            "label": "my homework",
-            "alternatives": [
-              "mes devoirs"
-            ]
-          },
-          {
-            "label": "I relaxed",
-            "alternatives": [
-              "je me suis détendue",
-              "je me suis détendu"
-            ]
-          },
-          {
-            "label": "in the evening",
-            "alternatives": [
-              "le soir"
-            ]
-          }
-        ]
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "normalizeApostrophes": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreFrenchDiacriticsForScore": true,
+          "showAccentFeedback": true
+        }
       },
       "stimulus": {
         "text": "After finishing my homework, I relaxed in the evening."
