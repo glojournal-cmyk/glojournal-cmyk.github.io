@@ -16,7 +16,7 @@ export function assertFullProgressBackup(payload, liveState) {
   if(payload?.app!=="lux-scholar-garden" || !record(saved))
     throw Error("Invalid Scholar Garden progress export.");
   if(!backupDailyPlanReady(saved))
-    throw Error("Incomplete export: expected the complete current 10-task V2 or dated 11-task V3 plan, not an older 6-task snapshot.");
+    throw Error("Incomplete export: expected 10 current Daily Tasks (V2) or a complete dated 11-task V3 plan, not an older 6-task snapshot.");
   for(const key of ["dailyLog","dailyCompleteAwarded","dailyVocabByDay"]) {
     if(!record(saved[key]))
       throw Error("Incomplete export: "+key+" is missing. Do not restore this partial file.");
