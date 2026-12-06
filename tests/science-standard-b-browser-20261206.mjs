@@ -150,17 +150,18 @@ try{
   const setup=async(p,minute=0)=>{p.on("pageerror",e=>errors.push(e.message));await p.clock.setFixedTime(new Date(Date.parse(day+'T12:00:00Z')+minute*60000))};
   const stats=async p=>p.evaluate(({day,id})=>{
     const s=window.__luxStore.getState(),task=s.daily.find(t=>t.id==='y8-standard-b');
-    const marks=s.formalAttemptLog.filter(e=>e.day===day&&e.dailyTaskId==='y8-standard-b'&&e.questionId===id);
+    const marks=(s.formalAttemptLog||[]).filter(e=>e.day===day&&e.dailyTaskId==='y8-standard-b'&&e.questionId===id);
     return {marks,progress:task.progress,done:task.done,xp:s.xp,mp:s.mp,other:s.daily.filter(t=>t.id!=='y8-standard-b').map(t=>[t.id,t.progress,t.done])};
   },{day,id});
   try{
    await setup(page);await page.goto(origin+'/',{waitUntil:'networkidle'});
    await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
    await page.evaluate(({day,fixedPlan})=>{
-     const st=window.__luxStore,s=st.getState();st.setState({today:day,daily:fixedPlan,dailyLog:{...s.dailyLog,[day]:{date:day,tasks:fixedPlan,done:0,total:11,complete:false}}});
+     const st=window.__luxStore,s=st.getState();st.setState({today:day,daily:fixedPlan,formalAttemptLog:[],dailyLog:{...s.dailyLog,[day]:{date:day,tasks:fixedPlan,done:0,total:11,complete:false}}});
    },{day,fixedPlan});
    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'{}').state?.daily?.some(t=>t.approvedSlotVersion===1));
    const before=await stats(page);
+   assert.equal(before.marks.length,0);assert.equal(before.progress,0);assert.equal(before.done,false);
    await page.goto(origin+fixed.href,{waitUntil:'networkidle'});
    const item=()=>page.locator('.lux-practice-view [data-slot-id]').first();
    for(let i=0;i<11;i++){
