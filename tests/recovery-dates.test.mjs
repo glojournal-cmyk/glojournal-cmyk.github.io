@@ -157,3 +157,56 @@ test('Recovery evidence pool uses the actual Daily selector and taught Year 9 wh
   assert.ok(selectDailyVocabulary({...args,evidencePoolOnly:false,size:30}).every(q=>pool.some(p=>p.questionId===q.id&&p.concept===q._vocabConcept)));
  }
 });
+
+
+import {evaluateV3PracticeRecovery} from '../assets/daily-v3-recovery-evidence-candidate.js';
+function practiceRecoveryFixture(taskId='y8-standard-a',subject='biology',mode=null){
+ const year=taskId==='year9-light'?9:8,target=taskId.startsWith('y8-mastery')?20:year===9?15:10;
+ mode=mode||(target===20?'mastery':'standard');
+ const topicId=subject+'-y'+year+'-sample';
+ const task={id:taskId,dailyV3:true,planDate:v3Date,target,progress:0,done:false,assignedSubject:subject,assignedTopic:topicId,assignedYear:year,
+ href:'/study/'+subject+'/practise?daily=1&locked=1&task='+taskId+'&topic='+topicId+'&year='+year+'&mode='+mode};
+ const approvedTopics=[{topicId,subject,year,academicQA:'approved',taughtVerified:true,concepts:Array.from({length:30},(_,i)=>({conceptId:'c'+i,ids:['q'+i,'alternate'+i]}))}];
+ const state={daily:[{id:taskId,progress:4}],topicStats:{[topicId]:{masteryV2:{stage:'learning'}}},xp:100,mp:20,dailyLog:{[v3Date]:{date:v3Date,tasks:[task]}},formalAttemptLog:[]};
+ const e=(i,overrides={})=>({day:v3Today,at:v3Today+'T12:00:00Z',recoveryFor:v3Date,dailyTaskId:taskId,questionId:'q'+i,subject,topicId,year,mode,formal:true,correct:true,...overrides});
+ const run=(overrides={})=>evaluateV3PracticeRecovery({state,date:v3Date,today:v3Today,taskId,approvedTopics,...overrides});
+ return {state,task,approvedTopics,e,run,target};
+}
+test('V3 Standard A and Year9 Light preserve historical progress and distinct subject/topic scope',()=>{
+ for(const id of ['y8-standard-a','year9-light']){
+  const f=practiceRecoveryFixture(id);f.task.progress=4;
+  f.state.formalAttemptLog=Array.from({length:4},(_,i)=>f.e(i,{day:v3Date,at:v3Date+'T12:00:00Z',recoveryFor:null}));
+  f.state.formalAttemptLog.push(...Array.from({length:f.target-4},(_,i)=>f.e(i+4)));
+  const before=JSON.stringify(f.state),out=f.run();assert.equal(out.complete,true);assert.equal(out.originalCorrect,4);assert.equal(out.recoveryCorrect,f.target-4);assert.equal(JSON.stringify(f.state),before);
+ }
+});
+test('V3 Mastery recovery never awards Mastery, XP or MP even at 20 correct',()=>{
+ for(const id of ['y8-mastery-a','y8-mastery-b']){
+  const f=practiceRecoveryFixture(id);
+  f.state.formalAttemptLog=Array.from({length:20},(_,i)=>f.e(i));
+  const before=JSON.stringify(f.state);assert.equal(f.run().complete,true);assert.equal(f.run().masteryAwarded,false);assert.equal(JSON.stringify(f.state),before);
+  f.state.formalAttemptLog.pop();assert.equal(f.run().complete,false);
+ }
+});
+test('V3 practice rejects alternate concept duplicates, unrelated answers and other-task reservations',()=>{
+ const f=practiceRecoveryFixture();
+ f.state.formalAttemptLog=[f.e(0),f.e(0,{questionId:'alternate0'}),f.e(0,{questionId:'q0@retry'}),f.e(1,{correct:false}),f.e(2,{assisted:true}),f.e(3,{topicId:'other'}),f.e(4,{year:9}),f.e(5,{mode:'quick'}),f.e(6,{recoveryFor:null,dailyTaskId:'today-other'}),f.e(6),f.e(7,{at:'2026-12-09T12:00:00Z'}),f.e(8,{questionId:'unknown'}),f.e(9,{repair:true})];
+ assert.equal(f.run().progress,1);assert.equal(f.run().complete,false);
+});
+test('V3 practice blocks missing QA, shortage, missing original evidence and invalid route',()=>{
+ const f=practiceRecoveryFixture();
+ assert.equal(f.run({approvedTopics:[]}).reason,'unapproved-topic');
+ f.approvedTopics[0].concepts=f.approvedTopics[0].concepts.slice(0,9);
+ assert.equal(f.run().reason,'insufficient-approved-concepts');
+ const g=practiceRecoveryFixture();g.task.progress=2;assert.equal(g.run().reason,'historical-evidence-mismatch');g.task.progress=0;
+ g.task.href=g.task.href.replace('locked=1','locked=0');assert.equal(g.run().reason,'invalid-original-route');
+ assert.equal(g.run({today:'2026-12-09'}).eligible,false);
+});
+test('Year 8 review candidates exclude historical retention stages and do not borrow Year9 scorer',()=>{
+ for(const id of ['weakness-review','due-review']){
+  const f=practiceRecoveryFixture(id,'biology',id==='due-review'?'due':'weak');
+  f.state.formalAttemptLog=Array.from({length:10},(_,i)=>f.e(i));
+  assert.equal(f.run().complete,true);
+  f.task.masteryCheck=true;assert.equal(f.run().reason,'retention-requires-separate-policy');
+ }
+});
