@@ -116,10 +116,8 @@ async function checkPinnedV3Recovery(browser,engine){
    return window.__luxAppReady===true&&st?.today===day&&st.daily?.length===11&&
     st.daily.every(t=>t.planDate===day);
   },today,{timeout:60000});
-  const fixture=await page.evaluate(async({date,today,topic,taskId})=>{
+  await page.evaluate(async({date,today,topic,taskId})=>{
    const {V3_ACADEMIC_WHITELIST}=await import("/assets/daily-v3-approved-content-20261122.js");
-   const {preparePinnedV3Recovery}=await import("/assets/daily-v3-pinned-recovery-ledger-20261206.js");
-   const {pinnedV3RecoveryLinks}=await import("/assets/daily-v3-pinned-recovery-route-20261206.js");
    const store=window.__luxStore,live=store.getState(),entry=V3_ACADEMIC_WHITELIST.y9.find(t=>t.topicId===topic);
    const groups=entry.concepts.slice(0,10);
    const task={id:taskId,dailyV3:true,planDate:date,title:"Pinned Recovery QA",target:10,progress:0,done:false,
@@ -127,13 +125,21 @@ async function checkPinnedV3Recovery(browser,engine){
     href:"/study/chemistry/practise?daily=1&locked=1&year=9&mode=standard&task="+taskId+"&topic="+topic,
     approvedQuestionIds:groups.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(groups.map(g=>[g.ids[0],g.conceptId]))};
    store.setState({dailyLog:{...live.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
-   const input={state:store.getState(),date,today,taskId,storage:localStorage};
-   const prepared=preparePinnedV3Recovery({...input,now:new Date().toISOString()});
-   if(!prepared.eligible)throw Error(prepared.reason);
-   const links=pinnedV3RecoveryLinks(input);
-   if(!links.eligible)throw Error(links.reason);
-   return {href:links.sections[0].href,ids:prepared.record.allocation.items.map(q=>q.questionId)};
   },{date,today,topic,taskId});
+  await openRecovery(page);
+  await page.locator("#lux-recovery-date").selectOption(date);
+  const card=page.locator("#lux-recovery-quests .lux-recovery-item").filter({hasText:"Pinned Recovery QA"});
+  await card.getByRole("button",{name:"Prepare fixed Recovery",exact:true}).click();
+  const link=card.getByRole("link",{name:/Continue chemistry Recovery/});
+  await link.waitFor({state:"visible",timeout:30000});
+  const href=await link.getAttribute("href");
+  const ids=await page.evaluate(async({date,today,taskId})=>{
+   const {readPinnedV3Recovery}=await import("/assets/daily-v3-pinned-recovery-ledger-20261206.js");
+   const checked=readPinnedV3Recovery({state:window.__luxStore.getState(),date,today,taskId,storage:localStorage});
+   if(!checked.eligible)throw Error(checked.reason);
+   return checked.record.allocation.items.map(q=>q.questionId);
+  },{date,today,taskId});
+  const fixture={href,ids};
   assert.equal(fixture.ids.length,15);
   const raw=JSON.parse(fs.readFileSync(path.join(root,"content/topics/"+topic+".json"),"utf8")).questions;
   const bank=new Map(raw.map(q=>[q.id,q]));
