@@ -1,0 +1,362 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-b5",
+  "title": "Chromosomes, the cell cycle and mitosis",
+  "status": "disabled",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-174",
+      "conceptId": "Y9BIO-CELLDNA-174",
+      "topicId": "bio-y9-b5",
+      "topic": "Chromosomes, the cell cycle and mitosis",
+      "format": "mc_single",
+      "prompt": "Which definition best describes a chromosome in a typical human body cell?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "A short DNA region coding for just one amino acid",
+        "A single amino acid",
+        "A membrane surrounding a whole cell",
+        "A sugar with no DNA",
+        "A long DNA molecule packaged with proteins",
+        "An entire genome in every chromosome"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A long DNA molecule packaged with proteins"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Chromosomes package DNA with proteins and carry many genes.",
+        "steps": [
+          "Chromosomes package DNA with proteins and carry many genes."
+        ],
+        "remember": "A long DNA molecule packaged with proteins"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-174",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-174",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "3b42486e6cd60e68fc37c9eb5a003fa651b7562e28a287b13269010faf39cd93"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-174"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-178",
+      "conceptId": "Y9BIO-CELLDNA-178",
+      "topicId": "bio-y9-b5",
+      "topic": "Chromosomes, the cell cycle and mitosis",
+      "format": "mc_single",
+      "prompt": "How many chromosomes are normally found in a typical nucleated human body cell?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "46",
+        "22",
+        "48",
+        "44",
+        "92",
+        "23"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "46"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "There are normally 23 pairs, giving 46 chromosomes.",
+        "steps": [
+          "There are normally 23 pairs, giving 46 chromosomes."
+        ],
+        "remember": "46"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-178",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-178",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "54113104836c224e3ed5de47ad8002ce423e2dc92731916595e88b997b28a625",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-178"
+      ],
+      "family": "Y9BIO-CELLDNA-178"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-179",
+      "conceptId": "Y9BIO-CELLDNA-179",
+      "topicId": "bio-y9-b5",
+      "topic": "Chromosomes, the cell cycle and mitosis",
+      "format": "mc_single",
+      "prompt": "A typical human body cell contains 23 chromosome pairs. A typical gamete contains one member of each pair. How many chromosomes are in the gamete?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "46",
+        "92",
+        "24",
+        "23",
+        "12",
+        "69"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "23"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "One chromosome from each of 23 pairs gives 23 chromosomes. The single-set rule is supplied in the question; meiosis stages are not assessed.",
+        "steps": [
+          "One chromosome from each of 23 pairs gives 23 chromosomes. The single-set rule is supplied in the question; meiosis stages are not assessed."
+        ],
+        "remember": "23"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-179",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-179",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.2 (given information)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a3b89792f69b7243a4577539c81041a82c597d92d3fcc4c88ad539ec687e4bb9",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-179"
+      ],
+      "family": "Y9BIO-CELLDNA-179"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-180",
+      "conceptId": "Y9BIO-CELLDNA-180",
+      "topicId": "bio-y9-b5",
+      "topic": "Chromosomes, the cell cycle and mitosis",
+      "format": "mc_single",
+      "prompt": "Why are chromosomes normally present in pairs in human body cells?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "One member of each pair comes from each biological parent",
+        "Each pair is made of two proteins with no DNA",
+        "Both members always come from the mother",
+        "Every chromosome is a gamete",
+        "Each pair forms because two genes are joined",
+        "Each pair always contains two identical DNA sequences"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "One member of each pair comes from each biological parent"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "In typical human body cells, one chromosome of each pair is inherited from each parent.",
+        "steps": [
+          "In typical human body cells, one chromosome of each pair is inherited from each parent."
+        ],
+        "remember": "One member of each pair comes from each biological parent"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-180",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-180",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a3e5dbb96cbfde80bd7868a35bf3399abd0f32e406756d4c50eca707ceb128b1"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-180"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-181",
+      "conceptId": "Y9BIO-CELLDNA-181",
+      "topicId": "bio-y9-b5",
+      "topic": "Chromosomes, the cell cycle and mitosis",
+      "format": "mc_single",
+      "prompt": "Which sequence correctly moves from larger structure to a smaller component within it?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Nucleus → chromosome → DNA → gene",
+        "DNA → nucleus → chromosome → gene",
+        "Gene → chromosome → nucleus → DNA",
+        "Nucleus → gene → chromosome → DNA",
+        "Chromosome → cell → nucleus → gene",
+        "Chromosome → DNA → nucleus → gene"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Nucleus → chromosome → DNA → gene"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The nucleus contains chromosomes, each containing DNA with sections called genes.",
+        "steps": [
+          "The nucleus contains chromosomes, each containing DNA with sections called genes."
+        ],
+        "remember": "Nucleus → chromosome → DNA → gene"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-181",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-181",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "e50e5b18563cc1cc38117300f94baffc691e6689d8e3a028b67d3bbf1a8f4499"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-181"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-182",
+      "conceptId": "red-cell-nucleus-adaptation",
+      "topicId": "bio-y9-b5",
+      "topic": "Chromosomes, the cell cycle and mitosis",
+      "format": "mc_single",
+      "prompt": "A typical nucleated human cheek cell contains 23 pairs of chromosomes in its nucleus. A mature human red blood cell has no nucleus and contributes zero nuclear chromosomes. Sample P contains four typical cheek cells and three mature red blood cells; sample Q contains five typical cheek cells. Counting nuclear chromosomes only, how do the totals compare?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P has 92 more than Q.",
+        "Q has 46 more than P.",
+        "P has 46 more than Q.",
+        "The samples have equal totals.",
+        "Q has 23 more than P.",
+        "P has 138 more than Q."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Q has 46 more than P."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A cheek cell has 23 × 2 = 46 nuclear chromosomes. P has 4 × 46 + 3 × 0 = 184; Q has 5 × 46 = 230. Q has 230 − 184 = 46 more.",
+        "steps": [
+          "A cheek cell has 23 × 2 = 46 nuclear chromosomes. P has 4 × 46 + 3 × 0 = 184; Q has 5 × 46 = 230. Q has 230 − 184 = 46 more."
+        ],
+        "remember": "Q has 46 more than P."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v42_scaffolded_candidate_pending_independent_review",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-182",
+        "stimulus_group": null,
+        "variant_family": "red-cell-nucleus-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "DNA intro slides 11–12: 23 pairs; AP1 feedback slide 14: mature red cells lack nucleus/DNA. Nuclear chromosome inference explicitly provided.",
+        "content_sha256": "7f547d8113ddc45c9f5ca3f6fde509ef0d09af7096c556396661c429592fab44",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-nucleus-14d84707fa-concept",
+        "family:red-cell-nucleus-adaptation"
+      ],
+      "family": "red-cell-nucleus-adaptation"
+    }
+  ]
+}

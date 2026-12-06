@@ -70,6 +70,10 @@ export function v3ScopedQuestionEvidence(state,task,day){
   // answers, even if its old approvedQuestionIds survived a partial save.
   const none={attempts:0,correct:0,completed:false};
   const ids=task?.approvedQuestionIds,concepts=task?.approvedConceptByQuestion||{};
+  // V4.1 Biology is HOLD: even a stale/restored assignment must not
+  // confer formal credit on the unregistered candidate namespace.
+  // Remove only in a deliberate release with independent approval and runtime QA.
+  if(Array.isArray(ids)&&ids.some(id=>/^Y9BIO-CELLDNA-\d{3}(?:@.*)?$/.test(String(id))))return none;
   if(!task||task.supplyBlocked===true||task.dailyV3!==true||
      task.planDate!==day||Number(task.assignedYear)!==9||
      !['y8-standard-b','due-review','weakness-review'].includes(task.id)||

@@ -1,0 +1,2742 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-b3",
+  "title": "Microscopy and Required Practical 1",
+  "status": "disabled",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-051",
+      "conceptId": "compare-calibrated-images",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Two images show the same cell. Image P is 24 mm wide at ×300 and image Q is 40 mm wide. What magnification should Q have if both dimensions are correctly calibrated?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "×300",
+        "×500",
+        "×5,000",
+        "×180",
+        "×1,200",
+        "×800"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "×500"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Actual size = 24/300 = 0.08 mm. Q magnification = 40/0.08 = 500. Magnification has no unit.",
+        "steps": [
+          "Actual size = 24/300 = 0.08 mm. Q magnification = 40/0.08 = 500. Magnification has no unit."
+        ],
+        "remember": "×500"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-051",
+        "stimulus_group": null,
+        "variant_family": "compare-calibrated-images",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "cdc9ef5db75614016e0909afaf82679f6fe5528d2c20f52a284dd43d54cd5d62",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:compare-calibrated-images"
+      ],
+      "family": "compare-calibrated-images"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-052",
+      "conceptId": "resolution-threshold",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Two points are 0.15 µm apart. Microscope P resolves separations of 0.20 µm or greater; Q resolves 0.10 µm or greater. Both have ×400 magnification. What should be visible?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P and Q both require a larger actual separation than 0.20 µm.",
+        "Q cannot distinguish any points below 0.20 µm.",
+        "P can distinguish the points; Q cannot.",
+        "Q can distinguish the points; P cannot.",
+        "Neither can distinguish them because magnification is equal.",
+        "Both can distinguish them because magnification is equal."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Q can distinguish the points; P cannot."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "0.15 µm is below P’s minimum resolvable separation but above Q’s minimum. Equal magnification does not imply equal resolution.",
+        "steps": [
+          "0.15 µm is below P’s minimum resolvable separation but above Q’s minimum. Equal magnification does not imply equal resolution."
+        ],
+        "remember": "Q can distinguish the points; P cannot."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-052",
+        "stimulus_group": null,
+        "variant_family": "resolution-threshold",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "21eb3b24036394e6bf0209900f835ce2fb0a9913d0233723169e061a987ddef6",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-resolution-v-mag-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-evaluate-6",
+        "concept:bio-y9-b3-resolution-cc67fd4da1-concept",
+        "family:resolution-threshold"
+      ],
+      "family": "resolution-threshold"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-053",
+      "conceptId": "resolution-threshold",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Resolution is the smallest separation at which two points can be distinguished; a smaller resolution value means finer detail. Use 1 µm = 1000 nm. Image P has ×800 magnification and resolution 200 nm. Image Q has ×400 magnification and resolution 50 nm. Two structures are 0.08 µm apart. Which image can distinguish them?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Neither P nor Q",
+        "P only",
+        "Both because 0.08 µm is greater than 200 nm",
+        "P only if printed twice as large",
+        "Q only",
+        "Both P and Q"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Q only"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "0.08 µm × 1000 = 80 nm. This exceeds Q’s 50 nm minimum but is below P’s 200 nm minimum. Increasing display size does not improve the stated resolving ability.",
+        "steps": [
+          "0.08 µm × 1000 = 80 nm. This exceeds Q’s 50 nm minimum but is below P’s 200 nm minimum. Increasing display size does not improve the stated resolving ability."
+        ],
+        "remember": "Q only"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v42_scaffolded_candidate_pending_independent_review",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-053",
+        "stimulus_group": null,
+        "variant_family": "resolution-threshold",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "AP1 feedback slides 4, 8, 17: FRUSC and unit conversion; Magnification practice questions Q5. Resolution definition and conversion supplied.",
+        "content_sha256": "4cf070e37c67f4b49164d700967279af88cd72bce8c2e0f3dc8612f1c128fcdb",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-resolution-v-mag-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-evaluate-6",
+        "concept:bio-y9-b3-resolution-cc67fd4da1-concept",
+        "family:resolution-threshold"
+      ],
+      "family": "resolution-threshold"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-054",
+      "conceptId": "Y9BIO-CELLDNA-054",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Why should an onion epidermis sample be thin for light microscopy?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "The slide becomes an electron microscope",
+        "Light can pass through and individual cells can be seen",
+        "It increases the actual cell size",
+        "It ensures the specimen contains more cell layers",
+        "It prevents any stain entering the cells",
+        "The cells must lose all DNA"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Light can pass through and individual cells can be seen"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A thin specimen transmits light and reduces overlapping layers.",
+        "steps": [
+          "A thin specimen transmits light and reduces overlapping layers."
+        ],
+        "remember": "Light can pass through and individual cells can be seen"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-054",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-054",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.2 (RP1); 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "89b3396030ca25c7ea36531327ec31f0a9b7ca213bc563c7d2cf8b9eb2e79abc",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-micro-practical-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-method-6",
+        "family:Y9BIO-CELLDNA-054"
+      ],
+      "family": "Y9BIO-CELLDNA-054"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-055",
+      "conceptId": "Y9BIO-CELLDNA-055",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Contrast is the difference in brightness between a structure and its surroundings. Resolution is the smallest separation at which two points can be distinguished. A student stains an onion specimen and views it using unchanged microscope settings. The nucleus becomes easier to see. Which conclusion is supported?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The stain proves the lens now resolves smaller separations.",
+        "The stain established that all organelles are visible.",
+        "The stain produced a new nucleus in the cell.",
+        "The stain improved contrast; the observation does not establish higher optical resolution.",
+        "The stain increased the actual size of the nucleus.",
+        "The stain increased the microscope magnification."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The stain improved contrast; the observation does not establish higher optical resolution."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Staining can improve contrast so an existing structure is easier to see. No test of the smallest distinguishable separation was performed, so the observation does not establish improved optical resolution.",
+        "steps": [
+          "Staining can improve contrast so an existing structure is easier to see. No test of the smallest distinguishable separation was performed, so the observation does not establish improved optical resolution."
+        ],
+        "remember": "The stain improved contrast; the observation does not establish higher optical resolution."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-055",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-055",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.2 (RP1); 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "dfde2076628acdaab178b13d8d97742e3ac0fb816cd5116ad4f9678ef1c30dc1",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-resolution-v-mag-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-evaluate-6",
+        "concept:bio-y9-b3-resolution-cc67fd4da1-concept",
+        "family:Y9BIO-CELLDNA-055"
+      ],
+      "family": "Y9BIO-CELLDNA-055"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-056",
+      "conceptId": "Y9BIO-CELLDNA-056",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Why is a coverslip lowered at an angle?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "To produce chloroplasts",
+        "To increase the actual size of cells",
+        "To remove all cell walls",
+        "To increase the number of visible cell layers",
+        "To trap a large bubble beneath the coverslip",
+        "To reduce trapped air bubbles"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "To reduce trapped air bubbles"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Angled placement reduces the likelihood of trapped air.",
+        "steps": [
+          "Angled placement reduces the likelihood of trapped air."
+        ],
+        "remember": "To reduce trapped air bubbles"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-056",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-056",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.2 (RP1); 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "663d1cec1b7ed02eabd7140268b8e7bcb4f8ff0bcae324278255da8df75b58e2"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-056"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-057",
+      "conceptId": "Y9BIO-CELLDNA-057",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Which feature is appropriate in a scientific drawing of a cell?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Label every imagined organelle even if invisible",
+        "Labels that point to empty space",
+        "Clear continuous outlines and labels",
+        "Draw every cell as the same size regardless of observation",
+        "Overlapping outlines not seen in the specimen",
+        "Decorative shading and sketchy lines"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Clear continuous outlines and labels"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Draw only observed features clearly and label accurately.",
+        "steps": [
+          "Draw only observed features clearly and label accurately."
+        ],
+        "remember": "Clear continuous outlines and labels"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-057",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-057",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.2 (RP1); 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "9324cf869f31a56547a25009411ebeb660ba4d7c1eb9bb9faaefbedb7ff3cbd8"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-057"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-058",
+      "conceptId": "Y9BIO-CELLDNA-058",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "What should a scientific drawing include to communicate size?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "The colour of the microscope",
+        "A decorative border",
+        "The student's age",
+        "A count of all cells in the organism",
+        "A scale bar or appropriate magnification",
+        "The thickness of the drawing paper"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A scale bar or appropriate magnification"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A scale or magnification gives size information.",
+        "steps": [
+          "A scale or magnification gives size information."
+        ],
+        "remember": "A scale bar or appropriate magnification"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-058",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-058",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.2 (RP1); 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c236a381d10efc792d72d2921f8f7faba04dfc6ea2d895312b58521703e2bbc9"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": false,
+      "rotationGroups": [],
+      "family": "Y9BIO-CELLDNA-058"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-059",
+      "conceptId": "resolution-threshold",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "The two images show the same pair of nearby points. The images are in focus, have comparable contrast and are displayed at the stated magnification. Which conclusion is supported by the observations in the table?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Both images distinguish the two points",
+        "Q has greater magnification",
+        "P shows physically larger points in the specimen",
+        "Q distinguishes the points but P does not",
+        "P has greater magnification",
+        "P resolves this pair of points but Q does not"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P resolves this pair of points but Q does not"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_059.png",
+        "imageAlt": "Two microscope images of the same specimen; Image | Magnification | Two adjacent points; P | ×400 | Separate; Q | ×400 | Merged"
+      },
+      "feedback": {
+        "short": "Both images have ×400 magnification. P shows two separate points, while Q shows them merged. Under the stated conditions, P resolves this separation; the exact resolution limit cannot be calculated from the table.",
+        "steps": [
+          "Both images have ×400 magnification. P shows two separate points, while Q shows them merged. Under the stated conditions, P resolves this separation; the exact resolution limit cannot be calculated from the table."
+        ],
+        "remember": "P resolves this pair of points but Q does not"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-059",
+        "stimulus_group": "figure_059.png",
+        "variant_family": "resolution-threshold",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "f32a19c43a7343b1369f9e48884d41ec74fa2af7410082a168ace3857a09aa6f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-resolution-v-mag-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-evaluate-6",
+        "concept:bio-y9-b3-resolution-cc67fd4da1-concept",
+        "family:resolution-threshold",
+        "stimulus:figure_059.png"
+      ],
+      "family": "resolution-threshold"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-060",
+      "conceptId": "resolution-threshold",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Which comparison demonstrates a resolution improvement without higher magnification?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Q has a higher magnification than P, so Q resolves a smaller distance",
+        "Q resolves a smaller distance than P",
+        "Q resolves a smaller distance than R",
+        "P resolves a smaller distance than R at the same magnification",
+        "None of the images resolves a smaller distance than another at the same magnification",
+        "R resolves a smaller distance than P at the same magnification"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R resolves a smaller distance than P at the same magnification"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_060.png",
+        "imageAlt": "Microscope image results; Image | Display magnification | Smallest resolved distance; P | ×400 | 0.2 µm; Q | ×800 | 0.2 µm; R | ×400 | 0.1 µm"
+      },
+      "feedback": {
+        "short": "R and P both have ×400 magnification; R resolves 0.1 µm whereas P resolves 0.2 µm, so resolution improves without higher magnification. Q has higher magnification than P but resolves the same 0.2 µm.",
+        "steps": [
+          "R and P both have ×400 magnification; R resolves 0.1 µm whereas P resolves 0.2 µm, so resolution improves without higher magnification. Q has higher magnification than P but resolves the same 0.2 µm."
+        ],
+        "remember": "R resolves a smaller distance than P at the same magnification"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-060",
+        "stimulus_group": "figure_060.png",
+        "variant_family": "resolution-threshold",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c713809233ada8bba4352388a6c2ec6fe7e80de672d3e54ba39c8bd8b6d60be0",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-resolution-v-mag-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-evaluate-6",
+        "concept:bio-y9-b3-resolution-cc67fd4da1-concept",
+        "family:resolution-threshold",
+        "stimulus:figure_060.png"
+      ],
+      "family": "resolution-threshold"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-065",
+      "conceptId": "Y9BIO-CELLDNA-065",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Which slide is best for a drawing of individual cells and why?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P — bubbles improve resolution",
+        "R — clear boundaries and a thin specimen",
+        "Q — a thick specimen improves light transmission",
+        "Q — overlapping layers improve cell outlines",
+        "All three are equally suitable",
+        "P — the bubble is a nucleus"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R — clear boundaries and a thin specimen"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_065.png",
+        "imageAlt": "Observations of prepared slides; Slide | Specimen | Observed issue; P | Thin | Large circular air bubble; Q | Thick | Overlapping layers; R | Thin | Clear cell boundaries"
+      },
+      "feedback": {
+        "short": "R provides visible boundaries without the listed obstructions.",
+        "steps": [
+          "R provides visible boundaries without the listed obstructions."
+        ],
+        "remember": "R — clear boundaries and a thin specimen"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-065",
+        "stimulus_group": "figure_065.png",
+        "variant_family": "Y9BIO-CELLDNA-065",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "e8b49f64de133c58b550fd829c3bebed6cfa053d73d38a5e7f1fdc107984b530",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-micro-practical-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-method-6",
+        "family:Y9BIO-CELLDNA-065",
+        "stimulus:figure_065.png"
+      ],
+      "family": "Y9BIO-CELLDNA-065"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-066",
+      "conceptId": "Y9BIO-CELLDNA-066",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "The reference model shows three adjacent plant cells. A scientific drawing should preserve cell outlines and nucleus positions, use continuous lines and avoid shading. Which candidate best follows these criteria?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "C",
+        "B",
+        "D",
+        "A",
+        "C and D",
+        "B and D"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_066.png",
+        "imageAlt": "Reference: three adjacent irregular four-sided cells. Nuclear ovals lie near the upper left of the first cell, lower right of the second, and upper right of the third. A: same three outlines and oval positions, unfilled. B: same positions but a gap in the first upper outline. C: continuous outlines, ovals near lower right, upper left and lower left respectively. D: same outlines and positions as reference, with filled grey ovals and hatch marks in first cell."
+      },
+      "feedback": {
+        "short": "A preserves the reference cell outlines and nucleus positions, uses continuous lines and has no shading. B contains a gap in an outline; C moves the nuclei; D shades nuclei and part of a cell.",
+        "steps": [
+          "A preserves the reference cell outlines and nucleus positions, uses continuous lines and has no shading. B contains a gap in an outline; C moves the nuclei; D shades nuclei and part of a cell."
+        ],
+        "remember": "A"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-066",
+        "stimulus_group": "figure_066.png",
+        "variant_family": "Y9BIO-CELLDNA-066",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7a47f668f38538e0b1675c897c5a464f7eed00b8fcd565c189f5438e1c845715",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-drawing-4",
+        "concept:bio-y9-b3-biological-drawing-a57e497ac4-concept",
+        "family:Y9BIO-CELLDNA-066",
+        "stimulus:figure_066.png"
+      ],
+      "family": "Y9BIO-CELLDNA-066"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-067",
+      "conceptId": "Y9BIO-CELLDNA-067",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A calibrated scale bar represents a known actual length. A digital micrograph and its scale bar are enlarged uniformly together. Which approach still allows the actual length of a cell to be calculated?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Use a fixed printed magnification after any resize",
+        "Measure the screen width and call it cell size",
+        "Assume all displayed cells have identical actual lengths",
+        "Measure the screen image using the original printed ruler alone",
+        "Compare the image length with the scale bar length in the same display units",
+        "Use the original magnification even when only the image is enlarged"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Compare the image length with the scale bar length in the same display units"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Measure the cell and scale bar in the same display units. Actual cell length = (displayed cell length ÷ displayed scale-bar length) × the actual length represented by the bar. Uniform resizing multiplies both displayed lengths by the same factor, so their ratio is unchanged.",
+        "steps": [
+          "Measure the cell and scale bar in the same display units. Actual cell length = (displayed cell length ÷ displayed scale-bar length) × the actual length represented by the bar. Uniform resizing multiplies both displayed lengths by the same factor, so their ratio is unchanged."
+        ],
+        "remember": "Compare the image length with the scale bar length in the same display units"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-067",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-067",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2fb2e36d10cb049e4ac5d9f436208f5ce9f43e28d8103a76fe89aa31c431a85c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-067"
+      ],
+      "family": "Y9BIO-CELLDNA-067"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-069",
+      "conceptId": "resolution-threshold",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Two points are 0.05 µm apart. Based only on the model limits, which instrument can resolve them?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Neither because 0.05 µm is 0.05 nm",
+        "Neither instrument",
+        "Light microscope only",
+        "Both instruments",
+        "Electron microscope only",
+        "Light microscope only at any magnification"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Electron microscope only"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_069.png",
+        "imageAlt": "Resolution of two model microscopes; Instrument | Smallest resolved separation; Light | 200 nm; Electron | 1 nm"
+      },
+      "feedback": {
+        "short": "0.05 µm = 50 nm. This is below 200 nm but above 1 nm.",
+        "steps": [
+          "0.05 µm = 50 nm. This is below 200 nm but above 1 nm."
+        ],
+        "remember": "Electron microscope only"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-069",
+        "stimulus_group": "figure_069.png",
+        "variant_family": "resolution-threshold",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "cc48db3a1f52dbd1090adcc21756de1a0af12799bfaed07ef32e19d017cb9204",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-resolution-v-mag-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-evaluate-6",
+        "concept:bio-y9-b3-resolution-cc67fd4da1-concept",
+        "family:resolution-threshold",
+        "stimulus:figure_069.png"
+      ],
+      "family": "resolution-threshold"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-070",
+      "conceptId": "Y9BIO-CELLDNA-070",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Which pair of precautions correctly addresses hazards during school slide preparation?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Use a thicker specimen to prevent chemical exposure",
+        "Handle sharp tools under teacher guidance and avoid contact with iodine solution",
+        "Hold broken glass in bare hands and ignore spills",
+        "Remove goggles when using staining solution",
+        "Use iodine without eye protection and handle sharps freely",
+        "Use protective clothing but ignore damaged glass"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Handle sharp tools under teacher guidance and avoid contact with iodine solution"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Sharp tools can cut and iodine may irritate; follow laboratory precautions.",
+        "steps": [
+          "Sharp tools can cut and iodine may irritate; follow laboratory precautions."
+        ],
+        "remember": "Handle sharp tools under teacher guidance and avoid contact with iodine solution"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-070",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-070",
+        "school_source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+        "syllabus_ref": "AQA 8461 4.1.1.5; RP1",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "124410f999a076bb4c1b93cece7f56b5b07f3ecd3fcfb9f86e136b4e22323c09",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-micro-practical-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-method-6",
+        "family:Y9BIO-CELLDNA-070"
+      ],
+      "family": "Y9BIO-CELLDNA-070"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-071",
+      "conceptId": "actual-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image measures 48 mm at ×600. Calculate the actual length in µm.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "8 µm",
+        "80 µm",
+        "0.08 µm",
+        "800 µm",
+        "8000 µm",
+        "0.8 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "80 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A; A = I/M. Convert 48 mm to 48,000 µm; divide by 600 = 80 µm.",
+        "steps": [
+          "FRUSC: M = I/A; A = I/M. Convert 48 mm to 48,000 µm; divide by 600 = 80 µm."
+        ],
+        "remember": "80 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-071",
+        "stimulus_group": null,
+        "variant_family": "actual-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a022f11f58848de8dc14ec8d4448874ecf1a85f08686024815d06cc4a07243dc",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "family": "actual-size-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-072",
+      "conceptId": "actual-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image measures 36 mm at ×300. Calculate the actual length in µm.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "12 µm",
+        "120 µm",
+        "1,200 µm",
+        "0.12 µm",
+        "1.2 µm",
+        "12,000 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "120 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "F: M = image ÷ actual. R: actual = image ÷ M. U: 36 mm = 36,000 µm. S/C: 36,000 ÷ 300 = 120 µm.",
+        "steps": [
+          "F: M = image ÷ actual. R: actual = image ÷ M. U: 36 mm = 36,000 µm. S/C: 36,000 ÷ 300 = 120 µm."
+        ],
+        "remember": "120 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-072",
+        "stimulus_group": null,
+        "variant_family": "actual-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "d1b5419895282908da6fc0d35c0f17ed0940cb877ac0640475b99945f016fd4c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "family": "actual-size-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-073",
+      "conceptId": "actual-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image measures 75 mm at ×1500. Calculate the actual length in µm.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "5 µm",
+        "0.05 µm",
+        "0.5 µm",
+        "5000 µm",
+        "50 µm",
+        "500 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "50 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A; A = I/M. Convert 75 mm to 75,000 µm; divide by 1500 = 50 µm.",
+        "steps": [
+          "FRUSC: M = I/A; A = I/M. Convert 75 mm to 75,000 µm; divide by 1500 = 50 µm."
+        ],
+        "remember": "50 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-073",
+        "stimulus_group": null,
+        "variant_family": "actual-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b1c986164e615b0686d6a6ddc60744140e0e04d2df0614b05cdc634bb60b8155",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "family": "actual-size-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-074",
+      "conceptId": "compare-calibrated-images",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image is 42 mm long and the actual cell length is 14 µm. A second image of the same cell is printed at half the first image length. What is the second image magnification?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "150",
+        "15",
+        "3,000",
+        "750",
+        "1,500",
+        "6,000"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1,500"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A. Second image = 42/2 = 21 mm = 21,000 µm. M = 21,000/14 = 1,500.",
+        "steps": [
+          "FRUSC: M = I/A. Second image = 42/2 = 21 mm = 21,000 µm. M = 21,000/14 = 1,500."
+        ],
+        "remember": "1,500"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-074",
+        "stimulus_group": null,
+        "variant_family": "compare-calibrated-images",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "6ae2c35b05d18c15beaa0bc0e6a6aca0f9acc4970cf6896f45a18c91d1a23935",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:compare-calibrated-images"
+      ],
+      "family": "compare-calibrated-images"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-075",
+      "conceptId": "magnification-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "An image measures 36 mm; the actual structure is 15 µm long. What is the magnification?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "0.0024",
+        "24,000",
+        "24",
+        "240,000",
+        "2,400",
+        "240"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "2,400"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "F: M = image ÷ actual. U: 36 mm = 36,000 µm. S/C: 36,000 ÷ 15 = 2,400. Magnification has no unit.",
+        "steps": [
+          "F: M = image ÷ actual. U: 36 mm = 36,000 µm. S/C: 36,000 ÷ 15 = 2,400. Magnification has no unit."
+        ],
+        "remember": "2,400"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-075",
+        "stimulus_group": null,
+        "variant_family": "magnification-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ff23d621aa7b378d73e14873fbfdc9b1a5a91f3d9320e3ff534926739c41028c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:magnification-unit-conversion"
+      ],
+      "family": "magnification-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-076",
+      "conceptId": "magnification-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "An image measures 25 mm; the actual structure is 5 µm long. What is the magnification?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "5",
+        "50,000",
+        "5,000",
+        "0.005",
+        "500",
+        "500,000"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "5,000"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "M = I/A. 25 mm = 25,000 µm; 25,000 ÷ 5 = 5000. Magnification has no unit.",
+        "steps": [
+          "M = I/A. 25 mm = 25,000 µm; 25,000 ÷ 5 = 5000. Magnification has no unit."
+        ],
+        "remember": "5,000"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-076",
+        "stimulus_group": null,
+        "variant_family": "magnification-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a86a68755ad7502af0f5981d9b9a65e45c8a864b97108ccae87d9a64ba87c06e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:magnification-unit-conversion"
+      ],
+      "family": "magnification-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-077",
+      "conceptId": "image-size-limit",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell is 18 µm long. Its image must fit in a 5 mm space. Which is the greatest listed magnification that fits?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "×500",
+        "×400",
+        "×350",
+        "×300",
+        "×450",
+        "×250"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "×250"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "5 mm = 5,000 µm. Maximum possible magnification = 5,000/18 ≈ 277.8. The largest listed value below this is 250; image size is 4.5 mm.",
+        "steps": [
+          "5 mm = 5,000 µm. Maximum possible magnification = 5,000/18 ≈ 277.8. The largest listed value below this is 250; image size is 4.5 mm."
+        ],
+        "remember": "×250"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-077",
+        "stimulus_group": null,
+        "variant_family": "image-size-limit",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7422d86d3afdcc0d51d420bc492efe2524527fe290831e45e8cf9769eb132114",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:image-size-limit"
+      ],
+      "family": "image-size-limit"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-078",
+      "conceptId": "image-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell is 24 µm long. How long is its image in mm at ×500?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "12 mm",
+        "0.012 mm",
+        "120 mm",
+        "1,200 mm",
+        "12,000 mm",
+        "1.2 mm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "12 mm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "I = M × A = 500 × 24 = 12,000 µm; divide by 1000 = 12 mm.",
+        "steps": [
+          "I = M × A = 500 × 24 = 12,000 µm; divide by 1000 = 12 mm."
+        ],
+        "remember": "12 mm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-078",
+        "stimulus_group": null,
+        "variant_family": "image-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "e2740534dfe1fa1bf682c60894ac48692e12f31b6a86562476bc351b84ae8aa4",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:image-size-unit-conversion"
+      ],
+      "family": "image-size-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-079",
+      "conceptId": "image-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell is 32 µm long. How long is its image in mm at ×750?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "240 mm",
+        "0.024 mm",
+        "2.4 mm",
+        "24,000 mm",
+        "2,400 mm",
+        "24 mm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "24 mm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "I = M × A = 750 × 32 = 24,000 µm; divide by 1000 = 24 mm.",
+        "steps": [
+          "I = M × A = 750 × 32 = 24,000 µm; divide by 1000 = 24 mm."
+        ],
+        "remember": "24 mm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-079",
+        "stimulus_group": null,
+        "variant_family": "image-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "854378f86bee8160329fe7e515b67c22fc8e71f423c611cc1831b4c2651ce253",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:image-size-unit-conversion"
+      ],
+      "family": "image-size-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-080",
+      "conceptId": "cell-size-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A bacterium is 2 µm long and a plant cell is 0.064 mm long. What is the ratio bacterium : plant cell in the form 1 : n?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "1 : 320",
+        "32 : 1",
+        "1 : 32",
+        "1 : 3.2",
+        "1 : 0.032",
+        "1 : 64"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1 : 32"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "0.064 mm = 64 µm. Divide both lengths by 2; 1 : 32.",
+        "steps": [
+          "0.064 mm = 64 µm. Divide both lengths by 2; 1 : 32."
+        ],
+        "remember": "1 : 32"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-080",
+        "stimulus_group": null,
+        "variant_family": "cell-size-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a82daf163f0f01cd3055ee9747b82583977ea4f75bf2f14c986db674e4931a52",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-size-ratio"
+      ],
+      "family": "cell-size-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-081",
+      "conceptId": "cell-size-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A bacterium is 3 µm long and a plant cell is 0.09 mm long. What is the ratio bacterium : plant cell in the form 1 : n?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "1 : 30",
+        "30 : 1",
+        "1 : 3",
+        "1 : 300",
+        "1 : 0.03",
+        "1 : 90"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1 : 30"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "0.09 mm = 90 µm. Divide both lengths by 3; 1 : 30.",
+        "steps": [
+          "0.09 mm = 90 µm. Divide both lengths by 3; 1 : 30."
+        ],
+        "remember": "1 : 30"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-081",
+        "stimulus_group": null,
+        "variant_family": "cell-size-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2a70d7c15c518150f94b7534dcbca79c06f16d41df3afd03d40bcf86a83347f6",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-size-ratio"
+      ],
+      "family": "cell-size-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-082",
+      "conceptId": "cell-size-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A bacterium is 4 µm long and a plant cell is 0.18 mm long. What is the ratio bacterium : plant cell in the form 1 : n?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "1 : 450",
+        "1 : 4.5",
+        "1 : 0.045",
+        "45 : 1",
+        "1 : 180",
+        "1 : 45"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1 : 45"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "0.18 mm = 180 µm. Divide both lengths by 4; 1 : 45.",
+        "steps": [
+          "0.18 mm = 180 µm. Divide both lengths by 4; 1 : 45."
+        ],
+        "remember": "1 : 45"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-082",
+        "stimulus_group": null,
+        "variant_family": "cell-size-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ac87bc825291684453e2c5fa560d56fb9202f4c7f5743fc506455c86e979fc7c",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-size-ratio"
+      ],
+      "family": "cell-size-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-083",
+      "conceptId": "scale-bar-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Use the figure to calculate the actual cell length.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "28 µm",
+        "70 µm",
+        "5.7 µm",
+        "7 µm",
+        "20 µm",
+        "700 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "70 µm"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_083.png",
+        "imageAlt": "Measurements on a simulated image; Measured item | Image length (mm) | Actual length (µm); Scale bar | 8 | 20; Cell | 28 | Unknown"
+      },
+      "feedback": {
+        "short": "Actual length = (28 ÷ 8) × 20 = 70 µm.",
+        "steps": [
+          "Actual length = (28 ÷ 8) × 20 = 70 µm."
+        ],
+        "remember": "70 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-083",
+        "stimulus_group": "figure_083.png",
+        "variant_family": "scale-bar-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "77928d48ff65c76e3842032c6f3c67d211682bf3e4631f9637a4d464e7af4331",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:scale-bar-ratio",
+        "stimulus:figure_083.png"
+      ],
+      "family": "scale-bar-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-084",
+      "conceptId": "scale-bar-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Use the figure to calculate the actual cell length.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "125 µm",
+        "12.5 µm",
+        "20 µm",
+        "1250 µm",
+        "50 µm",
+        "30 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "125 µm"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_084.png",
+        "imageAlt": "Measurements on a simulated image; Measured item | Image length (mm) | Actual length (µm); Scale bar | 12 | 50; Cell | 30 | Unknown"
+      },
+      "feedback": {
+        "short": "Actual length = (30 ÷ 12) × 50 = 125 µm.",
+        "steps": [
+          "Actual length = (30 ÷ 12) × 50 = 125 µm."
+        ],
+        "remember": "125 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-084",
+        "stimulus_group": "figure_084.png",
+        "variant_family": "scale-bar-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2fb0cd747c89bb425a7607920cb1bae24e47f151d47c12a8e41bbc7633a3fbe0",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:scale-bar-ratio",
+        "stimulus:figure_084.png"
+      ],
+      "family": "scale-bar-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-085",
+      "conceptId": "scale-bar-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Use the figure to calculate the actual cell length.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "17 µm",
+        "170 µm",
+        "1.7 µm",
+        "34 µm",
+        "1.5 µm",
+        "5 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "17 µm"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_085.png",
+        "imageAlt": "Measurements on a simulated image; Measured item | Image length (mm) | Actual length (µm); Scale bar | 10 | 5; Cell | 34 | Unknown"
+      },
+      "feedback": {
+        "short": "Actual length = (34 ÷ 10) × 5 = 17 µm.",
+        "steps": [
+          "Actual length = (34 ÷ 10) × 5 = 17 µm."
+        ],
+        "remember": "17 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-085",
+        "stimulus_group": "figure_085.png",
+        "variant_family": "scale-bar-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "fb68872aa1cceeb33de9a973d38d6a220e44ed26dc26f8437677f3936aa6d3b4",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:scale-bar-ratio",
+        "stimulus:figure_085.png"
+      ],
+      "family": "scale-bar-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-086",
+      "conceptId": "Y9BIO-CELLDNA-086",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "Which order lists the structures from shortest to longest?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Q, P, R",
+        "R, P, Q",
+        "R, Q, P",
+        "Q, R, P",
+        "P, R, Q",
+        "P, Q, R"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "R, P, Q"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_086.png",
+        "imageAlt": "Three measured structures; Structure | Length; P | 1500 nm; Q | 0.002 mm; R | 1.2 µm"
+      },
+      "feedback": {
+        "short": "P = 1.5 µm; Q = 2 µm; R = 1.2 µm.",
+        "steps": [
+          "P = 1.5 µm; Q = 2 µm; R = 1.2 µm."
+        ],
+        "remember": "R, P, Q"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-086",
+        "stimulus_group": "figure_086.png",
+        "variant_family": "Y9BIO-CELLDNA-086",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "268861ef7088552b70a0729462066eb6636c8260b8dc3d8d434d9c63efeabf11",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-086",
+        "stimulus:figure_086.png"
+      ],
+      "family": "Y9BIO-CELLDNA-086"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-087",
+      "conceptId": "cell-size-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "How many times as long is Q as P?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "0.2",
+        "0.5",
+        "500",
+        "5",
+        "5000",
+        "50"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "5"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_087.png",
+        "imageAlt": "Two actual cell lengths; Cell | Length; P | 2.4 × 10³ nm; Q | 0.012 mm"
+      },
+      "feedback": {
+        "short": "P = 2.4 µm; Q = 12 µm; 12 ÷ 2.4 = 5.",
+        "steps": [
+          "P = 2.4 µm; Q = 12 µm; 12 ÷ 2.4 = 5."
+        ],
+        "remember": "5"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-087",
+        "stimulus_group": "figure_087.png",
+        "variant_family": "cell-size-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "fe0a73120ed5cf2be1eed908c4c17e0e75a06c91028532d2d4029074bf94b60f",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-size-ratio",
+        "stimulus:figure_087.png"
+      ],
+      "family": "cell-size-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-088",
+      "conceptId": "cell-size-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "What is P : Q as 1 : n?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "1 : 4",
+        "1 : 400",
+        "1 : 0.04",
+        "1 : 40",
+        "40 : 1",
+        "1 : 25"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1 : 40"
+        ]
+      },
+      "stimulus": {
+        "image": "/qa-staging/biology-v43/images/figure_088.png",
+        "imageAlt": "Measured actual lengths; Cell | Length; P | 750 nm; Q | 0.03 mm"
+      },
+      "feedback": {
+        "short": "P = 0.75 µm; Q = 30 µm; 30 ÷ 0.75 = 40.",
+        "steps": [
+          "P = 0.75 µm; Q = 30 µm; 30 ÷ 0.75 = 40."
+        ],
+        "remember": "1 : 40"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-088",
+        "stimulus_group": "figure_088.png",
+        "variant_family": "cell-size-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "bbd1c49f647f3c4ba87ccf56fc384ed3b600098189733e2992e3313f1f5b2778",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-size-ratio",
+        "stimulus:figure_088.png"
+      ],
+      "family": "cell-size-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-089",
+      "conceptId": "actual-size-standard-form",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image is 42 mm long at ×700. Calculate the actual length in mm, expressed in standard form.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "6 × 10^-1 mm",
+        "6 × 10^-4 mm",
+        "6 × 10^-5 mm",
+        "6 × 10^-3 mm",
+        "6 × 10^0 mm",
+        "6 × 10^-2 mm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "6 × 10^-2 mm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A; A = I/M. Both lengths use mm; magnification has no unit. 42 ÷ 700 = 0.06 mm = 6 × 10^-2 mm.",
+        "steps": [
+          "FRUSC: M = I/A; A = I/M. Both lengths use mm; magnification has no unit. 42 ÷ 700 = 0.06 mm = 6 × 10^-2 mm."
+        ],
+        "remember": "6 × 10^-2 mm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-089",
+        "stimulus_group": null,
+        "variant_family": "actual-size-standard-form",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a6346a0ace75eb5cd4fbe797bd33d67e5f07ecdfcd784aec6e320d8fea61f494",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "concept:bio-y9-b3-standard-form-99966c5886-concept",
+        "family:actual-size-standard-form"
+      ],
+      "family": "actual-size-standard-form"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-090",
+      "conceptId": "actual-size-standard-form",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image is 27 mm long at ×450. Calculate the actual length in mm, expressed in standard form.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "6 × 10^-4 mm",
+        "6 × 10^-1 mm",
+        "6 × 10^-3 mm",
+        "6 × 10^-2 mm",
+        "6 × 10^-5 mm",
+        "6 × 10^0 mm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "6 × 10^-2 mm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A; A = I/M. Both lengths use mm; magnification has no unit. 27 ÷ 450 = 0.06 mm = 6 × 10^-2 mm.",
+        "steps": [
+          "FRUSC: M = I/A; A = I/M. Both lengths use mm; magnification has no unit. 27 ÷ 450 = 0.06 mm = 6 × 10^-2 mm."
+        ],
+        "remember": "6 × 10^-2 mm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-090",
+        "stimulus_group": null,
+        "variant_family": "actual-size-standard-form",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "37ac04b4e7fc3f23483f2debaf6b3cdf4a692789cf24c3bc8fb33fb44a3c209e",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "concept:bio-y9-b3-standard-form-99966c5886-concept",
+        "family:actual-size-standard-form"
+      ],
+      "family": "actual-size-standard-form"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-091",
+      "conceptId": "actual-size-standard-form",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image is 56 mm long at ×800. Calculate the actual length in mm, expressed in standard form.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "7 × 10^-2 mm",
+        "7 × 10^-1 mm",
+        "7 × 10^-3 mm",
+        "7 × 10^-4 mm",
+        "7 × 10^-5 mm",
+        "7 × 10^0 mm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "7 × 10^-2 mm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A; A = I/M. Both lengths use mm; magnification has no unit. 56 ÷ 800 = 0.07 mm = 7 × 10^-2 mm.",
+        "steps": [
+          "FRUSC: M = I/A; A = I/M. Both lengths use mm; magnification has no unit. 56 ÷ 800 = 0.07 mm = 7 × 10^-2 mm."
+        ],
+        "remember": "7 × 10^-2 mm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-091",
+        "stimulus_group": null,
+        "variant_family": "actual-size-standard-form",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a5e18f6098497d04ca6565b6cf578294ad747a727dedd339e746f07fabeb84e0",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "concept:bio-y9-b3-standard-form-99966c5886-concept",
+        "family:actual-size-standard-form"
+      ],
+      "family": "actual-size-standard-form"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-092",
+      "conceptId": "relative-length-calibration",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "In the same calibrated image, a cell measures 36 mm and its nucleus 12 mm. The actual nucleus length is 8 µm. What is the actual cell length?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "24 µm",
+        "16 µm",
+        "12 µm",
+        "96 µm",
+        "36 µm",
+        "8 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "24 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The cell is 36/12 = 3 times as long as the nucleus. Actual cell length = 3 × 8 = 24 µm.",
+        "steps": [
+          "The cell is 36/12 = 3 times as long as the nucleus. Actual cell length = 3 × 8 = 24 µm."
+        ],
+        "remember": "24 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-092",
+        "stimulus_group": null,
+        "variant_family": "relative-length-calibration",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b105c6df53e6d13659d767d097dffd36cac67db334a19815db765f2c8f872985",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:relative-length-calibration"
+      ],
+      "family": "relative-length-calibration"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-093",
+      "conceptId": "relative-length-calibration",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cell image measures 48 mm and its nucleus 12 mm. A resized copy has a cell image of 30 mm. If both parts are resized uniformly, what is the nucleus image length?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "16 mm",
+        "7.5 mm",
+        "6 mm",
+        "12 mm",
+        "3 mm",
+        "10 mm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "7.5 mm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Cell:nucleus ratio = 48:12 = 4:1. Resized nucleus length = 30/4 = 7.5 mm.",
+        "steps": [
+          "Cell:nucleus ratio = 48:12 = 4:1. Resized nucleus length = 30/4 = 7.5 mm."
+        ],
+        "remember": "7.5 mm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-093",
+        "stimulus_group": null,
+        "variant_family": "relative-length-calibration",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7ce6dac6abad30d5f231817ef6dfe748210ae7c2f0b3d82d207a0ad6489ac069",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:relative-length-calibration"
+      ],
+      "family": "relative-length-calibration"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-094",
+      "conceptId": "cell-nucleus-ratio",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "On the same image a cell measures 55 mm and its nucleus measures 11 mm. How many times as long is the cell as its nucleus?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "11",
+        "5",
+        "50",
+        "44",
+        "4",
+        "0.2"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "5"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Compare lengths in identical units: 55 ÷ 11 = 5.",
+        "steps": [
+          "Compare lengths in identical units: 55 ÷ 11 = 5."
+        ],
+        "remember": "5"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-094",
+        "stimulus_group": null,
+        "variant_family": "cell-nucleus-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a8e6b00bf6a5df1d4655be5d5f82bfb3c22dd6c840c2c630d487948e019e55a0",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-nucleus-ratio"
+      ],
+      "family": "cell-nucleus-ratio"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-096",
+      "conceptId": "magnification-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cheek cell has an actual length of 90 µm and an image length of 45 mm. Calculate its magnification.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "500",
+        "50",
+        "0.5",
+        "5,000",
+        "0.002",
+        "50,000"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "500"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "45 mm = 45,000 µm; 45,000 ÷ 90 = 500. Magnification has no unit.",
+        "steps": [
+          "45 mm = 45,000 µm; 45,000 ÷ 90 = 500. Magnification has no unit."
+        ],
+        "remember": "500"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-096",
+        "stimulus_group": null,
+        "variant_family": "magnification-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "149259f3dc95eeb0654592edac9deb33f798b7343d1981b4aa5834c8b4c131a9",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:magnification-unit-conversion"
+      ],
+      "family": "magnification-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-097",
+      "conceptId": "magnification-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cheek cell has an actual length of 120 µm and an image length of 54 mm. Calculate its magnification.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "45,000",
+        "4,500",
+        "0.45",
+        "45",
+        "0.00222",
+        "450"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "450"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "54 mm = 54,000 µm; 54,000 ÷ 120 = 450. Magnification has no unit.",
+        "steps": [
+          "54 mm = 54,000 µm; 54,000 ÷ 120 = 450. Magnification has no unit."
+        ],
+        "remember": "450"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-097",
+        "stimulus_group": null,
+        "variant_family": "magnification-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2b8fd5a21e2fbcaa5a4b0f86c431dc80bf5006ceac561797d19696231e65acd6",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-magnification-1-concept",
+        "concept:bio-y9-b3-aqa-exam-20261024-microscopy-units-calc",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:magnification-unit-conversion"
+      ],
+      "family": "magnification-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-098",
+      "conceptId": "actual-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cheek-cell image has a width of 32 mm and a magnification of ×200. Calculate its actual width in µm.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "160 µm",
+        "0.16 µm",
+        "0.016 µm",
+        "16 µm",
+        "1,600 µm",
+        "16,000 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "160 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A = I/M = 32 ÷ 200 mm = 0.16 mm; multiply by 1000 = 160 µm.",
+        "steps": [
+          "A = I/M = 32 ÷ 200 mm = 0.16 mm; multiply by 1000 = 160 µm."
+        ],
+        "remember": "160 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-098",
+        "stimulus_group": null,
+        "variant_family": "actual-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "7c2609912c1df2752ad21be42a582e843f95bd01c8f1ac1105c2f1b866e697b3",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "family": "actual-size-unit-conversion"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-100",
+      "conceptId": "actual-size-unit-conversion",
+      "topicId": "bio-y9-b3",
+      "topic": "Microscopy and Required Practical 1",
+      "format": "mc_single",
+      "prompt": "A cheek-cell image has a width of 52 mm and a magnification of ×400. Calculate its actual width in µm.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "1,300 µm",
+        "13 µm",
+        "13,000 µm",
+        "0.13 µm",
+        "130 µm",
+        "1.3 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "130 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A = I/M = 52 ÷ 400 mm = 0.13 mm; multiply by 1000 = 130 µm.",
+        "steps": [
+          "A = I/M = 52 ÷ 400 mm = 0.13 mm; multiply by 1000 = 130 µm."
+        ],
+        "remember": "130 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "v4_integration_candidate_external_approval_pending",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-100",
+        "stimulus_group": null,
+        "variant_family": "actual-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "ba5502a6d5f0ca7ad50035eb589f71ebea8c8cf5b5ceeaa53cff67acdaa6ef72",
+        "qa_record": "QA by Grok Bot, parent approval by glojournal-cmyk",
+        "grok_qa": "recorded",
+        "parent_approval": "pending_confirmation"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "family": "actual-size-unit-conversion"
+    }
+  ]
+}
