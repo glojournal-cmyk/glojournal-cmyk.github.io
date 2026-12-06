@@ -9,6 +9,7 @@ import {year8ScienceRecoveryTopics} from './year8-science-recovery-sources-20261
 import {listRecoveryReceipts} from './recovery-receipt-20261018.js?v=20261025-recovery-correct1';
 import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1';
 import {uniqueFrenchQuestions} from "./french-unique-questions-20261018.js";
+import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
 import {pinnedV3DailyPractice} from './daily-v3-pinned-practice-20261122.js';
 import {fillDailyLockedQuestions,dailyCorrectQuestionIds,enforceDistinctYear8MasteryAfterRetry} from "./daily-locked-question-fallback-20261021.js?v=20261026-bio-year9-savefix2&supply=20261111a";
 import {selectProgressionQuestions} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
@@ -71,10 +72,23 @@ const [failedBank,setFailedBank]=(0,w.useState)('');
 // Catalog hydration and incidental re-renders may rerun the load effect.
 // They must not silently replace the error panel or start a competing quiz.
 const biologyFailureRef=(0,w.useRef)(null);
+const [scienceLoad,setScienceLoad]=(0,w.useState)({key:'',issue:null});
+const scienceAssignmentKey=assignment?.scienceStandardB===true?JSON.stringify([assignment.planDate,assignment.scienceReleaseId,assignment.approvedQuestionIds,assignment.approvedConceptByQuestion]):'';
 (0,w.useEffect)(()=>{if(typeof window===`undefined`)return;let t=qp(new URLSearchParams(window.location.search).get(`mode`)),n=[`quick`,`standard`,`mastery`,`weak`,`due`,`dictation`,`vocab`,`year8long`,`y8vocab`,`mistakes`];e===`french`&&N===9&&n.push(`exam`),e===`english`&&N===9&&n.push(`engmix`),e===`biology`&&n.push(`cellstructure`),e===`biology`&&N===9&&n.push(`biomix`),e===`chemistry`&&N===9&&n.push(`chemmix`),e===`physics`&&N===9&&n.push(`physmix`),t&&n.includes(t)&&D(t)},[e,N]),(0,w.useEffect)(()=>{if(dailyLocked&&pinnedTopic&&O!==pinnedTopic){k(pinnedTopic);return}if(!O&&pinnedTopic&&I.some(e=>e.topicId===pinnedTopic)){k(pinnedTopic);return}if(dailyLocked){if(pinnedTopic&&I.some(e=>e.topicId===pinnedTopic)){O!==pinnedTopic&&k(pinnedTopic);return}if(E===`year8long`){O!==`all`&&k(`all`);return}if(E===`y8vocab`){if(I.length&&O!==`y8vocab`)k(`y8vocab`);return}}!dailyLocked&&!pinnedTopic&&O&&O!==`all`&&!I.some(e=>e.topicId===O)&&k(``)},[O,M,I,dailyLocked,pinnedTopic,E]),(0,w.useEffect)(()=>{let t=!0;async function n(){
  if(biologyRecoveryKey&&biologyFailureRef.current?.key===biologyRecoveryKey&&
     biologyFailureRef.current.retry===retryBank)return;
- const reviewKey=mistakeBankSignature(e,N,E,I);reviewLoaded(!1);if(F){B([]);return}if(e===`english`&&N===9&&!P){B([]);return}if(e===`english`&&!I.length){B(b(N));return}let n=E===`mistakes`?I:E===`y8vocab`?I:dailyLocked&&pinnedTopic?(I.some(t=>t.topicId===pinnedTopic)?I.filter(e=>e.topicId===pinnedTopic):[{topicId:pinnedTopic}]):E===`year8long`||E===`engmix`||E===`biomix`||E===`chemmix`||E===`physmix`?I:E===`exam`?I.filter(e=>e.unitId===`french-y9-assessment`):E===`due`||E===`weak`||O===`all`?I:O?I.filter(e=>e.topicId===O):I.slice(0,1);
+ const reviewKey=mistakeBankSignature(e,N,E,I);reviewLoaded(!1);
+ if(dailyLocked&&canonicalTask==='y8-standard-b'&&assignment?.scienceStandardB===true){
+   H(true);
+   B([]);
+   setScienceLoad({key:scienceAssignmentKey,issue:null});
+   try{
+     const overlay=await loadScienceStandardBOverlay({dailyLocked,taskId:canonicalTask,assignment,subject:e,year:N,topicId:pinnedTopic,day:R,recovery:dailyParams.has('recover')});
+     if(t){B(overlay.items);setScienceLoad({key:scienceAssignmentKey,issue:overlay.issue});reviewLoaded(reviewKey);}
+   }finally{if(t)H(false)}
+   return;
+ }
+ if(F){B([]);return}if(e===`english`&&N===9&&!P){B([]);return}if(e===`english`&&!I.length){B(b(N));return}let n=E===`mistakes`?I:E===`y8vocab`?I:dailyLocked&&pinnedTopic?(I.some(t=>t.topicId===pinnedTopic)?I.filter(e=>e.topicId===pinnedTopic):[{topicId:pinnedTopic}]):E===`year8long`||E===`engmix`||E===`biomix`||E===`chemmix`||E===`physmix`?I:E===`exam`?I.filter(e=>e.unitId===`french-y9-assessment`):E===`due`||E===`weak`||O===`all`?I:O?I.filter(e=>e.topicId===O):I.slice(0,1);
  if(frenchRecovery){
    H(true);
    const target=Math.max(1,Number(assignment.target)-Number(assignment.progress||0));
@@ -142,7 +156,7 @@ const biologyFailureRef=(0,w.useRef)(null);
    biologyFailureRef.current=assignedLoadFailed?{key:biologyRecoveryKey,retry:retryBank}:null;
    setFailedBank(assignedLoadFailed?biologyRecoveryKey:'');
  }
- B(banks.filter(Boolean).flatMap(e=>h(e,{includePreview:!0})).filter(q=>!(/this Latin entry/i.test(String(q.prompt||``))&&!String(q.stimulus?.text||``).trim())));reviewLoaded(reviewKey)}finally{t&&H(!1)}}return n(),()=>{t=!1}},[e,N,O,E,F,P,pinnedTopic,I,frenchBankKey,biologyRecoveryKey,retryBank]);const recoverySize=(0,w.useRef)(recoveryPracticeSize(e,dailyParams,s.getState())).current,vocabSessionSeed=(0,w.useRef)(String(R)+":"+Math.random()+":"+Date.now()).current;const lockedRemainingRef=(0,w.useRef)({key:'',remaining:null});
+ B(banks.filter(Boolean).flatMap(e=>h(e,{includePreview:!0})).filter(q=>!(/this Latin entry/i.test(String(q.prompt||``))&&!String(q.stimulus?.text||``).trim())));reviewLoaded(reviewKey)}finally{t&&H(!1)}}return n(),()=>{t=!1}},[e,N,O,E,F,P,pinnedTopic,I,frenchBankKey,biologyRecoveryKey,retryBank,scienceAssignmentKey]);const recoverySize=(0,w.useRef)(recoveryPracticeSize(e,dailyParams,s.getState())).current,vocabSessionSeed=(0,w.useRef)(String(R)+":"+Math.random()+":"+Date.now()).current;const lockedRemainingRef=(0,w.useRef)({key:'',remaining:null});
 const remainingKey=[R,e,N,E,canonicalTask,assignment?.assignedTopic,assignment?.target,dailyParams.get('recover')||''].join(':');
 if(lockedRemainingRef.current.key!==remainingKey){
  const target=Math.max(0,Number(assignment?.target)||0);
@@ -251,6 +265,10 @@ const G=[{id:`quick`,label:`Quick 5`,hint:`Warm-up`},{id:`standard`,label:`Stand
   detail:`Available previous mistakes are assigned for revision.`
  })});
 },[E,dailyLocked,canonicalTask,V,loadedReview,I,z,assignment,A,R,e]);
+if(scienceAssignmentKey&&scienceLoad.key===scienceAssignmentKey&&scienceLoad.issue&&!V)
+ return (0,T.jsxs)(x,{className:'p-6 space-y-3',children:[
+   (0,T.jsx)('p',{role:'status',children:dailyParams.has('recover')?'This new Science Standard B assignment is not yet supported by Recovery. Your saved answers are kept.':'The assigned Science questions could not be verified or loaded. Your saved answers are kept.'}),
+   !dailyParams.has('recover')?(0,T.jsx)('button',{type:'button',className:'btn-primary',onClick:()=>reloadBank(value=>value+1),children:'Retry loading questions'}):null]});
 if(biologyRecoveryKey&&failedBank===biologyRecoveryKey)
  return (0,T.jsxs)(x,{className:'p-6',children:[
    (0,T.jsx)('p',{role:'status',children:V?'Loading your assigned Biology questions…':'The assigned Biology questions could not load. Your saved answers are kept.'}),
