@@ -4,7 +4,7 @@ import {
   V3_TASK_SPEC,V3_TARGET,V3_APPROVED,buildDailyV3,languageEvidence,
   chooseApprovedTopic,distinctApprovedConcepts,validateMathQuestion,mathsEvidence,V3_START_DATE
 } from '../assets/daily-tasks-v3-20261122.js';
-import {V3_RECOVERY_START} from '../assets/recovery-task-ledger-20261017.js';
+import {V3_RECOVERY_START,v3RecoveryUnavailable} from '../assets/recovery-task-ledger-20261017.js';
 
 const day='2026-12-06';
 
@@ -391,4 +391,14 @@ test('WebKit hydration cannot add empty shell tasks to the V3 archive',()=>{
  assert.deepEqual(mergeDailyRecordRow(archived,shell,day),archived);
  const earned={date:day,tasks:[{...shell.tasks[0],progress:1}]};
  assert.equal(mergeDailyRecordRow(original,earned,day).tasks.find(t=>t.id==='study-session').progress,1);
+});
+
+test('Recovery entry gate protects saved V3 and unopened V3 dates but preserves legacy assignments',()=>{
+ assert.equal(v3RecoveryUnavailable(undefined,'2026-12-05'),false);
+ assert.equal(v3RecoveryUnavailable(undefined,'2026-12-06'),true);
+ assert.equal(v3RecoveryUnavailable({tasks:[]},'2026-12-07'),true);
+ assert.equal(v3RecoveryUnavailable({tasks:old()},day),false);
+ assert.equal(v3RecoveryUnavailable({tasks:[{id:'french-vocab',dailyV3:true}]},day),true);
+ assert.equal(v3RecoveryUnavailable({tasks:[{id:'french-vocab',planVersion:3}]},day),true);
+ assert.equal(v3RecoveryUnavailable({},'bad-date'),true);
 });

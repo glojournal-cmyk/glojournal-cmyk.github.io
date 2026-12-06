@@ -1,7 +1,7 @@
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
 import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206a";
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a';
-import {canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
+import {v3RecoveryUnavailable,V3_RECOVERY_UNAVAILABLE_MESSAGE,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
@@ -45,6 +45,7 @@ function reconcileCompletedRecoveries(){
    const tasks=Array.isArray(existing?.tasks)&&existing.tasks.length
     ? existing.tasks : (source?.tasks||[]);
    if(!tasks.some(task=>task.id===id))continue;
+   if(v3RecoveryUnavailable({tasks},date))continue;
    if(tasks.some(task=>task.id===id&&(task.done||Number(task.progress)>=Number(task.target))))continue;
    const repaired=tasks.map(task=>task.id===id?{...task,progress:Number(task.target)||30,done:true,recovered:true}:task);
    const done=repaired.filter(task=>task.done||Number(task.target)>0&&Number(task.progress)>=Number(task.target)).length;
@@ -356,7 +357,7 @@ function mount(){
  const state=store.getState(),today=todayKey(),rows=recoveryRows(state);
  const dates=[dateAt(today,-1),dateAt(today,-2)];
  const byDate=Object.fromEntries(dates.map(date=>[date,eligibleRecoveryTasks(state,date,today)]));
- const signature=JSON.stringify([dates,rows,byDate]);
+ const signature=JSON.stringify([dates,rows,byDate,dates.map(date=>v3RecoveryUnavailable(state.dailyLog?.[date],date))]);
  if(host.dataset.signature===signature)return;
  const hadRendered=host.dataset.recoveryRendered==="1";
  const keptOpen=host.open;
@@ -427,6 +428,9 @@ function mount(){
  function showDate(){
    list.replaceChildren();const date=select.value;
    const existing=state.dailyLog?.[date];
+   if(v3RecoveryUnavailable(existing,date)){
+     const note=document.createElement('p');note.setAttribute('role','status');note.textContent=V3_RECOVERY_UNAVAILABLE_MESSAGE;list.append(note);return;
+   }
    if(!existing){
      const note=document.createElement('p');note.textContent='No saved daily assignment for this date. Create an alternative ten-task recovery plan; original personalised topics cannot be reconstructed.';
      list.append(note);
