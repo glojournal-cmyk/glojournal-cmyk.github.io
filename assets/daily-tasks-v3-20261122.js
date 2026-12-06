@@ -1,6 +1,6 @@
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {scienceStandardGroups} from './science-standard-b-runtime-20261206.js';
+import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
@@ -503,7 +503,8 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   if(year9Due)reserved.add(year9Due.entry.topicId);
   const weak=year9WeakTask(state,manifest.year9Standard,reserved,day)||passthrough('weakness-review');
   if(weak.assignedTopic)reserved.add(weak.assignedTopic);
-  const stdBPick=strictStdBPick||repeatApprovedPick(manifest.year9Standard,state,9,null,10,reserved,lastB);
+  const stdBPick=strictStdBPick||repeatApprovedPick(manifest.year9Standard,state,9,null,10,reserved,lastB)||
+    (productionManifest?reuseReleasedScienceGroups(manifest.year9Standard,state,10,reserved,lastB):null);
   const stdB=stdBPick?.entry, stdBGroups=stdBPick?.groups||[];
   const standardB=stdB?tagged({
     id:'y8-standard-b',title:'Standard B · Year 9 · '+(stdB.title||stdB.topicId),

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {SCIENCE_STANDARD_B_INDEX as index} from '../assets/science-standard-b-candidate-index-20261206.js';
 import {SCIENCE_STANDARD_B_PAYLOADS as payloads} from '../assets/science-standard-b-candidate-payloads-20261206.js';
 import {SCIENCE_STANDARD_B_RELEASE,RELEASED_SCIENCE_STANDARD_B,scienceReleaseEntries} from '../assets/science-standard-b-release-20261206.js';
-import {loadScienceStandardBOverlay,scienceStandardGroups} from '../assets/science-standard-b-runtime-20261206.js';
+import {loadScienceStandardBOverlay,scienceStandardGroups,reuseReleasedScienceGroups} from '../assets/science-standard-b-runtime-20261206.js';
 import {counterfactualScienceEntries,scienceCandidateManifest} from '../scripts/science-standard-b-preview-manifest-20261206.mjs';
 import {buildDailyV3,V3_APPROVED,v3ScopedQuestionEvidence} from '../assets/daily-tasks-v3-20261122.js';
 import {pinnedV3DailyPractice} from '../assets/daily-v3-pinned-practice-20261122.js';
@@ -101,4 +101,32 @@ test('365-day counterfactual supply audit; no repeated group within seven days, 
  }
  console.log('SCIENCE_STANDARD_B_SIMULATION '+JSON.stringify(results));
  assert.ok(results[0].full>0);assert.equal(results[0].full+results[0].blocked,365);
+});
+
+
+test('released Science shortage fallback preserves exact payloads, distinct families and same-day reservations',async()=>{
+ const state=base();
+ const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
+ assert.ok(entry);
+ state.seenCorrect=Object.fromEntries(entry.concepts.flatMap(g=>g.ids.map(id=>[id,1])));
+ assert.equal(scienceStandardGroups(entry,state,[entry],10).length,0);
+ const pick=reuseReleasedScienceGroups([entry],state);
+ assert.ok(pick);assert.equal(pick.groups.length,10);assert.equal(pick.reused,true);
+ const a={id:'y8-standard-b',dailyV3:true,planDate:state.today,target:10,progress:0,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,approvedQuestionIds:pick.groups.map(g=>g.ids[0]),approvedConceptByQuestion:Object.fromEntries(pick.groups.map(g=>[g.ids[0],g.conceptId]))};
+ const overlay=await loadScienceStandardBOverlay(opts(a));
+ assert.equal(overlay.issue,null);assert.deepEqual(overlay.items.map(q=>q.id),a.approvedQuestionIds);
+ const first=entry.concepts[0];
+ state.formalAttemptLog=[{day:state.today,formal:true,questionId:first.originalById?.[first.ids[0]]||first.ids[0],dailyTaskId:'another-task'}];
+ assert.equal(reuseReleasedScienceGroups([entry],state),null);
+ assert.equal(reuseReleasedScienceGroups([{...entry,releaseId:'unpublished'}],base()),null);
+ assert.equal(reuseReleasedScienceGroups([entry],base(),10,new Set([entry.topicId])),null);
+});
+test('production planner can use released Science after fresh and non-science pools are exhausted',()=>{
+ const state=base();
+ state.seenCorrect=Object.fromEntries(V3_APPROVED.year9Standard.flatMap(e=>e.concepts.flatMap(g=>g.ids.map(id=>[id,1]))));
+ state.formalAttemptLog=V3_APPROVED.year9Standard.filter(e=>!e.scienceStandardB).flatMap(e=>e.concepts.flatMap(g=>g.ids.map(id=>({day:state.today,formal:true,questionId:id,dailyTaskId:'other-task'}))));
+ const a=buildDailyV3(state).find(t=>t.id==='y8-standard-b');
+ assert.equal(a.scienceStandardB,true);assert.equal(a.approvedReuse,true);assert.equal(a.progress,0);
+ assert.equal(new Set(a.approvedQuestionIds).size,10);
+ assert.equal(new Set(Object.values(a.approvedConceptByQuestion)).size,10);
 });

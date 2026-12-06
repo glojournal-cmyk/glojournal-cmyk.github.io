@@ -38,6 +38,48 @@ export function scienceStandardGroups(entry,state,entries,quota=10,reserved=new 
   }
   return chosen.length===quota?chosen:[];
 }
+// Only the actual published release can use the parent-approved shortage fallback.
+// Keep the exact runtime payload pins, same-day alias/family reservations and
+// distinct session families. The usual seven-day rotation remains first choice.
+export function reuseReleasedScienceGroups(entries,state,quota=10,reserved=new Set(),last=new Map()){
+ const ctx=standardRotationContext(state);
+ if(!Number.isFinite(ctx.today))return null;
+ const families=new Map(),aliases=new Map();
+ for(const entry of RELEASED_SCIENCE_STANDARD_B)for(const g of entry.concepts||[]){
+  if(!families.has(g.conceptId))families.set(g.conceptId,new Set());
+  const ids=families.get(g.conceptId);
+  for(const id of g.ids||[]){ids.add(id);if(g.originalById?.[id])ids.add(g.originalById[id]);}
+  if(!aliases.has(g.sessionFamily||g.conceptId))aliases.set(g.sessionFamily||g.conceptId,new Set());
+  aliases.get(g.sessionFamily||g.conceptId).add(g.conceptId);
+ }
+ const choices=[];
+ for(const entry of entries||[]){
+  const published=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId===entry.topicId&&e.subject===entry.subject&&e.releaseId===entry.releaseId);
+  if(!published||entry.scienceStandardB!==true||entry.academicQA!=='approved'||entry.taughtVerified!==true||reserved.has(entry.topicId))continue;
+  const ranked=[];
+  for(const g of entry.concepts||[]){
+   const source=published.concepts.find(x=>x.conceptId===g.conceptId);
+   if(!source||JSON.stringify(source)!==JSON.stringify(g)||!g.ids?.length)continue;
+   const family=g.sessionFamily||g.conceptId;
+   const related=aliases.get(family)||new Set([g.conceptId]);
+   const ids=[...new Set([...related].flatMap(c=>[...(families.get(c)||[])]))];
+   if([...related].some(c=>ctx.reservedConcepts.has(c))||ids.some(id=>ctx.reservedIds.has(id)))continue;
+   const count=id=>Math.max(ctx.counts.get(id)||0,Number(state.seenCorrect?.[id])||0);
+   const ordered=[...g.ids].sort((a,b)=>Number(ctx.seen.has(a))-Number(ctx.seen.has(b))||count(a)-count(b)||a.localeCompare(b));
+   ranked.push({...g,ids:ordered,fresh:!ids.some(id=>ctx.seen.has(id)),attempts:ids.reduce((n,id)=>n+count(id),0),lastExposure:Math.max(...ids.map(id=>ctx.exposed.get(id)??-Infinity))});
+  }
+  ranked.sort((a,b)=>Number(b.fresh)-Number(a.fresh)||a.attempts-b.attempts||a.lastExposure-b.lastExposure||a.conceptId.localeCompare(b.conceptId));
+  const groups=[],usedFamilies=new Set(),usedIds=new Set();
+  for(const g of ranked){
+   const family=g.sessionFamily||g.conceptId;
+   if(usedFamilies.has(family)||g.ids.some(id=>usedIds.has(id)))continue;
+   groups.push(g);usedFamilies.add(family);for(const id of g.ids)usedIds.add(id);
+   if(groups.length===quota)break;
+  }
+  if(groups.length===quota)choices.push({entry,groups,reused:true,fresh:groups.filter(g=>g.fresh).length,attempts:groups.reduce((n,g)=>n+g.attempts,0)});
+ }
+ return choices.sort((a,b)=>b.fresh-a.fresh||a.attempts-b.attempts||(last.get(a.entry.topicId)||'').localeCompare(last.get(b.entry.topicId)||'')||a.entry.topicId.localeCompare(b.entry.topicId))[0]||null;
+}
 const fail=issue=>({applicable:true,items:[],required:10,issue});
 const sha=async q=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(q))))).map(n=>n.toString(16).padStart(2,'0')).join('');
 export async function loadScienceStandardBOverlay({dailyLocked,taskId,assignment,subject,year,topicId,day,recovery=false}={},entries=RELEASED_SCIENCE_STANDARD_B){
