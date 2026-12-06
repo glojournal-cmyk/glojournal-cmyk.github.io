@@ -3,9 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
-import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
-const standardKeys=new Map(['latin','french','y9'].flatMap(kind=>V3_ACADEMIC_WHITELIST[kind]
- .flatMap(topic=>topic.concepts.map(q=>[q.ids[0],q]))));
+import {V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+// Use the actual released academic manifest, including hash-pinned Science Standard B.
+const standardKeys=new Map([...V3_APPROVED.languageGrammar.latin,...V3_APPROVED.languageGrammar.french,...V3_APPROVED.year9Standard]
+ .filter(topic=>topic.academicQA==='approved'&&topic.taughtVerified===true)
+ .flatMap(topic=>topic.concepts.flatMap(q=>q.ids.map(id=>[topic.subject+'|'+topic.topicId+'|'+id,q]))));
 const root=process.cwd(), out='test-results/daily-v3-ipad';
 fs.mkdirSync(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -178,7 +180,7 @@ async function verifyStandardRotation(browser,events){
        const card=page.locator('[data-question-id]').first();
        for(let j=0;j<ids.length;j++){
          await card.waitFor();
-         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get(id);
+         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get((subject||task.assignedSubject)+'|'+(subject?lang.languageSplit[subject].topicId:task.assignedTopic)+'|'+id);
          assert.ok(ids.includes(id)&&approved&&!seen.has(id),day+' unexpected or repeated '+id);
          seen.add(id);
          if(approved.format==='mc_single'){
