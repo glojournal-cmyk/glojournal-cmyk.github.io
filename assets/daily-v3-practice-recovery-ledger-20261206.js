@@ -136,8 +136,11 @@ export function extendV3PracticeRecovery(input={}){
  if(!score.eligible)return score;
  if(score.complete)return fail('already-complete');
  if(!score.exhausted)return fail('finish-current-allocation-first');
- const all=read(storage),pinned=read(storage,V3_PINNED_RECOVERY_KEY);
- if(!all||!pinned)return fail('practice-plan-storage-unavailable');
+ const all=read(storage);
+ if(!all)return fail('practice-plan-storage-unavailable');
+ let reserved;
+ try{reserved=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})}
+ catch{return fail('practice-plan-reservation-unavailable')}
  const record=score.record,p=record.allocation;
  const topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===p.topicId&&t.subject===p.subject&&Number(t.year)===p.year);
  const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
@@ -150,9 +153,9 @@ export function extendV3PracticeRecovery(input={}){
  for(const t of others){
   for(const id of [...(t?.approvedQuestionIds||[]),...['latin','french'].flatMap(s=>t?.languageSplit?.[s]?.approvedQuestionIds||[])]){const c=byId.get(id);if(c)used.add(c)}
  }
- for(const other of [...Object.values(all),...Object.values(pinned)]){
-  if(!dayOk(other?.date)||Math.abs(age(other.date,date))>2)continue;
-  for(const q of other.allocation?.items||[]){const c=byId.get(q.questionId);if(c)used.add(c)}
+ for(const q of reserved){
+  used.add(q.conceptId);
+  const c=byId.get(q.questionId);if(c)used.add(c);
  }
  const missing=p.target-score.progress,extras=5-score.extraSubmitted;
  const available=topic.concepts.filter(g=>!used.has(g.conceptId));
@@ -163,6 +166,8 @@ export function extendV3PracticeRecovery(input={}){
  }));
  const next={...record,allocation:{...p,items:[...p.items,...additions]}};
  const verified=validate(next,input);if(!verified.eligible)return verified;
+ try{if(academicRecoveryReservationConflict(next.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
+ catch{return fail('practice-plan-reservation-unavailable')}
  const payload=JSON.stringify({...all,[key(date,taskId)]:next});
  try{storage.setItem(V3_PRACTICE_RECOVERY_KEY,payload);if(storage.getItem(V3_PRACTICE_RECOVERY_KEY)!==payload)return fail('practice-retry-write-not-verified')}
  catch{return fail('practice-retry-write-failed')}
