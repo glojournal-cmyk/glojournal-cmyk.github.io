@@ -63,6 +63,21 @@ function mergeTask(previous,incoming,date){
      JSON.stringify(left.approvedCorrectOptionByQuestion)===JSON.stringify(right.approvedCorrectOptionByQuestion);
    const progress=Math.min(10,Math.max(nonneg(original.progress),matching?nonneg(right.progress):0));
    const done=isDone(original)||Boolean(matching&&isDone(right));
+   // The independent dated-record vault can merge an older original score
+   // with a newly verified Recovery receipt. Preserve the proof as a unit,
+   // not merely its 10/10 counter. Otherwise a later reload sees a completed
+   // task without its Recovery identity and refuses to reconcile it.
+   const receipt=t=>t?.dailyV3===true&&t.planDate===date&&t.done===true&&
+     t.recovered===true&&t.v3RecoveryCompleted===true&&Number(t.progress)===10&&
+     Number(t.v3RecoveryExtraSubmitted)===5&&[9,10].includes(t.v3RecoveryMathsCorrect)&&
+     Number.isInteger(t.v3RecoveryOriginalCorrect)&&t.v3RecoveryOriginalCorrect>=0&&
+     Number.isInteger(t.v3RecoveryCorrect)&&t.v3RecoveryCorrect>=0&&
+     t.v3RecoveryOriginalCorrect+t.v3RecoveryCorrect===t.v3RecoveryMathsCorrect;
+   const proof=receipt(original)?original:matching&&receipt(right)?right:null;
+   if(proof)return {...original,target:10,progress:10,done:true,recovered:true,
+     v3RecoveryCompleted:true,v3RecoveryOriginalCorrect:proof.v3RecoveryOriginalCorrect,
+     v3RecoveryCorrect:proof.v3RecoveryCorrect,v3RecoveryExtraSubmitted:proof.v3RecoveryExtraSubmitted,
+     v3RecoveryMathsCorrect:proof.v3RecoveryMathsCorrect,detail:proof.detail};
    return {...original,target:10,progress,done};
  }
  const target=Math.max(1,nonneg(left.target),nonneg(right.target));
