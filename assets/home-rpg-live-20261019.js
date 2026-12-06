@@ -18,7 +18,7 @@ if (!window.__luxRpgLiveHome) {
     const css = document.createElement('link');
     css.id = 'lux-rpg-live-css';
     css.rel = 'stylesheet';
-    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1';
+    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261206';
     document.head.append(css);
   }
   const root = document.createElement('div');
@@ -441,7 +441,10 @@ if (!window.__luxRpgLiveHome) {
     panel.append(make('p','rpg-kicker-live',`RAISE YOUR SCHOLAR · ${progress.ready ? progress.count : '–'}/${progress.total || 10}`));
     panel.append(make('h1',null,"Today's quests"));
     if (progress.ready) {
-      for (const row of progress.rows) task(panel,row,/vocab/i.test(row.title) ? '⚑' : '▣');
+      for (const row of progress.rows) {
+        task(panel,row,/vocab/i.test(row.title) ? '⚑' : '▣');
+        panel.lastElementChild.setAttribute('data-daily-quest','true');
+      }
     } else {
       panel.append(make('p','rpg-loading-live',"Waiting for today's Daily Tasks…"));
       const link = make('a','rpg-open-study-live','Open Study →');link.href='/study';panel.append(link);
@@ -520,7 +523,12 @@ if (!window.__luxRpgLiveHome) {
       petLevels: pet.petLevels, petStage: pet.highestStage,
       greetingMessage, greetingCount
     });
-    if (root.isConnected && signature === lastRenderSignature) return;
+    if (root.isConnected && signature === lastRenderSignature) {
+      const image=root.querySelector('img.rpg-scholar-live');
+      // Safari can restore a decoded image without dispatching another load.
+      if(image?.complete&&image.naturalWidth>0)image.style.visibility='visible';
+      return;
+    }
     render(state);
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
@@ -542,7 +550,15 @@ if (!window.__luxRpgLiveHome) {
     if (event.key==='Escape' && gardenModal) { event.preventDefault();closeGardenModal(); }
   });
   window.addEventListener('lux:app-ready',()=>{ready=true;schedule();});
-  window.addEventListener('pageshow',schedule);
+  window.addEventListener('pageshow',()=>{
+    if(onHome()){
+      originalVisible=false;
+      lastRenderSignature='';
+      // A suspended animation frame may never run after iPad back-forward restore.
+      if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+      schedule();
+    }else schedule();
+  });
   window.addEventListener('storage',schedule);
   window.addEventListener('scholar:pet-changed',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();});

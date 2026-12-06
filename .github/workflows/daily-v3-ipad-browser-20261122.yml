@@ -1,5 +1,11 @@
 name: Daily V3 real-app iPad WebKit/Chromium QA
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-v3-ipad-browser-20261122.yml'
+      - 'tests/daily-v3-ipad-browser-20261122.mjs'
+      - 'assets/quiz-session-y8fix-20260920.js'
+      - 'assets/study._subject.practise-y8fix-20260920.js'
   push:
     branches: [feature/daily-tasks-v3-20261122]
     paths:
