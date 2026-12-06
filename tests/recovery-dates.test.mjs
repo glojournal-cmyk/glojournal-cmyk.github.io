@@ -827,3 +827,30 @@ test('full Recovery backup carries all four fixed plan maps and merges append-on
  assert.throws(()=>exportV3RecoveryPlans(storage));
  assert.throws(()=>stageV3RecoveryPlanRestore(storage,backup));
 });
+
+
+import {backupDailyPlanReady,assertFullProgressBackup} from '../assets/full-progress-backup-guard-20261023.js';
+import {prepareLatest30DayExport} from '../assets/latest-30-day-export-20261023.js';
+import {assessImport,mergeImportProgress} from '../assets/backup-import-safety-20261023.js';
+test('full V3 backup accepts eleven dated tasks and includes IndexedDB-only Recovery evidence without passing incomplete Maths',async()=>{
+ const today='2026-12-07',date='2026-12-06';
+ const ids=['french-vocab','latin-vocab','languages-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light','maths-daily'];
+ const daily=ids.map(id=>({id,planDate:today,dailyV3:true,target:id.includes('vocab')?30:10,progress:0,done:false}));
+ daily.at(-1).progress=10; // Progress alone does not pass Maths.
+ const live={today,daily,xp:100,dailyLog:{[today]:{date:today,tasks:daily,done:0,total:11,complete:false}},dailyCompleteAwarded:{},dailyVocabByDay:{},formalAttemptLog:[]};
+ const entry={questionId:'saved-recovery-only',attemptId:'maths-recovery:'+date+':saved-recovery-only',day:today,recoveryFor:date,
+  subject:'maths',year:9,dailyTaskId:'maths-daily',at:today+'T09:00:00Z',correct:true,formal:true,repair:false};
+ const before=JSON.stringify(live);
+ const payload=JSON.parse(await prepareLatest30DayExport(()=>live,()=>JSON.stringify({app:'lux-scholar-garden',state:live}),{storage:null,readJournal:async()=>[entry]}));
+ assert.equal(backupDailyPlanReady(payload.state),true);
+ assert.equal(assertFullProgressBackup(payload,live),true);
+ assert.equal(payload.state.daily.length,11);assert.equal(payload.state.daily.at(-1).done,false);
+ assert.equal(payload.recent30Days.days.at(-1).total,11);assert.equal(payload.recent30Days.days.at(-1).done,0);
+ assert.ok(payload.state.formalAttemptLog.some(e=>e.attemptId===entry.attemptId));
+ assert.equal(assessImport(payload,live).legacy,false);
+ assert.equal(JSON.stringify(live),before);
+ const old={...payload,state:{...live,daily:daily.slice(0,10).map(t=>({...t,dailyV3:false}))}};
+ const imported=mergeImportProgress(old,live,(a,b)=>({...b,...a}));
+ assert.equal(imported.backup.state.daily.length,11);
+ assert.equal(backupDailyPlanReady({...live,daily:daily.slice(0,10)}),false);
+});
