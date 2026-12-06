@@ -53,9 +53,13 @@ async function session(browser,name,goal){
     assert.equal(sixSeen,1);
     await page.getByText(goal+'/10 correct ·',{exact:false}).waitFor();
     assert.equal((await page.locator('#progress').innerText()).includes('Counted into'),goal>=9);
-    await page.locator('#switch-mode').click();
-    await page.waitForFunction(r=>window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion===r).length===10,release);
-    await page.reload();
+    // The link starts a full navigation. Wait for Home hydration before
+    // reloading; WebKit can interrupt an unfinished navigation otherwise.
+    await Promise.all([page.waitForURL(u=>u.pathname==='/'&&u.origin===new URL(url).origin,{waitUntil:'load'}),page.locator('#switch-mode').click()]);
+    await page.waitForFunction(r=>window.__luxAppReady===true&&window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion===r).length===10,release);
+    await page.waitForLoadState('networkidle');
+    await page.reload({waitUntil:'load'});
+    await page.waitForFunction(()=>window.__luxAppReady===true);
     await page.waitForFunction(({day,goal})=>{
       const s=window.__luxStore?.getState(),log=s?.dailyLog?.[day];
       return log?.tasks?.length>0&&s.formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily').length===10&&
