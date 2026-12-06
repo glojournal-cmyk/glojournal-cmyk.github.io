@@ -51,7 +51,8 @@ export function readJournal(name,table){
 }
 export async function captureFullProgress(storage=localStorage,read=readJournal){
  const raw=storage.getItem(MAIN),native=JSON.parse(raw||"null"),state=native?.state;
- if(!record(state)||!Number.isFinite(state.xp)||!Array.isArray(state.daily))throw Error("No validated current progress");
+ if(!record(state)||!Number.isFinite(state.xp)||state.xp<0||!Array.isArray(state.daily))throw Error("No validated current progress");
+ if(!(state.xp>0||state.formalAttemptLog?.length||state.studyDays?.length||state.history?.length||state.daily.some(t=>Number(t.progress)>0)))throw Error("No established learner progress; recover existing backup before uploading a blank device");
  const linked=captureLinked(storage);
  const journalEntries=await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}]));
  if(storage.getItem(MAIN)!==raw||JSON.stringify(captureLinked(storage))!==JSON.stringify(linked))throw Error("Progress changed during checkpoint; retry");
@@ -64,6 +65,13 @@ export function regressionReasons(previous,current){
   if(Number(b[key]||0)<Number(a[key]||0))issues.push(key+" decreased");
  for(const key of ["unlockedOutfits","unlockedScenes","collectibles","medals"])
   if((a[key]||[]).some(x=>!(b[key]||[]).includes(x)))issues.push(key+" lost earned items");
+ const taskIdentity=t=>JSON.stringify([t?.id,t?.target,t?.assignedSubject||"",t?.assignedTopic||"",t?.assignedYear||"",t?.reviewTopic||"",t?.focusTopic||"",t?.planVersion||""]);
+ const checkTasks=(oldRow,newRow,label)=>{
+  const next=new Map((newRow?.tasks||[]).map(t=>[taskIdentity(t),t]));
+  for(const t of oldRow?.tasks||[]){if(!(Number(t.progress)>0||t.done===true))continue;const u=next.get(taskIdentity(t));if(!u||Number(u.progress||0)<Number(t.progress||0)||(t.done===true&&u.done!==true&&Number(u.progress||0)<Number(u.target||0)))issues.push("Daily assignment evidence decreased: "+label)}
+ };
+ if(a.today&&a.today===b.today)checkTasks({tasks:a.daily},{tasks:b.daily},a.today);
+ for(const [day,row] of Object.entries(a.dailyLog||{}))checkTasks(row,b.dailyLog?.[day],day);
  for(const [day,done] of Object.entries(a.dailyCompleteAwarded||{}))
   if(done===true&&b.dailyCompleteAwarded?.[day]!==true)issues.push("Completion receipt missing: "+day);
  const old=previous.linkedStorage||{},next=current.linkedStorage||{};
