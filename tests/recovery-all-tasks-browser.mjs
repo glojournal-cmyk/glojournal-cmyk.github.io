@@ -156,9 +156,20 @@ async function checkPinnedV3Recovery(browser,engine){
   for(let i=0;i<fixture.ids.length;i++){
    const id=fixture.ids[i],q=bank.get(id);
    assert.ok(q?.answer?.accepted?.length,id+" has a real checked answer");
-   await question().waitFor({state:"visible",timeout:30000});
-   assert.equal(await question().getAttribute("data-question-id"),id,"exact persisted question order");
-   await page.getByLabel("Your answer",{exact:true}).fill(q.answer.accepted[0]);
+   try{
+    await question().waitFor({state:"visible",timeout:30000});
+    assert.equal(await question().getAttribute("data-question-id"),id,"exact persisted question order");
+    if(q.stimulus?.image){
+     const image=question().locator('img');
+     assert.equal(await image.getAttribute('src'),q.stimulus.image);
+     await page.waitForFunction(()=>{const img=document.querySelector('.lux-practice-view [data-question-id] img');return img?.complete&&img.naturalWidth>0;});
+     console.log("RECOVERY_APPROVED_DIAGRAM_PASS",engine.name(),id);
+    }
+    await page.getByLabel("Your answer",{exact:true}).fill(q.answer.accepted[0]);
+   }catch(error){
+    console.error('PINNED_V3_CARD_FAILURE',JSON.stringify({engine:engine.name(),index:i,id,stimulus:q.stimulus,url:page.url(),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,4000),errors}));
+    throw error;
+   }
    await page.getByRole("button",{name:"Check answer",exact:true}).click();
    await page.getByText("Well done!",{exact:true}).waitFor({state:"visible",timeout:30000});
    const credit=await page.evaluate(({date,taskId})=>{
