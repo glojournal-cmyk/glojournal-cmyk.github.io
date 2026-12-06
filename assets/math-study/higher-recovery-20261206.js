@@ -1,0 +1,124 @@
+// Recovery of the released Higher Maths rotation only. No held V3.1
+// source questions, grade changes, fresh Daily credits or reward awards.
+import {assignment,releaseForDay,schoolDay} from './higher-daily-20261125.js?v=word-papers-20261206';
+import {evaluateV3MathsRecovery} from '../daily-v3-recovery-evidence-candidate.js';
+export const MATHS_RECOVERY_KEY='lux-v3-maths-recovery-plans-v1';
+const fail=reason=>({eligible:false,reason,complete:false});
+const dateAt=(day,n)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+const dayOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&dateAt(d,0)===d;
+const age=(a,b)=>dayOk(a)&&dayOk(b)?(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000:NaN;
+const atDay=at=>typeof at==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(at)&&Number.isFinite(Date.parse(at))?schoolDay(new Date(at)):null;
+const proof=({state,date,today})=>evaluateV3MathsRecovery({state,date,today,releasedAssignment:assignment(date),releaseId:releaseForDay(date)});
+export const mathsRecoveryHref=date=>'/study/maths/higher-practice/?daily=1&recover='+encodeURIComponent(date)+'&v3recovery=1';
+function read(storage){
+ try{const raw=storage.getItem(MATHS_RECOVERY_KEY),data=raw===null?{}:JSON.parse(raw);return data&&typeof data==='object'&&!Array.isArray(data)?data:null}catch{return null}
+}
+const copy=x=>JSON.parse(JSON.stringify(x));
+// Five extra questions must come from already released earlier sets, not
+// tomorrow's assessment. Use the same release and exact published keys.
+// At a release boundary with insufficient eligible supply, hold Recovery.
+function extraPool(date,today){
+ const release=releaseForDay(date),reserved=new Set([...assignment(date),...assignment(today),...assignment(dateAt(today,1)),...assignment(dateAt(today,2))].map(([id])=>id));
+ const found=new Map();
+ for(let back=1;back<=35;back++){
+  const d=dateAt(date,-back);
+  if(releaseForDay(d)!==release)continue;
+  for(const [id,key] of assignment(d))if(!reserved.has(id)&&!found.has(id))found.set(id,{questionId:id,key,sourceDate:d});
+ }
+ return found;
+}
+function validate(record,input){
+ try{
+  const {state,date,today}=input,original=proof({...input,state:{...state,formalAttemptLog:(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor)}});
+  if(!original.eligible)return original;
+  if(!record||record.version!==1||record.date!==date||record.releaseId!==releaseForDay(date)||
+   ![1,2].includes(age(record.createdOn,date))||record.createdOn>today||atDay(record.createdAt)!==record.createdOn||
+   JSON.stringify(record.assignment)!==JSON.stringify(assignment(date))||
+   JSON.stringify(record.originalQuestionIds)!==JSON.stringify(original.originalQuestionIds)||
+   record.originalCorrect!==original.originalCorrect||
+   !Array.isArray(record.extra)||record.extra.length!==5)return fail('invalid-saved-maths-plan');
+  const pool=extraPool(date,record.createdOn),seen=new Set();
+  for(const q of record.extra){
+   const p=pool.get(q?.questionId);
+   if(!p||p.key!==q.key||p.sourceDate!==q.sourceDate||seen.has(q.questionId))return fail('invalid-saved-maths-extra');
+   seen.add(q.questionId);
+  }
+  return {eligible:true,record:copy(record)};
+ }catch{return fail('invalid-saved-maths-plan')}
+}
+export function prepareMathsRecovery(input={}){
+ const {state={},date,today,storage,now}=input;
+ if(![1,2].includes(age(today,date))||atDay(now)!==today)return fail('outside-window');
+ const all=read(storage);if(!all)return fail('maths-plan-storage-unavailable');
+ if(Object.hasOwn(all,date))return validate(all[date],input);
+ const p=proof(input);if(!p.eligible)return p;
+ if(p.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
+ if(p.originalSubmitted===10||p.originalSubmitted-p.originalCorrect>1)return fail('original-first-attempt-cannot-pass');
+ if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date&&e.dailyTaskId==='maths-daily'))return fail('existing-recovery-requires-saved-plan');
+ const used=new Set((state.formalAttemptLog||[]).filter(e=>e?.subject==='maths'&&e.day>=date&&e.day<=today).map(e=>e.questionId));
+ for(const plan of Object.values(all)){
+  if(!dayOk(plan?.date)||Math.abs(age(plan.date,date))>2)continue;
+  for(const q of plan.extra||[])used.add(q.questionId);
+ }
+ const extra=[...extraPool(date,today).values()].filter(q=>!used.has(q.questionId)).slice(0,5);
+ if(extra.length!==5)return fail('insufficient-five-released-maths-extras');
+ const record={version:1,date,createdOn:today,createdAt:now,releaseId:releaseForDay(date),assignment:assignment(date),
+  originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra};
+ const checked=validate(record,input);if(!checked.eligible)return checked;
+ const payload=JSON.stringify({...all,[date]:record});
+ try{storage.setItem(MATHS_RECOVERY_KEY,payload);if(storage.getItem(MATHS_RECOVERY_KEY)!==payload)return fail('maths-plan-write-not-verified')}
+ catch{return fail('maths-plan-write-failed')}
+ return checked;
+}
+export function scoreMathsRecovery(input={}){
+ const {state={},date,today,storage}=input;
+ if(![1,2].includes(age(today,date)))return fail('outside-window');
+ const all=read(storage);if(!all)return fail('maths-plan-storage-unavailable');
+ const checked=validate(all[date],input);if(!checked.eligible)return checked;
+ const record=checked.record,p=proof(input);if(!p.eligible)return p;
+ const extra=new Map(record.extra.map(q=>[q.questionId,q])),first=new Map(),conflicts=new Set();
+ for(const e of state.formalAttemptLog||[]){
+  const q=extra.get(e?.questionId);
+  if(!q||e.subject!=='maths'||e.formal!==true||![1,2].includes(age(e.day,date))||e.day>today||
+   atDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
+  if(e.dailyTaskId!=='maths-daily'||e.recoveryFor!==date){conflicts.add(q.questionId);continue}
+  if(e.attemptId!==['maths-recovery-extra',date,q.questionId].join(':')||
+   e.year!==9||e.bankVersion!==record.releaseId||e.repair!==false||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false||
+   !/^[A-F]$/.test(e.selectedOptionId)||e.correct!==(e.selectedOptionId===q.key))continue;
+  const time=Date.parse(e.at),prior=first.get(q.questionId);
+  if(!prior||time<prior.time)first.set(q.questionId,{time,choice:e.selectedOptionId});
+  else if(time===prior.time&&prior.choice!==e.selectedOptionId)first.set(q.questionId,{time,choice:null});
+ }
+ for(const id of conflicts)first.delete(id);
+ const extraSubmitted=[...first.values()].filter(q=>q.choice!==null).length;
+ const remainingOriginal=p.remainingQuestionIds.map(id=>({questionId:id,key:record.assignment.find(q=>q[0]===id)[1],purpose:'original'}));
+ const remainingExtra=record.extra.filter(q=>!first.has(q.questionId)).map(q=>({...q,purpose:'extra'}));
+ return {...p,record,extraSubmitted,remainingItems:[...remainingOriginal,...remainingExtra],complete:p.complete&&extraSubmitted===5,
+  exhausted:remainingOriginal.length+remainingExtra.length===0&&!(p.complete&&extraSubmitted===5)};
+}
+export function mathsRecoveryAnswer(input,questionId,choice,now){
+ const score=scoreMathsRecovery(input),q=score.remainingItems?.[0];
+ if(!score.eligible||!q||q.questionId!==questionId||!['A','B','C','D','E','F'].includes(choice)||
+   atDay(now)!==input.today||Date.parse(now)<Date.parse(score.record.createdAt))throw Error('Recovery answer or date no longer valid');
+ return {attemptId:[q.purpose==='extra'?'maths-recovery-extra':'maths-recovery',input.date,questionId].join(':'),
+  questionId,selectedOptionId:choice,correct:choice===q.key,at:now,day:input.today,subject:'maths',year:9,dailyTaskId:'maths-daily',
+  bankVersion:score.record.releaseId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,recoveryFor:input.date};
+}
+export function reconcileMathsRecoveryHistory({state={},history=state.dailyLog,today,storage}={}){
+ if(!dayOk(today)||!history)return history;
+ const all=read(storage);if(!all)return history;
+ let next=history;
+ for(const date of Object.keys(all)){
+  if(!dayOk(date)||age(today,date)<1)continue;
+  const row=next[date],task=row?.tasks?.find(t=>t.id==='maths-daily');
+  if(!task||task.done===true)continue;
+  const last=dateAt(date,2),result=scoreMathsRecovery({state:{...state,dailyLog:next},date,today:today<last?today:last,storage});
+  if(!result.eligible||!result.complete)continue;
+  const tasks=row.tasks.map(t=>t.id==='maths-daily'?{...t,progress:10,done:true,recovered:true,v3RecoveryCompleted:true,
+   v3RecoveryOriginalCorrect:result.originalCorrect,v3RecoveryCorrect:result.correct-result.originalCorrect,
+   v3RecoveryExtraSubmitted:5,v3RecoveryMathsCorrect:result.correct,detail:result.correct+'/10 first answers correct · recovered on original date'}:t);
+  const done=tasks.filter(t=>!t.supplyBlocked&&(t.id==='maths-daily'?t.done===true:t.done===true||Number(t.target)>0&&Number(t.progress)>=Number(t.target))).length;
+  next={...next,[date]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
+ }
+ return next;
+}
