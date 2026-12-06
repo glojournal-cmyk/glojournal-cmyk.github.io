@@ -393,3 +393,11 @@ test('V3 dated record restores its pinned plan after stale V2 hydration',()=>{
  assert.ok(restored.every(t=>t.dailyV3===true&&t.planDate===day));
  assert.deepEqual(restored.find(t=>t.id==='languages-standard').languageSplit,original.find(t=>t.id==='languages-standard').languageSplit);
 });
+
+ test('incompatible V2 and V3 history cannot union task IDs or transfer vocabulary credit',()=>{
+ const v2={date:day,tasks:old()};
+ v2.tasks[0].progress=12;
+ const v3={date:day,tasks:buildDailyV3(state(),old())};
+ assert.deepEqual(mergeDailyRecordRow(v2,v3,day),v2);
+ assert.deepEqual(mergeDailyRecordRow(v3,v2,day),v3);
+});
