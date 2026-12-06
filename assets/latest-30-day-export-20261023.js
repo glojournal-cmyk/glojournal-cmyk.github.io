@@ -141,7 +141,7 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
  for(let attempt=0;attempt<3;attempt++){
   const live=getState();
   if(!object(live)||!dayValid(live.today)||!backupDailyPlanReady(live))
-   throw Error("Full 30-day export unavailable: today's complete Daily plan is not ready.");
+   throw Error("Full 30-day export unavailable: today's ten Daily Tasks (V2) or eleven dated Daily Tasks (V3) are not ready.");
   if(options.isHydrated?.()===false)
    throw Error("Learning progress is still loading. Export was not started.");
   const before=snapshotKey(live);
