@@ -2,6 +2,7 @@
 // enabled question or a capacity certificate as independent Academic QA.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js';
 export const approvedPracticeRecoveryTopics=Object.freeze([
  ...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9
 ]);
@@ -46,10 +47,20 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
  const usedConcepts=new Set(used.map(g=>g.conceptId));
  const supply=topic.concepts.filter(g=>!usedConcepts.has(g.conceptId));
  const missing=Number(task.target)-proof.originalCorrect;
- if(supply.length<missing)return fail('insufficient-approved-credit-supply');
- if(supply.length<missing+5)return fail('insufficient-five-extra-items');
- const items=supply.slice(0,missing+5).map((g,i)=>({questionId:g.ids[0],conceptId:g.conceptId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
- return {eligible:true,reason:'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
+ const attemptCount=new Map();
+ for(const e of journal){
+  if(e?.formal!==true||e.repair===true||e.subject!==topic.subject||e.topicId!==topic.topicId)continue;
+  const concept=byId.get(baseId(e.questionId));
+  if(concept)attemptCount.set(concept,(attemptCount.get(concept)||0)+1);
+ }
+ const candidates=topic.concepts.map(g=>({
+  questionId:g.ids[0],conceptId:g.conceptId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,
+  attempts:(usedConcepts.has(g.conceptId)?100000:0)+(attemptCount.get(g.conceptId)||0)
+ }));
+ const slots=allocateApprovedSlots(candidates,missing+5);
+ if(!slots)return fail('insufficient-approved-concepts');
+ const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated,presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
+ return {eligible:true,reason:slots.some(g=>g.repeated)?'approved-repetition':'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
   target:Number(task.target),originalCorrect:proof.originalCorrect,remainingCredit:missing,extraItems:5,items,
   originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};
 }

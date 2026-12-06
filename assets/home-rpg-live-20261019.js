@@ -132,7 +132,7 @@ if (!window.__luxRpgLiveHome) {
     // Recovery was paused during the iPad memory emergency, so a DOM-only
     // poll reported "no tasks" even when the feature had never been loaded.
     // Import on demand: no background Recovery observer on ordinary Home.
-    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206c')
+    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d')
       .then(module => {
         if (gardenModal !== 'recovery' || !onHome()) return;
         module.mountRecoveryPanel();
@@ -419,7 +419,7 @@ if (!window.__luxRpgLiveHome) {
     if (scholar.getAttribute('data-outfit-source') !== desiredScholarArt) {
       delete scholar.dataset.fallbackArt;
       scholar.dataset.outfitSource = desiredScholarArt;
-      scholar.style.visibility = 'hidden';
+      scholar.style.visibility = 'visible';
       scholar.src = desiredScholarArt;
       if (scholar.complete && scholar.naturalWidth > 0) scholar.style.visibility = 'visible';
     }
@@ -520,7 +520,12 @@ if (!window.__luxRpgLiveHome) {
       petLevels: pet.petLevels, petStage: pet.highestStage,
       greetingMessage, greetingCount
     });
-    if (root.isConnected && signature === lastRenderSignature) return;
+    if (root.isConnected && signature === lastRenderSignature &&
+        document.documentElement.classList.contains('lux-rpg-live-active')) {
+      const img=root.querySelector('img.rpg-scholar-live');
+      if(img?.complete && img.naturalWidth>0) img.style.visibility='visible';
+      if(img && (!img.complete || img.naturalWidth>0))return;
+    }
     render(state);
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
@@ -542,7 +547,11 @@ if (!window.__luxRpgLiveHome) {
     if (event.key==='Escape' && gardenModal) { event.preventDefault();closeGardenModal(); }
   });
   window.addEventListener('lux:app-ready',()=>{ready=true;schedule();});
-  window.addEventListener('pageshow',schedule);
+  window.addEventListener('pageshow',event=>{
+    if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+    if(onHome()&&event.persisted){lastRenderSignature='';}
+    schedule();
+  });
   window.addEventListener('storage',schedule);
   window.addEventListener('scholar:pet-changed',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();});

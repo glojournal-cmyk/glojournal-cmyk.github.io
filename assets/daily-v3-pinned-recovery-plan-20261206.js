@@ -3,6 +3,7 @@
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js';
 const MANIFEST={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const baseId=id=>String(id||'').split('@')[0];
@@ -53,30 +54,29 @@ export function planPinnedV3Recovery({state={},date,today,taskId}={}){
   const needed=part.target-correct;
   // Prefer untouched original pins, then new approved concepts in the same topic.
   const priority=new Map(part.ids.map((id,i)=>[id,i]));
-  const pool=entry.concepts.flatMap(group=>{
-   if(first.has(group.conceptId)||reservedConcepts.has(group.conceptId)||
-      group.ids.some(id=>attempted.has(id)||reservedIds.has(id)))return [];
-   const id=group.ids.find(id=>priority.has(id))||group.ids[0];
-   return [{questionId:id,conceptId:group.conceptId,subject:part.subject,year:part.year,topicId:part.topicId}];
-  }).sort((a,b)=>(priority.get(a.questionId)??Infinity)-(priority.get(b.questionId)??Infinity)||
-    a.conceptId.localeCompare(b.conceptId));
-  if(pool.length<needed)return stop('insufficient-approved-credit-supply');
+  const pool=entry.concepts.map(group=>{
+   const id=group.ids.find(x=>priority.has(x))||group.ids[0];
+   const reserved=first.has(group.conceptId)||reservedConcepts.has(group.conceptId)||group.ids.some(x=>attempted.has(x)||reservedIds.has(x));
+   return {questionId:id,conceptId:group.conceptId,subject:part.subject,year:part.year,topicId:part.topicId,attempts:reserved?100000:priority.get(id)??0};
+  });
+  if(!pool.length)return stop('insufficient-approved-credit-supply');
   pools.push({part,correct,needed,pool});
  }
  if(pools.reduce((sum,p)=>sum+p.correct,0)!==proof.originalCorrect)return stop('historical-evidence-mismatch');
+ const chosen=[];
  const take=(p,purpose)=>{
-  while(p.pool.length){
-   const q=p.pool.shift();
-   if(used.has(q.conceptId)||items.some(i=>i.questionId===q.questionId))continue;
-   used.add(q.conceptId);items.push({...q,purpose});return true;
-  }
-  return false;
+  const slots=allocateApprovedSlots(p.pool.map(q=>({...q,attempts:(q.attempts||0)+chosen.filter(id=>id===q.questionId).length*1000})),1);
+  if(!slots)return false;
+  const q=slots[0];
+  const seen=chosen.filter(id=>id===q.questionId).length+1;
+  chosen.push(q.questionId);
+  items.push({questionId:q.questionId,conceptId:q.conceptId,subject:q.subject,year:q.year,topicId:q.topicId,purpose,repeated:seen>1,presentation:seen,slotId:seen===1?q.questionId:q.questionId+'#'+seen});
+  return true;
  };
- for(const p of pools)for(let i=0;i<p.needed;i++)if(!take(p,'missing-credit'))return stop('insufficient-distinct-credit-supply');
+ for(const p of pools)for(let i=0;i<p.needed;i++)if(!take(p,'missing-credit'))return stop('insufficient-approved-credit-supply');
  for(let i=0;i<V3_RECOVERY_EXTRA_ITEMS;i++){
-  // Prefer alternating language parts, then the other assigned part if depleted.
-  const choices=pools.map((_,j)=>pools[(i+j)%pools.length]);
-  if(!choices.some(p=>take(p,'extra-practice')))return stop('insufficient-five-extra-items');
+  const choices=pools.map((_,j)=>pools[(i+j)%pools.length]).filter(p=>p.pool.length);
+  if(!choices.some(p=>take(p,'extra-practice')))return stop('insufficient-approved-concepts');
  }
  return {eligible:true,reason:'allocation-only',date,today,taskId,originalCorrect:proof.originalCorrect,
    remainingCredit:10-proof.originalCorrect,extraItems:V3_RECOVERY_EXTRA_ITEMS,

@@ -3,8 +3,8 @@
   "buildDate": "2026-11-16",
   "totals": {
     "topics": 282,
-    "questions": 16748,
-    "enabled": 15605,
+    "questions": 16778,
+    "enabled": 15635,
     "preview": 266,
     "disabled": 877
   },
@@ -85,10 +85,10 @@
       "subject": "chemistry",
       "year": 9,
       "topics": 17,
-      "enabled": 1229,
+      "enabled": 1259,
       "preview": 10,
       "disabled": 0,
-      "questions": 1239
+      "questions": 1269
     },
     {
       "subject": "physics",
@@ -4427,8 +4427,8 @@
       "topicId": "chem-y9-c3",
       "title": "Separation techniques — filtration and distillation",
       "status": "enabled",
-      "questions": 91,
-      "enabled": 81,
+      "questions": 101,
+      "enabled": 91,
       "preview": 10,
       "disabled": 0,
       "formats": {
@@ -4436,7 +4436,7 @@
         "typed_exact": 8,
         "spelling_restore": 10,
         "mark_points": 40,
-        "typed_short": 5,
+        "typed_short": 15,
         "matching": 3,
         "diagram_label": 1,
         "extended_response": 3
@@ -4444,7 +4444,7 @@
       "gated": false,
       "unitId": "chemistry-y9-u02",
       "unitName": "Unit 2",
-      "diagramQuestions": 2
+      "diagramQuestions": 4
     },
     {
       "subject": "chemistry",
@@ -4480,8 +4480,8 @@
       "topicId": "chem-y9-c5",
       "title": "Atomic structure, isotopes and electron arrangement",
       "status": "enabled",
-      "questions": 78,
-      "enabled": 78,
+      "questions": 88,
+      "enabled": 88,
       "preview": 0,
       "disabled": 0,
       "formats": {
@@ -4489,14 +4489,14 @@
         "typed_exact": 8,
         "spelling_restore": 12,
         "mark_points": 14,
-        "typed_short": 15,
+        "typed_short": 25,
         "matching": 4,
         "diagram_label": 1
       },
       "gated": false,
       "unitId": "chemistry-y9-u03",
       "unitName": "Unit 3",
-      "diagramQuestions": 1
+      "diagramQuestions": 6
     },
     {
       "subject": "chemistry",
@@ -4504,8 +4504,8 @@
       "topicId": "chem-y9-c6",
       "title": "Development of the atomic model and peer review",
       "status": "enabled",
-      "questions": 64,
-      "enabled": 64,
+      "questions": 74,
+      "enabled": 74,
       "preview": 0,
       "disabled": 0,
       "formats": {
@@ -4513,7 +4513,7 @@
         "typed_exact": 9,
         "spelling_restore": 10,
         "mark_points": 12,
-        "typed_short": 1,
+        "typed_short": 11,
         "matching": 2,
         "word_tiles": 1,
         "diagram_label": 1
@@ -4521,7 +4521,7 @@
       "gated": false,
       "unitId": "chemistry-y9-u03",
       "unitName": "Unit 3",
-      "diagramQuestions": 1
+      "diagramQuestions": 7
     },
     {
       "subject": "chemistry",

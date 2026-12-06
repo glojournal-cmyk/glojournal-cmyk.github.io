@@ -10,7 +10,7 @@ export function vocabRecoverySession(input){
  if(!['latin','french'].includes(subject)||search!=='?'+vocabRecoveryHref(date,subject).split('?')[1])return {eligible:false,reason:'invalid-vocab-recovery-route'};
  const score=scoreV3VocabRecovery(input);
  if(!score.eligible)return score;
- const next=score.record.items.find(q=>score.remainingItems.includes(q.questionId));
+ const next=score.record.items.find(q=>score.remainingItems.includes(q.slotId||q.questionId));
  if(!next)return {...score,finished:true};
  const row=pool.find(p=>p.questionId===next.questionId&&p.concept===next.concept&&p.topicId===next.topicId&&p.year===next.year);
  const q=row?.question;
@@ -29,8 +29,8 @@ export async function submitV3VocabRecovery({store,storage,date,today,subject,se
  let mark;
  try{mark=markQuestion(q,answer,subject,{})}catch{return fail('marking-failed')}
  if(typeof mark?.ok!=='boolean')return fail('invalid-mark');
- const taskId=subject+'-vocab',attemptId=['v3-pinned-recovery',date,taskId,q.id].join(':');
- const proposed={at:now,day:today,attemptId,questionId:q.id,correct:mark.ok,subject,year:pin.year,
+ const taskId=subject+'-vocab',slot=pin.slotId&&pin.slotId!==q.id?pin.slotId:q.id,attemptId=['v3-pinned-recovery',date,taskId,slot].join(':');
+ const proposed={at:now,day:today,attemptId,questionId:q.id,...(slot===q.id?{}:{slotId:slot}),correct:mark.ok,subject,year:pin.year,
   topicId:pin.topicId,vocabConcept:pin.concept,format:q.format,mode:'y8vocab',dailyTaskId:taskId,recoveryFor:date,
   formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false};
  let saved;

@@ -1,7 +1,7 @@
 // Opt-in per-device automatic encrypted backups. No secrets ship in static code.
 // Browser-stored credentials are readable to scripts on this origin: protect the origin.
-import {encryptProgress,decryptProgress,uploadEncrypted,verifyUploadedBackup} from './cloud-backup-client-20261022.js?v=20261206-protection';
-import {captureFullProgress,protectCheckpoint,verifyCheckpoint,startLocalProtection} from './permanent-progress-protection-20261206.js?v=1';
+import {encryptProgress,decryptProgress,uploadEncrypted,verifyUploadedBackup,readBackEncrypted} from './cloud-backup-client-20261022.js?v=20261206-protection';
+import {captureFullProgress,protectCheckpoint,verifyCheckpoint,startLocalProtection} from './permanent-progress-protection-20261206.js?v=2';
 const DB='gloria-cloud-backup-device-v1', STORE='settings';
 const INTERVAL=24*60*60*1000, RETRY=30*60*1000;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -47,14 +47,20 @@ export async function enrollAutoBackup(token,passphrase){
  const envelope=await encryptVerifiedProgress(source,passphrase);
  const receipt=await uploadEncrypted(envelope,token);
  await verifyUploadedBackup(receipt,token,passphrase,source);
- await setting('device',{token,passphrase,lastSuccess:Date.now(),digest:receipt.digest,protectionVersion:1},true);
+ await setting('device',{token,passphrase,lastSuccess:Date.now(),digest:receipt.digest,protectionVersion:2},true);
  await setting('lastError',null,true);
  return receipt;
 }
 export async function disableAutoBackup(){await setting('device',null,true);return true;}
 export async function backupStatus(){
  const config=await setting('device');
- return {enabled:!!(config?.token&&config?.passphrase),lastSuccess:config?.lastSuccess||null,nextDue:config?.lastSuccess?config.lastSuccess+INTERVAL:null,fullVerified:config?.protectionVersion===1,lastError:(await setting('lastError'))||null};
+ return {enabled:!!(config?.token&&config?.passphrase),lastSuccess:config?.lastSuccess||null,nextDue:config?.lastSuccess?config.lastSuccess+INTERVAL:null,fullVerified:config?.protectionVersion===2,lastError:(await setting('lastError'))||null};
+}
+export async function readEnrolledCloudCheckpoint(){
+ const config=await setting("device");
+ if(!config?.token||!config?.passphrase)throw Error("Private cloud backup is not enabled on this browser");
+ const {envelope}=await readBackEncrypted(config.token);
+ return decryptProgress(envelope,config.passphrase);
 }
 let running=null;
 export async function runAutoBackup(now=Date.now()){
@@ -63,7 +69,7 @@ export async function runAutoBackup(now=Date.now()){
   const config=await setting('device');
   if(!config?.token||!config?.passphrase)return {status:'not-enrolled'};
   const lastAttempt=Number(await setting('lastAttempt'))||0;
-  if(now-lastAttempt<RETRY||(config.protectionVersion===1&&now-Number(config.lastSuccess||0)<INTERVAL))return {status:'not-due'};
+  if(now-lastAttempt<RETRY||(config.protectionVersion===2&&now-Number(config.lastSuccess||0)<INTERVAL))return {status:'not-due'};
   await setting('lastAttempt',now,true);
   const progress=await readSettledProgress();
   const envelope=await encryptVerifiedProgress(progress,config.passphrase);
@@ -72,7 +78,7 @@ export async function runAutoBackup(now=Date.now()){
   // If enrollment disabled during upload, never silently re-enable it.
   const current=await setting('device');
   if(current?.token===config.token&&current?.passphrase===config.passphrase){
-   await setting('device',{...current,lastSuccess:Date.now(),digest:receipt.digest,protectionVersion:1},true);
+   await setting('device',{...current,lastSuccess:Date.now(),digest:receipt.digest,protectionVersion:2},true);
    await setting('lastError',null,true);
   }
   return {status:'uploaded',uploadedAt:receipt.uploadedAt};
@@ -86,6 +92,8 @@ export function startAutomaticBackup(){
  // A truthful status indicator, not a simulated "all secured" badge.
  const render=async()=>{
   let panel=document.getElementById("lux-protection-status");
+  // Status belongs to Scholar, never the Home or Pet scene layout.
+  if(!/^\/scholar\/?$/.test(location.pathname)){panel?.remove();return;}
   if(!panel){
    panel=document.createElement("aside");panel.id="lux-protection-status";panel.setAttribute("role","status");
    panel.style.cssText="font:12px system-ui;color:#294638;background:#f6f5ed;padding:8px 12px;margin:8px auto;max-width:680px;border:1px solid #ccc;border-radius:10px";
@@ -96,9 +104,12 @@ export function startAutomaticBackup(){
   const text=local?.status==="secured-local"?"Local progress secured: "+new Date(local.savedAt).toLocaleString():local?.status==="rollback-blocked"?"Possible progress loss — previous safe backup retained":local?.status==="not-secured"?"Local backup not verified":"Checking local progress…";
   const cloudText=!s.enabled?"Private cloud backup not enabled":cloud?.status==="retry-later"?"Cloud backup failed — retry pending":s.fullVerified&&s.lastSuccess&&s.nextDue&&Date.now()<s.nextDue?"Last verified full cloud backup: "+new Date(s.lastSuccess).toLocaleString():"Daily cloud backup due";
   panel.replaceChildren(document.createTextNode(text+" · "+cloudText+" "));
-  const link=document.createElement("a");link.href="/cloud-backup.html";link.textContent="Backup settings";panel.append(link);
+  const link=document.createElement("a");link.href="/cloud-backup.html";link.textContent="Backup settings";panel.append(link,document.createTextNode(" · "));
+  const recovery=document.createElement("a");recovery.href="/progress-recovery.html";recovery.textContent="Recover protected progress";panel.append(recovery);
  };
  window.addEventListener("lux:protection-status",()=>void render());
+ window.addEventListener("pageshow",()=>void render());
+ window.addEventListener("popstate",()=>void render());
  void render();
  // Never block the app, never overwrite the progress store.
  const trigger=()=>{if(!document.hidden)void runAutoBackup().then(status=>{window.__luxCloudProtectionStatus=status;window.dispatchEvent(new Event('lux:protection-status'))});};
