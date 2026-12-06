@@ -155,15 +155,20 @@ function fail(error) {
 }
 
 async function openMathsRecovery(date){
-  const {C:store}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b');
   const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js');
   const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?maths=20261125');
   const today=schoolDay();
-  const input=()=>({state:store.getState(),date,today,storage:localStorage});
+  // Standalone player must not import the SPA entry (it hydrates the
+  // entire document). Read the saved assignment and durable marks only.
+  // Home reconciles those marks into the dated record on return.
+  let snapshot;
+  const input=()=>({state:snapshot,date,today,storage:localStorage});
   const restore=async()=>{
-    const archive=await readMarkedAnswers(),live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archive);
-    const history=reconcileMathsRecoveryHistory({state:{...live,formalAttemptLog:journal},today,storage:localStorage});
-    if(journal!==live.formalAttemptLog||history!==live.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+    const archive=await readMarkedAnswers();
+    const live=JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
+    if(!live||!live.dailyLog)throw Error('Saved Scholar assignment unavailable. Return to Home and retry.');
+    snapshot={...live,formalAttemptLog:mergeMarkedEvidence(live.formalAttemptLog,archive)};
+    snapshot={...snapshot,dailyLog:reconcileMathsRecoveryHistory({state:snapshot,today,storage:localStorage})};
   };
   document.title='Maths Recovery · Scholar’s Garden';
   document.querySelector('h1').textContent='Year 9 Maths Recovery';
@@ -174,7 +179,7 @@ async function openMathsRecovery(date){
   const next=document.getElementById('next'),progress=document.getElementById('progress'),panel=document.getElementById('questions');
   next.hidden=true;
   await restore();
-  if(store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
+  if(snapshot.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
     panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
   }
   const initial=scoreMathsRecovery(input());
@@ -195,7 +200,7 @@ async function openMathsRecovery(date){
     next.hidden=true;if(active)active.hidden=true;active=null;
     if(schoolDay()!==today)throw Error('A new day has started. Reopen Recovery.');
     await restore();
-    if(store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
+    if(snapshot.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
       panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
     }
     const score=scoreMathsRecovery(input());

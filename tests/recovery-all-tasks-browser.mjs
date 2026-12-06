@@ -299,7 +299,8 @@ async function checkV3MathsRecovery(browser,engine){
   await page.waitForURL(url=>url.pathname.includes("/maths/higher-practice")&&url.searchParams.get("v3recovery")==="1",{timeout:60000});
   const href=await page.evaluate(()=>location.pathname+location.search);
   const card=()=>page.locator("#questions article:visible");
-  await card().waitFor({state:"visible",timeout:60000});
+  try{await card().waitFor({state:"visible",timeout:60000})}
+  catch(error){console.error("V3_MATHS_FIRST_QUESTION_FAILURE",engine.name(),page.url(),await page.locator("body").innerText(),errors);throw error}
   const plan=await page.evaluate(date=>JSON.parse(localStorage.getItem("lux-v3-maths-recovery-plans-v1"))[date],date);
   const items=[...initial.keys.slice(5).map(([questionId,key])=>({questionId,key})),...plan.extra];
   assert.equal(items.length,10);assert.equal(plan.extra.length,5);
@@ -319,8 +320,12 @@ async function checkV3MathsRecovery(browser,engine){
   await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
   await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));await page.goto(origin+href,{waitUntil:"networkidle"});
   await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
+  // Verify persisted credit by returning to the real Home, not importing
+  // a router entry on the standalone Maths document.
+  await page.goto(origin+"/",{waitUntil:"networkidle"});
+  await page.waitForFunction(date=>window.__luxAppReady===true&&window.__luxStore?.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==="maths-daily")?.v3RecoveryCompleted===true,date,{timeout:60000});
   const after=await page.evaluate(async date=>{
-   const {C:store}=await import("/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b");
+   const store=window.__luxStore;
    const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
    const state=store.getState(),journal=await readMarkedAnswers();
    return {daily:state.daily.map(t=>[t.id,t.progress,t.done]),xp:state.xp,mp:state.mp,
