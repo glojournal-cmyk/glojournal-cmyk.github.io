@@ -105,7 +105,12 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
  const all=read(storage);
  if(!all)return fail('plan-storage-unavailable');
  const k=key(date,taskId);
- if(Object.hasOwn(all,k))return validate(all[k],state,date,today,taskId);
+ if(Object.hasOwn(all,k)){
+  const checked=validate(all[k],state,date,today,taskId);if(!checked.eligible)return checked;
+  try{if(academicRecoveryReservationConflict(checked.record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
+  catch{return fail('plan-reservation-unavailable')}
+  return checked;
+ }
  let reserved;
  try{reserved=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})}
  catch{return fail('plan-reservation-unavailable')}
@@ -118,8 +123,13 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
  const record={version:1,date,taskId,createdOn:today,createdAt:now,originalCorrect:plan.originalCorrect,scope:copy(scope(task)),allocation:copy(plan)};
  const verified=validate(record,state,date,today,taskId);
  if(!verified.eligible)return verified;
+ try{if(academicRecoveryReservationConflict(record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
+ catch{return fail('plan-reservation-unavailable')}
  const next={...all,[k]:record},payload=JSON.stringify(next);
  try{
+  // Refuse to overwrite a changed map observed since allocation. This is
+  // optimistic protection, not an atomic cross-tab lock.
+  if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
   storage.setItem(V3_PINNED_RECOVERY_KEY,payload);
   if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-write-not-verified');
  }catch{return fail('plan-write-failed')}
@@ -247,7 +257,8 @@ export function extendPinnedV3Recovery(input={}){
  try{if(academicRecoveryReservationConflict(next.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
  catch{return fail('plan-reservation-unavailable')}
  const payload=JSON.stringify({...all,[key(date,taskId)]:next});
- try{storage.setItem(V3_PINNED_RECOVERY_KEY,payload);if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-retry-write-not-verified')}
+ try{if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
+  storage.setItem(V3_PINNED_RECOVERY_KEY,payload);if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-retry-write-not-verified')}
  catch{return fail('plan-retry-write-failed')}
  return {...checked,added:additions.length};
 }
