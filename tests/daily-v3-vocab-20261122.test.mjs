@@ -103,3 +103,9 @@ test('a V3 vocabulary pass requires correct independent words in both years afte
  const splitConcepts=Object.fromEntries([...older,...newer].map(a=>[a.vocabConcept,true]));
  assert.equal(dailyVocabTotal({dailyLog:{[day]:{tasks:daily}},dailyVocabByDay:{[day]:{latin:{splitConcepts}}}},subject,day).passed,true);
 });
+
+ test('a preserved V2 assignment on the cutover date selects 27+3, not V3 20+10',()=>{
+ const q=selectDailyVocabulary({subject:'french',items:older,year9Items:newer,
+ day:'2026-12-06',planVersion:2,seed:'locked-v2',size:30});
+ assert.equal(q.length,30);assert.equal(q.filter(x=>x._dailyYear9).length,3);
+});
