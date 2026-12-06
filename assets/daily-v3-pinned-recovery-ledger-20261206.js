@@ -23,10 +23,10 @@ const key=(date,taskId)=>date+'|'+taskId;
 const tasksFor=(state,date,id)=>(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.id===id);
 function scope(task){
  const part=p=>({subject:p.subject,year:Number(p.year),topicId:p.topicId,target:Number(p.target),
-  ids:p.approvedQuestionIds,concepts:p.approvedConceptByQuestion});
+  ids:p.approvedQuestionIds,concepts:p.approvedConceptByQuestion,...(p.approvedSlotVersion===1?{approvedSlotVersion:1,approvedSlots:p.approvedSlots,scienceReleaseId:p.scienceReleaseId||null}: {})});
  return task.id==='languages-standard'?['latin','french'].map(s=>part(task.languageSplit?.[s]||{})):
   [part({subject:task.assignedSubject,year:task.assignedYear,topicId:task.assignedTopic,target:task.target,
-   approvedQuestionIds:task.approvedQuestionIds,approvedConceptByQuestion:task.approvedConceptByQuestion})];
+   approvedQuestionIds:task.approvedQuestionIds,approvedConceptByQuestion:task.approvedConceptByQuestion,approvedSlotVersion:task.approvedSlotVersion,approvedSlots:task.approvedSlots,scienceReleaseId:task.scienceReleaseId})];
 }
 function read(storage){
  try{
@@ -84,7 +84,7 @@ function validateRecord(record,state,date,today,taskId){
    const concept=part.concepts[id];
    if(!first.has(concept))first.set(concept,e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true);
   }
-  const correct=[...first.values()].filter(Boolean).length;
+  const correct=task.approvedSlotVersion===1?proof.originalCorrect:[...first.values()].filter(Boolean).length;
   if(pp.originalCorrect!==correct||pp.remainingCredit!==part.target-correct)return fail('saved-part-credit-mismatch');
   const items=p.items.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year);
   if(initial.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
@@ -93,7 +93,7 @@ function validateRecord(record,state,date,today,taskId){
    if(!['missing-credit','extra-practice'].includes(q.purpose)||slots.has(slot)||
       !entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)))
     return fail('invalid-or-repeated-saved-question');
-   if(!q.repeated&&(first.has(q.conceptId)||slots.has(q.questionId)))return fail('invalid-or-repeated-saved-question');
+   if(!q.repeated&&((task.approvedSlotVersion!==1&&first.has(q.conceptId))||slots.has(q.questionId)))return fail('invalid-or-repeated-saved-question');
    slots.add(slot);
   }
  }

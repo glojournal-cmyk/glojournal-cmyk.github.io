@@ -50,7 +50,7 @@ export function planPinnedV3Recovery({state={},date,today,taskId}={}){
    const c=part.concepts[id];
    if(!first.has(c))first.set(c,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
   }
-  const correct=[...first.values()].filter(Boolean).length;
+  const correct=task.approvedSlotVersion===1?proof.originalCorrect:[...first.values()].filter(Boolean).length;
   const needed=part.target-correct;
   // Prefer untouched original pins, then new approved concepts in the same topic.
   const priority=new Map(part.ids.map((id,i)=>[id,i]));

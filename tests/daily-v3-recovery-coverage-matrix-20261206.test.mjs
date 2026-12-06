@@ -430,3 +430,31 @@ test('ordinary repeated Daily marks cannot credit legacy or forged attempt ident
  assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId}]}).correct,1);
  assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId,questionId:'q1@repair'}]}).correct,0);
 });
+
+
+// Original Daily repeat credit must survive the dated Recovery boundary.
+import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+test('saved repeated ordinary Standard B uses original slot credit, not distinct concept count, in Recovery',()=>{
+ const entry=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId==='chem-y9-c4');
+ const slots=buildApprovedDailySlots({entry:{...entry,concepts:entry.concepts.slice(0,2)},target:10});
+ const date='2026-12-06',today='2026-12-07',taskId='y8-standard-b';
+ const ids=[...new Set(slots.map(q=>q.questionId))];
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:3,done:false,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+entry.topicId+'&v3slots=1'};
+ const event=q=>({day:date,at:date+'T09:00:00Z',dailyTaskId:taskId,attemptId:'v3-daily-slot:'+date+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true});
+ const state={xp:7902,mp:40,daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:slots.slice(0,3).map(event)};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage,now:today+'T09:00:00Z'};
+ const plan=preparePinnedV3Recovery(input);
+ assert.equal(plan.eligible,true,plan.reason);assert.equal(plan.record.originalCorrect,3);assert.equal(plan.record.allocation.items.length,12);
+ assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='missing-credit').length,7);
+ assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='extra-practice').length,5);
+ assert.equal(scorePinnedV3Recovery(input).progress,3);
+ assert.equal(preparePinnedV3Recovery(input).eligible,true);
+ const bad={...state,dailyLog:{[date]:{date,tasks:[{...task,progress:4}]}}};
+ assert.equal(preparePinnedV3Recovery({...input,state:bad}).eligible,false);
+ state.formalAttemptLog.push(...plan.record.allocation.items.map((q,i)=>({at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,correct:true})));
+ assert.equal(scorePinnedV3Recovery(input).complete,true);
+ const history=reconcilePinnedV3RecoveryHistory({state,today,storage});
+ assert.equal(history[date].tasks[0].done,true);assert.equal(history[date].tasks[0].progress,10);
+ assert.equal(state.dailyLog[date].tasks[0].progress,3);assert.equal(state.xp,7902);assert.equal(state.mp,40);
+});
