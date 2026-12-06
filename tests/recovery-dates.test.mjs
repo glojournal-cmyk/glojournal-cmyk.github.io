@@ -210,3 +210,43 @@ test('Year 8 review candidates exclude historical retention stages and do not bo
   f.task.masteryCheck=true;assert.equal(f.run().reason,'retention-requires-separate-policy');
  }
 });
+
+
+import {evaluateV3MathsRecovery} from '../assets/daily-v3-recovery-evidence-candidate.js';
+import {assignment as releasedMathsAssignment,releaseForDay} from '../assets/math-study/higher-daily-20261125.js';
+function mathsRecoveryFixture(){
+ const releasedAssignment=releasedMathsAssignment(v3Date),releaseId=releaseForDay(v3Date);
+ const task={id:'maths-daily',dailyV3:true,planDate:v3Date,target:10,progress:0,done:false,assignedSubject:'maths',assignedYear:9,
+ href:'/study/maths/higher-practice/?daily=1',approvedQuestionIds:releasedAssignment.map(p=>p[0]),approvedCorrectOptionByQuestion:Object.fromEntries(releasedAssignment)};
+ const state={daily:[{id:'maths-daily',progress:4}],dailyLog:{[v3Date]:{date:v3Date,tasks:[task]}},formalAttemptLog:[],xp:100,mp:20};
+ const event=(i,{original=false,wrong=false,...changes}={})=>{
+  const [questionId,key]=releasedAssignment[i],day=original?v3Date:v3Today;
+  return {questionId,selectedOptionId:wrong?(key==='A'?'B':'A'):key,correct:!wrong,at:day+'T12:00:00Z',day,subject:'maths',year:9,dailyTaskId:'maths-daily',
+   attemptId:[original?'maths-daily':'maths-recovery',v3Date,questionId].join(':'),bankVersion:releaseId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,recoveryFor:original?null:v3Date,...changes};
+ };
+ const run=(changes={})=>evaluateV3MathsRecovery({state,date:v3Date,today:v3Today,releasedAssignment,releaseId,...changes});
+ return {state,task,event,run,releasedAssignment,releaseId};
+}
+test('Maths Recovery resumes original immutable release with all ten submitted and at least nine correct',()=>{
+ const f=mathsRecoveryFixture();f.task.progress=4;
+ f.state.formalAttemptLog=[...Array.from({length:5},(_,i)=>f.event(i,{original:true,wrong:i===0})),...Array.from({length:5},(_,i)=>f.event(i+5))];
+ const before=JSON.stringify(f.state),out=f.run();
+ assert.equal(out.originalSubmitted,5);assert.equal(out.originalCorrect,4);assert.equal(out.submitted,10);assert.equal(out.correct,9);assert.equal(out.complete,true);assert.equal(JSON.stringify(f.state),before);
+});
+test('Maths Recovery cannot turn an already submitted 8/10 into 9/10',()=>{
+ const f=mathsRecoveryFixture();f.task.progress=8;
+ f.state.formalAttemptLog=[...Array.from({length:10},(_,i)=>f.event(i,{original:true,wrong:i<2})),f.event(0),f.event(1)];
+ const out=f.run();assert.equal(out.submitted,10);assert.equal(out.correct,8);assert.equal(out.complete,false);assert.equal(out.remaining,0);
+});
+test('Maths Recovery rejects fake grading, changed release keys and blocked tasks',()=>{
+ const f=mathsRecoveryFixture();
+ f.state.formalAttemptLog=[f.event(0,{wrong:true,correct:true}),f.event(1,{bankVersion:'other'}),f.event(2,{hintUsed:true}),f.event(3,{attemptId:'fake'}),f.event(4)];
+ assert.equal(f.run().submitted,1);assert.equal(f.run().correct,1);
+ f.task.approvedCorrectOptionByQuestion[f.task.approvedQuestionIds[0]]='Z';assert.equal(f.run().reason,'release-assignment-mismatch');
+ f.task.supplyBlocked=true;assert.equal(f.run().reason,'unavailable-assignment');
+});
+test('Maths Recovery preserves first wrong answer even if journal order changes and prevents cross-date credit',()=>{
+ const f=mathsRecoveryFixture();
+ f.state.formalAttemptLog=[f.event(0,{at:v3Today+'T13:00:00Z'}),f.event(0,{wrong:true}),f.event(1),f.event(1,{recoveryFor:null}),f.event(2,{day:'2026-12-09',at:'2026-12-09T12:00:00Z'}),f.event(3)];
+ const out=f.run();assert.equal(out.submitted,2);assert.equal(out.correct,1);assert.equal(f.run({today:'2026-12-09'}).eligible,false);
+});
