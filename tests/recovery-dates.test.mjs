@@ -738,3 +738,48 @@ test('exhausted dynamic Recovery appends only new approved concepts for actual d
  assert.equal(history[v3Date].tasks[0].done,true);assert.equal(history[v3Date].tasks[0].progress,15);
  assert.equal(f.state.daily[0].progress,4);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);
 });
+
+
+import {extendPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+import {extendV3VocabRecovery} from '../assets/daily-v3-vocab-recovery-ledger-20261206.js';
+test('exhausted Languages Standard appends a fresh concept only in each deficient language',()=>{
+ const f=fixedRecoveryFixture(true),created=f.prepare();assert.equal(created.eligible,true);
+ const extend=(changes={})=>extendPinnedV3Recovery({...f.input,now:f.today+'T11:00:00Z',...changes});
+ assert.equal(extend().reason,'finish-current-allocation-first');
+ const items=created.record.allocation.items,wrong=new Set(['latin','french'].map(s=>items.find(q=>q.subject===s&&q.purpose==='missing-credit').questionId));
+ f.state.formalAttemptLog=items.map(q=>f.event(q,{correct:!wrong.has(q.questionId)}));
+ assert.equal(f.score().progress,8);assert.equal(f.score().extraSubmitted,5);assert.equal(f.score().exhausted,true);
+ const before=JSON.stringify(f.state),payload=f.data.get(V3_PINNED_RECOVERY_KEY);
+ assert.equal(extend({storage:{getItem:k=>f.storage.getItem(k),setItem(){throw Error('quota')}}}).reason,'plan-retry-write-failed');
+ assert.equal(f.data.get(V3_PINNED_RECOVERY_KEY),payload);
+ const retry=extend();assert.equal(retry.eligible,true);assert.equal(retry.added,2);
+ assert.deepEqual(retry.record.allocation.items.slice(0,items.length),items);
+ const more=retry.record.allocation.items.slice(items.length);
+ assert.deepEqual(more.map(q=>q.subject).sort(),['french','latin']);
+ assert.ok(more.every(q=>q.purpose==='missing-credit'&&!items.some(p=>p.conceptId===q.conceptId)));
+ assert.equal(JSON.stringify(f.state),before);
+ f.state.formalAttemptLog.push(f.event(more[0],{at:f.today+'T10:30:00Z'}));
+ assert.equal(f.score().progress,8);
+ f.state.formalAttemptLog.push(...more.map(q=>f.event(q,{at:f.today+'T11:30:00Z'})));
+ assert.equal(f.score().complete,true);assert.equal(f.score().progress,10);assert.equal(extend().reason,'already-complete');
+});
+test('exhausted vocabulary appends only missing year quota and keeps original lexical first marks',()=>{
+ for(const subject of ['french','latin']){
+  const f=fixedVocabFixture(subject);
+  f.task.progress=18;
+  f.state.formalAttemptLog=[...Array.from({length:15},(_,i)=>f.e(8,i,{day:v3Date,at:v3Date+'T12:00:00Z',dailyVocab:subject,recoveryFor:null})),
+   ...Array.from({length:3},(_,i)=>f.e(9,i,{day:v3Date,at:v3Date+'T12:00:00Z',dailyVocab:subject,recoveryFor:null}))];
+  const created=f.prepare();assert.equal(created.eligible,true);
+  const items=created.record.items,wrong=items.find(q=>q.year===9&&q.purpose==='missing-credit');
+  f.state.formalAttemptLog.push(...items.map(q=>f.event(q,{correct:q.questionId!==wrong.questionId})));
+  assert.equal(f.score().older,20);assert.equal(f.score().newer,9);assert.equal(f.score().exhausted,true);
+  const extend=()=>extendV3VocabRecovery({...f.input,now:v3Today+'T11:00:00Z'});
+  const retry=extend();assert.equal(retry.eligible,true);assert.equal(retry.added,1);
+  assert.deepEqual(retry.record.items.slice(0,items.length),items);
+  const q=retry.record.items.at(-1);assert.equal(q.year,9);assert.equal(q.purpose,'missing-credit');
+  assert.ok(!items.some(p=>p.concept===q.concept));
+  f.state.formalAttemptLog.push(f.event(q,{at:v3Today+'T11:30:00Z'}));
+  assert.equal(f.score().complete,true);assert.equal(f.score().progress,30);
+  assert.equal(f.task.progress,18);assert.equal(f.state.daily[0].progress,7);
+ }
+});
