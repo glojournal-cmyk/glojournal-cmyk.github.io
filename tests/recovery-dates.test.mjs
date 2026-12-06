@@ -910,3 +910,52 @@ test('academic recovery reservation checks adjacent dates and malformed plans wi
  data.set(V3_PRACTICE_RECOVERY_KEY,'{bad');
  assert.throws(()=>reservedAcademicRecoveryItems({storage,date:v3Date,taskId:'y8-standard-b',ownKey:V3_PINNED_RECOVERY_KEY}));
 });
+
+
+import {currentDailyRecoveryReservations,dailyQuestionReserved} from '../assets/recovery-cross-plan-reservations-20261206.js';
+import {buildDailyV3,V3_TASK_SPEC,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+test('fresh V3 Daily avoids active academic Recovery reservations but leaves saved current assignments intact',()=>{
+ const today='2026-12-07',date='2026-12-06';
+ const topic=V3_APPROVED.year9Standard.find(t=>t.concepts.length>=20),group=topic.concepts[0];
+ const storage={getItem:k=>k===V3_PINNED_RECOVERY_KEY?JSON.stringify({[date+'|y8-standard-b']:{
+   date,createdOn:today,taskId:'y8-standard-b',allocation:{items:[{questionId:group.ids[0],conceptId:group.conceptId}]}
+ }}):null};
+ const holds=currentDailyRecoveryReservations(storage,today);
+ assert.equal(holds.ready,true);assert.equal(dailyQuestionReserved({id:'alternate',conceptId:group.conceptId},holds),true);
+ const legacy=V3_TASK_SPEC.map(([id,target])=>({id,target,progress:0,done:false}));
+ const state={today,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[],reviews:{}};
+ const manifest={...V3_APPROVED,year9Standard:[topic],year9Due:[]};
+ const before=JSON.stringify(state);
+ const fresh=buildDailyV3(state,legacy,manifest,{recoveryReservations:holds});
+ const task=fresh.find(t=>t.id==='y8-standard-b');
+ assert.equal(task.supplyBlocked===true,false);assert.equal(task.approvedQuestionIds.length,10);
+ assert.ok(!Object.values(task.approvedConceptByQuestion).includes(group.conceptId));
+ assert.equal(JSON.stringify(state),before);
+ const saved=buildDailyV3(state,legacy,manifest);
+ const prior=saved.find(t=>t.id==='y8-standard-b');
+ assert.ok(Object.values(prior.approvedConceptByQuestion).includes(group.conceptId));
+ const again=buildDailyV3({...state,daily:saved},legacy,manifest,{recoveryReservations:holds});
+ assert.deepEqual(again.find(t=>t.id==='y8-standard-b').approvedQuestionIds,prior.approvedQuestionIds);
+ const corrupt=currentDailyRecoveryReservations({getItem:()=>'{bad'},today);
+ assert.equal(corrupt.ready,false);
+ const blocked=buildDailyV3(state,legacy,manifest,{recoveryReservations:corrupt});
+ assert.equal(blocked.find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+ assert.equal(blocked.length,11);
+});
+test('fresh Daily Vocabulary excludes all directions of an active Recovery lexical concept, without altering evidence pool',()=>{
+ const today='2026-12-07',date='2026-12-06',subject='latin';
+ const args={subject,year9Items:year9DailyVocabulary(subject),day:today};
+ const pool=selectDailyVocabulary({...args,evidencePoolOnly:true});
+ const first=selectDailyVocabulary(args);
+ assert.equal(first.length,30);
+ const held=first.find(q=>q._dailyYear9===true),concept=held._vocabConcept;
+ const storage={getItem:k=>k==='lux-v3-vocab-recovery-plans-v1'?JSON.stringify({[date+'|latin']:{date,createdOn:today,subject,items:[{questionId:held.id,concept}]}}):null};
+ const holds=currentDailyRecoveryReservations(storage,today);
+ const selected=selectDailyVocabulary({...args,recoveryReservations:holds});
+ assert.equal(selected.length,30);assert.ok(selected.every(q=>q._vocabConcept!==concept));
+ assert.equal(selected.filter(q=>q._dailyYear9).length,10);
+ assert.equal(selected.filter(q=>q._dailyYear8).length,20);
+ assert.deepEqual(selectDailyVocabulary({...args,evidencePoolOnly:true,recoveryReservations:holds}),pool);
+ assert.equal(currentDailyRecoveryReservations(storage,'2026-12-09').vocab.size,0);
+ assert.equal(selectDailyVocabulary({...args,recoveryReservations:currentDailyRecoveryReservations({getItem:()=>'{bad'},today)}).length,0);
+});
