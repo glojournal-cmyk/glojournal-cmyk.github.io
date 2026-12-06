@@ -110,3 +110,22 @@ export function replaceReservedDailySlot({storage,day,taskId,state,base,question
  if(!replacement)return fail('no-eligible-replacement');
  return {replaced:true,base:base.map((q,i)=>i===index?replacement:q),question:replacement};
 }
+
+// All V3 plan mutation buttons share one origin-scoped exclusive Web Lock.
+// No localStorage spinlock: check/write is not atomic across browser tabs.
+// Fail closed when locking is unavailable or another mutation is active.
+export const V3_RECOVERY_WRITE_LOCK='lux-v3-recovery-plan-write-v1';
+export async function withV3RecoveryWriteLock(action,locks=globalThis.navigator?.locks){
+ if(typeof locks?.request!=='function')return {eligible:false,reason:'recovery-write-lock-unavailable'};
+ let entered=false;
+ try{
+  return await locks.request(V3_RECOVERY_WRITE_LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{
+   if(!lock)return {eligible:false,reason:'recovery-write-busy'};
+   entered=true;
+   return await action();
+  });
+ }catch(error){
+  if(entered)throw error;
+  return {eligible:false,reason:'recovery-write-lock-unavailable'};
+ }
+}
