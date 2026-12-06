@@ -1,0 +1,30 @@
+// Load the same Year 8 topic banks, learned-word settings, legacy word lists
+// and taught Year 9 selector as ordinary Daily Vocabulary. Fail closed on
+// a missing bank: a partial download must never become a new fixed plan.
+import {st as getTopicCatalog,at as readTopic,lt as questionsForTopic,Ot as frenchLegacy,bt as latinLegacy} from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b';
+import {selectDailyVocabulary} from './daily-vocab-20261003.js';
+import {year9DailyVocabulary} from './daily-vocab-y9-20261021.js';
+import {frenchY9PracticeVocab as FY9} from './french-y9-practice-vocab.js?ux=20261013-corrections2';
+export async function loadV3VocabRecoveryPool(subject,day){
+ if(!['latin','french'].includes(subject))throw Error('Unsupported vocabulary subject');
+ const topics=getTopicCatalog(subject,8);
+ if(!Array.isArray(topics)||!topics.length)throw Error('Vocabulary catalogue is not ready');
+ let topicLearning;
+ try{topicLearning=JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}')}
+ catch{throw Error('Could not verify learned vocabulary settings')}
+ const selected=topics.filter(t=>t?.topicId&&topicLearning[t.topicId]!==false);
+ const items=[];
+ // Limit simultaneous network work on iPad. Never silently skip a failed
+ // taught topic, since its concepts may be needed to verify old credits.
+ for(let i=0;i<selected.length;i+=4){
+  const banks=await Promise.all(selected.slice(i,i+4).map(t=>readTopic(t.topicId)));
+  for(const bank of banks){
+   if(!bank)throw Error('Vocabulary bank unavailable');
+   const rows=questionsForTopic(bank,{includePreview:true});
+   if(!Array.isArray(rows))throw Error('Invalid vocabulary bank');
+   items.push(...rows);
+  }
+ }
+ return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day,
+  legacyVocabulary:subject==='french'?frenchLegacy:latinLegacy,topicLearning,recoveryQuestionPoolOnly:true});
+}
