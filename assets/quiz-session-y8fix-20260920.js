@@ -556,8 +556,11 @@ function H({title:e,kicker:t,items:n,repairItems:repairBank=[],subject:a,dailyId
     try{
       const topics=new Map(sessionItems.map(q=>[q.id,q.topicId||g]));
       const answers=sessionLog.map(answer=>({...answer,topicId:topics.get(answer.questionId)||g}));
+      const recoveryState=o.getState();
+      const assignment=recoveryState.dailyLog?.[recoverOnFinish]?.tasks?.find(task=>task.id===taskOnFinish);
+      const baseline=recoveryState.recoveryTaskByDay?.[recoverOnFinish]?.[taskOnFinish]?.originalCount;
       globalThis.LuxRecoveryReceipt?.commitRecoverySession?.({
-        date:recoverOnFinish,taskId:taskOnFinish,subject:a,year:sessionYear,topicId:g,answers
+        today:dayKey(),date:recoverOnFinish,taskId:taskOnFinish,subject:a,year:sessionYear,topicId:g,answers,assignment,baseline
       });
       globalThis.LuxRecoveryCommitCompletedSession?.({
         date:recoverOnFinish,taskId:taskOnFinish,subject:a,year:sessionYear,answers
