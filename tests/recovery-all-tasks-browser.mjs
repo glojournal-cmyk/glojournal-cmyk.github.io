@@ -547,6 +547,10 @@ async function checkRecoveryWriteLock(browser,engine){
    return withV3RecoveryWriteLock(()=>{localStorage.setItem("qa-lock-owner","second");return {eligible:true}});
   });
   assert.equal(next.eligible,true);
+  assert.equal(await second.evaluate(()=>localStorage.getItem("qa-lock-owner")),"second");
+  // Cross-document storage visibility can lag the releasing Web Lock.
+  // Still require the other tab to observe the exact new owner.
+  await first.waitForFunction(()=>localStorage.getItem("qa-lock-owner")==="second",undefined,{timeout:5000});
   assert.equal(await first.evaluate(()=>localStorage.getItem("qa-lock-owner")),"second");
   console.log("V3_RECOVERY_TWO_TAB_LOCK_PASS "+engine.name());
  }finally{await context.close()}
