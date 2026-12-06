@@ -52,8 +52,8 @@ html.lux-rpg-live-active,html.lux-rpg-live-active body {height:100dvh; overflow:
 .rpg-home-live .rpg-quests-live .rpg-task-live {
  display:flex !important; flex-direction:row !important; align-items:center !important;
  justify-content:flex-start !important; gap:.42rem !important;
- width:100% !important; max-width:100% !important; min-height:1.78rem !important;
- height:1.85rem !important; max-height:2.05rem !important; overflow:hidden !important;
+ width:100% !important; max-width:100% !important; min-height:44px !important;
+ height:auto !important; max-height:none !important; flex-shrink:0 !important; overflow:hidden !important;
  margin:0 0 .22rem !important; padding:.12rem .5rem !important;
  border:0 !important; border-radius:999px !important;
  color:var(--rpg-ink) !important; background:rgba(255,255,255,.35) !important;
