@@ -463,3 +463,32 @@ test('11 Nov 4 and later 10-task History resists asynchronous legacy shell reins
  assert.equal(api.archiveZeroCreditLegacyDailyV2History(legitimatelyEarned),legitimatelyEarned,
   'even old shell credit must not disappear without evidence-based reconciliation');
 });
+
+
+// Exercise the actual persisted-state/core hydration function, not a mock
+// planner or a UI count that only settles after an asynchronous rebuild.
+test('core hydrate preserves dated V2 and V3 task identities without resurrecting retired defaults',()=>{
+ const code=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
+ const start=code.indexOf('function KT('),end=code.indexOf('function qT(',start);
+ assert.ok(start>=0&&end>start);
+ const hydrate=new Function('AT','TT',code.slice(start,end)+';return KT;')(
+  ()=>{throw Error('canonical plans must not invoke old defaults')},{});
+ const ids=['latin-vocab','french-vocab','latin-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
+ const v2=ids.map((id,i)=>({id,planDate:'2026-12-05',target:10,progress:i===0?10:i===1?3:0,done:i===0,assignedTopic:'topic-'+i}));
+ const v3=[...ids.map(id=>id==='latin-standard'?'languages-standard':id),'maths-daily'].map((id,i)=>({
+  ...v2[i%10],id,planDate:'2026-12-06',dailyV3:true,
+  ...(id==='maths-daily'?{progress:10,done:false,approvedQuestionIds:['pinned-1']}:{}),
+  ...(id==='languages-standard'?{languageSplit:{latin:{target:5},french:{target:5}}}:{})
+ }));
+ const retired=['study-session','year8-long-review','tend-garden','play-game'].map(id=>({id,target:1,progress:0,done:false}));
+ for(const plan of [v2,v3]){
+  const before=JSON.stringify(plan);
+  assert.deepEqual(hydrate(plan),plan);
+  assert.deepEqual(hydrate([...retired,...plan]),plan);
+  assert.equal(JSON.stringify(plan),before,'hydrate does not mutate saved evidence');
+  const earned=[{...retired[0],progress:1,done:true},...plan];
+  assert.deepEqual(hydrate(earned),earned,'credited legacy records stay intact');
+  const topped=[...plan,{id:'y8-mastery-topup-a',progress:3,target:5}];
+  assert.deepEqual(hydrate(topped),topped,'legitimate top-up stays intact');
+ }
+});
