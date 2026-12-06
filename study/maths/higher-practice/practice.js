@@ -153,7 +153,84 @@ function fail(error) {
   document.getElementById('progress').textContent=error.message||'Could not load the saved answers. Please reopen the page.';
   document.getElementById('questions').hidden=true;
 }
+
+async function openMathsRecovery(date){
+  const {C:store}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js');
+  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?maths=20261125');
+  const today=schoolDay();
+  const input=()=>({state:store.getState(),date,today,storage:localStorage});
+  const restore=async()=>{
+    const archive=await readMarkedAnswers(),live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archive);
+    const history=reconcileMathsRecoveryHistory({state:{...live,formalAttemptLog:journal},today,storage:localStorage});
+    if(journal!==live.formalAttemptLog||history!==live.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+  };
+  document.title='Maths Recovery · Scholar’s Garden';
+  document.querySelector('h1').textContent='Year 9 Maths Recovery';
+  document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct, then submit five separate practice questions.';
+  const switcher=document.getElementById('switch-mode');switcher.href='/';switcher.textContent='Back to Recovery';
+  document.querySelector('label[for="jump"]').hidden=true;
+  document.getElementById('jump').hidden=true;document.getElementById('prev').hidden=true;
+  const next=document.getElementById('next'),progress=document.getElementById('progress'),panel=document.getElementById('questions');
+  next.hidden=true;
+  await restore();
+  if(store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
+    panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
+  }
+  const initial=scoreMathsRecovery(input());
+  if(!initial.eligible)throw Error('Maths Recovery unavailable: '+initial.reason);
+  if(usesRevisedBank(date)){
+    const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');installRevisedPractice();
+  }else if(usesWordPaperBank(date)){
+    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js');
+    installWordPaperDaily([...initial.record.assignment.map(([id])=>id),...initial.record.extra.map(q=>q.questionId)],{recovery:true});
+  }
+  const all=new Map([...panel.querySelectorAll('article')].map(card=>[card.dataset.question,card]));
+  for(const q of [...initial.record.assignment.map(([questionId,key])=>({questionId,key})),...initial.record.extra]){
+    const card=all.get(q.questionId);
+    if(!card||card.dataset.correct!==q.key||card.querySelectorAll('[data-choice]').length!==6)throw Error('A released Recovery question is missing or changed.');
+  }
+  let active=null,busy=false;
+  async function show(){
+    next.hidden=true;if(active)active.hidden=true;active=null;
+    if(schoolDay()!==today)throw Error('A new day has started. Reopen Recovery.');
+    await restore();
+    if(store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
+      panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
+    }
+    const score=scoreMathsRecovery(input());
+    if(!score.eligible)throw Error('Maths Recovery unavailable: '+score.reason);
+    const q=score.remainingItems[0];
+    progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct · '+score.extraSubmitted+'/5 extra practice';
+    if(!q){panel.hidden=true;progress.textContent+=' · Original first-answer target not met.';return}
+    active=all.get(q.questionId);active.hidden=false;
+    active.querySelector('.practice-category').textContent=q.purpose==='extra'?'Extra practice · no Daily credit':'Original unanswered question';
+  }
+  panel.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-choice]');
+    if(!active||!button||!active.contains(button)||busy||button.disabled)return;
+    busy=true;const card=active,buttons=[...card.querySelectorAll('[data-choice]')];buttons.forEach(b=>b.disabled=true);
+    try{
+      if(schoolDay()!==today)throw Error('A new day has started.');
+      const proposed=mathsRecoveryAnswer(input(),card.dataset.question,button.dataset.choice,new Date().toISOString());
+      const first=await saveFirstMathsRecoveryAnswer(proposed);
+      if(!first||['attemptId','questionId','subject','year','dailyTaskId','bankVersion','recoveryFor','formal','repair','assisted','hintUsed','scaffolded'].some(k=>first[k]!==proposed[k])||
+        !/^[A-F]$/.test(first.selectedOptionId)||first.correct!==(first.selectedOptionId===card.dataset.correct))throw Error('Saved first answer could not be verified.');
+      await restore();
+      buttons.forEach(b=>{b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);b.classList.toggle('correct',b.dataset.choice===card.dataset.correct)});
+      card.querySelector('.result').textContent=first.correct?'Correct. First answer saved.':'Your first choice was '+first.selectedOptionId+'. The correct answer is '+card.dataset.correct+'.';
+      card.querySelector('.solution').hidden=false;next.textContent='Continue';next.hidden=false;
+    }catch(error){progress.textContent='Could not confirm Recovery answer. '+error.message;buttons.forEach(b=>b.disabled=false)}
+    finally{busy=false}
+  });
+  next.addEventListener('click',()=>show().catch(fail));await show();
+}
+
 async function start() {
+  if(params.has('recover')||params.has('v3recovery')){
+    if(params.size!==3||params.get('daily')!=='1'||params.get('v3recovery')!=='1'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(params.get('recover')||''))throw Error('Invalid Maths Recovery link.');
+    return openMathsRecovery(params.get('recover'));
+  }
   if (formal) {
     if(usesRevisedBank(day)) {
       const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
