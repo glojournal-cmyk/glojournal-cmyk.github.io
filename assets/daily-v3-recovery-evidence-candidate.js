@@ -73,3 +73,65 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  return {eligible:true,reason:'pinned-evidence-only',originalCorrect,recoveryCorrect,
   complete:originalCorrect+recoveryCorrect===10,remaining:10-originalCorrect-recoveryCorrect};
 }
+
+
+// Vocabulary is dynamic rather than a signed set of 30 question IDs.
+// The trusted caller must supply the complete evidencePoolOnly output from
+// the existing Daily vocabulary selector using verified taught source banks.
+// Never derive the pool from a student's answer log or a URL parameter.
+export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}={}){
+ const stop=reason=>({eligible:false,reason,complete:false});
+ if(!['french','latin'].includes(subject)||![1,2].includes(age(today,date)))return stop('outside-window-or-subject');
+ const taskId=subject+'-vocab',row=state.dailyLog?.[date],tasks=row?.tasks;
+ if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
+ const task=tasks.find(t=>t.id===taskId);
+ if(task.dailyV3!==true||task.planDate!==date||task.vocabSplit!==true||task.supplyBlocked===true||task.done===true||Number(task.target)!==30)return stop('unavailable-assignment');
+ if(!Array.isArray(pool)||!pool.length)return stop('missing-verified-pool');
+ const pins=new Map(),concepts=new Set(),olderTerms=new Set(),newerTerms=new Set();
+ const prefix8=subject+'-y8-vocab-',prefix9=subject+'-y9-vocab-';
+ for(const p of pool){
+  const year=Number(p?.year),prefix=year===8?prefix8:year===9?prefix9:null;
+  if(!prefix||typeof p?.concept!=='string'||!p.concept.startsWith(prefix)||p.concept.length<=prefix.length||
+     typeof p.questionId!=='string'||!p.questionId||!p.topicId)return stop('invalid-pool');
+  const prior=pins.get(p.questionId);
+  if(prior&&(prior.concept!==p.concept||prior.topicId!==p.topicId||prior.year!==year))return stop('ambiguous-pool');
+  pins.set(p.questionId,{...p,year});concepts.add(p.concept);
+  (year===8?olderTerms:newerTerms).add(p.concept.slice(prefix.length));
+ }
+ if([...newerTerms].some(t=>olderTerms.has(t)))return stop('cross-year-duplicate');
+ const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
+ const original=new Set(),recovered=new Set(),reserved=new Set();
+ const qualifies=e=>{
+  const pin=pins.get(baseId(e?.questionId));
+  return pin&&e.subject===subject&&e.dailyTaskId===taskId&&e.vocabConcept===pin.concept&&
+    e.topicId===pin.topicId&&e.formal===true&&e.repair!==true&&independent(e)&&
+    actualDay(e.at)===e.day ? pin.concept:null;
+ };
+ for(const [concept,ok] of Object.entries(state.dailyVocabByDay?.[date]?.[subject]?.splitConcepts||{})){
+  if(ok===true&&concepts.has(concept))original.add(concept);
+ }
+ for(const e of journal){
+  const concept=qualifies(e);
+  if(!concept)continue;
+  if(e.day===date&&!e.recoveryFor&&e.dailyVocab===subject)original.add(concept);
+  // Do not award the same word to two missed dates or to today's task
+  // on the same physical day. The earlier, already credited assignment wins.
+  if(e.day!==date&&[1,2].includes(age(e.day,date))&&e.day<=today&&
+     e.recoveryFor!==date)reserved.add(e.day+':'+concept);
+ }
+ const count=set=>({older:[...set].filter(c=>c.startsWith(prefix8)).length,
+  newer:[...set].filter(c=>c.startsWith(prefix9)).length});
+ const totals=set=>{const c=count(set);return Math.min(20,c.older)+Math.min(10,c.newer)};
+ if(Number(task.progress)!==totals(original))return stop('historical-evidence-mismatch');
+ for(const e of journal){
+  const concept=qualifies(e);
+  if(!concept||e.recoveryFor!==date||![1,2].includes(age(e.day,date))||e.day>today||
+    original.has(concept)||reserved.has(e.day+':'+concept))continue;
+  recovered.add(concept);
+ }
+ const combined=new Set([...original,...recovered]),c=count(combined);
+ const older=Math.min(20,c.older),newer=Math.min(10,c.newer);
+ const used=totals(original),progress=older+newer;
+ return {eligible:true,reason:'split-vocab-evidence-only',originalCorrect:used,recoveryCorrect:progress-used,
+  progress,older,newer,remainingOlder:20-older,remainingNewer:10-newer,complete:progress===30};
+}
