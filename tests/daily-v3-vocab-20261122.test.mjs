@@ -83,6 +83,10 @@ for(const subject of ['latin','french']){
   const set=selectDailyVocabulary({subject,day:'2026-12-10',items,year9Items,size:30});
   assert.equal(set.length,30);
   assert.equal(set.filter(q=>q._dailyYear9).length,10);
+  const historical=selectDailyVocabulary({subject,day:'2026-12-10',items,year9Items,size:30,planVersion:2});
+  assert.equal(historical.length,30);
+  assert.equal(historical.filter(q=>q._dailyYear9).length,3,'legacy 27+3 survives V3 date');
+
   assert.equal(new Set(set.map(q=>q._vocabConcept)).size,30);
   for(const q of set.filter(q=>q._dailyYear9))assert.ok(entries.some(e=>e.term===q._vocabTerm&&e.topicId===q.topicId));
  });
