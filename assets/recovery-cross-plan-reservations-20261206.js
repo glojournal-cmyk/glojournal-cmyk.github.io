@@ -60,3 +60,15 @@ export function dailyQuestionReserved(q,reservations){
  return reservations.ids.has(String(q?.id||'').split('@')[0])||
    reservations.concepts.has(q?.conceptId)||reservations.vocab.has(q?._vocabConcept);
 }
+
+// Recheck the live reservation at the marking boundary. Existing Daily
+// sessions/drafts may predate a Recovery allocation. Do not discard their
+// previously checked work or treat the blocked question as answered.
+export function dailySubmissionReservation({storage,day,taskId,state,question,recovery=false}={}){
+ if(recovery||!taskId||question?._repair||question?.formal===false)return {allowed:true};
+ const assignment=state?.daily?.find(t=>t.id===taskId&&t.planDate===day);
+ if(assignment?.dailyV3!==true)return {allowed:true};
+ const held=currentDailyRecoveryReservations(storage,day);
+ if(!held.ready)return {allowed:false,reason:'reservation-unavailable'};
+ return dailyQuestionReserved(question,held)?{allowed:false,reason:'reserved-for-recovery'}:{allowed:true};
+}
