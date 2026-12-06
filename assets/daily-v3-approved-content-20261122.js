@@ -1544,7 +1544,7 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "reviewedAt": "2026-11-28",
       "reviewScope": "Only the named unassisted questions, their answers and marking formats were reviewed.",
       "teacherSource": "TGS Carnet de vocabulaire Year 9 2026-27, Year 7–8 present-tense and passé composé revision; corresponding taught French conjugation and participle tables.",
-      "bankSourceSha": "e5bc55488923ebd93048fa4625a68611a423558d",
+      "bankSourceSha": "ed5b36f1e43aa7fae1b2f92098e3d353cd9b19d3",
       "concepts": [
         {
           "conceptId": "fr-y8-concept-vocab-je-fais-mes-devoirs-apres-le-c78f090eea",

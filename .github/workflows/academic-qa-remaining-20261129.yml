@@ -6,6 +6,10 @@ on:
       - 'content/topics/eng-*.json'
       - 'assets/quiz-session-*.js'
       - 'tests/academic-qa-remaining-20261129.mjs'
+      - 'tests/french-y8-mastery-marking-20261206.mjs'
+      - 'tests/french-y8-irregular-approved-pin-20261206.mjs'
+      - 'assets/daily-v3-approved-content-20261122.js'
+      - 'tests/physics-y8-energy-list-marking-20261206.mjs'
       - 'tests/academic-qa-open-405-20261130.*'
       - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
       - 'tests/academic-qa-biology-denial-20261129.mjs'
@@ -46,6 +50,12 @@ jobs:
         env:
           QA_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node tests/academic-qa-remaining-20261129.mjs
+      - name: Verify French Year 8 Mastery translation and reading repairs
+        run: node tests/french-y8-mastery-marking-20261206.mjs
+      - name: Verify unchanged approved French source pin
+        run: node tests/french-y8-irregular-approved-pin-20261206.mjs
+      - name: Verify Year 8 Physics energy list marking
+        run: node tests/physics-y8-energy-list-marking-20261206.mjs
       - name: Verify finding-related tests for 53 science candidate IDs
         run: node tests/academic-qa-592-science-groups-20261129.mjs
       - name: Verify historical French candidate IDs and mirrored answer banks
