@@ -1,3 +1,4 @@
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";let opening=null;
@@ -136,4 +137,101 @@ export async function saveFirstMathsAnswer(answer){
    tx.onabort=()=>reject(tx.error||Error('Could not save the Maths answer.'));
    tx.onerror=()=>reject(tx.error||Error('Could not save the Maths answer.'));
  }));
+}
+
+
+// Atomic first answer for a fixed, separately allocated V3 Recovery item.
+// Unlike the legacy put() journal, this never replaces a marked answer.
+// Do not fall back to an unverified overwrite if IndexedDB is unavailable.
+export async function saveFirstPinnedRecoveryAnswer(answer){
+ const vocab=['french-vocab','latin-vocab'].includes(answer?.dailyTaskId);
+ const validVocab=vocab&&answer.dailyTaskId===answer.subject+'-vocab'&&
+   answer.mode==='y8vocab'&&typeof answer.vocabConcept==='string'&&
+   answer.vocabConcept.startsWith(answer.subject+'-y'+answer.year+'-vocab-')&&
+   answer.vocabConcept.length>(answer.subject+'-y'+answer.year+'-vocab-').length&&!answer.dailyVocab;
+ if(!valid(answer)||!(validVocab||['languages-standard','y8-standard-b','weakness-review','due-review','y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(answer.dailyTaskId))||
+    !day(answer.recoveryFor)||!day(answer.day)||answer.formal!==true||answer.repair!==false||
+    answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
+    !['latin','french','chemistry','biology','physics'].includes(answer.subject)||
+    ![8,9].includes(answer.year)||!answer.topicId||!answer.mode||
+    ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z')))
+   throw Error('Invalid pinned Recovery answer.');
+ const attemptId=['v3-pinned-recovery',answer.recoveryFor,answer.dailyTaskId,answer.questionId].join(':');
+ const entry={...answer,attemptId,id:attemptId};
+ const db=await deadline(open());
+ return deadline(new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+   const read=table.get(attemptId);
+   let first;
+   read.onsuccess=()=>{
+     first=read.result||entry;
+     if(!read.result)table.add(entry);
+   };
+   tx.oncomplete=()=>resolve(first);
+   tx.onabort=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
+   tx.onerror=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
+ }));
+}
+
+
+// First answer for a released Maths Recovery slot. Separate key namespace
+// from ordinary Maths Daily and from the five non-credit extra questions.
+export async function saveFirstMathsRecoveryAnswer(answer){
+ if(!valid(answer)||answer.subject!=='maths'||answer.year!==9||answer.dailyTaskId!=='maths-daily'||
+  answer.formal!==true||answer.repair!==false||answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
+  !day(answer.day)||!day(answer.recoveryFor)||!answer.bankVersion||!['A','B','C','D','E','F'].includes(answer.selectedOptionId)||
+  ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z'))||
+  !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,answer.questionId].join(':')))
+  throw Error('Invalid Maths Recovery answer.');
+ const entry={...answer,id:answer.attemptId},db=await deadline(open());
+ return deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE),request=table.get(entry.id);
+  let first;
+  request.onsuccess=()=>{first=request.result||entry;if(!request.result)table.add(entry)};
+  tx.oncomplete=()=>resolve(first);
+  tx.onabort=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
+  tx.onerror=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
+ }));
+}
+
+
+// Strict snapshot for portable first answers, independent of the rolling
+// 92-day ordinary replay limit. A failed database read cannot be called a
+// complete backup. No generic put() is used for immutable first marks.
+export async function readProtectedFirstAnswers(){
+ const db=await deadline(open());
+ const rows=await deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
+  request.onsuccess=()=>resolve(request.result||[]);
+  request.onerror=()=>reject(request.error||Error('Could not read first-answer journal'));
+  tx.onabort=()=>reject(tx.error||Error('First-answer read aborted'));
+ }),6000);
+ return combineProtectedFirstAnswers(rows,fallbackRead());
+}
+export async function restoreProtectedFirstAnswers(entries){
+ const incoming=combineProtectedFirstAnswers(entries);
+ if(!incoming.length)return [];
+ const db=await deadline(open());
+ // One transaction: either all missing first marks are added, or none.
+ // Existing answers cannot be overwritten by backup restore.
+ await deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+  let conflict=null;
+  const req=table.getAll();
+  req.onsuccess=()=>{
+   try{
+    const existing=req.result||[],merged=combineProtectedFirstAnswers(existing,fallbackRead(),incoming);
+    const ids=new Set(existing.map(key));
+    for(const e of merged)if(!ids.has(e.attemptId))table.add({...e,id:e.attemptId});
+   }catch(error){conflict=error;tx.abort()}
+  };
+  tx.oncomplete=()=>resolve(true);
+  tx.onabort=()=>reject(conflict||tx.error||Error('First-answer restore aborted'));
+  tx.onerror=()=>reject(conflict||tx.error||Error('First-answer restore failed'));
+ }),10000);
+ const readback=await readProtectedFirstAnswers();
+ const verified=combineProtectedFirstAnswers(readback,incoming);
+ const ids=new Set(readback.map(e=>e.attemptId));
+ if(verified.some(e=>!ids.has(e.attemptId)))throw Error('First-answer restore readback incomplete');
+ return readback;
 }

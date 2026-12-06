@@ -2,7 +2,7 @@
 // fail-closed native MathML converter; diagrams are local PNG assets with fixed dimensions.
 import {wordPaperQuestions} from '/assets/math-study/y9-word-papers-bank-20261205.js';
 import {mathsRichTextHTML} from '/assets/math-study/math-v31-native-mathml.js';
-export function installWordPaperDaily(ids){
+export function installWordPaperDaily(ids,{recovery=false}={}){
  const byId=new Map(wordPaperQuestions.map(q=>[q.id,q]));
  const panel=document.getElementById('questions');
  const cards=document.createDocumentFragment();
@@ -25,6 +25,6 @@ export function installWordPaperDaily(ids){
   const sol=document.createElement('section');sol.className='solution';sol.hidden=true;const result=document.createElement('p');result.className='result';result.setAttribute('role','status');const title=document.createElement('h3');title.textContent='Worked solution';const list=document.createElement('ol');for(const step of q.steps){const li=document.createElement('li');li.innerHTML=mathsRichTextHTML(step);list.append(li);}sol.append(result,title,list);
   card.append(choices,sol);cards.append(card);
  }
- if(cards.childElementCount!==10)throw Error('Today’s question set could not be loaded.');
+ if(cards.childElementCount!==(recovery?15:10)||new Set(ids).size!==ids.length)throw Error('Today’s question set could not be loaded.');
  panel.replaceChildren(cards);
 }

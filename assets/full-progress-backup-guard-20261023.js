@@ -2,13 +2,21 @@
 // the real ten-task Home and 30-day Record. Read-only: no credit or restore.
 const record = value => value && typeof value==="object" && !Array.isArray(value);
 const nonnegative = value => Math.max(0,Number(value)||0);
+// Preserve legacy V2 and recognize only a complete dated canonical V3 plan.
+export function backupDailyPlanReady(state){
+ const tasks=state?.daily;if(!Array.isArray(tasks))return false;
+ const unique=new Set(tasks.map(t=>t?.id));
+ if(tasks.length===10&&unique.size===10&&tasks.every(t=>t?.dailyV3!==true))return true;
+ const expected=['french-vocab','latin-vocab','languages-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light','maths-daily'];
+ return tasks.length===11&&unique.size===11&&expected.every(id=>unique.has(id))&&
+  state.today>='2026-12-06'&&tasks.every(t=>t.dailyV3===true&&t.planDate===state.today);
+}
 export function assertFullProgressBackup(payload, liveState) {
   const saved=payload?.state;
   if(payload?.app!=="lux-scholar-garden" || !record(saved))
     throw Error("Invalid Scholar Garden progress export.");
-  if(!Array.isArray(saved.daily) || saved.daily.length!==10 ||
-     new Set(saved.daily.map(t=>t?.id)).size!==10)
-    throw Error("Incomplete export: expected the 10 current Daily Tasks, not an older 6-task snapshot.");
+  if(!backupDailyPlanReady(saved))
+    throw Error("Incomplete export: expected 10 current Daily Tasks (V2) or a complete dated 11-task V3 plan, not an older 6-task snapshot.");
   for(const key of ["dailyLog","dailyCompleteAwarded","dailyVocabByDay"]) {
     if(!record(saved[key]))
       throw Error("Incomplete export: "+key+" is missing. Do not restore this partial file.");
@@ -56,8 +64,8 @@ export function assertFullProgressBackup(payload, liveState) {
        manifest.days.some((row,i)=>i && row.date<=manifest.days[i-1].date))
       throw Error("Recent 30-day coverage manifest is incomplete.");
     const today=manifest.days.at(-1);
-    if(today.total!==10 || today.done!==saved.daily.filter(t=>
-      t.done===true||(Number(t.target)>0&&Number(t.progress)>=Number(t.target))).length)
+    if(today.total!==saved.daily.length || today.done!==saved.daily.filter(t=>
+      t.supplyBlocked!==true&&(t.id==="maths-daily"?t.done===true:t.done===true||(Number(t.target)>0&&Number(t.progress)>=Number(t.target)))).length)
       throw Error("Backup 30-day summary does not match the latest Daily Tasks.");
     for(const row of manifest.days){
       const original=saved.dailyLog[row.date];
