@@ -1,0 +1,260 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_SOURCE_ANCHORED_DRAFT",
+  "columns": [
+    "topic",
+    "slug",
+    "sourceSelector",
+    "prompt",
+    "answer",
+    "units",
+    "feedback",
+    "semanticGroup"
+  ],
+  "notes": "Source anchors identify actual bank material; replacement or extension is not school scope verification. P10 evaporation shares P7 global semantic group. New candidates need independent review.",
+  "rows": [
+    [
+      "bio-y9-b10",
+      "gradient-direction",
+      "against-the-concentration-gradient",
+      "A cell transports a solute from 2 units of concentration outside to 9 units inside. Is this movement along or against the concentration gradient?",
+      "against|against the concentration gradient",
+      [],
+      "Movement from lower to higher concentration is against the concentration gradient.",
+      "biology.transport-gradient-direction"
+    ],
+    [
+      "bio-y9-b10",
+      "passive-gradient-reversal",
+      "diffusion-direction",
+      "A membrane allows a solute to diffuse freely. Initially its concentration is higher outside the cell; later the concentration is higher inside. In which direction is the net diffusion after this reversal: into or out of the cell?",
+      "out of the cell|out|outwards|outward|from inside to outside",
+      [],
+      "Net diffusion is from higher to lower concentration, so after the reversal it is out of the cell.",
+      "biology.transport-gradient-reversal"
+    ],
+    [
+      "bio-y9-b12",
+      "oxygen-debt",
+      "post-exercise-oxygen",
+      "After vigorous exercise, oxygen uptake remains above its resting level while the body recovers. In the GCSE model, what term describes the extra oxygen needed after anaerobic exercise?",
+      "oxygen debt|the oxygen debt",
+      [],
+      "Oxygen debt is the extra oxygen needed after exercise to deal with lactate and restore resting conditions. School terminology needs confirmation.",
+      "biology.exercise-oxygen-debt"
+    ],
+    [
+      "bio-y9-b14",
+      "oxygen-product",
+      "photosynthesis-word-equation",
+      "A student completes the word equation for photosynthesis. Glucose is one product. Name the gaseous product.",
+      "oxygen|O2|O₂",
+      [],
+      "The products are glucose and oxygen.",
+      "biology.photosynthesis-oxygen-product"
+    ],
+    [
+      "bio-y9-b14",
+      "water-reactant",
+      "photosynthesis-reactants",
+      "A plant obtains carbon dioxide from air. Which other reactant of photosynthesis is supplied mainly through its roots?",
+      "water|H2O|H₂O",
+      [],
+      "Water enters through roots and is a reactant in photosynthesis.",
+      "biology.photosynthesis-water-reactant"
+    ],
+    [
+      "bio-y9-b16",
+      "cellulose-wall-effect",
+      "glucose-to-cellulose",
+      "A plant cell makes too little cellulose for its cell wall. Which function of the wall is most directly impaired: mechanical support or production of ATP?",
+      "mechanical support|support|structural support",
+      [],
+      "Cellulose fibres strengthen cell walls and provide mechanical support; ATP production is not a wall function.",
+      "biology.cellulose-support-prediction"
+    ],
+    [
+      "bio-y9-b16",
+      "storage-osmotic-effect",
+      "app-why-starch",
+      "A plant cell stores the same number of glucose units either as many separate dissolved glucose molecules or as insoluble starch. Which form produces the greater direct osmotic effect: dissolved glucose or starch?",
+      "dissolved glucose|glucose|free glucose",
+      [],
+      "Many dissolved glucose molecules lower water potential more directly; insoluble starch is suitable for storage because it has little direct osmotic effect.",
+      "biology.storage-osmotic-effect"
+    ],
+    [
+      "bio-y9-b2",
+      "plant-differentiation",
+      "plant-cell-differentiation",
+      "Many adult plant cells retain the capacity to differentiate. Compared with most mature animal cells, do they generally retain more or less capacity to change into specialised cell types?",
+      "more|more capacity|greater capacity",
+      [],
+      "Many plant cells retain differentiation capacity throughout life, whereas most mature animal cells have more restricted potential.",
+      "biology.plant-animal-differentiation"
+    ],
+    [
+      "bio-y9-school-20260927-02",
+      "image-size",
+      "bio-school-20260927-015",
+      "A cell is 60 μm long and an image is magnified ×500. Calculate the length of the image in millimetres.",
+      30,
+      [
+        "mm",
+        "millimetres",
+        "millimeters"
+      ],
+      "Image length = 60 × 500 = 30000 μm = 30 mm.",
+      "microscopy.image-size"
+    ],
+    [
+      "bio-y9-school-20260927-02",
+      "standard-form-exponent",
+      "bio-school-20260927-012",
+      "A microscopic structure measures 0.0000008 m. Express this as 8 × 10 to the power n metres. Give the integer n.",
+      -7,
+      [],
+      "Moving the decimal seven places gives 8 × 10⁻⁷ m.",
+      "microscopy.standard-form-exponent"
+    ],
+    [
+      "bio-y9-school-20260927-02",
+      "resolution-comparison",
+      "bio-school-20260927-020",
+      "Microscope A can distinguish points at least 0.20 μm apart. Microscope B can distinguish points at least 0.05 μm apart. Which has better resolution?",
+      "B|microscope B",
+      [],
+      "A smaller minimum resolvable separation means better resolution.",
+      "microscopy.resolution-instrument-comparison"
+    ],
+    [
+      "phys-y9-p10",
+      "evaporation-definition",
+      "evaporation",
+      "Name the change from liquid to gas that occurs at the surface of a liquid at temperatures below its boiling point.",
+      "evaporation",
+      [],
+      "Evaporation occurs at the surface; boiling occurs throughout a liquid at its boiling point.",
+      "physics.evaporation-name"
+    ],
+    [
+      "phys-y9-p11",
+      "boyle-leak",
+      "boyle-conditions",
+      "In a Boyle’s law experiment, a small leak lets gas escape from the syringe. Which quantity required to remain fixed has changed?",
+      "mass|mass of gas|amount of gas|number of gas particles|number of particles",
+      [],
+      "Boyle’s law assumes a fixed mass of gas as well as constant temperature.",
+      "physics.boyle-fixed-gas"
+    ],
+    [
+      "phys-y9-p12",
+      "collision-momentum",
+      "greater-momentum-change",
+      "A gas particle rebounds elastically from a rigid wall. Compared with an otherwise identical slower particle, does a faster particle undergo a larger or smaller magnitude of momentum change on rebounding normally?",
+      "larger|greater|larger magnitude|greater magnitude",
+      [],
+      "For normal elastic reflection, momentum reverses, giving a change in magnitude of 2mv. Faster particles therefore transfer more momentum per collision. Scope to verify.",
+      "physics.gas-momentum-transfer-comparison"
+    ],
+    [
+      "phys-y9-p15",
+      "find-g",
+      "gravitational-field-strength",
+      "An object of mass 4 kg gains 120 J of gravitational potential energy when raised 3 m. Calculate the gravitational field strength.",
+      10,
+      [
+        "N/kg",
+        "N kg−1",
+        "N kg^-1"
+      ],
+      "g = ΔE/(mΔh) = 120/(4×3) = 10 N/kg.",
+      "physics.gpe-field-strength"
+    ],
+    [
+      "phys-y9-p17",
+      "nonlinear-area",
+      "force-extension-area",
+      "A force–extension graph has straight segments from (0 m, 0 N) to (0.04 m, 8 N), then to (0.06 m, 14 N). Calculate the total work done extending the spring over both segments.",
+      0.38,
+      [
+        "J",
+        "joules"
+      ],
+      "Area = ½×0.04×8 + ½×(8+14)×0.02 = 0.16+0.22 = 0.38 J. This is work done, not necessarily recoverable elastic energy; check taught scope.",
+      "physics.spring-piecewise-work"
+    ],
+    [
+      "phys-y9-p18",
+      "wasted-percentage",
+      "efficiency",
+      "A machine is 72% efficient. What percentage of the input energy is not transferred usefully?",
+      28,
+      [
+        "%",
+        "percent"
+      ],
+      "100% − 72% = 28%.",
+      "physics.efficiency-wasted-percentage"
+    ],
+    [
+      "phys-y9-p2",
+      "density-volume",
+      "gcse-oct20-005",
+      "A solid has mass 120 g and density 4 g/cm³. Calculate its volume.",
+      30,
+      [
+        "cm³",
+        "cm3"
+      ],
+      "Volume = mass/density = 120/4 = 30 cm³. Single final-answer mark, not a multi-mark method question.",
+      "physics.density-volume"
+    ],
+    [
+      "phys-y9-p3",
+      "mean-particle-ke",
+      "particle-kinetic-energy",
+      "Sample A has 10 model particles with a total kinetic energy of 40 arbitrary units. Sample B has 20 particles with total kinetic energy of 60 units. Which sample has the higher average kinetic energy per particle?",
+      "A|sample A",
+      [],
+      "A averages 4 units; B averages 3. Average rather than total kinetic energy is linked to temperature.",
+      "physics.internal-energy-average-particle-ke"
+    ],
+    [
+      "phys-y9-p5",
+      "infrared-absorption-comparison",
+      "dark-matt-surface",
+      "Two identical metal plates, one matt black and one polished silver, receive identical infrared radiation. If losses are negligible initially, which surface absorbs more of the incident radiation?",
+      "matt black|black|matt black surface|the matt black surface",
+      [],
+      "Matt black surfaces are generally better infrared absorbers; polished surfaces reflect more.",
+      "physics.infrared-absorption-comparison"
+    ],
+    [
+      "phys-y9-p8",
+      "parallel-power",
+      "power",
+      "Two appliances transfer energy simultaneously at rates of 80 W and 120 W. Calculate the total rate of energy transfer.",
+      200,
+      [
+        "W",
+        "watts"
+      ],
+      "Total power = 80+120 = 200 W.",
+      "physics.power-sum"
+    ],
+    [
+      "phys-y9-p9",
+      "warm-and-melt",
+      "app-shc-or-latent",
+      "A 0.20 kg solid at 10 °C is heated to its melting point at 30 °C and then completely melted. Its specific heat capacity is 500 J/kg°C and its specific latent heat of fusion is 100000 J/kg. Calculate total energy transferred, assuming no losses.",
+      22000,
+      [
+        "J",
+        "joules"
+      ],
+      "Warming: 0.20×500×20=2000 J. Melting: 0.20×100000=20000 J. Total 22000 J.",
+      "physics.latent-and-shc-total"
+    ]
+  ]
+}
