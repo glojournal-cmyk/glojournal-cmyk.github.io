@@ -219,3 +219,23 @@ test('existing repeated Recovery first mark retains slot identity in portable ba
  const restored=readFirstAnswerBackup(firstAnswerBackup([answer]));
  assert.equal(restored[0].slotId,'q1#2');
 });
+
+
+test('ordinary Daily reserves a whole semantic family across runtime aliases and other tasks',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-family-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',sessionFamily:'shared',ids:['q1-v2'],originalById:{'q1-v2':'q1-original'}},{conceptId:'c2',sessionFamily:'shared',ids:['q2']},{conceptId:'c3',ids:['q3']}]};
+ for(const reservation of [{reservedIds:['q1-original']},{reservedIds:['q1-v2']},{reservedConcepts:['c1']}]) {
+  const slots=buildApprovedDailySlots({entry,target:3,...reservation});
+  assert.equal(slots.length,3);
+  assert.ok(slots.every(q=>q.questionId==='q3'));
+ }
+ const day='2026-12-06',taskId='y8-standard-b',slots=buildApprovedDailySlots({entry,target:3});
+ const journal=slots.map(q=>({day,dailyTaskId:taskId,attemptId:'attempt:'+q.slotId,slotId:q.slotId,questionId:q.questionId,conceptId:q.conceptId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true}));
+ const input={entry,slots,target:3,day,taskId,journal};
+ assert.equal(scoreApprovedDailySlots(input).completed,true);
+ const other={day,dailyTaskId:'other-task',attemptId:'other',questionId:'q1-original',subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true};
+ const score=scoreApprovedDailySlots({...input,journal:[...journal,other]});
+ assert.equal(score.completed,false);
+ assert.equal(score.independentConcepts,1);
+ assert.equal(score.correct,slots.filter(q=>q.family==='c3').length);
+ assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...other,day:'2026-12-05'}]}).completed,true);
+});

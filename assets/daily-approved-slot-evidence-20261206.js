@@ -5,12 +5,21 @@ import {summariseQuestionAttempts} from './approved-repetition-20261206.js';
 const valid=x=>typeof x==='string'&&x.length>0;
 const base=x=>String(x||'').split('@')[0];
 const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
+function reservedFamilies(entry,ids,concepts){
+ const families=new Set();
+ for(const g of entry.concepts||[]){
+  if(!g||!Array.isArray(g.ids))continue;
+  if(concepts.has(g.conceptId)||g.ids.some(id=>ids.has(id)||ids.has(g.originalById?.[id])))families.add(g.sessionFamily||g.conceptId);
+ }
+ return families;
+}
 function candidates({entry,state={},reservedIds=[],reservedConcepts=[]}={}){
  if(entry?.academicQA!=='approved'||entry.taughtVerified!==true||!valid(entry.subject)||!valid(entry.topicId)||![8,9].includes(Number(entry.year))||!Array.isArray(entry.concepts))return [];
  const counts=new Map(summariseQuestionAttempts(state.formalAttemptLog).map(x=>[x.questionId,x.attempts]));
  const ids=new Set(reservedIds),concepts=new Set(reservedConcepts),used=new Set(),groups=new Set(),rows=[];
+ const blockedFamilies=reservedFamilies(entry,ids,concepts);
  for(const g of entry.concepts){
-  if(!valid(g?.conceptId)||groups.has(g.conceptId)||concepts.has(g.conceptId)||!Array.isArray(g.ids)||!g.ids.length||g.ids.some(id=>!valid(id)||ids.has(id)||used.has(id)||ids.has(g.originalById?.[id]))||new Set(g.ids).size!==g.ids.length)continue;
+  if(!valid(g?.conceptId)||groups.has(g.conceptId)||concepts.has(g.conceptId)||blockedFamilies.has(g.sessionFamily||g.conceptId)||!Array.isArray(g.ids)||!g.ids.length||g.ids.some(id=>!valid(id)||ids.has(id)||used.has(id)||ids.has(g.originalById?.[id]))||new Set(g.ids).size!==g.ids.length)continue;
   groups.add(g.conceptId);
   const attempts=id=>Math.max(counts.get(id)||0,Number(state.seenCorrect?.[id])||0);
   const selected=[...g.ids].sort((a,b)=>attempts(a)-attempts(b)||a.localeCompare(b))[0];
@@ -66,17 +75,19 @@ export function approvedDailySlotSession({entry,slots,target,day,taskId,question
   bank.set(q.id,q);
  }
  if([...allowed].some(id=>!bank.has(id)))return stop('approved-question-missing');
- const first=markedDailySlots({slots,day,taskId,journal});
+ const first=markedDailySlots({entry,slots,day,taskId,journal});
  const items=slots.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
  return {eligible:true,items,remaining:items.length,score};
 }
-function markedDailySlots({slots,day,taskId,journal}){
+function markedDailySlots({entry,slots,day,taskId,journal}){
  const pins=new Map(slots.map(q=>[q.slotId,q])),first=new Map(),seenAttempts=new Set();
- const elsewhere=new Set(journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId).map(e=>base(e.questionId)));
+ const other=journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId);
+ const elsewhere=new Set(other.map(e=>base(e.questionId)));
+ const blockedFamilies=reservedFamilies(entry,elsewhere,new Set(other.filter(e=>e.subject===entry.subject&&Number(e.year)===Number(entry.year)&&valid(e.conceptId)).map(e=>e.conceptId)));
  for(const e of journal){
   if(e?.day!==day||e.dailyTaskId!==taskId||e.formal!==true||e.repair===true||e.recoveryFor||typeof e.correct!=='boolean'||!valid(e.attemptId)||seenAttempts.has(e.attemptId))continue;
   const q=pins.get(e.slotId);
-  if(!q||!scope(e,q)||base(e.questionId)!==q.questionId||elsewhere.has(q.questionId))continue;
+  if(!q||!scope(e,q)||base(e.questionId)!==q.questionId||elsewhere.has(q.questionId)||blockedFamilies.has(q.family))continue;
   seenAttempts.add(e.attemptId);
   if(!first.has(q.slotId))first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
  }
@@ -85,7 +96,7 @@ function markedDailySlots({slots,day,taskId,journal}){
 export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[]}={}){
  const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
  if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
- const first=markedDailySlots({slots,day,taskId,journal});
+ const first=markedDailySlots({entry,slots,day,taskId,journal});
  const correct=[...first.values()].filter(Boolean).length;
  return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(slots.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
 }
