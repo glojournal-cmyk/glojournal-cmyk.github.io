@@ -34,7 +34,7 @@ function read(storage){
   return data;
  }catch{return null}
 }
-const priorPlansAsTasks=plans=>Object.values(plans).flatMap(p=>Array.isArray(p?.allocation?.items)?[{
+const priorPlansAsTasks=plans=>Object.values(plans).flatMap(p=>Array.isArray(p?.allocation?.items)&&p.allocation.items.every(q=>q&&typeof q.questionId==='string'&&typeof q.conceptId==='string')?[{
  approvedQuestionIds:p.allocation.items.map(q=>q.questionId),
  approvedConceptByQuestion:Object.fromEntries(p.allocation.items.map(q=>[q.questionId,q.conceptId]))
 }]:[]);
@@ -45,6 +45,10 @@ function originalProof(state,date,today,taskId){
  return evaluateV3PinnedRecovery({state:{...state,formalAttemptLog:journal},date,today,taskId,manifest});
 }
 function validate(record,state,date,today,taskId){
+ try{return validateRecord(record,state,date,today,taskId)}
+ catch{return fail('invalid-saved-plan')}
+}
+function validateRecord(record,state,date,today,taskId){
  if(!record||record.version!==1||record.date!==date||record.taskId!==taskId||
     ![1,2].includes(age(record.createdOn,date))||record.createdOn>today||
     londonDay(record.createdAt)!==record.createdOn)return fail('invalid-saved-plan');
