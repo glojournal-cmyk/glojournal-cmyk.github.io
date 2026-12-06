@@ -10,6 +10,16 @@ on:
       - 'assets/home-extras-restorer-20261023.js'
       - 'tests/recovery-all-tasks-browser.mjs'
       - '.github/workflows/recovery-rpg-browser-on-demand-20261024.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/index-BLVOhKhN.js'
+      - 'assets/quest-recovery-20261011.js'
+      - 'assets/home-rpg-live-20261019.js'
+      - 'assets/home-rpg-live-20261019.css'
+      - 'assets/home-extras-restorer-20261023.js'
+      - 'tests/recovery-all-tasks-browser.mjs'
+      - '.github/workflows/recovery-rpg-browser-on-demand-20261024.yml'
   workflow_dispatch:
 permissions:
   contents: read

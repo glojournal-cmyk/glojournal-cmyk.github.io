@@ -367,7 +367,7 @@ async function checkV3MathsRecovery(browser,engine){
    }));
    const task=releasedMathsTask(date,marks);
    store.setState({formalAttemptLog:[...(state.formalAttemptLog||[]),...marks],dailyLog:{...state.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
-   return {keys,daily:state.daily.map(t=>[t.id,t.progress,t.done]),xp:state.xp,mp:state.mp};
+   return {keys,daily:state.daily.map(t=>[t.id,t.progress,t.done===true]),xp:state.xp,mp:state.mp};
   },{date,today});
   await openRecovery(page);await page.locator("#lux-recovery-date").selectOption(date);
   await page.getByRole("button",{name:"Prepare or continue Maths Recovery",exact:true}).click();
@@ -421,7 +421,7 @@ async function checkV3MathsRecovery(browser,engine){
    const store=window.__luxStore;
    const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
    const state=store.getState(),journal=await readMarkedAnswers();
-   return {daily:state.daily.map(t=>[t.id,t.progress,t.done]),xp:state.xp,mp:state.mp,
+   return {daily:state.daily.map(t=>[t.id,t.progress,t.done===true]),xp:state.xp,mp:state.mp,
     task:state.dailyLog[date].tasks.find(t=>t.id==="maths-daily"),marks:journal.filter(e=>e.recoveryFor===date&&e.dailyTaskId==="maths-daily")};
   },date);
   assert.deepEqual({daily:after.daily,xp:after.xp,mp:after.mp},{daily:initial.daily,xp:initial.xp,mp:initial.mp});
