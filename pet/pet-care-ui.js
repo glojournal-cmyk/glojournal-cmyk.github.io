@@ -111,7 +111,9 @@ function ensurePanel() {
   if (!side) return null;
   panel = createPanel();
   const growthPanel = side.querySelector("#petGrowth");
-  if (growthPanel) growthPanel.insertAdjacentElement("beforebegin", panel);
+  // Keep the approved Evolution-first DOM order as well as the CSS order.
+  // WebKit can paint the flex children in insertion order during hydration.
+  if (growthPanel) growthPanel.insertAdjacentElement("afterend", panel);
   else side.prepend(panel);
 
   panel.querySelector("#petCareActions")?.addEventListener("click", (event) => {
