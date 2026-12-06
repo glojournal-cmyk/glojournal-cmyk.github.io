@@ -223,6 +223,15 @@ export const UNOPENED_FALLBACK_TASKS = Object.freeze([
 // on the unopened day. Do not overwrite a partial or complete historical log.
 // Must equal V3_START_DATE in daily-tasks-v3-20261122.js (asserted by the V3 contract test).
 export const V3_RECOVERY_START='2026-12-06';
+// Shared UI safety gate while the V3 recovery scorer remains unconnected.
+// A saved legacy assignment takes precedence over the calendar cutover.
+export function v3RecoveryUnavailable(row,date){
+ if(!validDay(date))return true;
+ const tasks=Array.isArray(row?.tasks)?row.tasks:[];
+ if(tasks.some(t=>t?.dailyV3===true||t?.planVersion===3))return true;
+ return date>=V3_RECOVERY_START && tasks.length===0;
+}
+export const V3_RECOVERY_UNAVAILABLE_MESSAGE='Daily V3 Recovery is not available yet. Your saved answers are retained. Please do not repeat questions for Recovery credit.';
 export function prepareUnopenedRecovery(state,date,today,assignedFallback=null) {
   if(!canRecover(today,date)) return {state,created:false,reason:'outside-window'};
   if(Object.prototype.hasOwnProperty.call(state?.dailyLog||{},date))
