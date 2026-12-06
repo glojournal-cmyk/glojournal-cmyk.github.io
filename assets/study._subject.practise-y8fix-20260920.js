@@ -14,6 +14,7 @@ import {fillDailyLockedQuestions,dailyCorrectQuestionIds,enforceDistinctYear8Mas
 import {selectProgressionQuestions} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {BiologyCellPractice} from "./biology-cell-practice-20261003.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {TopicBrowser} from "./topic-browser-20261018b.js?v=20261018-clarity3&ux=20261013-corrections2";
+import {V3_START_DATE} from './daily-tasks-v3-20261122.js';
 import {selectDailyVocabulary} from "./daily-vocab-20261003.js?v=20261023-vocab-repair10-v1&dailyfix=20261103a";
 import {year9DailyVocabulary} from "./daily-vocab-y9-20261021.js?v=20261023-latinbooklet277-v1";
 import {groupStudyTopics} from "./study-content-20260930.js?v=20261010-chem-marking1&ux=20261013-corrections2";
@@ -29,7 +30,14 @@ const DAILY30_CONFIRM_KEY=`lux-needs-confirmation-v1`;const DAILY30_LATIN_ORDER=
   ledger={...ledger,[recordDay]:{...(ledger[recordDay]||{}),
     [subject]:{...(ledger[recordDay]?.[subject]||{}),items:{...former,...seen}}}};
  }
-}return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day:R,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,ledger,reviews:A||{},spellingDue:spellingDue||{},seenCorrect:s.getState()?.seenCorrect||{},legacyVocabulary:subject===`french`?c:f,size:recoveryDate?35:(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('locked')==='1'?Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(s.getState(),subject,R).progress)):30),topicLearning:(()=>{try{return JSON.parse(localStorage.getItem("lux-topic-learning-v1")||"{}")}catch{return {}}})()})}
+}
+const dailyState=s.getState(),planDay=recoveryDate||R;
+const planRows=recoveryDate?dailyState.dailyLog?.[planDay]?.tasks:
+  (dailyState.daily||[]).filter(t=>t.planDate===planDay);
+const vocabAssignment=planRows?.find(t=>t.id===subject+'-vocab');
+const planVersion=vocabAssignment?(vocabAssignment.vocabSplit===true?3:2):
+  (recoveryDate&&recoveryDate<V3_START_DATE?2:null);
+return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day:R,planVersion,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,ledger,reviews:A||{},spellingDue:spellingDue||{},seenCorrect:s.getState()?.seenCorrect||{},legacyVocabulary:subject===`french`?c:f,size:recoveryDate?35:(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('locked')==='1'?Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(s.getState(),subject,R).progress)):30),topicLearning:(()=>{try{return JSON.parse(localStorage.getItem("lux-topic-learning-v1")||"{}")}catch{return {}}})()})}
 // Wrong answers do not count. Remaining questions are correct answers still needed.
 function recoveryPracticeSize(subject,params,state){
  const date=params.get('recover');
