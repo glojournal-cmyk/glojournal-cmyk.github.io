@@ -239,6 +239,16 @@ async function run(kind,browserType){
      return [display,stars.weekOf(date),window.LuxJourney.day(date)];
    }),['12/11/2026','2026-12-07',day]);
    await page.locator('.rpg-quests-live').getByRole('link',{name:/Latin Vocab/}).waitFor();
+   for(const viewport of [{width:1024,height:1366},{width:1366,height:1024}]){
+     await page.setViewportSize(viewport);
+     const rows=page.locator('.rpg-quests-live .rpg-task-live');
+     assert.equal(await rows.count(),11,'All eleven Daily rows remain present');
+     for(const row of await rows.all()){
+       const box=await row.boundingBox();
+       assert.ok(box&&box.height>=44,kind+' Daily row must be at least 44 CSS px in '+viewport.width+'x'+viewport.height);
+     }
+   }
+   await page.setViewportSize({width:1024,height:1366});
    const jsonResourceProbes=await probeJSON(page);
    const start=await page.evaluate(()=>({today:window.__luxStore.getState().today,
      tasks:window.__luxStore.getState().daily.map(t=>({id:t.id,target:t.target,progress:t.progress,
