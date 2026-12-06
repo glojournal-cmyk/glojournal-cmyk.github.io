@@ -213,18 +213,16 @@ export function extendPinnedV3Recovery(input={}){
  if(score.complete)return fail('already-complete');
  if(!score.exhausted)return fail('finish-current-allocation-first');
  const all=read(storage);if(!all)return fail('plan-storage-unavailable');
- let dynamic;
- try{dynamic=JSON.parse(storage.getItem('lux-v3-practice-recovery-plans-v1')||'{}');if(!dynamic||typeof dynamic!=='object'||Array.isArray(dynamic))throw Error()}catch{return fail('plan-storage-unavailable')}
+ let reserved;
+ try{reserved=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})}
+ catch{return fail('plan-reservation-unavailable')}
  const record=score.record,plan=record.allocation,used=new Set(plan.items.map(q=>q.conceptId));
  const allTasks=[...(state.daily||[]),...Object.entries(state.dailyLog||{}).filter(([d])=>d>=date&&d<=today).flatMap(([,row])=>row?.tasks||[])];
  const reservedIds=new Set();
  for(const t of allTasks){
   for(const id of [...(t?.approvedQuestionIds||[]),...['latin','french'].flatMap(s=>t?.languageSplit?.[s]?.approvedQuestionIds||[])])reservedIds.add(id);
  }
- for(const other of [...Object.values(all),...Object.values(dynamic)]){
-  if(!dayOk(other?.date)||Math.abs(age(other.date,date))>2)continue;
-  for(const q of other.allocation?.items||[])if(q?.conceptId)used.add(q.conceptId);
- }
+ for(const q of reserved){used.add(q.conceptId);reservedIds.add(q.questionId)}
  const additions=[],pools=[];
  for(const part of record.scope){
   const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId);
@@ -246,6 +244,8 @@ export function extendPinnedV3Recovery(input={}){
  for(let i=score.extraSubmitted;i<5;i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');
  const next={...record,allocation:{...plan,items:[...plan.items,...additions]}};
  const checked=validate(next,state,date,today,taskId);if(!checked.eligible)return checked;
+ try{if(academicRecoveryReservationConflict(next.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
+ catch{return fail('plan-reservation-unavailable')}
  const payload=JSON.stringify({...all,[key(date,taskId)]:next});
  try{storage.setItem(V3_PINNED_RECOVERY_KEY,payload);if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-retry-write-not-verified')}
  catch{return fail('plan-retry-write-failed')}
