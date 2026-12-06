@@ -323,6 +323,25 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
+  // Assignment snapshot rule (2026-12-06):
+  // A same-day V2 plan that was already saved, or any V2 slot with real
+  // progress, stays the assignment for that study date. V3 begins on the
+  // next day that has no saved V2 plan. Progress, attempts and historical
+  // rows are not rewritten here. No extra five-question Recovery penalty
+  // is applied: the repository has no approved rule that adds five
+  // questions to a Recovery unit, so Recovery keeps the unfinished
+  // remainder of the original target.
+  const V2_IDS=['french-vocab','latin-vocab','latin-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
+  const v2Rows=list=>(list||[]).filter(t=>t&&t.dailyV3!==true&&(V2_IDS.includes(t.id)||String(t.id).startsWith('y8-mastery-topup-')));
+  const persisted=[
+    ...v2Rows((state.daily||[]).filter(t=>t?.planDate===day)),
+    ...v2Rows(state.dailyLog?.[day]?.tasks)
+  ];
+  const canonical=V2_IDS.every(id=>persisted.some(t=>t.id===id));
+  const started=persisted.some(isStarted)||(state.formalAttemptLog||[]).some(e=>
+    e?.day===day&&V2_IDS.includes(e?.dailyTaskId)&&!e.recoveryFor);
+  if(Array.isArray(legacy)&&legacy.some(t=>t?.id==='latin-standard')&&
+     persisted.some(t=>t.id==='latin-standard')&&(started||canonical))return legacy;
   const dated=(state.daily||[]).filter(t=>t?.planDate===day);
   // Never overwrite an already-started V2 date. Historical ledgers remain
   // wholly owned by the existing planner/recovery implementation.
