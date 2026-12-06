@@ -19,7 +19,10 @@ assert.equal(included.length,17);assert.equal(records.counts.included,17);assert
 
 // Topic banks: only the 17 included items carry Repair 16 provenance.
 const topics=Object.fromEntries(['chem-y9-c3','chem-y9-c4','chem-y9-c5','chem-y9-c6','chem-y9-c7'].map(t=>[t,JSON.parse(read('content/topics/'+t+'.json'))]));
-const r16=Object.values(topics).flatMap(d=>d.questions.filter(q=>q.qaSource?.previewItemId?.startsWith('CHEM-Y9-AUT-')));
+const r16=Object.values(topics).flatMap(d=>d.questions.filter(q=>q.qaSource?.previewItemId?.startsWith('CHEM-Y9-AUT-')))
+ .filter(q=>['chem-y9-c4','chem-y9-c7'].includes(q.topicId)); // c3/c5/c6 items are covered by the c3/c5/c6 fill records/test
+// Items later included by the c3/c5/c6 Daily fill (qa-staging/chem-y9-c356-daily-20261206).
+const laterIncluded=new Set(JSON.parse(read('qa-staging/chem-y9-c356-daily-20261206/records.json')).repair16.filter(r=>r.status==='INCLUDED_IN_DAILY').map(r=>r.previewItemId));
 assert.equal(r16.length,17);
 const byPreview=new Map(r16.map(q=>[q.qaSource.previewItemId,q]));
 const whitelist=new Map(V3_ACADEMIC_WHITELIST.y9.flatMap(t=>t.concepts.map(g=>[g.ids[0],{t,g}])));
@@ -46,7 +49,7 @@ for(const r of included){
  }
 }
 // Excluded items never reach a topic bank or the whitelist.
-for(const r of records.items.filter(r=>r.status==='EXCLUDED'))assert.ok(!byPreview.has(r.previewItemId)&&![...whitelist.keys()].some(id=>id.includes(r.previewItemId.slice(13).toLowerCase())),r.previewItemId);
+for(const r of records.items.filter(r=>r.status==='EXCLUDED'&&!laterIncluded.has(r.previewItemId)))assert.ok(!byPreview.has(r.previewItemId)&&![...whitelist.keys()].some(id=>id.includes(r.previewItemId.slice(13).toLowerCase())),r.previewItemId);
 // c4 is a new approved Year 9 topic with at least ten distinct concepts.
 const c4=V3_ACADEMIC_WHITELIST.y9.find(t=>t.topicId==='chem-y9-c4');
 assert.ok(c4&&c4.academicQA==='approved'&&c4.taughtVerified===true&&c4.concepts.length===12);

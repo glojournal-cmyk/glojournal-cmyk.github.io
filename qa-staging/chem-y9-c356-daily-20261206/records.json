@@ -1,0 +1,701 @@
+{
+ "schema": "chem-y9-c356-daily-records-v1",
+ "attribution": "QA by Grok Bot, parent approval by glojournal-cmyk",
+ "parentApproval": "PENDING for the 16 original items: given only by approving parent-review list and merging; the 14 Repair 16 items were approved by the parent on 2026-12-06 (see qa-staging/chem-y9-repair16-daily-20261206/approval-20261206.json).",
+ "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: each item solved independently one at a time; no other model used; marker cases run with the live quiz marker.",
+ "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+ "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+ "perTopic": {
+  "chem-y9-c3": {
+   "existingFamilies": 3,
+   "newFamilies": 7,
+   "total": 10
+  },
+  "chem-y9-c5": {
+   "existingFamilies": 5,
+   "newFamilies": 5,
+   "total": 10
+  },
+  "chem-y9-c6": {
+   "existingFamilies": 6,
+   "newFamilies": 4,
+   "total": 10
+  }
+ },
+ "counts": {
+  "repair16Items": 19,
+  "repair16Included": 14,
+  "repair16Excluded": 5,
+  "originalItems": 16,
+  "rejectedInOwnQA": 1
+ },
+ "rejectedInOwnQA": [
+  {
+   "draft": "c3 fractional-distillation technique choice (miscible liquids, 64 °C and 82 °C)",
+   "reason": "Duplicates the concept of Repair 17 family reference chem-aqa-20260930-018-practice (name the technique for two miscible liquids with different boiling points); replaced by the fractionating-column apparatus item."
+  }
+ ],
+ "repair16": [
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-001",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c5-app-sodium-particles (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c5-r16-at-001",
+   "conceptId": "chem-y9-c5-app-sodium-particles-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-app-sodium-particles",
+   "key": "3; 7",
+   "contentSha256": "18c0c6de8e82d470f03e1e103600e5efc1dcbb2fd1010d76e2eab58802832e32",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-003",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c5-nov16-2026-calc-05 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c5-r16-at-003",
+   "conceptId": "chem-y9-c5-nov16-2026-calc-05-concept",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c5-nov16-2026-calc-05",
+   "key": "8",
+   "contentSha256": "c44d51ebb633ce813bcfe4f5a7cee27a04a3e29ad4377d47227265db9769dbaf",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-004",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c5-mass-number-abdbc9d989-mc-definition (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c5-r16-at-004",
+   "conceptId": "chem-y9-c5-mass-number-abdbc9d989-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-mass-number-abdbc9d989-mc-definition",
+   "key": "12",
+   "contentSha256": "3966652c06bab234965682a003884837913a86fe78dc55d52544515fcc86d218",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-005",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c5-app-particle-match (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c5-r16-at-005",
+   "conceptId": "chem-y9-c5-app-particle-match-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-app-particle-match",
+   "key": "+7",
+   "contentSha256": "260045549027f7d9da43afe3f9cc7eb901dd44ae4d610acdc23dbad61c79096b",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-006",
+   "topicId": "chem-y9-c5",
+   "status": "EXCLUDED",
+   "reason": "Same Repair 17 concept family (chem-y9-c5-app-sodium-particles) as included item CHEM-Y9-AUT-AT-001; Daily V3 allows one approved item per concept.",
+   "dailyId": null,
+   "conceptId": null,
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-app-sodium-particles",
+   "key": "5:4",
+   "contentSha256": "020ca9aaf103fe18c8940224d1f77e50b0658c731fda20e00c6f2e6b3f657f0c",
+   "markerCases": null
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-008",
+   "topicId": "chem-y9-c5",
+   "status": "EXCLUDED",
+   "reason": "Same Repair 17 concept family (chem-y9-c5-mass-number-abdbc9d989-mc-definition) as included item CHEM-Y9-AUT-AT-004; Daily V3 allows one approved item per concept.",
+   "dailyId": null,
+   "conceptId": null,
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-mass-number-abdbc9d989-mc-definition",
+   "key": "P and Q",
+   "contentSha256": "97da5b299e3c578f6975ee5405a329a72df650592be74a290a805b03c3710d3c",
+   "markerCases": null
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-009",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c5-nov16-2026-calc-01 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c5-r16-at-009",
+   "conceptId": "chem-y9-c5-nov16-2026-calc-01-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-nov16-2026-calc-01",
+   "key": "Y",
+   "contentSha256": "73d72235f3909a4117d918fc63c684c34d344fe20f0669d09d5472cc7786e797",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-024",
+   "topicId": "chem-y9-c5",
+   "status": "EXCLUDED",
+   "reason": "Same Repair 17 concept family (chem-y9-c5-mass-number-abdbc9d989-mc-definition) as included item CHEM-Y9-AUT-AT-004; Daily V3 allows one approved item per concept.",
+   "dailyId": null,
+   "conceptId": null,
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c5-mass-number-abdbc9d989-mc-definition",
+   "key": "31",
+   "contentSha256": "6957f08324d99aa234be44b3a43ac4de21e9a726079da89ed710eed70757f822",
+   "markerCases": null
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-029",
+   "topicId": "chem-y9-c5",
+   "status": "EXCLUDED",
+   "reason": "Same Repair 17 concept family (chem-y9-c5-app-particle-match) as included item CHEM-Y9-AUT-AT-005; Daily V3 allows one approved item per concept.",
+   "dailyId": null,
+   "conceptId": null,
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c5-app-particle-match",
+   "key": "protons and neutrons; greater",
+   "contentSha256": "c5f343e2007a564c30735c45b1407b1391c8cb8dbf4d569d8e34fac3bc3e5b3e",
+   "markerCases": null
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AT-030",
+   "topicId": "chem-y9-c5",
+   "status": "EXCLUDED",
+   "reason": "Same Repair 17 concept family (chem-y9-c5-app-sodium-particles) as included item CHEM-Y9-AUT-AT-001; Daily V3 allows one approved item per concept.",
+   "dailyId": null,
+   "conceptId": null,
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c5-app-sodium-particles",
+   "key": "9; 19; 0",
+   "contentSha256": "4a86c67008e920a11e82f2a0e299b03ecc586cb2ddf7689f4f179f482ff6fb79",
+   "markerCases": null
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AM-001",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c6-nov16-2026-history-01 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c6-r16-am-001",
+   "conceptId": "chem-y9-c6-nov16-2026-history-01-concept",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c6-nov16-2026-history-01",
+   "key": "A",
+   "contentSha256": "74a9a242ee3894ace591e050d982d4366be3837651d64ad0bfa5343a4f19ea31",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AM-002",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c6-plum-pudding-model-64e0b7e515-mc-definition (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c6-r16-am-002",
+   "conceptId": "chem-y9-c6-plum-pudding-model-64e0b7e515-concept",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c6-plum-pudding-model-64e0b7e515-mc-definition",
+   "key": "C",
+   "contentSha256": "adfe9627375e24a1f2508f52ee05d881ce024610c556b23237452ba824c528cf",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AM-003",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c6-nov16-2026-history-06 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c6-r16-am-003",
+   "conceptId": "chem-y9-c6-nov16-2026-history-06-concept",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c6-nov16-2026-history-06",
+   "key": "B; Bohr",
+   "contentSha256": "69541a178f7b9f663a69c1a14e9bdeac4be29c31c4343ab32e0df36854dfb7c6",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AM-006",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c6-nuclear-particles-c12f835aab-mc-term (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c6-r16-am-006",
+   "conceptId": "chem-y9-c6-nuclear-particles-c12f835aab-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c6-nuclear-particles-c12f835aab-mc-term",
+   "key": "B; increase",
+   "contentSha256": "42baa566f8bb9b05d494b5703ee15dfeb8c3e7681d62a56ff467e1267eedd13d",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AM-011",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c6-nov16-2026-history-04 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c6-r16-am-011",
+   "conceptId": "chem-y9-c6-nov16-2026-history-04-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c6-nov16-2026-history-04",
+   "key": "0.5",
+   "contentSha256": "fadbbd5889f74dcfa2c538830c290f6ca532e557142763e3c27d6d1b67c59ff4",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-AM-012",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c6-nov16-2026-history-03 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c6-r16-am-012",
+   "conceptId": "chem-y9-c6-nov16-2026-history-03-concept",
+   "crosswalkDecision": "RELATED_HOLD",
+   "existingQuestionRef": "chem-y9-c6-nov16-2026-history-03",
+   "key": "96; X",
+   "contentSha256": "b3450d21b9fda32f9e22c0740ac9245f1937ad61f13123b6bd773ce09d42bc3b",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-SP-006",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-y9-c3-condenser-b7350ab39c-mc-term (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c3-r16-sp-006",
+   "conceptId": "chem-y9-c3-condenser-b7350ab39c-concept",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-y9-c3-condenser-b7350ab39c-mc-term",
+   "key": "condenser",
+   "contentSha256": "77567bab35ef6c49015ac60e3be5a3cb7cbfa7e7e24df1a41dbee5cde64af08f",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-SP-007",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-g8-20261101-sep-013 (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c3-r16-sp-007",
+   "conceptId": "chem-g8-20261101-sep-013-concept",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-g8-20261101-sep-013",
+   "key": "Y",
+   "contentSha256": "bdee490f8a9d502c7245fa16a3b507575c28b6f2f51c0d1f458dd09e504fef83",
+   "markerCases": "PASS"
+  },
+  {
+   "previewItemId": "CHEM-Y9-AUT-SP-012",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY",
+   "reason": "One item for Repair 17 family chem-aqa-20260930-018-practice (first item of the family in bank order); topic now has 10 independent families.",
+   "dailyId": "chem-y9-c3-r16-sp-012",
+   "conceptId": "chem-school-aqa-fractional-data",
+   "crosswalkDecision": "VARIANT",
+   "existingQuestionRef": "chem-aqa-20260930-018-practice",
+   "key": "78",
+   "contentSha256": "35b649333836858fe61c9de1ae36c87b462259fae2e3d02f687560e4a5e364c8",
+   "markerCases": "PASS"
+  }
+ ],
+ "original": [
+  {
+   "id": "chem-y9-c3-fill10-01",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c3-residue-50fc1f57f4-concept",
+   "anchorQuestion": "chem-y9-c3-residue-50fc1f57f4-mc-term",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "Powdered chalk is stirred into water and the mixture is filtered. What is the scientific name for the chalk that stays on the filter paper?",
+   "key": "residue",
+   "workedSolution": "Chalk insoluble, retained by filter paper: residue.",
+   "acceptChecked": [
+    "residue",
+    "Residue",
+    "the residue",
+    "residue."
+   ],
+   "rejectChecked": [
+    "filtrate",
+    "solute",
+    "precipitate",
+    "sediment",
+    "residues"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "28ae3eec69b2d6cbc128c2768012cafbc724e756129f9e40ca283ab9af06a8b7"
+  },
+  {
+   "id": "chem-y9-c3-fill10-02",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c3-filtrate-ad9ef5140b-concept",
+   "anchorQuestion": "chem-y9-c3-filtrate-ad9ef5140b-mc-term",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "A student filters 80.0 g of a mixture of sand and salt solution. All of the liquid passes through the filter paper and nothing is lost. The dry sand left on the filter paper has a mass of 14.5 g. Calculate the mass of filtrate collected, in g.",
+   "key": "65.5",
+   "workedSolution": "80.0 − 14.5 = 65.5 g (1 d.p. matches data).",
+   "acceptChecked": [
+    "65.5",
+    "65.5 g",
+    "65.5g",
+    "65.50",
+    "65.5 grams"
+   ],
+   "rejectChecked": [
+    "94.5",
+    "14.5",
+    "65",
+    "66",
+    "65.5 kg",
+    "80.0"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "730c8a33768346e229d6891542ebab039d731532dcc53248a8d2453157b51715"
+  },
+  {
+   "id": "chem-y9-c3-fill10-03",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c3-filtration-31b5517748-concept",
+   "anchorQuestion": "chem-y9-c3-filtration-31b5517748-mc-term",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "Which mixture can be separated by filtration alone? A: salt dissolved in water. B: sand mixed with water. C: ethanol mixed with water.",
+   "key": "B",
+   "workedSolution": "Only sand is an insoluble solid in a liquid: B.",
+   "acceptChecked": [
+    "B",
+    "mixture B",
+    "B."
+   ],
+   "rejectChecked": [
+    "A",
+    "C",
+    "b",
+    "A and B",
+    "B and C"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "35ad6fe3f9c31d61ea1d3d90074cac9c7570c20620add8d0306ee3698d33661b"
+  },
+  {
+   "id": "chem-y9-c3-fill10-04",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-g8-20261101-sep-023-concept",
+   "anchorQuestion": "chem-g8-20261101-sep-023",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "Hydrated copper sulfate crystals are damaged if the solution is heated until all of the water has gone. Name the separation method used to obtain copper sulfate crystals from copper sulfate solution.",
+   "key": "crystallisation",
+   "workedSolution": "Concentrate, cool, crystals form; no heating to dryness: crystallisation.",
+   "acceptChecked": [
+    "crystallisation",
+    "Crystallisation",
+    "crystallization",
+    "Crystallization"
+   ],
+   "rejectChecked": [
+    "evaporation",
+    "filtration",
+    "distillation",
+    "evaporation to dryness",
+    "chromatography"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "90e73ed44ca6e4a036d7f1e5e6ad393be2c1f0e5938a96cbe126f61131aa06aa"
+  },
+  {
+   "id": "chem-y9-c3-fill10-05",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c3-fractionating-column-187261e6e1-concept",
+   "anchorQuestion": "chem-y9-c3-fractionating-column-187261e6e1-mc-term",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "In fractional distillation, a tall glass column packed with glass beads is placed between the flask and the condenser. Name this piece of apparatus.",
+   "key": "fractionating column",
+   "workedSolution": "Packed column between flask and condenser: fractionating column.",
+   "acceptChecked": [
+    "fractionating column",
+    "Fractionating column",
+    "a fractionating column",
+    "the fractionating column"
+   ],
+   "rejectChecked": [
+    "condenser",
+    "column",
+    "fractional distillation",
+    "Liebig condenser"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "af42795128a76b842314ed684c1a463c53761f84981a9757d222231aa2b30a1e"
+  },
+  {
+   "id": "chem-y9-c3-fill10-06",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-school-aqa-distillate-term",
+   "anchorQuestion": "chem-aqa-20260930-027-practice",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "Blue ink is separated by simple distillation, and a colourless liquid collects in the beaker. What is the scientific name for the liquid collected in distillation?",
+   "key": "distillate",
+   "workedSolution": "Condensed liquid collected in distillation: distillate.",
+   "acceptChecked": [
+    "distillate",
+    "Distillate",
+    "the distillate"
+   ],
+   "rejectChecked": [
+    "filtrate",
+    "residue",
+    "solvent",
+    "solution",
+    "condensate"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "9e20b108cd8c179f059477045b8f6f91879e6fac85124e86bfb965cb2a90fd2b"
+  },
+  {
+   "id": "chem-y9-c3-fill10-07",
+   "topicId": "chem-y9-c3",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-g8-20261101-sep-035-concept",
+   "anchorQuestion": "chem-g8-20261101-sep-035",
+   "spec": "AQA 8462 4.1.1.2",
+   "prompt": "Salt water is separated by simple distillation at normal atmospheric pressure. What temperature, in °C, does the thermometer at the side arm show while pure water is being collected?",
+   "key": "100",
+   "workedSolution": "Vapour at side arm is pure water; b.p. at 1 atm = 100 °C.",
+   "acceptChecked": [
+    "100",
+    "100 °C",
+    "100°C",
+    "100.0"
+   ],
+   "rejectChecked": [
+    "99",
+    "0",
+    "78",
+    "373",
+    "1000",
+    "110"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "6d0a3a4995fafda76b32a2fc2bf1100a4414679c63c48f45a7297e4ea49ecb31"
+  },
+  {
+   "id": "chem-y9-c5-fill10-01",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c5-isotope-b6490c25da-concept",
+   "anchorQuestion": "chem-y9-c5-isotope-b6490c25da-mc-term",
+   "spec": "AQA 8462 4.1.1.5",
+   "prompt": "Which pair of atoms are isotopes of the same element? A: carbon-12 and carbon-14. B: carbon-14 and nitrogen-14. C: oxygen-16 and sulfur-32.",
+   "key": "A",
+   "workedSolution": "Same element, different neutrons: carbon-12/carbon-14 = A.",
+   "acceptChecked": [
+    "A",
+    "pair A",
+    "A."
+   ],
+   "rejectChecked": [
+    "B",
+    "C",
+    "a",
+    "A and B"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "9b065b865ced24152af47a10886f65d4111ff32abdedfedc32c69b26bd9e96bb"
+  },
+  {
+   "id": "chem-y9-c5-fill10-02",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c5-app-electron-arrangement-concept",
+   "anchorQuestion": "chem-y9-c5-app-electron-arrangement",
+   "spec": "AQA 8462 4.1.1.7",
+   "prompt": "Silicon has atomic number 14. Write the electron arrangement of a neutral silicon atom using comma notation.",
+   "key": "2,8,4",
+   "workedSolution": "14 electrons → 2,8,4.",
+   "acceptChecked": [
+    "2,8,4",
+    "2, 8, 4",
+    "2.8.4",
+    "2 8 4"
+   ],
+   "rejectChecked": [
+    "2,8,3",
+    "2,4,8",
+    "2,8,8,4",
+    "2,12",
+    "4",
+    "2;8;4"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "2f2ad49faa9535a28f2939eb48a63cea58359b18b7cddbd10fb8939d7aaf401f"
+  },
+  {
+   "id": "chem-y9-c5-fill10-03",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c5-group-outer-electrons-8d40fd478b-concept",
+   "anchorQuestion": "chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term",
+   "spec": "AQA 8462 4.1.2.1",
+   "prompt": "A neutral atom has the electron arrangement 2,8,6. Which group of the periodic table is this element in?",
+   "key": "6",
+   "workedSolution": "6 outer electrons → Group 6.",
+   "acceptChecked": [
+    "6",
+    "Group 6",
+    "group 6",
+    "six"
+   ],
+   "rejectChecked": [
+    "2",
+    "3",
+    "8",
+    "16",
+    "0"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "d4ae76e7aa8429fc6fe2bde6923e94e1c00a457a265ccaf1cdaf79ae3d242d25"
+  },
+  {
+   "id": "chem-y9-c5-fill10-04",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c5-element-identity-db413c84e0-concept",
+   "anchorQuestion": "chem-y9-c5-element-identity-db413c84e0-mc-term",
+   "spec": "AQA 8462 4.1.1.5",
+   "prompt": "An atom has 6 protons and 8 neutrons. Which element is it? Give its name.",
+   "key": "carbon",
+   "workedSolution": "Z = 6 → carbon (carbon-14).",
+   "acceptChecked": [
+    "carbon",
+    "Carbon",
+    "C",
+    "carbon-14"
+   ],
+   "rejectChecked": [
+    "nitrogen",
+    "oxygen",
+    "c",
+    "carbon-12",
+    "silicon"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "e1c0a8a8dce7fdbf82edc9cdd753b2ae620d0fc1d9fda863270ce54ee2ee44bc"
+  },
+  {
+   "id": "chem-y9-c5-fill10-05",
+   "topicId": "chem-y9-c5",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c5-first-shell-capacity-9a885c62b6-concept",
+   "anchorQuestion": "chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term",
+   "spec": "AQA 8462 4.1.1.7",
+   "prompt": "In the electron-shell model used for the first 20 elements, what is the maximum number of electrons the first shell can hold?",
+   "key": "2",
+   "workedSolution": "First shell maximum = 2.",
+   "acceptChecked": [
+    "2",
+    "two",
+    "2 electrons"
+   ],
+   "rejectChecked": [
+    "8",
+    "1",
+    "18",
+    "4"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "84447aede9ad46c9b7aaa2ad163cfa1070e22948f83ce6ce425e7f75582eddee"
+  },
+  {
+   "id": "chem-y9-c6-fill10-01",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c6-electron-discovery-ad66d2ad1a-concept",
+   "anchorQuestion": "chem-y9-c6-electron-discovery-ad66d2ad1a-mc-term",
+   "spec": "AQA 8462 4.1.1.3",
+   "prompt": "Thomson’s experiments showed that atoms contain tiny particles with a negative charge, much smaller than the atom itself. Name these particles.",
+   "key": "electrons",
+   "workedSolution": "Thomson discovered the electron.",
+   "acceptChecked": [
+    "electrons",
+    "electron",
+    "Electrons",
+    "the electron"
+   ],
+   "rejectChecked": [
+    "protons",
+    "neutrons",
+    "nucleus",
+    "ions"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "348a6421e84de69e5ab17bce2d9741ed220702aa2a70c3d15f8dcb72348bbaeb"
+  },
+  {
+   "id": "chem-y9-c6-fill10-02",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c6-nov16-2026-history-07-concept",
+   "anchorQuestion": "chem-y9-c6-nov16-2026-history-07",
+   "spec": "AQA 8462 4.1.1.3",
+   "prompt": "About 20 years after the nuclear model was proposed, which scientist provided the evidence that neutrons exist in the nucleus? Give his surname.",
+   "key": "Chadwick",
+   "workedSolution": "Chadwick, 1932 (about 20 years after 1911).",
+   "acceptChecked": [
+    "Chadwick",
+    "chadwick",
+    "James Chadwick",
+    "J. Chadwick"
+   ],
+   "rejectChecked": [
+    "Rutherford",
+    "Bohr",
+    "Thomson",
+    "Dalton"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "8c0371b3173b5e5377620619b7070f812034c6ce5f7d4b3733319e1556e3bbf8"
+  },
+  {
+   "id": "chem-y9-c6-fill10-03",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c6-app-atomic-model-order-concept",
+   "anchorQuestion": "chem-y9-c6-app-atomic-model-order",
+   "spec": "AQA 8462 4.1.1.3",
+   "prompt": "Put these models of the atom in the order they were proposed, earliest first. A: nuclear model (Rutherford). B: solid-sphere model (Dalton). C: electron-shell model (Bohr). D: plum pudding model (Thomson).",
+   "key": "B, D, A, C",
+   "workedSolution": "Dalton (B, 1803) → Thomson (D, 1904) → Rutherford (A, 1911) → Bohr (C, 1913).",
+   "acceptChecked": [
+    "B, D, A, C",
+    "B,D,A,C",
+    "BDAC",
+    "B D A C",
+    "B; D; A; C"
+   ],
+   "rejectChecked": [
+    "B, D, C, A",
+    "D, B, A, C",
+    "B, A, D, C",
+    "b, d, a, c",
+    "C, A, D, B"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "38223582da8d7111e308c2319a859ef501d2ab039cc395d5eec0d023c33d7b1d"
+  },
+  {
+   "id": "chem-y9-c6-fill10-04",
+   "topicId": "chem-y9-c6",
+   "status": "INCLUDED_IN_DAILY_PENDING_PARENT_APPROVAL",
+   "conceptId": "chem-y9-c6-peer-review-d214d64ab8-concept",
+   "anchorQuestion": "chem-y9-c6-peer-review-d214d64ab8-mc-term",
+   "spec": "AQA 8462 Working Scientifically (peer review)",
+   "prompt": "Before a scientist’s results are published, other experts in the same field check the methods, data and conclusions for mistakes. What is this process called?",
+   "key": "peer review",
+   "workedSolution": "Experts checking methods/data/conclusions before publication: peer review.",
+   "acceptChecked": [
+    "peer review",
+    "Peer review",
+    "peer-review",
+    "Peer review."
+   ],
+   "rejectChecked": [
+    "review",
+    "publication",
+    "replication",
+    "peer",
+    "reproducibility"
+   ],
+   "markerCases": "PASS",
+   "contentSha256": "f5c654bd2b74b83ae2d0722f087c67bcf17e2f058562044764ef947727206561"
+  }
+ ]
+}

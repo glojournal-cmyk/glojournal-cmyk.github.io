@@ -4516,9 +4516,649 @@
         "sourceId": "CHEM-SEP-035",
         "markScheme": "To measure the temperature of vapour that passes from the column into the condenser (1)."
       }
+    },
+    {
+      "id": "chem-y9-c3-r16-sp-006",
+      "conceptId": "chem-y9-c3-condenser-b7350ab39c-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Give the name of the labelled component C.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "condenser",
+          "Liebig condenser",
+          "water condenser",
+          "the condenser",
+          "the Liebig condenser",
+          "the water condenser"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "condenser",
+            "CONDENSER",
+            "Condenser",
+            "Liebig condenser",
+            "liebig condenser",
+            "LIEBIG CONDENSER",
+            "Liebig Condenser",
+            "water condenser",
+            "WATER CONDENSER",
+            "Water condenser",
+            "Water Condenser",
+            "the condenser",
+            "THE CONDENSER",
+            "The condenser",
+            "The Condenser",
+            "the Liebig condenser",
+            "the liebig condenser",
+            "THE LIEBIG CONDENSER",
+            "The liebig condenser",
+            "The Liebig Condenser",
+            "the water condenser",
+            "THE WATER CONDENSER",
+            "The water condenser",
+            "The Water Condenser"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/sp-006.svg",
+        "imageAlt": "Reconstructed scientific diagram for SP-006. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "C indicates condenser assembly; answer condenser.",
+        "steps": [
+          "C indicates condenser assembly; answer condenser."
+        ],
+        "remember": "C indicates condenser assembly; answer condenser."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the name only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-SP-006",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "77567bab35ef6c49015ac60e3be5a3cb7cbfa7e7e24df1a41dbee5cde64af08f",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 3",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-y9-c3-condenser-b7350ab39c-mc-term",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c3-r16-sp-007",
+      "conceptId": "chem-g8-20261101-sep-013-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which labelled water connection should be the inlet to keep the condenser jacket full?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Y",
+          "lower port",
+          "lower connection",
+          "the lower port",
+          "the lower connection",
+          "Lower port",
+          "Lower connection",
+          "The lower port",
+          "The lower connection"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/sp-007.png",
+        "imageAlt": "Previously repaired scientific diagram for SP-007"
+      },
+      "feedback": {
+        "short": "Cooling water should enter at the lower connection, Y, and leave at the upper connection, X. Entering at the bottom keeps the jacket completely full, so the vapour is cooled efficiently.",
+        "steps": [
+          "Cooling water should enter at the lower connection, Y, and leave at the upper connection, X.",
+          "Entering at the bottom keeps the jacket completely full, so the vapour is cooled efficiently."
+        ],
+        "remember": "Cooling water should enter at the lower connection, Y, and leave at the upper connection, X. Entering at the bottom keeps the jacket completely full, so the vapour is cooled efficiently."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-SP-007",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "bdee490f8a9d502c7245fa16a3b507575c28b6f2f51c0d1f458dd09e504fef83",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 4",
+          "revision": "repair01",
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-g8-20261101-sep-013",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c3-r16-sp-012",
+      "conceptId": "chem-school-aqa-fractional-data",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A liquid mixture has components that boil at 78°C and 100°C. Which boiling point is associated with the more volatile component?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "78"
+        ],
+        "numericFinalForms": [
+          "78",
+          "78.0",
+          "78 °c",
+          "78.0 °c"
+        ]
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "78°C lower boiling point, more volatile under same pressure.",
+        "steps": [
+          "78°C lower boiling point, more volatile under same pressure."
+        ],
+        "remember": "78°C lower boiling point, more volatile under same pressure."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-SP-012",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "35b649333836858fe61c9de1ae36c87b462259fae2e3d02f687560e4a5e364c8",
+        "source": {
+          "questionDocument": "03_Chemistry_Y9_Daily_60_Questions.docx",
+          "markSchemeDocument": "04_Chemistry_Y9_Daily_60_Mark_Scheme.docx",
+          "page": "Part 2 p. 6",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-aqa-20260930-018-practice",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-01",
+      "conceptId": "chem-y9-c3-residue-50fc1f57f4-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Powdered chalk is stirred into water and the mixture is filtered. What is the scientific name for the chalk that stays on the filter paper?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "residue",
+          "the residue"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "residue",
+            "RESIDUE",
+            "Residue",
+            "the residue",
+            "THE RESIDUE",
+            "The residue",
+            "The Residue"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "The insoluble solid left on the filter paper is the residue.",
+        "steps": [
+          "Chalk is insoluble in water, so its particles are too large to pass through the filter paper.",
+          "The insoluble solid left on the filter paper is called the residue."
+        ],
+        "remember": "The insoluble solid left on the filter paper is the residue."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the scientific term only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c3-residue-50fc1f57f4-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "28ae3eec69b2d6cbc128c2768012cafbc724e756129f9e40ca283ab9af06a8b7",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-02",
+      "conceptId": "chem-y9-c3-filtrate-ad9ef5140b-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A student filters 80.0 g of a mixture of sand and salt solution. All of the liquid passes through the filter paper and nothing is lost. The dry sand left on the filter paper has a mass of 14.5 g. Calculate the mass of filtrate collected, in g.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "65.5"
+        ],
+        "numericFinalForms": [
+          "65.5",
+          "65.50",
+          "65.5 g",
+          "65.50 g",
+          "65.5 grams"
+        ]
+      },
+      "stimulus": {
+        "marks": 2
+      },
+      "feedback": {
+        "short": "Filtrate = total mass − residue = 80.0 − 14.5 = 65.5 g.",
+        "steps": [
+          "The filtrate is the salt solution that passes through the filter paper; the sand is the residue.",
+          "Mass is conserved: mass of filtrate = 80.0 g − 14.5 g = 65.5 g."
+        ],
+        "remember": "Filtrate = total mass − residue = 80.0 − 14.5 = 65.5 g."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c3-filtrate-ad9ef5140b-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "730c8a33768346e229d6891542ebab039d731532dcc53248a8d2453157b51715",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-03",
+      "conceptId": "chem-y9-c3-filtration-31b5517748-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which mixture can be separated by filtration alone? A: salt dissolved in water. B: sand mixed with water. C: ethanol mixed with water.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "B",
+          "mixture B"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "Only B contains an insoluble solid in a liquid, so only B can be separated by filtration.",
+        "steps": [
+          "Filtration separates an insoluble solid from a liquid.",
+          "Sand is insoluble, so it stays on the filter paper (B).",
+          "Dissolved salt (A) and ethanol (C) pass through the filter paper with the water, so filtration alone cannot separate them."
+        ],
+        "remember": "Only B contains an insoluble solid in a liquid, so only B can be separated by filtration."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c3-filtration-31b5517748-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "35ad6fe3f9c31d61ea1d3d90074cac9c7570c20620add8d0306ee3698d33661b",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-04",
+      "conceptId": "chem-g8-20261101-sep-023-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Hydrated copper sulfate crystals are damaged if the solution is heated until all of the water has gone. Name the separation method used to obtain copper sulfate crystals from copper sulfate solution.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "crystallisation",
+          "crystallization"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "crystallisation",
+            "CRYSTALLISATION",
+            "Crystallisation",
+            "crystallization",
+            "CRYSTALLIZATION",
+            "Crystallization"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "Crystallisation: concentrate by gentle heating, then cool so crystals form, without heating to dryness.",
+        "steps": [
+          "Heat the solution gently to evaporate some of the water and make it more concentrated.",
+          "Leave the hot, concentrated solution to cool so that crystals form; this is crystallisation.",
+          "Do not heat to dryness, because that would damage the hydrated crystals."
+        ],
+        "remember": "Crystallisation: concentrate by gentle heating, then cool so crystals form, without heating to dryness."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the scientific term only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-g8-20261101-sep-023",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "90e73ed44ca6e4a036d7f1e5e6ad393be2c1f0e5938a96cbe126f61131aa06aa",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-05",
+      "conceptId": "chem-y9-c3-fractionating-column-187261e6e1-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "In fractional distillation, a tall glass column packed with glass beads is placed between the flask and the condenser. Name this piece of apparatus.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "fractionating column",
+          "a fractionating column",
+          "the fractionating column"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "fractionating column",
+            "FRACTIONATING COLUMN",
+            "Fractionating column",
+            "Fractionating Column",
+            "a fractionating column",
+            "A FRACTIONATING COLUMN",
+            "A fractionating column",
+            "A Fractionating Column",
+            "the fractionating column",
+            "THE FRACTIONATING COLUMN",
+            "The fractionating column",
+            "The Fractionating Column"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "It is the fractionating column.",
+        "steps": [
+          "The column allows repeated evaporation and condensation on the glass beads.",
+          "This improves the separation of liquids with different boiling points. The apparatus is the fractionating column."
+        ],
+        "remember": "It is the fractionating column."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the scientific term only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c3-fractionating-column-187261e6e1-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "af42795128a76b842314ed684c1a463c53761f84981a9757d222231aa2b30a1e",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-06",
+      "conceptId": "chem-school-aqa-distillate-term",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Blue ink is separated by simple distillation, and a colourless liquid collects in the beaker. What is the scientific name for the liquid collected in distillation?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "distillate",
+          "the distillate"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "distillate",
+            "DISTILLATE",
+            "Distillate",
+            "the distillate",
+            "THE DISTILLATE",
+            "The distillate",
+            "The Distillate"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "The liquid collected in distillation is the distillate.",
+        "steps": [
+          "The solvent evaporates, its vapour is cooled in the condenser and turns back into a liquid.",
+          "The liquid collected after condensing is called the distillate."
+        ],
+        "remember": "The liquid collected in distillation is the distillate."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the scientific term only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-aqa-20260930-027-practice",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "9e20b108cd8c179f059477045b8f6f91879e6fac85124e86bfb965cb2a90fd2b",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
+    },
+    {
+      "id": "chem-y9-c3-fill10-07",
+      "conceptId": "chem-g8-20261101-sep-035-concept",
+      "topicId": "chem-y9-c3",
+      "topic": "Separation techniques — filtration and distillation",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Salt water is separated by simple distillation at normal atmospheric pressure. What temperature, in °C, does the thermometer at the side arm show while pure water is being collected?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "100"
+        ],
+        "numericFinalForms": [
+          "100",
+          "100.0",
+          "100 °C",
+          "100.0 °C",
+          "100 degrees C",
+          "100 degrees Celsius"
+        ]
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "The vapour is pure water, which boils at 100 °C at normal pressure.",
+        "steps": [
+          "The thermometer bulb at the side arm measures the temperature of the vapour going into the condenser.",
+          "Only water boils off; salt has a far higher boiling point and stays in the flask.",
+          "Pure water boils at 100 °C at normal atmospheric pressure."
+        ],
+        "remember": "The vapour is pure water, which boils at 100 °C at normal pressure."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.2",
+        "anchor": {
+          "existingQuestionRef": "chem-g8-20261101-sep-035",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "6d0a3a4995fafda76b32a2fc2bf1100a4414679c63c48f45a7297e4ea49ecb31",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "PENDING: parent approval by glojournal-cmyk is given only by approving the parent review list and merging this PR"
+      }
     }
   ],
-  "enabled": 81,
+  "enabled": 91,
   "preview": 10,
   "disabled": 0,
   "formats": {
@@ -4526,7 +5166,7 @@
     "typed_exact": 8,
     "spelling_restore": 10,
     "mark_points": 40,
-    "typed_short": 5,
+    "typed_short": 15,
     "matching": 3,
     "diagram_label": 1,
     "extended_response": 3
