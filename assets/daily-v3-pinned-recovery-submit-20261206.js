@@ -28,7 +28,8 @@ export async function submitPinnedV3Recovery({store,storage,date,today,taskId,su
  let mark;
  try{mark=markQuestion(q,answer,subject,{})}catch{return fail('marking-failed')}
  if(typeof mark?.ok!=='boolean')return fail('invalid-mark');
- const proposed={at:now,day:today,attemptId:attemptId(date,taskId,q.id),questionId:q.id,correct:mark.ok,
+ const slot=q.slotId||q.id;
+ const proposed={at:now,day:today,attemptId:attemptId(date,taskId,slot),questionId:q.id,slotId:slot,correct:mark.ok,
   subject,year:session.year,topicId:session.topicId,format:q.format,mode:session.mode,
   dailyTaskId:taskId,recoveryFor:date,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false};
  let saved;

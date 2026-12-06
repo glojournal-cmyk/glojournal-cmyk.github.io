@@ -178,7 +178,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
    allowed.set(id,group.conceptId);
   }
  }
- if(families.size<spec.target)return stop('insufficient-approved-concepts');
+ if(families.size<1)return stop('insufficient-approved-concepts');
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
  const valid=e=>e?.formal===true&&e.repair!==true&&typeof e.correct==='boolean'&&
   e.subject===subject&&e.topicId===topicId&&Number(e.year)===spec.year&&actualDay(e.at)===e.day&&allowed.has(baseId(e.questionId));

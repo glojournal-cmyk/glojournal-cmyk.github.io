@@ -30,7 +30,7 @@ try{
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await page.goto(url+'/pet/',{waitUntil:'domcontentloaded'});
+    await page.goto(url+'/pet/',{waitUntil:'load'});
     await page.locator('body.pet-sanctuary-preview').waitFor({timeout:15000});
     await page.locator('#petCareActions [data-pet-action]').first().waitFor({timeout:30000});
     await page.locator('#petFormGrid .pet-form').first().waitFor();
@@ -54,6 +54,17 @@ try{
     assert.ok(await page.locator('#petGrowth #evolvePet').count()===1,'Original functional Evolve button stays with the explanation');
     assert.equal(await page.locator('.pet-page-intro').isVisible(),false,'Remove redundant top report heading');
 
+    // Wait for the real approved visual theme to finish applying. In WebKit
+    // a stylesheet may exist in document.styleSheets before its final computed
+    // styles have settled, particularly on the second portrait navigation.
+    // Fail if the actual glyph colour never becomes the approved cream.
+    await page.waitForFunction(()=>{
+      const el=document.querySelector('#nextText');
+      if(!el)return false;
+      const style=getComputedStyle(el);
+      return style.color==='rgb(255, 240, 211)' &&
+        style.getPropertyValue('-webkit-text-fill-color')==='rgb(255, 240, 211)';
+    },null,{timeout:10000});
     const sizes=await page.evaluate(()=>{
       const box=selector=>{
        const b=document.querySelector(selector).getBoundingClientRect();

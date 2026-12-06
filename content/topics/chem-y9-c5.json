@@ -3215,9 +3215,612 @@
       },
       "preview": false,
       "ordinary": true
+    },
+    {
+      "id": "chem-y9-c5-r16-at-001",
+      "conceptId": "chem-y9-c5-app-sodium-particles-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Use the nucleus diagram. Give the atomic number and mass number.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "3; 7",
+          "atomic number 3; mass number 7",
+          "3, 7",
+          "Z=3; A=7",
+          "Z=3, A=7"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "3; 7",
+            "atomic number 3; mass number 7",
+            "ATOMIC NUMBER 3; MASS NUMBER 7",
+            "Atomic number 3; mass number 7",
+            "Atomic Number 3; Mass Number 7",
+            "3, 7",
+            "Z=3; A=7",
+            "z=3; a=7",
+            "Z=3; a=7",
+            "Z=3, A=7",
+            "z=3, a=7",
+            "Z=3, a=7"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 2,
+        "image": "/content/diagrams/chem-y9-repair16/at-001.svg",
+        "imageAlt": "Reconstructed scientific diagram for AT-001. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "3 filled proton symbols and 4 hollow neutron symbols: Z=3, A=7.",
+        "steps": [
+          "3 filled proton symbols and 4 hollow neutron symbols: Z=3, A=7."
+        ],
+        "remember": "3 filled proton symbols and 4 hollow neutron symbols: Z=3, A=7."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give each answer in the order asked, separated by a semicolon (;)."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-AT-001",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "18c0c6de8e82d470f03e1e103600e5efc1dcbb2fd1010d76e2eab58802832e32",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 1",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c5-app-sodium-particles",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c5-r16-at-003",
+      "conceptId": "chem-y9-c5-nov16-2026-calc-05-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "The atom represented by this nucleus is neutral. How many electrons does it contain?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "8"
+        ],
+        "numericFinalForms": [
+          "8",
+          "8.0",
+          "eight",
+          "8 electrons",
+          "8.0 electrons",
+          "eight electrons"
+        ]
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/at-003.svg",
+        "imageAlt": "Reconstructed scientific diagram for AT-003. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "8 protons; neutral atom has 8 electrons.",
+        "steps": [
+          "8 protons; neutral atom has 8 electrons."
+        ],
+        "remember": "8 protons; neutral atom has 8 electrons."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-AT-003",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "c44d51ebb633ce813bcfe4f5a7cee27a04a3e29ad4377d47227265db9769dbaf",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 2",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "VARIANT",
+          "existingQuestionRef": "chem-y9-c5-nov16-2026-calc-05",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c5-r16-at-004",
+      "conceptId": "chem-y9-c5-mass-number-abdbc9d989-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A neutron is added to the nucleus shown. Give the new mass number.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "12"
+        ],
+        "numericFinalForms": [
+          "12",
+          "12.0"
+        ]
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/at-004.svg",
+        "imageAlt": "Reconstructed scientific diagram for AT-004. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "5 protons + 6 neutrons + one extra neutron = 12.",
+        "steps": [
+          "5 protons + 6 neutrons + one extra neutron = 12."
+        ],
+        "remember": "5 protons + 6 neutrons + one extra neutron = 12."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-AT-004",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "3966652c06bab234965682a003884837913a86fe78dc55d52544515fcc86d218",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 2",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c5-mass-number-abdbc9d989-mc-definition",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c5-r16-at-005",
+      "conceptId": "chem-y9-c5-app-particle-match-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Calculate the total relative charge of this nucleus in elementary charge units.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "+7"
+        ],
+        "numericFinalForms": [
+          "+7",
+          "+7 e",
+          "+7.0",
+          "7+"
+        ]
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/at-005.svg",
+        "imageAlt": "Reconstructed scientific diagram for AT-005. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "7 filled proton symbols; neutron charge zero; total +7.",
+        "steps": [
+          "7 filled proton symbols; neutron charge zero; total +7."
+        ],
+        "remember": "7 filled proton symbols; neutron charge zero; total +7."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only. The unit is optional."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-AT-005",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "260045549027f7d9da43afe3f9cc7eb901dd44ae4d610acdc23dbad61c79096b",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 2",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c5-app-particle-match",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c5-r16-at-009",
+      "conceptId": "chem-y9-c5-nov16-2026-calc-01-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which nucleus has the largest neutron number?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Y"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1,
+        "image": "/content/diagrams/chem-y9-repair16/at-009.svg",
+        "imageAlt": "Reconstructed scientific diagram for AT-009. Review the labelled features and scale."
+      },
+      "feedback": {
+        "short": "X has 3 neutrons, Y 5, Z 4; Y.",
+        "steps": [
+          "X has 3 neutrons, Y 5, Z 4; Y."
+        ],
+        "remember": "X has 3 neutrons, Y 5, Z 4; Y."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Chemistry Y9 Repair 16 QA preview (49 items)",
+        "previewItemId": "CHEM-Y9-AUT-AT-009",
+        "previewFileSha256": "113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab",
+        "bankSourceSha256": "c559fd624baac1c4e01c7e113fc016a000a8ab1fc21e5e01067513edc187260a",
+        "contentSha256": "73d72235f3909a4117d918fc63c684c34d344fe20f0669d09d5472cc7786e797",
+        "source": {
+          "questionDocument": "01_Chemistry_Y9_Daily_140_Questions.docx",
+          "markSchemeDocument": "02_Chemistry_Y9_Daily_140_Mark_Scheme.docx",
+          "page": "Part 1 p. 4",
+          "revision": null,
+          "originalFilesIncomplete": true
+        },
+        "crosswalk": {
+          "decision": "RELATED_HOLD",
+          "existingQuestionRef": "chem-y9-c5-nov16-2026-calc-01",
+          "conceptPolicy": "shares the conceptId of its Repair 17 family reference (never counted as a separate concept from it); one item per family"
+        },
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item-by-item key check MATCH and emulated iPad (WebKit) run PASS",
+        "parentApproval": "glojournal-cmyk (parent) 2026-12-06: all taught, all approved, release to Daily"
+      }
+    },
+    {
+      "id": "chem-y9-c5-fill10-01",
+      "conceptId": "chem-y9-c5-isotope-b6490c25da-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Which pair of atoms are isotopes of the same element? A: carbon-12 and carbon-14. B: carbon-14 and nitrogen-14. C: oxygen-16 and sulfur-32.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "A",
+          "pair A"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "Isotopes: same element (same proton number), different mass numbers. Only A fits.",
+        "steps": [
+          "Isotopes have the same number of protons (the same element) but different numbers of neutrons.",
+          "Carbon-12 and carbon-14 are both carbon (6 protons) with 6 and 8 neutrons, so A is correct.",
+          "B and C contain two different elements, so they are not isotopes."
+        ],
+        "remember": "Isotopes: same element (same proton number), different mass numbers. Only A fits."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the letter only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.5",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c5-isotope-b6490c25da-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "9b065b865ced24152af47a10886f65d4111ff32abdedfedc32c69b26bd9e96bb",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "Approved by glojournal-cmyk (parent) 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Parent approval by glojournal-cmyk."
+      }
+    },
+    {
+      "id": "chem-y9-c5-fill10-02",
+      "conceptId": "chem-y9-c5-app-electron-arrangement-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "Silicon has atomic number 14. Write the electron arrangement of a neutral silicon atom using comma notation.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "2,8,4",
+          "2, 8, 4",
+          "2.8.4",
+          "2 8 4"
+        ],
+        "exactScienceResponse": true
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "14 electrons: 2 in the first shell, 8 in the second, 4 in the third, so 2,8,4.",
+        "steps": [
+          "A neutral atom has the same number of electrons as protons: 14 electrons.",
+          "First shell 2, second shell 8, then the remaining 14 − 10 = 4 go into the third shell.",
+          "Electron arrangement: 2,8,4."
+        ],
+        "remember": "14 electrons: 2 in the first shell, 8 in the second, 4 in the third, so 2,8,4."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the electron arrangement only, for example 2,8,1."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.7",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c5-app-electron-arrangement",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "2f2ad49faa9535a28f2939eb48a63cea58359b18b7cddbd10fb8939d7aaf401f",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "Approved by glojournal-cmyk (parent) 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Parent approval by glojournal-cmyk."
+      }
+    },
+    {
+      "id": "chem-y9-c5-fill10-03",
+      "conceptId": "chem-y9-c5-group-outer-electrons-8d40fd478b-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "A neutral atom has the electron arrangement 2,8,6. Which group of the periodic table is this element in?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "6"
+        ],
+        "numericFinalForms": [
+          "6",
+          "six",
+          "Group 6",
+          "group 6"
+        ]
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "6 outer-shell electrons, so Group 6.",
+        "steps": [
+          "For these elements, the group number equals the number of electrons in the outer shell.",
+          "The outer shell holds 6 electrons, so the element is in Group 6."
+        ],
+        "remember": "6 outer-shell electrons, so Group 6."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the group number only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.2.1",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c5-group-outer-electrons-8d40fd478b-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "d4ae76e7aa8429fc6fe2bde6923e94e1c00a457a265ccaf1cdaf79ae3d242d25",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "Approved by glojournal-cmyk (parent) 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Parent approval by glojournal-cmyk."
+      }
+    },
+    {
+      "id": "chem-y9-c5-fill10-04",
+      "conceptId": "chem-y9-c5-element-identity-db413c84e0-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "An atom has 6 protons and 8 neutrons. Which element is it? Give its name.",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "carbon"
+        ],
+        "strictScienceForms": {
+          "compact": true,
+          "notation": [
+            "carbon",
+            "Carbon",
+            "CARBON",
+            "carbon-14",
+            "Carbon-14",
+            "C"
+          ],
+          "prose": []
+        }
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "6 protons means atomic number 6, which is carbon (here, carbon-14).",
+        "steps": [
+          "The number of protons (atomic number) decides which element an atom is.",
+          "Atomic number 6 is carbon. The 8 neutrons only change the mass number (6 + 8 = 14), so this is carbon-14."
+        ],
+        "remember": "6 protons means atomic number 6, which is carbon (here, carbon-14)."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Write the name of the element only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.5",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c5-element-identity-db413c84e0-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "e1c0a8a8dce7fdbf82edc9cdd753b2ae620d0fc1d9fda863270ce54ee2ee44bc",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "Approved by glojournal-cmyk (parent) 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Parent approval by glojournal-cmyk."
+      }
+    },
+    {
+      "id": "chem-y9-c5-fill10-05",
+      "conceptId": "chem-y9-c5-first-shell-capacity-9a885c62b6-concept",
+      "topicId": "chem-y9-c5",
+      "topic": "Atomic structure, isotopes and electron arrangement",
+      "subject": "chemistry",
+      "year": 9,
+      "format": "typed_short",
+      "prompt": "In the electron-shell model used for the first 20 elements, what is the maximum number of electrons the first shell can hold?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "2"
+        ],
+        "numericFinalForms": [
+          "2",
+          "two",
+          "2 electrons",
+          "two electrons"
+        ]
+      },
+      "stimulus": {
+        "marks": 1
+      },
+      "feedback": {
+        "short": "The first shell holds a maximum of 2 electrons.",
+        "steps": [
+          "The first shell, closest to the nucleus, holds at most 2 electrons.",
+          "The second and third shells hold up to 8 each in this model."
+        ],
+        "remember": "The first shell holds a maximum of 2 electrons."
+      },
+      "task": {
+        "label": "SHORT ANSWER",
+        "instruction": "Give the final value only."
+      },
+      "preview": false,
+      "ordinary": true,
+      "qaSource": {
+        "bank": "Original items written by Grok Bot for the chemistry c3/c5/c6 Daily fill (2026-12-06)",
+        "author": "Grok Bot (original wording)",
+        "spec": "AQA 8462 4.1.1.7",
+        "anchor": {
+          "existingQuestionRef": "chem-y9-c5-first-shell-capacity-9a885c62b6-mc-term",
+          "conceptPolicy": "shares the conceptId of its anchor bank question, which is not a Repair 16 family reference and is otherwise not approved for Daily; one item per concept"
+        },
+        "contentSha256": "84447aede9ad46c9b7aaa2ad163cfa1070e22948f83ce6ce425e7f75582eddee",
+        "academicQA": "Academic QA by Grok Bot (AI; not an independent human examiner) 2026-12-06: item solved independently one at a time; key, units, significant figures and accepted variants checked; app marker run in node against correct, variant and wrong answers (no other model used)",
+        "parentApproval": "Approved by glojournal-cmyk (parent) 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Parent approval by glojournal-cmyk."
+      }
     }
   ],
-  "enabled": 78,
+  "enabled": 88,
   "preview": 0,
   "disabled": 0,
   "formats": {
@@ -3225,7 +3828,7 @@
     "typed_exact": 8,
     "spelling_restore": 12,
     "mark_points": 14,
-    "typed_short": 15,
+    "typed_short": 25,
     "matching": 4,
     "diagram_label": 1
   },

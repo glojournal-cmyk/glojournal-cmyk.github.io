@@ -68,8 +68,9 @@ export function pinnedV3RecoverySession(input){
  const part=record.scope.find(p=>p.subject===input.subject&&String(p.year)===q.year&&p.topicId===q.topic);
  if(!part)return fail('incorrect-recovery-section');
  const allocated=record.allocation.items.filter(p=>p.subject===part.subject&&p.year===part.year&&p.topicId===part.topicId);
+ const key=p=>p.slotId||p.questionId;
  const pending=new Set(score.remainingItems);
- const remaining=allocated.filter(p=>pending.has(p.questionId));
+ const remaining=allocated.filter(p=>pending.has(key(p)));
  if(!remaining.length)return {...fail('section-finished'),finished:true,progress:score.progress,extraSubmitted:score.extraSubmitted};
  if(!Array.isArray(input.questions))return fail('bank-not-loaded');
  const found=new Map(),allowed=new Set(remaining.map(p=>p.questionId));
@@ -84,8 +85,7 @@ export function pinnedV3RecoverySession(input){
  if(remaining.some(p=>!found.has(p.questionId)))return fail('approved-question-missing');
  return {eligible:true,reason:'fixed-recovery-section',date:record.date,taskId:record.taskId,
   subject:part.subject,year:part.year,topicId:part.topicId,mode:part.mode||modes[record.taskId],
-  // Only unanswered pinned IDs may be loaded; no implicit replay or replacement.
-  items:remaining.map(p=>({...found.get(p.questionId),_v3RecoveryPurpose:p.purpose,_v3RecoveryDate:record.date})),
-  required:remaining.length,allocatedIds:allocated.map(p=>p.questionId),
-  remainingIds:remaining.map(p=>p.questionId),progress:score.progress,extraSubmitted:score.extraSubmitted};
+  items:remaining.map(p=>({...found.get(p.questionId),slotId:key(p),repeated:p.repeated===true,_v3RecoveryPurpose:p.purpose,_v3RecoveryDate:record.date})),
+  required:remaining.length,allocatedIds:allocated.map(key),
+  remainingIds:remaining.map(key),progress:score.progress,extraSubmitted:score.extraSubmitted};
 }

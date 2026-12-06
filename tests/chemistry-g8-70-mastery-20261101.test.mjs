@@ -31,8 +31,8 @@ test('catalog enables the new questions without changing the number of topics', 
     assert.equal(meta.enabled,doc.questions.filter(q=>q.status==='enabled').length);
   }
   const summary=catalog.bySubjectYear.find(r=>r.subject==='chemistry'&&r.year===9);
-  assert.equal(summary.questions,1239); // +17 Repair 16 Daily items (2026-12-06)
-  assert.equal(summary.enabled,1229);
+  assert.equal(summary.questions,1269); // +17 Repair 16 Daily items, +30 c3/c5/c6 Daily fill (2026-12-06)
+  assert.equal(summary.enabled,1259);
 });
 
 test('all GCSE Chemistry figure references have valid accessible illustration files', () => {

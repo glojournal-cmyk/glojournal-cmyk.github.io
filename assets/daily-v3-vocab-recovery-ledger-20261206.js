@@ -34,7 +34,7 @@ export function renderableVocabRecoveryQuestion(q){
   Object.entries(q.stimulus||{}).every(([k,value])=>['text','direction'].includes(k)||value==null||value==='');
 }
 const allocatable=p=>!Object.hasOwn(p,'question')||renderableVocabRecoveryQuestion(p.question);
-const pin=p=>({questionId:p.questionId,concept:p.concept,topicId:p.topicId,year:Number(p.year)});
+const pin=p=>({questionId:p.questionId,concept:p.concept,topicId:p.topicId,year:Number(p.year),direction:p.direction||p.question?.stimulus?.direction||null});
 const samePin=(a,b)=>a.questionId===b.questionId&&a.concept===b.concept&&a.topicId===b.topicId&&Number(a.year)===Number(b.year);
 function validate(record,input){
  try{
@@ -48,12 +48,15 @@ function validate(record,input){
   const initial=record.items.slice(0,proof.remainingOlder+proof.remainingNewer+5),retries=record.items.slice(initial.length);
   if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||![1,2].includes(age(londonDay(q.allocatedAt),date))||
     londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
-  const concepts=new Set(),ids=new Set(),originals=new Set(proof.originalConcepts);
+  const concepts=new Set(),ids=new Set(),slots=new Set(),originals=new Set(proof.originalConcepts);
   const pins=new Map(pool.map(p=>[p.questionId,p]));
   for(const q of record.items){
-   if(!q||!pins.has(q.questionId)||!samePin(q,pins.get(q.questionId))||!allocatable(pins.get(q.questionId))||originals.has(q.concept)||
-      concepts.has(q.concept)||ids.has(q.questionId)||!['missing-credit','extra-practice'].includes(q.purpose))return fail('invalid-saved-vocab-item');
-   concepts.add(q.concept);ids.add(q.questionId);
+   const slot=q.slotId||q.questionId;
+   if(!q||!pins.has(q.questionId)||!samePin(q,pins.get(q.questionId))||!allocatable(pins.get(q.questionId))||
+      slots.has(slot)||!['missing-credit','extra-practice'].includes(q.purpose))return fail('invalid-saved-vocab-item');
+   if(!q.repeated&&(originals.has(q.concept)||concepts.has(q.concept)||ids.has(q.questionId)))return fail('invalid-saved-vocab-item');
+   slots.add(slot);
+   if(!q.repeated){concepts.add(q.concept);ids.add(q.questionId)}
   }
   if(initial.filter(q=>q.purpose==='missing-credit'&&q.year===8).length!==proof.remainingOlder||
      initial.filter(q=>q.purpose==='missing-credit'&&q.year===9).length!==proof.remainingNewer||
@@ -94,15 +97,27 @@ export function prepareV3VocabRecovery(input={}){
   if(used.has(q.concept)||added.has(q.concept)||!allocatable(q))continue;
   added.add(q.concept);available[Number(q.year)].push(pin(q));
  }
- const items=[],take=(year,purpose)=>{
+ const items=[],uses=new Map();
+ const reusePool={8:[],9:[]};
+ for(const q of pool)if(allocatable(q)&&[8,9].includes(Number(q.year)))reusePool[Number(q.year)].push(pin(q));
+ const takeFresh=(year,purpose)=>{
   const q=available[year].shift();if(!q)return false;
-  items.push({...q,purpose});return true;
+  items.push({...q,purpose,repeated:false,presentation:1,slotId:q.questionId});return true;
  };
+ const takeRepeat=(year,purpose)=>{
+  const bank=reusePool[year];
+  if(!bank.length)return false;
+  const last=items[items.length-1];
+  const choice=bank.find(q=>q.questionId!==last?.questionId&&!(last&&q.concept===last.concept&&q.direction&&last.direction&&q.direction!==last.direction))||bank[0];
+  const n=(uses.get(choice.questionId)||0)+1;
+  uses.set(choice.questionId,n);
+  items.push({...choice,purpose,repeated:true,presentation:n,slotId:choice.questionId+'#'+n});
+  return true;
+ };
+ const take=(year,purpose)=>takeFresh(year,purpose)||takeRepeat(year,purpose);
  for(const [year,remaining] of [[8,proof.remainingOlder],[9,proof.remainingNewer]]){
   for(let i=0;i<remaining;i++)if(!take(year,'missing-credit'))return fail('insufficient-year-'+year+'-approved-vocab');
  }
- // Extra practice is separate from credit. Prefer 3 older + 2 newer,
- // using the other approved year only when an extra-practice pool is short.
  for(const year of [8,9,8,9,8])if(!take(year,'extra-practice')&&!take(year===8?9:8,'extra-practice'))return fail('insufficient-five-extra-vocab');
  const record={version:1,date,subject,createdOn:today,createdAt:now,originalCorrect:proof.originalCorrect,
   originalOlder:proof.older,originalNewer:proof.newer,originalConcepts:proof.originalConcepts,items};
@@ -117,30 +132,33 @@ export function scoreV3VocabRecovery(input={}){
  if(![1,2].includes(age(today,date)))return fail('outside-window');
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
  const checked=validate(all[key(date,subject)],input);if(!checked.eligible)return checked;
- const record=checked.record,taskId=subject+'-vocab',pins=new Map(record.items.map(q=>[q.questionId,q])),
-  byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),conflicts=new Set();
+ const record=checked.record,taskId=subject+'-vocab',pins=new Map(record.items.map(q=>[q.slotId||q.questionId,q])),
+  byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),slots=new Map(),conflicts=new Set();
  for(const e of state.formalAttemptLog||[]){
   if(e?.subject!==subject||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   const p=byId.get(idOf(e));if(!p)continue;
   if(e.dailyTaskId!==taskId||e.recoveryFor!==date){conflicts.add(p.concept);continue}
-  const q=pins.get(idOf(e));
+  const slot=e.slotId&&pins.has(e.slotId)?e.slotId:null;
+  const q=slot?pins.get(slot):record.items.find(item=>!item.repeated&&item.questionId===idOf(e)&&item.concept===p.concept);
   if(!q||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
-  const prior=first.get(q.concept);
-  if(!prior||mark.time<prior.time)first.set(q.concept,mark);
+  const bucket=q.repeated?slots:first,key=q.repeated?q.slotId:q.concept;
+  const prior=bucket.get(key);
+  if(!prior||mark.time<prior.time)bucket.set(key,mark);
   else if(mark.time===prior.time&&(mark.id!==prior.id||mark.correct!==prior.correct||mark.independent!==prior.independent))
-   first.set(q.concept,{time:mark.time,correct:false,independent:false,id:null});
+   bucket.set(key,{time:mark.time,correct:false,independent:false,id:null});
  }
  for(const [d,rows] of Object.entries(state.dailyVocabByDay||{})){
   if(![1,2].includes(age(d,date))||d>today)continue;
   for(const [concept,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true)conflicts.add(concept);
  }
  for(const concept of conflicts)first.set(concept,{correct:false,independent:false,conflict:true});
- const credits=year=>record.items.filter(q=>q.year===year&&q.purpose==='missing-credit'&&first.get(q.concept)?.correct).length;
+ const marked=q=>q.repeated?slots.get(q.slotId):first.get(q.concept);
+ const credits=year=>record.items.filter(q=>q.year===year&&q.purpose==='missing-credit'&&marked(q)?.correct).length;
  const older=Math.min(20,record.originalOlder+credits(8)),newer=Math.min(10,record.originalNewer+credits(9));
- const extraSubmitted=Math.min(5,record.items.filter(q=>q.purpose==='extra-practice'&&first.get(q.concept)?.independent).length);
- const remainingItems=record.items.filter(q=>!first.has(q.concept)).map(q=>q.questionId);
+ const extraSubmitted=Math.min(5,record.items.filter(q=>q.purpose==='extra-practice'&&marked(q)?.independent).length);
+ const remainingItems=record.items.filter(q=>!marked(q)).map(q=>q.slotId||q.questionId);
  const complete=older===20&&newer===10&&extraSubmitted===5;
  return {eligible:true,record,older,newer,progress:older+newer,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length};
 }
