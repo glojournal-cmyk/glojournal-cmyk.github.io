@@ -10,6 +10,9 @@ on:
       - 'tests/french-y8-irregular-approved-pin-20261206.mjs'
       - 'assets/daily-v3-approved-content-20261122.js'
       - 'tests/physics-y8-energy-list-marking-20261206.mjs'
+      - 'tests/y8-mastery-crosscheck-20261206.mjs'
+      - 'tests/fixtures/y8-mastery-crosscheck-cases-20261206.json'
+      - 'qa-staging/physics-y8-energy-mastery-crosscheck-20261206.json'
       - 'tests/academic-qa-open-405-20261130.*'
       - 'tests/academic-qa-english-maths-crossbank-20261129.mjs'
       - 'tests/academic-qa-biology-denial-20261129.mjs'
@@ -56,6 +59,8 @@ jobs:
         run: node tests/french-y8-irregular-approved-pin-20261206.mjs
       - name: Verify Year 8 Physics energy list marking
         run: node tests/physics-y8-energy-list-marking-20261206.mjs
+      - name: Verify independent Year 8 Mastery cross-check (French 71 + Physics list + 9 candidates, both scorers)
+        run: node tests/y8-mastery-crosscheck-20261206.mjs
       - name: Verify finding-related tests for 53 science candidate IDs
         run: node tests/academic-qa-592-science-groups-20261129.mjs
       - name: Verify historical French candidate IDs and mirrored answer banks

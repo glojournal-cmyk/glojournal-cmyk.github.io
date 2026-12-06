@@ -1,0 +1,529 @@
+{
+  "schema": "review-only-candidate-register-v1+crosscheck",
+  "date": "2026-12-06",
+  "baseCommit": "51b5554976f5b8506cf75f926fca19ea912f16f5",
+  "sourceBank": "content/topics/phys-y8-energy-stores-transfers.json",
+  "sourceBlob": "39dc8321696eac4d61f325dd6c8af2c6a9195dfd",
+  "curriculum": {
+    "url": "https://fra1.digitaloceanspaces.com/tiffingirls.org/wp-content/uploads/2026/07/10114141/Year-8-Science-Curriculum-Outline-2026-27.pdf",
+    "page": 4,
+    "unit": "Energy and Power 2",
+    "scope": "Energy stores, pathways and scenarios; power and efficiency. Current outline is broad and does not confirm individual past classroom teaching."
+  },
+  "status": "HOLD",
+  "approvedNewConcepts": 0,
+  "existingIdReview": [
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-store-list",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Recall of the names of the recognised stores."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-pathways",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Recall of the four pathways."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-conservation",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Conservation principle (not created/destroyed; closed-system total constant)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-falling-object",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "GPE decrease / KE increase for a falling object; applied store change."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-elastic",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Deformation stores energy in the elastic potential store (applied identification beyond the store list)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-chemical",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Examples of chemical stores (fuels, foods, batteries)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-dissipation",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Meaning of dissipation (spreading to surroundings' thermal stores, less useful)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-energy-chain",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Structure of a complete energy description (initial store, pathway, final useful + dissipated stores)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-synthesis",
+      "decision": "exclude_from_new_independent_credit",
+      "reason": "Combines already assessed store/pathway/conservation/falling-object statements.",
+      "crosscheckVerdict": "COMPOSITE_NO_CREDIT",
+      "crosscheckReason": "Matching/extended/calculation items re-assess store-list, pathways, conservation and dissipation; the 750-420-95 J item duplicates the conservation subtraction item."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-kinetic-faster",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Kinetic store increases with speed (single MC item)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-raising-backpack",
+      "decision": "review_overlap",
+      "reason": "GPE identification; compare with falling-object and store-list.",
+      "crosscheckVerdict": "REVERSE_DUPLICATE_NO_CREDIT",
+      "crosscheckReason": "Lifting increases GPE: the reverse of the falling-object relation (GPE depends on height); no new idea."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-hot-water-cold-spoon",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Direction of heating: hotter to cooler."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-sunlight-vacuum",
+      "decision": "review_overlap",
+      "reason": "Applied radiation identification; distinguish from pathways list before awarding new credit.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Radiation is the only pathway that crosses a vacuum (a property not tested by naming the pathways)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-lamp-electrical-pathway",
+      "decision": "review_overlap",
+      "reason": "Applied electrical pathway identification; distinguish from pathways list.",
+      "crosscheckVerdict": "VARIANT_NO_CREDIT",
+      "crosscheckReason": "Identifying 'electrically' in a battery–lamp circuit is the same skill as the pathways family's 'heater through wires: electrically' item."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-thermal-insulation",
+      "decision": "review_overlap",
+      "reason": "Reduction of unwanted transfer; review independence from dissipation.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "Insulation reduces the rate of unwanted heating transfer (a way to reduce dissipation, distinct from defining it)."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-brake-friction",
+      "decision": "review_overlap",
+      "reason": "Applied dissipation; distinguish from dissipation and energy-chain.",
+      "crosscheckVerdict": "DUPLICATE_NO_CREDIT",
+      "crosscheckReason": "Same scenario and idea as the dissipation family's 'Why do brakes become hot?' item."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-efficiency-40-percent",
+      "decision": "exclude_from_new_independent_credit",
+      "reason": "Cross-topic collision with power-efficiency efficiency calculation.",
+      "crosscheckVerdict": "CROSS_TOPIC_DUPLICATE_NO_CREDIT",
+      "crosscheckReason": "Efficiency calculation belongs to phys-y8-power-efficiency."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-sankey-width",
+      "decision": "exclude_from_new_independent_credit",
+      "reason": "Cross-topic exact skill collision with power-efficiency Sankey.",
+      "crosscheckVerdict": "CROSS_TOPIC_DUPLICATE_NO_CREDIT",
+      "crosscheckReason": "Sankey arrow width belongs to phys-y8-power-efficiency."
+    },
+    {
+      "conceptId": "phys-y8-energy-stores-transfers-concept-joule-unit",
+      "decision": "retain_for_further_QA",
+      "reason": "Distinct ID only; no independent academic or scoring signoff.",
+      "crosscheckVerdict": "INDEPENDENT",
+      "crosscheckReason": "SI unit of energy (joule, J)."
+    }
+  ],
+  "knownMarkingDefects": [
+    {
+      "id": "phys-y8-energy-stores-transfers-store-list-typed",
+      "validRejected": [
+        "kinetic, thermal, chemical, nuclear",
+        "kinetic, thermal, chemical, gravitational potential"
+      ],
+      "bothPracticeMarkers": true,
+      "repairRequirement": "accept any four distinct valid stores in arbitrary order; reject duplicate/invalid lists; preserve task."
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-pathways-typed",
+      "validRejected": [
+        "radiation, heating, electrical, mechanical"
+      ],
+      "bothPracticeMarkers": true,
+      "repairRequirement": "accept all four pathways in any order, reject duplicate/missing/extra pathways."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "proposal-phys-y8-energy-store-vs-pathway",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-store-vs-pathway",
+      "skill": "Distinguish a store from a pathway",
+      "prompt": "A pupil writes 'electrical energy store' for energy passing through the wires to a lamp. Is electrical a store or a transfer pathway in this description?",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "transfer pathway",
+          "a transfer pathway",
+          "pathway",
+          "it is a transfer pathway",
+          "it is a pathway",
+          "an energy transfer pathway",
+          "energy transfer pathway",
+          "a pathway",
+          "electrical is a transfer pathway"
+        ]
+      },
+      "negativeProbes": [
+        "store",
+        "chemical store",
+        "both"
+      ],
+      "explanation": "Electrical working describes a way energy is transferred, rather than a store.",
+      "nearestExisting": "pathways; lamp-electrical-pathway",
+      "independenceReview": "Explicit classification of category rather than naming a pathway from a scenario.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "A transfer pathway (electrical working), not a store.",
+        "science": "correct",
+        "finalStatus": "DUPLICATE_NO_NEW_CREDIT",
+        "independence": "DUPLICATE: the same store-vs-pathway misconception is already assessed by the store-list correction item ('light, sound, electricity and force') and the lamp/pathways items.",
+        "notes": "Science correct. Marking repaired: natural full answers ('It is a pathway', 'energy transfer pathway') were rejected.",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-mechanical-working",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-mechanical-working",
+      "skill": "Recognise mechanical working",
+      "prompt": "A person pushes a stationary trolley, causing it to speed up. Name the transfer pathway from the person to the trolley.",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "mechanically",
+          "mechanical working",
+          "mechanical transfer",
+          "by mechanical working",
+          "mechanical",
+          "mechanical work",
+          "by mechanical work"
+        ]
+      },
+      "negativeProbes": [
+        "electrically",
+        "by heating",
+        "kinetic store"
+      ],
+      "explanation": "A force acts through a distance, transferring energy mechanically.",
+      "nearestExisting": "pathways; falling-object",
+      "independenceReview": "Applied mechanical pathway; review whether this adds credit beyond existing pathway recognition.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "Mechanically (mechanical work).",
+        "science": "correct",
+        "finalStatus": "DUPLICATE_NO_NEW_CREDIT",
+        "independence": "VARIANT of the pathways family (applied pathway identification); a different scenario is not a new concept.",
+        "notes": "Science correct. Marking repaired: AQA/KS3 wording 'mechanical work' rejected.",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-mass-at-equal-speed",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-mass-at-equal-speed",
+      "skill": "Compare kinetic stores at equal speed",
+      "prompt": "Two moving trolleys have the same speed. Trolley A has twice the mass of trolley B. Which trolley has the larger kinetic energy store?",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "A",
+          "trolley A",
+          "the heavier trolley",
+          "the trolley with twice the mass",
+          "trolley A has the larger kinetic energy store",
+          "trolley A has the larger kinetic store",
+          "the trolley with more mass"
+        ]
+      },
+      "negativeProbes": [
+        "B",
+        "trolley B",
+        "both the same"
+      ],
+      "explanation": "At equal speed, the greater mass has the larger kinetic energy store.",
+      "nearestExisting": "kinetic-faster",
+      "independenceReview": "Different controlled variable from the existing speed comparison; school outline is broad, so check taught detail.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "Trolley A (greater mass, same speed → larger kinetic store).",
+        "science": "correct",
+        "finalStatus": "SOURCE_HOLD",
+        "independence": "POTENTIALLY INDEPENDENT of kinetic-faster (different variable: mass), but the TGS Year 8 outline does not show that the dependence of kinetic energy on mass is taught at Year 8.",
+        "notes": "Science correct. Marking repaired (complete-sentence answer rejected). Held: taught coverage unconfirmed.",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-magnetic-repulsion-store",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-magnetic-repulsion-store",
+      "skill": "Identify magnetic store in a repelling pair",
+      "prompt": "Two bar magnets have like poles facing. They are pushed closer together and held still. Which energy store of the pair increases?",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "magnetic",
+          "magnetic energy store",
+          "magnetic store",
+          "magnetic potential",
+          "magnetic potential energy store",
+          "magnetic energy"
+        ]
+      },
+      "negativeProbes": [
+        "kinetic",
+        "chemical",
+        "electrical"
+      ],
+      "explanation": "Work against magnetic repulsion increases the magnetic energy store of the system.",
+      "nearestExisting": "store-list; magnets-domains pole-rule",
+      "independenceReview": "Scenario assesses store change, not merely magnetic pole interaction.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "Magnetic store.",
+        "science": "correct",
+        "finalStatus": "SOURCE_HOLD",
+        "independence": "POTENTIALLY INDEPENDENT (store change from work against repulsion), but the specific magnetic-store scenario is not confirmed as taught; the TGS outline only says 'different energy scenarios'.",
+        "notes": "Science correct. Marking repaired (magnetic potential / magnetic energy rejected). Held: taught coverage unconfirmed.",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-electrostatic-repulsion-store",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-electrostatic-repulsion-store",
+      "skill": "Identify electrostatic store in a repelling pair",
+      "prompt": "Two small positively charged objects repel each other. They are moved closer and held still. Which energy store of this system increases?",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "electrostatic",
+          "electrostatic store",
+          "electrostatic energy store",
+          "electrostatic potential",
+          "electrostatic energy"
+        ]
+      },
+      "negativeProbes": [
+        "magnetic",
+        "kinetic",
+        "electrical pathway"
+      ],
+      "explanation": "Work against electrostatic repulsion increases the electrostatic energy store.",
+      "nearestExisting": "store-list; magnetic-repulsion-store",
+      "independenceReview": "Parallel reasoning to magnetic example; hold for duplicate and taught-content review.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "Electrostatic store.",
+        "science": "correct",
+        "finalStatus": "DUPLICATE_NO_NEW_CREDIT",
+        "independence": "PARALLEL DUPLICATE of the magnetic-repulsion candidate (same reasoning, different field); at most one of the pair could earn credit.",
+        "notes": "Science correct. Marking repaired (electrostatic energy rejected). 'electrical' correctly rejected.",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-thermal-mass-compare",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-thermal-mass-compare",
+      "skill": "Compare thermal stores at equal temperature",
+      "prompt": "Two containers hold the same kind of water at the same temperature. Container A holds twice as much water as B. Which water sample has the larger thermal energy store?",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "A",
+          "container A",
+          "sample A",
+          "the larger sample",
+          "container A has the larger thermal energy store",
+          "container A has the larger thermal store",
+          "the sample with more water"
+        ]
+      },
+      "negativeProbes": [
+        "B",
+        "container B",
+        "both the same"
+      ],
+      "explanation": "For the same material at the same temperature, the larger mass has more internal energy.",
+      "nearestExisting": "hot-water-cold-spoon; mass-at-equal-speed",
+      "independenceReview": "Thermal rather than kinetic store; detailed taught coverage must be verified.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "Container A (more mass at the same temperature → larger thermal store).",
+        "science": "correct",
+        "finalStatus": "SOURCE_HOLD",
+        "independence": "POTENTIALLY INDEPENDENT (thermal store depends on mass as well as temperature), but the temperature-versus-thermal-energy distinction is not in the TGS Year 8 Energy outline and may belong to another unit.",
+        "notes": "Science correct. Marking repaired (complete-sentence answer rejected). Held: taught coverage unconfirmed / possible cross-topic overlap.",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-thermal-equilibrium",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-thermal-equilibrium",
+      "skill": "Recognise when net heating transfer stops",
+      "prompt": "A warm object and a cooler object are in thermal contact inside an insulated box. Eventually they reach the same temperature. Is there any net energy transfer by heating between them at that point? Answer yes or no.",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "no",
+          "no net transfer",
+          "no net energy transfer",
+          "no net energy transfer by heating",
+          "no, there is no net transfer",
+          "no, there is no net energy transfer"
+        ]
+      },
+      "negativeProbes": [
+        "yes",
+        "from the warm object to the cool object"
+      ],
+      "explanation": "At equal temperature, there is no net transfer by heating between the objects.",
+      "nearestExisting": "hot-water-cold-spoon",
+      "independenceReview": "Tests endpoint, rather than initial direction; check taught detail.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "No.",
+        "science": "correct",
+        "finalStatus": "DUPLICATE_NO_NEW_CREDIT",
+        "independence": "VARIANT of hot-water-cold-spoon: heating transfer is driven by a temperature difference; the end-point is the same principle.",
+        "notes": "Science correct. Marking repaired (complete 'no, there is no net transfer' rejected).",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-closed-system-accounting",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-closed-system-accounting",
+      "skill": "Apply conservation to total stores",
+      "prompt": "A closed system has a total of 120 J across its energy stores. Energy moves between stores but none enters or leaves the system. What is the total afterwards, in joules?",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "120",
+          "120 J",
+          "120 joules",
+          "120J",
+          "120 joule"
+        ]
+      },
+      "negativeProbes": [
+        "0",
+        "60",
+        "240",
+        "120 W"
+      ],
+      "explanation": "Energy transfers within a closed system do not change its total energy.",
+      "nearestExisting": "conservation; power-efficiency useful-wasted",
+      "independenceReview": "Application of conservation, not calculation of useful efficiency; may still be a variant.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "120 J.",
+        "science": "correct",
+        "finalStatus": "DUPLICATE_NO_NEW_CREDIT",
+        "independence": "VARIANT of the conservation family (direct application of the principle).",
+        "notes": "Science correct. Marking repaired ('120J' without a space rejected).",
+        "capacityCreditAuthorized": false
+      }
+    },
+    {
+      "id": "proposal-phys-y8-energy-system-boundary",
+      "proposedConceptId": "phys-y8-energy-stores-transfers-proposed-system-boundary",
+      "skill": "Distinguish energy leaving a subsystem from destruction",
+      "prompt": "A cup of hot tea cools by transferring energy to the surrounding air. Does the decrease in the tea's thermal energy store mean energy has been destroyed? Answer yes or no.",
+      "format": "typed_short",
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "no",
+          "no energy is destroyed",
+          "no it has been transferred",
+          "no, it is transferred to the surroundings",
+          "no it has been transferred to the surroundings",
+          "no, energy is transferred to the air"
+        ]
+      },
+      "negativeProbes": [
+        "yes",
+        "energy has been destroyed"
+      ],
+      "explanation": "Energy has been transferred out of the tea, not destroyed.",
+      "nearestExisting": "conservation; dissipation; hot-water-cold-spoon",
+      "independenceReview": "Potential synthesis of existing concepts, not automatically independent.",
+      "status": "proposed",
+      "formal": false,
+      "capacityCreditAuthorized": false,
+      "confirmedTaught": false,
+      "crosscheck": {
+        "independentAnswer": "No — the energy is transferred to the surroundings, not destroyed.",
+        "science": "correct",
+        "finalStatus": "DUPLICATE_NO_NEW_CREDIT",
+        "independence": "COMPOSITE of conservation + dissipation + hot-to-cold heating; no new idea.",
+        "notes": "Science correct. Marking repaired (fuller correct answers rejected).",
+        "capacityCreditAuthorized": false
+      }
+    }
+  ],
+  "notes": [
+    "Not the missing original 39-concept register.",
+    "No runtime registration, source bank edits, whitelist, student data or approval. Candidate format is for review, not production intake.",
+    "Do not count new IDs until semantic independence, exact taught coverage, scoring and independent approval are verified."
+  ],
+  "crosscheck": {
+    "attribution": "Independent academic cross-check by Grok Bot",
+    "date": "2026-12-06",
+    "pr365Head": "f09d885329686de61ddf2051ed6200ed1edf7bd7",
+    "pr368Head": "bcbc94de66fd184bff345ad089e179d12e66a30d",
+    "approvedNewConcepts": 0,
+    "note": "Corrected marking for all nine candidates; none activated; no capacity credit; status remains HOLD."
+  }
+}
