@@ -959,3 +959,20 @@ test('fresh Daily Vocabulary excludes all directions of an active Recovery lexic
  assert.equal(currentDailyRecoveryReservations(storage,'2026-12-09').vocab.size,0);
  assert.equal(selectDailyVocabulary({...args,recoveryReservations:currentDailyRecoveryReservations({getItem:()=>'{bad'},today)}).length,0);
 });
+
+
+test('Maths extras never consume neighboring original rotations or another saved Recovery assignment',()=>{
+ const f=fixedMathsRecoveryFixture(),p=f.prepare();assert.equal(p.eligible,true);
+ const adjacent=new Set();
+ for(let n=-2;n<=3;n++){
+  const d=new Date(Date.parse(v3Date+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+  for(const [id] of releasedMathsAssignment(d))adjacent.add(id);
+ }
+ assert.ok(p.record.extra.every(q=>!adjacent.has(q.questionId)));
+ const otherDate='2026-12-05',otherAssignment=releasedMathsAssignment(otherDate);
+ const stored=JSON.parse(f.data.get(MATHS_RECOVERY_KEY));
+ stored[otherDate]={...p.record,date:otherDate,assignment:otherAssignment,extra:p.record.extra};
+ f.data.set(MATHS_RECOVERY_KEY,JSON.stringify(stored));
+ assert.equal(f.score().reason,'conflicting-maths-recovery-reservation');
+ assert.equal(f.prepare().reason,'conflicting-maths-recovery-reservation');
+});
