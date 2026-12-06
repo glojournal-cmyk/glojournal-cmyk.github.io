@@ -1,0 +1,185 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_REPAIR",
+  "notes": "Two newly recovered source terminology repairs; existing IDs preserved. Biological drawing and school single-line item share an operation family and should not be counted as independent merely from naming variants.",
+  "rows": [
+    {
+      "topicId": "phys-y9-p1",
+      "sourceBankBlob": "7926aafa148dafbc4d67b1635640b67f9c4296a9",
+      "sourceQuestion": {
+        "id": "phys-y9-p1-particle-model-ce721589c6-typed",
+        "conceptId": "phys-y9-p1-particle-model-ce721589c6-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "Name the physics term or rule described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "particle model"
+          ]
+        },
+        "stimulus": {
+          "text": "a model representing matter as particles that are always moving"
+        },
+        "feedback": {
+          "short": "a model representing matter as particles that are always moving",
+          "steps": [
+            "Key idea: particle model.",
+            "a model representing matter as particles that are always moving",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: particle model"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "particle model → a model representing matter as particles that are always moving"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "phys-y9-p1-particle-model-ce721589c6-typed",
+        "conceptId": "phys-y9-p1-particle-model-ce721589c6-concept",
+        "topicId": "phys-y9-p1",
+        "topic": "Kinetic theory and the particle model — solids, liquids and gases",
+        "format": "typed_exact",
+        "prompt": "Name the model or theory described: matter is made of tiny particles in constant motion.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "particle model",
+            "kinetic model",
+            "kinetic model of matter",
+            "kinetic particle theory",
+            "kinetic theory",
+            "kinetic theory of matter",
+            "particle theory"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "The particle model, also called the kinetic model of matter, explains the arrangement and motion of particles.",
+          "steps": [
+            "The particle model, also called the kinetic model of matter, explains the arrangement and motion of particles."
+          ],
+          "commonError": "Give the requested model or drawing type.",
+          "remember": "The particle model, also called the kinetic model of matter, explains the arrangement and motion of particles."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise scientific term."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "atomic number",
+        "Brownian motion",
+        "density",
+        "gas pressure"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "bio-y9-b3",
+      "sourceBankBlob": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+      "sourceQuestion": {
+        "id": "bio-y9-b3-biological-drawing-a57e497ac4-typed",
+        "conceptId": "bio-y9-b3-biological-drawing-a57e497ac4-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "biological drawing"
+          ]
+        },
+        "stimulus": {
+          "text": "a clear observation drawn with single lines, no shading, ruled labels and a scale or magnification when required"
+        },
+        "feedback": {
+          "short": "a clear observation drawn with single lines, no shading, ruled labels and a scale or magnification when required",
+          "steps": [
+            "Key idea: biological drawing.",
+            "a clear observation drawn with single lines, no shading, ruled labels and a scale or magnification when required",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: biological drawing"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "biological drawing → a clear observation drawn with single lines, no shading, ruled labels and a scale or magnification when required"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b3-biological-drawing-a57e497ac4-typed",
+        "conceptId": "bio-y9-b3-biological-drawing-a57e497ac4-concept",
+        "topicId": "bio-y9-b3",
+        "topic": "Microscopy and Required Practical 1",
+        "format": "typed_exact",
+        "prompt": "What type of drawing records observed cells using clear continuous lines, labels, no shading and a scale or magnification where required?",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "biological drawing",
+            "scientific drawing",
+            "scientific biological drawing",
+            "biological diagram",
+            "scientific diagram"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "A biological or scientific drawing records the features actually observed. The November test feedback requires continuous lines, no shading, labels and scale or magnification.",
+          "steps": [
+            "A biological or scientific drawing records the features actually observed. The November test feedback requires continuous lines, no shading, labels and scale or magnification."
+          ],
+          "commonError": "Give the requested model or drawing type.",
+          "remember": "A biological or scientific drawing records the features actually observed. The November test feedback requires continuous lines, no shading, labels and scale or magnification."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise scientific term."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "photograph",
+        "bar chart",
+        "histogram",
+        "electron micrograph"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    }
+  ]
+}
