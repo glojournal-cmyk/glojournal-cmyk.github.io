@@ -11,6 +11,9 @@ function normalize(e){
   e.repair===true||e.assisted===true||e.hintUsed===true||e.scaffolded===true||e.dailyVocab)
   throw Error('Invalid protected first-answer record');
  const id=e.attemptId,prefix=id.split(':')[0],ordinary=prefix==='v3-daily-slot',maths=prefix!=='v3-pinned-recovery'&&!ordinary,recovery=prefix!=='maths-daily'&&!ordinary;
+ const slot=e.slotId??e.questionId;
+ if(!validSlot(slot,e.questionId))throw Error(ordinary?'Invalid protected ordinary Daily answer':maths?'Invalid protected Maths answer':'Invalid protected Recovery answer');
+ if(slot!==e.questionId&&!ordinary&&!['v3-pinned-recovery','maths-recovery-extra'].includes(prefix))throw Error('Unexpected repeated first-answer slot');
  if(recovery&&(!day(e.recoveryFor)||![86400000,172800000].includes(Date.parse(e.day+'T12:00:00Z')-Date.parse(e.recoveryFor+'T12:00:00Z'))))
   throw Error('Invalid protected Recovery date');
  if(!recovery&&e.recoveryFor)throw Error('Invalid ordinary Maths date');
@@ -21,14 +24,17 @@ function normalize(e){
     id!==[prefix,e.day,e.dailyTaskId,e.slotId].join(':'))throw Error('Invalid protected ordinary Daily answer');
  }else if(maths){
   if(e.subject!=='maths'||e.year!==9||e.dailyTaskId!=='maths-daily'||typeof e.bankVersion!=='string'||!e.bankVersion||
-    !/^[A-F]$/.test(e.selectedOptionId||'')||id!==[prefix,recovery?e.recoveryFor:e.day,e.questionId].join(':'))
+    !/^[A-F]$/.test(e.selectedOptionId||'')||id!==[prefix,recovery?e.recoveryFor:e.day,slot].join(':'))
    throw Error('Invalid protected Maths answer');
  }else if(!['latin','french','biology','chemistry','physics'].includes(e.subject)||![8,9].includes(e.year)||
    !['french-vocab','latin-vocab','languages-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(e.dailyTaskId)||
-   !e.topicId||!e.mode||(e.slotId!=null&&!validSlot(e.slotId,e.questionId))||id!==[prefix,e.recoveryFor,e.dailyTaskId,e.slotId||e.questionId].join(':'))
+   !e.topicId||!e.mode||(e.slotId!=null&&!validSlot(e.slotId,e.questionId))||id!==[prefix,e.recoveryFor,e.dailyTaskId,slot].join(':'))
   throw Error('Invalid protected Recovery answer');
  const out={};
- for(const k of fields)if(e[k]!=null)out[k]=e[k];
+ for(const k of fields)if(e[k]!=null&&k!=='slotId')out[k]=e[k];
+ // Ordinary Daily scoring needs explicit slot IDs; legacy Recovery first
+ // presentations with absent and explicit base slots normalize identically.
+ if(ordinary||slot!==e.questionId)out.slotId=slot;
  for(const k of ['repair','assisted','hintUsed','scaffolded'])out[k]=false;
  return Object.fromEntries(Object.keys(out).sort().map(k=>[k,out[k]]));
 }
