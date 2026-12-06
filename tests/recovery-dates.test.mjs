@@ -929,7 +929,7 @@ test('academic recovery reservation checks adjacent dates and malformed plans wi
 });
 
 
-import {currentDailyRecoveryReservations,dailyQuestionReserved,dailySubmissionReservation} from '../assets/recovery-cross-plan-reservations-20261206.js';
+import {currentDailyRecoveryReservations,dailyQuestionReserved,dailySubmissionReservation,replaceReservedDailySlot} from '../assets/recovery-cross-plan-reservations-20261206.js';
 import {buildDailyV3,V3_TASK_SPEC,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
 test('fresh V3 Daily avoids active academic Recovery reservations but leaves saved current assignments intact',()=>{
  const today='2026-12-07',date='2026-12-06';
@@ -1097,4 +1097,40 @@ test('open V3 Daily session rechecks newly saved Recovery reservations before ma
  data.set('lux-v3-vocab-recovery-plans-v1',JSON.stringify({[date+'|latin']:{date,createdOn:day,subject:'latin',items:[{questionId:'latin-other-direction',concept:'word-1'}]}}));
  assert.equal(dailySubmissionReservation({...input,question:{id:'latin-current',_vocabConcept:'word-1'}}).reason,'reserved-for-recovery');
  assert.equal(JSON.stringify(state),before);
+});
+
+test('unchecked adaptive Daily conflict may be replaced only with verified same-topic unused concept',()=>{
+ const day='2026-12-07',date='2026-12-06',taskId='year9-light',data=new Map();
+ const storage={getItem:k=>data.get(k)??null,setItem(){throw Error('read-only')}};
+ const topic={topicId:'topic',subject:'chemistry',year:9,concepts:[
+  {conceptId:'a',ids:['q1','q1alt']},{conceptId:'b',ids:['q2']},{conceptId:'c',ids:['q3']},
+  {conceptId:'d',ids:['q4']},{conceptId:'e',ids:['q5']} ]};
+ const q=id=>({id,topicId:'topic',formal:true,answer:{correct:'a'}});
+ const base=[q('q1'),q('q2')],state={daily:[{id:taskId,planDate:day,dailyV3:true,assignedSubject:'chemistry',assignedYear:9,assignedTopic:'topic'}],
+  formalAttemptLog:[{questionId:'q3',day,formal:true}]};
+ const sessionLog=[{questionId:'q1',correct:true}],before=JSON.stringify({base,state,sessionLog});
+ data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify({[date+'|due-review']:{date,createdOn:day,taskId:'due-review',allocation:{items:[
+  {questionId:'q2',conceptId:'b'},{questionId:'q4',conceptId:'d'}]}}}));
+ const input={storage,day,taskId,state,base,question:base[1],sessionLog,approvedTopics:[topic],
+  candidates:[q('q1alt'),q('q3'),q('q4'),q('unknown'),{...q('q5'),topicId:'other'},q('q5')]};
+ const result=replaceReservedDailySlot(input);
+ assert.equal(result.replaced,true);assert.equal(result.base[0],base[0]);assert.equal(result.base[1].id,'q5');
+ assert.equal(result.base.length,base.length);assert.equal(JSON.stringify({base,state,sessionLog}),before);
+ assert.equal(replaceReservedDailySlot({...input,checked:true}).replaced,false);
+ assert.equal(replaceReservedDailySlot({...input,sessionLog:[...sessionLog,{questionId:'q2'}]}).replaced,false);
+ assert.equal(replaceReservedDailySlot({...input,state:{...state,daily:[{...state.daily[0],approvedQuestionIds:['q1','q2']}]}}).reason,'pinned-assignment');
+ assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).reason,'no-eligible-replacement');
+ data.set(V3_PINNED_RECOVERY_KEY,'{bad');
+ assert.equal(replaceReservedDailySlot(input).reason,'reservation-unavailable');
+});
+test('unchecked vocabulary replacement preserves exact year and lexical quota',()=>{
+ const day='2026-12-07',date='2026-12-06',taskId='latin-vocab';
+ const storage={getItem:k=>k==='lux-v3-vocab-recovery-plans-v1'?JSON.stringify({[date+'|latin']:{date,createdOn:day,subject:'latin',items:[{questionId:'q2',concept:'b'}]}}):null};
+ const q=(id,concept,year=8)=>({id,_dailyVocab:'latin',_vocabConcept:concept,_dailyYear8:year===8,_dailyYear9:year===9,formal:true,answer:{exact:'x'}});
+ const base=[q('q1','a'),q('q2','b',9)],state={daily:[{id:taskId,planDate:day,dailyV3:true}]};
+ const input={storage,day,taskId,state,base,question:base[1],sessionLog:[{questionId:'q1'}],
+  candidates:[q('q3','c'),q('q4','a',9),q('q5','b',9),q('q6','d',9)]};
+ const result=replaceReservedDailySlot(input);
+ assert.equal(result.replaced,true);assert.equal(result.base[1].id,'q6');assert.equal(result.base[1]._dailyYear9,true);
+ assert.equal(result.base[0],base[0]);assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).replaced,false);
 });
