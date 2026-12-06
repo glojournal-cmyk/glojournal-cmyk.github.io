@@ -929,7 +929,7 @@ test('academic recovery reservation checks adjacent dates and malformed plans wi
 });
 
 
-import {currentDailyRecoveryReservations,dailyQuestionReserved} from '../assets/recovery-cross-plan-reservations-20261206.js';
+import {currentDailyRecoveryReservations,dailyQuestionReserved,dailySubmissionReservation} from '../assets/recovery-cross-plan-reservations-20261206.js';
 import {buildDailyV3,V3_TASK_SPEC,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
 test('fresh V3 Daily avoids active academic Recovery reservations but leaves saved current assignments intact',()=>{
  const today='2026-12-07',date='2026-12-06';
@@ -1074,4 +1074,27 @@ test('fresh and retry academic plans do not overwrite a changed same-ledger map 
   assert.equal(out.reason,'plan-changed-reopen');
   assert.equal(writes,0);assert.equal(f.data.get(own),changed);
  }
+});
+
+test('open V3 Daily session rechecks newly saved Recovery reservations before marking, without changing its draft or evidence',()=>{
+ const day='2026-12-07',date='2026-12-06',taskId='y8-standard-b',data=new Map();
+ const storage={getItem:k=>data.get(k)??null,setItem(){throw Error('read-only check')}};
+ const state={daily:[{id:taskId,planDate:day,dailyV3:true}],formalAttemptLog:[{questionId:'earlier-checked'}]};
+ const question={id:'q2@variant',conceptId:'concept-2'},input={storage,day,taskId,state,question};
+ const before=JSON.stringify(state);
+ assert.equal(dailySubmissionReservation(input).allowed,true);
+ data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify({[date+'|due-review']:{date,createdOn:day,taskId:'due-review',allocation:{items:[{questionId:'q2',conceptId:'concept-2'}]}}}));
+ assert.equal(dailySubmissionReservation(input).reason,'reserved-for-recovery');
+ assert.equal(dailySubmissionReservation({...input,question:{id:'different',conceptId:'concept-2'}}).reason,'reserved-for-recovery');
+ assert.equal(dailySubmissionReservation({...input,question:{id:'unused',conceptId:'unused'}}).allowed,true);
+ assert.equal(dailySubmissionReservation({...input,recovery:true}).allowed,true);
+ assert.equal(dailySubmissionReservation({...input,state:{daily:[{id:taskId,planDate:day,dailyV3:false}]}}).allowed,true);
+ assert.equal(JSON.stringify(state),before);
+ data.set(V3_PINNED_RECOVERY_KEY,'{bad');
+ assert.equal(dailySubmissionReservation(input).reason,'reservation-unavailable');
+ assert.equal(dailySubmissionReservation({...input,question:{...question,_repair:true}}).allowed,true);
+ data.delete(V3_PINNED_RECOVERY_KEY);
+ data.set('lux-v3-vocab-recovery-plans-v1',JSON.stringify({[date+'|latin']:{date,createdOn:day,subject:'latin',items:[{questionId:'latin-other-direction',concept:'word-1'}]}}));
+ assert.equal(dailySubmissionReservation({...input,question:{id:'latin-current',_vocabConcept:'word-1'}}).reason,'reserved-for-recovery');
+ assert.equal(JSON.stringify(state),before);
 });
