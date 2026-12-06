@@ -143,7 +143,12 @@ export async function saveFirstMathsAnswer(answer){
 // Unlike the legacy put() journal, this never replaces a marked answer.
 // Do not fall back to an unverified overwrite if IndexedDB is unavailable.
 export async function saveFirstPinnedRecoveryAnswer(answer){
- if(!valid(answer)||!['languages-standard','y8-standard-b','weakness-review','due-review'].includes(answer.dailyTaskId)||
+ const vocab=['french-vocab','latin-vocab'].includes(answer?.dailyTaskId);
+ const validVocab=vocab&&answer.dailyTaskId===answer.subject+'-vocab'&&
+   answer.mode==='y8vocab'&&typeof answer.vocabConcept==='string'&&
+   answer.vocabConcept.startsWith(answer.subject+'-y'+answer.year+'-vocab-')&&
+   answer.vocabConcept.length>(answer.subject+'-y'+answer.year+'-vocab-').length&&!answer.dailyVocab;
+ if(!valid(answer)||!(validVocab||['languages-standard','y8-standard-b','weakness-review','due-review'].includes(answer.dailyTaskId))||
     !day(answer.recoveryFor)||!day(answer.day)||answer.formal!==true||answer.repair!==false||
     answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
     !['latin','french','chemistry','biology','physics'].includes(answer.subject)||
