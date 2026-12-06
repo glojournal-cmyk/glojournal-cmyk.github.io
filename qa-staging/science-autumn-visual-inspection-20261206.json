@@ -1,0 +1,87 @@
+{
+  "release": "HOLD",
+  "mode": "AUTHOR_VISUAL_INSPECTION",
+  "method": "Reconstructed exact repository SVG bytes locally and verified all five Git blob SHA-1 identifiers against fetched source; rendered using CairoSVG and inspected the rendered PNGs, four at 640x360 and school figure at 900x450. Not an iPad/browser rendering test, not independent QA.",
+  "assetGitBlobs": {
+    "microscopy-scale": "9f580b7b8a3151fc84c94da8ad03bbf5989038d1",
+    "mitosis-samples": "28beddbdf7de059f887a0c9b58d4937d5b478410",
+    "dna-pairing": "aa1e6ac56f0a79a8365c1a76f762108688dab28d",
+    "specialised-cell": "e423dc587915dfa28178c452f23d223d5f1a6bf6",
+    "biology-field-20260927": "2ff62b96d6f2d935492de32ea7752707c390b087"
+  },
+  "columns": [
+    "id",
+    "asset",
+    "expected",
+    "decision",
+    "observation"
+  ],
+  "rows": [
+    [
+      "bio-y9-b3-visual-20261205-scale-length-a",
+      "microscopy-scale",
+      26,
+      "MEASUREMENT_MARKING_HOLD",
+      "Bar 100 viewBox units, A 260; image clearly marked 10 μm; 26 μm. Zero tolerance for measurement from a rendered image requires review. Accessibility description supplies ratios as equivalent input, not independent visual evidence."
+    ],
+    [
+      "bio-y9-b3-visual-20261205-scale-length-b",
+      "microscopy-scale",
+      15,
+      "MEASUREMENT_MARKING_HOLD",
+      "B 150 units, bar 100; 15 μm. Same scale measurement issue."
+    ],
+    [
+      "bio-y9-b5-visual-20261205-sample-a-index",
+      "mitosis-samples",
+      30,
+      "AUTHOR_VISUAL_PASS_SCOPE_HOLD",
+      "Rendered count A 3 mitotic out of 10. Clear legend; schematic only, not recognition of real mitosis stages. Detailed classroom mitosis source not established."
+    ],
+    [
+      "bio-y9-b5-visual-20261205-compare-samples",
+      "mitosis-samples",
+      "B",
+      "AUTHOR_VISUAL_PASS_SCOPE_HOLD",
+      "B has 5/10 vs A 3/10. Both samples and legend legible. School scope still requires review."
+    ],
+    [
+      "bio-y9-b7-visual-20261205-missing-base",
+      "dna-pairing",
+      "C",
+      "AUTHOR_VISUAL_PASS",
+      "Rendered upper G directly aligned with question mark; no other blank. Answer cytosine. Prior DNA source remains relevant."
+    ],
+    [
+      "bio-y9-b7-visual-20261205-gc-pairs",
+      "dna-pairing",
+      2,
+      "AUTHOR_VISUAL_PASS",
+      "Completed pairs A–T, G–C, C–G, T–A, A–T; count two. Schematic shows alignment clearly."
+    ],
+    [
+      "bio-y9-b2-visual-20261205-specialised-cell-identify",
+      "specialised-cell",
+      "sperm cell",
+      "ANATOMY_REPAIR_HOLD",
+      "Identity is evident, but mitochondria are drawn outside the narrow midpiece outline. Must correct the envelope before academic approval."
+    ],
+    [
+      "bio-y9-b2-visual-20261205-specialised-cell-tail",
+      "specialised-cell",
+      "flagellum",
+      "ANATOMY_REPAIR_HOLD",
+      "C visibly touches tail; same anatomy issue in shared image."
+    ],
+    [
+      "bio-school-20260927-028",
+      "biology-field-20260927",
+      100,
+      "IMAGE_DEPENDENCE_REPAIR_HOLD",
+      "Rendered figure shows five schematic cells and 0.50 mm diameter; calculation 500/5=100 μm. Original prompt repeats both inputs, so image is redundant. Need image-dependent prompt and explicit schematic caption, accessibility equivalent."
+    ]
+  ],
+  "formalNew": 0,
+  "taughtVerified": 0,
+  "independentApproved": 0
+}
