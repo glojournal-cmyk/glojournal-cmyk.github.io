@@ -57,7 +57,7 @@ const wordKey = text => String(text || '').normalize('NFD').replace(/[\u0300-\u0
 
 export function selectDailyVocabulary({subject, items = [], year9Items = [], day, seed = day,
   ledger = {}, reviews = {}, spellingDue = {}, seenCorrect = {}, legacyVocabulary = [], size = 30,
-  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary}) {
+  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false}) {
   const words=new Map(),byId=new Map(),year8Terms=new Set();
   const add=(q,year9=false)=>{
     if(!q?.id||!Array.isArray(q.answer?.accepted)||!q.answer.accepted.length)return;
@@ -148,6 +148,10 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
       add(checked,true);
     }
   }
+  // Read-only candidate Recovery audit: use EXACTLY the same lexical pool
+  // and Year 9 approval filter as Daily, before rotation or quota selection.
+  if(evidencePoolOnly)return [...words].flatMap(([concept,variants])=>
+    variants.map(q=>({questionId:q.id,concept,topicId:q.topicId,year:concept.includes('-y9-vocab-')?9:8})));
   // Keep legacy word-to-question history, including results saved on older iPads.
   const wordConcepts = new Map(), aliases = new Map();
   for(const [concept,variants] of words)for(const q of variants){
