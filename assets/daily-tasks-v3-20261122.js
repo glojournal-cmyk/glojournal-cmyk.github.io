@@ -405,10 +405,8 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       chooseApprovedTopic([e],state,9,e.subject,10,reserved)?distinctApprovedConcepts(e,state).slice(0,10):[];
     return groups.length===10?[{entry:e,groups}]:[];
   }).sort((a,b)=>(lastB.get(a.entry.topicId)||'').localeCompare(lastB.get(b.entry.topicId)||'')||a.entry.topicId.localeCompare(b.entry.topicId))[0];
-  const stdBPick=strictStdBPick||repeatApprovedPick(manifest.year9Standard,state,9,null,10,reserved,lastB);
-  const stdB=stdBPick?.entry;
-  const stdBGroups=stdBPick?.groups||[];
-  if(stdB)reserved.add(stdB.topicId);
+  // Reserve fresh Standard B as before. A reuse fallback must yield to actual due/error review.
+  if(strictStdBPick)reserved.add(strictStdBPick.entry.topicId);
   const languagePicks={},languageGroups={},languageReused={};
   for(const s of ['latin','french']){
     const last=lastStandardUse(state,'languages-standard',s);
@@ -432,18 +430,6 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       '&french='+encodeURIComponent(languagePicks.french.topicId)
   },day):blocked('languages-standard','Languages Standard · Latin 5 + French 5',10,8,
     'Academic QA: two taught, approved five-concept grammar pools are required. No automatic credit.',day);
-  const standardB=stdB?tagged({
-    id:'y8-standard-b',title:'Standard B · Year 9 · '+(stdB.title||stdB.topicId),
-    detail:'Ten distinct Academic-QA-approved Year 9 concepts.'+(stdBPick.reused?' Previously approved questions reused because fresh supply is exhausted.':''),
-    ...(stdBPick.reused?{approvedReuse:true}:{}),
-    href:'/study/'+stdB.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(stdB.topicId),
-    target:10,progress:0,xp:15,assignedSubject:stdB.subject,
-    assignedTopic:stdB.topicId,assignedLabel:stdB.title||stdB.topicId,assignedYear:9,
-    ...(stdB.scienceStandardB===true?{scienceStandardB:true,scienceReleaseId:stdB.releaseId}:{}),
-    approvedQuestionIds:stdBGroups.map(g=>g.ids[0]),
-    approvedConceptByQuestion:Object.fromEntries(stdBGroups.map(g=>[g.ids[0],g.conceptId]))
-  },day):blocked('y8-standard-b','Standard B · Year 9',10,9,
-    'Year 9 question supply: fewer than ten independently approved taught concepts. No Year 8 substitution.',day);
   const mathBank=(manifest.maths||[]).filter(q=>validateMathQuestion(q).valid);
   // The saved receipt is the ONLY source of former question/template reservations.
   // The selector never mutates student state, and there is no fresh fallback.
@@ -516,6 +502,21 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     : originalDue);
   if(year9Due)reserved.add(year9Due.entry.topicId);
   const weak=year9WeakTask(state,manifest.year9Standard,reserved,day)||passthrough('weakness-review');
+  if(weak.assignedTopic)reserved.add(weak.assignedTopic);
+  const stdBPick=strictStdBPick||repeatApprovedPick(manifest.year9Standard,state,9,null,10,reserved,lastB);
+  const stdB=stdBPick?.entry, stdBGroups=stdBPick?.groups||[];
+  const standardB=stdB?tagged({
+    id:'y8-standard-b',title:'Standard B · Year 9 · '+(stdB.title||stdB.topicId),
+    detail:'Ten distinct Academic-QA-approved Year 9 concepts.'+(stdBPick.reused?' Previously approved questions reused because fresh supply is exhausted.':''),
+    ...(stdBPick.reused?{approvedReuse:true}:{}),
+    href:'/study/'+stdB.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(stdB.topicId),
+    target:10,progress:0,xp:15,assignedSubject:stdB.subject,
+    assignedTopic:stdB.topicId,assignedLabel:stdB.title||stdB.topicId,assignedYear:9,
+    ...(stdB.scienceStandardB===true?{scienceStandardB:true,scienceReleaseId:stdB.releaseId}:{}),
+    approvedQuestionIds:stdBGroups.map(g=>g.ids[0]),
+    approvedConceptByQuestion:Object.fromEntries(stdBGroups.map(g=>[g.ids[0],g.conceptId]))
+  },day):blocked('y8-standard-b','Standard B · Year 9',10,9,
+    'Year 9 question supply: fewer than ten independently approved taught concepts. No Year 8 substitution.',day);
   const vocab=id=>({...passthrough(id),title:id==='latin-vocab'?'Latin Vocab':'French Vocab',vocabSplit:true,correctOnlyEvidence:true,detail:'30 vocabulary words: target 20 Year 7–8 + 10 independently approved Year 9; short supply must be disclosed; no sentences.'});
   const plan=[vocab('french-vocab'),vocab('latin-vocab'),language,
     passthrough('y8-standard-a'),standardB,
