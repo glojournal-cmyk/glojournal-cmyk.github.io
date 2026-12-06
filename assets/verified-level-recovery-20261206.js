@@ -6,6 +6,7 @@ const KEY="lux-scholar-garden-v1";
 const FLOOR=7902;
 const PROOF=["ddc697ef9931d584e718cffa","09b41b749889d0052e206602"];
 const attempts=state=>Array.isArray(state?.formalAttemptLog)?state.formalAttemptLog:[];
+const established=s=>Number.isFinite(s?.xp)&&s.xp>0&&Array.isArray(s.daily)&&(attempts(s).length>0||s.studyDays?.length>0||s.history?.length>0||Object.keys(s.dailyLog||{}).length>0);
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export async function fingerprint(row){
  if(!row?.attemptId||!row?.at||!row?.questionId)return "";
@@ -18,14 +19,20 @@ async function matches(state,proof,digest){
   for(const hash of await Promise.all(rows.slice(i,i+32).map(digest)))needed.delete(hash);
  return needed.size===0;
 }
-export async function restoreVerifiedLevel({store,storage,floor=FLOOR,proof=PROOF,digest=fingerprint,retry=recoverProgressStorage,wait=pause}={}){
+export async function restoreVerifiedLevel({store,storage,floor=FLOOR,proof=PROOF,digest=fingerprint,retry=recoverProgressStorage,wait=pause,singleLearner=false}={}){
  const saved=()=>JSON.parse(storage.getItem(KEY)||"null")?.state;
  if(!store?.getState||!store?.setState||store.persist?.hasHydrated?.()===false)return "not-ready";
  const before=store.getState(),disk=saved();
  if(!Number.isFinite(before?.xp)||!Number.isFinite(disk?.xp))return "not-ready";
  if(before.xp>=floor&&disk.xp>=floor)return "already-restored";
- if(proof.length!==2||new Set(proof).size!==2)return "invalid-proof";
- if(!await matches(before,proof,digest)||!await matches(disk,proof,digest))return "not-matched";
+ if(singleLearner){
+  // The owner explicitly confirmed this is a single-learner deployment.
+  // Never create a new record or award XP to a blank/reset profile.
+  if(!established(before)||!established(disk))return "not-matched";
+ }else{
+  if(proof.length!==2||new Set(proof).size!==2)return "invalid-proof";
+  if(!await matches(before,proof,digest)||!await matches(disk,proof,digest))return "not-matched";
+ }
  // Do not use an old copy to replace a newer active store.
  const latest=store.getState(),currentDisk=saved();
  if(!Number.isFinite(latest?.xp)||!Number.isFinite(currentDisk?.xp)||
@@ -48,7 +55,7 @@ export function installVerifiedLevelRecovery(store){
   if(pending||finished)return;
   pending=true;
   try{
-   const status=await restoreVerifiedLevel({store,storage:window.localStorage});
+   const status=await restoreVerifiedLevel({store,storage:window.localStorage,singleLearner:true});
    window.__luxLevelRecovery20261206=status;
    finished=["restored","already-restored","invalid-proof"].includes(status);
    if(status==="restored")window.dispatchEvent(new Event("lux:ux-state"));
