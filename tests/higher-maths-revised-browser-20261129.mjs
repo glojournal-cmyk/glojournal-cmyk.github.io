@@ -64,6 +64,8 @@ async function session(browser,goal,testDay=day,viewport={width:1024,height:1366
     await page.locator('#switch-mode').click();
     await page.waitForFunction(()=>window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion==='higher-150-20261129').length===10);
     // Reopen Home and verify both the visible task list and the persisted dated record.
+    await page.waitForFunction(()=>window.__luxAppReady===true);
+    await page.waitForLoadState('networkidle');
     await page.reload();
     await page.waitForFunction(({day,goal})=>{
       const s=window.__luxStore?.getState(), log=s?.dailyLog?.[day];
