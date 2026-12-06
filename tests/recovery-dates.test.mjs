@@ -795,3 +795,35 @@ test('vocabulary allocation rejects an unrenderable first variant while preservi
  const corrupted=pool.map(p=>({...p,question:{...p.question,status:'preview'}}));
  assert.equal(f.prepare({pool:corrupted}).eligible,false);
 });
+
+
+import {V3_RECOVERY_PLAN_KEYS,exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from '../assets/daily-v3-recovery-backup-20261206.js';
+test('full Recovery backup carries all four fixed plan maps and merges append-only records without deleting newer allocations',()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const base={version:1,date:v3Date,createdOn:v3Today,createdAt:v3Today+'T09:00:00Z'};
+ const [p,d,v,m]=V3_RECOVERY_PLAN_KEYS;
+ const q={questionId:'first'},more={questionId:'fresh',allocatedAt:v3Today+'T10:00:00Z'};
+ const pinned={...base,taskId:'languages-standard',allocation:{items:[q]}};
+ const dynamic={...base,taskId:'year9-light',allocation:{items:[q]}};
+ const vocab={...base,subject:'french',items:[q]};
+ const maths={...base,assignment:Array.from({length:10},(_,i)=>['m'+i,'A']),extra:Array.from({length:5},(_,i)=>({questionId:'extra'+i,key:'A'}))};
+ for(const [k,id,r] of [[p,v3Date+'|languages-standard',pinned],[d,v3Date+'|year9-light',dynamic],[v,v3Date+'|french',vocab],[m,v3Date,maths]])storage.setItem(k,JSON.stringify({[id]:r}));
+ const backup=exportV3RecoveryPlans(storage);
+ assert.equal(Object.keys(backup.plans).length,4);
+ const newer={...pinned,allocation:{items:[q,more]}};
+ storage.setItem(p,JSON.stringify({[v3Date+'|languages-standard']:newer}));
+ const before=JSON.stringify([...data]);
+ const staged=Object.fromEntries(stageV3RecoveryPlanRestore(storage,backup));
+ assert.deepEqual(staged[p][v3Date+'|languages-standard'],newer);
+ assert.deepEqual(staged[m][v3Date],maths);
+ assert.deepEqual(stageV3RecoveryPlanRestore(storage,undefined),[]);
+ assert.equal(JSON.stringify([...data]),before);
+ const blank={getItem:()=>null};
+ assert.deepEqual(Object.fromEntries(stageV3RecoveryPlanRestore(blank,backup)),backup.plans);
+ const conflict=JSON.parse(JSON.stringify(backup));conflict.plans[p][v3Date+'|languages-standard'].allocation.items[0].questionId='different';
+ assert.throws(()=>stageV3RecoveryPlanRestore(storage,conflict),/Conflicting Recovery/);
+ assert.equal(JSON.stringify([...data]),before);
+ data.set(v,'{bad');
+ assert.throws(()=>exportV3RecoveryPlans(storage));
+ assert.throws(()=>stageV3RecoveryPlanRestore(storage,backup));
+});
