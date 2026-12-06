@@ -14,7 +14,7 @@
   },
   "classroomMaterialRequirement": "Waived by parent",
   "formalNew": 0,
-  "notes": "Local original return matched all 180 packet IDs and payload hashes, all 35 repair IDs and hashes, unchanged Stage A bytes. This spec is author reconciliation, not reviewer approval of new payloads. Null prompt/stimulus means preserve; empty string means remove text. For numeric answers preserve number-entry contract, test bare values and wrong explicit units. Alternative alt text encodes raw endpoints or cell symbols rather than computed ratios/counts; verify against exact asset. Changed assessed operations require semantic reclassification and legacy credit isolation before release. All original decisions preserved in local return. No taught verification or approval.",
+  "notes": "Local original return matched all 180 packet IDs and payload hashes, all 35 repair IDs and hashes, unchanged Stage A bytes. This spec is author reconciliation, not reviewer approval of new payloads. Null prompt/stimulus means preserve; empty string means remove text. For numeric answers preserve number-entry contract, test bare values and wrong explicit units. Alternative alt text encodes raw endpoints or cell symbols rather than computed ratios/counts; verify against exact asset. Changed assessed operations require semantic reclassification and legacy credit isolation before release. All original decisions preserved in local return. No taught verification or approval. Subsequent author check removed a circular stem-cell definition and replaced the trivial 14 vs 20 comparison with controlled-dose reasoning. New payload hashes and marker evidence required.",
   "columns": [
     "id",
     "originalPayloadSHA256",
@@ -461,23 +461,39 @@
     [
       "bio-y9-b4-gap-20261206-zone-comparison",
       "83461fdcf17c5d629a238e164cc0fb011897ab06e54d127cf457e38abdfcf570",
-      "Two equal-size discs containing different antimicrobial substances produce clear-zone diameters of 14 mm (disc A) and 20 mm (disc B) on the same bacterial lawn under otherwise identical conditions. Which disc produced the greater observed zone of growth inhibition in this test?",
+      "Two equal-size discs contain different antimicrobial substances. Disc A contains 5 mg of substance and disc B contains 10 mg. They produce inhibition zones of 14 mm and 20 mm on otherwise identical bacterial lawns. Before comparing the substances at an equal dose, which variable must be kept the same?",
       "",
       [
-        "B",
-        "disc B",
-        "the 20 mm disc",
-        "20 mm",
-        "the second disc",
-        "second disc"
+        "mass of antimicrobial substance on each disc",
+        "mass of antimicrobial substance",
+        "amount of antimicrobial substance",
+        "mass of antimicrobial",
+        "amount of antimicrobial",
+        "mass of substance on each disc",
+        "amount of substance on each disc",
+        "mass of substance",
+        "amount of substance",
+        "dose",
+        "antimicrobial dose",
+        "dose of antimicrobial",
+        "mass of antibiotic",
+        "amount of antibiotic",
+        "antibiotic dose",
+        "mass",
+        "amount"
       ],
       [
-        "A",
-        "disc A",
-        "14 mm",
-        "they are the same"
+        "zone diameter",
+        "diameter of disc",
+        "temperature",
+        "bacterial species",
+        "B",
+        "20 mm",
+        "5 mg",
+        "10 mg",
+        "concentration"
       ],
-      "Disc B has the larger observed inhibition zone. This comparison alone does not establish intrinsic antimicrobial potency."
+      "Use the same mass (dose) of antimicrobial substance on each disc to make the equal-dose comparison. Zone diameter is the outcome, not the controlled dose. Even at equal dose, diffusion and other properties may influence observed inhibition."
     ],
     [
       "bio-y9-b4-gap-20261206-zone-diameter",
@@ -606,7 +622,7 @@
       "bio-y9-b6-stem-cell-4da705e0b2-typed",
       "9146085733ec5d19a4bcd02b3056e3dd8091ae9e06a8a5decc8cf370836b5c27",
       null,
-      null,
+      "an undifferentiated cell that can divide to produce more undifferentiated cells of the same kind and can differentiate into specialised cell types",
       [
         "stem cell",
         "stem cells",
