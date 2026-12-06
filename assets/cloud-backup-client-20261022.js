@@ -86,3 +86,16 @@ export async function readBackEncrypted(token,send=fetch){
  if(envelope?.format!=='gloria-encrypted-v1')throw Error('Cloud backup not encrypted');
  return {envelope,uploadedAt:latest.uploadedAt};
 }
+
+export async function verifyUploadedBackup(receipt,token,passphrase,expected,send=fetch){
+ const time=receipt?.uploadedAt,id=receipt?.id;
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(time||"")||!/^[a-f0-9-]{36}$/.test(id||""))throw Error("Cloud receipt missing exact backup key");
+ const key="backups/"+time.slice(0,10)+"/"+time+"-"+id+".json";
+ const response=await send(ENDPOINT+"/v1/download?key="+encodeURIComponent(key),{headers:authHeader(token),cache:"no-store"});
+ if(!response.ok)throw Error("Cloud readback HTTP "+response.status);
+ const envelope=await response.json();
+ if(envelope.contentSha256!==receipt.digest)throw Error("Cloud readback digest mismatch");
+ const restored=await decryptProgress(envelope,passphrase);
+ if(JSON.stringify(restored)!==JSON.stringify(expected))throw Error("Cloud readback payload mismatch");
+ return true;
+}
