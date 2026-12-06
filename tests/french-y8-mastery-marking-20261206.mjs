@@ -17,8 +17,10 @@ const full=(B,q,v)=>{const k=B(q,v,'french',{});return k.ok&&(k.score||0)/(k.tot
 function check(q,bad){assert.equal(q.answer.mode,'exact_or_equivalent',q.id);assert.ok(q.answer.accepted.length,q.id);for(const B of markers){for(const v of q.answer.accepted)for(const w of [v,v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()]){assert.ok(full(B,q,w),q.id+' rejects '+w);positives++;}for(const w of [bad,q.answer.accepted[0]+' Mais ce n’est pas vrai.','bonjour']){assert.ok(!full(B,q,w),q.id+' accepts '+w);negatives++;}}}
 target.forEach((q,i)=>check(q,wrong[i%11]));
 mixed.slice(1).forEach((q,i)=>check(q,mixedWrong[i]));
+check(mixed[0], 'Quel âge as-tu ? J’ai un ans.');
+for(const B of markers)for(const bad of ['Quel âge as-tu ? J’ai deux an.','Quel âge as-tu ? Je suis treize ans.','Quel âge as-tu ? Je n’ai pas treize ans.','Quel âge as-tu ? J’ai vingt chats et deux ans de travail.','Quel âge as-tu ? J’ai trente ans.','J’ai treize ans.','Quel âge as-tu ? J’ai 0 ans.']){assert.ok(!full(B,mixed[0],bad),mixed[0].id+' accepts '+bad);negatives++;}
 for(let i=0;i<11;i++)assert.deepEqual(target[i].answer,target[i+11].answer);
 for(let i=0;i<6;i++)assert.deepEqual(mixed[i+4].answer,target[i].answer);
 const reading=bank('s28-french-speaking-school-life-reading');
 for(let i=0;i<15;i++){const p=reading[[15,28,41][Math.floor(i/5)]].stimulus.text.split('\nStatement:')[0];assert.ok(reading[i].prompt.includes(p)&&reading[i].stimulus.text.includes(p),reading[i].id);}
-console.log(JSON.stringify({positives,negatives,reading:15,translationIds:31,openAgeItem:mixed[0].id}));
+console.log(JSON.stringify({positives,negatives,reading:15,translationIds:32,ageItem:mixed[0].id}));
