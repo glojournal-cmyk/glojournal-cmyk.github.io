@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>JSON.parse(fs.readFileSync('test-results/'+p+'.json'));
+const scope=read('science-tgs-scope-20261206').rows.filter(r=>r.term==='AUTUMN');
+const batches=['','-batch2','-batch3','-batch4'].map(s=>read('science-autumn-item-source-review'+s+'-20261206'));
+const rows=batches.flatMap(b=>b.rows);
+assert.equal(scope.length,240);assert.equal(rows.length,240);
+assert.equal(new Set(rows.map(r=>r.id)).size,240);
+assert.deepEqual(rows.map(r=>r.id).sort(),scope.map(r=>r.id).sort());
+const repairBatches=['','-batch2','-batch3'].map(s=>read('science-autumn-answer-repairs'+s+'-20261206'));
+const repairs=repairBatches.flatMap(x=>x.rows);
+assert.equal(repairs.length,12);assert.equal(new Set(repairs.map(x=>x.id)).size,12);
+for(const r of repairs)assert.ok(rows.some(x=>x.id===r.id&&x.decision==='ANSWER_REVIEW_HOLD'),r.id);
+const counts={};for(const r of rows)counts[r.decision]=(counts[r.decision]||0)+1;
+const passed=repairs.filter(r=>r.hold!=='MARKER_PROBE_FAILURE');
+const summary={autumnCandidates:scope.length,uniqueReviewed:rows.length,byDecision:counts,repairDrafts:repairs.length,markerPass:passed.length,repairProbes:repairs.reduce((n,r)=>n+r.tests.length,0),failedRepairProbes:repairs.reduce((n,r)=>n+r.tests.filter(t=>!t.pass).length,0),unrepairedAnswerHolds:rows.filter(r=>r.decision==='ANSWER_REVIEW_HOLD'&&!passed.some(p=>p.id===r.id)).map(r=>r.id),formalNew:0,taughtVerified:0,scope:'Author-level source and answer coverage only; repaired payloads remain staged; no independent approval.'};
+fs.writeFileSync('test-results/science-autumn-source-consolidated-20261206.json',JSON.stringify({summary,rows,repairs},null,2));
+console.log('AUTUMN_SOURCE_CONSOLIDATED '+JSON.stringify(summary));
