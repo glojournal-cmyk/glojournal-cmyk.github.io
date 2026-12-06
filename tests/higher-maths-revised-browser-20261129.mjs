@@ -56,10 +56,13 @@ async function session(browser,goal){
     }
     await page.getByText(goal+'/10 correct ·',{exact:false}).waitFor();
     assert.equal((await page.locator('#progress').innerText()).includes('Counted into'),goal>=9);
-    await page.locator('#switch-mode').click();
-    await page.waitForFunction(()=>window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion==='higher-150-20261129').length===10);
-    // Reopen Home and verify both the visible task list and the persisted dated record.
-    await page.reload();
+    await Promise.all([page.waitForURL(u=>u.pathname==='/'&&u.origin===url,{waitUntil:'load'}),page.locator('#switch-mode').click()]);
+    await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion==='higher-150-20261129').length===10);
+    // Reopen Home only after navigation and hydration are settled. Retain
+    // all first-answer, visible task and persisted dated record assertions.
+    await page.waitForLoadState('networkidle');
+    await page.reload({waitUntil:'load'});
+    await page.waitForFunction(()=>window.__luxAppReady===true);
     await page.waitForFunction(({day,goal})=>{
       const s=window.__luxStore?.getState(), log=s?.dailyLog?.[day];
       return log?.tasks?.length>0 && s.formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily').length===10 &&
