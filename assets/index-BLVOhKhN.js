@@ -1506,6 +1506,7 @@ function compactDailyTasks(daily) {
       ...(task.correctOnlyEvidence===true?{correctOnlyEvidence:true}:{}),
       ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
+      ...(task.dailyV3===true&&task.masteryCheck===true?{masteryCheck:true}:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
         approvedConceptByQuestion:Object.fromEntries(Object.entries(task.approvedConceptByQuestion||{})
