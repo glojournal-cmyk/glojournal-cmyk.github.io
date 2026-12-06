@@ -4,6 +4,8 @@ on:
     paths:
       - 'assets/recovery-v3-evidence-candidate-20261206.js'
       - 'tests/recovery-v3-evidence-candidate-20261206.test.mjs'
+      - 'assets/recovery-v3-coverage-candidate-20261206.js'
+      - 'tests/recovery-v3-coverage-candidate-20261206.test.mjs'
       - '.github/workflows/recovery-v3-evidence-candidate-20261206.yml'
   workflow_dispatch:
 permissions:
@@ -17,4 +19,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check assets/recovery-v3-evidence-candidate-20261206.js
-      - run: node --test tests/recovery-v3-evidence-candidate-20261206.test.mjs
+      - run: node --check assets/recovery-v3-coverage-candidate-20261206.js
+      - run: node --test tests/recovery-v3-evidence-candidate-20261206.test.mjs tests/recovery-v3-coverage-candidate-20261206.test.mjs
