@@ -153,3 +153,34 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
    extraSubmitted,extraRequired:5,remainingItems,complete:progress===10&&extraSubmitted===5,
    exhausted:remainingItems.length===0&&!(progress===10&&extraSubmitted===5)};
 }
+
+
+// The archive may restore a previously completed plan after the 48-hour
+// window closes, but scoring still considers ONLY events from that window.
+// Incomplete sessions never write partial marks into the original baseline;
+// in particular 10 correct with extra practice unfinished is not "done".
+export function reconcilePinnedV3RecoveryHistory({state={},history=state.dailyLog,today,storage}={}){
+ if(!dayOk(today)||!history||typeof history!=='object')return history;
+ const all=read(storage);
+ if(!all)return history;
+ let result=history;
+ for(const [k,record] of Object.entries(all)){
+  const date=record?.date,taskId=record?.taskId;
+  if(!dayOk(date)||date<'2026-12-06'||age(today,date)<1||k!==key(date,taskId))continue;
+  const row=result[date],tasks=row?.tasks;
+  if(!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)continue;
+  const task=tasks.find(t=>t.id===taskId);
+  if(task.done===true)continue;
+  const lastDay=new Date(Date.parse(date+'T12:00:00Z')+2*86400000).toISOString().slice(0,10);
+  const through=today<lastDay?today:lastDay;
+  const score=scorePinnedV3Recovery({state:{...state,dailyLog:result},date,today:through,taskId,storage});
+  if(!score.eligible||!score.complete)continue;
+  const updated=tasks.map(t=>t.id===taskId?{...t,progress:10,done:true,recovered:true,
+   v3RecoveryOriginalCorrect:score.originalCorrect,v3RecoveryCorrect:score.recoveryCorrect,
+   v3RecoveryExtraSubmitted:score.extraSubmitted,v3RecoveryCompleted:true}:t);
+  const done=updated.filter(t=>t.supplyBlocked!==true&&(t.id==='maths-daily'?t.done===true:
+    t.done===true||(Number(t.target)>0&&Number(t.progress)>=Number(t.target)))).length;
+  result={...result,[date]:{...row,tasks:updated,done,total:updated.length,complete:done===updated.length}};
+ }
+ return result;
+}
