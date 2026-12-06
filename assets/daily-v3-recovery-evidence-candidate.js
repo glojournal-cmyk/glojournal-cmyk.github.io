@@ -204,3 +204,62 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
  return {eligible:true,reason:'approved-practice-evidence-only',originalCorrect,recoveryCorrect,progress,
    remaining:spec.target-progress,complete:progress===spec.target,masteryAwarded:false};
 }
+
+
+// Higher Maths uses its separately published immutable rotation, not the
+// held V3.1 original-source bank. The trusted caller must supply the actual
+// released assignment and release identity; never trust a saved A–F key alone.
+// A Recovery candidate may finish the original FIRST-submission assessment
+// only, not rewrite an already submitted wrong answer or award XP/MP.
+export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,releaseId}={}){
+ const stop=reason=>({eligible:false,reason,complete:false});
+ if(![1,2].includes(age(today,date)))return stop('outside-window');
+ const row=state.dailyLog?.[date],tasks=row?.tasks;
+ if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id==='maths-daily').length!==1)return stop('missing-original-plan');
+ const task=tasks.find(t=>t.id==='maths-daily');
+ if(task.dailyV3!==true||task.planDate!==date||task.supplyBlocked===true||task.done===true||
+    task.assignedSubject!=='maths'||Number(task.assignedYear)!==9||Number(task.target)!==10||
+    task.href!=='/study/maths/higher-practice/?daily=1')return stop('unavailable-assignment');
+ if(typeof releaseId!=='string'||!releaseId||!Array.isArray(releasedAssignment)||releasedAssignment.length!==10||
+    releasedAssignment.some(p=>!Array.isArray(p)||p.length!==2||typeof p[0]!=='string'||!p[0]||!/^[A-F]$/.test(p[1])))return stop('missing-trusted-release');
+ const keys=new Map(releasedAssignment),ids=task.approvedQuestionIds,answers=task.approvedCorrectOptionByQuestion;
+ if(keys.size!==10||!Array.isArray(ids)||ids.length!==10||!answers||Object.keys(answers).length!==10||
+    releasedAssignment.some(([id,key],i)=>ids[i]!==id||answers[id]!==key))return stop('release-assignment-mismatch');
+ const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
+ const original=new Map(),recovery=new Map();
+ const stamp=e=>e.submittedAt||e.at;
+ const wellFormed=e=>e.subject==='maths'&&e.year===9&&e.formal===true&&e.repair===false&&
+  e.assisted===false&&e.hintUsed===false&&e.scaffolded===false&&e.bankVersion===releaseId&&
+  /^[A-F]$/.test(e.selectedOptionId)&&e.correct===(e.selectedOptionId===keys.get(e.questionId))&&
+  actualDay(stamp(e))===e.day;
+ // Select chronological first submission; invalid or conflicting first
+ // answers reserve the slot but cannot earn credit or be replaced.
+ const remember=(map,e,valid)=>{
+  const t=Date.parse(stamp(e)),order=Number.isFinite(t)?t:-Infinity;
+  const old=map.get(e.questionId);
+  if(!old||order<old.order)map.set(e.questionId,{order,choice:valid?e.selectedOptionId:null});
+  else if(order===old.order&&(!valid||old.choice!==e.selectedOptionId))map.set(e.questionId,{order,choice:null});
+ };
+ for(const e of journal){
+  if(e?.dailyTaskId!=='maths-daily'||e.formal!==true||!keys.has(e.questionId))continue;
+  if(e.day===date&&!e.recoveryFor){
+   remember(original,e,wellFormed(e)&&e.attemptId===['maths-daily',date,e.questionId].join(':'));
+  }else if(e.recoveryFor===date&&[1,2].includes(age(e.day,date))&&e.day<=today){
+   remember(recovery,e,wellFormed(e)&&e.attemptId===['maths-recovery',date,e.questionId].join(':'));
+  }
+ }
+ if([...original.values()].some(a=>a.choice===null))return stop('ambiguous-original-first-submission');
+ const originalCorrect=[...original].filter(([id,a])=>a.choice===keys.get(id)).length;
+ // The separately released Higher Maths card displays correct answers
+ // until it passes, at which point it displays ten completed.
+ if(Number(task.progress)!==originalCorrect)return stop('historical-evidence-mismatch');
+ const reserved=new Set(journal.filter(e=>e?.dailyTaskId==='maths-daily'&&e.formal===true&&
+  [1,2].includes(age(e.day,date))&&e.day<=today&&e.recoveryFor!==date).map(e=>e.questionId));
+ const combined=new Map(original);
+ for(const [id,a] of recovery)if(!combined.has(id)&&!reserved.has(id))combined.set(id,a);
+ const submitted=[...combined.values()].filter(a=>a.choice!==null).length;
+ const correct=[...combined].filter(([id,a])=>a.choice===keys.get(id)).length;
+ return {eligible:true,reason:'released-maths-first-submission-only',originalSubmitted:original.size,
+  originalCorrect,submitted,correct,remaining:10-combined.size,attemptFinished:submitted===10,
+  complete:submitted===10&&correct>=9,masteryAwarded:false};
+}
