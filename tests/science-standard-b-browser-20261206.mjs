@@ -140,7 +140,7 @@ try{
  const slots=buildApprovedDailySlots({entry:released,target:10,reservedIds:released.concepts.filter(g=>g!==chosen).flatMap(g=>g.ids)});
  assert.equal(slots.length,10);assert.equal(new Set(slots.map(q=>q.questionId)).size,1);
  const id=slots[0].questionId;
- const fixed={...assignment,assignedSubject:released.subject,assignedTopic:released.topicId,assignedLabel:released.title||released.topicId,scienceReleaseId:released.releaseId,approvedReuse:true,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[id],approvedConceptByQuestion:{[id]:slots[0].conceptId},href:'/study/'+released.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(released.topicId)+'&v3slots=1'};
+ const fixed={...assignment,progress:0,done:false,assignedSubject:released.subject,assignedTopic:released.topicId,assignedLabel:released.title||released.topicId,scienceReleaseId:released.releaseId,approvedReuse:true,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[id],approvedConceptByQuestion:{[id]:slots[0].conceptId},href:'/study/'+released.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(released.topicId)+'&v3slots=1'};
  const fixedPlan=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{},reviews:{}}).map(t=>t.id===fixed.id?fixed:t);
  const question=payloads[id];assert.ok(question.answer.accepted?.length);
  for(const engine of [chromium,webkit]){
@@ -151,7 +151,7 @@ try{
   const stats=async p=>p.evaluate(({day,id})=>{
     const s=window.__luxStore.getState(),task=s.daily.find(t=>t.id==='y8-standard-b');
     const marks=(s.formalAttemptLog||[]).filter(e=>e.day===day&&e.dailyTaskId==='y8-standard-b'&&e.questionId===id);
-    return {marks,progress:task.progress,done:task.done,xp:s.xp,mp:s.mp,other:s.daily.filter(t=>t.id!=='y8-standard-b').map(t=>[t.id,t.progress,t.done])};
+    return {marks,progress:task.progress,done:task.done===true,xp:s.xp,mp:s.mp,other:s.daily.filter(t=>t.id!=='y8-standard-b').map(t=>[t.id,t.progress,t.done===true])};
   },{day,id});
   try{
    await setup(page);await page.goto(origin+'/',{waitUntil:'networkidle'});
@@ -177,7 +177,8 @@ try{
     if(i===4){
      await page.close();page=await context.newPage();await setup(page,5);
      await page.goto(origin+fixed.href,{waitUntil:'networkidle'});
-     const resumed=await stats(page);assert.equal(resumed.marks.length,5);assert.equal(resumed.progress,4);
+     await item().waitFor({state:'visible',timeout:30000});
+     const resumed=await stats(page);assert.equal(resumed.marks.length,5);assert.equal(resumed.progress,4);assert.equal(resumed.done,false);
     }
    }
    await page.getByText('Daily task completed.',{exact:true}).waitFor();
@@ -186,6 +187,10 @@ try{
    await page.waitForFunction(()=>window.__luxStore?.getState().daily.find(t=>t.id==='y8-standard-b')?.done===true);
    const final=await stats(page);assert.equal(final.marks.length,11);assert.equal(new Set(final.marks.map(e=>e.attemptId)).size,11);assert.equal(final.progress,10);assert.equal(final.xp,before.xp);assert.equal(final.mp,before.mp);assert.deepEqual(final.other,before.other);assert.deepEqual(errors,[]);
    console.log('SCIENCE_DAILY_SLOT_UI_PASS '+JSON.stringify({engine:engine.name(),publishedPayload:true,correct:10,wrong:1,distinctSlots:11,reopened:true,xpUnchanged:true,mpUnchanged:true}));
+  }catch(error){
+   const diagnostic=await page.evaluate(()=>{const s=window.__luxStore?.getState();return {url:location.href,body:document.body.innerText.slice(0,4500),task:s?.daily?.find(t=>t.id==='y8-standard-b'),marks:(s?.formalAttemptLog||[]).filter(e=>e.dailyTaskId==='y8-standard-b'),pageErrors:[]}}).catch(()=>null);
+   console.error('SCIENCE_DAILY_SLOT_UI_FAIL '+JSON.stringify({engine:engine.name(),diagnostic,errors}));
+   throw error;
   }finally{await context.close();await browser.close()}
  }
 }finally{await new Promise(resolve=>server.close(resolve))}
