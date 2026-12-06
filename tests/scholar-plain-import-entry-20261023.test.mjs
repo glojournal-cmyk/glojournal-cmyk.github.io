@@ -96,5 +96,23 @@ test('Automatic verified XP restoration preserves all other fields and fails clo
  assert.equal(await restoreVerifiedLevel(opts),'restored');assert.equal(retries,1);assert.equal(JSON.parse(raw).state.xp,7902);
  state=structuredClone(initial);raw=JSON.stringify({state,version:10});
  assert.equal(await restoreVerifiedLevel({...opts,retry:async()=>{}}),'not-saved');assert.equal(JSON.parse(raw).state.xp,2650);
- for(const shell of ['index.html','404.html','scholar/index.html'])assert.ok(read(shell).includes('/assets/verified-level-recovery-20261206.js?v=1'),shell);
+ for(const shell of ['index.html','404.html','scholar/index.html'])assert.ok(read(shell).includes('/assets/verified-level-recovery-20261206.js?v=2'),shell);
+});
+
+test('Single learner startup restores XP before hydration without requiring October answer IDs',async()=>{
+ const initial={xp:2650,daily:[{id:'task',progress:4}],studyDays:['2026-12-06'],formalAttemptLog:[],mp:47};
+ for(const shell of ['index.html','404.html','scholar/index.html']){
+  const markup=read(shell),script=markup.match(/<script id="lux-level14-owner-recovery-20261206">([\s\S]*?)<\/script>/);
+  assert.ok(script,shell);assert.ok(script.index<markup.indexOf('progress-preflight-20261007.js'),shell);
+  let raw=JSON.stringify({state:initial,version:10}),writes=0;
+  const run=()=>runInNewContext(script[1],{window:{},localStorage:{getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v}}});
+  run();assert.deepEqual(JSON.parse(raw),{state:{...initial,xp:7902},version:10});run();assert.equal(writes,1);
+  raw=JSON.stringify({state:{xp:0,daily:[],studyDays:[]},version:10});run();assert.equal(writes,1);
+  raw=JSON.stringify({state:{...initial,xp:9000},version:10});run();assert.equal(writes,1);
+ }
+ const {restoreVerifiedLevel}=await import('../assets/verified-level-recovery-20261206.js');
+ let state=structuredClone(initial),raw=JSON.stringify({state,version:10});
+ const store={getState:()=>state,setState:p=>{state={...state,...p};raw=JSON.stringify({state,version:10})},persist:{hasHydrated:()=>true}};
+ assert.equal(await restoreVerifiedLevel({store,storage:{getItem:()=>raw},singleLearner:true}),'restored');
+ assert.deepEqual(state,{...initial,xp:7902});
 });
