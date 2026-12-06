@@ -1,0 +1,404 @@
+{
+  "release": "HOLD",
+  "mode": "ISOLATED_AUTHOR_REPAIR",
+  "notes": "Preserve IDs, hold all from live use. DNA replication and negative control feedback clarified.",
+  "rows": [
+    {
+      "topicId": "bio-y9-b4",
+      "sourceBankBlob": "02309155f05f6da1aa0128aa18ef3d25482331f3",
+      "sourceQuestion": {
+        "id": "bio-y9-b4-streak-plating-eeb0d1888e-typed",
+        "conceptId": "bio-y9-b4-streak-plating-eeb0d1888e-concept",
+        "topicId": "bio-y9-b4",
+        "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "streak plating"
+          ]
+        },
+        "stimulus": {
+          "text": "progressively diluting cells across fresh agar areas so isolated colonies can grow"
+        },
+        "feedback": {
+          "short": "progressively diluting cells across fresh agar areas so isolated colonies can grow",
+          "steps": [
+            "Key idea: streak plating.",
+            "progressively diluting cells across fresh agar areas so isolated colonies can grow",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: streak plating"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "streak plating → progressively diluting cells across fresh agar areas so isolated colonies can grow"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b4-streak-plating-eeb0d1888e-typed",
+        "conceptId": "bio-y9-b4-streak-plating-eeb0d1888e-concept",
+        "topicId": "bio-y9-b4",
+        "topic": "Culturing microorganisms and aseptic technique — Required Practical 2",
+        "format": "typed_exact",
+        "prompt": "Name the technique described: progressively spreading and diluting cells across areas of an agar plate to obtain isolated colonies.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "streak plating",
+            "streak plate method",
+            "streak plate technique",
+            "streaking",
+            "streaking method",
+            "streak plate"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Streak plating is the named technique in the school material.",
+          "steps": [
+            "Streak plating is the named technique in the school material."
+          ],
+          "commonError": "Give the precise term or substance requested.",
+          "remember": "Streak plating is the named technique in the school material."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "aseptic technique",
+        "spread plating",
+        "binary fission"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "bio-y9-b5",
+      "sourceBankBlob": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+      "sourceQuestion": {
+        "id": "bio-y9-b5-dna-replication-9dc1960672-typed",
+        "conceptId": "bio-y9-b5-dna-replication-9dc1960672-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "typed_exact",
+        "prompt": "Name the biological term described below.",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "DNA replication"
+          ]
+        },
+        "stimulus": {
+          "text": "copying DNA before mitosis so there are two copies of each chromosome"
+        },
+        "feedback": {
+          "short": "copying DNA before mitosis so there are two copies of each chromosome",
+          "steps": [
+            "Key idea: DNA replication.",
+            "copying DNA before mitosis so there are two copies of each chromosome",
+            "Give the complete requested form or meaning. Equivalent wording is accepted only when it preserves every required grammatical or scientific detail.",
+            "Suggested answer: DNA replication"
+          ],
+          "commonError": "A partly correct response can still miss a required form, unit, relationship or mark point.",
+          "remember": "DNA replication → copying DNA before mitosis so there are two copies of each chromosome"
+        },
+        "task": {
+          "label": "NAME IT",
+          "instruction": "Type the precise scientific term or rule."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "question": {
+        "id": "bio-y9-b5-dna-replication-9dc1960672-typed",
+        "conceptId": "bio-y9-b5-dna-replication-9dc1960672-concept",
+        "topicId": "bio-y9-b5",
+        "topic": "Chromosomes, the cell cycle and mitosis",
+        "format": "typed_exact",
+        "prompt": "Before mitosis, a cell copies its DNA. What is this copying process called?",
+        "difficulty": 2,
+        "status": "enabled",
+        "options": null,
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "DNA replication",
+            "DNA duplication",
+            "replication of DNA",
+            "copying DNA",
+            "DNA copying",
+            "replication"
+          ]
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "DNA replication produces two sister chromatids per replicated chromosome, not twice the chromosome number.",
+          "steps": [
+            "DNA replication produces two sister chromatids per replicated chromosome, not twice the chromosome number."
+          ],
+          "commonError": "Give the precise term or substance requested.",
+          "remember": "DNA replication produces two sister chromatids per replicated chromosome, not twice the chromosome number."
+        },
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "preview": true,
+        "ordinary": true
+      },
+      "negative": [
+        "mitosis",
+        "cytokinesis",
+        "DNA mutation"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "bio-y9-school-20260927-06",
+      "sourceBankBlob": "3f0b8d6c1ff787b789cb03c060b3c827422f1cfa",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-061",
+        "conceptId": "bio-school-20260927-056",
+        "topic": "Aseptic reasoning",
+        "prompt": "What is the purpose of a sterile-water negative control?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "to check for contamination",
+            "check for contamination",
+            "to show no growth is expected without bacteria",
+            "to check that the method is sterile"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "to check for contamination",
+        "markKeywords": [
+          "to check for contamination"
+        ],
+        "hint": "Unexpected growth indicates a problem.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-06",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "What is the purpose of a sterile-water negative control?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Unexpected growth indicates a problem.",
+          "steps": [
+            "Unexpected growth indicates a problem.",
+            "to check for contamination"
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-061",
+        "conceptId": "bio-school-20260927-056",
+        "topic": "Aseptic reasoning",
+        "prompt": "What potential problem does a sterile-water negative control help detect if unexpected colonies appear?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "contamination",
+            "microbial contamination",
+            "unwanted microbial growth",
+            "contamination of the control",
+            "contamination of the sample"
+          ]
+        },
+        "modelAnswer": "to check for contamination",
+        "markKeywords": [
+          "to check for contamination"
+        ],
+        "hint": "Unexpected growth indicates a problem.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-06",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Unexpected growth in a negative control suggests contamination. No growth does not prove complete sterility.",
+          "steps": [
+            "Unexpected growth in a negative control suggests contamination. No growth does not prove complete sterility."
+          ],
+          "commonError": "Give the precise term or substance requested.",
+          "remember": "Unexpected growth in a negative control suggests contamination. No growth does not prove complete sterility."
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "absolute sterility",
+        "proof of sterility",
+        "binary fission"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    },
+    {
+      "topicId": "bio-y9-school-20260927-06",
+      "sourceBankBlob": "3f0b8d6c1ff787b789cb03c060b3c827422f1cfa",
+      "sourceQuestion": {
+        "id": "bio-school-20260927-065",
+        "conceptId": "bio-school-20260927-065",
+        "topic": "Aseptic reasoning",
+        "prompt": "What does nutrient agar provide that allows microorganisms to grow?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "nutrients",
+            "food",
+            "nutrients and water",
+            "a nutrient medium"
+          ],
+          "normalization": {}
+        },
+        "modelAnswer": "nutrients",
+        "markKeywords": [
+          "nutrients"
+        ],
+        "hint": "Agar is the medium; nutrients support growth.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-06",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "WRITE YOUR ANSWER",
+          "instruction": "What does nutrient agar provide that allows microorganisms to grow?",
+          "answerFormat": "Type a short answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Agar is the medium; nutrients support growth.",
+          "steps": [
+            "Agar is the medium; nutrients support growth.",
+            "nutrients"
+          ]
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "question": {
+        "id": "bio-school-20260927-065",
+        "conceptId": "bio-school-20260927-065",
+        "topic": "Aseptic reasoning",
+        "prompt": "What does nutrient agar supply to microorganisms that supports their growth?",
+        "format": "typed_exact",
+        "answer": {
+          "mode": "exact_or_equivalent",
+          "accepted": [
+            "nutrients",
+            "food",
+            "nutrients and water",
+            "nutrient substances",
+            "nutrient supply"
+          ]
+        },
+        "modelAnswer": "nutrients",
+        "markKeywords": [
+          "nutrients"
+        ],
+        "hint": "Agar is the medium; nutrients support growth.",
+        "subject": "biology",
+        "year": 9,
+        "topicId": "bio-y9-school-20260927-06",
+        "status": "enabled",
+        "difficulty": 2,
+        "contentTier": "school_confirmed_current",
+        "task": {
+          "label": "TYPE THE ANSWER",
+          "instruction": "Type the precise answer."
+        },
+        "stimulus": {},
+        "feedback": {
+          "short": "Nutrient agar provides nutrients needed for growth. Naming the medium itself does not answer what it supplies.",
+          "steps": [
+            "Nutrient agar provides nutrients needed for growth. Naming the medium itself does not answer what it supplies."
+          ],
+          "commonError": "Give the precise term or substance requested.",
+          "remember": "Nutrient agar provides nutrients needed for growth. Naming the medium itself does not answer what it supplies."
+        },
+        "review": {
+          "onWrong": {
+            "nextDueDays": 2,
+            "thenDueDays": 7
+          },
+          "immediateRepeat": "Do not repeat this concept in the same session."
+        }
+      },
+      "negative": [
+        "a nutrient medium",
+        "agar",
+        "petri dish",
+        "oxygen only"
+      ],
+      "academicQA": "AUTHOR_REPAIR_PENDING_INDEPENDENT_SIGNOFF",
+      "taughtVerified": false,
+      "dailyEligible": false,
+      "masteryEligible": false,
+      "semanticDedupPending": true
+    }
+  ]
+}
