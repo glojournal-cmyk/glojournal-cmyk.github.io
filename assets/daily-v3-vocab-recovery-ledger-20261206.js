@@ -130,3 +130,21 @@ export function scoreV3VocabRecovery(input={}){
  const complete=older===20&&newer===10&&extraSubmitted===5;
  return {eligible:true,record,older,newer,progress:older+newer,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length};
 }
+
+// Only commit the original dated task when both quotas and extra practice
+// are proven. No changes to today's vocabulary split ledger or rewards.
+export function reconcileV3VocabRecoveryHistory(input={}){
+ const {state={},date,subject,history=state.dailyLog}=input;
+ const row=history?.[date],taskId=subject+'-vocab';
+ if(!Array.isArray(row?.tasks)||row.tasks.filter(t=>t.id===taskId).length!==1)return history;
+ const task=row.tasks.find(t=>t.id===taskId);
+ if(task.done===true)return history;
+ const result=scoreV3VocabRecovery({...input,state:{...state,dailyLog:history}});
+ if(!result.eligible||!result.complete)return history;
+ const tasks=row.tasks.map(t=>t.id!==taskId?t:{...t,progress:30,done:true,recovered:true,v3RecoveryCompleted:true,
+  v3RecoveryOriginalCorrect:result.record.originalCorrect,v3RecoveryCorrect:30-result.record.originalCorrect,
+  v3RecoveryOlder:20,v3RecoveryNewer:10,v3RecoveryExtraSubmitted:5});
+ const done=tasks.filter(t=>!t.supplyBlocked&&(t.id==='maths-daily'?t.done===true:t.done===true||
+    (Number(t.target)>0&&Number(t.progress)>=Number(t.target)))).length;
+ return {...history,[date]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
+}
