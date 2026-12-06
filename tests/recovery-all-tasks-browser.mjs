@@ -394,7 +394,25 @@ async function checkV3MathsRecovery(browser,engine){
   // Verify persisted credit by returning to the real Home, not importing
   // a router entry on the standalone Maths document.
   await page.goto(origin+"/",{waitUntil:"networkidle"});
-  await page.waitForFunction(date=>window.__luxAppReady===true&&window.__luxStore?.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==="maths-daily")?.v3RecoveryCompleted===true,date,{timeout:60000});
+  try{
+    await page.waitForFunction(date=>{
+     const task=window.__luxStore?.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==="maths-daily");
+     const persisted=JSON.parse(localStorage.getItem("lux-scholar-garden-v1")||"null")?.state?.dailyLog?.[date]?.tasks?.find(t=>t.id==="maths-daily");
+     return window.__luxAppReady===true&&task?.v3RecoveryCompleted===true&&persisted?.v3RecoveryCompleted===true;
+    },date,{timeout:60000});
+   }catch(error){
+    console.error("V3_MATHS_HOME_RECONCILIATION_FAILURE",engine.name(),await page.evaluate(async({date,today})=>{
+     const {readMarkedAnswers,mergeMarkedEvidence}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
+     const {scoreMathsRecovery}=await import("/assets/math-study/higher-recovery-20261206.js");
+     const state=window.__luxStore?.getState()||{},archive=await readMarkedAnswers();
+     const merged=mergeMarkedEvidence(state.formalAttemptLog,archive);
+     return {ready:window.__luxAppReady,today:state.today,task:state.dailyLog?.[date]?.tasks?.find(t=>t.id==="maths-daily"),
+      durableTask:JSON.parse(localStorage.getItem("lux-scholar-garden-v1")||"null")?.state?.dailyLog?.[date]?.tasks?.find(t=>t.id==="maths-daily"),
+      journalCount:archive.filter(e=>e.recoveryFor===date&&e.dailyTaskId==="maths-daily").length,
+      liveCount:state.formalAttemptLog?.filter(e=>e.recoveryFor===date&&e.dailyTaskId==="maths-daily").length,
+      score:scoreMathsRecovery({state:{...state,formalAttemptLog:merged},date,today,storage:localStorage})};
+    },{date,today}),errors);throw error;
+   }
   const after=await page.evaluate(async date=>{
    const store=window.__luxStore;
    const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
