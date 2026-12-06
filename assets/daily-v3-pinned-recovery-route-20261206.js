@@ -38,7 +38,7 @@ export function pinnedV3RecoveryLinks(input){
   const items=record.allocation.items.filter(q=>q.subject===part.subject&&q.year===part.year&&q.topicId===part.topicId);
   return {subject:part.subject,year:part.year,topicId:part.topicId,
     href:route(record.date,record.taskId,part),allocated:items.length,
-    remaining:items.filter(q=>pending.has(q.questionId)).length};
+    remaining:items.filter(q=>pending.has(q.slotId||q.questionId)).length};
  });
  return {eligible:true,sections,progress:score.progress,target:score.target||10,extraSubmitted:score.extraSubmitted,
    complete:score.complete,exhausted:score.exhausted};
