@@ -3,12 +3,15 @@
 // existing authenticated AES-GCM cloud backup sends them.
 export const LINKED_KEYS=[
  "lux-pet-companion-v1","lux-practice-drafts-v1","scholar-biology-cell-practice-v1",
- "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1"
+ "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1",
+ "lux-marked-answer-fallback-v1","lux-recovery-receipts-v1","lux-daily-completed-sessions-safe-v1","lux-garden-life-v1"
 ];
 export const JOURNALS=[
  ["lux-scholar-answer-evidence-v1","marked"],
  ["lux-practice-drafts-v2","drafts"],
- ["lux-daily-record-vault-v1","dated-rows"]
+ ["lux-daily-record-vault-v1","dated-rows"],
+ ["lux-daily-completed-sessions-v1","receipts"],
+ ["lux-daily-vocab-last-answer-v1","marked"]
 ];
 const MAIN="lux-scholar-garden-v1",DB="lux-private-progress-protection-v1",TABLE="snapshots";
 const record=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
@@ -19,12 +22,12 @@ export function captureLinked(storage){
   if(raw===null||raw===undefined)continue;
   let value;try{value=JSON.parse(raw)}catch{throw Error("Unreadable linked progress: "+key)}
   // Some older test adapters return the main wrapper for any key.
-  if(!record(value)||(!Object.keys(value).length&&key===MAIN))throw Error("Invalid linked progress: "+key);
+  if(!record(value)&&!Array.isArray(value))throw Error("Invalid linked progress: "+key);
   result[key]=raw;
  }
  return result;
 }
-function readJournal(name,table){
+export function readJournal(name,table){
  return new Promise((resolve,reject)=>{
   if(typeof indexedDB==="undefined")return reject(Error("IndexedDB unavailable"));
   let db,done=false,absent=false;
@@ -52,7 +55,7 @@ export async function captureFullProgress(storage=localStorage,read=readJournal)
  const linked=captureLinked(storage);
  const journalEntries=await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}]));
  if(storage.getItem(MAIN)!==raw||JSON.stringify(captureLinked(storage))!==JSON.stringify(linked))throw Error("Progress changed during checkpoint; retry");
- return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,protectionVersion:1,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
+ return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,protectionVersion:2,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
 }
 export function regressionReasons(previous,current){
  if(!previous)return [];
@@ -64,19 +67,20 @@ export function regressionReasons(previous,current){
  for(const [day,done] of Object.entries(a.dailyCompleteAwarded||{}))
   if(done===true&&b.dailyCompleteAwarded?.[day]!==true)issues.push("Completion receipt missing: "+day);
  const old=previous.linkedStorage||{},next=current.linkedStorage||{};
- for(const k of LINKED_KEYS)if(old[k]!=null&&next[k]==null)issues.push("Linked data missing: "+k);
+ for(const k of LINKED_KEYS)if(k!=="lux-practice-drafts-v1"&&old[k]!=null&&next[k]==null)issues.push("Linked data missing: "+k);
  try{
   const p=JSON.parse(old[LINKED_KEYS[0]]||"{}"),q=JSON.parse(next[LINKED_KEYS[0]]||"{}");
   for(const [id,n] of Object.entries(p.petLevels||{}))if(Number(q.petLevels?.[id]||1)<n)issues.push("Pet level decreased: "+id);
   for(const [id,on] of Object.entries(p.unlockedSecrets||{}))if(on===true&&q.unlockedSecrets?.[id]!==true)issues.push("Pet unlock missing: "+id);
   // MP is spendable; never compare balance alone. Preserve transaction evidence.
   const receipts=new Set((q.mpTransactions||[]).map(x=>x.id).filter(Boolean));
+  for(const id of Object.keys(p.mpLedger||{}))if(!Object.hasOwn(q.mpLedger||{},id))issues.push("Pet MP award receipt missing: "+id);
   if((p.mpTransactions||[]).some(x=>x.id&&!receipts.has(x.id)))issues.push("Pet transaction evidence missing");
  }catch{issues.push("Pet wallet unreadable")}
  for(const [name,oldJournal] of Object.entries(previous.journals||{})){
   const fresh=current.journals?.[name],keys=new Set((fresh?.rows||[]).map(x=>JSON.stringify(x.key)));
   // Drafts may legitimately be deleted on completion; answer and dated receipts may not.
-  if(name!=="lux-practice-drafts-v2"&&(oldJournal.rows||[]).some(x=>!keys.has(JSON.stringify(x.key))))issues.push("Journal evidence missing: "+name);
+  if(!["lux-practice-drafts-v2","lux-daily-vocab-last-answer-v1","lux-daily-completed-sessions-v1"].includes(name)&&(oldJournal.rows||[]).some(x=>!keys.has(JSON.stringify(x.key))))issues.push("Journal evidence missing: "+name);
  }
  return [...new Set(issues)];
 }
