@@ -80,3 +80,53 @@ test('no catalog or formal V3 whitelist registration',()=>{
  const catalog=read('content/catalog.json'),whitelist=read('assets/daily-v3-approved-content-20261122.js');
  assert.ok(!catalog.includes('qa-staging/biology-v43'));assert.ok(!whitelist.includes('Y9BIO-CELLDNA-'));
 });
+
+const ledger=json(dir+'parent-approval-ledger.json');
+// Review-only gate; never issues a production receipt or mutates a bank.
+function reviewDisposition(entry,q){
+ if(!entry||!q||q.reviewCandidate!==true||entry.id!==q.id||
+   entry.topicId!==q.topicId||entry.content_sha256!==q.source_review?.content_sha256||
+   entry.grokQA!=='recorded'||entry.scopeStatus!=='verified'||
+   entry.finalAcademicDisposition!=='pass'||entry.parentApproval!=='approved'||
+   typeof entry.parentEvidence!=='string'||!entry.parentEvidence.trim())return 'HOLD';
+ return 'REVIEW_COMPLETE_TECHNICAL_HOLD';
+}
+test('166 pending approval entries are uniquely bound to frozen candidates, never recall or photo holds',()=>{
+ assert.equal(ledger.state,'HOLD_QA_ONLY');
+ assert.equal(ledger.sourceSha256,manifest.sourceSha256);
+ assert.equal(ledger.frozenReviewBlob,'d25698ec56d9d1ed560fdfbba3c48cce5fc928a3');
+ assert.equal(ledger.qaRecord,manifest.qaRecord);
+ assert.equal(ledger.records.length,166);
+ assert.equal(new Set(ledger.records.map(e=>e.id)).size,166);
+ assert.deepEqual(ledger.records.map(e=>e.id).sort(),manifest.candidateIds.slice().sort());
+ const corrected=new Map(manifest.changedContentHashes.map(x=>[x.id,x.content_sha256]));
+ for(const e of ledger.records){
+   const q=rows.find(q=>q.id===e.id),original=source.get(e.id);
+   assert.ok(q&&original&&q.reviewCandidate);
+   assert.equal(e.topicId,q.topicId);
+   assert.match(e.content_sha256,/^[a-f0-9]{64}$/);
+   assert.equal(e.content_sha256,q.source_review.content_sha256);
+   assert.equal(e.content_sha256,original.source_review.content_sha256);
+   assert.equal(e.correctedByGrok,corrected.has(e.id));
+   if(e.correctedByGrok)assert.equal(e.content_sha256,corrected.get(e.id));
+   assert.equal(e.scopeScaffolded,manifest.scopeScaffoldedPendingReview.includes(e.id));
+   assert.equal(e.grokQA,'recorded');
+   assert.equal(e.scopeStatus,'pending');assert.equal(e.finalAcademicDisposition,'pending');
+   assert.equal(e.parentApproval,'pending');assert.equal(e.parentEvidence,null);
+   assert.equal(e.formal,false);assert.equal(e.dailyEligible,false);
+   assert.equal(reviewDisposition(e,q),'HOLD');
+ }
+ assert.equal(ledger.records.filter(e=>e.correctedByGrok).length,15);
+ assert.equal(ledger.records.filter(e=>e.scopeScaffolded).length,6);
+});
+test('review decision rejects missing, mismatched, stale or incomplete evidence and cannot release credit',()=>{
+ const e=ledger.records[0],q=rows.find(q=>q.id===e.id);
+ // Synthetic evidence only, never persisted as actual approval.
+ const mock={...e,scopeStatus:'verified',finalAcademicDisposition:'pass',parentApproval:'approved',parentEvidence:'synthetic QA fixture only'};
+ assert.equal(reviewDisposition(mock,q),'REVIEW_COMPLETE_TECHNICAL_HOLD');
+ for(const patch of [{id:'wrong'},{topicId:'wrong'},{content_sha256:'0'.repeat(64)},{grokQA:'pending'},{scopeStatus:'pending'},{finalAcademicDisposition:'partial'},{parentApproval:'pending'},{parentEvidence:null},{parentEvidence:' '}])assert.equal(reviewDisposition({...mock,...patch},q),'HOLD');
+ assert.equal(reviewDisposition(null,q),'HOLD');
+ assert.equal(reviewDisposition(mock,{...q,reviewCandidate:false}),'HOLD');
+ assert.equal(reviewDisposition(mock,{...q,source_review:{...q.source_review,content_sha256:'0'.repeat(64)}}),'HOLD');
+ assert.equal(mock.formal,false);assert.equal(mock.dailyEligible,false);
+});
