@@ -1,6 +1,6 @@
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
-// Only signed language and Year 9 pinned assignments are covered here.
-// Vocabulary, Maths, Year 8 mastery and replacement plans need separate policies.
+// Pinned, vocabulary and approved practice evidence only; Maths, retention
+// stage transitions and replacement plans need separate policies.
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&
  Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(today,date)=>validDay(today)&&validDay(date)?
@@ -134,4 +134,73 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
  const used=totals(original),progress=older+newer;
  return {eligible:true,reason:'split-vocab-evidence-only',originalCorrect:used,recoveryCorrect:progress-used,
   progress,older,newer,remainingOlder:20-older,remainingNewer:10-newer,complete:progress===30};
+}
+
+
+// Dynamic legacy-planner assignments within V3. Require a trusted per-item
+// academic whitelist; a nominal topic capacity or an enabled bank is not proof.
+// A Daily recovery completion is NOT a Mastery pass, recall stage or XP/MP award.
+export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedTopics}={}){
+ const stop=reason=>({eligible:false,reason,complete:false});
+ if(![1,2].includes(age(today,date)))return stop('outside-window');
+ const row=state.dailyLog?.[date],tasks=row?.tasks;
+ if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
+ const task=tasks.find(t=>t.id===taskId);
+ if(task.dailyV3!==true||task.planDate!==date||task.supplyBlocked===true||task.done===true)return stop('unavailable-assignment');
+ const spec={
+  'y8-standard-a':{year:8,target:10,modes:['standard']},
+  'y8-mastery-a':{year:8,target:20,modes:['mastery','year8long']},
+  'y8-mastery-b':{year:8,target:20,modes:['mastery','year8long']},
+  'year9-light':{year:9,target:15,modes:['standard']},
+  'weakness-review':{year:8,target:10,modes:['weak']},
+  'due-review':{year:8,target:10,modes:['due','weak']}
+ }[taskId];
+ if(!spec||Number(task.assignedYear)!==spec.year||Number(task.target)!==spec.target)return stop('unsupported-task-or-target');
+ if(task.masteryCheck===true)return stop('retention-requires-separate-policy');
+ const subject=task.assignedSubject,topicId=task.assignedTopic;
+ if(!['latin','french','biology','chemistry','physics'].includes(subject)||!topicId)return stop('missing-assignment-scope');
+ let url;try{url=new URL(task.href,'https://local.invalid')}catch{return stop('invalid-original-route')}
+ const mode=url.searchParams.get('mode');
+ if(url.origin!=='https://local.invalid'||url.pathname!=='/study/'+subject+'/practise'||
+    url.searchParams.get('daily')!=='1'||url.searchParams.get('locked')!=='1'||
+    url.searchParams.get('task')!==taskId||url.searchParams.get('topic')!==topicId||
+    Number(url.searchParams.get('year'))!==spec.year||!spec.modes.includes(mode))return stop('invalid-original-route');
+ const topic=(Array.isArray(approvedTopics)?approvedTopics:[]).find(t=>t?.academicQA==='approved'&&
+    t.taughtVerified===true&&t.subject===subject&&Number(t.year)===spec.year&&t.topicId===topicId);
+ if(!topic||!Array.isArray(topic.concepts))return stop('unapproved-topic');
+ const allowed=new Map(),families=new Set();
+ for(const group of topic.concepts){
+  if(typeof group?.conceptId!=='string'||!group.conceptId||!Array.isArray(group.ids)||!group.ids.length)return stop('invalid-approved-concepts');
+  if(families.has(group.conceptId))return stop('duplicate-approved-concept');
+  families.add(group.conceptId);
+  for(const id of group.ids){
+   if(typeof id!=='string'||!id||allowed.has(id))return stop('ambiguous-approved-question');
+   allowed.set(id,group.conceptId);
+  }
+ }
+ if(families.size<spec.target)return stop('insufficient-approved-concepts');
+ const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
+ const valid=e=>e?.formal===true&&e.repair!==true&&typeof e.correct==='boolean'&&
+  e.subject===subject&&e.topicId===topicId&&Number(e.year)===spec.year&&actualDay(e.at)===e.day&&allowed.has(baseId(e.questionId));
+ const family=e=>allowed.get(baseId(e.questionId));
+ const orig=new Set(),recover=new Set(),reservations=new Set();
+ for(const e of journal){
+  if(!valid(e))continue;
+  const c=family(e);
+  if(e.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&spec.modes.includes(e.mode)&&independent(e))orig.add(c);
+  if(e.dailyTaskId&&((e.day===date&&!e.recoveryFor&&e.dailyTaskId!==taskId)||
+     ([1,2].includes(age(e.day,date))&&e.day<=today&&(e.recoveryFor!==date||e.dailyTaskId!==taskId))))reservations.add(c);
+ }
+ // Never infer missing historical IDs or reduce a previously saved score.
+ if(Number(task.progress)!==Math.min(spec.target,orig.size))return stop('historical-evidence-mismatch');
+ for(const e of journal){
+  if(!valid(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
+     ![1,2].includes(age(e.day,date))||e.day>today||!spec.modes.includes(e.mode)||!independent(e))continue;
+  const c=family(e);
+  if(!orig.has(c)&&!reservations.has(c))recover.add(c);
+ }
+ const originalCorrect=orig.size,recoveryCorrect=Math.min(spec.target-originalCorrect,recover.size);
+ const progress=originalCorrect+recoveryCorrect;
+ return {eligible:true,reason:'approved-practice-evidence-only',originalCorrect,recoveryCorrect,progress,
+   remaining:spec.target-progress,complete:progress===spec.target,masteryAwarded:false};
 }
