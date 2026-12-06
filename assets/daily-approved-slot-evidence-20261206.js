@@ -7,7 +7,7 @@ const base=x=>String(x||'').split('@')[0];
 const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
 function reservedFamilies(entry,ids,concepts){
  const families=new Set();
- for(const g of entry.concepts||[]){
+ for(const g of [entry,...(entry.reservationEntries||[])].flatMap(e=>e.concepts||[])){
   if(!g||!Array.isArray(g.ids))continue;
   if(concepts.has(g.conceptId)||g.ids.some(id=>ids.has(id)||ids.has(g.originalById?.[id])))families.add(g.sessionFamily||g.conceptId);
  }

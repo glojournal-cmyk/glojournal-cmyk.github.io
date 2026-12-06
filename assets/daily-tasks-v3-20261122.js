@@ -523,8 +523,15 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     }
     for(const id of recoveryReservations?.ids||[])ids.add(id);
     for(const concept of recoveryReservations?.concepts||[])concepts.add(concept);
-    const choices=(manifest.year9Standard||[]).filter(e=>!e.scienceStandardB&&approveTopic(e,9,e.subject)&&!reserved.has(e.topicId))
-      .map(entry=>({entry,slots:buildApprovedDailySlots({entry,state,target:10,reservedIds:ids,reservedConcepts:concepts})}))
+    const choices=(manifest.year9Standard||[]).filter(e=>approveTopic(e,9,e.subject)&&!reserved.has(e.topicId))
+      .map(entry=>{
+        if(entry.scienceStandardB){
+          const published=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId===entry.topicId&&e.releaseId===entry.releaseId&&e.subject===entry.subject);
+          if(!published||entry.concepts.some(g=>!published.concepts.some(p=>JSON.stringify(p)===JSON.stringify(g))))return {entry,slots:null};
+          entry={...entry,reservationEntries:RELEASED_SCIENCE_STANDARD_B};
+        }
+        return {entry,slots:buildApprovedDailySlots({entry,state,target:10,reservedIds:ids,reservedConcepts:concepts})};
+      })
       .filter(c=>c.slots?.length===10)
       .sort((a,b)=>new Set(b.slots.map(q=>q.family)).size-new Set(a.slots.map(q=>q.family)).size||
         (lastB.get(a.entry.topicId)||'').localeCompare(lastB.get(b.entry.topicId)||'')||a.entry.topicId.localeCompare(b.entry.topicId));
@@ -535,6 +542,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
         href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1',
         target:10,progress:0,done:false,xp:15,assignedSubject:entry.subject,assignedTopic:entry.topicId,assignedLabel:entry.title||entry.topicId,assignedYear:9,
         approvedReuse:true,approvedSlotVersion:1,approvedSlots:slots,
+        ...(entry.scienceStandardB?{scienceStandardB:true,scienceReleaseId:entry.releaseId}:{}),
         approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],
         approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]))},day);
     }

@@ -1,6 +1,6 @@
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState} from './daily-approved-slot-route-20261206.js';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank} from './daily-approved-slot-route-20261206.js';
 import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js';
 import {saveFirstApprovedDailySlot,readMarkedAnswers,mergeMarkedEvidence} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
@@ -21,9 +21,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     const live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day);
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');
     store.setState({formalAttemptLog:journal,...patch});
-    const data=await readTopic(resolved.entry.topicId);if(!active)return;
-    const questions=questionsForTopic(data,{includePreview:false});
-    if(!Array.isArray(questions))throw Error('Question bank unavailable.');
+    const questions=await loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic});if(!active)return;
     setBank(questions);
    }catch(e){if(active)setError(e?.message||'Unable to restore saved Daily answers.')}
   })();

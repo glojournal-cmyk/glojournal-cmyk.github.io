@@ -278,7 +278,7 @@ test('portable backup preserves repeated academic and Maths Recovery slots and a
 });
 
 
-import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState} from '../assets/daily-approved-slot-route-20261206.js';
+import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank} from '../assets/daily-approved-slot-route-20261206.js';
 ;
 test('saved Standard B slot plan uses trusted live whitelist and projects exact daily credit, not fresh assignments',()=>{
  const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
@@ -379,4 +379,24 @@ test('opt-in production Standard B pilot fills ten slots from a genuinely short 
  assert.deepEqual(restored.find(t=>t.id==='y8-standard-b').approvedSlots,task.approvedSlots);
  const held=buildDailyV3(state,[],V3_APPROVED,{ordinarySlotPilot:true,recoveryReservations:{ready:false,ids:new Set(),concepts:new Set()}});
  assert.equal(held.find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+});
+
+
+test('published Science short-pool slot player verifies actual runtime hashes and retains exact ten presentations',async()=>{
+ const entry=V3_APPROVED.year9Standard.find(e=>e.scienceStandardB&&e.topicId==='phys-y9-p5');
+ assert.ok(entry);
+ const day='2026-12-07',id='y8-standard-b';
+ const slots=buildApprovedDailySlots({entry,target:10});
+ assert.equal(slots.length,10);
+ assert.ok(new Set(slots.map(q=>q.family)).size<10);
+ const task={id,dailyV3:true,planDate:day,target:10,progress:0,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1',approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]))};
+ const questions=await loadOrdinaryDailySlotBank({task,day,subject:entry.subject,readTopic:()=>{throw Error('must not read unversioned bank')}});
+ assert.equal(questions.length,task.approvedQuestionIds.length);
+ const state={today:day,daily:[task],formalAttemptLog:[]};
+ const session=ordinaryDailySlotRoute({state,day,subject:entry.subject,search:'?'+task.href.split('?')[1],questions});
+ assert.equal(session.remaining,10);
+ assert.deepEqual(session.items.map(q=>q.id),slots.map(q=>q.questionId));
+ await assert.rejects(loadOrdinaryDailySlotBank({task:{...task,scienceReleaseId:'unreleased'},day,subject:entry.subject}));
+ const forged={...task,approvedSlots:slots.map((q,i)=>i?q:{...q,questionId:'unapproved'})};
+ await assert.rejects(loadOrdinaryDailySlotBank({task:forged,day,subject:entry.subject}));
 });

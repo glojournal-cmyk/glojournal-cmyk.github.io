@@ -1,12 +1,16 @@
 // Explicit ordinary Daily slot assignments. This stage recognises saved
-// non-science Standard B allocations only. It never issues a new plan.
+// Standard B allocations, including exact released Science payloads.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
+import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
 import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 export function resolveOrdinaryDailySlotTask(task,day){
  if(task?.id!=='y8-standard-b'||task.dailyV3!==true||task.planDate!==day||
-   task.supplyBlocked===true||task.scienceStandardB===true||task.approvedSlotVersion!==1||
+   task.supplyBlocked===true||task.approvedSlotVersion!==1||
    Number(task.assignedYear)!==9||Number(task.target)!==10||!Array.isArray(task.approvedSlots))return null;
- const entry=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId===task.assignedTopic&&e.subject===task.assignedSubject&&Number(e.year)===9);
+ const science=task.scienceStandardB===true;
+ const source=(science?RELEASED_SCIENCE_STANDARD_B:V3_ACADEMIC_WHITELIST.y9).find(e=>e.topicId===task.assignedTopic&&e.subject===task.assignedSubject&&Number(e.year)===9&&(!science||e.releaseId===task.scienceReleaseId));
+ const entry=source&&science?{...source,reservationEntries:RELEASED_SCIENCE_STANDARD_B}:source;
  if(!entry||!validateApprovedDailySlots({entry,slots:task.approvedSlots,target:10}))return null;
  const ids=[...new Set(task.approvedSlots.map(q=>q.questionId))];
  const concepts=Object.fromEntries(task.approvedSlots.map(q=>[q.questionId,q.conceptId]));
@@ -15,7 +19,7 @@ export function resolveOrdinaryDailySlotTask(task,day){
    ids.some(id=>task.approvedConceptByQuestion[id]!==concepts[id]))return null;
  const href='/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1';
  if(task.href!==href)return null;
- return {entry,slots:task.approvedSlots,target:10,day,taskId:task.id,href};
+ return {entry,slots:task.approvedSlots,target:10,day,taskId:task.id,href,science};
 }
 export function ordinaryDailySlotEvidence(state,task,day){
  const resolved=resolveOrdinaryDailySlotTask(task,day);
@@ -46,4 +50,20 @@ export function reconcileOrdinaryDailySlotState(state,day){
  const tasks=row?.tasks?.map(t=>t===saved?{...t,progress:proof.correct,done:proof.completed}:t);
  const history=tasks&&saved?{...state.dailyLog,[day]:{...row,tasks,done:tasks.filter(t=>t.done===true).length,total:tasks.length,complete:tasks.every(t=>t.done===true)}}:state.dailyLog;
  return {daily,dailyLog:history};
+}
+
+// The dedicated player must not read the original topic JSON for versioned
+// Science IDs: load and verify the same signed runtime overlay as Standard B.
+export async function loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic}={}){
+ const resolved=resolveOrdinaryDailySlotTask(task,day);
+ if(!resolved||resolved.entry.subject!==subject)throw Error('Invalid approved slot assignment.');
+ if(resolved.science){
+   const result=await loadScienceStandardBOverlay({dailyLocked:true,taskId:task.id,assignment:task,subject,year:9,topicId:task.assignedTopic,day,ordinarySlots:true});
+   if(result.issue||!result.items.length)throw Error(result.issue||'Science bank unavailable.');
+   return result.items;
+ }
+ const data=await readTopic(resolved.entry.topicId);
+ const questions=questionsForTopic(data,{includePreview:false});
+ if(!Array.isArray(questions))throw Error('Question bank unavailable.');
+ return questions;
 }
