@@ -50,7 +50,7 @@ export function installVerifiedLevelRecovery(store){
   try{
    const status=await restoreVerifiedLevel({store,storage:window.localStorage});
    window.__luxLevelRecovery20261206=status;
-   finished=["restored","already-restored","not-matched","invalid-proof"].includes(status);
+   finished=["restored","already-restored","invalid-proof"].includes(status);
    if(status==="restored")window.dispatchEvent(new Event("lux:ux-state"));
   }catch{window.__luxLevelRecovery20261206="not-saved"}
   finally{pending=false}
