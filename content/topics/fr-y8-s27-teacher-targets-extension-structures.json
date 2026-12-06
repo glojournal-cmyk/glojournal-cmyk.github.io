@@ -11,14 +11,15 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\ntu + finir les devoirs",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\ntu + finir les devoirs",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "Tu as fini tes devoirs."
+          "Tu as fini tes devoirs.",
+          "Tu as fini les devoirs."
         ],
         "normalization": {
           "ignoreCase": true,
@@ -45,7 +46,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -56,7 +57,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nelle + aller à la cantine",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nelle + aller à la cantine",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -90,7 +91,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -101,7 +102,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nnous (girls) + se lever tôt",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nnous (girls) + se lever tôt",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -135,7 +136,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -146,7 +147,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nils + lire un article",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nils + lire un article",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -180,7 +181,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -191,7 +192,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nelles + arriver",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nelles + arriver",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -225,7 +226,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -236,7 +237,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nvous (one girl) + sortir",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nvous (one girl) + sortir",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -270,7 +271,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -281,7 +282,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nils + partir",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nils + partir",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -315,7 +316,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -326,7 +327,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nelle + naître",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nelle + naître",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -360,7 +361,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -371,7 +372,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nnous (mixed) + rentrer",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nnous (mixed) + rentrer",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -405,7 +406,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -416,7 +417,7 @@
       "topicId": "fr-y8-s27-teacher-targets-extension-structures",
       "topic": "Teacher targets/extension structures",
       "format": "typed_equivalent",
-      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence.\nelles + se dépêcher",
+      "prompt": "APPLY THE RULE — Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense).\nelles + se dépêcher",
       "difficulty": 2,
       "status": "enabled",
       "options": null,
@@ -450,7 +451,7 @@
       },
       "task": {
         "label": "APPLY THE RULE",
-        "instruction": "Use the subject and verb cues to write one complete French sentence."
+        "instruction": "Use the subject and verb cues to write one complete French sentence in the passé composé (perfect tense)."
       },
       "preview": false,
       "ordinary": true
@@ -648,7 +649,8 @@
       "answer": {
         "mode": "exact_or_equivalent",
         "accepted": [
-          "je me suis réveillée"
+          "je me suis réveillée",
+          "je me suis réveillé"
         ],
         "normalization": {
           "ignoreCase": true,
