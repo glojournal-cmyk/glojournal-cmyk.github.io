@@ -1,3 +1,4 @@
+import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js';
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
 import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b";
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a';
@@ -466,7 +467,7 @@ function mount(){
              const history=reconcileMathsRecoveryHistory({state,today:todayKey(),storage:localStorage});
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
-             const prepared=prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()});
+             const prepared=await withV3RecoveryWriteLock(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}));
              if(!prepared.eligible){status.textContent='Maths Recovery unavailable: '+prepared.reason;start.disabled=false;return}
              location.assign(mathsRecoveryHref(date));
            }catch{status.textContent='Could not verify the original Maths assignment. Your saved progress is retained.';start.disabled=false}
@@ -488,11 +489,11 @@ function mount(){
              const history=reconcileV3VocabRecoveryHistory(input);
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
-             const prepared=prepareV3VocabRecovery({...input,state:store.getState(),now:new Date().toISOString()});
+             const prepared=await withV3RecoveryWriteLock(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
              if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
              if(score.eligible&&score.exhausted){
-               const extension=extendV3VocabRecovery({...savedInput,now:new Date().toISOString()});
+               const extension=await withV3RecoveryWriteLock(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
                if(!extension.eligible){status.textContent='Recovery unavailable: '+extension.reason;start.disabled=false;return}
              }
              location.assign(vocabRecoveryHref(date,subject));
@@ -513,11 +514,11 @@ function mount(){
                status.textContent+=' · Additional approved questions required.';
                {
                  const retry=document.createElement('button');retry.type='button';retry.textContent='Prepare fresh Recovery questions';
-                 retry.addEventListener('click',()=>{
-                   retry.disabled=true;
+                 retry.addEventListener('click',async()=>{
+                   if(retry.disabled)return;retry.disabled=true;
                    try{
                      const extend=dynamicRecoveryTask(task)?extendV3PracticeRecovery:extendPinnedV3Recovery;
-                     const result=extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()});
+                     const result=await withV3RecoveryWriteLock(()=>extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
                      if(!result.eligible){status.textContent='Recovery unavailable: '+result.reason;retry.disabled=false;return}
                      host.dataset.signature='';mount();
                    }catch{status.textContent='Could not save additional questions. Original answers retained.';retry.disabled=false}
@@ -530,11 +531,11 @@ function mount(){
            if(!preview.eligible){status.textContent='Recovery unavailable: '+preview.reason;return}
            status.textContent=preview.remainingCredit+' missing correct answers + 5 extra practice questions';
            const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
-           start.addEventListener('click',()=>{
-             start.disabled=true;
+           start.addEventListener('click',async()=>{
+             if(start.disabled)return;start.disabled=true;
              try{
                const prepare=dynamic?prepareV3PracticeRecovery:preparePinnedV3Recovery;
-               const prepared=prepare({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()});
+               const prepared=await withV3RecoveryWriteLock(()=>prepare({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
                if(!prepared.eligible){status.textContent='Recovery unavailable: '+prepared.reason;start.disabled=false;return}
                host.dataset.signature='';mount();
              }catch{status.textContent='Recovery storage unavailable. Saved progress retained.';start.disabled=false}
