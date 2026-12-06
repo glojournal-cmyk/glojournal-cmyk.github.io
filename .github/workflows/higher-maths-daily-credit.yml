@@ -9,6 +9,7 @@ on:
       - 'assets/home-journey-v2-logic-20261010.js'
       - 'study/maths/higher-practice/**'
       - 'tests/higher-maths-daily-credit.mjs'
+      - 'tests/higher-maths-revised-browser-20261129.mjs'
       - '.github/workflows/higher-maths-daily-credit.yml'
   push:
     branches: [main, qa/higher-maths-daily-credit]
@@ -18,6 +19,7 @@ on:
       - 'assets/index-BLVOhKhN.js'
       - 'study/maths/higher-practice/**'
       - 'tests/higher-maths-daily-credit.mjs'
+      - 'tests/higher-maths-revised-browser-20261129.mjs'
       - '.github/workflows/higher-maths-daily-credit.yml'
 permissions:
   contents: read
@@ -32,9 +34,13 @@ jobs:
           node-version: 22
       - name: Install browser driver
         run: npm install --prefix "$RUNNER_TEMP/maths-browser" --no-save playwright
+      - name: Install Chromium and WebKit for touch regressions
+        run: |
+          "$RUNNER_TEMP/maths-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
       - name: Check scored student sessions and the dated Home ledger
         env:
           NODE_PATH: ${{ runner.temp }}/maths-browser/node_modules
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/maths-http.log" 2>&1 &
           node tests/higher-maths-daily-credit.mjs
+          node tests/higher-maths-revised-browser-20261129.mjs

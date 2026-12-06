@@ -9,8 +9,10 @@ assert.equal(assignment('2026-12-02',day).filter(([id])=>keys.some(([previous])=
 assert.throws(()=>dailyAnswer(day,keys[0][0],'A',new Date('2026-12-02T00:00Z'),day));
 assert.equal(dailyScore(keys.map(([questionId])=>({day,questionId,correct:true})),day,day).submitted,0);
 const url='http://127.0.0.1:8765';
-async function session(browser,goal){
-  const context=await browser.newContext({timezoneId:'Europe/London',viewport:{width:1024,height:1366},hasTouch:true,isMobile:true,serviceWorkers:'block'});
+async function session(browser,goal,testDay=day,viewport={width:1024,height:1366}){
+  const day=testDay;
+  const keys=assignment(day);
+  const context=await browser.newContext({timezoneId:'Europe/London',viewport,hasTouch:true,isMobile:true,serviceWorkers:'block'});
   async function newPage(){
     const page=await context.newPage();
     await page.clock.setFixedTime(new Date(day+'T17:00:00Z'));
@@ -36,14 +38,17 @@ async function session(browser,goal){
       const card=page.locator('article:visible');
       await card.waitFor();
       assert.equal(await card.getAttribute('data-question'),id);
+      assert.equal(await page.locator('#questions article').count(),1);
+      assert.equal(await page.locator('#questions [data-choice]').count(),6);
       const selected=i<10-goal?(key==='A'?'B':'A'):key;
       let stale;
       if(i===0&&goal===9){
         stale=await newPage();await stale.goto(page.url());
         await stale.locator('article:visible button').first().waitFor();
       }
-      await card.locator('[data-choice="'+selected+'"]').click();
+      await card.locator('[data-choice="'+selected+'"] b').tap();
       await card.locator('.solution').waitFor();
+      assert.match(await page.locator('#progress').innerText(), /Answer saved/);
       if(stale){
         await stale.locator('article:visible [data-choice="'+key+'"]').click();
         await stale.locator('article:visible .solution').waitFor();
@@ -59,6 +64,8 @@ async function session(browser,goal){
     await page.locator('#switch-mode').click();
     await page.waitForFunction(()=>window.__luxStore?.getState().formalAttemptLog?.filter(a=>a.dailyTaskId==='maths-daily'&&a.bankVersion==='higher-150-20261129').length===10);
     // Reopen Home and verify both the visible task list and the persisted dated record.
+    await page.waitForFunction(()=>window.__luxAppReady===true);
+    await page.waitForLoadState('networkidle');
     await page.reload();
     await page.waitForFunction(({day,goal})=>{
       const s=window.__luxStore?.getState(), log=s?.dailyLog?.[day];
@@ -71,6 +78,9 @@ async function session(browser,goal){
 }
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
- try {for(const goal of [8,9,10]) await session(browser,goal);}
+ try {
+   for(const goal of [8,9,10]) await session(browser,goal);
+   for(const viewport of [{width:1024,height:1366},{width:1366,height:1024}]) await session(browser,10,'2026-12-06',viewport);
+ }
  finally {await browser.close();}
 }
