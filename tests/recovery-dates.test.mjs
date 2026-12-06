@@ -587,3 +587,57 @@ test('vocabulary history reconciliation never completes a task before extra prac
  const history=reconcileV3VocabRecoveryHistory(f.input);
  assert.equal(history[v3Date].tasks[0].done,true);assert.equal(f.state.dailyLog[v3Date].tasks[0].done,false);
 });
+
+
+import {approvedPracticeRecoveryTopics,planV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-plan-20261206.js';
+import {prepareV3PracticeRecovery,scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory,V3_PRACTICE_RECOVERY_KEY} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
+function realPracticeRecoveryFixture(id='y8-standard-a',topicId='la-y8-perfect-cues',mode='standard'){
+ const topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===topicId),year=Number(topic.year),target=id.startsWith('y8-mastery')?20:id==='year9-light'?15:10;
+ const task={id,dailyV3:true,planDate:v3Date,target,progress:0,done:false,assignedSubject:topic.subject,assignedTopic:topicId,assignedYear:year,
+  href:'/study/'+topic.subject+'/practise?daily=1&locked=1&task='+id+'&topic='+topicId+'&year='+year+'&mode='+mode};
+ const state={daily:[{id,progress:4}],dailyLog:{[v3Date]:{date:v3Date,tasks:[task]}},formalAttemptLog:[],xp:100,mp:20};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date:v3Date,today:v3Today,taskId:id,storage,now:v3Today+'T09:00:00Z'};
+ const event=(q,changes={})=>({questionId:q.questionId,day:v3Today,at:v3Today+'T10:00:00Z',attemptId:'practice:'+q.questionId,
+  recoveryFor:v3Date,dailyTaskId:id,subject:topic.subject,topicId,year,mode,formal:true,repair:false,correct:true,...changes});
+ return {topic,task,state,data,storage,input,event,prepare:(overrides={})=>prepareV3PracticeRecovery({...input,...overrides}),score:(overrides={})=>scoreV3PracticeRecovery({...input,...overrides})};
+}
+test('actual approved Standard A, Year 8 review and Year 9 Light allocate fresh same-topic concepts and five extras',()=>{
+ for(const [id,topic,mode,target] of [['y8-standard-a','la-y8-perfect-cues','standard',10],['weakness-review','fr-y8-s06-present-tense','weak',10],['due-review','fr-y8-s07-passe-compose','due',10],['year9-light','chem-y9-c7','standard',15]]){
+  const f=realPracticeRecoveryFixture(id,topic,mode),p=f.prepare();
+  assert.equal(p.eligible,true);assert.equal(p.record.allocation.items.length,target+5);
+  assert.ok(p.record.allocation.items.every(q=>q.topicId===topic));
+  const items=p.record.allocation.items;
+  assert.deepEqual(f.prepare({today:'2026-12-08',now:'2026-12-08T09:00:00Z'}).record,p.record);
+  f.state.formalAttemptLog=items.filter(q=>q.purpose==='missing-credit').map(q=>f.event(q));
+  assert.equal(f.score().progress,target);assert.equal(f.score().complete,false);
+  f.state.formalAttemptLog.push(...items.filter(q=>q.purpose==='extra-practice').map(q=>f.event(q,{correct:false})));
+  assert.equal(f.score().complete,true);
+  const history=reconcileV3PracticeRecoveryHistory({...f.input,today:'2026-12-10'});
+  assert.equal(history[v3Date].tasks[0].progress,target);assert.equal(history[v3Date].tasks[0].done,true);
+  assert.equal(f.task.done,false);assert.equal(f.state.daily[0].progress,4);assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);
+ }
+});
+test('actual Mastery topics without 25 available approved concepts remain blocked, retention is never treated as ordinary Recovery',()=>{
+ for(const id of ['y8-mastery-a','y8-mastery-b']){
+  const f=realPracticeRecoveryFixture(id,'la-y8-perfect-cues','mastery');
+  assert.equal(f.prepare().reason,'insufficient-five-extra-items');
+  f.task.masteryCheck=true;assert.equal(f.prepare().reason,'retention-requires-separate-policy');
+  f.task.masteryCheck=false;f.task.assignedTopic='bio-y8-unapproved';f.task.href=f.task.href.replace('la-y8-perfect-cues','bio-y8-unapproved');
+  assert.equal(f.prepare().reason,'unapproved-topic');
+ }
+});
+test('dynamic practice fixed plan excludes historical wrong concepts, rejects duplicate marks and wrong scope',()=>{
+ const f=realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
+ const groups=f.topic.concepts;
+ f.task.progress=3;
+ f.state.formalAttemptLog=groups.slice(0,4).map((g,i)=>f.event({questionId:g.ids[0]},{
+  day:v3Date,at:v3Date+'T12:00:00Z',recoveryFor:null,correct:i<3}));
+ const p=f.prepare();assert.equal(p.eligible,true);assert.equal(p.record.allocation.items.length,17);
+ const items=p.record.allocation.items;assert.ok(items.every(q=>!groups.slice(0,4).some(g=>g.conceptId===q.conceptId)));
+ f.state.formalAttemptLog.push(f.event(items[0],{correct:false}),f.event(items[0],{at:v3Today+'T11:00:00Z',attemptId:'retry'}),
+  f.event(items[1],{hintUsed:true}),f.event(items[2],{mode:'quick'}),f.event(items[3]),f.event(items[3]),f.event(items[4]),f.event(items[4],{dailyTaskId:'other',recoveryFor:null}));
+ assert.equal(f.score().recoveryCorrect,1);assert.equal(f.score().progress,4);assert.equal(f.score().masteryAwarded,false);
+ const raw=JSON.parse(f.data.get(V3_PRACTICE_RECOVERY_KEY));raw[v3Date+'|year9-light'].allocation.items[0].conceptId='bad';
+ f.data.set(V3_PRACTICE_RECOVERY_KEY,JSON.stringify(raw));assert.equal(f.score().eligible,false);
+});
