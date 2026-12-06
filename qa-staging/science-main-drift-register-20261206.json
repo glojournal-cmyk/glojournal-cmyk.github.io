@@ -1,0 +1,56 @@
+{
+  "asOf": "2026-12-06",
+  "release": "HOLD",
+  "mainCommit": "fb6fdb530b0633b072eb71415ca44fcf47d0f24e",
+  "qaCommit": "a73675e554861156635dcc1635e62a6a128645a8",
+  "commonAncestor": "ca804cfe7f6681511684c65de290f8dfe8df5ad1",
+  "mainAhead": 15,
+  "qaAhead": 122,
+  "mainChangedFiles": 145,
+  "mainChangedContentFiles": 0,
+  "checked": [
+    [
+      "assets/index-BLVOhKhN.core.js",
+      "497891b074b2fd3053194ac25516f3655f7d3c22",
+      "9bc87661c954b4c837ad0468e67a6acd68744a09",
+      "MS and AS extracted text identical"
+    ],
+    [
+      "assets/quiz-session-rWAnuDVj.js",
+      "091bf7d32807baf399d7658d9461c234baf84199",
+      "091bf7d32807baf399d7658d9461c234baf84199",
+      "entire blob identical"
+    ],
+    [
+      "assets/quiz-session-y8fix-20260920.js",
+      "225715caac532f20aa376348d3d71d238b1b8f45",
+      "3a73a29f4b1ccc9fedab7601d9983061806f087a",
+      "extracted marker block identical"
+    ],
+    [
+      "assets/daily-v3-approved-content-20261122.js",
+      "fe44251ab9a1a6c715cec3e7c6336a8ccd2ec444",
+      "fe44251ab9a1a6c715cec3e7c6336a8ccd2ec444",
+      "identical"
+    ],
+    [
+      "assets/daily-v3-pinned-practice-20261122.js",
+      "0b0181004c64efa9de3dead35b1259e9a2dbc8c2",
+      "0b0181004c64efa9de3dead35b1259e9a2dbc8c2",
+      "identical"
+    ],
+    [
+      "content/catalog.json",
+      "bdab256034476586e9d1647feb2dc8051fa7fc7a",
+      "bdab256034476586e9d1647feb2dc8051fa7fc7a",
+      "identical"
+    ],
+    [
+      "assets/daily-v3-standard-rotation-20261205.js",
+      "34e33e7d0b63c611526b15edc64ab33b775ae6d9",
+      null,
+      "QA branch only; main missing"
+    ]
+  ],
+  "notes": "Comparison of exact fetched contents and GitHub compare changed paths. Extracted-marker equivalence only, not latest runtime integration or browser acceptance. Main has changed recovery, core, practice page and maths files. Do not merge stale branch or activate until current-main integration and regression tests; no production changes."
+}
