@@ -1,9 +1,10 @@
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
 const MANIFEST={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
- year9Standard:V3_ACADEMIC_WHITELIST.y9,year9Due:V3_ACADEMIC_WHITELIST.y9};
+ year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const baseId=id=>String(id||'').split('@')[0];
 const stop=reason=>({eligible:false,reason,items:[]});
 const idsOf=t=>[...(t?.approvedQuestionIds||[]),...['latin','french'].flatMap(s=>t?.languageSplit?.[s]?.approvedQuestionIds||[])];
