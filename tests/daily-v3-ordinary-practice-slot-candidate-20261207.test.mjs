@@ -62,3 +62,23 @@ test('saved route, first answer reconciliation and dated Recovery use the same e
  assert.equal(recoveryProof({state:{...historical,formalAttemptLog:[]},date:day,today,taskId:task.id}).eligible,false);
  assert.equal(recoveryProof({state:{...historical,today:'2026-12-11'},date:day,today:'2026-12-11',taskId:task.id}).eligible,false);
 });
+
+import {ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,resolveOrdinaryDailySlotTask,ordinaryDailySlotSubmissionJournal} from '../assets/daily-approved-slot-route-20261206.js';
+import {submitApprovedDailySlot} from '../assets/daily-approved-slot-evidence-20261206.js';
+test('shared player routes only exact saved candidate tasks, durably marks one presentation and preserves other task receipts',async()=>{
+ const prepared=prepare({state,task,day,reservations});assert.equal(prepared.eligible,true);
+ const assigned=prepared.task,other={id:'maths-daily',target:10,progress:4,done:false};
+ const live={...state,daily:[assigned,other],dailyLog:{[day]:{date:day,tasks:[assigned,other],done:0,total:2,complete:false}}};
+ const bank=assigned.approvedSlots.filter((q,i,all)=>all.findIndex(x=>x.questionId===q.questionId)===i).map(q=>({id:q.questionId,topicId:q.topicId,status:'enabled',format:'mc_single',options:['yes','no'],answer:{accepted:['yes']}}));
+ const search='?'+assigned.href.split('?')[1],input={state:live,day,subject:assigned.assignedSubject,search,questions:bank};
+ const current=ordinaryDailySlotRoute(input);assert.equal(current.eligible,true,current.reason);
+ assert.ok(resolveOrdinaryDailySlotTask(assigned,day));
+ assert.equal(ordinaryDailySlotRoute({...input,state:{...live,dailyLog:{}}}).eligible,false);
+ assert.equal(ordinaryDailySlotRoute({...input,search:search.replace('task=y8-standard-a','task=y8-standard-b')}).eligible,false);
+ const saved=[];
+ const mark=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,task.id),slotId:current.items[0].slotId,answer:'yes',now:day+'T12:00:00Z',markQuestion:()=>({ok:true}),saveFirstAnswer:async e=>{saved.push(e);return e}});
+ assert.equal(mark.saved,true,mark.reason);assert.equal(saved.length,1);
+ const patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:saved},day,task.id);
+ assert.equal(patch.daily[0].progress,1);assert.deepEqual(patch.daily[1],other);assert.deepEqual(patch.dailyLog[day].tasks[1],other);
+ assert.equal(reconcileOrdinaryDailySlotState({...live,formalAttemptLog:saved},day,'unknown'),null);
+});

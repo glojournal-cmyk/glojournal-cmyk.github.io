@@ -5,7 +5,12 @@ import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206
 import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
 import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
+import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,reconcileOrdinaryPracticeCandidate,scoreOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateJournal} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+const candidateId=id=>['y8-standard-a','year9-light'].includes(id);
+// The current planner still cannot issue these candidates. Only an explicit
+// matching versioned saved receipt can open the shared player.
 export function resolveOrdinaryDailySlotTask(task,day){
+ if(candidateId(task?.id))return resolveOrdinaryPracticeSlotCandidate(task,day);
  if(task?.id!=='y8-standard-b'||task.dailyV3!==true||task.planDate!==day||
    task.supplyBlocked===true||task.approvedSlotVersion!==1||
    Number(task.assignedYear)!==9||Number(task.target)!==10||!Array.isArray(task.approvedSlots))return null;
@@ -23,12 +28,14 @@ export function resolveOrdinaryDailySlotTask(task,day){
  return {entry,slots:task.approvedSlots,target:10,day,taskId:task.id,href,science};
 }
 export function ordinaryDailySlotEvidence(state,task,day){
+ if(candidateId(task?.id))return scoreOrdinaryPracticeSlotCandidate(state,task,day);
  const resolved=resolveOrdinaryDailySlotTask(task,day);
  if(!resolved)return {attempts:0,correct:0,completed:false,valid:false,independentConcepts:0};
  return scoreApprovedDailySlots({...resolved,journal:state.formalAttemptLog||[]});
 }
 export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
  const params=new URLSearchParams(search);
+ if(candidateId(params.get('task')))return ordinaryPracticeCandidateSession({state,day,subject,search,questions});
  const task=state?.daily?.find(t=>t.id==='y8-standard-b'&&t.planDate===day);
  const resolved=resolveOrdinaryDailySlotTask(task,day);
  if(!resolved||state.today!==day||resolved.entry.subject!==subject||
@@ -38,7 +45,9 @@ export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
 
 // Re-read the current saved assignment after an asynchronous journal write.
 // Never replace other tasks, other dates or a concurrently changed assignment.
-export function reconcileOrdinaryDailySlotState(state,day){
+export function reconcileOrdinaryDailySlotState(state,day,taskId='y8-standard-b'){
+ if(candidateId(taskId))return reconcileOrdinaryPracticeCandidate(state,day,taskId);
+ if(taskId!=='y8-standard-b')return null;
  const task=state?.daily?.find(t=>t.id==='y8-standard-b'&&t.planDate===day);
  const resolved=resolveOrdinaryDailySlotTask(task,day);
  if(!resolved||state.today!==day)return null;
@@ -51,6 +60,10 @@ export function reconcileOrdinaryDailySlotState(state,day){
  const tasks=row?.tasks?.map(t=>t===saved?{...t,progress:proof.correct,done:proof.completed}:t);
  const history=tasks&&saved?{...state.dailyLog,[day]:{...row,tasks,done:tasks.filter(t=>t.done===true).length,total:tasks.length,complete:tasks.every(t=>t.done===true)}}:state.dailyLog;
  return {daily,dailyLog:history};
+}
+
+export function ordinaryDailySlotSubmissionJournal(state,day,taskId){
+ return candidateId(taskId)?ordinaryPracticeCandidateJournal(state,day,taskId):(state.formalAttemptLog||[]);
 }
 
 // The dedicated player must not read the original topic JSON for versioned

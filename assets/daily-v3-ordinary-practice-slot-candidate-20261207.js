@@ -1,6 +1,7 @@
 // Candidate only: extend immutable ordinary practice slots beyond Standard B.
 // No production route, planner, XP, MP or Mastery integration in this stage.
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js';
+import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+const approvedPracticeRecoveryTopics=Object.freeze([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9]);
 import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 const SPECS=Object.freeze({'y8-standard-a':{year:8,target:10},'year9-light':{year:9,target:15}});
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
@@ -83,6 +84,7 @@ function liveScope(state,day,taskId){
  if(state.dailyLog?.[day]?.date!==day||live.length!==1||saved.length!==1||!sameAssignment(live[0],saved[0],day))return null;
  return {task:live[0],saved:saved[0],resolved:resolveOrdinaryPracticeSlotCandidate(live[0],day)};
 }
+export function ordinaryPracticeCandidateJournal(state,day,taskId){return scopedJournal(state,day,taskId)}
 export function ordinaryPracticeCandidateSession({state,day,subject,search,questions}={}){
  const params=new URLSearchParams(search),current=liveScope(state,day,params.get('task'));
  if(!current||current.resolved.entry.subject!==subject||params.toString()!==current.resolved.href.split('?')[1])return stop('invalid-saved-practice-route');
