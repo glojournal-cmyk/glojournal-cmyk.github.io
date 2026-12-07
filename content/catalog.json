@@ -3,9 +3,9 @@
   "buildDate": "2026-11-16",
   "totals": {
     "topics": 282,
-    "questions": 16831,
-    "enabled": 15688,
-    "preview": 266,
+    "questions": 16908,
+    "enabled": 15748,
+    "preview": 283,
     "disabled": 877
   },
   "bySubjectYear": [
@@ -31,10 +31,10 @@
       "subject": "french",
       "year": 8,
       "topics": 32,
-      "enabled": 4601,
+      "enabled": 4610,
       "preview": 171,
       "disabled": 863,
-      "questions": 5635
+      "questions": 5644
     },
     {
       "subject": "french",
@@ -58,10 +58,10 @@
       "subject": "biology",
       "year": 8,
       "topics": 37,
-      "enabled": 1001,
+      "enabled": 1014,
       "preview": 0,
       "disabled": 0,
-      "questions": 1001
+      "questions": 1014
     },
     {
       "subject": "biology",
@@ -76,10 +76,10 @@
       "subject": "chemistry",
       "year": 8,
       "topics": 10,
-      "enabled": 321,
-      "preview": 70,
+      "enabled": 340,
+      "preview": 87,
       "disabled": 0,
-      "questions": 391
+      "questions": 427
     },
     {
       "subject": "chemistry",
@@ -94,10 +94,10 @@
       "subject": "physics",
       "year": 8,
       "topics": 13,
-      "enabled": 495,
+      "enabled": 514,
       "preview": 0,
       "disabled": 0,
-      "questions": 495
+      "questions": 514
     },
     {
       "subject": "physics",
@@ -2068,12 +2068,12 @@
       "topicId": "fr-y8-s25-classroom-objects",
       "title": "Classroom objects",
       "status": "enabled",
-      "questions": 265,
-      "enabled": 239,
+      "questions": 274,
+      "enabled": 248,
       "preview": 0,
       "disabled": 26,
       "formats": {
-        "controlled_translation": 51,
+        "controlled_translation": 60,
         "mc_single": 85,
         "typed_equivalent": 29,
         "spelling_restore": 34,
@@ -2914,13 +2914,13 @@
       "topicId": "bio-y8-digestion-absorption",
       "title": "Digestive system and absorption",
       "status": "enabled",
-      "questions": 48,
-      "enabled": 48,
+      "questions": 58,
+      "enabled": 58,
       "preview": 0,
       "disabled": 0,
       "formats": {
-        "mc_single": 13,
-        "typed_exact": 13,
+        "mc_single": 21,
+        "typed_exact": 15,
         "mark_points": 15,
         "matching": 5,
         "sequence": 1,
@@ -3138,12 +3138,12 @@
       "topicId": "bio-y8-food-tests",
       "title": "Food tests and laboratory safety",
       "status": "enabled",
-      "questions": 33,
-      "enabled": 33,
+      "questions": 36,
+      "enabled": 36,
       "preview": 0,
       "disabled": 0,
       "formats": {
-        "mc_single": 9,
+        "mc_single": 12,
         "typed_exact": 9,
         "mark_points": 11,
         "matching": 3,
@@ -3975,13 +3975,13 @@
       "topicId": "chem-y8-chemical-analysis",
       "title": "Chemical analysis, separation and interpreting evidence",
       "status": "enabled",
-      "questions": 35,
-      "enabled": 35,
+      "questions": 54,
+      "enabled": 54,
       "preview": 0,
       "disabled": 0,
       "formats": {
-        "mc_single": 8,
-        "typed_short": 8,
+        "mc_single": 25,
+        "typed_short": 10,
         "mark_points": 16,
         "matching": 2,
         "extended_response": 1
@@ -4020,12 +4020,12 @@
       "topicId": "chem-y8-earth-rocks-resources",
       "title": "Earth structure, rocks, resources and carbon dioxide",
       "status": "preview",
-      "questions": 35,
+      "questions": 52,
       "enabled": 0,
-      "preview": 35,
+      "preview": 52,
       "disabled": 0,
       "formats": {
-        "mc_single": 8,
+        "mc_single": 25,
         "typed_short": 8,
         "mark_points": 16,
         "matching": 1,
@@ -4690,15 +4690,15 @@
       "topicId": "phys-y8-forces-newton-motion",
       "title": "Forces, Newton's laws and motion",
       "status": "enabled",
-      "questions": 35,
-      "enabled": 35,
+      "questions": 54,
+      "enabled": 54,
       "preview": 0,
       "disabled": 0,
       "formats": {
-        "mc_single": 8,
+        "mc_single": 19,
         "typed_short": 8,
         "mark_points": 14,
-        "calculation": 3,
+        "calculation": 11,
         "matching": 1,
         "extended_response": 1
       },

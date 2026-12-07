@@ -6745,13 +6745,124 @@
       },
       "preview": false,
       "ordinary": true
+    },
+    {
+      "id": "bio-y8-food-tests-biuret-composition-mc",
+      "conceptId": "bio-y8-concept-food-tests-biuret-composition",
+      "topicId": "bio-y8-food-tests",
+      "topic": "Food tests and laboratory safety",
+      "format": "mc_single",
+      "prompt": "Biuret reagent can be made by mixing two solutions. Which two?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Iodine and potassium iodide solution.",
+        "Ethanol and water.",
+        "Sodium hydroxide solution and copper sulfate solution.",
+        "Hydrochloric acid and limewater."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Sodium hydroxide solution and copper sulfate solution."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Biuret reagent is sodium hydroxide solution with a little copper sulfate solution. It is blue and turns purple (lilac) with protein. Sodium hydroxide is corrosive, so wear eye protection.",
+        "steps": [
+          "Biuret reagent is sodium hydroxide solution with a little copper sulfate solution. It is blue and turns purple (lilac) with protein. Sodium hydroxide is corrosive, so wear eye protection."
+        ],
+        "commonError": "Confusing Biuret reagent with iodine solution.",
+        "remember": "Biuret reagent is sodium hydroxide solution with a little copper sulfate solution. It is blue and turns purple (lilac) with protein. Sodium hydroxide is corrosive, so wear eye protection."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-food-tests-sudan-iii-mc",
+      "conceptId": "bio-y8-concept-food-tests-sudan-iii",
+      "topicId": "bio-y8-food-tests",
+      "topic": "Food tests and laboratory safety",
+      "format": "mc_single",
+      "prompt": "A few drops of Sudan III stain are added to a food sample mixed with water. A red-stained layer forms on top. What does this show?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Starch is present.",
+        "Lipid (fat or oil) is present.",
+        "Protein is present.",
+        "Reducing sugar is present."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Lipid (fat or oil) is present."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Sudan III stains lipids red; a red oily layer separating on top of the water shows that lipid is present. (The ethanol emulsion test is another lipid test.)",
+        "steps": [
+          "Sudan III stains lipids red; a red oily layer separating on top of the water shows that lipid is present. (The ethanol emulsion test is another lipid test.)"
+        ],
+        "commonError": "Mixing up the lipid stain with the iodine test for starch.",
+        "remember": "Sudan III stains lipids red; a red oily layer separating on top of the water shows that lipid is present. (The ethanol emulsion test is another lipid test.)"
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-food-tests-glucose-reducing-sugar-mc",
+      "conceptId": "bio-y8-concept-food-tests-glucose-reducing-sugar",
+      "topicId": "bio-y8-food-tests",
+      "topic": "Food tests and laboratory safety",
+      "format": "mc_single",
+      "prompt": "Benedict's test detects reducing sugars. Which of these substances is a reducing sugar that gives a positive Benedict's result?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Starch.",
+        "Protein.",
+        "Glucose.",
+        "Fat."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Glucose."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Glucose is a reducing sugar: heated with Benedict's solution it gives a green, yellow, orange or brick-red colour. Starch is a large carbohydrate and is tested with iodine.",
+        "steps": [
+          "Glucose is a reducing sugar: heated with Benedict's solution it gives a green, yellow, orange or brick-red colour. Starch is a large carbohydrate and is tested with iodine."
+        ],
+        "commonError": "Thinking starch gives a positive Benedict's test.",
+        "remember": "Glucose is a reducing sugar: heated with Benedict's solution it gives a green, yellow, orange or brick-red colour. Starch is a large carbohydrate and is tested with iodine."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
     }
   ],
-  "enabled": 143,
+  "enabled": 146,
   "preview": 0,
   "disabled": 0,
   "formats": {
-    "mc_single": 73,
+    "mc_single": 76,
     "typed_exact": 9,
     "mark_points": 52,
     "matching": 3,

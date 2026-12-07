@@ -1343,14 +1343,716 @@
       },
       "preview": false,
       "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-pure-substance-meaning-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-pure-substance-meaning",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "A carton says \"100% pure orange juice\". Why is this juice NOT pure in the chemical sense?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Because it has been heated to kill bacteria.",
+        "Because it is a liquid, and only solids can be pure.",
+        "In chemistry a pure substance is a single element or compound, but juice is a mixture of many substances.",
+        "Because it contains water, and water is an element."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "In chemistry a pure substance is a single element or compound, but juice is a mixture of many substances."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "In chemistry, pure means a single element or compound not mixed with anything else. In everyday language \"pure\" means nothing has been added, but juice is still a mixture.",
+        "steps": [
+          "In chemistry, pure means a single element or compound not mixed with anything else. In everyday language \"pure\" means nothing has been added, but juice is still a mixture."
+        ],
+        "commonError": "Using the everyday meaning of \"pure\" instead of the chemical meaning.",
+        "remember": "In chemistry, pure means a single element or compound not mixed with anything else. In everyday language \"pure\" means nothing has been added, but juice is still a mixture."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-formulation-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-formulation",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Which of these is a formulation?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "A sample of pure copper metal.",
+        "A beaker of seawater collected from a beach.",
+        "Pure water made by distillation.",
+        "A paint made by mixing pigment, binder and solvent in carefully measured amounts to give a useful product."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A paint made by mixing pigment, binder and solvent in carefully measured amounts to give a useful product."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A formulation is a mixture designed as a useful product, made by mixing components in carefully measured quantities. Examples include paints, medicines, fuels, alloys, fertilisers and foods.",
+        "steps": [
+          "A formulation is a mixture designed as a useful product, made by mixing components in carefully measured quantities. Examples include paints, medicines, fuels, alloys, fertilisers and foods."
+        ],
+        "commonError": "Thinking any mixture, such as seawater, is a formulation.",
+        "remember": "A formulation is a mixture designed as a useful product, made by mixing components in carefully measured quantities. Examples include paints, medicines, fuels, alloys, fertilisers and foods."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-rf-value-typed",
+      "conceptId": "chem-y8-chemical-analysis-concept-rf-value",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "typed_short",
+      "prompt": "In a chromatogram, a spot moved 3.0 cm from the baseline and the solvent front moved 7.5 cm. Calculate the Rf value (Rf = distance moved by substance ÷ distance moved by solvent).",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "0.4",
+          "0.40",
+          ".4",
+          "0.4 (no units)",
+          "Rf = 0.4",
+          "Rf = 0.40",
+          "2/5"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Rf = 3.0 ÷ 7.5 = 0.40. An Rf value has no units and is always less than 1.",
+        "steps": [
+          "Rf = 3.0 ÷ 7.5 = 0.40. An Rf value has no units and is always less than 1."
+        ],
+        "commonError": "Dividing the solvent distance by the spot distance (giving 2.5).",
+        "remember": "Rf = 3.0 ÷ 7.5 = 0.40. An Rf value has no units and is always less than 1."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-chromatography-phases-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-chromatography-phases",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "In paper chromatography, what are the mobile phase and the stationary phase?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "The mobile phase is the paper; the stationary phase is the solvent.",
+        "The mobile phase is the solvent; the stationary phase is the paper.",
+        "The mobile phase is the ink spot; the stationary phase is the beaker.",
+        "Both phases are the solvent."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The mobile phase is the solvent; the stationary phase is the paper."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The solvent moves through the paper (mobile phase); the paper does not move (stationary phase). Separation depends on how substances are distributed between the two phases.",
+        "steps": [
+          "The solvent moves through the paper (mobile phase); the paper does not move (stationary phase). Separation depends on how substances are distributed between the two phases."
+        ],
+        "commonError": "Swapping the mobile and stationary phases.",
+        "remember": "The solvent moves through the paper (mobile phase); the paper does not move (stationary phase). Separation depends on how substances are distributed between the two phases."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-hydrogen-test-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-hydrogen-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "How do you test a gas to show that it is hydrogen?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Insert a glowing splint: it relights.",
+        "Hold a burning splint at the mouth of the test tube: hydrogen burns with a squeaky pop.",
+        "Bubble the gas through limewater: it turns milky.",
+        "Hold damp litmus paper in the gas: it is bleached white."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Hold a burning splint at the mouth of the test tube: hydrogen burns with a squeaky pop."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Hydrogen: a burning splint gives a squeaky pop. (Oxygen relights a glowing splint; carbon dioxide turns limewater milky; chlorine bleaches damp litmus paper.)",
+        "steps": [
+          "Hydrogen: a burning splint gives a squeaky pop. (Oxygen relights a glowing splint; carbon dioxide turns limewater milky; chlorine bleaches damp litmus paper.)"
+        ],
+        "commonError": "Mixing up the burning-splint test for hydrogen with the glowing-splint test for oxygen.",
+        "remember": "Hydrogen: a burning splint gives a squeaky pop. (Oxygen relights a glowing splint; carbon dioxide turns limewater milky; chlorine bleaches damp litmus paper.)"
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-oxygen-test-typed",
+      "conceptId": "chem-y8-chemical-analysis-concept-oxygen-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "typed_short",
+      "prompt": "A glowing splint is put into a test tube of gas and the splint relights. Which gas is present?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "oxygen",
+          "oxygen gas",
+          "O2",
+          "O₂"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Oxygen relights a glowing splint.",
+        "steps": [
+          "Oxygen relights a glowing splint."
+        ],
+        "commonError": "Answering hydrogen, which gives a squeaky pop with a burning splint.",
+        "remember": "Oxygen relights a glowing splint."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-carbon-dioxide-test-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-carbon-dioxide-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "What happens when carbon dioxide is bubbled through limewater?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "The limewater turns blue.",
+        "The limewater relights a glowing splint.",
+        "The limewater makes a squeaky pop.",
+        "The limewater turns milky (cloudy)."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The limewater turns milky (cloudy)."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Carbon dioxide turns limewater milky (cloudy) because a white solid forms.",
+        "steps": [
+          "Carbon dioxide turns limewater milky (cloudy) because a white solid forms."
+        ],
+        "commonError": "Confusing the limewater test with the splint tests.",
+        "remember": "Carbon dioxide turns limewater milky (cloudy) because a white solid forms."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-chlorine-test-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-chlorine-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "What is the test for chlorine gas?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Bubble it through limewater: it turns milky.",
+        "Put damp litmus paper into the gas: it is bleached and turns white.",
+        "Hold a burning splint near it: it gives a squeaky pop.",
+        "Put a glowing splint in it: the splint relights."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Put damp litmus paper into the gas: it is bleached and turns white."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Chlorine bleaches damp litmus paper, turning it white.",
+        "steps": [
+          "Chlorine bleaches damp litmus paper, turning it white."
+        ],
+        "commonError": "Thinking chlorine is tested with limewater.",
+        "remember": "Chlorine bleaches damp litmus paper, turning it white."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-flame-test-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-flame-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "A compound gives a lilac flame in a flame test. Which metal ion does it contain?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Sodium.",
+        "Lithium.",
+        "Potassium.",
+        "Copper."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Potassium."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Flame test colours: lithium crimson, sodium yellow, potassium lilac, calcium orange-red, copper green.",
+        "steps": [
+          "Flame test colours: lithium crimson, sodium yellow, potassium lilac, calcium orange-red, copper green."
+        ],
+        "commonError": "Confusing potassium (lilac) with lithium (crimson).",
+        "remember": "Flame test colours: lithium crimson, sodium yellow, potassium lilac, calcium orange-red, copper green."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-hydroxide-precipitate-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-hydroxide-precipitate",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Sodium hydroxide solution is added to a solution of an unknown compound and a BLUE precipitate forms. Which metal ion is present?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Iron(II).",
+        "Copper(II).",
+        "Iron(III).",
+        "Calcium."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Copper(II)."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "With sodium hydroxide: copper(II) gives a blue precipitate, iron(II) green, iron(III) brown; aluminium, calcium and magnesium give white precipitates.",
+        "steps": [
+          "With sodium hydroxide: copper(II) gives a blue precipitate, iron(II) green, iron(III) brown; aluminium, calcium and magnesium give white precipitates."
+        ],
+        "commonError": "Mixing up the copper(II) and iron precipitate colours.",
+        "remember": "With sodium hydroxide: copper(II) gives a blue precipitate, iron(II) green, iron(III) brown; aluminium, calcium and magnesium give white precipitates."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-halide-test-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-halide-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Dilute nitric acid and silver nitrate solution are added to a solution. A WHITE precipitate forms. Which ion is present?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Bromide ions.",
+        "Iodide ions.",
+        "Sulfate ions.",
+        "Chloride ions."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Chloride ions."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "With silver nitrate (and dilute nitric acid): chloride gives a white precipitate, bromide cream and iodide yellow.",
+        "steps": [
+          "With silver nitrate (and dilute nitric acid): chloride gives a white precipitate, bromide cream and iodide yellow."
+        ],
+        "commonError": "Confusing the chloride (white) and iodide (yellow) precipitates.",
+        "remember": "With silver nitrate (and dilute nitric acid): chloride gives a white precipitate, bromide cream and iodide yellow."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-sulfate-test-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-sulfate-test",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Which test shows that a solution contains sulfate ions?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Add dilute hydrochloric acid and barium chloride solution: a white precipitate forms.",
+        "Add silver nitrate solution: a yellow precipitate forms.",
+        "Add sodium hydroxide solution: a blue precipitate forms.",
+        "Carry out a flame test: a green flame is seen."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Add dilute hydrochloric acid and barium chloride solution: a white precipitate forms."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Sulfate ions give a white precipitate with barium chloride solution in the presence of dilute hydrochloric acid.",
+        "steps": [
+          "Sulfate ions give a white precipitate with barium chloride solution in the presence of dilute hydrochloric acid."
+        ],
+        "commonError": "Using the silver nitrate halide test for sulfate.",
+        "remember": "Sulfate ions give a white precipitate with barium chloride solution in the presence of dilute hydrochloric acid."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-fractional-distillation-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-fractional-distillation",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Which method is used to separate a mixture of two liquids that have different boiling points, such as ethanol and water?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Filtration.",
+        "Crystallisation.",
+        "Paper chromatography.",
+        "Fractional distillation."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Fractional distillation."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Fractional distillation separates a mixture of liquids with different boiling points: each liquid is collected as it boils off at its own temperature.",
+        "steps": [
+          "Fractional distillation separates a mixture of liquids with different boiling points: each liquid is collected as it boils off at its own temperature."
+        ],
+        "commonError": "Choosing filtration, which only separates insoluble solids from liquids.",
+        "remember": "Fractional distillation separates a mixture of liquids with different boiling points: each liquid is collected as it boils off at its own temperature."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-instrumental-methods-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-instrumental-methods",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Compared with simple chemical tests, what are the advantages of instrumental methods of analysis?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "They are accurate, sensitive and rapid.",
+        "They never need any equipment.",
+        "They always cost less than a test tube test.",
+        "They change the substance into a new compound."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "They are accurate, sensitive and rapid."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Instrumental methods (for example flame emission spectroscopy) are accurate, sensitive and rapid, and can detect very small amounts.",
+        "steps": [
+          "Instrumental methods (for example flame emission spectroscopy) are accurate, sensitive and rapid, and can detect very small amounts."
+        ],
+        "commonError": "Thinking instrumental methods are cheaper or need no equipment.",
+        "remember": "Instrumental methods (for example flame emission spectroscopy) are accurate, sensitive and rapid, and can detect very small amounts."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-flame-emission-spectroscopy-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-flame-emission-spectroscopy",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "What is flame emission spectroscopy used for?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Measuring the pH of an acid.",
+        "Separating coloured inks on paper.",
+        "Testing whether a gas is hydrogen.",
+        "Analysing which metal ions are in a solution, using the light they give out in a flame."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Analysing which metal ions are in a solution, using the light they give out in a flame."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Flame emission spectroscopy is an instrumental method: a sample is put in a flame and the light given out is analysed to identify metal ions, even in mixtures.",
+        "steps": [
+          "Flame emission spectroscopy is an instrumental method: a sample is put in a flame and the light given out is analysed to identify metal ions, even in mixtures."
+        ],
+        "commonError": "Confusing it with chromatography or pH measurement.",
+        "remember": "Flame emission spectroscopy is an instrumental method: a sample is put in a flame and the light given out is analysed to identify metal ions, even in mixtures."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-mixture-definition-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-mixture-definition",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "What is a mixture?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Two or more elements chemically joined in fixed proportions.",
+        "A single element containing only one type of atom.",
+        "Two or more substances that are not chemically combined.",
+        "A substance with a fixed melting point."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Two or more substances that are not chemically combined."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A mixture contains two or more substances (elements or compounds) that are not chemically combined, so it can be separated by physical methods.",
+        "steps": [
+          "A mixture contains two or more substances (elements or compounds) that are not chemically combined, so it can be separated by physical methods."
+        ],
+        "commonError": "Confusing a mixture with a compound, where the elements are chemically combined.",
+        "remember": "A mixture contains two or more substances (elements or compounds) that are not chemically combined, so it can be separated by physical methods."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-sterilising-water-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-sterilising-water",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "After filtering, drinking water in the UK is sterilised. What is the purpose of sterilising, and which agent can be used?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "To remove dissolved salts, using filter paper.",
+        "To kill microbes, using chlorine, ozone or ultraviolet light.",
+        "To make the water chemically pure, using limewater.",
+        "To change its pH, using universal indicator."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "To kill microbes, using chlorine, ozone or ultraviolet light."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Sterilising kills harmful microbes. Sterilising agents for potable water include chlorine, ozone or ultraviolet light.",
+        "steps": [
+          "Sterilising kills harmful microbes. Sterilising agents for potable water include chlorine, ozone or ultraviolet light."
+        ],
+        "commonError": "Thinking sterilising removes dissolved substances.",
+        "remember": "Sterilising kills harmful microbes. Sterilising agents for potable water include chlorine, ozone or ultraviolet light."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-chromatography-baseline-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-chromatography-baseline",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "In a paper chromatography practical, why is the start line drawn in pencil and placed above the level of the solvent?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Pencil makes the spots move faster up the paper.",
+        "The line must be below the solvent so the spots dissolve quickly.",
+        "Pencil reacts with the inks to show their colours.",
+        "Pencil does not dissolve and move with the solvent, and keeping the spots above the solvent stops them dissolving into the solvent in the beaker."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Pencil does not dissolve and move with the solvent, and keeping the spots above the solvent stops them dissolving into the solvent in the beaker."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Ink would dissolve and run, so the baseline is drawn in pencil. If the spots were below the solvent level they would dissolve into the solvent instead of moving up the paper.",
+        "steps": [
+          "Ink would dissolve and run, so the baseline is drawn in pencil. If the spots were below the solvent level they would dissolve into the solvent instead of moving up the paper."
+        ],
+        "commonError": "Putting the baseline below the solvent level.",
+        "remember": "Ink would dissolve and run, so the baseline is drawn in pencil. If the spots were below the solvent level they would dissolve into the solvent instead of moving up the paper."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-chemical-analysis-desalination-energy-mc",
+      "conceptId": "chem-y8-chemical-analysis-concept-desalination-energy",
+      "topicId": "chem-y8-chemical-analysis",
+      "topic": "Chemical analysis, separation and interpreting evidence",
+      "format": "mc_single",
+      "prompt": "Why is most drinking water in the UK NOT made by desalination of sea water?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Sea water cannot be made safe to drink by any method.",
+        "Desalination makes water radioactive.",
+        "Desalination only works on water that is already pure.",
+        "Desalination (by distillation or reverse osmosis) needs large amounts of energy, and the UK has plenty of fresh rainwater in lakes, rivers and the ground."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Desalination (by distillation or reverse osmosis) needs large amounts of energy, and the UK has plenty of fresh rainwater in lakes, rivers and the ground."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Desalination is used where fresh water is limited. It needs large amounts of energy, so in the UK fresh water is filtered and sterilised instead.",
+        "steps": [
+          "Desalination is used where fresh water is limited. It needs large amounts of energy, so in the UK fresh water is filtered and sterilised instead."
+        ],
+        "commonError": "Thinking sea water can never be made drinkable.",
+        "remember": "Desalination is used where fresh water is limited. It needs large amounts of energy, so in the UK fresh water is filtered and sterilised instead."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
     }
   ],
-  "enabled": 35,
+  "enabled": 54,
   "preview": 0,
   "disabled": 0,
   "formats": {
-    "mc_single": 8,
-    "typed_short": 8,
+    "mc_single": 25,
+    "typed_short": 10,
     "mark_points": 16,
     "matching": 2,
     "extended_response": 1
