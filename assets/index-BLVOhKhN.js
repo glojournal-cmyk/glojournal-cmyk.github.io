@@ -14,7 +14,7 @@ import {applyRecoveryReceipts, saveRecoveryReceipt} from "./recovery-receipt-202
 import {curriculumRank,curriculumTopics,curriculumFrontier,curriculumAssignment,curriculumHref,creditCurriculumAttempt} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-20261018.js?v=20261023-mastery-count20-v1";
 import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b";
-import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261206-assignment-freeze1";
+import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1";
 import {currentDailyRecoveryReservations} from "./recovery-cross-plan-reservations-20261206.js";
 import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js";
 import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js";
@@ -1312,7 +1312,7 @@ function buildAdaptiveDaily(state) {
     // next pass then treats a saved 10/10 as a brand-new task.
     if(!dailyCatalogReady())return Array.isArray(state.daily)?state.daily:[];
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1513,6 +1513,13 @@ function compactDailyTasks(daily) {
       ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
       ...(task.dailyV3===true&&task.masteryCheck===true?{masteryCheck:true}:{}),
+      // Keep immutable Standard B slot and released Science identity in the
+      // dated history; never recreate an assignment from answer evidence.
+      ...(task.dailyV3===true&&task.scienceStandardB===true&&typeof task.scienceReleaseId==='string'?{scienceStandardB:true,scienceReleaseId:task.scienceReleaseId}:{}),
+      ...(task.dailyV3===true&&task.approvedReuse===true?{approvedReuse:true}:{}),
+      ...(task.dailyV3===true&&task.id==='y8-standard-b'&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===10?{
+        approvedSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))
+      }:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
         approvedConceptByQuestion:Object.fromEntries(Object.entries(task.approvedConceptByQuestion||{})

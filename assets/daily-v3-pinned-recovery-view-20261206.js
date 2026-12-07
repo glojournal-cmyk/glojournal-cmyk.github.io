@@ -2,7 +2,8 @@
 // production marker but not the legacy Quiz's adaptive filler, draft or XP.
 import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-recovery-route-20261206.js';
 import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js';
-import {reconcilePinnedV3RecoveryHistory} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js';
 import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
 import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js';
 import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
@@ -46,6 +47,15 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     const links=pinnedV3RecoveryLinks({state:store.getState(),date,today:today(),taskId,storage:localStorage});
     const section=links.eligible&&links.sections.find(part=>part.subject===subject&&'?'+part.href.split('?')[1]===search);
     if(!section){setError(links.reason||'invalid-recovery-route');return}
+    const current=store.getState(),historical=current.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
+    if(historical?.scienceStandardB===true){
+     const proof=scorePinnedV3Recovery({state:current,date,today:today(),taskId,storage:localStorage});
+     if(!proof.eligible)throw Error(proof.reason||'invalid science recovery plan');
+     const result=await loadScienceStandardBRecovery({task:historical,date,items:proof.record.allocation.items});
+     if(!alive)return;
+     if(result.issue||!result.items.length)throw Error(result.issue||'science bank unavailable');
+     setBank(result.items.map(q=>({...q,preview:false,formal:true})));return;
+    }
     const data=await readTopic(section.topicId);if(!alive)return;
     const questions=questionsForTopic(data,{includePreview:false});
     if(!Array.isArray(questions))throw Error('bank unavailable');
@@ -67,7 +77,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
   lock.current=true;setBusy(true);setError('');
   try{
    const args={store,storage:localStorage,date,today:today(),taskId,subject,search,
-    questionId:q.id,answer:value,now:new Date().toISOString(),markQuestion,
+    questionId:q.id,slotId:q.slotId||q.id,answer:value,now:new Date().toISOString(),markQuestion,
     saveFirstAnswer:saveFirstPinnedRecoveryAnswer,mergeEvidence:mergeMarkedEvidence};
    const result=vocab?await submitV3VocabRecovery({...args,pool:bank}):await submitPinnedV3Recovery({...args,questions:bank});
    if(!mounted.current)return;
@@ -95,7 +105,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
    (stimulus.image&&!diagram))return card([header,h('p',{role:'alert',children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
  const diagramKey=q.id+'|'+diagram,diagramReady=!diagram||loadedDiagram===diagramKey;
  const controlsDisabled=busy||!diagramReady;
- return card([header,hs('div',{'data-question-id':q.id,children:[
+ return card([header,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId||q.id,children:[
   h('p',{children:(vocab?session.pin?.purpose:q._v3RecoveryPurpose)==='extra-practice'?'Extra practice':'Missing credit'}),
   h('p',{children:(vocab?session.remainingItems.length:session.required)+' questions remaining in this section'}),
   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,

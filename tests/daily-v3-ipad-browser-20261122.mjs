@@ -109,16 +109,59 @@ async function completeVocabFromHome(browser,subject,events){
    assert.equal(words.filter(q=>q._dailyYear9).length,10);
    assert.equal(words.filter(q=>q._dailyYear8&&!q._dailyYear9).length,20);
    assert.equal(new Set(words.map(q=>q._vocabConcept)).size,30);
-   await page.getByRole('button',{name:'Submit',exact:true}).tap();
-   await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+   const submit=page.getByRole('button',{name:'Submit',exact:true});
+   await submit.scrollIntoViewIfNeeded();
+   // Capture the actual vocabulary page, not the unrelated Home page from
+   // the outer browser runner, if the native touch activation fails.
+   await page.evaluate(()=>{
+     window.__blankSubmitEvents=[];
+     for(const type of ['touchstart','touchend','pointerdown','pointerup','click','submit'])
+       document.addEventListener(type,e=>{const b=e.target.closest?.('button,form');window.__blankSubmitEvents.push({type,target:b?.textContent?.trim().slice(0,100),x:e.clientX,y:e.clientY,pointerType:e.pointerType,pointerId:e.pointerId,isPrimary:e.isPrimary,detail:e.detail,hasForm:!!b?.form,sameButton:b===window.__originalBlankButton,touches:e.changedTouches?Array.from(e.changedTouches).map(t=>({id:t.identifier,x:t.clientX,y:t.clientY})):null,prevented:e.defaultPrevented})},true);
+   });
+   // Reproduce a layout shift during touch activation, rather than retrying
+   // with a mouse click. The original button must still handle the tap.
+   if(subject==='latin')await submit.evaluate(button=>{
+     button.addEventListener('pointerdown',()=>{button.style.transform='translateY(-100px)'},{once:true});
+   });
+   const blankState=subject=>page.evaluate(subject=>{
+     const s=window.__luxStore.getState();
+     return {progress:s.daily.find(t=>t.id===subject+'-vocab')?.progress,attempts:(s.formalAttemptLog||[]).length,xp:s.xp,mp:s.mp};
+   },subject);
+   const beforeBlank=await blankState(subject);
+   // The question and editor must survive native touch activation, even
+   // if background catalog hydration rerenders the parent route.
+   await submit.evaluate(button=>{
+     window.__originalBlankButton=button;
+     window.__originalBlankEditor=button.form?.querySelector('textarea,input:not([type=hidden])');
+   });
+   try{
+     await submit.tap();
+     await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+     assert.deepEqual(await blankState(subject),beforeBlank,'blank touch must never mark or award credit');
+     assert.equal(await submit.evaluate(button=>button===window.__originalBlankButton&&button.form?.querySelector('textarea,input:not([type=hidden])')===window.__originalBlankEditor),true,'touch must not remount the frozen vocabulary editor');
+     if(subject==='latin')await submit.evaluate(button=>{button.style.transform=''});
+   }catch(error){
+     const diagnostic=await page.evaluate(()=>({url:location.href,text:document.body.innerText.slice(0,5000),events:window.__blankSubmitEvents,editor:[...document.querySelectorAll('main textarea,main input:not([type=hidden])')].map(e=>({value:e.value,disabled:e.disabled})),buttons:[...document.querySelectorAll('button')].filter(e=>e.textContent.trim()==='Submit').map(e=>{const r=e.getBoundingClientRect();return {disabled:e.disabled,rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300)}})})).catch(()=>null);
+     console.error('VOCAB_BLANK_TOUCH_FAILURE',JSON.stringify({subject,diagnostic}));
+     await page.screenshot({path:path.join(out,'blank-submit-'+subject+'-failure.png'),fullPage:true}).catch(()=>{});
+     throw error;
+   }
    assert.equal(await card.getAttribute('data-question-id'),words[0].id);
    for(const [index,word] of words.entries()){
      assert.equal(await card.getAttribute('data-question-id'),word.id);
      assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
      assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
      assert.equal(await page.getByText(/Question.*· step \d/).count(),0);
-     await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(word.answer.accepted[0]);
-     await page.getByRole('button',{name:'Submit',exact:true}).click();
+     const editor=card.locator('textarea:visible,input:not([type=hidden]):visible').first();
+     if(index===0)await editor.evaluate(el=>{window.__firstTypedEditor=el;});
+     await editor.fill(word.answer.accepted[0]);
+     if(index===0){
+       assert.equal(await editor.inputValue(),word.answer.accepted[0],'first typed answer must survive editor focus and layout');
+       assert.equal(await editor.evaluate(el=>el===window.__firstTypedEditor),true,'typing must not remount the frozen editor');
+       await page.getByRole('button',{name:'Submit',exact:true}).tap();
+       await card.getByText(/^(Well done!|Correct — watch the accents\.)$/).waitFor();
+       await page.waitForFunction(subject=>window.__luxStore.getState().daily.find(t=>t.id===subject+'-vocab')?.progress===1,subject);
+     }else await page.getByRole('button',{name:'Submit',exact:true}).click();
      await page.getByRole('button',{name:'Submit',exact:true}).waitFor();
      assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
      assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);

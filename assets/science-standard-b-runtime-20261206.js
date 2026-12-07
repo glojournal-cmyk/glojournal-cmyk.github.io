@@ -1,5 +1,6 @@
 // Science Standard B integration. No ordinary-practice fallback and no storage writes.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
+import {validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 import {standardRotationContext,rankStandardGroups,STANDARD_REVISIT_DAYS} from './daily-v3-standard-rotation-20261205.js';
 
 export function scienceStandardGroups(entry,state,entries,quota=10,reserved=new Set()){
@@ -82,7 +83,7 @@ export function reuseReleasedScienceGroups(entries,state,quota=10,reserved=new S
 }
 const fail=issue=>({applicable:true,items:[],required:10,issue});
 const sha=async q=>Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(q))))).map(n=>n.toString(16).padStart(2,'0')).join('');
-export async function loadScienceStandardBOverlay({dailyLocked,taskId,assignment,subject,year,topicId,day,recovery=false}={},entries=RELEASED_SCIENCE_STANDARD_B){
+export async function loadScienceStandardBOverlay({dailyLocked,taskId,assignment,subject,year,topicId,day,recovery=false,ordinarySlots=false}={},entries=RELEASED_SCIENCE_STANDARD_B){
   if(assignment?.scienceStandardB!==true)return {applicable:false,items:[],required:0,issue:null};
   if(dailyLocked!==true||taskId!=='y8-standard-b'||recovery||assignment.id!==taskId||
      assignment.dailyV3!==true||assignment.supplyBlocked===true||assignment.planDate!==day||
@@ -93,8 +94,40 @@ export async function loadScienceStandardBOverlay({dailyLocked,taskId,assignment
     x.topicId===topicId&&x.subject===subject&&x.releaseId===assignment.scienceReleaseId);
   if(!e)return fail('science-release-not-authorised');
   const ids=assignment.approvedQuestionIds,concepts=assignment.approvedConceptByQuestion||{};
-  if(!Array.isArray(ids)||ids.length!==10||new Set(ids).size!==10||Object.keys(concepts).length!==10||
+  const fixed=ordinarySlots===true&&assignment.approvedSlotVersion===1;
+  if(assignment.approvedSlotVersion!=null&&!fixed)return fail('invalid-science-slot-route');
+  if(fixed){
+    // Only actual published release entries, never a caller-provided candidate
+    // manifest, can supply a repeated-slot session.
+    if(entries!==RELEASED_SCIENCE_STANDARD_B||!validateApprovedDailySlots({entry:e,slots:assignment.approvedSlots,target:10}))return fail('invalid-science-slot-assignment');
+    const projected=[...new Set(assignment.approvedSlots.map(q=>q.questionId))];
+    if(!Array.isArray(ids)||JSON.stringify(ids)!==JSON.stringify(projected)||Object.keys(concepts).length!==ids.length||
+       assignment.approvedSlots.some(q=>concepts[q.questionId]!==q.conceptId))return fail('invalid-science-slot-projection');
+  }else if(!Array.isArray(ids)||ids.length!==10||new Set(ids).size!==10||Object.keys(concepts).length!==10||
     new Set(ids.map(id=>concepts[id])).size!==10)return fail('invalid-science-pinned-ids');
+  return verifySciencePayloads(e,ids,concepts,{allowFamilyRepeat:fixed});
+}
+// Recovery receives an already verified dated ledger allocation, not URL IDs.
+// Match the original release and re-check every runtime/source hash.
+export async function loadScienceStandardBRecovery({task,date,items}={}){
+ if(task?.id!=='y8-standard-b'||task.dailyV3!==true||task.planDate!==date||
+    task.scienceStandardB!==true||task.supplyBlocked===true||Number(task.assignedYear)!==9||Number(task.target)!==10||
+    !Array.isArray(items)||!items.length)return fail('invalid-science-recovery-assignment');
+ const e=RELEASED_SCIENCE_STANDARD_B.find(x=>x.scienceStandardB===true&&x.academicQA==='approved'&&x.taughtVerified===true&&
+    x.topicId===task.assignedTopic&&x.subject===task.assignedSubject&&x.releaseId===task.scienceReleaseId);
+ if(!e)return fail('science-release-not-authorised');
+ const pins=new Map();
+ for(const q of items){
+  if(q?.subject!==e.subject||Number(q.year)!==9||q.topicId!==e.topicId||
+     !['missing-credit','extra-practice'].includes(q.purpose)||
+     !e.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId))||
+     (pins.has(q.questionId)&&pins.get(q.questionId)!==q.conceptId))return fail('invalid-science-recovery-pin');
+  pins.set(q.questionId,q.conceptId);
+ }
+ return verifySciencePayloads(e,[...pins.keys()],Object.fromEntries(pins),{allowFamilyRepeat:true});
+}
+async function verifySciencePayloads(e,ids,concepts,{allowFamilyRepeat=false}={}){
+ const {topicId,subject}=e;
   try{
     const [{SCIENCE_STANDARD_B_INDEX:index},{SCIENCE_STANDARD_B_PAYLOADS:payloads}]=await Promise.all([
       import('./science-standard-b-candidate-index-20261206.js'),
@@ -110,7 +143,7 @@ export async function loadScienceStandardBOverlay({dailyLocked,taskId,assignment
         q.status!=='enabled'||q.formal===false||await sha(q)!==row.runtimePayloadSHA256)
         return fail('science-payload-mismatch');
       const family=g.sessionFamily||g.conceptId;
-      if(families.has(family))return fail('science-semantic-repeat');
+      if(!allowFamilyRepeat&&families.has(family))return fail('science-semantic-repeat');
       families.add(family);chosen.push(q);
     }
     return {applicable:true,items:chosen,required:10,issue:null};
