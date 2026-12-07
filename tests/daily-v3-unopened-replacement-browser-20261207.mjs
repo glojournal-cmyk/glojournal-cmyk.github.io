@@ -140,6 +140,95 @@ try{
    const end=await snapshot(page);
    assert.deepEqual(end,after,'preparing or opening questions cannot award credit or change today');
    console.log('UNOPENED_V3_TASK_OPEN_MATRIX '+JSON.stringify({engine:engine.name(),outcomes}));
+   // Complete the actual prepared plans through the real question UI.
+   // Use only the released bank's accepted answer (no direct store marks).
+   assert.equal(outcomes.filter(t=>t.passed).length,11);
+   const completed=[];
+   for(const task of row.tasks){
+    const vocab=task.id.endsWith('-vocab'),maths=task.id==='maths-daily';
+    await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);await openRecovery(page);
+    const item=page.locator('#lux-recovery-quests .lux-recovery-item').nth(row.tasks.findIndex(t=>t.id===task.id));
+    let routes;
+    if(vocab||maths){
+     await item.getByRole('button',{name:/^Prepare or continue .+ Recovery$/}).tap();
+     await page.waitForURL(u=>u.searchParams.get('v3recovery')==='1',{timeout:30000});
+     routes=[page.url()];
+    }else{
+     routes=(await item.getByRole('link',{name:/^Continue .+ Recovery/}).evaluateAll(els=>els.map(e=>e.getAttribute('href')))).map(h=>new URL(h,origin).href);
+     assert.equal(routes.length,task.id==='languages-standard'?2:1);
+    }
+    let submitted=0;
+    for(const route of routes){
+     await page.goto(route,{waitUntil:'networkidle'});
+     const subject=new URL(route).pathname.split('/')[2];
+     const card=()=>maths?page.locator('#questions article:visible'):page.locator('.lux-practice-view [data-question-id]');
+     await card().first().waitFor({state:'visible',timeout:45000});
+     const fixture=await page.evaluate(async({date,task,subject,vocab,maths})=>{
+      if(maths){
+       const p=JSON.parse(localStorage.getItem('lux-v3-maths-recovery-plans-v1'))[date];
+       return [...p.assignment.map(([questionId,key])=>({questionId,answer:key})),...p.extra.map(q=>({questionId:q.questionId,answer:q.key}))];
+      }
+      if(vocab){
+       const p=JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1'))[date+'|'+subject];
+       const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js');
+       const bank=await loadV3VocabRecoveryPool(subject,date);
+       const map=new Map(bank.map(x=>[x.questionId,x.question]));
+       return p.items.map(q=>({questionId:q.questionId,slotId:q.slotId||q.questionId,answer:map.get(q.questionId)?.answer?.accepted?.[0],format:map.get(q.questionId)?.format}));
+      }
+      const keys=['lux-v3-pinned-recovery-plans-v1','lux-v3-practice-recovery-plans-v1'];
+      const plan=keys.map(k=>JSON.parse(localStorage.getItem(k)||'{}')[date+'|'+task.id]).find(Boolean);
+      const items=plan.allocation.items.filter(q=>q.subject===subject);
+      let bank;
+      if(task.scienceStandardB){
+       const {SCIENCE_STANDARD_B_PAYLOADS}=await import('/assets/science-standard-b-candidate-payloads-20261206.js');
+       bank=new Map(items.map(q=>[q.questionId,SCIENCE_STANDARD_B_PAYLOADS[q.questionId]]));
+      }else{
+       const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+       bank=new Map(questionsForTopic(await readTopic(items[0].topicId),{includePreview:false}).map(q=>[q.id,q]));
+      }
+      return items.map(q=>{
+       const item=bank.get(q.questionId),a=item?.answer;
+       return {questionId:q.questionId,slotId:q.slotId||q.questionId,format:item?.format,answer:a?.accepted?.[0]??(a?.mode==='numeric'?(a.modelAnswer||String(a.value)):undefined)};
+      });
+     },{date,task,subject,vocab,maths});
+     for(let i=0;i<fixture.length;i++){
+      const q=fixture[i];await card().first().waitFor({state:'visible',timeout:30000});
+      assert.equal(await card().getAttribute(maths?'data-question':'data-question-id'),q.questionId,task.id+' question '+i);
+      assert.ok(typeof q.answer==='string'&&q.answer.trim(),task.id+' approved answer '+q.questionId);
+      if(maths){
+       await card().locator('[data-choice="'+q.answer+'"]').tap();
+       await card().getByText('Correct. First answer saved.',{exact:true}).waitFor({state:'visible',timeout:30000});
+      }else{
+       if(q.format==='mc_single')await card().getByRole('button',{name:q.answer,exact:true}).tap();
+       else{await page.getByLabel('Your answer',{exact:true}).fill(q.answer);await page.getByRole('button',{name:'Check answer',exact:true}).tap();}
+       await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+      }
+      submitted++;
+      if(submitted===3){
+       await page.close();page=await context.newPage();await setup(page);await page.goto(route,{waitUntil:'networkidle'});
+      }else{
+       await page.getByRole('button',{name:maths?'Continue':submitted===task.target+5?'View result':'Continue',exact:true}).tap();
+      }
+     }
+    }
+    assert.equal(submitted,task.target+5);
+    await page.getByText('Recovery completed · credited to '+date,{exact:true}).waitFor({state:'visible',timeout:30000});
+    await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+    await page.waitForFunction(({date,id})=>window.__luxStore.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===id)?.v3RecoveryCompleted===true,{date,id:task.id},{timeout:30000});
+    const current=await snapshot(page),finished=current.row.tasks.find(t=>t.id===task.id);
+    assert.equal(finished.progress,task.target);assert.equal(finished.done,true);assert.equal(finished.v3RecoveryExtraSubmitted,5);
+    assert.deepEqual(current.daily,baseline.daily);assert.equal(current.xp,baseline.xp);assert.equal(current.mp,baseline.mp);
+    completed.push({id:task.id,submitted,credited:finished.progress});
+    console.log('UNOPENED_V3_TASK_COMPLETED '+JSON.stringify({engine:engine.name(),id:task.id,submitted,credited:finished.progress}));
+   }
+   await page.close();page=await context.newPage();await setup(page);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   await page.waitForFunction(date=>window.__luxStore.getState().dailyLog?.[date]?.complete===true,date,{timeout:30000});
+   const final=await snapshot(page);
+   assert.equal(final.row.done,11);assert.equal(final.row.total,11);assert.equal(final.row.recoveryFallback,true);
+   assert.equal(final.row.tasks.reduce((n,t)=>n+t.progress,0),175);
+   assert.equal(completed.reduce((n,t)=>n+t.submitted,0),230);
+   assert.deepEqual(final.daily,baseline.daily);assert.equal(final.xp,baseline.xp);assert.equal(final.mp,baseline.mp);
+   console.log('UNOPENED_V3_FULL_COMPLETION_PASS '+JSON.stringify({engine:engine.name(),completed,submitted:230,credited:175,reopened:true}));
    // Separate historical date, isolated browser only: simulate two stale
    // callers merging conflicting snapshots into the same IDB row.
    const race=await page.evaluate(async row=>{
