@@ -9,15 +9,23 @@ export const verifiedYear8MasteryConcepts=Object.freeze({
  'fr-y8-s02-weather-activities-and-opinions':{concepts:106,independent:106},
  'fr-y8-s03-home-family-and-descriptions':{concepts:79,independent:79},
  'fr-y8-s07-passe-compose':{concepts:61,independent:61},
- 'fr-y8-s25-classroom-objects':{concepts:59,independent:59},
- 'bio-y8-food-tests':{concepts:125,independent:58},
+ // 2026-12-07 batch 2 (Academic QA by Grok Bot): s25 re-registered at its verified
+ // family count after +9 TGS Y8 French "Vocabulary on school" nouns.
+ 'fr-y8-s25-classroom-objects':{concepts:25,independent:25},
+ // Food tests keeps the original raw-conceptId convention so it stays open
+ // (parent decision 2026-12-07). Manual family review: 24 verified families
+ // after +3 items; no sound 25th concept was found, none was invented.
+ 'bio-y8-food-tests':{concepts:128,independent:58},
  'chem-y8-working-scientifically':{concepts:28,independent:28},
  // 2026-12-07 Academic QA by Grok Bot: manual family review (one credit per
  // semantically independent concept) after adding source-checked items from
  // the TGS Y8 outline / TGS GCSE AQA 8461-8463 specs. Counts are verified families.
  'phys-y8-energy-stores-transfers':{concepts:25,independent:25},
  'phys-y8-circuits-current-voltage':{concepts:26,independent:26},
- 'chem-y8-formulae-valency':{concepts:25,independent:25}
+ 'chem-y8-formulae-valency':{concepts:25,independent:25},
+ 'chem-y8-chemical-analysis':{concepts:25,independent:25},
+ 'phys-y8-forces-newton-motion':{concepts:25,independent:25},
+ 'bio-y8-digestion-absorption':{concepts:25,independent:25}
 });
 // Seven Year 8 Chemistry and twelve Year 8 Physics topics still have only
 // nine independent concepts. Physics Energy stores now has nineteen after
@@ -33,7 +41,7 @@ export function canAssignVerifiedYear8Mastery(topicId){
  */
 export const verifiedYear8ScienceStandardConcepts=Object.freeze({
  "chem-y8-acids-indicators-ph":9,
- "chem-y8-chemical-analysis":9,
+ "chem-y8-chemical-analysis":25,
  "chem-y8-conservation-equations":9,
  "chem-y8-formulae-valency":25,
  "chem-y8-metals-reactions":9,
@@ -44,7 +52,7 @@ export const verifiedYear8ScienceStandardConcepts=Object.freeze({
  "phys-y8-colour-eye":9,
  "phys-y8-electromagnets":9,
  "phys-y8-energy-stores-transfers":25,
- "phys-y8-forces-newton-motion":9,
+ "phys-y8-forces-newton-motion":25,
  "phys-y8-light-reflection-refraction":9,
  "phys-y8-magnets-domains":9,
  "phys-y8-moments-levers":9,

@@ -1,5 +1,495 @@
 [
  {
+  "id": "bio-y8-digestion-absorption-bile-emulsifies-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-bile-emulsifies",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Bile emulsifies fat",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-bile-neutralises-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-bile-neutralises",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Bile is alkaline and neutralises stomach acid",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-levels-of-organisation-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-levels-of-organisation",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Levels of organisation: cell -> tissue -> organ -> organ system",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"The tissues and organs of the human digestive system\"; AQA 8461 4.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-glandular-tissue-typed",
+  "conceptId": "bio-y8-concept-digestion-absorption-glandular-tissue",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Glandular tissue",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"The tissues and organs of the human digestive system\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-epithelial-tissue-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-epithelial-tissue",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Epithelial tissue",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"The tissues and organs of the human digestive system\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-mechanical-chemical-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-mechanical-chemical",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Mechanical vs chemical digestion",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"how the digestive system digests food\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-digestion-definition-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-digestion-definition",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Digestion converts large insoluble molecules into small soluble ones for absorption",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-products-of-digestion-uses-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-products-of-digestion-uses",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Uses of the products of digestion",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-optimum-ph-mc",
+  "conceptId": "bio-y8-concept-digestion-absorption-optimum-ph",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Enzymes have an optimum pH",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1 (enzyme activity and pH; Required practical 5)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-digestion-absorption-rate-calculation-typed",
+  "conceptId": "bio-y8-concept-digestion-absorption-rate-calculation",
+  "topicId": "bio-y8-digestion-absorption",
+  "concept": "Rate of an enzyme reaction from time taken",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1 (\"carry out rate calculations\"; Required practical 5)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-food-tests-biuret-composition-mc",
+  "conceptId": "bio-y8-concept-food-tests-biuret-composition",
+  "topicId": "bio-y8-food-tests",
+  "concept": "Composition of Biuret reagent",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1 / Required practical 4 (\"Biuret reagent for protein\")",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-food-tests-sudan-iii-mc",
+  "conceptId": "bio-y8-concept-food-tests-sudan-iii",
+  "topicId": "bio-y8-food-tests",
+  "concept": "Sudan III test for lipids",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 Required practical 4 (\"qualitative reagents to test for a range of ... lipids\"; Sudan III is a standard lipid reagent not named in the spec)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "bio-y8-food-tests-glucose-reducing-sugar-mc",
+  "conceptId": "bio-y8-concept-food-tests-glucose-reducing-sugar",
+  "topicId": "bio-y8-food-tests",
+  "concept": "Glucose is a reducing sugar detected by Benedict's",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8461 4.2.2.1 / Required practical 4 (\"Benedict's test for sugars\")",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-pure-substance-meaning-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-pure-substance-meaning",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Pure substance: chemistry vs everyday meaning",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-formulation-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-formulation",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Formulations",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-rf-value-typed",
+  "conceptId": "chem-y8-chemical-analysis-concept-rf-value",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Rf value",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.1.3 (Rf = distance moved by substance / distance moved by solvent)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-chromatography-phases-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-chromatography-phases",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Mobile and stationary phases",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-hydrogen-test-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-hydrogen-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Test for hydrogen",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-oxygen-test-typed",
+  "conceptId": "chem-y8-chemical-analysis-concept-oxygen-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Test for oxygen",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.2.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-carbon-dioxide-test-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-carbon-dioxide-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Test for carbon dioxide",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.2.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-chlorine-test-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-chlorine-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Test for chlorine",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.2.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-flame-test-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-flame-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Flame tests for metal ions",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.3.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-hydroxide-precipitate-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-hydroxide-precipitate",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Metal hydroxide precipitates (sodium hydroxide test)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.3.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-halide-test-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-halide-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Halide test with silver nitrate",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.3.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-sulfate-test-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-sulfate-test",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Sulfate test with barium chloride",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.3.5",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-fractional-distillation-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-fractional-distillation",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Fractional distillation",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-instrumental-methods-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-instrumental-methods",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Advantages of instrumental methods",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.3.6",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-flame-emission-spectroscopy-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-flame-emission-spectroscopy",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Flame emission spectroscopy",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.3.7",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-mixture-definition-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-mixture-definition",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Mixture definition",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-sterilising-water-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-sterilising-water",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Sterilising drinking water",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.10.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-chromatography-baseline-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-chromatography-baseline",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Chromatography practical: pencil baseline above the solvent",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.8.1.3 (Required practical 6)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-chemical-analysis-desalination-energy-mc",
+  "conceptId": "chem-y8-chemical-analysis-concept-desalination-energy",
+  "topicId": "chem-y8-chemical-analysis",
+  "concept": "Desalination needs a lot of energy",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.10.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-atmosphere-composition-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-atmosphere-composition",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Composition of today's atmosphere",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-early-atmosphere-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-early-atmosphere",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Early atmosphere from volcanic activity",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-oxygen-from-photosynthesis-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-oxygen-from-photosynthesis",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Oxygen produced by algae and plants (photosynthesis)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-co2-locked-in-rocks-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-co2-locked-in-rocks",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Carbon dioxide locked up in sedimentary rocks and fossil fuels",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-greenhouse-mechanism-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-greenhouse-mechanism",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Mechanism of the greenhouse effect",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-methane-sources-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-methane-sources",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Human sources of methane",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.2.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-climate-change-effects-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-climate-change-effects",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Effects of global climate change",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.2.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-carbon-footprint-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-carbon-footprint",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Carbon footprint and reducing it",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.2.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-carbon-monoxide-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-carbon-monoxide",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Carbon monoxide as a pollutant from incomplete combustion",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.3.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-acid-rain-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-acid-rain",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Acid rain from sulfur dioxide and nitrogen oxides",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.9.3.1/4.9.3.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-life-cycle-assessment-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-life-cycle-assessment",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Life cycle assessment",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.10.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-weathering-erosion-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-weathering-erosion",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Weathering vs erosion",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"The rock cycle and the formation of igneous, sedimentary and metamorphic rocks\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-fossils-sedimentary-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-fossils-sedimentary",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Fossils are found in sedimentary rock",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"The rock cycle and the formation of igneous, sedimentary and metamorphic rocks\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-ore-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-ore",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Ores",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"Earth as a source of limited resources\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-reuse-vs-recycle-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-reuse-vs-recycle",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Reuse compared with recycling",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.10.2.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-crust-elements-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-crust-elements",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Most abundant elements in the Earth's crust",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: \"The composition of the Earth\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-earth-rocks-resources-phytomining-mc",
+  "conceptId": "chem-y8-earth-rocks-resources-concept-phytomining",
+  "topicId": "chem-y8-earth-rocks-resources",
+  "concept": "Phytomining as an alternative way to extract metals",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.10.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
   "id": "chem-y8-formulae-valency-hazard-flammable-mc",
   "conceptId": "chem-y8-formulae-valency-concept-hazard-flammable",
   "topicId": "chem-y8-formulae-valency",
@@ -226,6 +716,96 @@
   "concept": "Rounding to significant figures",
   "basis": "TGS GCSE spec (ahead of Y8)",
   "sourceRef": "AQA 8462 WS 4.6",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-une-regle",
+  "conceptId": "fr-y8-concept-vocab-une-regle-eca84f4865",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: une règle = ruler",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-un-tableau",
+  "conceptId": "fr-y8-concept-vocab-un-tableau-5285e9f16a",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: un tableau = board (the classroom board)",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-un-bureau",
+  "conceptId": "fr-y8-concept-vocab-un-bureau-6d7732f328",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: un bureau = desk",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-une-fenetre",
+  "conceptId": "fr-y8-concept-vocab-une-fenetre-2761e6859e",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: une fenêtre = window",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-une-feuille-de-papier",
+  "conceptId": "fr-y8-concept-vocab-une-feuille-de-papier-b2a74e10f4",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: une feuille de papier = sheet of paper",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-un-classeur",
+  "conceptId": "fr-y8-concept-vocab-un-classeur-80dbedca81",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: un classeur = ring binder / folder",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-un-dictionnaire",
+  "conceptId": "fr-y8-concept-vocab-un-dictionnaire-d8c8ee3088",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: un dictionnaire = dictionary",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-un-feutre",
+  "conceptId": "fr-y8-concept-vocab-un-feutre-57ec3f4973",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: un feutre = felt-tip pen",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "fr-y8-fill-25-20261207-un-surligneur",
+  "conceptId": "fr-y8-concept-vocab-un-surligneur-c310035d74",
+  "topicId": "fr-y8-s25-classroom-objects",
+  "concept": "Classroom noun: un surligneur = highlighter",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 French outline 2026-27, Spring–Summer \"Au collège\": \"Vocabulary on school\"",
   "reusedFrom": "",
   "reviewer": "Academic QA by Grok Bot"
  },
@@ -526,6 +1106,196 @@
   "concept": "Uses of energy resources (transport)",
   "basis": "TGS GCSE spec (ahead of Y8)",
   "sourceRef": "AQA 8463 4.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-contact-non-contact-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-contact-non-contact",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Contact vs non-contact forces",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-weight-equation-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-weight-equation",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Weight W = m g",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.1.3 (W = m g)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-centre-of-mass-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-centre-of-mass",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Centre of mass",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-free-body-diagram-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-free-body-diagram",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Free-body diagrams",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-work-done-equation-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-work-done-equation",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Work done W = F s",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.2 (W = F s)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-hookes-law-equation-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-hookes-law-equation",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Hooke's law F = k e",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.3 (F = k e)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-elastic-inelastic-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-elastic-inelastic",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Elastic vs inelastic deformation",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-limit-of-proportionality-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-limit-of-proportionality",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Limit of proportionality",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-f-equals-ma-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-f-equals-ma",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Newton's second law F = m a",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.6.2.2 (F = m a)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-terminal-velocity-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-terminal-velocity",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Terminal velocity",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.6.1.5",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-resistive-forces-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-resistive-forces",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Friction and air resistance act against motion (resistive forces)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-stopping-distance-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-stopping-distance",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Stopping distance = thinking distance + braking distance",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.6.3.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-reaction-time-factors-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-reaction-time-factors",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Factors affecting reaction time (thinking distance)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.6.3.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-braking-distance-factors-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-braking-distance-factors",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Factors affecting braking distance",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.6.3.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-momentum-equation-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-momentum-equation",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Momentum p = m v",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.7.1 (p = m v)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-conservation-of-momentum-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-conservation-of-momentum",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Conservation of momentum",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.7.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-perpendicular-resultant-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-perpendicular-resultant",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Resultant of two perpendicular forces (vector diagram)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.1.4 (vector diagrams)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-spring-extension-calc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-spring-extension",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Measuring extension in the spring practical",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.3 (Required practical 6)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-forces-newton-motion-crumple-zones-mc",
+  "conceptId": "phys-y8-forces-newton-motion-concept-crumple-zones",
+  "topicId": "phys-y8-forces-newton-motion",
+  "concept": "Safety features increase collision time to reduce force",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.5.7.3 (physics only)",
   "reusedFrom": "",
   "reviewer": "Academic QA by Grok Bot"
  }
