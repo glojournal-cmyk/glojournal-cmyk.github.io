@@ -1,0 +1,28 @@
+name: V3 unopened replacement candidate and live Standard B check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/daily-v3-unopened-replacement-20261207.test.mjs tests/daily-v3-recovery-coverage-matrix-20261206.test.mjs
+  live-standard-b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check published planner and fixed-slot player
+        run: |
+          curl -fsSL --retry 2 --max-time 45 'https://glojournal-cmyk.github.io/assets/index-BLVOhKhN.js?v=20261207-livecheck' -o /tmp/live-planner.js
+          grep -F 'ordinarySlotPilot:true' /tmp/live-planner.js
+          curl -fsSL --retry 2 --max-time 45 'https://glojournal-cmyk.github.io/assets/daily-approved-slot-view-20261206.js' -o /tmp/live-player.js
+          grep -F 'saveFirstApprovedDailySlot' /tmp/live-player.js
+          grep -F 'currentDailyRecoveryReservations' /tmp/live-player.js
+          sha256sum /tmp/live-planner.js /tmp/live-player.js
