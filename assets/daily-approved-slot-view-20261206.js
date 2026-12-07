@@ -35,7 +35,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Standard B · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||'Year 9'}),session?.eligible?h('p',{children:session.score.correct+'/10 correct · '+session.score.attempts+' answered'}):null]});
  const stimulus=q?.stimulus||{},diagram=typeof stimulus.image==='string'&&/^\/content\/diagrams\/[A-Za-z0-9_./-]+\.(?:svg|png|webp|jpe?g)$/i.test(stimulus.image)&&!stimulus.image.includes('..')?stimulus.image:'';
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
- const supported=q&&allowed.has(q.format)&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
+ const supported=q&&(allowed.has(q.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
  const submit=async value=>{
   if(lock.current||!supported||!diagramReady)return;
   lock.current=true;setBusy(true);setError('');

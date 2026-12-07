@@ -53,3 +53,15 @@ test('a live original arriving during the archive check blocks replacement',asyn
  const result=await createUnopenedV3Replacement({store,date,today:()=>today,now:()=>now,verifyArchives:async()=>{live={...live,dailyLog:{[date]:{tasks:[{id:'original'}]}}};return true},buildLegacy:()=>[],recoveryReservations:()=>input.recoveryReservations,insert:async()=>{inserted=true;return true}});
  assert.equal(result.eligible,false);assert.equal(inserted,false);
 });
+
+import {chooseReplacementPracticeScopes} from '../assets/daily-v3-unopened-replacement-20261207.js';
+import {approvedPracticeRecoveryTopics} from '../assets/daily-v3-practice-recovery-plan-20261206.js';
+test('replacement scopes are separately whitelisted, year-correct and do not consume other task topics',()=>{
+ const plan=[{id:'y8-standard-a',target:10,assignedYear:8,assignedTopic:'unapproved-science',assignedSubject:'chemistry'},{id:'y8-mastery-a',target:20,assignedYear:8,assignedTopic:'unapproved-physics'},{id:'year9-light',target:15,assignedYear:9,assignedTopic:'exam-french-school'}];
+ const current=[{assignedTopic:'la-y8-perfect-cues'},{languageSplit:{french:{topicId:'fr-y8-s06-present-tense'}}}];
+ const result=chooseReplacementPracticeScopes(plan,current,{ids:new Set(),concepts:new Set()});
+ assert.ok(result.every(t=>t.replacementPractice&&!t.supplyBlocked&&approvedPracticeRecoveryTopics.some(e=>e.topicId===t.assignedTopic&&e.year===t.assignedYear)));
+ assert.equal(new Set(result.map(t=>t.assignedTopic)).size,3);
+ assert.ok(result.every(t=>!['la-y8-perfect-cues','fr-y8-s06-present-tense'].includes(t.assignedTopic)));
+ assert.deepEqual(result.map(t=>t.target),[10,20,15]);
+});

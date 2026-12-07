@@ -143,7 +143,7 @@ export async function submitApprovedDailySlot({entry,slots,target,day,taskId,que
  const fail=reason=>({saved:false,reason});
  const session=approvedDailySlotSession({entry,slots,target,day,taskId,questions,journal});
  const q=session.items[0];
- if(!session.eligible||!q||q.slotId!==slotId||!['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation'].includes(q.format))return fail('not-next-approved-slot');
+ if(!session.eligible||!q||q.slotId!==slotId||!(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation'].includes(q.format)||(entry?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value))))return fail('not-next-approved-slot');
  if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&!q.options?.includes(answer)))return fail('invalid-answer');
  if(typeof now!=='string'||!Number.isFinite(Date.parse(now)))return fail('invalid-answer-time');
  const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
