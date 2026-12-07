@@ -1,7 +1,7 @@
 // Candidate only: extend immutable ordinary practice slots beyond Standard B.
 // No production route, planner, XP, MP or Mastery integration in this stage.
 import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js';
-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 const SPECS=Object.freeze({'y8-standard-a':{year:8,target:10},'year9-light':{year:9,target:15}});
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const stop=reason=>({eligible:false,reason});
@@ -56,8 +56,63 @@ export function resolveOrdinaryPracticeSlotCandidate(task,day){
     Object.keys(task.approvedConceptByQuestion).length!==ids.length||ids.some(id=>task.approvedConceptByQuestion[id]!==concepts[id]))return null;
  return {entry,slots,target:spec.target,day,taskId:task.id,mode:'standard',href:task.href};
 }
+const empty=()=>({valid:false,attempts:0,correct:0,completed:false,independentConcepts:0});
+function scopedJournal(state,day,taskId){
+ const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
+ return journal.filter(e=>{
+  if(e?.day!==day||e.dailyTaskId!==taskId)return true; // preserve cross-task reservation evidence
+  if(e.mode!=='standard'||!Number.isFinite(Date.parse(e.at)))return false;
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(e.at)).map(x=>[x.type,x.value]));
+  return [parts.year,parts.month,parts.day].join('-')===day;
+ });
+}
 export function scoreOrdinaryPracticeSlotCandidate(state,task,day){
  const resolved=resolveOrdinaryPracticeSlotCandidate(task,day);
- if(!resolved||state.today!==day)return {valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
- return scoreApprovedDailySlots({...resolved,journal:state.formalAttemptLog||[]});
+ if(!resolved||state.today!==day)return empty();
+ return scoreApprovedDailySlots({...resolved,journal:scopedJournal(state,day,task.id)});
+}
+function sameAssignment(a,b,day){
+ const x=resolveOrdinaryPracticeSlotCandidate(a,day),y=resolveOrdinaryPracticeSlotCandidate(b,day);
+ return !!x&&!!y&&a.id===b.id&&x.href===y.href&&JSON.stringify(x.slots)===JSON.stringify(y.slots);
+}
+// Requires the exact persisted current-day receipt; no URL or runtime-only
+// card may generate its own assignment or earn credit.
+function liveScope(state,day,taskId){
+ if(state?.today!==day||!Object.hasOwn(SPECS,taskId||''))return null;
+ const live=(state.daily||[]).filter(t=>t.id===taskId),saved=(state.dailyLog?.[day]?.tasks||[]).filter(t=>t.id===taskId);
+ if(state.dailyLog?.[day]?.date!==day||live.length!==1||saved.length!==1||!sameAssignment(live[0],saved[0],day))return null;
+ return {task:live[0],saved:saved[0],resolved:resolveOrdinaryPracticeSlotCandidate(live[0],day)};
+}
+export function ordinaryPracticeCandidateSession({state,day,subject,search,questions}={}){
+ const params=new URLSearchParams(search),current=liveScope(state,day,params.get('task'));
+ if(!current||current.resolved.entry.subject!==subject||params.toString()!==current.resolved.href.split('?')[1])return stop('invalid-saved-practice-route');
+ const allowed=new Set(current.resolved.slots.map(q=>q.questionId));
+ if(!Array.isArray(questions)||questions.some(q=>allowed.has(q?.id)&&!formats.has(q.format)))return stop('unsupported-practice-bank-format');
+ return {...approvedDailySlotSession({...current.resolved,questions,journal:scopedJournal(state,day,current.task.id)}),resolved:current.resolved};
+}
+// The candidate returns a narrow patch. No reward/level mutation, no
+// inferred mastery, no update if the saved receipt has been changed.
+export function reconcileOrdinaryPracticeCandidate(state,day,taskId){
+ const current=liveScope(state,day,taskId);
+ if(!current)return null;
+ const proof=scoreOrdinaryPracticeSlotCandidate(state,current.task,day);
+ if(!proof.valid||[current.task,current.saved].some(t=>Number(t.progress||0)>proof.correct||t.done===true&&!proof.completed))return null;
+ const update=t=>({...t,progress:proof.correct,done:proof.completed});
+ const row=state.dailyLog[day],tasks=row.tasks.map(t=>t===current.saved?update(t):t);
+ const done=tasks.filter(t=>t.done===true&&!t.supplyBlocked).length;
+ return {daily:state.daily.map(t=>t===current.task?update(t):t),dailyLog:{...state.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}}};
+}
+// Recovery can use presentation-level original credit, never the number
+// of unique concept IDs. A partial historical receipt must match the
+// original-day first marks exactly; no credit from later Recovery marks.
+export function ordinaryPracticeCandidateRecoveryProof({state={},date,today,taskId}={}){
+ if(!dayOk(date)||!dayOk(today)||![1,2].includes((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000)||state.today!==today)return stop('outside-window');
+ const row=state.dailyLog?.[date],tasks=(row?.tasks||[]).filter(t=>t.id===taskId);
+ if(row?.date!==date||tasks.length!==1)return stop('missing-original-plan');
+ const task=tasks[0],resolved=resolveOrdinaryPracticeSlotCandidate(task,date);
+ if(!resolved)return stop('invalid-original-slot-assignment');
+ const journal=scopedJournal(state,date,taskId).filter(e=>e.day===date&&!e.recoveryFor);
+ const proof=scoreApprovedDailySlots({...resolved,journal});
+ if(!proof.valid||Number(task.progress)!==proof.correct||Boolean(task.done)!==proof.completed)return stop('historical-evidence-mismatch');
+ return {eligible:true,originalCorrect:proof.correct,originalAttempts:proof.attempts,independentConcepts:proof.independentConcepts,remainingCredit:resolved.target-proof.correct,extraItems:5,complete:proof.completed,masteryAwarded:false};
 }
