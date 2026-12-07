@@ -108,7 +108,7 @@ export function reconcileOrdinaryPracticeCandidate(state,day,taskId){
 // of unique concept IDs. A partial historical receipt must match the
 // original-day first marks exactly; no credit from later Recovery marks.
 export function ordinaryPracticeCandidateRecoveryProof({state={},date,today,taskId}={}){
- if(!dayOk(date)||!dayOk(today)||![1,2].includes((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000)||state.today!==today)return stop('outside-window');
+ if(!dayOk(date)||!dayOk(today)||![1,2].includes((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000) )return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=(row?.tasks||[]).filter(t=>t.id===taskId);
  if(row?.date!==date||tasks.length!==1)return stop('missing-original-plan');
  const task=tasks[0],resolved=resolveOrdinaryPracticeSlotCandidate(task,date);
@@ -116,5 +116,5 @@ export function ordinaryPracticeCandidateRecoveryProof({state={},date,today,task
  const journal=scopedJournal(state,date,taskId).filter(e=>e.day===date&&!e.recoveryFor);
  const proof=scoreApprovedDailySlots({...resolved,journal});
  if(!proof.valid||Number(task.progress)!==proof.correct||Boolean(task.done)!==proof.completed)return stop('historical-evidence-mismatch');
- return {eligible:true,originalCorrect:proof.correct,originalAttempts:proof.attempts,independentConcepts:proof.independentConcepts,remainingCredit:resolved.target-proof.correct,extraItems:5,complete:proof.completed,masteryAwarded:false};
+ return {eligible:true,originalSlotVersion:1,originalAssignmentSignature:JSON.stringify([resolved.href,resolved.slots]),originalCorrect:proof.correct,originalAttempts:proof.attempts,independentConcepts:proof.independentConcepts,remainingCredit:resolved.target-proof.correct,extraItems:5,complete:proof.completed,masteryAwarded:false};
 }

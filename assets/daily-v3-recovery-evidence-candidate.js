@@ -1,3 +1,4 @@
+import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
 // stage transitions and replacement plans need separate policies.
@@ -216,6 +217,13 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
   if(e.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&spec.modes.includes(e.mode)&&independent(e))orig.add(c);
   if(e.dailyTaskId&&((e.day===date&&!e.recoveryFor&&e.dailyTaskId!==taskId)||
      ([1,2].includes(age(e.day,date))&&e.day<=today&&(e.recoveryFor!==date||e.dailyTaskId!==taskId))))reservations.add(c);
+ }
+ // For versioned practice, the immutable ordinary presentation journal
+ // is authoritative; concept deduplication cannot recreate its score.
+ if(task.approvedSlotVersion!==undefined){
+  const proof=ordinaryPracticeCandidateRecoveryProof({state,date,today,taskId});
+  if(!proof.eligible)return stop(proof.reason);
+  return {...proof,reason:'approved-ordinary-presentation-evidence',progress:proof.originalCorrect,remaining:proof.remainingCredit,recoveryCorrect:0};
  }
  // Never infer missing historical IDs or reduce a previously saved score.
  if(Number(task.progress)!==Math.min(spec.target,orig.size))return stop('historical-evidence-mismatch');
