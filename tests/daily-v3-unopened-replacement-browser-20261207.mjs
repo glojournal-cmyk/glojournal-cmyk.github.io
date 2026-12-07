@@ -80,6 +80,68 @@ try{
    assert.equal(await page.getByRole('button',{name:'Prepare V3 replacement Recovery',exact:true}).count(),0);
    assert.deepEqual(errors,[]);
    console.log('UNOPENED_V3_UI_PASS '+JSON.stringify({engine:engine.name(),tasks:11,target:175,eligible:row.tasks.filter(t=>!t.supplyBlocked).length,reopened:true,duplicateDenied:true,unchangedToday:true}));
+   // A displayed card is not proof of playable supply. Prepare every
+   // task from the real replacement row, then open its actual quiz.
+   // Keep all allocations in one context to expose reservation collisions.
+   const outcomes=[];
+   for(const task of row.tasks){
+    try{
+     await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);await openRecovery(page);
+     const item=page.locator('#lux-recovery-quests .lux-recovery-item').nth(row.tasks.findIndex(t=>t.id===task.id));
+     await item.locator('strong').waitFor({state:'visible',timeout:15000});
+     assert.equal(await item.locator('strong').innerText(),task.title||task.id);
+     const start=item.getByRole('button',{name:/^Prepare (fixed Recovery|or continue .+ Recovery)$/});
+     if(!await start.count())throw Error('No preparation action: '+await item.innerText());
+     const vocab=task.id.endsWith('-vocab'),maths=task.id==='maths-daily';
+     let sections=0,allocated=0;
+     await start.tap();
+     if(vocab||maths){
+      await page.waitForURL(url=>url.searchParams.get('v3recovery')==='1',{timeout:30000});
+      const first=maths?page.locator('#questions article:visible'):page.locator('.lux-practice-view [data-question-id]');
+      await first.first().waitFor({state:'visible',timeout:30000});
+      const plan=await page.evaluate(({date,id,maths})=>{
+       const key=maths?'lux-v3-maths-recovery-plans-v1':'lux-v3-vocab-recovery-plans-v1';
+       return JSON.parse(localStorage.getItem(key)||'{}')[maths?date:date+'|'+id.slice(0,-6)];
+      },{date,id:task.id,maths});
+      assert.ok(plan,'saved allocation required');
+      if(maths){assert.equal(plan.extra.length,5);allocated=task.target+plan.extra.length;assert.equal(await first.locator('[data-choice]').count(),6)}
+      else{assert.equal(plan.items.filter(q=>q.purpose==='missing-credit').length,30);assert.equal(plan.items.filter(q=>q.purpose==='extra-practice').length,5);allocated=plan.items.length;}
+      sections=1;
+     }else{
+      const links=item.getByRole('link',{name:/^Continue .+ Recovery/});
+      await links.first().waitFor({state:'visible',timeout:30000});
+      const hrefs=await links.evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+      const plan=await page.evaluate(({date,id})=>{
+       for(const key of ['lux-v3-pinned-recovery-plans-v1','lux-v3-practice-recovery-plans-v1']){
+        const r=JSON.parse(localStorage.getItem(key)||'{}')[date+'|'+id];if(r)return r;
+       }
+       return null;
+      },{date,id:task.id});
+      assert.ok(plan?.allocation?.items,'saved allocation required');
+      const items=plan.allocation.items;
+      assert.equal(items.filter(q=>q.purpose==='missing-credit').length,task.target);
+      assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+      allocated=items.length;
+      assert.equal(hrefs.length,task.id==='languages-standard'?2:1);
+      for(const href of hrefs){
+       const url=new URL(href,origin);assert.equal(url.searchParams.get('recover'),date);
+       await page.goto(url.href,{waitUntil:'networkidle'});
+       await page.locator('.lux-practice-view [data-question-id]').first().waitFor({state:'visible',timeout:30000});
+       sections++;
+      }
+     }
+     assert.equal(allocated,task.target+5);
+     outcomes.push({id:task.id,topic:task.assignedTopic,allocated,sections,passed:true});
+    }catch(error){
+     outcomes.push({id:task.id,topic:task.assignedTopic,passed:false,error:String(error.message).slice(0,1200),body:(await page.locator('body').innerText().catch(()=> '')).slice(-4500)});
+    }
+   }
+   await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   const end=await snapshot(page);
+   assert.deepEqual(end,after,'preparing or opening questions cannot award credit or change today');
+   console.log('UNOPENED_V3_TASK_OPEN_MATRIX '+JSON.stringify({engine:engine.name(),outcomes}));
+   assert.equal(outcomes.filter(t=>t.passed).length,11,'all eleven replacement tasks must have playable approved allocation plus five extras');
+
   }catch(error){
    console.error('UNOPENED_V3_UI_FAIL '+JSON.stringify({engine:engine.name(),url:page.url(),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,7000),errors,snapshot:await snapshot(page).catch(()=>null)}));
    throw error;
