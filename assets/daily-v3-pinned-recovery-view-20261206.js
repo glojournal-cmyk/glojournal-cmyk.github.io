@@ -77,7 +77,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
   lock.current=true;setBusy(true);setError('');
   try{
    const args={store,storage:localStorage,date,today:today(),taskId,subject,search,
-    questionId:q.id,answer:value,now:new Date().toISOString(),markQuestion,
+    questionId:q.id,slotId:q.slotId||q.id,answer:value,now:new Date().toISOString(),markQuestion,
     saveFirstAnswer:saveFirstPinnedRecoveryAnswer,mergeEvidence:mergeMarkedEvidence};
    const result=vocab?await submitV3VocabRecovery({...args,pool:bank}):await submitPinnedV3Recovery({...args,questions:bank});
    if(!mounted.current)return;
@@ -105,7 +105,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
    (stimulus.image&&!diagram))return card([header,h('p',{role:'alert',children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
  const diagramKey=q.id+'|'+diagram,diagramReady=!diagram||loadedDiagram===diagramKey;
  const controlsDisabled=busy||!diagramReady;
- return card([header,hs('div',{'data-question-id':q.id,children:[
+ return card([header,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId||q.id,children:[
   h('p',{children:(vocab?session.pin?.purpose:q._v3RecoveryPurpose)==='extra-practice'?'Extra practice':'Missing credit'}),
   h('p',{children:(vocab?session.remainingItems.length:session.required)+' questions remaining in this section'}),
   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,

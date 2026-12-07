@@ -450,6 +450,14 @@ test('saved repeated ordinary Standard B uses original slot credit, not distinct
  assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='extra-practice').length,5);
  assert.equal(scorePinnedV3Recovery(input).progress,3);
  assert.equal(preparePinnedV3Recovery(input).eligible,true);
+ const allocated=plan.record.allocation.items[0];
+ const correctMark={at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+allocated.slotId,slotId:allocated.slotId,questionId:allocated.questionId,subject:allocated.subject,year:allocated.year,topicId:allocated.topicId,formal:true,correct:true};
+ for(const forged of [{...correctMark,questionId:'unapproved'},{...correctMark,attemptId:'forged'},{...correctMark,slotId:'not-allocated'},{...correctMark,slotId:undefined}]){
+  const forgedState={...state,formalAttemptLog:[...state.formalAttemptLog,forged]};
+  assert.equal(scorePinnedV3Recovery({...input,state:forgedState}).progress,3);
+ }
+ assert.equal(scorePinnedV3Recovery({...input,state:{...state,formalAttemptLog:[...state.formalAttemptLog,correctMark,correctMark]}}).progress,4);
+
  const bad={...state,dailyLog:{[date]:{date,tasks:[{...task,progress:4}]}}};
  assert.equal(preparePinnedV3Recovery({...input,state:bad}).eligible,false);
  state.formalAttemptLog.push(...plan.record.allocation.items.map((q,i)=>({at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,correct:true})));
@@ -481,3 +489,4 @@ test('published Science repeated Daily can open a dated Recovery allocation with
  assert.ok((await loadScienceStandardBRecovery({task,date,items:[{...items[0],questionId:'unapproved'}]})).issue);
  assert.equal(state.xp,7902);assert.equal(state.mp,40);
 });
+

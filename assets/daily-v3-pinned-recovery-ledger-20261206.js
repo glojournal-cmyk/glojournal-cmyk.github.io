@@ -153,6 +153,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const checked=readPinnedV3Recovery({state,date,today,taskId,storage});
  if(!checked.eligible)return checked;
  const {record}=checked,plan=record.allocation;
+ const versioned=tasksFor(state,date,taskId)[0]?.approvedSlotVersion===1;
  const slotOf=q=>q.slotId||q.questionId;
  const bySlot=new Map(plan.items.map(q=>[slotOf(q),q]));
  const byQuestion=new Map();
@@ -168,11 +169,12 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   const owners=byQuestion.get(id)||[];
   const slot=e?.slotId&&bySlot.has(e.slotId)?e.slotId:owners.length===1?slotOf(owners[0]):null;
   const q=slot?bySlot.get(slot):null;
-  if(!q||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
+  if(!q||id!==q.questionId||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
     londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(slot);continue}
   if(Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
+  if(versioned&&(e.slotId!==slot||e.questionId!==q.questionId||e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const prior=first.get(slot),time=Date.parse(e.at);
   const mark={time,correct:e.correct===true&&independent,independent,attemptId:e.attemptId};

@@ -7,7 +7,7 @@ import {scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory} from './dail
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const fail=reason=>({saved:false,reason});
 const attemptId=(date,taskId,id)=>['v3-pinned-recovery',date,taskId,id].join(':');
-export async function submitPinnedV3Recovery({store,storage,date,today,taskId,subject,search,questions,questionId,answer,now,
+export async function submitPinnedV3Recovery({store,storage,date,today,taskId,subject,search,questions,questionId,slotId,answer,now,
  markQuestion,saveFirstAnswer,mergeEvidence}={}){
  const state=store.getState(),dynamic=dynamicRecoveryInput({state,date,taskId});
  const scoreRecovery=dynamic?scoreV3PracticeRecovery:scorePinnedV3Recovery;
@@ -18,6 +18,10 @@ export async function submitPinnedV3Recovery({store,storage,date,today,taskId,su
  // re-marking an already answered item through a stale button.
  const q=session.items[0];
  if(!q||q.id!==questionId||!formats.has(q.format))return fail('not-next-approved-question');
+ // Versioned ordinary Daily recovery requires an explicit presentation pin.
+ // Legacy callers retain their existing base-question route compatibility.
+ const versioned=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.approvedSlotVersion===1;
+ if((versioned||slotId!==undefined)&&slotId!==(q.slotId||q.id))return fail('not-next-approved-slot');
  if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&
     (!Array.isArray(q.options)||!q.options.includes(answer))))return fail('invalid-answer');
  if(typeof now!=='string'||!Number.isFinite(Date.parse(now))||Date.parse(now)<Date.parse(scoreRecovery({
@@ -35,7 +39,7 @@ export async function submitPinnedV3Recovery({store,storage,date,today,taskId,su
  let saved;
  try{saved=await saveFirstAnswer(proposed)}catch{return fail('answer-not-durably-saved')}
  if(!saved||saved.attemptId!==proposed.attemptId||saved.questionId!==q.id||saved.recoveryFor!==date||
-    saved.dailyTaskId!==taskId||saved.subject!==subject||saved.year!==session.year||saved.topicId!==session.topicId||
+    (saved.slotId??saved.questionId)!==slot||saved.dailyTaskId!==taskId||saved.subject!==subject||saved.year!==session.year||saved.topicId!==session.topicId||
     saved.mode!==session.mode||saved.formal!==true||saved.repair!==false||saved.assisted!==false||
     saved.hintUsed!==false||saved.scaffolded!==false||typeof saved.correct!=='boolean')return fail('saved-answer-scope-mismatch');
  const live=store.getState(),journal=mergeEvidence(live.formalAttemptLog,[saved]),withEvidence={...live,formalAttemptLog:journal};
