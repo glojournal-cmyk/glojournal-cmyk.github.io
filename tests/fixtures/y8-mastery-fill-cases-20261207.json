@@ -1,0 +1,407 @@
+{
+ "schema": "y8-mastery-fill-cases-20261207",
+ "reviewer": "Academic QA by Grok Bot",
+ "verifiedConcepts": {
+  "chem-y8-working-scientifically": 28,
+  "phys-y8-energy-stores-transfers": 25,
+  "phys-y8-circuits-current-voltage": 26
+ },
+ "cases": [
+  {
+   "bank": "content/topics/chem-y8-working-scientifically.json",
+   "topicId": "chem-y8-working-scientifically",
+   "id": "chem-y8-working-scientifically-uncertainty-half-range-typed",
+   "subject": "chemistry",
+   "P": [
+    "2 CM3",
+    " ±2 cm³ "
+   ],
+   "N": [
+    "4",
+    "4 cm3",
+    "± 4",
+    "26",
+    "1",
+    "0.5",
+    "26 ± 4",
+    "12"
+   ]
+  },
+  {
+   "bank": "content/topics/chem-y8-working-scientifically.json",
+   "topicId": "chem-y8-working-scientifically",
+   "id": "chem-y8-working-scientifically-prefix-nano-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": [
+    "10^-3",
+    "10⁻⁶"
+   ]
+  },
+  {
+   "bank": "content/topics/chem-y8-working-scientifically.json",
+   "topicId": "chem-y8-working-scientifically",
+   "id": "chem-y8-working-scientifically-peer-review-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-working-scientifically.json",
+   "topicId": "chem-y8-working-scientifically",
+   "id": "chem-y8-working-scientifically-model-limitation-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-working-scientifically.json",
+   "topicId": "chem-y8-working-scientifically",
+   "id": "chem-y8-working-scientifically-significant-figures-typed",
+   "subject": "chemistry",
+   "P": [],
+   "N": [
+    "23.4",
+    "23.46",
+    "23.50",
+    "23",
+    "24",
+    "23.456"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-symbol-cell-battery-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-symbol-voltmeter-typed",
+   "subject": "physics",
+   "P": [],
+   "N": [
+    "ammeter",
+    "lamp",
+    "voltage",
+    "cell"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-symbol-ldr-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-charge-flow-equation-calc",
+   "subject": "physics",
+   "P": [
+    "10",
+    "10 C",
+    "10 coulombs"
+   ],
+   "N": [
+    "40",
+    "0.025",
+    "20",
+    "10 A"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-electrons-carry-charge-typed",
+   "subject": "physics",
+   "P": [],
+   "N": [
+    "protons",
+    "atoms",
+    "neutrons",
+    "ions",
+    "positive charges"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-water-model-pump-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-water-model-limitation-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-dc-ac-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-uk-mains-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-live-wire-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-neutral-wire-typed",
+   "subject": "physics",
+   "P": [],
+   "N": [
+    "earth",
+    "live",
+    "earth wire",
+    "live wire"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-earth-wire-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-power-pv-equation-calc",
+   "subject": "physics",
+   "P": [
+    "460",
+    "460 W",
+    "460 watts"
+   ],
+   "N": [
+    "115",
+    "232",
+    "0.0087",
+    "460 J"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-energy-qv-equation-calc",
+   "subject": "physics",
+   "P": [
+    "60",
+    "60 J",
+    "60 joules"
+   ],
+   "N": [
+    "2.4",
+    "17",
+    "0.42",
+    "60 W"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-national-grid-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-charging-by-friction-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-like-charges-repel-typed",
+   "subject": "physics",
+   "P": [],
+   "N": [
+    "attract",
+    "they attract",
+    "nothing happens",
+    "attract each other"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-circuits-current-voltage.json",
+   "topicId": "phys-y8-circuits-current-voltage",
+   "id": "phys-y8-circuits-current-voltage-electric-field-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-mass-at-equal-speed-typed",
+   "subject": "physics",
+   "P": [
+    "Trolley A",
+    "trolley a"
+   ],
+   "N": [
+    "B",
+    "trolley B",
+    "both the same",
+    "they are the same"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-thermal-mass-compare-typed",
+   "subject": "physics",
+   "P": [
+    "Container A"
+   ],
+   "N": [
+    "B",
+    "container B",
+    "both the same",
+    "they are equal"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-kinetic-energy-equation-calc",
+   "subject": "physics",
+   "P": [
+    "9",
+    "9 J",
+    "9.0 J",
+    "9 joules"
+   ],
+   "N": [
+    "3",
+    "18",
+    "6",
+    "9 W",
+    "4.5"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-gpe-equation-calc",
+   "subject": "physics",
+   "P": [
+    "9.8",
+    "9.8 J",
+    "9.80 J"
+   ],
+   "N": [
+    "4.9",
+    "19.6",
+    "12.3",
+    "1",
+    "98"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-elastic-energy-equation-calc",
+   "subject": "physics",
+   "P": [
+    "1",
+    "1.0 J",
+    "1 joule"
+   ],
+   "N": [
+    "10",
+    "20",
+    "2",
+    "0.5",
+    "100"
+   ]
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-specific-heat-capacity-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-system-meaning-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-lubrication-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-renewable-resource-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-resource-reliability-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-hydro-environmental-impact-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/phys-y8-energy-stores-transfers.json",
+   "topicId": "phys-y8-energy-stores-transfers",
+   "id": "phys-y8-energy-stores-transfers-resource-transport-mc",
+   "subject": "physics",
+   "P": [],
+   "N": []
+  }
+ ]
+}

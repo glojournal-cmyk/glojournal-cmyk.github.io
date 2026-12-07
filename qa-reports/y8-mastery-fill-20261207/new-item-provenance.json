@@ -1,0 +1,352 @@
+[
+ {
+  "id": "chem-y8-working-scientifically-uncertainty-half-range-typed",
+  "conceptId": "chem-y8-working-scientifically-concept-uncertainty-half-range",
+  "topicId": "chem-y8-working-scientifically",
+  "concept": "Uncertainty estimated as half the range of repeats",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 WS 3.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-working-scientifically-prefix-nano-mc",
+  "conceptId": "chem-y8-working-scientifically-concept-prefix-nano",
+  "topicId": "chem-y8-working-scientifically",
+  "concept": "Prefix nano- = 10^-9",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 WS 4.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-working-scientifically-peer-review-mc",
+  "conceptId": "chem-y8-working-scientifically-concept-peer-review",
+  "topicId": "chem-y8-working-scientifically",
+  "concept": "Peer review",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 WS 1.6",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-working-scientifically-model-limitation-mc",
+  "conceptId": "chem-y8-working-scientifically-concept-model-limitation",
+  "topicId": "chem-y8-working-scientifically",
+  "concept": "Limitations of a scientific model",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 WS 1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-working-scientifically-significant-figures-typed",
+  "conceptId": "chem-y8-working-scientifically-concept-significant-figures",
+  "topicId": "chem-y8-working-scientifically",
+  "concept": "Rounding to significant figures",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 WS 4.6",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-symbol-cell-battery-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-symbol-cell-battery",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Circuit symbols: cell vs battery",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-symbol-voltmeter-typed",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-symbol-voltmeter",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Circuit symbols: voltmeter and ammeter",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-symbol-ldr-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-symbol-ldr",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Circuit symbols: LDR",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-charge-flow-equation-calc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-charge-flow-equation",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Charge flow Q = I t",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.1.2 (Q = I t)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-electrons-carry-charge-typed",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-electrons-carry-charge",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Electrons are the charge carriers in metal wires",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.2.2.8; AQA 8463 4.2.5.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-water-model-pump-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-water-model-pump",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Water-pipe model of a circuit (what the parts represent)",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: Electricity and Magnetism 2 - \"Describe models that explain how electricity flows in circuits\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-water-model-limitation-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-water-model-limitation",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Limitation of a circuit model",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: Electricity and Magnetism 2 (models); AQA 8463 WS 1.2 (limitations of models)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-dc-ac-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-dc-ac",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Direct vs alternating potential difference",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.3.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-uk-mains-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-uk-mains",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "UK mains supply: about 230 V, 50 Hz",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.3.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-live-wire-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-live-wire",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Live wire: brown, carries the alternating p.d.",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.3.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-neutral-wire-typed",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-neutral-wire",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Neutral wire: blue, completes the circuit at about 0 V",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.3.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-earth-wire-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-earth-wire",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Earth wire: safety wire",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.3.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-power-pv-equation-calc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-power-pv-equation",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Electrical power P = V I",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.4.1 (P = V I)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-energy-qv-equation-calc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-energy-qv-equation",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Energy transferred E = Q V",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.4.2 (E = Q V)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-national-grid-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-national-grid",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "National Grid: high p.d., low current reduces losses",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.4.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-charging-by-friction-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-charging-by-friction",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Charging by friction is electron transfer",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.5.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-like-charges-repel-typed",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-like-charges-repel",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Like charges repel, unlike charges attract",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.5.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-circuits-current-voltage-electric-field-mc",
+  "conceptId": "phys-y8-circuits-current-voltage-concept-electric-field",
+  "topicId": "phys-y8-circuits-current-voltage",
+  "concept": "Electric field around a charged object",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.2.5.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-mass-at-equal-speed-typed",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-mass-at-equal-speed",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Kinetic store depends on mass at equal speed",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.2",
+  "reusedFrom": "PR #365 proposal-phys-y8-energy-mass-at-equal-speed (QA-checked; wording kept, answer list extended)",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-thermal-mass-compare-typed",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-thermal-mass-compare",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Thermal store depends on mass at equal temperature",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.3",
+  "reusedFrom": "PR #365 proposal-phys-y8-energy-thermal-mass-compare (QA-checked; wording kept, answer list extended)",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-kinetic-energy-equation-calc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-kinetic-energy-equation",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Kinetic energy equation",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.2 (Ek = ½ m v²)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-gpe-equation-calc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-gpe-equation",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Gravitational potential energy equation",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.2 (Ep = m g h)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-elastic-energy-equation-calc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-elastic-energy-equation",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Elastic potential energy equation",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.2 (Ee = ½ k e²)",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-specific-heat-capacity-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-specific-heat-capacity",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Meaning of specific heat capacity",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-system-meaning-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-system-meaning",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Meaning of a system",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-lubrication-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-lubrication",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Lubrication reduces unwanted energy transfer",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-renewable-resource-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-renewable-resource",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Renewable energy resource meaning",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-resource-reliability-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-resource-reliability",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Reliability of energy resources",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-hydro-environmental-impact-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-hydro-environmental-impact",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Environmental impact of a non-fuel energy resource (hydroelectric)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "phys-y8-energy-stores-transfers-resource-transport-mc",
+  "conceptId": "phys-y8-energy-stores-transfers-concept-resource-transport",
+  "topicId": "phys-y8-energy-stores-transfers",
+  "concept": "Uses of energy resources (transport)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8463 4.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ }
+]

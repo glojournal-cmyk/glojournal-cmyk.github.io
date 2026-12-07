@@ -11,7 +11,12 @@ export const verifiedYear8MasteryConcepts=Object.freeze({
  'fr-y8-s07-passe-compose':{concepts:61,independent:61},
  'fr-y8-s25-classroom-objects':{concepts:59,independent:59},
  'bio-y8-food-tests':{concepts:125,independent:58},
- 'chem-y8-working-scientifically':{concepts:27,independent:11}
+ 'chem-y8-working-scientifically':{concepts:28,independent:28},
+ // 2026-12-07 Academic QA by Grok Bot: manual family review (one credit per
+ // semantically independent concept) after adding source-checked items from
+ // the TGS Y8 outline / TGS GCSE AQA 8463 spec. Counts are verified families.
+ 'phys-y8-energy-stores-transfers':{concepts:25,independent:25},
+ 'phys-y8-circuits-current-voltage':{concepts:26,independent:26}
 });
 // Seven Year 8 Chemistry and twelve Year 8 Physics topics still have only
 // nine independent concepts. Physics Energy stores now has nineteen after
@@ -33,11 +38,11 @@ export const verifiedYear8ScienceStandardConcepts=Object.freeze({
  "chem-y8-metals-reactions":9,
  "chem-y8-neutralisation-salts":9,
  "chem-y8-reactivity-displacement-rusting":9,
- "chem-y8-working-scientifically":27,
- "phys-y8-circuits-current-voltage":9,
+ "chem-y8-working-scientifically":28,
+ "phys-y8-circuits-current-voltage":26,
  "phys-y8-colour-eye":9,
  "phys-y8-electromagnets":9,
- "phys-y8-energy-stores-transfers":19,
+ "phys-y8-energy-stores-transfers":25,
  "phys-y8-forces-newton-motion":9,
  "phys-y8-light-reflection-refraction":9,
  "phys-y8-magnets-domains":9,

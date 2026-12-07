@@ -1997,14 +1997,208 @@
       },
       "preview": false,
       "ordinary": true
+    },
+    {
+      "id": "chem-y8-working-scientifically-uncertainty-half-range-typed",
+      "conceptId": "chem-y8-working-scientifically-concept-uncertainty-half-range",
+      "topicId": "chem-y8-working-scientifically",
+      "topic": "Working scientifically, safety and evidence",
+      "format": "typed_short",
+      "prompt": "Three repeat volumes of gas are 24 cm³, 26 cm³ and 28 cm³, so the mean is 26 cm³. Using half the range as the uncertainty, the result is 26 ± ? cm³. Give the uncertainty in cm³.",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "2",
+          "± 2",
+          "±2",
+          "+/- 2",
+          "2 cm3",
+          "2 cm³",
+          "± 2 cm³",
+          "±2 cm³",
+          "± 2 cm3",
+          "2.0",
+          "+/-2",
+          "2 cm^3",
+          "± 2 cm^3",
+          "2 ml",
+          "± 2 ml",
+          "2 mL",
+          "± 2 mL",
+          "plus or minus 2"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Range = 28 − 24 = 4 cm³; uncertainty = half the range = ± 2 cm³, so the result is 26 ± 2 cm³.",
+        "steps": [
+          "Range = 28 − 24 = 4 cm³; uncertainty = half the range = ± 2 cm³, so the result is 26 ± 2 cm³."
+        ],
+        "commonError": "Giving the whole range (4 cm³) instead of half the range.",
+        "remember": "Range = 28 − 24 = 4 cm³; uncertainty = half the range = ± 2 cm³, so the result is 26 ± 2 cm³."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-working-scientifically-prefix-nano-mc",
+      "conceptId": "chem-y8-working-scientifically-concept-prefix-nano",
+      "topicId": "chem-y8-working-scientifically",
+      "topic": "Working scientifically, safety and evidence",
+      "format": "mc_single",
+      "prompt": "Atoms have a radius of about 0.1 nm. What power of ten does the prefix nano- (n) represent?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "10⁻³ (one thousandth)",
+        "10⁻⁶ (one millionth)",
+        "10⁹ (one billion times)",
+        "10⁻⁹ (one billionth)"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "10⁻⁹ (one billionth)"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "nano- means 10⁻⁹, so 1 nm = 0.000 000 001 m. (milli- is 10⁻³ and micro- is 10⁻⁶.)",
+        "steps": [
+          "nano- means 10⁻⁹, so 1 nm = 0.000 000 001 m. (milli- is 10⁻³ and micro- is 10⁻⁶.)"
+        ],
+        "commonError": "Mixing up nano- (10⁻⁹) with micro- (10⁻⁶) or milli- (10⁻³).",
+        "remember": "nano- means 10⁻⁹, so 1 nm = 0.000 000 001 m. (milli- is 10⁻³ and micro- is 10⁻⁶.)"
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-working-scientifically-peer-review-mc",
+      "conceptId": "chem-y8-working-scientifically-concept-peer-review",
+      "topicId": "chem-y8-working-scientifically",
+      "topic": "Working scientifically, safety and evidence",
+      "format": "mc_single",
+      "prompt": "Before a new chemistry result is published in a scientific journal, other independent experts in the same field check the method, data and conclusions. What is this process and why is it done?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Repeatability – the same scientist repeats the experiment on the same day.",
+        "Calibration – the experts reset each instrument to zero.",
+        "Media reporting – a newspaper simplifies the result for the public.",
+        "Peer review – it helps to detect errors or false claims before results are accepted."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Peer review – it helps to detect errors or false claims before results are accepted."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Peer review means independent experts check work before publication; it helps detect false claims and build agreement about which claims are valid.",
+        "steps": [
+          "Peer review means independent experts check work before publication; it helps detect false claims and build agreement about which claims are valid."
+        ],
+        "commonError": "Thinking a newspaper report is checked in the same way as a peer-reviewed paper.",
+        "remember": "Peer review means independent experts check work before publication; it helps detect false claims and build agreement about which claims are valid."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-working-scientifically-model-limitation-mc",
+      "conceptId": "chem-y8-working-scientifically-concept-model-limitation",
+      "topicId": "chem-y8-working-scientifically",
+      "topic": "Working scientifically, safety and evidence",
+      "format": "mc_single",
+      "prompt": "A ball-and-stick model shows the atoms in a molecule as coloured balls joined by sticks. Which statement is a LIMITATION of this model?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Real atoms are not coloured solid balls, and bonds are not physical sticks.",
+        "It shows which atoms are joined to which other atoms.",
+        "It can show the three-dimensional shape of a molecule.",
+        "It shows how many of each type of atom are in the molecule."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Real atoms are not coloured solid balls, and bonds are not physical sticks."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Models simplify reality. A ball-and-stick model is useful for showing which atoms are bonded and the shape, but atoms are not coloured balls and bonds are not sticks.",
+        "steps": [
+          "Models simplify reality. A ball-and-stick model is useful for showing which atoms are bonded and the shape, but atoms are not coloured balls and bonds are not sticks."
+        ],
+        "commonError": "Choosing a strength of the model when the question asks for a limitation.",
+        "remember": "Models simplify reality. A ball-and-stick model is useful for showing which atoms are bonded and the shape, but atoms are not coloured balls and bonds are not sticks."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "chem-y8-working-scientifically-significant-figures-typed",
+      "conceptId": "chem-y8-working-scientifically-concept-significant-figures",
+      "topicId": "chem-y8-working-scientifically",
+      "topic": "Working scientifically, safety and evidence",
+      "format": "typed_short",
+      "prompt": "A student calculates a mean volume of 23.456 cm³. Write this value to 3 significant figures. Give the number only.",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "23.5",
+          "23.5 cm3",
+          "23.5 cm³"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "23.456 to 3 significant figures is 23.5 (the 4th figure, 5, rounds the 4 up to 5).",
+        "steps": [
+          "23.456 to 3 significant figures is 23.5 (the 4th figure, 5, rounds the 4 up to 5)."
+        ],
+        "commonError": "Truncating to 23.4 or giving 23.46 (4 significant figures).",
+        "remember": "23.456 to 3 significant figures is 23.5 (the 4th figure, 5, rounds the 4 up to 5)."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
     }
   ],
-  "enabled": 53,
+  "enabled": 58,
   "preview": 0,
   "disabled": 0,
   "formats": {
-    "mc_single": 24,
-    "typed_short": 10,
+    "mc_single": 27,
+    "typed_short": 12,
     "mark_points": 16,
     "matching": 1,
     "extended_response": 1,
