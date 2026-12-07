@@ -25,7 +25,8 @@ const find=suffix=>{
 };
 
 test('complete 52-row original source inventory and model-answer marks',()=>{
- assert.equal(food.questions.length,143);
+ // 2026-12-07 Y8 Mastery fill (Academic QA by Grok Bot): original 143 plus the reviewed fill items in the fixture.
+ assert.equal(food.questions.length,143+JSON.parse(fs.readFileSync(new URL('./fixtures/y8-mastery-fill-cases-20261207.json',import.meta.url),'utf8')).cases.filter(c=>c.topicId==='bio-y8-food-tests').length);
  assert.equal(questions.length,52);
  assert.equal(new Set(questions.map(q=>q.id)).size,52);
  for(const q of questions){

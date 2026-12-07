@@ -1970,14 +1970,382 @@
       "preview": false,
       "ordinary": true,
       "formal": false
+    },
+    {
+      "id": "bio-y8-digestion-absorption-bile-emulsifies-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-bile-emulsifies",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "How does bile help the digestion of fats?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "It is an enzyme that breaks fat into fatty acids and glycerol.",
+        "It absorbs fat directly into the blood.",
+        "It turns fat into starch.",
+        "It emulsifies fat into small droplets, giving a larger surface area for lipase to act on."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It emulsifies fat into small droplets, giving a larger surface area for lipase to act on."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Bile is not an enzyme. It emulsifies fat into small droplets, increasing the surface area so lipase can break the fat down faster.",
+        "steps": [
+          "Bile is not an enzyme. It emulsifies fat into small droplets, increasing the surface area so lipase can break the fat down faster."
+        ],
+        "commonError": "Calling bile an enzyme.",
+        "remember": "Bile is not an enzyme. It emulsifies fat into small droplets, increasing the surface area so lipase can break the fat down faster."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-bile-neutralises-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-bile-neutralises",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "Bile is alkaline. Why is this useful in the small intestine?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "It neutralises hydrochloric acid from the stomach, giving suitable conditions for the enzymes in the small intestine.",
+        "It makes the small intestine more acidic so microbes are killed.",
+        "It digests protein into amino acids.",
+        "It stores glucose for later use."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It neutralises hydrochloric acid from the stomach, giving suitable conditions for the enzymes in the small intestine."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Bile is alkaline, so it neutralises the hydrochloric acid that arrives from the stomach. Alkaline conditions suit the enzymes (such as lipase) in the small intestine.",
+        "steps": [
+          "Bile is alkaline, so it neutralises the hydrochloric acid that arrives from the stomach. Alkaline conditions suit the enzymes (such as lipase) in the small intestine."
+        ],
+        "commonError": "Thinking bile is acidic like stomach juice.",
+        "remember": "Bile is alkaline, so it neutralises the hydrochloric acid that arrives from the stomach. Alkaline conditions suit the enzymes (such as lipase) in the small intestine."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-levels-of-organisation-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-levels-of-organisation",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "Which list puts the levels of organisation in order from smallest to largest?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Tissue → cell → organ system → organ.",
+        "Organ → tissue → cell → organ system.",
+        "Cell → tissue → organ → organ system.",
+        "Cell → organ → tissue → organ system."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Cell → tissue → organ → organ system."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Cells form tissues (groups of similar cells with a similar function), tissues form organs, and organs work together in organ systems such as the digestive system.",
+        "steps": [
+          "Cells form tissues (groups of similar cells with a similar function), tissues form organs, and organs work together in organ systems such as the digestive system."
+        ],
+        "commonError": "Putting organs before tissues.",
+        "remember": "Cells form tissues (groups of similar cells with a similar function), tissues form organs, and organs work together in organ systems such as the digestive system."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-glandular-tissue-typed",
+      "conceptId": "bio-y8-concept-digestion-absorption-glandular-tissue",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "typed_exact",
+      "prompt": "The stomach contains a tissue whose cells produce and release digestive juices (enzymes and acid). What type of tissue is this?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "glandular",
+          "glandular tissue",
+          "glandular tissues"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Glandular tissue produces and releases substances such as digestive juices. Muscular tissue churns the contents; epithelial tissue covers the inside and outside of the stomach.",
+        "steps": [
+          "Glandular tissue produces and releases substances such as digestive juices. Muscular tissue churns the contents; epithelial tissue covers the inside and outside of the stomach."
+        ],
+        "commonError": "Calling it muscular tissue.",
+        "remember": "Glandular tissue produces and releases substances such as digestive juices. Muscular tissue churns the contents; epithelial tissue covers the inside and outside of the stomach."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-epithelial-tissue-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-epithelial-tissue",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "What is the job of epithelial tissue in the stomach?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "It contracts to churn the food.",
+        "It covers and lines the inside and outside of the stomach.",
+        "It produces bile.",
+        "It absorbs water from undigested food."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It covers and lines the inside and outside of the stomach."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Epithelial tissue is a covering tissue: it lines the inside and covers the outside of organs such as the stomach.",
+        "steps": [
+          "Epithelial tissue is a covering tissue: it lines the inside and covers the outside of organs such as the stomach."
+        ],
+        "commonError": "Confusing epithelial tissue with muscular tissue.",
+        "remember": "Epithelial tissue is a covering tissue: it lines the inside and covers the outside of organs such as the stomach."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-mechanical-chemical-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-mechanical-chemical",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "What is the difference between mechanical and chemical digestion?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Mechanical digestion uses enzymes; chemical digestion uses teeth.",
+        "Mechanical digestion happens only in the small intestine; chemical digestion only in the mouth.",
+        "They are two names for the same process.",
+        "Mechanical digestion physically breaks food into smaller pieces; chemical digestion uses enzymes to break large molecules into small molecules."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Mechanical digestion physically breaks food into smaller pieces; chemical digestion uses enzymes to break large molecules into small molecules."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Mechanical digestion (chewing, stomach churning) breaks food into smaller pieces, increasing surface area. Chemical digestion uses enzymes to break large insoluble molecules into small soluble molecules.",
+        "steps": [
+          "Mechanical digestion (chewing, stomach churning) breaks food into smaller pieces, increasing surface area. Chemical digestion uses enzymes to break large insoluble molecules into small soluble molecules."
+        ],
+        "commonError": "Swapping the two meanings.",
+        "remember": "Mechanical digestion (chewing, stomach churning) breaks food into smaller pieces, increasing surface area. Chemical digestion uses enzymes to break large insoluble molecules into small soluble molecules."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-digestion-definition-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-digestion-definition",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "Why must starch, proteins and fats be digested before the body can use them?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "They are large, insoluble molecules; digestion breaks them into small, soluble molecules that can be absorbed into the blood.",
+        "They are too small to be absorbed until enzymes join them together.",
+        "They contain no energy until they are digested.",
+        "Digestion turns them all into water."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "They are large, insoluble molecules; digestion breaks them into small, soluble molecules that can be absorbed into the blood."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Digestive enzymes convert food into small soluble molecules (sugars, amino acids, fatty acids and glycerol) that can pass through the small-intestine wall into the bloodstream.",
+        "steps": [
+          "Digestive enzymes convert food into small soluble molecules (sugars, amino acids, fatty acids and glycerol) that can pass through the small-intestine wall into the bloodstream."
+        ],
+        "commonError": "Thinking enzymes join small molecules together during digestion.",
+        "remember": "Digestive enzymes convert food into small soluble molecules (sugars, amino acids, fatty acids and glycerol) that can pass through the small-intestine wall into the bloodstream."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-products-of-digestion-uses-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-products-of-digestion-uses",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "After absorption, what happens to the products of digestion such as glucose and amino acids?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "They are all excreted unchanged in urine.",
+        "They are stored in the stomach.",
+        "They are used to build new carbohydrates, lipids and proteins, and some glucose is used in respiration.",
+        "They are turned back into starch in the small intestine."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "They are used to build new carbohydrates, lipids and proteins, and some glucose is used in respiration."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The products of digestion are used to build new carbohydrates, lipids and proteins; some glucose is used in respiration to release energy.",
+        "steps": [
+          "The products of digestion are used to build new carbohydrates, lipids and proteins; some glucose is used in respiration to release energy."
+        ],
+        "commonError": "Thinking absorbed nutrients are simply removed from the body.",
+        "remember": "The products of digestion are used to build new carbohydrates, lipids and proteins; some glucose is used in respiration to release energy."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-optimum-ph-mc",
+      "conceptId": "bio-y8-concept-digestion-absorption-optimum-ph",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "mc_single",
+      "prompt": "In a practical, amylase digests starch fastest at pH 7 and very slowly at pH 2. What does this show?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Amylase is used up at pH 2.",
+        "pH has no effect on enzymes.",
+        "Amylase has an optimum pH; away from it the active site changes shape and the enzyme works more slowly.",
+        "Amylase works best in strong acid."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Amylase has an optimum pH; away from it the active site changes shape and the enzyme works more slowly."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Each enzyme has an optimum pH. Far from the optimum the active site changes shape (it can denature), so fewer substrate molecules fit and the rate falls.",
+        "steps": [
+          "Each enzyme has an optimum pH. Far from the optimum the active site changes shape (it can denature), so fewer substrate molecules fit and the rate falls."
+        ],
+        "commonError": "Thinking enzymes are used up in reactions.",
+        "remember": "Each enzyme has an optimum pH. Far from the optimum the active site changes shape (it can denature), so fewer substrate molecules fit and the rate falls."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "bio-y8-digestion-absorption-rate-calculation-typed",
+      "conceptId": "bio-y8-concept-digestion-absorption-rate-calculation",
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "format": "typed_exact",
+      "prompt": "In the amylase practical, the starch was completely digested in 50 s. Calculate the rate of reaction using rate = 1000 ÷ time. Give the number only.",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "20",
+          "20.0",
+          "20 s-1",
+          "20 per second",
+          "20 /s",
+          "20/s",
+          "20 s⁻¹"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Rate = 1000 ÷ time = 1000 ÷ 50 = 20 (s⁻¹). A shorter time means a faster rate.",
+        "steps": [
+          "Rate = 1000 ÷ time = 1000 ÷ 50 = 20 (s⁻¹). A shorter time means a faster rate."
+        ],
+        "commonError": "Calculating time ÷ 1000 (0.05) instead of 1000 ÷ time.",
+        "remember": "Rate = 1000 ÷ time = 1000 ÷ 50 = 20 (s⁻¹). A shorter time means a faster rate."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
     }
   ],
-  "enabled": 48,
+  "enabled": 58,
   "preview": 0,
   "disabled": 0,
   "formats": {
-    "mc_single": 13,
-    "typed_exact": 13,
+    "mc_single": 21,
+    "typed_exact": 15,
     "mark_points": 15,
     "matching": 5,
     "sequence": 1,

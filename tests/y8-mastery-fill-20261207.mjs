@@ -73,14 +73,40 @@ for(const [topicId,n] of Object.entries(fx.verifiedConcepts)){
 const cat=JSON.parse(read('content/catalog.json')).topics;
 const get=(s,y)=>cat.filter(t=>t.subject===s&&t.year===y);
 const seen={};
-for(let i=0;i<90;i++){
+// Progressing synthetic profile (batch 2): each Mastery assignment is marked
+// passed and logged, so the planner rotates through every eligible topic as a
+// real learner would. Synthetic state only; never learner storage.
+const sim={daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[],topicStats:{}};
+for(let i=0;i<120;i++){
  const day=new Date(Date.UTC(2026,11,8+i)).toISOString().slice(0,10);
- for(const t of buildYear8DailyV2({daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[],topicStats:{},today:day},get))
-  if(/^y8-mastery-[ab]$/.test(t.id)&&t.assignedTopic)seen[t.assignedTopic]??=day;
+ const tasks=buildYear8DailyV2({...sim,daily:[],today:day},get);
+ sim.dailyLog[day]={date:day,tasks:tasks.map(t=>({id:t.id,assignedSubject:t.assignedSubject,assignedTopic:t.assignedTopic,done:true}))};
+ for(const t of tasks)if(/^y8-mastery-[ab]$/.test(t.id)&&t.assignedTopic){seen[t.assignedTopic]??=day;sim.topicStats[t.assignedTopic]={masteryV2:{stage:'mastered'}};}
 }
 for(const [topicId,n] of Object.entries(fx.verifiedConcepts)){
  const live=bank(fx.cases.find(c=>c.topicId===topicId).bank).status!=='preview';
  if(live&&n>=25)assert.ok(seen[topicId],'Daily Mastery never assigns '+topicId);
  if(!live)assert.equal(seen[topicId],undefined,'preview topic assigned '+topicId);
 }
-console.log(JSON.stringify({items:fx.cases.length,trials,failures,routeChecks,dailyFirstMastery:Object.fromEntries(Object.keys(fx.verifiedConcepts).map(t=>[t,seen[t]||null]))}));
+// 5. Batch 2 topics deliberately NOT registered at a verified family count.
+// Food tests: 24 verified families (one short of 25); the parent chose to keep
+// it open, so its original raw-conceptId entry remains and must stay open.
+// Earth-rocks: preview only; must stay out of Mastery, the supply manifest and Daily.
+for(const [topicId,families] of Object.entries(fx.unregisteredFamilyCounts||{})){
+ const cases=fx.cases.filter(c=>c.topicId===topicId),d=bank(cases[0].bank);
+ assert.equal(Object.hasOwn(fx.verifiedConcepts,topicId),false,topicId);
+ if(d.status==='preview'){
+  assert.ok(cases.every(c=>d.questions.find(q=>q.id===c.id).status==='preview'),topicId);
+  assert.equal(verifiedYear8MasteryConcepts[topicId],undefined,'preview topic must stay closed: '+topicId);
+  assert.equal(year8SupplyGroups[topicId],undefined,topicId);
+  assert.equal(seen[topicId],undefined,'preview topic assigned '+topicId);
+ }else{
+  assert.ok(families<25,topicId);
+  assert.ok(canAssignVerifiedYear8Mastery(topicId),'short whitelisted topic stays open: '+topicId);
+  assert.equal(verifiedYear8MasteryConcepts[topicId].concepts,new Set(d.questions.filter(q=>q.status==='enabled').map(q=>q.conceptId||q.id)).size,topicId);
+  const groups=year8SupplyGroups[topicId]?.[1];
+  if(groups)for(const c of cases)assert.ok(groups.some(g=>g.includes(c.id)),'supply group '+c.id);
+ }
+ routeChecks++;
+}
+console.log(JSON.stringify({items:fx.cases.length,trials,failures,routeChecks,dailyFirstMastery:Object.fromEntries([...Object.keys(fx.verifiedConcepts),...Object.keys(fx.unregisteredFamilyCounts||{})].map(t=>[t,seen[t]||null]))}));

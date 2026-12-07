@@ -1347,13 +1347,642 @@
       },
       "preview": true,
       "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-atmosphere-composition-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-atmosphere-composition",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Which best describes the composition of the Earth's atmosphere today?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "About 80% oxygen and 20% nitrogen.",
+        "Mostly carbon dioxide with a little oxygen.",
+        "About four-fifths (80%) nitrogen and one-fifth (20%) oxygen, with small amounts of other gases such as carbon dioxide, water vapour and noble gases.",
+        "About half oxygen and half carbon dioxide."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "About four-fifths (80%) nitrogen and one-fifth (20%) oxygen, with small amounts of other gases such as carbon dioxide, water vapour and noble gases."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "For about 200 million years the atmosphere has been about 80% nitrogen and 20% oxygen, with small proportions of other gases.",
+        "steps": [
+          "For about 200 million years the atmosphere has been about 80% nitrogen and 20% oxygen, with small proportions of other gases."
+        ],
+        "commonError": "Swapping nitrogen and oxygen.",
+        "remember": "For about 200 million years the atmosphere has been about 80% nitrogen and 20% oxygen, with small proportions of other gases."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-early-atmosphere-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-early-atmosphere",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Scientists think the Earth's early atmosphere came mainly from which source?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Gases released by intense volcanic activity.",
+        "Oxygen released by animals.",
+        "Gases given off by burning fossil fuels.",
+        "Nitrogen released by plants."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Gases released by intense volcanic activity."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Volcanoes released gases (mainly carbon dioxide, with water vapour and small amounts of methane and ammonia) that formed the early atmosphere. Water vapour condensed to form the oceans.",
+        "steps": [
+          "Volcanoes released gases (mainly carbon dioxide, with water vapour and small amounts of methane and ammonia) that formed the early atmosphere. Water vapour condensed to form the oceans."
+        ],
+        "commonError": "Thinking the early atmosphere was like today's.",
+        "remember": "Volcanoes released gases (mainly carbon dioxide, with water vapour and small amounts of methane and ammonia) that formed the early atmosphere. Water vapour condensed to form the oceans."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-oxygen-from-photosynthesis-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-oxygen-from-photosynthesis",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "How did the amount of oxygen in the atmosphere increase over time?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Volcanoes released large amounts of oxygen.",
+        "Oxygen was released when rocks melted.",
+        "Algae and plants produced oxygen by photosynthesis.",
+        "Animals breathed out oxygen."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Algae and plants produced oxygen by photosynthesis."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Algae, and later plants, carried out photosynthesis: carbon dioxide + water → glucose + oxygen. This gradually increased the oxygen in the atmosphere.",
+        "steps": [
+          "Algae, and later plants, carried out photosynthesis: carbon dioxide + water → glucose + oxygen. This gradually increased the oxygen in the atmosphere."
+        ],
+        "commonError": "Thinking animals release oxygen.",
+        "remember": "Algae, and later plants, carried out photosynthesis: carbon dioxide + water → glucose + oxygen. This gradually increased the oxygen in the atmosphere."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-co2-locked-in-rocks-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-co2-locked-in-rocks",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Give one way that carbon dioxide was removed from the early atmosphere.",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "It escaped into space.",
+        "It was turned into nitrogen by volcanoes.",
+        "It froze into ice at the poles.",
+        "It dissolved in the oceans and was locked up in sedimentary rocks such as limestone, and in fossil fuels."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It dissolved in the oceans and was locked up in sedimentary rocks such as limestone, and in fossil fuels."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Carbon dioxide dissolved in the oceans and formed carbonate precipitates and shells that became sedimentary rocks such as limestone; carbon from living things became coal, crude oil and natural gas. Photosynthesis also removed it.",
+        "steps": [
+          "Carbon dioxide dissolved in the oceans and formed carbonate precipitates and shells that became sedimentary rocks such as limestone; carbon from living things became coal, crude oil and natural gas. Photosynthesis also removed it."
+        ],
+        "commonError": "Thinking carbon dioxide escaped into space.",
+        "remember": "Carbon dioxide dissolved in the oceans and formed carbonate precipitates and shells that became sedimentary rocks such as limestone; carbon from living things became coal, crude oil and natural gas. Photosynthesis also removed it."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-greenhouse-mechanism-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-greenhouse-mechanism",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "How do greenhouse gases keep the Earth warm?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "They let short-wavelength radiation from the Sun pass through, but absorb the longer-wavelength infrared radiation given off by the Earth.",
+        "They reflect all sunlight back into space.",
+        "They make the Sun release more energy.",
+        "They produce heat by burning in the atmosphere."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "They let short-wavelength radiation from the Sun pass through, but absorb the longer-wavelength infrared radiation given off by the Earth."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Short-wavelength radiation from the Sun passes through the atmosphere and warms the Earth. The Earth emits longer-wavelength infrared radiation, which greenhouse gases absorb, keeping the atmosphere warm.",
+        "steps": [
+          "Short-wavelength radiation from the Sun passes through the atmosphere and warms the Earth. The Earth emits longer-wavelength infrared radiation, which greenhouse gases absorb, keeping the atmosphere warm."
+        ],
+        "commonError": "Thinking greenhouse gases reflect sunlight.",
+        "remember": "Short-wavelength radiation from the Sun passes through the atmosphere and warms the Earth. The Earth emits longer-wavelength infrared radiation, which greenhouse gases absorb, keeping the atmosphere warm."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-methane-sources-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-methane-sources",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Which human activity increases the amount of methane in the atmosphere?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Planting more trees.",
+        "Using solar panels.",
+        "Recycling glass.",
+        "Farming cattle and rice, and rotting waste in landfill sites."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Farming cattle and rice, and rotting waste in landfill sites."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Methane is a greenhouse gas. Human sources include cattle farming, rice paddies and decomposing rubbish in landfill.",
+        "steps": [
+          "Methane is a greenhouse gas. Human sources include cattle farming, rice paddies and decomposing rubbish in landfill."
+        ],
+        "commonError": "Linking methane only with burning fuels.",
+        "remember": "Methane is a greenhouse gas. Human sources include cattle farming, rice paddies and decomposing rubbish in landfill."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-climate-change-effects-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-climate-change-effects",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Which is a possible effect of global climate change?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "The Earth's day becoming 25 hours long.",
+        "The atmosphere becoming mostly oxygen.",
+        "Sea levels rising, causing flooding of low-lying coasts.",
+        "Volcanoes stopping erupting."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Sea levels rising, causing flooding of low-lying coasts."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Possible effects include rising sea levels, more extreme weather, changes in rainfall, changes to where species can live and pressure on food production.",
+        "steps": [
+          "Possible effects include rising sea levels, more extreme weather, changes in rainfall, changes to where species can live and pressure on food production."
+        ],
+        "commonError": "Confusing climate effects with unrelated Earth changes.",
+        "remember": "Possible effects include rising sea levels, more extreme weather, changes in rainfall, changes to where species can live and pressure on food production."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-carbon-footprint-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-carbon-footprint",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "What is meant by a carbon footprint?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "The total amount of carbon dioxide and other greenhouse gases released over the full life of a product, service or event.",
+        "The mass of carbon in a person's body.",
+        "The amount of coal left underground.",
+        "The area of land covered by forest."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The total amount of carbon dioxide and other greenhouse gases released over the full life of a product, service or event."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A carbon footprint is the total greenhouse gas emitted over a full life cycle. It can be reduced, for example, by using renewable energy, insulation or carbon capture.",
+        "steps": [
+          "A carbon footprint is the total greenhouse gas emitted over a full life cycle. It can be reduced, for example, by using renewable energy, insulation or carbon capture."
+        ],
+        "commonError": "Thinking it is a measure of carbon stored.",
+        "remember": "A carbon footprint is the total greenhouse gas emitted over a full life cycle. It can be reduced, for example, by using renewable energy, insulation or carbon capture."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-carbon-monoxide-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-carbon-monoxide",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Why is carbon monoxide from incomplete combustion of fuels dangerous?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "It causes acid rain.",
+        "It makes the ozone layer thicker.",
+        "It is a brown gas that blocks sunlight.",
+        "It is a toxic gas with no colour or smell, so it can poison people without being noticed."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is a toxic gas with no colour or smell, so it can poison people without being noticed."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Carbon monoxide forms when there is not enough oxygen for complete combustion. It is toxic, colourless and odourless, so it is hard to detect.",
+        "steps": [
+          "Carbon monoxide forms when there is not enough oxygen for complete combustion. It is toxic, colourless and odourless, so it is hard to detect."
+        ],
+        "commonError": "Confusing carbon monoxide with sulfur dioxide (acid rain).",
+        "remember": "Carbon monoxide forms when there is not enough oxygen for complete combustion. It is toxic, colourless and odourless, so it is hard to detect."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-acid-rain-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-acid-rain",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Which pollutants from burning fuels cause acid rain?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Carbon monoxide and soot.",
+        "Sulfur dioxide and oxides of nitrogen.",
+        "Oxygen and nitrogen.",
+        "Water vapour and helium."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Sulfur dioxide and oxides of nitrogen."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Sulfur dioxide (from sulfur impurities in fuels) and nitrogen oxides dissolve in rainwater to form acid rain, which damages plants, buildings and lakes.",
+        "steps": [
+          "Sulfur dioxide (from sulfur impurities in fuels) and nitrogen oxides dissolve in rainwater to form acid rain, which damages plants, buildings and lakes."
+        ],
+        "commonError": "Naming carbon monoxide as the cause of acid rain.",
+        "remember": "Sulfur dioxide (from sulfur impurities in fuels) and nitrogen oxides dissolve in rainwater to form acid rain, which damages plants, buildings and lakes."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-life-cycle-assessment-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-life-cycle-assessment",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "What does a life cycle assessment (LCA) of a product look at?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Only how much the product costs to buy.",
+        "The environmental impact at every stage: extracting raw materials, manufacturing, use and disposal.",
+        "Only how long the product lasts.",
+        "Only how the product looks."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The environmental impact at every stage: extracting raw materials, manufacturing, use and disposal."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "An LCA assesses the environmental impact of a product at each stage of its life, from raw materials to disposal (including energy, water and waste).",
+        "steps": [
+          "An LCA assesses the environmental impact of a product at each stage of its life, from raw materials to disposal (including energy, water and waste)."
+        ],
+        "commonError": "Thinking an LCA only covers disposal.",
+        "remember": "An LCA assesses the environmental impact of a product at each stage of its life, from raw materials to disposal (including energy, water and waste)."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-weathering-erosion-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-weathering-erosion",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "What is the difference between weathering and erosion?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Weathering carries rock away; erosion breaks it up where it is.",
+        "They both mean melting rock.",
+        "Weathering breaks rock into smaller pieces where it is; erosion carries the pieces away.",
+        "Weathering only happens under the sea."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Weathering breaks rock into smaller pieces where it is; erosion carries the pieces away."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Weathering (physical, chemical or biological) breaks rock down in place. Erosion is the movement of the broken pieces by water, wind or ice; they are later deposited as sediment.",
+        "steps": [
+          "Weathering (physical, chemical or biological) breaks rock down in place. Erosion is the movement of the broken pieces by water, wind or ice; they are later deposited as sediment."
+        ],
+        "commonError": "Swapping the two terms.",
+        "remember": "Weathering (physical, chemical or biological) breaks rock down in place. Erosion is the movement of the broken pieces by water, wind or ice; they are later deposited as sediment."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-fossils-sedimentary-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-fossils-sedimentary",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Fossils are usually found in sedimentary rock rather than igneous rock. Why?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Igneous rock is too soft to hold fossils.",
+        "Fossils are only made in volcanoes.",
+        "Sedimentary rock is always younger than all fossils.",
+        "Sedimentary rock forms at low temperatures as layers of sediment bury remains; igneous rock forms from hot molten rock that would destroy them."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Sedimentary rock forms at low temperatures as layers of sediment bury remains; igneous rock forms from hot molten rock that would destroy them."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Remains are buried by layers of sediment, which are compacted and cemented without melting, so their shapes are preserved. Molten rock would destroy remains.",
+        "steps": [
+          "Remains are buried by layers of sediment, which are compacted and cemented without melting, so their shapes are preserved. Molten rock would destroy remains."
+        ],
+        "commonError": "Thinking fossils form in molten rock.",
+        "remember": "Remains are buried by layers of sediment, which are compacted and cemented without melting, so their shapes are preserved. Molten rock would destroy remains."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-ore-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-ore",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "What is an ore?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Any rock that contains no metal.",
+        "A pure metal found in the ground.",
+        "A rock formed by volcanoes.",
+        "A rock that contains enough of a metal or metal compound to make extracting it worthwhile."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A rock that contains enough of a metal or metal compound to make extracting it worthwhile."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "An ore contains enough metal (usually as a compound) for extraction to be economic. Ores are finite, so metals should be recycled.",
+        "steps": [
+          "An ore contains enough metal (usually as a compound) for extraction to be economic. Ores are finite, so metals should be recycled."
+        ],
+        "commonError": "Thinking an ore is a pure metal.",
+        "remember": "An ore contains enough metal (usually as a compound) for extraction to be economic. Ores are finite, so metals should be recycled."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-reuse-vs-recycle-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-reuse-vs-recycle",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Why is reusing a glass bottle usually better for the environment than recycling it?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Reusing only needs washing, but recycling needs energy to crush and melt the glass to make a new bottle.",
+        "Recycled glass cannot be used for anything.",
+        "Reusing a bottle needs more energy than making a new one.",
+        "Recycling glass releases no carbon dioxide at all."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Reusing only needs washing, but recycling needs energy to crush and melt the glass to make a new bottle."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Reducing use and reusing come before recycling: reuse avoids most of the energy needed to crush, melt and reshape glass.",
+        "steps": [
+          "Reducing use and reusing come before recycling: reuse avoids most of the energy needed to crush, melt and reshape glass."
+        ],
+        "commonError": "Thinking recycling is always the best option.",
+        "remember": "Reducing use and reusing come before recycling: reuse avoids most of the energy needed to crush, melt and reshape glass."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-crust-elements-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-crust-elements",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "Which two elements are the most abundant in the Earth's crust?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Iron and nickel.",
+        "Gold and silver.",
+        "Oxygen and silicon.",
+        "Hydrogen and helium."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Oxygen and silicon."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The crust is mostly silicate minerals, so oxygen and silicon are the most abundant elements (followed by aluminium and iron). Iron and nickel make up most of the core.",
+        "steps": [
+          "The crust is mostly silicate minerals, so oxygen and silicon are the most abundant elements (followed by aluminium and iron). Iron and nickel make up most of the core."
+        ],
+        "commonError": "Naming the core's elements (iron and nickel).",
+        "remember": "The crust is mostly silicate minerals, so oxygen and silicon are the most abundant elements (followed by aluminium and iron). Iron and nickel make up most of the core."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
+    },
+    {
+      "id": "chem-y8-earth-rocks-resources-phytomining-mc",
+      "conceptId": "chem-y8-earth-rocks-resources-concept-phytomining",
+      "topicId": "chem-y8-earth-rocks-resources",
+      "topic": "Earth structure, rocks, resources and carbon dioxide",
+      "format": "mc_single",
+      "prompt": "How does phytomining help extract copper from land that contains only a little copper?",
+      "difficulty": 2,
+      "status": "preview",
+      "options": [
+        "Copper is dug out using larger machines.",
+        "Animals eat the copper and it is collected later.",
+        "Copper is melted out of the soil using volcanoes.",
+        "Plants absorb copper compounds from the soil; the plants are harvested and burned, and copper is extracted from the ash."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Plants absorb copper compounds from the soil; the plants are harvested and burned, and copper is extracted from the ash."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Phytomining uses plants to absorb metal compounds from low-grade ores. The plants are burned and the metal is extracted from the ash, reducing the need to mine and dispose of waste rock.",
+        "steps": [
+          "Phytomining uses plants to absorb metal compounds from low-grade ores. The plants are burned and the metal is extracted from the ash, reducing the need to mine and dispose of waste rock."
+        ],
+        "commonError": "Thinking phytomining involves digging larger mines.",
+        "remember": "Phytomining uses plants to absorb metal compounds from low-grade ores. The plants are burned and the metal is extracted from the ash, reducing the need to mine and dispose of waste rock."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": true,
+      "ordinary": false
     }
   ],
   "enabled": 0,
-  "preview": 35,
+  "preview": 52,
   "disabled": 0,
   "formats": {
-    "mc_single": 8,
+    "mc_single": 25,
     "typed_short": 8,
     "mark_points": 16,
     "matching": 1,
