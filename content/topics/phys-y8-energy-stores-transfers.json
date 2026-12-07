@@ -1724,16 +1724,483 @@
       },
       "preview": false,
       "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-mass-at-equal-speed-typed",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-mass-at-equal-speed",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "typed_short",
+      "prompt": "Two moving trolleys have the same speed. Trolley A has twice the mass of trolley B. Which trolley has the larger kinetic energy store?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "A",
+          "trolley A",
+          "the heavier trolley",
+          "the trolley with twice the mass",
+          "A has more",
+          "trolley A has the larger kinetic energy store",
+          "the heavier one"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "At the same speed, the object with the greater mass has the larger kinetic energy store (Ek = ½mv²).",
+        "steps": [
+          "At the same speed, the object with the greater mass has the larger kinetic energy store (Ek = ½mv²)."
+        ],
+        "commonError": "Thinking that only speed affects the kinetic energy store.",
+        "remember": "At the same speed, the object with the greater mass has the larger kinetic energy store (Ek = ½mv²)."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-thermal-mass-compare-typed",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-thermal-mass-compare",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "typed_short",
+      "prompt": "Two containers hold water at the same temperature. Container A holds twice as much water as container B. Which water sample has the larger thermal energy store?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "A",
+          "container A",
+          "sample A",
+          "the larger sample",
+          "the water in container A",
+          "the bigger sample",
+          "A has more"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "For the same material at the same temperature, a larger mass has a larger thermal energy store.",
+        "steps": [
+          "For the same material at the same temperature, a larger mass has a larger thermal energy store."
+        ],
+        "commonError": "Thinking that equal temperature means equal thermal energy store.",
+        "remember": "For the same material at the same temperature, a larger mass has a larger thermal energy store."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Give the exact value or term requested."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-kinetic-energy-equation-calc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-kinetic-energy-equation",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "calculation",
+      "prompt": "A 2.0 kg trolley moves at 3.0 m/s. Use kinetic energy = 0.5 × mass × speed² to calculate its kinetic energy. A number on its own will be read in J.",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "numeric",
+        "markPoints": [
+          "Ek = 0.5 × 2.0 × 3.0² = 0.5 × 2.0 × 9.0",
+          "Ek = 9.0 J"
+        ],
+        "totalMarks": 2,
+        "units": [
+          "J",
+          "joule",
+          "joules"
+        ],
+        "value": 9,
+        "tolerance": 0.001,
+        "modelAnswer": "9 J",
+        "checkFinalQuantity": true,
+        "unitInPrompt": true
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Ek = 0.5 × m × v² = 0.5 × 2.0 × 3.0² = 9.0 J. Square the speed before multiplying.",
+        "steps": [
+          "Ek = 0.5 × m × v² = 0.5 × 2.0 × 3.0² = 9.0 J. Square the speed before multiplying."
+        ],
+        "commonError": "Forgetting to square the speed (giving 3 J) or forgetting the 0.5 (giving 18 J).",
+        "remember": "Ek = 0.5 × m × v² = 0.5 × 2.0 × 3.0² = 9.0 J. Square the speed before multiplying."
+      },
+      "task": {
+        "label": "CALCULATE",
+        "instruction": "Show the method, calculate the answer and include the required unit."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-gpe-equation-calc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-gpe-equation",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "calculation",
+      "prompt": "A 0.50 kg book is lifted 2.0 m onto a shelf. Use gravitational potential energy = mass × gravitational field strength × height, with g = 9.8 N/kg, to calculate the increase in its gravitational potential energy store. A number on its own will be read in J.",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "numeric",
+        "markPoints": [
+          "Ep = 0.50 × 9.8 × 2.0",
+          "Ep = 9.8 J"
+        ],
+        "totalMarks": 2,
+        "units": [
+          "J",
+          "joule",
+          "joules"
+        ],
+        "value": 9.8,
+        "tolerance": 0.05,
+        "modelAnswer": "9.8 J",
+        "checkFinalQuantity": true,
+        "unitInPrompt": true
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Ep = m × g × h = 0.50 × 9.8 × 2.0 = 9.8 J.",
+        "steps": [
+          "Ep = m × g × h = 0.50 × 9.8 × 2.0 = 9.8 J."
+        ],
+        "commonError": "Adding the values instead of multiplying, or using the mass in grams.",
+        "remember": "Ep = m × g × h = 0.50 × 9.8 × 2.0 = 9.8 J."
+      },
+      "task": {
+        "label": "CALCULATE",
+        "instruction": "Show the method, calculate the answer and include the required unit."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-elastic-energy-equation-calc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-elastic-energy-equation",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "calculation",
+      "prompt": "A spring with spring constant 200 N/m is stretched by 0.10 m (within its limit of proportionality). Use elastic potential energy = 0.5 × spring constant × extension² to calculate the energy stored. A number on its own will be read in J.",
+      "difficulty": 3,
+      "status": "enabled",
+      "options": null,
+      "answer": {
+        "mode": "numeric",
+        "markPoints": [
+          "Ee = 0.5 × 200 × 0.10² = 0.5 × 200 × 0.010",
+          "Ee = 1.0 J"
+        ],
+        "totalMarks": 2,
+        "units": [
+          "J",
+          "joule",
+          "joules"
+        ],
+        "value": 1,
+        "tolerance": 0.001,
+        "modelAnswer": "1.0 J",
+        "checkFinalQuantity": true,
+        "unitInPrompt": true
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Ee = 0.5 × k × e² = 0.5 × 200 × 0.10² = 1.0 J. Square the extension first.",
+        "steps": [
+          "Ee = 0.5 × k × e² = 0.5 × 200 × 0.10² = 1.0 J. Square the extension first."
+        ],
+        "commonError": "Forgetting to square the extension (giving 10 J).",
+        "remember": "Ee = 0.5 × k × e² = 0.5 × 200 × 0.10² = 1.0 J. Square the extension first."
+      },
+      "task": {
+        "label": "CALCULATE",
+        "instruction": "Show the method, calculate the answer and include the required unit."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-specific-heat-capacity-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-specific-heat-capacity",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "What is the specific heat capacity of a substance?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "The temperature at which the substance starts to boil.",
+        "The total energy stored in any amount of the substance.",
+        "The energy needed to raise the temperature of 1 kg of the substance by 1 °C.",
+        "The energy needed to melt 1 kg of the substance without a temperature change."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The energy needed to raise the temperature of 1 kg of the substance by 1 °C."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Specific heat capacity is the energy needed to raise the temperature of one kilogram of a substance by one degree Celsius.",
+        "steps": [
+          "Specific heat capacity is the energy needed to raise the temperature of one kilogram of a substance by one degree Celsius."
+        ],
+        "commonError": "Confusing specific heat capacity with the boiling point or with the energy needed to change state.",
+        "remember": "Specific heat capacity is the energy needed to raise the temperature of one kilogram of a substance by one degree Celsius."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-system-meaning-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-system-meaning",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "In energy questions, scientists describe changes in a \"system\". What is a system?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Only the energy that is wasted.",
+        "A machine with an electrical power supply.",
+        "An object or group of objects being studied.",
+        "The pathway energy takes between two stores."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "An object or group of objects being studied."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A system is an object or group of objects. When a system changes, energy is transferred between its stores.",
+        "steps": [
+          "A system is an object or group of objects. When a system changes, energy is transferred between its stores."
+        ],
+        "commonError": "Thinking a system must be a machine or must be electrical.",
+        "remember": "A system is an object or group of objects. When a system changes, energy is transferred between its stores."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-lubrication-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-lubrication",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "A cyclist oils the bicycle chain. How does this reduce unwanted energy transfers?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "It adds a chemical store, so the cyclist needs less food.",
+        "It increases friction, so the chain grips harder.",
+        "It stops energy being conserved in the moving chain.",
+        "It reduces friction, so less energy is dissipated by heating the chain and surroundings."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It reduces friction, so less energy is dissipated by heating the chain and surroundings."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Lubrication reduces friction between moving parts, so less energy is dissipated as thermal energy and more is transferred usefully.",
+        "steps": [
+          "Lubrication reduces friction between moving parts, so less energy is dissipated as thermal energy and more is transferred usefully."
+        ],
+        "commonError": "Thinking that lubrication changes the total energy or destroys energy.",
+        "remember": "Lubrication reduces friction between moving parts, so less energy is dissipated as thermal energy and more is transferred usefully."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-renewable-resource-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-renewable-resource",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "What makes an energy resource renewable?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "It never has any effect on the environment.",
+        "It can be burned to release energy.",
+        "It is being, or can be, replenished as it is used.",
+        "It always produces electricity at a steady rate."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is being, or can be, replenished as it is used."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A renewable energy resource is one that is being (or can be) replenished as it is used, such as wind, solar or tides. Fossil fuels and nuclear fuel are non-renewable.",
+        "steps": [
+          "A renewable energy resource is one that is being (or can be) replenished as it is used, such as wind, solar or tides. Fossil fuels and nuclear fuel are non-renewable."
+        ],
+        "commonError": "Thinking renewable means \"no environmental impact\" or \"always available\".",
+        "remember": "A renewable energy resource is one that is being (or can be) replenished as it is used, such as wind, solar or tides. Fossil fuels and nuclear fuel are non-renewable."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-resource-reliability-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-resource-reliability",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "Why is electricity from wind turbines less reliable than electricity from a gas-fired power station?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "The wind does not always blow at a useful speed, so output cannot be guaranteed when it is needed.",
+        "Wind turbines use up a fuel that will run out.",
+        "Wind turbines release carbon dioxide when they turn.",
+        "Wind is a non-renewable energy resource."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The wind does not always blow at a useful speed, so output cannot be guaranteed when it is needed."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Reliability means energy can be supplied when it is needed. Wind and solar depend on the weather and time of day; a gas-fired station can be run on demand.",
+        "steps": [
+          "Reliability means energy can be supplied when it is needed. Wind and solar depend on the weather and time of day; a gas-fired station can be run on demand."
+        ],
+        "commonError": "Confusing \"reliable\" with \"renewable\".",
+        "remember": "Reliability means energy can be supplied when it is needed. Wind and solar depend on the weather and time of day; a gas-fired station can be run on demand."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-hydro-environmental-impact-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-hydro-environmental-impact",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "Building a hydroelectric dam needs a large reservoir. Which is an environmental impact of this energy resource?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "It produces radioactive waste that must be stored.",
+        "It releases large amounts of carbon dioxide while it generates electricity.",
+        "Flooding a valley destroys habitats and can displace people.",
+        "It uses up a fuel that cannot be replaced."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Flooding a valley destroys habitats and can displace people."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Hydroelectricity does not burn fuel, but flooding land to make a reservoir destroys habitats and can force people to move.",
+        "steps": [
+          "Hydroelectricity does not burn fuel, but flooding land to make a reservoir destroys habitats and can force people to move."
+        ],
+        "commonError": "Assuming every energy resource releases carbon dioxide or radioactive waste.",
+        "remember": "Hydroelectricity does not burn fuel, but flooding land to make a reservoir destroys habitats and can force people to move."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
+    },
+    {
+      "id": "phys-y8-energy-stores-transfers-resource-transport-mc",
+      "conceptId": "phys-y8-energy-stores-transfers-concept-resource-transport",
+      "topicId": "phys-y8-energy-stores-transfers",
+      "topic": "Energy stores, transfers and dissipation",
+      "format": "mc_single",
+      "prompt": "Energy resources are used for transport, electricity generation and heating. Which energy resource supplies most of the energy for road transport in the UK today?",
+      "difficulty": 2,
+      "status": "enabled",
+      "options": [
+        "Geothermal energy.",
+        "Tidal energy.",
+        "Oil, refined into petrol and diesel.",
+        "Hydroelectricity."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Oil, refined into petrol and diesel."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Most road vehicles still run on petrol or diesel, which are made from oil (a fossil fuel).",
+        "steps": [
+          "Most road vehicles still run on petrol or diesel, which are made from oil (a fossil fuel)."
+        ],
+        "commonError": "Choosing a resource used mainly for electricity generation.",
+        "remember": "Most road vehicles still run on petrol or diesel, which are made from oil (a fossil fuel)."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": true
     }
   ],
-  "enabled": 45,
+  "enabled": 57,
   "preview": 0,
   "disabled": 0,
   "formats": {
-    "mc_single": 17,
-    "typed_short": 9,
+    "mc_single": 24,
+    "typed_short": 11,
     "mark_points": 15,
-    "calculation": 2,
+    "calculation": 5,
     "matching": 1,
     "extended_response": 1
   },
