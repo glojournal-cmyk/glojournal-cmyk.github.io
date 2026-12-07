@@ -123,9 +123,15 @@ async function completeVocabFromHome(browser,subject,events){
    if(subject==='latin')await submit.evaluate(button=>{
      button.addEventListener('pointerdown',()=>{button.style.transform='translateY(-100px)'},{once:true});
    });
+   const blankState=subject=>page.evaluate(subject=>{
+     const s=window.__luxStore.getState();
+     return {progress:s.daily.find(t=>t.id===subject+'-vocab')?.progress,attempts:(s.formalAttemptLog||[]).length,xp:s.xp,mp:s.mp};
+   },subject);
+   const beforeBlank=await blankState(subject);
    try{
      await submit.tap();
      await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+     assert.deepEqual(await blankState(subject),beforeBlank,'blank touch must never mark or award credit');
      if(subject==='latin')await submit.evaluate(button=>{button.style.transform=''});
    }catch(error){
      const diagnostic=await page.evaluate(()=>({url:location.href,text:document.body.innerText.slice(0,5000),events:window.__blankSubmitEvents,editor:[...document.querySelectorAll('main textarea,main input:not([type=hidden])')].map(e=>({value:e.value,disabled:e.disabled})),buttons:[...document.querySelectorAll('button')].filter(e=>e.textContent.trim()==='Submit').map(e=>{const r=e.getBoundingClientRect();return {disabled:e.disabled,rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300)}})})).catch(()=>null);
