@@ -40,7 +40,9 @@ export function planPinnedV3Recovery({state={},date,today,taskId}={}){
  for(const [id,count] of Object.entries(state.seenCorrect||{}))if(Number(count)>0)attempted.add(baseId(id));
  const pools=[],items=[],used=new Set();
  for(const part of parts){
-  const entry=part.entries.find(e=>e.subject===part.subject&&Number(e.year)===part.year&&e.topicId===part.topicId);
+  const entry=part.entries.find(e=>e.subject===part.subject&&Number(e.year)===part.year&&e.topicId===part.topicId&&
+    (task.scienceStandardB===true?e.releaseId===task.scienceReleaseId:!e.releaseId||part.ids.every(id=>e.concepts.some(g=>g.ids.includes(id)))));
+  if(!entry)return stop('unapproved-recovery-topic');
   const first=new Map();
   for(const e of journal){
    const id=baseId(e?.questionId);

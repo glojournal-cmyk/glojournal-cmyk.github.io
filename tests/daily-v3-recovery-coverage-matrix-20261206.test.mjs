@@ -458,3 +458,26 @@ test('saved repeated ordinary Standard B uses original slot credit, not distinct
  assert.equal(history[date].tasks[0].done,true);assert.equal(history[date].tasks[0].progress,10);
  assert.equal(state.dailyLog[date].tasks[0].progress,3);assert.equal(state.xp,7902);assert.equal(state.mp,40);
 });
+
+
+import {loadScienceStandardBRecovery} from '../assets/science-standard-b-runtime-20261206.js';
+test('published Science repeated Daily can open a dated Recovery allocation with exact runtime payload hashes',async()=>{
+ const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
+ assert.ok(entry);
+ const date='2026-12-06',today='2026-12-07',taskId='y8-standard-b';
+ const slots=buildApprovedDailySlots({entry:{...entry,concepts:entry.concepts.slice(0,2)},target:10});
+ const ids=[...new Set(slots.map(q=>q.questionId))];
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:0,done:false,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1'};
+ const state={daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],xp:7902,mp:40};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage,now:today+'T09:00:00Z'};
+ const plan=preparePinnedV3Recovery(input);assert.equal(plan.eligible,true,plan.reason);
+ const items=plan.record.allocation.items;assert.equal(items.length,15);
+ const result=await loadScienceStandardBRecovery({task,date,items});assert.equal(result.issue,null);assert.equal(result.items.length,new Set(items.map(q=>q.questionId)).size);
+ const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true);
+ const session=pinnedV3RecoverySession({...input,subject:entry.subject,search:'?'+links.sections[0].href.split('?')[1],questions:result.items.map(q=>({...q,preview:false,formal:true}))});
+ assert.equal(session.eligible,true,session.reason);assert.equal(session.items.length,15);
+ assert.ok((await loadScienceStandardBRecovery({task:{...task,scienceReleaseId:'unreleased'},date,items})).issue);
+ assert.ok((await loadScienceStandardBRecovery({task,date,items:[{...items[0],questionId:'unapproved'}]})).issue);
+ assert.equal(state.xp,7902);assert.equal(state.mp,40);
+});

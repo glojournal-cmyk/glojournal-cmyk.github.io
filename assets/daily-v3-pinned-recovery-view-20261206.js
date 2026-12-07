@@ -2,7 +2,8 @@
 // production marker but not the legacy Quiz's adaptive filler, draft or XP.
 import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-recovery-route-20261206.js';
 import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js';
-import {reconcilePinnedV3RecoveryHistory} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js';
+import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js';
 import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
 import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js';
 import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
@@ -46,6 +47,15 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     const links=pinnedV3RecoveryLinks({state:store.getState(),date,today:today(),taskId,storage:localStorage});
     const section=links.eligible&&links.sections.find(part=>part.subject===subject&&'?'+part.href.split('?')[1]===search);
     if(!section){setError(links.reason||'invalid-recovery-route');return}
+    const current=store.getState(),historical=current.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
+    if(historical?.scienceStandardB===true){
+     const proof=scorePinnedV3Recovery({state:current,date,today:today(),taskId,storage:localStorage});
+     if(!proof.eligible)throw Error(proof.reason||'invalid science recovery plan');
+     const result=await loadScienceStandardBRecovery({task:historical,date,items:proof.record.allocation.items});
+     if(!alive)return;
+     if(result.issue||!result.items.length)throw Error(result.issue||'science bank unavailable');
+     setBank(result.items.map(q=>({...q,preview:false,formal:true})));return;
+    }
     const data=await readTopic(section.topicId);if(!alive)return;
     const questions=questionsForTopic(data,{includePreview:false});
     if(!Array.isArray(questions))throw Error('bank unavailable');

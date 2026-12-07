@@ -74,7 +74,8 @@ function validateRecord(record,state,date,today,taskId){
  for(const part of parts){
   const pp=p.parts.find(x=>x.subject===part.subject&&x.topicId===part.topicId);
   const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
-   t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&t.academicQA==='approved'&&t.taughtVerified===true);
+   t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&t.academicQA==='approved'&&t.taughtVerified===true&&
+   (task.scienceStandardB===true?t.releaseId===task.scienceReleaseId:true));
   if(!entry||!pp||pp.target!==part.target)return fail('unapproved-saved-part');
   const first=new Map();
   for(const e of journal){
@@ -243,7 +244,10 @@ export function extendPinnedV3Recovery(input={}){
  for(const q of reserved){used.add(q.conceptId);reservedIds.add(q.questionId)}
  const additions=[],pools=[];
  for(const part of record.scope){
-  const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId);
+  const historical=tasksFor(state,date,taskId)[0];
+  const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&
+   (historical?.scienceStandardB===true?t.releaseId===historical.scienceReleaseId:true));
+  if(!entry)return fail('unapproved-saved-part');
   const byId=new Map(entry.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
   for(const id of reservedIds){const c=byId.get(id);if(c)used.add(c)}
   for(const e of state.formalAttemptLog||[]){

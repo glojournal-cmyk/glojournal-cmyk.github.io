@@ -60,7 +60,8 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
      !Array.isArray(ids)||ids.length!==count||new Set(ids).size!==count||
      !map||Object.keys(map).length!==count)return stop('invalid-pins');
   const entry=(entries||[]).find(e=>e?.academicQA==='approved'&&e.taughtVerified===true&&
-   e.subject===subject&&Number(e.year)===year&&e.topicId===part.topicId);
+   e.subject===subject&&Number(e.year)===year&&e.topicId===part.topicId&&
+   (task.scienceStandardB===true?e.releaseId===task.scienceReleaseId:true));
   if(!entry||!Array.isArray(entry.concepts))return stop('unapproved-topic');
   for(const id of ids){
    const concept=map[id];
