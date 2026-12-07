@@ -128,10 +128,17 @@ async function completeVocabFromHome(browser,subject,events){
      return {progress:s.daily.find(t=>t.id===subject+'-vocab')?.progress,attempts:(s.formalAttemptLog||[]).length,xp:s.xp,mp:s.mp};
    },subject);
    const beforeBlank=await blankState(subject);
+   // The question and editor must survive native touch activation, even
+   // if background catalog hydration rerenders the parent route.
+   await submit.evaluate(button=>{
+     window.__originalBlankButton=button;
+     window.__originalBlankEditor=button.form?.querySelector('textarea,input:not([type=hidden])');
+   });
    try{
      await submit.tap();
      await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
      assert.deepEqual(await blankState(subject),beforeBlank,'blank touch must never mark or award credit');
+     assert.equal(await submit.evaluate(button=>button===window.__originalBlankButton&&button.form?.querySelector('textarea,input:not([type=hidden])')===window.__originalBlankEditor),true,'touch must not remount the frozen vocabulary editor');
      if(subject==='latin')await submit.evaluate(button=>{button.style.transform=''});
    }catch(error){
      const diagnostic=await page.evaluate(()=>({url:location.href,text:document.body.innerText.slice(0,5000),events:window.__blankSubmitEvents,editor:[...document.querySelectorAll('main textarea,main input:not([type=hidden])')].map(e=>({value:e.value,disabled:e.disabled})),buttons:[...document.querySelectorAll('button')].filter(e=>e.textContent.trim()==='Submit').map(e=>{const r=e.getBoundingClientRect();return {disabled:e.disabled,rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300)}})})).catch(()=>null);
