@@ -176,14 +176,35 @@ export function extendV3PracticeRecovery(input={}){
  }
  const missing=p.target-score.progress,extras=5-score.extraSubmitted;
  if(!topic.concepts.length)return fail('insufficient-approved-concepts');
- const additions=(allocateApprovedSlots(topic.concepts.map(g=>({
+ const priorSlots=new Set(p.items.map(q=>q.slotId||q.questionId));
+ const counts=new Map();
+ for(const q of p.items)counts.set(q.questionId,(counts.get(q.questionId)||0)+1);
+ const reservedIds=new Set(reserved.map(q=>q.questionId)),reservedConcepts=new Set(reserved.map(q=>q.conceptId));
+ for(const t of others){
+  if(t.id===taskId&&t.planDate===date)continue;
+  for(const part of [t,...Object.values(t.languageSplit||{})]){
+   for(const id of part.approvedQuestionIds||[])reservedIds.add(id);
+   for(const c of Object.values(part.approvedConceptByQuestion||{}))reservedConcepts.add(c);
+  }
+ }
+ for(const e of state.formalAttemptLog||[]){
+  if(e?.formal!==true||e.repair===true||!e.dailyTaskId||e.day<date||e.day>today||
+     (e.dailyTaskId===taskId&&(e.recoveryFor===date||e.day===date&&!e.recoveryFor)))continue;
+  reservedIds.add(baseId(e.questionId));
+  const c=byId.get(baseId(e.questionId));if(c)reservedConcepts.add(c);
+ }
+ const candidates=topic.concepts.filter(g=>!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
   questionId:g.ids[0],conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,
-  attempts:used.has(g.conceptId)?100000:0
- })),missing+extras)||[]).map((g,i)=>({
-  questionId:g.questionId,slotId:g.slotId,repeated:true,presentation:g.presentation,conceptId:g.conceptId,
-  subject:p.subject,year:p.year,topicId:p.topicId,
-  purpose:i<missing?'missing-credit':'extra-practice',allocatedAt:now
+  attempts:(used.has(g.conceptId)?100000:0)+(counts.get(g.ids[0])||0)
  }));
+ const additions=(allocateApprovedSlots(candidates,missing+extras)||[]).map((g,i)=>{
+  let presentation=(counts.get(g.questionId)||0)+1,slotId=presentation===1?g.questionId:g.questionId+'#'+presentation;
+  while(priorSlots.has(slotId)){presentation++;slotId=g.questionId+'#'+presentation}
+  counts.set(g.questionId,presentation);priorSlots.add(slotId);
+  return {questionId:g.questionId,slotId,repeated:presentation>1||used.has(g.conceptId),presentation,conceptId:g.conceptId,
+   subject:p.subject,year:p.year,topicId:p.topicId,
+   purpose:i<missing?'missing-credit':'extra-practice',allocatedAt:now};
+ });
  if(additions.length!==missing+extras)return fail('insufficient-approved-concepts');
  const next={...record,allocation:{...p,items:[...p.items,...additions]}};
  const verified=validate(next,input);if(!verified.eligible)return verified;

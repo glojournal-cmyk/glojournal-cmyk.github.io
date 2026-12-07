@@ -101,6 +101,16 @@ function mergeTask(previous,incoming,date){
 export function mergeDailyRecordRow(previous,incoming,date){
  const oldTasks=tasksOf(previous),newTasks=tasksOf(incoming);
  if(!oldTasks.length&&!newTasks.length)return previous||incoming||null;
+ // An explicitly prepared V3 replacement must never be combined with a
+ // subsequently restored original plan, even if their task IDs overlap.
+ const replacement=row=>row?.recoveryFallback===true&&typeof row.replacementCreatedAt==='string';
+ const oldReplacement=replacement(previous),newReplacement=replacement(incoming);
+ if(oldTasks.length&&newTasks.length&&(oldReplacement||newReplacement)){
+   if(oldReplacement!==newReplacement)return oldReplacement?incoming:previous;
+   const signature=row=>JSON.stringify([row.replacementCreatedAt,row.tasks.map(t=>[t.id,t.target,t.assignedSubject,t.assignedYear,t.assignedTopic,t.href,t.approvedQuestionIds,t.approvedConceptByQuestion,t.approvedSlots,t.languageSplit])]);
+   if(signature(previous)!==signature(incoming))return previous;
+ }
+
  // A fully verified, originally TEN-of-TEN day is an immutable historic
  // assignment. Regenerating the new planner must not append renamed or extra
  // task IDs and silently downgrade 10/10 into 10/11 or 10/12.

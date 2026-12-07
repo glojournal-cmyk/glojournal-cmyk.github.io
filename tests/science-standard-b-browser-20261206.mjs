@@ -19,6 +19,10 @@ const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".json
 const server=createServer((req,res)=>{
  try{
   let name=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+  if(name==="/__science_fixture_seed__"){
+   res.writeHead(200,{"content-type":"text/html","cache-control":"no-store"});
+   res.end("<!doctype html><title>Isolated browser fixture seed</title>");return;
+  }
   // Test-only HTTP response on localhost. Repository release switch is untouched.
   if(useCounterfactual&&name==="/assets/science-standard-b-release-20261206.js"){
    res.writeHead(200,{"content-type":"text/javascript","cache-control":"no-store"});
@@ -179,12 +183,20 @@ try{
    await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
    await page.waitForFunction(()=>window.__luxStore.getState().today==='2026-12-05');
    assert.equal(await page.evaluate(day=>Boolean(window.__luxStore.getState().dailyLog?.[day]),day),false,'test date must never have an earlier assignment');
+   // Stop the running app BEFORE advancing the clock; otherwise its day
+   // rollover can create a real assignment between two Playwright commands.
+   // Only this fresh localhost context receives the synthetic fixture.
+   await page.goto(origin+'/__science_fixture_seed__',{waitUntil:'load'});
    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
    await page.evaluate(({day,fixedPlan})=>{
-     const st=window.__luxStore,s=st.getState();
-     if(s.dailyLog?.[day])throw Error('Test date already assigned; do not overwrite it');
-     st.setState({today:day,daily:fixedPlan,formalAttemptLog:[],dailyLog:{...s.dailyLog,[day]:{date:day,tasks:fixedPlan,done:0,total:11,complete:false}}});
+     const key='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(key)||'null');
+     if(!saved?.state||saved.state.dailyLog?.[day])throw Error('Test date already assigned; do not overwrite it');
+     const s=saved.state;
+     const fixture={...saved,state:{...s,today:day,daily:fixedPlan,formalAttemptLog:[],dailyLog:{...s.dailyLog,[day]:{date:day,tasks:fixedPlan,done:0,total:11,complete:false}}}};
+     localStorage.setItem(key,JSON.stringify(fixture));
    },{day,fixedPlan});
+   await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false);
    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'{}').state?.daily?.some(t=>t.approvedSlotVersion===1));
    await page.waitForFunction(({day,slots})=>{
      const state=window.__luxStore.getState();

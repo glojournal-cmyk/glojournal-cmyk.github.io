@@ -31,14 +31,45 @@ async function all(){
   t.onabort=()=>reject(t.error||Error("Read dated records aborted"));
  });
 }
-async function put(row){
+// A different page can insert or advance a dated row after record() reads
+// its initial snapshot. Recheck within the same exclusive IDB transaction.
+export async function mergeDatedVaultRow(row){
+ if(!verifiedRow(row))throw Error("Invalid dated record");
  const d=await db();
- await new Promise((resolve,reject)=>{
-  const t=d.transaction(TABLE,"readwrite");
-  t.objectStore(TABLE).put(row,row.date);
-  t.oncomplete=resolve;
+ return new Promise((resolve,reject)=>{
+  const t=d.transaction(TABLE,"readwrite"),table=t.objectStore(TABLE),request=table.get(row.date);
+  let merged;
+  request.onsuccess=()=>{
+   const current=request.result;
+   if(current!==undefined&&!verifiedRow(current)){t.abort();return}
+   merged=current===undefined?clone(row):mergeDailyRecordRow(current,row,row.date);
+   if(!verifiedRow(merged)){t.abort();return}
+   if(JSON.stringify(current)!==JSON.stringify(merged))table.put(clone(merged),row.date);
+  };
+  t.oncomplete=()=>resolve(merged);
   t.onerror=()=>reject(t.error||Error("Cannot save dated record"));
   t.onabort=()=>reject(t.error||Error("Dated record save aborted"));
+ });
+}
+// Explicit replacement creation is an insert, never a put. The vault owns
+// the atomic check so an older archived original cannot be overwritten.
+export async function insertUnopenedV3Replacement(row){
+ if(!verifiedRow(row)||row.recoveryFallback!==true||!row.replacementCreatedAt||
+    row.total!==11||row.done!==0||row.complete!==false||row.tasks.length!==11||
+    row.tasks.reduce((n,t)=>n+Number(t.target),0)!==175||
+    row.tasks.some(t=>t.dailyV3!==true||t.planDate!==row.date||t.recoveryFallback!==true||t.progress!==0||t.done!==false))
+   throw Error('Invalid unopened replacement');
+ const d=await db();
+ return new Promise((resolve,reject)=>{
+   const tx=d.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+   const read=table.get(row.date);let inserted=false;
+   read.onsuccess=()=>{
+     if(read.result!==undefined)return;
+     table.add(clone(row),row.date);inserted=true;
+   };
+   tx.oncomplete=()=>resolve(inserted);
+   tx.onerror=()=>reject(tx.error||Error('Cannot save replacement date'));
+   tx.onabort=()=>reject(tx.error||Error('Replacement date save aborted'));
  });
 }
 function actualRows(s){
@@ -73,7 +104,7 @@ async function record(state){
    const merged=mergeDailyHistory(byDate,rows);
    for(const [date,row] of Object.entries(merged)){
      if(!verifiedRow(row)||JSON.stringify(byDate[date])===JSON.stringify(row))continue;
-     await put(clone(row));
+     await mergeDatedVaultRow(clone(row));
    }
  });
  return recording;

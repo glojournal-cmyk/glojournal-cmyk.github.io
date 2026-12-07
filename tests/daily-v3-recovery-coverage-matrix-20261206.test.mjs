@@ -6,7 +6,7 @@ import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-2026112
 import {RELEASED_SCIENCE_STANDARD_B} from '../assets/science-standard-b-release-20261206.js';
 import {planV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-plan-20261206.js';
 import {planPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-plan-20261206.js';
-import {prepareV3PracticeRecovery,scoreV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
+import {prepareV3PracticeRecovery,scoreV3PracticeRecovery,extendV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
 import {summariseQuestionAttempts} from '../assets/approved-repetition-20261206.js';
 import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
 
@@ -502,3 +502,27 @@ test('published Science repeated Daily can open a dated Recovery allocation with
  assert.equal(state.xp,7902);assert.equal(state.mp,40);
 });
 
+
+ test('short practice Recovery allocates unique retry slots after wrong first marks, keeping prior marks',()=>{
+ const date='2026-12-06',today='2026-12-07',taskId='weakness-review';
+ const topic=V3_ACADEMIC_WHITELIST.french.find(e=>e.topicId==='fr-y8-s01-quick-rules');
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:0,done:false,assignedSubject:'french',assignedYear:8,assignedTopic:topic.topicId,href:'/study/french/practise?daily=1&locked=1&year=8&mode=weak&task='+taskId+'&topic='+topic.topicId};
+ const state={today,daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],xp:7902,mp:40};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage};
+ const p=prepareV3PracticeRecovery({...input,now:today+'T09:00:00Z'});assert.equal(p.eligible,true,p.reason);
+ const mark=(q,correct,at)=>({day:today,at:today+'T'+at+'Z',attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+q.slotId,questionId:q.questionId,slotId:q.slotId,recoveryFor:date,dailyTaskId:taskId,subject:'french',topicId:topic.topicId,year:8,mode:'weak',formal:true,repair:false,correct});
+ const initial=p.record.allocation.items;
+ state.formalAttemptLog=initial.map((q,i)=>mark(q,i!==0,'10:00:00'));
+ const before=scoreV3PracticeRecovery(input);assert.equal(before.exhausted,true);assert.equal(before.progress,9);assert.equal(before.extraSubmitted,5);
+ const retry=extendV3PracticeRecovery({...input,now:today+'T11:00:00Z'});assert.equal(retry.eligible,true,retry.reason);assert.equal(retry.added,1);
+ const appended=retry.record.allocation.items.at(-1);
+ assert.equal(new Set(retry.record.allocation.items.map(q=>q.slotId)).size,16);
+ assert.deepEqual(retry.record.allocation.items.slice(0,15),initial);
+ state.formalAttemptLog.push(mark(appended,false,'11:01:00'));
+ const second=extendV3PracticeRecovery({...input,now:today+'T11:02:00Z'});assert.equal(second.eligible,true,second.reason);
+ const last=second.record.allocation.items.at(-1);assert.equal(new Set(second.record.allocation.items.map(q=>q.slotId)).size,17);
+ state.formalAttemptLog.push(mark(last,true,'11:03:00'));
+ const done=scoreV3PracticeRecovery(input);assert.equal(done.complete,true);assert.equal(done.progress,10);assert.equal(done.extraSubmitted,5);
+ assert.equal(state.xp,7902);assert.equal(state.mp,40);
+ });

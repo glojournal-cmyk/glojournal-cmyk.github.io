@@ -72,8 +72,9 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const card=children=>hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
   links.eligible?h('p',{children:(vocab?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(links.target||10))+' · Extra practice '+links.extraSubmitted+'/5'}):null]});
+ const supports=q=>allowedFormats.has(q?.format)||(state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value));
  const submit=async value=>{
-  if(lock.current||!q||!allowedFormats.has(q.format)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+q.stimulus.image))return;
+  if(lock.current||!q||!supports(q)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+q.stimulus.image))return;
   lock.current=true;setBusy(true);setError('');
   try{
    const args={store,storage:localStorage,date,today:today(),taskId,subject,search,
@@ -96,7 +97,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  if(!bank)return card([header,h('p',{role:'status',children:'Restoring the fixed Recovery assignment…'}),home]);
  if(!q)return card([header,h('p',{role:'status',children:session?.finished?(links.exhausted?'Section finished. More approved recovery work is required.':'Section finished. Continue any remaining section.'):'Recovery unavailable: '+(session?.reason||'assignment missing')}),
   ...(links.eligible&&!vocab?links.sections.filter(p=>p.subject!==subject&&p.remaining>0).map(p=>h('a',{href:p.href,children:'Continue '+p.subject+' Recovery'},p.subject)):[]),home]);
- if(!allowedFormats.has(q.format))return card([header,h('p',{children:'This question format is not enabled in Recovery.'}),home]);
+ if(!supports(q))return card([header,h('p',{children:'This question format is not enabled in Recovery.'}),home]);
  // Approved diagram questions must display their original stimulus before
  // any response can be marked. Unknown interactive formats still fail closed.
  const stimulus=q.stimulus||{};

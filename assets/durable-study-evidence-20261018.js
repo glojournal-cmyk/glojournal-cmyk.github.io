@@ -83,6 +83,27 @@ export function saveMarkedAnswer(entry){
    return preserved;
  });
 }
+// A replacement requires a strict absence check, not the normal best-effort
+// journal replay (which can return an empty list on storage failure).
+export async function hasDatedAnswerTrace(date){
+ const matches=e=>e?.recoveryFor===date||(e?.day===date&&e?.dailyTaskId);
+ const raw=localStorage.getItem(FALLBACK),fallback=raw===null?[]:JSON.parse(raw);
+ if(!Array.isArray(fallback))throw Error('Unverified answer fallback');
+ if(fallback.some(matches))return true;
+ const db=await deadline(open());
+ return deadline(new Promise((resolve,reject)=>{
+  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).openCursor();
+  let found=false;
+  request.onsuccess=()=>{
+   const cursor=request.result;if(!cursor)return;
+   if(matches(cursor.value)){found=true;return}
+   cursor.continue();
+  };
+  tx.oncomplete=()=>resolve(found);
+  tx.onerror=()=>reject(tx.error||Error('Answer trace read failed'));
+  tx.onabort=()=>reject(tx.error||Error('Answer trace read aborted'));
+ }),10000);
+}
 export async function readMarkedAnswers(){
  let dbEntries=[];
  try{
