@@ -41,6 +41,27 @@ async function put(row){
   t.onabort=()=>reject(t.error||Error("Dated record save aborted"));
  });
 }
+// Explicit replacement creation is an insert, never a put. The vault owns
+// the atomic check so an older archived original cannot be overwritten.
+export async function insertUnopenedV3Replacement(row){
+ if(!verifiedRow(row)||row.recoveryFallback!==true||!row.replacementCreatedAt||
+    row.total!==11||row.done!==0||row.complete!==false||row.tasks.length!==11||
+    row.tasks.reduce((n,t)=>n+Number(t.target),0)!==175||
+    row.tasks.some(t=>t.dailyV3!==true||t.planDate!==row.date||t.recoveryFallback!==true||t.progress!==0||t.done!==false))
+   throw Error('Invalid unopened replacement');
+ const d=await db();
+ return new Promise((resolve,reject)=>{
+   const tx=d.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+   const read=table.get(row.date);let inserted=false;
+   read.onsuccess=()=>{
+     if(read.result!==undefined)return;
+     table.add(clone(row),row.date);inserted=true;
+   };
+   tx.oncomplete=()=>resolve(inserted);
+   tx.onerror=()=>reject(tx.error||Error('Cannot save replacement date'));
+   tx.onabort=()=>reject(tx.error||Error('Replacement date save aborted'));
+ });
+}
 function actualRows(s){
  const rows={};
  for(const [date,row] of Object.entries(s.dailyLog||{})){

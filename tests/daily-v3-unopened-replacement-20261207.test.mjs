@@ -24,3 +24,13 @@ test('calendar window, real creation date and reservations fail closed',()=>{
  assert.equal(prepareUnopenedV3Replacement({...input,now:date+'T12:00:00Z'}).eligible,false);
  assert.equal(prepareUnopenedV3Replacement({...input,recoveryReservations:{ready:false}}).eligible,false);
 });
+
+import {mergeDailyRecordRow} from '../assets/daily-record-integrity-20261018.js';
+test('a restored original assignment always wins over an unopened replacement without combining task credit',()=>{
+ const fallback=prepareUnopenedV3Replacement(input).row;
+ const original={date,tasks:[{id:'y8-standard-b',target:10,progress:4,done:false,assignedTopic:'original-topic'}],done:0,total:1,complete:false};
+ assert.deepEqual(mergeDailyRecordRow(original,fallback,date),original);
+ assert.deepEqual(mergeDailyRecordRow(fallback,original,date),original);
+ const other={...fallback,replacementCreatedAt:today+'T13:00:00Z',tasks:fallback.tasks.map(t=>({...t,progress:1}))};
+ assert.deepEqual(mergeDailyRecordRow(fallback,other,date),fallback);
+});
