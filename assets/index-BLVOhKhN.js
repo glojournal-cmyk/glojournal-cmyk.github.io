@@ -1517,7 +1517,7 @@ function compactDailyTasks(daily) {
       // dated history; never recreate an assignment from answer evidence.
       ...(task.dailyV3===true&&task.scienceStandardB===true&&typeof task.scienceReleaseId==='string'?{scienceStandardB:true,scienceReleaseId:task.scienceReleaseId}:{}),
       ...(task.dailyV3===true&&task.approvedReuse===true?{approvedReuse:true}:{}),
-      ...(task.dailyV3===true&&task.id==='y8-standard-b'&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===10?{
+      ...(task.dailyV3===true&&['y8-standard-a','y8-standard-b','year9-light'].includes(task.id)&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===(task.id==='year9-light'?15:10)?{
         approvedSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))
       }:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
