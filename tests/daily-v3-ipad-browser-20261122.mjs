@@ -118,9 +118,15 @@ async function completeVocabFromHome(browser,subject,events){
      for(const type of ['touchstart','touchend','pointerdown','pointerup','click','submit'])
        document.addEventListener(type,e=>{const b=e.target.closest?.('button,form');window.__blankSubmitEvents.push({type,target:b?.textContent?.trim().slice(0,100),x:e.clientX,y:e.clientY,prevented:e.defaultPrevented})},true);
    });
+   // Reproduce a layout shift during touch activation, rather than retrying
+   // with a mouse click. The original button must still handle the tap.
+   if(subject==='latin')await submit.evaluate(button=>{
+     button.addEventListener('pointerdown',()=>{button.style.transform='translateY(-100px)'},{once:true});
+   });
    try{
      await submit.tap();
      await page.getByText('Please enter an answer before submitting.',{exact:true}).waitFor();
+     if(subject==='latin')await submit.evaluate(button=>{button.style.transform=''});
    }catch(error){
      const diagnostic=await page.evaluate(()=>({url:location.href,text:document.body.innerText.slice(0,5000),events:window.__blankSubmitEvents,editor:[...document.querySelectorAll('main textarea,main input:not([type=hidden])')].map(e=>({value:e.value,disabled:e.disabled})),buttons:[...document.querySelectorAll('button')].filter(e=>e.textContent.trim()==='Submit').map(e=>{const r=e.getBoundingClientRect();return {disabled:e.disabled,rect:{x:r.x,y:r.y,width:r.width,height:r.height},hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,300)}})})).catch(()=>null);
      console.error('VOCAB_BLANK_TOUCH_FAILURE',JSON.stringify({subject,diagnostic}));
