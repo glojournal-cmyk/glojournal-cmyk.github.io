@@ -26,3 +26,14 @@ jobs:
           grep -F 'saveFirstApprovedDailySlot' /tmp/live-player.js
           grep -F 'currentDailyRecoveryReservations' /tmp/live-player.js
           sha256sum /tmp/live-planner.js /tmp/live-player.js
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/daily-v3-unopened-replacement-browser-20261207.mjs
