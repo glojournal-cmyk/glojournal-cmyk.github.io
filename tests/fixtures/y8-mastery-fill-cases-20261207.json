@@ -4,9 +4,177 @@
  "verifiedConcepts": {
   "chem-y8-working-scientifically": 28,
   "phys-y8-energy-stores-transfers": 25,
-  "phys-y8-circuits-current-voltage": 26
+  "phys-y8-circuits-current-voltage": 26,
+  "chem-y8-formulae-valency": 25
  },
  "cases": [
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-hazard-flammable-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-table-order-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-group-outer-electrons-typed",
+   "subject": "chemistry",
+   "P": [],
+   "N": [
+    "17",
+    "3",
+    "1",
+    "8"
+   ]
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-group1-trend-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-group7-trend-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-group0-unreactive-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-mendeleev-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-ion-charge-group1-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-ionic-covalent-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-diatomic-oxygen-typed",
+   "subject": "chemistry",
+   "P": [],
+   "N": [
+    "O",
+    "2O",
+    "o2",
+    "O3",
+    "OO"
+   ]
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-atom-model-development-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-subatomic-location-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-neutron-mass-charge-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-neutral-atom-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-neutrons-from-mass-number-typed",
+   "subject": "chemistry",
+   "P": [],
+   "N": [
+    "34",
+    "11",
+    "23",
+    "2"
+   ]
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-isotopes-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-electronic-structure-typed",
+   "subject": "chemistry",
+   "P": [],
+   "N": [
+    "2,9",
+    "2,8",
+    "8,2,1",
+    "2,8,2",
+    "11",
+    "1,8,2"
+   ]
+  },
+  {
+   "bank": "content/topics/chem-y8-formulae-valency.json",
+   "topicId": "chem-y8-formulae-valency",
+   "id": "chem-y8-formulae-valency-atom-size-mc",
+   "subject": "chemistry",
+   "P": [],
+   "N": []
+  },
   {
    "bank": "content/topics/chem-y8-working-scientifically.json",
    "topicId": "chem-y8-working-scientifically",

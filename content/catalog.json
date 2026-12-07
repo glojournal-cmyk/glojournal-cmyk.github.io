@@ -3,8 +3,8 @@
   "buildDate": "2026-11-16",
   "totals": {
     "topics": 282,
-    "questions": 16813,
-    "enabled": 15670,
+    "questions": 16831,
+    "enabled": 15688,
     "preview": 266,
     "disabled": 877
   },
@@ -76,10 +76,10 @@
       "subject": "chemistry",
       "year": 8,
       "topics": 10,
-      "enabled": 303,
+      "enabled": 321,
       "preview": 70,
       "disabled": 0,
-      "questions": 373
+      "questions": 391
     },
     {
       "subject": "chemistry",
@@ -4066,13 +4066,13 @@
       "topicId": "chem-y8-formulae-valency",
       "title": "Chemical symbols, formulae, valency and the Periodic Table",
       "status": "enabled",
-      "questions": 35,
-      "enabled": 35,
+      "questions": 53,
+      "enabled": 53,
       "preview": 0,
       "disabled": 0,
       "formats": {
-        "mc_single": 8,
-        "typed_short": 8,
+        "mc_single": 22,
+        "typed_short": 12,
         "mark_points": 16,
         "matching": 2,
         "extended_response": 1

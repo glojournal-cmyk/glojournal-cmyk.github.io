@@ -1,5 +1,185 @@
 [
  {
+  "id": "chem-y8-formulae-valency-hazard-flammable-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-hazard-flammable",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Hazard symbol: flammable",
+  "basis": "TGS Y8 outline",
+  "sourceRef": "TGS Y8 outline: Compounds, formulae and equations - \"Safety review and introduction to the Periodic Table\"",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-table-order-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-table-order",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Periodic Table is ordered by atomic (proton) number",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-group-outer-electrons-typed",
+  "conceptId": "chem-y8-formulae-valency-concept-group-outer-electrons",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Group number = number of outer-shell electrons",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.2.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-group1-trend-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-group1-trend",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Group 1 reactivity increases down the group",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.2.5",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-group7-trend-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-group7-trend",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Group 7 reactivity decreases down the group",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.2.6",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-group0-unreactive-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-group0-unreactive",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Group 0 noble gases are unreactive",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.2.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-mendeleev-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-mendeleev",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Mendeleev left gaps for undiscovered elements",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.2.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-ion-charge-group1-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-ion-charge-group1",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Ion charge from group number",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.2.1.2",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-ionic-covalent-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-ionic-covalent",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Ionic vs covalent bonding",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.2.1.1",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-diatomic-oxygen-typed",
+  "conceptId": "chem-y8-formulae-valency-concept-diatomic-oxygen",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Diatomic elements",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.2.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-atom-model-development-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-atom-model-development",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Development of the atomic model (plum pudding -> nuclear)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.3",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-subatomic-location-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-subatomic-location",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Location of protons, neutrons and electrons",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-neutron-mass-charge-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-neutron-mass-charge",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Relative charge and mass of subatomic particles",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-neutral-atom-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-neutral-atom",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Atoms are neutral: number of electrons = number of protons",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.4",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-neutrons-from-mass-number-typed",
+  "conceptId": "chem-y8-formulae-valency-concept-neutrons-from-mass-number",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Atomic number vs mass number (neutrons = mass number − atomic number)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.5",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-isotopes-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-isotopes",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Isotopes",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.5",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-electronic-structure-typed",
+  "conceptId": "chem-y8-formulae-valency-concept-electronic-structure",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Electronic structure (e.g. 2,8,1)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.7",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
+  "id": "chem-y8-formulae-valency-atom-size-mc",
+  "conceptId": "chem-y8-formulae-valency-concept-atom-size",
+  "topicId": "chem-y8-formulae-valency",
+  "concept": "Size of an atom (about 0.1 nm)",
+  "basis": "TGS GCSE spec (ahead of Y8)",
+  "sourceRef": "AQA 8462 4.1.1.5",
+  "reusedFrom": "",
+  "reviewer": "Academic QA by Grok Bot"
+ },
+ {
   "id": "chem-y8-working-scientifically-uncertainty-half-range-typed",
   "conceptId": "chem-y8-working-scientifically-concept-uncertainty-half-range",
   "topicId": "chem-y8-working-scientifically",

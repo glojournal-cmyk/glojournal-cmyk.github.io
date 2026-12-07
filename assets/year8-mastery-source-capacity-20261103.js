@@ -14,9 +14,10 @@ export const verifiedYear8MasteryConcepts=Object.freeze({
  'chem-y8-working-scientifically':{concepts:28,independent:28},
  // 2026-12-07 Academic QA by Grok Bot: manual family review (one credit per
  // semantically independent concept) after adding source-checked items from
- // the TGS Y8 outline / TGS GCSE AQA 8463 spec. Counts are verified families.
+ // the TGS Y8 outline / TGS GCSE AQA 8461-8463 specs. Counts are verified families.
  'phys-y8-energy-stores-transfers':{concepts:25,independent:25},
- 'phys-y8-circuits-current-voltage':{concepts:26,independent:26}
+ 'phys-y8-circuits-current-voltage':{concepts:26,independent:26},
+ 'chem-y8-formulae-valency':{concepts:25,independent:25}
 });
 // Seven Year 8 Chemistry and twelve Year 8 Physics topics still have only
 // nine independent concepts. Physics Energy stores now has nineteen after
@@ -34,7 +35,7 @@ export const verifiedYear8ScienceStandardConcepts=Object.freeze({
  "chem-y8-acids-indicators-ph":9,
  "chem-y8-chemical-analysis":9,
  "chem-y8-conservation-equations":9,
- "chem-y8-formulae-valency":9,
+ "chem-y8-formulae-valency":25,
  "chem-y8-metals-reactions":9,
  "chem-y8-neutralisation-salts":9,
  "chem-y8-reactivity-displacement-rusting":9,
