@@ -151,7 +151,7 @@ try{
     let routes;
     if(vocab||maths){
      await item.getByRole('button',{name:/^Prepare or continue .+ Recovery$/}).tap();
-     await page.waitForURL(u=>u.searchParams.get('v3recovery')==='1',{timeout:30000});
+     await page.waitForURL(u=>u.searchParams.get('v3recovery')==='1',{waitUntil:'load',timeout:30000});
      routes=[page.url()];
     }else{
      routes=(await item.getByRole('link',{name:/^Continue .+ Recovery/}).evaluateAll(els=>els.map(e=>e.getAttribute('href')))).map(h=>new URL(h,origin).href);
@@ -159,7 +159,9 @@ try{
     }
     let submitted=0;
     for(const route of routes){
-     await page.goto(route,{waitUntil:'networkidle'});
+     // Vocab/Maths preparation already navigated to this exact route.
+     // Do not interrupt that live navigation with a second goto (WebKit).
+     if(!(vocab||maths))await page.goto(route,{waitUntil:'networkidle'});
      const subject=new URL(route).pathname.split('/')[2];
      const card=()=>maths?page.locator('#questions article:visible'):page.locator('.lux-practice-view [data-question-id]');
      await card().first().waitFor({state:'visible',timeout:45000});
