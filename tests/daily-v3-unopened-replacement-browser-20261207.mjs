@@ -140,6 +140,20 @@ try{
    const end=await snapshot(page);
    assert.deepEqual(end,after,'preparing or opening questions cannot award credit or change today');
    console.log('UNOPENED_V3_TASK_OPEN_MATRIX '+JSON.stringify({engine:engine.name(),outcomes}));
+   // Separate historical date, isolated browser only: simulate two stale
+   // callers merging conflicting snapshots into the same IDB row.
+   const race=await page.evaluate(async row=>{
+    const {mergeDatedVaultRow,insertUnopenedV3Replacement}=await import('/assets/daily-ledger-vault-20261023.js?v=20261025-scorefix1');
+    const d='2026-12-06';
+    const replacement={...row,date:d,tasks:row.tasks.map(t=>({...t,planDate:d}))};
+    const original={date:d,tasks:[{id:'y8-standard-b',target:10,progress:4,done:false,assignedTopic:'original-test-topic'}],done:0,total:1,complete:false};
+    await insertUnopenedV3Replacement(replacement);
+    await Promise.all([mergeDatedVaultRow(original),mergeDatedVaultRow(replacement)]);
+    const final=await mergeDatedVaultRow(replacement);
+    return {original,final};
+   },row);
+   assert.deepEqual(race.final,race.original,'a stale replacement cannot overwrite an original restored by another writer');
+   console.log('UNOPENED_V3_VAULT_RACE_PASS '+engine.name());
    assert.equal(outcomes.filter(t=>t.passed).length,11,'all eleven replacement tasks must have playable approved allocation plus five extras');
 
   }catch(error){

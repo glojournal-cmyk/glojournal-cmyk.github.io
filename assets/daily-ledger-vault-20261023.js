@@ -31,12 +31,22 @@ async function all(){
   t.onabort=()=>reject(t.error||Error("Read dated records aborted"));
  });
 }
-async function put(row){
+// A different page can insert or advance a dated row after record() reads
+// its initial snapshot. Recheck within the same exclusive IDB transaction.
+export async function mergeDatedVaultRow(row){
+ if(!verifiedRow(row))throw Error("Invalid dated record");
  const d=await db();
- await new Promise((resolve,reject)=>{
-  const t=d.transaction(TABLE,"readwrite");
-  t.objectStore(TABLE).put(row,row.date);
-  t.oncomplete=resolve;
+ return new Promise((resolve,reject)=>{
+  const t=d.transaction(TABLE,"readwrite"),table=t.objectStore(TABLE),request=table.get(row.date);
+  let merged;
+  request.onsuccess=()=>{
+   const current=request.result;
+   if(current!==undefined&&!verifiedRow(current)){t.abort();return}
+   merged=current===undefined?clone(row):mergeDailyRecordRow(current,row,row.date);
+   if(!verifiedRow(merged)){t.abort();return}
+   if(JSON.stringify(current)!==JSON.stringify(merged))table.put(clone(merged),row.date);
+  };
+  t.oncomplete=()=>resolve(merged);
   t.onerror=()=>reject(t.error||Error("Cannot save dated record"));
   t.onabort=()=>reject(t.error||Error("Dated record save aborted"));
  });
@@ -94,7 +104,7 @@ async function record(state){
    const merged=mergeDailyHistory(byDate,rows);
    for(const [date,row] of Object.entries(merged)){
      if(!verifiedRow(row)||JSON.stringify(byDate[date])===JSON.stringify(row))continue;
-     await put(clone(row));
+     await mergeDatedVaultRow(clone(row));
    }
  });
  return recording;
