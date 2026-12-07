@@ -12,6 +12,13 @@ const isDone=t=>isMaths(t)?t.done===true&&t.supplyBlocked!==true:t?.done===true|
 const isFallback=t=>t?.recoveryFallback===true;
 function mergeTask(previous,incoming,date){
  const left=previous||{},right=incoming||{};
+ // A versioned practice assignment is immutable even before its first mark.
+ // Never merge progress or pin metadata from a different saved assignment.
+ const versioned=t=>['y8-standard-a','year9-light'].includes(t?.id)&&t.approvedSlotVersion===1;
+ if(left.id&&right.id&&(versioned(left)||versioned(right))){
+   const signature=t=>JSON.stringify([t.id,t.planDate,t.target,t.assignedSubject,t.assignedYear,t.assignedTopic,t.href,t.approvedSlotVersion,t.approvedSlots,t.approvedQuestionIds,t.approvedConceptByQuestion]);
+   if(signature(left)!==signature(right))return {...left,done:isDone(left)};
+ }
  // Previously exhausted banks used to shrink target=progress, creating a
  // fake completed task. From 3 November, if the CURRENT recomputed task has
  // an intact, larger target and the same explicit assignment, restore that

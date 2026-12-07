@@ -103,3 +103,33 @@ test('versioned Standard A partial credit counts repeated slots, binds original 
  assert.equal(final[date].tasks[0].v3RecoveryExtraSubmitted,5);
  assert.equal(finalState.xp,42);assert.equal(finalState.mp,21);
 });
+
+import {buildDailyV3,V3_APPROVED,V3_TARGET} from '../assets/daily-tasks-v3-20261122.js';
+import {mergeDailyRecordRow} from '../assets/daily-record-integrity-20261018.js';
+test('opt-in planner can prepare both practice cards without changing quota or existing plan',()=>{
+ const light=taskFor('year9-light','chem-y9-c4',15);
+ const legacy=[task,light].map(t=>({...t,dailyV3:undefined,planDate:undefined}));
+ const baseline=buildDailyV3(state,legacy,V3_APPROVED,{recoveryReservations:reservations});
+ const candidate=buildDailyV3(state,legacy,V3_APPROVED,{recoveryReservations:reservations,ordinaryPracticeSlotPilot:true});
+ assert.equal(candidate.length,11);assert.equal(candidate.reduce((n,t)=>n+t.target,0),V3_TARGET);
+ for(const original of [task,light]){
+  const old=baseline.find(t=>t.id===original.id),next=candidate.find(t=>t.id===original.id);
+  assert.equal(old.approvedSlotVersion,undefined);
+  assert.equal(next.approvedSlotVersion,1,original.id+' must use opt-in prepared slots');
+  assert.equal(next.assignedTopic,original.assignedTopic);assert.equal(next.target,original.target);
+ }
+ const restored={...state,daily:candidate,dailyLog:{[day]:{date:day,tasks:candidate,done:0,total:11,complete:false}}};
+ const reopened=buildDailyV3(restored,legacy,V3_APPROVED,{recoveryReservations:reservations,ordinaryPracticeSlotPilot:true});
+ for(const id of ['y8-standard-a','year9-light'])assert.deepEqual(reopened.find(t=>t.id===id).approvedSlots,candidate.find(t=>t.id===id).approvedSlots);
+});
+test('dated record merge preserves an already saved versioned zero-credit assignment against mismatched pins',()=>{
+ const p=prepare({state,task,day,reservations});assert.equal(p.eligible,true);
+ const fixed=p.task,base={date:day,tasks:[fixed],done:0,total:1,complete:false};
+ const stale={date:day,tasks:[{...task,progress:10,done:true}],done:1,total:1,complete:true};
+ const protectedRow=mergeDailyRecordRow(base,stale,day);
+ assert.equal(protectedRow.tasks[0].progress,0);assert.deepEqual(protectedRow.tasks[0].approvedSlots,fixed.approvedSlots);
+ const tampered={...base,tasks:[{...fixed,approvedSlots:fixed.approvedSlots.slice().reverse(),progress:9}]};
+ assert.equal(mergeDailyRecordRow(base,tampered,day).tasks[0].progress,0);
+ const same={...base,tasks:[{...fixed,progress:4}]};
+ assert.equal(mergeDailyRecordRow(base,same,day).tasks[0].progress,4);
+});
