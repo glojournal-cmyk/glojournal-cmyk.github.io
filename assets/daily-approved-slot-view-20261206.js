@@ -2,6 +2,7 @@
 // open this route. Normal Daily planning does not yet issue slot plans.
 import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal} from './daily-approved-slot-route-20261206.js';
 import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js';
+import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js';
 import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
@@ -41,6 +42,11 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
   try{
    const live=store.getState(),current=ordinaryDailySlotRoute({state:live,day:today(),subject,search,questions:bank});
    if(!current.eligible||current.items[0]?.slotId!==q.slotId)throw Error('Assignment changed. Reopen Daily Tasks.');
+   const pin=current.resolved.slots.find(p=>p.questionId===q.id);
+   const held=currentDailyRecoveryReservations(localStorage,day);
+   const family=pin?.family;
+   const related=[current.resolved.entry,...(current.resolved.entry.reservationEntries||[])].flatMap(e=>e.concepts||[]).filter(g=>(g.sessionFamily||g.conceptId)===family);
+   if(!pin||!held.ready||related.some(g=>held.concepts.has(g.conceptId)||g.ids.some(id=>held.ids.has(id)||held.ids.has(g.originalById?.[id]))))throw Error('Question reserved for Recovery. Your previous answers remain saved.');
    const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:live.formalAttemptLog||[],slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:saveFirstApprovedDailySlot});
    if(!result.saved)throw Error(result.reason);
    const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day);

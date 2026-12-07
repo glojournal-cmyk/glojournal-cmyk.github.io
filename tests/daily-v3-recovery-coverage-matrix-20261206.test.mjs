@@ -34,7 +34,7 @@ function concepts(entry){return Array.isArray(entry?.concepts)?entry.concepts.le
 const approved=[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B]
   .filter(e=>e?.academicQA==='approved'&&e.taughtVerified===true);
 
-test('published pools that cannot supply five extra approved questions are named, not filled',()=>{
+test('published pools with fewer than fifteen independent concepts are accurately named',()=>{
   const year8=approved.filter(e=>Number(e.year)===8);
   assert.equal(Math.max(...year8.map(concepts)),20);
   assert.ok(year8.every(e=>concepts(e)<20+EXTRA));
@@ -43,7 +43,7 @@ test('published pools that cannot supply five extra approved questions are named
   assert.deepEqual(names,[
     'bio-y9-b1=13','bio-y9-b2=10','bio-y9-b3=13','bio-y9-school-20260927-01=11',
     'bio-y9-school-20260927-02=10','bio-y9-school-20260927-03=10','bio-y9-school-20260927-04=11',
-    'chem-y9-c4=12','phys-y9-p5=10'
+    'chem-y9-c3=10','chem-y9-c4=12','chem-y9-c5=10','chem-y9-c6=10','phys-y9-p5=10'
   ]);
 });
 
