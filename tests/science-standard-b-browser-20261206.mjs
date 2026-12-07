@@ -250,12 +250,17 @@ try{
     await page.goto(origin+'/',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false&&window.__luxStore.getState().today==='2026-12-05');
     assert.equal(await page.evaluate(day=>Boolean(window.__luxStore.getState().dailyLog?.[day]),day),false);
-    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+    // Seed the synthetic reservation evidence BEFORE advancing the clock.
+    // WebKit may run Home's real midnight reconciliation between Playwright
+    // calls. It must see the fixture before generating the new date, rather
+    // than having the test overwrite a legitimately frozen assignment.
     await page.evaluate(({day,seenCorrect,formalAttemptLog})=>{
      const store=window.__luxStore,state=store.getState();
-     if(state.dailyLog?.[day])throw Error('Unexpected existing date');
-     store.setState({today:day,daily:[],seenCorrect,formalAttemptLog});
+     if(state.today!=='2026-12-05'||state.dailyLog?.[day])throw Error('Unexpected existing date before evidence setup');
+     store.setState({seenCorrect,formalAttemptLog});
     },{day,seenCorrect,formalAttemptLog});
+    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+    await page.evaluate(()=>window.__luxStore.getState().hydrateDay());
     await page.waitForFunction(day=>{
      const s=window.__luxStore.getState(),t=s.daily.find(t=>t.id==='y8-standard-b'),saved=s.dailyLog?.[day]?.tasks?.find(t=>t.id==='y8-standard-b');
      return t?.approvedSlotVersion===1&&saved?.approvedSlotVersion===1&&JSON.stringify(t.approvedSlots)===JSON.stringify(saved.approvedSlots);
