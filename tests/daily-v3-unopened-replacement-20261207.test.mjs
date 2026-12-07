@@ -34,3 +34,22 @@ test('a restored original assignment always wins over an unopened replacement wi
  const other={...fallback,replacementCreatedAt:today+'T13:00:00Z',tasks:fallback.tasks.map(t=>({...t,progress:1}))};
  assert.deepEqual(mergeDailyRecordRow(fallback,other,date),fallback);
 });
+
+import {createUnopenedV3Replacement} from '../assets/daily-v3-unopened-replacement-20261207.js';
+test('replacement controller checks archives and inserts before exposing a plan, without touching rewards or today',async()=>{
+ let live={...state},writes=0,events=[];
+ const store={getState:()=>live,setState:patch=>{events.push('show');writes++;live={...live,...patch}}};
+ const args={store,date,today:()=>today,now:()=>now,verifyArchives:async()=>{events.push('check');return true},buildLegacy:()=>[],recoveryReservations:()=>input.recoveryReservations,insert:async row=>{events.push('save');assert.equal(live.dailyLog[date],undefined);return true}};
+ assert.equal((await createUnopenedV3Replacement({...args,verifyArchives:async()=>false})).eligible,false);assert.equal(writes,0);
+ assert.equal((await createUnopenedV3Replacement({...args,insert:async()=>false})).eligible,false);assert.equal(writes,0);
+ events=[];const result=await createUnopenedV3Replacement(args);
+ assert.equal(result.eligible,true,result.reason);assert.deepEqual(events,['check','save','show']);
+ assert.equal(writes,1);assert.equal(live.today,today);assert.equal(live.xp,state.xp);assert.equal(live.mp,state.mp);assert.equal(live.daily,state.daily);
+ assert.equal((await createUnopenedV3Replacement(args)).eligible,false);assert.equal(writes,1);
+});
+test('a live original arriving during the archive check blocks replacement',async()=>{
+ let live={...state};let inserted=false;
+ const store={getState:()=>live,setState:()=>assert.fail('must not overwrite')};
+ const result=await createUnopenedV3Replacement({store,date,today:()=>today,now:()=>now,verifyArchives:async()=>{live={...live,dailyLog:{[date]:{tasks:[{id:'original'}]}}};return true},buildLegacy:()=>[],recoveryReservations:()=>input.recoveryReservations,insert:async()=>{inserted=true;return true}});
+ assert.equal(result.eligible,false);assert.equal(inserted,false);
+});

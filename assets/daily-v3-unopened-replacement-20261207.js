@@ -5,13 +5,17 @@ const valid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFini
 const age=(today,date)=>valid(today)&&valid(date)?(Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000:NaN;
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
 const fail=reason=>({eligible:false,reason});
+export function historicalV3Trace(state={},date){
+ if(has(state.dailyLog,date)||(state.today===date&&state.daily?.length)||(state.daily||[]).some(t=>t?.planDate===date))return 'existing-assignment';
+ if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date||(e?.day===date&&e?.dailyTaskId)))return 'existing-answer-evidence';
+ for(const key of ['dailyVocabByDay','dailyCurriculumEvidenceByDay','dailyTopicAttemptsByDay','recoveryVocabByDay','recoveryTaskByDay','dailyCompleteAwarded','dailyGamePlayedByDay']){
+  if(has(state[key],date))return 'existing-dated-evidence';
+ }
+ return null;
+}
 export function unopenedV3ReplacementStatus({state={},date,today}={}){
  if(!valid(date)||date<V3_START_DATE||![1,2].includes(age(today,date))||state.today!==today)return fail('outside-window-or-stale-day');
- if(has(state.dailyLog,date)||(state.daily||[]).some(t=>t?.planDate===date))return fail('existing-assignment');
- if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date||(e?.day===date&&e?.dailyTaskId)))return fail('existing-answer-evidence');
- for(const key of ['dailyVocabByDay','dailyCurriculumEvidenceByDay','dailyTopicAttemptsByDay','recoveryVocabByDay','recoveryTaskByDay','dailyCompleteAwarded','dailyGamePlayedByDay']){
-  if(has(state[key],date))return fail('existing-dated-evidence');
- }
+ const trace=historicalV3Trace(state,date);if(trace)return fail(trace);
  return {eligible:true,reason:'explicit-replacement-only'};
 }
 export function prepareUnopenedV3Replacement({state={},date,today,legacyPlan,recoveryReservations,now}={}){
@@ -37,4 +41,26 @@ export function prepareUnopenedV3Replacement({state={},date,today,legacyPlan,rec
  const tasks=plan.map(t=>({...t,recoveryFallback:true,replacementCreatedOn:today,replacementCreatedAt:now,
   progress:0,done:false,...(t.masteryCheck===true?{supplyBlocked:true,href:'/study',detail:'Historical retention assignment cannot be inferred.'}:{})}));
  return {eligible:true,reason:'replacement-prepared',row:{date,tasks,done:0,total:tasks.length,complete:false,recoveryFallback:true,replacementCreatedOn:today,replacementCreatedAt:now}};
+}
+
+// Called only from an explicit Recovery action inside the shared Web Lock.
+ // Read archives before preparing, insert atomically before exposing links,
+ // and never replace a live original which appeared during the async check.
+export async function createUnopenedV3Replacement({store,date,today,now,verifyArchives,buildLegacy,recoveryReservations,insert}={}){
+ try{
+  if(store?.persist?.hasHydrated?.()===false)return fail('store-not-ready');
+  let state=store.getState(),gate=unopenedV3ReplacementStatus({state,date,today:today()});
+  if(!gate.eligible)return gate;
+  if(await verifyArchives(date)!==true)return fail('existing-archived-evidence');
+  state=store.getState();const currentDay=today();
+  gate=unopenedV3ReplacementStatus({state,date,today:currentDay});if(!gate.eligible)return gate;
+  const result=prepareUnopenedV3Replacement({state,date,today:currentDay,legacyPlan:buildLegacy(state,date),recoveryReservations:recoveryReservations(currentDay),now:now()});
+  if(!result.eligible)return result;
+  if(await insert(result.row)!==true)return fail('existing-archived-assignment');
+  state=store.getState();gate=unopenedV3ReplacementStatus({state,date,today:today()});
+  if(!gate.eligible||today()!==currentDay)return fail('saved-reopen-to-verify');
+  store.setState({dailyLog:{...state.dailyLog,[date]:result.row}});
+  if(JSON.stringify(store.getState().dailyLog?.[date])!==JSON.stringify(result.row))return fail('saved-reopen-to-verify');
+  return result;
+ }catch{return fail('replacement-storage-unavailable')}
 }

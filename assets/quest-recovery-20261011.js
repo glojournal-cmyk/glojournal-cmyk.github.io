@@ -1,4 +1,8 @@
-import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js';
+import {withV3RecoveryWriteLock,currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js';
+import {historicalV3Trace,unopenedV3ReplacementStatus,createUnopenedV3Replacement} from './daily-v3-unopened-replacement-20261207.js';
+import {insertUnopenedV3Replacement} from './daily-ledger-vault-20261023.js?v=20261025-scorefix1';
+import {hasDatedAnswerTrace} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
+import {hasDatedBackupTrace} from './backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2';
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
 import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b";
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&y8fill=20261207b';
@@ -459,6 +463,41 @@ function mount(){
      const note=document.createElement('p');
      note.textContent=existing?.tasks?.length?'Daily V3 · only verified fixed-plan Recovery sections are available. Other tasks remain on hold.':'No saved V3 assignment for this date. No replacement V2 tasks will be issued.';
      list.append(note);
+     if(!existing){
+       const gate=unopenedV3ReplacementStatus({state,date,today});
+       if(gate.eligible){
+         note.textContent='No saved V3 assignment. Prepare an explicitly labelled replacement for this missed date (11 tasks, 175 original targets; each eligible task also needs 5 extra practice questions). Previously saved work is never replaced.';
+         const status=document.createElement('p');status.setAttribute('role','status');
+         const create=document.createElement('button');create.type='button';create.textContent='Prepare V3 replacement Recovery';
+         create.addEventListener('click',async()=>{
+           if(create.disabled)return;create.disabled=true;status.textContent='Checking saved records and approved question supply…';
+           const result=await withV3RecoveryWriteLock(()=>createUnopenedV3Replacement({
+             store,date,today:todayKey,now:()=>new Date().toISOString(),
+             verifyArchives:async d=>{
+               const raw=localStorage.getItem('lux-scholar-garden-v1');
+               if(raw===null)throw Error('Primary save unavailable');
+               const persisted=JSON.parse(raw);
+               if(!persisted?.state)throw Error('Primary save invalid');
+               if(historicalV3Trace(persisted.state,d))return false;
+               if(await hasDatedAnswerTrace(d))return false;
+               return !(await hasDatedBackupTrace(d,historicalV3Trace));
+             },
+             buildLegacy:(current,d)=>{
+               if(!['latin','french','biology','chemistry','physics'].every(s=>[8,9].every(y=>(getTopicCatalog(s,y)||[]).length)))throw Error('Catalogue unavailable');
+               return fallbackFor(current,d);
+             },
+             recoveryReservations:d=>currentDailyRecoveryReservations(localStorage,d),
+             insert:insertUnopenedV3Replacement
+           }));
+           if(result.eligible){host.dataset.signature='';mount();return}
+           status.textContent='Replacement not opened: '+result.reason+'. Existing work is retained. Restore saved records first if this date was previously opened.';
+           create.disabled=false;
+         });
+         list.append(create,status);
+       }else note.textContent='No replacement can be created: '+gate.reason+'. Saved work is retained.';
+     }else if(existing.recoveryFallback===true){
+       note.textContent='V3 replacement plan · prepared on '+existing.replacementCreatedOn+' for '+date+'. Not an original personalised assignment. Only eligible verified work can earn credit.';
+     }
      for(const task of v3Rows[date]){
        const item=document.createElement('div');item.className='lux-recovery-item';
        const name=document.createElement('strong');name.textContent=task.title||task.id;item.append(name);

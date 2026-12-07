@@ -93,6 +93,21 @@ export function migrateOldBackups(){
  })().finally(()=>{archiving=null});
  return archiving;
 }
+// Check BOTH copies, not just the newest selected by readBackup. A corrupt
+// or unreadable archive is not evidence that a date was never opened.
+export async function hasDatedBackupTrace(date,trace){
+ for(const key of KEYS){
+  const raw=localStorage.getItem(key);
+  const local=raw===null?null:JSON.parse(raw);
+  for(const saved of [local,await read(key)]){
+   if(saved===null)continue;
+   if(!validSnapshot(saved))throw Error('Unverified backup');
+   const snapshot=JSON.parse(saved.data);
+   if(trace(snapshot.state,date))return true;
+  }
+ }
+ return false;
+}
 export async function readAllBackups(){
  const output={};
  for(const key of KEYS)output[key]=await readBackup(key);
