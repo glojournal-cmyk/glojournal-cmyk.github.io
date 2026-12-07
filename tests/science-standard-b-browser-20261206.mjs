@@ -231,4 +231,47 @@ try{
   }finally{await context.close();await browser.close()}
  }
  }
+ // End-to-end planner acceptance: no fixed task is injected. Seed only
+ // isolated synthetic exposure/reservation evidence, then let Home issue
+ // its own dated assignment through the actual production planner.
+ if(process.env.SCIENCE_BROWSER_SUITE!=='rotation'){
+  useCounterfactual=false;
+  const entries=V3_APPROVED.year9Standard;
+  const keep=new Set(entries.filter(e=>!e.scienceStandardB).flatMap(e=>e.concepts.slice(0,2).flatMap(g=>g.ids)));
+  const seenCorrect=Object.fromEntries(entries.flatMap(e=>e.concepts.flatMap(g=>g.ids.map(id=>[id,1]))));
+  const formalAttemptLog=entries.flatMap(e=>e.concepts.flatMap(g=>g.ids.filter(id=>e.scienceStandardB||!keep.has(id)).map((id,i)=>({
+   at:day+'T08:00:00Z',day,dailyTaskId:'test-other-task',attemptId:'planner-fixture:'+e.topicId+':'+id,questionId:id,conceptId:g.conceptId,subject:e.subject,year:9,topicId:e.topicId,mode:'standard',formal:true,correct:true,repair:false
+  }))));
+  for(const engine of [chromium,webkit]){
+   const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1024,height:1366},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+   try{
+    const page=await context.newPage();
+    await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
+    await page.goto(origin+'/',{waitUntil:'networkidle'});
+    await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false&&window.__luxStore.getState().today==='2026-12-05');
+    assert.equal(await page.evaluate(day=>Boolean(window.__luxStore.getState().dailyLog?.[day]),day),false);
+    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+    await page.evaluate(({day,seenCorrect,formalAttemptLog})=>{
+     const store=window.__luxStore,state=store.getState();
+     if(state.dailyLog?.[day])throw Error('Unexpected existing date');
+     store.setState({today:day,daily:[],seenCorrect,formalAttemptLog});
+    },{day,seenCorrect,formalAttemptLog});
+    await page.waitForFunction(day=>{
+     const s=window.__luxStore.getState(),t=s.daily.find(t=>t.id==='y8-standard-b'),saved=s.dailyLog?.[day]?.tasks?.find(t=>t.id==='y8-standard-b');
+     return t?.approvedSlotVersion===1&&saved?.approvedSlotVersion===1&&JSON.stringify(t.approvedSlots)===JSON.stringify(saved.approvedSlots);
+    },day,{timeout:30000});
+    const generated=await page.evaluate(()=>window.__luxStore.getState().daily);
+    const task=generated.find(t=>t.id==='y8-standard-b');
+    assert.equal(generated.length,11);assert.equal(generated.reduce((n,t)=>n+t.target,0),175);
+    assert.equal(task.progress,0);assert.equal(task.approvedSlots.length,10);
+    assert.ok(task.approvedSlots.every(q=>keep.has(q.questionId)));
+    assert.ok(new Set(task.approvedSlots.map(q=>q.questionId)).size<10);
+    await page.goto(origin+task.href,{waitUntil:'networkidle'});
+    const item=page.locator('.lux-practice-view [data-slot-id]').first();
+    await item.waitFor({state:'visible',timeout:30000});
+    assert.equal(await item.getAttribute('data-slot-id'),task.approvedSlots[0].slotId);
+    console.log('PRODUCTION_SHORT_POOL_PLANNER_PASS '+JSON.stringify({engine:engine.name(),task:task.id,topic:task.assignedTopic,slots:10,quota:175,generatedByHome:true}));
+   }finally{await context.close();await browser.close()}
+  }
+ }
 }finally{await new Promise(resolve=>server.close(resolve))}
