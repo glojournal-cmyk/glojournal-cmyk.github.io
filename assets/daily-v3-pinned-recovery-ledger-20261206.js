@@ -245,6 +245,13 @@ export function extendPinnedV3Recovery(input={}){
  }
  for(const q of reserved){used.add(q.conceptId);reservedIds.add(q.questionId)}
  const additions=[],pools=[];
+ const versioned=tasksFor(state,date,taskId)[0]?.approvedSlotVersion===1;
+ // Existing allocated presentations may be retried only within this task.
+ // Other dated tasks and other Recovery plans remain hard reservations.
+ const others=[...(state.daily||[]),...Object.entries(state.dailyLog||{}).filter(([d])=>d>=date&&d<=today).flatMap(([,row])=>row?.tasks||[])].filter(t=>!(t.id===taskId&&t.planDate===date));
+ const otherIds=new Set([...reserved.map(q=>q.questionId),...others.flatMap(t=>[...(t.approvedQuestionIds||[]),...['latin','french'].flatMap(x=>t.languageSplit?.[x]?.approvedQuestionIds||[])])]);
+ const otherConcepts=new Set([...reserved.map(q=>q.conceptId),...others.flatMap(t=>[...Object.values(t.approvedConceptByQuestion||{}),...['latin','french'].flatMap(x=>Object.values(t.languageSplit?.[x]?.approvedConceptByQuestion||{}))])]);
+ for(const e of state.formalAttemptLog||[]){if(e?.formal===true&&!e.repair&&e.day>=date&&e.day<=today&&londonDay(e.at)===e.day&&e.dailyTaskId&&!(e.dailyTaskId===taskId&&(e.recoveryFor===date||(!e.recoveryFor&&e.day===date))))otherIds.add(baseId(e.questionId));}
  for(const part of record.scope){
   const historical=tasksFor(state,date,taskId)[0];
   const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&
@@ -257,12 +264,22 @@ export function extendPinnedV3Recovery(input={}){
    const c=byId.get(baseId(e.questionId));if(c)used.add(c);
   }
   const progress=score.parts.find(p=>p.subject===part.subject&&p.topicId===part.topicId).progress;
-  pools.push({part,groups:entry.concepts,missing:part.target-progress});
+  const safeGroups=versioned?entry.concepts.filter(g=>!otherConcepts.has(g.conceptId)&&!g.ids.some(id=>otherIds.has(id)||otherIds.has(g.originalById?.[id]))):entry.concepts;
+  pools.push({part,groups:safeGroups,missing:part.target-progress});
  }
  const take=(pool,purpose)=>{
-  const g=pool.groups.find(g=>!used.has(g.conceptId));if(!g)return false;
-  used.add(g.conceptId);const p=pool.part;
-  additions.push({questionId:g.ids[0],conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,purpose,allocatedAt:now});return true;
+  const p=pool.part,prior=[...plan.items,...additions];
+  let g=pool.groups.find(g=>!used.has(g.conceptId)),questionId=g?.ids[0];
+  if(!g&&versioned){
+   const candidates=pool.groups.flatMap(g=>g.ids.map(id=>({g,id,count:prior.filter(q=>q.questionId===id).length})));
+   candidates.sort((a,b)=>a.count-b.count||a.id.localeCompare(b.id));
+   const chosen=candidates.find(x=>x.id!==prior.at(-1)?.questionId)||candidates[0];
+   if(chosen){g=chosen.g;questionId=chosen.id;}
+  }
+  if(!g)return false;
+  used.add(g.conceptId);
+  const n=prior.filter(q=>q.questionId===questionId).length+1;
+  additions.push({questionId,conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,purpose,allocatedAt:now,...(versioned?{presentation:n,repeated:n>1,slotId:n===1?questionId:questionId+'#'+n}:{})});return true;
  };
  for(const pool of pools)for(let i=0;i<pool.missing;i++)if(!take(pool,'missing-credit'))return fail('insufficient-fresh-approved-retry-supply');
  for(let i=score.extraSubmitted;i<5;i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');

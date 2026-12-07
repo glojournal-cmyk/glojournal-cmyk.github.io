@@ -433,7 +433,7 @@ test('ordinary repeated Daily marks cannot credit legacy or forged attempt ident
 
 
 // Original Daily repeat credit must survive the dated Recovery boundary.
-import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory,extendPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
 test('saved repeated ordinary Standard B uses original slot credit, not distinct concept count, in Recovery',()=>{
  const entry=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId==='chem-y9-c4');
  const slots=buildApprovedDailySlots({entry:{...entry,concepts:entry.concepts.slice(0,2)},target:10});
@@ -462,6 +462,18 @@ test('saved repeated ordinary Standard B uses original slot credit, not distinct
  assert.equal(preparePinnedV3Recovery({...input,state:bad}).eligible,false);
  state.formalAttemptLog.push(...plan.record.allocation.items.map((q,i)=>({at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,correct:true})));
  assert.equal(scorePinnedV3Recovery(input).complete,true);
+ // Force a wrong first missing-credit answer and exhaust all fresh concepts.
+ // A new slot may be allocated but the original wrong mark stays untouched.
+ const wrongState={...state,formalAttemptLog:state.formalAttemptLog.map(e=>e.attemptId==='v3-pinned-recovery:'+date+':'+taskId+':'+allocated.slotId?{...e,correct:false}:e)};
+ const existing=scorePinnedV3Recovery({...input,state:wrongState});
+ assert.equal(existing.exhausted,true);assert.equal(existing.progress,9);
+ const extension=extendPinnedV3Recovery({...input,state:wrongState,now:today+'T11:00:00Z'});
+ assert.equal(extension.eligible,true,extension.reason);assert.equal(extension.added,1);
+ const retry=extension.record.allocation.items.at(-1);
+ assert.equal(retry.purpose,'missing-credit');assert.ok(!plan.record.allocation.items.some(q=>q.slotId===retry.slotId));
+ assert.equal(scorePinnedV3Recovery({...input,state:wrongState}).progress,9);
+ // Restore the original saved allocation for the independent completion case.
+ storage.setItem('lux-v3-pinned-recovery-plans-v1',JSON.stringify({[date+'|'+taskId]:plan.record}));
  const history=reconcilePinnedV3RecoveryHistory({state,today,storage});
  assert.equal(history[date].tasks[0].done,true);assert.equal(history[date].tasks[0].progress,10);
  assert.equal(state.dailyLog[date].tasks[0].progress,3);assert.equal(state.xp,7902);assert.equal(state.mp,40);
