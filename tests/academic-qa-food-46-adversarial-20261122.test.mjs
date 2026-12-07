@@ -41,7 +41,8 @@ test('46 original unguarded questions have unique source identities, 86 separate
  assert.equal(manifest.rules.length,46);
  assert.equal(manifest.scope.marks,86);
  assert.equal(new Set(manifest.rules.map(q=>q.questionId)).size,46);
- assert.equal(bank.questions.length,143);
+ // 2026-12-07 Y8 Mastery fill (Academic QA by Grok Bot): original 143 plus the reviewed fill items in the fixture.
+ assert.equal(bank.questions.length,143+JSON.parse(fs.readFileSync(new URL('./fixtures/y8-mastery-fill-cases-20261207.json',import.meta.url),'utf8')).cases.filter(c=>c.topicId==='bio-y8-food-tests').length);
  assert.equal(bank.questions.filter(q=>q.format==='mark_points').length,52);
  assert.equal(bank.questions.filter(q=>q.format==='mark_points')
   .reduce((sum,q)=>sum+q.answer.markPoints.length,0),98);

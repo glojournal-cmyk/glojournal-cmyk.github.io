@@ -33,7 +33,8 @@ const mark=(q,value)=>context.B(q,value,'french');
 test('Year 8 French source count and question identities remain stable',()=>{
  assert.equal(doc.subject,'french');assert.equal(doc.year,8);
  assert.equal(doc.topicId,'fr-y8-s25-classroom-objects');
- assert.equal(doc.questions.length,265);
+ // 2026-12-07 Y8 Mastery fill (Academic QA by Grok Bot): original 265 plus the reviewed fill items in the fixture.
+ assert.equal(doc.questions.length,265+JSON.parse(fs.readFileSync(new URL('./fixtures/y8-mastery-fill-cases-20261207.json',import.meta.url),'utf8')).cases.filter(c=>c.topicId==='fr-y8-s25-classroom-objects').length);
  assert.equal(new Set(doc.questions.map(q=>q.id)).size,doc.questions.length);
  assert.equal(cases.length,14);
 });

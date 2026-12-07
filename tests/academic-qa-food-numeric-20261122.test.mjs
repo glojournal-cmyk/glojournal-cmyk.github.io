@@ -145,5 +145,6 @@ for(const [id,points] of Object.entries(expectedPoints)){
  assert.deepEqual(item.answer.markPoints,points,id+" mark scheme drift");
  assert.equal(item.answer.totalMarks||points.length,points.length,id+" mark total mismatch");
 }
-assert.equal(food.questions.length,143);
+// 2026-12-07 Y8 Mastery fill (Academic QA by Grok Bot): original 143 plus the reviewed fill items in the fixture.
+assert.equal(food.questions.length,143+JSON.parse(fs.readFileSync(new URL('./fixtures/y8-mastery-fill-cases-20261207.json',import.meta.url),'utf8')).cases.filter(c=>c.topicId==='bio-y8-food-tests').length);
 console.log("PASS: 64 food cases, 4 unheated ethanol corrections, 2 indices workings, 9 numeric/units checks");
