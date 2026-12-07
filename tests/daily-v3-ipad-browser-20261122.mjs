@@ -116,7 +116,7 @@ async function completeVocabFromHome(browser,subject,events){
    await page.evaluate(()=>{
      window.__blankSubmitEvents=[];
      for(const type of ['touchstart','touchend','pointerdown','pointerup','click','submit'])
-       document.addEventListener(type,e=>{const b=e.target.closest?.('button,form');window.__blankSubmitEvents.push({type,target:b?.textContent?.trim().slice(0,100),x:e.clientX,y:e.clientY,prevented:e.defaultPrevented})},true);
+       document.addEventListener(type,e=>{const b=e.target.closest?.('button,form');window.__blankSubmitEvents.push({type,target:b?.textContent?.trim().slice(0,100),x:e.clientX,y:e.clientY,pointerType:e.pointerType,pointerId:e.pointerId,isPrimary:e.isPrimary,detail:e.detail,hasForm:!!b?.form,sameButton:b===window.__originalBlankButton,touches:e.changedTouches?Array.from(e.changedTouches).map(t=>({id:t.identifier,x:t.clientX,y:t.clientY})):null,prevented:e.defaultPrevented})},true);
    });
    // Reproduce a layout shift during touch activation, rather than retrying
    // with a mouse click. The original button must still handle the tap.
