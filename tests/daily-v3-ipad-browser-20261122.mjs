@@ -152,8 +152,16 @@ async function completeVocabFromHome(browser,subject,events){
      assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
      assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
      assert.equal(await page.getByText(/Question.*· step \d/).count(),0);
-     await page.locator('main textarea:visible,main input:not([type=hidden]):visible').first().fill(word.answer.accepted[0]);
-     await page.getByRole('button',{name:'Submit',exact:true}).click();
+     const editor=card.locator('textarea:visible,input:not([type=hidden]):visible').first();
+     if(index===0)await editor.evaluate(el=>{window.__firstTypedEditor=el;});
+     await editor.fill(word.answer.accepted[0]);
+     if(index===0){
+       assert.equal(await editor.inputValue(),word.answer.accepted[0],'first typed answer must survive editor focus and layout');
+       assert.equal(await editor.evaluate(el=>el===window.__firstTypedEditor),true,'typing must not remount the frozen editor');
+       await page.getByRole('button',{name:'Submit',exact:true}).tap();
+       await card.getByText(/^(Well done!|Correct — watch the accents\.)$/).waitFor();
+       await page.waitForFunction(subject=>window.__luxStore.getState().daily.find(t=>t.id===subject+'-vocab')?.progress===1,subject);
+     }else await page.getByRole('button',{name:'Submit',exact:true}).click();
      await page.getByRole('button',{name:'Submit',exact:true}).waitFor();
      assert.equal(await page.getByText(/Resumed saved practice/).count(),0);
      assert.equal(await page.getByRole('button',{name:'Start a fresh set',exact:true}).count(),0);
