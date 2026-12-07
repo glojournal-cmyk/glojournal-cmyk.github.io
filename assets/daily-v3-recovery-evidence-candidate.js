@@ -1,6 +1,7 @@
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
 // stage transitions and replacement plans need separate policies.
+import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&
  Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(today,date)=>validDay(today)&&validDay(date)?
@@ -13,6 +14,24 @@ const actualDay=stamp=>{
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(time)).map(x=>[x.type,x.value]));
  return [parts.year,parts.month,parts.day].join('-');
 };
+// A versioned ordinary Daily assignment is credited by immutable presentation,
+// not by distinct concepts. Legacy pin evidence retains its stricter rule.
+export function originalOrdinarySlotProof({state,date,task,manifest}={}){
+ if(task?.approvedSlotVersion!==1||task.id!=='y8-standard-b'||task.dailyV3!==true||
+    task.planDate!==date||task.supplyBlocked===true||Number(task.assignedYear)!==9||Number(task.target)!==10)return null;
+ const entry=manifest?.year9Standard?.find(e=>e.subject===task.assignedSubject&&Number(e.year)===9&&e.topicId===task.assignedTopic&&
+   (task.scienceStandardB===true?!!task.scienceReleaseId&&e.releaseId===task.scienceReleaseId:!e.releaseId));
+ if(!entry||!validateApprovedDailySlots({entry,slots:task.approvedSlots,target:10}))return null;
+ const ids=[...new Set(task.approvedSlots.map(q=>q.questionId))],pins=task.approvedConceptByQuestion;
+ if(JSON.stringify(ids)!==JSON.stringify(task.approvedQuestionIds)||!pins||Object.keys(pins).length!==ids.length||
+    task.approvedSlots.some(q=>pins[q.questionId]!==q.conceptId))return null;
+ const href='/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1';
+ if(task.href!==href)return null;
+ const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&actualDay(e.at)===date);
+ const proof=scoreApprovedDailySlots({entry,slots:task.approvedSlots,target:10,day:date,taskId:task.id,journal});
+ if(!proof.valid||Number(task.progress)!==proof.correct)return null;
+ return proof;
+}
 export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={}){
  const stop=reason=>({eligible:false,reason,originalCorrect:0,recoveryCorrect:0,complete:false});
  if(![1,2].includes(age(today,date)))return stop('outside-window');
@@ -23,6 +42,12 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  const language=taskId==='languages-standard';
  if(!language&&(!['y8-standard-b','due-review','weakness-review'].includes(taskId)||Number(task.assignedYear)!==9))return stop('unsupported-task');
  if(Number(task.target)!==10)return stop('invalid-target');
+ if(task.approvedSlotVersion!==undefined){
+  const slotProof=originalOrdinarySlotProof({state,date,task,manifest});
+  if(!slotProof)return stop('invalid-original-slot-evidence');
+  // Recovery credit is derived only from its separate persisted slot ledger.
+  return {eligible:true,reason:'ordinary-slot-evidence-only',originalCorrect:slotProof.correct,recoveryCorrect:0,complete:slotProof.completed,remaining:10-slotProof.correct};
+ }
  const parts=language?['latin','french'].map(s=>({part:task.languageSplit?.[s],subject:s,year:8,count:5,entries:manifest?.languageGrammar?.[s]})):
  [{part:{...task,topicId:task.assignedTopic},subject:task.assignedSubject,year:9,count:10,entries:taskId==='due-review'?manifest?.year9Due:manifest?.year9Standard}];
  const allowed=new Map(),concepts=new Set();
@@ -35,7 +60,8 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
      !Array.isArray(ids)||ids.length!==count||new Set(ids).size!==count||
      !map||Object.keys(map).length!==count)return stop('invalid-pins');
   const entry=(entries||[]).find(e=>e?.academicQA==='approved'&&e.taughtVerified===true&&
-   e.subject===subject&&Number(e.year)===year&&e.topicId===part.topicId);
+   e.subject===subject&&Number(e.year)===year&&e.topicId===part.topicId&&
+   (task.scienceStandardB===true?e.releaseId===task.scienceReleaseId:true));
   if(!entry||!Array.isArray(entry.concepts))return stop('unapproved-topic');
   for(const id of ids){
    const concept=map[id];

@@ -1,0 +1,158 @@
+// Pure helpers for explicit, immutable Daily repetition allocations.
+// Not yet connected to the ordinary Daily planner, player or reward code.
+// Only the caller's trusted approved topic may supply questions.
+import {summariseQuestionAttempts} from './approved-repetition-20261206.js';
+const valid=x=>typeof x==='string'&&x.length>0;
+const base=x=>String(x||'').split('@')[0];
+const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
+function reservedFamilies(entry,ids,concepts){
+ const families=new Set();
+ for(const g of [entry,...(entry.reservationEntries||[])].flatMap(e=>e.concepts||[])){
+  if(!g||!Array.isArray(g.ids))continue;
+  if(concepts.has(g.conceptId)||g.ids.some(id=>ids.has(id)||ids.has(g.originalById?.[id])))families.add(g.sessionFamily||g.conceptId);
+ }
+ return families;
+}
+function candidates({entry,state={},reservedIds=[],reservedConcepts=[]}={}){
+ if(entry?.academicQA!=='approved'||entry.taughtVerified!==true||!valid(entry.subject)||!valid(entry.topicId)||![8,9].includes(Number(entry.year))||!Array.isArray(entry.concepts))return [];
+ const counts=new Map(summariseQuestionAttempts(state.formalAttemptLog).map(x=>[x.questionId,x.attempts]));
+ const ids=new Set(reservedIds),concepts=new Set(reservedConcepts),used=new Set(),groups=new Set(),rows=[];
+ const blockedFamilies=reservedFamilies(entry,ids,concepts);
+ for(const g of entry.concepts){
+  if(!valid(g?.conceptId)||groups.has(g.conceptId)||concepts.has(g.conceptId)||blockedFamilies.has(g.sessionFamily||g.conceptId)||!Array.isArray(g.ids)||!g.ids.length||g.ids.some(id=>!valid(id)||ids.has(id)||used.has(id)||ids.has(g.originalById?.[id]))||new Set(g.ids).size!==g.ids.length)continue;
+  groups.add(g.conceptId);
+  const attempts=id=>Math.max(counts.get(id)||0,Number(state.seenCorrect?.[id])||0);
+  const selected=[...g.ids].sort((a,b)=>attempts(a)-attempts(b)||a.localeCompare(b))[0];
+  for(const id of g.ids)used.add(id);
+  rows.push({questionId:selected,conceptId:g.conceptId,family:g.sessionFamily||g.conceptId,subject:entry.subject,year:Number(entry.year),topicId:entry.topicId,attempts:attempts(selected)});
+ }
+ return rows;
+}
+export function buildApprovedDailySlots(input={}){
+ const {target}=input;
+ if(!Number.isInteger(target)||target<1||target>200)return null;
+ const rows=candidates(input);
+ if(!rows.length)return null;
+ // First use as many distinct semantic families as possible. Then fill
+ // only from the same approved topic. Avoid adjacent repeats if possible.
+ const ranked=[...rows].sort((a,b)=>a.attempts-b.attempts||a.questionId.localeCompare(b.questionId));
+ const first=[],families=new Set();
+ for(const q of ranked){if(families.has(q.family))continue;families.add(q.family);first.push(q);if(first.length===target)break;}
+ const slots=first.map(q=>({...q,slotId:q.questionId,presentation:1,repeated:false}));
+ const uses=new Map(slots.map(q=>[q.questionId,1]));
+ const rest=target-slots.length;
+ for(let i=0;i<rest;i++){
+  const last=slots.at(-1)?.questionId;
+  const sorted=[...ranked].sort((a,b)=>(a.attempts+(uses.get(a.questionId)||0))-(b.attempts+(uses.get(b.questionId)||0))||a.questionId.localeCompare(b.questionId));
+  const q=sorted.find(x=>x.questionId!==last)||sorted[0];
+  const n=(uses.get(q.questionId)||0)+1;uses.set(q.questionId,n);
+  slots.push({...q,slotId:n===1?q.questionId:q.questionId+'#'+n,presentation:n,repeated:n>1});
+ }
+ return slots.map(({attempts,...q})=>q);
+}
+export function validateApprovedDailySlots({entry,slots,target}={}){
+ if(!Number.isInteger(target)||target<1||target>200||!Array.isArray(slots)||slots.length!==target||entry?.academicQA!=='approved'||entry.taughtVerified!==true||!Array.isArray(entry.concepts))return false;
+ const seen=new Map(),keys=new Set();
+ for(const q of slots){
+  if(!q||!scope(q,entry)||!valid(q.questionId)||!valid(q.conceptId)||!valid(q.slotId)||keys.has(q.slotId))return false;
+  const group=entry.concepts.find(g=>g.conceptId===q.conceptId&&g.ids?.includes(q.questionId));
+  if(!group||q.family!==(group.sessionFamily||group.conceptId))return false;
+  const n=(seen.get(q.questionId)||0)+1;
+  if(q.presentation!==n||q.repeated!==(n>1)||q.slotId!==(n===1?q.questionId:q.questionId+'#'+n))return false;
+  seen.set(q.questionId,n);keys.add(q.slotId);
+ }
+ return true;
+}
+// Rendering adapter: reject partial or ambiguous bank loads and stale scope.
+export function approvedDailySlotSession({entry,slots,target,day,taskId,questions,journal=[]}={}){
+ const score=scoreApprovedDailySlots({entry,slots,target,day,taskId,journal});
+ const stop=reason=>({eligible:false,reason,items:[]});
+ if(!score.valid||!Array.isArray(questions))return stop('invalid-assignment-or-bank');
+ const allowed=new Set(slots.map(q=>q.questionId)),bank=new Map();
+ for(const q of questions){
+  if(!q||!allowed.has(q.id))continue;
+  if(bank.has(q.id)||q.topicId!==entry.topicId||q.status!=='enabled'||q.formal===false||q._repair||q.preview===true||!q.answer||q.answer.reviewOnly||q.answer.practiceFeedbackOnly)return stop('invalid-approved-bank-item');
+  bank.set(q.id,q);
+ }
+ if([...allowed].some(id=>!bank.has(id)))return stop('approved-question-missing');
+ const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,journal});
+ const items=all.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
+ return {eligible:true,items,remaining:items.length,score};
+}
+function markedDailySlots({entry,slots,day,taskId,journal,after=-1}){
+ const pins=new Map(slots.map(q=>[q.slotId,q])),first=new Map(),seenAttempts=new Set();
+ let lastIndex=after;
+ const other=journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId);
+ const elsewhere=new Set(other.map(e=>base(e.questionId)));
+ const blockedFamilies=reservedFamilies(entry,elsewhere,new Set(other.filter(e=>e.subject===entry.subject&&Number(e.year)===Number(entry.year)&&valid(e.conceptId)).map(e=>e.conceptId)));
+ for(const [index,e] of journal.entries()){
+  if(e?.day!==day||e.dailyTaskId!==taskId||e.formal!==true||e.repair===true||e.recoveryFor||typeof e.correct!=='boolean'||!valid(e.attemptId)||seenAttempts.has(e.attemptId))continue;
+  // An attempt already present before this round opened cannot be replayed
+  // later to obtain credit for a slot that had not yet been allocated.
+  seenAttempts.add(e.attemptId);
+  if(index<=after)continue;
+  const q=pins.get(e.slotId);
+  if(!q||e.attemptId!==['v3-daily-slot',day,taskId,q.slotId].join(':')||!scope(e,q)||e.questionId!==q.questionId||elsewhere.has(q.questionId)||blockedFamilies.has(q.family))continue;
+  if(!first.has(q.slotId)){
+   first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
+   lastIndex=index;
+  }
+ }
+ return {first,lastIndex};
+}
+// The initial assignment never changes. A completed round's wrong first
+// marks deterministically authorise exactly one new presentation each.
+// Never expose a new round until all earlier slots have a real first mark.
+// Reload derives the same sequence from the protected journal.
+function deriveDailySlotRounds({entry,slots,day,taskId,journal}){
+ const all=[...slots],uses=new Map();
+ for(const q of all)uses.set(q.questionId,Math.max(uses.get(q.questionId)||0,q.presentation));
+ let round=[...slots];
+ const initial=markedDailySlots({entry,slots:round,day,taskId,journal});
+ const first=new Map(initial.first);let lastIndex=initial.lastIndex;
+ // Each finished round requires new distinct attempt IDs. This bound is
+ // based on evidence length, not a cap on the learner's permitted retries.
+ for(let step=0;step<=journal.length;step++){
+  if(round.some(q=>!first.has(q.slotId)))break;
+  const wrong=round.filter(q=>first.get(q.slotId)===false);
+  if(!wrong.length)break;
+  const next=[];
+  for(const q of wrong){
+   const n=(uses.get(q.questionId)||0)+1;uses.set(q.questionId,n);
+   next.push({...q,slotId:q.questionId+'#'+n,presentation:n,repeated:true});
+  }
+  all.push(...next);
+  round=next;
+  const marks=markedDailySlots({entry,slots:round,day,taskId,journal,after:lastIndex});
+  for(const [id,correct] of marks.first)first.set(id,correct);
+  lastIndex=marks.lastIndex;
+ }
+ return {all,first};
+}
+export function scoreApprovedDailySlots({entry,slots,target,day,taskId,journal=[]}={}){
+ const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
+ if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
+ const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,journal});
+ const correct=[...first.values()].filter(Boolean).length;
+ return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(all.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
+}
+
+// Submit bridge. The caller must supply a currently trusted topic and persisted
+// allocation; no fabricated answer, progress or rewards are written here.
+export async function submitApprovedDailySlot({entry,slots,target,day,taskId,questions,journal=[],slotId,answer,now,markQuestion,saveFirstAnswer,mode='standard'}={}){
+ const fail=reason=>({saved:false,reason});
+ const session=approvedDailySlotSession({entry,slots,target,day,taskId,questions,journal});
+ const q=session.items[0];
+ if(!session.eligible||!q||q.slotId!==slotId||!['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation'].includes(q.format))return fail('not-next-approved-slot');
+ if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&!q.options?.includes(answer)))return fail('invalid-answer');
+ if(typeof now!=='string'||!Number.isFinite(Date.parse(now)))return fail('invalid-answer-time');
+ const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
+ if([dateParts.year,dateParts.month,dateParts.day].join('-')!==day)return fail('answer-date-changed');
+ let mark;try{mark=markQuestion(q,answer,entry.subject,{})}catch{return fail('marking-failed')}
+ if(typeof mark?.ok!=='boolean')return fail('invalid-mark');
+ const proposed={at:now,day,attemptId:['v3-daily-slot',day,taskId,slotId].join(':'),questionId:q.id,slotId,subject:entry.subject,year:Number(entry.year),topicId:entry.topicId,mode,format:q.format,dailyTaskId:taskId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:mark.ok};
+ let saved;try{saved=await saveFirstAnswer(proposed)}catch{return fail('answer-not-durably-saved')}
+ if(!saved||['attemptId','day','dailyTaskId','slotId','questionId','subject','year','topicId','mode','format','formal','repair','assisted','hintUsed','scaffolded'].some(k=>saved[k]!==proposed[k])||saved.recoveryFor||typeof saved.correct!=='boolean')return fail('saved-answer-scope-mismatch');
+ const next=journal.some(e=>e.attemptId===saved.attemptId)?journal:[...journal,saved];
+ return {saved:true,reason:saved.at===proposed.at&&saved.correct===proposed.correct?'marked':'already-marked',entry:saved,journal:next,score:scoreApprovedDailySlots({entry,slots,target,day,taskId,journal:next})};
+}

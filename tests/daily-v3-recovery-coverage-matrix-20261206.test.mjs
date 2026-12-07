@@ -1,6 +1,7 @@
+import {V3_TASK_SPEC,V3_APPROVED,buildDailyV3,v3ScopedQuestionEvidence} from '../assets/daily-tasks-v3-20261122.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {V3_TASK_SPEC} from '../assets/daily-tasks-v3-20261122.js';
+;
 import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
 import {RELEASED_SCIENCE_STANDARD_B} from '../assets/science-standard-b-release-20261206.js';
 import {planV3PracticeRecovery} from '../assets/daily-v3-practice-recovery-plan-20261206.js';
@@ -33,7 +34,7 @@ function concepts(entry){return Array.isArray(entry?.concepts)?entry.concepts.le
 const approved=[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B]
   .filter(e=>e?.academicQA==='approved'&&e.taughtVerified===true);
 
-test('published pools that cannot supply five extra approved questions are named, not filled',()=>{
+test('published pools with fewer than fifteen independent concepts are accurately named',()=>{
   const year8=approved.filter(e=>Number(e.year)===8);
   assert.equal(Math.max(...year8.map(concepts)),20);
   assert.ok(year8.every(e=>concepts(e)<20+EXTRA));
@@ -42,7 +43,7 @@ test('published pools that cannot supply five extra approved questions are named
   assert.deepEqual(names,[
     'bio-y9-b1=13','bio-y9-b2=10','bio-y9-b3=13','bio-y9-school-20260927-01=11',
     'bio-y9-school-20260927-02=10','bio-y9-school-20260927-03=10','bio-y9-school-20260927-04=11',
-    'chem-y9-c4=12','phys-y9-p5=10'
+    'chem-y9-c3=10','chem-y9-c4=12','chem-y9-c5=10','chem-y9-c6=10','phys-y9-p5=10'
   ]);
 });
 
@@ -153,7 +154,109 @@ test('Recovery Home still links to all remaining repeated slots after first pres
 });
 
 
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession,submitApprovedDailySlot} from '../assets/daily-approved-slot-evidence-20261206.js';
+test('ordinary Daily repeated slots have distinct attempt identities but not invented independent concepts',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+ const slots=buildApprovedDailySlots({entry,target:10});
+ assert.equal(slots.length,10);assert.equal(new Set(slots.map(q=>q.slotId)).size,10);assert.equal(new Set(slots.map(q=>q.questionId)).size,2);
+ assert.ok(slots.every((q,i)=>i===0||q.questionId!==slots[i-1].questionId));
+ const day='2026-12-06',taskId='y8-standard-b';
+ const event=q=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true});
+ const input={entry,slots,target:10,day,taskId};
+ assert.equal(scoreApprovedDailySlots({...input,journal:[event(slots[0]),event(slots[0])]}).correct,1);
+ const journal=slots.map(event);
+ assert.deepEqual(scoreApprovedDailySlots({...input,journal}),{valid:true,attempts:10,correct:10,completed:true,independentConcepts:2});
+ const wrong=[{...journal[0],correct:false},...journal];assert.equal(scoreApprovedDailySlots({...input,journal:wrong}).correct,9);
+ const forged=structuredClone(slots);forged[1].questionId='unapproved';assert.equal(validateApprovedDailySlots({entry,slots:forged,target:10}),false);
+ assert.equal(buildApprovedDailySlots({entry,target:10,reservedIds:['q1','q2']}),null);
+ assert.equal(buildApprovedDailySlots({entry:{...entry,academicQA:'hold'},target:10}),null);
+ const one=buildApprovedDailySlots({entry,target:10,reservedIds:['q1']});assert.equal(one.length,10);assert.ok(one.every(q=>q.questionId==='q2'));
+ assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...journal[0],dailyTaskId:'other-task'}]}).completed,false);
+});
+
+
+test('ordinary Daily fixed slot player restores the next exact presentation after reload',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+ const slots=buildApprovedDailySlots({entry,target:10}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=['q1','q2'].map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}));
+ const event=q=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true});
+ const args={entry,slots,target:10,day,taskId,questions};
+ assert.equal(approvedDailySlotSession(args).remaining,10);
+ const reopened=JSON.parse(JSON.stringify({...args,journal:slots.slice(0,3).map(event)}));
+ const session=approvedDailySlotSession(reopened);
+ assert.equal(session.remaining,7);
+ assert.deepEqual(session.items.map(q=>q.slotId),slots.slice(3).map(q=>q.slotId));
+ assert.equal(session.items[0].id,slots[3].questionId);
+ assert.equal(session.score.correct,3);
+ assert.equal(approvedDailySlotSession({...args,questions:questions.slice(0,1)}).eligible,false);
+ assert.equal(approvedDailySlotSession({...args,questions:[...questions,questions[0]]}).eligible,false);
+ assert.equal(approvedDailySlotSession({...args,questions:[{...questions[0],status:'preview'},questions[1]]}).eligible,false);
+ const complete=approvedDailySlotSession({...args,journal:slots.map(event)});
+ assert.equal(complete.remaining,0);assert.equal(complete.score.completed,true);
+});
+
+
 import {combineProtectedFirstAnswers,firstAnswerBackup,readFirstAnswerBackup} from '../assets/recovery-first-answer-backup-20261206.js';
+test('ordinary Daily slot first marks are saved before credit and survive portable backup without overwriting',async()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']}]};
+ const slots=buildApprovedDailySlots({entry,target:2}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=[{id:'q1',topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}];
+ const saved=new Map(),saveFirstAnswer=async e=>{if(!saved.has(e.attemptId))saved.set(e.attemptId,e);return saved.get(e.attemptId)};
+ const args={entry,slots,target:2,day,taskId,questions,now:day+'T10:00:00Z',slotId:slots[0].slotId,answer:'answer',markQuestion:()=>({ok:true}),saveFirstAnswer};
+ const failed=await submitApprovedDailySlot({...args,saveFirstAnswer:async()=>{throw Error('unavailable')}});
+ assert.equal(failed.saved,false);assert.equal(saved.size,0);
+ const first=await submitApprovedDailySlot(args);assert.equal(first.saved,true);assert.equal(first.score.correct,1);
+ const replay=await submitApprovedDailySlot({...args,markQuestion:()=>({ok:false})});
+ assert.equal(replay.reason,'already-marked');assert.equal(replay.score.correct,1);assert.equal(saved.size,1);
+ const second=await submitApprovedDailySlot({...args,journal:first.journal,slotId:slots[1].slotId});
+ assert.equal(second.score.completed,true);assert.equal(second.score.independentConcepts,1);
+ const restored=readFirstAnswerBackup(JSON.parse(JSON.stringify(firstAnswerBackup(second.journal))));
+ assert.deepEqual(restored.map(e=>e.slotId),slots.map(q=>q.slotId));
+ assert.equal(scoreApprovedDailySlots({...args,journal:restored}).correct,2);
+ assert.throws(()=>combineProtectedFirstAnswers(restored,[{...restored[0],correct:false}]),/Conflicting first answer/);
+});
+test('existing repeated Recovery first mark retains slot identity in portable backup',()=>{
+ const answer={at:'2026-12-07T10:00:00Z',day:'2026-12-07',recoveryFor:'2026-12-06',attemptId:'v3-pinned-recovery:2026-12-06:year9-light:q1#2',questionId:'q1',slotId:'q1#2',dailyTaskId:'year9-light',subject:'chemistry',year:9,topicId:'topic',mode:'standard',formal:true,correct:true};
+ const restored=readFirstAnswerBackup(firstAnswerBackup([answer]));
+ assert.equal(restored[0].slotId,'q1#2');
+});
+
+
+test('ordinary Daily reserves a whole semantic family across runtime aliases and other tasks',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-family-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',sessionFamily:'shared',ids:['q1-v2'],originalById:{'q1-v2':'q1-original'}},{conceptId:'c2',sessionFamily:'shared',ids:['q2']},{conceptId:'c3',ids:['q3']}]};
+ for(const reservation of [{reservedIds:['q1-original']},{reservedIds:['q1-v2']},{reservedConcepts:['c1']}]) {
+  const slots=buildApprovedDailySlots({entry,target:3,...reservation});
+  assert.equal(slots.length,3);
+  assert.ok(slots.every(q=>q.questionId==='q3'));
+ }
+ const day='2026-12-06',taskId='y8-standard-b',slots=buildApprovedDailySlots({entry,target:3});
+ const journal=slots.map(q=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,conceptId:q.conceptId,subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true}));
+ const input={entry,slots,target:3,day,taskId,journal};
+ assert.equal(scoreApprovedDailySlots(input).completed,true);
+ const other={day,dailyTaskId:'other-task',attemptId:'other',questionId:'q1-original',subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true};
+ const score=scoreApprovedDailySlots({...input,journal:[...journal,other]});
+ assert.equal(score.completed,false);
+ assert.equal(score.independentConcepts,1);
+ assert.equal(score.correct,slots.filter(q=>q.family==='c3').length);
+ assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...other,day:'2026-12-05'}]}).completed,true);
+});
+
+
+test('protected Recovery backup rejects mismatched or malformed slot identity but retains legacy records',()=>{
+ const answer={at:'2026-12-07T10:00:00Z',day:'2026-12-07',recoveryFor:'2026-12-06',attemptId:'v3-pinned-recovery:2026-12-06:year9-light:q1',questionId:'q1',dailyTaskId:'year9-light',subject:'chemistry',year:9,topicId:'topic',mode:'standard',formal:true,correct:true};
+ assert.equal(readFirstAnswerBackup(firstAnswerBackup([answer]))[0].questionId,'q1');
+ for(const slotId of ['q2','q2#2','q1#1','q1#02','q1#0','',17]){
+  const attemptId='v3-pinned-recovery:2026-12-06:year9-light:'+(slotId||'q1');
+  assert.throws(()=>firstAnswerBackup([{...answer,slotId,attemptId}]),/Invalid protected answer slot|Invalid protected Recovery answer/);
+ }
+ for(const slotId of ['q1','q1#2','q1#10']){
+  const attemptId='v3-pinned-recovery:2026-12-06:year9-light:'+slotId;
+  const restored=readFirstAnswerBackup(firstAnswerBackup([{...answer,slotId,attemptId}]))[0];
+  assert.equal(restored.slotId??restored.questionId,slotId);
+ }
+});
+
+
 test('portable backup preserves repeated academic and Maths Recovery slots and accepts old base-slot snapshots',()=>{
  const day='2026-12-07',recoveryFor='2026-12-06',at=day+'T10:00:00Z';
  const common={day,recoveryFor,at,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:true};
@@ -173,3 +276,229 @@ test('portable backup preserves repeated academic and Maths Recovery slots and a
  assert.throws(()=>firstAnswerBackup([{...repeat,slotId:'q2#2'}]),/Invalid protected answer slot/);
  assert.throws(()=>firstAnswerBackup([{...mathRepeat,slotId:undefined}]),/Invalid protected Maths answer/);
 });
+
+
+import {resolveOrdinaryDailySlotTask,ordinaryDailySlotEvidence,ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal} from '../assets/daily-approved-slot-route-20261206.js';
+;
+test('saved Standard B slot plan uses trusted live whitelist and projects exact daily credit, not fresh assignments',()=>{
+ const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
+ assert.ok(entry);
+ const blocked=entry.concepts.slice(2).flatMap(g=>g.ids);
+ const slots=buildApprovedDailySlots({entry,target:10,reservedIds:blocked});
+ assert.equal(slots.length,10);assert.ok(slots.some(q=>q.repeated));
+ const day='2026-12-06',id='y8-standard-b',href='/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1';
+ const task={id,dailyV3:true,planDate:day,target:10,progress:0,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,href,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]))};
+ assert.ok(resolveOrdinaryDailySlotTask(task,day));
+ const journal=slots.map(q=>({day,dailyTaskId:id,attemptId:'v3-daily-slot:'+day+':'+id+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true}));
+ const state={today:day,daily:[task],formalAttemptLog:journal.slice(0,4)};
+ const questions=task.approvedQuestionIds.map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['test']}}));
+ assert.equal(ordinaryDailySlotEvidence(state,task,day).correct,4);
+ assert.equal(v3ScopedQuestionEvidence(state,task,day).correct,4);
+ assert.equal(ordinaryDailySlotRoute({state,day,subject:entry.subject,search:'?'+href.split('?')[1],questions}).remaining,6);
+ assert.equal(ordinaryDailySlotRoute({state,day,subject:entry.subject,search:'?'+href.split('?')[1]+'&recover=2026-12-05',questions}).eligible,false);
+ assert.equal(v3ScopedQuestionEvidence({...state,formalAttemptLog:journal},task,day).completed,true);
+ assert.equal(v3ScopedQuestionEvidence(state,{...task,approvedSlotVersion:2},day).correct,0);
+ assert.equal(v3ScopedQuestionEvidence(state,{...task,approvedSlots:slots.map((q,i)=>i? q:{...q,questionId:'unapproved'})},day).correct,0);
+ const normal=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{}});
+ assert.ok(normal.every(t=>t.approvedSlotVersion==null),'feature remains unissued until player/reward integration');
+ const reopened=buildDailyV3({...state,daily:normal.map(t=>t.id===id?task:t)});
+ assert.equal(reopened.find(t=>t.id===id).progress,4);
+ const history={date:day,tasks:reopened,done:0,total:11,complete:false};
+ const savedState={...state,daily:reopened,dailyLog:{[day]:history,'2026-12-05':{tasks:[]}},xp:7902,mp:40};
+ const patch=reconcileOrdinaryDailySlotState({...savedState,formalAttemptLog:journal},day);
+ assert.equal(patch.daily.find(t=>t.id===id).progress,10);
+ assert.equal(patch.dailyLog[day].tasks.find(t=>t.id===id).done,true);
+ assert.equal(patch.dailyLog['2026-12-05'],savedState.dailyLog['2026-12-05']);
+ assert.equal(patch.xp,undefined);assert.equal(patch.mp,undefined);
+ assert.equal(reconcileOrdinaryDailySlotState({...savedState,today:'2026-12-07'},day),null);
+
+});
+
+
+test('ordinary Daily wrong answers get additional immutable slots only after a full round, then finish at original target',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+ const slots=buildApprovedDailySlots({entry,target:4}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=['q1','q2'].map(id=>({id,topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}));
+ const event=(q,correct=true)=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId||q.id,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct});
+ const args={entry,slots,target:4,day,taskId,questions};
+ const journal=slots.map((q,i)=>event(q,i!==0));
+ const partial=approvedDailySlotSession({...args,journal:journal.slice(0,3)});
+ assert.equal(partial.remaining,1);assert.equal(partial.items[0].slotId,slots[3].slotId);
+ const retry=approvedDailySlotSession({...args,journal});
+ assert.equal(retry.remaining,1);assert.equal(retry.score.correct,3);assert.equal(retry.items[0].slotId,slots[0].questionId+'#3');
+ assert.equal(approvedDailySlotSession(JSON.parse(JSON.stringify({...args,journal}))).items[0].slotId,retry.items[0].slotId);
+ const wrongAgain=[...journal,event(retry.items[0],false)];
+ const next=approvedDailySlotSession({...args,journal:wrongAgain});
+ assert.equal(next.remaining,1);assert.equal(next.items[0].slotId,slots[0].questionId+'#4');
+ const complete=approvedDailySlotSession({...args,journal:[...wrongAgain,event(next.items[0]),event(next.items[0])]});
+ assert.equal(complete.remaining,0);assert.deepEqual(complete.score,{valid:true,attempts:6,correct:4,completed:true,independentConcepts:2});
+ assert.equal(slots.length,4);
+ const noEarlyCredit=approvedDailySlotSession({...args,journal:[journal[0],event(retry.items[0])]});
+ assert.equal(noEarlyCredit.score.correct,0);assert.equal(noEarlyCredit.remaining,3);
+});
+
+
+test('ordinary Daily does not credit preplayed future rounds after earlier slots are completed',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']}]};
+ const slots=buildApprovedDailySlots({entry,target:2}),day='2026-12-06',taskId='y8-standard-b';
+ const questions=[{id:'q1',topicId:entry.topicId,status:'enabled',formal:true,format:'typed_exact',answer:{accepted:['answer']}}];
+ const event=(slotId,correct=true)=>({day,dailyTaskId:taskId,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+slotId,slotId,questionId:'q1',subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct});
+ const args={entry,slots,target:2,day,taskId,questions};
+ const first=event('q1',false),last=event('q1#2'),premature=event('q1#3');
+ const valid=approvedDailySlotSession({...args,journal:[first,last,premature]});
+ assert.equal(valid.score.completed,true);assert.equal(valid.score.correct,2);
+ for(const journal of [[first,premature,last],[first,premature,last,premature],[premature,first,last]]){
+  const session=approvedDailySlotSession({...args,journal});
+  assert.equal(session.score.completed,false);
+  assert.equal(session.score.correct,1);
+  assert.equal(session.score.attempts,2);
+  assert.equal(session.items[0].slotId,'q1#3');
+ }
+});
+
+
+test('opt-in production Standard B pilot fills ten slots from a genuinely short approved pool, preserving default and saved plans',()=>{
+ const entry=V3_APPROVED.year9Standard.find(e=>!e.scienceStandardB&&e.concepts.length>=2);
+ assert.ok(entry);
+ const day='2026-12-07',kept=new Set(entry.concepts.slice(0,2).flatMap(g=>g.ids));
+ const entries=V3_APPROVED.year9Standard;
+ const seenCorrect=Object.fromEntries(entries.flatMap(e=>e.concepts.flatMap(g=>g.ids.map(id=>[id,1]))));
+ const formalAttemptLog=entries.flatMap(e=>e.concepts.flatMap(g=>g.ids.filter(id=>e.topicId!==entry.topicId||!kept.has(id)).map(id=>({day,dailyTaskId:'other-task',questionId:id,conceptId:g.conceptId,subject:e.subject,year:9,topicId:e.topicId,formal:true,correct:true}))));
+ const state={today:day,daily:[],dailyLog:{},formalAttemptLog,seenCorrect};
+ const defaultPlan=buildDailyV3(state);
+ assert.equal(defaultPlan.find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+ const plan=buildDailyV3(state,[],V3_APPROVED,{ordinarySlotPilot:true});
+ const task=plan.find(t=>t.id==='y8-standard-b');
+ assert.equal(task.approvedSlotVersion,1);
+ assert.equal(task.assignedTopic,entry.topicId);
+ assert.equal(task.approvedSlots.length,10);
+ assert.ok(task.approvedSlots.every(q=>kept.has(q.questionId)));
+ assert.ok(resolveOrdinaryDailySlotTask(task,day));
+ assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
+ const restored=buildDailyV3({...state,daily:JSON.parse(JSON.stringify(plan))});
+ assert.deepEqual(restored.find(t=>t.id==='y8-standard-b').approvedSlots,task.approvedSlots);
+ const held=buildDailyV3(state,[],V3_APPROVED,{ordinarySlotPilot:true,recoveryReservations:{ready:false,ids:new Set(),concepts:new Set()}});
+ assert.equal(held.find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+});
+
+
+test('published Science short-pool slot player verifies actual runtime hashes and retains exact ten presentations',async()=>{
+ const entry=V3_APPROVED.year9Standard.find(e=>e.scienceStandardB&&e.topicId==='phys-y9-p5');
+ assert.ok(entry);
+ const day='2026-12-07',id='y8-standard-b';
+ const slots=buildApprovedDailySlots({entry,target:10});
+ assert.equal(slots.length,10);
+ assert.ok(new Set(slots.map(q=>q.family)).size<10);
+ const task={id,dailyV3:true,planDate:day,target:10,progress:0,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1',approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]))};
+ const questions=await loadOrdinaryDailySlotBank({task,day,subject:entry.subject,readTopic:()=>{throw Error('must not read unversioned bank')}});
+ assert.equal(questions.length,task.approvedQuestionIds.length);
+ const state={today:day,daily:[task],formalAttemptLog:[]};
+ const session=ordinaryDailySlotRoute({state,day,subject:entry.subject,search:'?'+task.href.split('?')[1],questions});
+ assert.equal(session.remaining,10);
+ assert.deepEqual(session.items.map(q=>q.id),slots.map(q=>q.questionId));
+ await assert.rejects(loadOrdinaryDailySlotBank({task:{...task,scienceReleaseId:'unreleased'},day,subject:entry.subject}));
+ const forged={...task,approvedSlots:slots.map((q,i)=>i?q:{...q,questionId:'unapproved'})};
+ await assert.rejects(loadOrdinaryDailySlotBank({task:forged,day,subject:entry.subject}));
+});
+
+
+test('ordinary slot journal replay detects conflicting saved first marks and preserves other learning records',()=>{
+ const day='2026-12-07',taskId='y8-standard-b';
+ const mark=(slot,minute,correct)=>({at:day+'T12:0'+minute+':00Z',day,attemptId:'v3-daily-slot:'+day+':'+taskId+':'+slot,questionId:'q1',slotId:slot,dailyTaskId:taskId,subject:'physics',year:9,topicId:'approved-topic',mode:'standard',format:'typed_exact',formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct});
+ const first=mark('q1',1,false),second=mark('q1#2',2,true),third=mark('q1#3',3,true);
+ const legacy={at:day+'T12:00:00Z',questionId:'other',correct:true,subject:'latin'};
+ const base=[legacy,first,third];
+ const restored=mergeOrdinaryDailySlotJournal(base,[first,second,third]);
+ assert.deepEqual(restored.map(e=>e.questionId),['other','q1','q1','q1']);
+ assert.deepEqual(restored.slice(1).map(e=>e.slotId),['q1','q1#2','q1#3']);
+ assert.equal(restored[1].correct,false);
+ assert.equal(restored[0],legacy);assert.equal(base.length,3);
+ assert.equal(mergeOrdinaryDailySlotJournal(restored,[first,second,third]),restored);
+ assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,[{...first,correct:true}]),/Conflicting first answer/);
+ assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,[legacy]),/Unexpected Daily slot archive entry/);
+ assert.throws(()=>mergeOrdinaryDailySlotJournal(restored,null),/Invalid Daily slot archive/);
+});
+
+
+test('ordinary repeated Daily marks cannot credit legacy or forged attempt identities',()=>{
+ const entry={subject:'physics',year:9,topicId:'approved-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',ids:['q1']}]};
+ const slots=buildApprovedDailySlots({entry,target:2}),day='2026-12-07',taskId='y8-standard-b';
+ const row={day,dailyTaskId:taskId,slotId:'q1',questionId:'q1',subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true};
+ const input={entry,slots,target:2,day,taskId};
+ for(const attemptId of ['legacy','v3-daily-slot:'+day+':other-task:q1','v3-daily-slot:'+day+':'+taskId+':q1#2'])assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId}]}).correct,0);
+ const attemptId='v3-daily-slot:'+day+':'+taskId+':q1';
+ assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId}]}).correct,1);
+ assert.equal(scoreApprovedDailySlots({...input,journal:[{...row,attemptId,questionId:'q1@repair'}]}).correct,0);
+});
+
+
+// Original Daily repeat credit must survive the dated Recovery boundary.
+import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory,extendPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+test('saved repeated ordinary Standard B uses original slot credit, not distinct concept count, in Recovery',()=>{
+ const entry=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId==='chem-y9-c4');
+ const slots=buildApprovedDailySlots({entry:{...entry,concepts:entry.concepts.slice(0,2)},target:10});
+ const date='2026-12-06',today='2026-12-07',taskId='y8-standard-b';
+ const ids=[...new Set(slots.map(q=>q.questionId))];
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:3,done:false,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+entry.topicId+'&v3slots=1'};
+ const event=q=>({day:date,at:date+'T09:00:00Z',dailyTaskId:taskId,attemptId:'v3-daily-slot:'+date+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:entry.subject,year:9,topicId:entry.topicId,formal:true,correct:true});
+ const state={xp:7902,mp:40,daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:slots.slice(0,3).map(event)};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage,now:today+'T09:00:00Z'};
+ const plan=preparePinnedV3Recovery(input);
+ assert.equal(plan.eligible,true,plan.reason);assert.equal(plan.record.originalCorrect,3);assert.equal(plan.record.allocation.items.length,12);
+ assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='missing-credit').length,7);
+ assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='extra-practice').length,5);
+ assert.equal(scorePinnedV3Recovery(input).progress,3);
+ assert.equal(preparePinnedV3Recovery(input).eligible,true);
+ const allocated=plan.record.allocation.items[0];
+ const correctMark={at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+allocated.slotId,slotId:allocated.slotId,questionId:allocated.questionId,subject:allocated.subject,year:allocated.year,topicId:allocated.topicId,formal:true,correct:true};
+ for(const forged of [{...correctMark,questionId:'unapproved'},{...correctMark,attemptId:'forged'},{...correctMark,slotId:'not-allocated'},{...correctMark,slotId:undefined}]){
+  const forgedState={...state,formalAttemptLog:[...state.formalAttemptLog,forged]};
+  assert.equal(scorePinnedV3Recovery({...input,state:forgedState}).progress,3);
+ }
+ assert.equal(scorePinnedV3Recovery({...input,state:{...state,formalAttemptLog:[...state.formalAttemptLog,correctMark,correctMark]}}).progress,4);
+
+ const bad={...state,dailyLog:{[date]:{date,tasks:[{...task,progress:4}]}}};
+ assert.equal(preparePinnedV3Recovery({...input,state:bad}).eligible,false);
+ state.formalAttemptLog.push(...plan.record.allocation.items.map((q,i)=>({at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+q.slotId,slotId:q.slotId,questionId:q.questionId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,correct:true})));
+ assert.equal(scorePinnedV3Recovery(input).complete,true);
+ // Force a wrong first missing-credit answer and exhaust all fresh concepts.
+ // A new slot may be allocated but the original wrong mark stays untouched.
+ const wrongState={...state,formalAttemptLog:state.formalAttemptLog.map(e=>e.attemptId==='v3-pinned-recovery:'+date+':'+taskId+':'+allocated.slotId?{...e,correct:false}:e)};
+ const existing=scorePinnedV3Recovery({...input,state:wrongState});
+ assert.equal(existing.exhausted,true);assert.equal(existing.progress,9);
+ const extension=extendPinnedV3Recovery({...input,state:wrongState,now:today+'T11:00:00Z'});
+ assert.equal(extension.eligible,true,extension.reason);assert.equal(extension.added,1);
+ const retry=extension.record.allocation.items.at(-1);
+ assert.equal(retry.purpose,'missing-credit');assert.ok(!plan.record.allocation.items.some(q=>q.slotId===retry.slotId));
+ assert.equal(scorePinnedV3Recovery({...input,state:wrongState}).progress,9);
+ // Restore the original saved allocation for the independent completion case.
+ storage.setItem('lux-v3-pinned-recovery-plans-v1',JSON.stringify({[date+'|'+taskId]:plan.record}));
+ const history=reconcilePinnedV3RecoveryHistory({state,today,storage});
+ assert.equal(history[date].tasks[0].done,true);assert.equal(history[date].tasks[0].progress,10);
+ assert.equal(state.dailyLog[date].tasks[0].progress,3);assert.equal(state.xp,7902);assert.equal(state.mp,40);
+});
+
+
+import {loadScienceStandardBRecovery} from '../assets/science-standard-b-runtime-20261206.js';
+test('published Science repeated Daily can open a dated Recovery allocation with exact runtime payload hashes',async()=>{
+ const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
+ assert.ok(entry);
+ const date='2026-12-06',today='2026-12-07',taskId='y8-standard-b';
+ const slots=buildApprovedDailySlots({entry:{...entry,concepts:entry.concepts.slice(0,2)},target:10});
+ const ids=[...new Set(slots.map(q=>q.questionId))];
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:0,done:false,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1'};
+ const state={daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],xp:7902,mp:40};
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage,now:today+'T09:00:00Z'};
+ const plan=preparePinnedV3Recovery(input);assert.equal(plan.eligible,true,plan.reason);
+ const items=plan.record.allocation.items;assert.equal(items.length,15);
+ const result=await loadScienceStandardBRecovery({task,date,items});assert.equal(result.issue,null);assert.equal(result.items.length,new Set(items.map(q=>q.questionId)).size);
+ const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true);
+ const session=pinnedV3RecoverySession({...input,subject:entry.subject,search:'?'+links.sections[0].href.split('?')[1],questions:result.items.map(q=>({...q,preview:false,formal:true}))});
+ assert.equal(session.eligible,true,session.reason);assert.equal(session.items.length,15);
+ assert.ok((await loadScienceStandardBRecovery({task:{...task,scienceReleaseId:'unreleased'},date,items})).issue);
+ assert.ok((await loadScienceStandardBRecovery({task,date,items:[{...items[0],questionId:'unapproved'}]})).issue);
+ assert.equal(state.xp,7902);assert.equal(state.mp,40);
+});
+
