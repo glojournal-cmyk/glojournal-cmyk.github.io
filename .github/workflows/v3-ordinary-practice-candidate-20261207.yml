@@ -1,0 +1,38 @@
+name: Ordinary practice slot candidate and merged Recovery deployment verification
+on:
+  pull_request:
+    paths:
+      - 'assets/daily-v3-ordinary-practice-slot-candidate-20261207.js'
+      - 'tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs'
+      - '.github/workflows/v3-ordinary-practice-candidate-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs
+  live-recovery-374:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare live response bytes against the merged Recovery release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=f65f7edc5c2ad713b18f4811fa774fa59037f10b
+          for file in assets/daily-v3-unopened-replacement-20261207.js assets/quest-recovery-20261011.js assets/daily-ledger-vault-20261023.js assets/daily-v3-practice-recovery-ledger-20261206.js assets/daily-v3-pinned-recovery-view-20261206.js; do
+            git show "$release:$file" > /tmp/expected-release.js
+            curl -fsSL --retry 3 --retry-all-errors --max-time 40 "https://glojournal-cmyk.github.io/$file?verify=$release" -o /tmp/live-release.js
+            cmp /tmp/expected-release.js /tmp/live-release.js
+            echo "LIVE_RECOVERY_374_MATCH $file $(sha256sum /tmp/live-release.js)"
+          done
