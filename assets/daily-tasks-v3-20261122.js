@@ -567,7 +567,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     passthrough('y8-standard-a'),standardB,
     passthrough('y8-mastery-a'),passthrough('y8-mastery-b'),weak,due,
     passthrough('year9-light'),mathsTask];
-  // Opt-in only. No production call site enables this new pilot yet.
+  // Explicit opt-in from Home. Historical replacement plans do not opt in.
   // A fresh assigned topic is preserved: never substitute a different topic
   // or year simply to find a short approved pool. Existing plans stay frozen.
   if(productionManifest&&ordinaryPracticeSlotPilot===true&&recoveryReservations?.ready===true){
