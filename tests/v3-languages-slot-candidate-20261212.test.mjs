@@ -95,3 +95,39 @@ test('held planner issues both approved sections only on explicit pilot, never r
  const restored=buildDailyV3({...state,daily:plan,dailyLog:{[day]:{date:day,tasks:structuredClone(plan)}}},[],V3_APPROVED,options);
  assert.deepEqual(restored.find(t=>t.id===taskId).languageSplit,t.languageSplit);
 });
+
+import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
+test('language Recovery preserves repeated original Latin credit separately from French',()=>{
+ const entry=V3_ACADEMIC_WHITELIST.latin.find(x=>x.topicId===topicIds.latin);
+ const t=make({reservations:{ready:true,ids:new Set(entry.concepts.slice(1).flatMap(g=>g.ids)),concepts:new Set()}}).task;
+ const original=[...t.languageSplit.latin.approvedSlots,...t.languageSplit.french.approvedSlots.slice(0,2)].map(q=>mark(q));
+ t.progress=7;
+ const today='2026-12-13',memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v))};
+ const state={...stateFor(t,original),today,daily:[],xp:800,mp:20};
+ const input={state,date:day,today,taskId,storage,now:today+'T10:00:00Z'};
+ const prepared=preparePinnedV3Recovery(input);
+ assert.equal(prepared.eligible,true,prepared.reason);
+ assert.equal(prepared.record.originalCorrect,7);
+ assert.deepEqual(prepared.record.allocation.parts.map(p=>[p.subject,p.originalCorrect,p.remainingCredit]),[['latin',5,0],['french',2,3]]);
+ assert.equal(prepared.record.allocation.items.length,8);
+ const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true,links.reason);
+ for(const part of links.sections){
+  const questions=JSON.parse(fs.readFileSync('content/topics/'+part.topicId+'.json','utf8')).questions;
+  const session=pinnedV3RecoverySession({...input,subject:part.subject,search:part.href.split('?')[1],questions});
+  assert.equal(session.eligible,true,session.reason);
+ }
+ const recovered=prepared.record.allocation.items.map(q=>mark(q,{day:today,at:today+'T11:00:00Z',recoveryFor:day,attemptId:['v3-pinned-recovery',day,taskId,q.slotId].join(':')}));
+ const withMarks={...state,formalAttemptLog:[...original,...recovered]};
+ const score=scorePinnedV3Recovery({...input,state:withMarks});assert.equal(score.complete,true,score.reason);
+ assert.equal(score.progress,10);assert.equal(score.extraSubmitted,5);
+ const firstFrench=prepared.record.allocation.items.findIndex(q=>q.purpose==='missing-credit'&&q.subject==='french');
+ for(const bad of [{subject:'latin'},{mode:'mastery'},{assisted:true},{slotId:'forged'}]){
+  const marks=recovered.map((q,i)=>i===firstFrench?{...q,...bad}:q);
+  assert.equal(scorePinnedV3Recovery({...input,state:{...state,formalAttemptLog:[...original,...marks]}}).complete,false);
+ }
+ assert.equal(scorePinnedV3Recovery({...input,today:'2026-12-15'}).eligible,false);
+ const history=reconcilePinnedV3RecoveryHistory({state:withMarks,today,storage});
+ assert.equal(history[day].tasks[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,7);
+ assert.equal(withMarks.xp,800);assert.equal(withMarks.mp,20);
+});
