@@ -34,7 +34,7 @@ function latestIndependentFirst(state,day,entry){
 export function prepareReviewSlotCandidate({state={},day,taskId,subject,topicId,reservations,otherTasks=[]}={}){
  if(!Object.hasOwn(modes,taskId||'')||!validDay(day)||day<'2026-12-06'||state.today!==day||
     reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return stop('invalid-scope-or-reservations');
- if(state.dailyLog?.[day]!=null||(state.daily||[]).some(t=>t.id===taskId)||
+ if(state.dailyLog?.[day]!=null||(state.daily||[]).some(t=>t.id===taskId&&(!t.planDate||t.planDate===day))||
     (state.formalAttemptLog||[]).some(e=>e?.day===day&&e.dailyTaskId===taskId))return stop('existing-assignment');
  if(taskId==='due-review'&&pendingRecall(state,day))return stop('year8-retention-priority');
  const entry=entryFor(subject,topicId);
