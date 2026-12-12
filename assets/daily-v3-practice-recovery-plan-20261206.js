@@ -1,3 +1,4 @@
+import {resolveMasteryPracticeSlotTask} from './v3-mastery-practice-family-candidate-20261212.js';
 // Fixed allocation for the non-pinned V3 practice tasks. Never treat an
 // enabled question or a capacity certificate as independent Academic QA.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
@@ -6,6 +7,19 @@ import {allocateApprovedSlots} from './approved-repetition-20261206.js';
 export const approvedPracticeRecoveryTopics=Object.freeze([
  ...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9
 ]);
+// Versioned Latin source is available only for a verified versioned receipt.
+export function practiceRecoveryTopic(task,date){
+ if(task?.approvedMasteryPracticeVersion!==undefined)return resolveMasteryPracticeSlotTask(task,date)?.entry||null;
+ return approvedPracticeRecoveryTopics.find(t=>t.topicId===task?.assignedTopic&&t.subject===task?.assignedSubject&&Number(t.year)===Number(task?.assignedYear));
+}
+// Include nonselectable legacy variants as reservation aliases, not new supply.
+export function blockedPracticeFamilies(topic,ids,concepts){
+ const families=new Set();
+ for(const g of [topic,...(topic.reservationEntries||[])].flatMap(t=>t.concepts||[])){
+  if(concepts.has(g.conceptId)||g.ids.some(id=>ids.has(id)))families.add(g.sessionFamily||g.conceptId);
+ }
+ return families;
+}
 const fail=reason=>({eligible:false,reason,items:[]});
 const baseId=id=>String(id||'').split('@')[0];
 const dayOf=at=>{
@@ -20,7 +34,8 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
  const proof=evaluateV3PracticeRecovery({state,date,today,taskId,approvedTopics:approvedPracticeRecoveryTopics});
  if(!proof.eligible)return fail(proof.reason);
  const task=state.dailyLog[date].tasks.find(t=>t.id===taskId);
- const topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===task.assignedTopic&&t.subject===task.assignedSubject&&Number(t.year)===Number(task.assignedYear));
+ const topic=practiceRecoveryTopic(task,date);
+ if(!topic)return fail('unapproved-topic');
  if(proof.complete)return fail('already-complete');
  const journal=state.formalAttemptLog||[];
  if(journal.some(e=>e?.formal===true&&!e.repair&&e.recoveryFor===date&&e.dailyTaskId===taskId))return fail('existing-recovery-requires-saved-plan');
@@ -43,6 +58,17 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
   ...Object.entries(state.dailyLog||{}).filter(([d])=>d!==date&&d>=date&&d<=today).flatMap(([,r])=>Array.isArray(r?.tasks)?r.tasks:[])];
  const reservedIds=new Set([...otherTasks.flatMap(taskIds),...reservedItems.map(q=>q.questionId)]);
  const reservedConcepts=new Set([...otherTasks.flatMap(taskPins),...reservedItems.map(q=>q.conceptId)]);
+ // Protect all other issued/unpinned Latin sibling topic families as well as
+ // actual attempts in other tasks and recovery plans.
+ if(task.approvedMasteryPracticeVersion===1){
+  for(const t of otherTasks)if(!t?.approvedQuestionIds?.length){
+   const a=topic.reservationEntries?.find(e=>e.topicId===t?.assignedTopic);
+   for(const g of a?.concepts||[])reservedConcepts.add(g.conceptId);
+  }
+  for(const e of journal)if(e?.formal===true&&!e.repair&&e.day>=date&&e.day<=today&&e.dailyTaskId&&
+    !(e.dailyTaskId===taskId&&(e.day===date&&!e.recoveryFor||e.recoveryFor===date)))reservedIds.add(baseId(e.questionId));
+ }
+ const blockedFamilies=blockedPracticeFamilies(topic,reservedIds,reservedConcepts);
  const used=topic.concepts.filter(g=>own.has(g.conceptId)||blocked.has(g.conceptId)||reservedConcepts.has(g.conceptId)||g.ids.some(id=>reservedIds.has(id)));
  const usedConcepts=new Set(used.map(g=>g.conceptId));
  const supply=topic.concepts.filter(g=>!usedConcepts.has(g.conceptId));
@@ -53,7 +79,7 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
   const concept=byId.get(baseId(e.questionId));
   if(concept)attemptCount.set(concept,(attemptCount.get(concept)||0)+1);
  }
- const candidates=topic.concepts.filter(g=>!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
+ const candidates=topic.concepts.filter(g=>!blockedFamilies.has(g.sessionFamily||g.conceptId)&&!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
   questionId:g.ids[0],conceptId:g.conceptId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,
   attempts:(usedConcepts.has(g.conceptId)?100000:0)+(attemptCount.get(g.conceptId)||0)
  }));
