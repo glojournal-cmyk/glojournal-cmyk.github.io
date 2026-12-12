@@ -148,3 +148,17 @@ test('fresh review accepts exact unassigned six-card core shell but never issued
   assert.equal(prepareReviewSlotCandidate({...input,state:{...state,dailyLog:{[day]:row}}}).eligible,false);
  }
 });
+
+test('compacted dated receipt omits false masteryCheck; ordinary player and historical proof remain valid',()=>{
+ for(const id of ['due-review','weakness-review']){
+  const t=make(id).task,q=t.approvedSlots[0],s=store(t,[mark(t,q)]);
+  delete s.dailyLog[day].tasks[0].masteryCheck;
+  assert.equal(scoreReviewSlotCandidate(s,day,id).correct,1);
+  assert.equal(reconcileOrdinaryDailySlotState(s,day,id).daily[0].progress,1);
+  const saved=s.dailyLog[day].tasks[0];
+  for(const value of [true,null,'false',1]){
+   saved.masteryCheck=value;
+   assert.equal(scoreReviewSlotCandidate(s,day,id).valid,false);
+  }
+ }
+});
