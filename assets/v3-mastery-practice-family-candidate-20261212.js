@@ -1,3 +1,4 @@
+import {heldLatinMasterySource,LATIN_MASTERY_RESERVATION_ALIASES} from './v3-mastery-latin-source-candidate-20261212.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {canAssignVerifiedYear8Mastery} from './year8-mastery-source-capacity-20261103.js';
 import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
@@ -68,7 +69,7 @@ export function evaluateMasteryPracticeCandidate({entry,slots,day,taskId,journal
 /** Held candidate: exact legacy Mastery topic, approved taught items only.
  * Existing aggregate capacity does not authorize unseen items or certification.
  * No production dispatch; no automatic stage, XP, MP or retention updates. */
-export function prepareMasteryDailyPracticeCandidate({state={},task,day,reservations,otherTasks=[]}={}){
+export function prepareMasteryDailyPracticeCandidate({state={},task,day,reservations,otherTasks=[],heldLatinPilot=false}={}){
  const stop=reason=>({eligible:false,reason});
  if(!taskIds.has(task?.id)||state.today!==day||londonDay(day+'T12:00:00Z')!==day||day<'2026-12-06'||
     task.dailyV3!==true||task.planDate!==day||Number(task.assignedYear)!==8||Number(task.target)!==20||
@@ -78,13 +79,20 @@ export function prepareMasteryDailyPracticeCandidate({state={},task,day,reservat
     (state.formalAttemptLog||[]).some(e=>e.day===day&&e.dailyTaskId===task.id))return stop('invalid-or-issued-assignment');
  if(!canAssignVerifiedYear8Mastery(task.assignedTopic))return stop('unverified-mastery-capacity');
  if(reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return stop('reservation-unavailable');
- const entry=[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french].find(e=>e.year===8&&e.subject===task.assignedSubject&&e.topicId===task.assignedTopic&&e.academicQA==='approved'&&e.taughtVerified===true);
+ const held=heldLatinPilot===true&&task.assignedSubject==='latin'?heldLatinMasterySource(task.assignedTopic):null;
+ const entry=held?.entry||[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french].find(e=>e.year===8&&e.subject===task.assignedSubject&&e.topicId===task.assignedTopic&&e.academicQA==='approved'&&e.taughtVerified===true);
  if(!entry)return stop('question-level-approval-unavailable');
  const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
  for(const t of otherTasks){
   if(t.id===task.id)return stop('duplicate-task');
   for(const p of [t,...Object.values(t.languageSplit||{})]){
    if((p.assignedTopic||p.topicId)===entry.topicId)return stop('other-task-topic-conflict');
+   // An unpinned legacy sibling assignment may choose any variant from
+   // its topic. Reserve its entire lexical pool before making new slots.
+   if(held&&!p.approvedQuestionIds?.length){
+    const aliases=LATIN_MASTERY_RESERVATION_ALIASES.find(a=>a.topicId===(p.assignedTopic||p.topicId));
+    for(const g of aliases?.concepts||[]){concepts.add(g.conceptId);for(const id of g.ids)ids.add(id);}
+   }
    for(const id of p.approvedQuestionIds||[])ids.add(id);
    for(const c of Object.values(p.approvedConceptByQuestion||{}))concepts.add(c);
   }
@@ -96,7 +104,9 @@ export function prepareMasteryDailyPracticeCandidate({state={},task,day,reservat
  }
  const slots=buildApprovedDailySlots({entry,target:20,state,reservedIds:ids,reservedConcepts:concepts});
  if(!slots)return stop('no-approved-unreserved-questions');
- return {eligible:true,entry,slots,practiceOnly:true,assessmentAuthorized:false,task:{
+ const distinct=new Set(slots.map(q=>q.family)).size;
+ const assessmentAuthorized=!!held&&distinct===20&&slots.every(q=>!q.repeated&&q.presentation===1);
+ return {eligible:true,entry,slots,practiceOnly:!assessmentAuthorized,assessmentAuthorized,reviewedFamilies:held?.reviewedFamilies,task:{
   ...task,approvedMasteryPracticeVersion:1,approvedSlots:slots,approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],
   approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),
   href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=8&mode=mastery&task='+task.id+'&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1'
