@@ -1,0 +1,25 @@
+name: Mastery academic evidence boundary and source inventory
+on:
+  pull_request:
+    paths:
+      - 'assets/v3-mastery-practice-family-candidate-20261212.js'
+      - 'assets/mastery-v2-20261018.js'
+      - 'assets/daily-approved-slot-evidence-20261206.js'
+      - 'assets/year8-mastery-source-capacity-20261103.js'
+      - 'assets/daily-v3-approved-content-20261122.js'
+      - 'content/topics/**'
+      - 'tests/v3-mastery-practice-family-candidate-20261212.test.mjs'
+      - '.github/workflows/v3-mastery-academic-boundary-20261212.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-mastery-practice-family-candidate-20261212.test.mjs
