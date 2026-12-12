@@ -171,3 +171,40 @@ test('all 33 booklet-verified Latin core verb questions match the exact bank and
  }
  console.log('LATIN_CORE_VERB_SOURCE_MARKER_PROBES',JSON.stringify({items:33,families:32,probes}));
 });
+
+test('both directions of all 35 booklet noun entries retain one cross-topic lexical family and pass real scoring',()=>{
+ const report=JSON.parse(fs.readFileSync('qa-reports/y8-mastery-crosscheck-20261212/latin-nouns-source-review.json','utf8'));
+ const core=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
+ const norm=n=>new Function('return '+core.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
+ const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=fs.readFileSync(p,'utf8');return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+ assert.equal(report.topics.length,2);
+ const [forward,reverse]=report.topics;
+ assert.equal(forward.rows.length,35);assert.equal(reverse.rows.length,35);
+ assert.equal(new Set(report.topics.flatMap(t=>t.rows.map(q=>q.family))).size,35);
+ for(let i=0;i<35;i++){
+  assert.equal(forward.rows[i].family,reverse.rows[i].family);
+  assert.equal(forward.rows[i].conceptId,reverse.rows[i].conceptId);
+ }
+ let probes=0;
+ const full=(B,q,v)=>{const m=B(q,v,'latin',{});return !!(m.ok&&(m.score||0)/(m.total||1)>=.999)};
+ for(const topic of report.topics){
+  const bank=JSON.parse(fs.readFileSync('content/topics/'+topic.topicId+'.json','utf8'));
+  for(const row of topic.rows){
+   const q=bank.questions.find(q=>q.id===row.id);
+   assert.ok(q,row.id);assert.equal(q.status,'enabled');assert.equal(q.format,row.format);
+   assert.equal(q.conceptId,row.conceptId);assert.equal(q.prompt,row.prompt);assert.deepEqual(q.stimulus,row.stimulus);assert.deepEqual(q.answer,row.answer);
+   assert.equal(row.releaseAuthorized,false);
+   const negatives=['','not a valid answer',...topic.rows.filter(x=>x.family!==row.family).map(x=>x.answer.accepted[0]).filter(v=>!q.answer.accepted.includes(v))];
+   if(q.stimulus.direction==='English → Latin'){
+    const [nom,gen]=row.latin.split(', ');
+    negatives.push(nom,gen,nom+', '+nom);
+    if(nom!==gen)negatives.push(gen+', '+nom);
+   }
+   for(const B of markers){
+    for(const v of q.answer.accepted){probes++;assert.equal(full(B,q,v),true,row.id+' should accept '+v)}
+    for(const v of negatives){probes++;assert.equal(full(B,q,v),false,row.id+' should reject '+v)}
+   }
+  }
+ }
+ console.log('LATIN_NOUN_SOURCE_MARKER_PROBES',JSON.stringify({items:70,families:35,probes}));
+});
