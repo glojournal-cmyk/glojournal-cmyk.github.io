@@ -34,21 +34,25 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: node tests/daily-v3-ordinary-practice-slot-browser-20261207.mjs
-  live-recovery-374:
+  live-recovery-baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Compare live response bytes against the merged Recovery release
+      - name: Compare live response bytes against the PR base revision
         shell: bash
+        env:
+          EXPECTED_RELEASE: ${{ github.event.pull_request.base.sha || github.sha }}
         run: |
           set -euo pipefail
-          release=f65f7edc5c2ad713b18f4811fa774fa59037f10b
+          release="$EXPECTED_RELEASE"
+          git cat-file -e "$release^{commit}"
+          echo "Checking deployed base $release (not the unmerged PR)"
           for file in assets/daily-v3-unopened-replacement-20261207.js assets/quest-recovery-20261011.js assets/daily-ledger-vault-20261023.js assets/daily-v3-practice-recovery-ledger-20261206.js assets/daily-v3-pinned-recovery-view-20261206.js; do
             git show "$release:$file" > /tmp/expected-release.js
             curl -fsSL --retry 3 --retry-all-errors --max-time 40 "https://glojournal-cmyk.github.io/$file?verify=$release" -o /tmp/live-release.js
             cmp /tmp/expected-release.js /tmp/live-release.js
-            echo "LIVE_RECOVERY_374_MATCH $file $(sha256sum /tmp/live-release.js)"
+            echo "LIVE_RECOVERY_BASE_MATCH $file $(sha256sum /tmp/live-release.js)"
           done
