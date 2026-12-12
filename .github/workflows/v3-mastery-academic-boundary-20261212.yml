@@ -3,6 +3,13 @@ on:
   pull_request:
     paths:
       - 'assets/v3-mastery-practice-family-candidate-20261212.js'
+      - 'assets/daily-approved-slot-*.js'
+      - 'assets/daily-v3-practice-recovery-*.js'
+      - 'assets/daily-v3-pinned-recovery-*.js'
+      - 'assets/daily-v3-recovery-evidence-candidate.js'
+      - 'assets/index-BLVOhKhN.js'
+      - 'assets/daily-tasks-v3-20261122.js'
+      - 'tests/v3-mastery-player-browser-20261212.mjs'
       - 'assets/v3-mastery-latin-source-candidate-20261212.js'
       - 'qa-reports/y8-mastery-crosscheck-20261212/**'
       - 'assets/mastery-v2-20261018.js'
@@ -25,3 +32,17 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/v3-mastery-practice-family-candidate-20261212.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: node tests/v3-mastery-player-browser-20261212.mjs
