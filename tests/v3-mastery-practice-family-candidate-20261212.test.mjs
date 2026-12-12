@@ -142,3 +142,32 @@ test('December 7 provenance audit separates taught-outline candidates, GCSE-ahea
  assert.equal(rows.filter(r=>r.releaseAuthorized).length,0);
  console.log('MASTERY_PROVENANCE_SCOPE',JSON.stringify(counts));
 });
+
+test('all 33 booklet-verified Latin core verb questions match the exact bank and real markers',()=>{
+ const reviewed=JSON.parse(fs.readFileSync('qa-reports/y8-mastery-crosscheck-20261212/latin-core-verbs-source-review.json','utf8'));
+ const bank=JSON.parse(fs.readFileSync('content/topics/'+reviewed.topicId+'.json','utf8'));
+ const core=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
+ const norm=n=>new Function('return '+core.match(new RegExp('function '+n+'\\(e\\)\\{return [^}]+\\}'))[0])();
+ const markers=['assets/quiz-session-rWAnuDVj.js','assets/quiz-session-y8fix-20260920.js'].map(p=>{const s=fs.readFileSync(p,'utf8');return new Function('a','d','x',s.slice(s.indexOf('function A(e){'),s.indexOf('function V(e){'))+';return B;')(norm('MS'),norm('AS'),t=>t.normalize('NFC').trim())});
+ assert.equal(reviewed.rows.length,33);
+ assert.equal(new Set(reviewed.rows.map(r=>r.family)).size,32);
+ let probes=0;
+ const full=(B,q,v)=>{const mark=B(q,v,'latin',{});return !!(mark.ok&&(mark.score||0)/(mark.total||1)>=.999)};
+ for(const row of reviewed.rows){
+  const q=bank.questions.find(q=>q.id===row.id);
+  assert.ok(q,row.id);assert.equal(q.status,'enabled');assert.equal(q.format,row.format);
+  assert.equal(q.conceptId,row.conceptId);assert.equal(q.prompt,row.prompt);
+  assert.deepEqual(q.stimulus,row.stimulus);assert.deepEqual(q.answer,row.answer);
+  assert.equal(row.releaseAuthorized,false);
+  const other=reviewed.rows.filter(r=>r.family!==row.family&&r.stimulus.direction===row.stimulus.direction).map(r=>r.answer.accepted[0]).filter(v=>!q.answer.accepted.includes(v));
+  const negatives=['','not a valid answer',...other];
+  if(q.stimulus.direction==='English → Latin')negatives.push(row.latin.split(',')[0]);
+  if(row.latin==='inquit')negatives.push('they say');
+  if(row.latin==='inquiunt')negatives.push('he says','she says');
+  for(const B of markers){
+   for(const v of q.answer.accepted){probes++;assert.equal(full(B,q,v),true,row.id+' should accept '+v)}
+   for(const v of negatives){probes++;assert.equal(full(B,q,v),false,row.id+' should reject '+v)}
+  }
+ }
+ console.log('LATIN_CORE_VERB_SOURCE_MARKER_PROBES',JSON.stringify({items:33,families:32,probes}));
+});
