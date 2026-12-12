@@ -123,16 +123,37 @@ export async function hasDatedAnswerTrace(date){
   tx.onabort=()=>reject(tx.error||Error('Answer trace read aborted'));
  }),10000);
 }
+// A suspended page can keep its IndexedDB connection stalled. A dedicated
+// worker can reopen the same database and replay the same insert-only write.
+function workerRequest(operation,entry){
+ const worker=new Worker(new URL('./first-answer-worker-20261212.js',import.meta.url),{type:'module'});
+ const result=new Promise((resolve,reject)=>{
+   worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.value);
+   worker.onerror=()=>reject(Error('Answer journal worker unavailable'));
+   worker.postMessage({operation,entry});
+ });
+ return deadline(result,15000).finally(()=>worker.terminate());
+}
+export async function readJournalRows(){
+ const db=await open();
+ return deadline(new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readonly'),req=tx.objectStore(TABLE).getAll();
+   req.onsuccess=()=>resolve(req.result||[]);
+   req.onerror=()=>reject(req.error||Error('Answer read failed'));
+   tx.onabort=()=>reject(tx.error||Error('Answer read aborted'));
+ }),3500);
+}
+async function readWithReconnect(){
+ try{return await readJournalRows()}
+ catch(error){
+   if(typeof Worker!=='function')throw error;
+   return workerRequest('read');
+ }
+}
 export async function readMarkedAnswers(){
  let dbEntries=[];
  try{
-   const db=await open();
-   dbEntries=await deadline(new Promise((resolve,reject)=>{
-     const tx=db.transaction(TABLE,"readonly"),req=tx.objectStore(TABLE).getAll();
-     req.onsuccess=()=>resolve(req.result||[]);
-     req.onerror=()=>reject(req.error||Error("Answer read failed"));
-     tx.onabort=()=>reject(tx.error||Error("Answer read aborted"));
-   }),6000);
+   dbEntries=await readWithReconnect();
  }catch(error){
    if(!fallbackRead().length)warn(error);
  }
@@ -154,12 +175,19 @@ export function mergeMarkedEvidence(current,archived){
 
 // Keep the exact first choice through one reconnect. An earlier transaction
 // may have committed during suspension, so every retry reads before inserting.
+let preferWorkerWrites=false;
 async function insertFirstAnswer(entry){
+ if(preferWorkerWrites){
+   try{return await workerRequest('insert',entry)}
+   catch{preferWorkerWrites=false}
+ }
  for(let attempt=0;attempt<2;attempt++){
-   const db=await open();
+   let db,tx;
    try{
+     db=await open();
      return await deadline(new Promise((resolve,reject)=>{
-       const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+       tx=db.transaction(TABLE,'readwrite');
+       const table=tx.objectStore(TABLE);
        const request=table.get(entry.id);
        let first;
        request.onsuccess=()=>{
@@ -169,11 +197,18 @@ async function insertFirstAnswer(entry){
        tx.oncomplete=()=>resolve(first);
        tx.onabort=()=>reject(tx.error||Error('Answer save aborted'));
        tx.onerror=()=>reject(tx.error||Error('Answer save failed'));
-     }),6000);
+     }),3000);
    }catch(error){
+     try{tx?.abort()}catch{}
+     if(db){if(opening&&await opening===db)opening=null;db.close()}
      if(attempt===1)throw error;
-     if(opening&&await opening===db)opening=null;
-     db.close();
+     if(typeof window!=='undefined'&&typeof Worker==='function'){
+       try{
+         const first=await workerRequest('insert',entry);
+         preferWorkerWrites=true;
+         return first;
+       }catch{}
+     }
    }
  }
 }
@@ -246,23 +281,11 @@ export async function saveFirstApprovedDailySlot(answer){
 // read as an empty journal. Restrict the read to its own namespace so an
 // unrelated historical Recovery row cannot prevent this task from opening.
 export async function readFirstApprovedDailySlots(){
- const db=await open();
- const rows=await deadline(new Promise((resolve,reject)=>{
-  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
-  request.onsuccess=()=>resolve(request.result||[]);
-  request.onerror=()=>reject(request.error||Error('Daily slot journal read failed'));
-  tx.onabort=()=>reject(tx.error||Error('Daily slot journal read aborted'));
- }),6000);
+ const rows=await readWithReconnect();
  return combineProtectedFirstAnswers(rows.filter(e=>String(e?.attemptId||'').startsWith('v3-daily-slot:')));
 }
 export async function readProtectedFirstAnswers(){
- const db=await open();
- const rows=await deadline(new Promise((resolve,reject)=>{
-  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
-  request.onsuccess=()=>resolve(request.result||[]);
-  request.onerror=()=>reject(request.error||Error('Could not read first-answer journal'));
-  tx.onabort=()=>reject(tx.error||Error('First-answer read aborted'));
- }),6000);
+ const rows=await readWithReconnect();
  return combineProtectedFirstAnswers(rows,fallbackRead());
 }
 export async function restoreProtectedFirstAnswers(entries){
