@@ -1,0 +1,59 @@
+name: Live full Recovery iPad acceptance for PR 382
+on:
+  push:
+    branches: [qa/pr382-live-ipad-20261212]
+    paths: ['.github/workflows/pr382-live-recovery-qa.yml']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - orientation: landscape
+            stall: 'yes'
+          - orientation: portrait
+            stall: 'no'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Build independent live Recovery test with isolated browser records
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/daily-v3-unopened-replacement-browser-20261207.mjs').read_text()
+          changes={
+            "const origin='http://127.0.0.1:'+server.address().port;":"const origin='https://glojournal-cmyk.github.io';",
+            'for(const engine of [chromium,webkit])':'for(const engine of [webkit])',
+            "viewport:{width:1194,height:834},hasTouch:true":"viewport:process.env.ORIENTATION==='portrait'?{width:834,height:1194}:{width:1194,height:834},hasTouch:true,isMobile:true",
+            "let page=await context.newPage(),errors=[];":"""await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+          if(process.env.STALL==='yes') await context.addInitScript(()=>{
+            const original=IDBDatabase.prototype.transaction;
+            IDBDatabase.prototype.transaction=function(names,mode,...args){
+              if(this.name==='lux-scholar-answer-evidence-v1'&&mode==='readwrite')
+                return {objectStore:()=>({get:()=>({})}),abort(){}};
+              return original.call(this,names,mode,...args);
+            };
+          });
+          let page=await context.newPage(),errors=[];"""
+          }
+          for old,new in changes.items():
+            assert old in s,old
+            s=s.replace(old,new)
+          s=s.replace(".click()",".tap()")
+          Path('tests/pr382-live-recovery-temp.mjs').write_text(s)
+          PY
+      - name: Complete all eleven Recovery tasks, reopen and verify dated credit
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+          STALL: ${{ matrix.stall }}
+        run: node tests/pr382-live-recovery-temp.mjs
