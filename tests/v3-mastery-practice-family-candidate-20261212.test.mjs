@@ -245,3 +245,42 @@ test('held source candidate pins only real reviewed items and excludes legacy va
  const proof=evaluateMasteryPracticeCandidate({entry:a.entry,slots:a.slots,day,taskId,reviewedFamilies:a.reviewedFamilies,journal:[...a.slots.map(q=>mark(a,q)),forged]});
  assert.equal(proof.assessment.passed,false);
 });
+
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,ordinaryDailySlotSubmissionJournal,loadOrdinaryDailySlotBank} from '../assets/daily-approved-slot-route-20261206.js';
+import {submitApprovedDailySlot} from '../assets/daily-approved-slot-evidence-20261206.js';
+test('held Mastery route opens saved real Latin assignment, saves twenty, refuses changed receipt and never applies academic stage',async()=>{
+ const topic='la-y8-core-verbs',bank=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8')),questions=bank.questions;
+ const candidate=prepareMasteryDailyPracticeCandidate({state:{today:day},day,heldLatinPilot:true,reservations:{ready:true,ids:new Set(),concepts:new Set()},
+  task:{id:taskId,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:20,progress:0,done:false}});
+ assert.equal(candidate.eligible,true,candidate.reason);
+ const t=candidate.task,other={id:'other',progress:3,target:10,done:false};
+ const rewards={xp:123,mp:456,level:7,topicStats:{[topic]:{masteryV2:{stage:'learning'}}}};
+ let state={...rewards,today:day,daily:[t,other],dailyLog:{[day]:{date:day,tasks:[structuredClone(t),other],total:2,done:0,complete:false}},formalAttemptLog:[]};
+ const search='?'+t.href.split('?')[1];
+ const p=resolveOrdinaryDailySlotTask(t,day,'latin');
+ assert.ok(p);assert.equal(p.practiceOnly,false);
+ const loaded=await loadOrdinaryDailySlotBank({task:t,day,subject:'latin',readTopic:async()=>bank,questionsForTopic:d=>d.questions});
+ assert.equal(loaded.length,questions.length);
+ const route=()=>ordinaryDailySlotRoute({state,day,subject:'latin',search,questions});
+ assert.equal(route().eligible,true);
+ assert.equal(ordinaryDailySlotRoute({state:{...state,dailyLog:{}},day,subject:'latin',search,questions}).eligible,false);
+ assert.equal(ordinaryDailySlotRoute({state,day,subject:'latin',search:search.replace('mode=mastery','mode=standard'),questions}).eligible,false);
+ const changed=questions.map(q=>q.id===p.slots[0].questionId?{...q,answer:{...q.answer,accepted:['wrong']}}:q);
+ assert.equal(ordinaryDailySlotRoute({state,day,subject:'latin',search,questions:changed}).eligible,false);
+ for(let i=0;i<20;i++){
+  const session=route(),q=session.items[0];
+  assert.ok(q,'missing slot '+i);
+  const saved=await submitApprovedDailySlot({...session.resolved,questions,journal:ordinaryDailySlotSubmissionJournal(state,day,taskId),slotId:q.slotId,answer:q.answer.accepted[0],now:day+'T12:00:00Z',mode:'mastery',markQuestion:(item,answer)=>({ok:item.answer.accepted.includes(answer)}),saveFirstAnswer:async x=>x});
+  assert.equal(saved.saved,true,saved.reason);
+  state={...state,formalAttemptLog:saved.journal};
+  const patch=reconcileOrdinaryDailySlotState(state,day,taskId);assert.ok(patch);
+  state={...state,...patch};
+  assert.equal(state.daily[0].progress,i+1);
+  assert.deepEqual(state.daily[1],other);
+  for(const [k,v] of Object.entries(rewards))assert.deepEqual(state[k],v);
+ }
+ assert.equal(state.daily[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,20);
+ assert.equal(route().score.completed,true);
+ assert.equal(evaluateMasteryPracticeCandidate({...p,journal:state.formalAttemptLog}).assessment.passed,true);
+ assert.equal(state.topicStats[topic].masteryV2.stage,'learning');
+});
