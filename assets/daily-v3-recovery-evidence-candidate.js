@@ -1,3 +1,4 @@
+import {resolveMasteryPracticeSlotTask,masteryPracticeJournal} from './v3-mastery-practice-family-candidate-20261212.js';
 import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
 import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
@@ -213,6 +214,18 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
     url.searchParams.get('daily')!=='1'||url.searchParams.get('locked')!=='1'||
     url.searchParams.get('task')!==taskId||url.searchParams.get('topic')!==topicId||
     Number(url.searchParams.get('year'))!==spec.year||!spec.modes.includes(mode))return stop('invalid-original-route');
+ // Versioned Mastery uses the original immutable presentation receipt.
+ // Never convert later recovery marks into an academic assessment.
+ if(task.approvedMasteryPracticeVersion!==undefined){
+  const p=resolveMasteryPracticeSlotTask(task,date);
+  if(!p)return stop('invalid-original-mastery-assignment');
+  const journal=masteryPracticeJournal(state,date,taskId).filter(e=>e?.day===date&&!e.recoveryFor&&actualDay(e.at)===date);
+  const proof=scoreApprovedDailySlots({...p,journal});
+  if(!proof.valid||Number(task.progress)!==proof.correct||Boolean(task.done)!==proof.completed)return stop('historical-mastery-evidence-mismatch');
+  return {eligible:true,reason:'mastery-presentation-evidence-only',originalSlotVersion:1,
+   originalAssignmentSignature:JSON.stringify([p.href,p.slots]),originalCorrect:proof.correct,
+   progress:proof.correct,remaining:20-proof.correct,recoveryCorrect:0,complete:proof.completed,masteryAwarded:false};
+ }
  const topic=(Array.isArray(approvedTopics)?approvedTopics:[]).find(t=>t?.academicQA==='approved'&&
     t.taughtVerified===true&&t.subject===subject&&Number(t.year)===spec.year&&t.topicId===topicId);
  if(!topic||!Array.isArray(topic.concepts))return stop('unapproved-topic');
