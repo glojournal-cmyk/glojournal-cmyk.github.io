@@ -83,7 +83,7 @@ export function prepareReviewSlotCandidate({state={},day,taskId,subject,topicId,
 export function resolveReviewSlotCandidate(t,day){
  const entry=entryFor(t?.assignedSubject,t?.assignedTopic);
  if(!entry||!Object.hasOwn(modes,t.id)||!validDay(day)||t.planDate!==day||t.dailyV3!==true||t.assignedYear!==9||
-    t.target!==10||t.masteryCheck!==false||t.supplyBlocked||t.approvedReviewSlotVersion!==1||t.href!==href(entry,t.id)||
+    t.target!==10||(t.masteryCheck!==undefined&&t.masteryCheck!==false)||t.supplyBlocked||t.approvedReviewSlotVersion!==1||t.href!==href(entry,t.id)||
     !validateApprovedDailySlots({entry,slots:t.approvedSlots,target:10}))return null;
  const ids=[...new Set(t.approvedSlots.map(q=>q.questionId))],map=Object.fromEntries(t.approvedSlots.map(q=>[q.questionId,q.conceptId]));
  if(JSON.stringify(t.approvedQuestionIds)!==JSON.stringify(ids)||Object.keys(t.approvedConceptByQuestion||{}).length!==ids.length||
