@@ -99,3 +99,26 @@ export function reconcileLanguagesSlotTask(state,day){
  const tasks=row.tasks.map(t=>t===saved?update(t):t),done=tasks.filter(t=>t.done===true&&!t.supplyBlocked).length;
  return {daily:state.daily.map(t=>t===live?update(t):t),dailyLog:{...state.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}}};
 }
+
+/** Protect approved source pools for an unfinished versioned language task
+ * during the two-calendar-day recovery window, BEFORE new Daily issuance.
+ * No change to issued receipts or history; no automatic credit or plan write. */
+export function reservePendingLanguageRecovery(state,day,reservations){
+ if(!validDay(day)||reservations?.ready!==true)return reservations;
+ const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
+ for(const [date,row] of Object.entries(state.dailyLog||{})){
+  if(!validDay(date)||row?.date!==date||![1,2].includes((Date.parse(day+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000))continue;
+  const tasks=(row.tasks||[]).filter(t=>t.id===taskId);
+  if(tasks.length!==1)continue;
+  const t=tasks[0],parts=resolveLanguagesSlotTask(t,date);
+  if(!parts||t.done===true||Number(t.progress)>=10)continue;
+  const journal=languagesSlotJournal(state,date).filter(e=>e?.day===date&&!e.recoveryFor);
+  const proofs=subjects.map(s=>scoreApprovedDailySlots({...parts[s],journal}));
+  if(proofs.some(p=>!p.valid)||proofs.reduce((n,p)=>n+p.correct,0)!==Number(t.progress))continue;
+  for(const s of subjects)for(const g of parts[s].entry.concepts){
+   concepts.add(g.conceptId);
+   for(const id of g.ids){ids.add(id);if(g.originalById?.[id])ids.add(g.originalById[id]);}
+  }
+ }
+ return {...reservations,ids,concepts};
+}
