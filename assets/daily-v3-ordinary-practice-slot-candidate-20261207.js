@@ -47,6 +47,40 @@ export function prepareOrdinaryPracticeSlotCandidate({state={},task,day,reservat
   href:route(task,entry,true),progress:0,done:false};
  return {eligible:true,task:result,independentConcepts:new Set(slots.map(q=>q.conceptId)).size};
 }
+export function selectFreshOrdinaryPracticeSlotCandidate(input={}){
+ const direct=prepareOrdinaryPracticeSlotCandidate(input);
+ if(direct.eligible)return direct;
+ const {state={},task,day,reservations,otherTasks=[]}=input,spec=SPECS[task?.id];
+ if(!spec||!dayOk(day)||state.today!==day||task.dailyV3!==true||task.planDate!==day||
+    Number(task.assignedYear)!==spec.year||Number(task.target)!==spec.target||
+    !task.assignedTopic||!task.assignedSubject||task.masteryCheck||task.recoveryFallback||task.supplyBlocked||
+    task.done||Number(task.progress||0)!==0||task.approvedSlotVersion!==undefined||
+    state.dailyLog?.[day]||(state.daily||[]).some(t=>t.planDate===day&&t.id===task.id)||
+    (state.formalAttemptLog||[]).some(e=>e.day===day&&e.dailyTaskId===task.id)||
+    reservations?.ready!==true)return direct;
+ // A signed exact topic has priority. If unavailable, a different topic
+ // is allowed only before issuance, in the SAME subject/year, on the
+ // existing taught-item whitelist, with all cross-task exclusions intact.
+ const historical=new Map();
+ for(const [date,row] of Object.entries(state.dailyLog||{})){
+  if(date>=day)continue;
+  for(const t of row?.tasks||[])if(t.id===task.id&&t.assignedTopic){
+   const prior=historical.get(t.assignedTopic)||'';
+   if(date>prior)historical.set(t.assignedTopic,date);
+  }
+ }
+ const choices=approvedPracticeRecoveryTopics.filter(e=>e.subject===task.assignedSubject&&Number(e.year)===spec.year&&e.topicId!==task.assignedTopic&&e.academicQA==='approved'&&e.taughtVerified===true&&e.concepts?.length&&e.concepts.every(g=>formats.has(g.format)))
+  .sort((a,b)=>(historical.get(a.topicId)||'').localeCompare(historical.get(b.topicId)||'')||Math.min(b.concepts.length,spec.target)-Math.min(a.concepts.length,spec.target)||a.topicId.localeCompare(b.topicId));
+ for(const entry of choices){
+  const label=entry.title||entry.topicId;
+  const alternate={...task,assignedTopic:entry.topicId,assignedLabel:label,title:(task.id==='year9-light'?'Year 9 Light':'Standard A')+' · '+entry.subject+' · '+label,
+   detail:'Approved taught practice · same subject and year · '+spec.target+' correct; repeat presentations do not establish new concepts.',
+   href:route(task,entry),progress:0,done:false};
+  const result=prepareOrdinaryPracticeSlotCandidate({...input,task:alternate});
+  if(result.eligible)return {...result,originalProposedTopic:task.assignedTopic};
+ }
+ return direct;
+}
 export function resolveOrdinaryPracticeSlotCandidate(task,day){
  const context=scope(task,day);
  if(!context||task.approvedSlotVersion!==1||task.href!==route(task,context.entry,true))return null;

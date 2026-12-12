@@ -133,3 +133,19 @@ test('dated record merge preserves an already saved versioned zero-credit assign
  const same={...base,tasks:[{...fixed,progress:4}]};
  assert.equal(mergeDailyRecordRow(base,same,day).tasks[0].progress,4);
 });
+
+import {selectFreshOrdinaryPracticeSlotCandidate as selectFresh} from '../assets/daily-v3-ordinary-practice-slot-candidate-20261207.js';
+test('unissued proposal can rotate to signed taught same-subject/year scope only; saved and unsupported subjects stay unchanged',()=>{
+ const light=taskFor('year9-light','chem-y9-c4',15);
+ const unapproved={...light,assignedTopic:'exam-chemistry-school',href:light.href.replace('chem-y9-c4','exam-chemistry-school')};
+ const picked=selectFresh({state,task:unapproved,day,reservations});
+ assert.equal(picked.eligible,true,picked.reason);
+ assert.equal(picked.task.assignedSubject,'chemistry');assert.equal(picked.task.assignedYear,9);
+ assert.notEqual(picked.task.assignedTopic,unapproved.assignedTopic);
+ assert.equal(picked.task.approvedSlots.length,15);assert.ok(resolve(picked.task,day));
+ assert.equal(selectFresh({state:{...state,dailyLog:{[day]:{tasks:[unapproved]}}},task:unapproved,day,reservations}).eligible,false);
+ assert.equal(selectFresh({state,task:{...unapproved,assignedSubject:'physics'},day,reservations}).eligible,false);
+ assert.equal(selectFresh({state,task:unapproved,day,reservations:{ready:false}}).eligible,false);
+ const held=approvedPracticeRecoveryTopics.filter(e=>e.subject==='chemistry'&&Number(e.year)===9).flatMap(e=>e.concepts.flatMap(g=>g.ids));
+ assert.equal(selectFresh({state,task:unapproved,day,reservations:{ready:true,ids:new Set(held),concepts:new Set()}}).eligible,false);
+});

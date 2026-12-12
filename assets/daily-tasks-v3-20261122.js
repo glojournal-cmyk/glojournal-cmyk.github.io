@@ -3,7 +3,7 @@ import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
 import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
-import {prepareOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
@@ -568,13 +568,13 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     passthrough('y8-mastery-a'),passthrough('y8-mastery-b'),weak,due,
     passthrough('year9-light'),mathsTask];
   // Explicit opt-in from Home. Historical replacement plans do not opt in.
-  // A fresh assigned topic is preserved: never substitute a different topic
-  // or year simply to find a short approved pool. Existing plans stay frozen.
+  // Prefer the original proposed topic; a fresh same-subject/year taught
+  // approved alternative is allowed before issuance only. Saved plans stay frozen.
   if(productionManifest&&ordinaryPracticeSlotPilot===true&&recoveryReservations?.ready===true){
     for(const id of ['y8-standard-a','year9-light']){
       const index=plan.findIndex(t=>t.id===id);
       const task=plan[index];
-      const candidate=prepareOrdinaryPracticeSlotCandidate({state,task,day,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
+      const candidate=selectFreshOrdinaryPracticeSlotCandidate({state,task,day,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
       if(candidate.eligible)plan[index]=candidate.task;
       // Legacy unapproved/unavailable topics remain on their existing route.
       // This opt-in pilot is not approval of those banks.
