@@ -131,3 +131,24 @@ test('language Recovery preserves repeated original Latin credit separately from
  assert.equal(history[day].tasks[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,7);
  assert.equal(withMarks.xp,800);assert.equal(withMarks.mp,20);
 });
+
+import {reservePendingLanguageRecovery} from '../assets/v3-languages-slot-candidate-20261212.js';
+test('unfinished exact language receipt protects both source pools from fresh daily allocation in next two days',()=>{
+ const t=make().task;
+ const journal=[...t.languageSplit.latin.approvedSlots,...t.languageSplit.french.approvedSlots.slice(0,2)].map(q=>mark(q));t.progress=7;
+ for(const today of ['2026-12-13','2026-12-14']){
+  const state={...stateFor(t,journal),today,daily:[]};
+  const held=reservePendingLanguageRecovery(state,today,res());
+  for(const p of Object.values(t.languageSplit))for(const id of p.approvedQuestionIds)assert.ok(held.ids.has(id));
+  const plan=buildDailyV3(state,[],V3_APPROVED,{languageSlotPilot:true,ordinaryPracticeSlotPilot:true,recoveryReservations:res()});
+  const next=plan.find(t=>t.id===taskId);
+  assert.equal(next.approvedLanguageSlotVersion,1);
+  assert.notEqual(next.languageSplit.latin.topicId,topicIds.latin);
+  assert.notEqual(next.languageSplit.french.topicId,topicIds.french);
+  assert.equal(state.dailyLog[day].tasks[0].progress,7);
+  const storageMap=new Map(),storage={getItem:k=>storageMap.get(k)??null,setItem:(k,v)=>storageMap.set(k,v)};
+  const result=preparePinnedV3Recovery({state:{...state,daily:plan},date:day,today,taskId,storage,now:today+'T10:00:00Z'});
+  assert.equal(result.eligible,true,result.reason);
+ }
+ assert.equal(reservePendingLanguageRecovery({...stateFor(t,journal),today:'2026-12-15'},'2026-12-15',res()).ids.size,0);
+});
