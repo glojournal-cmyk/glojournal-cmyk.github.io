@@ -41,7 +41,7 @@ async function submit(item,q,format){
   const available=q.stimulus?.tiles||[];
   let parts=tokens.every(t=>available.includes(t))?tokens:Array.from(value.replace(/\s/g,''));
   for(const part of parts)await tiles.getByRole('button',{name:part,exact:true}).filter({visible:true}).first().tap();
-  await item.getByRole('button',{name:'Submit',exact:true}).tap();
+  await item.getByRole('button',{name:/^(Submit|Check Answer)$/i}).tap();
  }else if(format==='matching'){
   for(const pair of a.pairs||[]){
    await item.getByRole('button',{name:pair.left,exact:true}).first().tap();
@@ -55,7 +55,7 @@ async function submit(item,q,format){
    const row=item.locator('div.flex.flex-col').filter({has:item.getByText(label,{exact:true})}).last();
    await row.getByRole('button',{name:category,exact:true}).tap();
   }
-  await item.getByRole('button',{name:'Submit',exact:true}).tap();
+  await item.getByRole('button',{name:/^(Submit|Check Answer)$/i}).tap();
  }else if(format==='diagram_label'){
   for(const [anchor,label] of Object.entries(a.labelMap||{}))await item.locator('label').filter({hasText:anchor}).locator('select').selectOption({label});
   await item.getByRole('button',{name:'Submit labels',exact:true}).tap();
