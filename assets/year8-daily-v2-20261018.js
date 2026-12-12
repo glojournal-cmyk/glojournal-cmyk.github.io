@@ -550,8 +550,9 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     weakConsolidation.length?weakConsolidation:allTopics.filter(t=>canAssignVerifiedYear8Standard(t.topicId)),
     ()=>true,availableWeak.length?(a,b)=>accuracy(a)-accuracy(b)||
       reviewCompare(a,b):reviewCompare);
+  const laterTerm=t=>['spring','summer'].includes(String(t?.unitName||'').trim().toLowerCase());
   const taught=['latin','french','chemistry','biology','physics'].flatMap(s=>(getCatalog(s,9)||[])
-    .filter(t=>t?.status==='enabled'&&Number(t.enabled??t.questions??0)>=15)
+    .filter(t=>t?.status==='enabled'&&Number(t.enabled??t.questions??0)>=15&&!laterTerm(t))
     .map(t=>({...t,subject:s,year:9,topicLabel:t.title||t.topicId})));
   const unmasteredY9=taught.filter(t=>masteryStage(state.topicStats?.[t.topicId])!=='mastered');
   // Exam-focus Daily revision, 14–26 November only. Use existing, teacher-taught

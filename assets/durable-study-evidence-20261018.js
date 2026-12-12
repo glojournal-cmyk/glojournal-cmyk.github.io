@@ -49,18 +49,37 @@ function deadline(work,ms=3500){
   );
  });
 }
+// WebKit can leave an open request pending after the app resumes. Retire
+// that request and open a new connection without replacing the database.
 function open(){
  if(typeof indexedDB==="undefined")return Promise.reject(Error("IndexedDB unavailable"));
  if(opening)return opening;
- opening=new Promise((resolve,reject)=>{
+ const connect=()=>new Promise((resolve,reject)=>{
    const req=indexedDB.open(DB,1);
+   let expired=false;
+   const timer=setTimeout(()=>{
+     expired=true;
+     reject(Error("IndexedDB answer journal timeout"));
+   },5000);
    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(TABLE))
      req.result.createObjectStore(TABLE,{keyPath:"id"})};
-   req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();opening=null};resolve(db)};
-   req.onerror=()=>reject(req.error||Error("Answer journal unavailable"));
-   req.onblocked=()=>reject(Error("Answer journal blocked"));
- }).catch(e=>{opening=null;throw e});
- return opening;
+   req.onsuccess=()=>{
+     clearTimeout(timer);
+     const db=req.result;
+     if(expired){db.close();return}
+     const reset=()=>{if(opening===connection)opening=null};
+     db.onversionchange=()=>{db.close();reset()};
+     db.onclose=reset;
+     resolve(db);
+   };
+   req.onerror=()=>{clearTimeout(timer);reject(req.error||Error("Answer journal unavailable"))};
+ });
+ const connection=connect().catch(connect).catch(error=>{
+   if(opening===connection)opening=null;
+   throw error;
+ });
+ opening=connection;
+ return connection;
 }
 function warn(error){try{window.dispatchEvent(new CustomEvent("scholar:storage-status",{
  detail:{saved:false,durableEvidence:false,error:String(error?.message||error)}
@@ -90,7 +109,7 @@ export async function hasDatedAnswerTrace(date){
  const raw=localStorage.getItem(FALLBACK),fallback=raw===null?[]:JSON.parse(raw);
  if(!Array.isArray(fallback))throw Error('Unverified answer fallback');
  if(fallback.some(matches))return true;
- const db=await deadline(open());
+ const db=await open();
  return deadline(new Promise((resolve,reject)=>{
   const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).openCursor();
   let found=false;
@@ -107,7 +126,7 @@ export async function hasDatedAnswerTrace(date){
 export async function readMarkedAnswers(){
  let dbEntries=[];
  try{
-   const db=await deadline(open());
+   const db=await open();
    dbEntries=await deadline(new Promise((resolve,reject)=>{
      const tx=db.transaction(TABLE,"readonly"),req=tx.objectStore(TABLE).getAll();
      req.onsuccess=()=>resolve(req.result||[]);
@@ -133,6 +152,32 @@ export function mergeMarkedEvidence(current,archived){
    .sort((a,b)=>String(a.at||"").localeCompare(String(b.at||""))).slice(-10000):base;
 }
 
+// Keep the exact first choice through one reconnect. An earlier transaction
+// may have committed during suspension, so every retry reads before inserting.
+async function insertFirstAnswer(entry){
+ for(let attempt=0;attempt<2;attempt++){
+   const db=await open();
+   try{
+     return await deadline(new Promise((resolve,reject)=>{
+       const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+       const request=table.get(entry.id);
+       let first;
+       request.onsuccess=()=>{
+         first=request.result||entry;
+         if(!request.result)table.add(entry);
+       };
+       tx.oncomplete=()=>resolve(first);
+       tx.onabort=()=>reject(tx.error||Error('Answer save aborted'));
+       tx.onerror=()=>reject(tx.error||Error('Answer save failed'));
+     }),6000);
+   }catch(error){
+     if(attempt===1)throw error;
+     if(opening&&await opening===db)opening=null;
+     db.close();
+   }
+ }
+}
+
 // Read and insert within the same transaction so two tabs cannot replace a
 // first Maths choice. Use the existing journal that Home replays on pageshow.
 export async function saveFirstMathsAnswer(answer){
@@ -144,20 +189,7 @@ export async function saveFirstMathsAnswer(answer){
  }
  const attemptId=['maths-daily',answer.day,answer.questionId].join(':');
  const entry={...answer,attemptId,id:attemptId};
- const db=await deadline(open());
- return deadline(new Promise((resolve,reject)=>{
-   const tx=db.transaction(TABLE,'readwrite');
-   const table=tx.objectStore(TABLE);
-   const read=table.get(attemptId);
-   let first;
-   read.onsuccess=()=>{
-     first=read.result||entry;
-     if(!read.result)table.add(entry);
-   };
-   tx.oncomplete=()=>resolve(first);
-   tx.onabort=()=>reject(tx.error||Error('Could not save the Maths answer.'));
-   tx.onerror=()=>reject(tx.error||Error('Could not save the Maths answer.'));
- }));
+ return insertFirstAnswer(entry);
 }
 
 
@@ -180,19 +212,7 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
  const slot=answer.slotId||answer.questionId;
  const attemptId=['v3-pinned-recovery',answer.recoveryFor,answer.dailyTaskId,slot].join(':');
  const entry={...answer,attemptId,id:attemptId};
- const db=await deadline(open());
- return deadline(new Promise((resolve,reject)=>{
-   const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
-   const read=table.get(attemptId);
-   let first;
-   read.onsuccess=()=>{
-     first=read.result||entry;
-     if(!read.result)table.add(entry);
-   };
-   tx.oncomplete=()=>resolve(first);
-   tx.onabort=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
-   tx.onerror=()=>reject(tx.error||Error('Could not save the Recovery answer.'));
- }));
+ return insertFirstAnswer(entry);
 }
 
 
@@ -206,15 +226,7 @@ export async function saveFirstMathsRecoveryAnswer(answer){
   ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z'))||
   !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,slot].join(':')))
   throw Error('Invalid Maths Recovery answer.');
- const entry={...answer,id:answer.attemptId},db=await deadline(open());
- return deadline(new Promise((resolve,reject)=>{
-  const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE),request=table.get(entry.id);
-  let first;
-  request.onsuccess=()=>{first=request.result||entry;if(!request.result)table.add(entry)};
-  tx.oncomplete=()=>resolve(first);
-  tx.onabort=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
-  tx.onerror=()=>reject(tx.error||Error('Could not save the Maths Recovery answer.'));
- }));
+ return insertFirstAnswer({...answer,id:answer.attemptId});
 }
 
 
@@ -228,21 +240,13 @@ export async function saveFirstApprovedDailySlot(answer){
  if(!entry||!entry.attemptId.startsWith('v3-daily-slot:')||answer.recoveryFor||
    answer.formal!==true||answer.repair!==false||answer.assisted!==false||
    answer.hintUsed!==false||answer.scaffolded!==false)throw Error('Invalid Daily slot answer');
- const db=await deadline(open());
- return deadline(new Promise((resolve,reject)=>{
-   const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE),read=table.get(entry.attemptId);
-   let first;
-   read.onsuccess=()=>{first=read.result||{...entry,id:entry.attemptId};if(!read.result)table.add(first)};
-   tx.oncomplete=()=>resolve(first);
-   tx.onabort=()=>reject(tx.error||Error('Could not save the Daily slot answer.'));
-   tx.onerror=()=>reject(tx.error||Error('Could not save the Daily slot answer.'));
- }));
+ return insertFirstAnswer({...entry,id:entry.attemptId});
 }
 // The ordinary fixed-slot player must not interpret a failed IndexedDB
 // read as an empty journal. Restrict the read to its own namespace so an
 // unrelated historical Recovery row cannot prevent this task from opening.
 export async function readFirstApprovedDailySlots(){
- const db=await deadline(open());
+ const db=await open();
  const rows=await deadline(new Promise((resolve,reject)=>{
   const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
   request.onsuccess=()=>resolve(request.result||[]);
@@ -252,7 +256,7 @@ export async function readFirstApprovedDailySlots(){
  return combineProtectedFirstAnswers(rows.filter(e=>String(e?.attemptId||'').startsWith('v3-daily-slot:')));
 }
 export async function readProtectedFirstAnswers(){
- const db=await deadline(open());
+ const db=await open();
  const rows=await deadline(new Promise((resolve,reject)=>{
   const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).getAll();
   request.onsuccess=()=>resolve(request.result||[]);
@@ -264,7 +268,7 @@ export async function readProtectedFirstAnswers(){
 export async function restoreProtectedFirstAnswers(entries){
  const incoming=combineProtectedFirstAnswers(entries);
  if(!incoming.length)return [];
- const db=await deadline(open());
+ const db=await open();
  // One transaction: either all missing first marks are added, or none.
  // Existing answers cannot be overwritten by backup restore.
  await deadline(new Promise((resolve,reject)=>{
