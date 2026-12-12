@@ -4,6 +4,8 @@ on:
     paths:
       - 'assets/v3-languages-slot-candidate-20261212.js'
       - 'assets/daily-approved-slot-*.js'
+      - 'assets/daily-v3-pinned-recovery-*.js'
+      - 'assets/daily-v3-recovery-evidence-candidate.js'
       - 'assets/daily-tasks-v3-20261122.js'
       - 'assets/index-BLVOhKhN.js'
       - 'study/languages/standard/index.html'
