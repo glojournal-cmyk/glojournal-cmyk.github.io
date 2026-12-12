@@ -136,3 +136,15 @@ test('fresh pilot assigns genuine single due item even when legacy planner has n
  const restored=buildDailyV3(issued,[],V3_APPROVED,options).find(t=>t.id==='due-review');
  assert.deepEqual(restored.approvedSlots,task.approvedSlots);
 });
+
+test('fresh review accepts exact unassigned six-card core shell but never issued or partially answered rows',()=>{
+ const targets={'study-session':10,'year8-long-review':15,'tend-garden':1,'play-game':1,'french-vocab':30,'latin-vocab':30};
+ const tasks=Object.entries(targets).map(([id,target])=>({id,target,progress:0,done:false,...(id.endsWith('-vocab')?{href:'/study/'+id.slice(0,-6)+'/practise?daily=1&locked=1&year=8&mode=y8vocab&task='+id}:{})}));
+ const shell={date:day,tasks,done:0,total:6,complete:false};
+ const state={today:day,daily:tasks,dailyLog:{[day]:shell},reviews:{[qid]:{due:day}}};
+ const input={state,day,taskId:'due-review',subject:entry.subject,topicId:entry.topicId,reservations:reservations()};
+ assert.equal(prepareReviewSlotCandidate(input).eligible,true);
+ for(const row of [{...shell,tasks:tasks.map((t,i)=>i===0?{...t,progress:1}:t)},{...shell,tasks:tasks.map((t,i)=>i===0?{...t,assignedTopic:'real'}:t)},{...shell,replacementCreatedAt:day+'T09:00:00Z'},{...shell,tasks:tasks.map((t,i)=>i===0?{...t,dailyV3:true}:t)}]){
+  assert.equal(prepareReviewSlotCandidate({...input,state:{...state,dailyLog:{[day]:row}}}).eligible,false);
+ }
+});
