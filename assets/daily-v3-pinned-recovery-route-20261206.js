@@ -1,3 +1,4 @@
+import {validateHeldLatinMasteryBank} from './v3-mastery-latin-source-candidate-20261212.js';
 // Dedicated pinned V3 Recovery route adapter. No writes or UI enablement.
 // A quiz must use an existing persisted allocation, never V2 adaptive filler.
 import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js';
@@ -73,6 +74,9 @@ export function pinnedV3RecoverySession(input){
  const remaining=allocated.filter(p=>pending.has(key(p)));
  if(!remaining.length)return {...fail('section-finished'),finished:true,progress:score.progress,extraSubmitted:score.extraSubmitted};
  if(!Array.isArray(input.questions))return fail('bank-not-loaded');
+ const original=input.state?.dailyLog?.[record.date]?.tasks?.find(t=>t.id===record.taskId);
+ if(original?.approvedMasteryPracticeVersion===1&&part.subject==='latin'&&
+    !validateHeldLatinMasteryBank(part.topicId,input.questions))return fail('reviewed-mastery-bank-changed');
  const found=new Map(),allowed=new Set(remaining.map(p=>p.questionId));
  for(const item of input.questions){
   if(!item||!allowed.has(item.id))continue;
