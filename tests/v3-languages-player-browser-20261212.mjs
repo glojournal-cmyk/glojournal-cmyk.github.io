@@ -100,4 +100,35 @@ try{
   }catch(err){console.error('LANGUAGES_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
+ // Real Home issuance from an unissued date, not an injected allocation.
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+  const page=await context.newPage();
+  try{
+   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
+   await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
+   await page.goto(origin+'/__ordinary_fixture_seed__');
+   assert.equal(await page.evaluate(d=>Boolean(JSON.parse(localStorage.getItem('lux-scholar-garden-v1')).state.dailyLog?.[d]),day),false);
+   await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+   await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(d=>{const s=window.__luxStore?.getState();return window.__luxAppReady===true&&s?.today===d&&s.daily?.length===11&&s.dailyLog?.[d]?.tasks?.length===11&&s.daily.every(t=>t.planDate===d)},day,{timeout:60000});
+   const state=await page.evaluate(d=>{const s=window.__luxStore.getState();return {daily:s.daily,saved:s.dailyLog[d].tasks}},day);
+   assert.equal(state.daily.reduce((n,t)=>n+t.target,0),175);
+   const task=state.daily.find(t=>t.id===taskId),saved=state.saved.find(t=>t.id===taskId);
+   assert.equal(task.approvedLanguageSlotVersion,1,JSON.stringify(task));
+   assert.deepEqual(saved.languageSplit,task.languageSplit);
+   assert.equal(saved.href,task.href);
+   assert.equal(task.progress,0);
+   for(const subject of ['latin','french']){
+    await page.goto(origin+task.href,{waitUntil:'networkidle'});
+    await page.getByRole('link',{name:'Continue '+(subject==='latin'?'Latin':'French'),exact:true}).tap();
+    const first=page.locator('.lux-practice-view [data-slot-id]').first();
+    await first.waitFor({state:'visible',timeout:30000});
+    assert.equal(await first.getAttribute('data-slot-id'),task.languageSplit[subject].approvedSlots[0].slotId);
+    console.log('LANGUAGES_HOME_PASS',engine.name(),JSON.stringify({subject,topic:task.languageSplit[subject].topicId,target:5,generatedByHome:true}));
+   }
+  }catch(err){console.error('LANGUAGES_HOME_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
+  finally{await context.close();await browser.close()}
+ }
 }finally{await new Promise(r=>server.close(r))}
