@@ -21,7 +21,19 @@ async function submit(item,q,format){
  const a=q.answer||{},value=a.accepted?.[0]??a.modelAnswer??(a.value!=null?String(a.value)+(a.unit?' '+a.unit:''):null);
  if(format==='mc_single'){
   assert.ok(typeof value==='string','MC missing approved answer');
-  await item.getByRole('button',{name:value,exact:true}).tap();
+  const choice=item.getByRole('button',{name:value,exact:true});
+  await choice.evaluate(btn=>{
+   window.__masteryTouchTrace=[];
+   for(const type of ['pointerdown','pointerup','pointercancel','touchstart','touchend','touchcancel','click']){
+    document.addEventListener(type,e=>{
+     const t=e.changedTouches?.[0]||e;
+     const hit=document.elementFromPoint(t.clientX,t.clientY);
+     window.__masteryTouchTrace.push({type,target:e.target?.tagName,text:e.target?.textContent?.trim().slice(0,100),hit:hit?.tagName,hitText:hit?.textContent?.trim().slice(0,100),button:e.target===btn,prevented:e.defaultPrevented});
+    },{capture:true,once:true});
+   }
+  });
+  await choice.tap();
+  console.log('LIVE_MASTERY_MC_TAP',JSON.stringify({id:q.id,value,events:await choice.page().evaluate(()=>window.__masteryTouchTrace)}));
  }else if(format==='word_tiles'){
   const tiles=item.locator('.mt-5.space-y-3 > div:nth-child(2)');
   assert.ok(typeof value==='string','Tile answer unavailable');
@@ -72,12 +84,16 @@ try{
    const before=await task(id);if(before.current.done)break;
    const item=page.locator('.lux-practice-view [data-question-id]').first();
    await item.waitFor({state:'visible',timeout:60000});
+   await page.waitForTimeout(300);
    const qid=await item.getAttribute('data-question-id'),q=bank[qid]||bank[qid.split('@')[0]];
    assert.ok(q,'No approved source answer for '+qid);
    const format=await item.getAttribute('data-question-format')||q.format;
    await submit(item,q,format);
    const advance=page.getByRole('button',{name:/^(Next question|Finish|Save & continue Daily|Continue)$/}).last();
-   await advance.waitFor({state:'visible',timeout:45000});
+   try{await advance.waitFor({state:'visible',timeout:15000})}catch(e){
+    console.error('LIVE_MASTERY_STUCK',JSON.stringify(await page.evaluate(()=>({trace:window.__masteryTouchTrace,body:document.body.innerText.slice(0,5000),buttons:[...document.querySelectorAll('.lux-practice-view [data-question-id] button')].map(b=>({text:b.textContent,disabled:b.disabled,rect:b.getBoundingClientRect().toJSON()})),task:window.__luxStore?.getState().daily.find(t=>t.id===new URLSearchParams(location.search).get('task'))}))));
+    throw e;
+   }
    seen.add(qid);
    await advance.tap();
    await page.waitForFunction(({old,id})=>{const e=document.querySelector('.lux-practice-view [data-question-id]');return !e||e.dataset.questionId!==old||!!window.__luxStore?.getState().daily?.find(t=>t.id===id)?.done},{old:qid,id},{timeout:60000});
