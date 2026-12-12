@@ -2072,6 +2072,7 @@ function v3EvidenceOwnedTask(task) {
   // These two IDs exist only in V3. Treat a missing V3 tag in a damaged
   // restored row as UNVERIFIED, never as permission to grant Daily XP.
   if(task.id==="maths-daily"||task.id==="languages-standard")return true;
+  if(task.dailyV3===true&&task.approvedSlotVersion===1&&["y8-standard-a","year9-light"].includes(task.id))return true;
   // Year 8/legacy Standard B and Due must retain their existing behaviour.
   return task.dailyV3===true && Number(task.assignedYear)===9 &&
     (task.id==="y8-standard-b"||task.id==="due-review"||task.id==="weakness-review");

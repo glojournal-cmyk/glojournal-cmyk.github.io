@@ -149,3 +149,21 @@ test('unissued proposal can rotate to signed taught same-subject/year scope only
  const held=approvedPracticeRecoveryTopics.filter(e=>e.subject==='chemistry'&&Number(e.year)===9).flatMap(e=>e.concepts.flatMap(g=>g.ids));
  assert.equal(selectFresh({state,task:unapproved,day,reservations:{ready:true,ids:new Set(held),concepts:new Set()}}).eligible,false);
 });
+
+test('only the empty obsolete startup shell may permit first issuance; real, malformed and credited rows stay frozen',()=>{
+ const shell={date:day,total:4,done:0,complete:false,tasks:['study-session','year8-long-review','tend-garden','play-game'].map(id=>({id,progress:0,target:10,done:false}))};
+ const source={...state,dailyLog:{[day]:shell}};
+ const picked=prepare({state:source,task,day,reservations});
+ assert.equal(picked.eligible,true,picked.reason);
+ assert.equal(picked.task.approvedSlots.length,10);
+ assert.deepEqual(source.dailyLog[day],shell);
+ for(const row of [{...shell,tasks:[...shell.tasks,{...task}],total:5},{...shell,done:1},{...shell,complete:true},{...shell,tasks:shell.tasks.map((x,i)=>i?x:{...x,progress:1})},{...shell,tasks:shell.tasks.map((x,i)=>i?x:{...x,assignedTopic:'old'})},{...shell,recoveryFallback:true},{...shell,tasks:[],total:0},{...shell,verifiedOriginalCompletionReceipt:true}]){
+  assert.equal(prepare({state:{...state,dailyLog:{[day]:row}},task,day,reservations}).eligible,false);
+ }
+ assert.equal(prepare({state:{...source,daily:[task]},task,day,reservations}).eligible,false);
+ assert.equal(prepare({state:{...source,formalAttemptLog:[{day,dailyTaskId:task.id}]},task,day,reservations}).eligible,false);
+ const legacy=[task,taskFor('year9-light','chem-y9-c4',15)].map(t=>({...t,dailyV3:undefined,planDate:undefined}));
+ const planned=buildDailyV3(source,legacy,V3_APPROVED,{recoveryReservations:reservations,ordinaryPracticeSlotPilot:true});
+ assert.equal(planned.length,11);assert.equal(planned.reduce((n,t)=>n+t.target,0),175);
+ assert.equal(planned.find(t=>t.id===task.id).approvedSlotVersion,1);
+});

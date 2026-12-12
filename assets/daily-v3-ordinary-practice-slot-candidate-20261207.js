@@ -9,6 +9,17 @@ const stop=reason=>({eligible:false,reason});
 const dayOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const topicFor=t=>approvedPracticeRecoveryTopics.find(e=>e.academicQA==='approved'&&e.taughtVerified===true&&e.subject===t.assignedSubject&&e.topicId===t.assignedTopic&&Number(e.year)===Number(t.assignedYear));
 const route=(t,entry,versioned=false)=>'/study/'+entry.subject+'/practise?daily=1&locked=1&year='+entry.year+'&mode=standard&task='+t.id+'&topic='+encodeURIComponent(entry.topicId)+(versioned?'&v3slots=1':'');
+// The obsolete core can seal its four empty startup cards before catalog
+// hydration. That row is not a curriculum assignment. Only this narrowly
+// identified zero-credit shell may be bypassed; all other saved rows freeze.
+const retiredShellIds=new Set(['study-session','year8-long-review','tend-garden','play-game']);
+const isEmptyStartupShell=(row,day)=>row?.date===day&&Array.isArray(row.tasks)&&
+ row.tasks.length>0&&row.tasks.length<=4&&new Set(row.tasks.map(t=>t?.id)).size===row.tasks.length&&
+ Number(row.total)===row.tasks.length&&Number(row.done)===0&&row.complete===false&&
+ !row.recoveryFallback&&!row.replacementCreatedAt&&!row.verifiedOriginalCompletionReceipt&&
+ row.tasks.every(t=>retiredShellIds.has(t?.id)&&!t.dailyV3&&!t.done&&Number(t.progress)===0&&
+ !t.assignedTopic&&!t.approvedSlots&&!t.verifiedCorrectIds);
+const hasSavedAssignment=(state,day)=>state.dailyLog?.[day]!=null&&!isEmptyStartupShell(state.dailyLog[day],day);
 const scope=(task,day)=>{
  const spec=SPECS[task?.id];
  if(!spec||!dayOk(day)||day<'2026-12-06'||task.dailyV3!==true||task.planDate!==day||
@@ -22,7 +33,7 @@ export function prepareOrdinaryPracticeSlotCandidate({state={},task,day,reservat
  const context=scope(task,day);
  if(!context||state.today!==day||task.href!==route(task,context.entry))return stop('unapproved-or-invalid-scope');
  if(task.done===true||Number(task.progress||0)!==0||task.approvedSlotVersion!==undefined||
-    state.dailyLog?.[day]||(state.daily||[]).some(t=>t.planDate===day&&t.id===task.id)||
+    hasSavedAssignment(state,day)||(state.daily||[]).some(t=>t.planDate===day&&t.id===task.id)||
     (state.formalAttemptLog||[]).some(e=>e.day===day&&e.dailyTaskId===task.id))return stop('existing-assignment-or-evidence');
  if(reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return stop('reservation-unavailable');
  const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
@@ -55,7 +66,7 @@ export function selectFreshOrdinaryPracticeSlotCandidate(input={}){
     Number(task.assignedYear)!==spec.year||Number(task.target)!==spec.target||
     !task.assignedTopic||!task.assignedSubject||task.masteryCheck||task.recoveryFallback||task.supplyBlocked||
     task.done||Number(task.progress||0)!==0||task.approvedSlotVersion!==undefined||
-    state.dailyLog?.[day]||(state.daily||[]).some(t=>t.planDate===day&&t.id===task.id)||
+    hasSavedAssignment(state,day)||(state.daily||[]).some(t=>t.planDate===day&&t.id===task.id)||
     (state.formalAttemptLog||[]).some(e=>e.day===day&&e.dailyTaskId===task.id)||
     reservations?.ready!==true)return direct;
  // A signed exact topic has priority. If unavailable, a different topic

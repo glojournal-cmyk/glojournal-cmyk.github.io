@@ -67,6 +67,11 @@ try{
    },{day,fixture});
    await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
    const initial=await stat(page,'y8-standard-a');assert.equal(initial.task.approvedSlots.length,10);
+   // Legacy counters must not fabricate fixed-slot credit, even in an
+   // already pinned 0/10 or 0/15 task. Isolated local browser fixture only.
+   await page.evaluate(()=>{for(const id of ['y8-standard-a','year9-light'])window.__luxStore.getState().bumpDaily(id,1)});
+   assert.equal((await stat(page,'y8-standard-a')).task.progress,0);
+   assert.equal((await stat(page,'year9-light')).task.progress,0);
    for(const [id,,target] of specs){
     const task=fixture.find(t=>t.id===id),quota=id==='y8-standard-a'?target+1:7;
     await page.goto(origin+task.href,{waitUntil:'networkidle'});
