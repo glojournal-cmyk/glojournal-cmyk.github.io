@@ -132,6 +132,23 @@ try{
      for(const [id] of specs){
       const t=result.daily.find(t=>t.id===id);
       samples.push({date,id,topic:t.assignedTopic,version:t.approvedSlotVersion||0});
+      if(id==='y8-standard-a'&&t.approvedSlotVersion!==1&&t.assignedSubject==='french'){
+       // Diagnostic replay only: copy current state into an ephemeral object,
+       // remove this fresh date's receipt, never mutate storage or the store.
+       const diagnostic=await page.evaluate(async date=>{
+        const {prepareOrdinaryPracticeSlotCandidate:prepare,selectFreshOrdinaryPracticeSlotCandidate:select}=await import('/assets/daily-v3-ordinary-practice-slot-candidate-20261207.js');
+        const {currentDailyRecoveryReservations}=await import('/assets/recovery-cross-plan-reservations-20261206.js');
+        const live=window.__luxStore.getState(),task=live.daily.find(t=>t.id==='y8-standard-a');
+        const dailyLog={...live.dailyLog};delete dailyLog[date];
+        const state={...live,daily:live.daily.filter(t=>t.planDate!==date),dailyLog};
+        const reservations=currentDailyRecoveryReservations(localStorage,date);
+        const otherTasks=live.daily.filter(t=>t.id!==task.id);
+        const input={state,task,day:date,reservations,otherTasks};
+        const direct=prepare(input),alternate=select(input);
+        return {task,otherTasks:otherTasks.map(t=>({id:t.id,topic:t.assignedTopic,languageSplit:t.languageSplit&&Object.values(t.languageSplit).map(p=>p.topicId)})),reservations:{ready:reservations.ready,ids:reservations.ids?.size,concepts:reservations.concepts?.size},direct:direct.reason||'eligible',alternate:alternate.reason||'eligible',alternateTopic:alternate.task?.assignedTopic};
+       },date);
+       console.log('ORDINARY_PRACTICE_HOME_DIAGNOSTIC '+JSON.stringify({engine:engine.name(),date,...diagnostic}));
+      }
       if(t.approvedSlotVersion!==1)continue;
       const saved=result.dated.find(x=>x.id===id);
       assert.equal(t.progress,0);assert.equal(t.approvedSlots.length,t.target);
