@@ -1,0 +1,24 @@
+name: Languages fixed slot player integration
+on:
+  pull_request:
+    paths:
+      - 'assets/v3-languages-slot-candidate-20261212.js'
+      - 'assets/daily-approved-slot-*.js'
+      - 'assets/daily-tasks-v3-20261122.js'
+      - 'assets/index-BLVOhKhN.js'
+      - 'study/languages/standard/index.html'
+      - 'tests/v3-languages-slot-candidate-20261212.test.mjs'
+      - '.github/workflows/v3-languages-player-integration-20261212.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-languages-slot-candidate-20261212.test.mjs
