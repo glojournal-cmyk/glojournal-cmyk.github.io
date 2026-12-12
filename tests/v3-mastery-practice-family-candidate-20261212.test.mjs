@@ -120,3 +120,25 @@ test('inventory all registered mastery topics: aggregate counts are not item-lev
  assert.equal(rows.length,15);
  console.log('MASTERY_SOURCE_INVENTORY',JSON.stringify(rows));
 });
+
+test('December 7 provenance audit separates taught-outline candidates, GCSE-ahead and preview holds; never releases automatically',()=>{
+ const provenance=JSON.parse(fs.readFileSync('qa-reports/y8-mastery-fill-20261207/new-item-provenance.json','utf8'));
+ const fixture=JSON.parse(fs.readFileSync('tests/fixtures/y8-mastery-fill-cases-20261207.json','utf8'));
+ const cases=new Map(fixture.cases.map(c=>[c.id,c])),ids=new Set(),counts={outlineCandidate:0,gcseAheadHold:0,previewHold:0},rows=[];
+ for(const p of provenance){
+  assert.ok(!ids.has(p.id),'duplicate provenance '+p.id);ids.add(p.id);
+  const c=cases.get(p.id);assert.ok(c,'missing marker fixture '+p.id);
+  const bank=JSON.parse(fs.readFileSync(c.bank,'utf8')),matches=bank.questions.filter(q=>q.id===p.id);
+  assert.equal(matches.length,1,p.id);
+  const q=matches[0];assert.equal(q.conceptId,p.conceptId,p.id);assert.equal(q.topicId,p.topicId,p.id);
+  assert.ok(['TGS Y8 outline','TGS GCSE spec (ahead of Y8)'].includes(p.basis),p.id);
+  // Preview takes priority. An outline is NOT proof of individual taught coverage.
+  const bucket=bank.status==='preview'||q.status==='preview'?'previewHold':p.basis==='TGS GCSE spec (ahead of Y8)'?'gcseAheadHold':'outlineCandidate';
+  counts[bucket]++;
+  rows.push({id:p.id,topic:p.topicId,format:q.format,basis:p.basis,sourceRef:p.sourceRef,bucket,releaseAuthorized:false});
+ }
+ assert.equal(provenance.length,130);
+ assert.deepEqual(counts,{outlineCandidate:16,gcseAheadHold:97,previewHold:17});
+ assert.equal(rows.filter(r=>r.releaseAuthorized).length,0);
+ console.log('MASTERY_PROVENANCE_SCOPE',JSON.stringify(counts));
+});
