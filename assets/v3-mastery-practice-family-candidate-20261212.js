@@ -1,3 +1,7 @@
+import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {canAssignVerifiedYear8Mastery} from './year8-mastery-source-capacity-20261103.js';
+import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 // Review-only candidate. No planner, storage, rewards or live route imports.
 // Daily presentation credit is distinct from a first independent assessment.
 import {scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
@@ -42,7 +46,10 @@ export function evaluateMasteryPracticeCandidate({entry,slots,day,taskId,journal
  let attempted=0,correct=0,independentCorrect=0;
  for(const q of slots){
   const expected=['v3-daily-slot',day,taskId,q.slotId].join(':');
-  const e=scoped.find(e=>e?.day===day&&e.dailyTaskId===taskId&&e.formal===true&&!e.repair&&!e.recoveryFor&&typeof e.correct==='boolean'&&e.attemptId===expected);
+  const matches=journal.filter(e=>e?.attemptId===expected);
+  if(matches.length!==1)continue;
+  const e=matches[0];
+  if(!scoped.includes(e)||e.day!==day||e.dailyTaskId!==taskId||e.formal!==true||e.repair||e.recoveryFor||typeof e.correct!=='boolean')continue;
   if(!e||e.slotId!==q.slotId||e.questionId!==q.questionId||e.subject!==q.subject||
      Number(e.year)!==Number(q.year)||e.topicId!==q.topicId||e.format!==byQuestion[q.questionId].format||
      e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false)continue;
@@ -56,4 +63,42 @@ export function evaluateMasteryPracticeCandidate({entry,slots,day,taskId,journal
  return result(daily,{eligible:true,passed:attempted===20&&correct>=17&&independentCorrect>=3,
    reason:attempted<20?'incomplete-independent-assessment':correct<17||independentCorrect<3?'threshold-not-met':'passed',
    attempted,correct,independentCorrect});
+}
+
+/** Held candidate: exact legacy Mastery topic, approved taught items only.
+ * Existing aggregate capacity does not authorize unseen items or certification.
+ * No production dispatch; no automatic stage, XP, MP or retention updates. */
+export function prepareMasteryDailyPracticeCandidate({state={},task,day,reservations,otherTasks=[]}={}){
+ const stop=reason=>({eligible:false,reason});
+ if(!taskIds.has(task?.id)||state.today!==day||londonDay(day+'T12:00:00Z')!==day||day<'2026-12-06'||
+    task.dailyV3!==true||task.planDate!==day||Number(task.assignedYear)!==8||Number(task.target)!==20||
+    task.masteryCheck===true||task.recoveryFallback||task.supplyBlocked||task.done||Number(task.progress||0)!==0||
+    task.approvedMasteryPracticeVersion!==undefined||hasSavedAssignment(state,day)||
+    (state.daily||[]).some(t=>t.id===task.id&&(!t.planDate||t.planDate===day))||
+    (state.formalAttemptLog||[]).some(e=>e.day===day&&e.dailyTaskId===task.id))return stop('invalid-or-issued-assignment');
+ if(!canAssignVerifiedYear8Mastery(task.assignedTopic))return stop('unverified-mastery-capacity');
+ if(reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return stop('reservation-unavailable');
+ const entry=[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french].find(e=>e.year===8&&e.subject===task.assignedSubject&&e.topicId===task.assignedTopic&&e.academicQA==='approved'&&e.taughtVerified===true);
+ if(!entry)return stop('question-level-approval-unavailable');
+ const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
+ for(const t of otherTasks){
+  if(t.id===task.id)return stop('duplicate-task');
+  for(const p of [t,...Object.values(t.languageSplit||{})]){
+   if((p.assignedTopic||p.topicId)===entry.topicId)return stop('other-task-topic-conflict');
+   for(const id of p.approvedQuestionIds||[])ids.add(id);
+   for(const c of Object.values(p.approvedConceptByQuestion||{}))concepts.add(c);
+  }
+ }
+ for(const e of state.formalAttemptLog||[]){
+  if(e?.day!==day||e.formal!==true||e.repair||e.recoveryFor||!e.dailyTaskId)continue;
+  if(e.questionId)ids.add(String(e.questionId).split('@')[0]);
+  if(e.conceptId)concepts.add(e.conceptId);
+ }
+ const slots=buildApprovedDailySlots({entry,target:20,state,reservedIds:ids,reservedConcepts:concepts});
+ if(!slots)return stop('no-approved-unreserved-questions');
+ return {eligible:true,entry,slots,practiceOnly:true,assessmentAuthorized:false,task:{
+  ...task,approvedMasteryPracticeVersion:1,approvedSlots:slots,approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],
+  approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),
+  href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year=8&mode=mastery&task='+task.id+'&topic='+encodeURIComponent(entry.topicId)+'&v3slots=1'
+ }};
 }
