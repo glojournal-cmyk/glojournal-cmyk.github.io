@@ -1318,3 +1318,11 @@ html.lux-daily-ux-ready:has(.lux-practice-view [data-question-id])
   display:none!important;
  }
 }
+
+/* Give the model answer its own contrasting surface inside the dark quiz. */
+html.lux-daily-ux-ready .lux-practice-view [data-question-id] [data-gloria-model] p.mt-1 {
+ background:#fbefd6!important;
+ color:#17273a!important;
+ padding:.25em .45em;
+ border-radius:.25em;
+}
