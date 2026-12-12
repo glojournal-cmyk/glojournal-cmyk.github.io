@@ -184,11 +184,17 @@ const U=(0,w.useMemo)(()=>{let t=e===`biology`&&N===9&&E!==`due`&&E!==`weak`?z.f
 v3Pin=pinnedV3DailyPractice({dailyLocked,taskId:canonicalTask,
  assignment,subject:e,year:N,topicId:pinnedTopic,day:R,
  recovery:dailyParams.has('recover'),questions:z}),
+sessionSnapshot=(0,w.useRef)(null),
+sessionKey=[R,frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
+// A started, frozen Daily quiz must not remount when its first credit
+// makes the historical retry lookup eligible. The lookup belongs to entry,
+// before the current session is mounted, not to its own in-flight answers.
+hasFrozenDailySession=!!(dailyLocked&&sessionSnapshot.current?.key===sessionKey&&sessionSnapshot.current.items.length>=W&&W>0),
 retryConfig={day:R,taskId:canonicalTask,subject:e,year:N,topicId:pinnedTopic,mode:E},
 retryKey=[R,canonicalTask,e,N,pinnedTopic,E].join('|'),
 [retryLoaded,setRetryLoaded]=(0,w.useState)({key:'',receipt:null}),
 retrySync=dailyLocked&&!dailyParams.has('recover')?readDailyRetryReceiptSync(retryConfig):null,
-needRetryLookup=!!(dailyLocked&&!v3Pin.applicable&&!dailyParams.has('recover')&&assignment?.target&&
+needRetryLookup=!!(dailyLocked&&!hasFrozenDailySession&&!v3Pin.applicable&&!dailyParams.has('recover')&&assignment?.target&&
  Number(assignment?.progress)>0&&Number(assignment.progress)<Number(assignment.target)&&
  E!==`y8vocab`),
 retryReady=!needRetryLookup||!!retrySync||retryLoaded.key===retryKey,
@@ -220,8 +226,6 @@ safeU=excludeOtherYear8Reservations(enforceDistinctYear8MasteryAfterRetry(select
  creditedIds:dailyCorrectQuestionIds(s.getState(),{day:R,taskId:canonicalTask,subject:e,year:N,topicId:pinnedTopic})}),dailyReservations),
 freshRecoverySafeU=dailyLocked&&assignment?.dailyV3===true&&!dailyParams.has('recover')&&typeof localStorage!=='undefined'
  ?(()=>{const holds=currentDailyRecoveryReservations(localStorage,R);return safeU.filter(q=>!dailyQuestionReserved(q,holds))})():safeU,
-sessionSnapshot=(0,w.useRef)(null),
-sessionKey=[frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
 intendedMode=dailyParams.get(`mode`);
 if(sessionSnapshot.current?.key!==sessionKey)sessionSnapshot.current=null;
 const fullFrenchSetReady=!frenchRecovery||(loadedReview===frenchBankKey&&safeU.length>=W);
