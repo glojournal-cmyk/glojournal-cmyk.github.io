@@ -330,14 +330,16 @@ async function run(kind,browserType){
    const std=start.tasks.find(t=>t.id==='y8-standard-b'),lang=start.tasks.find(t=>t.id==='languages-standard');
    assert.equal(std.assignedYear,9,kind+' Standard B must use Year9');
    assert.equal(std.supplyBlocked,undefined,kind+' reviewed Y9 supply should be ready');
-   assert.equal(lang.supplyBlocked,undefined,kind+' reviewed Latin/French supply should be ready');
+   assert.notEqual(lang.supplyBlocked,true,kind+' reviewed Latin/French supply should be ready');
+   assert.equal(lang.languageSplit.latin.approvedSlots?.length,5);
+   assert.equal(lang.languageSplit.french.approvedSlots?.length,5);
    assert.equal(lang.languageSplit.latin.approvedQuestionIds.length,5);
    assert.equal(lang.languageSplit.french.approvedQuestionIds.length,5);
    const received=[];
    for(const subject of ['latin','french']){
      const route=new URL('/study/'+subject+'/practise',base);
      for(const [k,v] of Object.entries({daily:'1',locked:'1',year:'8',mode:'standard',
-       task:'languages-standard',topic:lang.languageSplit[subject].topicId}))route.searchParams.set(k,v);
+       task:'languages-standard',topic:lang.languageSplit[subject].topicId,v3slots:'1'}))route.searchParams.set(k,v);
      await page.goto(route.href,{waitUntil:'domcontentloaded'});
      await page.waitForSelector('[data-question-id]',{timeout:25000});
      const visible=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
