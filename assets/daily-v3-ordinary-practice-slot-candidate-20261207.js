@@ -25,7 +25,7 @@ const isEmptyStartupShell=(row,day)=>row?.date===day&&Array.isArray(row.tasks)&&
   (row.tasks.length===6&&row.tasks.every(t=>Object.hasOwn(coreShellTargets,t.id)&&Number(t.target)===coreShellTargets[t.id]&&
    !t.planDate&&!t.assignedSubject&&!t.assignedYear&&!t.approvedQuestionIds&&!t.languageSplit&&!t.vocabSplit&&
    (!t.id.endsWith('-vocab')||t.href==='/study/'+t.id.slice(0,-6)+'/practise?daily=1&locked=1&year=8&mode=y8vocab&task='+t.id))));
-const hasSavedAssignment=(state,day)=>state.dailyLog?.[day]!=null&&!isEmptyStartupShell(state.dailyLog[day],day);
+export const hasSavedAssignment=(state,day)=>state.dailyLog?.[day]!=null&&!isEmptyStartupShell(state.dailyLog[day],day);
 const scope=(task,day)=>{
  const spec=SPECS[task?.id];
  if(!spec||!dayOk(day)||day<'2026-12-06'||task.dailyV3!==true||task.planDate!==day||
