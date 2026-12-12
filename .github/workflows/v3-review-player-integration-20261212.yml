@@ -1,0 +1,24 @@
+name: Review fixed slot player integration
+on:
+  pull_request:
+    paths:
+      - 'assets/v3-review-practice-slot-candidate-20261212.js'
+      - 'assets/daily-approved-slot-route-20261206.js'
+      - 'assets/daily-approved-slot-view-20261206.js'
+      - 'assets/daily-tasks-v3-20261122.js'
+      - 'assets/index-BLVOhKhN.js'
+      - 'tests/v3-review-practice-slot-candidate-20261212.test.mjs'
+      - '.github/workflows/v3-review-player-integration-20261212.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-review-practice-slot-candidate-20261212.test.mjs
