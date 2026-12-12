@@ -1,0 +1,53 @@
+name: Live Recovery release verification 20261212
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-recovery-release-20261212.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a0f3f515b6ef435a64ee7ad2fad16fda325b6b1b
+          persist-credentials: false
+      - name: Compare actual published files with merged fixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in assets/backup-vault-20261011.js assets/daily-v3-vocab-recovery-ledger-20261206.js assets/daily-v3-vocab-recovery-pool-20261206.js assets/quest-recovery-20261011.js assets/daily-ledger-vault-20261023.js assets/daily-v3-unopened-replacement-20261207.js; do
+            curl -fsSL --retry 2 --max-time 40 "https://glojournal-cmyk.github.io/$f?release-check=a0f3f515" -o /tmp/published-recovery.js
+            cmp "$f" /tmp/published-recovery.js
+            echo "LIVE_BYTE_MATCH $f"
+          done
+  live-browser:
+    needs: live-files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a0f3f515b6ef435a64ee7ad2fad16fda325b6b1b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Run all eleven Recovery tasks against the public site in isolated browser profiles
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tests/daily-v3-unopened-replacement-browser-20261207.mjs')
+          s=p.read_text()
+          old="const origin='http://127.0.0.1:'+server.address().port;"
+          assert s.count(old)==1
+          s=s.replace(old,"const origin='https://glojournal-cmyk.github.io';")
+          s=s.replace("let page=await context.newPage(),errors=[];", "await context.route('**/*', route => new URL(route.request().url()).origin===origin ? route.continue() : route.abort());\n  let page=await context.newPage(),errors=[];")
+          Path('tests/live-recovery-release-temp.mjs').write_text(s)
+          PY
+          node tests/live-recovery-release-temp.mjs
