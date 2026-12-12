@@ -208,3 +208,40 @@ test('both directions of all 35 booklet noun entries retain one cross-topic lexi
  }
  console.log('LATIN_NOUN_SOURCE_MARKER_PROBES',JSON.stringify({items:70,families:35,probes}));
 });
+
+import {heldLatinMasterySource,validateHeldLatinMasteryBank,LATIN_MASTERY_RESERVATION_ALIASES} from '../assets/v3-mastery-latin-source-candidate-20261212.js';
+test('held source candidate pins only real reviewed items and excludes legacy variants across both noun topics',()=>{
+ const topics=['la-y8-core-verbs','la-y8-nouns-and-dictionary-entries','la-y8-nouns-with-genitives'];
+ for(const topic of topics){
+  const bank=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8'));
+  assert.equal(validateHeldLatinMasteryBank(topic,bank.questions),true);
+  const {entry}=heldLatinMasterySource(topic),id=entry.concepts[0].ids[0];
+  assert.equal(validateHeldLatinMasteryBank(topic,bank.questions.map(q=>q.id===id?{...q,prompt:q.prompt+' changed'}:q)),false);
+  assert.equal(validateHeldLatinMasteryBank(topic,bank.questions.filter(q=>q.id!==id)),false);
+  assert.equal(validateHeldLatinMasteryBank(topic,[...bank.questions,bank.questions.find(q=>q.id===id)]),false);
+ }
+ const input={state:{today:day},day,heldLatinPilot:true,reservations:{ready:true,ids:new Set(),concepts:new Set()},
+  task:{id:taskId,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topics[1],target:20,progress:0,done:false}};
+ const a=prepareMasteryDailyPracticeCandidate(input);
+ assert.equal(a.eligible,true,a.reason);assert.equal(a.assessmentAuthorized,true);
+ assert.equal(new Set(a.slots.map(q=>q.family)).size,20);
+ const bTask={...input.task,id:'y8-mastery-b',assignedTopic:topics[2]};
+ const b=prepareMasteryDailyPracticeCandidate({...input,task:bTask,otherTasks:[a.task]});
+ assert.equal(b.eligible,true,b.reason);assert.equal(b.assessmentAuthorized,false);
+ assert.equal(b.practiceOnly,true);assert.equal(new Set(b.slots.map(q=>q.family)).size,15);
+ assert.ok(b.slots.every(q=>!a.slots.some(x=>x.family===q.family)));
+ const legacy=prepareMasteryDailyPracticeCandidate({...input,task:bTask,otherTasks:[input.task]});
+ assert.equal(legacy.eligible,false);
+ const alias=LATIN_MASTERY_RESERVATION_ALIASES.find(t=>t.topicId===topics[2]).concepts[0];
+ const used=prepareMasteryDailyPracticeCandidate({...input,reservations:{ready:true,ids:new Set([alias.ids.at(-1)]),concepts:new Set()}});
+ assert.equal(used.eligible,true);
+ assert.ok(used.slots.every(q=>q.family!==alias.sessionFamily));
+ const mark=(p,q)=>({at:day+'T12:00:00Z',day,dailyTaskId:p.task.id,mode:'mastery',attemptId:['v3-daily-slot',day,p.task.id,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:true});
+ for(const p of [a,b]){
+  const proof=evaluateMasteryPracticeCandidate({entry:p.entry,slots:p.slots,day,taskId:p.task.id,reviewedFamilies:p.reviewedFamilies,journal:[...a.slots.map(q=>mark(a,q)),...b.slots.map(q=>mark(b,q))]});
+  assert.equal(proof.daily.completed,true);assert.equal(proof.assessment.passed,p===a);
+ }
+ const forged={...mark(a,a.slots[0]),dailyTaskId:'y8-mastery-b',attemptId:'foreign-variant',questionId:LATIN_MASTERY_RESERVATION_ALIASES.find(t=>t.topicId===topics[2]).concepts.find(g=>g.sessionFamily===a.slots[0].family).ids[0]};
+ const proof=evaluateMasteryPracticeCandidate({entry:a.entry,slots:a.slots,day,taskId,reviewedFamilies:a.reviewedFamilies,journal:[...a.slots.map(q=>mark(a,q)),forged]});
+ assert.equal(proof.assessment.passed,false);
+});
