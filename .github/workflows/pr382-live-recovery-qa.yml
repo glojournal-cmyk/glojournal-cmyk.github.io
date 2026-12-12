@@ -63,6 +63,20 @@ jobs:
                  }"""
           assert old in s
           s=s.replace(old,new)
+          s=s.replace("let page=await context.newPage(),errors=[];", """await context.addInitScript(()=>{
+            window.__qaTouchEvents=[];
+            for(const type of ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','click','submit','focusin','focusout'])document.addEventListener(type,e=>{
+              window.__qaTouchEvents.push({type,target:e.target?.tagName,text:e.target?.tagName==='BUTTON'?e.target.textContent.slice(0,60):'',prevented:e.defaultPrevented,slot:document.querySelector('[data-question-id]')?.dataset.slotId,scrollY:window.scrollY});
+              if(window.__qaTouchEvents.length>80)window.__qaTouchEvents.shift();
+            },true);
+          });
+          let page=await context.newPage(),errors=[];""")
+          s=s.replace("await page.getByRole('button',{name:'Check answer',exact:true}).tap();", """const submitButton=page.getByRole('button',{name:'Check answer',exact:true});
+               await submitButton.scrollIntoViewIfNeeded();
+               await page.evaluate(()=>{window.__qaTouchEvents=[]});
+               console.log('PRE_TAP',JSON.stringify(await submitButton.evaluate(b=>{const r=b.getBoundingClientRect();return {slot:document.querySelector('[data-question-id]')?.dataset.slotId,active:document.activeElement?.tagName,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.tagName,viewport:window.visualViewport?.height,scrollY:window.scrollY}})));
+               await submitButton.tap();""")
+          s=s.replace("await page.screenshot({path:'recovery-feedback-failure.png',fullPage:true})", "console.log('TOUCH_EVENT_TRACE',JSON.stringify(await page.evaluate(()=>window.__qaTouchEvents))); await page.screenshot({path:'recovery-feedback-failure.png',fullPage:true})")
           Path('tests/pr382-live-recovery-temp.mjs').write_text(s)
           PY
       - name: Complete all eleven Recovery tasks, reopen and verify dated credit
