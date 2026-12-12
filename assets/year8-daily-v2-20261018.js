@@ -559,6 +559,9 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
   // Crucially, an already-started or previously marked 15-question task stays
   // pinned even if another subject was assigned before this release.
   const frenchExamWindow=today>='2026-11-14'&&today<='2026-11-26';
+  // Fresh future assignments only; never change saved slots.
+  const unit2TeacherWindow=today>='2026-12-13'&&today<='2026-12-22'&&!previous.get('year9-light');
+  const unit2TeacherId='fr-y9-u2-teacher-four-tenses-dictation-20261212';
   const frenchExamTopicIds=[
     'fr-y9-20260919-unit-1-holidays-and-opinions',
     'fr-y9-oct17-future-tense-holidays',
@@ -581,7 +584,7 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     if(!examUsedIds.has(answer.topicId))examUsedIds.set(answer.topicId,new Set());
     examUsedIds.get(answer.topicId).add(String(answer.questionId).split('@')[0]);
   }
-  const examCandidates=frenchExamWindow?frenchExamTopicIds.map(id=>
+  const examCandidates=(frenchExamWindow||unit2TeacherWindow)?(unit2TeacherWindow?[unit2TeacherId]:frenchExamTopicIds).map(id=>
     taught.find(t=>t.subject==='french'&&t.topicId===id&&
       t.status==='enabled'&&Number(t.enabled??t.questions??0)>=15))
     .filter(t=>t&&Number(t.enabled??t.questions??0)-
@@ -630,7 +633,7 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     ...makeUpMastery,
     task('weakness-review',weak,'weak',10,availableWeak.length?'Repair weak concepts':'Consolidation · no recorded weak topic'),
     task('due-review',due,dueMode,dueCheck?5:10,dueCheck?'Year 8 Day 2/7 recall · five questions':dueMode==='weak'?'Consolidation · nothing due today':'Due review',dueCheck),
-    task('year9-light',year9,'standard',15,examCandidates.length&&year9?.subject==='french'?'Exam focus · French holidays, perfect/future tenses & written sentence practice · 15 questions':'Year 9 · light daily study')];
+    task('year9-light',year9,'standard',15,examCandidates.length&&year9?.subject==='french'?(unit2TeacherWindow?'Teacher Unit 2 · four tenses and dictation · 15 questions':'Exam focus · French holidays, perfect/future tenses & written sentence practice · 15 questions'):'Year 9 · light daily study')];
 }
 
 /* Restore an older 23 October Daily Record from the user's verified earlier
