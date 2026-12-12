@@ -1,6 +1,6 @@
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal} from './daily-approved-slot-route-20261206.js';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js';
 import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js';
 import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js';
 import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
@@ -8,7 +8,8 @@ const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
  const state=store(s=>s),day=today(),search=location.search;
- const task=state.daily?.find(t=>t.id==='y8-standard-b'&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day);
+ const taskId=new URLSearchParams(search).get('task');
+ const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day);
  const signature=resolved?JSON.stringify([day,resolved.href,resolved.slots]):'';
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false),[diagramLoaded,setDiagramLoaded]=useState(''),[diagramFailed,setDiagramFailed]=useState('');
  const mounted=useRef(false),lock=useRef(false);
@@ -19,7 +20,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    try{
     if(!resolved||resolved.entry.subject!==subject||state.today!==day||new URLSearchParams(search).toString()!==resolved.href.split('?')[1])throw Error('No verified fixed Daily assignment.');
     const archived=await readFirstApprovedDailySlots();if(!active)return;
-    const live=store.getState(),journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day);
+    const live=store.getState(),journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day,taskId);
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');
     store.setState({formalAttemptLog:journal,...patch});
     const questions=await loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic});if(!active)return;
@@ -32,7 +33,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const q=session?.eligible?session.items[0]:null;
  const home=h('a',{href:'/',className:'btn-primary',children:'Return to Daily Tasks'});
  const card=children=>hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
- const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Standard B · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||'Year 9'}),session?.eligible?h('p',{children:session.score.correct+'/10 correct · '+session.score.attempts+' answered'}):null]});
+ const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B'})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
  const stimulus=q?.stimulus||{},diagram=typeof stimulus.image==='string'&&/^\/content\/diagrams\/[A-Za-z0-9_./-]+\.(?:svg|png|webp|jpe?g)$/i.test(stimulus.image)&&!stimulus.image.includes('..')?stimulus.image:'';
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
  const supported=q&&(allowed.has(q.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
@@ -47,9 +48,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    const family=pin?.family;
    const related=[current.resolved.entry,...(current.resolved.entry.reservationEntries||[])].flatMap(e=>e.concepts||[]).filter(g=>(g.sessionFamily||g.conceptId)===family);
    if(!pin||!held.ready||related.some(g=>held.concepts.has(g.conceptId)||g.ids.some(id=>held.ids.has(id)||held.ids.has(g.originalById?.[id]))))throw Error('Question reserved for Recovery. Your previous answers remain saved.');
-   const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:live.formalAttemptLog||[],slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:saveFirstApprovedDailySlot});
+   const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,taskId),slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:saveFirstApprovedDailySlot});
    if(!result.saved)throw Error(result.reason);
-   const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day);
+   const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day,taskId);
    if(!patch){store.setState({formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
    store.setState({formalAttemptLog:journal,...patch});
    if(mounted.current)setFeedback({correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});

@@ -38,7 +38,7 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
  }
  // Preserve all original progress, including credit awarded after a
  // genuine later correct practice attempt. No replay of those concepts.
- if(firstCorrect.size<proof.originalCorrect)return fail('historical-concept-mismatch');
+ if(proof.originalSlotVersion!==1&&firstCorrect.size<proof.originalCorrect)return fail('historical-concept-mismatch');
  const otherTasks=[...(state.daily||[]),...state.dailyLog[date].tasks.filter(t=>t.id!==taskId),
   ...Object.entries(state.dailyLog||{}).filter(([d])=>d!==date&&d>=date&&d<=today).flatMap(([,r])=>Array.isArray(r?.tasks)?r.tasks:[])];
  const reservedIds=new Set([...otherTasks.flatMap(taskIds),...reservedItems.map(q=>q.questionId)]);
@@ -53,14 +53,14 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
   const concept=byId.get(baseId(e.questionId));
   if(concept)attemptCount.set(concept,(attemptCount.get(concept)||0)+1);
  }
- const candidates=topic.concepts.map(g=>({
+ const candidates=topic.concepts.filter(g=>!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
   questionId:g.ids[0],conceptId:g.conceptId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,
   attempts:(usedConcepts.has(g.conceptId)?100000:0)+(attemptCount.get(g.conceptId)||0)
  }));
  const slots=allocateApprovedSlots(candidates,missing+5);
  if(!slots)return fail('insufficient-approved-concepts');
- const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated,presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
+ const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated||usedConcepts.has(g.conceptId),presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
  return {eligible:true,reason:slots.some(g=>g.repeated)?'approved-repetition':'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
   target:Number(task.target),originalCorrect:proof.originalCorrect,remainingCredit:missing,extraItems:5,items,
-  originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};
+  ...(proof.originalSlotVersion===1?{originalSlotVersion:1,originalAssignmentSignature:proof.originalAssignmentSignature}:{}),originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};
 }

@@ -3,6 +3,7 @@ import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
 import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
+import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
@@ -344,7 +345,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -382,6 +383,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       {...t,progress:languages.progress,done:languages.completed,
         languageEvidence:languages}:t.id==='maths-daily'?
       released||{...t,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
+      (['y8-standard-a','year9-light'].includes(t.id)&&t.approvedSlotVersion===1)||
       (t.id==='y8-standard-b'&&Number(t.assignedYear)===9)||
       (['due-review','weakness-review'].includes(t.id)&&Number(t.assignedYear)===9)
       ? {...t,progress:v3ScopedQuestionEvidence(state,t,day).correct,
@@ -565,6 +567,19 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     passthrough('y8-standard-a'),standardB,
     passthrough('y8-mastery-a'),passthrough('y8-mastery-b'),weak,due,
     passthrough('year9-light'),mathsTask];
+  // Explicit opt-in from Home. Historical replacement plans do not opt in.
+  // Prefer the original proposed topic; a fresh same-subject/year taught
+  // approved alternative is allowed before issuance only. Saved plans stay frozen.
+  if(productionManifest&&ordinaryPracticeSlotPilot===true&&recoveryReservations?.ready===true){
+    for(const id of ['y8-standard-a','year9-light']){
+      const index=plan.findIndex(t=>t.id===id);
+      const task=plan[index];
+      const candidate=selectFreshOrdinaryPracticeSlotCandidate({state,task,day,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
+      if(candidate.eligible)plan[index]=candidate.task;
+      // Legacy unapproved/unavailable topics remain on their existing route.
+      // This opt-in pilot is not approval of those banks.
+    }
+  }
   // Distinct cards, fixed normal quotas, never copied completion credit.
   if(plan.length!==V3_TASK_SPEC.length||new Set(plan.map(t=>t.id)).size!==V3_TASK_SPEC.length||
     plan.reduce((n,t)=>n+t.target,0)!==V3_TARGET)throw Error('Daily V3 specification mismatch');

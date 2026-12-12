@@ -33,7 +33,8 @@ function validate(record,{state={},date,today,taskId}){
   const mode=new URL(task.href,'https://local.invalid').searchParams.get('mode');
   if(record.href!==task.href||!p||p.date!==date||p.today!==record.createdOn||p.taskId!==taskId||p.subject!==topic.subject||p.year!==Number(topic.year)||p.topicId!==topic.topicId||
     p.mode!==mode||p.target!==Number(task.target)||p.originalCorrect!==proof.originalCorrect||p.remainingCredit!==p.target-proof.originalCorrect||p.extraItems!==5||
-    !Array.isArray(p.items)||p.items.length<p.remainingCredit+5)return fail('original-practice-assignment-changed');
+    !Array.isArray(p.items)||p.items.length<p.remainingCredit+5||
+    p.originalSlotVersion!==proof.originalSlotVersion||p.originalAssignmentSignature!==proof.originalAssignmentSignature)return fail('original-practice-assignment-changed');
   const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
   const attempted=new Set(),correct=new Set(),ids=new Set(),concepts=new Set(),slots=new Set();
   for(const e of originalJournal){
@@ -108,14 +109,16 @@ export function scoreV3PracticeRecovery(input={}){
   const owners=p.items.filter(q=>q.conceptId===c&&(q.questionId===baseId(e.questionId)));
   const slot=e.slotId&&pins.has(e.slotId)?e.slotId:owners.length===1?slotOf(owners[0]):null;
   const q=slot?pins.get(slot):null;
-  if(!q||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.mode!==p.mode||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
+  if(!q||q.questionId!==baseId(e.questionId)||q.conceptId!==c||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.mode!==p.mode||typeof e.correct!=='boolean'||!e.attemptId||
+    (p.originalSlotVersion===1&&(e.slotId!==slot||e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))||
+    Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
   const prior=first.get(slot);
   if(!prior||mark.time<prior.time)first.set(slot,mark);
   else if(mark.time===prior.time&&(mark.id!==prior.id||mark.correct!==prior.correct||mark.independent!==prior.independent))first.set(slot,{time:mark.time,correct:false,independent:false,id:null});
  }
- for(const q of p.items)if(conflicts.has(q.conceptId)&&!q.repeated)first.set(slotOf(q),{correct:false,independent:false,conflict:true});
+ for(const q of p.items)if(conflicts.has(q.conceptId)&&(p.originalSlotVersion===1||!q.repeated))first.set(slotOf(q),{correct:false,independent:false,conflict:true});
  const recoveryCorrect=Math.min(p.remainingCredit,p.items.filter(q=>q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct).length);
  const progress=p.originalCorrect+recoveryCorrect,extraSubmitted=Math.min(5,p.items.filter(q=>q.purpose==='extra-practice'&&first.get(slotOf(q))?.independent).length);
  const conceptsCovered=[...new Set(p.items.filter(q=>first.get(slotOf(q))?.correct).map(q=>q.conceptId))];

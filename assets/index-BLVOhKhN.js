@@ -1312,7 +1312,7 @@ function buildAdaptiveDaily(state) {
     // next pass then treats a saved 10/10 as a brand-new task.
     if(!dailyCatalogReady())return Array.isArray(state.daily)?state.daily:[];
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1517,7 +1517,7 @@ function compactDailyTasks(daily) {
       // dated history; never recreate an assignment from answer evidence.
       ...(task.dailyV3===true&&task.scienceStandardB===true&&typeof task.scienceReleaseId==='string'?{scienceStandardB:true,scienceReleaseId:task.scienceReleaseId}:{}),
       ...(task.dailyV3===true&&task.approvedReuse===true?{approvedReuse:true}:{}),
-      ...(task.dailyV3===true&&task.id==='y8-standard-b'&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===10?{
+      ...(task.dailyV3===true&&['y8-standard-a','y8-standard-b','year9-light'].includes(task.id)&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===(task.id==='year9-light'?15:10)?{
         approvedSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))
       }:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
@@ -2072,6 +2072,7 @@ function v3EvidenceOwnedTask(task) {
   // These two IDs exist only in V3. Treat a missing V3 tag in a damaged
   // restored row as UNVERIFIED, never as permission to grant Daily XP.
   if(task.id==="maths-daily"||task.id==="languages-standard")return true;
+  if(task.dailyV3===true&&task.approvedSlotVersion===1&&["y8-standard-a","year9-light"].includes(task.id))return true;
   // Year 8/legacy Standard B and Due must retain their existing behaviour.
   return task.dailyV3===true && Number(task.assignedYear)===9 &&
     (task.id==="y8-standard-b"||task.id==="due-review"||task.id==="weakness-review");
