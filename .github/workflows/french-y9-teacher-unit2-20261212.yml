@@ -1,0 +1,19 @@
+name: French Year 9 teacher Unit 2 daily QA
+on:
+  pull_request:
+    paths:
+      - 'content/topics/fr-y9-u2-teacher-four-tenses-dictation-20261212.json'
+      - 'content/catalog.json'
+      - 'assets/year8-daily-v2-20261018.js'
+      - 'tests/french-y9-teacher-unit2-20261212.mjs'
+      - '.github/workflows/french-y9-teacher-unit2-20261212.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check assets/year8-daily-v2-20261018.js
+      - run: node tests/french-y9-teacher-unit2-20261212.mjs
