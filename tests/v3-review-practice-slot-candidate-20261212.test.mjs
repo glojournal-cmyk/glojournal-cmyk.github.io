@@ -89,3 +89,32 @@ test('shared player route opens exact saved Year 9 review, persists first mark w
   assert.equal(reconcileOrdinaryDailySlotState({...reopened,formalAttemptLog:[]},day,taskId),null);
  }
 });
+
+import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
+import {pinnedV3RecoveryLinks} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
+const mockStorage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v))}};
+test('review Recovery preserves six legitimate repetitions of one concept and completes only remaining four plus five extras',()=>{
+ const t=make('due-review').task;
+ assert.equal(new Set(t.approvedSlots.map(q=>q.questionId)).size,1);
+ const original=t.approvedSlots.slice(0,6).map(q=>mark(t,q));
+ t.progress=6;
+ const today='2026-12-13',storage=mockStorage(),state={today,daily:[],dailyLog:{[day]:{date:day,tasks:[t]}},formalAttemptLog:original,xp:900,mp:20};
+ const input={state,date:day,today,taskId:t.id,storage,now:today+'T10:00:00Z'};
+ const prepared=preparePinnedV3Recovery(input);
+ assert.equal(prepared.eligible,true,prepared.reason);
+ assert.equal(prepared.record.originalCorrect,6);
+ assert.equal(prepared.record.allocation.items.length,9);
+ assert.equal(pinnedV3RecoveryLinks(input).eligible,true);
+ const marks=prepared.record.allocation.items.map(q=>({...base,day:today,at:today+'T11:00:00Z',dailyTaskId:t.id,mode:'due',recoveryFor:day,questionId:q.questionId,slotId:q.slotId,attemptId:['v3-pinned-recovery',day,t.id,q.slotId].join(':'),correct:true}));
+ const after={...state,formalAttemptLog:[...original,...marks]};
+ const score=scorePinnedV3Recovery({...input,state:after});
+ assert.equal(score.complete,true,score.reason);
+ assert.equal(score.progress,10);assert.equal(score.extraSubmitted,5);
+ const history=reconcilePinnedV3RecoveryHistory({state:after,today,storage});
+ assert.equal(history[day].tasks[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,6);
+ assert.equal(after.xp,900);assert.equal(after.mp,20);
+ assert.equal(scorePinnedV3Recovery({...input,state:{...after,formalAttemptLog:[...original,...marks.map((m,i)=>i===0?{...m,mode:'weak'}:m)]}}).complete,false);
+ assert.equal(scorePinnedV3Recovery({...input,today:'2026-12-15'}).eligible,false);
+ const forged={...state,dailyLog:{[day]:{date:day,tasks:[{...t,progress:7}]}}};
+ assert.equal(scorePinnedV3Recovery({...input,state:forged}).eligible,false);
+});
