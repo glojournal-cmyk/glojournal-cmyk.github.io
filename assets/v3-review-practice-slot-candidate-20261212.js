@@ -1,3 +1,4 @@
+import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 // Isolated Year 9 ordinary review candidate. Never imports or alters Mastery state.
 // Year 8 Day 2/7 and legacy review remain on their original path.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
@@ -34,7 +35,7 @@ function latestIndependentFirst(state,day,entry){
 export function prepareReviewSlotCandidate({state={},day,taskId,subject,topicId,reservations,otherTasks=[]}={}){
  if(!Object.hasOwn(modes,taskId||'')||!validDay(day)||day<'2026-12-06'||state.today!==day||
     reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return stop('invalid-scope-or-reservations');
- if(state.dailyLog?.[day]!=null||(state.daily||[]).some(t=>t.id===taskId&&(!t.planDate||t.planDate===day))||
+ if(hasSavedAssignment(state,day)||(state.daily||[]).some(t=>t.id===taskId&&(!t.planDate||t.planDate===day))||
     (state.formalAttemptLog||[]).some(e=>e?.day===day&&e.dailyTaskId===taskId))return stop('existing-assignment');
  if(taskId==='due-review'&&pendingRecall(state,day))return stop('year8-retention-priority');
  const entry=entryFor(subject,topicId);
