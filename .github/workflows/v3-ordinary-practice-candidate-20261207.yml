@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pages: read
 jobs:
   candidate:
     runs-on: ubuntu-24.04
@@ -50,9 +51,23 @@ jobs:
           EXPECTED_RELEASE: ${{ github.event.pull_request.base.sha || github.sha }}
         run: |
           set -euo pipefail
-          # Use one exact successfully published main revision for every file.
-          # A long-running PR may have an older base while Pages has moved on.
-          release=$(gh api "repos/$REPOSITORY/actions/runs?branch=main&event=push&status=success&per_page=100" --jq '[.workflow_runs[] | select(.name=="Compact Pages publish (safe staging)")] | .[0].head_sha // empty')
+          # Legacy branch Pages and custom Actions deployments are distinct.
+          # A successful skipped deployment workflow is NOT a publication.
+          mode=$(gh api "repos/$REPOSITORY/pages" --jq '.build_type')
+          if [ "$mode" = "legacy" ]; then
+            release=$(gh api "repos/$REPOSITORY/pages/builds/latest" --jq 'select(.status=="built") | .commit')
+          elif [ "$mode" = "workflow" ]; then
+            release=""
+            while read -r run sha; do
+              if gh api "repos/$REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="Deploy compact site after Pages source switched to GitHub Actions" and .conclusion=="success") | .id' | grep -q '[0-9]'; then
+                release="$sha"
+                break
+              fi
+            done < <(gh api "repos/$REPOSITORY/actions/runs?branch=main&event=push&status=success&per_page=100" --jq '.workflow_runs[] | select(.name=="Compact Pages publish (safe staging)") | [.id,.head_sha] | @tsv')
+          else
+            echo "Unknown Pages publishing mode: $mode" >&2
+            exit 1
+          fi
           test -n "$release"
           git fetch origin "$release"
           git cat-file -e "$release^{commit}"
