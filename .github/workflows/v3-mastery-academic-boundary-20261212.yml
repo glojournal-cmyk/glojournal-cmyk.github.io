@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'assets/v3-mastery-practice-family-candidate-20261212.js'
+      - 'assets/v3-mastery-latin-source-candidate-20261212.js'
+      - 'qa-reports/y8-mastery-crosscheck-20261212/**'
       - 'assets/mastery-v2-20261018.js'
       - 'assets/daily-approved-slot-evidence-20261206.js'
       - 'assets/year8-mastery-source-capacity-20261103.js'
