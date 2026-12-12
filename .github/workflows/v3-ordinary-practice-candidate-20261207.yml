@@ -10,6 +10,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+  pages: read
 jobs:
   candidate:
     runs-on: ubuntu-24.04
@@ -41,15 +43,36 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Compare live response bytes against the PR base revision
+      - name: Compare live response bytes against successfully published main revision
         shell: bash
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
           EXPECTED_RELEASE: ${{ github.event.pull_request.base.sha || github.sha }}
         run: |
           set -euo pipefail
-          release="$EXPECTED_RELEASE"
+          # Legacy branch Pages and custom Actions deployments are distinct.
+          # A successful skipped deployment workflow is NOT a publication.
+          mode=$(gh api "repos/$REPOSITORY/pages" --jq '.build_type')
+          if [ "$mode" = "legacy" ]; then
+            release=$(gh api "repos/$REPOSITORY/pages/builds/latest" --jq 'select(.status=="built") | .commit')
+          elif [ "$mode" = "workflow" ]; then
+            release=""
+            while read -r run sha; do
+              if gh api "repos/$REPOSITORY/actions/runs/$run/jobs" --jq '.jobs[] | select(.name=="Deploy compact site after Pages source switched to GitHub Actions" and .conclusion=="success") | .id' | grep -q '[0-9]'; then
+                release="$sha"
+                break
+              fi
+            done < <(gh api "repos/$REPOSITORY/actions/runs?branch=main&event=push&status=success&per_page=100" --jq '.workflow_runs[] | select(.name=="Compact Pages publish (safe staging)") | [.id,.head_sha] | @tsv')
+          else
+            echo "Unknown Pages publishing mode: $mode" >&2
+            exit 1
+          fi
+          test -n "$release"
+          git fetch origin "$release"
           git cat-file -e "$release^{commit}"
-          echo "Checking deployed base $release (not the unmerged PR)"
+          git merge-base --is-ancestor "$EXPECTED_RELEASE" "$release"
+          echo "Checking successfully published main $release (not the unmerged PR)"
           for file in assets/daily-v3-unopened-replacement-20261207.js assets/quest-recovery-20261011.js assets/daily-ledger-vault-20261023.js assets/daily-v3-practice-recovery-ledger-20261206.js assets/daily-v3-pinned-recovery-view-20261206.js; do
             git show "$release:$file" > /tmp/expected-release.js
             curl -fsSL --retry 3 --retry-all-errors --max-time 40 "https://glojournal-cmyk.github.io/$file?verify=$release" -o /tmp/live-release.js

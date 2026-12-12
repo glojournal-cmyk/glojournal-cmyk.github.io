@@ -1312,7 +1312,7 @@ function buildAdaptiveDaily(state) {
     // next pass then treats a saved 10/10 as a brand-new task.
     if(!dailyCatalogReady())return Array.isArray(state.daily)?state.daily:[];
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1533,13 +1533,15 @@ function compactDailyTasks(daily) {
           Object.entries(task.approvedCorrectOptionByQuestion||{})
           .filter(([id])=>task.approvedQuestionIds.includes(id)).slice(0,10))}:{})
       }:{}),
+      ...(task.dailyV3===true&&task.id==='languages-standard'&&task.approvedLanguageSlotVersion===1?{approvedLanguageSlotVersion:1}:{}),
       // Preserve the exact two-subject V3 assignment identity in dated logs.
       // Only the ten selected question IDs are retained; no whole-bank copy.
       ...(task.dailyV3===true&&task.languageSplit?{languageSplit:Object.fromEntries(
         ['latin','french'].filter(s=>task.languageSplit[s]?.topicId).map(s=>[s,{
           subject:s,year:8,target:5,topicId:String(task.languageSplit[s].topicId).slice(0,120),
           approvedQuestionIds:(task.languageSplit[s].approvedQuestionIds||[]).slice(0,5),
-          approvedConceptByQuestion:task.languageSplit[s].approvedConceptByQuestion||{}
+          approvedConceptByQuestion:task.languageSplit[s].approvedConceptByQuestion||{},
+          ...(task.approvedLanguageSlotVersion===1&&Array.isArray(task.languageSplit[s].approvedSlots)&&task.languageSplit[s].approvedSlots.length===5?{approvedSlots:task.languageSplit[s].approvedSlots.map(q=>({...q}))}:{})
         }]))}:{}),
       // Keep minimal original assignment identity for accurate recovery.
       // The old compact log discarded the assigned subject and topic.

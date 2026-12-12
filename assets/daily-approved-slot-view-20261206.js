@@ -9,7 +9,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
  const state=store(s=>s),day=today(),search=location.search;
  const taskId=new URLSearchParams(search).get('task');
- const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day);
+ const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day,subject);
  const signature=resolved?JSON.stringify([day,resolved.href,resolved.slots]):'';
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false),[diagramLoaded,setDiagramLoaded]=useState(''),[diagramFailed,setDiagramFailed]=useState('');
  const mounted=useRef(false),lock=useRef(false),touchPress=useRef(null);
@@ -31,9 +31,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  },[signature,subject,search,retry]);
  const session=bank?ordinaryDailySlotRoute({state,day,subject,search,questions:bank}):null;
  const q=session?.eligible?session.items[0]:null;
- const home=h('a',{href:'/',className:'btn-primary',children:'Return to Daily Tasks'});
+ const home=h('a',{href:taskId==='languages-standard'&&resolved?task.href:'/',className:'btn-primary',children:taskId==='languages-standard'&&resolved?'Return to Languages Standard':'Return to Daily Tasks'});
  const card=children=>hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
- const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review'})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
+ const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review','languages-standard':'Languages Standard · '+(subject==='latin'?'Latin':'French')})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
  const stimulus=q?.stimulus||{},diagram=typeof stimulus.image==='string'&&/^\/content\/diagrams\/[A-Za-z0-9_./-]+\.(?:svg|png|webp|jpe?g)$/i.test(stimulus.image)&&!stimulus.image.includes('..')?stimulus.image:'';
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
  const supported=q&&(allowed.has(q.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
@@ -60,7 +60,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  if(feedback)return card([heading,h('h2',{children:feedback.prompt}),h('p',{role:'status',children:feedback.already?'Your first answer was already saved.':feedback.correct?'Well done!':'Not quite.'}),!feedback.correct&&feedback.model?h('p',{children:'Correct answer: '+feedback.model}):null,h('button',{type:'button',className:'btn-primary',onClick:()=>{setAnswer('');setFeedback(null)},children:'Continue'}),home]);
  if(!bank)return card([heading,h('p',{role:'status',children:error||'Restoring saved Daily questions…'}),error?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading questions'}):null,home]);
  if(!session?.eligible)return card([heading,h('p',{role:'alert',children:session?.reason||'Assignment unavailable.'}),home]);
- if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?'Daily task completed.':'All allocated slots answered. Your marks are saved; further approved practice is required.'}),home]);
+ if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?(taskId==='languages-standard'?'Language section completed. Return to Languages Standard for the other section.':'Daily task completed.'):'All allocated slots answered. Your marks are saved; further approved practice is required.'}),home]);
  if(!supported)return card([heading,h('p',{role:'alert',children:'This question requires a format not yet supported by this player.'}),home]);
  const disabled=busy||!diagramReady;
  return card([heading,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId,children:[

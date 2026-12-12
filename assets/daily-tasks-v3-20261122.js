@@ -1,3 +1,4 @@
+import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
@@ -137,6 +138,7 @@ export function v3ScopedQuestionEvidence(state,task,day){
 }
 
 export function languageEvidence(state,day,taskId='languages-standard'){
+  if(state.daily?.some(t=>t.id===taskId&&t.approvedLanguageSlotVersion===1))return scoreLanguagesSlotCandidate(state,day);
   const result={latin:{attempts:0,correct:0},french:{attempts:0,correct:0}};
   // Never infer language assignment from a question's self-reported
   // dailyTaskId. Blocked or missing 5+5 Academic QA supply MUST stay 0/10
@@ -346,7 +348,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -393,6 +395,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
+  if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
       !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
@@ -568,6 +571,19 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     passthrough('y8-standard-a'),standardB,
     passthrough('y8-mastery-a'),passthrough('y8-mastery-b'),weak,due,
     passthrough('year9-light'),mathsTask];
+  // Held integration: only new dated 5+5 assignments; retain legacy receipts.
+  if(productionManifest&&languageSlotPilot===true&&recoveryReservations?.ready===true){
+    const i=plan.findIndex(t=>t.id==='languages-standard'),current=plan[i];
+    const otherTasks=plan.filter(t=>t.id!=='languages-standard');
+    const ranked=s=>[...(manifest.languageGrammar?.[s]||[])].sort((a,b)=>Number(b.topicId===current.languageSplit?.[s]?.topicId)-Number(a.topicId===current.languageSplit?.[s]?.topicId)||a.topicId.localeCompare(b.topicId));
+    outer:for(const la of ranked('latin'))for(const fr of ranked('french')){
+      const result=prepareLanguagesSlotCandidate({state,day,topicIds:{latin:la.topicId,french:fr.topicId},reservations:recoveryReservations,otherTasks});
+      if(result.eligible){
+        plan[i]=tagged({...result.task,title:'Languages Standard · Latin 5 + French 5',detail:'Five correct presentations in each language; approved repeated practice if needed.',xp:15,supplyBlocked:false},day);
+        break outer;
+      }
+    }
+  }
   // Explicit opt-in from Home. Historical replacement plans do not opt in.
   // Prefer the original proposed topic; a fresh same-subject/year taught
   // approved alternative is allowed before issuance only. Saved plans stay frozen.
