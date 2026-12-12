@@ -1,0 +1,16 @@
+import {readJournalRows,saveFirstApprovedDailySlot,saveFirstPinnedRecoveryAnswer,
+ saveFirstMathsAnswer,saveFirstMathsRecoveryAnswer} from './durable-study-evidence-20261018.js';
+
+self.onmessage=async ({data:{operation,entry}})=>{
+ try{
+   let value;
+   if(operation==='read')value=await readJournalRows();
+   else if(operation==='insert'){
+     if(entry.subject==='maths')
+       value=await (entry.recoveryFor?saveFirstMathsRecoveryAnswer:saveFirstMathsAnswer)(entry);
+     else
+       value=await (entry.recoveryFor?saveFirstPinnedRecoveryAnswer:saveFirstApprovedDailySlot)(entry);
+   }else throw Error('Unknown answer journal operation');
+   self.postMessage({value});
+ }catch(error){self.postMessage({error:error.message||'Answer journal unavailable'})}
+};

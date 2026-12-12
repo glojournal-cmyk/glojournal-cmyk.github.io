@@ -12,6 +12,18 @@ const browser=await chromium.launch({headless:true});
 const url='http://127.0.0.1:8765';
 async function session(goal){
   const context=await browser.newContext({timezoneId:'Europe/London'});
+  if(goal===10){
+    // Safari may resume the UI while its main-thread IndexedDB writes stay pending.
+    // The worker must commit the first choice to the original shared journal.
+    await context.addInitScript(()=>{
+      const transaction=IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction=function(names,mode,...options){
+        if(this.name==='lux-scholar-answer-evidence-v1'&&mode==='readwrite')
+          return {objectStore:()=>({get:()=>({})}),abort(){}};
+        return transaction.call(this,names,mode,...options);
+      };
+    });
+  }
   async function newPage(){
     const page=await context.newPage();
     await page.clock.setFixedTime(new Date(day+'T17:00:00Z'));
