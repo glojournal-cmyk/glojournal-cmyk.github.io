@@ -585,9 +585,23 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   if(productionManifest&&reviewSlotPilot===true&&recoveryReservations?.ready===true){
     for(const id of ['due-review','weakness-review']){
       const index=plan.findIndex(t=>t.id===id),task=plan[index];
-      if(task.masteryCheck||Number(task.assignedYear)!==9||!task.assignedTopic)continue;
-      const candidate=prepareReviewSlotCandidate({state,day,taskId:id,subject:task.assignedSubject,topicId:task.assignedTopic,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
-      if(candidate.eligible)plan[index]={...task,...candidate.task};
+      if(task.masteryCheck===true)continue;
+      // A genuinely due/weak approved topic may have fewer than ten concepts.
+      // The legacy planner refuses that allocation before the slot pilot runs.
+      // Search the narrow whitelist rather than requiring a legacy Year 9 pin.
+      // Never take a topic reserved by another task or replace Day 2/7 recall.
+      const topics=(id==='due-review'?manifest.year9Due:manifest.year9Standard)||[];
+      const ranked=[...topics].sort((a,b)=>Number(b.topicId===task.assignedTopic)-Number(a.topicId===task.assignedTopic)||a.topicId.localeCompare(b.topicId));
+      const candidates=ranked.map(e=>({entry:e,result:prepareReviewSlotCandidate({state,day,taskId:id,subject:e.subject,topicId:e.topicId,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)})})).filter(x=>x.result.eligible);
+      const chosen=candidates.find(x=>x.entry.topicId===task.assignedTopic)||candidates.sort((a,b)=>new Set(b.result.task.approvedSlots.map(q=>q.family)).size-new Set(a.result.task.approvedSlots.map(q=>q.family)).size||a.entry.topicId.localeCompare(b.entry.topicId))[0];
+      if(chosen){
+        const {entry,result}=chosen;
+        const title=(id==='due-review'?'Due Review':'Weakness Review')+' · Year 9 · '+(entry.title||entry.topicId);
+        const detail=id==='due-review'?'Verified due questions; approved repetitions fill the ten practice presentations.':'Previous errors first, then related approved practice; repetitions may fill the ten presentations.';
+        // Explicitly drop legacy blocked/recall metadata rather than spreading
+        // a prior task across a different approved assignment.
+        plan[index]=tagged({...result.task,title,detail,xp:15,assignedLabel:entry.title||entry.topicId,supplyBlocked:false},day);
+      }
     }
   }
   // Distinct cards, fixed normal quotas, never copied completion credit.
