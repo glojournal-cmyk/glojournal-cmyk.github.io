@@ -23,10 +23,10 @@ const key=(date,taskId)=>date+'|'+taskId;
 const tasksFor=(state,date,id)=>(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.id===id);
 function scope(task){
  const part=p=>({subject:p.subject,year:Number(p.year),topicId:p.topicId,target:Number(p.target),
-  ids:p.approvedQuestionIds,concepts:p.approvedConceptByQuestion,...(p.approvedSlotVersion===1?{approvedSlotVersion:1,approvedSlots:p.approvedSlots,scienceReleaseId:p.scienceReleaseId||null}: {})});
+  ids:p.approvedQuestionIds,concepts:p.approvedConceptByQuestion,...(p.approvedSlotVersion===1?{approvedSlotVersion:1,approvedSlots:p.approvedSlots,scienceReleaseId:p.scienceReleaseId||null}: {}),...(p.approvedReviewSlotVersion===1?{approvedReviewSlotVersion:1,approvedSlots:p.approvedSlots,href:p.href}: {})});
  return task.id==='languages-standard'?['latin','french'].map(s=>part(task.languageSplit?.[s]||{})):
   [part({subject:task.assignedSubject,year:task.assignedYear,topicId:task.assignedTopic,target:task.target,
-   approvedQuestionIds:task.approvedQuestionIds,approvedConceptByQuestion:task.approvedConceptByQuestion,approvedSlotVersion:task.approvedSlotVersion,approvedSlots:task.approvedSlots,scienceReleaseId:task.scienceReleaseId})];
+   approvedQuestionIds:task.approvedQuestionIds,approvedConceptByQuestion:task.approvedConceptByQuestion,approvedSlotVersion:task.approvedSlotVersion,approvedSlots:task.approvedSlots,scienceReleaseId:task.scienceReleaseId,approvedReviewSlotVersion:task.approvedReviewSlotVersion,href:task.href})];
 }
 function read(storage){
  try{
@@ -85,7 +85,7 @@ function validateRecord(record,state,date,today,taskId){
    const concept=part.concepts[id];
    if(!first.has(concept))first.set(concept,e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true);
   }
-  const correct=task.approvedSlotVersion===1?proof.originalCorrect:[...first.values()].filter(Boolean).length;
+  const correct=(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:[...first.values()].filter(Boolean).length;
   if(pp.originalCorrect!==correct||pp.remainingCredit!==part.target-correct)return fail('saved-part-credit-mismatch');
   const items=p.items.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year);
   if(initial.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
@@ -94,7 +94,7 @@ function validateRecord(record,state,date,today,taskId){
    if(!['missing-credit','extra-practice'].includes(q.purpose)||slots.has(slot)||
       !entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)))
     return fail('invalid-or-repeated-saved-question');
-   if(!q.repeated&&((task.approvedSlotVersion!==1&&first.has(q.conceptId))||slots.has(q.questionId)))return fail('invalid-or-repeated-saved-question');
+   if(!q.repeated&&((task.approvedSlotVersion!==1&&task.approvedReviewSlotVersion!==1&&first.has(q.conceptId))||slots.has(q.questionId)))return fail('invalid-or-repeated-saved-question');
    slots.add(slot);
   }
  }
@@ -153,7 +153,8 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const checked=readPinnedV3Recovery({state,date,today,taskId,storage});
  if(!checked.eligible)return checked;
  const {record}=checked,plan=record.allocation;
- const versioned=tasksFor(state,date,taskId)[0]?.approvedSlotVersion===1;
+ const originalTask=tasksFor(state,date,taskId)[0];
+ const versioned=originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1;
  const slotOf=q=>q.slotId||q.questionId;
  const bySlot=new Map(plan.items.map(q=>[slotOf(q),q]));
  const byQuestion=new Map();
@@ -174,6 +175,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(slot);continue}
   if(Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
+  if(originalTask?.approvedReviewSlotVersion===1&&(e.mode!==new URL(originalTask.href,'https://local.invalid').searchParams.get('mode')||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
   if(versioned&&(e.slotId!==slot||e.questionId!==q.questionId||e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const prior=first.get(slot),time=Date.parse(e.at);
@@ -245,7 +247,8 @@ export function extendPinnedV3Recovery(input={}){
  }
  for(const q of reserved){used.add(q.conceptId);reservedIds.add(q.questionId)}
  const additions=[],pools=[];
- const versioned=tasksFor(state,date,taskId)[0]?.approvedSlotVersion===1;
+ const originalTask=tasksFor(state,date,taskId)[0];
+ const versioned=originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1;
  // Existing allocated presentations may be retried only within this task.
  // Other dated tasks and other Recovery plans remain hard reservations.
  const others=[...(state.daily||[]),...Object.entries(state.dailyLog||{}).filter(([d])=>d>=date&&d<=today).flatMap(([,row])=>row?.tasks||[])].filter(t=>!(t.id===taskId&&t.planDate===date));
