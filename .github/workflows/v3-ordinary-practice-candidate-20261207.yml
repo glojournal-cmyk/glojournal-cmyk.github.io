@@ -22,14 +22,17 @@ jobs:
       - run: node --test tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 35
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium webkit
       - run: node tests/daily-v3-ordinary-practice-slot-browser-20261207.mjs
   live-recovery-374:
     runs-on: ubuntu-24.04
