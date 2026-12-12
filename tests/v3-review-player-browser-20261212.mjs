@@ -111,6 +111,19 @@ try{
    assert.equal(result.daily.reduce((n,t)=>n+t.target,0),175);
    for(const id of ['due-review','weakness-review']){
     const task=result.daily.find(t=>t.id===id),saved=result.saved.find(t=>t.id===id);
+    if(task.approvedReviewSlotVersion!==1){
+     const diagnostic=await page.evaluate(async({day,id})=>{
+      const {prepareReviewSlotCandidate}=await import('/assets/v3-review-practice-slot-candidate-20261212.js');
+      const {V3_ACADEMIC_WHITELIST}=await import('/assets/daily-v3-approved-content-20261122.js');
+      const {currentDailyRecoveryReservations}=await import('/assets/recovery-cross-plan-reservations-20261206.js');
+      const live=window.__luxStore.getState(),history={...live.dailyLog};
+      delete history[day];
+      const state={...live,daily:live.daily.filter(t=>t.planDate!==day),dailyLog:history};
+      const reservations=currentDailyRecoveryReservations(localStorage,day);
+      return {reviewCount:Object.keys(live.reviews||{}).length,priorErrors:(live.formalAttemptLog||[]).filter(e=>e.day<day&&e.correct===false).length,otherTasks:live.daily.map(t=>({id:t.id,topic:t.assignedTopic,year:t.assignedYear})),reservations:{ready:reservations.ready,ids:reservations.ids?.size,concepts:reservations.concepts?.size},candidates:V3_ACADEMIC_WHITELIST.y9.map(e=>({topic:e.topicId,result:prepareReviewSlotCandidate({state,day,taskId:id,subject:e.subject,topicId:e.topicId,reservations,otherTasks:live.daily.filter(t=>t.id!==id)}).reason||'eligible'}))};
+     },{day,id});
+     console.error('REVIEW_HOME_DIAGNOSTIC',engine.name(),id,JSON.stringify(diagnostic));
+    }
     assert.equal(task.approvedReviewSlotVersion,1,'Actual Home did not issue '+id+' '+JSON.stringify(task));
     assert.equal(task.progress,0);assert.equal(task.target,10);assert.equal(task.assignedYear,9);
     assert.deepEqual(saved.approvedSlots,task.approvedSlots);
