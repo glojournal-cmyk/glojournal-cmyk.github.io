@@ -1312,7 +1312,7 @@ function buildAdaptiveDaily(state) {
     // next pass then treats a saved 10/10 as a brand-new task.
     if(!dailyCatalogReady())return Array.isArray(state.daily)?state.daily:[];
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1520,6 +1520,7 @@ function compactDailyTasks(daily) {
       ...(task.dailyV3===true&&['y8-standard-a','y8-standard-b','year9-light'].includes(task.id)&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===(task.id==='year9-light'?15:10)?{
         approvedSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))
       }:{}),
+      ...(task.dailyV3===true&&['weakness-review','due-review'].includes(task.id)&&task.approvedReviewSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===10?{approvedReviewSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))}:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
         approvedConceptByQuestion:Object.fromEntries(Object.entries(task.approvedConceptByQuestion||{})
