@@ -12,7 +12,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day,subject);
  const signature=resolved?JSON.stringify([day,resolved.href,resolved.slots]):'';
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false),[diagramLoaded,setDiagramLoaded]=useState(''),[diagramFailed,setDiagramFailed]=useState('');
- const mounted=useRef(false),lock=useRef(false);
+ const mounted=useRef(false),lock=useRef(false),touchPress=useRef(null);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);
  useEffect(()=>{
   let active=true;setBank(null);setError('');setAnswer('');setFeedback(null);setDiagramLoaded('');setDiagramFailed('');
@@ -70,6 +70,18 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
   diagramFailed===diagramKey?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading diagram'}):null,
   h('h2',{className:'whitespace-pre-wrap font-medium',children:q.prompt}),
   q.task?.instruction?h('p',{children:q.task.instruction}):null,
-  q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled,className:'block w-full rounded-lg border p-3 text-left',onClick:()=>submit(option),children:option},option))}):hs('form',{onSubmit:e=>{e.preventDefault();const field=e.currentTarget.querySelector('textarea');void submit(field?.value||'')},children:[h('label',{htmlFor:'approved-slot-answer',children:'Your answer'}),h('textarea',{id:'approved-slot-answer',value:answer,disabled,onInput:e=>setAnswer(e.currentTarget.value),onChange:e=>setAnswer(e.currentTarget.value),className:'w-full rounded-lg border p-3'}),h('button',{type:'submit',disabled,className:'btn-primary',children:busy?'Saving answer…':'Check answer'})]})
+  q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled,className:'block w-full rounded-lg border p-3 text-left',onClick:()=>submit(option),children:option},option))}):hs('form',{onSubmit:e=>{e.preventDefault();const field=e.currentTarget.querySelector('textarea');void submit(field?.value||'')},children:[h('label',{htmlFor:'approved-slot-answer',children:'Your answer'}),h('textarea',{id:'approved-slot-answer',value:answer,disabled,onInput:e=>setAnswer(e.currentTarget.value),onChange:e=>setAnswer(e.currentTarget.value),className:'w-full rounded-lg border p-3'}),h('button',{type:'submit',disabled,className:'btn-primary',style:{touchAction:'manipulation'},
+   // WebKit can deliver the final click to the form after a textarea loses focus.
+   // Commit a deliberate primary touch on the same slot without relying on that click.
+   onPointerDown:event=>{if(event.pointerType==='touch'&&event.isPrimary)touchPress.current={id:event.pointerId,x:event.clientX,y:event.clientY,slot:q.slotId}},
+   onPointerCancel:()=>{touchPress.current=null},
+   onPointerUp:event=>{
+    const press=touchPress.current;touchPress.current=null;
+    if(event.pointerType!=='touch'||!event.isPrimary||!press||press.id!==event.pointerId||press.slot!==q.slotId||
+       Math.hypot(event.clientX-press.x,event.clientY-press.y)>16||event.currentTarget.disabled||
+       !event.currentTarget.contains(document.elementFromPoint(event.clientX,event.clientY)))return;
+    const field=event.currentTarget.form?.querySelector('textarea');
+    event.preventDefault();void submit(field?.value||'');
+   },children:busy?'Saving answer…':'Check answer'})]})
  ]}),error?h('p',{role:'alert',children:error}):null,home]);
 }
