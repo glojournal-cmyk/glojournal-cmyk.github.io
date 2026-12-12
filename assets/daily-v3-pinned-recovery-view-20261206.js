@@ -17,7 +17,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);
  const [answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false);
  const [loadedDiagram,setLoadedDiagram]=useState(''),[failedDiagram,setFailedDiagram]=useState('');
- const lock=useRef(false),mounted=useRef(false);
+ const lock=useRef(false),mounted=useRef(false),touchPress=useRef(null);
  const state=store(s=>s);
  const day=today();
  const input={state,date,today:day,taskId,storage:localStorage};
@@ -119,7 +119,18 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
    hs('form',{onSubmit:event=>{event.preventDefault();void submit(answer)},children:[
     h('label',{htmlFor:'v3-recovery-answer',children:'Your answer'}),
     h('textarea',{id:'v3-recovery-answer',value:answer,disabled:controlsDisabled,className:'w-full rounded-lg border p-3',onChange:event=>setAnswer(event.target.value)}),
-    h('button',{type:'submit',className:'btn-primary',disabled:controlsDisabled||!answer.trim(),children:busy?'Saving answer…':'Check answer'})]})]}),
+    h('button',{type:'submit',className:'btn-primary',style:{touchAction:'manipulation'},disabled:controlsDisabled||!answer.trim(),
+     // WebKit can retarget the synthesized click to FORM when a focused textarea blurs.
+     // Submit a deliberate touch on the button directly; retain native form submit for keyboard/mouse.
+     onPointerDown:event=>{if(event.pointerType==='touch'&&event.isPrimary)touchPress.current={id:event.pointerId,x:event.clientX,y:event.clientY,question:q.id}},
+     onPointerCancel:()=>{touchPress.current=null},
+     onPointerUp:event=>{
+      const press=touchPress.current;touchPress.current=null;
+      if(event.pointerType!=='touch'||!event.isPrimary||!press||press.id!==event.pointerId||press.question!==q.id||
+         Math.hypot(event.clientX-press.x,event.clientY-press.y)>16||event.currentTarget.disabled||
+         !event.currentTarget.contains(document.elementFromPoint(event.clientX,event.clientY)))return;
+      event.preventDefault();void submit(answer);
+     },children:busy?'Saving answer…':'Check answer'})]})]}),
   busy?h('p',{role:'status',children:'Saving your first answer…'}):null,
   error?h('p',{role:'alert',children:error}):null,home]);
 }
