@@ -85,4 +85,42 @@ try{
   }catch(err){console.error('REVIEW_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
+ // Acceptance through the actual Home call site: seed historical evidence,
+ // NOT a ready-made task. Verify new dated assignments and actual opening.
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+  try{
+   const page=await context.newPage();
+   const prior='2026-12-11';
+   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));
+   await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
+   await page.goto(origin+'/__ordinary_fixture_seed__');
+   const history=V3_ACADEMIC_WHITELIST.y9.filter(e=>e.concepts.length&&e.academicQA==='approved'&&e.taughtVerified===true).map(e=>({id:e.concepts[0].ids[0],subject:e.subject,topicId:e.topicId}));
+   await page.evaluate(({history,prior,day})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');
+    if(!saved?.state||saved.state.dailyLog?.[day])throw Error('Not an unissued date');
+    const journal=history.map((q,i)=>({at:prior+'T10:00:00Z',day:prior,attemptId:'fixture-prior-'+i,questionId:q.id,subject:q.subject,topicId:q.topicId,year:9,mode:'standard',formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:false}));
+    saved.state={...saved.state,formalAttemptLog:journal,reviews:Object.fromEntries(history.map(q=>[q.id,{due:day,last:prior,wrong:true,subject:q.subject,topicId:q.topicId}]))};
+    localStorage.setItem(k,JSON.stringify(saved));
+   },{history,prior,day});
+   await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+   await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(d=>{const s=window.__luxStore?.getState();return window.__luxAppReady===true&&s?.today===d&&s.daily?.length===11&&s.dailyLog?.[d]?.tasks?.length===11&&s.daily.every(t=>t.planDate===d)},day,{timeout:60000});
+   const result=await page.evaluate(d=>{const s=window.__luxStore.getState();return {daily:s.daily,saved:s.dailyLog[d].tasks}},day);
+   assert.equal(result.daily.reduce((n,t)=>n+t.target,0),175);
+   for(const id of ['due-review','weakness-review']){
+    const task=result.daily.find(t=>t.id===id),saved=result.saved.find(t=>t.id===id);
+    assert.equal(task.approvedReviewSlotVersion,1,'Actual Home did not issue '+id+' '+JSON.stringify(task));
+    assert.equal(task.progress,0);assert.equal(task.target,10);assert.equal(task.assignedYear,9);
+    assert.deepEqual(saved.approvedSlots,task.approvedSlots);
+    assert.equal(saved.href,task.href);
+    await page.goto(origin+task.href,{waitUntil:'networkidle'});
+    const first=page.locator('.lux-practice-view [data-slot-id]').first();
+    await first.waitFor({state:'visible',timeout:30000});
+    assert.equal(await first.getAttribute('data-slot-id'),task.approvedSlots[0].slotId);
+    console.log('REVIEW_HOME_PASS',engine.name(),JSON.stringify({id,topic:task.assignedTopic,target:task.target,generatedByHome:true}));
+   }
+  }finally{await context.close();await browser.close()}
+ }
 }finally{await new Promise(r=>server.close(r))}
