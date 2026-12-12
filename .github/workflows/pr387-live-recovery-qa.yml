@@ -1,0 +1,102 @@
+name: Live full Recovery iPad acceptance for PR 387
+on:
+  push:
+    branches: [qa/pr387-live-acceptance-20261212]
+    paths: ['.github/workflows/pr387-live-recovery-qa.yml']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - orientation: landscape
+            stall: 'yes'
+          - orientation: portrait
+            stall: 'no'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify latest deployed Recovery and quota repair files
+        run: |
+          set -euo pipefail
+          for path in assets/daily-v3-pinned-recovery-view-20261206.js assets/backup-vault-20261011.js assets/daily-v3-vocab-recovery-ledger-20261206.js assets/daily-v3-vocab-recovery-pool-20261206.js assets/quest-recovery-20261011.js assets/daily-ledger-vault-20261023.js; do
+            file=$(mktemp)
+            curl --fail --silent --show-error --location --retry 2 --max-time 30 "https://glojournal-cmyk.github.io/$path?qa=a0f3f515b6ef435a64ee7ad2fad16fda325b6b1b" -o "$file"
+            cmp "$file" "$path"
+            echo "LIVE PR387 BYTE MATCH $path"
+            rm "$file"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Build independent live Recovery test with isolated browser records
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/daily-v3-unopened-replacement-browser-20261207.mjs').read_text()
+          changes={
+            "const origin='http://127.0.0.1:'+server.address().port;":"const origin='https://glojournal-cmyk.github.io';",
+            'for(const engine of [chromium,webkit])':'for(const engine of [webkit])',
+            "viewport:{width:1194,height:834},hasTouch:true":"viewport:process.env.ORIENTATION==='portrait'?{width:834,height:1194}:{width:1194,height:834},hasTouch:true,isMobile:true",
+            "let page=await context.newPage(),errors=[];":"""await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+          if(process.env.STALL==='yes') await context.addInitScript(()=>{
+            const original=IDBDatabase.prototype.transaction;
+            IDBDatabase.prototype.transaction=function(names,mode,...args){
+              if(this.name==='lux-scholar-answer-evidence-v1'&&mode==='readwrite')
+                return {objectStore:()=>({get:()=>({})}),abort(){}};
+              return original.call(this,names,mode,...args);
+            };
+          });
+          let page=await context.newPage(),errors=[];"""
+          }
+          for old,new in changes.items():
+            assert old in s,old
+            s=s.replace(old,new)
+          s=s.replace(".click()",".tap()")
+          s=s.replace("submitted++;", "submitted++; console.log('RECOVERY_SUBMITTED',JSON.stringify({task:task.id,index:i+1,slot:q.slotId||q.questionId}));")
+          old="await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});"
+          new="""try{await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});}
+                 catch(error){
+                   console.log('RECOVERY_FEEDBACK_DIAGNOSTIC',JSON.stringify(await page.evaluate(({date,id,slot})=>{
+                    const entries=(window.__luxStore.getState().formalAttemptLog||[]).filter(e=>e.recoveryFor===date&&e.dailyTaskId===id);
+                    return {expectedSlot:slot,saved:entries.filter(e=>(e.slotId||e.questionId)===slot).map(e=>({slot:e.slotId||e.questionId,correct:e.correct})),count:entries.length,currentSlot:document.querySelector('[data-question-id]')?.dataset.slotId,status:[...document.querySelectorAll('[role=status],[role=alert]')].map(e=>e.textContent),buttons:[...document.querySelectorAll('.lux-practice-view button')].map(b=>({text:b.textContent,disabled:b.disabled}))};
+                   },{date,id:task.id,slot:q.slotId||q.questionId})));
+                   await page.screenshot({path:'recovery-feedback-failure.png',fullPage:true}).catch(()=>{});
+                   throw error;
+                 }"""
+          assert old in s
+          s=s.replace(old,new)
+          s=s.replace("let page=await context.newPage(),errors=[];", """await context.addInitScript(()=>{
+            window.__qaTouchEvents=[];
+            for(const type of ['touchstart','touchend','touchcancel','pointerdown','pointerup','pointercancel','click','submit','focusin','focusout'])document.addEventListener(type,e=>{
+              window.__qaTouchEvents.push({type,target:e.target?.tagName,text:e.target?.tagName==='BUTTON'?e.target.textContent.slice(0,60):'',prevented:e.defaultPrevented,slot:document.querySelector('[data-question-id]')?.dataset.slotId,scrollY:window.scrollY});
+              if(window.__qaTouchEvents.length>80)window.__qaTouchEvents.shift();
+            },true);
+          });
+          let page=await context.newPage(),errors=[];""")
+          s=s.replace("await page.getByRole('button',{name:'Check answer',exact:true}).tap();", """const submitButton=page.getByRole('button',{name:'Check answer',exact:true});
+               await submitButton.scrollIntoViewIfNeeded();
+               await page.evaluate(()=>{window.__qaTouchEvents=[]});
+               console.log('PRE_TAP',JSON.stringify(await submitButton.evaluate(b=>{const r=b.getBoundingClientRect();return {slot:document.querySelector('[data-question-id]')?.dataset.slotId,active:document.activeElement?.tagName,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.tagName,viewport:window.visualViewport?.height,scrollY:window.scrollY}})));
+               await submitButton.tap();""")
+          s=s.replace("await page.screenshot({path:'recovery-feedback-failure.png',fullPage:true})", "console.log('TOUCH_EVENT_TRACE',JSON.stringify(await page.evaluate(()=>window.__qaTouchEvents))); await page.screenshot({path:'recovery-feedback-failure.png',fullPage:true})")
+          Path('tests/pr387-live-recovery-temp.mjs').write_text(s)
+          PY
+      - name: Complete all eleven Recovery tasks, reopen and verify dated credit
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+          STALL: ${{ matrix.stall }}
+        run: node tests/pr387-live-recovery-temp.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: recovery-feedback-${{ matrix.orientation }}
+          path: recovery-feedback-failure.png
+          if-no-files-found: ignore
