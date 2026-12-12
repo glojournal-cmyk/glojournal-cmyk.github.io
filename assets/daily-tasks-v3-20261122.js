@@ -2,6 +2,7 @@
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
+import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
 import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
 import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
@@ -96,7 +97,7 @@ export function v3ScopedQuestionEvidence(state,task,day){
   // A blocked/stale/partially restored card must never credit tagged replay
   // answers, even if its old approvedQuestionIds survived a partial save.
   const none={attempts:0,correct:0,completed:false};
-  if(task?.approvedSlotVersion!=null)return ordinaryDailySlotEvidence(state,task,day);
+  if(task?.approvedSlotVersion!=null||task?.approvedReviewSlotVersion===1)return ordinaryDailySlotEvidence(state,task,day);
   const ids=task?.approvedQuestionIds,concepts=task?.approvedConceptByQuestion||{};
   if(!task||task.supplyBlocked===true||task.dailyV3!==true||
      task.planDate!==day||Number(task.assignedYear)!==9||
@@ -345,7 +346,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -578,6 +579,15 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       if(candidate.eligible)plan[index]=candidate.task;
       // Legacy unapproved/unavailable topics remain on their existing route.
       // This opt-in pilot is not approval of those banks.
+    }
+  }
+  // Explicit review pilot only; Home does not opt in until Recovery and browser QA.
+  if(productionManifest&&reviewSlotPilot===true&&recoveryReservations?.ready===true){
+    for(const id of ['due-review','weakness-review']){
+      const index=plan.findIndex(t=>t.id===id),task=plan[index];
+      if(task.masteryCheck||Number(task.assignedYear)!==9||!task.assignedTopic)continue;
+      const candidate=prepareReviewSlotCandidate({state,day,taskId:id,subject:task.assignedSubject,topicId:task.assignedTopic,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
+      if(candidate.eligible)plan[index]={...task,...candidate.task};
     }
   }
   // Distinct cards, fixed normal quotas, never copied completion credit.
