@@ -9,16 +9,22 @@ const stop=reason=>({eligible:false,reason});
 const dayOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const topicFor=t=>approvedPracticeRecoveryTopics.find(e=>e.academicQA==='approved'&&e.taughtVerified===true&&e.subject===t.assignedSubject&&e.topicId===t.assignedTopic&&Number(e.year)===Number(t.assignedYear));
 const route=(t,entry,versioned=false)=>'/study/'+entry.subject+'/practise?daily=1&locked=1&year='+entry.year+'&mode=standard&task='+t.id+'&topic='+encodeURIComponent(entry.topicId)+(versioned?'&v3slots=1':'');
-// The obsolete core can seal its four empty startup cards before catalog
-// hydration. That row is not a curriculum assignment. Only this narrowly
-// identified zero-credit shell may be bypassed; all other saved rows freeze.
+// Core AT() creates SIX starter cards, including two undated V1 vocab
+// cards, before curriculum hydration. These can be sealed to today's row.
+// Permit initial issuance only for a genuinely empty retired shell or the
+// exact six-card V1 signature. Never bypass a dated vocabulary assignment.
 const retiredShellIds=new Set(['study-session','year8-long-review','tend-garden','play-game']);
+const coreShellTargets=Object.freeze({'study-session':10,'year8-long-review':15,'tend-garden':1,'play-game':1,'french-vocab':30,'latin-vocab':30});
 const isEmptyStartupShell=(row,day)=>row?.date===day&&Array.isArray(row.tasks)&&
- row.tasks.length>0&&row.tasks.length<=4&&new Set(row.tasks.map(t=>t?.id)).size===row.tasks.length&&
+ row.tasks.length>0&&new Set(row.tasks.map(t=>t?.id)).size===row.tasks.length&&
  Number(row.total)===row.tasks.length&&Number(row.done)===0&&row.complete===false&&
  !row.recoveryFallback&&!row.replacementCreatedAt&&!row.verifiedOriginalCompletionReceipt&&
- row.tasks.every(t=>retiredShellIds.has(t?.id)&&!t.dailyV3&&!t.done&&Number(t.progress)===0&&
- !t.assignedTopic&&!t.approvedSlots&&!t.verifiedCorrectIds);
+ row.tasks.every(t=>!t.dailyV3&&!t.done&&Number(t.progress)===0&&
+ !t.assignedTopic&&!t.approvedSlots&&!t.verifiedCorrectIds)&&
+ (row.tasks.every(t=>retiredShellIds.has(t.id))||
+  (row.tasks.length===6&&row.tasks.every(t=>Object.hasOwn(coreShellTargets,t.id)&&Number(t.target)===coreShellTargets[t.id]&&
+   !t.planDate&&!t.assignedSubject&&!t.assignedYear&&!t.approvedQuestionIds&&!t.languageSplit&&!t.vocabSplit&&
+   (!t.id.endsWith('-vocab')||t.href==='/study/'+t.id.slice(0,-6)+'/practise?daily=1&locked=1&year=8&mode=y8vocab&task='+t.id))));
 const hasSavedAssignment=(state,day)=>state.dailyLog?.[day]!=null&&!isEmptyStartupShell(state.dailyLog[day],day);
 const scope=(task,day)=>{
  const spec=SPECS[task?.id];

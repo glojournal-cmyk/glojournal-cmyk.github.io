@@ -167,3 +167,18 @@ test('only the empty obsolete startup shell may permit first issuance; real, mal
  assert.equal(planned.length,11);assert.equal(planned.reduce((n,t)=>n+t.target,0),175);
  assert.equal(planned.find(t=>t.id===task.id).approvedSlotVersion,1);
 });
+
+test('exact six-card undated V1 core shell permits issuance but vocab evidence and real dated plans do not',()=>{
+ const targets={'study-session':10,'year8-long-review':15,'tend-garden':1,'play-game':1,'french-vocab':30,'latin-vocab':30};
+ const tasks=Object.entries(targets).map(([id,target])=>({id,target,progress:0,done:false,...(id.endsWith('-vocab')?{href:'/study/'+id.slice(0,-6)+'/practise?daily=1&locked=1&year=8&mode=y8vocab&task='+id}:{})}));
+ const shell={date:day,total:6,done:0,complete:false,tasks};
+ const saved={...state,dailyLog:{[day]:shell},daily:tasks};
+ const result=prepare({state:saved,task,day,reservations});
+ assert.equal(result.eligible,true,result.reason);
+ assert.equal(result.task.approvedSlots.length,10);
+ for(const change of [{planDate:day},{progress:1},{target:29},{vocabSplit:true},{approvedQuestionIds:['a']},{href:'/study'}]){
+  const changed={...shell,tasks:tasks.map(x=>x.id==='french-vocab'?{...x,...change}:x)};
+  assert.equal(prepare({state:{...saved,dailyLog:{[day]:changed}},task,day,reservations}).eligible,false);
+ }
+ assert.equal(prepare({state:{...saved,dailyLog:{[day]:{...shell,total:5,tasks:tasks.slice(0,5)}}},task,day,reservations}).eligible,false);
+});
