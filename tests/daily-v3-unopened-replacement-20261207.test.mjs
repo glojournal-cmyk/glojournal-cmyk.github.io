@@ -65,3 +65,27 @@ test('replacement scopes are separately whitelisted, year-correct and do not con
  assert.ok(result.every(t=>!['la-y8-perfect-cues','fr-y8-s06-present-tense'].includes(t.assignedTopic)));
  assert.deepEqual(result.map(t=>t.target),[10,20,15]);
 });
+
+
+test('stalled read-only archive check releases caller without inserting a replacement',async()=>{
+ let finishRead,inserted=0;
+ const live={...state};
+ const store={getState:()=>live,setState:()=>assert.fail('must not expose a plan')};
+ const result=await createUnopenedV3Replacement({store,date,today:()=>today,now:()=>now,verifyArchives:()=>new Promise(resolve=>{finishRead=resolve}),buildLegacy:()=>[],recoveryReservations:()=>input.recoveryReservations,insert:async()=>{inserted++;return true},archiveTimeoutMs:10});
+ assert.equal(result.eligible,false);assert.equal(result.reason,'replacement-storage-unavailable');
+ finishRead(true);await new Promise(resolve=>setTimeout(resolve,5));
+ assert.equal(inserted,0);
+});
+test('stalled replacement transaction aborts, closes connection and never performs a late add',async()=>{
+ const prior=globalThis.indexedDB;
+ let aborted=0,closed=0,added=0,read;
+ const tx={objectStore:()=>({get:()=>read={},add:()=>added++}),abort(){aborted++}};
+ globalThis.indexedDB={open(){const request={result:{transaction:()=>tx,close:()=>closed++}};queueMicrotask(()=>request.onsuccess());return request}};
+ try{
+  const {insertUnopenedV3Replacement}=await import('../assets/daily-ledger-vault-20261023.js?deadline-regression');
+  const row=prepareUnopenedV3Replacement({state:{...state},date,today,now,legacyPlan:[],recoveryReservations:input.recoveryReservations}).row;
+  await assert.rejects(insertUnopenedV3Replacement(row,10),/timed out/);
+  assert.equal(aborted,1);assert.equal(closed,1);
+  read.onsuccess();assert.equal(added,0);
+ }finally{if(prior===undefined)delete globalThis.indexedDB;else globalThis.indexedDB=prior}
+});

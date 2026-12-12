@@ -10,17 +10,29 @@ const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")&&
 const count=t=>t.filter(x=>x.done===true||(Number(x.target)>0&&Number(x.progress)>=Number(x.target))).length;
 const clone=t=>JSON.parse(JSON.stringify(t));
 
-function db(){
+function db(timeoutMs=10000){
  if(opening)return opening;
- opening=new Promise((resolve,reject)=>{
+ let connection;
+ connection=new Promise((resolve,reject)=>{
    if(typeof indexedDB==="undefined")return reject(Error("IndexedDB unavailable"));
    const q=indexedDB.open(DB,1);
-   q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(TABLE))q.result.createObjectStore(TABLE)};
-   q.onsuccess=()=>resolve(q.result);
-   q.onerror=()=>reject(q.error||Error("Unable to open dated records"));
-   q.onblocked=()=>reject(Error("Dated record store blocked"));
- }).catch(e=>{opening=null;throw e});
- return opening;
+   let settled=false;
+   const finish=(error,result)=>{
+     if(settled){if(result)result.close();return}
+     settled=true;clearTimeout(deadline);
+     if(error)reject(error);else resolve(result);
+   };
+   const deadline=setTimeout(()=>finish(Error("Dated record open timed out")),timeoutMs);
+   q.onupgradeneeded=()=>{
+     if(settled){try{q.transaction.abort()}catch{};return}
+     if(!q.result.objectStoreNames.contains(TABLE))q.result.createObjectStore(TABLE);
+   };
+   q.onsuccess=()=>finish(null,q.result);
+   q.onerror=()=>finish(q.error||Error("Unable to open dated records"));
+   q.onblocked=()=>finish(Error("Dated record store blocked"));
+ }).catch(e=>{if(opening===connection)opening=null;throw e});
+ opening=connection;
+ return connection;
 }
 async function all(){
  const d=await db();
@@ -53,23 +65,36 @@ export async function mergeDatedVaultRow(row){
 }
 // Explicit replacement creation is an insert, never a put. The vault owns
 // the atomic check so an older archived original cannot be overwritten.
-export async function insertUnopenedV3Replacement(row){
+export async function insertUnopenedV3Replacement(row,timeoutMs=10000){
  if(!verifiedRow(row)||row.recoveryFallback!==true||!row.replacementCreatedAt||
     row.total!==11||row.done!==0||row.complete!==false||row.tasks.length!==11||
     row.tasks.reduce((n,t)=>n+Number(t.target),0)!==175||
     row.tasks.some(t=>t.dailyV3!==true||t.planDate!==row.date||t.recoveryFallback!==true||t.progress!==0||t.done!==false))
    throw Error('Invalid unopened replacement');
- const d=await db();
+ const connection=db(timeoutMs),d=await connection;
  return new Promise((resolve,reject)=>{
    const tx=d.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
-   const read=table.get(row.date);let inserted=false;
+   const read=table.get(row.date);let inserted=false,expired=false;
+   const finish=(error,result)=>{
+     clearTimeout(deadline);
+     if(error)reject(error);else resolve(result);
+   };
+   const deadline=setTimeout(()=>{
+     expired=true;
+     // Abort the atomic transaction; a later attempt must re-read the dated
+     // row even if the previous commit already completed. Never overwrite.
+     try{tx.abort()}catch{}
+     if(opening===connection)opening=null;
+     d.close();
+     finish(Error('Replacement date save timed out'));
+   },timeoutMs);
    read.onsuccess=()=>{
-     if(read.result!==undefined)return;
+     if(expired||read.result!==undefined)return;
      table.add(clone(row),row.date);inserted=true;
    };
-   tx.oncomplete=()=>resolve(inserted);
-   tx.onerror=()=>reject(tx.error||Error('Cannot save replacement date'));
-   tx.onabort=()=>reject(tx.error||Error('Replacement date save aborted'));
+   tx.oncomplete=()=>finish(null,inserted);
+   tx.onerror=()=>finish(tx.error||Error('Cannot save replacement date'));
+   tx.onabort=()=>finish(tx.error||Error('Replacement date save aborted'));
  });
 }
 function actualRows(s){
