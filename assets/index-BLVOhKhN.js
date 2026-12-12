@@ -1520,6 +1520,7 @@ function compactDailyTasks(daily) {
       ...(task.dailyV3===true&&['y8-standard-a','y8-standard-b','year9-light'].includes(task.id)&&task.approvedSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===(task.id==='year9-light'?15:10)?{
         approvedSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))
       }:{}),
+      ...(task.dailyV3===true&&['weakness-review','due-review'].includes(task.id)&&task.approvedReviewSlotVersion===1&&Array.isArray(task.approvedSlots)&&task.approvedSlots.length===10?{approvedReviewSlotVersion:1,approvedSlots:task.approvedSlots.map(q=>({...q}))}:{}),
       ...(task.dailyV3===true&&Array.isArray(task.approvedQuestionIds)?{
         approvedQuestionIds:task.approvedQuestionIds.slice(0,20).map(String),
         approvedConceptByQuestion:Object.fromEntries(Object.entries(task.approvedConceptByQuestion||{})
