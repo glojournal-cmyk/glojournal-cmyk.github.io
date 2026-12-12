@@ -1,0 +1,59 @@
+name: Live Standard B acceptance on latest release
+on:
+  push:
+    branches: [qa/pr385-live-languages-20261212]
+    paths: ['.github/workflows/live-standard-b-qa.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published runtime
+        run: |
+          set -euo pipefail
+          for path in assets/daily-approved-slot-view-20261206.js assets/science-standard-b-release-20261206.js assets/daily-tasks-v3-20261122.js; do
+            curl -fsSL --retry 2 --max-time 30 "https://glojournal-cmyk.github.io/$path?qa=79a262c651f9fdcd68011a8602d5ba91a29ba3e4" -o /tmp/qa-live.js
+            cmp /tmp/qa-live.js "$path"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Complete real published Standard B with wrong answer and reopen
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+          SCIENCE_BROWSER_SUITE: slots
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/science-standard-b-browser-20261206.mjs').read_text()
+          s=s.replace('const origin="http://127.0.0.1:"+server.address().port;', 'const origin="https://glojournal-cmyk.github.io";')
+          s=s.replace('for(const engine of [chromium,webkit])','for(const engine of [webkit])')
+          s=s.replace('viewport:{width:1024,height:1366},hasTouch:true','viewport:process.env.ORIENTATION==="portrait"?{width:834,height:1194}:{width:1194,height:834},hasTouch:true,isMobile:true')
+          old='const errors=[];let page=await context.newPage();'
+          assert old in s
+          s=s.replace(old,"""await context.route('**/*',r=>{
+           if(!['GET','HEAD'].includes(r.request().method()))return r.abort();
+           if(r.request().url()===origin+'/__science_fixture_seed__')return r.fulfill({contentType:'text/html',body:'<!doctype html><title>Isolated QA fixture</title>'});
+           return r.continue();
+          });
+          const errors=[];let page=await context.newPage();""",1)
+          old='   try{\n    const page=await context.newPage();'
+          assert old in s
+          s=s.replace(old,"""   await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+          try{
+           const page=await context.newPage();""",1)
+          s=s.replace('.click()', '.tap()')
+          Path('tests/live-standard-b-temp.mjs').write_text(s)
+          PY
+          node tests/live-standard-b-temp.mjs
