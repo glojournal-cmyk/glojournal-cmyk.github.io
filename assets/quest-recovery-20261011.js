@@ -10,11 +10,11 @@ import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
-import {readAllBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
+import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
 import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
 import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js';
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
-import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js';
+import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory,retryV3VocabPlanWrite} from './daily-v3-vocab-recovery-ledger-20261206.js';
 import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
 import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
@@ -538,11 +538,11 @@ function mount(){
              const history=reconcileV3VocabRecoveryHistory(input);
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
-             const prepared=await withV3RecoveryWriteLock(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+             const prepared=await retryV3VocabPlanWrite(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
              if(!prepared.eligible){status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;return}
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
              if(score.eligible&&score.exhausted){
-               const extension=await withV3RecoveryWriteLock(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+               const extension=await retryV3VocabPlanWrite(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
                if(!extension.eligible){status.textContent=recoveryHoldMessage(extension.reason);start.disabled=false;return}
              }
              location.assign(vocabRecoveryHref(date,subject));
