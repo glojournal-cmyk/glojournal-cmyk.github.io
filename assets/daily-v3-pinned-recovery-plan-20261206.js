@@ -52,11 +52,11 @@ export function planPinnedV3Recovery({state={},date,today,taskId}={}){
    const c=part.concepts[id];
    if(!first.has(c))first.set(c,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
   }
-  const correct=(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:[...first.values()].filter(Boolean).length;
+  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:[...first.values()].filter(Boolean).length;
   const needed=part.target-correct;
   // Prefer untouched original pins, then new approved concepts in the same topic.
   const priority=new Map(part.ids.map((id,i)=>[id,i]));
-  const pool=entry.concepts.filter(g=>task.approvedReviewSlotVersion!==1||(!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id)||reservedIds.has(g.originalById?.[id])))).map(group=>{
+  const pool=entry.concepts.filter(g=>(task.approvedReviewSlotVersion!==1&&task.approvedLanguageSlotVersion!==1)||(!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id)||reservedIds.has(g.originalById?.[id])))).map(group=>{
    const id=group.ids.find(x=>priority.has(x))||group.ids[0];
    const reserved=first.has(group.conceptId)||reservedConcepts.has(group.conceptId)||group.ids.some(x=>attempted.has(x)||reservedIds.has(x));
    return {questionId:id,conceptId:group.conceptId,subject:part.subject,year:part.year,topicId:part.topicId,attempts:reserved?100000:priority.get(id)??0};
