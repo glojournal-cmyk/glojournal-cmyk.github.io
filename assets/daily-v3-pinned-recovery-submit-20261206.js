@@ -20,7 +20,8 @@ export async function submitPinnedV3Recovery({store,storage,date,today,taskId,su
  if(!q||q.id!==questionId||!(formats.has(q.format)||(state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value))))return fail('not-next-approved-question');
  // Versioned ordinary Daily recovery requires an explicit presentation pin.
  // Legacy callers retain their existing base-question route compatibility.
- const versioned=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.approvedSlotVersion===1;
+ const originalTask=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
+ const versioned=originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1||originalTask?.approvedLanguageSlotVersion===1;
  if((versioned||slotId!==undefined)&&slotId!==(q.slotId||q.id))return fail('not-next-approved-slot');
  if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&
     (!Array.isArray(q.options)||!q.options.includes(answer))))return fail('invalid-answer');
