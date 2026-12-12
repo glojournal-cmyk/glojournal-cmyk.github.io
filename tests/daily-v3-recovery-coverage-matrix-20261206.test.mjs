@@ -526,3 +526,34 @@ test('published Science repeated Daily can open a dated Recovery allocation with
  const done=scoreV3PracticeRecovery(input);assert.equal(done.complete,true);assert.equal(done.progress,10);assert.equal(done.extraSubmitted,5);
  assert.equal(state.xp,7902);assert.equal(state.mp,40);
  });
+
+
+import {reclaimVerifiedDuplicateBackups,KEYS} from '../assets/backup-vault-20261011.js';
+import {retryV3VocabPlanWrite} from '../assets/daily-v3-vocab-recovery-ledger-20261206.js';
+test('quota retry reclaims only exact verified duplicate and reruns allocation under lock',async()=>{
+ const snap={savedAt:'2026-12-12T10:00:00Z',data:JSON.stringify({app:'lux-scholar-garden',state:{xp:7902,daily:[]}})};
+ const distinct={...snap,savedAt:'2026-12-12T11:00:00Z'};
+ const data=new Map([[KEYS[0],JSON.stringify(snap)],[KEYS[1],JSON.stringify(distinct)],['lux-scholar-garden-v1','primary']]);
+ const storage={getItem:k=>data.get(k)??null,removeItem:k=>data.delete(k)};
+ let locked=false,attempts=0;
+ const lock=async action=>{assert.equal(locked,false);locked=true;try{return await action()}finally{locked=false}};
+ const result=await retryV3VocabPlanWrite(()=>{assert.equal(locked,true);return ++attempts===1?{eligible:false,quotaExceeded:true}:{eligible:true}},lock,async()=>{
+  assert.equal(locked,false);
+  return reclaimVerifiedDuplicateBackups({storage,readSnapshot:async()=>snap});
+ });
+ assert.equal(result.eligible,true);assert.equal(attempts,2);
+ assert.equal(data.has(KEYS[0]),false);assert.equal(data.get(KEYS[1]),JSON.stringify(distinct));assert.equal(data.get('lux-scholar-garden-v1'),'primary');
+});
+test('unverified or stalled backup read preserves every local copy and avoids retry',async()=>{
+ const raw=JSON.stringify({data:JSON.stringify({app:'lux-scholar-garden',state:{xp:12,daily:[]}})});
+ const data=new Map([[KEYS[0],raw]]);let release,attempts=0;
+ const storage={getItem:k=>data.get(k)??null,removeItem:k=>data.delete(k)};
+ const failure={eligible:false,quotaExceeded:true};
+ const result=await retryV3VocabPlanWrite(()=>{attempts++;return failure},async fn=>fn(),()=>reclaimVerifiedDuplicateBackups({storage,readSnapshot:()=>new Promise(resolve=>{release=resolve}),timeoutMs:10}));
+ assert.equal(result,failure);assert.equal(attempts,1);
+ release(JSON.parse(raw));await new Promise(resolve=>setTimeout(resolve,5));assert.equal(data.get(KEYS[0]),raw);
+});
+test('non-quota failure does not remove backups or rerun allocation',async()=>{
+ const failure={eligible:false,reason:'vocab-plan-write-failed'};
+ assert.equal(await retryV3VocabPlanWrite(()=>failure,async fn=>fn(),()=>assert.fail('must not reclaim')),failure);
+});
