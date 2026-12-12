@@ -1,0 +1,70 @@
+name: Live Standard A and Year 9 Light acceptance PR 388
+on:
+  push:
+    branches: [qa/pr388-live-daily-20261212]
+    paths: ['.github/workflows/pr388-live-standard-light-qa.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for exact published Daily player
+        run: |
+          set -euo pipefail
+          path=assets/daily-approved-slot-view-20261206.js
+          file=$(mktemp)
+          for n in $(seq 1 90); do
+            if curl --fail --silent --show-error --location --max-time 15 "https://glojournal-cmyk.github.io/$path?qa=63494f175b7b945372fcee76efd491c1f2d6b14d-$n" -o "$file" && cmp -s "$file" "$path"; then
+              echo "LIVE PR388 BYTE MATCH"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Published asset did not match checkout"
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Run live Daily and dated Recovery with isolated test records
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/daily-v3-ordinary-practice-slot-browser-20261207.mjs').read_text()
+          changes={
+            "const origin='http://127.0.0.1:'+server.address().port;":"const origin='https://glojournal-cmyk.github.io';",
+            'for(const engine of [chromium,webkit])':'for(const engine of [webkit])',
+            "viewport:{width:1194,height:834},hasTouch:true":"viewport:process.env.ORIENTATION==='portrait'?{width:834,height:1194}:{width:1194,height:834},hasTouch:true,isMobile:true"
+          }
+          for a,b in changes.items():
+            assert a in s,a
+            s=s.replace(a,b)
+          old="  let page=await context.newPage();"
+          assert old in s
+          s=s.replace(old,"""  await context.route('**/*',r=>{
+            if(!['GET','HEAD'].includes(r.request().method()))return r.abort();
+            if(r.request().url()===origin+'/__ordinary_fixture_seed__')return r.fulfill({contentType:'text/html',body:'<!doctype html><title>Isolated test fixture</title>'});
+            return r.continue();
+          });
+          let page=await context.newPage();""",1)
+          old="    try{\n     const page=await context.newPage();"
+          assert old in s
+          s=s.replace(old,"""    await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
+          try{
+           const page=await context.newPage();""",1)
+          s=s.replace('.click()', '.tap()')
+          Path('tests/pr388-live-standard-light-temp.mjs').write_text(s)
+          PY
+          node tests/pr388-live-standard-light-temp.mjs
