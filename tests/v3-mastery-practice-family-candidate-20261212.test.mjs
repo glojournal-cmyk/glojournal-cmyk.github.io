@@ -284,3 +284,45 @@ test('held Mastery route opens saved real Latin assignment, saves twenty, refuse
  assert.equal(evaluateMasteryPracticeCandidate({...p,journal:state.formalAttemptLog}).assessment.passed,true);
  assert.equal(state.topicStats[topic].masteryV2.stage,'learning');
 });
+
+import {prepareV3PracticeRecovery,scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
+import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
+test('held Latin Mastery recovery restores 12 original + 8 missing, requires five extra, rejects changed bank and leaves academic stage alone',()=>{
+ const topic='la-y8-core-verbs',bank=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8'));
+ const candidate=prepareMasteryDailyPracticeCandidate({state:{today:day},day,heldLatinPilot:true,reservations:{ready:true,ids:new Set(),concepts:new Set()},
+  task:{id:taskId,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:20,progress:0,done:false}});
+ assert.equal(candidate.eligible,true);
+ const task={...candidate.task,progress:12},today='2026-12-13',now=today+'T12:00:00Z';
+ const todayTask={id:'maths-daily',target:10,progress:2,done:false,planDate:today};
+ const journal=candidate.slots.slice(0,12).map(q=>({at:day+'T12:00:00Z',day,dailyTaskId:taskId,mode:'mastery',attemptId:['v3-daily-slot',day,taskId,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:true}));
+ const rewards={xp:123,mp:456,level:7,topicStats:{[topic]:{masteryV2:{stage:'learning'}}}};
+ let state={...rewards,today,daily:[todayTask],dailyLog:{[day]:{date:day,tasks:[task],total:1,done:0,complete:false}},formalAttemptLog:journal};
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
+ const input={state,date:day,today,taskId,storage,now};
+ const prepared=prepareV3PracticeRecovery(input);
+ assert.equal(prepared.eligible,true,prepared.reason);
+ const p=prepared.record.allocation;
+ assert.equal(p.originalCorrect,12);assert.equal(p.remainingCredit,8);assert.equal(p.items.length,13);
+ const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true,links.reason);
+ const search='?'+links.sections[0].href.split('?')[1];
+ assert.equal(pinnedV3RecoverySession({...input,search,subject:'latin',questions:bank.questions}).eligible,true);
+ assert.equal(pinnedV3RecoverySession({...input,search,subject:'latin',questions:bank.questions.map(q=>q.id===candidate.slots[0].questionId?{...q,prompt:q.prompt+' changed'}:q)}).eligible,false);
+ const mark=(q,extra={})=>({at:today+'T12:01:00Z',day:today,dailyTaskId:taskId,recoveryFor:day,mode:'mastery',attemptId:['v3-pinned-recovery',day,taskId,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:true,...extra});
+ const first=p.items[0];
+ for(const extra of [{assisted:true},{hintUsed:undefined},{slotId:'wrong'},{mode:'standard'}]){
+  const score=scoreV3PracticeRecovery({...input,state:{...state,formalAttemptLog:[...journal,mark(first,extra)]}});
+  assert.equal(score.recoveryCorrect,0);
+ }
+ state={...state,formalAttemptLog:[...journal,...p.items.slice(0,8).map(q=>mark(q))]};
+ const incomplete=scoreV3PracticeRecovery({...input,state});
+ assert.equal(incomplete.progress,20);assert.equal(incomplete.complete,false);
+ state={...state,formalAttemptLog:[...journal,...p.items.map(q=>mark(q))]};
+ const score=scoreV3PracticeRecovery({...input,state});
+ assert.equal(score.eligible,true,score.reason);assert.equal(score.complete,true);assert.equal(score.masteryAwarded,false);assert.equal(score.extraSubmitted,5);
+ const history=reconcileV3PracticeRecoveryHistory({state,today,storage});
+ assert.equal(history[day].tasks[0].progress,20);assert.equal(history[day].tasks[0].v3RecoveryOriginalCorrect,12);
+ assert.equal(history[day].tasks[0].v3RecoveryCorrect,8);
+ assert.deepEqual(state.daily,[todayTask]);
+ for(const [k,v] of Object.entries(rewards))assert.deepEqual(state[k],v);
+ assert.equal(scoreV3PracticeRecovery({...input,state,today:'2026-12-15'}).eligible,false);
+});
