@@ -4,6 +4,15 @@
 import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js';
 export const V3_VOCAB_RECOVERY_KEY='lux-v3-vocab-recovery-plans-v1';
 const fail=reason=>({eligible:false,reason,complete:false});
+const quotaFailure=error=>error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED';
+// Reacquire lock and rerun allocation/validation; never replay stale payload.
+export async function retryV3VocabPlanWrite(action,withLock,reclaim){
+ const result=await withLock(action);
+ if(!result?.quotaExceeded)return result;
+ let removed=0;
+ try{removed=await reclaim()}catch{}
+ return removed>0?withLock(action):result;
+}
 const dayOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(a,b)=>dayOk(a)&&dayOk(b)?(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000:NaN;
 const londonDay=at=>{
@@ -124,7 +133,7 @@ export function prepareV3VocabRecovery(input={}){
  const checked=validate(record,input);if(!checked.eligible)return checked;
  const payload=JSON.stringify({...all,[k]:record});
  try{storage.setItem(V3_VOCAB_RECOVERY_KEY,payload);if(storage.getItem(V3_VOCAB_RECOVERY_KEY)!==payload)return fail('vocab-plan-write-not-verified')}
- catch{return fail('vocab-plan-write-failed')}
+ catch(error){return {...fail('vocab-plan-write-failed'),quotaExceeded:quotaFailure(error)}}
  return checked;
 }
 export function scoreV3VocabRecovery(input={}){
@@ -211,6 +220,6 @@ export function extendV3VocabRecovery(input={}){
  if(!checked.eligible)return checked;
  const payload=JSON.stringify({...all,[key(date,subject)]:next});
  try{storage.setItem(V3_VOCAB_RECOVERY_KEY,payload);if(storage.getItem(V3_VOCAB_RECOVERY_KEY)!==payload)return fail('vocab-retry-write-not-verified')}
- catch{return fail('vocab-retry-write-failed')}
+ catch(error){return {...fail('vocab-retry-write-failed'),quotaExceeded:quotaFailure(error)}}
  return {...checked,added:additions.length};
 }
