@@ -1,0 +1,1309 @@
+{
+  "date": "2026-12-12",
+  "reviewer": "ChatGPT third-pass adversarial review; not a different human or model",
+  "sourceReopened": "All three actual PPTX files, leisure slides 2–23, dictation slides 1–34 and English recall slides 35–83; objectives slide 1",
+  "findings": [
+    "88 conjugation keys and 54 recall keys remain linguistically correct.",
+    "Teacher's 47 base expressions expanded into 54 gender/relative-pronoun recall items; deliberate repetition of activities across four tenses is mandated by cover work.",
+    "Previous marker accepted explicitly wrong accent additions (Je joué, tricotér). Scoped opt-in now rejects additions/substitutions while preserving omitted accents and the rest of the app.",
+    "Added l’un des plus, l’une des plus, Ça me plait; previous weekend variant retained.",
+    "Clarified all 54 target-expression prompts; narrowed ambiguous clues including bisous and pendant. Teacher's advice about pour is restricted to this recall exercise, not presented as a universal grammar prohibition."
+  ],
+  "limitations": [
+    "Not strict audio dictation; omitted accents still earn credit under the existing policy. A separate external reviewer has not reviewed the bank.",
+    "No inference from the essay notice or the Unit 2 objectives beyond the teacher's detailed materials."
+  ],
+  "counts": {
+    "reviewed": 142,
+    "dictationPromptsRevised": 54,
+    "acceptedVariantsAdded": 3,
+    "positive": 1928,
+    "negative": 1568,
+    "nonOptInScopeChecks": 3496,
+    "failures": 0
+  },
+  "rows": [
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais de la balançoire."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait de la balançoire."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire de la balançoire."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai de la balançoire."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je joue au rugby."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai joué au rugby."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais jouer au rugby."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je jouerai au rugby."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je joue au hockey."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai joué au hockey."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais jouer au hockey."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je jouerai au hockey."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je joue au tennis."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai joué au tennis."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais jouer au tennis."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026",
+      "prompt": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je jouerai au tennis."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026",
+      "prompt": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je joue sur l’ordinateur."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026",
+      "prompt": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai joué sur l’ordinateur."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026",
+      "prompt": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais jouer sur l’ordinateur."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026",
+      "prompt": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je jouerai sur l’ordinateur."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026",
+      "prompt": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je joue de la guitare."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026",
+      "prompt": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai joué de la guitare."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026",
+      "prompt": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais jouer de la guitare."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026",
+      "prompt": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je jouerai de la guitare."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026",
+      "prompt": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je joue du piano."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026",
+      "prompt": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai joué du piano."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026",
+      "prompt": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais jouer du piano."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026",
+      "prompt": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je jouerai du piano."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026",
+      "prompt": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais du ski nautique."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026",
+      "prompt": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait du ski nautique."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026",
+      "prompt": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire du ski nautique."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026",
+      "prompt": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai du ski nautique."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais de l’équitation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait de l’équitation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire de l’équitation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai de l’équitation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais de la natation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait de la natation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire de la natation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai de la natation."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais de la photographie."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait de la photographie."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire de la photographie."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai de la photographie."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026",
+      "prompt": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais du théâtre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026",
+      "prompt": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait du théâtre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026",
+      "prompt": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire du théâtre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026",
+      "prompt": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai du théâtre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026",
+      "prompt": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais des courses."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026",
+      "prompt": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait des courses."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026",
+      "prompt": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire des courses."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026",
+      "prompt": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai des courses."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais de la chute libre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait de la chute libre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire de la chute libre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026",
+      "prompt": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai de la chute libre."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais de l’escalade."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait de l’escalade."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire de l’escalade."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026",
+      "prompt": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai de l’escalade."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026",
+      "prompt": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je regarde un film."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026",
+      "prompt": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai regardé un film."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026",
+      "prompt": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais regarder un film."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026",
+      "prompt": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je regarderai un film."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026",
+      "prompt": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je m’amuse."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026",
+      "prompt": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé) (female speaker).",
+      "accepted": [
+        "Je me suis amusée."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026",
+      "prompt": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais m’amuser."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026",
+      "prompt": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je m’amuserai."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026",
+      "prompt": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je danse."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026",
+      "prompt": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai dansé."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026",
+      "prompt": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais danser."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026",
+      "prompt": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je danserai."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026",
+      "prompt": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je rêve."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026",
+      "prompt": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai rêvé."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026",
+      "prompt": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais rêver."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026",
+      "prompt": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je rêverai."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026",
+      "prompt": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je me repose."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026",
+      "prompt": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé) (female speaker).",
+      "accepted": [
+        "Je me suis reposée."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026",
+      "prompt": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais me reposer."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026",
+      "prompt": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je me reposerai."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026",
+      "prompt": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je tricote."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026",
+      "prompt": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai tricoté."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026",
+      "prompt": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais tricoter."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026",
+      "prompt": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je tricoterai."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-1",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026",
+      "prompt": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+      "accepted": [
+        "Je fais des bêtises."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-2",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026",
+      "prompt": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+      "accepted": [
+        "J’ai fait des bêtises."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-3",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026",
+      "prompt": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+      "accepted": [
+        "Je vais faire des bêtises."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-4",
+      "source": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026",
+      "prompt": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+      "accepted": [
+        "Je ferai des bêtises."
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-1",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 1",
+      "prompt": "Recall the teacher’s target expression — write in French: Dear (masculine singular letter greeting; c…, four letters).",
+      "accepted": [
+        "cher"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-2",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 1",
+      "prompt": "Recall the teacher’s target expression — write in French: Dear (feminine singular letter greeting; c…, five letters).",
+      "accepted": [
+        "chère"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-3",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 2",
+      "prompt": "Recall the teacher’s target expression — write in French: I am fine (teacher’s three-word expression: J… v… b…).",
+      "accepted": [
+        "Je vais bien"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-4",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 3",
+      "prompt": "Recall the teacher’s target expression — write in French: Last month.",
+      "accepted": [
+        "le mois dernier"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-5",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 4",
+      "prompt": "Recall the teacher’s target expression — write in French: Last year.",
+      "accepted": [
+        "l’année dernière"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-6",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 5",
+      "prompt": "Recall the teacher’s target expression — write in French: Last week.",
+      "accepted": [
+        "la semaine dernière"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-7",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 6",
+      "prompt": "Recall the teacher’s target expression — write in French: Last weekend.",
+      "accepted": [
+        "le week-end dernier",
+        "le weekend dernier"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-8",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 7",
+      "prompt": "Recall the teacher’s target expression — write in French: My family.",
+      "accepted": [
+        "ma famille"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-9",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 8",
+      "prompt": "Recall the teacher’s target expression — write in French: Which is (relative clause with a noun as its antecedent; q… e…).",
+      "accepted": [
+        "qui est"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-10",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 8",
+      "prompt": "Recall the teacher’s target expression — write in French: Which is (relative clause referring to a whole preceding idea; c… q… e…).",
+      "accepted": [
+        "ce qui est"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-11",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 9",
+      "prompt": "Recall the teacher’s target expression — write in French: Situated (masculine singular; s…).",
+      "accepted": [
+        "situé"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-12",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 10",
+      "prompt": "Recall the teacher’s target expression — write in French: It was (use c’ + imperfect of être).",
+      "accepted": [
+        "c’était"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-13",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 11",
+      "prompt": "Recall the teacher’s target expression — write in French: A journey (the teacher’s expression: un v…).",
+      "accepted": [
+        "un voyage"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-14",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 12",
+      "prompt": "Recall the teacher’s target expression — write in French: To travel (v…).",
+      "accepted": [
+        "voyager"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-15",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 13",
+      "prompt": "Recall the teacher’s target expression — write in French: During which (masculine singular).",
+      "accepted": [
+        "pendant lequel"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-16",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 14",
+      "prompt": "Recall the teacher’s target expression — write in French: Rather / quite (one word beginning pl-, not ‘earlier’).",
+      "accepted": [
+        "plutôt"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-17",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 15",
+      "prompt": "Recall the teacher’s target expression — write in French: To be bored (reflexive verb, s’e…).",
+      "accepted": [
+        "s’ennuyer"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-18",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 16",
+      "prompt": "Recall the teacher’s target expression — write in French: Even if (m… s…).",
+      "accepted": [
+        "même si"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-19",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 17",
+      "prompt": "Recall the teacher’s target expression — write in French: Annoying (masculine singular; emb-).",
+      "accepted": [
+        "embêtant"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-20",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 17",
+      "prompt": "Recall the teacher’s target expression — write in French: Annoying (feminine singular; emb-).",
+      "accepted": [
+        "embêtante"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-21",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 18",
+      "prompt": "Recall the teacher’s target expression — write in French: A little (u… p…).",
+      "accepted": [
+        "un peu"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-22",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 19",
+      "prompt": "Recall the teacher’s target expression — write in French: The scenery (l… p…).",
+      "accepted": [
+        "le paysage"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-23",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 20",
+      "prompt": "Recall the teacher’s target expression — write in French: To knit (infinitive beginning t…).",
+      "accepted": [
+        "tricoter"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-24",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 21",
+      "prompt": "Recall the teacher’s target expression — write in French: Old-fashioned (masculine singular; dé-).",
+      "accepted": [
+        "démodé"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-25",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 22",
+      "prompt": "Recall the teacher’s target expression — write in French: Boring to death (masculine singular; e… à m…).",
+      "accepted": [
+        "ennuyeux à mourir"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-26",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 23",
+      "prompt": "Recall the teacher’s target expression — write in French: Nevertheless (word beginning né-).",
+      "accepted": [
+        "néanmoins"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-27",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 24",
+      "prompt": "Recall the teacher’s target expression — write in French: There are a lot of things to see and do (use il y a, beaucoup de and choses; include both activities).",
+      "accepted": [
+        "Il y a beaucoup de choses à voir et à faire"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-28",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 25",
+      "prompt": "Recall the teacher’s target expression — write in French: Unmissable / a must-see (adjective beginning in-).",
+      "accepted": [
+        "incontournable"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-29",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 26",
+      "prompt": "Recall the teacher’s target expression — write in French: Impressive (feminine singular; i…).",
+      "accepted": [
+        "impressionnante"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-30",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 27",
+      "prompt": "Recall the teacher’s target expression — write in French: One of the most … (masculine; use des plus; no following adjective or noun).",
+      "accepted": [
+        "un des plus",
+        "l’un des plus"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-31",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 27",
+      "prompt": "Recall the teacher’s target expression — write in French: One of the most … (feminine; use des plus; no following adjective or noun).",
+      "accepted": [
+        "une des plus",
+        "l’une des plus"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-32",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 28",
+      "prompt": "Recall the teacher’s target expression — write in French: Furthermore / also (two-word expression beginning de).",
+      "accepted": [
+        "de plus"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-33",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 29",
+      "prompt": "Recall the teacher’s target expression — write in French: Next to which (feminine singular).",
+      "accepted": [
+        "à côté de laquelle"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-34",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 29",
+      "prompt": "Recall the teacher’s target expression — write in French: Next to which (masculine singular).",
+      "accepted": [
+        "à côté duquel"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-35",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 29",
+      "prompt": "Recall the teacher’s target expression — write in French: Next to which (masculine plural).",
+      "accepted": [
+        "à côté desquels"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-36",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 29",
+      "prompt": "Recall the teacher’s target expression — write in French: Next to which (feminine plural).",
+      "accepted": [
+        "à côté desquelles"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-37",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 30",
+      "prompt": "Recall the teacher’s target expression — write in French: Beautiful / handsome (masculine singular, standalone; b…).",
+      "accepted": [
+        "beau"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-38",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 30",
+      "prompt": "Recall the teacher’s target expression — write in French: Beautiful (feminine singular; b…).",
+      "accepted": [
+        "belle"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-39",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 31",
+      "prompt": "Recall the teacher’s target expression — write in French: That I did not like (relative clause with aimer; refers to a masculine singular noun).",
+      "accepted": [
+        "que je n’ai pas aimé"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-40",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 32",
+      "prompt": "Recall the teacher’s target expression — write in French: Friendly / nice (sy-).",
+      "accepted": [
+        "sympathique"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-41",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: During / for a duration (use the teacher’s word beginning p…, seven letters).",
+      "accepted": [
+        "pendant"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-42",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: Fabulous (masculine singular; f…).",
+      "accepted": [
+        "fabuleux"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-43",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: I like to feel the warm sand under my feet (use aimer, sentir and chaud).",
+      "accepted": [
+        "J’aime sentir le sable chaud sous mes pieds"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-44",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: It rained (passé composé of pleuvoir).",
+      "accepted": [
+        "Il a plu"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-45",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: I like it (use ça as the subject and the verb plaire).",
+      "accepted": [
+        "Ça me plaît",
+        "Ça me plait"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-46",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: I hope (use espérer; do not add an infinitive).",
+      "accepted": [
+        "J’espère"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-47",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: To pay a visit to someone (use rendre; end with the preposition).",
+      "accepted": [
+        "rendre visite à"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-48",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 33",
+      "prompt": "Recall the teacher’s target expression — write in French: It is snowing / it snows.",
+      "accepted": [
+        "Il neige"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-49",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 34",
+      "prompt": "Recall the teacher’s target expression — write in French: We will go (simple future of aller).",
+      "accepted": [
+        "Nous irons"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-50",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 34",
+      "prompt": "Recall the teacher’s target expression — write in French: I like to feel the cold wind in my hair (use aimer, sentir and froid).",
+      "accepted": [
+        "J’aime sentir le vent froid dans mes cheveux"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-51",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 34",
+      "prompt": "Recall the teacher’s target expression — write in French: It is going to be great (use ça and génial).",
+      "accepted": [
+        "Ça va être génial"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-52",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 34",
+      "prompt": "Recall the teacher’s target expression — write in French: I can’t wait (three-word expression beginning il me; do not add de or an infinitive).",
+      "accepted": [
+        "Il me tarde"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-53",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 34",
+      "prompt": "Recall the teacher’s target expression — write in French: Kisses (informal sign-off; b…, six letters).",
+      "accepted": [
+        "bisous"
+      ],
+      "result": "PASS after third-pass changes"
+    },
+    {
+      "id": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-54",
+      "source": "Vocabulaire de la dictée (2).pptx, slide 34",
+      "prompt": "Recall the teacher’s target expression — write in French: See you soon (à b…, seven letters after à).",
+      "accepted": [
+        "à bientôt"
+      ],
+      "result": "PASS after third-pass changes"
+    }
+  ]
+}
