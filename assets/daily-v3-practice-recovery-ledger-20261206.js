@@ -1,7 +1,7 @@
 import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js';
 // Immutable non-pinned V3 Recovery plan, independent first-mark evidence,
 // and dated completion. Never awards mastery, XP, MP or today's credit.
-import {approvedPracticeRecoveryTopics,planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
+import {approvedPracticeRecoveryTopics,planV3PracticeRecovery,practiceRecoveryTopic,blockedPracticeFamilies} from './daily-v3-practice-recovery-plan-20261206.js';
 import {allocateApprovedSlots} from './approved-repetition-20261206.js';
 import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js';
 import {V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
@@ -29,7 +29,8 @@ function validate(record,{state={},date,today,taskId}){
   const proof=evaluateV3PracticeRecovery({state:originalState,date,today,taskId,approvedTopics:approvedPracticeRecoveryTopics});
   if(!proof.eligible)return fail(proof.reason);
   const task=state.dailyLog[date].tasks.find(t=>t.id===taskId),p=record.allocation;
-  const topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===task.assignedTopic&&t.subject===task.assignedSubject&&Number(t.year)===Number(task.assignedYear));
+  const topic=practiceRecoveryTopic(task,date);
+  if(!topic)return fail('unapproved-topic');
   const mode=new URL(task.href,'https://local.invalid').searchParams.get('mode');
   if(record.href!==task.href||!p||p.date!==date||p.today!==record.createdOn||p.taskId!==taskId||p.subject!==topic.subject||p.year!==Number(topic.year)||p.topicId!==topic.topicId||
     p.mode!==mode||p.target!==Number(task.target)||p.originalCorrect!==proof.originalCorrect||p.remainingCredit!==p.target-proof.originalCorrect||p.extraItems!==5||
@@ -92,7 +93,7 @@ export function scoreV3PracticeRecovery(input={}){
  if(![1,2].includes(age(today,date)))return fail('outside-window');
  const all=read(storage);if(!all)return fail('practice-plan-storage-unavailable');
  const checked=validate(all[key(date,taskId)],input);if(!checked.eligible)return checked;
- const record=checked.record,p=record.allocation,topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===p.topicId&&t.subject===p.subject&&Number(t.year)===p.year);
+ const record=checked.record,p=record.allocation,topic=practiceRecoveryTopic(state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId),date);
  try{
   if(academicRecoveryReservationConflict(p.items,reservedAcademicRecoveryItems({storage,date,today,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))
    return fail('conflicting-recovery-reservation');
@@ -101,6 +102,17 @@ export function scoreV3PracticeRecovery(input={}){
  const slotOf=q=>q.slotId||q.questionId;
  const pins=new Map(p.items.map(q=>[slotOf(q),q]));
  const first=new Map(),conflicts=new Set();
+ const versionedMastery=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.approvedMasteryPracticeVersion===1;
+ if(versionedMastery){
+  const reservedIds=new Set(),reservedConcepts=new Set();
+  for(const e of state.formalAttemptLog||[]){
+   if(e?.formal!==true||e.repair||!e.dailyTaskId||e.day<date||e.day>today||londonDay(e.at)!==e.day||
+      (e.dailyTaskId===taskId&&(e.recoveryFor===date||e.day===date&&!e.recoveryFor)))continue;
+   reservedIds.add(baseId(e.questionId));if(e.conceptId)reservedConcepts.add(e.conceptId);
+  }
+  const held=blockedPracticeFamilies(topic,reservedIds,reservedConcepts);
+  for(const g of topic.concepts)if(held.has(g.sessionFamily||g.conceptId))conflicts.add(g.conceptId);
+ }
  for(const e of state.formalAttemptLog||[]){
   if(e?.formal!==true||e.repair===true||e.subject!==p.subject||e.topicId!==p.topicId||Number(e.year)!==p.year||
    ![1,2].includes(age(e.day,date))||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
@@ -112,7 +124,7 @@ export function scoreV3PracticeRecovery(input={}){
   if(!q||q.questionId!==baseId(e.questionId)||q.conceptId!==c||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.mode!==p.mode||typeof e.correct!=='boolean'||!e.attemptId||
     (p.originalSlotVersion===1&&(e.slotId!==slot||e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))||
     Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
-  const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
+  const independent=versionedMastery?e.assisted===false&&e.hintUsed===false&&e.scaffolded===false:e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
   const prior=first.get(slot);
   if(!prior||mark.time<prior.time)first.set(slot,mark);
@@ -162,7 +174,7 @@ export function extendV3PracticeRecovery(input={}){
  try{reserved=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})}
  catch{return fail('practice-plan-reservation-unavailable')}
  const record=score.record,p=record.allocation;
- const topic=approvedPracticeRecoveryTopics.find(t=>t.topicId===p.topicId&&t.subject===p.subject&&Number(t.year)===p.year);
+ const topic=practiceRecoveryTopic(state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId),date);
  const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
  const used=new Set(p.items.map(q=>q.conceptId));
  for(const e of state.formalAttemptLog||[]){
@@ -196,7 +208,14 @@ export function extendV3PracticeRecovery(input={}){
   reservedIds.add(baseId(e.questionId));
   const c=byId.get(baseId(e.questionId));if(c)reservedConcepts.add(c);
  }
- const candidates=topic.concepts.filter(g=>!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
+ if(state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.approvedMasteryPracticeVersion===1){
+  for(const t of others)if(!(t.id===taskId&&t.planDate===date)&&!t?.approvedQuestionIds?.length){
+   const a=topic.reservationEntries?.find(e=>e.topicId===t?.assignedTopic);
+   for(const g of a?.concepts||[])reservedConcepts.add(g.conceptId);
+  }
+ }
+ const blockedFamilies=blockedPracticeFamilies(topic,reservedIds,reservedConcepts);
+ const candidates=topic.concepts.filter(g=>!blockedFamilies.has(g.sessionFamily||g.conceptId)&&!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
   questionId:g.ids[0],conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,
   attempts:(used.has(g.conceptId)?100000:0)+(counts.get(g.ids[0])||0)
  }));
