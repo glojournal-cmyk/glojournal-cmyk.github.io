@@ -1,4 +1,4 @@
-import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate} from './v3-languages-slot-candidate-20261212.js';
+import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
@@ -395,6 +395,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
+  if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
       !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
