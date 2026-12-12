@@ -1,0 +1,53 @@
+name: Independent live iPad QA for PR 382
+on:
+  push:
+    branches: [qa/pr382-live-ipad-20261212]
+permissions:
+  contents: read
+jobs:
+  live-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public deployment bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in assets/durable-study-evidence-20261018.js assets/first-answer-worker-20261212.js assets/recovery-first-answer-backup-20261206.js study/maths/higher-practice/practice.js; do
+            file=$(mktemp)
+            curl --fail --silent --show-error --location --retry 2 --max-time 30 "https://glojournal-cmyk.github.io/$path?qa=33afaec267d7859941faf6dbb0da73d3fe071c6c" -o "$file"
+            cmp "$file" "$path"
+            echo "LIVE BYTE MATCH: $path"
+            rm "$file"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Build isolated live touch regression from existing Maths assertions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/higher-maths-daily-credit.mjs').read_text()
+          changes={
+            "const {chromium}=createRequire(import.meta.url)('playwright');":"const {webkit}=createRequire(import.meta.url)('playwright');",
+            'await chromium.launch':'await webkit.launch',
+            "const url='http://127.0.0.1:8765';":"const url='https://glojournal-cmyk.github.io';",
+            "const context=await browser.newContext({timezoneId:'Europe/London'});":"const portrait=process.env.ORIENTATION==='portrait'; const context=await browser.newContext({timezoneId:'Europe/London',viewport:portrait?{width:768,height:1024}:{width:1024,height:768},hasTouch:true,isMobile:true,serviceWorkers:'block'}); await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());",
+            'page.setDefaultTimeout(16000)':'page.setDefaultTimeout(40000)',
+            'for(const goal of [8,9,10])':'for(const goal of [10])'
+          }
+          for old,new in changes.items():
+            assert old in s,old
+            s=s.replace(old,new)
+          s=s.replace('.click()', '.tap()')
+          Path('tests/pr382-live-ipad-qa-temp.mjs').write_text(s)
+          PY
+      - name: iPad WebKit landscape and portrait touch with stalled main-thread writes
+        run: |
+          ORIENTATION=landscape node tests/pr382-live-ipad-qa-temp.mjs
+          ORIENTATION=portrait node tests/pr382-live-ipad-qa-temp.mjs
