@@ -1,0 +1,28 @@
+name: Live ordinary Mastery A and B acceptance
+on:
+  push:
+    branches: [qa/pr385-live-languages-20261212]
+    paths: ['.github/workflows/live-mastery-qa.yml','tests/qa-live-mastery-20261212.mjs']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Complete both live Home-issued Mastery tasks
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+        run: node tests/qa-live-mastery-20261212.mjs
