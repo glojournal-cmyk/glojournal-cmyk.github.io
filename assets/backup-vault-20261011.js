@@ -108,6 +108,26 @@ export async function hasDatedBackupTrace(date,trace){
  }
  return false;
 }
+// Only reclaim exact verified backup duplicates, never unique snapshots.
+export async function reclaimVerifiedDuplicateBackups({storage=globalThis.localStorage,readSnapshot=read,timeoutMs=3500}={}){
+ let removed=0;
+ for(const key of KEYS){
+  let timer;
+  try{
+   const raw=storage.getItem(key);
+   if(raw===null)continue;
+   const local=JSON.parse(raw);
+   if(!validSnapshot(local))continue;
+   const archived=await Promise.race([Promise.resolve().then(()=>readSnapshot(key)),new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error('Backup verification timed out')),timeoutMs);
+   })]);
+   if(validSnapshot(archived)&&JSON.stringify(archived)===JSON.stringify(local)&&storage.getItem(key)===raw){
+    storage.removeItem(key);removed++;
+   }
+  }catch{}finally{clearTimeout(timer)}
+ }
+ return removed;
+}
 export async function readAllBackups(){
  const output={};
  for(const key of KEYS)output[key]=await readBackup(key);
