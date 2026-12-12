@@ -1,3 +1,4 @@
+import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
 import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
@@ -44,6 +45,16 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  const language=taskId==='languages-standard';
  if(!language&&(!['y8-standard-b','due-review','weakness-review'].includes(taskId)||Number(task.assignedYear)!==9))return stop('unsupported-task');
  if(Number(task.target)!==10)return stop('invalid-target');
+ if(task.approvedLanguageSlotVersion!==undefined){
+  const sections=resolveLanguagesSlotTask(task,date);
+  if(!sections||!language)return stop('invalid-original-language-assignment');
+  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&actualDay(e.at)===date&&
+   (e.dailyTaskId!==taskId||(e.mode==='standard'&&typeof e.assisted==='boolean'&&typeof e.hintUsed==='boolean'&&typeof e.scaffolded==='boolean')));
+  const proofs=Object.fromEntries(['latin','french'].map(s=>[s,scoreApprovedDailySlots({...sections[s],journal})]));
+  const originalCorrect=proofs.latin.correct+proofs.french.correct;
+  if(!proofs.latin.valid||!proofs.french.valid||Number(task.progress)!==originalCorrect)return stop('historical-language-evidence-mismatch');
+  return {eligible:true,reason:'language-presentation-evidence-only',originalCorrect,originalBySubject:{latin:proofs.latin.correct,french:proofs.french.correct},recoveryCorrect:0,complete:originalCorrect===10,remaining:10-originalCorrect};
+ }
  if(task.approvedReviewSlotVersion!==undefined){
   const p=resolveReviewSlotCandidate(task,date);
   if(!p)return stop('invalid-original-review-assignment');
