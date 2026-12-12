@@ -10,6 +10,7 @@ on:
       - 'assets/index-BLVOhKhN.js'
       - 'study/languages/standard/index.html'
       - 'tests/v3-languages-slot-candidate-20261212.test.mjs'
+      - 'tests/v3-languages-player-browser-20261212.mjs'
       - '.github/workflows/v3-languages-player-integration-20261212.yml'
   workflow_dispatch:
 permissions:
@@ -24,3 +25,17 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/v3-languages-slot-candidate-20261212.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: node tests/v3-languages-player-browser-20261212.mjs
