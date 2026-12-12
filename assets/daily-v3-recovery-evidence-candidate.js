@@ -1,3 +1,4 @@
+import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
 import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
@@ -43,6 +44,15 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  const language=taskId==='languages-standard';
  if(!language&&(!['y8-standard-b','due-review','weakness-review'].includes(taskId)||Number(task.assignedYear)!==9))return stop('unsupported-task');
  if(Number(task.target)!==10)return stop('invalid-target');
+ if(task.approvedReviewSlotVersion!==undefined){
+  const p=resolveReviewSlotCandidate(task,date);
+  if(!p)return stop('invalid-original-review-assignment');
+  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&actualDay(e.at)===date&&
+    (e.dailyTaskId!==taskId||(e.mode===p.mode&&typeof e.assisted==='boolean'&&typeof e.hintUsed==='boolean'&&typeof e.scaffolded==='boolean')));
+  const proof=scoreApprovedDailySlots({...p,journal});
+  if(!proof.valid||Number(task.progress)!==proof.correct||Boolean(task.done)!==proof.completed)return stop('historical-evidence-mismatch');
+  return {eligible:true,reason:'review-presentation-evidence-only',originalCorrect:proof.correct,recoveryCorrect:0,complete:proof.completed,remaining:10-proof.correct};
+ }
  if(task.approvedSlotVersion!==undefined){
   const slotProof=originalOrdinarySlotProof({state,date,task,manifest});
   if(!slotProof)return stop('invalid-original-slot-evidence');
