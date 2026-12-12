@@ -118,3 +118,21 @@ test('review Recovery preserves six legitimate repetitions of one concept and co
  const forged={...state,dailyLog:{[day]:{date:day,tasks:[{...t,progress:7}]}}};
  assert.equal(scorePinnedV3Recovery({...input,state:forged}).eligible,false);
 });
+
+import {buildDailyV3,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+test('fresh pilot assigns genuine single due item even when legacy planner has no Year 9 due task',()=>{
+ const oldTask={id:'due-review',planDate:previous,assignedYear:8,progress:0};
+ const state={today:day,daily:[oldTask],dailyLog:{},formalAttemptLog:[],reviews:{[qid]:{due:day}}};
+ const options={reviewSlotPilot:true,recoveryReservations:{ready:true,ids:new Set(),concepts:new Set(),vocab:new Set()}};
+ const plan=buildDailyV3(state,[],V3_APPROVED,options);
+ const task=plan.find(t=>t.id==='due-review');
+ assert.equal(task.approvedReviewSlotVersion,1);
+ assert.equal(task.assignedYear,9);assert.equal(task.target,10);
+ assert.equal(new Set(task.approvedSlots.map(q=>q.questionId)).size,1);
+ assert.equal(task.approvedSlots[0].questionId,qid);
+ assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
+ assert.equal(buildDailyV3(state,[],V3_APPROVED,{...options,reviewSlotPilot:false}).find(t=>t.id==='due-review').approvedReviewSlotVersion,undefined);
+ const issued={...state,daily:plan,dailyLog:{[day]:{date:day,tasks:structuredClone(plan)}}};
+ const restored=buildDailyV3(issued,[],V3_APPROVED,options).find(t=>t.id==='due-review');
+ assert.deepEqual(restored.approvedSlots,task.approvedSlots);
+});
