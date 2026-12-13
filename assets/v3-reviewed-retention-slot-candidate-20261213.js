@@ -55,3 +55,29 @@ export function reviewedRetentionAcademicPatch(state,day,questions){
  const task=state.daily.find(t=>t.id==='due-review');
  return evaluateReviewedRetentionCandidate({state,task,day,questions}).academicPatch||null;
 }
+
+// Protect an unfinished historical recall's approved practice supply during
+// its two-day Recovery window. The current academic stage is irrelevant:
+// a passed first-five recall may still have unfinished Daily presentations.
+export function reservePendingReviewedRetention(state,day,reservations){
+ if(reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return reservations;
+ const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
+ for(const [date,row] of Object.entries(state.dailyLog||{})){
+  const age=(Date.parse(day+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000;
+  if(![1,2].includes(age)||row?.date!==date||!Array.isArray(row.tasks))continue;
+  const tasks=row.tasks.filter(t=>t.id==='due-review');
+  if(tasks.length!==1||tasks[0].done===true)continue;
+  const t=tasks[0],p=resolveReviewedRetention(t,date);
+  if(!p)continue;
+  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&
+   londonDay(e.at)===date&&(e.dailyTaskId!==t.id||e.mode==='due'&&typeof e.assisted==='boolean'&&typeof e.hintUsed==='boolean'&&typeof e.scaffolded==='boolean'));
+  const proof=scoreApprovedDailySlots({...p,journal});
+  if(!proof.valid||proof.completed||Number(t.progress)!==proof.correct)continue;
+  const families=new Set(p.entry.concepts.map(g=>g.sessionFamily||g.conceptId));
+  for(const g of [p.entry,...(p.entry.reservationEntries||[])].flatMap(e=>e.concepts||[])){
+   if(!families.has(g.sessionFamily||g.conceptId))continue;
+   concepts.add(g.conceptId);for(const id of g.ids)ids.add(id);
+  }
+ }
+ return {...reservations,ids,concepts};
+}
