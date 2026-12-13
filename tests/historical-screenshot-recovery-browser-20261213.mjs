@@ -30,7 +30,31 @@ async function ready(page){
  },today,{timeout:60000});
 }
 async function openRecovery(page){
- await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).click();
+ const control=page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'});
+ await control.waitFor({state:'visible',timeout:15000});
+ // Exercise a real press with a scheduled Home repaint between down/up.
+ // Do not retry a missed opening or mask the failure with a DOM click.
+ // Force a genuine visible-state repaint before the press. The exact
+ // navigation node must remain connected, not just be re-created.
+ await page.evaluate(async()=>{
+   const root=document.getElementById('lux-rpg-live-home'),nav=root.querySelector('.rpg-nav-live');
+   const button=nav.querySelector('[data-lux-open-recovery]'),oldRail=root.querySelector('.rpg-rail-live');
+   const store=window.__luxStore,xp=store.getState().xp;
+   store.setState({xp:xp+1});
+   try{
+     const deadline=performance.now()+5000;
+     while(root.querySelector('.rpg-rail-live')===oldRail&&performance.now()<deadline)await new Promise(resolve=>requestAnimationFrame(resolve));
+     if(root.querySelector('.rpg-rail-live')===oldRail)throw Error('Expected visible Home repaint did not occur');
+     if(!button.isConnected||nav!==root.querySelector('.rpg-nav-live')||button!==nav.querySelector('[data-lux-open-recovery]'))throw Error('Recovery nav was detached by Home repaint');
+   }finally{store.setState({xp});}
+ });
+ await control.scrollIntoViewIfNeeded();
+ const box=await control.boundingBox();assert.ok(box);
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ await page.mouse.move(x,y);await page.mouse.down();
+ await page.evaluate(()=>window.dispatchEvent(new Event('scholar:pet-changed')));
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await page.mouse.up();
  await page.locator('#lux-recovery-date').waitFor({state:'visible',timeout:15000});
  await page.locator('#lux-recovery-date').selectOption(date);
 }

@@ -210,9 +210,32 @@ export function extendV3VocabRecovery(input={}){
   if(other?.subject!==subject||!dayOk(other.date)||Math.abs(age(other.date,date))>2)continue;
   for(const q of other.items||[])if(q?.concept)used.add(q.concept);
  }
- const additions=[],take=(year,purpose)=>{
-  const q=pool.find(q=>Number(q.year)===year&&!used.has(q.concept)&&allocatable(q));if(!q)return false;
-  used.add(q.concept);additions.push({...pin(q),purpose,allocatedAt:now});return true;
+ // As with initial allocation, exhaust fresh approved words first, then
+ // allow separately identified repeat presentations rather than deadlocking.
+ // The immutable first answer for every previous slot stays unchanged.
+ const additions=[],occupied=new Set(record.items.map(q=>q.slotId||q.questionId));
+ const correctConcepts=new Set(record.originalConcepts);
+ for(const e of state.formalAttemptLog||[]){
+  if(e?.subject===subject&&e.dailyTaskId===subject+'-vocab'&&e.recoveryFor===date&&e.correct===true&&
+     e.formal===true&&!e.repair&&!e.assisted&&!e.hintUsed&&!e.scaffolded){
+   const q=byId.get(idOf(e));if(q&&e.vocabConcept===q.concept)correctConcepts.add(q.concept);
+  }
+ }
+ const take=(year,purpose)=>{
+  const fresh=pool.find(q=>Number(q.year)===year&&!used.has(q.concept)&&allocatable(q)&&!occupied.has(q.questionId));
+  if(fresh){
+   used.add(fresh.concept);occupied.add(fresh.questionId);
+   additions.push({...pin(fresh),purpose,allocatedAt:now});return true;
+  }
+  const last=additions.at(-1)||record.items.at(-1);
+  const eligible=pool.filter(q=>Number(q.year)===year&&allocatable(q));
+  const q=eligible.find(q=>!correctConcepts.has(q.concept)&&q.concept!==last?.concept)||
+    eligible.find(q=>!correctConcepts.has(q.concept))||
+    eligible.find(q=>q.concept!==last?.concept)||eligible[0];
+  if(!q)return false;
+  let n=1;while(occupied.has(q.questionId+'#'+n))n++;
+  const slotId=q.questionId+'#'+n;occupied.add(slotId);used.add(q.concept);
+  additions.push({...pin(q),purpose,allocatedAt:now,repeated:true,presentation:n,slotId});return true;
  };
  for(const [year,n] of [[8,20-score.older],[9,10-score.newer]])for(let i=0;i<n;i++)if(!take(year,'missing-credit'))return fail('insufficient-fresh-year-'+year+'-vocab');
  for(let i=score.extraSubmitted;i<5;i++)if(!take(i%2?9:8,'extra-practice')&&!take(i%2?8:9,'extra-practice'))return fail('insufficient-fresh-extra-vocab');
