@@ -267,7 +267,7 @@
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
       "lineReference": 1,
-      "prompt": "A messenger at the villa\n1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae lēgit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n(Selected macrons distinguish perfect-tense forms.)\n\nIn line 1, give the case and number of dominae.",
+      "prompt": "A messenger at the villa\n1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae lēgit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n(Selected macrons distinguish perfect-tense forms.)\n\nIn line 1, dominae means ‘for the mistress’. Give its case and number in that meaning.",
       "stimulus": {
         "text": "1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae lēgit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n(Selected macrons distinguish perfect-tense forms.)"
       },
@@ -302,8 +302,8 @@
       "feedback": {
         "short": "Dative singular.",
         "steps": [
-          "dative",
-          "singular"
+          "Dative: the stated meaning is ‘for the mistress’, the recipient.",
+          "Singular: one mistress."
         ]
       },
       "dailyCandidate": true,
@@ -313,7 +313,7 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
-        "note": "dominae formally ambiguous in isolation, but dative recipient in this sentence.",
+        "note": "The form dominae can be genitive singular, dative singular or nominative/vocative plural in isolation. In the explicitly stated recipient meaning it is dative singular; the old stem also allowed a possessive reading.",
         "sourceStatus": "checked",
         "overlapHold": false,
         "markerStatus": "new revision requires rerun",
@@ -328,6 +328,11 @@
           ],
           "disposition": "content_checked_not_release",
           "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "additionalPass": {
+          "date": "2026-12-13",
+          "finding": "Ambiguous possessive reading removed by explicitly specifying the intended recipient meaning.",
+          "releaseAuthorized": false
         }
       },
       "sessionFamily": "P1"
@@ -2896,7 +2901,7 @@
         "imperative",
         "singular"
       ],
-      "variants": "imperative singular;singular imperative;imperative mood singular;singular imperative mood;singular command;command singular",
+      "variants": "imperative singular;singular imperative;imperative mood singular;singular imperative mood;singular command;command singular;imperative second person singular;second person singular imperative;imperative 2nd person singular",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2910,7 +2915,10 @@
           "imperative mood singular",
           "singular imperative mood",
           "singular command",
-          "command singular"
+          "command singular",
+          "imperative second person singular",
+          "second person singular imperative",
+          "imperative 2nd person singular"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2948,6 +2956,11 @@
           ],
           "disposition": "content_checked_not_release",
           "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "additionalPass": {
+          "date": "2026-12-13",
+          "finding": "Accept additional grammatically correct answers including correct extra person information or reordered requested categories.",
+          "releaseAuthorized": false
         }
       },
       "sessionFamily": "P4"
@@ -3721,7 +3734,7 @@
         "imperative",
         "plural"
       ],
-      "variants": "imperative plural;plural imperative;imperative mood plural;plural imperative mood;plural command;command plural",
+      "variants": "imperative plural;plural imperative;imperative mood plural;plural imperative mood;plural command;command plural;imperative second person plural;second person plural imperative;imperative 2nd person plural",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -3735,7 +3748,10 @@
           "imperative mood plural",
           "plural imperative mood",
           "plural command",
-          "command plural"
+          "command plural",
+          "imperative second person plural",
+          "second person plural imperative",
+          "imperative 2nd person plural"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3773,6 +3789,11 @@
           ],
           "disposition": "content_checked_not_release",
           "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "additionalPass": {
+          "date": "2026-12-13",
+          "finding": "Accept additional grammatically correct answers including correct extra person information or reordered requested categories.",
+          "releaseAuthorized": false
         }
       },
       "sessionFamily": "P5"
@@ -4527,6 +4548,11 @@
           ],
           "disposition": "content_checked_not_release",
           "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "additionalPass": {
+          "date": "2026-12-13",
+          "finding": "Accept additional grammatically correct answers including correct extra person information or reordered requested categories.",
+          "releaseAuthorized": false
         }
       },
       "sessionFamily": "P6"
@@ -7274,6 +7300,18 @@
       "translationRubrics": 18,
       "compositionHolds": 12,
       "releaseAuthorized": false
+    },
+    "additionalPass": {
+      "date": "2026-12-13",
+      "scope": "26 short candidate items from six original Latin passages re-solved; four records corrected. Cultural source-specific items and longer open answers not signed off in this pass.",
+      "changedIds": [
+        "004",
+        "035",
+        "045",
+        "054"
+      ],
+      "releaseAuthorized": false,
+      "remaining": "Rerun marker, source-specific cultural review, global semantic dedup and actual Daily/Recovery integration; no activation."
     }
   }
 }
