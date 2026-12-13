@@ -347,7 +347,10 @@ if (!window.__luxRpgLiveHome) {
     // Preserve the Next Task control across unrelated Home state updates (iPad flicker).
     const previousContinue = root.querySelector('button.rpg-continue-live');
     const previousPet = root.querySelector('a.rpg-pet-live img');
-    root.replaceChildren();
+    // Navigation is static. Keep the actual controls connected through
+    // hydration, progress and pet repaints, including before pointerdown.
+    const previousNav = root.querySelector(':scope > .rpg-nav-live');
+    for(const child of Array.from(root.children))if(child!==previousNav)child.remove();
     const darken = make('div','rpg-shade-live');
     const world = make('section','rpg-world-live');
     const hud = make('div','rpg-hud-live'); // Not a native header: avoid lux-theme's automatic toolbar injection.
@@ -515,14 +518,21 @@ if (!window.__luxRpgLiveHome) {
     orbs.lastElementChild?.setAttribute('data-lux-open-recovery','1');
     rail.append(panel,timeline,orbs);
 
-    const nav=make('div','rpg-nav-live');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Home navigation');
-    for(const [label,href] of [['Home','/'],['Study','/study'],['Play','/play'],['Garden','/garden'],['Pet','/pet/'],['Assessment','/assessment/'],['Recovery',null],['Settings','/scholar/?open=settings'],['Scholar','/scholar']]) {
-      const item = href ? make('a',label==='Home'?'on':'',label) : make('button',null,label);
-      if (href) item.href = href;
-      else {item.type='button';if(label==='Recovery')item.dataset.luxOpenRecovery='1';item.addEventListener('click',()=>nativePanel(label === 'Settings' ? 'settings' : 'recovery'));}
-      nav.append(item);
+    if(previousNav){
+      // Insert the changing scene before the stable nav without moving it.
+      root.insertBefore(darken,previousNav);
+      root.insertBefore(world,previousNav);
+      root.insertBefore(rail,previousNav);
+    }else{
+      const nav=make('div','rpg-nav-live');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Home navigation');
+      for(const [label,href] of [['Home','/'],['Study','/study'],['Play','/play'],['Garden','/garden'],['Pet','/pet/'],['Assessment','/assessment/'],['Recovery',null],['Settings','/scholar/?open=settings'],['Scholar','/scholar']]) {
+        const item = href ? make('a',label==='Home'?'on':'',label) : make('button',null,label);
+        if (href) item.href = href;
+        else {item.type='button';if(label==='Recovery')item.dataset.luxOpenRecovery='1';item.addEventListener('click',()=>nativePanel(label === 'Settings' ? 'settings' : 'recovery'));}
+        nav.append(item);
+      }
+      root.append(darken,world,rail,nav);
     }
-    root.append(darken,world,rail,nav);
   }
   function repaint(){
     scheduled = false;
