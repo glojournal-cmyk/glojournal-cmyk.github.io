@@ -461,5 +461,45 @@ export const HISTORICAL_QUICK_RULES_EXTRA = Object.freeze([
     "expectedAnswer": "Elle est allée à la pharmacie.",
     "format": "controlled_translation",
     "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx sections 1, 7 and 10: opinion/negative articles, passé composé and destination articles; reviewed combined application of these rules, not additional independent mastery concepts."
+  },
+  {
+    "conceptId": "fr-y8-source-frv3-01-0277-opinion-noun-why",
+    "ids": [
+      "fr-y8-src-frv3-01-0277-opinion-noun-why"
+    ],
+    "label": "Why is “J’aime le pain.” correct?",
+    "expectedAnswer": "After aimer with a noun, use the definite article le/la/l’/les.",
+    "format": "mc_single",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx p.2, section 1: Quick rules; exact item-level explanation, not an additional independent mastery skill."
+  },
+  {
+    "conceptId": "fr-y8-source-frv3-01-0284-food-and-drink-why",
+    "ids": [
+      "fr-y8-src-frv3-01-0284-food-and-drink-why"
+    ],
+    "label": "Why is “Je bois de l’eau.” correct?",
+    "expectedAnswer": "For an unspecified amount of food or drink, use du/de la/de l’/des.",
+    "format": "mc_single",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx p.2, section 1: Quick rules; exact item-level explanation, not an additional independent mastery skill."
+  },
+  {
+    "conceptId": "fr-y8-source-frv3-01-0298-aller-place-article-why",
+    "ids": [
+      "fr-y8-src-frv3-01-0298-aller-place-article-why"
+    ],
+    "label": "Why is “Je vais au cinéma.” correct?",
+    "expectedAnswer": "à + le contracts to au before a masculine place.",
+    "format": "mc_single",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx p.2, section 1: Quick rules; exact item-level explanation, not an additional independent mastery skill."
+  },
+  {
+    "conceptId": "fr-y8-source-frv3-01-0305-passe-compose-with-avoir-why",
+    "ids": [
+      "fr-y8-src-frv3-01-0305-passe-compose-with-avoir-why"
+    ],
+    "label": "Why is “J’ai mangé.” correct?",
+    "expectedAnswer": "The passé composé needs a present-tense auxiliary plus a past participle.",
+    "format": "mc_single",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx p.2, section 1: Quick rules; exact item-level explanation, not an additional independent mastery skill."
   }
 ]);
