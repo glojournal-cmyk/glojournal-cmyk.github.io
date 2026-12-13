@@ -381,8 +381,15 @@ test('Year 9 review uses unresolved earlier errors and saved due dates, reservin
  const seenCorrect=Object.fromEntries(source.flatMap(t=>t.concepts.map(g=>[g.ids[0],1])));
  const fresh=buildDailyV3(state({formalAttemptLog:errors,reviews,seenCorrect}),old(),manifest);
  const weak=fresh.find(t=>t.id==='weakness-review'),due=fresh.find(t=>t.id==='due-review');
- assert.equal(weak.assignedTopic,source[0].topicId);
+ // Every concept in every fixture topic has an unresolved error. The largest
+ // eligible remaining topic therefore wins; adding a reviewed bank must not
+ // make the fixture assume that the first manifest topic always wins.
+ const expectedWeak=source.filter(t=>t.topicId!==source[1].topicId&&t.concepts.length>=10)
+   .sort((a,b)=>b.concepts.length-a.concepts.length||a.topicId.localeCompare(b.topicId))[0];
+ assert.ok(expectedWeak);
+ assert.equal(weak.assignedTopic,expectedWeak.topicId);
  assert.equal(due.assignedTopic,source[1].topicId);
+ assert.notEqual(weak.assignedTopic,due.assignedTopic);
  for(const t of [weak,due]){
    assert.equal(t.assignedYear,9);assert.equal(new Set(t.approvedQuestionIds).size,10);
    const answers=t.approvedQuestionIds.map(id=>({day,year:9,subject:t.assignedSubject,

@@ -3519,6 +3519,1440 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "reviewNote": "c3/c5/c6 Daily fill (2026-12-06), original item: Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); Academic QA by Grok Bot (AI; independent item-by-item solve, key/units/significant figures, app-marker run on correct, variant and wrong answers); parent approval by glojournal-cmyk 2026-12-06 16:45 GMT: asked “新嘅化學題可唔可以上 app？” and answered, verbatim, “批准，直接上”. Shares the conceptId of anchor chem-y9-c6-peer-review-d214d64ab8-mc-term; one item per concept."
         }
       ]
+    },
+    {
+      "subject": "french",
+      "year": 9,
+      "topicId": "fr-y9-u2-teacher-four-tenses-dictation-20261212",
+      "title": "Unit 2 · Teacher leisure tenses and dictation",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-12",
+      "reviewScope": "142 explicitly reviewed question IDs; three AI academic review passes, parent authorisation 2026-12-13; school source locked",
+      "teacherSource": "1. PWRPT Jungle book les loisirs.pptx slides 2–23; Vocabulaire de la dictée (2).pptx slides 1–34",
+      "bankSourceSha": "7bd11d64f06f35299fec055ba8226329b3dd5f47",
+      "concepts": [
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-1"
+          ],
+          "label": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais de la balançoire.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-2"
+          ],
+          "label": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait de la balançoire.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-3"
+          ],
+          "label": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire de la balançoire.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-2-4"
+          ],
+          "label": "Use « faire de la balançoire ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai de la balançoire.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 2; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-1"
+          ],
+          "label": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je joue au rugby.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-2"
+          ],
+          "label": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai joué au rugby.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-3"
+          ],
+          "label": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais jouer au rugby.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-3-4"
+          ],
+          "label": "Use « jouer au rugby ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je jouerai au rugby.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 3; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-1"
+          ],
+          "label": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je joue au hockey.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-2"
+          ],
+          "label": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai joué au hockey.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-3"
+          ],
+          "label": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais jouer au hockey.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-4-4"
+          ],
+          "label": "Use « jouer au hockey ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je jouerai au hockey.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 4; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-1"
+          ],
+          "label": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je joue au tennis.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-2"
+          ],
+          "label": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai joué au tennis.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-3"
+          ],
+          "label": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais jouer au tennis.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-5-4"
+          ],
+          "label": "Use « jouer au tennis ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je jouerai au tennis.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 5; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-1"
+          ],
+          "label": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je joue sur l’ordinateur.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-2"
+          ],
+          "label": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai joué sur l’ordinateur.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-3"
+          ],
+          "label": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais jouer sur l’ordinateur.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-6-4"
+          ],
+          "label": "Use « jouer sur l’ordinateur ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je jouerai sur l’ordinateur.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 6; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-1"
+          ],
+          "label": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je joue de la guitare.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-2"
+          ],
+          "label": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai joué de la guitare.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-3"
+          ],
+          "label": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais jouer de la guitare.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-7-4"
+          ],
+          "label": "Use « jouer de la guitare ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je jouerai de la guitare.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 7; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-1"
+          ],
+          "label": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je joue du piano.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-2"
+          ],
+          "label": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai joué du piano.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-3"
+          ],
+          "label": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais jouer du piano.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-8-4"
+          ],
+          "label": "Use « jouer du piano ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je jouerai du piano.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 8; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-1"
+          ],
+          "label": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais du ski nautique.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-2"
+          ],
+          "label": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait du ski nautique.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-3"
+          ],
+          "label": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire du ski nautique.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-9-4"
+          ],
+          "label": "Use « faire du ski nautique ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai du ski nautique.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 9; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-1"
+          ],
+          "label": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais de l’équitation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-2"
+          ],
+          "label": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait de l’équitation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-3"
+          ],
+          "label": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire de l’équitation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-10-4"
+          ],
+          "label": "Use « faire de l’équitation ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai de l’équitation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 10; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-1"
+          ],
+          "label": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais de la natation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-2"
+          ],
+          "label": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait de la natation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-3"
+          ],
+          "label": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire de la natation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-11-4"
+          ],
+          "label": "Use « faire de la natation ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai de la natation.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 11; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-1"
+          ],
+          "label": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais de la photographie.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-2"
+          ],
+          "label": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait de la photographie.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-3"
+          ],
+          "label": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire de la photographie.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-12-4"
+          ],
+          "label": "Use « faire de la photographie ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai de la photographie.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 12; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-1"
+          ],
+          "label": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais du théâtre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-2"
+          ],
+          "label": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait du théâtre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-3"
+          ],
+          "label": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire du théâtre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-13-4"
+          ],
+          "label": "Use « faire du théâtre ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai du théâtre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 13; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-1"
+          ],
+          "label": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais des courses.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-2"
+          ],
+          "label": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait des courses.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-3"
+          ],
+          "label": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire des courses.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-14-4"
+          ],
+          "label": "Use « faire des courses ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai des courses.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 14; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-1"
+          ],
+          "label": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais de la chute libre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-2"
+          ],
+          "label": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait de la chute libre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-3"
+          ],
+          "label": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire de la chute libre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-15-4"
+          ],
+          "label": "Use « faire de la chute libre ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai de la chute libre.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 15; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-1"
+          ],
+          "label": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais de l’escalade.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-2"
+          ],
+          "label": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait de l’escalade.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-3"
+          ],
+          "label": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire de l’escalade.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-16-4"
+          ],
+          "label": "Use « faire de l’escalade ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai de l’escalade.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 16; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-1"
+          ],
+          "label": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je regarde un film.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-2"
+          ],
+          "label": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai regardé un film.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-3"
+          ],
+          "label": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais regarder un film.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-17-4"
+          ],
+          "label": "Use « regarder un film ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je regarderai un film.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 17; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-1"
+          ],
+          "label": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je m’amuse.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-2"
+          ],
+          "label": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé) (female speaker).",
+          "expectedAnswer": "Je me suis amusée.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-3"
+          ],
+          "label": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais m’amuser.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-18-4"
+          ],
+          "label": "Use « s’amuser ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je m’amuserai.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 18; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-1"
+          ],
+          "label": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je danse.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-2"
+          ],
+          "label": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai dansé.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-3"
+          ],
+          "label": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais danser.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-19-4"
+          ],
+          "label": "Use « danser ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je danserai.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 19; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-1"
+          ],
+          "label": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je rêve.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-2"
+          ],
+          "label": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai rêvé.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-3"
+          ],
+          "label": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais rêver.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-20-4"
+          ],
+          "label": "Use « rêver ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je rêverai.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 20; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-1"
+          ],
+          "label": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je me repose.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-2"
+          ],
+          "label": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé) (female speaker).",
+          "expectedAnswer": "Je me suis reposée.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-3"
+          ],
+          "label": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais me reposer.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-21-4"
+          ],
+          "label": "Use « se reposer ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je me reposerai.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 21; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-1"
+          ],
+          "label": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je tricote.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-2"
+          ],
+          "label": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai tricoté.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-3"
+          ],
+          "label": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais tricoter.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-22-4"
+          ],
+          "label": "Use « tricoter ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je tricoterai.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 22; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-1"
+          ],
+          "label": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the present (présent).",
+          "expectedAnswer": "Je fais des bêtises.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-2"
+          ],
+          "label": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the perfect (passé composé).",
+          "expectedAnswer": "J’ai fait des bêtises.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-3"
+          ],
+          "label": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the immediate future (futur proche).",
+          "expectedAnswer": "Je vais faire des bêtises.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-leisure-23-4"
+          ],
+          "label": "Use « faire des bêtises ». Write only the given activity as a complete first-person singular sentence in the simple future (futur simple).",
+          "expectedAnswer": "Je ferai des bêtises.",
+          "format": "controlled_translation",
+          "sourceRef": "1. PWRPT Jungle book les loisirs.pptx, slide 23; Cover Work 26 November 2026"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-1-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-1"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Dear (masculine singular letter greeting; c…, four letters).",
+          "expectedAnswer": "cher",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 1"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-2-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-2"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Dear (feminine singular letter greeting; c…, five letters).",
+          "expectedAnswer": "chère",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 1"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-3-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-3"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: I am fine (teacher’s three-word expression: J… v… b…).",
+          "expectedAnswer": "Je vais bien",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 2"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-4-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-4"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Last month.",
+          "expectedAnswer": "le mois dernier",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 3"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-5-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-5"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Last year.",
+          "expectedAnswer": "l’année dernière",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 4"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-6-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-6"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Last week.",
+          "expectedAnswer": "la semaine dernière",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 5"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-7-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-7"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Last weekend.",
+          "expectedAnswer": "le week-end dernier",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 6"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-8-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-8"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: My family.",
+          "expectedAnswer": "ma famille",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 7"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-9-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-9"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Which is (relative clause with a noun as its antecedent; q… e…).",
+          "expectedAnswer": "qui est",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 8"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-10-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-10"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Which is (relative clause referring to a whole preceding idea; c… q… e…).",
+          "expectedAnswer": "ce qui est",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 8"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-11-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-11"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Situated (masculine singular; s…).",
+          "expectedAnswer": "situé",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 9"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-12-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-12"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: It was (use c’ + imperfect of être).",
+          "expectedAnswer": "c’était",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 10"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-13-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-13"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: A journey (the teacher’s expression: un v…).",
+          "expectedAnswer": "un voyage",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 11"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-14-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-14"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: To travel (v…).",
+          "expectedAnswer": "voyager",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 12"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-15-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-15"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: During which (masculine singular).",
+          "expectedAnswer": "pendant lequel",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 13"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-16-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-16"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Rather / quite (one word beginning pl-, not ‘earlier’).",
+          "expectedAnswer": "plutôt",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 14"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-17-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-17"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: To be bored (reflexive verb, s’e…).",
+          "expectedAnswer": "s’ennuyer",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 15"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-18-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-18"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Even if (m… s…).",
+          "expectedAnswer": "même si",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 16"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-19-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-19"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Annoying (masculine singular; emb-).",
+          "expectedAnswer": "embêtant",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 17"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-20-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-20"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Annoying (feminine singular; emb-).",
+          "expectedAnswer": "embêtante",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 17"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-21-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-21"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: A little (u… p…).",
+          "expectedAnswer": "un peu",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 18"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-22-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-22"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: The scenery (l… p…).",
+          "expectedAnswer": "le paysage",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 19"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-23-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-23"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: To knit (infinitive beginning t…).",
+          "expectedAnswer": "tricoter",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 20"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-24-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-24"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Old-fashioned (masculine singular; dé-).",
+          "expectedAnswer": "démodé",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 21"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-25-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-25"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Boring to death (masculine singular; e… à m…).",
+          "expectedAnswer": "ennuyeux à mourir",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 22"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-26-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-26"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Nevertheless (word beginning né-).",
+          "expectedAnswer": "néanmoins",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 23"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-27-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-27"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: There are a lot of things to see and do (use il y a, beaucoup de and choses; include both activities).",
+          "expectedAnswer": "Il y a beaucoup de choses à voir et à faire",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 24"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-28-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-28"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Unmissable / a must-see (adjective beginning in-).",
+          "expectedAnswer": "incontournable",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 25"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-29-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-29"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Impressive (feminine singular; i…).",
+          "expectedAnswer": "impressionnante",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 26"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-30-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-30"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: One of the most … (masculine; use des plus; no following adjective or noun).",
+          "expectedAnswer": "un des plus",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 27"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-31-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-31"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: One of the most … (feminine; use des plus; no following adjective or noun).",
+          "expectedAnswer": "une des plus",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 27"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-32-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-32"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Furthermore / also (two-word expression beginning de).",
+          "expectedAnswer": "de plus",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 28"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-33-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-33"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Next to which (feminine singular).",
+          "expectedAnswer": "à côté de laquelle",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 29"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-34-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-34"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Next to which (masculine singular).",
+          "expectedAnswer": "à côté duquel",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 29"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-35-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-35"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Next to which (masculine plural).",
+          "expectedAnswer": "à côté desquels",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 29"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-36-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-36"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Next to which (feminine plural).",
+          "expectedAnswer": "à côté desquelles",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 29"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-37-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-37"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Beautiful / handsome (masculine singular, standalone; b…).",
+          "expectedAnswer": "beau",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 30"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-38-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-38"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Beautiful (feminine singular; b…).",
+          "expectedAnswer": "belle",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 30"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-39-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-39"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: That I did not like (relative clause with aimer; refers to a masculine singular noun).",
+          "expectedAnswer": "que je n’ai pas aimé",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 31"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-40-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-40"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Friendly / nice (sy-).",
+          "expectedAnswer": "sympathique",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 32"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-41-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-41"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: During / for a duration (use the teacher’s word beginning p…, seven letters).",
+          "expectedAnswer": "pendant",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-42-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-42"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Fabulous (masculine singular; f…).",
+          "expectedAnswer": "fabuleux",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-43-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-43"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: I like to feel the warm sand under my feet (use aimer, sentir and chaud).",
+          "expectedAnswer": "J’aime sentir le sable chaud sous mes pieds",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-44-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-44"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: It rained (passé composé of pleuvoir).",
+          "expectedAnswer": "Il a plu",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-45-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-45"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: I like it (use ça as the subject and the verb plaire).",
+          "expectedAnswer": "Ça me plaît",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-46-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-46"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: I hope (use espérer; do not add an infinitive).",
+          "expectedAnswer": "J’espère",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-47-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-47"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: To pay a visit to someone (use rendre; end with the preposition).",
+          "expectedAnswer": "rendre visite à",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-48-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-48"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: It is snowing / it snows.",
+          "expectedAnswer": "Il neige",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 33"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-49-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-49"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: We will go (simple future of aller).",
+          "expectedAnswer": "Nous irons",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-50-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-50"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: I like to feel the cold wind in my hair (use aimer, sentir and froid).",
+          "expectedAnswer": "J’aime sentir le vent froid dans mes cheveux",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-51-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-51"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: It is going to be great (use ça and génial).",
+          "expectedAnswer": "Ça va être génial",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-52-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-52"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: I can’t wait (three-word expression beginning il me; do not add de or an infinitive).",
+          "expectedAnswer": "Il me tarde",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-53-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-53"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: Kisses (informal sign-off; b…, six letters).",
+          "expectedAnswer": "bisous",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
+        },
+        {
+          "conceptId": "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-54-concept",
+          "ids": [
+            "fr-y9-u2-teacher-four-tenses-dictation-20261212-dict-54"
+          ],
+          "label": "Recall the teacher’s target expression — write in French: See you soon (à b…, seven letters after à).",
+          "expectedAnswer": "à bientôt",
+          "format": "controlled_translation",
+          "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
+        }
+      ]
     }
   ],
   "academicQAStatus": "reviewed-selected-items-not-whole-bank"
