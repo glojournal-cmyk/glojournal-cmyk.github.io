@@ -75,7 +75,7 @@ export function pinnedV3RecoverySession(input){
  if(!remaining.length)return {...fail('section-finished'),finished:true,progress:score.progress,extraSubmitted:score.extraSubmitted};
  if(!Array.isArray(input.questions))return fail('bank-not-loaded');
  const original=input.state?.dailyLog?.[record.date]?.tasks?.find(t=>t.id===record.taskId);
- if(original?.approvedMasteryPracticeVersion===1&&part.subject==='latin'&&
+ if((original?.approvedMasteryPracticeVersion===1||original?.approvedRetentionSlotVersion===1)&&part.subject==='latin'&&
     !validateHeldLatinMasteryBank(part.topicId,input.questions))return fail('reviewed-mastery-bank-changed');
  const found=new Map(),allowed=new Set(remaining.map(p=>p.questionId));
  for(const item of input.questions){
