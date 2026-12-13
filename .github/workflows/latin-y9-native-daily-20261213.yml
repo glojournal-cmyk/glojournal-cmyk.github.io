@@ -1,0 +1,20 @@
+name: Latin Y9 native Daily pilot QA
+on:
+  pull_request:
+    paths:
+      - 'content/topics/la-y9-autumn-gcse-revision-20261213.json'
+      - 'assets/daily-v3-approved-content-20261122.js'
+      - 'tests/latin-y9-native-daily-20261213.test.mjs'
+      - '.github/workflows/latin-y9-native-daily-20261213.yml'
+permissions:
+  contents: read
+jobs:
+  native-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/latin-y9-native-daily-20261213.test.mjs
