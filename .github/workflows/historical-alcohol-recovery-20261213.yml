@@ -1,0 +1,37 @@
+name: Source-checked historical alcohol Recovery
+on:
+  pull_request:
+    paths:
+      - 'assets/historical-biology-alcohol-recovery-approved-20261213.js'
+      - 'assets/daily-v3-practice-recovery-plan-20261206.js'
+      - 'tests/historical-alcohol-recovery*'
+      - '.github/workflows/historical-alcohol-recovery-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-allocation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/historical-alcohol-recovery-20261213.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.66.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/historical-alcohol-recovery-browser-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
