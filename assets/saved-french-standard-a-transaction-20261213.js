@@ -9,7 +9,7 @@ import {currentDailyRecoveryReservations,withV3RecoveryWriteLock} from './recove
 const stop=reason=>({eligible:false,reason});
 const signature=state=>JSON.stringify([state.today,state.daily,state.dailyLog?.[state.today],state.formalAttemptLog||[],state.recoveryTaskByDay?.[state.today],state.dailyCurriculumEvidenceByDay?.[state.today]]);
 export async function commitSavedFrenchStandardARepair({store,day,db,local,session,indexedDB,loadBank,locks,
-  scan=checkSavedFrenchRepairEvidence,commit=compareAndSwapFrenchVault,getReservations=currentDailyRecoveryReservations}={}){
+  scan=checkSavedFrenchRepairEvidence,commit=compareAndSwapFrenchVault,getReservations=currentDailyRecoveryReservations,isActive=()=>true}={}){
  if(!store?.getState||!store?.setState||typeof loadBank!=='function')return stop('repair-context-unavailable');
  return withV3RecoveryWriteLock(async()=>{
   const source=store.getState(),before=signature(source);
@@ -32,6 +32,7 @@ export async function commitSavedFrenchStandardARepair({store,day,db,local,sessi
   if(signature(current)!==before||latest?.verified!==true)return stop('state-changed-or-unverified');
   const checked=prepareSavedFrenchStandardARepair({state:current,day,archive:latest.archive,receiptCheck:latest.receiptCheck,reservations:nextHeld});
   if(!checked.eligible||JSON.stringify(checked.task)!==JSON.stringify(proposal.task))return stop('repair-no-longer-eligible');
+  if(!isActive())return stop('repair-entry-closed');
   const row=await commit({db,day,expected:current.dailyLog[day],proposal:checked});
   if(!row)return stop('dated-vault-changed');
   // Never overwrite an unrelated task update that happened during the vault
