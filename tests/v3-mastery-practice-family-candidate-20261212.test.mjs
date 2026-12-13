@@ -479,3 +479,28 @@ test('reviewed retention recovery restores three original plus seven missing and
  assert.deepEqual(recovered.topicStats[topic],prior);assert.deepEqual(recovered.daily,[todayTask]);
  assert.equal(reviewedRetentionAcademicPatch({...recovered,dailyLog:history},today,questions),null);
 });
+
+import {reservePendingReviewedRetention} from '../assets/v3-reviewed-retention-slot-candidate-20261213.js';
+test('held planner issues reviewed retention only on a fresh due date; historical unfinished practice protects its families',()=>{
+ const topic='la-y8-core-verbs',id='due-review',date=day,next='2026-12-13';
+ const current={stage:'check2',sourceFamilyVersion:1,due:date,passedMasteryAt:'2026-12-10',checks:[]};
+ const state={today:date,daily:[],dailyLog:{},formalAttemptLog:[],topicStats:{[topic]:{masteryV2:current}}};
+ const legacy=[{id,title:'Due Review',assignedSubject:'latin',assignedYear:8,assignedTopic:topic,masteryCheck:true,planDate:date,target:5,progress:0,done:false,href:'/study/latin/practise?daily=1&locked=1&year=8&mode=due&task=due-review&topic='+topic}];
+ const reservations={ready:true,ids:new Set(),concepts:new Set()};
+ const plan=buildDailyV3(state,legacy,V3_APPROVED,{masterySlotPilot:true,recoveryReservations:reservations});
+ const t=plan.find(t=>t.id===id);
+ assert.equal(t.approvedRetentionSlotVersion,1,t.detail);assert.equal(t.target,10);
+ assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
+ const journal=t.approvedSlots.slice(0,3).map(q=>({at:date+'T12:00:00Z',day:date,dailyTaskId:id,mode:'due',attemptId:['v3-daily-slot',date,id,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:true}));
+ const historical={...t,progress:3};
+ const later={...state,today:next,daily:[],formalAttemptLog:journal,dailyLog:{[date]:{date,tasks:[historical]}}};
+ const held=reservePendingReviewedRetention(later,next,reservations);
+ assert.ok(t.approvedSlots.every(q=>held.ids.has(q.questionId)&&held.concepts.has(q.conceptId)));
+ assert.equal(reservations.ids.size,0);
+ const newPlan=buildDailyV3(later,legacy.map(t=>({...t,planDate:next})),V3_APPROVED,{masterySlotPilot:true,recoveryReservations:reservations});
+ const deferred=newPlan.find(t=>t.id===id);
+ assert.equal(deferred.supplyBlocked,true);assert.equal(deferred.approvedRetentionSlotVersion,undefined);
+ assert.equal(later.topicStats[topic].masteryV2.due,date);
+ assert.equal(newPlan.reduce((n,t)=>n+t.target,0),175);
+ assert.equal(reservePendingReviewedRetention({...later,today:'2026-12-15'},'2026-12-15',reservations).ids.size,0);
+});
