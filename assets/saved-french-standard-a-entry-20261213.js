@@ -41,8 +41,7 @@ export function SavedFrenchRepairEntry({react,jsx,store,today,Legacy}){
   const run=async()=>{
    // A deep link without this actual dated V3 assignment is not a migration.
    // Wait for hydration before deciding so a saved plan cannot bypass the gate.
-   const start=Date.now();
-   while(active&&store.persist?.hasHydrated?.()===false&&Date.now()-start<10000)
+   for(let attempt=0;active&&store.persist?.hasHydrated?.()===false&&attempt<100;attempt++)
      await new Promise(resolve=>setTimeout(resolve,100));
    if(!active)return;
    if(store.persist?.hasHydrated?.()===false)return fail('Saved progress is still loading.');
