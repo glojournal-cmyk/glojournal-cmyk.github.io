@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT teacher-source crosscheck",
+  "releaseAuthorized": false,
+  "sourceChecks": [
+    {
+      "source": "AP1 feedback - cells .pptx",
+      "sourceId": "file_00000000482c82438a22e501cee1cc1b",
+      "ids": [
+        "057",
+        "058"
+      ],
+      "finding": "Teacher feedback explicitly requires continuous lines, accurate labels, magnification/scale. Direct wording verified; existing recall hold remains."
+    },
+    {
+      "source": "Magnification practice questions.docx; WTO reviewing RP1.pptx; 2022 Required practical handout.docx",
+      "sourceIds": [
+        "file_000000008c548210afc9f6a0f96e6793",
+        "file_00000000479081f49c5db9129293d1d2",
+        "file_00000000deb48210ab86021601598f6d"
+      ],
+      "finding": "Directly confirms magnification equation, actual/image size calculations and mm/µm conversion; stain purpose is included, but precise contrast-versus-resolution terminology and uniform scaling not independently confirmed."
+    },
+    {
+      "source": "Aseptic technique practical WTO.pptx; Aseptic technique practical year 9 method sheet.docx",
+      "sourceIds": [
+        "file_000000005fe881f4b31ce462275f8a0f",
+        "file_00000000a27c8243b04707a236420842"
+      ],
+      "ids": [
+        "141",
+        "142",
+        "143",
+        "144",
+        "145",
+        "146",
+        "147",
+        "149",
+        "151",
+        "152",
+        "153",
+        "165"
+      ],
+      "finding": "Teacher materials explicitly cover contamination, sterile comparison, nutrient medium, supervised school safety, hazard/risk/control, sample identification and school containment guidance. Conceptual items supported; do not reproduce practical instructions. 149 is an original application of sample identification, not a teacher question. 151 wording should emphasize risk reduction rather than a guarantee."
+    }
+  ],
+  "remaining": "No exact source date confirmation for all topics; independent source evidence for microscopy 052–056,067,070 and some safety application items still needed; no release flags changed."
+}
