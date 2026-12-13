@@ -33,9 +33,66 @@ for(const [id,topic] of specs){
  const raw=JSON.parse(fs.readFileSync(path.join(root,'content/topics',topic+'.json'),'utf8'));
  for(const q of raw.questions)if(q.answer?.accepted?.length)answers.set(q.id,{format:q.format,correct:q.answer.accepted[0],wrong:q.format==='mc_single'?q.options?.find(o=>!q.answer.accepted.includes(o)):'deliberately incorrect test answer'});
 }
+// Exercise the actual IndexedDB compare-and-swap and origin-wide Web Lock
+// independently of the production player. No real learner data is loaded.
+async function verifyFrenchRepairTransaction(browser,engineName){
+ const context=await browser.newContext({timezoneId:'Europe/London',serviceWorkers:'block'});
+ try{
+  const page=await context.newPage(),second=await context.newPage();
+  await page.goto(origin+'/__ordinary_fixture_seed__');
+  await second.goto(origin+'/__ordinary_fixture_seed__');
+  await page.evaluate(async day=>{
+   const {commitSavedFrenchStandardARepair}=await import('/assets/saved-french-standard-a-transaction-20261213.js');
+   const open=(name,table,keyPath)=>new Promise((resolve,reject)=>{
+    const req=indexedDB.open(name,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(table,keyPath?{keyPath}:undefined);
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+   });
+   for(const [name,table,keyPath] of [['lux-scholar-answer-evidence-v1','marked','id'],['lux-daily-completed-sessions-v1','receipts','key'],['lux-practice-drafts-v2','drafts',null]])(await open(name,table,keyPath)).close();
+   const db=await open('lux-daily-record-vault-v1','dated-rows');
+   const old={id:'y8-standard-a',title:'French Quick rules',assignedSubject:'french',assignedYear:8,assignedTopic:'fr-y8-s01-quick-rules',target:10,progress:0,done:false,dailyV3:true,planDate:day,href:'/study/french/practise?daily=1&locked=1&year=8&mode=standard&task=y8-standard-a&topic=fr-y8-s01-quick-rules'};
+   const others=[30,30,10,10,20,20,10,10,15,10].map((target,i)=>({id:'other-'+i,target,progress:i===0?12:0,done:false}));
+   const tasks=[old,...others],row={date:day,tasks,total:11,done:0,complete:false};
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction('dated-rows','readwrite');tx.objectStore('dated-rows').put(row,day);
+    tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);
+   });
+   let state={today:day,daily:tasks,dailyLog:{[day]:row},formalAttemptLog:[],xp:42,mp:21};
+   const store={getState:()=>state,setState:patch=>{state={...state,...patch}}};
+   window.__testRunFrenchRepair=()=>commitSavedFrenchStandardARepair({store,day,db,local:localStorage,session:sessionStorage,indexedDB,locks:navigator.locks,
+     loadBank:async topic=>(await (await fetch('/content/topics/'+topic+'.json')).json()).questions});
+   window.__testFrenchRepairState=()=>state;
+  },day);
+  await second.evaluate(()=>{
+   void navigator.locks.request('lux-v3-recovery-plan-write-v1',async()=>{
+    window.__testRepairLockHeld=true;
+    await new Promise(resolve=>{window.__testUnlockRepair=resolve});
+   });
+  });
+  await second.waitForFunction(()=>window.__testRepairLockHeld===true);
+  const busy=await page.evaluate(()=>window.__testRunFrenchRepair());
+  assert.equal(busy.reason,'recovery-write-busy',engineName);
+  await second.evaluate(()=>window.__testUnlockRepair());
+  await second.close();
+  const success=await page.evaluate(()=>window.__testRunFrenchRepair());
+  assert.equal(success.eligible,true,success.reason);
+  const state=await page.evaluate(()=>window.__testFrenchRepairState());
+  assert.equal(state.daily[1].progress,12);assert.equal(state.xp,42);assert.equal(state.mp,21);
+  assert.equal(state.daily[0].approvedSlots.length,10);assert.equal(state.daily[0].progress,0);
+  await page.reload();
+  const persisted=await page.evaluate(async day=>{
+   const {readFrenchRepairStore}=await import('/assets/saved-french-standard-a-evidence-20261213.js');
+   const rows=await readFrenchRepairStore(indexedDB,'lux-daily-record-vault-v1','dated-rows');
+   return rows.find(([key])=>key===day)[1];
+  },day);
+  assert.deepEqual(persisted,success.row);
+  console.log('FRENCH_REPAIR_TRANSACTION_PASS '+JSON.stringify({engine:engineName,slots:10,preservedProgress:12}));
+ }finally{await context.close()}
+}
 try{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
+  await verifyFrenchRepairTransaction(browser,engine.name());
   const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
   let page=await context.newPage();
   const setup=async(p,date,minute=0)=>p.clock.setFixedTime(new Date(Date.parse(date+'T12:00:00Z')+minute*60000));
