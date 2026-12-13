@@ -1,0 +1,20 @@
+name: Dated assignment proof isolation
+on:
+  pull_request:
+    paths:
+      - 'assets/daily-record-integrity-20261018.js'
+      - 'tests/v3-dated-assignment-proof-isolation-20261213.test.mjs'
+      - '.github/workflows/v3-dated-assignment-proof-isolation-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assignment-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-dated-assignment-proof-isolation-20261213.test.mjs
