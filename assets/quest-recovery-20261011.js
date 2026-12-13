@@ -585,7 +585,8 @@ function mount(){
                  if(restore.disabled)return;restore.disabled=true;
                  try{
                    const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
-                   const current=store.getState(),journal=await mergeMarkedEvidence(current.formalAttemptLog||[]);
+                   const archived=await readMarkedAnswers(),current=store.getState();
+                   const journal=mergeMarkedEvidence(current.formalAttemptLog,archived);
                    const fresh=store.getState();
                    // Never replace a journal changed by a concurrent answer.
                    if(fresh.formalAttemptLog!==current.formalAttemptLog){status.textContent='Saved evidence changed. Reopen Recovery to check again.';restore.disabled=false;return}
