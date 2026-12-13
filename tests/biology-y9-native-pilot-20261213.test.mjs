@@ -49,3 +49,25 @@ test('no registration, no false independent credit, and explicit original concep
  assert.ok(!fs.readFileSync('assets/daily-v3-approved-content-20261122.js','utf8').includes(topic));
  assert.ok(rows.every(q=>q.rotationGroups?.length&&q.source_review?.content_sha256&&q.sourceRef));
 });
+
+import {eligibleBiologyPilotRows} from '../assets/biology-native-pilot-rotation-20261213.js';
+const audit=JSON.parse(fs.readFileSync('qa-staging/biology-native-pilot-20261213/released-science-alias-audit.json','utf8'));
+test('cross-bank aliases: recent attempts, old correct without dates, unresolved wrong and reserved concept fail closed',()=>{
+ const match=audit.evidence.find(e=>e.knownReleasedMatches.length);
+ const old=match.knownReleasedMatches[0],id=old.ids[0];
+ const base={today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]};
+ const chosen=state=>eligibleBiologyPilotRows(rows,audit,state).map(q=>q.id);
+ assert.equal(chosen(base).length,15);
+ for(const patch of [
+ {seenCorrect:{[id]:1}},
+ {formalAttemptLog:[{questionId:id,day:'2026-12-12',formal:true,correct:true}]},
+ {formalAttemptLog:[{questionId:id,day:'2026-12-01',formal:true,correct:false}]},
+ {daily:[{planDate:day,approvedQuestionIds:[id],approvedConceptByQuestion:{[id]:old.conceptId}}]}
+ ]){
+  const s={...base,...patch},before=JSON.stringify(s);
+  assert.ok(!chosen(s).includes(match.id));assert.equal(JSON.stringify(s),before);
+ }
+ assert.ok(chosen({...base,formalAttemptLog:[{questionId:id,day:'2026-12-01',formal:true,correct:true}]}).includes(match.id));
+ assert.equal(eligibleBiologyPilotRows(rows,{...audit,evidence:[]},base).length,0);
+ assert.equal(eligibleBiologyPilotRows(rows,{...audit,releaseAuthorized:true},base).length,0);
+});
