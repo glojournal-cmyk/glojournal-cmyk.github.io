@@ -516,7 +516,7 @@ function mount(){
              const history=reconcileMathsRecoveryHistory({state,today:todayKey(),storage:localStorage});
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
-             const prepared=await withV3RecoveryWriteLock(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}));
+             const prepared=await retryV3VocabPlanWrite(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
              if(!prepared.eligible){status.textContent='Maths Recovery: '+recoveryHoldMessage(prepared.reason);start.disabled=false;return}
              location.assign(mathsRecoveryHref(date));
            }catch{status.textContent='Could not verify the original Maths assignment. Your saved progress is retained.';start.disabled=false}
