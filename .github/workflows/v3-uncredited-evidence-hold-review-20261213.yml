@@ -1,0 +1,49 @@
+name: Uncredited evidence-hold revision
+on:
+  pull_request:
+    paths:
+      - 'assets/v3-uncredited-evidence-hold-review-20261213.js'
+      - 'assets/quest-recovery-20261011.js'
+      - 'tests/v3-uncredited-evidence-hold-*'
+      - '.github/workflows/v3-uncredited-evidence-hold-review-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify published PRs 411 and 412
+        run: |
+          set -euo pipefail
+          for entry in 'daily-record-integrity-20261018.js 335ffad3540b298c1dceb040c4cbdb4d9e154dca' 'quest-recovery-20261011.js 3e64533dc0ab83f9bfb07fdeba2ef39fb758d8da' 'v3-quick-rules-archive-proof-20261213.js 02d538ccb5be1bcd67e2829a73402b4151979d7d' 'historical-french-recovery-approved-20261213.js 07e61f4201fb125a3b17b440d80b0b134cdd7bbd'; do
+            read -r file expected <<< "$entry"
+            curl --fail --silent --show-error --location --max-time 30 "https://glojournal-cmyk.github.io/assets/$file?verify=d9128dc-$GITHUB_RUN_ID" -o /tmp/published.js
+            actual=$(git hash-object /tmp/published.js)
+            test "$actual" = "$expected"
+            echo "LIVE_MATCH $file $actual"
+          done
+  content:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-uncredited-evidence-hold-review-20261213.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.66.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/v3-uncredited-evidence-hold-browser-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
