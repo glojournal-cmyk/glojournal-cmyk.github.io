@@ -1,3 +1,4 @@
+import {masteryPracticeAcademicPatch} from './v3-mastery-practice-family-candidate-20261212.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
 import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js';
@@ -24,6 +25,13 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');
     store.setState({formalAttemptLog:journal,...patch});
     const questions=await loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic});if(!active)return;
+    // Restore an academic transition after a durable answer was saved but
+    // before the previous page could apply its state patch. Check the bank
+    // and current receipt again; never award for Recovery or another day.
+    if(resolved.mode==='mastery'){
+     const current=store.getState(),academic=masteryPracticeAcademicPatch(current,day,taskId,questions);
+     if(academic&&today()===day)store.setState(academic);
+    }
     setBank(questions);
    }catch(e){if(active)setError(e?.message||'Unable to restore saved Daily answers.')}
   })();
@@ -33,7 +41,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const q=session?.eligible?session.items[0]:null;
  const home=h('a',{href:taskId==='languages-standard'&&resolved?task.href:'/',className:'btn-primary',children:taskId==='languages-standard'&&resolved?'Return to Languages Standard':'Return to Daily Tasks'});
  const card=children=>hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
- const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review','y8-mastery-a':'Mastery A','y8-mastery-b':'Mastery B','languages-standard':'Languages Standard · '+(subject==='latin'?'Latin':'French')})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),resolved?.mode==='mastery'?h('p',{children:resolved.practiceOnly?'Daily practice only · repeated families do not certify Mastery.':'Independent assessment evidence recorded separately from Daily practice; no automatic stage award.'}):null,session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
+ const heading=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review','y8-mastery-a':'Mastery A','y8-mastery-b':'Mastery B','languages-standard':'Languages Standard · '+(subject==='latin'?'Latin':'French')})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),resolved?.mode==='mastery'?h('p',{children:resolved.practiceOnly?'Daily practice only · repeated families do not certify Mastery.':'Independent first assessment: 17/20 with three independent correct answers starts Day 2 recall. Daily retries do not change the first assessment.'}):null,session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
  const stimulus=q?.stimulus||{},diagram=typeof stimulus.image==='string'&&/^\/content\/diagrams\/[A-Za-z0-9_./-]+\.(?:svg|png|webp|jpe?g)$/i.test(stimulus.image)&&!stimulus.image.includes('..')?stimulus.image:'';
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
  const supported=q&&(allowed.has(q.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
@@ -52,7 +60,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    if(!result.saved)throw Error(result.reason);
    const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day,taskId);
    if(!patch){store.setState({formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
-   store.setState({formalAttemptLog:journal,...patch});
+   const updated={...latest,formalAttemptLog:journal,...patch};
+   const academic=current.resolved.mode==='mastery'&&today()===day?masteryPracticeAcademicPatch(updated,day,taskId,bank):null;
+   store.setState({formalAttemptLog:journal,...patch,...(academic||{})});
    if(mounted.current)setFeedback({correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});
   }catch(e){if(mounted.current)setError(e?.message||'Answer could not be saved.')}
   finally{lock.current=false;if(mounted.current)setBusy(false)}
