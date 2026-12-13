@@ -71,3 +71,31 @@ test('cross-bank aliases: recent attempts, old correct without dates, unresolved
  assert.equal(eligibleBiologyPilotRows(rows,{...audit,evidence:[]},base).length,0);
  assert.equal(eligibleBiologyPilotRows(rows,{...audit,releaseAuthorized:true},base).length,0);
 });
+
+import {prepareBiologyPilotManifest} from '../assets/biology-native-pilot-rotation-20261213.js';
+test('actual Standard B planner excludes aliases reserved by other Daily tasks and Recovery',()=>{
+ const state={today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]};
+ const base={...V3_APPROVED,year9Standard:[],year9Due:[]};
+ const matches=audit.evidence.filter(e=>e.knownReleasedMatches.length);
+ assert.equal(matches.length,7);
+ const old=matches[0].knownReleasedMatches[0],old2=matches[1].knownReleasedMatches[0];
+ const otherTasks=[{id:'year9-light',planDate:day,approvedQuestionIds:[old.ids[0]],approvedConceptByQuestion:{[old.ids[0]]:old.conceptId}}];
+ const recoveryReservations={ready:true,ids:new Set(old2.ids),concepts:new Set([old2.conceptId])};
+ const before=JSON.stringify(state);
+ const manifest=prepareBiologyPilotManifest({bank,audit,state,manifest:base,otherTasks,recoveryReservations});
+ assert.equal(manifest.year9Standard[0].concepts.length,13);
+ const plan=buildDailyV3(state,[],manifest);
+ const assignment=plan.find(t=>t.id==='y8-standard-b');
+ assert.equal(assignment.assignedTopic,topic);
+ assert.equal(assignment.approvedQuestionIds.length,10);
+ assert.ok(!assignment.approvedQuestionIds.includes(matches[0].id));
+ assert.ok(!assignment.approvedQuestionIds.includes(matches[1].id));
+ assert.equal(JSON.stringify(state),before);
+ assert.equal(manifest.year9Due.length,0);
+ const allRelated=matches.flatMap(e=>e.knownReleasedMatches.flatMap(m=>m.ids));
+ const shortage=prepareBiologyPilotManifest({bank,audit,state,manifest:base,recoveryReservations:{ready:true,ids:new Set(allRelated),concepts:new Set()}});
+ assert.equal(shortage.year9Standard.length,0);
+ assert.equal(buildDailyV3(state,[],shortage).find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+ assert.equal(prepareBiologyPilotManifest({bank,audit,state,manifest:base,recoveryReservations:{ready:false}}),null);
+ assert.equal(prepareBiologyPilotManifest({bank:{...bank,releaseAuthorized:true},audit,state,manifest:base}),null);
+});
