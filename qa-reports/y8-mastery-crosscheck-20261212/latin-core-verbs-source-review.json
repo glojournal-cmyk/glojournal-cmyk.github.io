@@ -1,0 +1,819 @@
+{
+  "schema": "mastery-source-review-v1",
+  "topicId": "la-y8-core-verbs",
+  "subject": "latin",
+  "year": 8,
+  "source": "Year8_Latin_COMPLETE_Teacher_Coverage_Final.docx, Core verbs table (teacher-coverage revision booklet, July 2026)",
+  "bankBlobSha": "50f4f28eca9e9db77e4bc79415010d8999fab3fc",
+  "reviewStatus": "source-compared; real scorer acceptance pending; not a live release",
+  "rows": [
+    {
+      "id": "la-y8-src-31jul-verb-01",
+      "conceptId": "la-y8-concept-vocab-ambulo-ambulare-8eb4d22f55",
+      "family": "la-y8-core-verbs-lexeme-ambulo",
+      "format": "typed_exact",
+      "sourceRow": 1,
+      "latin": "ambulo, ambulare",
+      "meaning": "walk",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "ambulo, ambulare",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "walk"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-02",
+      "conceptId": "la-y8-concept-vocab-amo-amare-e582418e86",
+      "family": "la-y8-core-verbs-lexeme-amo",
+      "format": "typed_exact",
+      "sourceRow": 2,
+      "latin": "amo, amare",
+      "meaning": "love, like",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "amo, amare",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "love, like",
+          "love",
+          "like"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-03",
+      "conceptId": "la-y8-concept-vocab-audio-audire-9460c430a5",
+      "family": "la-y8-core-verbs-lexeme-audio",
+      "format": "typed_exact",
+      "sourceRow": 3,
+      "latin": "audio, audire",
+      "meaning": "hear, listen to",
+      "conjugation": "4th",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "audio, audire",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "hear, listen to",
+          "hear",
+          "listen to"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-04",
+      "conceptId": "la-y8-concept-vocab-bibo-bibere-9c3a63c08e",
+      "family": "la-y8-core-verbs-lexeme-bibo",
+      "format": "typed_exact",
+      "sourceRow": 4,
+      "latin": "bibo, bibere",
+      "meaning": "drink",
+      "conjugation": "3rd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "bibo, bibere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "drink"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-05",
+      "conceptId": "la-y8-concept-vocab-clamo-clamare-c5ff2aedc8",
+      "family": "la-y8-core-verbs-lexeme-clamo",
+      "format": "typed_exact",
+      "sourceRow": 5,
+      "latin": "clamo, clamare",
+      "meaning": "shout",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "clamo, clamare",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "shout"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-06",
+      "conceptId": "la-y8-concept-vocab-do-dare-ca7406875f",
+      "family": "la-y8-core-verbs-lexeme-do",
+      "format": "typed_exact",
+      "sourceRow": 6,
+      "latin": "do, dare",
+      "meaning": "give",
+      "conjugation": "1st irregular",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "do, dare",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "give"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-07",
+      "conceptId": "la-y8-concept-vocab-dormio-dormire-03818170d6",
+      "family": "la-y8-core-verbs-lexeme-dormio",
+      "format": "typed_exact",
+      "sourceRow": 7,
+      "latin": "dormio, dormire",
+      "meaning": "sleep",
+      "conjugation": "4th",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "dormio, dormire",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "sleep"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-08",
+      "conceptId": "la-y8-concept-vocab-duco-ducere-a89a7f2c70",
+      "family": "la-y8-core-verbs-lexeme-duco",
+      "format": "typed_exact",
+      "sourceRow": 8,
+      "latin": "duco, ducere",
+      "meaning": "lead, take",
+      "conjugation": "3rd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "duco, ducere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "lead, take",
+          "lead",
+          "take"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-09",
+      "conceptId": "la-y8-concept-vocab-habeo-habere-2aab0bba0a",
+      "family": "la-y8-core-verbs-lexeme-habeo",
+      "format": "typed_exact",
+      "sourceRow": 9,
+      "latin": "habeo, habere",
+      "meaning": "have, hold",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "habeo, habere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "have, hold",
+          "have",
+          "hold"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-10",
+      "conceptId": "la-y8-concept-vocab-inquit-109fd5b519",
+      "family": "la-y8-core-verbs-lexeme-inquam",
+      "format": "typed_exact",
+      "sourceRow": 10,
+      "latin": "inquit",
+      "meaning": "he/she says",
+      "conjugation": "defective",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "inquit",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "he/she says",
+          "he says",
+          "she says"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-11",
+      "conceptId": "la-y8-concept-vocab-inquiunt-9b1463917f",
+      "family": "la-y8-core-verbs-lexeme-inquam",
+      "format": "typed_exact",
+      "sourceRow": 11,
+      "latin": "inquiunt",
+      "meaning": "they say",
+      "conjugation": "defective",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "inquiunt",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "they say"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-12",
+      "conceptId": "la-y8-concept-vocab-invenio-invenire-2c36af53ff",
+      "family": "la-y8-core-verbs-lexeme-invenio",
+      "format": "typed_exact",
+      "sourceRow": 12,
+      "latin": "invenio, invenire",
+      "meaning": "find",
+      "conjugation": "4th",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "invenio, invenire",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "find"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-13",
+      "conceptId": "la-y8-concept-vocab-iubeo-iubere-25d975ffde",
+      "family": "la-y8-core-verbs-lexeme-iubeo",
+      "format": "typed_exact",
+      "sourceRow": 13,
+      "latin": "iubeo, iubere",
+      "meaning": "order",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "iubeo, iubere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "order"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-14",
+      "conceptId": "la-y8-concept-vocab-laboro-laborare-cd58c91dff",
+      "family": "la-y8-core-verbs-lexeme-laboro",
+      "format": "typed_exact",
+      "sourceRow": 14,
+      "latin": "laboro, laborare",
+      "meaning": "work, toil",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "laboro, laborare",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "work, toil",
+          "work",
+          "toil"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-15",
+      "conceptId": "la-y8-concept-vocab-lego-legere-1f0a9e9aeb",
+      "family": "la-y8-core-verbs-lexeme-lego",
+      "format": "typed_exact",
+      "sourceRow": 15,
+      "latin": "lego, legere",
+      "meaning": "read; choose",
+      "conjugation": "3rd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "lego, legere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "read; choose",
+          "read",
+          "choose"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-16",
+      "conceptId": "la-y8-concept-vocab-mitto-mittere-6af07d3dc6",
+      "family": "la-y8-core-verbs-lexeme-mitto",
+      "format": "typed_exact",
+      "sourceRow": 16,
+      "latin": "mitto, mittere",
+      "meaning": "send",
+      "conjugation": "3rd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "mitto, mittere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "send"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-31jul-verb-17",
+      "conceptId": "la-y8-concept-vocab-moneo-monere-3960a5dcf4",
+      "family": "la-y8-core-verbs-lexeme-moneo",
+      "format": "typed_exact",
+      "sourceRow": 17,
+      "latin": "moneo, monere",
+      "meaning": "warn, advise",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Write the core English meaning of this verb.",
+      "stimulus": {
+        "text": "moneo, monere",
+        "direction": "Latin → English"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "warn, advise",
+          "warn",
+          "advise"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-18",
+      "conceptId": "la-y8-concept-vocab-navigo-navigare-89c14c9da6",
+      "family": "la-y8-core-verbs-lexeme-navigo",
+      "format": "typed_exact",
+      "sourceRow": 18,
+      "latin": "navigo, navigare",
+      "meaning": "sail",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "sail",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "navigo, navigare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-19",
+      "conceptId": "la-y8-concept-vocab-neco-necare-36be141a30",
+      "family": "la-y8-core-verbs-lexeme-neco",
+      "format": "typed_exact",
+      "sourceRow": 19,
+      "latin": "neco, necare",
+      "meaning": "kill",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "kill",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "neco, necare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-20",
+      "conceptId": "la-y8-concept-vocab-paro-parare-461c7854aa",
+      "family": "la-y8-core-verbs-lexeme-paro",
+      "format": "typed_exact",
+      "sourceRow": 20,
+      "latin": "paro, parare",
+      "meaning": "prepare",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "prepare",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "paro, parare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-21",
+      "conceptId": "la-y8-concept-vocab-porto-portare-a1a7ae7e53",
+      "family": "la-y8-core-verbs-lexeme-porto",
+      "format": "typed_exact",
+      "sourceRow": 21,
+      "latin": "porto, portare",
+      "meaning": "carry",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "carry",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "porto, portare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-22",
+      "conceptId": "la-y8-concept-vocab-pugno-pugnare-d5cb19ea89",
+      "family": "la-y8-core-verbs-lexeme-pugno",
+      "format": "typed_exact",
+      "sourceRow": 22,
+      "latin": "pugno, pugnare",
+      "meaning": "fight",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "fight",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "pugno, pugnare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-23",
+      "conceptId": "la-y8-concept-vocab-punio-punire-41e0f1cea9",
+      "family": "la-y8-core-verbs-lexeme-punio",
+      "format": "typed_exact",
+      "sourceRow": 23,
+      "latin": "punio, punire",
+      "meaning": "punish",
+      "conjugation": "4th",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "punish",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "punio, punire"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-24",
+      "conceptId": "la-y8-concept-vocab-saluto-salutare-1002e2c1f7",
+      "family": "la-y8-core-verbs-lexeme-saluto",
+      "format": "typed_exact",
+      "sourceRow": 24,
+      "latin": "saluto, salutare",
+      "meaning": "greet",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "greet",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "saluto, salutare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-25",
+      "conceptId": "la-y8-concept-vocab-scribo-scribere-5b36eb0a6b",
+      "family": "la-y8-core-verbs-lexeme-scribo",
+      "format": "typed_exact",
+      "sourceRow": 25,
+      "latin": "scribo, scribere",
+      "meaning": "write",
+      "conjugation": "3rd",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "write",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "scribo, scribere"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-26",
+      "conceptId": "la-y8-concept-vocab-sedeo-sedere-e9954b400d",
+      "family": "la-y8-core-verbs-lexeme-sedeo",
+      "format": "typed_exact",
+      "sourceRow": 26,
+      "latin": "sedeo, sedere",
+      "meaning": "sit",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "sit",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "sedeo, sedere"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-27",
+      "conceptId": "la-y8-concept-vocab-sum-esse-425b7c6557",
+      "family": "la-y8-core-verbs-lexeme-sum",
+      "format": "typed_exact",
+      "sourceRow": 27,
+      "latin": "sum, esse",
+      "meaning": "be",
+      "conjugation": "irregular",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "be",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "sum, esse"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-28",
+      "conceptId": "la-y8-concept-vocab-terreo-terrere-c446fa230f",
+      "family": "la-y8-core-verbs-lexeme-terreo",
+      "format": "typed_exact",
+      "sourceRow": 28,
+      "latin": "terreo, terrere",
+      "meaning": "frighten",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "frighten",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "terreo, terrere"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-29",
+      "conceptId": "la-y8-concept-vocab-timeo-timere-437aaacdaa",
+      "family": "la-y8-core-verbs-lexeme-timeo",
+      "format": "typed_exact",
+      "sourceRow": 29,
+      "latin": "timeo, timere",
+      "meaning": "fear, be afraid",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "fear, be afraid",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "timeo, timere"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-30",
+      "conceptId": "la-y8-concept-vocab-traho-trahere-96f4f7512e",
+      "family": "la-y8-core-verbs-lexeme-traho",
+      "format": "typed_exact",
+      "sourceRow": 30,
+      "latin": "traho, trahere",
+      "meaning": "drag",
+      "conjugation": "3rd",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "drag",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "traho, trahere"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-31",
+      "conceptId": "la-y8-concept-vocab-venio-venire-fbe4ea6ff0",
+      "family": "la-y8-core-verbs-lexeme-venio",
+      "format": "typed_exact",
+      "sourceRow": 31,
+      "latin": "venio, venire",
+      "meaning": "come",
+      "conjugation": "4th",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "come",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "venio, venire"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-32",
+      "conceptId": "la-y8-concept-vocab-video-videre-ad61705462",
+      "family": "la-y8-core-verbs-lexeme-video",
+      "format": "typed_exact",
+      "sourceRow": 32,
+      "latin": "video, videre",
+      "meaning": "see",
+      "conjugation": "2nd",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "see",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "video, videre"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "la-y8-src-11aug-verb-33",
+      "conceptId": "la-y8-concept-vocab-voco-vocare-33da70f776",
+      "family": "la-y8-core-verbs-lexeme-voco",
+      "format": "typed_exact",
+      "sourceRow": 33,
+      "latin": "voco, vocare",
+      "meaning": "call",
+      "conjugation": "1st",
+      "prompt": "TYPE THE ANSWER — Give the principal-parts entry shown in the booklet.",
+      "stimulus": {
+        "text": "call",
+        "direction": "English → Latin"
+      },
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "voco, vocare"
+        ],
+        "optionalParentheticalAnnotations": true
+      },
+      "sourceMatch": "PASS",
+      "releaseAuthorized": false
+    }
+  ]
+}

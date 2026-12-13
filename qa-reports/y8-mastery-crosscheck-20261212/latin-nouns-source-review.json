@@ -1,0 +1,1711 @@
+{
+  "schema": "mastery-source-review-v1",
+  "subject": "latin",
+  "year": 8,
+  "source": "Year8_Latin_COMPLETE_Teacher_Coverage_Final.docx, Chapter 1-2 dictionary, Nouns: learn nominative + genitive + gender",
+  "reviewStatus": "source-compared; real scorer acceptance pending; not a live release",
+  "topics": [
+    {
+      "topicId": "la-y8-nouns-and-dictionary-entries",
+      "bankBlobSha": "eff47e22655004e56d0bc5f4aa3e8eda4d886b1a",
+      "rows": [
+        {
+          "id": "la-y8-src-11aug-noun-01",
+          "conceptId": "la-y8-concept-vocab-ager-agri-ede93f8607",
+          "family": "la-y8-noun-lexeme-ager",
+          "format": "typed_exact",
+          "sourceRow": 1,
+          "latin": "ager, agri",
+          "meaning": "field",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "ager, agri",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "field"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-02",
+          "conceptId": "la-y8-concept-vocab-amicus-amici-a26dba5ba9",
+          "family": "la-y8-noun-lexeme-amicus",
+          "format": "typed_exact",
+          "sourceRow": 2,
+          "latin": "amicus, amici",
+          "meaning": "friend",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "amicus, amici",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "friend"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-03",
+          "conceptId": "la-y8-concept-vocab-ancilla-ancillae-07ccfbb814",
+          "family": "la-y8-noun-lexeme-ancilla",
+          "format": "typed_exact",
+          "sourceRow": 3,
+          "latin": "ancilla, ancillae",
+          "meaning": "slave-girl, slave-woman",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "ancilla, ancillae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "slave-girl, slave-woman",
+              "slave-girl",
+              "slave-woman"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-04",
+          "conceptId": "la-y8-concept-vocab-annus-anni-4f108f0af4",
+          "family": "la-y8-noun-lexeme-annus",
+          "format": "typed_exact",
+          "sourceRow": 4,
+          "latin": "annus, anni",
+          "meaning": "year",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "annus, anni",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "year"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-05",
+          "conceptId": "la-y8-concept-vocab-aqua-aquae-f23be38353",
+          "family": "la-y8-noun-lexeme-aqua",
+          "format": "typed_exact",
+          "sourceRow": 5,
+          "latin": "aqua, aquae",
+          "meaning": "water",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "aqua, aquae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "water"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-06",
+          "conceptId": "la-y8-concept-vocab-arma-armorum-d186e5348c",
+          "family": "la-y8-noun-lexeme-arma",
+          "format": "typed_exact",
+          "sourceRow": 6,
+          "latin": "arma, armorum",
+          "meaning": "weapons",
+          "grammar": "2nd n plural",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "arma, armorum",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "weapons"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-07",
+          "conceptId": "la-y8-concept-vocab-auxilium-auxilii-cf2373004b",
+          "family": "la-y8-noun-lexeme-auxilium",
+          "format": "typed_exact",
+          "sourceRow": 7,
+          "latin": "auxilium, auxilii",
+          "meaning": "help",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "auxilium, auxilii",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "help"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-08",
+          "conceptId": "la-y8-concept-vocab-bellum-belli-fdebe7e1a3",
+          "family": "la-y8-noun-lexeme-bellum",
+          "format": "typed_exact",
+          "sourceRow": 8,
+          "latin": "bellum, belli",
+          "meaning": "war",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "bellum, belli",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "war"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-09",
+          "conceptId": "la-y8-concept-vocab-cibus-cibi-7ff0687b79",
+          "family": "la-y8-noun-lexeme-cibus",
+          "format": "typed_exact",
+          "sourceRow": 9,
+          "latin": "cibus, cibi",
+          "meaning": "food",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "cibus, cibi",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "food"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-10",
+          "conceptId": "la-y8-concept-vocab-dea-deae-050f3847a9",
+          "family": "la-y8-noun-lexeme-dea",
+          "format": "typed_exact",
+          "sourceRow": 10,
+          "latin": "dea, deae",
+          "meaning": "goddess",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "dea, deae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "goddess"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-11",
+          "conceptId": "la-y8-concept-vocab-deus-dei-f27cbf0c1d",
+          "family": "la-y8-noun-lexeme-deus",
+          "format": "typed_exact",
+          "sourceRow": 11,
+          "latin": "deus, dei",
+          "meaning": "god",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "deus, dei",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "god"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-12",
+          "conceptId": "la-y8-concept-vocab-dominus-domini-745235cc77",
+          "family": "la-y8-noun-lexeme-dominus",
+          "format": "typed_exact",
+          "sourceRow": 12,
+          "latin": "dominus, domini",
+          "meaning": "master",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "dominus, domini",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "master"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-13",
+          "conceptId": "la-y8-concept-vocab-donum-doni-3d0a301345",
+          "family": "la-y8-noun-lexeme-donum",
+          "format": "typed_exact",
+          "sourceRow": 13,
+          "latin": "donum, doni",
+          "meaning": "gift, present",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "donum, doni",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "gift, present",
+              "gift",
+              "present"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-14",
+          "conceptId": "la-y8-concept-vocab-epistula-epistulae-78dacc76dd",
+          "family": "la-y8-noun-lexeme-epistula",
+          "format": "typed_exact",
+          "sourceRow": 14,
+          "latin": "epistula, epistulae",
+          "meaning": "letter",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "epistula, epistulae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "letter"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-15",
+          "conceptId": "la-y8-concept-vocab-equus-equi-cef8453909",
+          "family": "la-y8-noun-lexeme-equus",
+          "format": "typed_exact",
+          "sourceRow": 15,
+          "latin": "equus, equi",
+          "meaning": "horse",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "equus, equi",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "horse"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-16",
+          "conceptId": "la-y8-concept-vocab-femina-feminae-e249ede38a",
+          "family": "la-y8-noun-lexeme-femina",
+          "format": "typed_exact",
+          "sourceRow": 16,
+          "latin": "femina, feminae",
+          "meaning": "woman",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "femina, feminae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "woman"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-17",
+          "conceptId": "la-y8-concept-vocab-gladius-gladii-cac8b7b50b",
+          "family": "la-y8-noun-lexeme-gladius",
+          "format": "typed_exact",
+          "sourceRow": 17,
+          "latin": "gladius, gladii",
+          "meaning": "sword",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "gladius, gladii",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "sword"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-18",
+          "conceptId": "la-y8-concept-vocab-hora-horae-d51622302c",
+          "family": "la-y8-noun-lexeme-hora",
+          "format": "typed_exact",
+          "sourceRow": 18,
+          "latin": "hora, horae",
+          "meaning": "hour",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "hora, horae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "hour"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-19",
+          "conceptId": "la-y8-concept-vocab-hortus-horti-1ee90c23b3",
+          "family": "la-y8-noun-lexeme-hortus",
+          "format": "typed_exact",
+          "sourceRow": 19,
+          "latin": "hortus, horti",
+          "meaning": "garden",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "hortus, horti",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "garden"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-20",
+          "conceptId": "la-y8-concept-vocab-insula-insulae-fb8fa381ba",
+          "family": "la-y8-noun-lexeme-insula",
+          "format": "typed_exact",
+          "sourceRow": 20,
+          "latin": "insula, insulae",
+          "meaning": "island; block of flats",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "insula, insulae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "island; block of flats",
+              "island",
+              "block of flats"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-21",
+          "conceptId": "la-y8-concept-vocab-liber-libri-4b6a0692ac",
+          "family": "la-y8-noun-lexeme-liber",
+          "format": "typed_exact",
+          "sourceRow": 21,
+          "latin": "liber, libri",
+          "meaning": "book",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "liber, libri",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "book"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-22",
+          "conceptId": "la-y8-concept-vocab-murus-muri-eb10f5bc7f",
+          "family": "la-y8-noun-lexeme-murus",
+          "format": "typed_exact",
+          "sourceRow": 22,
+          "latin": "murus, muri",
+          "meaning": "wall",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "murus, muri",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "wall"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-23",
+          "conceptId": "la-y8-concept-vocab-nuntius-nuntii-869976b9dc",
+          "family": "la-y8-noun-lexeme-nuntius",
+          "format": "typed_exact",
+          "sourceRow": 23,
+          "latin": "nuntius, nuntii",
+          "meaning": "messenger",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "nuntius, nuntii",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "messenger"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-24",
+          "conceptId": "la-y8-concept-vocab-pecunia-pecuniae-f70e79a550",
+          "family": "la-y8-noun-lexeme-pecunia",
+          "format": "typed_exact",
+          "sourceRow": 24,
+          "latin": "pecunia, pecuniae",
+          "meaning": "money",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "pecunia, pecuniae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "money"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-25",
+          "conceptId": "la-y8-concept-vocab-periculum-periculi-3fd5923007",
+          "family": "la-y8-noun-lexeme-periculum",
+          "format": "typed_exact",
+          "sourceRow": 25,
+          "latin": "periculum, periculi",
+          "meaning": "danger",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "periculum, periculi",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "danger"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-26",
+          "conceptId": "la-y8-concept-vocab-puella-puellae-4e72f2bd6c",
+          "family": "la-y8-noun-lexeme-puella",
+          "format": "typed_exact",
+          "sourceRow": 26,
+          "latin": "puella, puellae",
+          "meaning": "girl",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "puella, puellae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "girl"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-27",
+          "conceptId": "la-y8-concept-vocab-puer-pueri-7858c3ba33",
+          "family": "la-y8-noun-lexeme-puer",
+          "format": "typed_exact",
+          "sourceRow": 27,
+          "latin": "puer, pueri",
+          "meaning": "boy",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "puer, pueri",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "boy"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-28",
+          "conceptId": "la-y8-concept-vocab-roma-romae-9a04ac063d",
+          "family": "la-y8-noun-lexeme-roma",
+          "format": "typed_exact",
+          "sourceRow": 28,
+          "latin": "Roma, Romae",
+          "meaning": "Rome",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "Roma, Romae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "Rome"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-29",
+          "conceptId": "la-y8-concept-vocab-servus-servi-5ff4638748",
+          "family": "la-y8-noun-lexeme-servus",
+          "format": "typed_exact",
+          "sourceRow": 29,
+          "latin": "servus, servi",
+          "meaning": "slave",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "servus, servi",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "slave"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-30",
+          "conceptId": "la-y8-concept-vocab-taberna-tabernae-9c1a5906bf",
+          "family": "la-y8-noun-lexeme-taberna",
+          "format": "typed_exact",
+          "sourceRow": 30,
+          "latin": "taberna, tabernae",
+          "meaning": "shop, inn",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "taberna, tabernae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "shop, inn",
+              "shop",
+              "inn"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-31",
+          "conceptId": "la-y8-concept-vocab-templum-templi-439f0d2b7c",
+          "family": "la-y8-noun-lexeme-templum",
+          "format": "typed_exact",
+          "sourceRow": 31,
+          "latin": "templum, templi",
+          "meaning": "temple",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "templum, templi",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "temple"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-32",
+          "conceptId": "la-y8-concept-vocab-verbum-verbi-7db20f9911",
+          "family": "la-y8-noun-lexeme-verbum",
+          "format": "typed_exact",
+          "sourceRow": 32,
+          "latin": "verbum, verbi",
+          "meaning": "word",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "verbum, verbi",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "word"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-33",
+          "conceptId": "la-y8-concept-vocab-villa-villae-770dfb2ef7",
+          "family": "la-y8-noun-lexeme-villa",
+          "format": "typed_exact",
+          "sourceRow": 33,
+          "latin": "villa, villae",
+          "meaning": "house, country villa",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "villa, villae",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "house, country villa",
+              "house",
+              "country villa"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-34",
+          "conceptId": "la-y8-concept-vocab-vinum-vini-40e05faf56",
+          "family": "la-y8-noun-lexeme-vinum",
+          "format": "typed_exact",
+          "sourceRow": 34,
+          "latin": "vinum, vini",
+          "meaning": "wine",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "vinum, vini",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "wine"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-11aug-noun-35",
+          "conceptId": "la-y8-concept-vocab-vir-viri-21cd9a591d",
+          "family": "la-y8-noun-lexeme-vir",
+          "format": "typed_exact",
+          "sourceRow": 35,
+          "latin": "vir, viri",
+          "meaning": "man",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Translate the noun. The genitive is shown to help identify it.",
+          "stimulus": {
+            "text": "vir, viri",
+            "direction": "Latin → English"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "man"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        }
+      ]
+    },
+    {
+      "topicId": "la-y8-nouns-with-genitives",
+      "bankBlobSha": "8cd4e88f5978708c439951ba7f5c54588cfa2d13",
+      "rows": [
+        {
+          "id": "la-y8-src-31jul-noun-01",
+          "conceptId": "la-y8-concept-vocab-ager-agri-ede93f8607",
+          "family": "la-y8-noun-lexeme-ager",
+          "format": "typed_exact",
+          "sourceRow": 1,
+          "latin": "ager, agri",
+          "meaning": "field",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "field",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "ager, agri"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-02",
+          "conceptId": "la-y8-concept-vocab-amicus-amici-a26dba5ba9",
+          "family": "la-y8-noun-lexeme-amicus",
+          "format": "typed_exact",
+          "sourceRow": 2,
+          "latin": "amicus, amici",
+          "meaning": "friend",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "friend",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "amicus, amici"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-03",
+          "conceptId": "la-y8-concept-vocab-ancilla-ancillae-07ccfbb814",
+          "family": "la-y8-noun-lexeme-ancilla",
+          "format": "typed_exact",
+          "sourceRow": 3,
+          "latin": "ancilla, ancillae",
+          "meaning": "slave-girl, slave-woman",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "slave-girl, slave-woman",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "ancilla, ancillae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-04",
+          "conceptId": "la-y8-concept-vocab-annus-anni-4f108f0af4",
+          "family": "la-y8-noun-lexeme-annus",
+          "format": "typed_exact",
+          "sourceRow": 4,
+          "latin": "annus, anni",
+          "meaning": "year",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "year",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "annus, anni"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-05",
+          "conceptId": "la-y8-concept-vocab-aqua-aquae-f23be38353",
+          "family": "la-y8-noun-lexeme-aqua",
+          "format": "typed_exact",
+          "sourceRow": 5,
+          "latin": "aqua, aquae",
+          "meaning": "water",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "water",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "aqua, aquae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-06",
+          "conceptId": "la-y8-concept-vocab-arma-armorum-d186e5348c",
+          "family": "la-y8-noun-lexeme-arma",
+          "format": "typed_exact",
+          "sourceRow": 6,
+          "latin": "arma, armorum",
+          "meaning": "weapons",
+          "grammar": "2nd n plural",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "weapons",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "arma, armorum"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-07",
+          "conceptId": "la-y8-concept-vocab-auxilium-auxilii-cf2373004b",
+          "family": "la-y8-noun-lexeme-auxilium",
+          "format": "typed_exact",
+          "sourceRow": 7,
+          "latin": "auxilium, auxilii",
+          "meaning": "help",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "help",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "auxilium, auxilii"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-08",
+          "conceptId": "la-y8-concept-vocab-bellum-belli-fdebe7e1a3",
+          "family": "la-y8-noun-lexeme-bellum",
+          "format": "typed_exact",
+          "sourceRow": 8,
+          "latin": "bellum, belli",
+          "meaning": "war",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "war",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "bellum, belli"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-09",
+          "conceptId": "la-y8-concept-vocab-cibus-cibi-7ff0687b79",
+          "family": "la-y8-noun-lexeme-cibus",
+          "format": "typed_exact",
+          "sourceRow": 9,
+          "latin": "cibus, cibi",
+          "meaning": "food",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "food",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "cibus, cibi"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-10",
+          "conceptId": "la-y8-concept-vocab-dea-deae-050f3847a9",
+          "family": "la-y8-noun-lexeme-dea",
+          "format": "typed_exact",
+          "sourceRow": 10,
+          "latin": "dea, deae",
+          "meaning": "goddess",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "goddess",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "dea, deae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-11",
+          "conceptId": "la-y8-concept-vocab-deus-dei-f27cbf0c1d",
+          "family": "la-y8-noun-lexeme-deus",
+          "format": "typed_exact",
+          "sourceRow": 11,
+          "latin": "deus, dei",
+          "meaning": "god",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "god",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "deus, dei"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-12",
+          "conceptId": "la-y8-concept-vocab-dominus-domini-745235cc77",
+          "family": "la-y8-noun-lexeme-dominus",
+          "format": "typed_exact",
+          "sourceRow": 12,
+          "latin": "dominus, domini",
+          "meaning": "master",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "master",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "dominus, domini"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-13",
+          "conceptId": "la-y8-concept-vocab-donum-doni-3d0a301345",
+          "family": "la-y8-noun-lexeme-donum",
+          "format": "typed_exact",
+          "sourceRow": 13,
+          "latin": "donum, doni",
+          "meaning": "gift, present",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "gift, present",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "donum, doni"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-14",
+          "conceptId": "la-y8-concept-vocab-epistula-epistulae-78dacc76dd",
+          "family": "la-y8-noun-lexeme-epistula",
+          "format": "typed_exact",
+          "sourceRow": 14,
+          "latin": "epistula, epistulae",
+          "meaning": "letter",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "letter",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "epistula, epistulae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-15",
+          "conceptId": "la-y8-concept-vocab-equus-equi-cef8453909",
+          "family": "la-y8-noun-lexeme-equus",
+          "format": "typed_exact",
+          "sourceRow": 15,
+          "latin": "equus, equi",
+          "meaning": "horse",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "horse",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "equus, equi"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-16",
+          "conceptId": "la-y8-concept-vocab-femina-feminae-e249ede38a",
+          "family": "la-y8-noun-lexeme-femina",
+          "format": "typed_exact",
+          "sourceRow": 16,
+          "latin": "femina, feminae",
+          "meaning": "woman",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "woman",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "femina, feminae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-17",
+          "conceptId": "la-y8-concept-vocab-gladius-gladii-cac8b7b50b",
+          "family": "la-y8-noun-lexeme-gladius",
+          "format": "typed_exact",
+          "sourceRow": 17,
+          "latin": "gladius, gladii",
+          "meaning": "sword",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "sword",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "gladius, gladii"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-18",
+          "conceptId": "la-y8-concept-vocab-hora-horae-d51622302c",
+          "family": "la-y8-noun-lexeme-hora",
+          "format": "typed_exact",
+          "sourceRow": 18,
+          "latin": "hora, horae",
+          "meaning": "hour",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "hour",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "hora, horae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-19",
+          "conceptId": "la-y8-concept-vocab-hortus-horti-1ee90c23b3",
+          "family": "la-y8-noun-lexeme-hortus",
+          "format": "typed_exact",
+          "sourceRow": 19,
+          "latin": "hortus, horti",
+          "meaning": "garden",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "garden",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "hortus, horti"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-20",
+          "conceptId": "la-y8-concept-vocab-insula-insulae-fb8fa381ba",
+          "family": "la-y8-noun-lexeme-insula",
+          "format": "typed_exact",
+          "sourceRow": 20,
+          "latin": "insula, insulae",
+          "meaning": "island; block of flats",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "island; block of flats",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "insula, insulae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-21",
+          "conceptId": "la-y8-concept-vocab-liber-libri-4b6a0692ac",
+          "family": "la-y8-noun-lexeme-liber",
+          "format": "typed_exact",
+          "sourceRow": 21,
+          "latin": "liber, libri",
+          "meaning": "book",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "book",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "liber, libri"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-22",
+          "conceptId": "la-y8-concept-vocab-murus-muri-eb10f5bc7f",
+          "family": "la-y8-noun-lexeme-murus",
+          "format": "typed_exact",
+          "sourceRow": 22,
+          "latin": "murus, muri",
+          "meaning": "wall",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "wall",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "murus, muri"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-23",
+          "conceptId": "la-y8-concept-vocab-nuntius-nuntii-869976b9dc",
+          "family": "la-y8-noun-lexeme-nuntius",
+          "format": "typed_exact",
+          "sourceRow": 23,
+          "latin": "nuntius, nuntii",
+          "meaning": "messenger",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "messenger",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "nuntius, nuntii"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-24",
+          "conceptId": "la-y8-concept-vocab-pecunia-pecuniae-f70e79a550",
+          "family": "la-y8-noun-lexeme-pecunia",
+          "format": "typed_exact",
+          "sourceRow": 24,
+          "latin": "pecunia, pecuniae",
+          "meaning": "money",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "money",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "pecunia, pecuniae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-25",
+          "conceptId": "la-y8-concept-vocab-periculum-periculi-3fd5923007",
+          "family": "la-y8-noun-lexeme-periculum",
+          "format": "typed_exact",
+          "sourceRow": 25,
+          "latin": "periculum, periculi",
+          "meaning": "danger",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "danger",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "periculum, periculi"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-26",
+          "conceptId": "la-y8-concept-vocab-puella-puellae-4e72f2bd6c",
+          "family": "la-y8-noun-lexeme-puella",
+          "format": "typed_exact",
+          "sourceRow": 26,
+          "latin": "puella, puellae",
+          "meaning": "girl",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "girl",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "puella, puellae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-27",
+          "conceptId": "la-y8-concept-vocab-puer-pueri-7858c3ba33",
+          "family": "la-y8-noun-lexeme-puer",
+          "format": "typed_exact",
+          "sourceRow": 27,
+          "latin": "puer, pueri",
+          "meaning": "boy",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "boy",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "puer, pueri"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-28",
+          "conceptId": "la-y8-concept-vocab-roma-romae-9a04ac063d",
+          "family": "la-y8-noun-lexeme-roma",
+          "format": "typed_exact",
+          "sourceRow": 28,
+          "latin": "Roma, Romae",
+          "meaning": "Rome",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "Rome",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "Roma, Romae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-29",
+          "conceptId": "la-y8-concept-vocab-servus-servi-5ff4638748",
+          "family": "la-y8-noun-lexeme-servus",
+          "format": "typed_exact",
+          "sourceRow": 29,
+          "latin": "servus, servi",
+          "meaning": "slave",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "slave",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "servus, servi"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-30",
+          "conceptId": "la-y8-concept-vocab-taberna-tabernae-9c1a5906bf",
+          "family": "la-y8-noun-lexeme-taberna",
+          "format": "typed_exact",
+          "sourceRow": 30,
+          "latin": "taberna, tabernae",
+          "meaning": "shop, inn",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "shop, inn",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "taberna, tabernae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-31",
+          "conceptId": "la-y8-concept-vocab-templum-templi-439f0d2b7c",
+          "family": "la-y8-noun-lexeme-templum",
+          "format": "typed_exact",
+          "sourceRow": 31,
+          "latin": "templum, templi",
+          "meaning": "temple",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "temple",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "templum, templi"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-32",
+          "conceptId": "la-y8-concept-vocab-verbum-verbi-7db20f9911",
+          "family": "la-y8-noun-lexeme-verbum",
+          "format": "typed_exact",
+          "sourceRow": 32,
+          "latin": "verbum, verbi",
+          "meaning": "word",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "word",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "verbum, verbi"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-33",
+          "conceptId": "la-y8-concept-vocab-villa-villae-770dfb2ef7",
+          "family": "la-y8-noun-lexeme-villa",
+          "format": "typed_exact",
+          "sourceRow": 33,
+          "latin": "villa, villae",
+          "meaning": "house, country villa",
+          "grammar": "1st f",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "house, country villa",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "villa, villae"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-34",
+          "conceptId": "la-y8-concept-vocab-vinum-vini-40e05faf56",
+          "family": "la-y8-noun-lexeme-vinum",
+          "format": "typed_exact",
+          "sourceRow": 34,
+          "latin": "vinum, vini",
+          "meaning": "wine",
+          "grammar": "2nd n",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "wine",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "vinum, vini"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        },
+        {
+          "id": "la-y8-src-31jul-noun-35",
+          "conceptId": "la-y8-concept-vocab-vir-viri-21cd9a591d",
+          "family": "la-y8-noun-lexeme-vir",
+          "format": "typed_exact",
+          "sourceRow": 35,
+          "latin": "vir, viri",
+          "meaning": "man",
+          "grammar": "2nd m",
+          "prompt": "TYPE THE ANSWER — Give the dictionary entry: nominative + genitive.",
+          "stimulus": {
+            "text": "man",
+            "direction": "English → Latin"
+          },
+          "answer": {
+            "mode": "exact_or_equivalent",
+            "accepted": [
+              "vir, viri"
+            ],
+            "optionalParentheticalAnnotations": true
+          },
+          "sourceMatch": "PASS",
+          "releaseAuthorized": false
+        }
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ on:
       - 'tests/science-standard-b-browser-20261206.mjs'
       - 'assets/daily-tasks-v3-20261122.js'
       - 'tests/science-standard-b-integration-20261206.test.mjs'
+      - '.github/workflows/science-standard-b-integration-acceptance-20261206.yml'
 permissions:
   contents: read
 jobs:
@@ -25,6 +26,10 @@ jobs:
       - run: node --test tests/science-standard-b-integration-20261206.test.mjs tests/daily-20261103-inflight-and-window.test.mjs tests/recovery-correct-count-20261025.test.mjs tests/recovery-dates.test.mjs
   browser-recovery:
     runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -32,13 +37,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium webkit
       - run: node tests/science-standard-b-browser-20261206.mjs
         env:
           SCIENCE_BROWSER_SUITE: rotation
       - run: node tests/recovery-all-tasks-browser.mjs
   repeated-slot-browser:
     runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -46,7 +54,6 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium webkit
       - run: node tests/science-standard-b-browser-20261206.mjs
         env:
           SCIENCE_BROWSER_SUITE: slots
