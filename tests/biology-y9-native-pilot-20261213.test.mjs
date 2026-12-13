@@ -73,6 +73,7 @@ test('cross-bank aliases: recent attempts, old correct without dates, unresolved
 });
 
 import {prepareBiologyPilotManifest} from '../assets/biology-native-pilot-rotation-20261213.js';
+const nativeAudit=JSON.parse(fs.readFileSync('qa-staging/biology-native-pilot-20261213/native-bank-alias-audit.json','utf8'));
 test('actual Standard B planner excludes aliases reserved by other Daily tasks and Recovery',()=>{
  const state={today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]};
  const base={...V3_APPROVED,year9Standard:[],year9Due:[]};
@@ -82,7 +83,7 @@ test('actual Standard B planner excludes aliases reserved by other Daily tasks a
  const otherTasks=[{id:'year9-light',planDate:day,approvedQuestionIds:[old.ids[0]],approvedConceptByQuestion:{[old.ids[0]]:old.conceptId}}];
  const recoveryReservations={ready:true,ids:new Set(old2.ids),concepts:new Set([old2.conceptId])};
  const before=JSON.stringify(state);
- const manifest=prepareBiologyPilotManifest({bank,audit,state,manifest:base,otherTasks,recoveryReservations});
+ const manifest=prepareBiologyPilotManifest({bank,audit,nativeAudit,state,manifest:base,otherTasks,recoveryReservations});
  assert.equal(manifest.year9Standard[0].concepts.length,13);
  const plan=buildDailyV3(state,[],manifest);
  const assignment=plan.find(t=>t.id==='y8-standard-b');
@@ -93,11 +94,11 @@ test('actual Standard B planner excludes aliases reserved by other Daily tasks a
  assert.equal(JSON.stringify(state),before);
  assert.equal(manifest.year9Due.length,0);
  const allRelated=matches.flatMap(e=>e.knownReleasedMatches.flatMap(m=>m.ids));
- const shortage=prepareBiologyPilotManifest({bank,audit,state,manifest:base,recoveryReservations:{ready:true,ids:new Set(allRelated),concepts:new Set()}});
+ const shortage=prepareBiologyPilotManifest({bank,audit,nativeAudit,state,manifest:base,recoveryReservations:{ready:true,ids:new Set(allRelated),concepts:new Set()}});
  assert.equal(shortage.year9Standard.length,0);
  assert.equal(buildDailyV3(state,[],shortage).find(t=>t.id==='y8-standard-b').supplyBlocked,true);
- assert.equal(prepareBiologyPilotManifest({bank,audit,state,manifest:base,recoveryReservations:{ready:false}}),null);
- assert.equal(prepareBiologyPilotManifest({bank:{...bank,releaseAuthorized:true},audit,state,manifest:base}),null);
+ assert.equal(prepareBiologyPilotManifest({bank,audit,nativeAudit,state,manifest:base,recoveryReservations:{ready:false}}),null);
+ assert.equal(prepareBiologyPilotManifest({bank:{...bank,releaseAuthorized:true},audit,nativeAudit,state,manifest:base}),null);
 });
 
 import {v3ScopedQuestionEvidence} from '../assets/daily-tasks-v3-20261122.js';
@@ -112,4 +113,17 @@ test('held Biology assignment cannot create actual Daily credit or historical Re
  const future={...original,today:day,daily:[],formalAttemptLog:[]};
  assert.equal(planPinnedV3Recovery({state:future,date:oldDay,today:day,taskId:task.id}).eligible,false);
  assert.equal(JSON.stringify(original),before);
+});
+
+test('native-bank reservations also prevent related Year 8 DNA variants from being selected',()=>{
+ const state={today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]};
+ const base={...V3_APPROVED,year9Standard:[],year9Due:[]};
+ const input={bank,audit,nativeAudit,state,manifest:base};
+ const candidate=nativeAudit.evidence.find(e=>e.id.endsWith('-172'));
+ const match=candidate.matches.find(m=>m.topicId==='bio-y8-dna-structure');
+ assert.ok(match?.ids.length);
+ assert.equal(prepareBiologyPilotManifest({...input,nativeAudit:null}),null);
+ const held=prepareBiologyPilotManifest({...input,state:{...state,seenCorrect:{[match.ids[0]]:1}}});
+ assert.ok(held.year9Standard[0].concepts.length>=10);
+ assert.ok(!held.year9Standard[0].concepts.some(g=>g.ids.includes(candidate.id)));
 });
