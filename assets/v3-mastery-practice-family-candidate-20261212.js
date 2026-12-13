@@ -199,6 +199,81 @@ export function masteryPracticeAcademicPatch(state,day,taskId,questions){
  if(Array.isArray(current.attempts)&&current.attempts.length)return null;
  const due=new Date(Date.parse(day+'T12:00:00Z')+2*86400000).toISOString().slice(0,10);
  return {topicStats:{...(state.topicStats||{}),[topic]:{...prior,masteryRule:2,masteryV2:{
-  stage:'check2',attempts:[],passedMasteryAt:day,passedMasteryTarget:20,due,checks:[]
+  stage:'check2',attempts:[],passedMasteryAt:day,passedMasteryTarget:20,due,checks:[],sourceFamilyVersion:1
  }}}};
+}
+
+// Held retention candidate. Five original independent recall marks determine
+// the stage; a separate ten-correct Daily practice quota may include retries.
+// No live planner dispatch, no modification of existing legacy recall.
+export function prepareReviewedRetentionCandidate({state={},day,task,reservations,otherTasks=[]}={}){
+ const stop=reason=>({eligible:false,reason});
+ if(state.today!==day||!validDay(day)||task?.id!=='due-review'||task.planDate!==day||task.dailyV3!==true||
+    task.masteryCheck!==true||task.assignedYear!==8||task.assignedSubject!=='latin'||task.target!==10||
+    task.progress!==0||task.done||task.supplyBlocked||hasSavedAssignment(state,day)||
+    (state.daily||[]).some(t=>t.id===task.id&&(!t.planDate||t.planDate===day))||
+    (state.formalAttemptLog||[]).some(e=>e?.day===day&&e.dailyTaskId===task.id))return stop('invalid-or-issued-retention');
+ const current=state.topicStats?.[task.assignedTopic]?.masteryV2;
+ if(current?.sourceFamilyVersion!==1||!['check2','check7'].includes(current.stage)||!validDay(current.due)||current.due>day)return stop('no-due-reviewed-retention');
+ const held=heldLatinMasterySource(task.assignedTopic);
+ if(!held||reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return stop('source-or-reservations-unavailable');
+ const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
+ for(const t of otherTasks){
+  if(t.id===task.id)return stop('duplicate-task');
+  for(const p of [t,...Object.values(t.languageSplit||{})]){
+   const topic=p.assignedTopic||p.topicId;
+   if(topic===held.entry.topicId)return stop('other-task-topic-conflict');
+   for(const id of p.approvedQuestionIds||[])ids.add(id);
+   for(const c of Object.values(p.approvedConceptByQuestion||{}))concepts.add(c);
+   if(!p.approvedQuestionIds?.length)for(const g of LATIN_MASTERY_RESERVATION_ALIASES.find(e=>e.topicId===topic)?.concepts||[])concepts.add(g.conceptId);
+  }
+ }
+ for(const e of state.formalAttemptLog||[])if(e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId){
+  ids.add(String(e.questionId||'').split('@')[0]);if(e.conceptId)concepts.add(e.conceptId);
+ }
+ const slots=buildApprovedDailySlots({entry:held.entry,target:10,state,reservedIds:ids,reservedConcepts:concepts});
+ if(!slots||new Set(slots.slice(0,5).map(q=>q.family)).size!==5)return stop('insufficient-independent-recall-families');
+ const href='/study/latin/practise?daily=1&locked=1&year=8&mode=due&task=due-review&topic='+encodeURIComponent(task.assignedTopic)+'&v3slots=1';
+ return {eligible:true,task:{...task,approvedRetentionSlotVersion:1,retentionStage:current.stage,retentionDue:current.due,approvedSlots:slots,
+  approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),href},entry:held.entry};
+}
+export function evaluateReviewedRetentionCandidate({state={},task,day,questions}={}){
+ const stop=reason=>({eligible:false,passed:false,reason});
+ if(state.today!==day||!validDay(day)||task?.id!=='due-review'||task.planDate!==day||task.dailyV3!==true||
+    task.masteryCheck!==true||task.approvedRetentionSlotVersion!==1||task.assignedYear!==8||
+    task.assignedSubject!=='latin'||task.target!==10||task.supplyBlocked)return stop('invalid-receipt');
+ const topic=task.assignedTopic,held=heldLatinMasterySource(topic);
+ const live=(state.daily||[]).filter(t=>t.id===task.id),saved=(state.dailyLog?.[day]?.tasks||[]).filter(t=>t.id===task.id);
+ const signature=t=>JSON.stringify([t?.id,t?.planDate,t?.dailyV3,t?.masteryCheck,t?.assignedYear,t?.assignedSubject,t?.assignedTopic,t?.target,t?.approvedRetentionSlotVersion,t?.retentionStage,t?.retentionDue,t?.href,t?.approvedSlots,t?.approvedQuestionIds,t?.approvedConceptByQuestion]);
+ if(state.dailyLog?.[day]?.date!==day||live.length!==1||saved.length!==1||signature(live[0])!==signature(task)||signature(saved[0])!==signature(task))return stop('receipt-mismatch');
+ if(!held||!validateHeldLatinMasteryBank(topic,questions)||!validateApprovedDailySlots({entry:held.entry,slots:task.approvedSlots,target:10}))return stop('bank-or-pins-changed');
+ const current=state.topicStats?.[topic]?.masteryV2;
+ if(current?.sourceFamilyVersion!==1||!['check2','check7'].includes(current.stage)||current.stage!==task.retentionStage||
+    current.due!==task.retentionDue||!validDay(current.due)||current.due>day)return stop('retention-not-due');
+ const slots=task.approvedSlots,ids=[...new Set(slots.map(q=>q.questionId))],pins=Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId]));
+ if(task.href!=='/study/latin/practise?daily=1&locked=1&year=8&mode=due&task=due-review&topic='+encodeURIComponent(topic)+'&v3slots=1'||
+    JSON.stringify(ids)!==JSON.stringify(task.approvedQuestionIds)||Object.keys(task.approvedConceptByQuestion||{}).length!==ids.length||
+    ids.some(id=>task.approvedConceptByQuestion[id]!==pins[id]))return stop('invalid-pins');
+ const first=slots.slice(0,5);
+ if(first.some(q=>q.presentation!==1||q.repeated)||new Set(first.map(q=>q.family)).size!==5)return stop('invalid-recall-families');
+ const journal=state.formalAttemptLog||[],scoped=journal.filter(e=>e?.day!==day||e.dailyTaskId!==task.id||
+  (e.mode==='due'&&londonDay(e.at)===day&&e.assisted===false&&e.hintUsed===false&&e.scaffolded===false));
+ let attempted=0,correct=0;
+ for(const q of first){
+  const key=['v3-daily-slot',day,task.id,q.slotId].join(':');
+  const matches=journal.filter(e=>e?.attemptId===key);
+  if(matches.length!==1)continue;
+  const e=matches[0];
+  if(!scoped.includes(e)||e.formal!==true||e.repair||e.recoveryFor||e.format!==held.reviewedFamilies.byQuestion[q.questionId]?.format||
+     typeof e.correct!=='boolean')continue;
+  const proof=scoreApprovedDailySlots({entry:held.entry,slots:[q],target:1,day,taskId:task.id,
+    journal:scoped.filter(x=>x?.day!==day||x.dailyTaskId!==task.id||x.attemptId===key)});
+  if(proof.valid&&proof.attempts===1){attempted++;correct+=proof.correct}
+ }
+ if(attempted!==5)return {eligible:true,passed:false,attempted,correct,reason:'incomplete-first-recall'};
+ const passed=correct>=4;
+ const next=passed?(current.stage==='check2'?{...current,stage:'check7',due:new Date(Date.parse(day+'T12:00:00Z')+5*86400000).toISOString().slice(0,10),checkDay:null,checks:[],passedTwoDayAt:day}:
+  {...current,stage:'mastered',due:null,checkDay:null,checks:[],masteredAt:day}):
+  {...current,stage:'needs-reinforcement',due:null,checkDay:null,checks:[],failedCheckAt:day};
+ return {eligible:true,passed,attempted,correct,academicPatch:{topicStats:{...state.topicStats,[topic]:{...state.topicStats[topic],masteryV2:next,...(next.stage==='mastered'?{state:'mastered',masteredAt:day}:{})}}}};
 }
