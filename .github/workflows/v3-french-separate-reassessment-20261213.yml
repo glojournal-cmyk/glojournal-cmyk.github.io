@@ -1,0 +1,19 @@
+name: Separate French reassessment
+on:
+  pull_request:
+    paths:
+      - 'assets/v3-french-separate-reassessment-20261213.js'
+      - 'assets/quest-recovery-20261011.js'
+      - 'tests/v3-french-separate-reassessment*'
+      - '.github/workflows/v3-french-separate-reassessment-20261213.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-french-separate-reassessment-20261213.test.mjs
