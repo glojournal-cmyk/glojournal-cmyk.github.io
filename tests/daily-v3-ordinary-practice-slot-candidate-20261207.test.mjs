@@ -302,7 +302,7 @@ test('French transaction validates actual approved bank, rechecks evidence, pres
  assert.equal(changed.committed,true);assert.equal(live.daily[1].progress,13);assert.equal(writes,0);
 });
 
-import {isSavedFrenchLegacyRoute,FRENCH_LEGACY_HREF} from '../assets/saved-french-standard-a-entry-20261213.js';
+import {isSavedFrenchLegacyRoute,FRENCH_LEGACY_HREF,hasSavedFrenchV3Scope} from '../assets/saved-french-standard-a-entry-20261213.js';
 test('French saved route cannot bypass the repair entry through reordered query parameters',()=>{
  const url=new URL(FRENCH_LEGACY_HREF,'https://example.invalid');
  const reversed=new URLSearchParams([...url.searchParams].reverse());
@@ -312,4 +312,14 @@ test('French saved route cannot bypass the repair entry through reordered query 
    assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search+suffix),false);
  assert.equal(isSavedFrenchLegacyRoute('/study/latin/practise',url.search),false);
  assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search.replace('year=8','year=9')),false);
+});
+
+test('French migration is scoped to a matching hydrated V3 dated assignment, not a general legacy link',()=>{
+ const task={...taskFor('y8-standard-a','fr-y8-s01-quick-rules',10),dailyV3:true,planDate:day};
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[task]},day),true);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[],dailyLog:{[day]:{tasks:[task]}}},day),true);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[{...task,dailyV3:false}]},day),false);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[{...task,assignedTopic:'fr-y8-s06-present-tense'}]},day),false);
+ assert.equal(hasSavedFrenchV3Scope({today:'2026-12-07',daily:[task]},day),false);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[],dailyLog:{}},day),false);
 });
