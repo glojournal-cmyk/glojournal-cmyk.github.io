@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'bb1398218bc6a683f794b0faa03b7fe2f43fea15'
+          ref: '44828f312d93772a2bcb33856de5767c3b2150ad'
       - name: Verify actual published runtime assets
         shell: bash
         run: |
@@ -29,7 +29,7 @@ jobs:
           for attempt in 1 2 3 4 5 6; do
             ok=true
             for file in "${files[@]}"; do
-              if curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/$file?verify=bb1398218bc6a683f794b0faa03b7fe2f43fea15&attempt=$attempt" -o /tmp/live-touch-asset && cmp -s "$file" /tmp/live-touch-asset; then
+              if curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/$file?verify=44828f312d93772a2bcb33856de5767c3b2150ad&attempt=$attempt" -o /tmp/live-touch-asset && cmp -s "$file" /tmp/live-touch-asset; then
                 echo "LIVE_TOUCH_ASSET_MATCH $file"
               else
                 echo "LIVE_TOUCH_ASSET_MISMATCH $file"
