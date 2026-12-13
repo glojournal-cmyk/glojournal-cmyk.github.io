@@ -16,6 +16,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const server=createServer((req,res)=>{
  try{
   let relative=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  if(relative==='/__saved_chromatography_fixture__'){res.writeHead(200,{'content-type':'text/html','cache-control':'no-store'});res.end('<!doctype html><title>Isolated synthetic fixture</title>');return;}
   if(relative.endsWith('/'))relative+='index.html';
   const target=path.resolve(root,'.'+relative);
   if(!target.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
@@ -105,17 +106,28 @@ async function verifySavedChromatographyRefresh(browser,events){
  let stale=0,fresh=0;
  try{
    const page=await context.newPage();
-   await page.clock.setFixedTime(new Date(date+'T12:00:00Z'));
+   // Bootstrap on the preceding date, then seed on a neutral same-origin
+   // page with no running app subscriptions. Never overwrite a vault row
+   // already recorded for the test date.
+   const prior='2026-12-12';
+   await page.clock.setFixedTime(new Date(prior+'T12:00:00Z'));
    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
-   await page.waitForFunction(d=>window.__luxAppReady&&window.__luxStore?.getState().dailyLog?.[d]?.tasks?.length===11,date,{timeout:60000});
-   // Replace only the synthetic fixture's saved Standard B before re-entry.
-   await page.evaluate(({date,task})=>{
-     const key='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(key));
-     const state=window.__luxStore.getState(),row=state.dailyLog[date];
-     const replace=items=>items.map(t=>t.id===task.id?task:t);
-     saved.state={...saved.state,today:date,daily:replace(state.daily),dailyLog:{...state.dailyLog,[date]:{...row,tasks:replace(row.tasks)}}};
-     localStorage.setItem(key,JSON.stringify(saved));
+   await page.waitForFunction(d=>window.__luxAppReady&&window.__luxStore?.getState().dailyLog?.[d]?.tasks?.length===11,prior,{timeout:60000});
+   const fixture=await page.evaluate(({date,task})=>{
+     const state=window.__luxStore.getState();
+     if(state.dailyLog?.[date])throw Error('Synthetic target date already exists');
+     const tasks=state.daily.map(t=>t.id===task.id?task:{...t,planDate:date,progress:0,done:false});
+     return {tasks};
    },{date,task});
+   await page.goto(base+'/__saved_chromatography_fixture__');
+   await page.clock.setFixedTime(new Date(date+'T12:00:00Z'));
+   await page.evaluate(({date,fixture})=>{
+     const key='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(key));
+     if(!saved?.state||saved.state.dailyLog?.[date])throw Error('Synthetic fixture target date already exists in storage');
+     const tasks=fixture.tasks;
+     saved.state={...saved.state,today:date,daily:tasks,formalAttemptLog:[],dailyLog:{...saved.state.dailyLog,[date]:{date,tasks,done:0,total:tasks.length,complete:false}}};
+     localStorage.setItem(key,JSON.stringify(saved));
+   },{date,fixture});
    await context.route('**/content/topics/'+topic+'.json*',async route=>{
      if(new URL(route.request().url()).searchParams.get('v')==='20261213-pinned-bank-retry1'){
        fresh++;return route.fulfill({json:bank});
@@ -123,7 +135,20 @@ async function verifySavedChromatographyRefresh(browser,events){
      stale++;return route.fulfill({json:{...bank,questions:bank.questions.filter(q=>!wanted.includes(q.id))}});
    });
    await page.goto(base+task.href,{waitUntil:'domcontentloaded'});
-   await page.waitForSelector('[data-question-id]',{timeout:45000});
+   try{
+     await page.waitForFunction(({date,wanted})=>{
+       const state=window.__luxStore?.getState(),t=state?.daily?.find(t=>t.id==='y8-standard-b');
+       return window.__luxAppReady&&state?.today===date&&JSON.stringify(t?.approvedQuestionIds)===JSON.stringify(wanted);
+     },{date,wanted},{timeout:30000});
+     await page.waitForSelector('[data-question-id]',{timeout:45000});
+   }catch(error){
+     console.error('SAVED_CHROMATOGRAPHY_DIAGNOSTIC '+JSON.stringify({url:page.url(),stale,fresh,
+       body:await page.locator('body').innerText().catch(()=>''),state:await page.evaluate(date=>{
+         const s=window.__luxStore?.getState();
+         return {today:s?.today,live:s?.daily?.find(t=>t.id==='y8-standard-b'),saved:s?.dailyLog?.[date]?.tasks?.find(t=>t.id==='y8-standard-b')};
+       },date).catch(()=>null)}));
+     throw error;
+   }
    const visible=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
    assert.ok(wanted.includes(visible),'Must render an exact original pin');
    assert.ok(stale>0&&fresh>0,'Must exercise both stale and fresh bank requests');
