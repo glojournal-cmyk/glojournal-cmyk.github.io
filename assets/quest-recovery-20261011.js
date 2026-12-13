@@ -577,7 +577,28 @@ function mount(){
              return;
            }
            const dynamic=dynamicRecoveryTask(task),preview=dynamic?planV3PracticeRecovery(input):planPinnedV3Recovery(input);
-           if(!preview.eligible){status.textContent=recoveryHoldMessage(preview.reason);return}
+           if(!preview.eligible){
+             status.textContent=recoveryHoldMessage(preview.reason);
+             if(['historical-evidence-mismatch','historical-concept-mismatch'].includes(preview.reason)){
+               const restore=document.createElement('button');restore.type='button';restore.textContent='Check saved answer evidence';
+               restore.addEventListener('click',async()=>{
+                 if(restore.disabled)return;restore.disabled=true;
+                 try{
+                   const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+                   const current=store.getState(),journal=await mergeMarkedEvidence(current.formalAttemptLog||[]);
+                   const fresh=store.getState();
+                   // Never replace a journal changed by a concurrent answer.
+                   if(fresh.formalAttemptLog!==current.formalAttemptLog){status.textContent='Saved evidence changed. Reopen Recovery to check again.';restore.disabled=false;return}
+                   const candidate={...fresh,formalAttemptLog:journal};
+                   const verified=dynamic?planV3PracticeRecovery({...input,state:candidate,today:todayKey()}):planPinnedV3Recovery({...input,state:candidate,today:todayKey()});
+                   if(!verified.eligible){status.textContent=recoveryHoldMessage(verified.reason)+' · Saved marks retained.';restore.disabled=false;return}
+                   if(journal!==fresh.formalAttemptLog)store.setState({formalAttemptLog:journal});
+                   host.dataset.signature='';mount();
+                 }catch{status.textContent='Could not check saved answer evidence. Original marks retained.';restore.disabled=false}
+               });item.append(restore);
+             }
+             return;
+           }
            status.textContent=preview.remainingCredit+' missing correct answers + 5 extra practice questions';
            const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
            start.addEventListener('click',async()=>{
