@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh conceptual review, not external examiner",
+  "sourceCommit": "48ad57ea90508f2508fabcbef75eb0f4a8a2453b",
+  "bankBlob": "5ce1e472c8fab15eb3dd58e78b270605c7a8f720",
+  "reviewed": 17,
+  "rotationCandidates": 13,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "scope": "Text-only school safety and validity questions; no practical protocol, direct teacher source and taught timing pending.",
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-141",
+      "key": "Unwanted microorganisms are present in the sample or culture",
+      "independentReason": "Contamination is unintended microbial presence.",
+      "rotationCandidate": false,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-142",
+      "key": "To minimise contamination and exposure to microorganisms",
+      "independentReason": "Aseptic technique minimises unintended transfer; no guarantee of sterility or safety.",
+      "rotationCandidate": false,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-143",
+      "key": "They reduce the chance that observed growth comes from unintended organisms",
+      "independentReason": "Sterile materials reduce confounding by unintended organisms.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-144",
+      "key": "It provides a solid medium containing nutrients",
+      "independentReason": "Nutrient agar provides a solid nutrient medium.",
+      "rotationCandidate": false,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-145",
+      "key": "To transfer a small sample under supervised aseptic conditions",
+      "independentReason": "An inoculating loop is a transfer tool, used only under teacher supervision.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-146",
+      "key": "The control reduces the chance of injury; the broken glass remains a hazard until safely removed.",
+      "independentReason": "Risk control reduces likelihood of harm; broken glass remains hazardous until removed.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-147",
+      "key": "Microorganisms — infection",
+      "independentReason": "Some microorganisms may cause infection; other options mismatch hazards and harm.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-148",
+      "key": "Potentially harmful microorganisms; possible infection; alert the teacher without handling the dish.",
+      "independentReason": "Cracked containment requires alerting teacher and avoiding handling; no guarantee of infection or safety.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-149",
+      "key": "The results cannot reliably be assigned to the original samples.",
+      "independentReason": "Unreliable labels invalidate assignment of results to original samples.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slide 13 (sample identification); original hypothetical evaluation scenario",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-150",
+      "key": "Some microorganisms may be harmful or unexpected contamination may occur",
+      "independentReason": "Unknown or harmful organisms and contamination are possible; teacher supervision is essential.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-151",
+      "key": "It reduces the risk of growth of harmful microorganisms; it does not guarantee safety",
+      "independentReason": "The indicated school guidance reduces risk rather than guaranteeing safety; exact guidance source to verify.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-152",
+      "key": "To reduce condensation droplets falling onto the agar",
+      "independentReason": "Inverted closed plates reduce condensation droplets falling onto medium, not condensation itself.",
+      "rotationCandidate": false,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-153",
+      "key": "To help detect unintended contamination from the materials or handling",
+      "independentReason": "Negative control helps detect unintended contamination.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-157",
+      "key": "Colour alone is insufficient for reliable species identification",
+      "independentReason": "Colony colour alone cannot establish identity or safety.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-163",
+      "key": "Opening can expose people or the environment to microorganisms",
+      "independentReason": "Opening can expose people or the environment; leave closed and follow teacher direction.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-164",
+      "key": "Microorganisms can be present without visible colonies",
+      "independentReason": "Absence of visible colonies does not establish absence of microorganisms.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-165",
+      "key": "Securing helps prevent accidental opening; avoiding a complete seal reduces the risk of conditions favouring unwanted anaerobic microorganisms.",
+      "independentReason": "Teacher guidance addresses containment and biological risks; direct classroom wording to verify; no practical protocol.",
+      "rotationCandidate": true,
+      "source": "Aseptic technique practical WTO, slides 1–8, 12–13",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Verify actual teacher slide and taught timing before release; preserve school-supervised conceptual safety context."
+    }
+  ]
+}
