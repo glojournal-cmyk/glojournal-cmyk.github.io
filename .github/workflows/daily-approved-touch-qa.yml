@@ -1,0 +1,43 @@
+name: Fixed-slot Daily touch retarget regression
+on:
+  push:
+    branches: [fix/daily-approved-touch-20261212]
+  pull_request:
+    paths: ['assets/daily-approved-slot-view-20261206.js', '.github/workflows/daily-approved-touch-qa.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Verify Daily and dated Recovery touch in portrait with native click suppressed
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/v3-review-player-browser-20261212.mjs').read_text()
+          s=s.replace('for(const engine of [chromium,webkit])','for(const engine of [webkit])')
+          s=s.replace('viewport:{width:1194,height:834},hasTouch:true','viewport:{width:834,height:1194},hasTouch:true,isMobile:true')
+          old='let page=await context.newPage();'
+          assert old in s
+          s=s.replace(old,"""await context.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+          await context.addInitScript(()=>{
+           document.addEventListener('click',e=>{
+            const button=e.target.closest?.('button');
+            if(button?.type==='submit'&&button.closest('.lux-practice-view')){
+             e.preventDefault();e.stopImmediatePropagation();
+            }
+           },true);
+          });
+          let page=await context.newPage();""",1)
+          Path('tests/daily-approved-touch-temp.mjs').write_text(s)
+          PY
+          node tests/daily-approved-touch-temp.mjs

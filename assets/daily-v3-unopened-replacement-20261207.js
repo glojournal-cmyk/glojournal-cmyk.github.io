@@ -90,12 +90,21 @@ export function prepareUnopenedV3Replacement({state={},date,today,legacyPlan,rec
 // Called only from an explicit Recovery action inside the shared Web Lock.
  // Read archives before preparing, insert atomically before exposing links,
  // and never replace a live original which appeared during the async check.
-export async function createUnopenedV3Replacement({store,date,today,now,verifyArchives,buildLegacy,recoveryReservations,insert}={}){
+// Only race the read-only archive check, never a mutating operation.
+async function boundedArchiveCheck(verify,date,ms){
+ let timer;
+ try{
+  return await Promise.race([Promise.resolve().then(()=>verify(date)),new Promise((_,reject)=>{
+   timer=setTimeout(()=>reject(Error('Recovery archive check timed out')),ms);
+  })]);
+ }finally{clearTimeout(timer)}
+}
+export async function createUnopenedV3Replacement({store,date,today,now,verifyArchives,buildLegacy,recoveryReservations,insert,archiveTimeoutMs=20000}={}){
  try{
   if(store?.persist?.hasHydrated?.()===false)return fail('store-not-ready');
   let state=store.getState(),gate=unopenedV3ReplacementStatus({state,date,today:today()});
   if(!gate.eligible)return gate;
-  if(await verifyArchives(date)!==true)return fail('existing-archived-evidence');
+  if(await boundedArchiveCheck(verifyArchives,date,archiveTimeoutMs)!==true)return fail('existing-archived-evidence');
   state=store.getState();const currentDay=today();
   gate=unopenedV3ReplacementStatus({state,date,today:currentDay});if(!gate.eligible)return gate;
   const result=prepareUnopenedV3Replacement({state,date,today:currentDay,legacyPlan:buildLegacy(state,date),recoveryReservations:recoveryReservations(currentDay),now:now()});

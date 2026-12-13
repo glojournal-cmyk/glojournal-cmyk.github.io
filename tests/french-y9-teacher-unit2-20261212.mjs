@@ -16,3 +16,25 @@ const full=(B,q,v)=>{const k=B(q,v,'french',{});return k.ok&&k.score/k.total>=.9
 for(const q of bank.questions){const row=cases.find(r=>r.id===q.id);assert.ok(row&&q.sourceRef&&q.academicQA==='approved'&&q.answer.normalization.rejectIncorrectFrenchDiacritics);for(const B of markers){for(const a of new Set([row.expected,...q.answer.accepted]))for(const v of [a,a.normalize('NFD').replace(/\p{M}/gu,'').replace(/’/g,"'").toLowerCase(),a.toUpperCase(),a.replace(/’/g,"'")+' ']){assert.ok(full(B,q,v),q.id+' rejected '+v);positive++;}for(const v of row.bad){assert.ok(!full(B,q,v),q.id+' accepted '+v);negative++;}}}
 for(const B of markers){const q=bank.questions.find(q=>q.id===id+'-leisure-3-1');const old={...q,answer:{...q.answer,normalization:{...q.answer.normalization,rejectIncorrectFrenchDiacritics:false}}};assert.ok(full(B,old,'Je joué au rugby'));assert.ok(!full(B,q,'Je joué au rugby'));legacy++;}
 console.log({positive,negative,legacy,questions:bank.questions.length});
+
+import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
+import {prepareOrdinaryPracticeSlotCandidate as prepare,resolveOrdinaryPracticeSlotCandidate as resolve,ordinaryPracticeCandidateSession as session,scoreOrdinaryPracticeSlotCandidate as score} from '../assets/daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {buildYear8DailyV2} from '../assets/year8-daily-v2-20261018.js';
+const entry=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId===id);
+assert.equal(entry.concepts.length,142);
+for(const q of bank.questions){const g=entry.concepts.find(g=>g.ids.includes(q.id));assert.equal(g.expectedAnswer,q.answer.accepted[0]);assert.equal(g.conceptId,q.conceptId);}
+const day='2026-12-13',state={today:day,year:9,topicStats:{},daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{},reviews:{}};
+const get=(s,y)=>catalog.topics.filter(t=>t.subject===s&&Number(t.year)===y);
+const chosen=buildYear8DailyV2(state,get).find(t=>t.id==='year9-light');
+assert.equal(chosen.assignedTopic,id,'new date chooses teacher topic');
+const task={...chosen,dailyV3:true};
+const reservations={ready:true,ids:new Set(),concepts:new Set()};
+const p=prepare({state,task,day,reservations});
+assert.equal(p.eligible,true,p.reason);assert.equal(p.task.approvedSlots.length,15);assert.equal(p.independentConcepts,15);assert.ok(resolve(p.task,day));
+const assigned=p.task,live={...state,daily:[assigned],dailyLog:{[day]:{date:day,tasks:[assigned],done:0,total:1,complete:false}}};
+const rendered=session({state:live,day,subject:'french',search:'?'+assigned.href.split('?')[1],questions:bank.questions});
+assert.equal(rendered.eligible,true,rendered.reason);assert.equal(rendered.items.length,15);
+const q=assigned.approvedSlots[0],mark={questionId:q.questionId,slotId:q.slotId,day,at:day+'T12:00:00Z',attemptId:'v3-daily-slot:'+day+':year9-light:'+q.slotId,subject:'french',year:9,topicId:id,mode:'standard',dailyTaskId:'year9-light',formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:true};
+assert.equal(score({...live,formalAttemptLog:[mark]},assigned,day).correct,1);
+assert.equal(prepare({state:live,task,day,reservations}).eligible,false,'saved assignment cannot be replaced');
+console.log('French teacher bank V3 route, 15 slots, and first mark PASS');

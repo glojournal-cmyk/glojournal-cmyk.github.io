@@ -8,10 +8,22 @@ assert.equal(new Set(keys.map(([id])=>id)).size,10);
 assert.equal(assignment('2026-12-11').filter(([id])=>keys.some(([previous])=>previous===id)).length,0);
 assert.throws(()=>dailyAnswer(day,keys[0][0],'A',new Date('2026-12-11T00:00Z')));
 assert.equal(dailyScore(keys.map(([questionId])=>({day,questionId,correct:true})),day).submitted,0);
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({headless:true});
 const url='http://127.0.0.1:8765';
 async function session(goal){
   const context=await browser.newContext({timezoneId:'Europe/London'});
+  if(goal===10){
+    // Safari may resume the UI while its main-thread IndexedDB writes stay pending.
+    // The worker must commit the first choice to the original shared journal.
+    await context.addInitScript(()=>{
+      const transaction=IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction=function(names,mode,...options){
+        if(this.name==='lux-scholar-answer-evidence-v1'&&mode==='readwrite')
+          return {objectStore:()=>({get:()=>({})}),abort(){}};
+        return transaction.call(this,names,mode,...options);
+      };
+    });
+  }
   async function newPage(){
     const page=await context.newPage();
     await page.clock.setFixedTime(new Date(day+'T17:00:00Z'));

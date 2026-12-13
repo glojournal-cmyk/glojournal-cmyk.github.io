@@ -1,0 +1,38 @@
+name: Mastery independent evidence and live PR 375 verification
+on:
+  pull_request:
+    paths:
+      - 'assets/mastery-v2-20261018.js'
+      - 'tests/v3-mastery-independent-evidence-20261212.test.mjs'
+      - '.github/workflows/v3-mastery-independent-evidence-20261212.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mastery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-mastery-independent-evidence-20261212.test.mjs tests/mastery-v2-qa.mjs tests/year8-mastery-selection-guards-20261206.test.mjs
+  live-375:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare live PR 375 bytes with merged release
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=b230459eeb1d7219eade7b17a0212ea831ba1f88
+          for file in assets/index-BLVOhKhN.js assets/daily-tasks-v3-20261122.js assets/daily-v3-ordinary-practice-slot-candidate-20261207.js assets/daily-approved-slot-route-20261206.js assets/daily-record-integrity-20261018.js; do
+            git show "$release:$file" > /tmp/expected-release.js
+            curl -fsSL --retry 3 --retry-all-errors --max-time 40 "https://glojournal-cmyk.github.io/$file?verify=$release" -o /tmp/live-release.js
+            cmp /tmp/expected-release.js /tmp/live-release.js
+            echo "LIVE_PR375_MATCH $file $(sha256sum /tmp/live-release.js)"
+          done

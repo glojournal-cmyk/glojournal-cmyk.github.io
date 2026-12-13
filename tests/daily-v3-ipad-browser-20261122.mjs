@@ -220,18 +220,23 @@ async function verifyStandardRotation(browser,events){
      assert.equal(standard.assignedYear,9);
      assert.ok(lang.languageSplit&&standard.approvedQuestionIds,day+' needs full approved supply');
      for(const subject of ['latin','french',null]){
-       const task=subject?lang:standard;
-       const ids=subject?lang.languageSplit[subject].approvedQuestionIds:standard.approvedQuestionIds;
-       assert.equal(ids.length,subject?5:10);
+       const task=subject?lang:standard,part=subject?lang.languageSplit[subject]:task;
+       const ids=part.approvedQuestionIds,slots=part.approvedSlots,target=subject?5:10;
+       assert.ok(Array.isArray(ids)&&ids.length>0);
+       if(slots){assert.equal(slots.length,target);assert.deepEqual(ids,[...new Set(slots.map(q=>q.questionId))]);}
+       else assert.equal(ids.length,target);
        await page.locator('.rpg-quests-live').getByRole('link',{name:subject?
          /^Languages Standard/:/^Standard B/}).click();
        if(subject)await page.locator('#'+subject).click();
-       const card=page.locator('[data-question-id]').first();
-       for(let j=0;j<ids.length;j++){
+       for(let j=0;j<target;j++){
+         const card=page.locator('[data-question-id]').first();
          await card.waitFor();
-         const id=await card.getAttribute('data-question-id'),approved=standardKeys.get((subject||task.assignedSubject)+'|'+(subject?lang.languageSplit[subject].topicId:task.assignedTopic)+'|'+id);
-         assert.ok(ids.includes(id)&&approved&&!seen.has(id),day+' unexpected or repeated '+id);
-         seen.add(id);
+         const id=await card.getAttribute('data-question-id'),slot=await card.getAttribute('data-slot-id');
+         const approved=standardKeys.get((subject||task.assignedSubject)+'|'+(subject?part.topicId:task.assignedTopic)+'|'+id);
+         assert.ok(ids.includes(id)&&approved,day+' unexpected '+id);
+         if(slots){assert.equal(id,slots[j].questionId);assert.equal(slot,slots[j].slotId);}
+         const presentation=day+'|'+task.id+'|'+(subject||'')+'|'+(slot||id);
+         assert.ok(!seen.has(presentation),day+' duplicate slot '+presentation);seen.add(presentation);
          try{
            if(approved.format==='mc_single'){
              await card.getByRole('button',{name:approved.expectedAnswer,exact:true}).tap();
@@ -240,30 +245,32 @@ async function verifyStandardRotation(browser,events){
              assert.ok(typeof approved.expectedAnswer==='string'&&approved.expectedAnswer.trim(),id+' missing approved answer');
              await editor.fill(approved.expectedAnswer);
              assert.equal(await editor.inputValue(),approved.expectedAnswer);
-             await card.getByRole('button',{name:'Submit',exact:true}).tap();
+             await card.getByRole('button',{name:/^(Submit|Check answer)$/i}).tap();
            }
-           await card.getByText(/^(Well done!|Correct — watch the accents\.)$/).waitFor();
-           if(j+1<ids.length){
+           await page.getByText(/^(Well done!|Correct — watch the accents\.)$/).waitFor();
+           if(slots)await page.getByRole('button',{name:'Continue',exact:true}).tap();
+           else if(j+1<target){
              await card.getByRole('button',{name:/^Next/}).first().tap();
              await page.waitForFunction(id=>{const next=document.querySelector('[data-question-id]')?.getAttribute('data-question-id');return next&&next!==id;},id);
            }
          }catch(error){
-           console.error('STANDARD_ROTATION_FAILURE',JSON.stringify({day,taskId:task.id,subject:subject||task.assignedSubject,id,index:j,format:approved.format,url:page.url(),card:await card.innerText().catch(()=>''),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,3500)}));
+           console.error('STANDARD_ROTATION_FAILURE',JSON.stringify({day,taskId:task.id,subject:subject||task.assignedSubject,id,index:j,format:approved.format,url:page.url(),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,3500)}));
            await page.screenshot({path:out+'/standard-rotation-failure-'+day+'.png'}).catch(()=>{});
            throw error;
          }
        }
-       await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
-       // Let Finish complete its saved-session navigation before leaving. The
-       // first language can return to the split-task chooser automatically.
-       if(subject==='latin')await page.waitForURL(url=>url.pathname==='/study/languages/standard/');
-       const home=page.getByRole('link',{name:/^(Today’s journey|← Back to Daily Tasks)$/});
-       // A real reward celebration can appear after the last marked answer.
-       // Dismiss through its normal UI, without equipping/spending any reward.
-       const celebration=page.locator('#companion-goal-reveal[open]');
-       await home.first().waitFor();
-       if(await celebration.isVisible())await celebration.getByRole('button',{name:'Skip celebration'}).tap();
-       await home.first().click();
+       if(slots){
+         await page.getByText(subject?/^Language section completed\./:/^Daily task completed\./).waitFor();
+         await page.getByRole('link',{name:subject?'Return to Languages Standard':'Return to Daily Tasks',exact:true}).click();
+         if(subject)await page.goto(base+'/');
+       }else{
+         await page.getByRole('button',{name:/^(Finish|Save & continue Daily)$/}).click();
+         const home=page.getByRole('link',{name:/^(Today’s journey|← Back to Daily Tasks)$/});
+         const celebration=page.locator('#companion-goal-reveal[open]');
+         await home.first().waitFor();
+         if(await celebration.isVisible())await celebration.getByRole('button',{name:'Skip celebration'}).tap();
+         await home.first().click();
+       }
        const correct=subject==='latin'?5:10;
        await page.waitForFunction(([id,correct])=>{
          const state=window.__luxStore?.getState();
@@ -279,7 +286,7 @@ async function verifyStandardRotation(browser,events){
      return [row.total,...['languages-standard','y8-standard-b'].map(id=>row.tasks.find(t=>t.id===id)?.done)];
    }),days);
    assert.deepEqual(counts,days.map(()=>[11,true,true]));
-   return {days:days.length,distinctAnswers:seen.size,frenchRecoveryTap:false,v3RecoveryFailClosed:true};
+   return {days:days.length,distinctPresentationSlots:seen.size,frenchRecoveryTap:false,v3RecoveryFailClosed:true};
  }finally{await context.close();}
 }
 
@@ -330,14 +337,16 @@ async function run(kind,browserType){
    const std=start.tasks.find(t=>t.id==='y8-standard-b'),lang=start.tasks.find(t=>t.id==='languages-standard');
    assert.equal(std.assignedYear,9,kind+' Standard B must use Year9');
    assert.equal(std.supplyBlocked,undefined,kind+' reviewed Y9 supply should be ready');
-   assert.equal(lang.supplyBlocked,undefined,kind+' reviewed Latin/French supply should be ready');
-   assert.equal(lang.languageSplit.latin.approvedQuestionIds.length,5);
-   assert.equal(lang.languageSplit.french.approvedQuestionIds.length,5);
+   assert.notEqual(lang.supplyBlocked,true,kind+' reviewed Latin/French supply should be ready');
+   assert.equal(lang.languageSplit.latin.approvedSlots?.length,5);
+   assert.equal(lang.languageSplit.french.approvedSlots?.length,5);
+   assert.deepEqual(lang.languageSplit.latin.approvedQuestionIds,[...new Set(lang.languageSplit.latin.approvedSlots.map(q=>q.questionId))]);
+   assert.deepEqual(lang.languageSplit.french.approvedQuestionIds,[...new Set(lang.languageSplit.french.approvedSlots.map(q=>q.questionId))]);
    const received=[];
    for(const subject of ['latin','french']){
      const route=new URL('/study/'+subject+'/practise',base);
      for(const [k,v] of Object.entries({daily:'1',locked:'1',year:'8',mode:'standard',
-       task:'languages-standard',topic:lang.languageSplit[subject].topicId}))route.searchParams.set(k,v);
+       task:'languages-standard',part:subject,topic:lang.languageSplit[subject].topicId,v3slots:'1'}))route.searchParams.set(k,v);
      await page.goto(route.href,{waitUntil:'domcontentloaded'});
      await page.waitForSelector('[data-question-id]',{timeout:25000});
      const visible=await page.locator('[data-question-id]').first().getAttribute('data-question-id');

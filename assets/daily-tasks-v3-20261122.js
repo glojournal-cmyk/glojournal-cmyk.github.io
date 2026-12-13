@@ -1,8 +1,11 @@
+import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
+import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
 import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
+import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
@@ -95,7 +98,7 @@ export function v3ScopedQuestionEvidence(state,task,day){
   // A blocked/stale/partially restored card must never credit tagged replay
   // answers, even if its old approvedQuestionIds survived a partial save.
   const none={attempts:0,correct:0,completed:false};
-  if(task?.approvedSlotVersion!=null)return ordinaryDailySlotEvidence(state,task,day);
+  if(task?.approvedSlotVersion!=null||task?.approvedReviewSlotVersion===1)return ordinaryDailySlotEvidence(state,task,day);
   const ids=task?.approvedQuestionIds,concepts=task?.approvedConceptByQuestion||{};
   if(!task||task.supplyBlocked===true||task.dailyV3!==true||
      task.planDate!==day||Number(task.assignedYear)!==9||
@@ -135,6 +138,7 @@ export function v3ScopedQuestionEvidence(state,task,day){
 }
 
 export function languageEvidence(state,day,taskId='languages-standard'){
+  if(state.daily?.some(t=>t.id===taskId&&t.approvedLanguageSlotVersion===1))return scoreLanguagesSlotCandidate(state,day);
   const result={latin:{attempts:0,correct:0},french:{attempts:0,correct:0}};
   // Never infer language assignment from a question's self-reported
   // dailyTaskId. Blocked or missing 5+5 Academic QA supply MUST stay 0/10
@@ -344,7 +348,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -382,6 +386,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       {...t,progress:languages.progress,done:languages.completed,
         languageEvidence:languages}:t.id==='maths-daily'?
       released||{...t,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
+      (['y8-standard-a','year9-light'].includes(t.id)&&t.approvedSlotVersion===1)||
       (t.id==='y8-standard-b'&&Number(t.assignedYear)===9)||
       (['due-review','weakness-review'].includes(t.id)&&Number(t.assignedYear)===9)
       ? {...t,progress:v3ScopedQuestionEvidence(state,t,day).correct,
@@ -390,6 +395,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
+  if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
       !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
@@ -565,6 +571,55 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     passthrough('y8-standard-a'),standardB,
     passthrough('y8-mastery-a'),passthrough('y8-mastery-b'),weak,due,
     passthrough('year9-light'),mathsTask];
+  // Held integration: only new dated 5+5 assignments; retain legacy receipts.
+  if(productionManifest&&languageSlotPilot===true&&recoveryReservations?.ready===true){
+    const i=plan.findIndex(t=>t.id==='languages-standard'),current=plan[i];
+    const otherTasks=plan.filter(t=>t.id!=='languages-standard');
+    const ranked=s=>[...(manifest.languageGrammar?.[s]||[])].sort((a,b)=>Number(b.topicId===current.languageSplit?.[s]?.topicId)-Number(a.topicId===current.languageSplit?.[s]?.topicId)||a.topicId.localeCompare(b.topicId));
+    outer:for(const la of ranked('latin'))for(const fr of ranked('french')){
+      const result=prepareLanguagesSlotCandidate({state,day,topicIds:{latin:la.topicId,french:fr.topicId},reservations:recoveryReservations,otherTasks});
+      if(result.eligible){
+        plan[i]=tagged({...result.task,title:'Languages Standard · Latin 5 + French 5',detail:'Five correct presentations in each language; approved repeated practice if needed.',xp:15,supplyBlocked:false},day);
+        break outer;
+      }
+    }
+  }
+  // Explicit opt-in from Home. Historical replacement plans do not opt in.
+  // Prefer the original proposed topic; a fresh same-subject/year taught
+  // approved alternative is allowed before issuance only. Saved plans stay frozen.
+  if(productionManifest&&ordinaryPracticeSlotPilot===true&&recoveryReservations?.ready===true){
+    for(const id of ['y8-standard-a','year9-light']){
+      const index=plan.findIndex(t=>t.id===id);
+      const task=plan[index];
+      const candidate=selectFreshOrdinaryPracticeSlotCandidate({state,task,day,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
+      if(candidate.eligible)plan[index]=candidate.task;
+      // Legacy unapproved/unavailable topics remain on their existing route.
+      // This opt-in pilot is not approval of those banks.
+    }
+  }
+  // Explicit review pilot only; Home does not opt in until Recovery and browser QA.
+  if(productionManifest&&reviewSlotPilot===true&&recoveryReservations?.ready===true){
+    for(const id of ['due-review','weakness-review']){
+      const index=plan.findIndex(t=>t.id===id),task=plan[index];
+      if(task.masteryCheck===true)continue;
+      // A genuinely due/weak approved topic may have fewer than ten concepts.
+      // The legacy planner refuses that allocation before the slot pilot runs.
+      // Search the narrow whitelist rather than requiring a legacy Year 9 pin.
+      // Never take a topic reserved by another task or replace Day 2/7 recall.
+      const topics=(id==='due-review'?manifest.year9Due:manifest.year9Standard)||[];
+      const ranked=[...topics].sort((a,b)=>Number(b.topicId===task.assignedTopic)-Number(a.topicId===task.assignedTopic)||a.topicId.localeCompare(b.topicId));
+      const candidates=ranked.map(e=>({entry:e,result:prepareReviewSlotCandidate({state,day,taskId:id,subject:e.subject,topicId:e.topicId,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)})})).filter(x=>x.result.eligible);
+      const chosen=candidates.find(x=>x.entry.topicId===task.assignedTopic)||candidates.sort((a,b)=>new Set(b.result.task.approvedSlots.map(q=>q.family)).size-new Set(a.result.task.approvedSlots.map(q=>q.family)).size||a.entry.topicId.localeCompare(b.entry.topicId))[0];
+      if(chosen){
+        const {entry,result}=chosen;
+        const title=(id==='due-review'?'Due Review':'Weakness Review')+' · Year 9 · '+(entry.title||entry.topicId);
+        const detail=id==='due-review'?'Verified due questions; approved repetitions fill the ten practice presentations.':'Previous errors first, then related approved practice; repetitions may fill the ten presentations.';
+        // Explicitly drop legacy blocked/recall metadata rather than spreading
+        // a prior task across a different approved assignment.
+        plan[index]=tagged({...result.task,title,detail,xp:15,assignedLabel:entry.title||entry.topicId,supplyBlocked:false},day);
+      }
+    }
+  }
   // Distinct cards, fixed normal quotas, never copied completion credit.
   if(plan.length!==V3_TASK_SPEC.length||new Set(plan.map(t=>t.id)).size!==V3_TASK_SPEC.length||
     plan.reduce((n,t)=>n+t.target,0)!==V3_TARGET)throw Error('Daily V3 specification mismatch');

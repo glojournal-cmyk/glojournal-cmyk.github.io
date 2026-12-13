@@ -25,22 +25,24 @@ permissions:
   contents: read
 jobs:
   scored-student-flow:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install browser driver
-        run: npm install --prefix "$RUNNER_TEMP/maths-browser" --no-save playwright
-      - name: Install Chromium and WebKit for touch regressions
-        run: |
-          "$RUNNER_TEMP/maths-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+        run: npm install --prefix "$RUNNER_TEMP/maths-browser" --no-save playwright@1.56.1
       - name: Check scored student sessions and the dated Home ledger
         env:
           NODE_PATH: ${{ runner.temp }}/maths-browser/node_modules
         run: |
+          set -e
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/maths-http.log" 2>&1 &
           node tests/higher-maths-daily-credit.mjs
           node tests/higher-maths-revised-browser-20261129.mjs

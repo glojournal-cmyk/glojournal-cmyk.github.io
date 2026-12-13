@@ -1,3 +1,4 @@
+import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js';
 // Explicit ordinary Daily slot assignments. This stage recognises saved
 // Standard B allocations, including exact released Science payloads.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
@@ -5,7 +6,16 @@ import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206
 import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
 import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
-export function resolveOrdinaryDailySlotTask(task,day){
+import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,reconcileOrdinaryPracticeCandidate,scoreOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateJournal} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {resolveReviewSlotCandidate,scopedReviewSlotCandidate,reconcileReviewSlotCandidate,scoreReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
+const reviewId=id=>['weakness-review','due-review'].includes(id);
+const candidateId=id=>['y8-standard-a','year9-light'].includes(id);
+// The current planner still cannot issue these candidates. Only an explicit
+// matching versioned saved receipt can open the shared player.
+export function resolveOrdinaryDailySlotTask(task,day,subject){
+ if(task?.id==='languages-standard')return resolveLanguagesSlotTask(task,day)?.[subject]||null;
+ if(reviewId(task?.id))return resolveReviewSlotCandidate(task,day);
+ if(candidateId(task?.id))return resolveOrdinaryPracticeSlotCandidate(task,day);
  if(task?.id!=='y8-standard-b'||task.dailyV3!==true||task.planDate!==day||
    task.supplyBlocked===true||task.approvedSlotVersion!==1||
    Number(task.assignedYear)!==9||Number(task.target)!==10||!Array.isArray(task.approvedSlots))return null;
@@ -23,12 +33,25 @@ export function resolveOrdinaryDailySlotTask(task,day){
  return {entry,slots:task.approvedSlots,target:10,day,taskId:task.id,href,science};
 }
 export function ordinaryDailySlotEvidence(state,task,day){
+ if(reviewId(task?.id))return scoreReviewSlotCandidate(state,day,task.id);
+ if(candidateId(task?.id))return scoreOrdinaryPracticeSlotCandidate(state,task,day);
  const resolved=resolveOrdinaryDailySlotTask(task,day);
  if(!resolved)return {attempts:0,correct:0,completed:false,valid:false,independentConcepts:0};
  return scoreApprovedDailySlots({...resolved,journal:state.formalAttemptLog||[]});
 }
 export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
  const params=new URLSearchParams(search);
+ if(params.get('task')==='languages-standard'){
+  const p=scopedLanguagesSlotTask(state,day)?.[subject];
+  if(!p||params.toString()!==p.href.split('?')[1])return {eligible:false,reason:'invalid-language-slot-route',items:[]};
+  return {...approvedDailySlotSession({...p,questions,journal:languagesSlotJournal(state,day)}),resolved:p};
+ }
+ if(reviewId(params.get('task'))){
+  const p=scopedReviewSlotCandidate(state,day,params.get('task'));
+  if(!p||p.entry.subject!==subject||params.toString()!==p.href.split('?')[1])return {eligible:false,reason:'invalid-review-slot-route',items:[]};
+  return {...approvedDailySlotSession({...p,questions}),resolved:p};
+ }
+ if(candidateId(params.get('task')))return ordinaryPracticeCandidateSession({state,day,subject,search,questions});
  const task=state?.daily?.find(t=>t.id==='y8-standard-b'&&t.planDate===day);
  const resolved=resolveOrdinaryDailySlotTask(task,day);
  if(!resolved||state.today!==day||resolved.entry.subject!==subject||
@@ -38,7 +61,11 @@ export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
 
 // Re-read the current saved assignment after an asynchronous journal write.
 // Never replace other tasks, other dates or a concurrently changed assignment.
-export function reconcileOrdinaryDailySlotState(state,day){
+export function reconcileOrdinaryDailySlotState(state,day,taskId='y8-standard-b'){
+ if(taskId==='languages-standard')return reconcileLanguagesSlotTask(state,day);
+ if(reviewId(taskId))return reconcileReviewSlotCandidate(state,day,taskId);
+ if(candidateId(taskId))return reconcileOrdinaryPracticeCandidate(state,day,taskId);
+ if(taskId!=='y8-standard-b')return null;
  const task=state?.daily?.find(t=>t.id==='y8-standard-b'&&t.planDate===day);
  const resolved=resolveOrdinaryDailySlotTask(task,day);
  if(!resolved||state.today!==day)return null;
@@ -53,10 +80,16 @@ export function reconcileOrdinaryDailySlotState(state,day){
  return {daily,dailyLog:history};
 }
 
+export function ordinaryDailySlotSubmissionJournal(state,day,taskId){
+ if(taskId==='languages-standard')return languagesSlotJournal(state,day);
+ if(reviewId(taskId))return scopedReviewSlotCandidate(state,day,taskId)?.journal||[];
+ return candidateId(taskId)?ordinaryPracticeCandidateJournal(state,day,taskId):(state.formalAttemptLog||[]);
+}
+
 // The dedicated player must not read the original topic JSON for versioned
 // Science IDs: load and verify the same signed runtime overlay as Standard B.
 export async function loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic}={}){
- const resolved=resolveOrdinaryDailySlotTask(task,day);
+ const resolved=resolveOrdinaryDailySlotTask(task,day,subject);
  if(!resolved||resolved.entry.subject!==subject)throw Error('Invalid approved slot assignment.');
  if(resolved.science){
    const result=await loadScienceStandardBOverlay({dailyLocked:true,taskId:task.id,assignment:task,subject,year:9,topicId:task.assignedTopic,day,ordinarySlots:true});

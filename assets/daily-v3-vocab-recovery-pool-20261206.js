@@ -5,7 +5,16 @@ import {st as getTopicCatalog,at as readTopic,lt as questionsForTopic,Ot as fren
 import {selectDailyVocabulary} from './daily-vocab-20261003.js';
 import {year9DailyVocabulary} from './daily-vocab-y9-20261021.js';
 import {frenchY9PracticeVocab as FY9} from './french-y9-practice-vocab.js?ux=20261013-corrections2';
+// Bound read-only question loading; no partial plans on timeout.
 export async function loadV3VocabRecoveryPool(subject,day){
+ let timer;
+ try{
+  return await Promise.race([loadCompletePool(subject,day),new Promise((_,reject)=>{
+   timer=setTimeout(()=>reject(Error('Vocabulary question loading timed out')),45000);
+  })]);
+ }finally{clearTimeout(timer)}
+}
+async function loadCompletePool(subject,day){
  if(!['latin','french'].includes(subject))throw Error('Unsupported vocabulary subject');
  // A standalone Practice navigation reloads the catalogue asynchronously.
  // The Home page having a ready catalogue does not prove the new page does.

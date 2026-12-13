@@ -550,8 +550,9 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     weakConsolidation.length?weakConsolidation:allTopics.filter(t=>canAssignVerifiedYear8Standard(t.topicId)),
     ()=>true,availableWeak.length?(a,b)=>accuracy(a)-accuracy(b)||
       reviewCompare(a,b):reviewCompare);
+  const laterTerm=t=>['spring','summer'].includes(String(t?.unitName||'').trim().toLowerCase());
   const taught=['latin','french','chemistry','biology','physics'].flatMap(s=>(getCatalog(s,9)||[])
-    .filter(t=>t?.status==='enabled'&&Number(t.enabled??t.questions??0)>=15)
+    .filter(t=>t?.status==='enabled'&&Number(t.enabled??t.questions??0)>=15&&!laterTerm(t))
     .map(t=>({...t,subject:s,year:9,topicLabel:t.title||t.topicId})));
   const unmasteredY9=taught.filter(t=>masteryStage(state.topicStats?.[t.topicId])!=='mastered');
   // Exam-focus Daily revision, 14–26 November only. Use existing, teacher-taught
@@ -559,8 +560,8 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
   // Crucially, an already-started or previously marked 15-question task stays
   // pinned even if another subject was assigned before this release.
   const frenchExamWindow=today>='2026-11-14'&&today<='2026-11-26';
-  // Fresh future assignments only; never change saved slots.
-  const unit2TeacherWindow=today>='2026-12-13'&&today<='2026-12-22'&&!previous.get('year9-light');
+  // New teacher-authorised focus; do not replace any dated assignment.
+  const unit2TeacherWindow=today>='2026-12-13'&&today<='2026-12-22'&&!previous.get('year9-light')&&!(state.dailyLog?.[today]?.tasks||[]).some(t=>t.id==='year9-light'&&t.assignedTopic);
   const unit2TeacherId='fr-y9-u2-teacher-four-tenses-dictation-20261212';
   const frenchExamTopicIds=[
     'fr-y9-20260919-unit-1-holidays-and-opinions',

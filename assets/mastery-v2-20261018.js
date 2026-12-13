@@ -21,7 +21,10 @@ export function masteryStage(stat = {}) {
 
 export function addMasteryEvidence(stat = {}, entry = {}) {
   const current = stat.masteryV2 || {};
+  // Assisted answers remain useful practice, but cannot prove independent
+  // Mastery or retention. Do not replay or invalidate historical saved rounds.
   if (!entry.questionId || entry.formal === false || entry.repair || entry.recoveryFor ||
+      entry.assisted === true || entry.hintUsed === true || entry.scaffolded === true ||
       Number(entry.year) !== 8) return current;
   const day = entry.day;
   const mode = entry.mode;

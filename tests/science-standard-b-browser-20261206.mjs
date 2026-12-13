@@ -60,16 +60,10 @@ async function nextQuestion(page){
  const previous=await page.locator(selector).first().getAttribute("data-question-id");
  try{
   const next=page.getByRole("button",{name:"Next question",exact:true});
-  await next.scrollIntoViewIfNeeded();
-  // The iPad layout reacts to editor blur and scrolling on the next frame.
-  // Wait for the same real button to remain positioned before a native click.
-  await next.evaluate(async el=>{
-    const rect=()=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height].join('|')};
-    let last=rect(),stable=0;
-    for(let i=0;i<60&&stable<3;i++){
-      await new Promise(requestAnimationFrame);
-      const now=rect();stable=now===last?stable+1:0;last=now;
-    }
+  // Register diagnostic listeners on the document, not a transient button.
+  // The native locator click waits for visibility, stability and hit testing,
+  // and re-resolves if the app replaces the button during an editor re-render.
+  await page.evaluate(()=>{
     window.__scienceNextEvents=[];
     for(const type of ['pointerdown','pointerup','mousedown','mouseup','click']){
       document.addEventListener(type,e=>{window.__scienceNextEvents.push({type,target:e.target.closest?.('button')?.textContent?.trim(),x:e.clientX,y:e.clientY})},{capture:true,once:true});

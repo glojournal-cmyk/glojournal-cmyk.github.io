@@ -132,6 +132,7 @@ async function openDaily() {
     busy=true;
     const card=active, buttons=[...card.querySelectorAll('[data-choice]')];
     buttons.forEach(b=>b.disabled=true);
+    progress.textContent='Saving your answer…';
     try {
       const answer=dailyAnswer(day,card.dataset.question,button.dataset.choice);
       const first=await saveFirstMathsAnswer(answer);
@@ -224,6 +225,7 @@ async function openMathsRecovery(date){
     const button=event.target.closest('[data-choice]');
     if(!active||!button||!active.contains(button)||busy||button.disabled)return;
     busy=true;const card=active,buttons=[...card.querySelectorAll('[data-choice]')];buttons.forEach(b=>b.disabled=true);
+    progress.textContent="Saving your Recovery answer…";
     try{
       if(schoolDay()!==today)throw Error('A new day has started.');
       const proposed=mathsRecoveryAnswer(input(),card.dataset.question,button.dataset.choice,new Date().toISOString());
@@ -233,6 +235,7 @@ async function openMathsRecovery(date){
       await restore();
       buttons.forEach(b=>{b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);b.classList.toggle('correct',b.dataset.choice===card.dataset.correct)});
       card.querySelector('.result').textContent=first.correct?'Correct. First answer saved.':'Your first choice was '+first.selectedOptionId+'. The correct answer is '+card.dataset.correct+'.';
+      progress.textContent='Recovery answer saved.';
       card.querySelector('.solution').hidden=false;next.textContent='Continue';next.hidden=false;
     }catch(error){progress.textContent='Could not confirm Recovery answer. '+error.message;buttons.forEach(b=>b.disabled=false)}
     finally{busy=false}
