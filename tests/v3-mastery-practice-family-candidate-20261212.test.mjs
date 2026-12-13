@@ -378,3 +378,38 @@ test('only an original verified 17/20 independent first assessment starts Day 2;
  ])assert.equal(masteryPracticeAcademicPatch(bad,day,taskId,questions),null);
  assert.equal(masteryPracticeAcademicPatch(state,day,taskId,questions.map(q=>q.id===candidate.slots[0].questionId?{...q,prompt:'changed'}:q)),null);
 });
+
+import {prepareReviewedRetentionCandidate,evaluateReviewedRetentionCandidate} from '../assets/v3-mastery-practice-family-candidate-20261212.js';
+test('reviewed Day 2 and Day 7 require four of five original distinct recall families, never Daily retries',()=>{
+ const topic='la-y8-core-verbs',questions=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8')).questions;
+ const run=(date,mastery,wrong=1)=>{
+  const state={today:date,daily:[],dailyLog:{},formalAttemptLog:[],xp:100,mp:200,topicStats:{[topic]:{state:'practising',attempted:23,masteryV2:mastery}}};
+  const task={id:'due-review',dailyV3:true,planDate:date,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:10,progress:0,done:false,masteryCheck:true};
+  const reservations={ready:true,ids:new Set(),concepts:new Set()};
+  const p=prepareReviewedRetentionCandidate({state,day:date,task,reservations});
+  assert.equal(p.eligible,true,p.reason);
+  assert.equal(p.task.approvedSlots.length,10);
+  assert.equal(new Set(p.task.approvedSlots.slice(0,5).map(q=>q.family)).size,5);
+  const saved={...state,daily:[p.task],dailyLog:{[date]:{date,tasks:[structuredClone(p.task)]}}};
+  assert.equal(prepareReviewedRetentionCandidate({state:saved,day:date,task,reservations}).eligible,false);
+  const mark=(q,i)=>({at:date+'T12:00:00Z',day:date,dailyTaskId:'due-review',mode:'due',attemptId:['v3-daily-slot',date,'due-review',q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:i>=wrong});
+  const marks=p.task.approvedSlots.map(mark);
+  const evaluate=(log,extra={})=>evaluateReviewedRetentionCandidate({state:{...saved,formalAttemptLog:log,...extra},task:p.task,day:date,questions});
+  assert.equal(evaluate(marks.slice(0,4)).academicPatch,undefined);
+  assert.equal(evaluate(marks.map((e,i)=>i===0?{...e,assisted:true}:e)).academicPatch,undefined);
+  assert.equal(evaluate(marks.map((e,i)=>i===0?{...e,recoveryFor:date}:e)).academicPatch,undefined);
+  assert.equal(evaluate([...marks,marks[0]]).academicPatch,undefined);
+  const retry={...marks[0],slotId:marks[0].slotId+'#2',attemptId:marks[0].attemptId+'#2',correct:true};
+  const result=evaluate([...marks,retry]);
+  assert.equal(result.attempted,5);assert.equal(result.correct,5-wrong);assert.equal(result.passed,wrong<=1);
+  assert.deepEqual(Object.keys(result.academicPatch),['topicStats']);
+  assert.equal(result.academicPatch.topicStats[topic].attempted,23);
+  assert.equal(evaluate(marks,result.academicPatch).eligible,false);
+  return result.academicPatch.topicStats[topic].masteryV2;
+ };
+ const initial={stage:'check2',sourceFamilyVersion:1,passedMasteryAt:'2026-12-12',passedMasteryTarget:20,due:'2026-12-14',checks:[]};
+ const day2=run('2026-12-14',initial);assert.equal(day2.stage,'check7');assert.equal(day2.due,'2026-12-19');
+ const day7=run('2026-12-19',day2);assert.equal(day7.stage,'mastered');assert.equal(day7.masteredAt,'2026-12-19');
+ assert.equal(run('2026-12-14',initial,2).stage,'needs-reinforcement');
+ assert.equal(run('2026-12-19',day2,2).stage,'needs-reinforcement');
+});
