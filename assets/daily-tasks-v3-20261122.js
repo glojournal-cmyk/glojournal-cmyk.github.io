@@ -98,6 +98,9 @@ export function v3ScopedQuestionEvidence(state,task,day){
   // A blocked/stale/partially restored card must never credit tagged replay
   // answers, even if its old approvedQuestionIds survived a partial save.
   const none={attempts:0,correct:0,completed:false};
+  // Held Biology pilot cannot earn Daily credit from a hypothetical or restored assignment.
+  if(task?.assignedTopic==='bio-y9-autumn-application-review-20261213'&&
+     !V3_APPROVED.year9Standard.some(e=>e.topicId===task.assignedTopic&&e.subject==='biology'&&e.academicQA==='approved'&&e.taughtVerified===true))return none;
   if(task?.approvedSlotVersion!=null||task?.approvedReviewSlotVersion===1)return ordinaryDailySlotEvidence(state,task,day);
   const ids=task?.approvedQuestionIds,concepts=task?.approvedConceptByQuestion||{};
   if(!task||task.supplyBlocked===true||task.dailyV3!==true||
