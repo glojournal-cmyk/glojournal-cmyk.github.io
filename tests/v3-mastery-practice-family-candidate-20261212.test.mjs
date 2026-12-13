@@ -413,3 +413,39 @@ test('reviewed Day 2 and Day 7 require four of five original distinct recall fam
  assert.equal(run('2026-12-14',initial,2).stage,'needs-reinforcement');
  assert.equal(run('2026-12-19',day2,2).stage,'needs-reinforcement');
 });
+
+import {reviewedRetentionAcademicPatch} from '../assets/v3-reviewed-retention-slot-candidate-20261213.js';
+test('reviewed retention real fixed route survives stage change and ten-credit completion without rewriting first five marks',async()=>{
+ const topic='la-y8-core-verbs',bank=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8')),questions=bank.questions,id='due-review';
+ for(const stage of ['check2','check7'])for(const wrong of [1,2]){
+  const original={stage,sourceFamilyVersion:1,due:day,passedMasteryAt:'2026-12-06',checks:[]};
+  let state={today:day,daily:[],dailyLog:{},formalAttemptLog:[],topicStats:{[topic]:{state:'practising',masteryV2:original}},xp:123,mp:456};
+  const p=prepareReviewedRetentionCandidate({state,day,task:{id,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:10,progress:0,done:false,masteryCheck:true},reservations:{ready:true,ids:new Set(),concepts:new Set()}});
+  assert.equal(p.eligible,true,p.reason);
+  const t=p.task;state={...state,daily:[t],dailyLog:{[day]:{date:day,tasks:[structuredClone(t)],total:1,done:0,complete:false}}};
+  const search='?'+t.href.split('?')[1];
+  assert.equal((await loadOrdinaryDailySlotBank({task:t,day,subject:'latin',readTopic:async()=>bank,questionsForTopic:d=>d.questions})).length,questions.length);
+  const route=()=>ordinaryDailySlotRoute({state,day,subject:'latin',search,questions});
+  assert.equal(route().eligible,true);
+  assert.equal(ordinaryDailySlotRoute({state:{...state,dailyLog:{}},day,subject:'latin',search,questions}).eligible,false);
+  assert.equal(ordinaryDailySlotRoute({state,day,subject:'latin',search,questions:questions.filter(q=>q.id!==t.approvedSlots[0].questionId)}).eligible,false);
+  const expected=wrong===2?'needs-reinforcement':stage==='check2'?'check7':'mastered';
+  for(let i=0;i<10+wrong;i++){
+   const session=route(),q=session.items[0];assert.ok(q,'missing '+i);
+   const result=await submitApprovedDailySlot({...session.resolved,questions,journal:ordinaryDailySlotSubmissionJournal(state,day,id),slotId:q.slotId,
+    answer:i<wrong?'not a valid answer':q.answer.accepted[0],now:day+'T12:00:00Z',
+    markQuestion:(item,answer)=>({ok:item.answer.accepted.includes(answer)}),saveFirstAnswer:async x=>x});
+   assert.equal(result.saved,true,result.reason);
+   state={...state,formalAttemptLog:result.journal};
+   const patch=reconcileOrdinaryDailySlotState(state,day,id);assert.ok(patch);
+   state={...state,...patch};
+   const academic=reviewedRetentionAcademicPatch(state,day,questions);
+   if(academic)state={...state,...academic};
+   assert.equal(state.topicStats[topic].masteryV2.stage,i<4?stage:expected);
+   assert.equal(state.daily[0].progress,Math.max(0,i+1-wrong));
+   assert.equal(state.xp,123);assert.equal(state.mp,456);
+  }
+  assert.equal(route().score.completed,true);assert.equal(state.dailyLog[day].tasks[0].progress,10);
+  assert.equal(reviewedRetentionAcademicPatch(state,day,questions),null);
+ }
+});
