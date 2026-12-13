@@ -104,7 +104,7 @@ export function prepareMathsRecovery(input={}){
  catch{return fail('maths-reservation-unavailable')}
  const payload=JSON.stringify({...all,[date]:record});
  try{storage.setItem(MATHS_RECOVERY_KEY,payload);if(storage.getItem(MATHS_RECOVERY_KEY)!==payload)return fail('maths-plan-write-not-verified')}
- catch{return fail('maths-plan-write-failed')}
+ catch(error){return {...fail('maths-plan-write-failed'),quotaExceeded:error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'}}
  return checked;
 }
 export function scoreMathsRecovery(input={}){

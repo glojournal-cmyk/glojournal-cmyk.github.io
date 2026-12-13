@@ -557,3 +557,104 @@ test('non-quota failure does not remove backups or rerun allocation',async()=>{
  const failure={eligible:false,reason:'vocab-plan-write-failed'};
  assert.equal(await retryV3VocabPlanWrite(()=>failure,async fn=>fn(),()=>assert.fail('must not reclaim')),failure);
 });
+
+import {prepareMathsRecovery,MATHS_RECOVERY_KEY} from '../assets/math-study/higher-recovery-20261206.js';
+import {assignment,releaseForDay} from '../assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
+test('historical Maths Recovery quota failure retries a fresh verified plan without changing historical credit',async()=>{
+ const date='2026-12-11',today='2026-12-13',pins=assignment(date);
+ const task={id:'maths-daily',dailyV3:true,planDate:date,assignedSubject:'maths',assignedYear:9,target:10,progress:0,done:false,href:'/study/maths/higher-practice/?daily=1',approvedQuestionIds:pins.map(q=>q[0]),approvedCorrectOptionByQuestion:Object.fromEntries(pins)};
+ const state={today,dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],xp:7902,mp:40};
+ const before=JSON.stringify(state),data=new Map();let attempts=0,locked=false,reclaimed=false;
+ const storage={getItem:k=>data.get(k)??null,setItem(k,v){assert.equal(k,MATHS_RECOVERY_KEY);assert.equal(locked,true);attempts++;if(!reclaimed){const e=new Error('quota');e.name='QuotaExceededError';throw e;}data.set(k,v);}};
+ const input={state,date,today,storage,now:today+'T12:00:00Z'};
+ const lock=async fn=>{assert.equal(locked,false);locked=true;try{return await fn()}finally{locked=false}};
+ const result=await retryV3VocabPlanWrite(()=>prepareMathsRecovery(input),lock,async()=>{assert.equal(locked,false);reclaimed=true;return 1});
+ assert.equal(result.eligible,true,JSON.stringify(result));assert.equal(attempts,2);assert.equal(JSON.stringify(state),before);assert.ok(data.has(MATHS_RECOVERY_KEY));
+});
+
+import {mergeMarkedEvidence} from '../assets/durable-study-evidence-20261018.js';
+test('historical French Quick rules requires exact archived answer evidence and retains saved credit',()=>{
+ const date='2026-12-11',today='2026-12-13',taskId='y8-standard-a';
+ const topic=V3_ACADEMIC_WHITELIST.french.find(e=>e.topicId==='fr-y8-s01-quick-rules');
+ assert.ok(topic);
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:1,done:false,
+  assignedSubject:'french',assignedYear:8,assignedTopic:topic.topicId,
+  href:'/study/french/practise?daily=1&locked=1&year=8&mode=standard&task='+taskId+'&topic='+topic.topicId};
+ const state={today,dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],daily:[],xp:7902,mp:40};
+ const before=JSON.stringify(state),input={state,date,today,taskId};
+ assert.equal(planV3PracticeRecovery(input).reason,'historical-evidence-mismatch');
+ const archived={questionId:topic.concepts[0].ids[0],subject:'french',year:8,topicId:topic.topicId,day:date,at:date+'T12:00:00Z',dailyTaskId:taskId,mode:'standard',formal:true,repair:false,correct:true,attemptId:'saved-original'};
+ const wrong=mergeMarkedEvidence(state.formalAttemptLog,[{...archived,dailyTaskId:'another-task'}]);
+ assert.equal(planV3PracticeRecovery({...input,state:{...state,formalAttemptLog:wrong}}).reason,'historical-evidence-mismatch');
+ const journal=mergeMarkedEvidence(state.formalAttemptLog,[archived,archived]);
+ assert.equal(journal.length,1);
+ const plan=planV3PracticeRecovery({...input,state:{...state,formalAttemptLog:journal}});
+ assert.equal(plan.eligible,true,JSON.stringify(plan));
+ assert.equal(plan.originalCorrect,1);assert.equal(plan.remainingCredit,9);
+ assert.equal(plan.items.length,14);assert.equal(JSON.stringify(state),before);
+});
+
+import fs from 'node:fs';
+import {HISTORICAL_FRENCH_RECOVERY_APPROVED} from '../assets/historical-french-recovery-approved-20261213.js';
+test('screenshot French Mastery A/B exact topics use only 40 individually reviewed questions and retain dated targets',()=>{
+ const date='2026-12-11',today='2026-12-13',storageData=new Map();
+ const storage={getItem:k=>storageData.get(k)??null,setItem:(k,v)=>storageData.set(k,v)};
+ const tasks=HISTORICAL_FRENCH_RECOVERY_APPROVED.map((entry,i)=>({id:'y8-mastery-'+['a','b'][i],dailyV3:true,planDate:date,target:20,progress:0,done:false,
+ assignedSubject:'french',assignedYear:8,assignedTopic:entry.topicId,href:'/study/french/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-'+['a','b'][i]+'&topic='+entry.topicId}));
+ const state={today,daily:[],dailyLog:{[date]:{date,tasks}},formalAttemptLog:[],xp:7902,mp:40};
+ const before=JSON.stringify(state);
+ for(const [i,entry] of HISTORICAL_FRENCH_RECOVERY_APPROVED.entries()){
+  const taskId=tasks[i].id;
+  const bank=JSON.parse(fs.readFileSync(new URL('../content/topics/'+entry.topicId+'.json',import.meta.url),'utf8'));
+  assert.equal(entry.concepts.length,20);
+  assert.equal(new Set(entry.concepts.map(g=>g.conceptId)).size,20);
+  assert.ok(!V3_ACADEMIC_WHITELIST.french.some(e=>e.topicId===entry.topicId),'Recovery-only approval must not broaden new Daily selection');
+  for(const group of entry.concepts){
+   const q=bank.questions.find(q=>q.id===group.ids[0]);
+   assert.ok(q&&q.status==='enabled'&&q.formal!==false&&q.format==='mc_single');
+   assert.equal(q.conceptId,group.conceptId);
+   assert.deepEqual(q.answer.accepted,[group.expectedAnswer]);
+   assert.equal(q.options.filter(o=>o===group.expectedAnswer).length,1);
+  }
+  const input={state,date,today,taskId,storage,now:today+'T12:00:00Z'};
+  const prepared=prepareV3PracticeRecovery(input);
+  assert.equal(prepared.eligible,true,JSON.stringify(prepared));
+  const items=prepared.record.allocation.items;
+  assert.equal(items.length,25);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,20);
+  assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+  assert.equal(new Set(items.map(q=>q.slotId)).size,25);
+  assert.ok(items.every(q=>entry.concepts.some(g=>g.ids.includes(q.questionId))));
+  const links=pinnedV3RecoveryLinks(input);
+  assert.equal(links.eligible,true,JSON.stringify(links));
+  const session=pinnedV3RecoverySession({...input,subject:'french',search:new URL(links.sections[0].href,'https://example.invalid').search,questions:bank.questions});
+  assert.equal(session.eligible,true,JSON.stringify(session));
+  assert.equal(session.remainingIds.length,25);
+ }
+ assert.equal(JSON.stringify(state),before);
+});
+test('spring Boyle topic remains held without proof of earlier teaching',()=>{
+ const date='2026-12-11',today='2026-12-13',taskId='year9-light';
+ const task={id:taskId,dailyV3:true,planDate:date,target:15,progress:0,done:false,assignedSubject:'physics',assignedYear:9,assignedTopic:'phys-y9-p11',href:'/study/physics/practise?daily=1&locked=1&year=9&mode=standard&task='+taskId+'&topic=phys-y9-p11'};
+ assert.equal(planV3PracticeRecovery({state:{dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[]},date,today,taskId}).reason,'unapproved-topic');
+});
+
+import {HISTORICAL_QUICK_RULES_EXTRA} from '../assets/historical-french-recovery-approved-20261213.js';
+test('historical Quick rules remains playable when every original approved question is reserved by today',()=>{
+ const date='2026-12-11',today='2026-12-13',taskId='y8-standard-a';
+ const topic=V3_ACADEMIC_WHITELIST.french.find(e=>e.topicId==='fr-y8-s01-quick-rules');
+ const original=topic.concepts[0],task={id:taskId,dailyV3:true,planDate:date,target:10,progress:1,done:false,
+ assignedSubject:'french',assignedYear:8,assignedTopic:topic.topicId,href:'/study/french/practise?daily=1&locked=1&year=8&mode=standard&task='+taskId+'&topic='+topic.topicId};
+ const archived={questionId:original.ids[0],subject:'french',year:8,topicId:topic.topicId,day:date,at:date+'T12:00:00Z',dailyTaskId:taskId,mode:'standard',formal:true,repair:false,correct:true,attemptId:'old-quick'};
+ const pins=Object.fromEntries(topic.concepts.map(g=>[g.ids[0],g.conceptId]));
+ const state={today,daily:[{...task,planDate:today,progress:0,approvedQuestionIds:Object.keys(pins),approvedConceptByQuestion:pins}],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[archived],xp:7902,mp:40};
+ const before=JSON.stringify(state),data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage,now:today+'T12:00:00Z'};
+ const result=prepareV3PracticeRecovery(input);assert.equal(result.eligible,true,JSON.stringify(result));
+ const items=result.record.allocation.items;
+ assert.equal(items.length,14);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,9);
+ assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+ assert.equal(new Set(items.map(q=>q.slotId)).size,14);
+ assert.ok(items.every(q=>!Object.keys(pins).includes(q.questionId)&&HISTORICAL_QUICK_RULES_EXTRA.some(g=>g.ids.includes(q.questionId))));
+ assert.equal(new Set(items.map(q=>q.questionId)).size,3);
+ assert.equal(JSON.stringify(state),before);
+});
