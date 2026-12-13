@@ -504,3 +504,20 @@ test('held planner issues reviewed retention only on a fresh due date; historica
  assert.equal(newPlan.reduce((n,t)=>n+t.target,0),175);
  assert.equal(reservePendingReviewedRetention({...later,today:'2026-12-15'},'2026-12-15',reservations).ids.size,0);
 });
+
+import {addMasteryEvidence as legacyMasteryEvidence} from '../assets/mastery-v2-20261018.js';
+test('legacy adaptive attempts cannot bypass a reviewed-family assessment or retention receipt',()=>{
+ for(const stage of ['learning','needs-reinforcement','check2','check7','mastered']){
+  const current={stage,sourceFamilyVersion:1,due:day,checks:[],attempts:[]};
+  let stat={masteryV2:current};
+  for(let i=0;i<25;i++){
+   const entry={day,at:day+'T12:00:00Z',questionId:'legacy-'+i,attemptId:'legacy-'+i,year:8,mode:i<20?'mastery':'due',format:'typed_exact',correct:true,formal:true,assisted:false,hintUsed:false,scaffolded:false};
+   stat={...stat,masteryV2:legacyMasteryEvidence(stat,entry)};
+  }
+  assert.deepEqual(stat.masteryV2,current);
+ }
+ const old={stage:'check2',due:day,checks:[]};
+ let stat={masteryV2:old};
+ for(let i=0;i<5;i++)stat={...stat,masteryV2:legacyMasteryEvidence(stat,{day,questionId:'old-'+i,year:8,mode:'due',correct:true,formal:true})};
+ assert.equal(stat.masteryV2.stage,'check7');
+});
