@@ -65,7 +65,7 @@ export function SavedFrenchRepairEntry({react,jsx,store,today,Legacy}){
      }
      db=await openExistingFrenchVault(indexedDB);
      if(!active){db.close();return;}
-     const result=await commitSavedFrenchStandardARepair({store,day,db,local:localStorage,session:sessionStorage,indexedDB,loadBank:freshBank,locks:navigator.locks});
+     const result=await commitSavedFrenchStandardARepair({store,day,db,local:localStorage,session:sessionStorage,indexedDB,loadBank:freshBank,locks:navigator.locks,isActive:()=>active});
      db.close();db=null;
      if(!active)return;
      if(result.eligible&&result.committed){location.replace(result.task.href);return;}
