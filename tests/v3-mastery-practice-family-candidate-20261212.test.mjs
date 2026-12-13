@@ -449,3 +449,33 @@ test('reviewed retention real fixed route survives stage change and ten-credit c
   assert.equal(reviewedRetentionAcademicPatch(state,day,questions),null);
  }
 });
+
+test('reviewed retention recovery restores three original plus seven missing and five extra but never passes Day 2',()=>{
+ const topic='la-y8-core-verbs',questions=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8')).questions,id='due-review',today='2026-12-13';
+ const prior={state:'practising',masteryV2:{stage:'check2',sourceFamilyVersion:1,passedMasteryAt:'2026-12-10',due:day,checks:[]}};
+ const original={today:day,daily:[],dailyLog:{},formalAttemptLog:[],topicStats:{[topic]:prior}};
+ const p=prepareReviewedRetentionCandidate({state:original,day,task:{id,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:10,progress:0,done:false,masteryCheck:true},reservations:{ready:true,ids:new Set(),concepts:new Set()}});
+ assert.equal(p.eligible,true,p.reason);
+ const task={...p.task,progress:3},todayTask={id:'maths-daily',target:10,progress:2,done:false,planDate:today};
+ const journal=task.approvedSlots.slice(0,3).map(q=>({at:day+'T12:00:00Z',day,dailyTaskId:id,mode:'due',attemptId:['v3-daily-slot',day,id,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:true}));
+ const state={...original,today,daily:[todayTask],dailyLog:{[day]:{date:day,tasks:[task],total:1,done:0,complete:false}},formalAttemptLog:journal,xp:100,mp:200};
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
+ const input={state,date:day,today,taskId:id,storage,now:today+'T12:00:00Z'};
+ const plan=prepareV3PracticeRecovery(input);assert.equal(plan.eligible,true,plan.reason);
+ const allocation=plan.record.allocation;assert.equal(allocation.originalCorrect,3);assert.equal(allocation.remainingCredit,7);assert.equal(allocation.items.length,12);
+ const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true,links.reason);
+ const search='?'+links.sections[0].href.split('?')[1];
+ assert.equal(pinnedV3RecoverySession({...input,search,subject:'latin',questions}).eligible,true);
+ assert.equal(pinnedV3RecoverySession({...input,search,subject:'latin',questions:questions.filter(q=>q.id!==task.approvedSlots[0].questionId)}).eligible,false);
+ const mark=q=>({at:today+'T12:01:00Z',day:today,dailyTaskId:id,recoveryFor:day,mode:'due',attemptId:['v3-pinned-recovery',day,id,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:true});
+ const partial=scoreV3PracticeRecovery({...input,state:{...state,formalAttemptLog:[...journal,...allocation.items.slice(0,7).map(mark)]}});
+ assert.equal(partial.progress,10);assert.equal(partial.complete,false);
+ const recovered={...state,formalAttemptLog:[...journal,...allocation.items.map(mark)]};
+ const score=scoreV3PracticeRecovery({...input,state:recovered});
+ assert.equal(score.eligible,true,score.reason);assert.equal(score.complete,true);assert.equal(score.masteryAwarded,false);assert.equal(score.extraSubmitted,5);
+ const history=reconcileV3PracticeRecoveryHistory({state:recovered,today,storage});
+ assert.equal(history[day].tasks[0].progress,10);assert.equal(history[day].tasks[0].v3RecoveryOriginalCorrect,3);
+ assert.equal(history[day].tasks[0].v3RecoveryCorrect,7);
+ assert.deepEqual(recovered.topicStats[topic],prior);assert.deepEqual(recovered.daily,[todayTask]);
+ assert.equal(reviewedRetentionAcademicPatch({...recovered,dailyLog:history},today,questions),null);
+});
