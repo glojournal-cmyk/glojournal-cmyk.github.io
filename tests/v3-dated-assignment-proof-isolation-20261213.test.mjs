@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {mergeDailyRecordRow,mergeDailyHistory} from '../assets/daily-record-integrity-20261018.js';
+const date='2026-12-12',id='weakness-review';
+const task=(subject,topic,progress)=>({id,dailyV3:true,planVersion:3,planDate:date,target:10,progress,done:progress===10,assignedSubject:subject,assignedTopic:topic,assignedYear:8,href:'/study/'+subject+'/practise?daily=1&locked=1&year=8&mode=weak&task='+id+'&topic='+topic,...(progress?{verifiedCorrectIds:Array.from({length:progress},(_,i)=>topic+'-q'+i),verifiedCorrectSlots:progress,verifiedCorrectAssignment:[date,id,subject,topic,8,'weak',10].join('|')}: {})});
+const french=task('french','fr-y8-s01-quick-rules',0),chem=task('chemistry','chem-y8-formulae-valency',8);
+const row=t=>({date,tasks:[t],done:0,total:1,complete:false});
+test('zero French row cannot inherit eight Chemistry answers',()=>{
+ for(const [a,b] of [[french,chem],[chem,french]]){
+  const before=JSON.stringify([a,b]),merged=mergeDailyRecordRow(row(a),row(b),date);
+  assert.deepEqual(merged.tasks[0],chem);assert.equal(JSON.stringify([a,b]),before);
+ }
+});
+test('two different started assignments remain separate; previous saved row preserved',()=>{
+ const started=task('french','fr-y8-s01-quick-rules',1);
+ assert.deepEqual(mergeDailyRecordRow(row(started),row(chem),date).tasks[0],started);
+ assert.deepEqual(mergeDailyRecordRow(row(chem),row(started),date).tasks[0],chem);
+});
+test('same assignment preserves real progression and different-date rows remain isolated',()=>{
+ const later=task('chemistry','chem-y8-formulae-valency',9);
+ assert.equal(mergeDailyRecordRow(row(chem),row(later),date).tasks[0].progress,9);
+ const prior={'2026-12-11':{...row(french),date:'2026-12-11'}};
+ const result=mergeDailyHistory(prior,{[date]:row(chem)});
+ assert.deepEqual(result['2026-12-11'],prior['2026-12-11']);assert.deepEqual(result[date].tasks[0],chem);
+});
