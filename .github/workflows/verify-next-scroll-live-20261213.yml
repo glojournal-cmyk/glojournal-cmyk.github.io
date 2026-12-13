@@ -1,0 +1,51 @@
+name: Verify published French Next and Home scroll
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-next-scroll-live-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-touch-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '44828f312d93772a2bcb33856de5767c3b2150ad'
+      - name: Verify actual published runtime assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(
+            assets/home-rpg-live-20261019.css
+            assets/home-rpg-live-20261019.js
+            assets/practice-drafts-20261004.js
+            assets/quiz-session-y8fix-20260920.js
+            assets/study._subject.practise-y8fix-20260920.js
+            assets/daily-vocab-20261003.js
+          )
+          for attempt in 1 2 3 4 5 6; do
+            ok=true
+            for file in "${files[@]}"; do
+              if curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/$file?verify=44828f312d93772a2bcb33856de5767c3b2150ad&attempt=$attempt" -o /tmp/live-touch-asset && cmp -s "$file" /tmp/live-touch-asset; then
+                echo "LIVE_TOUCH_ASSET_MATCH $file"
+              else
+                echo "LIVE_TOUCH_ASSET_MISMATCH $file"
+                ok=false
+              fi
+            done
+            if "$ok"; then exit 0; fi
+            if [ "$attempt" -lt 6 ]; then sleep 30; fi
+          done
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Reproduce screenshot question on actual public origin
+        run: QA_BASE_URL=https://glojournal-cmyk.github.io node tests/french-quick-rules-next-ui-20261213.mjs
+      - name: Verify public Home quest scrolling and repaint
+        run: QA_BASE_URL=https://glojournal-cmyk.github.io node tests/rpg-home-preview-browser.mjs
