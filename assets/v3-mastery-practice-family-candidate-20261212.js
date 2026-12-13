@@ -182,3 +182,23 @@ export function reconcileMasteryPracticeSlotTask(state,day,taskId){
  // Academic proof is deliberately NOT applied to topicStats here.
  return {daily:state.daily.map(t=>t===live?update(t):t),dailyLog:{...state.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}}};
 }
+
+// Separate, idempotent academic transition. Only an original same-day,
+// bank-verified, twenty-family first assessment can start Day 2 retention.
+// This never reads Recovery credit or Daily completion as a pass.
+export function masteryPracticeAcademicPatch(state,day,taskId,questions){
+ const p=scopedMasteryPracticeSlotTask(state,day,taskId);
+ if(!p||p.practiceOnly||p.entry.subject!=='latin'||!validateHeldLatinMasteryBank(p.entry.topicId,questions))return null;
+ const proof=evaluateMasteryPracticeCandidate({...p,journal:state.formalAttemptLog||[]}).assessment;
+ if(!proof.passed||proof.attempted!==20||proof.correct<17||proof.independentCorrect<3)return null;
+ const topic=p.entry.topicId,prior=state.topicStats?.[topic]||{},current=prior.masteryV2||{};
+ if(prior.state==='mastered'||!['learning','needs-reinforcement'].includes(current.stage||'learning')||
+    current.passedMasteryAt===day)return null;
+ // Retain the existing legacy round evidence rather than silently
+ // discarding a genuinely in-progress legacy assessment.
+ if(Array.isArray(current.attempts)&&current.attempts.length)return null;
+ const due=new Date(Date.parse(day+'T12:00:00Z')+2*86400000).toISOString().slice(0,10);
+ return {topicStats:{...(state.topicStats||{}),[topic]:{...prior,masteryRule:2,masteryV2:{
+  stage:'check2',attempts:[],passedMasteryAt:day,passedMasteryTarget:20,due,checks:[]
+ }}}};
+}
