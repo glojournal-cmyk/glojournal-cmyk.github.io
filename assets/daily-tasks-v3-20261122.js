@@ -99,7 +99,7 @@ export function v3ScopedQuestionEvidence(state,task,day){
   // A blocked/stale/partially restored card must never credit tagged replay
   // answers, even if its old approvedQuestionIds survived a partial save.
   const none={attempts:0,correct:0,completed:false};
-  if(task?.approvedSlotVersion!=null||task?.approvedReviewSlotVersion===1||task?.approvedMasteryPracticeVersion!==undefined)return ordinaryDailySlotEvidence(state,task,day);
+  if(task?.approvedSlotVersion!=null||task?.approvedReviewSlotVersion===1||task?.approvedMasteryPracticeVersion!==undefined||task?.approvedRetentionSlotVersion!==undefined)return ordinaryDailySlotEvidence(state,task,day);
   const ids=task?.approvedQuestionIds,concepts=task?.approvedConceptByQuestion||{};
   if(!task||task.supplyBlocked===true||task.dailyV3!==true||
      task.planDate!==day||Number(task.assignedYear)!==9||
@@ -387,6 +387,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       {...t,progress:languages.progress,done:languages.completed,
         languageEvidence:languages}:t.id==='maths-daily'?
       released||{...t,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
+      (t.id==='due-review'&&t.approvedRetentionSlotVersion!==undefined)||
       (['y8-mastery-a','y8-mastery-b'].includes(t.id)&&t.approvedMasteryPracticeVersion!==undefined)||
       (['y8-standard-a','year9-light'].includes(t.id)&&t.approvedSlotVersion===1)||
       (t.id==='y8-standard-b'&&Number(t.assignedYear)===9)||
