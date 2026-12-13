@@ -16,6 +16,12 @@ export function isSavedFrenchLegacyRoute(pathname,search){
 const legacyKey=day=>'lux-saved-french-legacy-open-v1:'+day;
 const legacyLock=day=>'lux-saved-french-standard-a-session-v1:'+day;
 const exact=(task,day)=>task?.id==='y8-standard-a'&&task.planDate===day&&task.assignedSubject==='french'&&task.assignedTopic==='fr-y8-s01-quick-rules';
+export function hasSavedFrenchV3Scope(state,day){
+ if(state?.today!==day)return false;
+ return [...(Array.isArray(state.daily)?state.daily:[]),...(Array.isArray(state.dailyLog?.[day]?.tasks)?state.dailyLog[day].tasks:[])]
+  .some(task=>exact(task,day)&&task.dailyV3===true);
+}
+
 async function freshBank(topic){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
  try{
@@ -33,6 +39,14 @@ export function SavedFrenchRepairEntry({react,jsx,store,today,Legacy}){
   let active=true,release,db;
   const fail=why=>{if(active){setReason(why);setStatus('blocked')}};
   const run=async()=>{
+   // A deep link without this actual dated V3 assignment is not a migration.
+   // Wait for hydration before deciding so a saved plan cannot bypass the gate.
+   const start=Date.now();
+   while(active&&store.persist?.hasHydrated?.()===false&&Date.now()-start<10000)
+     await new Promise(resolve=>setTimeout(resolve,100));
+   if(!active)return;
+   if(store.persist?.hasHydrated?.()===false)return fail('Saved progress is still loading.');
+   if(!hasSavedFrenchV3Scope(store.getState(),day)){setStatus('legacy');return;}
    if(typeof navigator.locks?.request!=='function')return fail('Safe storage lock unavailable.');
    try{
     await navigator.locks.request(legacyLock(day),{mode:'exclusive',ifAvailable:true},async lock=>{
