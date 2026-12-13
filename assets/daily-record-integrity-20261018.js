@@ -61,6 +61,17 @@ function mergeTask(previous,incoming,date){
          a.searchParams.has(k)&&b.searchParams.has(k)&&a.searchParams.get(k)!==b.searchParams.get(k));
      }catch{return false}})())
  );
+ // V3 non-pinned practice tasks also need assignment isolation before
+ // the FIRST answer. A zero-score saved French row and a later Chemistry
+ // row with credit must never be combined into French with Chemistry marks.
+ // Keep the complete scored assignment as one unit; if both have started,
+ // preserve the previously stored assignment as before.
+ if(different&&left.dailyV3===true&&right.dailyV3===true&&
+    left.planDate===date&&right.planDate===date&&left.assignedSubject&&
+    right.assignedSubject&&left.assignedTopic&&right.assignedTopic){
+   const original=started?left:(nonneg(right.progress)>0||isDone(right))?right:left;
+   return {...original,done:isDone(original)};
+ }
  if(started&&different)return {...left,done:isDone(left)};
  // Maths progress is submitted count, not correct count. Never infer a pass from 10 submissions.
  if(isMaths(left)||isMaths(right)){
