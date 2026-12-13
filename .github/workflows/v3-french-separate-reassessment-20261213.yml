@@ -17,3 +17,19 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/v3-french-separate-reassessment-20261213.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.66.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/v3-french-separate-reassessment-browser-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
