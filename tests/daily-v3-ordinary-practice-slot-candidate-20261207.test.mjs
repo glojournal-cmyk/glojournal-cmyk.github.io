@@ -213,3 +213,37 @@ test('saved French Quick rules repair preserves unrelated progress and requires 
   {state:{...source,recoveryTaskByDay:{[day]:{[old.id]:{items:{}}}}}}
  ])assert.equal(repairSaved({...base,...override}).eligible,false);
 });
+
+import {checkSavedFrenchRepairEvidence as preflight} from '../assets/saved-french-standard-a-evidence-20261213.js';
+test('strict French migration preflight rejects unavailable archives, existing receipts, drafts and concurrent storage changes',async()=>{
+ const localValues=new Map(),sessionValues=new Map();
+ const local={getItem:k=>localValues.get(k)??null},session={getItem:k=>sessionValues.get(k)??null};
+ const records={marked:[],receipts:[],drafts:[]};
+ const input={day,local,session,indexedDB:{},readStore:async(db,name,table)=>records[table]};
+ const empty=await preflight(input);
+ assert.equal(empty.verified,true);assert.equal(empty.receiptCheck.hasEvidence,false);
+ records.marked=[['answer',{day,dailyTaskId:'y8-standard-a',correct:false}]];
+ assert.equal((await preflight(input)).archive.rows.length,1);
+ records.marked=[];
+ records.receipts=[['receipt',{day,taskId:'y8-standard-a'}]];
+ assert.equal((await preflight(input)).receiptEvidence,true);
+ records.receipts=[];
+ const key=JSON.stringify(['french',8,'locked-task','fr-y8-s01-quick-rules','y8-standard-a','standard','y8-standard-a','',day]);
+ records.drafts=[[key,{planDate:day,N:'unsaved answer'}]];
+ assert.equal((await preflight(input)).draftEvidence,true);
+ records.drafts=[];
+ sessionValues.set('lux-practice-draft-tab-v2',JSON.stringify({key,record:{planDate:day}}));
+ assert.equal((await preflight(input)).receiptCheck.hasEvidence,true);
+ sessionValues.clear();
+ localValues.set('lux-practice-drafts-v1','{invalid json');
+ assert.equal((await preflight(input)).verified,false);
+ localValues.clear();
+ assert.equal((await preflight({...input,readStore:async()=>{throw Error('blocked')}})).verified,false);
+ assert.equal((await preflight({...input,readStore:async(db,name,table)=>{
+   localValues.set('lux-marked-answer-fallback-v1','[{"day":"'+day+'"}]');
+   return records[table];
+ }})).verified,false);
+ localValues.clear();
+ records.drafts=[['invalid-key',{}]];
+ assert.equal((await preflight(input)).verified,false);
+});
