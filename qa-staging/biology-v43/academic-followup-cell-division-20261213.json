@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh content re-solution, not external examiner",
+  "sourceCommit": "48ad57ea90508f2508fabcbef75eb0f4a8a2453b",
+  "bankBlob": "5ce1e472c8fab15eb3dd58e78b270605c7a8f720",
+  "reviewed": 19,
+  "rotationCandidates": 18,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "scope": "Text-only B4 division and abstract mathematical models; images and other B4 topics excluded. Taught source slide 9 requires direct source check; preserve family groups, not independent mastery concepts.",
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-101",
+      "key": "Binary fission",
+      "independentReason": "Bacteria reproduce by binary fission; they do not undergo mitosis in a nucleus.",
+      "rotationCandidate": false,
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-102",
+      "key": "It is copied",
+      "independentReason": "Normal division follows replication of the bacterial chromosome.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-103",
+      "key": "5; one cell is no longer counted as live.",
+      "independentReason": "3×2−1=5 live cells.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-104",
+      "key": "Resources become limited and cells can die",
+      "independentReason": "Limited resources and losses invalidate unlimited no-loss doubling.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-105",
+      "key": "The division failed to distribute the main genetic material to both daughter cells.",
+      "independentReason": "Missing chromosome copy contradicts normal distribution of genetic material.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-106",
+      "key": "The number added per generation increases as the population grows",
+      "independentReason": "At each step the added amount equals the growing current population, not a constant.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-107",
+      "key": "Repeated doubling multiplies by two each generation",
+      "independentReason": "For initial count 1, multiplying by 2 n times gives 2^n.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-108",
+      "key": "Some model assumptions may not hold; the count alone does not establish the cause",
+      "independentReason": "350 versus 512 contradicts at least one model or measurement assumption, not proof of one cause.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-110",
+      "key": "512 cells",
+      "independentReason": "128/4=32; 16×32=512.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-111",
+      "key": "96 cells",
+      "independentReason": "3×2^(150/30)=96.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-112",
+      "key": "80 cells",
+      "independentReason": "5×2^(120/30)=80.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-113",
+      "key": "512 cells",
+      "independentReason": "8×2^(180/30)=512.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-114",
+      "key": "96 cells",
+      "independentReason": "12×2^(90/30)=96.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-115",
+      "key": "256 cells",
+      "independentReason": "2×2^(210/30)=256.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-116",
+      "key": "60 cells",
+      "independentReason": "4×(2^4−1)=60.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-117",
+      "key": "217 cells",
+      "independentReason": "7×(2^5−1)=217.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-118",
+      "key": "42 cells",
+      "independentReason": "6×(2^3−1)=42.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-119",
+      "key": "567 cells",
+      "independentReason": "9×(2^6−1)=567.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-120",
+      "key": "1,270 cells",
+      "independentReason": "10×(2^7−1)=1270.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slide 9"
+    }
+  ]
+}
