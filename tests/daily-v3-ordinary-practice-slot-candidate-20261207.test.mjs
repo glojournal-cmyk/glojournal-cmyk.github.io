@@ -182,3 +182,34 @@ test('exact six-card undated V1 core shell permits issuance but vocab evidence a
  }
  assert.equal(prepare({state:{...saved,dailyLog:{[day]:{...shell,total:5,tasks:tasks.slice(0,5)}}},task,day,reservations}).eligible,false);
 });
+
+import {prepareSavedFrenchStandardARepair as repairSaved} from '../assets/daily-v3-ordinary-practice-slot-candidate-20261207.js';
+test('saved French Quick rules repair preserves unrelated progress and requires verified absence of prior marks',()=>{
+ const old=taskFor('y8-standard-a','fr-y8-s01-quick-rules',10);
+ const other={id:'french-vocab',target:30,progress:12,done:false};
+ const row={date:day,tasks:[old,other],done:0,total:2,complete:false};
+ const source={...state,daily:[old,other],dailyLog:{[day]:row}};
+ const base={state:source,day,reservations,archive:{verified:true,rows:[]},receiptCheck:{verified:true,hasEvidence:false}};
+ const repaired=repairSaved(base);
+ assert.equal(repaired.eligible,true,repaired.reason);
+ assert.equal(repaired.task.target,10);assert.equal(repaired.task.progress,0);
+ assert.equal(repaired.task.approvedSlots.length,10);assert.equal(repaired.independentConcepts,5);
+ assert.ok(resolve(repaired.task,day));assert.equal(repaired.patch.daily[1],other);
+ assert.equal(repaired.patch.dailyLog[day].tasks[1],other);
+ assert.equal(repaired.patch.daily[0],repaired.patch.dailyLog[day].tasks[0]);
+ assert.equal(source.daily[0],old);assert.equal(old.approvedSlotVersion,undefined);
+ assert.equal(repaired.patch.xp,undefined);assert.equal(repaired.patch.mp,undefined);
+ for(const override of [
+  {archive:{verified:false,rows:[]}},
+  {archive:{verified:true,rows:[{day,dailyTaskId:old.id,correct:false}]}},
+  {archive:{verified:true,rows:[{day,subject:'french',topicId:old.assignedTopic,correct:false}]}},
+  {receiptCheck:{verified:true,hasEvidence:true}},
+  {receiptCheck:{verified:false,hasEvidence:false}},
+  {reservations:{ready:false}},
+  {state:{...source,formalAttemptLog:[{day,dailyTaskId:old.id,correct:false}]}},
+  {state:{...source,daily:[{...old,progress:1},other]}},
+  {state:{...source,dailyLog:{[day]:{...row,tasks:[{...old,href:old.href+'&v=wrong'},other]}}}},
+  {state:{...source,daily:[old,{...other,assignedTopic:old.assignedTopic}]}},
+  {state:{...source,recoveryTaskByDay:{[day]:{[old.id]:{items:{}}}}}}
+ ])assert.equal(repairSaved({...base,...override}).eligible,false);
+});
