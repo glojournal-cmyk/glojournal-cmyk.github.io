@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 10,
+  "keyDiscrepancies": 0,
+  "rotationOrClarityFlags": 3,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 131,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-011",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "80/9",
+      "reason": "M=(−1,3), bisector y=−2x+1 intersects y=x at (1/3,1/3); squared distance=16/9+64/9.",
+      "scope": "Same exact points and intersection as item 123; avoid in same session and count as related family.",
+      "disposition": "KEY_CHECKED_ROTATION_OR_CLARITY_REVIEW"
+    },
+    {
+      "bankIndex": 132,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-012",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "13/49",
+      "reason": "M=(2,5), bisector y=−3x/2+8; intersection T=(16/7,32/7); squared distance=(4+9)/49.",
+      "scope": "Perpendicular gradient and Pythagoras.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 133,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-013",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "6/5",
+      "reason": "Perpendicular equation y=−x/2+4; 2x+1=−x/2+4 gives x=6/5.",
+      "scope": "Perpendicular gradient and intersection.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 134,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-014",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "0",
+      "reason": "Perpendicular y=x+4; −x+4=x+4 gives x=0.",
+      "scope": "Perpendicular gradient and intersection.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 135,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-015",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "169/20",
+      "reason": "Perpendicular y=x/2+3/2, intersection x=13/5. Vertical base 13/2; area=169/20.",
+      "scope": "Coordinate triangle area.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 136,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-016",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "−3",
+      "reason": "Original area16, new area4; c²/4=4 gives c=±4. 2=−2k+c gives k=1 or −3.",
+      "scope": "Both intercept-sign branches; verify taught scope.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 137,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-017",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "4",
+      "reason": "2(6−k)=k(k−3) gives k²−k−12=0, roots4,−3.",
+      "scope": "Quadratic factorisation prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 138,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-018",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "7",
+      "reason": "4(9−k)=(k−5)(k−3) gives k²−4k−21=0, roots7,−3.",
+      "scope": "Quadratic factorisation prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 139,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-019",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "11",
+      "reason": "AP:PB=2:1 gives P=(5,6); slope perpendicular −1; intercept11.",
+      "scope": "Ratio convention: explicitly write AP:PB=2:1.",
+      "disposition": "KEY_CHECKED_ROTATION_OR_CLARITY_REVIEW"
+    },
+    {
+      "bankIndex": 140,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-020",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "−3/2",
+      "reason": "AP:PB=1:3 gives P=(0,3); slope perpendicular2; intercept −3/2.",
+      "scope": "Ratio convention: explicitly write AP:PB=1:3.",
+      "disposition": "KEY_CHECKED_ROTATION_OR_CLARITY_REVIEW"
+    }
+  ]
+}
