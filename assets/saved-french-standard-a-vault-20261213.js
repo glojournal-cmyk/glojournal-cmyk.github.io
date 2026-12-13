@@ -24,7 +24,7 @@ export function planFrenchVaultPatch({current,expected,proposal,day}={}){
  const signature=t=>JSON.stringify([t.id,t.planDate,t.assignedSubject,t.assignedYear,t.assignedTopic,t.target,t.href]);
  if(!proposal.original||signature(old)!==signature(proposal.original))return null;
  // Keep all unrelated cards and summary fields byte-for-byte unchanged.
- const replacement={...old,href:next.href,detail:next.detail,
+ const replacement={...old,href:next.href,detail:next.detail,savedFrenchRepairVersion:1,
   approvedSlotVersion:next.approvedSlotVersion,approvedReuse:next.approvedReuse,
   approvedSlots:next.approvedSlots,approvedQuestionIds:next.approvedQuestionIds,
   approvedConceptByQuestion:next.approvedConceptByQuestion};
@@ -51,4 +51,46 @@ export async function compareAndSwapFrenchVault({db,day,expected,proposal,timeou
    tx.onabort=tx.onerror=()=>finish(tx.error||Error('Dated vault write failed'));
   }catch(e){try{tx?.abort()}catch{};finish(e)}
  });
+}
+
+export function openExistingFrenchVault(indexedDB,ms=5000){
+ return new Promise((resolve,reject)=>{
+  let done=false,request;
+  const finish=(error,value)=>{
+   if(done){value?.close();return}done=true;clearTimeout(timer);
+   error?reject(error):resolve(value);
+  };
+  const timer=setTimeout(()=>finish(Error('Dated vault open timed out')),ms);
+  try{
+   request=indexedDB.open('lux-daily-record-vault-v1');
+   request.onupgradeneeded=()=>{try{request.transaction.abort()}catch{};finish(Error('Existing dated vault unavailable'))};
+   request.onblocked=()=>finish(Error('Dated vault blocked'));
+   request.onerror=()=>finish(request.error||Error('Dated vault unavailable'));
+   request.onsuccess=()=>finish(null,request.result);
+  }catch(error){finish(error)}
+ });
+}
+// Reload reconciliation is narrowly scoped: the persisted vault version
+// may repair an unstarted legacy pointer, never replace actual legacy work.
+export function restoreFrenchVaultPointer(state,row,day){
+ if(state?.today!==day||row?.date!==day||!Array.isArray(state.daily)||state.daily.length!==11)return null;
+ const saved=row.tasks?.find(t=>t.id===id),current=state.daily.find(t=>t.id===id);
+ if(!saved||saved.savedFrenchRepairVersion!==1||!resolveOrdinaryPracticeSlotCandidate(saved,day)||
+    !current||current.planDate!==day||current.assignedTopic!==topic||current.assignedSubject!=='french'||
+    current.assignedYear!==8||current.target!==10||current.progress!==0||current.done===true||
+    current.approvedSlotVersion!=null||current.approvedQuestionIds||current.verifiedCorrectIds||
+    current.recovered||current.supplyBlocked)return null;
+ const oldHref=saved.href.replace(/&v3slots=1$/,'');
+ if(current.href!==oldHref)return null;
+ if((state.formalAttemptLog||[]).some(e=>e?.day===day&&
+    (e.dailyTaskId===id||(!e.dailyTaskId&&e.subject==='french'&&e.topicId===topic))&&
+    !String(e.attemptId||'').startsWith('v3-daily-slot:')))return null;
+ const dated=state.dailyLog?.[day];
+ if(dated?.date!==day||!Array.isArray(dated.tasks))return null;
+ const before=dated.tasks.find(t=>t.id===id);
+ if(!before||before.href!==oldHref&&before.href!==saved.href||
+    before.assignedTopic!==topic||before.assignedSubject!=='french'||before.target!==10||
+    (before.href===oldHref&&(before.progress!==0||before.done===true)))return null;
+ return {daily:state.daily.map(t=>t===current?saved:t),
+   dailyLog:{...state.dailyLog,[day]:{...dated,tasks:dated.tasks.map(t=>t===before?saved:t)}}};
 }
