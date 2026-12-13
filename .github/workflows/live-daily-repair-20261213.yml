@@ -1,4 +1,4 @@
-name: Verify published Chemistry and Maths repairs
+name: Verify published Chemistry, Maths and French repairs
 on:
   pull_request:
     paths:
@@ -12,13 +12,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '32342eb5bf710537e7a410700095f5aed880bf16'
-      - name: Compare actual public assets with the merged repair
+          ref: 'b6fe9b202b6b70191d79ae0b7814f004b9ed2f30'
+      - name: Compare actual public assets with the merged French repair
         shell: bash
         run: |
           set -euo pipefail
-          for file in assets/study._subject.practise-y8fix-20260920.js study/maths/higher-practice/practice.js; do
-            curl -fsSL --retry 4 --retry-all-errors --max-time 35 "https://glojournal-cmyk.github.io/$file?verify=32342eb5bf710537e7a410700095f5aed880bf16" -o /tmp/actual-live.js
-            cmp "$file" /tmp/actual-live.js
-            echo "LIVE_DAILY_REPAIR_MATCH $file $(sha256sum /tmp/actual-live.js)"
+          files=(
+            assets/index-BLVOhKhN.js
+            assets/study._subject.practise-y8fix-20260920.js
+            assets/saved-french-standard-a-entry-20261213.js
+            assets/saved-french-standard-a-evidence-20261213.js
+            assets/saved-french-standard-a-transaction-20261213.js
+            assets/saved-french-standard-a-vault-20261213.js
+            assets/daily-v3-ordinary-practice-slot-candidate-20261207.js
+            study/maths/higher-practice/practice.js
+            content/topics/fr-y8-s01-quick-rules.json
+          )
+          for attempt in 1 2 3 4 5 6; do
+            ok=true
+            for file in "${files[@]}"; do
+              if curl -fsSL --max-time 25 "https://glojournal-cmyk.github.io/$file?verify=b6fe9b202b6b70191d79ae0b7814f004b9ed2f30&attempt=$attempt" -o /tmp/actual-live.js && cmp -s "$file" /tmp/actual-live.js; then
+                echo "LIVE_DAILY_REPAIR_MATCH $file $(sha256sum /tmp/actual-live.js)"
+              else
+                echo "LIVE_DAILY_REPAIR_MISMATCH $file"
+                ok=false
+              fi
+            done
+            if "$ok"; then exit 0; fi
+            if [ "$attempt" -lt 6 ]; then sleep 30; fi
           done
+          echo "Published assets do not yet match the merged release"
+          exit 1
