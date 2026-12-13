@@ -133,6 +133,25 @@ export async function readAllBackups(){
  for(const key of KEYS)output[key]=await readBackup(key);
  return output;
 }
+// Answer evidence can survive in an OLDER local copy while a newer vault
+// snapshot no longer contains it. Check both copies for evidence only.
+// Do not migrate, delete, overwrite, restore or select a whole state.
+export async function readAllEvidenceBackups({storage=globalThis.localStorage,readSnapshot=read,timeoutMs=3500}={}){
+ const pairs=await Promise.all(KEYS.map(async key=>{
+   let local=null,archived=null,timer;
+   try{local=JSON.parse(storage.getItem(key)||'null')}catch{}
+   try{
+     archived=await Promise.race([Promise.resolve().then(()=>readSnapshot(key)),new Promise((_,reject)=>{
+       timer=setTimeout(()=>reject(Error('Evidence copy unavailable')),timeoutMs);
+     })]);
+   }catch{}finally{clearTimeout(timer)}
+   const copies=[];
+   if(validSnapshot(local))copies.push([key+':local',local]);
+   if(validSnapshot(archived)&&(!validSnapshot(local)||local.data!==archived.data))copies.push([key+':vault',archived]);
+   return copies;
+ }));
+ return Object.fromEntries(pairs.flat());
+}
 
 /* Retry the live primary save after moving verified duplicate snapshots.
    Never restore an older snapshot over the live answer state. */
