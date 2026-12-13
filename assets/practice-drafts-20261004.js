@@ -2,6 +2,7 @@
    Previous localStorage drafts are migrated only after the IndexedDB copy is verified. */
 (function(root){
  "use strict";
+ if(root.LuxPracticeDrafts?.revision==="20261213-next-retry1")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
@@ -323,7 +324,7 @@
    if(tab)rows.set(tab.key,newer(rows.get(tab.key),tab.record));
    return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
  }
- root.LuxPracticeDrafts={key,read,save,clear,ready,entries,isReady:()=>loaded};
+ root.LuxPracticeDrafts={revision:"20261213-next-retry1",key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});
