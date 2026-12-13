@@ -280,8 +280,24 @@
    return enqueue(k,async()=>{
      await ready();
      try{
-       if(!root.indexedDB||idbTimedOut)throw Error("Draft storage unresponsive");
-       const ok=await withDeadline(dbWrite(k,snapshot),"Draft save");
+       if(!root.indexedDB)throw Error("Draft storage unavailable");
+       // A previous timed-out request is not proof that storage is still
+       // unavailable. Retry the exact checked snapshot, never a new mark.
+       // Keep the same per-key queue and transactional conflict check.
+       let ok=false;
+       for(let attempt=0;attempt<2;attempt++){
+         if(idbTimedOut){
+           const previous=dbPromise;dbPromise=null;idbTimedOut=false;
+           // Closing a connection does not discard a pending transaction.
+           // A new transaction on the same store still observes its result.
+           if(previous)void previous.then(db=>db.close()).catch(()=>{});
+         }
+         try{ok=await withDeadline(dbWrite(k,snapshot),"Draft save");break}
+         catch(error){
+           if(error?.name==="DraftConflictError"||attempt===1)throw error;
+           idbTimedOut=true;
+         }
+       }
        if(ok&&protectedDaily){cache.set(k,snapshot);tabSave(k,snapshot);}
        return ok;
      }
