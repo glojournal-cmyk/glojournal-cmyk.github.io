@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 8,
+  "keyDiscrepancies": 0,
+  "clarityOrPrerequisiteRepair": 5,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 68,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-028",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "3.06×10^6",
+      "reason": "In millions: A+B=5.2; 1.25A+0.9B=5.94; 0.35A=1.26 gives A=3.6 and B=1.6. New difference 4.5−1.44=3.06.",
+      "scope": "Simultaneous equations and percentage changes require taught confirmation.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 69,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-029",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "4.16×10^6",
+      "reason": "Without quadratic equations: (L−400)(W−400)=LW−400(L+W)+160000=6000000−2000000+160000=4160000.",
+      "scope": "Offer expansion solution to avoid untaught quadratic solving; verify algebra prerequisite.",
+      "disposition": "KEY_CHECKED_REPAIR_REQUIRED"
+    },
+    {
+      "bankIndex": 70,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-030",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "1.647×10^2",
+      "reason": "Outer side .05 m, inner .04 m. Volume .000125−.000064=.000061 m³; 2700×.000061×1000=164.7 g.",
+      "scope": "Cube roots, density and unit conversion prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 71,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-031",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "6×10^1",
+      "reason": "36 ml equivalent acid in 90 ml total. Final total 36/.24=150 ml; added volume60 ml.",
+      "scope": "Abstract percentage mixture; explicitly interpret percentages as volume fractions.",
+      "disposition": "KEY_CHECKED_REPAIR_REQUIRED"
+    },
+    {
+      "bankIndex": 72,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-032",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "1×10^2",
+      "reason": "Starting salt 30+15=45 g. Under stated density assumption (45+.15x)/(500+x)=.1; .05x=5, x=100.",
+      "scope": "Clarify density as 1 g of solution per ml and additive volumes or use total solution mass; percentage-mixture prerequisite.",
+      "disposition": "KEY_CHECKED_REPAIR_REQUIRED"
+    },
+    {
+      "bankIndex": 73,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-033",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "7",
+      "reason": "Sum at n=6 is 4444440; next term40000000 takes sum above4500000; positive terms ensure first index7.",
+      "scope": "Replace distractor explanations A,D,F using untaught geometric-sum formula with accessible arithmetic; existing correct solution uses successive addition.",
+      "disposition": "KEY_CHECKED_REPAIR_REQUIRED"
+    },
+    {
+      "bankIndex": 74,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-034",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "8",
+      "reason": "Sum at n=7 is55555500; add500000000 to exceed60000000; first index8.",
+      "scope": "Replace A,B,D explanations using geometric-sum rearrangement with arithmetic reasoning; correct solution already accessible.",
+      "disposition": "KEY_CHECKED_REPAIR_REQUIRED"
+    },
+    {
+      "bankIndex": 75,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-035",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "18",
+      "reason": "Ratios for n=2,3,4,5,6,7 are .25,1000,4×10^6,1.6×10^10,6.4×10^13,2.56×10^17. Monotone; sum3+4+5+6=18.",
+      "scope": "Index laws, compound comparison and inequalities require taught confirmation.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
