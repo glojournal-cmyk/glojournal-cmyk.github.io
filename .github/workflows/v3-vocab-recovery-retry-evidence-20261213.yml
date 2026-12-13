@@ -1,0 +1,23 @@
+name: V3 vocabulary Recovery archive and retry
+on:
+  pull_request:
+    paths:
+      - 'assets/daily-v3-vocab-recovery-ledger-20261206.js'
+      - 'assets/v3-vocab-recovery-archive-proof-20261213.js'
+      - 'assets/quest-recovery-20261011.js'
+      - 'tests/v3-vocab-recovery-retry-evidence-20261213.test.mjs'
+      - '.github/workflows/v3-vocab-recovery-retry-evidence-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-vocab-recovery-retry-evidence-20261213.test.mjs tests/v3-vocab-resume-evidence-20261213.test.mjs
+      - run: node --check assets/quest-recovery-20261011.js
