@@ -267,3 +267,37 @@ test('French vault patch changes only one untouched card and refuses any concurr
  assert.equal(planVault({current:started,expected:started,proposal,day}),null);
  assert.equal(planVault({current:null,expected:row,proposal,day}),null);
 });
+
+import {readFileSync as readFrenchFixture} from 'node:fs';
+import {commitSavedFrenchStandardARepair as transactFrench} from '../assets/saved-french-standard-a-transaction-20261213.js';
+test('French transaction validates actual approved bank, rechecks evidence, preserves all other tasks and rejects a busy lock',async()=>{
+ const old=taskFor('y8-standard-a','fr-y8-s01-quick-rules',10);
+ const others=[30,30,10,10,20,20,10,10,15,10].map((target,i)=>({id:'other-'+i,target,progress:i===0?12:0,done:false}));
+ const tasks=[old,...others],row={date:day,tasks,total:11,done:0,complete:false};
+ const source={...state,daily:tasks,dailyLog:{[day]:row}};
+ const approvedBank=JSON.parse(readFrenchFixture(new URL('../content/topics/fr-y8-s01-quick-rules.json',import.meta.url),'utf8')).questions;
+ const noEvidence={verified:true,archive:{verified:true,rows:[]},receiptCheck:{verified:true,hasEvidence:false}};
+ const locks={request:async(name,options,callback)=>callback({name})};
+ const busyLocks={request:async(name,options,callback)=>callback(null)};
+ let live=source,calls=0,writes=0;
+ const store={getState:()=>live,setState:patch=>{live={...live,...patch};writes++}};
+ const input={day,store,locks,loadBank:async()=>approvedBank,scan:async()=>noEvidence,getReservations:()=>reservations,
+   commit:async({day,expected,proposal})=>{calls++;return planVault({current:row,expected,proposal,day})}};
+ const success=await transactFrench(input);
+ assert.equal(success.eligible,true,success.reason);
+ assert.equal(calls,1);assert.equal(writes,1);assert.deepEqual(live.daily.slice(1),others);
+ assert.equal(live.daily[0].approvedSlots.length,10);assert.equal(live.daily[0].progress,0);
+ assert.equal(live.xp,source.xp);assert.equal(live.mp,source.mp);
+ live=source;calls=0;writes=0;
+ assert.equal((await transactFrench({...input,locks:busyLocks})).eligible,false);
+ assert.equal((await transactFrench({...input,loadBank:async()=>[]})).eligible,false);
+ let scans=0;
+ assert.equal((await transactFrench({...input,scan:async()=>++scans===1?noEvidence:{...noEvidence,receiptCheck:{verified:true,hasEvidence:true}}})).eligible,false);
+ assert.equal(calls,0);assert.equal(writes,0);
+ const changed=await transactFrench({...input,commit:async({day,expected,proposal})=>{
+   live={...source,daily:[old,{...others[0],progress:13},...others.slice(1)]};
+   return planVault({current:row,expected,proposal,day});
+ }});
+ assert.equal(changed.reason,'vault-committed-reconcile-required');
+ assert.equal(changed.committed,true);assert.equal(live.daily[1].progress,13);assert.equal(writes,0);
+});
