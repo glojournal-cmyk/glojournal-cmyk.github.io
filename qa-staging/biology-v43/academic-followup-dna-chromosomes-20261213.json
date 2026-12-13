@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh stem-first content review, not external examiner",
+  "sourceCommit": "48ad57ea90508f2508fabcbef75eb0f4a8a2453b",
+  "bankBlobs": {
+    "5": "9d3546b434c48dedacff2dfa52d607c664f55ec4",
+    "7": "9326eaf64e38252bbf5e321f7ff55ffad2a5d2b3"
+  },
+  "reviewed": 25,
+  "rotationCandidates": 15,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "scope": "B5/B7 text-only, visual questions excluded; teacher materials support general DNA/chromosome content; preserve rotation families and scope holds.",
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-174",
+      "key": "A long DNA molecule packaged with proteins",
+      "independentReason": "Chromosomes contain a long DNA molecule packaged with proteins.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-178",
+      "key": "46",
+      "independentReason": "23 pairs give 46.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-179",
+      "key": "23",
+      "independentReason": "One chromosome from each of 23 pairs gives 23.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-180",
+      "key": "One member of each pair comes from each biological parent",
+      "independentReason": "Typical diploid body cells inherit one member of each pair from each biological parent.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-181",
+      "key": "Nucleus → chromosome → DNA → gene",
+      "independentReason": "Nucleus contains chromosomes; chromosomes contain DNA; genes are regions of DNA.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-182",
+      "key": "Q has 46 more than P.",
+      "independentReason": "P=4×46=184; Q=5×46=230; Q has 46 more.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-166",
+      "key": "Deoxyribonucleic acid",
+      "independentReason": "DNA means deoxyribonucleic acid.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-167",
+      "key": "Double helix",
+      "independentReason": "Two strands coil in a double helix.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-168",
+      "key": "The opposite strand contains 12 thymine bases and has 45 nucleotides.",
+      "independentReason": "A normal complementary 90-nucleotide duplex has 45 per strand; 12 A on one strand pair with 12 T opposite.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Specify fully paired strands if needed to avoid overhang ambiguity."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-169",
+      "key": "Phosphate, deoxyribose sugar and a base",
+      "independentReason": "DNA nucleotide consists of phosphate, deoxyribose and a base.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-170",
+      "key": "50 cytosine; 160 nucleotides",
+      "independentReason": "80−30=50 GC pairs, one C each; 2×80=160 nucleotides.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-171",
+      "key": "32",
+      "independentReason": "G=C=18; A=T=(100−36)/2=32.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-172",
+      "key": "240",
+      "independentReason": "120 pairs×2 nucleotides per pair×1 sugar=240.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-173",
+      "key": "21",
+      "independentReason": "3×2+5×3=21; bond counts supplied.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": "Supplied bond counts; confirm teacher source and avoid treating as separate taught fact."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-175",
+      "key": "A section of DNA that codes for a sequence of amino acids",
+      "independentReason": "Protein-coding gene specifies amino acid sequence in the GCSE model.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-176",
+      "key": "The complete genetic material of an organism",
+      "independentReason": "Genome is the entire genetic material of the organism.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-177",
+      "key": "A version of a gene",
+      "independentReason": "An allele is a version of a gene.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-184",
+      "key": "The genetic information encoded in the base sequence",
+      "independentReason": "Base order can change encoded information.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-185",
+      "key": "The DNA base sequence specifies the amino acid sequence of the protein",
+      "independentReason": "Protein-coding DNA sequence specifies amino acid sequence.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-190",
+      "key": "A should pair with T and C with G",
+      "independentReason": "Canonical complementary pairs A–T and C–G.",
+      "rotationCandidate": false,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-196",
+      "key": "32 %",
+      "independentReason": "(100−2×18)/2=32%.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-197",
+      "key": "27 %",
+      "independentReason": "(100−2×23)/2=27%.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-198",
+      "key": "19 %",
+      "independentReason": "(100−2×31)/2=19%.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-199",
+      "key": "14 %",
+      "independentReason": "(100−2×36)/2=14%.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-200",
+      "key": "8 %",
+      "independentReason": "(100−2×42)/2=8%.",
+      "rotationCandidate": true,
+      "source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "scopeHold": null
+    }
+  ]
+}
