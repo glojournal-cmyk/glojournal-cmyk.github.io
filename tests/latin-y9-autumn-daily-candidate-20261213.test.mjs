@@ -76,9 +76,12 @@ test('read-only exact-stem and ID audit across direct Latin banks, packed school
  const encoded=sorted.map(name=>read('content/school-update-20260919/'+name).trim()).join('');
  const obj=JSON.parse(zlib.gunzipSync(Buffer.from(encoded,'base64')).toString('utf8'));
  const packedSource='content/school-update-20260919/runtime-00..11';
- walk(obj,packedSource);
- console.log('LATIN_PACKED_SCHEMA',JSON.stringify({keys:Object.keys(obj),first:Array.isArray(obj.q)?Object.keys(obj.q[0]||{}):null,matchedRows:sourceCounts[packedSource]||0}));
- assert.ok(sourceCounts[packedSource]>0,'packed schema must yield actual question records; no empty audit');
+ // Decode the same compact t[].q[] / i,p schema verified by year9-school-update-qa.mjs.
+ assert.ok(Array.isArray(obj.t),'packed topic array required');
+ const latinTopics=obj.t.filter(t=>t.s==='latin');
+ assert.equal(latinTopics.length,11,'expected Latin topic count');
+ for(const t of latinTopics){assert.ok(Array.isArray(t.q));for(const q of t.q){assert.ok(q.i&&q.p,'packed Latin question ID and stem required');walk({id:q.i,prompt:q.p},packedSource)}}
+ assert.equal(sourceCounts[packedSource],414,'all packed Latin records audited');
  for(const p of ['study/latin/november-2026/unseen-passages.js','study/latin/november-2026/nov23-papers.js','study/latin/november-2026/exam-data.js']){
   const s=norm(read(p));for(const [stem,id] of stems)if(s.includes(stem))hits.push({source:p,candidate:id});
  }
