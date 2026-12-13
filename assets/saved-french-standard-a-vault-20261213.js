@@ -82,7 +82,7 @@ export function restoreFrenchVaultPointer(state,row,day){
     current.recovered||current.supplyBlocked)return null;
  const oldHref=saved.href.replace(/&v3slots=1$/,'');
  if(current.href!==oldHref)return null;
- if((state.formalAttemptLog||[]).some(e=>e?.day===day&&
+ if((state.formalAttemptLog||[]).some(e=>(e?.day===day||e?.recoveryFor===day)&&
     (e.dailyTaskId===id||(!e.dailyTaskId&&e.subject==='french'&&e.topicId===topic))&&
     !String(e.attemptId||'').startsWith('v3-daily-slot:')))return null;
  const dated=state.dailyLog?.[day];
@@ -91,6 +91,14 @@ export function restoreFrenchVaultPointer(state,row,day){
  if(!before||before.href!==oldHref&&before.href!==saved.href||
     before.assignedTopic!==topic||before.assignedSubject!=='french'||before.target!==10||
     (before.href===oldHref&&(before.progress!==0||before.done===true)))return null;
- return {daily:state.daily.map(t=>t===current?saved:t),
-   dailyLog:{...state.dailyLog,[day]:{...dated,tasks:dated.tasks.map(t=>t===before?saved:t)}}};
+ // Do not restore an older fixed-slot snapshot over newer verified credit.
+ const fixedBefore=before.href===saved.href;
+ if(fixedBefore&&(!resolveOrdinaryPracticeSlotCandidate(before,day)||
+    JSON.stringify(before.approvedSlots)!==JSON.stringify(saved.approvedSlots)))return null;
+ const chosen=fixedBefore&&Number(before.progress)>Number(saved.progress)?before:saved;
+ if(fixedBefore&&before.done===true&&chosen.done!==true)return null;
+ const tasks=dated.tasks.map(t=>t===before?chosen:t);
+ const done=tasks.filter(t=>t.done===true).length;
+ return {daily:state.daily.map(t=>t===current?chosen:t),
+   dailyLog:{...state.dailyLog,[day]:{...dated,tasks,done,total:tasks.length,complete:done===tasks.length}}};
 }
