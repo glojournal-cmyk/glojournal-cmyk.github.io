@@ -57,7 +57,7 @@ const wordKey = text => String(text || '').normalize('NFD').replace(/[\u0300-\u0
 
 export function selectDailyVocabulary({subject, items = [], year9Items = [], day, seed = day,
   ledger = {}, reviews = {}, spellingDue = {}, seenCorrect = {}, legacyVocabulary = [], size = 30,
-  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false, recoveryReservations = null}) {
+  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false, recoveryReservations = null, formalAttemptLog = []}) {
   const words=new Map(),byId=new Map(),year8Terms=new Set();
   const add=(q,year9=false)=>{
     if(!q?.id||!Array.isArray(q.answer?.accepted)||!q.answer.accepted.length)return;
@@ -216,6 +216,26 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
     if(!ok)continue;
     const concept=todayRow.conceptByQuestion?.[id]||byId.get(id);
     if(concept&&words.has(concept)){credited.add(concept);creditedQuestionIds.add(id);}
+  }
+  // V3 Home counts splitConcepts and independent formal journal evidence even
+  // if the dedicated items ledger did not survive an iPad save. Resume must
+  // use those same current-day credits, otherwise a remaining 9-question
+  // session can allocate 9 Year 9 words even though only 3 are still needed.
+  if(v3){
+    for(const [concept,ok] of Object.entries(todayRow.splitConcepts||{})){
+      if(ok===true&&words.has(concept))credited.add(concept);
+    }
+    for(const a of formalAttemptLog||[]){
+      if(a?.day!==day||a.dailyTaskId!==subject+'-vocab'||a.subject!==subject||
+         a.dailyVocab!==subject||a.formal!==true||a.repair||a.recoveryFor||
+         a.assisted||a.hintUsed||a.scaffolded||typeof a.correct!=='boolean')continue;
+      const concept=a.vocabConcept;
+      if(typeof concept!=='string'||!words.has(concept))continue;
+      if(a.correct===true){
+        credited.add(concept);
+        if(a.questionId)creditedQuestionIds.add(a.questionId);
+      }
+    }
   }
   // A completed *word*, not a direction-specific question, moves to the next
   // pass. Keep Year 7–8 and Year 9 as independent word-pool cycles.

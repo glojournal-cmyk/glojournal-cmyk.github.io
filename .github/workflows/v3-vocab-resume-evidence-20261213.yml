@@ -1,0 +1,22 @@
+name: V3 vocabulary resume evidence
+on:
+  pull_request:
+    paths:
+      - 'assets/daily-vocab-20261003.js'
+      - 'assets/study._subject.practise-*.js'
+      - 'tests/v3-vocab-resume-evidence-20261213.test.mjs'
+      - '.github/workflows/v3-vocab-resume-evidence-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-vocab-resume-evidence-20261213.test.mjs tests/daily-vocab-total-20261020.test.mjs
+      - run: node --check assets/study._subject.practise-D_PWgUd7.js && node --check assets/study._subject.practise-y8fix-20260920.js
