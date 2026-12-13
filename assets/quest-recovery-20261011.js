@@ -605,13 +605,27 @@ function mount(){
                    const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
                    const archived=await readMarkedAnswers(),current=store.getState();
                    const journal=mergeMarkedEvidence(current.formalAttemptLog,archived);
-                   const fresh=store.getState();
+                   let fresh=store.getState();
                    // Never replace a journal changed by a concurrent answer.
                    if(fresh.formalAttemptLog!==current.formalAttemptLog){status.textContent='Saved evidence changed. Reopen Recovery to check again.';restore.disabled=false;return}
-                   const candidate={...fresh,formalAttemptLog:journal};
-                   const verified=dynamic?planV3PracticeRecovery({...input,state:candidate,today:todayKey()}):planPinnedV3Recovery({...input,state:candidate,today:todayKey()});
+                   let candidate={...fresh,formalAttemptLog:journal};
+                   let verified=dynamic?planV3PracticeRecovery({...input,state:candidate,today:todayKey()}):planPinnedV3Recovery({...input,state:candidate,today:todayKey()});
+                   let recoveredJournal=journal;
+                   if(!verified.eligible&&dynamic&&task.id==='weakness-review'&&task.assignedTopic==='fr-y8-s01-quick-rules'&&['historical-evidence-mismatch','historical-concept-mismatch'].includes(verified.reason)){
+                     status.textContent='Checking original marks in existing local backups…';
+                     const {restoreArchivedQuickRulesProof}=await import('./v3-quick-rules-archive-proof-20261213.js');
+                     let timer,snapshots;
+                     try{snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
+                     catch{}finally{clearTimeout(timer)}
+                     const latest=store.getState();
+                     if(latest.formalAttemptLog!==fresh.formalAttemptLog||latest.dailyLog?.[date]!==fresh.dailyLog?.[date]||todayKey()!==input.today){status.textContent='Saved evidence changed. Reopen Recovery to check again.';restore.disabled=false;return}
+                     fresh=latest;
+                     candidate={...fresh,formalAttemptLog:journal};
+                     const restored=restoreArchivedQuickRulesProof({...input,state:candidate,today:todayKey(),snapshots});
+                     if(restored.restored){recoveredJournal=restored.journal;verified=restored.proof}
+                   }
                    if(!verified.eligible){status.textContent=recoveryHoldMessage(verified.reason)+' · Saved marks retained.';restore.disabled=false;return}
-                   if(journal!==fresh.formalAttemptLog)store.setState({formalAttemptLog:journal});
+                   if(recoveredJournal!==fresh.formalAttemptLog)store.setState({formalAttemptLog:recoveredJournal});
                    host.dataset.signature='';mount();
                  }catch{status.textContent='Could not check saved answer evidence. Original marks retained.';restore.disabled=false}
                });item.append(restore);
