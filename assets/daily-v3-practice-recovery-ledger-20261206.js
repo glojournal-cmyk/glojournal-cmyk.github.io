@@ -102,7 +102,8 @@ export function scoreV3PracticeRecovery(input={}){
  const slotOf=q=>q.slotId||q.questionId;
  const pins=new Map(p.items.map(q=>[slotOf(q),q]));
  const first=new Map(),conflicts=new Set();
- const versionedMastery=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.approvedMasteryPracticeVersion===1;
+ const originalTask=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
+ const versionedMastery=originalTask?.approvedMasteryPracticeVersion===1||originalTask?.approvedRetentionSlotVersion===1;
  if(versionedMastery){
   const reservedIds=new Set(),reservedConcepts=new Set();
   for(const e of state.formalAttemptLog||[]){
@@ -208,7 +209,7 @@ export function extendV3PracticeRecovery(input={}){
   reservedIds.add(baseId(e.questionId));
   const c=byId.get(baseId(e.questionId));if(c)reservedConcepts.add(c);
  }
- if(state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.approvedMasteryPracticeVersion===1){
+ if(state.dailyLog?.[date]?.tasks?.some(t=>t.id===taskId&&(t.approvedMasteryPracticeVersion===1||t.approvedRetentionSlotVersion===1))){
   for(const t of others)if(!(t.id===taskId&&t.planDate===date)&&!t?.approvedQuestionIds?.length){
    const a=topic.reservationEntries?.find(e=>e.topicId===t?.assignedTopic);
    for(const g of a?.concepts||[])reservedConcepts.add(g.conceptId);
