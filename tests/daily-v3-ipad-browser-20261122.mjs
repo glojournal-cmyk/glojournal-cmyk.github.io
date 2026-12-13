@@ -89,6 +89,49 @@ async function portraitIPad(browser,phase,events){
  });
  return context;
 }
+// Reproduce an existing dated, non-overlay Standard B plan with an older
+// cached bank missing its approved Repair 16 questions. Synthetic state only.
+async function verifySavedChromatographyRefresh(browser,events){
+ const context=await portraitIPad(browser,'saved-chromatography',events);
+ const date='2026-12-13',topic='chem-y9-c4';
+ const bank=JSON.parse(fs.readFileSync(path.join(root,'content/topics',topic+'.json'),'utf8'));
+ const approved=V3_APPROVED.year9Standard.find(e=>e.topicId===topic&&!e.scienceStandardB);
+ const wanted=['001','002','003','007','008','010','013','014','015','016'].map(n=>topic+'-r16-ch-'+n);
+ const concepts=Object.fromEntries(wanted.map(id=>[id,approved.concepts.find(g=>g.ids.includes(id)).conceptId]));
+ const task={id:'y8-standard-b',title:'Standard B · Year 9 · Paper chromatography',detail:'Ten approved concepts.',
+   href:'/study/chemistry/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+topic,
+   target:10,progress:0,done:false,xp:15,assignedSubject:'chemistry',assignedTopic:topic,assignedLabel:approved.title,assignedYear:9,
+   planDate:date,dailyV3:true,planVersion:3,approvedQuestionIds:wanted,approvedConceptByQuestion:concepts};
+ let stale=0,fresh=0;
+ try{
+   const page=await context.newPage();
+   await page.clock.setFixedTime(new Date(date+'T12:00:00Z'));
+   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(d=>window.__luxAppReady&&window.__luxStore?.getState().dailyLog?.[d]?.tasks?.length===11,date,{timeout:60000});
+   // Replace only the synthetic fixture's saved Standard B before re-entry.
+   await page.evaluate(({date,task})=>{
+     const key='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(key));
+     const state=window.__luxStore.getState(),row=state.dailyLog[date];
+     const replace=items=>items.map(t=>t.id===task.id?task:t);
+     saved.state={...saved.state,today:date,daily:replace(state.daily),dailyLog:{...state.dailyLog,[date]:{...row,tasks:replace(row.tasks)}}};
+     localStorage.setItem(key,JSON.stringify(saved));
+   },{date,task});
+   await context.route('**/content/topics/'+topic+'.json*',async route=>{
+     if(new URL(route.request().url()).searchParams.get('v')==='20261213-pinned-bank-retry1'){
+       fresh++;return route.fulfill({json:bank});
+     }
+     stale++;return route.fulfill({json:{...bank,questions:bank.questions.filter(q=>!wanted.includes(q.id))}});
+   });
+   await page.goto(base+task.href,{waitUntil:'domcontentloaded'});
+   await page.waitForSelector('[data-question-id]',{timeout:45000});
+   const visible=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
+   assert.ok(wanted.includes(visible),'Must render an exact original pin');
+   assert.ok(stale>0&&fresh>0,'Must exercise both stale and fresh bank requests');
+   const saved=await page.evaluate(date=>window.__luxStore.getState().dailyLog[date].tasks.find(t=>t.id==='y8-standard-b'),date);
+   assert.deepEqual(saved.approvedQuestionIds,wanted);assert.equal(saved.progress,0);assert.equal(saved.done,false);
+   console.log('SAVED_CHROMATOGRAPHY_REFRESH_PASS '+JSON.stringify({stale,fresh,visible}));
+ }finally{await context.close()}
+}
 async function completeVocabFromHome(browser,subject,events){
  const context=await portraitIPad(browser,'vocab-'+subject,events);
  try{
@@ -387,6 +430,7 @@ async function run(kind,browserType){
    assert.equal(saved.tasks.find(t=>t.id==='y8-standard-b').assignedTopic,std.assignedTopic);
    for(const subject of ['latin','french'])await completeVocabFromHome(browser,subject,jsonResourceEvents);
    const standardRotation=await verifyStandardRotation(browser,jsonResourceEvents);
+   await verifySavedChromatographyRefresh(browser,jsonResourceEvents);
    const accessErrors=[...errors,...jsonResourceEvents.map(event=>event.failure||'')].filter(message=>/access control checks/i.test(message));
    assert.deepEqual(accessErrors, [], kind+' school JSON must not be reported as access-control failures');
    const status={kind,passed:true,standardRotation,vocabResumedAndCounted:['latin','french'],day,received,appOpened:true,
