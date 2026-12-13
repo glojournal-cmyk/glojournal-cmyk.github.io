@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 6,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 53,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-013",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "1.998×10^4",
+      "reason": "50000×0.8^3−500=25100; fourth year 20480−500=19980.",
+      "scope": "Compound decay taught status pending; earliest year condition is clear.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 54,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-014",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "1.25×10^5",
+      "reason": "2×10^6×1.5^3=6750000; year four 10125000; subtract 10000000.",
+      "scope": "Compound growth taught status pending.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 55,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-015",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "28",
+      "reason": "9×10^n≤6×10^8 means n≤7; 0+...+7=28.",
+      "scope": "Exponent inequality prerequisite pending.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 56,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-016",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "12",
+      "reason": "2^m=2^(n+2); substitute m=n+2 into second expression, 25×10^n=2.5×10^6; n=5,m=7.",
+      "scope": "Index laws and prime factor comparison.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 57,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-017",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "4×10^-2",
+      "reason": "4×10^-4×20000²×0.25=40000 m²; /10^6=0.04 km².",
+      "scope": "Area scale and conversion prerequisites pending.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 58,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-018",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "9",
+      "reason": "p=q+1; second becomes 5×10^q=5×10^4, hence q=4,p=5.",
+      "scope": "Index laws and prime factor comparison.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
