@@ -73,6 +73,37 @@ jobs:
           old="     await page.clock.setFixedTime(date);\n     await page.goto(base);"
           assert old in s
           s=s.replace(old,"     if(page)await page.close();\n     page=await context.newPage();\n     page.setDefaultTimeout(60000);\n     await page.clock.setFixedTime(date);\n     await page.goto(base,{waitUntil:'domcontentloaded'});")
+          # New pages can show a provisional Home before persistent state is hydrated.
+          # Observe the actual Home link and section navigation, rather than clicking it
+          # during the app's startup/automatic return navigation.
+          old="     await page.waitForFunction(day=>window.__luxStore?.getState().today===day&&\n       window.__luxStore.getState().daily.length===11,day);"
+          assert old in s
+          s=s.replace(old,"""     await page.waitForFunction(day=>window.__luxAppReady===true&&window.__luxStore?.getState().today===day&&
+                 window.__luxStore.getState().daily.length===11&&window.__luxStore.getState().daily.every(t=>t.planDate===day)&&window.__luxStore.getState().dailyLog?.[day]?.tasks?.length===11,day,{timeout:60000});""")
+          old="       await page.locator('.rpg-quests-live').getByRole('link',{name:subject?\n         /^Languages Standard/:/^Standard B/}).click();\n       if(subject)await page.locator('#'+subject).click();"
+          assert old in s
+          s=s.replace(old,"""       const entry=page.locator('.rpg-quests-live').getByRole('link',{name:subject?/^Languages Standard/:/^Standard B/});
+               await page.waitForFunction(day=>window.__luxAppReady===true&&window.__luxStore?.getState().today===day,day,{timeout:60000});
+               const diagnostic=async phase=>console.log('ROTATION_ENTRY',JSON.stringify({phase,day,subject,taskId:task.id,url:page.url(),view:await page.locator('body').innerText().catch(()=>''),state:await page.evaluate(id=>{const s=window.__luxStore?.getState();return {ready:window.__luxAppReady,today:s?.today,task:s?.daily?.find(t=>t.id===id)}},task.id).catch(()=>null)}));
+               try{
+                 await entry.waitFor();
+                 const href=await entry.getAttribute('href');
+                 assert.ok(href,'Home link missing href');
+                 console.log('ROTATION_HOME_LINK',JSON.stringify({day,subject,href}));
+                 const expected=new URL(href,base);
+                 await Promise.all([page.waitForURL(u=>u.pathname.replace(/\\/$/,'')===expected.pathname.replace(/\\/$/,'')&&[...expected.searchParams].every(([k,v])=>u.searchParams.get(k)===v),{waitUntil:'domcontentloaded',timeout:60000}),entry.tap()]);
+                 if(subject){
+                   const section=page.locator('#'+subject);
+                   await section.waitFor();
+                   const sectionURL=new URL(await section.getAttribute('href'),base);
+                   await Promise.all([page.waitForURL(u=>u.pathname.replace(/\\/$/,'')===sectionURL.pathname.replace(/\\/$/,'')&&[...sectionURL.searchParams].every(([k,v])=>u.searchParams.get(k)===v),{waitUntil:'domcontentloaded',timeout:60000}),section.tap()]);
+                 }
+                 await page.locator('[data-question-id]').first().waitFor({timeout:60000});
+                 console.log('ROTATION_OPENED',JSON.stringify({day,subject,url:page.url()}));
+               }catch(e){await diagnostic('open-failed');throw e;}""")
+          old="       const correct=subject==='latin'?5:10;"
+          assert old in s
+          s=s.replace(old,"       await page.waitForURL(u=>u.pathname==='/',{waitUntil:'domcontentloaded',timeout:60000});\n"+old)
           Path('tests/pr392-live-rotation-temp.mjs').write_text(s)
           PY
           node tests/pr392-live-rotation-temp.mjs
