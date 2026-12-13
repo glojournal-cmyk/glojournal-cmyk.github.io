@@ -550,7 +550,11 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     weakConsolidation.length?weakConsolidation:allTopics.filter(t=>canAssignVerifiedYear8Standard(t.topicId)),
     ()=>true,availableWeak.length?(a,b)=>accuracy(a)-accuracy(b)||
       reviewCompare(a,b):reviewCompare);
-  const laterTerm=t=>['spring','summer'].includes(String(t?.unitName||'').trim().toLowerCase());
+  // The legacy catalog can omit unitName on flattened topic records.
+  // Do not issue this documented spring topic in the autumn merely because
+  // its question bank is enabled. Preserve all already saved assignments.
+  const laterTerm=t=>/^(spring|summer)\b/i.test(String(t?.unitName||'').trim())||
+    (today<'2027-01-01'&&t?.topicId==='phys-y9-p11');
   const taught=['latin','french','chemistry','biology','physics'].flatMap(s=>(getCatalog(s,9)||[])
     .filter(t=>t?.status==='enabled'&&Number(t.enabled??t.questions??0)>=15&&!laterTerm(t))
     .map(t=>({...t,subject:s,year:9,topicLabel:t.title||t.topicId})));
