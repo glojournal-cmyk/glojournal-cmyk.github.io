@@ -70,7 +70,15 @@ test('read-only exact-stem and ID audit across direct Latin banks, packed school
  walk(JSON.parse(read('assessment/banks/latin.json')),'assessment/banks/latin.json');
  const packed=fs.readdirSync('content/school-update-20260919').filter(n=>/^runtime-.*\.txt$/.test(n));
  assert.ok(packed.length>0);
- for(const name of packed){const p='content/school-update-20260919/'+name;const obj=JSON.parse(zlib.gunzipSync(Buffer.from(read(p).trim(),'base64')).toString('utf8'));walk(obj,p)}
+ // runtime-00..11 are consecutive base64 chunks of ONE gzip stream.
+ const sorted=packed.slice().sort();
+ assert.deepEqual(sorted,Array.from({length:12},(_,i)=>'runtime-'+String(i).padStart(2,'0')+'.txt'),'complete runtime shard sequence required');
+ const encoded=sorted.map(name=>read('content/school-update-20260919/'+name).trim()).join('');
+ const obj=JSON.parse(zlib.gunzipSync(Buffer.from(encoded,'base64')).toString('utf8'));
+ const packedSource='content/school-update-20260919/runtime-00..11';
+ walk(obj,packedSource);
+ console.log('LATIN_PACKED_SCHEMA',JSON.stringify({keys:Object.keys(obj),first:Array.isArray(obj.q)?Object.keys(obj.q[0]||{}):null,matchedRows:sourceCounts[packedSource]||0}));
+ assert.ok(sourceCounts[packedSource]>0,'packed schema must yield actual question records; no empty audit');
  for(const p of ['study/latin/november-2026/unseen-passages.js','study/latin/november-2026/nov23-papers.js','study/latin/november-2026/exam-data.js']){
   const s=norm(read(p));for(const [stem,id] of stems)if(s.includes(stem))hits.push({source:p,candidate:id});
  }
