@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/live-daily-repair-20261213.yml'
+      - 'tests/live-french-repair-20261213.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,3 +44,16 @@ jobs:
           done
           echo "Published assets do not yet match the merged release"
           exit 1
+
+  public-browser:
+    needs: published-repair
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/live-french-repair-20261213.mjs
