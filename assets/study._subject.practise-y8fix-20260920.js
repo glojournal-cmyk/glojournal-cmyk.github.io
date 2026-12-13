@@ -79,6 +79,9 @@ const biologyFailureRef=(0,w.useRef)(null);
 const [scienceLoad,setScienceLoad]=(0,w.useState)({key:'',issue:null});
 const verifiedScienceBank=(0,w.useRef)(null);
 const scienceAssignmentKey=assignment?.scienceStandardB===true?JSON.stringify([assignment.planDate,assignment.scienceReleaseId,assignment.approvedQuestionIds,assignment.approvedConceptByQuestion]):'';
+// A legacy Standard B pin can arrive after initial browser hydration. Track
+// its identity too, so a previously cached bank cannot mask a new saved pin.
+const legacyStandardBPinKey=dailyLocked&&!dailyParams.has('recover')&&canonicalTask==='y8-standard-b'&&assignment?.dailyV3===true&&assignment?.scienceStandardB!==true?JSON.stringify([assignment.planDate,assignment.assignedSubject,assignment.assignedYear,assignment.assignedTopic,assignment.target,assignment.approvedQuestionIds,assignment.approvedConceptByQuestion]):'';
 // A verified bank belongs to the exact immutable assignment, not the transient catalogue.
 const scienceBankScope=JSON.stringify([scienceAssignmentKey,R,e,N,E,O,pinnedTopic,canonicalTask,dailyParams.get('recover'),assignment?.supplyBlocked===true,assignment?.target,assignment?.assignedSubject,assignment?.assignedTopic,assignment?.assignedYear,assignment?.dailyV3,assignment?.approvedSlotVersion,retryBank]);
 (0,w.useEffect)(()=>{if(typeof window===`undefined`)return;let t=qp(new URLSearchParams(window.location.search).get(`mode`)),n=[`quick`,`standard`,`mastery`,`weak`,`due`,`dictation`,`vocab`,`year8long`,`y8vocab`,`mistakes`];e===`french`&&N===9&&n.push(`exam`),e===`english`&&N===9&&n.push(`engmix`),e===`biology`&&n.push(`cellstructure`),e===`biology`&&N===9&&n.push(`biomix`),e===`chemistry`&&N===9&&n.push(`chemmix`),e===`physics`&&N===9&&n.push(`physmix`),t&&n.includes(t)&&D(t)},[e,N]),(0,w.useEffect)(()=>{if(dailyLocked&&pinnedTopic&&O!==pinnedTopic){k(pinnedTopic);return}if(!O&&pinnedTopic&&I.some(e=>e.topicId===pinnedTopic)){k(pinnedTopic);return}if(dailyLocked){if(pinnedTopic&&I.some(e=>e.topicId===pinnedTopic)){O!==pinnedTopic&&k(pinnedTopic);return}if(E===`year8long`){O!==`all`&&k(`all`);return}if(E===`y8vocab`){if(I.length&&O!==`y8vocab`)k(`y8vocab`);return}}!dailyLocked&&!pinnedTopic&&O&&O!==`all`&&!I.some(e=>e.topicId===O)&&k(``)},[O,M,I,dailyLocked,pinnedTopic,E]),(0,w.useEffect)(()=>{let t=!0;async function n(){
@@ -193,7 +196,7 @@ const scienceBankScope=JSON.stringify([scienceAssignmentKey,R,e,N,E,O,pinnedTopi
      finally{clearTimeout(timer)}
    }
  }
- if(t){B(rows);reviewLoaded(reviewKey)}}finally{t&&H(!1)}}return n(),()=>{t=!1}},[e,N,O,E,F,P,pinnedTopic,I,frenchBankKey,biologyRecoveryKey,retryBank,scienceAssignmentKey]);const recoverySize=(0,w.useRef)(recoveryPracticeSize(e,dailyParams,s.getState())).current,vocabSessionSeed=(0,w.useRef)(String(R)+":"+Math.random()+":"+Date.now()).current;const lockedRemainingRef=(0,w.useRef)({key:'',remaining:null});
+ if(t){B(rows);reviewLoaded(reviewKey)}}finally{t&&H(!1)}}return n(),()=>{t=!1}},[e,N,O,E,F,P,pinnedTopic,I,frenchBankKey,biologyRecoveryKey,retryBank,scienceAssignmentKey,legacyStandardBPinKey]);const recoverySize=(0,w.useRef)(recoveryPracticeSize(e,dailyParams,s.getState())).current,vocabSessionSeed=(0,w.useRef)(String(R)+":"+Math.random()+":"+Date.now()).current;const lockedRemainingRef=(0,w.useRef)({key:'',remaining:null});
 const remainingKey=[R,e,N,E,canonicalTask,assignment?.assignedTopic,assignment?.target,dailyParams.get('recover')||''].join(':');
 if(lockedRemainingRef.current.key!==remainingKey){
  const target=Math.max(0,Number(assignment?.target)||0);
