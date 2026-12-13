@@ -240,4 +240,58 @@ try{
   }catch(err){console.error('REVIEWED_RETENTION_RECOVERY_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
+ // Genuine Home-issued assignment. Only synthetic prior topic coverage is
+ // seeded; neither today's tasks nor its receipt is injected.
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+  let page=await context.newPage();
+  const topic=e.topicId,other='la-y8-nouns-and-dictionary-entries';
+  const setup=async(p,date)=>p.clock.setFixedTime(new Date(date+'T12:00:00Z'));
+  const ready=async(p,date)=>p.waitForFunction(d=>{const s=window.__luxStore?.getState();return window.__luxAppReady===true&&s?.today===d&&s.daily?.length===11&&s.dailyLog?.[d]?.tasks?.length===11&&s.daily.every(t=>t.planDate===d)},date,{timeout:60000});
+  const snapshot=(date)=>page.evaluate(d=>{const s=window.__luxStore.getState();return {daily:s.daily,dated:s.dailyLog[d].tasks,topicStats:s.topicStats,xp:s.xp,mp:s.mp}},date);
+  try{
+   await setup(page,'2026-12-05');await page.goto(origin+'/',{waitUntil:'networkidle'});
+   await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
+   await page.goto(origin+'/__ordinary_fixture_seed__');
+   await page.evaluate(({day,topic,other})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');if(!saved?.state||saved.state.dailyLog?.[day])throw Error('Expected unissued date');
+    const covered={coveredAt:'2026-12-05',state:'practising',attempted:12,correct:10,masteryV2:{stage:'learning',attempts:[]}};
+    saved.state={...saved.state,topicStats:{[topic]:covered,[other]:covered}};localStorage.setItem(k,JSON.stringify(saved));
+   },{day,topic,other});
+   await setup(page,day);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page,day);
+   const state=await snapshot(day);
+   assert.equal(state.daily.reduce((n,t)=>n+t.target,0),175);
+   const issued=state.daily.filter(t=>t.approvedMasteryPracticeVersion===1);
+   assert.ok(issued.length>=1,'No reviewed Home Mastery: '+JSON.stringify(state.daily.map(t=>[t.id,t.assignedTopic,t.detail])));
+   for(const t of issued){
+    assert.equal(t.assignedSubject,'latin');assert.equal(t.target,20);assert.equal(t.progress,0);
+    assert.deepEqual(state.dated.find(x=>x.id===t.id).approvedSlots,t.approvedSlots);
+    await page.goto(origin+t.href,{waitUntil:'networkidle'});
+    const first=page.locator('.lux-practice-view [data-slot-id]').first();await first.waitFor({state:'visible',timeout:30000});
+    assert.equal(await first.getAttribute('data-slot-id'),t.approvedSlots[0].slotId);
+   }
+   console.log('REVIEWED_MASTERY_HOME_PASS',engine.name(),JSON.stringify({topics:issued.map(t=>t.assignedTopic),quota:175,generatedByHome:true}));
+   // Start a separate fresh day with a synthetic academic due marker
+   // (not a synthetic issued task) to verify actual Home recall allocation.
+   const dueDay='2026-12-16';
+   await page.goto(origin+'/__ordinary_fixture_seed__');
+   await page.evaluate(({dueDay,topic})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');
+    if(saved.state.dailyLog?.[dueDay])throw Error('Due date already issued');
+    const prior=saved.state.topicStats?.[topic]||{};
+    saved.state.topicStats={...saved.state.topicStats,[topic]:{...prior,masteryV2:{stage:'check2',sourceFamilyVersion:1,due:dueDay,passedMasteryAt:'2026-12-14',checks:[]}}};
+    localStorage.setItem(k,JSON.stringify(saved));
+   },{dueDay,topic});
+   await setup(page,dueDay);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page,dueDay);
+   const due=await snapshot(dueDay),t=due.daily.find(t=>t.id==='due-review');
+   assert.equal(t.approvedRetentionSlotVersion,1,JSON.stringify(t));assert.equal(t.assignedTopic,topic);
+   assert.equal(due.daily.reduce((n,t)=>n+t.target,0),175);
+   assert.deepEqual(due.dated.find(x=>x.id===t.id).approvedSlots,t.approvedSlots);
+   await page.goto(origin+t.href,{waitUntil:'networkidle'});
+   const first=page.locator('.lux-practice-view [data-slot-id]').first();await first.waitFor({state:'visible',timeout:30000});
+   assert.equal(await first.getAttribute('data-slot-id'),t.approvedSlots[0].slotId);
+   console.log('REVIEWED_RETENTION_HOME_PASS',engine.name(),JSON.stringify({topic,stage:t.retentionStage,quota:175,generatedByHome:true}));
+  }catch(err){console.error('REVIEWED_MASTERY_HOME_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
+  finally{await context.close();await browser.close()}
+ }
 }finally{await new Promise(r=>server.close(r))}
