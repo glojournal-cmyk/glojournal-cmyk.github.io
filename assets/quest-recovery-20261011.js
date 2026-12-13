@@ -10,7 +10,7 @@ import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
-import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
+import {readAllBackups,readAllEvidenceBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
 import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
 import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js';
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
@@ -547,7 +547,7 @@ function mount(){
                const {restoreArchivedVocabProof}=await import('./v3-vocab-recovery-archive-proof-20261213.js');
                let timer,snapshots;
                try{
-                 snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})]);
+                 snapshots=await Promise.race([readAllEvidenceBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})]);
                }catch{}finally{clearTimeout(timer)}
                const live=store.getState();
                if(snapshots&&todayKey()===input.today){
@@ -627,7 +627,7 @@ function mount(){
                      status.textContent='Checking original marks in existing local backups…';
                      const {restoreArchivedQuickRulesProof}=await import('./v3-quick-rules-archive-proof-20261213.js');
                      let timer,snapshots;
-                     try{snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
+                     try{snapshots=await Promise.race([readAllEvidenceBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
                      catch{}finally{clearTimeout(timer)}
                      const latest=store.getState();
                      // Hydration can recreate equivalent row/journal objects while
