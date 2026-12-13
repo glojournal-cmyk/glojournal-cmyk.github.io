@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh stem-first content re-solution, not external examiner",
+  "sourceCommit": "48ad57ea90508f2508fabcbef75eb0f4a8a2453b",
+  "bankBlob": "4f599651a2869a0b02125ffb5322e9a74a92d708",
+  "reviewed": 32,
+  "rotationCandidates": 29,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "scope": "Text-only B3; diagrams excluded; preserve existing family groups and recall holds; direct source verification pending for specified concepts.",
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-051",
+      "key": "×500",
+      "independentReason": "24/300=0.08 mm; 40/0.08=500.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-052",
+      "key": "Q can distinguish the points; P cannot.",
+      "independentReason": "0.10≤0.15<0.20; Q resolves, P does not.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-053",
+      "key": "Q only",
+      "independentReason": "0.08 µm=80 nm; 50≤80<200, Q only.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-054",
+      "key": "Light can pass through and individual cells can be seen",
+      "independentReason": "Thin specimen transmits light and reduces overlapping cells.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-055",
+      "key": "The stain improved contrast; the observation does not establish higher optical resolution.",
+      "independentReason": "Stain improves contrast; the observation does not measure optical resolution.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-056",
+      "key": "To reduce trapped air bubbles",
+      "independentReason": "Angled coverslip reduces trapped air.",
+      "rotationCandidate": false,
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-057",
+      "key": "Clear continuous outlines and labels",
+      "independentReason": "Clear observed outlines and accurate labels are appropriate.",
+      "rotationCandidate": false,
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-058",
+      "key": "A scale bar or appropriate magnification",
+      "independentReason": "A scale bar or magnification communicates size.",
+      "rotationCandidate": false,
+      "disposition": "CONTENT_CHECKED_EXISTING_RECALL_HOLD",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-067",
+      "key": "Compare the image length with the scale bar length in the same display units",
+      "independentReason": "Uniform scaling preserves the ratio of specimen length to scale bar.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-070",
+      "key": "Handle sharp tools under teacher guidance and avoid contact with iodine solution",
+      "independentReason": "Teacher-directed sharp-tool handling and avoiding iodine contact address the named hazards.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "AP1 feedback - cells, slides 3–7; Magnification practice questions, Q5",
+      "scopeHold": "Confirm direct teacher material for resolution, practical or scale-bar terminology before release."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-071",
+      "key": "80 µm",
+      "independentReason": "48000/600=80 µm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-072",
+      "key": "120 µm",
+      "independentReason": "36000/300=120 µm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-073",
+      "key": "50 µm",
+      "independentReason": "75000/1500=50 µm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-074",
+      "key": "1,500",
+      "independentReason": "21000/14=1500.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-075",
+      "key": "2,400",
+      "independentReason": "36000/15=2400.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-076",
+      "key": "5,000",
+      "independentReason": "25000/5=5000.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-077",
+      "key": "×250",
+      "independentReason": "5000/18≈277.8; greatest listed feasible magnification is 250.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-078",
+      "key": "12 mm",
+      "independentReason": "24×500/1000=12 mm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-079",
+      "key": "24 mm",
+      "independentReason": "32×750/1000=24 mm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-080",
+      "key": "1 : 32",
+      "independentReason": "64/2=32.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-081",
+      "key": "1 : 30",
+      "independentReason": "90/3=30.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-082",
+      "key": "1 : 45",
+      "independentReason": "180/4=45.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-089",
+      "key": "6 × 10^-2 mm",
+      "independentReason": "42/700=0.06=6×10^-2 mm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-090",
+      "key": "6 × 10^-2 mm",
+      "independentReason": "27/450=0.06=6×10^-2 mm; same answer and method as 089, keep same rotation family.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-091",
+      "key": "7 × 10^-2 mm",
+      "independentReason": "56/800=0.07=7×10^-2 mm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-092",
+      "key": "24 µm",
+      "independentReason": "36/12×8=24 µm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-093",
+      "key": "7.5 mm",
+      "independentReason": "30×12/48=7.5 mm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-094",
+      "key": "5",
+      "independentReason": "55/11=5.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-096",
+      "key": "500",
+      "independentReason": "45000/90=500.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-097",
+      "key": "450",
+      "independentReason": "54000/120=450.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-098",
+      "key": "160 µm",
+      "independentReason": "32000/200=160 µm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    },
+    {
+      "id": "Y9BIO-CELLDNA-100",
+      "key": "130 µm",
+      "independentReason": "52000/400=130 µm.",
+      "rotationCandidate": true,
+      "disposition": "CONTENT_CHECKED_ROTATION_ONLY",
+      "source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "scopeHold": null
+    }
+  ]
+}
