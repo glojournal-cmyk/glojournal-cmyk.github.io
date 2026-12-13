@@ -6,6 +6,13 @@ import {openExistingFrenchVault,restoreFrenchVaultPointer} from './saved-french-
 import {checkSavedFrenchRepairEvidence,readFrenchRepairStore} from './saved-french-standard-a-evidence-20261213.js';
 import {resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 export const FRENCH_LEGACY_HREF='/study/french/practise?daily=1&locked=1&year=8&mode=standard&task=y8-standard-a&topic=fr-y8-s01-quick-rules';
+// Query ordering and a canonical trailing slash must not bypass the gate.
+export function isSavedFrenchLegacyRoute(pathname,search){
+ if(pathname.replace(/\/$/,'')!=='/study/french/practise')return false;
+ const params=new URLSearchParams(search),expected=new URLSearchParams(FRENCH_LEGACY_HREF.split('?')[1]);
+ if(params.has('recover')||params.has('v3slots')||params.has('v3recovery'))return false;
+ return [...expected].every(([key,value])=>params.get(key)===value);
+}
 const legacyKey=day=>'lux-saved-french-legacy-open-v1:'+day;
 const legacyLock=day=>'lux-saved-french-standard-a-session-v1:'+day;
 const exact=(task,day)=>task?.id==='y8-standard-a'&&task.planDate===day&&task.assignedSubject==='french'&&task.assignedTopic==='fr-y8-s01-quick-rules';
@@ -45,7 +52,6 @@ export function SavedFrenchRepairEntry({react,jsx,store,today,Legacy}){
      if(state.today!==day||!live)return fail('The saved assignment has not been restored. Return Home first.');
      if(resolveOrdinaryPracticeSlotCandidate(live,day)){location.replace(live.href);return;}
      if(live.href!==FRENCH_LEGACY_HREF)return fail('Assignment changed. Return Home.');
-     if(original||localStorage.getItem(legacyKey(day))==='opened')return openOriginal();
      const vaultRows=await readFrenchRepairStore(indexedDB,'lux-daily-record-vault-v1','dated-rows');
      if(!active)return;
      const row=vaultRows.find(([key])=>key===day)?.[1];
@@ -63,6 +69,12 @@ export function SavedFrenchRepairEntry({react,jsx,store,today,Legacy}){
       if(next?.href!==archived.href)return fail('Repaired assignment needs reconciliation.');
       location.replace(next.href);return;
      }
+     // Never allow the original fallback to bypass an already committed
+     // migration. The independent vault must be checked first, even when
+     // the user explicitly requests the original player.
+     if(!archived||archived.href!==FRENCH_LEGACY_HREF||archived.approvedSlotVersion!=null)
+       return fail('The original dated assignment could not be verified.');
+     if(original||localStorage.getItem(legacyKey(day))==='opened')return openOriginal();
      db=await openExistingFrenchVault(indexedDB);
      if(!active){db.close();return;}
      const result=await commitSavedFrenchStandardARepair({store,day,db,local:localStorage,session:sessionStorage,indexedDB,loadBank:freshBank,locks:navigator.locks,isActive:()=>active});
