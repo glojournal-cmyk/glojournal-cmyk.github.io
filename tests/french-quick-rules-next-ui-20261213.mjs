@@ -16,15 +16,34 @@ for(const engine of [chromium,webkit]){
   await page.waitForFunction(()=>window.LuxPracticeDrafts?.entries().some(([key,d])=>key.includes('fr-y8-s01-quick-rules')&&d.base?.length>=2),null,{timeout:20000});
   // Synthetic test profile only: resume the exact MCQ visible in the user
   // screenshot with no pre-awarded marks. No learner backup enters GitHub.
-  const key=await page.evaluate(async exact=>{
-   const drafts=window.LuxPracticeDrafts;
-   const [k,old]=drafts.entries().find(([key,d])=>key.includes('fr-y8-s01-quick-rules')&&d.base?.length>=2);
-   const next=[exact,...old.base.filter(q=>q.id!==exact.id)].slice(0,old.base.length);
-   if(!(await drafts.save(k,{...old,base:next,rr:[],j:0,N:'',F:{},R:null,H:[],oe:[],G:null,q:0,ce:false,sessionLog:[]})))throw Error('Cannot seed exact screenshot question');
-   return k;
+  const fixture=await page.evaluate(exact=>{
+   const [key,old]=window.LuxPracticeDrafts.entries().find(([key,d])=>key.includes('fr-y8-s01-quick-rules')&&d.base?.length>=2);
+   const next=[{...exact,topicId:'fr-y8-s01-quick-rules'},...old.base.filter(q=>q.id!==exact.id)].slice(0,old.base.length);
+   return {key,draft:{...old,base:next,rr:[],j:0,N:'',F:{},R:null,H:[],oe:[],G:null,q:0,ce:false,sessionLog:[],version:1,savedAt:Date.now()+1000}};
   },exact);
-  await page.reload();
-  await page.locator('[data-question-id="'+qid+'"]').waitFor({timeout:45000});
+  // Leave the active quiz FIRST: its pagehide saves the original cursor.
+  // Seed on a neutral same-origin page so that save cannot overwrite the fixture.
+  await page.route(base+'/__french_next_fixture__',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Isolated fixture</title>'}));
+  await page.goto(base+'/__french_next_fixture__');
+  await page.evaluate(async ({key,draft})=>{
+   const db=await new Promise((resolve,reject)=>{
+    const req=indexedDB.open('lux-practice-drafts-v2',1);
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+   });
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(draft,key);
+    tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error);
+   });
+   db.close();
+   sessionStorage.setItem('lux-practice-draft-tab-v2',JSON.stringify({key,record:draft}));
+  },fixture);
+  const key=fixture.key;
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  try{await page.locator('[data-question-id="'+qid+'"]').waitFor({timeout:45000})}
+  catch(error){
+   console.error('FRENCH_SCREENSHOT_FIXTURE_DIAGNOSTIC '+JSON.stringify(await page.evaluate(key=>({url:location.href,visible:document.querySelector('.lux-practice-view [data-question-id]')?.dataset.questionId,expectedKey:key,entries:window.LuxPracticeDrafts?.entries().map(([k,d])=>({key:k,first:d.base?.[0]?.id,j:d.j,marks:d.sessionLog?.length})),body:document.body.innerText.slice(0,1500)}),key)));
+   throw error;
+  }
   await page.getByRole('button',{name:'passé composé with avoir',exact:true}).tap();
   await page.getByText('Well done!',{exact:true}).waitFor({timeout:20000});
   const next=page.getByRole('button',{name:'Next question',exact:true});
