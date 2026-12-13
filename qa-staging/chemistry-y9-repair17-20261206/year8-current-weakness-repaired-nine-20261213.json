@@ -197,7 +197,9 @@
         "mode": "equivalent",
         "accepted": [
           "It identifies the elements present and the numbers or proportions of their atoms or ions.",
-          "It shows the elements and the numbers of atoms or ratio of ions."
+          "It shows the elements and the numbers of atoms or ratio of ions.",
+          "It shows which elements are present and how many atoms or ions there are in relation to each other.",
+          "The elements present and the ratio or number of their atoms."
         ]
       },
       "stimulus": {},
@@ -269,10 +271,10 @@
       "difficulty": 2,
       "status": "disabled",
       "options": [
-        "Because subscripts may never be larger than two.",
+        "The ratio must contain exactly two ions.",
         "An ionic formula gives the simplest whole-number ratio of ions that balances their charges.",
-        "Because every compound contains only two atoms.",
-        "Because coefficients and subscripts mean the same thing."
+        "All positive and negative ions must occur in equal numbers.",
+        "The ratio must equal the ratio of the ions’ relative masses."
       ],
       "answer": {
         "mode": "choice",
@@ -314,7 +316,9 @@
         "mode": "equivalent",
         "accepted": [
           "An ionic formula gives the simplest whole-number ratio of ions that balances their charges.",
-          "An ionic formula gives the simplest ratio of ions for a neutral compound."
+          "An ionic formula gives the simplest ratio of ions for a neutral compound.",
+          "The lowest whole number ratio of positive and negative ions that gives no overall charge.",
+          "The simplest ratio of ions with total charge zero."
         ]
       },
       "stimulus": {},
@@ -381,18 +385,23 @@
       "conceptId": "chem-y8-formulae-valency-concept-groups-periods",
       "topicId": "chem-y8-formulae-valency",
       "topic": "Chemical symbols, formulae, valency and the Periodic Table",
-      "format": "mark_points",
+      "format": "typed_exact",
       "prompt": "Two elements are directly above and below each other in the Periodic Table. State the table feature they share.",
       "difficulty": 3,
       "status": "disabled",
       "options": null,
       "answer": {
-        "mode": "mark_points",
-        "totalMarks": 1,
-        "markPoints": [
-          "They are in the same group."
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "group",
+          "a group",
+          "same group",
+          "the same group",
+          "same vertical column",
+          "the same vertical column",
+          "they are in the same group"
         ],
-        "modelAnswer": "They are in the same group."
+        "exactScienceResponse": true
       },
       "stimulus": {},
       "feedback": {
@@ -404,8 +413,8 @@
         "commonError": "Confusing rows with columns."
       },
       "task": {
-        "label": "SHORT EXAM ANSWER",
-        "instruction": "Write enough distinct scientific points for the available marks."
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Name the shared feature."
       },
       "preview": false,
       "ordinary": false,
@@ -512,5 +521,15 @@
       "formal": false,
       "reviewOnly": true
     }
-  ]
+  ],
+  "secondPass": {
+    "date": "2026-12-13",
+    "reviewed": 9,
+    "repairs": [
+      "Parallel distractor wording and plausible distinct misconceptions for ionic ratio MCQ.",
+      "Use exact short-response variants rather than unnecessary free-text rubric for single-mark group question.",
+      "Add reasonable equivalent wording to two typed answers; production marker validation still required."
+    ],
+    "releaseAuthorized": false
+  }
 }
