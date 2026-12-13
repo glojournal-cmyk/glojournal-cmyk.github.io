@@ -99,3 +99,17 @@ test('actual Standard B planner excludes aliases reserved by other Daily tasks a
  assert.equal(prepareBiologyPilotManifest({bank,audit,state,manifest:base,recoveryReservations:{ready:false}}),null);
  assert.equal(prepareBiologyPilotManifest({bank:{...bank,releaseAuthorized:true},audit,state,manifest:base}),null);
 });
+
+import {v3ScopedQuestionEvidence} from '../assets/daily-tasks-v3-20261122.js';
+import {planPinnedV3Recovery} from '../assets/daily-v3-pinned-recovery-plan-20261206.js';
+test('held Biology assignment cannot create actual Daily credit or historical Recovery allocation',()=>{
+ const oldDay='2026-12-13',ids=rows.slice(0,10).map(q=>q.id);
+ const task={id:'y8-standard-b',dailyV3:true,planDate:oldDay,assignedSubject:'biology',assignedTopic:topic,assignedYear:9,target:10,progress:0,done:false,approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(rows.slice(0,10).map(q=>[q.id,q.conceptId]))};
+ const journal=ids.map(questionId=>({day:oldDay,at:oldDay+'T12:00:00Z',dailyTaskId:task.id,subject:'biology',year:9,topicId:topic,questionId,formal:true,correct:true,repair:false}));
+ const original={today:oldDay,daily:[task],dailyLog:{[oldDay]:{date:oldDay,tasks:[task]}},formalAttemptLog:journal};
+ const before=JSON.stringify(original);
+ assert.deepEqual(v3ScopedQuestionEvidence(original,task,oldDay),{attempts:0,correct:0,completed:false});
+ const future={...original,today:day,daily:[],formalAttemptLog:[]};
+ assert.equal(planPinnedV3Recovery({state:future,date:oldDay,today:day,taskId:task.id}).eligible,false);
+ assert.equal(JSON.stringify(original),before);
+});
