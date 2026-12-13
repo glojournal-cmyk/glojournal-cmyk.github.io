@@ -24,13 +24,19 @@ export function eligibleBiologyPilotRows(rows,audit,state){
 
 // Explicit QA adapter for the actual planner. It cannot return a live manifest
 // or supply due/weakness/mastery routes; the bank and audit must both remain held.
-export function prepareBiologyPilotManifest({bank,audit,state,manifest,otherTasks=[],recoveryReservations=null}={}){
+export function prepareBiologyPilotManifest({bank,audit,nativeAudit,state,manifest,otherTasks=[],recoveryReservations=null}={}){
  if(!manifest||bank?.releaseAuthorized!==false||bank?.status!=='disabled'||audit?.releaseAuthorized!==false||
     !Array.isArray(bank.questions)||!Array.isArray(otherTasks)||!Array.isArray(audit.evidence)||
+    nativeAudit?.releaseAuthorized!==false||!Array.isArray(nativeAudit.evidence)||
+    nativeAudit.evidence.length!==bank.questions.length||new Set(nativeAudit.evidence.map(e=>e.id)).size!==bank.questions.length||
     (recoveryReservations&&recoveryReservations.ready!==true))return null;
  const day=state?.today;
  const combined={...state,daily:[...(state?.daily||[]),...otherTasks.map(t=>({...t,planDate:t.planDate||day}))]};
+ const ctx=standardRotationContext(combined);
  const eligible=eligibleBiologyPilotRows(bank.questions,audit,combined).filter(q=>{
+   const native=nativeAudit.evidence.find(e=>e.id===q.id);
+   if(!native||!Array.isArray(native.matches)||native.matches.some(m=>!m.conceptId||!Array.isArray(m.ids)))return false;
+   if(native.matches.some(m=>ctx.reservedConcepts.has(m.conceptId)||recoveryReservations?.concepts?.has(m.conceptId)||m.ids.some(id=>ctx.reservedIds.has(id)||recoveryReservations?.ids?.has(id)||(ctx.exposed.has(id)&&ctx.today-ctx.exposed.get(id)<STANDARD_REVISIT_DAYS)||ctx.latest.get(id)?.correct===false||(ctx.seen.has(id)&&!ctx.latest.get(id)))))return false;
    const e=audit.evidence.find(x=>x.id===q.id);
    if(!e)return false;
    const related=[q.id,...e.knownReleasedMatches.flatMap(x=>[...(x.ids||[]),...(x.originalIds||[])])];
