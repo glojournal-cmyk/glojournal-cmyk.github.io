@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 8,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 60,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-020",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "3.16×10^5",
+      "reason": "A=3.95×10^n; coefficient quotient 3.95²/7.9=1.975; 2n−m=6 and n+m=9 give n=5,m=4. 395000−79000=316000.",
+      "scope": "Simultaneous equations and index manipulation taught status pending.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 61,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-021",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "4.8×10^1",
+      "reason": "400000/(200000/40+200000/60)=48.",
+      "scope": "Average speed and rates prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 62,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-022",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "4×10^1",
+      "reason": "600000/(150000/25+450000/50)=40.",
+      "scope": "Average speed and rates prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 63,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-023",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "2.5×10^1",
+      "reason": "Initial 60000, ten-minute gain 60000, remaining 120000 at 8000/min takes 15 min; total25.",
+      "scope": "Compound rates prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 64,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-024",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "10",
+      "reason": "Combined rate 4000/h; 8000 printed in two hours; 12000/1500=8 more hours.",
+      "scope": "Compound rates prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 65,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-025",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "46",
+      "reason": "Adverse bounds 4450000 and 95000; quotient 46.8421; floor46. 47 not guaranteed.",
+      "scope": "Significant-figure bounds prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 66,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-026",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "2.25×10^-1",
+      "reason": "2500×0.000064=0.16; 0.8M−0.02=0.16; M=0.225.",
+      "scope": "Reverse percentages prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 67,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-027",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "1×10^2",
+      "reason": "Active235 min, rates4000 and6000/min; (1140000−235×4000)/2000=100.",
+      "scope": "Rate conversion and linear equation prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
