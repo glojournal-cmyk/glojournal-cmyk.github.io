@@ -369,7 +369,7 @@ function ApprovedDailySlotEntry(){
  return (0,T.jsx)(ApprovedDailySlotView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
 }
 function PracticeEntry(){
- if(location.pathname+location.search===FRENCH_LEGACY_HREF)return (0,T.jsx)(SavedFrenchRepairEntry,{react:w,jsx:T,store:s,today:l,Legacy:E});
+ if(location.pathname.replace(/\/$/,'')+location.search===FRENCH_LEGACY_HREF)return (0,T.jsx)(SavedFrenchRepairEntry,{react:w,jsx:T,store:s,today:l,Legacy:E});
  if(new URLSearchParams(location.search).has('v3slots'))return (0,T.jsx)(ApprovedDailySlotEntry,{});
  // Separate component boundary: the legacy quiz must not mount or restore a
  // V2 draft for a V3 fixed allocation, even for an invalid recovery URL.
