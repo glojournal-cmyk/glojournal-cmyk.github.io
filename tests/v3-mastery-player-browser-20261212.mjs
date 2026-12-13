@@ -4,7 +4,7 @@ import path from 'node:path';
 import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
 import {buildDailyV3,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
-import {prepareMasteryDailyPracticeCandidate} from '../assets/v3-mastery-practice-family-candidate-20261212.js';
+import {prepareMasteryDailyPracticeCandidate,prepareReviewedRetentionCandidate} from '../assets/v3-mastery-practice-family-candidate-20261212.js';
 const root=process.cwd(),day='2026-12-12',next='2026-12-13';
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'};
 const server=createServer((req,res)=>{
@@ -128,6 +128,60 @@ try{
    assert.equal(final.xp,initial.xp);assert.equal(final.mp,initial.mp);
    console.log('MASTERY_UI_FIRST_ASSESSMENT_PASS',engine.name(),JSON.stringify({firstCorrect:20-wrongCount,daily:20,stage:final.mastery.stage,reopened:true}));
   }catch(err){console.error('MASTERY_ASSESSMENT_BROWSER_FAIL',engine.name(),wrongCount,page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
+  finally{await context.close();await browser.close()}
+ }
+ // Actual browser acceptance for both reviewed recall stages.
+ // Keep the first-five academic result independent of the ten-credit Daily.
+ for(const engine of [chromium,webkit])for(const stage of ['check2','check7'])for(const wrongCount of [1,2]){
+  const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+  let page=await context.newPage();
+  const id='due-review',topic=e.topicId;
+  const mastery={stage,sourceFamilyVersion:1,due:day,passedMasteryAt:'2026-12-05',checks:[]};
+  const prior={state:'practising',attempted:23,correct:15,masteryV2:mastery};
+  const p=prepareReviewedRetentionCandidate({state:{today:day,topicStats:{[topic]:prior}},day,task:{id,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:10,progress:0,done:false,masteryCheck:true},reservations:{ready:true,ids:new Set(),concepts:new Set()}});
+  assert.equal(p.eligible,true,p.reason);
+  const recall={...p.task,title:'Due Review · Latin recall',xp:15,assignedLabel:e.title};
+  const receipt=plan.map(t=>t.id===id?recall:t);
+  const setup=async(p,minute=0)=>p.clock.setFixedTime(new Date(Date.parse(day+'T12:00:00Z')+minute*60000));
+  const ready=async p=>p.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
+  const status=()=>page.evaluate(({day,id,topic})=>{const s=window.__luxStore.getState();return {task:s.dailyLog?.[day]?.tasks?.find(t=>t.id===id),mastery:s.topicStats?.[topic]?.masteryV2,xp:s.xp,mp:s.mp}}, {day,id,topic});
+  const expected=wrongCount===2?'needs-reinforcement':stage==='check2'?'check7':'mastered';
+  try{
+   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   await page.goto(origin+'/__ordinary_fixture_seed__');await setup(page);
+   await page.evaluate(({day,receipt,topic,prior})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');if(!saved?.state)throw Error('Missing fixture baseline');
+    saved.state={...saved.state,today:day,daily:receipt,formalAttemptLog:[],topicStats:{...saved.state.topicStats,[topic]:prior},dailyLog:{...saved.state.dailyLog,[day]:{date:day,tasks:receipt,done:0,total:11,complete:false}}};
+    localStorage.setItem(k,JSON.stringify(saved));
+   },{day,receipt,topic,prior});
+   await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   const initial=await status();assert.equal(initial.mastery.stage,stage);
+   assert.equal(initial.task.approvedRetentionSlotVersion,1);
+   await page.evaluate(id=>window.__luxStore.getState().bumpDaily(id,1),id);
+   assert.equal((await status()).task.progress,0);
+   await page.goto(origin+recall.href,{waitUntil:'networkidle'});
+   const marked=new Set();
+   for(let i=0;i<10+wrongCount;i++){
+    const item=page.locator('.lux-practice-view [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
+    const qid=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),a=answers.get(qid);
+    assert.ok(a&&a.format==='typed_exact');assert.ok(!marked.has(slot));marked.add(slot);
+    const wrong=i<wrongCount;await setup(page,i+1);
+    await item.locator('textarea').fill(wrong?'not a valid answer':a.correct);
+    await item.getByRole('button',{name:'Check answer',exact:true}).tap();
+    await page.getByText(wrong?'Not quite.':'Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+    const saved=await status();assert.equal(saved.task.progress,Math.max(0,i+1-wrongCount));
+    assert.equal(saved.mastery.stage,i<4?stage:expected);
+    assert.equal(saved.xp,initial.xp);assert.equal(saved.mp,initial.mp);
+    await page.getByRole('button',{name:'Continue',exact:true}).tap();
+    if(i===4){await page.close();page=await context.newPage();await setup(page,i+2);await page.goto(origin+recall.href,{waitUntil:'networkidle'});await ready(page);assert.equal((await status()).mastery.stage,expected);}
+   }
+   await page.close();page=await context.newPage();await setup(page,20);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   const final=await status();assert.equal(final.task.progress,10);assert.equal(final.task.done,true);assert.equal(final.mastery.stage,expected);
+   if(expected==='check7')assert.equal(final.mastery.due,'2026-12-17');
+   if(expected==='mastered')assert.equal(final.mastery.masteredAt,day);
+   assert.equal(final.xp,initial.xp);assert.equal(final.mp,initial.mp);
+   console.log('REVIEWED_RETENTION_UI_PASS',engine.name(),JSON.stringify({stage,firstCorrect:5-wrongCount,daily:10,result:expected,reopened:true}));
+  }catch(err){console.error('REVIEWED_RETENTION_BROWSER_FAIL',engine.name(),stage,wrongCount,page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
 }finally{await new Promise(r=>server.close(r))}
