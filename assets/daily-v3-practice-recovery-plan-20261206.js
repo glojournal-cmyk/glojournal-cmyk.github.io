@@ -2,10 +2,10 @@
 // enabled question or a capacity certificate as independent Academic QA.
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js';
-import {HISTORICAL_FRENCH_RECOVERY_APPROVED} from './historical-french-recovery-approved-20261213.js';
+import {HISTORICAL_FRENCH_RECOVERY_APPROVED,HISTORICAL_QUICK_RULES_EXTRA} from './historical-french-recovery-approved-20261213.js';
 import {allocateApprovedSlots} from './approved-repetition-20261206.js';
 export const approvedPracticeRecoveryTopics=Object.freeze([
- ...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9,...HISTORICAL_FRENCH_RECOVERY_APPROVED
+ ...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french.map(e=>e.topicId==='fr-y8-s01-quick-rules'?{...e,concepts:[...e.concepts,...HISTORICAL_QUICK_RULES_EXTRA]}:e),...V3_ACADEMIC_WHITELIST.y9,...HISTORICAL_FRENCH_RECOVERY_APPROVED
 ]);
 const fail=reason=>({eligible:false,reason,items:[]});
 const baseId=id=>String(id||'').split('@')[0];
