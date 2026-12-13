@@ -125,17 +125,34 @@ async function openDaily() {
     active.hidden=false;
     progress.textContent='Question '+(score.submitted+1)+' of 10 · '+score.correct+' correct';
   }
+  // Keep a failed submission's original choice in this page. The durable
+  // insert-only journal remains the sole source of credit; retries cannot
+  // select another answer or make a timeout count as a completed question.
+  let pendingChoice=null;
+  const retry=document.createElement('button');
+  retry.type='button';retry.textContent='Retry saving the same answer';retry.hidden=true;
+  retry.style.marginBottom='1rem';progress.after(retry);
   async function submitChoice(event) {
-    // Use the actual HTML button, not a nested MathML/SVG touch target.
     const button=event.currentTarget;
-    if (!active||!button||!active.contains(button)||busy||button.disabled) return;
-    busy=true;
-    const card=active, buttons=[...card.querySelectorAll('[data-choice]')];
+    if (!active||!button||!active.contains(button)||busy||button.disabled||pendingChoice) return;
+    pendingChoice={card:active,choice:button.dataset.choice};
+    await savePendingChoice();
+  }
+  async function savePendingChoice(){
+    if(busy||!pendingChoice||active!==pendingChoice.card)return;
+    busy=true;retry.hidden=true;
+    const {card,choice}=pendingChoice,buttons=[...card.querySelectorAll('[data-choice]')];
     buttons.forEach(b=>b.disabled=true);
     progress.textContent='Saving your answer…';
+    let reminder,timeout;
     try {
-      const answer=dailyAnswer(day,card.dataset.question,button.dataset.choice);
-      const first=await saveFirstMathsAnswer(answer);
+      const answer=dailyAnswer(day,card.dataset.question,choice);
+      reminder=setTimeout(()=>{if(busy)progress.textContent='Storage is slow. Your original choice is held; no credit has been awarded yet.'},5000);
+      // The underlying save is insert-only. Even if it commits after the
+      // deadline, retrying the identical key and choice cannot replace it.
+      const first=await Promise.race([saveFirstMathsAnswer(answer),new Promise((_,reject)=>{
+        timeout=setTimeout(()=>reject(Error('Storage did not respond within 35 seconds.')),35000);
+      })]);
       if (!dailyScore([first],day).choices.has(card.dataset.question)) throw Error('The saved answer could not be verified.');
       for(const b of buttons){
         b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);
@@ -147,12 +164,14 @@ async function openDaily() {
       progress.textContent='Question '+(score.submitted+1)+' of 10 · '+(score.correct+(first.correct?1:0))+' correct · Answer saved';
       next.textContent=score.submitted===9?'See Daily result':'Next question';
       next.hidden=false;
+      pendingChoice=null;
       next.focus();
     } catch(e) {
-      progress.textContent='Could not confirm your Daily answer. '+e.message;
-      buttons.forEach(b=>b.disabled=false);
-    } finally {busy=false;}
+      progress.textContent='Your first choice is held on this page, but saving has not been verified. '+e.message;
+      retry.hidden=false;retry.focus();
+    } finally {clearTimeout(reminder);clearTimeout(timeout);busy=false;}
   }
+  retry.addEventListener('click',()=>savePendingChoice());
   for(const card of cards) for(const button of card.querySelectorAll('[data-choice]')) {
     button.addEventListener('click',submitChoice);
   }
