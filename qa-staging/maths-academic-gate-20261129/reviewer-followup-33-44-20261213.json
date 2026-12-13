@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 12,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 33,
+      "sourceId": "LUX-MATH-Y9-INDICES-033",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "73",
+      "reason": "3^n cycles 3,9,7,1; odd n ending 3 with n mod4=1:13,33; ending 7 with mod4=3:27.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 34,
+      "sourceId": "LUX-MATH-Y9-INDICES-034",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "6",
+      "reason": "u=2^k; (u-4)(u-16)=0 gives k=2,4.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 35,
+      "sourceId": "LUX-MATH-Y9-INDICES-035",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "18√2",
+      "reason": "Multiply by sqrt(x), obtaining x²−10x+16=0; x=2,8, powers 2√2 and 16√2.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 36,
+      "sourceId": "LUX-MATH-Y9-INDICES-036",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "6",
+      "reason": "4/x=3/(x−1), x=4; fourth root16=2.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 37,
+      "sourceId": "LUX-MATH-Y9-INDICES-037",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "4",
+      "reason": "Expression 2×10^(a+4); a=1,2,3, b=2,1,0; products 2+2+0.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 38,
+      "sourceId": "LUX-MATH-Y9-INDICES-038",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "26",
+      "reason": "a=3n+1,b=n+1; n−1=5, n=6, a=19,b=7.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 39,
+      "sourceId": "LUX-MATH-Y9-INDICES-039",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "30",
+      "reason": "y=3x−5; k=5x−10 with 0<k<20; k=5,10,15.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 40,
+      "sourceId": "LUX-MATH-Y9-INDICES-040",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "37",
+      "reason": "2×2^x=64; x=5; x+32=37.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 41,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-001",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "3.95×10^5",
+      "reason": "a+b=8 and 1<0.8×10^(a−b)≤1000 imply a−b=2, so 400000−5000.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 42,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-002",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "31",
+      "reason": "a+b=8, 4≤a≤5; 4×4+5×3=31.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 43,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-003",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "1.488375×10^4",
+      "reason": "Upper dimensions 24.5,40.5; area 992.25, cost 14883.75.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    },
+    {
+      "bankIndex": 44,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-004",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "6.33065625×10^4",
+      "reason": "Upper volume 20.5×30.5×40.5=25322.625; times2.5=63306.5625.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD",
+      "scope": "Teacher-taught prerequisite and grade calibration still required; no independent human sign-off."
+    }
+  ]
+}
