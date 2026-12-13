@@ -20,15 +20,19 @@ const wrong={
 41:['master','slave-girl'],42:['money','a gift'],43:['master','the sailor'],44:['nominative plural','accusative singular'],45:['imperative singular','present plural'],
 51:['opening the gate','guarding the temple'],52:['happy','not angry'],53:['from the villa','to the temple'],54:['accusative masculine plural','nominative feminine plural','nominative masculine singular'],
 61:['Hector','Ulixes'],62:['a horse','Hector'],63:['Achilles','Aeneas'],65:['a gift from the gods','a gift for the Greeks'],66:['outside Troy','from Troy'],
+71:['outside the horse','in the temple'],72:['midday','at dawn'],73:['awake','fighting'],74:['closed the gates','destroyed the horse'],76:['Trojans','Romans'],77:['Achilles','Hector'],
 83:['destroying new walls','building old walls'],84:['water fell from the trees','blood fell from the walls'],85:['Apollo','Diana'],86:['stay in Thrace','go to Thrace'],87:['Crete','Troy'],88:['money','a temple'],89:['Delos','Troy']
 };
 test('all 90 remain inactive and every short candidate has review evidence and adversarial examples',()=>{
  assert.equal(bank.questions.length,90);assert.equal(new Set(bank.questions.map(q=>q.id)).size,90);
  assert.equal(bank.releaseAuthorized,false);
- assert.equal(candidates.length,38);
+ assert.equal(candidates.length,44);
  assert.ok(bank.questions.every(q=>q.status==='disabled'&&q.formal===false&&q.dailyEligible===false));
  assert.ok(candidates.every(q=>q.format==='typed_equivalent'&&q.academicQA==='second_pass_content_checked'&&q.answer.optionalParentheticalAnnotations===false&&wrong[Number(q.id.slice(-3))]?.length));
- assert.ok(bank.questions.filter(q=>Number(q.id.slice(-3))>=71&&Number(q.id.slice(-3))<=80).every(q=>!q.dailyCandidate));
+ const extension=bank.questions.filter(q=>Number(q.id.slice(-3))>=71&&Number(q.id.slice(-3))<=80);
+ assert.equal(extension.length,10);assert.ok(extension.every(q=>q.academicReview.extensionStatus.includes('included in Daily scope by parent instruction')));
+ assert.deepEqual(extension.filter(q=>q.dailyCandidate).map(q=>Number(q.id.slice(-3))),[71,72,73,74,76,77]);
+ assert.equal(bank.academicReview.extensionHold,0);
 });
 test('actual Daily marker and actual core normalization accept all declared short answers, but reject denials, wrong case/tense/meaning and blanks',()=>{
  let checks=0,errors=[];
@@ -44,7 +48,7 @@ test('actual Daily marker and actual core normalization accept all declared shor
  assert.deepEqual(errors,[]);
 });
 test('no same passage family can be counted as independent same-session supply; source holds remain excluded',()=>{
- assert.equal(new Set(candidates.map(q=>q.sessionFamily)).size,18);
+ assert.equal(new Set(candidates.map(q=>q.sessionFamily)).size,24);
  assert.ok(candidates.every(q=>q.sessionFamily&&q.academicReview.sourceStatus==='checked'));
  const picked=[];const used=new Set();
  for(const q of candidates){if(used.has(q.sessionFamily))continue;used.add(q.sessionFamily);picked.push(q);if(picked.length===15)break}
@@ -53,16 +57,17 @@ test('no same passage family can be counted as independent same-session supply; 
  // This is supply arithmetic only. It does NOT exercise the production planner.
 });
 test('read-only exact-stem and ID audit across direct Latin banks, packed school updates and November study assets',()=>{
- const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
- const hits=[],ids=[],sourceCounts={}; const stems=new Map(candidates.map(q=>[norm(q.prompt.split('\\n\\n').at(-1)),q.id]));
+ const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const hits=[],ids=[],sourceCounts={}; const stems=new Map(candidates.map(q=>[norm(q.prompt.split('\n\n').at(-1)),q.id]));
+ assert.ok(stems.size>0);
  const newIds=new Set(bank.questions.map(q=>q.id));
  function walk(x,p){if(!x||typeof x!=='object')return;if(Array.isArray(x)){x.forEach(v=>walk(v,p));return}
   if(typeof x.prompt==='string'&&(x.id||x.conceptId)){sourceCounts[p]=(sourceCounts[p]||0)+1;let id=stems.get(norm(x.prompt));if(id)hits.push({source:p,existing:x.id,candidate:id});if(newIds.has(x.id))ids.push({source:p,id:x.id})}
   Object.values(x).forEach(v=>walk(v,p))
  }
- for(const name of fs.readdirSync('content/topics').filter(n=>/^la-.*\\.json$/.test(n))){const p='content/topics/'+name;walk(JSON.parse(read(p)),p)}
+ for(const name of fs.readdirSync('content/topics').filter(n=>/^la-.*\.json$/.test(n))){const p='content/topics/'+name;walk(JSON.parse(read(p)),p)}
  walk(JSON.parse(read('assessment/banks/latin.json')),'assessment/banks/latin.json');
- const packed=fs.readdirSync('content/school-update-20260919').filter(n=>/^runtime-.*\\.txt$/.test(n));
+ const packed=fs.readdirSync('content/school-update-20260919').filter(n=>/^runtime-.*\.txt$/.test(n));
  assert.ok(packed.length>0);
  for(const name of packed){const p='content/school-update-20260919/'+name;const obj=JSON.parse(zlib.gunzipSync(Buffer.from(read(p).trim(),'base64')).toString('utf8'));walk(obj,p)}
  for(const p of ['study/latin/november-2026/unseen-passages.js','study/latin/november-2026/nov23-papers.js','study/latin/november-2026/exam-data.js']){
