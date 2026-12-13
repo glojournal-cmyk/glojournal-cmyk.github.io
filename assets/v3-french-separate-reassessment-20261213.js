@@ -35,7 +35,7 @@ export function reassessmentQuestions({task,pool,bank}){
    add(q,g.conceptId,8,rows.length>=10);
   }
   if(rows.length<10)return [];
-  const core=rows.slice(0,10);while(rows.length<15)rows.push({...clone(core[rows.length-12<0?0:rows.length-12]),extra:true});
+  const core=rows.slice(0,10),freshCount=rows.length;while(rows.length<15)rows.push({...clone(core[(rows.length-freshCount)%core.length]),extra:true});
   rows.length=15;
  }else return [];
  return rows.map((r,i)=>({...r,slot:String(i+1)+':'+r.question.id}));
@@ -50,7 +50,7 @@ export function reassessmentState({scope,rows,storage,mark}){
   if(record&&(!same(record.signature,scope.signature)||!same(record.pins,pins(rows))||!Array.isArray(record.answers)||record.answers.length>rows.length))return fail('saved-plan-changed');
   const answers=record?.answers||[];
   const marks=answers.map((a,i)=>{
-   if(a?.slot!==rows[i].slot||typeof a.answer!=='string'||!a.answer.trim()||typeof a.correct!=='boolean'||a.correct!==mark(rows[i].question,a.answer,'french',{}).ok)throw Error('invalid saved answer');
+   if(a?.slot!==rows[i].slot||typeof a.answer!=='string'||!a.answer.trim()||a.answer.length>2000||typeof a.correct!=='boolean'||(rows[i].question.format==='mc_single'&&!rows[i].question.options.includes(a.answer))||a.correct!==mark(rows[i].question,a.answer,'french',{}).ok)throw Error('invalid saved answer');
    return a.correct;
   });
   return {ok:true,answers,submitted:answers.length,correct:marks.slice(0,scope.target).filter(Boolean).length,extraSubmitted:Math.max(0,answers.length-scope.target),finished:answers.length===rows.length,passed:answers.length===rows.length&&marks.slice(0,scope.target).every(Boolean)};
@@ -87,7 +87,7 @@ export function addFrenchReassessment(item,{date,task,getState,today,load,loadMa
   let busy=false;const controls=[];
   const send=async answer=>{
    if(busy||!answer.trim())return;busy=true;controls.forEach(x=>x.disabled=true);
-   const result=await withLock(()=>submitReassessment({scope:scope(),rows,storage,mark,slot:row.slot,answer}));
+   let result;try{result=await withLock(()=>submitReassessment({scope:scope(),rows,storage,mark,slot:row.slot,answer}));}catch{result=fail('save-not-verified')}
    if(!result?.ok){status.textContent='Answer not verified: '+(result?.reason||'retry');busy=false;controls.forEach(x=>x.disabled=false);return}
    status.textContent=(result.feedback.ok?'Correct. ':'Not correct. ')+String(result.feedback.model||q.answer.accepted[0]);
    const next=document.createElement('button');next.type='button';next.textContent='Continue reassessment';next.addEventListener('click',show,{once:true});body.append(next);
