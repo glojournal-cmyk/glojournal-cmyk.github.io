@@ -429,3 +429,37 @@ export const HISTORICAL_FRENCH_RECOVERY_APPROVED = Object.freeze([
     ]
   }
 ]);
+
+// Additional checked Quick rules presentations, kept out of new Daily selection.
+export const HISTORICAL_QUICK_RULES_EXTRA = Object.freeze([
+  {
+    "conceptId": "fr-y8-source-frv3-01-0304-passe-compose-with-avoir-choose",
+    "ids": [
+      "fr-y8-src-frv3-01-0304-passe-compose-with-avoir-choose"
+    ],
+    "label": "avoir auxiliary + past participle",
+    "expectedAnswer": "J’ai mangé.",
+    "format": "mc_single",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx sections 1, 7 and 10: opinion/negative articles, passé composé and destination articles; reviewed combined application of these rules, not additional independent mastery concepts."
+  },
+  {
+    "conceptId": "fr-y8-source-frv3-01-0315-integrated-opinion-negative",
+    "ids": [
+      "fr-y8-src-frv3-01-0315-integrated-opinion-negative"
+    ],
+    "label": "combined opinion and negative articles",
+    "expectedAnswer": "J’aime la pizza, mais je ne mange pas de pizza.",
+    "format": "controlled_translation",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx sections 1, 7 and 10: opinion/negative articles, passé composé and destination articles; reviewed combined application of these rules, not additional independent mastery concepts."
+  },
+  {
+    "conceptId": "fr-y8-source-frv3-01-0316-integrated-aller-place",
+    "ids": [
+      "fr-y8-src-frv3-01-0316-integrated-aller-place"
+    ],
+    "label": "combined feminine singular perfect and feminine destination",
+    "expectedAnswer": "Elle est allée à la pharmacie.",
+    "format": "controlled_translation",
+    "sourceRef": "Year8_French_COMPLETE_Teacher_Coverage_Final(8).docx sections 1, 7 and 10: opinion/negative articles, passé composé and destination articles; reviewed combined application of these rules, not additional independent mastery concepts."
+  }
+]);
