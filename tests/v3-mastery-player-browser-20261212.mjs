@@ -83,4 +83,51 @@ try{
   }catch(err){console.error('MASTERY_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
+ // Separate real first-assessment acceptance. A failed first round may
+ // still finish Daily by retrying, but must not start retention.
+ for(const engine of [chromium,webkit])for(const wrongCount of [3,4]){
+  const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+  let page=await context.newPage();
+  const setup=async(p,minute=0)=>p.clock.setFixedTime(new Date(Date.parse(day+'T12:00:00Z')+minute*60000));
+  const ready=async p=>p.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
+  const status=()=>page.evaluate(({day,taskId,topic})=>{const s=window.__luxStore.getState();return {task:s.dailyLog?.[day]?.tasks?.find(t=>t.id===taskId),mastery:s.topicStats?.[topic]?.masteryV2,xp:s.xp,mp:s.mp}}, {day,taskId,topic:e.topicId});
+  try{
+   await page.clock.setFixedTime(new Date('2026-12-05T12:00:00Z'));await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   await page.goto(origin+'/__ordinary_fixture_seed__');await setup(page);
+   await page.evaluate(({day,fixture,topic})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');if(!saved?.state)throw Error('Missing fixture baseline');
+    saved.state={...saved.state,today:day,daily:fixture,formalAttemptLog:[],topicStats:{...saved.state.topicStats,[topic]:{state:'practising',attempted:23,correct:15,masteryV2:{stage:'learning',attempts:[]}}},dailyLog:{...saved.state.dailyLog,[day]:{date:day,tasks:fixture,done:0,total:11,complete:false}}};
+    localStorage.setItem(k,JSON.stringify(saved));
+   },{day,fixture,topic:e.topicId});
+   await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   const initial=await status();assert.equal(initial.mastery.stage,'learning');
+   await page.goto(origin+task.href,{waitUntil:'networkidle'});
+   const marked=new Set();
+   for(let i=0;i<20+wrongCount;i++){
+    const item=page.locator('.lux-practice-view [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
+    const id=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),a=answers.get(id);
+    assert.ok(a&&a.format==='typed_exact');assert.ok(!marked.has(slot));marked.add(slot);
+    const wrong=i<wrongCount;
+    await setup(page,i+1);
+    await item.locator('textarea').fill(wrong?'not a valid answer':a.correct);
+    await item.getByRole('button',{name:'Check answer',exact:true}).tap();
+    await page.getByText(wrong?'Not quite.':'Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+    const saved=await status();assert.equal(saved.task.progress,Math.max(0,i+1-wrongCount));
+    assert.equal(saved.mastery.stage,i>=19&&wrongCount===3?'check2':'learning');
+    assert.equal(saved.xp,initial.xp);assert.equal(saved.mp,initial.mp);
+    await page.getByRole('button',{name:'Continue',exact:true}).tap();
+    if(i===19){
+     await page.close();page=await context.newPage();await setup(page,i+2);await page.goto(origin+task.href,{waitUntil:'networkidle'});await ready(page);
+     assert.equal((await status()).mastery.stage,wrongCount===3?'check2':'learning');
+    }
+   }
+   await page.close();page=await context.newPage();await setup(page,30);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   const final=await status();assert.equal(final.task.progress,20);assert.equal(final.task.done,true);
+   assert.equal(final.mastery.stage,wrongCount===3?'check2':'learning');
+   if(wrongCount===3){assert.equal(final.mastery.due,'2026-12-14');assert.equal(final.mastery.passedMasteryAt,day);assert.equal(final.mastery.passedMasteryTarget,20);}
+   assert.equal(final.xp,initial.xp);assert.equal(final.mp,initial.mp);
+   console.log('MASTERY_UI_FIRST_ASSESSMENT_PASS',engine.name(),JSON.stringify({firstCorrect:20-wrongCount,daily:20,stage:final.mastery.stage,reopened:true}));
+  }catch(err){console.error('MASTERY_ASSESSMENT_BROWSER_FAIL',engine.name(),wrongCount,page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
+  finally{await context.close();await browser.close()}
+ }
 }finally{await new Promise(r=>server.close(r))}
