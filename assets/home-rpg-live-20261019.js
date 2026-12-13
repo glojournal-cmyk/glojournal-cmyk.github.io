@@ -43,26 +43,54 @@ if (!window.__luxRpgLiveHome) {
   // A real pointer press on Recovery must survive a Home redraw between
   // pointerdown and the synthesized Safari click. Keep the same DOM alive
   // for the gesture, then open once from a verified pointer release.
-  let recoveryPress=null;
+  let recoveryPress=null,recoveryTouch=null;
   const recoveryButton=target=>target?.closest?.('button[data-lux-open-recovery]');
-  const cancelRecoveryPress=()=>{if(recoveryPress){recoveryPress=null;schedule()}};
+  const matchesRecoveryRelease=(press,x,y)=>onHome()&&!gardenModal&&
+    press.button.isConnected&&press.button.contains(document.elementFromPoint(x,y))&&
+    Math.hypot(x-press.x,y-press.y)<=12;
+  const cancelRecoveryPress=()=>{if(recoveryPress||recoveryTouch){recoveryPress=null;recoveryTouch=null;schedule()}};
   root.addEventListener('pointerdown',event=>{
     if(event.isPrimary===false||event.button!==0||gardenModal)return;
     const button=recoveryButton(event.target);
-    if(button&&button.isConnected)recoveryPress={button,id:event.pointerId,x:event.clientX,y:event.clientY};
+    // Touch owns its own complete gesture. Opening during pointerup can hide
+    // the nav before Safari has dispatched touchend and its compatibility click.
+    if(button&&button.isConnected&&event.pointerType!=='touch')
+      recoveryPress={button,id:event.pointerId,x:event.clientX,y:event.clientY};
   },true);
   document.addEventListener('pointerup',event=>{
     const press=recoveryPress;
     if(!press||press.id!==event.pointerId)return;
     recoveryPress=null;
-    const hit=document.elementFromPoint(event.clientX,event.clientY);
-    if(onHome()&&!gardenModal&&press.button.isConnected&&press.button.contains(hit)&&
-       Math.hypot(event.clientX-press.x,event.clientY-press.y)<=12){
+    if(matchesRecoveryRelease(press,event.clientX,event.clientY))openNativeRecovery();
+    schedule();
+  },true);
+  root.addEventListener('touchstart',event=>{
+    if(event.touches.length!==1||gardenModal){cancelRecoveryPress();return}
+    const button=recoveryButton(event.target),touch=event.changedTouches[0];
+    if(button&&button.isConnected&&touch)recoveryTouch={button,id:touch.identifier,x:touch.clientX,y:touch.clientY};
+  },{capture:true,passive:true});
+  document.addEventListener('touchmove',event=>{
+    if(!recoveryTouch)return;
+    const touch=Array.from(event.touches).find(t=>t.identifier===recoveryTouch.id);
+    if(event.touches.length!==1||!touch||Math.hypot(touch.clientX-recoveryTouch.x,touch.clientY-recoveryTouch.y)>12)
+      cancelRecoveryPress();
+  },{capture:true,passive:true});
+  document.addEventListener('touchend',event=>{
+    const press=recoveryTouch;
+    if(!press)return;
+    const touch=Array.from(event.changedTouches).find(t=>t.identifier===press.id);
+    if(!touch)return;
+    recoveryTouch=null;
+    if(event.touches.length===0&&matchesRecoveryRelease(press,touch.clientX,touch.clientY)){
+      // Only suppress the compatibility click for a verified stationary tap;
+      // ordinary swipes and all other buttons retain native scrolling/clicks.
+      if(event.cancelable)event.preventDefault();
       openNativeRecovery();
     }
     schedule();
-  },true);
-  document.addEventListener('pointercancel',cancelRecoveryPress,true);
+  },{capture:true,passive:false});
+  document.addEventListener('touchcancel',cancelRecoveryPress,true);
+  document.addEventListener('pointercancel',event=>{if(event.pointerType!=='touch')cancelRecoveryPress()},true);
   window.addEventListener('blur',cancelRecoveryPress);
 
   const make = (tag, cls, value) => {
@@ -146,7 +174,16 @@ if (!window.__luxRpgLiveHome) {
   function modalChrome(label) {
     closeGardenModal();
     const shade = make('div','rpg-modal-dimmer-live');
-    shade.addEventListener('click',closeGardenModal);
+    if(label==='Recovery'){
+      // The opening gesture must not also dismiss its newly inserted shade.
+      // A genuine subsequent tap/click on the shade is still a close action.
+      let shadePressed=false;
+      shade.addEventListener('pointerdown',()=>{shadePressed=true});
+      shade.addEventListener('touchstart',()=>{shadePressed=true},{passive:true});
+      shade.addEventListener('pointercancel',()=>{shadePressed=false});
+      shade.addEventListener('touchcancel',()=>{shadePressed=false});
+      shade.addEventListener('click',()=>{if(shadePressed)closeGardenModal();shadePressed=false});
+    }else shade.addEventListener('click',closeGardenModal);
     root.append(shade);
     const back = make('button','rpg-modal-close-live','×  Back to garden');
     back.id = 'lux-rpg-modal-close';
@@ -544,7 +581,7 @@ if (!window.__luxRpgLiveHome) {
     }
     // Wait for saved wardrobe state before showing the Home character.
     if (store.persist?.hasHydrated && !store.persist.hasHydrated()) return;
-    if (gardenModal || recoveryPress) return; // Preserve an open dialog or a real Recovery gesture.
+    if (gardenModal || recoveryPress || recoveryTouch) return; // Preserve an open dialog or a real Recovery gesture.
     if (originalVisible) return;
     const state = store.getState?.() || {};
     const pet = petState();
