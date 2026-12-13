@@ -1,3 +1,4 @@
+import {hasReviewedRetention,resolveReviewedRetention,scopedReviewedRetention,reviewedRetentionSession,reviewedRetentionScore,reconcileReviewedRetention} from './v3-reviewed-retention-slot-candidate-20261213.js';
 import {resolveMasteryPracticeSlotTask,masteryPracticeSlotSession,reconcileMasteryPracticeSlotTask,scoreMasteryPracticeSlotTask,masteryPracticeJournal} from './v3-mastery-practice-family-candidate-20261212.js';
 import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js';
 // Explicit ordinary Daily slot assignments. This stage recognises saved
@@ -15,6 +16,7 @@ const candidateId=id=>['y8-standard-a','year9-light'].includes(id);
 // The current planner still cannot issue these candidates. Only an explicit
 // matching versioned saved receipt can open the shared player.
 export function resolveOrdinaryDailySlotTask(task,day,subject){
+ if(task?.id==='due-review'&&task.approvedRetentionSlotVersion!==undefined)return resolveReviewedRetention(task,day);
  if(masteryId(task?.id))return resolveMasteryPracticeSlotTask(task,day);
  if(task?.id==='languages-standard')return resolveLanguagesSlotTask(task,day)?.[subject]||null;
  if(reviewId(task?.id))return resolveReviewSlotCandidate(task,day);
@@ -36,6 +38,7 @@ export function resolveOrdinaryDailySlotTask(task,day,subject){
  return {entry,slots:task.approvedSlots,target:10,day,taskId:task.id,href,science};
 }
 export function ordinaryDailySlotEvidence(state,task,day){
+ if(hasReviewedRetention(state,day,task?.id))return reviewedRetentionScore(state,day);
  if(masteryId(task?.id))return scoreMasteryPracticeSlotTask(state,day,task.id).daily;
  if(reviewId(task?.id))return scoreReviewSlotCandidate(state,day,task.id);
  if(candidateId(task?.id))return scoreOrdinaryPracticeSlotCandidate(state,task,day);
@@ -45,6 +48,7 @@ export function ordinaryDailySlotEvidence(state,task,day){
 }
 export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
  const params=new URLSearchParams(search);
+ if(hasReviewedRetention(state,day,params.get('task')))return reviewedRetentionSession({state,day,subject,search,questions});
  if(masteryId(params.get('task')))return masteryPracticeSlotSession({state,day,subject,search,questions});
  if(params.get('task')==='languages-standard'){
   const p=scopedLanguagesSlotTask(state,day)?.[subject];
@@ -67,6 +71,7 @@ export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
 // Re-read the current saved assignment after an asynchronous journal write.
 // Never replace other tasks, other dates or a concurrently changed assignment.
 export function reconcileOrdinaryDailySlotState(state,day,taskId='y8-standard-b'){
+ if(hasReviewedRetention(state,day,taskId))return reconcileReviewedRetention(state,day);
  if(masteryId(taskId))return reconcileMasteryPracticeSlotTask(state,day,taskId);
  if(taskId==='languages-standard')return reconcileLanguagesSlotTask(state,day);
  if(reviewId(taskId))return reconcileReviewSlotCandidate(state,day,taskId);
@@ -87,6 +92,7 @@ export function reconcileOrdinaryDailySlotState(state,day,taskId='y8-standard-b'
 }
 
 export function ordinaryDailySlotSubmissionJournal(state,day,taskId){
+ if(hasReviewedRetention(state,day,taskId))return scopedReviewedRetention(state,day)?.journal||[];
  if(masteryId(taskId))return masteryPracticeJournal(state,day,taskId);
  if(taskId==='languages-standard')return languagesSlotJournal(state,day);
  if(reviewId(taskId))return scopedReviewSlotCandidate(state,day,taskId)?.journal||[];
