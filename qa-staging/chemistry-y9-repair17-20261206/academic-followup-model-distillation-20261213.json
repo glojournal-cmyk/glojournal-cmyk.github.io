@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-13",
+  "sourceBankBlob": "8131683a328a4b07185a078ea70c5f7239ea358e",
+  "reviewer": "Fresh ChatGPT review, not external examiner",
+  "reviewed": 6,
+  "matching": 6,
+  "releaseAuthorized": false,
+  "scope": "Four PNGs visually inspected, two SVG source geometries inspected. Original fidelity, exact taught scope and device readability remain unverified. AM-001/002/003 positive background should be explicitly keyed as diffuse positive charge if needed; outer boundary in shell drawings is schematic, not an extra occupied energy level.",
+  "rows": [
+    {
+      "id": "CHEM-Y9-AUT-AM-001",
+      "sourceRevisionHash": "74a9a242ee3894ace591e050d982d4366be3837651d64ad0bfa5343a4f19ea31",
+      "imageHash": "76248736b36387694f4a836f068ac67be5b5bf96b407c39f8dcccc02e36b9b80",
+      "independentlyComputedAnswer": "A",
+      "reason": "Rendered PNG A solid uniform sphere, B embedded negative symbols, C shell model.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AM-002",
+      "sourceRevisionHash": "adfe9627375e24a1f2508f52ee05d881ce024610c556b23237452ba824c528cf",
+      "imageHash": "80356766d64086891a800a0dcd6caef2977570f5fccad3b617ef5c5327f5dec2",
+      "independentlyComputedAnswer": "C",
+      "reason": "SVG C diffuse shaded region with negative symbols, A central nucleus, B solid sphere.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AM-003",
+      "sourceRevisionHash": "69541a178f7b9f663a69c1a14e9bdeac4be29c31c4343ab32e0df36854dfb7c6",
+      "imageHash": "9dadc681be4277c89a0a3dca7d01bb823b10e0d31b30dac183fc4108ee5f7397",
+      "independentlyComputedAnswer": "B; Bohr",
+      "reason": "Rendered PNG B rings with electrons, A diffuse positive region, C nuclear model without rings.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AM-006",
+      "sourceRevisionHash": "42baa566f8bb9b05d494b5703ee15dfeb8c3e7681d62a56ff467e1267eedd13d",
+      "imageHash": "20ecc94f530b5b66528d39b31845e39fe492f0cacaaf718768e9d1a7fe5e1ac0",
+      "independentlyComputedAnswer": [
+        "B",
+        "increase"
+      ],
+      "reason": "Rendered PNG B nucleus explicitly marked +,+,0; adding a neutron adds mass at fixed proton number.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-SP-006",
+      "sourceRevisionHash": "77567bab35ef6c49015ac60e3be5a3cb7cbfa7e7e24df1a41dbee5cde64af08f",
+      "imageHash": "9417ef1c6ace74751e8cc7bc35e523989131b90aed1878a99e04a7ad74a0f394",
+      "independentlyComputedAnswer": "condenser",
+      "reason": "SVG label C leader points at water jacket assembly on sloped vapour tube.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-SP-007",
+      "sourceRevisionHash": "bdee490f8a9d502c7245fa16a3b507575c28b6f2f51c0d1f458dd09e504fef83",
+      "imageHash": "ae97f30d6f9376b378bf94f750518081ffa3e88ddd74b217ffb202e9c95dce70",
+      "independentlyComputedAnswer": "Y",
+      "reason": "Rendered PNG Y is lower jacket connection, X higher; lower inlet keeps jacket full.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED"
+    }
+  ]
+}
