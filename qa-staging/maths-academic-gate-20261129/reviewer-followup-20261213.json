@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT mathematical re-solution, not independent external examiner",
+  "bankCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 18,
+  "answerKeyDiscrepancies": 0,
+  "flagged": 7,
+  "scope": "First 12 indices and six previously flagged other items; no formal release or taught-subskill approval. Existing pinned bank unchanged.",
+  "rows": [
+    {
+      "bankIndex": 1,
+      "sourceId": "LUX-MATH-Y9-INDICES-001",
+      "revisionId": "LUX-MATH-Y9-INDICES-001-INDEPENDENT-QA-20261129",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "7",
+      "derivation": "A=2^(11-n); exponents 6,9 give n=5,2.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 2,
+      "sourceId": "LUX-MATH-Y9-INDICES-002",
+      "revisionId": "LUX-MATH-Y9-INDICES-002-REVIEW-2",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "5",
+      "derivation": "A=2^(15-n), B=2^(2n+1), 3n>14.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 3,
+      "sourceId": "LUX-MATH-Y9-INDICES-003",
+      "revisionId": "LUX-MATH-Y9-INDICES-003-REVIEW-2",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "11",
+      "derivation": "P=2^(19-n), Q=2^(2n-6), exponent sum 24 implies n=11; min/max 8,16.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 4,
+      "sourceId": "LUX-MATH-Y9-INDICES-004",
+      "revisionId": "LUX-MATH-Y9-INDICES-004-DEMAND-REPAIR-20261129B",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "13",
+      "derivation": "F=2^(23-n); ratio 2^n, 3<=n<=10; n=5,8 satisfy cube.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 5,
+      "sourceId": "LUX-MATH-Y9-INDICES-005",
+      "revisionId": "LUX-MATH-Y9-INDICES-005-REWRITE-20261129",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "3",
+      "derivation": "u=2^x, (u-2)(u-4)=0; x=1,2.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 6,
+      "sourceId": "LUX-MATH-Y9-INDICES-006",
+      "revisionId": "LUX-MATH-Y9-INDICES-006-EXPLANATION-REPAIR-20261129",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "4",
+      "derivation": "u=3^x, (u-1)(u-3)=0; u=1,3.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 7,
+      "sourceId": "LUX-MATH-Y9-INDICES-007",
+      "revisionId": "LUX-MATH-Y9-INDICES-007-DEMAND-REPAIR-20261129B",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "20",
+      "derivation": "u=2^(n-1)>0, (u-8)(u+1)=0; n=4.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 8,
+      "sourceId": "LUX-MATH-Y9-INDICES-008",
+      "revisionId": "LUX-MATH-Y9-INDICES-008-REWRITE-20261129",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "6",
+      "derivation": "4*3^n=108, n=3, n^2-n=6.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 9,
+      "sourceId": "LUX-MATH-Y9-INDICES-009",
+      "revisionId": "LUX-MATH-Y9-INDICES-009-DEMAND-REPAIR-20261129C",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "8",
+      "derivation": "u=2^x,v=2^y, uv=64, u^2+v^2=272, sum 20, roots 4,16; x,y=2,4.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 10,
+      "sourceId": "LUX-MATH-Y9-INDICES-010",
+      "revisionId": "LUX-MATH-Y9-INDICES-010-DEMAND-REPAIR-20261129C",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "12",
+      "derivation": "x+y=6; t=3^(x-y)>1; 9t^2-82t+9=0 gives t=9 and x-y=2.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 11,
+      "sourceId": "LUX-MATH-Y9-INDICES-011",
+      "revisionId": "LUX-MATH-Y9-INDICES-011-SCOPE-REPAIR-20261129",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "7",
+      "derivation": "product exponent n(7-n)/2=6, n=3 or 4.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "No key discrepancy found in this pass. Exact taught scope and grade calibration not certified."
+    },
+    {
+      "bankIndex": 12,
+      "sourceId": "LUX-MATH-Y9-INDICES-012",
+      "revisionId": "LUX-MATH-Y9-INDICES-012-DEMAND-REPAIR-20261129B",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "360",
+      "derivation": "r^3=6/48=1/8; r=1/2, first terms 192,96,48,24.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "Infinite geometric-series distractor explanation is numerically correct (384), but may introduce untaught content; keep on hold or replace with taught finite-series error."
+    },
+    {
+      "bankIndex": 59,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-019",
+      "revisionId": "LUX-MATH-Y9-STANDARD_FORM-019-DEMAND-REPAIR-20261129B",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "6",
+      "derivation": "M=4.1209*10^(2n); n=4,5,6; only n=6 multiple of 3.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "B causal explanation is false: ignoring lower bound includes n=3 and 6, not 3 alone. D ignoring upper bound yields infinitely many n (6,9,12,...), not 9. Proposed B: choose smallest positive cube exponent 3 without checking bounds. Proposed D: ignore lower bound, include n=3 and 6, sum 9. Actual revised bank/pins must be rebuilt separately."
+    },
+    {
+      "bankIndex": 161,
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-001",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-001-G7PLUS-20261129",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "10",
+      "derivation": "P=(3,2); equidistance to origin gives (t-3)^2+(t-2)^2=13, t=0 or 5; second sum=10.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "Answer correct; equidistance/Pythagoras route avoids requiring memorised non-origin circle equation. Taught prerequisites remain unverified."
+    },
+    {
+      "bankIndex": 163,
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-003",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "466/25",
+      "derivation": "P=(74/25,57/25); squared distance ((99/25)^2+(-43/25)^2)=11650/625=466/25.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "Replace 74/25--1 with 74/25-(-1) for unambiguous notation."
+    },
+    {
+      "bankIndex": 183,
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-023",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-023-DEMAND-REPAIR-20261129C",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "2",
+      "derivation": "x^2-mx+9 has double root; m=6 positive, then 6x-9=x+1.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "Correct key; exact repeated-root/discriminant or completing-square tangency prerequisite not verified as taught."
+    },
+    {
+      "bankIndex": 184,
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-024",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-024-ACADEMIC-GATE-20261129",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "4",
+      "derivation": "Complete square x^2-4x=(x-2)^2-4; contact (2,4).",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "Correct key; exact tangent/completing-square prerequisite not verified as taught."
+    },
+    {
+      "bankIndex": 187,
+      "sourceId": "LUX-MATH-Y9-SIMULTANEOUS-027",
+      "revisionId": "LUX-MATH-Y9-SIMULTANEOUS-027-DEMAND-REPAIR-20261129B",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "12",
+      "derivation": "downstream 24, upstream 10, still 17; 85/17+70/10=12.",
+      "disposition": "ANSWER_KEY_CHECKED_NOT_RELEASE",
+      "finding": "Define b = still-water speed and c = current speed in worked solution before equations."
+    }
+  ]
+}
