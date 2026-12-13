@@ -326,3 +326,28 @@ test('held Latin Mastery recovery restores 12 original + 8 missing, requires fiv
  for(const [k,v] of Object.entries(rewards))assert.deepEqual(state[k],v);
  assert.equal(scoreV3PracticeRecovery({...input,state,today:'2026-12-15'}).eligible,false);
 });
+
+import {buildDailyV3,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+import {reservePendingMasteryRecovery} from '../assets/v3-mastery-practice-family-candidate-20261212.js';
+test('fresh Mastery planner opt-in retains quotas, legacy default, issued receipts and pending recovery families',()=>{
+ const make=(id,topic)=>({id,title:id,detail:'fixture',xp:20,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:20,progress:0,done:false,planDate:day,href:'/study/latin/practise?daily=1&locked=1&year=8&mode=mastery&task='+id+'&topic='+topic});
+ const legacy=[make('y8-mastery-a','la-y8-core-verbs'),make('y8-mastery-b','la-y8-nouns-and-dictionary-entries')];
+ const state={today:day,daily:[],dailyLog:{},formalAttemptLog:[]};
+ const reservations={ready:true,ids:new Set(),concepts:new Set()};
+ const base=buildDailyV3(state,legacy,V3_APPROVED,{recoveryReservations:reservations});
+ const plan=buildDailyV3(state,legacy,V3_APPROVED,{recoveryReservations:reservations,masterySlotPilot:true});
+ assert.equal(base.length,plan.length);assert.equal(plan.reduce((s,t)=>s+t.target,0),175);
+ const selected=plan.filter(t=>legacy.some(l=>l.id===t.id));
+ assert.ok(selected.every(t=>t.approvedMasteryPracticeVersion===1));
+ assert.ok(base.filter(t=>legacy.some(l=>l.id===t.id)).every(t=>t.approvedMasteryPracticeVersion===undefined));
+ assert.ok(selected.every(t=>t.approvedSlots.length===20&&t.progress===0&&t.masteryPracticeOnly===false));
+ const dated={...state,daily:plan,dailyLog:{[day]:{date:day,tasks:structuredClone(plan)}}};
+ const same=buildDailyV3(dated,legacy,V3_APPROVED,{recoveryReservations:reservations,masterySlotPilot:true});
+ assert.deepEqual(same.filter(t=>legacy.some(l=>l.id===t.id)).map(t=>t.approvedSlots),selected.map(t=>t.approvedSlots));
+ const next='2026-12-13',held=reservePendingMasteryRecovery({...dated,today:next},next,reservations);
+ assert.ok(selected.every(t=>t.approvedSlots.every(q=>held.ids.has(q.questionId)&&held.concepts.has(q.conceptId))));
+ assert.equal(reservations.ids.size,0);assert.equal(reservations.concepts.size,0);
+ const nextTask={...selected[0],id:'y8-mastery-a',planDate:next,approvedMasteryPracticeVersion:undefined,progress:0};
+ const blocked=prepareMasteryDailyPracticeCandidate({state:{today:next},task:nextTask,day:next,heldLatinPilot:true,reservations:held});
+ assert.equal(blocked.eligible,false);
+});
