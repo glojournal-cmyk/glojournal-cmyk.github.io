@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-13",
+  "sourceBankBlob": "8131683a328a4b07185a078ea70c5f7239ea358e",
+  "releaseAuthorized": false,
+  "scope": "Actual isolated Repair16 marker executed on existing and proposed in-memory rules; frozen bank unchanged. CH-016 already accepts rational equivalent, CH-018 accepts mm/cm. New rules not installed in preview or production.",
+  "edits": [
+    {
+      "id": "CHEM-Y9-AUT-CH-014",
+      "priorHash": "7addeb86a26e108bc8f300e8c2abd3202ed184e184bdb482738146fe318e00df",
+      "prompt": "A second run of Q under comparable conditions has a solvent front of 120 mm and a spot distance of 75 mm. Calculate the Rf in each run and state whether the values agree. Give exact values (fractions or decimals), or both values rounded to two decimal places.",
+      "offlineRule": {
+        "kind": "S",
+        "answer": "0.625; 0.625; yes",
+        "aliases": [
+          "5/8; 5/8; equal",
+          "5/8; 5/8; yes",
+          "0.625; 0.625; equal",
+          "0.625; 0.625; agree",
+          "0.625, 0.625, yes",
+          "0.63; 0.63; yes",
+          "0.63; 0.63; equal",
+          "0.63; 0.63; agree",
+          "0.625; 0.625; yes",
+          "0.625, 0.625, equal",
+          "0.625, 0.625, agree",
+          "0.625; 5/8; yes",
+          "0.625, 5/8, yes",
+          "0.625; 5/8; equal",
+          "0.625, 5/8, equal",
+          "0.625; 5/8; agree",
+          "0.625, 5/8, agree",
+          "5/8; 0.625; yes",
+          "5/8, 0.625, yes",
+          "5/8; 0.625; equal",
+          "5/8, 0.625, equal",
+          "5/8; 0.625; agree",
+          "5/8, 0.625, agree",
+          "5/8, 5/8, yes",
+          "5/8, 5/8, equal",
+          "5/8; 5/8; agree",
+          "5/8, 5/8, agree",
+          "0.63, 0.63, yes",
+          "0.63, 0.63, equal",
+          "0.63, 0.63, agree"
+        ]
+      }
+    },
+    {
+      "id": "CHEM-Y9-AUT-CH-016",
+      "priorHash": "13bd55df209ee931478c41fc81fa4b353c0237a0ff36a3e5a170705c0238f89e",
+      "prompt": "A student uses the distance between the two spots as the numerator for the upper spot. Calculate the correct upper-spot Rf exactly.",
+      "offlineRule": {
+        "kind": "N",
+        "answer": "0.875",
+        "aliases": []
+      }
+    },
+    {
+      "id": "CHEM-Y9-AUT-CH-018",
+      "priorHash": "1cabab6e2ca87538d80179fdc0f43df41f9653b5108a56763ea077328aed2eb9",
+      "prompt": "Lane B is repeated using the same solvent and paper, but the solvent front travels 90 mm. Assuming the Rf values remain unchanged, calculate the expected distance between its two spots. Give your answer in mm.",
+      "offlineRule": {
+        "kind": "N",
+        "answer": "60",
+        "aliases": [
+          "mm"
+        ]
+      }
+    }
+  ],
+  "verified": [
+    {
+      "id": "CH-014",
+      "response": "0.625; 0.625; yes",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-014",
+      "response": "5/8; 5/8; yes",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-014",
+      "response": "0.63; 0.63; agree",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-014",
+      "response": "5/8; 0.625; yes",
+      "expected": true,
+      "recognised": false,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-014",
+      "response": "0.625; 5/8; agree",
+      "expected": true,
+      "recognised": false,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-014",
+      "response": "0.625; 0.625; no",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    },
+    {
+      "id": "CH-014",
+      "response": "0.625; 0.65; yes",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    },
+    {
+      "id": "CH-016",
+      "response": "7/8",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-016",
+      "response": "0.875",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-016",
+      "response": "0.875 mm",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    },
+    {
+      "id": "CH-016",
+      "response": "0.88",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    },
+    {
+      "id": "CH-016",
+      "response": "7/0",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    },
+    {
+      "id": "CH-018",
+      "response": "60",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-018",
+      "response": "60 mm",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-018",
+      "response": "6 cm",
+      "expected": true,
+      "recognised": true,
+      "credit": 0,
+      "after": true
+    },
+    {
+      "id": "CH-018",
+      "response": "60 cm",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    },
+    {
+      "id": "CH-018",
+      "response": "6 mm",
+      "expected": false,
+      "recognised": false,
+      "credit": 0,
+      "after": false
+    }
+  ]
+}

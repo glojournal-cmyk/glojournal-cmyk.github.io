@@ -1,0 +1,787 @@
+{
+  "date": "2026-12-13",
+  "scope": "Separate audit of existing Year 8 Daily Weakness assignment; not part of the original 750-item held candidate count.",
+  "sourceCommit": "3557a07ca2199ee898659c3956bf5069ac683dc1",
+  "sourceBlob": "72ac095b9f495c8861ac6d7449a0b6c82e65ac97",
+  "teacherSources": [
+    "HW Formulae and Balancing equations (1).pptx",
+    "C1.6_1.7 Atomic structure and isotopes.pptx"
+  ],
+  "reviewed": 53,
+  "repairRequired": 9,
+  "releaseAuthorized": false,
+  "reviewer": "Fresh ChatGPT content review, not external examiner",
+  "rows": [
+    {
+      "id": "chem-y8-formulae-valency-symbol-case-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-symbol-case",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "The first letter is capital and any second letter is lower-case."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-symbol-case-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-symbol-case",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "The first letter is capital and any second letter is lower-case."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-symbol-case-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-symbol-case",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "Co is the symbol for cobalt.",
+          "CO contains carbon and oxygen and represents carbon monoxide.",
+          "Capitalisation changes the chemical meaning."
+        ],
+        "totalMarks": 3
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-symbol-case-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-symbol-case",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "The first letter is capital and any second letter is lower-case."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "The first letter is capital and any second letter is lower-case."
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-element-compound-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-element-compound",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-element-compound-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-element-compound",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-element-compound-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-element-compound",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "O2 is an element because it contains only oxygen atoms.",
+          "CO2 is a compound because it contains carbon and oxygen chemically bonded."
+        ],
+        "totalMarks": 2
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-element-compound-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-element-compound",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "It shows which elements are present and their simplest whole-number ratio."
+        ]
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "General chemical formula does not always specify simplest ratio: molecular formula gives actual atom counts. Restrict stem to ionic formula or distinguish molecular and empirical formula."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "It shows which elements are present and their simplest whole-number ratio."
+        ]
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Same overgeneralization; accept equivalent correct wording after scope clarified."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "It contains aluminium and oxygen.",
+          "The atom ratio is 2 aluminium to 3 oxygen."
+        ],
+        "totalMarks": 2
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "It shows which elements are present and their simplest whole-number ratio."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "It shows which elements are present and their simplest whole-number ratio."
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Same overgeneralization in rubric."
+    },
+    {
+      "id": "chem-y8-formulae-valency-subscripts-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-subscripts",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "There are two hydrogen atoms for every one oxygen atom in the formula unit."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Teacher H2/O2/H2O example distinguishes coefficients and subscripts."
+    },
+    {
+      "id": "chem-y8-formulae-valency-subscripts-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-subscripts",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "There are two hydrogen atoms for every one oxygen atom in the formula unit."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Teacher H2O example; accept two hydrogen atoms per molecule."
+    },
+    {
+      "id": "chem-y8-formulae-valency-subscripts-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-subscripts",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "Both contain carbon and oxygen.",
+          "CO has a 1:1 ratio; CO2 has a 1:2 ratio."
+        ],
+        "totalMarks": 2
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Teacher formulae examples support counting atoms; CO/CO2 comparison is a transfer example."
+    },
+    {
+      "id": "chem-y8-formulae-valency-subscripts-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-subscripts",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "There are two hydrogen atoms for every one oxygen atom in the formula unit."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "There are two hydrogen atoms for every one oxygen atom in the formula unit."
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Teacher H2O example; prefer molecule wording."
+    },
+    {
+      "id": "chem-y8-formulae-valency-valency-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-valency",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Valency is an atom's combining power in a simple compound."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "HW Formulae and Balancing equations (1).pptx: valency examples and formula worksheet; basic combining-power definition appropriate."
+    },
+    {
+      "id": "chem-y8-formulae-valency-valency-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-valency",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "Valency is an atom's combining power in a simple compound."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Same valency worksheet; alternative wording should be checked before auto-marking."
+    },
+    {
+      "id": "chem-y8-formulae-valency-valency-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-valency",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "Mg has combining power 2.",
+          "Each Cl supplies combining power 1.",
+          "Two Cl atoms balance one Mg atom."
+        ],
+        "totalMarks": 3
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Teacher formulae homework and MgO example support combining power context; MgCl2 ratio correct."
+    },
+    {
+      "id": "chem-y8-formulae-valency-valency-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-valency",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "Valency is an atom's combining power in a simple compound."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "Valency is an atom's combining power in a simple compound."
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Valency is combining power, not atomic mass."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "A chemical formula represents the simplest ratio of the particles in the compound."
+        ]
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Restrict to ionic/empirical formula; H2O2 cannot be simplified to HO as a molecular formula."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "A chemical formula represents the simplest ratio of the particles in the compound."
+        ]
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Same overgeneralization; restrict to ionic formula."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "The ratio 2:2 simplifies to 1:1.",
+          "The correct formula is CaO."
+        ],
+        "totalMarks": 2
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "A chemical formula represents the simplest ratio of the particles in the compound."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "A chemical formula represents the simplest ratio of the particles in the compound."
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Same overgeneralization; restrict to ionic formula."
+    },
+    {
+      "id": "chem-y8-formulae-valency-groups-periods-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-groups-periods",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Groups are vertical columns and periods are horizontal rows."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-groups-periods-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-groups-periods",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "Groups are vertical columns and periods are horizontal rows."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-groups-periods-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-groups-periods",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "They are in the same group.",
+          "Elements in a group often have related chemical properties."
+        ],
+        "totalMarks": 2
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Question only asks shared feature, not explanation; either one mark for same group or explicitly ask for related properties."
+    },
+    {
+      "id": "chem-y8-formulae-valency-groups-periods-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-groups-periods",
+      "format": "typed_exact",
+      "reviewedKey": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "period",
+          "a period"
+        ],
+        "exactScienceResponse": true
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-metal-position-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-metal-position",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Most metals are on the left and centre; most non-metals are on the right."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-metal-position-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-metal-position",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "Most metals are on the left and centre; most non-metals are on the right."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-metal-position-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-metal-position",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "It is more likely to be a metal.",
+          "Position is a guide; actual properties or the stair-step boundary should be checked."
+        ],
+        "totalMarks": 2
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-metal-position-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-metal-position",
+      "format": "mark_points",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "Most metals are on the left and centre; most non-metals are on the right."
+        ],
+        "totalMarks": 1,
+        "modelAnswer": "Most metals are on the left and centre; most non-metals are on the right."
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-synthesis-match",
+      "conceptId": "chem-y8-formulae-valency-concept-synthesis",
+      "format": "matching",
+      "reviewedKey": {
+        "mode": "pair_map",
+        "totalMarks": 4,
+        "pairs": [
+          {
+            "left": "Symbol capitalisation",
+            "right": "The first letter is capital and any second letter is lower-case."
+          },
+          {
+            "left": "Element and compound",
+            "right": "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+          },
+          {
+            "left": "Meaning of a formula",
+            "right": "It shows which elements are present and their simplest whole-number ratio."
+          },
+          {
+            "left": "Subscripts",
+            "right": "There are two hydrogen atoms for every one oxygen atom in the formula unit."
+          }
+        ]
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Formula definition overgeneralized; subscript pair needs explicit H2O context."
+    },
+    {
+      "id": "chem-y8-formulae-valency-boss",
+      "conceptId": "chem-y8-formulae-valency-concept-synthesis",
+      "format": "extended_response",
+      "reviewedKey": {
+        "mode": "mark_points",
+        "markPoints": [
+          "Write the correct symbols Al and O.",
+          "Use valencies 3 and 2.",
+          "Find the smallest ratio that balances combining power.",
+          "Two Al give total 6 and three O give total 6.",
+          "Write Al2O3 with subscripts in the correct positions.",
+          "Check that the ratio cannot be simplified."
+        ],
+        "totalMarks": 5
+      },
+      "decision": "REPAIR_REQUIRED",
+      "note": "Six listed mark points versus five marks; combine duplicated ratio/check points and distinguish supplied facts from assessed steps."
+    },
+    {
+      "id": "chem-y8-formulae-valency-challenge",
+      "conceptId": "chem-y8-formulae-valency-concept-synthesis",
+      "format": "matching",
+      "reviewedKey": {
+        "mode": "pair_map",
+        "pairs": [
+          {
+            "left": "magnesium chloride",
+            "right": "MgCl2"
+          },
+          {
+            "left": "sodium oxide",
+            "right": "Na2O"
+          },
+          {
+            "left": "aluminium oxide",
+            "right": "Al2O3"
+          },
+          {
+            "left": "calcium nitride",
+            "right": "Ca3N2"
+          }
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-hazard-flammable-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-hazard-flammable",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Flammable – it catches fire easily, so keep it away from flames."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-table-order-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-table-order",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Atomic (proton) number."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-group-outer-electrons-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-group-outer-electrons",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "7",
+          "seven",
+          "7 electrons",
+          "seven electrons"
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-group1-trend-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-group1-trend",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "It increases: potassium reacts more vigorously than sodium, and sodium more than lithium."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-group7-trend-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-group7-trend",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "It decreases: fluorine is the most reactive and iodine the least."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-group0-unreactive-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-group0-unreactive",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Their atoms have a stable (full) outer shell of electrons."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-mendeleev-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-mendeleev",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "He left gaps for undiscovered elements and predicted their properties, and those elements were later found."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-ion-charge-group1-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-ion-charge-group1",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "+1 (Na⁺)"
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-ionic-covalent-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-ionic-covalent",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Carbon and oxygen (two non-metals)."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-diatomic-oxygen-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-diatomic-oxygen",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "O2",
+          "O₂"
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Teacher balancing slides repeatedly use O2."
+    },
+    {
+      "id": "chem-y8-formulae-valency-atom-model-development-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-atom-model-development",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "The mass of the atom is concentrated in a tiny, positively charged nucleus at the centre."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-subatomic-location-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-subatomic-location",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Protons and neutrons are in the nucleus; electrons are in shells around the nucleus."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "C1.6_1.7 Atomic structure and isotopes.pptx current model and keyword list; diagrams not independently extracted."
+    },
+    {
+      "id": "chem-y8-formulae-valency-neutron-mass-charge-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-neutron-mass-charge",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "Relative mass 1, relative charge 0."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "C1.6_1.7 particle table explicitly states neutron relative mass 1, charge 0."
+    },
+    {
+      "id": "chem-y8-formulae-valency-neutral-atom-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-neutral-atom",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "It has the same number of electrons as protons, so the charges cancel."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "C1.6_1.7 explicitly states equal protons and electrons."
+    },
+    {
+      "id": "chem-y8-formulae-valency-neutrons-from-mass-number-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-neutrons-from-mass-number",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "12",
+          "twelve",
+          "12 neutrons"
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "C1.6_1.7 mass and atomic number exercise; 23−11=12."
+    },
+    {
+      "id": "chem-y8-formulae-valency-isotopes-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-isotopes",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "They have the same number of protons but different numbers of neutrons."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "C1.6_1.7 isotope learning objective; exact definition section not yet retrieved."
+    },
+    {
+      "id": "chem-y8-formulae-valency-electronic-structure-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-electronic-structure",
+      "format": "typed_short",
+      "reviewedKey": {
+        "mode": "equivalent",
+        "accepted": [
+          "2,8,1",
+          "2.8.1",
+          "2, 8, 1",
+          "2 8 1",
+          "2,8,1.",
+          "2-8-1"
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    },
+    {
+      "id": "chem-y8-formulae-valency-atom-size-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-atom-size",
+      "format": "mc_single",
+      "reviewedKey": {
+        "mode": "choice",
+        "accepted": [
+          "About 0.1 nm (1 × 10⁻¹⁰ m)."
+        ]
+      },
+      "decision": "CONTENT_CORRECT_MARKER_AND_TAUGHT_SCOPE_PENDING",
+      "note": "Content correct at school model level; exact classroom scope and marking equivalence still require verification."
+    }
+  ]
+}
