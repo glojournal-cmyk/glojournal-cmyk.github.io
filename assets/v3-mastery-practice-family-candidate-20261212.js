@@ -113,6 +113,27 @@ export function prepareMasteryDailyPracticeCandidate({state={},task,day,reservat
  }};
 }
 
+// Reserve the whole independently reviewed source of unfinished versioned
+// Mastery tasks before issuing tomorrow's slots. A later Recovery plan needs
+// approved supply; do not consume it via a new fixed slot on the same family.
+export function reservePendingMasteryRecovery(state,day,reservations){
+ if(reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))return reservations;
+ const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
+ for(const [date,row] of Object.entries(state.dailyLog||{})){
+  const days=(Date.parse(day+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000;
+  if(![1,2].includes(days)||row?.date!==date||!Array.isArray(row.tasks))continue;
+  for(const task of row.tasks){
+   if(task.approvedMasteryPracticeVersion!==1||task.done===true||row.tasks.filter(t=>t.id===task.id).length!==1)continue;
+   const p=resolveMasteryPracticeSlotTask(task,date);
+   if(!p)continue;
+   const journal=masteryPracticeJournal(state,date,task.id).filter(e=>e?.day===date&&!e.recoveryFor);
+   const proof=scoreApprovedDailySlots({...p,journal});
+   if(!proof.valid||proof.completed||Number(task.progress)!==proof.correct)continue;
+   for(const g of p.entry.concepts){concepts.add(g.conceptId);for(const id of g.ids)ids.add(id);}
+  }
+ }
+ return {...reservations,ids,concepts};
+}
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&londonDay(d+'T12:00:00Z')===d;
 export function resolveMasteryPracticeSlotTask(t,day){
  if(!taskIds.has(t?.id)||!validDay(day)||day<'2026-12-06'||t.planDate!==day||t.dailyV3!==true||
