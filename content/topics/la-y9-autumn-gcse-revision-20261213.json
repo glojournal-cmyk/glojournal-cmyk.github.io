@@ -53,8 +53,9 @@
       "feedback": {
         "short": "A letter.",
         "steps": [
-          "a letter"
-        ]
+          "Epistulam is the accusative object of dedit: the messenger gave a letter to the master."
+        ],
+        "remember": "A letter."
       },
       "dailyCandidate": true,
       "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
@@ -150,9 +151,9 @@
       "feedback": {
         "short": "They could not sail to land.",
         "steps": [
-          "could not sail",
-          "to land"
-        ]
+          "Non poterant expresses inability; navigare ad terram means to sail to land or shore."
+        ],
+        "remember": "They could not sail to land."
       },
       "dailyCandidate": true,
       "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
@@ -237,9 +238,9 @@
       "feedback": {
         "short": "Imperfect; nuntius.",
         "steps": [
-          "imperfect",
-          "nuntius"
-        ]
+          "Currebat has the imperfect ending -bat; nuntius is the nominative subject of that verb."
+        ],
+        "remember": "Imperfect; nuntius."
       },
       "dailyCandidate": true,
       "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
@@ -326,9 +327,9 @@
       "feedback": {
         "short": "Read the words of the book.",
         "steps": [
-          "read",
-          "words of the book"
-        ]
+          "Non poterat legere means could not read; verba libri means the words of the book."
+        ],
+        "remember": "Read the words of the book."
       },
       "dailyCandidate": true,
       "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
@@ -413,9 +414,9 @@
       "feedback": {
         "short": "Accusative plural.",
         "steps": [
-          "accusative",
-          "plural"
-        ]
+          "Ancillas ends in -as, the first-declension accusative plural, and is the object of misit."
+        ],
+        "remember": "Accusative plural."
       },
       "dailyCandidate": true,
       "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
@@ -501,10 +502,9 @@
       "feedback": {
         "short": "Nominative masculine plural.",
         "steps": [
-          "nominative",
-          "masculine",
-          "plural"
-        ]
+          "Irati agrees with viri, the nominative masculine plural subject of cucurrerunt."
+        ],
+        "remember": "Nominative masculine plural."
       },
       "dailyCandidate": true,
       "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
@@ -557,9 +557,7 @@
       "kind": "culture",
       "passageId": "C1",
       "prompt": "In the teacher’s Trojan Horse story (Exercise 2.36), who killed Hector?",
-      "stimulus": {
-        "text": "In the teacher’s Trojan Horse story (Exercise 2.36), who killed Hector?"
-      },
+      "stimulus": {},
       "modelAnswer": "Achilles.",
       "markPoints": [
         "Achilles"
@@ -587,8 +585,9 @@
       "feedback": {
         "short": "Achilles.",
         "steps": [
-          "Achilles"
-        ]
+          "Achilles Hectorem necavit: Achilles killed Hector in the classroom account."
+        ],
+        "remember": "Achilles."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -638,9 +637,7 @@
       "kind": "culture",
       "passageId": "C1",
       "prompt": "At the start of the teacher’s Trojan Horse story, what had the Greeks not yet achieved?",
-      "stimulus": {
-        "text": "At the start of the teacher’s Trojan Horse story, what had the Greeks not yet achieved?"
-      },
+      "stimulus": {},
       "modelAnswer": "Victory.",
       "markPoints": [
         "victory"
@@ -675,8 +672,9 @@
       "feedback": {
         "short": "Victory.",
         "steps": [
-          "victory"
-        ]
+          "Graeci victoriam non habebant: the Greeks had not achieved victory."
+        ],
+        "remember": "Victory."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -726,9 +724,7 @@
       "kind": "culture",
       "passageId": "C1",
       "prompt": "Who devised the horse plan?",
-      "stimulus": {
-        "text": "Who devised the horse plan?"
-      },
+      "stimulus": {},
       "modelAnswer": "Ulixes (Odysseus).",
       "markPoints": [
         "Ulixes"
@@ -758,8 +754,9 @@
       "feedback": {
         "short": "Ulixes (Odysseus).",
         "steps": [
-          "Ulixes"
-        ]
+          "Ulixes consilium cepit: Ulixes devised the plan. Odysseus and Ulysses are equivalent names."
+        ],
+        "remember": "Ulixes (Odysseus)."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -809,9 +806,7 @@
       "kind": "culture",
       "passageId": "C1",
       "prompt": "What did the Trojans think the horse was intended to be?",
-      "stimulus": {
-        "text": "What did the Trojans think the horse was intended to be?"
-      },
+      "stimulus": {},
       "modelAnswer": "A gift for the gods.",
       "markPoints": [
         "gift for gods"
@@ -848,8 +843,9 @@
       "feedback": {
         "short": "A gift for the gods.",
         "steps": [
-          "gift for gods"
-        ]
+          "Equus donum deis est: the Trojans believed the horse was a gift for the gods."
+        ],
+        "remember": "A gift for the gods."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -899,9 +895,7 @@
       "kind": "culture",
       "passageId": "C1",
       "prompt": "Where did the Trojans take the horse?",
-      "stimulus": {
-        "text": "Where did the Trojans take the horse?"
-      },
+      "stimulus": {},
       "modelAnswer": "Into Troy/within their city walls.",
       "markPoints": [
         "inside city"
@@ -942,8 +936,9 @@
       "feedback": {
         "short": "Into Troy/within their city walls.",
         "steps": [
-          "inside city"
-        ]
+          "In muros Troiae indicates movement inside the walls of Troy."
+        ],
+        "remember": "Into Troy/within their city walls."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -995,9 +990,7 @@
       "kind": "culture",
       "passageId": "C2",
       "prompt": "When, according to the Extension passage, did the hidden Greeks come out of the horse?",
-      "stimulus": {
-        "text": "When, according to the Extension passage, did the hidden Greeks come out of the horse?"
-      },
+      "stimulus": {},
       "modelAnswer": "At midnight.",
       "markPoints": [
         "midnight"
@@ -1029,8 +1022,9 @@
       "feedback": {
         "short": "At midnight.",
         "steps": [
-          "midnight"
-        ]
+          "Media nocte means at midnight, or in the middle of the night."
+        ],
+        "remember": "At midnight."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1084,9 +1078,7 @@
       "kind": "culture",
       "passageId": "C2",
       "prompt": "What were the Trojans doing when the Greeks emerged?",
-      "stimulus": {
-        "text": "What were the Trojans doing when the Greeks emerged?"
-      },
+      "stimulus": {},
       "modelAnswer": "Sleeping.",
       "markPoints": [
         "sleeping"
@@ -1122,8 +1114,9 @@
       "feedback": {
         "short": "Sleeping.",
         "steps": [
-          "sleeping"
-        ]
+          "Dum Troiani dormiunt means while the Trojans are sleeping."
+        ],
+        "remember": "Sleeping."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1174,9 +1167,7 @@
       "kind": "culture",
       "passageId": "C2",
       "prompt": "What action allowed the other Greeks into the city?",
-      "stimulus": {
-        "text": "What action allowed the other Greeks into the city?"
-      },
+      "stimulus": {},
       "modelAnswer": "The hidden soldiers opened the gates.",
       "markPoints": [
         "opened gates"
@@ -1214,8 +1205,9 @@
       "feedback": {
         "short": "The hidden soldiers opened the gates.",
         "steps": [
-          "opened gates"
-        ]
+          "Portas aperierunt means they opened the gates, allowing the other Greeks to enter."
+        ],
+        "remember": "The hidden soldiers opened the gates."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1266,9 +1258,7 @@
       "kind": "culture",
       "passageId": "C2",
       "prompt": "Which side won the war in the teacher’s Trojan Horse account?",
-      "stimulus": {
-        "text": "Which side won the war in the teacher’s Trojan Horse account?"
-      },
+      "stimulus": {},
       "modelAnswer": "The Greeks.",
       "markPoints": [
         "Greeks"
@@ -1302,8 +1292,9 @@
       "feedback": {
         "short": "The Greeks.",
         "steps": [
-          "Greeks"
-        ]
+          "Graeci victoriam habuerunt: the Greeks gained victory in the teacher's account."
+        ],
+        "remember": "The Greeks."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1354,9 +1345,7 @@
       "kind": "culture",
       "passageId": "C2",
       "prompt": "Which named Trojan escaped with his family in the teacher’s account?",
-      "stimulus": {
-        "text": "Which named Trojan escaped with his family in the teacher’s account?"
-      },
+      "stimulus": {},
       "modelAnswer": "Aeneas.",
       "markPoints": [
         "Aeneas"
@@ -1384,8 +1373,9 @@
       "feedback": {
         "short": "Aeneas.",
         "steps": [
-          "Aeneas"
-        ]
+          "Aeneas escaped from Troy with his family in the classroom story."
+        ],
+        "remember": "Aeneas."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1436,9 +1426,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "According to the classroom Aeneas recap, Aeneas is considered the ancestor of which people?",
-      "stimulus": {
-        "text": "According to the classroom Aeneas recap, Aeneas is considered the ancestor of which people?"
-      },
+      "stimulus": {},
       "modelAnswer": "The Roman people.",
       "markPoints": [
         "The Roman people."
@@ -1469,8 +1457,9 @@
       "feedback": {
         "short": "The Roman people.",
         "steps": [
-          "The Roman people."
-        ]
+          "The classroom recap identifies Aeneas as the ancestor of the Roman people."
+        ],
+        "remember": "The Roman people."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1522,9 +1511,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "According to the classroom recap, which son of Aeneas founded Alba Longa?",
-      "stimulus": {
-        "text": "According to the classroom recap, which son of Aeneas founded Alba Longa?"
-      },
+      "stimulus": {},
       "modelAnswer": "Ascanius (Iulus).",
       "markPoints": [
         "Ascanius (Iulus)."
@@ -1555,8 +1542,9 @@
       "feedback": {
         "short": "Ascanius (Iulus).",
         "steps": [
-          "Ascanius (Iulus)."
-        ]
+          "The classroom recap names Ascanius, also called Iulus, as founder of Alba Longa."
+        ],
+        "remember": "Ascanius (Iulus)."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1608,9 +1596,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, what was Aeneas doing in Thrace before the omen?",
-      "stimulus": {
-        "text": "In the classroom passage ‘The Journey Begins (Part II)’, what was Aeneas doing in Thrace before the omen?"
-      },
+      "stimulus": {},
       "modelAnswer": "Building new walls.",
       "markPoints": [
         "building new walls"
@@ -1644,8 +1630,9 @@
       "feedback": {
         "short": "Building new walls.",
         "steps": [
-          "building new walls"
-        ]
+          "Novos muros aedificabat describes Aeneas building new walls in Thrace."
+        ],
+        "remember": "Building new walls."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1695,14 +1682,12 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, what disturbing physical sign occurred in Thrace?",
-      "stimulus": {
-        "text": "In the classroom passage ‘The Journey Begins (Part II)’, what disturbing physical sign occurred in Thrace?"
-      },
+      "stimulus": {},
       "modelAnswer": "Blood fell from the trees.",
       "markPoints": [
         "blood fell from trees"
       ],
-      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees;blood dropped from the trees;blood fell out of the trees;blood came down from the trees;blood dropped from trees;blood fell from the branches of the trees",
+      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees;blood dropped from the trees;blood fell out of the trees;blood came down from the trees;blood dropped from trees",
       "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
       "task": {
         "label": "ANSWER",
@@ -1718,8 +1703,7 @@
           "blood dropped from the trees",
           "blood fell out of the trees",
           "blood came down from the trees",
-          "blood dropped from trees",
-          "blood fell from the branches of the trees"
+          "blood dropped from trees"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1732,8 +1716,9 @@
       "feedback": {
         "short": "Blood fell from the trees.",
         "steps": [
-          "blood fell from trees"
-        ]
+          "Sanguis de arboribus cecidit means blood fell from the trees."
+        ],
+        "remember": "Blood fell from the trees."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1785,9 +1770,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, whose voice did Aeneas hear?",
-      "stimulus": {
-        "text": "In the classroom passage ‘The Journey Begins (Part II)’, whose voice did Aeneas hear?"
-      },
+      "stimulus": {},
       "modelAnswer": "His dead friend Polydorus.",
       "markPoints": [
         "Polydorus"
@@ -1821,8 +1804,9 @@
       "feedback": {
         "short": "His dead friend Polydorus.",
         "steps": [
-          "Polydorus"
-        ]
+          "Vocem amici mortui, Polydori identifies the voice as that of his dead friend Polydorus."
+        ],
+        "remember": "His dead friend Polydorus."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1874,9 +1858,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, what did Aeneas give the gods on Delos?",
-      "stimulus": {
-        "text": "In the classroom passage ‘The Journey Begins (Part II)’, what did Aeneas give the gods on Delos?"
-      },
+      "stimulus": {},
       "modelAnswer": "Gifts/offerings.",
       "markPoints": [
         "gifts"
@@ -1911,8 +1893,9 @@
       "feedback": {
         "short": "Gifts/offerings.",
         "steps": [
-          "gifts"
-        ]
+          "Dona deis dedit means he gave gifts or offerings to the gods."
+        ],
+        "remember": "Gifts/offerings."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -1962,9 +1945,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, which island did Aeneas’s father THINK the gods meant by 'ancient mother'?",
-      "stimulus": {
-        "text": "In the classroom passage ‘The Journey Begins (Part II)’, which island did Aeneas’s father THINK the gods meant by 'ancient mother'?"
-      },
+      "stimulus": {},
       "modelAnswer": "Crete — this was his interpretation, not confirmation that it was their true destination.",
       "markPoints": [
         "Crete"
@@ -1997,8 +1978,9 @@
       "feedback": {
         "short": "Crete — this was his interpretation, not confirmation that it was their true destination.",
         "steps": [
-          "Crete"
-        ]
+          "Aeneas's father interpreted the ancient mother as Crete; this was his interpretation, not confirmation."
+        ],
+        "remember": "Crete — this was his interpretation, not confirmation that it was their true destination."
       },
       "dailyCandidate": true,
       "academicReview": {
@@ -2050,9 +2032,7 @@
       "kind": "culture",
       "passageId": "C3",
       "prompt": "According to the classroom recap, which goddess was Aeneas's main divine antagonist?",
-      "stimulus": {
-        "text": "According to the classroom recap, which goddess was Aeneas's main divine antagonist?"
-      },
+      "stimulus": {},
       "modelAnswer": "Juno (Hera).",
       "markPoints": [
         "Juno (Hera)."
@@ -2083,8 +2063,9 @@
       "feedback": {
         "short": "Juno (Hera).",
         "steps": [
-          "Juno (Hera)."
-        ]
+          "The classroom recap identifies Juno (Hera) as Aeneas's main divine antagonist."
+        ],
+        "remember": "Juno (Hera)."
       },
       "dailyCandidate": true,
       "academicReview": {
