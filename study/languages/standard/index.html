@@ -1,19 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e344d"><title>Languages Standard · Lux et Labor</title>
-<style>
-body{font:16px/1.6 system-ui,-apple-system,sans-serif;margin:0;background:#faf8f4;color:#17293b}
-main{max-width:640px;margin:4vh auto;padding:24px}
-h1{font:600 2rem Georgia,serif;margin-bottom:8px}
-.card{background:#fff;border:1px solid #d5d9db;border-radius:12px;padding:20px;margin:16px 0}
-a.action{display:inline-block;background:#153450;color:#fff;padding:12px 18px;text-decoration:none;border-radius:8px;font-weight:600;min-height:24px}
-a.action:focus-visible{outline:3px solid #4169a1}
-.notice{border-left:3px solid #8b632c;padding-left:12px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap"><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{font:18px/1.45 "Source Sans 3",system-ui,sans-serif;margin:0;min-height:100dvh;background:#081a2d linear-gradient(#06142688,#061426bb);color:#f8e9c9;background-image:linear-gradient(#06142699,#061426cc),url('/assets/gloria-practice-night-academy-20261024.png');background-size:cover;background-position:center}
+main{max-width:760px;margin:auto;padding:clamp(16px,4vw,36px) 20px 40px}h1{font:700 clamp(30px,5vw,42px)/1.1 "Cormorant Garamond",Georgia,serif;color:#ffdda4;margin:16px 0 8px}h2{font:700 25px/1.2 "Cormorant Garamond",Georgia,serif;color:#ffdda4;margin:0}p{margin:8px 0}a{color:#f8d495}.card{background:#0b2035f5;border:1px solid #ca9a55;border-radius:16px;padding:18px;margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;align-items:center}.card p{grid-column:1;margin:0;color:#f1e4ca}.card a{grid-column:2;grid-row:1/3}a.action{display:inline-flex;align-items:center;justify-content:center;background:#e9c483;color:#102033;padding:10px 18px;text-decoration:none;border-radius:12px;font-weight:700;min-height:48px;touch-action:manipulation}a.action[hidden]{display:none}a:focus-visible{outline:3px solid #fff;outline-offset:3px}.notice{border-left:3px solid #d5a965;padding-left:12px;font-size:16px;background:#081a2ddd;padding-block:8px}@media(max-width:480px){.card{grid-template-columns:1fr}.card a{grid-column:1;grid-row:auto;justify-self:start}}
 </style></head><body><main>
 <p><a href="/">← Back to Daily Tasks</a></p>
-<h1>Languages Standard</h1><p>One Daily Task: <strong>5 Latin grammar/application questions + 5 French grammar/application questions.</strong> Completion requires independent correct evidence in both languages; completing Latin alone never completes this task.</p>
+<h1>Languages Standard</h1><p><strong>Latin 5 + French 5</strong> · Grammar and application. Complete both sections.</p>
 <div class="card"><h2>Latin · 5 questions</h2><p>Cases, verb forms and translation application.</p><a id="latin" class="action" hidden>Continue Latin</a></div>
 <div class="card"><h2>French · 5 questions</h2><p>Grammar, agreement and sentence application.</p><a id="french" class="action" hidden>Continue French</a></div>
-<p id="warning" class="notice" role="status"></p><p>Your previous answers and credits remain recorded separately. Returning to this page does not grant credit.</p>
+<p id="warning" class="notice" role="status"></p>
 </main><script>
 const params=new URLSearchParams(location.search);
 let available=0;
@@ -27,6 +22,6 @@ for(const subject of ['latin','french']){
   a.href='/study/'+subject+'/practise?'+search.toString();
   a.hidden=false;available++;
 }
-document.getElementById('warning').textContent=available===2?'Both subject assignments are ready. Use Continue to resume unfinished work.':
+document.getElementById('warning').textContent=available===2?'Choose a language to continue your saved practice.':
   'Academic QA supply is not yet confirmed for both languages. No completion credit can be awarded until the assigned sources are approved.';
 </script></body></html>
