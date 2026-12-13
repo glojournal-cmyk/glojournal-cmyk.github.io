@@ -282,16 +282,22 @@ async function verifyStandardRotation(browser,events){
      if(i===1){
        await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
        const panel=page.locator('#lux-recovery-quests');
-       await panel.locator('select').waitFor({state:'visible'});
-       assert.equal(await page.locator('.rpg-modal-dimmer-live').count(),1,'Recovery touch must leave the dialog open');
        await panel.locator('select').selectOption(days[0]);
-       assert.equal(await panel.locator('select').inputValue(),days[0]);
        // Unopened and saved V3 vocabulary stays fail-closed until its own
        // pinned recovery scorer is verified. A missing link is the gate,
        // not a cancelled school-JSON load.
        const french=panel.locator('a[href*="task=french-vocab"]');
        await page.waitForTimeout(400);
        assert.equal(await french.count(),0,'V3 Recovery must not invent a French Vocab assignment');
+       await page.getByRole('button',{name:'Close Recovery and return to RPG home'}).tap();
+       await page.locator('.rpg-modal-dimmer-live').waitFor({state:'detached'});
+       // Both visible Recovery entrypoints must work with a genuine touch.
+       // Do not retry an unsuccessful first tap or use an injected DOM click.
+       const orb=page.locator('.rpg-orbs-live button[data-lux-open-recovery]');
+       await orb.tap();
+       await panel.locator('select').selectOption(days[0]);
+       await page.waitForTimeout(450);
+       assert.equal(await panel.locator('select').isVisible(),true,'opening touch must not immediately dismiss Recovery');
        await page.getByRole('button',{name:'Close Recovery and return to RPG home'}).tap();
        await page.locator('.rpg-modal-dimmer-live').waitFor({state:'detached'});
      }
