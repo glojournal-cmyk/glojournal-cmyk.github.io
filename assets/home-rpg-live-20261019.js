@@ -32,6 +32,31 @@ if (!window.__luxRpgLiveHome) {
   let ready = !!window.__luxAppReady;
   let lastRenderSignature = '';
   let pendingPaint = 0;
+  // A real pointer press on Recovery must survive a Home redraw between
+  // pointerdown and the synthesized Safari click. Keep the same DOM alive
+  // for the gesture, then open once from a verified pointer release.
+  let recoveryPress=null;
+  const recoveryButton=target=>target?.closest?.('button[data-lux-open-recovery]');
+  const cancelRecoveryPress=()=>{if(recoveryPress){recoveryPress=null;schedule()}};
+  root.addEventListener('pointerdown',event=>{
+    if(event.isPrimary===false||event.button!==0||gardenModal)return;
+    const button=recoveryButton(event.target);
+    if(button&&button.isConnected)recoveryPress={button,id:event.pointerId,x:event.clientX,y:event.clientY};
+  },true);
+  document.addEventListener('pointerup',event=>{
+    const press=recoveryPress;
+    if(!press||press.id!==event.pointerId)return;
+    recoveryPress=null;
+    const hit=document.elementFromPoint(event.clientX,event.clientY);
+    if(onHome()&&!gardenModal&&press.button.isConnected&&press.button.contains(hit)&&
+       Math.hypot(event.clientX-press.x,event.clientY-press.y)<=12){
+      openNativeRecovery();
+    }
+    schedule();
+  },true);
+  document.addEventListener('pointercancel',cancelRecoveryPress,true);
+  window.addEventListener('blur',cancelRecoveryPress);
+
 
   const make = (tag, cls, value) => {
     const node = document.createElement(tag);
@@ -124,6 +149,7 @@ if (!window.__luxRpgLiveHome) {
     document.body.append(back);
   }
   function openNativeRecovery() {
+    if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
     gardenModal = 'recovery';
     document.documentElement.classList.add('lux-rpg-recovery-open');
@@ -479,13 +505,14 @@ if (!window.__luxRpgLiveHome) {
     orb(orbs,'/art/home-rpg/shield-cardigan.png','Cardigan','Next',()=>location.assign('/scholar'));
     // The native engine alone decides eligibility, including never-opened days.
     orb(orbs,'/art/home-rpg/shield-recovery.png','Recovery','Review',()=>nativePanel('recovery'));
+    orbs.lastElementChild?.setAttribute('data-lux-open-recovery','1');
     rail.append(panel,timeline,orbs);
 
     const nav=make('div','rpg-nav-live');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Home navigation');
     for(const [label,href] of [['Home','/'],['Study','/study'],['Play','/play'],['Garden','/garden'],['Pet','/pet/'],['Assessment','/assessment/'],['Recovery',null],['Settings','/scholar/?open=settings'],['Scholar','/scholar']]) {
       const item = href ? make('a',label==='Home'?'on':'',label) : make('button',null,label);
       if (href) item.href = href;
-      else {item.type='button';item.addEventListener('click',()=>nativePanel(label === 'Settings' ? 'settings' : 'recovery'));}
+      else {item.type='button';if(label==='Recovery')item.dataset.luxOpenRecovery='1';item.addEventListener('click',()=>nativePanel(label === 'Settings' ? 'settings' : 'recovery'));}
       nav.append(item);
     }
     root.append(darken,world,rail,nav);
@@ -500,7 +527,7 @@ if (!window.__luxRpgLiveHome) {
     }
     // Wait for saved wardrobe state before showing the Home character.
     if (store.persist?.hasHydrated && !store.persist.hasHydrated()) return;
-    if (gardenModal) return; // Never destroy an open native Recovery dialogue.
+    if (gardenModal || recoveryPress) return; // Preserve an open dialog or a real Recovery gesture.
     if (originalVisible) return;
     const state = store.getState?.() || {};
     const pet = petState();
