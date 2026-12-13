@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh atom count and calculation, not external examiner",
+  "sourceBankBlob": "8131683a328a4b07185a078ea70c5f7239ea358e",
+  "reviewed": 9,
+  "matching": 9,
+  "releaseAuthorized": false,
+  "scope": "Actual reconstructed SVG label coordinates; no original-image fidelity or rendered-device validation. School HW Formulae and Balancing equations supports general atom counting and balancing; exact scenarios remain author-written.",
+  "rows": [
+    {
+      "id": "CHEM-Y9-AUT-EQ-001",
+      "sourceRevisionHash": "c8bb60fa562a2cc05e3570d4ccbc3ad469cb6af3d888e7ccd4b6080938b6c2f4",
+      "imageHash": "47de9ce367f8e4493155171a982723e0a319500c709173805e6060bd9f97d6ef",
+      "counts": {
+        "C": 0,
+        "H": 2,
+        "O": 1,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "H₂O",
+      "reason": "One particle: 2 H and 1 O.",
+      "modelMatches": true,
+      "visualFollowup": "Atoms are grouped by proximity with tiny gaps and no connecting lines; ensure intended molecular grouping remains visually unambiguous on iPad.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-002",
+      "sourceRevisionHash": "e5120ff106892082a697cb4b7a079f75805d587759bc110394682e071e1a17cd",
+      "imageHash": "7e44edcef740fb8475a50242197dd14da30c77eb26e5e798a63d4b531899578b",
+      "counts": {
+        "C": 0,
+        "H": 0,
+        "O": 6,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "6",
+      "reason": "Three pairs of O atoms: 6 atoms total.",
+      "modelMatches": true,
+      "visualFollowup": "Check labels and group spacing on rendered diagram.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-003",
+      "sourceRevisionHash": "8acd6a7fd04af9fb7ff6b63927bc289ae7e14b47b2503c99e68aa5915746f241",
+      "imageHash": "582c387ab45d06d7bb5f72111bb1501cdf2cd2b9ca97f0cf6164f4cb54ed190d",
+      "counts": {
+        "C": 2,
+        "H": 8,
+        "O": 0,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "2; 8",
+      "reason": "Two groups each 1 C and 4 H, totals 2 C and 8 H.",
+      "modelMatches": true,
+      "visualFollowup": "Atoms are grouped by proximity with tiny gaps and no connecting lines; ensure intended molecular grouping remains visually unambiguous on iPad.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-004",
+      "sourceRevisionHash": "d645c8911e81aa6722ec46308f9b22b69ada9af2ea0ac71558436ad689a92429",
+      "imageHash": "abb4107d4dbf9ea922eb5ae734bc7b8afe1448c0e62f0a876fb139ebac6a5894",
+      "counts": {
+        "C": 0,
+        "H": 8,
+        "O": 0,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "2; 4",
+      "reason": "Eight H atoms represent four H2 molecules; 2H2+O2→2H2O gives two O2 and four H2O.",
+      "modelMatches": true,
+      "visualFollowup": "Check labels and group spacing on rendered diagram.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-007",
+      "sourceRevisionHash": "6b8abb9c85f3ed34f66a64d238576ea48eadc8bebb601eaeca3566e64b9a98c0",
+      "imageHash": "a120cacf728aaa09d3da998a34a3e5abc0c279095d47967728d92491fa242d8f",
+      "counts": {
+        "C": 3,
+        "H": 0,
+        "O": 0,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "2",
+      "reason": "Three C atoms yield 2 CO and 1 CO2, requiring 4 O atoms or 2 O2 molecules.",
+      "modelMatches": true,
+      "visualFollowup": "Check labels and group spacing on rendered diagram.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-008",
+      "sourceRevisionHash": "3454fa427bef7486433c7b425b9525e8591e119c55d2857010fd74aeff140cdb",
+      "imageHash": "6adff33ce9f37a2ae64744b2c7738b175aa427bce2881f781caace0ca718f92d",
+      "counts": {
+        "C": 2,
+        "H": 0,
+        "O": 4,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "CO₂",
+      "reason": "Two groups each one C and two O, hence CO2 per molecule.",
+      "modelMatches": true,
+      "visualFollowup": "Atoms are grouped by proximity with tiny gaps and no connecting lines; ensure intended molecular grouping remains visually unambiguous on iPad.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-009",
+      "sourceRevisionHash": "19461d8cf686bc2d08a714a7d0e1fe7a611a088c7ec518edaf0e6620e424ecc5",
+      "imageHash": "7878cf71810bcb85713c94deaaca841a8aaca74b952d5b28b3a70798175c2b77",
+      "counts": {
+        "C": 4,
+        "H": 0,
+        "O": 6,
+        "N": 0
+      },
+      "before": {
+        "C": 2,
+        "H": 0,
+        "O": 4,
+        "N": 0
+      },
+      "after": {
+        "C": 2,
+        "H": 0,
+        "O": 2,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "O",
+      "reason": "Before C2 O4; after C2 O2; only oxygen not conserved.",
+      "modelMatches": true,
+      "visualFollowup": "Check labels and group spacing on rendered diagram.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-010",
+      "sourceRevisionHash": "6684316b99e2fe5dee8349f7b0dd2b93a659929fb3448bfba97c02958d3a955d",
+      "imageHash": "b15ef56ac09f0526180187ae4d595cc7f7b60c45691e8bc61ce0ef9a31e2e50f",
+      "counts": {
+        "C": 0,
+        "H": 10,
+        "O": 4,
+        "N": 0
+      },
+      "before": {
+        "C": 0,
+        "H": 6,
+        "O": 2,
+        "N": 0
+      },
+      "after": {
+        "C": 0,
+        "H": 4,
+        "O": 2,
+        "N": 0
+      },
+      "independentlyComputedAnswer": "1",
+      "reason": "Before H6 O2; after H4 O2; add one H2.",
+      "modelMatches": true,
+      "visualFollowup": "Atoms are grouped by proximity with tiny gaps and no connecting lines; ensure intended molecular grouping remains visually unambiguous on iPad.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-011",
+      "sourceRevisionHash": "c4a389e44218d71850234f547105e81a4c6020e04f8c7dfd2ad70e36462d233d",
+      "imageHash": "910f491757a9a0c392d4d55e00f168f9be4fc8bb50b45b65a4b76cf96387ec4e",
+      "counts": {
+        "C": 0,
+        "H": 6,
+        "O": 0,
+        "N": 2
+      },
+      "independentlyComputedAnswer": "1:3",
+      "reason": "Two groups each N1 H3, total N2 H6, simplify to 1:3.",
+      "modelMatches": true,
+      "visualFollowup": "Atoms are grouped by proximity with tiny gaps and no connecting lines; ensure intended molecular grouping remains visually unambiguous on iPad.",
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    }
+  ]
+}
