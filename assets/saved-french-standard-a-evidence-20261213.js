@@ -60,7 +60,7 @@ function draftMatches(key,d,day){
 }
 export async function checkSavedFrenchRepairEvidence({day,local,session,indexedDB,readStore=readFrenchRepairStore}={}){
  try{
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(day||'')||new Date(day+'T12:00:00Z').toISOString().slice(0,10)!==day)throw Error('Invalid date');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day||'')||new Date(day+'T12:00:00Z').toISOString().slice(0,10)!==day)throw Error('Invalid date');
   if(!local||!session||!indexedDB)throw Error('Storage unavailable');
   const capture=()=>({
     journal:list(json(local,'lux-marked-answer-fallback-v1',[]),'answer fallback'),
