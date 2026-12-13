@@ -291,6 +291,15 @@ async function verifyStandardRotation(browser,events){
        assert.equal(await french.count(),0,'V3 Recovery must not invent a French Vocab assignment');
        await page.getByRole('button',{name:'Close Recovery and return to RPG home'}).tap();
        await page.locator('.rpg-modal-dimmer-live').waitFor({state:'detached'});
+       // Both visible Recovery entrypoints must work with a genuine touch.
+       // Do not retry an unsuccessful first tap or use an injected DOM click.
+       const orb=page.locator('.rpg-orbs-live button[data-lux-open-recovery]');
+       await orb.tap();
+       await panel.locator('select').selectOption(days[0]);
+       await page.waitForTimeout(450);
+       assert.equal(await panel.locator('select').isVisible(),true,'opening touch must not immediately dismiss Recovery');
+       await page.getByRole('button',{name:'Close Recovery and return to RPG home'}).tap();
+       await page.locator('.rpg-modal-dimmer-live').waitFor({state:'detached'});
      }
      const tasks=await page.evaluate(()=>window.__luxStore.getState().daily);
      assert.equal(tasks.reduce((sum,t)=>sum+t.target,0),175);
