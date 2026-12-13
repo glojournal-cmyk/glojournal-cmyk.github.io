@@ -557,3 +557,17 @@ test('non-quota failure does not remove backups or rerun allocation',async()=>{
  const failure={eligible:false,reason:'vocab-plan-write-failed'};
  assert.equal(await retryV3VocabPlanWrite(()=>failure,async fn=>fn(),()=>assert.fail('must not reclaim')),failure);
 });
+
+import {prepareMathsRecovery,MATHS_RECOVERY_KEY} from '../assets/math-study/higher-recovery-20261206.js';
+import {assignment,releaseForDay} from '../assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
+test('historical Maths Recovery quota failure retries a fresh verified plan without changing historical credit',async()=>{
+ const date='2026-12-11',today='2026-12-13',pins=assignment(date);
+ const task={id:'maths-daily',dailyV3:true,planDate:date,assignedSubject:'maths',assignedYear:9,target:10,progress:0,done:false,href:'/study/maths/higher-practice/?daily=1',approvedQuestionIds:pins.map(q=>q[0]),approvedCorrectOptionByQuestion:Object.fromEntries(pins)};
+ const state={today,dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],xp:7902,mp:40};
+ const before=JSON.stringify(state),data=new Map();let attempts=0,locked=false,reclaimed=false;
+ const storage={getItem:k=>data.get(k)??null,setItem(k,v){assert.equal(k,MATHS_RECOVERY_KEY);assert.equal(locked,true);attempts++;if(!reclaimed){const e=new Error('quota');e.name='QuotaExceededError';throw e;}data.set(k,v);}};
+ const input={state,date,today,storage,now:today+'T12:00:00Z'};
+ const lock=async fn=>{assert.equal(locked,false);locked=true;try{return await fn()}finally{locked=false}};
+ const result=await retryV3VocabPlanWrite(()=>prepareMathsRecovery(input),lock,async()=>{assert.equal(locked,false);reclaimed=true;return 1});
+ assert.equal(result.eligible,true,JSON.stringify(result));assert.equal(attempts,2);assert.equal(JSON.stringify(state),before);assert.ok(data.has(MATHS_RECOVERY_KEY));
+});
