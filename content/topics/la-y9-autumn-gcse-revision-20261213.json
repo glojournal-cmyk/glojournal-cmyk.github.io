@@ -1,0 +1,2132 @@
+{
+  "subject": "latin",
+  "year": 9,
+  "topicId": "la-y9-autumn-gcse-revision-20261213",
+  "title": "Autumn · Latin passage skills and classroom story recall",
+  "status": "enabled",
+  "questions": [
+    {
+      "id": "LA-Y9-AUT26-R1-002",
+      "conceptId": "LA-Y9-AUT26-R1-C002",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "comprehension",
+      "passageId": "P1",
+      "passageTitle": "A messenger at the villa",
+      "lineReference": 2,
+      "prompt": "A messenger at the villa\n1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae lēgit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n(Selected macrons distinguish perfect-tense forms.)\n\nWhat did the messenger give to the master?",
+      "stimulus": {
+        "text": "1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae lēgit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n(Selected macrons distinguish perfect-tense forms.)"
+      },
+      "modelAnswer": "A letter.",
+      "markPoints": [
+        "a letter"
+      ],
+      "variants": "a letter;letter;the letter",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Type your answer independently."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "a letter",
+          "letter",
+          "the letter"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "A letter.",
+        "steps": [
+          "Epistulam is the accusative object of dedit: the messenger gave a letter to the master."
+        ],
+        "remember": "A letter."
+      },
+      "dailyCandidate": true,
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "dedit perfect, epistulam accusative object; article choice immaterial.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "A letter.",
+          "changes": [
+            "Disambiguate perfect lēgit or vēnit consistently across passage; selected macrons are printed, not required in answers."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "P1",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "options": null,
+      "difficulty": 2
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-011",
+      "conceptId": "LA-Y9-AUT26-R1-C011",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "comprehension",
+      "passageId": "P2",
+      "passageTitle": "The sailors and the island",
+      "lineReference": 2,
+      "prompt": "The sailors and the island\n1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant.\n\nWhat was the sailors’ problem in line 2?",
+      "stimulus": {
+        "text": "1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant."
+      },
+      "modelAnswer": "They could not sail to land.",
+      "markPoints": [
+        "could not sail",
+        "to land"
+      ],
+      "variants": "they could not sail to land;they couldn't sail to land;they were unable to sail to land;unable to sail to land;they could not sail to the land;they couldn't sail to the land;they were unable to sail to the land;they could not sail to shore;they couldn't sail to shore;they were unable to sail to shore;could not sail to land;could not sail to shore;they couldn't sail to the shore;they could not sail to the shore;they were unable to sail to the shore;they were unable to sail to the coast;they could not sail to the coast",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Type your answer independently."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "they could not sail to land",
+          "they couldn't sail to land",
+          "they were unable to sail to land",
+          "unable to sail to land",
+          "they could not sail to the land",
+          "they couldn't sail to the land",
+          "they were unable to sail to the land",
+          "they could not sail to shore",
+          "they couldn't sail to shore",
+          "they were unable to sail to shore",
+          "could not sail to land",
+          "could not sail to shore",
+          "they couldn't sail to the shore",
+          "they could not sail to the shore",
+          "they were unable to sail to the shore",
+          "they were unable to sail to the coast",
+          "they could not sail to the coast"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "They could not sail to land.",
+        "steps": [
+          "Non poterant expresses inability; navigare ad terram means to sail to land or shore."
+        ],
+        "remember": "They could not sail to land."
+      },
+      "dailyCandidate": true,
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "poterant imperfect third plural; negative scope is essential; terra also land/shore here.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "They could not sail to land.",
+          "changes": [
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "P2",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "options": null,
+      "difficulty": 2
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-024",
+      "conceptId": "LA-Y9-AUT26-R1-C024",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "grammar_in_context",
+      "passageId": "P3",
+      "passageTitle": "A plan for the town",
+      "lineReference": 1,
+      "prompt": "A plan for the town\n1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat.\n\nGive the tense of currebat and its subject in line 1. Answer with the tense and the Latin subject.",
+      "stimulus": {
+        "text": "1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat."
+      },
+      "modelAnswer": "Imperfect; nuntius.",
+      "markPoints": [
+        "imperfect",
+        "nuntius"
+      ],
+      "variants": "imperfect nuntius;nuntius imperfect;imperfect tense nuntius;nuntius imperfect tense;imperfect; nuntius;nuntius; imperfect",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Type your answer independently."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "imperfect nuntius",
+          "nuntius imperfect",
+          "imperfect tense nuntius",
+          "nuntius imperfect tense",
+          "imperfect; nuntius",
+          "nuntius; imperfect"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Imperfect; nuntius.",
+        "steps": [
+          "Currebat has the imperfect ending -bat; nuntius is the nominative subject of that verb."
+        ],
+        "remember": "Imperfect; nuntius."
+      },
+      "dailyCandidate": true,
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "currebat imperfect; nuntius subject; prompt specifies Latin answer.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Imperfect; nuntius.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "P3",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "options": null,
+      "difficulty": 2
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-032",
+      "conceptId": "LA-Y9-AUT26-R1-C032",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "comprehension",
+      "passageId": "P4",
+      "passageTitle": "The book and the lesson",
+      "lineReference": 2,
+      "prompt": "The book and the lesson\n1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri lēgit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba lēgit. puella nunc laeta erat et librum amabat.\n(Selected macrons distinguish perfect-tense forms.)\n\nWhat was the girl unable to do?",
+      "stimulus": {
+        "text": "1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri lēgit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba lēgit. puella nunc laeta erat et librum amabat.\n(Selected macrons distinguish perfect-tense forms.)"
+      },
+      "modelAnswer": "Read the words of the book.",
+      "markPoints": [
+        "read",
+        "words of the book"
+      ],
+      "variants": "read the words of the book;to read the words of the book;read the book's words;to read the book's words;she could not read the words of the book;read the words in the book;read the words from the book;to read the words in the book;reading the words of the book;read the words written in the book",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Type your answer independently."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "read the words of the book",
+          "to read the words of the book",
+          "read the book's words",
+          "to read the book's words",
+          "she could not read the words of the book",
+          "read the words in the book",
+          "read the words from the book",
+          "to read the words in the book",
+          "reading the words of the book",
+          "read the words written in the book"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Read the words of the book.",
+        "steps": [
+          "Non poterat legere means could not read; verba libri means the words of the book."
+        ],
+        "remember": "Read the words of the book."
+      },
+      "dailyCandidate": true,
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "non poterat + legere; verba libri object with possessive genitive; meaning rather than exact wording.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Read the words of the book.",
+          "changes": [
+            "Disambiguate perfect lēgit or vēnit consistently across passage; selected macrons are printed, not required in answers.",
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "P4",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "options": null,
+      "difficulty": 2
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-044",
+      "conceptId": "LA-Y9-AUT26-R1-C044",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "grammar_in_context",
+      "passageId": "P5",
+      "passageTitle": "The gift for the goddess",
+      "lineReference": 1,
+      "prompt": "The gift for the goddess\n1. domina ancillas ad templum misit. ancillae dona portabant.\n2. templum pulchrum erat. ancillae laetae erant.\n3. ancillae dona in templo paraverunt. dominam diu quaerebant.\n4. deinde domina ad templum vēnit. “ancillae, venite!” clamavit.\n5. ancillae cum domina per forum ambulaverunt. cena in villa erat.\n(Selected macrons distinguish perfect-tense forms.)\n\nGive the case and number of ancillas.",
+      "stimulus": {
+        "text": "1. domina ancillas ad templum misit. ancillae dona portabant.\n2. templum pulchrum erat. ancillae laetae erant.\n3. ancillae dona in templo paraverunt. dominam diu quaerebant.\n4. deinde domina ad templum vēnit. “ancillae, venite!” clamavit.\n5. ancillae cum domina per forum ambulaverunt. cena in villa erat.\n(Selected macrons distinguish perfect-tense forms.)"
+      },
+      "modelAnswer": "Accusative plural.",
+      "markPoints": [
+        "accusative",
+        "plural"
+      ],
+      "variants": "accusative plural;plural accusative;accusative case plural;accusative plural feminine;feminine accusative plural",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Type your answer independently."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "accusative plural",
+          "plural accusative",
+          "accusative case plural",
+          "accusative plural feminine",
+          "feminine accusative plural"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Accusative plural.",
+        "steps": [
+          "Ancillas ends in -as, the first-declension accusative plural, and is the object of misit."
+        ],
+        "remember": "Accusative plural."
+      },
+      "dailyCandidate": true,
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ancillas first-declension accusative plural object.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Accusative plural.",
+          "changes": [
+            "Disambiguate perfect lēgit or vēnit consistently across passage; selected macrons are printed, not required in answers."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "P5",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "options": null,
+      "difficulty": 2
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-054",
+      "conceptId": "LA-Y9-AUT26-R1-C054",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "grammar_in_context",
+      "passageId": "P6",
+      "passageTitle": "A danger at the gate",
+      "lineReference": 2,
+      "prompt": "A danger at the gate\n1. pueri circum portam ambulabant. servus portam custodiebat.\n2. subito viri irati ad portam cucurrerunt. servi periculum viderunt.\n3. “pueri, discedite!” servus clamavit. pueri ad villam festinaverunt.\n4. dominus in villa erat. pueri auxilium domini quaerebant.\n5. dominus servos vocavit. servi ad portam currere poterant.\n\nWhat is the case, gender and number of irati in line 2?",
+      "stimulus": {
+        "text": "1. pueri circum portam ambulabant. servus portam custodiebat.\n2. subito viri irati ad portam cucurrerunt. servi periculum viderunt.\n3. “pueri, discedite!” servus clamavit. pueri ad villam festinaverunt.\n4. dominus in villa erat. pueri auxilium domini quaerebant.\n5. dominus servos vocavit. servi ad portam currere poterant."
+      },
+      "modelAnswer": "Nominative masculine plural.",
+      "markPoints": [
+        "nominative",
+        "masculine",
+        "plural"
+      ],
+      "variants": "nominative masculine plural;masculine nominative plural;plural masculine nominative;nominative plural masculine;masculine plural nominative;plural nominative masculine",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Type your answer independently."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "nominative masculine plural",
+          "masculine nominative plural",
+          "plural masculine nominative",
+          "nominative plural masculine",
+          "masculine plural nominative",
+          "plural nominative masculine"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Nominative masculine plural.",
+        "steps": [
+          "Irati agrees with viri, the nominative masculine plural subject of cucurrerunt."
+        ],
+        "remember": "Nominative masculine plural."
+      },
+      "dailyCandidate": true,
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "irati nominative masculine plural in context; all metadata orders permissible.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Nominative masculine plural.",
+          "changes": [
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "additionalPass": {
+          "date": "2026-12-13",
+          "finding": "Accept additional grammatically correct answers including correct extra person information or reordered requested categories.",
+          "releaseAuthorized": false
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "P6",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "options": null,
+      "difficulty": 2
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-061",
+      "conceptId": "LA-Y9-AUT26-R1-C061",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C1",
+      "prompt": "In the teacher’s Trojan Horse story (Exercise 2.36), who killed Hector?",
+      "stimulus": {},
+      "modelAnswer": "Achilles.",
+      "markPoints": [
+        "Achilles"
+      ],
+      "variants": "Achilles",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Achilles"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Achilles.",
+        "steps": [
+          "Achilles Hectorem necavit: Achilles killed Hector in the classroom account."
+        ],
+        "remember": "Achilles."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Directly supported by Achilles Hectorem necavit in teacher slide. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Achilles.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "Achilles Hectorem necavit",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-hector",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-062",
+      "conceptId": "LA-Y9-AUT26-R1-C062",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C1",
+      "prompt": "At the start of the teacher’s Trojan Horse story, what had the Greeks not yet achieved?",
+      "stimulus": {},
+      "modelAnswer": "Victory.",
+      "markPoints": [
+        "victory"
+      ],
+      "variants": "victory;a victory;winning the war;a win;they had not won the war;the victory;victory in the war;they had not yet won the war",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "victory",
+          "a victory",
+          "winning the war",
+          "a win",
+          "they had not won the war",
+          "the victory",
+          "victory in the war",
+          "they had not yet won the war"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Victory.",
+        "steps": [
+          "Graeci victoriam non habebant: the Greeks had not achieved victory."
+        ],
+        "remember": "Victory."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Directly supported by Graeci victoriam non habebant; overlaps 068. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Victory.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "Graeci victoriam non habebant",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-victory",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-063",
+      "conceptId": "LA-Y9-AUT26-R1-C063",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C1",
+      "prompt": "Who devised the horse plan?",
+      "stimulus": {},
+      "modelAnswer": "Ulixes (Odysseus).",
+      "markPoints": [
+        "Ulixes"
+      ],
+      "variants": "Ulixes;Odysseus;Ulysses",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Ulixes",
+          "Odysseus",
+          "Ulysses"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Ulixes (Odysseus).",
+        "steps": [
+          "Ulixes consilium cepit: Ulixes devised the plan. Odysseus and Ulysses are equivalent names."
+        ],
+        "remember": "Ulixes (Odysseus)."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Ulixes consilium cepit; standard equivalent names accepted. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Ulixes / Odysseus / Ulysses.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "Ulixes ... consilium cepit",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-planner",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-065",
+      "conceptId": "LA-Y9-AUT26-R1-C065",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C1",
+      "prompt": "What did the Trojans think the horse was intended to be?",
+      "stimulus": {},
+      "modelAnswer": "A gift for the gods.",
+      "markPoints": [
+        "gift for gods"
+      ],
+      "variants": "a gift for the gods;a gift to the gods;an offering to the gods;an offering for the gods;a present for the gods;a present to the gods;an offering for the deities;a gift to the deities;a gift for the deities;an offering to the deities",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "a gift for the gods",
+          "a gift to the gods",
+          "an offering to the gods",
+          "an offering for the gods",
+          "a present for the gods",
+          "a present to the gods",
+          "an offering for the deities",
+          "a gift to the deities",
+          "a gift for the deities",
+          "an offering to the deities"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "A gift for the gods.",
+        "steps": [
+          "Equus donum deis est: the Trojans believed the horse was a gift for the gods."
+        ],
+        "remember": "A gift for the gods."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "equus donum deis est; gift/present/offering synonymous. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "A gift for the gods.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "equus donum deis est",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-gift",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-066",
+      "conceptId": "LA-Y9-AUT26-R1-C066",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C1",
+      "prompt": "Where did the Trojans take the horse?",
+      "stimulus": {},
+      "modelAnswer": "Into Troy/within their city walls.",
+      "markPoints": [
+        "inside city"
+      ],
+      "variants": "into Troy;into the city;inside Troy;inside the city;within their city walls;inside the city walls;within the walls of Troy;into the walls of Troy;within the city walls;within the city;inside the walls of Troy;into their city;inside their city;within the walls of the city",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "into Troy",
+          "into the city",
+          "inside Troy",
+          "inside the city",
+          "within their city walls",
+          "inside the city walls",
+          "within the walls of Troy",
+          "into the walls of Troy",
+          "within the city walls",
+          "within the city",
+          "inside the walls of Troy",
+          "into their city",
+          "inside their city",
+          "within the walls of the city"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Into Troy/within their city walls.",
+        "steps": [
+          "In muros Troiae indicates movement inside the walls of Troy."
+        ],
+        "remember": "Into Troy/within their city walls."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "equum in muros Troiae trahebant; accept inside city/within walls. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Inside the walls of Troy.",
+          "changes": [
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "equum in muros Troiae trahebant",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-location",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-072",
+      "conceptId": "LA-Y9-AUT26-R1-C072",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C2",
+      "prompt": "When, according to the Extension passage, did the hidden Greeks come out of the horse?",
+      "stimulus": {},
+      "modelAnswer": "At midnight.",
+      "markPoints": [
+        "midnight"
+      ],
+      "variants": "midnight;at midnight;in the middle of the night;the middle of the night;at the middle of the night",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "midnight",
+          "at midnight",
+          "in the middle of the night",
+          "the middle of the night",
+          "at the middle of the night"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "At midnight.",
+        "steps": [
+          "Media nocte means at midnight, or in the middle of the night."
+        ],
+        "remember": "At midnight."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "media nocte; midnight/middle of night.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher-supplied Extension included in Daily scope by parent instruction 2026-12-13; completion not independently verified",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "In the middle of the night / at midnight.",
+          "changes": [
+            "Stem now matches the required answer and classroom evidence.",
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "media nocte",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-midnight",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-073",
+      "conceptId": "LA-Y9-AUT26-R1-C073",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C2",
+      "prompt": "What were the Trojans doing when the Greeks emerged?",
+      "stimulus": {},
+      "modelAnswer": "Sleeping.",
+      "markPoints": [
+        "sleeping"
+      ],
+      "variants": "sleeping;asleep;they were sleeping;they were asleep;they slept;they were fast asleep;the Trojans were asleep;the Trojans were sleeping;the Trojans slept",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "sleeping",
+          "asleep",
+          "they were sleeping",
+          "they were asleep",
+          "they slept",
+          "they were fast asleep",
+          "the Trojans were asleep",
+          "the Trojans were sleeping",
+          "the Trojans slept"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Sleeping.",
+        "steps": [
+          "Dum Troiani dormiunt means while the Trojans are sleeping."
+        ],
+        "remember": "Sleeping."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "dum Troiani dormiunt; sleeping.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher-supplied Extension included in Daily scope by parent instruction 2026-12-13; completion not independently verified",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Sleeping.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "dum Troiani dormiunt",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-sleep",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-074",
+      "conceptId": "LA-Y9-AUT26-R1-C074",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C2",
+      "prompt": "What action allowed the other Greeks into the city?",
+      "stimulus": {},
+      "modelAnswer": "The hidden soldiers opened the gates.",
+      "markPoints": [
+        "opened gates"
+      ],
+      "variants": "they opened the gates;opened the gates;opening the gates;the hidden soldiers opened the gates;the Greeks opened the gates;opened the city gates;they opened the city gates;opening the city gates;the hidden Greeks opened the gates;the soldiers opened the city gates;they opened the gates of Troy",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "they opened the gates",
+          "opened the gates",
+          "opening the gates",
+          "the hidden soldiers opened the gates",
+          "the Greeks opened the gates",
+          "opened the city gates",
+          "they opened the city gates",
+          "opening the city gates",
+          "the hidden Greeks opened the gates",
+          "the soldiers opened the city gates",
+          "they opened the gates of Troy"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "The hidden soldiers opened the gates.",
+        "steps": [
+          "Portas aperierunt means they opened the gates, allowing the other Greeks to enter."
+        ],
+        "remember": "The hidden soldiers opened the gates."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "portas aperierunt directly explains other Greeks' entrance; overlap group 075/079.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher-supplied Extension included in Daily scope by parent instruction 2026-12-13; completion not independently verified",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "They opened the gates.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "portas aperierunt",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-gates",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-076",
+      "conceptId": "LA-Y9-AUT26-R1-C076",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C2",
+      "prompt": "Which side won the war in the teacher’s Trojan Horse account?",
+      "stimulus": {},
+      "modelAnswer": "The Greeks.",
+      "markPoints": [
+        "Greeks"
+      ],
+      "variants": "Greeks;the Greeks;Greek side;the Greek side;the Greek army;Greek army;the Greek forces",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Greeks",
+          "the Greeks",
+          "Greek side",
+          "the Greek side",
+          "the Greek army",
+          "Greek army",
+          "the Greek forces"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "The Greeks.",
+        "steps": [
+          "Graeci victoriam habuerunt: the Greeks gained victory in the teacher's account."
+        ],
+        "remember": "The Greeks."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Graeci victoriam habuerunt; Greeks won in classroom narrative.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher-supplied Extension included in Daily scope by parent instruction 2026-12-13; completion not independently verified",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "The Greeks.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "Graeci victoriam habuerunt",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-outcome",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-077",
+      "conceptId": "LA-Y9-AUT26-R1-C077",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C2",
+      "prompt": "Which named Trojan escaped with his family in the teacher’s account?",
+      "stimulus": {},
+      "modelAnswer": "Aeneas.",
+      "markPoints": [
+        "Aeneas"
+      ],
+      "variants": "Aeneas",
+      "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Aeneas"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Aeneas.",
+        "steps": [
+          "Aeneas escaped from Troy with his family in the classroom story."
+        ],
+        "remember": "Aeneas."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "unus vir, Aeneas, cum familia et deis Troiae effugit; ask named Trojan, not claim only historical survivor.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher-supplied Extension included in Daily scope by parent instruction 2026-12-13; completion not independently verified",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Aeneas.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Ex 2.36 and Extension)",
+          "evidence": "Aeneas ... effugit",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "horse-escape",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-081",
+      "conceptId": "LA-Y9-AUT26-R1-C081",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "According to the classroom Aeneas recap, Aeneas is considered the ancestor of which people?",
+      "stimulus": {},
+      "modelAnswer": "The Roman people.",
+      "markPoints": [
+        "The Roman people."
+      ],
+      "variants": "the Roman people;Roman people;the Romans;Romans",
+      "source": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "the Roman people",
+          "Roman people",
+          "the Romans",
+          "Romans"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "The Roman people.",
+        "steps": [
+          "The classroom recap identifies Aeneas as the ancestor of the Roman people."
+        ],
+        "remember": "The Roman people."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+        "note": "Original teacher recap retrieved; replacement is distinct factual recall, not inferred from Aeneid passage.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "The Roman people.",
+          "changes": [
+            "Resolved former source hold using original teacher recap; narrowed or replaced overlapping ancestry question."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap",
+          "evidence": "Aeneas is considered the ancestor of the Roman people",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "aeneas-roman-ancestry",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-082",
+      "conceptId": "LA-Y9-AUT26-R1-C082",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "According to the classroom recap, which son of Aeneas founded Alba Longa?",
+      "stimulus": {},
+      "modelAnswer": "Ascanius (Iulus).",
+      "markPoints": [
+        "Ascanius (Iulus)."
+      ],
+      "variants": "Ascanius;Iulus;Julus;Ascanius Iulus",
+      "source": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Ascanius",
+          "Iulus",
+          "Julus",
+          "Ascanius Iulus"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Ascanius (Iulus).",
+        "steps": [
+          "The classroom recap names Ascanius, also called Iulus, as founder of Alba Longa."
+        ],
+        "remember": "Ascanius (Iulus)."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+        "note": "Original teacher recap retrieved; replacement is distinct factual recall, not inferred from Aeneid passage.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Ascanius / Iulus.",
+          "changes": [
+            "Resolved former source hold using original teacher recap; narrowed or replaced overlapping ancestry question."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap",
+          "evidence": "His son, Ascanius (Iulus), founded the city of Alba Longa",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "ascanius-alba-longa",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-083",
+      "conceptId": "LA-Y9-AUT26-R1-C083",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, what was Aeneas doing in Thrace before the omen?",
+      "stimulus": {},
+      "modelAnswer": "Building new walls.",
+      "markPoints": [
+        "building new walls"
+      ],
+      "variants": "building new walls;he was building new walls;he was constructing new walls;constructing new walls;building the new walls;constructing the new walls;he was building the new walls",
+      "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "building new walls",
+          "he was building new walls",
+          "he was constructing new walls",
+          "constructing new walls",
+          "building the new walls",
+          "constructing the new walls",
+          "he was building the new walls"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Building new walls.",
+        "steps": [
+          "Novos muros aedificabat describes Aeneas building new walls in Thrace."
+        ],
+        "remember": "Building new walls."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "in Thracia Aeneas novos muros aedificabat; imperfect action. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Building new walls.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "evidence": "in Thracia Aeneas novos muros aedificabat",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "thrace-walls",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-084",
+      "conceptId": "LA-Y9-AUT26-R1-C084",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, what disturbing physical sign occurred in Thrace?",
+      "stimulus": {},
+      "modelAnswer": "Blood fell from the trees.",
+      "markPoints": [
+        "blood fell from trees"
+      ],
+      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees;blood dropped from the trees;blood fell out of the trees;blood came down from the trees;blood dropped from trees",
+      "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "blood fell from the trees",
+          "blood fell from trees",
+          "blood was falling from the trees",
+          "blood dropped from the trees",
+          "blood fell out of the trees",
+          "blood came down from the trees",
+          "blood dropped from trees"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Blood fell from the trees.",
+        "steps": [
+          "Sanguis de arboribus cecidit means blood fell from the trees."
+        ],
+        "remember": "Blood fell from the trees."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "sanguis de arboribus cecidit; source detail; culture question need not enforce tense rigidly. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Blood fell from the trees.",
+          "changes": [
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "evidence": "sanguis de arboribus cecidit",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "thrace-omen",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-085",
+      "conceptId": "LA-Y9-AUT26-R1-C085",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, whose voice did Aeneas hear?",
+      "stimulus": {},
+      "modelAnswer": "His dead friend Polydorus.",
+      "markPoints": [
+        "Polydorus"
+      ],
+      "variants": "Polydorus;his dead friend Polydorus;the voice of Polydorus;his friend Polydorus;his dead friend, Polydorus;his deceased friend Polydorus;the voice of his dead friend Polydorus",
+      "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Polydorus",
+          "his dead friend Polydorus",
+          "the voice of Polydorus",
+          "his friend Polydorus",
+          "his dead friend, Polydorus",
+          "his deceased friend Polydorus",
+          "the voice of his dead friend Polydorus"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "His dead friend Polydorus.",
+        "steps": [
+          "Vocem amici mortui, Polydori identifies the voice as that of his dead friend Polydorus."
+        ],
+        "remember": "His dead friend Polydorus."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "vocem amici mortui, Polydori, audivit; name required. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Polydorus.",
+          "changes": [
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "evidence": "vocem amici mortui, Polydori, audivit",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "thrace-voice",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-088",
+      "conceptId": "LA-Y9-AUT26-R1-C088",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, what did Aeneas give the gods on Delos?",
+      "stimulus": {},
+      "modelAnswer": "Gifts/offerings.",
+      "markPoints": [
+        "gifts"
+      ],
+      "variants": "gifts;offerings;presents;gifts to the gods;offerings to the gods;presents to the gods;gifts for the gods;offerings for the gods",
+      "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "gifts",
+          "offerings",
+          "presents",
+          "gifts to the gods",
+          "offerings to the gods",
+          "presents to the gods",
+          "gifts for the gods",
+          "offerings for the gods"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Gifts/offerings.",
+        "steps": [
+          "Dona deis dedit means he gave gifts or offerings to the gods."
+        ],
+        "remember": "Gifts/offerings."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "in templo Aeneas dona deis dedit; gifts/offerings. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Gifts / offerings.",
+          "changes": [],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "evidence": "in templo Aeneas dona deis dedit",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "delos-gifts",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-089",
+      "conceptId": "LA-Y9-AUT26-R1-C089",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "In the classroom passage ‘The Journey Begins (Part II)’, which island did Aeneas’s father THINK the gods meant by 'ancient mother'?",
+      "stimulus": {},
+      "modelAnswer": "Crete — this was his interpretation, not confirmation that it was their true destination.",
+      "markPoints": [
+        "Crete"
+      ],
+      "variants": "Crete;he thought it meant Crete;he believed it referred to Crete;the island of Crete;Crete was his interpretation;the island Crete",
+      "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Crete",
+          "he thought it meant Crete",
+          "he believed it referred to Crete",
+          "the island of Crete",
+          "Crete was his interpretation",
+          "the island Crete"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Crete — this was his interpretation, not confirmation that it was their true destination.",
+        "steps": [
+          "Aeneas's father interpreted the ancient mother as Crete; this was his interpretation, not confirmation."
+        ],
+        "remember": "Crete — this was his interpretation, not confirmation that it was their true destination."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "Father identifies Crete as his interpretation; do not require belief that it actually was the correct destination. Standalone recall, not a substitute for authentic Latin translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Crete.",
+          "changes": [
+            "Review reasonable answer alternatives; retain precision."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "evidence": "pater Aeneae ... Creta ... mater antiqua Troianorum est",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "delos-crete",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+      "options": null,
+      "difficulty": 1
+    },
+    {
+      "id": "LA-Y9-AUT26-R1-090",
+      "conceptId": "LA-Y9-AUT26-R1-C090",
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "topic": "Autumn · Latin passage skills and classroom story recall",
+      "status": "enabled",
+      "formal": true,
+      "ordinary": true,
+      "dailyEligible": true,
+      "academicQA": "approved",
+      "kind": "culture",
+      "passageId": "C3",
+      "prompt": "According to the classroom recap, which goddess was Aeneas's main divine antagonist?",
+      "stimulus": {},
+      "modelAnswer": "Juno (Hera).",
+      "markPoints": [
+        "Juno (Hera)."
+      ],
+      "variants": "Juno;Hera;the goddess Juno;the goddess Hera",
+      "source": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+      "task": {
+        "label": "ANSWER",
+        "instruction": "Recall the classroom account."
+      },
+      "format": "typed_equivalent",
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "Juno",
+          "Hera",
+          "the goddess Juno",
+          "the goddess Hera"
+        ],
+        "normalization": {
+          "ignoreCase": true,
+          "ignoreExtraWhitespace": true,
+          "ignoreTerminalPunctuation": true,
+          "ignoreApostrophes": false
+        },
+        "optionalParentheticalAnnotations": false
+      },
+      "feedback": {
+        "short": "Juno (Hera).",
+        "steps": [
+          "The classroom recap identifies Juno (Hera) as Aeneas's main divine antagonist."
+        ],
+        "remember": "Juno (Hera)."
+      },
+      "dailyCandidate": true,
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+        "note": "Original teacher recap retrieved; replacement is distinct factual recall, not inferred from Aeneid passage.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "new revision requires rerun",
+        "crossBankConceptStatus": "partial comparison only",
+        "thirdPass": {
+          "date": "2026-12-13",
+          "method": "Re-solved from stem and passage/source before comparing keys within this turn; same AI, not external examiner",
+          "independentAnswer": "Juno / Hera.",
+          "changes": [
+            "Resolved former source hold using original teacher recap; narrowed or replaced overlapping ancestry question."
+          ],
+          "disposition": "content_checked_not_release",
+          "remaining": "Exact teacher Quizlet lists not directly available; full cross-bank semantic dedup and production marking/route gates remain."
+        },
+        "sourceRecheck20261213": {
+          "source": "Teacher Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap",
+          "evidence": "The goddess Juno (Hera) ... was his primary divine antagonist",
+          "decision": "Model answer supported by original teacher source; no release authorization."
+        },
+        "releaseScope": "Draft integration candidate only; no external examiner, no mastery certification."
+      },
+      "sessionFamily": "juno-antagonist",
+      "preview": false,
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "sourceRef": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+      "options": null,
+      "difficulty": 1
+    }
+  ],
+  "enabled": 24,
+  "preview": 0,
+  "disabled": 0,
+  "formats": {
+    "typed_equivalent": 24
+  },
+  "gated": false,
+  "source": {
+    "type": "teacher-supplied-class-material",
+    "title": "Autumn teacher revision guide and source-checked classroom stories; original passage practice"
+  },
+  "note": {
+    "title": "Autumn · Latin passage skills and classroom story recall",
+    "overview": "Six independent passage contexts and eighteen classroom story-recall items. Recall is not a translation assessment.",
+    "learningGoals": [
+      "Read the supplied Latin passage before answering.",
+      "Recall the teacher’s Trojan Horse (including Extension) and Aeneas content."
+    ],
+    "mustMemoriseRules": [
+      "Identify the actual subject and verb in context.",
+      "Read case endings and adjective agreement."
+    ],
+    "examples": []
+  },
+  "unitId": "latin-y9-u02",
+  "unitName": "Unit 2"
+}

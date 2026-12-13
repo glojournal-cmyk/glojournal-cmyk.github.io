@@ -4953,6 +4953,284 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
           "sourceRef": "Vocabulaire de la dictée (2).pptx, slide 34"
         }
       ]
+    },
+    {
+      "subject": "latin",
+      "year": 9,
+      "topicId": "la-y9-autumn-gcse-revision-20261213",
+      "title": "Autumn · Latin passage skills and classroom story recall",
+      "academicQA": "approved",
+      "taughtVerified": true,
+      "reviewedAt": "2026-12-13",
+      "reviewScope": "Draft native integration for 24 reviewed selected questions; one item per passage family; not external examiner or mastery approval",
+      "concepts": [
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C002",
+          "ids": [
+            "LA-Y9-AUT26-R1-002"
+          ],
+          "label": "A messenger at the villa\n1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae lēgit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n(Selected macrons distinguish perfect-tense forms.)\n\nWhat did the messenger give to the master?",
+          "expectedAnswer": "a letter",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+          "sessionFamily": "P1"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C011",
+          "ids": [
+            "LA-Y9-AUT26-R1-011"
+          ],
+          "label": "The sailors and the island\n1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant.\n\nWhat was the sailors’ problem in line 2?",
+          "expectedAnswer": "they could not sail to land",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+          "sessionFamily": "P2"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C024",
+          "ids": [
+            "LA-Y9-AUT26-R1-024"
+          ],
+          "label": "A plan for the town\n1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat.\n\nGive the tense of currebat and its subject in line 1. Answer with the tense and the Latin subject.",
+          "expectedAnswer": "imperfect nuntius",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+          "sessionFamily": "P3"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C032",
+          "ids": [
+            "LA-Y9-AUT26-R1-032"
+          ],
+          "label": "The book and the lesson\n1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri lēgit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba lēgit. puella nunc laeta erat et librum amabat.\n(Selected macrons distinguish perfect-tense forms.)\n\nWhat was the girl unable to do?",
+          "expectedAnswer": "read the words of the book",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+          "sessionFamily": "P4"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C044",
+          "ids": [
+            "LA-Y9-AUT26-R1-044"
+          ],
+          "label": "The gift for the goddess\n1. domina ancillas ad templum misit. ancillae dona portabant.\n2. templum pulchrum erat. ancillae laetae erant.\n3. ancillae dona in templo paraverunt. dominam diu quaerebant.\n4. deinde domina ad templum vēnit. “ancillae, venite!” clamavit.\n5. ancillae cum domina per forum ambulaverunt. cena in villa erat.\n(Selected macrons distinguish perfect-tense forms.)\n\nGive the case and number of ancillas.",
+          "expectedAnswer": "accusative plural",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+          "sessionFamily": "P5"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C054",
+          "ids": [
+            "LA-Y9-AUT26-R1-054"
+          ],
+          "label": "A danger at the gate\n1. pueri circum portam ambulabant. servus portam custodiebat.\n2. subito viri irati ad portam cucurrerunt. servi periculum viderunt.\n3. “pueri, discedite!” servus clamavit. pueri ad villam festinaverunt.\n4. dominus in villa erat. pueri auxilium domini quaerebant.\n5. dominus servos vocavit. servi ad portam currere poterant.\n\nWhat is the case, gender and number of irati in line 2?",
+          "expectedAnswer": "nominative masculine plural",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+          "sessionFamily": "P6"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C061",
+          "ids": [
+            "LA-Y9-AUT26-R1-061"
+          ],
+          "label": "In the teacher’s Trojan Horse story (Exercise 2.36), who killed Hector?",
+          "expectedAnswer": "Achilles",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-hector"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C062",
+          "ids": [
+            "LA-Y9-AUT26-R1-062"
+          ],
+          "label": "At the start of the teacher’s Trojan Horse story, what had the Greeks not yet achieved?",
+          "expectedAnswer": "victory",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-victory"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C063",
+          "ids": [
+            "LA-Y9-AUT26-R1-063"
+          ],
+          "label": "Who devised the horse plan?",
+          "expectedAnswer": "Ulixes",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-planner"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C065",
+          "ids": [
+            "LA-Y9-AUT26-R1-065"
+          ],
+          "label": "What did the Trojans think the horse was intended to be?",
+          "expectedAnswer": "a gift for the gods",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-gift"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C066",
+          "ids": [
+            "LA-Y9-AUT26-R1-066"
+          ],
+          "label": "Where did the Trojans take the horse?",
+          "expectedAnswer": "into Troy",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-location"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C072",
+          "ids": [
+            "LA-Y9-AUT26-R1-072"
+          ],
+          "label": "When, according to the Extension passage, did the hidden Greeks come out of the horse?",
+          "expectedAnswer": "midnight",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-midnight"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C073",
+          "ids": [
+            "LA-Y9-AUT26-R1-073"
+          ],
+          "label": "What were the Trojans doing when the Greeks emerged?",
+          "expectedAnswer": "sleeping",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-sleep"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C074",
+          "ids": [
+            "LA-Y9-AUT26-R1-074"
+          ],
+          "label": "What action allowed the other Greeks into the city?",
+          "expectedAnswer": "they opened the gates",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-gates"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C076",
+          "ids": [
+            "LA-Y9-AUT26-R1-076"
+          ],
+          "label": "Which side won the war in the teacher’s Trojan Horse account?",
+          "expectedAnswer": "Greeks",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-outcome"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C077",
+          "ids": [
+            "LA-Y9-AUT26-R1-077"
+          ],
+          "label": "Which named Trojan escaped with his family in the teacher’s account?",
+          "expectedAnswer": "Aeneas",
+          "format": "typed_equivalent",
+          "sourceRef": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
+          "sessionFamily": "horse-escape"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C081",
+          "ids": [
+            "LA-Y9-AUT26-R1-081"
+          ],
+          "label": "According to the classroom Aeneas recap, Aeneas is considered the ancestor of which people?",
+          "expectedAnswer": "the Roman people",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+          "sessionFamily": "aeneas-roman-ancestry"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C082",
+          "ids": [
+            "LA-Y9-AUT26-R1-082"
+          ],
+          "label": "According to the classroom recap, which son of Aeneas founded Alba Longa?",
+          "expectedAnswer": "Ascanius",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+          "sessionFamily": "ascanius-alba-longa"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C083",
+          "ids": [
+            "LA-Y9-AUT26-R1-083"
+          ],
+          "label": "In the classroom passage ‘The Journey Begins (Part II)’, what was Aeneas doing in Thrace before the omen?",
+          "expectedAnswer": "building new walls",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "sessionFamily": "thrace-walls"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C084",
+          "ids": [
+            "LA-Y9-AUT26-R1-084"
+          ],
+          "label": "In the classroom passage ‘The Journey Begins (Part II)’, what disturbing physical sign occurred in Thrace?",
+          "expectedAnswer": "blood fell from the trees",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "sessionFamily": "thrace-omen"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C085",
+          "ids": [
+            "LA-Y9-AUT26-R1-085"
+          ],
+          "label": "In the classroom passage ‘The Journey Begins (Part II)’, whose voice did Aeneas hear?",
+          "expectedAnswer": "Polydorus",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "sessionFamily": "thrace-voice"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C088",
+          "ids": [
+            "LA-Y9-AUT26-R1-088"
+          ],
+          "label": "In the classroom passage ‘The Journey Begins (Part II)’, what did Aeneas give the gods on Delos?",
+          "expectedAnswer": "gifts",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "sessionFamily": "delos-gifts"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C089",
+          "ids": [
+            "LA-Y9-AUT26-R1-089"
+          ],
+          "label": "In the classroom passage ‘The Journey Begins (Part II)’, which island did Aeneas’s father THINK the gods meant by 'ancient mother'?",
+          "expectedAnswer": "Crete",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher Revision before assessment 2026.pptx, The Journey Begins (Part II)",
+          "sessionFamily": "delos-crete"
+        },
+        {
+          "conceptId": "LA-Y9-AUT26-R1-C090",
+          "ids": [
+            "LA-Y9-AUT26-R1-090"
+          ],
+          "label": "According to the classroom recap, which goddess was Aeneas's main divine antagonist?",
+          "expectedAnswer": "Juno",
+          "format": "typed_equivalent",
+          "sourceRef": "Teacher: Consolidation of possum, cont. A&C, Vocab 3.II .pptx, Aeneas recap pp. 3–4 (retrieved original teacher slides).",
+          "sessionFamily": "juno-antagonist"
+        }
+      ],
+      "teacherSource": "TGS Y9 November 2026 revision guide; teacher Taylor Chapters 1–3 vocabulary booklet; COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and Extension); Consolidation of possum, cont. A&C, Vocab 3.II .pptx; Revision before assessment 2026.pptx (The Journey Begins Part II). Original unseen passages are author-written, not teacher quotations.",
+      "bankSourceSha": "2fe26458bedba0ee249aeb9d2d017d7d7897067f"
     }
   ],
   "academicQAStatus": "reviewed-selected-items-not-whole-bank"
