@@ -21,12 +21,13 @@ const wrong={
 51:['opening the gate','guarding the temple'],52:['happy','not angry'],53:['from the villa','to the temple'],54:['accusative masculine plural','nominative feminine plural','nominative masculine singular'],
 61:['Hector','Ulixes'],62:['a horse','Hector'],63:['Achilles','Aeneas'],65:['a gift from the gods','a gift for the Greeks'],66:['outside Troy','from Troy'],
 71:['outside the horse','in the temple'],72:['midday','at dawn'],73:['awake','fighting'],74:['closed the gates','destroyed the horse'],76:['Trojans','Romans'],77:['Achilles','Hector'],
+81:['the Greeks','the Trojans'],82:['Aeneas','Romulus','Anchises'],90:['Venus','Diana','Apollo'],
 83:['destroying new walls','building old walls'],84:['water fell from the trees','blood fell from the walls'],85:['Apollo','Diana'],86:['stay in Thrace','go to Thrace'],87:['Crete','Troy'],88:['money','a temple'],89:['Delos','Troy']
 };
 test('all 90 remain inactive and every short candidate has review evidence and adversarial examples',()=>{
  assert.equal(bank.questions.length,90);assert.equal(new Set(bank.questions.map(q=>q.id)).size,90);
  assert.equal(bank.releaseAuthorized,false);
- assert.equal(candidates.length,44);
+ assert.equal(candidates.length,47);
  assert.ok(bank.questions.every(q=>q.status==='disabled'&&q.formal===false&&q.dailyEligible===false));
  assert.ok(candidates.every(q=>q.format==='typed_equivalent'&&q.academicQA==='second_pass_content_checked'&&q.answer.optionalParentheticalAnnotations===false&&wrong[Number(q.id.slice(-3))]?.length));
  const extension=bank.questions.filter(q=>Number(q.id.slice(-3))>=71&&Number(q.id.slice(-3))<=80);
@@ -48,7 +49,7 @@ test('actual Daily marker and actual core normalization accept all declared shor
  assert.deepEqual(errors,[]);
 });
 test('no same passage family can be counted as independent same-session supply; source holds remain excluded',()=>{
- assert.equal(new Set(candidates.map(q=>q.sessionFamily)).size,24);
+ assert.equal(new Set(candidates.map(q=>q.sessionFamily)).size,27);
  assert.ok(candidates.every(q=>q.sessionFamily&&q.academicReview.sourceStatus==='checked'));
  const picked=[];const used=new Set();
  for(const q of candidates){if(used.has(q.sessionFamily))continue;used.add(q.sessionFamily);picked.push(q);if(picked.length===15)break}
