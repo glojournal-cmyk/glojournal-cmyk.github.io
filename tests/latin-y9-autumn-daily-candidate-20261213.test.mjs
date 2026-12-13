@@ -89,3 +89,32 @@ test('read-only exact-stem and ID audit across direct Latin banks, packed school
  assert.deepEqual(ids,[]);assert.deepEqual(hits,[]);
  // Exact stems only; thematic/semantic duplication still needs human review.
 });
+
+
+test('candidate semantic triage compares old answer targets and context tokens, without authorising credit',()=>{
+ const normal=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const skip=new Set('the a an of in on to and for with which what was were is are who did does give name state according teacher classroom passage latin english translate into answer how from it they their his her at by as be or'.split(' '));
+ const words=s=>new Set(normal(s).split(' ').filter(x=>x.length>2&&!skip.has(x)));
+ const relevant=(q,a)=>{const x=words(q),y=words(a);const shared=[...x].filter(w=>y.has(w));return {shared,similarity:shared.length/Math.max(1,Math.min(x.size,y.size))}};
+ const existing=[];
+ function walk(x,p){if(!x||typeof x!=='object')return;if(Array.isArray(x)){x.forEach(v=>walk(v,p));return}
+ if(typeof x.prompt==='string'&&(x.id||x.conceptId))existing.push({source:p,id:x.id||x.conceptId,stem:x.prompt,answers:x.answer?.accepted||x.acceptedAnswers||x.answer?.model||x.modelAnswer||[]});
+ Object.values(x).forEach(v=>walk(v,p))}
+ for(const f of fs.readdirSync('content/topics').filter(n=>/^la-.*\.json$/.test(n))){const p='content/topics/'+f;walk(JSON.parse(read(p)),p)}
+ walk(JSON.parse(read('assessment/banks/latin.json')),'assessment/banks/latin.json');
+ const chunks=Array.from({length:12},(_,i)=>'content/school-update-20260919/runtime-'+String(i).padStart(2,'0')+'.txt');
+ const packed=JSON.parse(zlib.gunzipSync(Buffer.from(chunks.map(p=>read(p).trim()).join(''),'base64')).toString('utf8'));
+ for(const t of packed.t.filter(t=>t.s==='latin'))for(const q of t.q)existing.push({source:t.id,id:q.i,stem:q.p,answers:q.a});
+ assert.ok(existing.length>414);
+ const list=x=>Array.isArray(x)?x.flatMap(list):typeof x==='string'?[x]:x&&typeof x==='object'?Object.values(x).flatMap(list):[];
+ const report=candidates.map(q=>{
+  const stem=q.prompt.split('\n\n').at(-1);
+  const keys=new Set(q.answer.accepted.map(normal));
+  const matches=existing.map(e=>{const a=list(e.answers);const exactAnswer=a.some(x=>keys.has(normal(x)));const score=relevant(stem,e.stem);return {...e,exactAnswer,...score}}).filter(e=>(e.exactAnswer&&e.shared.length>=1)||(e.shared.length>=2&&e.similarity>=0.6)).sort((a,b)=>Number(b.exactAnswer)-Number(a.exactAnswer)||b.similarity-a.similarity).slice(0,6).map(e=>({source:e.source,id:e.id,stem:e.stem,answerSample:list(e.answers).slice(0,3),exactAnswer:e.exactAnswer,shared:e.shared}));
+  return {id:q.id,sessionFamily:q.sessionFamily,prompt:stem,model:q.modelAnswer,matches};
+ });
+ console.log('LATIN_SEMANTIC_TRIAGE '+JSON.stringify({existing:existing.length,candidates:report.length,report}));
+ assert.equal(report.length,47);
+ // Retrieval of plausible matches is not a semantic sign-off. Each match must be adjudicated; no release flags change.
+ assert.equal(bank.releaseAuthorized,false);
+});
