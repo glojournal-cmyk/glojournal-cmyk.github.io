@@ -301,3 +301,15 @@ test('French transaction validates actual approved bank, rechecks evidence, pres
  assert.equal(changed.reason,'vault-committed-reconcile-required');
  assert.equal(changed.committed,true);assert.equal(live.daily[1].progress,13);assert.equal(writes,0);
 });
+
+import {isSavedFrenchLegacyRoute,FRENCH_LEGACY_HREF} from '../assets/saved-french-standard-a-entry-20261213.js';
+test('French saved route cannot bypass the repair entry through reordered query parameters',()=>{
+ const url=new URL(FRENCH_LEGACY_HREF,'https://example.invalid');
+ const reversed=new URLSearchParams([...url.searchParams].reverse());
+ assert.equal(isSavedFrenchLegacyRoute(url.pathname+'/',reversed.toString()),true);
+ assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search),true);
+ for(const suffix of ['&recover=2026-12-08','&v3slots=1','&v3recovery=1'])
+   assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search+suffix),false);
+ assert.equal(isSavedFrenchLegacyRoute('/study/latin/practise',url.search),false);
+ assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search.replace('year=8','year=9')),false);
+});
