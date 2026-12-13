@@ -351,3 +351,30 @@ test('fresh Mastery planner opt-in retains quotas, legacy default, issued receip
  const blocked=prepareMasteryDailyPracticeCandidate({state:{today:next},task:nextTask,day:next,heldLatinPilot:true,reservations:held});
  assert.equal(blocked.eligible,false);
 });
+
+import {masteryPracticeAcademicPatch} from '../assets/v3-mastery-practice-family-candidate-20261212.js';
+test('only an original verified 17/20 independent first assessment starts Day 2; no recovery or practice-only pass',()=>{
+ const topic='la-y8-core-verbs',questions=JSON.parse(fs.readFileSync('content/topics/'+topic+'.json','utf8')).questions;
+ const candidate=prepareMasteryDailyPracticeCandidate({state:{today:day},day,heldLatinPilot:true,reservations:{ready:true,ids:new Set(),concepts:new Set()},
+  task:{id:taskId,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:20,progress:0,done:false}});
+ assert.equal(candidate.eligible,true);
+ const task={...candidate.task,progress:17},prior={state:'practising',attempted:23,correct:15,masteryV2:{stage:'learning',attempts:[]}};
+ const journal=candidate.slots.map((q,i)=>({at:day+'T12:00:00Z',day,dailyTaskId:taskId,mode:'mastery',attemptId:['v3-daily-slot',day,taskId,q.slotId].join(':'),questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,format:'typed_exact',assisted:false,hintUsed:false,scaffolded:false,correct:i<17}));
+ const state={today:day,daily:[task],dailyLog:{[day]:{date:day,tasks:[structuredClone(task)]}},topicStats:{[topic]:prior,other:{state:'mastered'}},formalAttemptLog:journal,xp:100,mp:200};
+ const patch=masteryPracticeAcademicPatch(state,day,taskId,questions);
+ assert.ok(patch);assert.equal(patch.topicStats[topic].masteryV2.stage,'check2');
+ assert.equal(patch.topicStats[topic].masteryV2.due,new Date(Date.parse(day+'T12:00:00Z')+172800000).toISOString().slice(0,10));
+ assert.equal(patch.topicStats[topic].attempted,23);assert.deepEqual(patch.topicStats.other,state.topicStats.other);
+ assert.deepEqual(Object.keys(patch),['topicStats']);
+ assert.equal(masteryPracticeAcademicPatch({...state,...patch},day,taskId,questions),null);
+ for(const bad of [
+  {...state,formalAttemptLog:journal.slice(0,19)},
+  {...state,formalAttemptLog:journal.map((e,i)=>i===0?{...e,correct:false}:e)},
+  {...state,formalAttemptLog:journal.map((e,i)=>i===0?{...e,assisted:true}:e)},
+  {...state,formalAttemptLog:journal.map((e,i)=>i===0?{...e,recoveryFor:day}:e)},
+  {...state,today:'2026-12-13'},
+  {...state,topicStats:{[topic]:{...prior,masteryV2:{stage:'learning',attempts:[{id:'legacy'}]}}}},
+  {...state,topicStats:{[topic]:{...prior,masteryV2:{stage:'check7'}}}}
+ ])assert.equal(masteryPracticeAcademicPatch(bad,day,taskId,questions),null);
+ assert.equal(masteryPracticeAcademicPatch(state,day,taskId,questions.map(q=>q.id===candidate.slots[0].questionId?{...q,prompt:'changed'}:q)),null);
+});
