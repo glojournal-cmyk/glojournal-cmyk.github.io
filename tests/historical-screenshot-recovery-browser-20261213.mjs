@@ -30,7 +30,17 @@ async function ready(page){
  },today,{timeout:60000});
 }
 async function openRecovery(page){
- await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).click();
+ const control=page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'});
+ await control.waitFor({state:'visible',timeout:15000});
+ // Exercise a real press with a scheduled Home repaint between down/up.
+ // Do not retry a missed opening or mask the failure with a DOM click.
+ await control.scrollIntoViewIfNeeded();
+ const box=await control.boundingBox();assert.ok(box);
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ await page.mouse.move(x,y);await page.mouse.down();
+ await page.evaluate(()=>window.dispatchEvent(new Event('scholar:pet-changed')));
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await page.mouse.up();
  await page.locator('#lux-recovery-date').waitFor({state:'visible',timeout:15000});
  await page.locator('#lux-recovery-date').selectOption(date);
 }
