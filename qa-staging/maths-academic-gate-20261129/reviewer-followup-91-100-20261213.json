@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 10,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 91,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-011",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "(10−y+5√(y²+4))/(2y)",
+      "reason": "Combine fractions to (10x+5)/(x²+x−6). Discriminant 25y²+100. Polynomial at x=2 is −25; only larger root exceeds 2.",
+      "scope": "Quadratic formula and root selection.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 92,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-012",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "(y−2+√(y²+4y−8))/2",
+      "reason": "x²+(2−y)x+3−2y=0. Product negative for y>1.5; unique positive root.",
+      "scope": "Quadratic formula.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 93,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-013",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "(9−y²)²/(16y²)",
+      "reason": "Squaring isolated root gives 4y√x=9−y². Nonnegative for 0<y≤3.",
+      "scope": "Surd rearrangement and squaring.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 94,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-014",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "((1+√(1−8y))/(2y))²−4",
+      "reason": "u=√(x+4)>4; yu²−u+2=0. At u=4 polynomial negative, so larger root required.",
+      "scope": "Quadratic formula and radical substitution.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 95,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-015",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "(y−1)/(y−8)",
+      "reason": "Expansion gives 8x−1, then x(y−8)=y−1. y≠8.",
+      "scope": "Expansion and algebraic fractions.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 96,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-016",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "−(y+1)/(2y+7)",
+      "reason": "Expansion gives −7x−1, then x(2y+7)=−y−1. y≠−7/2.",
+      "scope": "Expansion and algebraic fractions.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 97,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-017",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "(y⁴−8y²+4)/(4y²)",
+      "reason": "Difference of roots equals 2/y, so √(x+1)=(y−2/y)/2. Square and subtract1.",
+      "scope": "Two radicals, domain and expansion.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 98,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-018",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "(y⁴−12y²+16)/(4y²)",
+      "reason": "Difference of roots equals 4/y, so √(x+1)=(y−4/y)/2. Square and subtract1.",
+      "scope": "Two radicals, domain and expansion.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 99,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-019",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "√((4y−1)/(1−y))",
+      "reason": "x²(1−y)=4y−1; nonnegative root on stated domain.",
+      "scope": "Rearrangement and radical branch.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 100,
+      "sourceId": "LUX-MATH-Y9-REARRANGING-020",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "−1−√((7y−4)/(1−y))",
+      "reason": "Complete square to ((x+1)²+4)/((x+1)²+7); x+1≤0.",
+      "scope": "Completing square and root selection.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
