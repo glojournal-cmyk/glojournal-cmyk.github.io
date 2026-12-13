@@ -21,3 +21,30 @@ export function eligibleBiologyPilotRows(rows,audit,state){
   return true;
  });
 }
+
+// Explicit QA adapter for the actual planner. It cannot return a live manifest
+// or supply due/weakness/mastery routes; the bank and audit must both remain held.
+export function prepareBiologyPilotManifest({bank,audit,state,manifest,otherTasks=[],recoveryReservations=null}={}){
+ if(!manifest||bank?.releaseAuthorized!==false||bank?.status!=='disabled'||audit?.releaseAuthorized!==false||
+    !Array.isArray(bank.questions)||!Array.isArray(otherTasks)||!Array.isArray(audit.evidence)||
+    (recoveryReservations&&recoveryReservations.ready!==true))return null;
+ const day=state?.today;
+ const combined={...state,daily:[...(state?.daily||[]),...otherTasks.map(t=>({...t,planDate:t.planDate||day}))]};
+ const eligible=eligibleBiologyPilotRows(bank.questions,audit,combined).filter(q=>{
+   const e=audit.evidence.find(x=>x.id===q.id);
+   if(!e)return false;
+   const related=[q.id,...e.knownReleasedMatches.flatMap(x=>[...(x.ids||[]),...(x.originalIds||[])])];
+   const concepts=[q.conceptId,...e.knownReleasedMatches.map(x=>x.conceptId)];
+   return !related.some(id=>recoveryReservations?.ids?.has(id))&&!concepts.some(c=>recoveryReservations?.concepts?.has(c));
+ });
+ const conceptIds=new Set(),families=new Set(),groups=[];
+ for(const q of eligible){
+   if(!q.conceptId||!q.family||conceptIds.has(q.conceptId)||families.has(q.family))continue;
+   conceptIds.add(q.conceptId);families.add(q.family);
+   groups.push({conceptId:q.conceptId,ids:[q.id],label:q.prompt,expectedAnswer:q.answer.accepted[0],sessionFamily:q.family,rotationGroups:q.rotationGroups});
+ }
+ const entry={subject:'biology',year:9,topicId:bank.topicId,title:bank.title,academicQA:'approved',taughtVerified:true,qaHypothetical:true,concepts:groups};
+ // Existing approved entries are unchanged. No fallback from the pilot if <10 remain.
+ return {...manifest,year9Standard:[...(manifest.year9Standard||[]).filter(e=>e.topicId!==bank.topicId),...(groups.length>=10?[entry]:[])],
+  year9Due:(manifest.year9Due||[]).filter(e=>e.topicId!==bank.topicId)};
+}
