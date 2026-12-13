@@ -1,3 +1,4 @@
+import {resolveReviewedRetention} from './v3-reviewed-retention-slot-candidate-20261213.js';
 import {resolveMasteryPracticeSlotTask} from './v3-mastery-practice-family-candidate-20261212.js';
 // Fixed allocation for the non-pinned V3 practice tasks. Never treat an
 // enabled question or a capacity certificate as independent Academic QA.
@@ -9,6 +10,7 @@ export const approvedPracticeRecoveryTopics=Object.freeze([
 ]);
 // Versioned Latin source is available only for a verified versioned receipt.
 export function practiceRecoveryTopic(task,date){
+ if(task?.approvedRetentionSlotVersion!==undefined)return resolveReviewedRetention(task,date)?.entry||null;
  if(task?.approvedMasteryPracticeVersion!==undefined)return resolveMasteryPracticeSlotTask(task,date)?.entry||null;
  return approvedPracticeRecoveryTopics.find(t=>t.topicId===task?.assignedTopic&&t.subject===task?.assignedSubject&&Number(t.year)===Number(task?.assignedYear));
 }
@@ -60,7 +62,7 @@ export function planV3PracticeRecovery({state={},date,today,taskId,reservedItems
  const reservedConcepts=new Set([...otherTasks.flatMap(taskPins),...reservedItems.map(q=>q.conceptId)]);
  // Protect all other issued/unpinned Latin sibling topic families as well as
  // actual attempts in other tasks and recovery plans.
- if(task.approvedMasteryPracticeVersion===1){
+ if(task.approvedMasteryPracticeVersion===1||task.approvedRetentionSlotVersion===1){
   for(const t of otherTasks)if(!t?.approvedQuestionIds?.length){
    const a=topic.reservationEntries?.find(e=>e.topicId===t?.assignedTopic);
    for(const g of a?.concepts||[])reservedConcepts.add(g.conceptId);
