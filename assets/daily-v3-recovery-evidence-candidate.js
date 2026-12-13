@@ -1,3 +1,4 @@
+import {resolveReviewedRetention} from './v3-reviewed-retention-slot-candidate-20261213.js';
 import {resolveMasteryPracticeSlotTask,masteryPracticeJournal} from './v3-mastery-practice-family-candidate-20261212.js';
 import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
@@ -205,6 +206,19 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
   'due-review':{year:8,target:10,modes:['due','weak']}
  }[taskId];
  if(!spec||Number(task.assignedYear)!==spec.year||Number(task.target)!==spec.target)return stop('unsupported-task-or-target');
+ // A source-reviewed retention receipt can recover Daily credit only.
+ // Legacy retention remains on its separately protected path.
+ if(task.approvedRetentionSlotVersion!==undefined){
+  const p=resolveReviewedRetention(task,date);
+  if(!p)return stop('invalid-original-reviewed-retention');
+  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&actualDay(e.at)===date&&
+   (e.dailyTaskId!==taskId||e.mode==='due'&&typeof e.assisted==='boolean'&&typeof e.hintUsed==='boolean'&&typeof e.scaffolded==='boolean'));
+  const proof=scoreApprovedDailySlots({...p,journal});
+  if(!proof.valid||Number(task.progress)!==proof.correct||Boolean(task.done)!==proof.completed)return stop('historical-retention-evidence-mismatch');
+  return {eligible:true,reason:'reviewed-retention-daily-evidence-only',originalSlotVersion:1,
+   originalAssignmentSignature:JSON.stringify([p.href,p.slots,p.retentionStage,p.retentionDue]),
+   originalCorrect:proof.correct,progress:proof.correct,remaining:10-proof.correct,recoveryCorrect:0,complete:proof.completed,masteryAwarded:false};
+ }
  if(task.masteryCheck===true)return stop('retention-requires-separate-policy');
  const subject=task.assignedSubject,topicId=task.assignedTopic;
  if(!['latin','french','biology','chemistry','physics'].includes(subject)||!topicId)return stop('missing-assignment-scope');
