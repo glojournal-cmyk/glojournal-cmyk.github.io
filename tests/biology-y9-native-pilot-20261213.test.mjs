@@ -6,15 +6,18 @@ import {pinnedV3DailyPractice} from '../assets/daily-v3-pinned-practice-20261122
 const bank=JSON.parse(fs.readFileSync('qa-staging/biology-native-pilot-20261213/bank.json','utf8'));
 const rows=bank.questions,topic=bank.topicId,day='2026-12-14';
 const allowed=new Set(rows.map(q=>q.id));
-// Proposed exact marker, isolated until the runtime and reservation gates pass.
-// Deliberately compare literal selected choices; no punctuation-stripping.
+// Execute the actual candidate-first production entrypoint in both bundles.
+const grades=['assets/quiz-session-y8fix-20260920.js','assets/quiz-session-rWAnuDVj.js'].map(path=>{
+ const src=fs.readFileSync(path,'utf8'),start=src.indexOf('function B(e,t,n,r){'),end=src.indexOf('let bioReviewed=',start);
+ assert.ok(start>=0&&end>start);
+ return new Function(src.slice(start,end)+'return null;};return B;')();
+});
 function exact(q,input,subject){
- if(subject!=='biology'||!allowed.has(q?.id))return null;
- if(q.format!=='mc_single'||q.answer?.mode!=='choice'||q.options?.length!==6||new Set(q.options).size!==6||q.answer.accepted?.length!==1||!q.options.includes(q.answer.accepted[0]))return {ok:false,score:0,total:0};
- const ok=typeof input==='string'&&q.options.includes(input)&&input===q.answer.accepted[0];
- return {ok,score:Number(ok),total:1};
+ const answers=grades.map(grade=>grade(q,input,subject));
+ assert.deepEqual(answers[0],answers[1]);
+ return answers[0];
 }
-test('held payload only; exact candidate keys and all 75 wrong options',()=>{
+test('held payload only; actual quiz entrypoints accept 15 keys and reject 75 wrong options',()=>{
  assert.equal(rows.length,15);assert.equal(new Set(rows.map(q=>q.family)).size,15);
  assert.equal(bank.releaseAuthorized,false);
  let good=0,bad=0;
@@ -26,6 +29,8 @@ test('held payload only; exact candidate keys and all 75 wrong options',()=>{
   assert.equal(exact(q,q.answer.accepted[0],'physics'),null);
  }
  assert.deepEqual([good,bad],[15,75]);
+ assert.equal(exact({...rows[0],id:'unrelated-biology-id'},rows[0].answer.accepted[0],'biology'),null);
+ assert.equal(exact({...rows[0],options:[]},rows[0].answer.accepted[0],'biology').reviewOnly,true);
 });
 test('actual Daily planner and pinned loader work with isolated hypothetical approval, without touching current production or learner state',()=>{
  const entry={subject:'biology',year:9,topicId:topic,title:bank.title,academicQA:'approved',taughtVerified:true,concepts:rows.map(q=>({conceptId:q.conceptId,ids:[q.id],label:q.prompt,expectedAnswer:q.answer.accepted[0],sessionFamily:q.family,rotationGroups:q.rotationGroups}))};
