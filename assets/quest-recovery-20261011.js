@@ -630,11 +630,21 @@ function mount(){
                      try{snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
                      catch{}finally{clearTimeout(timer)}
                      const latest=store.getState();
-                     if(latest.formalAttemptLog!==fresh.formalAttemptLog||latest.dailyLog?.[date]!==fresh.dailyLog?.[date]||todayKey()!==input.today){status.textContent='Saved evidence changed. Reopen Recovery to check again.';restore.disabled=false;return}
+                     // Hydration can recreate equivalent row/journal objects while
+                     // the vault is read. Revalidate the current assignment and
+                     // merge into the CURRENT journal, never the stale snapshot.
+                     const assignment=s=>s.dailyLog?.[date]?.tasks?.find(t=>t.id===task.id);
+                     if(todayKey()!==input.today||JSON.stringify(assignment(latest))!==JSON.stringify(assignment(fresh))){
+                       status.textContent='Saved assignment changed. Reopen Recovery to check again.';restore.disabled=false;return;
+                     }
                      fresh=latest;
-                     candidate={...fresh,formalAttemptLog:journal};
-                     const restored=restoreArchivedQuickRulesProof({...input,state:candidate,today:todayKey(),snapshots});
-                     if(restored.restored){recoveredJournal=restored.journal;verified=restored.proof}
+                     recoveredJournal=mergeMarkedEvidence(fresh.formalAttemptLog,archived);
+                     candidate={...fresh,formalAttemptLog:recoveredJournal};
+                     verified=planV3PracticeRecovery({...input,state:candidate,today:todayKey()});
+                     if(!verified.eligible){
+                       const restored=restoreArchivedQuickRulesProof({...input,state:candidate,today:todayKey(),snapshots});
+                       if(restored.restored){recoveredJournal=restored.journal;verified=restored.proof}
+                     }
                    }
                    if(!verified.eligible){status.textContent=recoveryHoldMessage(verified.reason)+' · Saved marks retained.';restore.disabled=false;return}
                    if(recoveredJournal!==fresh.formalAttemptLog)store.setState({formalAttemptLog:recoveredJournal});
