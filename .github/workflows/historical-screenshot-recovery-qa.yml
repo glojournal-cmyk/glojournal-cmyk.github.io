@@ -1,0 +1,29 @@
+name: Historical screenshot Recovery browser QA
+on:
+  push:
+    branches: [fix/historical-recovery-ipad-20261213]
+    paths: ['tests/historical-screenshot-recovery-browser-20261213.mjs','.github/workflows/historical-screenshot-recovery-qa.yml','assets/quest-recovery-20261011.js','assets/historical-french-recovery-approved-20261213.js','assets/daily-v3-practice-recovery-plan-20261206.js']
+  pull_request:
+    paths: ['tests/historical-screenshot-recovery-browser-20261213.mjs','.github/workflows/historical-screenshot-recovery-qa.yml','assets/quest-recovery-20261011.js','assets/historical-french-recovery-approved-20261213.js','assets/daily-v3-practice-recovery-plan-20261206.js']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - run: node tests/historical-screenshot-recovery-browser-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}

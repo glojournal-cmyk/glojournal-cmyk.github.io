@@ -1,3 +1,4 @@
+import {HISTORICAL_FRENCH_RECOVERY_APPROVED,HISTORICAL_QUICK_RULES_EXTRA} from './historical-french-recovery-approved-20261213.js';
 import {resolveReviewedRetention} from './v3-reviewed-retention-slot-candidate-20261213.js';
 import {resolveMasteryPracticeSlotTask} from './v3-mastery-practice-family-candidate-20261212.js';
 // Fixed allocation for the non-pinned V3 practice tasks. Never treat an
@@ -6,7 +7,7 @@ import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js';
 import {allocateApprovedSlots} from './approved-repetition-20261206.js';
 export const approvedPracticeRecoveryTopics=Object.freeze([
- ...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9
+ ...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french.map(e=>e.topicId==='fr-y8-s01-quick-rules'?{...e,concepts:[...e.concepts,...HISTORICAL_QUICK_RULES_EXTRA]}:e),...V3_ACADEMIC_WHITELIST.y9,...HISTORICAL_FRENCH_RECOVERY_APPROVED
 ]);
 // Versioned Latin source is available only for a verified versioned receipt.
 export function practiceRecoveryTopic(task,date){

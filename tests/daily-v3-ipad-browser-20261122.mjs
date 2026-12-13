@@ -95,7 +95,13 @@ async function completeVocabFromHome(browser,subject,events){
    const page=await context.newPage();
    await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
    await page.goto(base);
-   await page.getByRole('link',{name:new RegExp('^'+subject+' Vocab','i')}).first().click();
+   await page.waitForFunction(d=>{const s=window.__luxStore?.getState();return window.__luxAppReady===true&&s?.today===d&&s.daily?.length===11&&s.dailyLog?.[d]?.tasks?.length===11},day,{timeout:60000});
+   try{
+     await page.getByRole('link',{name:new RegExp('^'+subject+' Vocab','i')}).first().click({timeout:60000});
+   }catch(error){
+     console.error('VOCAB_HOME_ENTRY_FAILURE',JSON.stringify({subject,url:page.url(),state:await page.evaluate(subject=>{const s=window.__luxStore?.getState();return {today:s?.today,task:s?.daily?.find(t=>t.id===subject+'-vocab'),body:document.body.innerText.slice(0,5000),links:[...document.querySelectorAll('.rpg-quests-live a')].map(a=>({text:a.textContent,href:a.getAttribute('href')}))}},subject)}));
+     throw error;
+   }
    const card=page.locator('[data-question-id]').first();
    await card.waitFor();
    // Protected Daily drafts reach sessionStorage only after IndexedDB ACK.
@@ -122,6 +128,11 @@ async function completeVocabFromHome(browser,subject,events){
    // with a mouse click. The original button must still handle the tap.
    if(subject==='latin')await submit.evaluate(button=>{
      button.addEventListener('pointerdown',()=>{button.style.transform='translateY(-100px)'},{once:true});
+     // Reproduce the Safari trace: delegated touchend never reaches React,
+     // while native capture still sees the original connected button.
+     // No simulated answer or mouse fallback is allowed.
+     button.addEventListener('touchend',e=>e.stopPropagation(),{once:true});
+
    });
    const blankState=subject=>page.evaluate(subject=>{
      const s=window.__luxStore.getState();
