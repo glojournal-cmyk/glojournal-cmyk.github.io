@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-13",
+  "status": "PROPOSED_NOT_APPLIED_TO_PINNED_BANK",
+  "reviewer": "ChatGPT",
+  "releaseAuthorized": false,
+  "repairs": [
+    {
+      "bankIndex": 69,
+      "workedSolutionSteps": [
+        "Let the original length and width be L and W. LW=6000000 and L+W=5000.",
+        "The new dimensions are L−400 and W−400. Expand: (L−400)(W−400)=LW−400(L+W)+160000.",
+        "Substitute: 6000000−400×5000+160000=4160000 cm²=4.16×10^6 cm²."
+      ],
+      "reason": "Avoid quadratic solving; same answer."
+    },
+    {
+      "bankIndex": 71,
+      "stemClarification": "Treat all concentrations as percentages by volume and assume the volumes add exactly. This is a mathematical model.",
+      "reason": "Clarify percentage convention."
+    },
+    {
+      "bankIndex": 72,
+      "stemClarification": "Assume each millilitre of every solution has a total mass of exactly 1 g, volumes add, and percentages are by mass.",
+      "reason": "Clarify mass/volume assumptions."
+    },
+    {
+      "bankIndex": 73,
+      "errorPathReplacements": {
+        "A": "Use the incorrect lower threshold 4.5×10^4. The running sum at n=4 is 44440, and at n=5 is 444440; report 5.",
+        "D": "Accidentally increase the target tenfold to 4.5×10^7. The total at n=7 is 44444440, so the mistaken first crossing occurs at n=8.",
+        "F": "Report the intermediate numerical comparison 4500000×9÷40=1012500 rather than an integer index. This distractor is weak without a geometric-sum method; replace with 4 (number of zeros in 10000) only if independently justified, otherwise hold."
+      },
+      "reason": "Remove reliance on an untaught geometric series formula. F requires further revision."
+    },
+    {
+      "bankIndex": 74,
+      "errorPathReplacements": {
+        "A": "Use the incorrect threshold 6×10^5. At n=5 the sum is 555500, so the mistaken first crossing is n=6.",
+        "D": "Use the incorrect threshold 6×10^8. At n=8 the sum is 555555500, so the mistaken first crossing is n=9.",
+        "B": "Report an intermediate scaling value rather than the requested index. Replace this distractor after independent arithmetic-based review."
+      },
+      "reason": "Remove untaught geometric-series method. B requires further revision."
+    }
+  ],
+  "note": "Original pinned bank unchanged; proposals require re-review, hash regeneration and tests before integration."
+}
