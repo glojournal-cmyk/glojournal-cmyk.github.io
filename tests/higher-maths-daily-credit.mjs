@@ -79,5 +79,39 @@ async function session(goal){
     console.log(goal+'/10 confirmed in the student player, Home tasks and dated Daily Record after reload.');
   } finally {await context.close();}
 }
-try {for(const goal of [8,9,10]) await session(goal);}
+async function retryOriginalChoice(){
+ const context=await browser.newContext({timezoneId:'Europe/London'});
+ try{
+   const page=await context.newPage();
+   await page.clock.setFixedTime(new Date(day+'T17:00:00Z'));
+   await page.goto(url+'/study/maths/higher-practice/?daily=1');
+   const card=page.locator('article:visible');
+   await card.waitFor({timeout:30000});
+   // Fail both journal write paths without interfering with the initial read.
+   await page.evaluate(()=>{
+     const transaction=IDBDatabase.prototype.transaction,NativeWorker=window.Worker;
+     window.__testRestoreJournal=()=>{IDBDatabase.prototype.transaction=transaction;window.Worker=NativeWorker};
+     IDBDatabase.prototype.transaction=function(names,mode,...opts){
+       if(this.name==='lux-scholar-answer-evidence-v1'&&mode==='readwrite')throw Error('Injected journal write failure');
+       return transaction.call(this,names,mode,...opts);
+     };
+     window.Worker=class {constructor(){throw Error('Injected worker unavailable')}};
+   });
+   const [id,key]=keys[0],wrong=key==='A'?'B':'A';
+   await card.locator('[data-choice="'+wrong+'"]').click();
+   const retry=page.getByRole('button',{name:'Retry saving the same answer'});
+   await retry.waitFor({timeout:45000});
+   assert.equal(await card.locator('[data-choice]:disabled').count(),6);
+   assert.equal(await card.locator('.solution').isVisible(),false);
+   await page.evaluate(()=>window.__testRestoreJournal());
+   await retry.click();
+   await card.locator('.solution').waitFor({timeout:30000});
+   assert.match(await card.locator('.result').innerText(),new RegExp('first choice was '+wrong));
+   await page.reload();
+   await page.getByText('Question 2 of 10 · 0 correct',{exact:true}).waitFor({timeout:30000});
+   assert.notEqual(await page.locator('article:visible').getAttribute('data-question'),id);
+   console.log('MATHS_ORIGINAL_CHOICE_RETRY_PASS');
+ }finally{await context.close()}
+}
+try {for(const goal of [8,9,10]) await session(goal);await retryOriginalChoice();}
 finally {await browser.close();}
