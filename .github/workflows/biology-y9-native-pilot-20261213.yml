@@ -1,0 +1,19 @@
+name: Biology Y9 native pilot QA
+on:
+  pull_request:
+    paths:
+      - 'qa-staging/biology-native-pilot-20261213/**'
+      - 'tests/biology-y9-native-pilot-20261213.test.mjs'
+      - '.github/workflows/biology-y9-native-pilot-20261213.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/biology-y9-native-pilot-20261213.test.mjs

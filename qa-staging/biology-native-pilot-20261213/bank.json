@@ -1,0 +1,990 @@
+{
+  "subject": "biology",
+  "year": 9,
+  "topicId": "bio-y9-autumn-application-review-20261213",
+  "title": "Autumn · Cell structure, specialisation, microscopy and DNA",
+  "status": "disabled",
+  "enabled": 0,
+  "preview": 0,
+  "disabled": 15,
+  "formats": {
+    "mc_single": 15
+  },
+  "gated": true,
+  "releaseAuthorized": false,
+  "sourceBankBlobs": {
+    "1": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+    "2": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+    "3": "4f599651a2869a0b02125ffb5322e9a74a92d708",
+    "5": "9d3546b434c48dedacff2dfa52d607c664f55ec4",
+    "7": "9326eaf64e38252bbf5e321f7ff55ffad2a5d2b3"
+  },
+  "notes": "Native draft integration only. No learner records or production catalog changed. One item per family. Existing concept aliases retained for cross-plan reservation tests; practice variants not independent mastery evidence.",
+  "questions": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "conceptId": "Y9BIO-CELLDNA-001",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A model membrane is damaged. Before damage, the cell maintains different concentrations inside and outside; afterwards they become more similar. Which conclusion best links the observation to the membrane?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "The change demonstrates that the cell has become a prokaryote.",
+        "The damage may reduce the membrane’s control of movement of substances.",
+        "The damage proves that ribosomes have stopped making proteins.",
+        "The concentrations prove that the cell wall controls all transport.",
+        "The damage establishes that the nucleus no longer contains DNA.",
+        "The concentrations prove that mitochondria have increased in number."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The damage may reduce the membrane’s control of movement of substances."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The cell membrane controls movement of substances. Convergence of concentrations is consistent with impaired control, but does not establish changes in other organelles.",
+        "steps": [
+          "The cell membrane controls movement of substances. Convergence of concentrations is consistent with impaired control, but does not establish changes in other organelles."
+        ],
+        "remember": "The damage may reduce the membrane’s control of movement of substances."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-001",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-001",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b9f354c15106891854fafea53ade22ecf849739456d9d25b0e52c63ad6d7e2ff",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-cell-membrane-fae9fbdf9d-concept",
+        "family:Y9BIO-CELLDNA-001"
+      ],
+      "family": "Y9BIO-CELLDNA-001",
+      "sourceRef": "AP1 feedback - cells, slides 8, 13–16",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-004",
+      "conceptId": "mitochondria-count-versus-rate",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "Two otherwise comparable muscle cells contain 30 and 10 functional mitochondria. A student concludes that the first releases exactly three times as much energy per second. Which evaluation is best?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "Its energy release must be exactly one third as great.",
+        "Equal cell type guarantees identical energy release rates.",
+        "Mitochondrial number establishes the rate of protein synthesis.",
+        "It has three times as many mitochondria, but energy release rate also depends on their activity.",
+        "The count proves that neither cell carries out aerobic respiration.",
+        "Its energy release must be exactly three times greater."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It has three times as many mitochondria, but energy release rate also depends on their activity."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "30 ÷ 10 = 3, but organelle counts do not measure respiration rates. Mitochondria are the main site of aerobic respiration.",
+        "steps": [
+          "30 ÷ 10 = 3, but organelle counts do not measure respiration rates. Mitochondria are the main site of aerobic respiration."
+        ],
+        "remember": "It has three times as many mitochondria, but energy release rate also depends on their activity."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-004",
+        "stimulus_group": null,
+        "variant_family": "mitochondria-count-versus-rate",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "49c9d9d3cef37cc9e42c76dac24982e079217dd406f508cdb57230c389478c3f",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "family:mitochondria-count-versus-rate"
+      ],
+      "family": "mitochondria-count-versus-rate",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slide 3 (specialised cell recap); hypothetical model as applicable",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "conceptId": "nonphotosynthetic-plant-identification",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A cell has a cellulose wall and a large permanent vacuole but no chloroplasts. Which identification is best?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "A mature red blood cell",
+        "A mature xylem vessel element with no living contents",
+        "A bacterial cell",
+        "A non-photosynthetic plant cell",
+        "A fungal cell",
+        "A palisade cell with many chloroplasts"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A non-photosynthetic plant cell"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "A cellulose wall and large permanent vacuole support plant identity; not all plant cells contain chloroplasts.",
+        "steps": [
+          "A cellulose wall and large permanent vacuole support plant identity; not all plant cells contain chloroplasts."
+        ],
+        "remember": "A non-photosynthetic plant cell"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-006",
+        "stimulus_group": null,
+        "variant_family": "nonphotosynthetic-plant-identification",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "c52df9ad8472ab073bf28f1b39c2c8e7af98d7630012c4282e33965368ebc9c5",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:nonphotosynthetic-plant-identification"
+      ],
+      "family": "nonphotosynthetic-plant-identification",
+      "sourceRef": "AP1 feedback - cells, slides 8, 13–16",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "conceptId": "Y9BIO-CELLDNA-011",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A hypothetical test detects cellulose in the wall of a known plant cell P but not in the wall of a known bacterial cell Q. Both cells have a wall. Which conclusion is justified by these results alone?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Both walls must be made entirely of cellulose.",
+        "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall.",
+        "Q cannot have a cell wall.",
+        "Q must have a wall made of chitin.",
+        "P must contain chloroplasts.",
+        "All bacterial species must have exactly the same wall composition."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Cellulose was detected in P but not Q. Both have walls by the premise; the test does not establish Q’s wall composition or the composition of every bacterial species.",
+        "steps": [
+          "Cellulose was detected in P but not Q. Both have walls by the premise; the test does not establish Q’s wall composition or the composition of every bacterial species."
+        ],
+        "remember": "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-011",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-011",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "AP1 feedback slides 14–16: cell structure comparison; hypothetical cellulose-test results are supplied, so bacterial wall chemistry is not required.",
+        "content_sha256": "c17484cee70496c1082782c6b2532c5877cd366de6e2514b997eed9cd079c9fe",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-cellulose-6e711e5223-concept",
+        "family:Y9BIO-CELLDNA-011"
+      ],
+      "family": "Y9BIO-CELLDNA-011",
+      "sourceRef": "AP1 feedback - cells, slides 8, 13–16",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "conceptId": "red-cell-nucleus-adaptation",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A student sees no nucleus in a mature human red blood cell. Why is it not a prokaryote?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "It is a prokaryote because it lacks mitochondria",
+        "It has a circular bacterial chromosome",
+        "It is a specialised cell of a eukaryotic organism that lost its nucleus during development",
+        "It is a bacterium that has lost its chromosome",
+        "Every cell without a nucleus is a bacterium",
+        "It has a chitin wall"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It is a specialised cell of a eukaryotic organism that lost its nucleus during development"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Mature mammalian red cells lose the nucleus during differentiation; this does not make them bacteria.",
+        "steps": [
+          "Mature mammalian red cells lose the nucleus during differentiation; this does not make them bacteria."
+        ],
+        "remember": "It is a specialised cell of a eukaryotic organism that lost its nucleus during development"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-021",
+        "stimulus_group": null,
+        "variant_family": "red-cell-nucleus-adaptation",
+        "school_source": "AP1 feedback - cells, slides 8, 13–16",
+        "syllabus_ref": "AQA 8461 4.1.1.1–2",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "acdf23820e8c0e8cbe534fcf40ce6ba5fe7d38ae42fcad1ac314bfa1ce6d6241",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b1-nucleus-14d84707fa-concept",
+        "family:red-cell-nucleus-adaptation"
+      ],
+      "family": "red-cell-nucleus-adaptation",
+      "sourceRef": "AP1 feedback - cells, slides 8, 13–16",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "conceptId": "Y9BIO-CELLDNA-026",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "Two model red blood cells have equal haemoglobin concentration. P has twice the cytoplasmic volume of Q. Assume both are fully saturated and oxygen capacity is proportional to haemoglobin amount. Which prediction follows?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "P could carry four times as much oxygen as Q.",
+        "P could carry twice as much oxygen as Q when fully saturated.",
+        "P and Q must carry equal amounts because concentrations match.",
+        "P could carry half as much oxygen as Q.",
+        "Q could carry twice as much oxygen as P.",
+        "P could carry no oxygen because its cytoplasm is larger."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P could carry twice as much oxygen as Q when fully saturated."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Equal concentration means haemoglobin amount is proportional to cytoplasmic volume. Twice the volume gives twice the amount and, under the stated model, twice the oxygen capacity.",
+        "steps": [
+          "Equal concentration means haemoglobin amount is proportional to cytoplasmic volume. Twice the volume gives twice the amount and, under the stated model, twice the oxygen capacity."
+        ],
+        "remember": "P could carry twice as much oxygen as Q when fully saturated."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-026",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-026",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "b2b23c2f3f40065bff72413793606aeccdb6e94cfeb389c7658879f237d44c17",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-026"
+      ],
+      "family": "Y9BIO-CELLDNA-026",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "conceptId": "red-cell-oxygen-adaptation",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "In a simplified red blood cell model, oxygen enters across the cell surface. For equal cell volumes, more surface area and a shorter diffusion distance favour faster oxygen exchange, all else equal. Model P has a surface area of 150 µm² and a maximum diffusion distance of 1 µm. Model Q has 120 µm² and 2 µm. Which conclusion is justified?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "P has less surface area and a shorter diffusion distance.",
+        "Q has more surface area and a shorter diffusion distance.",
+        "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P.",
+        "Q must exchange oxygen faster because its diffusion distance is longer.",
+        "P has exactly twice the exchange rate of Q.",
+        "The two models have equal surface area because their volumes are equal."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "150 > 120 µm² and 1 < 2 µm. Both stated factors favour P. The data do not establish a numerical exchange rate.",
+        "steps": [
+          "150 > 120 µm² and 1 < 2 µm. Both stated factors favour P. The data do not establish a numerical exchange rate."
+        ],
+        "remember": "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P."
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-027",
+        "stimulus_group": null,
+        "variant_family": "red-cell-oxygen-adaptation",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "scope_scaffold": "AP1 feedback slides 13–14: red cell shape and haemoglobin; DNA intro slide 3: surface area adaptation. Diffusion rule and hypothetical dimensions supplied.",
+        "content_sha256": "9eb4aa124fd1f9516f231d0af5f7ae0ce415185634ed18beedcca49aaf56890a",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:red-cell-oxygen-adaptation"
+      ],
+      "family": "red-cell-oxygen-adaptation",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-041",
+      "conceptId": "xylem-open-tube",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "Which feature of mature xylem vessel elements allows water to flow through them?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Living cells packed with nuclei",
+        "Sieve tubes carrying sugars",
+        "Intact end walls and a densely packed cytoplasm",
+        "Hollow tubes formed from dead cells with end walls broken down",
+        "A thick layer of cytoplasm blocking the central lumen",
+        "Biconcave discs"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Hollow tubes formed from dead cells with end walls broken down"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Hollow continuous vessels provide a pathway for water.",
+        "steps": [
+          "Hollow continuous vessels provide a pathway for water."
+        ],
+        "remember": "Hollow tubes formed from dead cells with end walls broken down"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-041",
+        "stimulus_group": null,
+        "variant_family": "xylem-open-tube",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "58df52a2125bdd00974e15633ea1d47ac633550f00b9eb36973ec964de03b687",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-xylem-a2a2e0ba30-concept",
+        "family:xylem-open-tube"
+      ],
+      "family": "xylem-open-tube",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-049",
+      "conceptId": "Y9BIO-CELLDNA-049",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A phloem sieve tube element lacks a nucleus but remains alive. Which nearby cell helps maintain it?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "Mature xylem vessel element",
+        "Root hair cell",
+        "Red blood cell",
+        "Companion cell",
+        "Palisade mesophyll cell",
+        "A guard cell"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Companion cell"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Companion cells support the metabolism of living sieve tube elements.",
+        "steps": [
+          "Companion cells support the metabolism of living sieve tube elements."
+        ],
+        "remember": "Companion cell"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-049",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-049",
+        "school_source": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+        "syllabus_ref": "AQA 8461 4.1.1.3",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "2608aac3ad6213574d839cef72a813f8cc5c40c0f09ebe06cc54b4419a126da9",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b2-phloem-cfb20290c6-concept",
+        "family:Y9BIO-CELLDNA-049"
+      ],
+      "family": "Y9BIO-CELLDNA-049",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slide 3; AP1 feedback, slides 13–14",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-071",
+      "conceptId": "actual-size-unit-conversion",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A cell image measures 48 mm at ×600. Calculate the actual length in µm.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "8 µm",
+        "80 µm",
+        "0.08 µm",
+        "800 µm",
+        "8000 µm",
+        "0.8 µm"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "80 µm"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "FRUSC: M = I/A; A = I/M. Convert 48 mm to 48,000 µm; divide by 600 = 80 µm.",
+        "steps": [
+          "FRUSC: M = I/A; A = I/M. Convert 48 mm to 48,000 µm; divide by 600 = 80 µm."
+        ],
+        "remember": "80 µm"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-071",
+        "stimulus_group": null,
+        "variant_family": "actual-size-unit-conversion",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a022f11f58848de8dc14ec8d4448874ecf1a85f08686024815d06cc4a07243dc",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "family": "actual-size-unit-conversion",
+      "sourceRef": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-080",
+      "conceptId": "cell-size-ratio",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A bacterium is 2 µm long and a plant cell is 0.064 mm long. What is the ratio bacterium : plant cell in the form 1 : n?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "1 : 320",
+        "32 : 1",
+        "1 : 32",
+        "1 : 3.2",
+        "1 : 0.032",
+        "1 : 64"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1 : 32"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "0.064 mm = 64 µm. Divide both lengths by 2; 1 : 32.",
+        "steps": [
+          "0.064 mm = 64 µm. Divide both lengths by 2; 1 : 32."
+        ],
+        "remember": "1 : 32"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-080",
+        "stimulus_group": null,
+        "variant_family": "cell-size-ratio",
+        "school_source": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+        "syllabus_ref": "AQA 8461 4.1.1.5",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a82daf163f0f01cd3055ee9747b82583977ea4f75bf2f14c986db674e4931a52",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:cell-size-ratio"
+      ],
+      "family": "cell-size-ratio",
+      "sourceRef": "Magnification practice questions Q1–6; AP1 feedback slides 4–6, 17",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-178",
+      "conceptId": "Y9BIO-CELLDNA-178",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "How many chromosomes are normally found in a typical nucleated human body cell?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "46",
+        "22",
+        "48",
+        "44",
+        "92",
+        "23"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "46"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "There are normally 23 pairs, giving 46 chromosomes.",
+        "steps": [
+          "There are normally 23 pairs, giving 46 chromosomes."
+        ],
+        "remember": "46"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-178",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-178",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 6,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "54113104836c224e3ed5de47ad8002ce423e2dc92731916595e88b997b28a625",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "family:Y9BIO-CELLDNA-178"
+      ],
+      "family": "Y9BIO-CELLDNA-178",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-170",
+      "conceptId": "DNA-complement-count",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A double-stranded DNA fragment contains 80 base pairs, 30 of which are A–T pairs. How many cytosine bases and total nucleotides are present?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": [
+        "50 cytosine; 160 nucleotides",
+        "30 cytosine; 80 nucleotides",
+        "100 cytosine; 160 nucleotides",
+        "30 cytosine; 160 nucleotides",
+        "80 cytosine; 160 nucleotides",
+        "50 cytosine; 80 nucleotides"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "50 cytosine; 160 nucleotides"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "80 − 30 = 50 G–C pairs, each containing one C. Each pair has two nucleotides, so there are 160 nucleotides.",
+        "steps": [
+          "80 − 30 = 50 G–C pairs, each containing one C. Each pair has two nucleotides, so there are 160 nucleotides."
+        ],
+        "remember": "50 cytosine; 160 nucleotides"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-170",
+        "stimulus_group": null,
+        "variant_family": "DNA-complement-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 8,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "96f1b1c2a12c6d4a8efc28a6867fdc6b6b3e9b3555b0658cfc4c4ad72935b02c",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:DNA-complement-count"
+      ],
+      "family": "DNA-complement-count",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-172",
+      "conceptId": "DNA-nucleotide-count",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "A student has a DNA model containing 120 base pairs. Each nucleotide contributes one sugar and one phosphate group to the backbone. How many sugar groups are represented in the two strands together?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "480",
+        "180",
+        "60",
+        "360",
+        "240",
+        "120"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "240"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Each base pair contains two nucleotides, one per strand. Each nucleotide has one sugar. 120 × 2 = 240.",
+        "steps": [
+          "Each base pair contains two nucleotides, one per strand. Each nucleotide has one sugar. 120 × 2 = 240."
+        ],
+        "remember": "240"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-172",
+        "stimulus_group": null,
+        "variant_family": "DNA-nucleotide-count",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "a6ba2a69772415cd9e95db8f9ece3f54b42d0e4f384bb868a935312439c97364",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-structure-nucleotide",
+        "concept:bio-y9-b7-app-nucleotide-parts-concept",
+        "concept:bio-y9-b7-nucleotide-0c238b1c8c-concept",
+        "family:DNA-nucleotide-count"
+      ],
+      "family": "DNA-nucleotide-count",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slides 9–20; original hypothetical DNA model",
+      "masteryEvidence": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-184",
+      "conceptId": "Y9BIO-CELLDNA-184",
+      "topicId": "bio-y9-autumn-application-review-20261213",
+      "topic": "Autumn · Cell structure, specialisation, microscopy and DNA",
+      "format": "mc_single",
+      "prompt": "Two DNA molecules have the same kinds of bases but in different orders. What may differ?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "The chemical identity of deoxyribose",
+        "The genetic information encoded in the base sequence",
+        "The base-pairing rule itself",
+        "Whether phosphate is a component of DNA",
+        "The number of strands must be different",
+        "The molecule must stop containing nucleotides"
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The genetic information encoded in the base sequence"
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The order of the bases carries genetic information.",
+        "steps": [
+          "The order of the bases carries genetic information."
+        ],
+        "remember": "The genetic information encoded in the base sequence"
+      },
+      "task": {
+        "label": "CHOOSE",
+        "instruction": "Choose the one best answer."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "qa_status": "native-pilot-held",
+      "source_review": {
+        "source_id": "Y9BIO-CELLDNA-184",
+        "stimulus_group": null,
+        "variant_family": "Y9BIO-CELLDNA-184",
+        "school_source": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+        "syllabus_ref": "AQA 8461 4.1.2.1; 4.6.1.4–5; 4.6.1.6 (allele terminology where relevant)",
+        "marks": 1,
+        "original_difficulty_target": 7,
+        "integration_hold": "external academic approval, semantic review, deployed runtime/Daily and physical iPad acceptance pending",
+        "content_sha256": "769555c9a5635d7899dbf0434f6fd0b8c6bd25412867282fef37c7e3edb8433b",
+        "qa_record": "ChatGPT fresh content review 2026-12-13; no external examiner; retained original source hashes",
+        "grok_qa": "recorded",
+        "parent_approval": "procedure waived, not individual sign-off"
+      },
+      "formal": false,
+      "production": false,
+      "reviewCandidate": true,
+      "rotationGroups": [
+        "concept:bio-y8-concept-dna-genes-gene",
+        "concept:bio-y9-b7-app-gene-v-chromosome-concept",
+        "concept:bio-y9-b7-gene-c1bdd1d72a-concept",
+        "family:Y9BIO-CELLDNA-184"
+      ],
+      "family": "Y9BIO-CELLDNA-184",
+      "sourceRef": "WTO Intro to DNA and chromosomes, slides 9–24; DNA and chromosomes HO WTO, pp. 1–3",
+      "masteryEvidence": false
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT AI content/source cross-check, not external examiner",
+  "bankBlob": "dd42ae40693466e472e1847034a74f731e503e57",
+  "sourceFiles": [
+    "AP1 feedback - cells .pptx",
+    "WTO Intro to DNA and chromosomes.pptx",
+    "Magnification practice questions.docx",
+    "DNA and chromosomes HO WTO.docx"
+  ],
+  "scope": "Extracted original teacher document text reviewed. Images and omitted slide text not independently verified. No new production approval. Cross-bank reservation, current runtime and release gates remain required.",
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "contentKeyCheck": "pass",
+      "sourceScope": "partial",
+      "sourceEvidence": "AP1 slides 14–16 identify membranes; control of movement not explicitly stated in extracted text.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-004",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slide 3 links many mitochondria and high respiration; hypothetical count comparison does not establish rate.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "contentKeyCheck": "pass",
+      "sourceScope": "partial",
+      "sourceEvidence": "AP1 slide 14 identifies plant vacuoles and cell walls; non-photosynthetic plant cell and cellulose combination not explicit.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "contentKeyCheck": "pass",
+      "sourceScope": "partial",
+      "sourceEvidence": "AP1 slides 14–16 compare cell structures; cellulose test inference is valid but exact wall composition scope not explicit.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "contentKeyCheck": "pass",
+      "sourceScope": "partial",
+      "sourceEvidence": "AP1 slides 13–16 support anucleate red cells and prokaryotic comparison; loss of nucleus during development not explicit.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "contentKeyCheck": "pass",
+      "sourceScope": "partial",
+      "sourceEvidence": "AP1 slide 14 identifies haemoglobin; proportional model is supplied, but underlying oxygen-capacity scope needs confirmation.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "contentKeyCheck": "pass",
+      "sourceScope": "partial",
+      "sourceEvidence": "AP1 slide 14 identifies biconcave shape; diffusion-distance model is supplied but not explicit in cited material.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-041",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slide 3 explicitly describes dead cells with broken end plates forming hollow tube.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-049",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slide 3 explicitly names companion cell keeping specialised cell alive.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-071",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "Magnification practice Q2/Q6 and AP1 slide 4 support actual-size calculation and units; 48000/600=80.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-080",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "Magnification practice Q4 and AP1 slide 17 cover ratio and unit conversion; 64/2=32.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-178",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slides 11–12 and 23–24 state 23 pairs; 46 chromosomes.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-170",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slides 13–17 cover two nucleotide chains and base pairing; 80−30=50 C and 160 nucleotides.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-172",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slides 13–15 cover two chains and one sugar per nucleotide; 120×2=240.",
+      "releaseAuthorized": false
+    },
+    {
+      "id": "Y9BIO-CELLDNA-184",
+      "contentKeyCheck": "pass",
+      "sourceScope": "supported",
+      "sourceEvidence": "WTO slides 16–23 cover base sequence and genetic code; handout pp 1–3 reinforces.",
+      "releaseAuthorized": false
+    }
+  ]
+}

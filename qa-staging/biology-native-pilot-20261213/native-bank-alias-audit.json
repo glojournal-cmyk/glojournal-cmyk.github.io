@@ -1,0 +1,474 @@
+{
+  "date": "2026-12-13",
+  "sourceCommit": "3557a07ca2199ee898659c3956bf5069ac683dc1",
+  "sourceBankBlobs": {
+    "bio-y9-b1": "6f1336dfaaf7bd21ddcb43d1604ce9a1246f8912",
+    "bio-y9-b2": "934608bc6904d3450b590d260568ffb8e02155fb",
+    "bio-y9-b3": "019ee404e8ebc8e04077083d2ffdac8ab7eea94f",
+    "bio-y9-b5": "49972c9222db423a56aac46e677a4ea79ec51ff8",
+    "bio-y9-b7": "022528f80304467c22c6fc100a9a73bc000355c9",
+    "bio-y8-dna-genes": "f078824b5b557565098048438043726cc22f0a9a",
+    "bio-y8-dna-structure": "122e3d4e5fb7450701ebc0753d5a0d86a72c9ea0"
+  },
+  "checkedQuestions": 375,
+  "checkedCandidates": 15,
+  "candidatesWithMatches": 13,
+  "releaseAuthorized": false,
+  "method": "Exact native concept matching and conservative related-concept reservation expansion. Related prerequisite is not necessarily identical assessment; this is a conservative hold. School/packed banks and full semantic comparison remain outstanding.",
+  "evidence": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "aliases": [
+        "bio-y9-b1-cell-membrane-fae9fbdf9d-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-cell-membrane-fae9fbdf9d-concept",
+          "ids": [
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-mc-term",
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-mc-definition",
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-typed",
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-restore",
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-004",
+      "aliases": [
+        "bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-mitochondrion-bd24164e26-concept",
+          "ids": [
+            "bio-y9-b1-mitochondrion-bd24164e26-mc-term",
+            "bio-y9-b1-mitochondrion-bd24164e26-mc-definition",
+            "bio-y9-b1-mitochondrion-bd24164e26-typed",
+            "bio-y9-b1-mitochondrion-bd24164e26-restore",
+            "bio-y9-b1-mitochondrion-bd24164e26-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b2",
+          "conceptId": "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-concept",
+          "ids": [
+            "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-mc-term",
+            "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-mc-definition",
+            "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-typed",
+            "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-restore",
+            "bio-y9-b2-many-muscle-cell-mitochondria-71b018afd2-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "aliases": [
+        "bio-y9-b1-app-sort-cell-structures-concept",
+        "bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "bio-y9-b1-cellulose-cell-wall-1017a99d4a-concept",
+        "bio-y9-b1-chloroplast-2c5a2a3188-concept",
+        "bio-y9-b1-permanent-vacuole-6840460f86-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-app-sort-cell-structures-concept",
+          "ids": [
+            "bio-y9-b1-app-sort-cell-structures"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-diagram-bio-cell-comparison-concept",
+          "ids": [
+            "bio-y9-b1-diagram-bio-cell-comparison"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-cellulose-cell-wall-1017a99d4a-concept",
+          "ids": [
+            "bio-y9-b1-cellulose-cell-wall-1017a99d4a-mc-term",
+            "bio-y9-b1-cellulose-cell-wall-1017a99d4a-mc-definition",
+            "bio-y9-b1-cellulose-cell-wall-1017a99d4a-typed",
+            "bio-y9-b1-cellulose-cell-wall-1017a99d4a-restore",
+            "bio-y9-b1-cellulose-cell-wall-1017a99d4a-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-chloroplast-2c5a2a3188-concept",
+          "ids": [
+            "bio-y9-b1-chloroplast-2c5a2a3188-mc-term",
+            "bio-y9-b1-chloroplast-2c5a2a3188-mc-definition",
+            "bio-y9-b1-chloroplast-2c5a2a3188-typed",
+            "bio-y9-b1-chloroplast-2c5a2a3188-restore",
+            "bio-y9-b1-chloroplast-2c5a2a3188-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-permanent-vacuole-6840460f86-concept",
+          "ids": [
+            "bio-y9-b1-permanent-vacuole-6840460f86-mc-term",
+            "bio-y9-b1-permanent-vacuole-6840460f86-mc-definition",
+            "bio-y9-b1-permanent-vacuole-6840460f86-typed",
+            "bio-y9-b1-permanent-vacuole-6840460f86-restore",
+            "bio-y9-b1-permanent-vacuole-6840460f86-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "aliases": [
+        "bio-y9-b1-cellulose-6e711e5223-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-cellulose-6e711e5223-concept",
+          "ids": [
+            "bio-y9-b1-cellulose-6e711e5223-mc-term",
+            "bio-y9-b1-cellulose-6e711e5223-mc-definition",
+            "bio-y9-b1-cellulose-6e711e5223-typed",
+            "bio-y9-b1-cellulose-6e711e5223-restore",
+            "bio-y9-b1-cellulose-6e711e5223-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "aliases": [
+        "bio-y9-b1-nucleus-14d84707fa-concept",
+        "bio-y9-b1-eukaryotic-cell-57fcf093ee-concept",
+        "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-nucleus-14d84707fa-concept",
+          "ids": [
+            "bio-y9-b1-nucleus-14d84707fa-mc-term",
+            "bio-y9-b1-nucleus-14d84707fa-mc-definition",
+            "bio-y9-b1-nucleus-14d84707fa-typed",
+            "bio-y9-b1-nucleus-14d84707fa-restore",
+            "bio-y9-b1-nucleus-14d84707fa-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-eukaryotic-cell-57fcf093ee-concept",
+          "ids": [
+            "bio-y9-b1-eukaryotic-cell-57fcf093ee-mc-term",
+            "bio-y9-b1-eukaryotic-cell-57fcf093ee-mc-definition",
+            "bio-y9-b1-eukaryotic-cell-57fcf093ee-typed",
+            "bio-y9-b1-eukaryotic-cell-57fcf093ee-restore",
+            "bio-y9-b1-eukaryotic-cell-57fcf093ee-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-concept",
+          "ids": [
+            "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-mc-term",
+            "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-mc-definition",
+            "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+            "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-restore",
+            "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "aliases": [],
+      "matches": [],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "aliases": [],
+      "matches": [],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-041",
+      "aliases": [
+        "bio-y9-b2-xylem-a2a2e0ba30-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b2",
+          "conceptId": "bio-y9-b2-xylem-a2a2e0ba30-concept",
+          "ids": [
+            "bio-y9-b2-xylem-a2a2e0ba30-mc-term",
+            "bio-y9-b2-xylem-a2a2e0ba30-mc-definition",
+            "bio-y9-b2-xylem-a2a2e0ba30-typed",
+            "bio-y9-b2-xylem-a2a2e0ba30-restore",
+            "bio-y9-b2-xylem-a2a2e0ba30-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-049",
+      "aliases": [
+        "bio-y9-b2-phloem-cfb20290c6-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b2",
+          "conceptId": "bio-y9-b2-phloem-cfb20290c6-concept",
+          "ids": [
+            "bio-y9-b2-phloem-cfb20290c6-mc-term",
+            "bio-y9-b2-phloem-cfb20290c6-mc-definition",
+            "bio-y9-b2-phloem-cfb20290c6-typed",
+            "bio-y9-b2-phloem-cfb20290c6-restore",
+            "bio-y9-b2-phloem-cfb20290c6-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-071",
+      "aliases": [
+        "bio-y9-b3-app-real-size-1-concept",
+        "bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b3",
+          "conceptId": "bio-y9-b3-app-real-size-1-concept",
+          "ids": [
+            "bio-y9-b3-app-real-size-1"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b3",
+          "conceptId": "bio-y9-b3-magnification-equation-b82a873dea-concept",
+          "ids": [
+            "bio-y9-b3-magnification-equation-b82a873dea-mc-term",
+            "bio-y9-b3-magnification-equation-b82a873dea-mc-definition",
+            "bio-y9-b3-magnification-equation-b82a873dea-typed",
+            "bio-y9-b3-magnification-equation-b82a873dea-restore",
+            "bio-y9-b3-magnification-equation-b82a873dea-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b3",
+          "conceptId": "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-concept",
+          "ids": [
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-mc-term",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-mc-definition",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-typed",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-restore",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-080",
+      "aliases": [
+        "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b3",
+          "conceptId": "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-concept",
+          "ids": [
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-mc-term",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-mc-definition",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-typed",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-restore",
+            "bio-y9-b3-millimetre-to-micrometre-conversion-06c9dc16d0-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-178",
+      "aliases": [
+        "bio-y8-concept-dna-genes-chromosome",
+        "bio-y8-concept-dna-structure-homologous-pair",
+        "bio-y9-b5-chromosome-24d3935ce9-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b5",
+          "conceptId": "bio-y9-b5-chromosome-24d3935ce9-concept",
+          "ids": [
+            "bio-y9-b5-chromosome-24d3935ce9-mc-term",
+            "bio-y9-b5-chromosome-24d3935ce9-mc-definition",
+            "bio-y9-b5-chromosome-24d3935ce9-typed",
+            "bio-y9-b5-chromosome-24d3935ce9-restore",
+            "bio-y9-b5-chromosome-24d3935ce9-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y8-dna-genes",
+          "conceptId": "bio-y8-concept-dna-genes-chromosome",
+          "ids": [
+            "bio-y8-dna-genes-chromosome-mc",
+            "bio-y8-dna-genes-chromosome-name",
+            "bio-y8-dna-genes-chromosome-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y8-dna-structure",
+          "conceptId": "bio-y8-concept-dna-structure-homologous-pair",
+          "ids": [
+            "bio-y8-dna-structure-homologous-pair-mc",
+            "bio-y8-dna-structure-homologous-pair-name",
+            "bio-y8-dna-structure-homologous-pair-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-170",
+      "aliases": [
+        "bio-y8-concept-dna-pairs",
+        "bio-y9-b7-complementary-base-pairing-a6fec43799-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b7",
+          "conceptId": "bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+          "ids": [
+            "bio-y9-b7-complementary-base-pairing-a6fec43799-mc-term",
+            "bio-y9-b7-complementary-base-pairing-a6fec43799-mc-definition",
+            "bio-y9-b7-complementary-base-pairing-a6fec43799-typed",
+            "bio-y9-b7-complementary-base-pairing-a6fec43799-restore",
+            "bio-y9-b7-complementary-base-pairing-a6fec43799-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y8-dna-genes",
+          "conceptId": "bio-y8-concept-dna-pairs",
+          "ids": [
+            "bio-y8-app-dna-pairs"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-172",
+      "aliases": [
+        "bio-y8-concept-dna-structure-nucleotide",
+        "bio-y9-b7-app-nucleotide-parts-concept",
+        "bio-y9-b7-nucleotide-0c238b1c8c-concept",
+        "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-concept",
+        "bio-y8-concept-dna-structure-sugar-phosphate-backbone"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b7",
+          "conceptId": "bio-y9-b7-app-nucleotide-parts-concept",
+          "ids": [
+            "bio-y9-b7-app-nucleotide-parts"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b7",
+          "conceptId": "bio-y9-b7-nucleotide-0c238b1c8c-concept",
+          "ids": [
+            "bio-y9-b7-nucleotide-0c238b1c8c-mc-term",
+            "bio-y9-b7-nucleotide-0c238b1c8c-mc-definition",
+            "bio-y9-b7-nucleotide-0c238b1c8c-typed",
+            "bio-y9-b7-nucleotide-0c238b1c8c-restore",
+            "bio-y9-b7-nucleotide-0c238b1c8c-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b7",
+          "conceptId": "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-concept",
+          "ids": [
+            "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-mc-term",
+            "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-mc-definition",
+            "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-typed",
+            "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-restore",
+            "bio-y9-b7-sugar-phosphate-backbone-f7778bca0b-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y8-dna-structure",
+          "conceptId": "bio-y8-concept-dna-structure-nucleotide",
+          "ids": [
+            "bio-y8-dna-structure-nucleotide-mc",
+            "bio-y8-dna-structure-nucleotide-name",
+            "bio-y8-dna-structure-nucleotide-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y8-dna-structure",
+          "conceptId": "bio-y8-concept-dna-structure-sugar-phosphate-backbone",
+          "ids": [
+            "bio-y8-dna-structure-sugar-phosphate-backbone-mc",
+            "bio-y8-dna-structure-sugar-phosphate-backbone-name",
+            "bio-y8-dna-structure-sugar-phosphate-backbone-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-184",
+      "aliases": [
+        "bio-y8-concept-dna-genes-gene",
+        "bio-y9-b7-app-gene-v-chromosome-concept",
+        "bio-y9-b7-gene-c1bdd1d72a-concept"
+      ],
+      "matches": [
+        {
+          "topicId": "bio-y9-b7",
+          "conceptId": "bio-y9-b7-app-gene-v-chromosome-concept",
+          "ids": [
+            "bio-y9-b7-app-gene-v-chromosome"
+          ]
+        },
+        {
+          "topicId": "bio-y9-b7",
+          "conceptId": "bio-y9-b7-gene-c1bdd1d72a-concept",
+          "ids": [
+            "bio-y9-b7-gene-c1bdd1d72a-mc-term",
+            "bio-y9-b7-gene-c1bdd1d72a-mc-definition",
+            "bio-y9-b7-gene-c1bdd1d72a-typed",
+            "bio-y9-b7-gene-c1bdd1d72a-restore",
+            "bio-y9-b7-gene-c1bdd1d72a-explain"
+          ]
+        },
+        {
+          "topicId": "bio-y8-dna-genes",
+          "conceptId": "bio-y8-concept-dna-genes-gene",
+          "ids": [
+            "bio-y8-dna-genes-gene-mc",
+            "bio-y8-dna-genes-gene-name",
+            "bio-y8-dna-genes-gene-explain"
+          ]
+        }
+      ],
+      "disposition": "HOLD_RELATED_PRACTICE_NOT_INDEPENDENT_CREDIT"
+    }
+  ]
+}

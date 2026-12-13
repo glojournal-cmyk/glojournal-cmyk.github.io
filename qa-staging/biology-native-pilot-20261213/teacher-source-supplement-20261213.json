@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "bankBlob": "dd42ae40693466e472e1847034a74f731e503e57",
+  "supersedesPartialFindingsOnly": true,
+  "reviewer": "ChatGPT AI; not external examiner",
+  "scope": "Supplemental supplied materials inspected in prior review, including rendered tables on pages 3 and 13 of Cell Structure Notes. Distinguish supplied commercial revision notes from teacher handout. No production authorization.",
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "sourceScope": "supported",
+      "sourceEvidence": "1.1 cell structure notes(1).pdf pp 3 and 13 rendered tables: membrane controls entry and exit; hypothetical damage inference."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "sourceScope": "supported",
+      "sourceEvidence": "Cell Structure Notes pp 14 and 20; Adaptations posters p 6: root hair cells lack chloroplasts; plant cell walls and vacuoles."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "sourceScope": "supported",
+      "sourceEvidence": "Cell Structure Notes pp 6,14: bacterial and plant wall composition; hypothetical detection conclusion limited to evidence."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "sourceScope": "supported_with_inference",
+      "sourceEvidence": "Specialised cells HANDOUT pp 1–2: differentiation and anucleate red blood cells; AP1 slides 13–16: eukaryotic/prokaryotic comparison. Loss during development is biological inference, not explicitly stated in these extracts."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "sourceScope": "supported",
+      "sourceEvidence": "Specialised cells HANDOUT p 2; Adaptations posters p 4: haemoglobin binds oxygen. Proportionality supplied in question."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "sourceScope": "supported",
+      "sourceEvidence": "Adaptations posters p 4: surface area and oxygen diffusion. Shorter distance relationship explicitly supplied by question; does not require spring diffusion unit."
+    }
+  ],
+  "releaseAuthorized": false
+}
