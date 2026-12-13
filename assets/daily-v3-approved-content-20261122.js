@@ -2968,9 +2968,9 @@ export const V3_ACADEMIC_WHITELIST = Object.freeze({
       "academicQA": "approved",
       "taughtVerified": true,
       "reviewedAt": "2026-12-06",
-      "reviewScope": "Only the named unassisted Repair 16 questions, their answers and marking formats were reviewed.",
+      "reviewScope": "Only the named unassisted Repair 16 questions, their answers and marking formats were reviewed. 2026-12-13 targeted delta review: CH-014 diagram reads 50/80; second run 75/120; both equal 5/8 = 0.625. Mixed exact equivalents added, original key retained. Other bank changes are numerically identical tolerance serialization. Existing release scope and held IDs unchanged.",
       "teacherSource": "Chemistry Y9 Daily question and mark-scheme documents (school-supplied 01_/02_Chemistry_Y9_Daily_140 and 03_/04_Chemistry_Y9_Daily_60 .docx), via the Chemistry Y9 Repair 16 QA preview (preview/index.html sha256 113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab); taught status confirmed by parent glojournal-cmyk 2026-12-06.",
-      "bankSourceSha": "d1757a5d692aeee4f5bb206066e829df8dc5aebb",
+      "bankSourceSha": "1b29fe341ce74288d776132b32b0c98f5733023a",
       "concepts": [
         {
           "conceptId": "chem-y9-c4-app-rf-calc-concept",
