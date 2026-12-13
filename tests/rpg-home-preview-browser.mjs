@@ -136,6 +136,32 @@ for (const run of runs) {
     const rowSizes=await page.locator('#lux-rpg-live-home .rpg-quests-live .rpg-task-live').evaluateAll(rows=>rows.map(row=>Math.round(row.getBoundingClientRect().height)));
     assert.ok(rowSizes.length>0&&rowSizes.every(size=>size>=44&&size<=60),'quest rows must have a 44–60px touch target: '+rowSizes.join(','));
     await page.screenshot({path:`test-results/rpg-home/${run.label}.png`,fullPage:true});
+    // A genuine progress repaint during a touch must not replace the
+    // scroll surface or throw the pupil back to the top of Daily Tasks.
+    const panel=page.locator('#lux-rpg-live-home .rpg-quests-live');
+    const dimensions=await panel.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,overflow:getComputedStyle(el).overflowY}));
+    assert.equal(dimensions.overflow,'auto');
+    if(dimensions.scrollHeight>dimensions.height+5){
+      const previous=await panel.evaluate(el=>{
+        el.scrollTop=el.scrollHeight;
+        window.__qaQuestPanel=el;
+        return el.scrollTop;
+      });
+      assert.ok(previous>0,'last mission must be reachable');
+      await panel.dispatchEvent('touchstart',{touches:[{identifier:1,clientX:10,clientY:10}],changedTouches:[{identifier:1,clientX:10,clientY:10}]});
+      await page.evaluate(()=>{
+        const store=window.__luxStore;
+        store.getState().equipScene(store.getState().equippedScene==='classroom'?'dusk':'classroom');
+      });
+      await page.waitForTimeout(100);
+      assert.equal(await panel.evaluate(el=>el===window.__qaQuestPanel),true,'active swipe must not be remounted');
+      await panel.dispatchEvent('touchend',{touches:[],changedTouches:[{identifier:1,clientX:10,clientY:10}]});
+      await page.waitForTimeout(1000);
+      assert.ok(await panel.evaluate(el=>el.scrollTop)>0,'repaint must preserve the list position');
+      const bottom=await panel.evaluate(el=>{el.scrollTop=el.scrollHeight;const last=el.querySelector('.rpg-task-live:last-of-type')||[...el.querySelectorAll('.rpg-task-live')].at(-1);return {bottom:el.getBoundingClientRect().bottom,last:last?.getBoundingClientRect().bottom}});
+      assert.ok(bottom.last<=bottom.bottom+2,'last Daily row must be reachable');
+      console.log('HOME_QUEST_SCROLL_PRESERVED '+JSON.stringify({engine:run.label,previous}));
+    }
     // Recovery control must open the original recovery engine without awarding credit.
     const original=await page.evaluate(()=>{
       const s=window.__luxStore?.getState?.();

@@ -281,3 +281,8 @@ html.lux-rpg-recovery-open #lux-recovery-quests a{
 html.lux-rpg-live-active:not(.lux-rpg-recovery-open) body > #lux-recovery-quests{
   display:none!important;
 }
+
+/* Keep the actual Daily Tasks list a native vertical touch scroll surface. */
+.rpg-home-live .rpg-rail-live{min-height:0;min-width:0}
+.rpg-home-live .rpg-quests-live{min-height:0;overflow-y:auto!important;overflow-x:hidden;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;pointer-events:auto!important;scrollbar-width:thin}
+.rpg-home-live .rpg-quests-live .rpg-task-live{touch-action:pan-y pinch-zoom}
