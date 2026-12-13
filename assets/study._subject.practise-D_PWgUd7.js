@@ -79,9 +79,11 @@ if(lockedRemainingRef.current.key!==remainingKey){
 let W=dailyLocked&&dailyParams.has('recover')&&E!==`y8vocab`&&assignment?.target?Math.max(1,lockedRemainingRef.current.remaining):E===`mistakes`?Math.max(1,assignment?.target||10):E===`y8vocab`?(dailyLocked&&!dailyParams.has('recover')?Math.max(1,lockedRemainingRef.current.remaining):recoverySize):dailyLocked&&assignment?.target&&!dailyParams.has('recover')&&String(assignment?.href||``).includes(`mode=${E}`)?lockedRemainingRef.current.remaining:dailyLocked&&E===`mastery`&&/^y8-mastery-(?:a|b|topup-a|topup-b)$/.test(canonicalTask||``)?Math.max(15,Number(assignment?.target)||20):E===`quick`?5:canonicalTask===`year9-light`?15:E===`biomix`?16:E===`year8long`||E===`mastery`||E===`exam`||E===`engmix`||E===`chemmix`||E===`physmix`?15:10;
 if(dailyLocked&&!dailyParams.has('recover')&&assignment&&
    Number(assignment.progress)<Number(assignment.target)&&
-   ['standard','quick','weak','due','y8vocab'].includes(E)){
-  // The next saved continuation is a useful practice set, not a one-item
-  // 'Finish' after a 29/30 Daily. Only the remaining correct credits count.
+   ['standard','quick','weak','due','y8vocab'].includes(E)&&
+   !(E==='y8vocab'&&assignment.vocabSplit===true)){
+  // Keep legacy continuation practice sets useful. V3 split vocabulary has
+  // exact remaining 20+10 credits: demanding five when only 1–4 remain
+  // leaves the frozen-player readiness check permanently false.
   W=Math.max(W,5);
 }
 const U=(0,w.useMemo)(()=>{let t=e===`biology`&&N===9&&E!==`due`&&E!==`weak`?z.filter(q=>q.format!==`spelling_restore`):z;if(e===`french`&&!['mistakes','y8vocab'].includes(E))t=uniqueFrenchQuestions(t,s.getState(),E);
