@@ -50,6 +50,29 @@ jobs:
           old="for(const [name,engine] of [['chromium-ipad',chromium],['webkit-ipad',webkit]])await run(name,engine);"
           assert old in s
           s=s.replace(old,"for(const [name,engine] of [['chromium-ipad',chromium],['webkit-ipad',webkit]])if(name===process.env.ENGINE+'-ipad')await run(name,engine);")
+          # Wait for durable completion before deliberately reopening a new page.
+          # Avoid competing with the app's own Finish navigation, not with answer/save checks.
+          old="   const page=await context.newPage();"
+          assert old in s
+          s=s.replace(old,"   let page=await context.newPage();",1)
+          old="   await page.goto(base);\n   await page.waitForFunction(subject=>window.__luxStore?.getState().daily?.some(t=>t.id===subject+'-vocab'&&t.progress===30),subject);"
+          assert old in s
+          s=s.replace(old,"""   const check=async(label)=>console.log('LIVE_VOCAB_PERSISTENCE',JSON.stringify({label,subject,url:page.url(),state:await page.evaluate(subject=>{const s=window.__luxStore?.getState();return {today:s?.today,current:s?.daily?.find(t=>t.id===subject+'-vocab'),dated:s?.dailyLog?.[s.today]?.tasks?.find(t=>t.id===subject+'-vocab')}},subject)}));
+             await check('before-close');
+             await page.waitForFunction(subject=>{const s=window.__luxStore?.getState();return s?.daily?.some(t=>t.id===subject+'-vocab'&&t.progress===30&&t.done)&&s?.dailyLog?.[s.today]?.tasks?.some(t=>t.id===subject+'-vocab'&&t.progress===30&&t.done)},subject,{timeout:60000});
+             await page.close();
+             page=await context.newPage();
+             await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+             await page.goto(base,{waitUntil:'domcontentloaded'});
+             try{await page.waitForFunction(subject=>window.__luxAppReady===true&&window.__luxStore?.getState().daily?.some(t=>t.id===subject+'-vocab'&&t.progress===30&&t.done),subject,{timeout:60000});}
+             catch(e){await check('reopened-failure');throw e;}
+             await check('reopened-success');""")
+          old=" const page=await context.newPage();\n page.setDefaultTimeout(25000);\n const seen=new Set(),days=[];"
+          assert old in s
+          s=s.replace(old," let page=null;\n const seen=new Set(),days=[];")
+          old="     await page.clock.setFixedTime(date);\n     await page.goto(base);"
+          assert old in s
+          s=s.replace(old,"     if(page)await page.close();\n     page=await context.newPage();\n     page.setDefaultTimeout(60000);\n     await page.clock.setFixedTime(date);\n     await page.goto(base,{waitUntil:'domcontentloaded'});")
           Path('tests/pr392-live-rotation-temp.mjs').write_text(s)
           PY
           node tests/pr392-live-rotation-temp.mjs
