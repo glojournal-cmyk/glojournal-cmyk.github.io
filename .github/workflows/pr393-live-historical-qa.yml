@@ -42,3 +42,9 @@ jobs:
         env:
           ORIENTATION: ${{ matrix.orientation }}
           QA_BASE_URL: https://glojournal-cmyk.github.io
+
+      - name: Complete historical Maths under injected plan quota pressure
+        run: node tests/pr393-live-maths-quota-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+          QA_BASE_URL: https://glojournal-cmyk.github.io
