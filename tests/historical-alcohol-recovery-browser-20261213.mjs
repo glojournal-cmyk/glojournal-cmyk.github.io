@@ -18,7 +18,7 @@ const server=createServer((req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin=process.env.QA_BASE_URL||'http://127.0.0.1:'+server.address().port;
-const date='2026-12-11',today='2026-12-13';
+const date='2026-12-12',today='2026-12-13';
 const snapshot=page=>page.evaluate(date=>{
  const s=window.__luxStore.getState();
  return {row:s.dailyLog?.[date]||null,today:s.today,daily:s.daily.map(t=>[t.id,t.target,t.progress,!!t.done,t.assignedTopic,t.href]),xp:s.xp,mp:s.mp,attempts:(s.formalAttemptLog||[]).length};
@@ -48,18 +48,12 @@ async function openRecovery(page){
      if(!button.isConnected||nav!==root.querySelector('.rpg-nav-live')||button!==nav.querySelector('[data-lux-open-recovery]'))throw Error('Recovery nav was detached by Home repaint');
    }finally{store.setState({xp});}
  });
- await control.scrollIntoViewIfNeeded();
- const box=await control.boundingBox();assert.ok(box);
- const x=box.x+box.width/2,y=box.y+box.height/2;
- await page.mouse.move(x,y);await page.mouse.down();
- await page.evaluate(()=>window.dispatchEvent(new Event('scholar:pet-changed')));
- await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
- await page.mouse.up();
+ await control.tap();
  await page.locator('#lux-recovery-date').waitFor({state:'visible',timeout:15000});
  await page.locator('#lux-recovery-date').selectOption(date);
 }
 try{
- for(const engine of [webkit]){
+ for(const engine of [webkit,chromium]){
   const browser=await engine.launch({headless:true});
   const context=await browser.newContext({viewport:process.env.ORIENTATION==='portrait'?{width:834,height:1194}:{width:1194,height:834},hasTouch:true,isMobile:true,timezoneId:'Europe/London',serviceWorkers:'block'});
   await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
