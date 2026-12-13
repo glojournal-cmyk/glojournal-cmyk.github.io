@@ -77,18 +77,25 @@ const [failedBank,setFailedBank]=(0,w.useState)('');
 // They must not silently replace the error panel or start a competing quiz.
 const biologyFailureRef=(0,w.useRef)(null);
 const [scienceLoad,setScienceLoad]=(0,w.useState)({key:'',issue:null});
+const verifiedScienceBank=(0,w.useRef)(null);
 const scienceAssignmentKey=assignment?.scienceStandardB===true?JSON.stringify([assignment.planDate,assignment.scienceReleaseId,assignment.approvedQuestionIds,assignment.approvedConceptByQuestion]):'';
+// A verified bank belongs to the exact immutable assignment, not the transient catalogue.
+const scienceBankScope=JSON.stringify([scienceAssignmentKey,R,e,N,E,O,pinnedTopic,canonicalTask,dailyParams.get('recover'),assignment?.supplyBlocked===true,assignment?.target,assignment?.assignedSubject,assignment?.assignedTopic,assignment?.assignedYear,assignment?.dailyV3,assignment?.approvedSlotVersion,retryBank]);
 (0,w.useEffect)(()=>{if(typeof window===`undefined`)return;let t=qp(new URLSearchParams(window.location.search).get(`mode`)),n=[`quick`,`standard`,`mastery`,`weak`,`due`,`dictation`,`vocab`,`year8long`,`y8vocab`,`mistakes`];e===`french`&&N===9&&n.push(`exam`),e===`english`&&N===9&&n.push(`engmix`),e===`biology`&&n.push(`cellstructure`),e===`biology`&&N===9&&n.push(`biomix`),e===`chemistry`&&N===9&&n.push(`chemmix`),e===`physics`&&N===9&&n.push(`physmix`),t&&n.includes(t)&&D(t)},[e,N]),(0,w.useEffect)(()=>{if(dailyLocked&&pinnedTopic&&O!==pinnedTopic){k(pinnedTopic);return}if(!O&&pinnedTopic&&I.some(e=>e.topicId===pinnedTopic)){k(pinnedTopic);return}if(dailyLocked){if(pinnedTopic&&I.some(e=>e.topicId===pinnedTopic)){O!==pinnedTopic&&k(pinnedTopic);return}if(E===`year8long`){O!==`all`&&k(`all`);return}if(E===`y8vocab`){if(I.length&&O!==`y8vocab`)k(`y8vocab`);return}}!dailyLocked&&!pinnedTopic&&O&&O!==`all`&&!I.some(e=>e.topicId===O)&&k(``)},[O,M,I,dailyLocked,pinnedTopic,E]),(0,w.useEffect)(()=>{let t=!0;async function n(){
  if(biologyRecoveryKey&&biologyFailureRef.current?.key===biologyRecoveryKey&&
     biologyFailureRef.current.retry===retryBank)return;
  const reviewKey=mistakeBankSignature(e,N,E,I);reviewLoaded(!1);
  if(dailyLocked&&canonicalTask==='y8-standard-b'&&assignment?.scienceStandardB===true){
+   if(verifiedScienceBank.current===scienceBankScope)return;
    H(true);
    B([]);
    setScienceLoad({key:scienceAssignmentKey,issue:null});
    try{
      const overlay=await loadScienceStandardBOverlay({dailyLocked,taskId:canonicalTask,assignment,subject:e,year:N,topicId:pinnedTopic,day:R,recovery:dailyParams.has('recover')});
-     if(t){B(overlay.items);setScienceLoad({key:scienceAssignmentKey,issue:overlay.issue});reviewLoaded(reviewKey);}
+     if(t){
+       if(!overlay.issue&&overlay.items.length===overlay.required&&overlay.required===10)verifiedScienceBank.current=scienceBankScope;
+       B(overlay.items);setScienceLoad({key:scienceAssignmentKey,issue:overlay.issue});reviewLoaded(reviewKey);
+     }
    }finally{if(t)H(false)}
    return;
  }
@@ -184,11 +191,17 @@ const U=(0,w.useMemo)(()=>{let t=e===`biology`&&N===9&&E!==`due`&&E!==`weak`?z.f
 v3Pin=pinnedV3DailyPractice({dailyLocked,taskId:canonicalTask,
  assignment,subject:e,year:N,topicId:pinnedTopic,day:R,
  recovery:dailyParams.has('recover'),questions:z}),
+sessionSnapshot=(0,w.useRef)(null),
+sessionKey=[R,frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
+// A started, frozen Daily quiz must not remount when its first credit
+// makes the historical retry lookup eligible. The lookup belongs to entry,
+// before the current session is mounted, not to its own in-flight answers.
+hasFrozenDailySession=!!(dailyLocked&&sessionSnapshot.current?.key===sessionKey&&sessionSnapshot.current.items.length>=W&&W>0),
 retryConfig={day:R,taskId:canonicalTask,subject:e,year:N,topicId:pinnedTopic,mode:E},
 retryKey=[R,canonicalTask,e,N,pinnedTopic,E].join('|'),
 [retryLoaded,setRetryLoaded]=(0,w.useState)({key:'',receipt:null}),
 retrySync=dailyLocked&&!dailyParams.has('recover')?readDailyRetryReceiptSync(retryConfig):null,
-needRetryLookup=!!(dailyLocked&&!v3Pin.applicable&&!dailyParams.has('recover')&&assignment?.target&&
+needRetryLookup=!!(dailyLocked&&!hasFrozenDailySession&&!v3Pin.applicable&&!dailyParams.has('recover')&&assignment?.target&&
  Number(assignment?.progress)>0&&Number(assignment.progress)<Number(assignment.target)&&
  E!==`y8vocab`),
 retryReady=!needRetryLookup||!!retrySync||retryLoaded.key===retryKey,
@@ -220,8 +233,6 @@ safeU=excludeOtherYear8Reservations(enforceDistinctYear8MasteryAfterRetry(select
  creditedIds:dailyCorrectQuestionIds(s.getState(),{day:R,taskId:canonicalTask,subject:e,year:N,topicId:pinnedTopic})}),dailyReservations),
 freshRecoverySafeU=dailyLocked&&assignment?.dailyV3===true&&!dailyParams.has('recover')&&typeof localStorage!=='undefined'
  ?(()=>{const holds=currentDailyRecoveryReservations(localStorage,R);return safeU.filter(q=>!dailyQuestionReserved(q,holds))})():safeU,
-sessionSnapshot=(0,w.useRef)(null),
-sessionKey=[frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
 intendedMode=dailyParams.get(`mode`);
 if(sessionSnapshot.current?.key!==sessionKey)sessionSnapshot.current=null;
 const fullFrenchSetReady=!frenchRecovery||(loadedReview===frenchBankKey&&safeU.length>=W);

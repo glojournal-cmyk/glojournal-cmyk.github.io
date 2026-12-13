@@ -1,0 +1,35 @@
+name: Mastery first-credit remount regression
+on:
+  push:
+    branches: [fix/mastery-retry-remount-20261212]
+  pull_request:
+    paths: ['assets/study._subject.practise-y8fix-20260920.js','tests/qa-live-mastery-20261212.mjs','.github/workflows/mastery-first-credit-qa.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/study._subject.practise-y8fix-20260920.js
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Real Home-issued Mastery first credit and full completion
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+          QA_BASE_URL: http://127.0.0.1:8777
+        run: |
+          python3 -m http.server 8777 --bind 127.0.0.1 >/tmp/mastery-qa-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for n in $(seq 1 20); do curl -fsS "$QA_BASE_URL/" >/dev/null && break; sleep 1; done
+          node tests/qa-live-mastery-20261212.mjs
