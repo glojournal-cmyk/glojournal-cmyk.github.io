@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 10,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 121,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-001",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "208/9",
+      "reason": "Gradient 2/3, perpendicular −3/2; T=(11/3,0); CT²=64/9+16=208/9.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 122,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-002",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "125/4",
+      "reason": "Gradient 1/2, perpendicular −2; T=(9/2,0); CT²=25/4+25=125/4.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 123,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-003",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "2/9",
+      "reason": "Midpoint (−1,3); bisector y=−2x+1; intersection with y=x is (1/3,1/3).",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 124,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-004",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "5",
+      "reason": "Bisector y=−2x+7 intersects y=2x−1 at (2,3). Triangle area=12−4−1.5−1.5=5.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 125,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-005",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "9",
+      "reason": "Perpendicular line gradient (0−3)/(8−2)=−1/2; other gradient2; k=1+4×2=9.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 126,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-006",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "8",
+      "reason": "Perpendicular gradient −4/6=−2/3; other gradient3/2; k=2+4×1.5=8.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 127,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-007",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "11/2",
+      "reason": "Area=|6(k+1)−2k|/2=|2k+3|=14; k=11/2 or −17/2. Existing perpendicular-distance solution is valid; no determinant required.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 128,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-008",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "11",
+      "reason": "Area=|4×3−2k|/2=|6−k|=5; k=1 or 11. Existing perpendicular-distance method valid.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 129,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-009",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "9",
+      "reason": "Intersection (1,4); perpendicular slope −1/2; x=1+8=9.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 130,
+      "sourceId": "LUX-MATH-Y9-GRAPHS-010",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "13",
+      "reason": "Intersection (3,5); perpendicular slope −1/2; x=3+10=13.",
+      "scope": "Straight-line graphs plus perpendicular gradients; where applicable Pythagoras, simultaneous equations and area branches require taught verification.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
