@@ -127,3 +127,22 @@ test('native-bank reservations also prevent related Year 8 DNA variants from bei
  assert.ok(held.year9Standard[0].concepts.length>=10);
  assert.ok(!held.year9Standard[0].concepts.some(g=>g.ids.includes(candidate.id)));
 });
+
+
+test('teacher-source supported subset cannot be padded to a ten-question Daily assignment',()=>{
+ const source=JSON.parse(fs.readFileSync('qa-staging/biology-native-pilot-20261213/teacher-source-crosscheck-20261213.json','utf8'));
+ assert.equal(source.rows.length,15);
+ assert.equal(new Set(source.rows.map(r=>r.id)).size,15);
+ assert.ok(source.rows.every(r=>allowed.has(r.id)&&r.releaseAuthorized===false&&r.contentKeyCheck==='pass'));
+ const supported=new Set(source.rows.filter(r=>r.sourceScope==='supported').map(r=>r.id));
+ assert.equal(supported.size,9);
+ const subset={...bank,questions:rows.filter(q=>supported.has(q.id))};
+ const state={today:day,daily:[],dailyLog:{},seenCorrect:{},formalAttemptLog:[]};
+ const base={...V3_APPROVED,year9Standard:[],year9Due:[]};
+ const filteredNative={...nativeAudit,evidence:nativeAudit.evidence.filter(e=>supported.has(e.id))};
+ const manifest=prepareBiologyPilotManifest({bank:subset,audit,nativeAudit:filteredNative,state,manifest:base});
+ assert.ok(manifest);
+ assert.equal(manifest.year9Standard.length,0);
+ assert.equal(manifest.year9Due.length,0);
+ assert.equal(buildDailyV3(state,[],manifest).find(t=>t.id==='y8-standard-b').supplyBlocked,true);
+});
