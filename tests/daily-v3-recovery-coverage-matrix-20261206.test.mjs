@@ -571,3 +571,25 @@ test('historical Maths Recovery quota failure retries a fresh verified plan with
  const result=await retryV3VocabPlanWrite(()=>prepareMathsRecovery(input),lock,async()=>{assert.equal(locked,false);reclaimed=true;return 1});
  assert.equal(result.eligible,true,JSON.stringify(result));assert.equal(attempts,2);assert.equal(JSON.stringify(state),before);assert.ok(data.has(MATHS_RECOVERY_KEY));
 });
+
+import {mergeMarkedEvidence} from '../assets/durable-study-evidence-20261018.js';
+test('historical French Quick rules requires exact archived answer evidence and retains saved credit',()=>{
+ const date='2026-12-11',today='2026-12-13',taskId='y8-standard-a';
+ const topic=V3_ACADEMIC_WHITELIST.french.find(e=>e.topicId==='fr-y8-s01-quick-rules');
+ assert.ok(topic);
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:1,done:false,
+  assignedSubject:'french',assignedYear:8,assignedTopic:topic.topicId,
+  href:'/study/french/practise?daily=1&locked=1&year=8&mode=standard&task='+taskId+'&topic='+topic.topicId};
+ const state={today,dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[],daily:[],xp:7902,mp:40};
+ const before=JSON.stringify(state),input={state,date,today,taskId};
+ assert.equal(planV3PracticeRecovery(input).reason,'historical-evidence-mismatch');
+ const archived={questionId:topic.concepts[0].ids[0],subject:'french',year:8,topicId:topic.topicId,day:date,at:date+'T12:00:00Z',dailyTaskId:taskId,mode:'standard',formal:true,repair:false,correct:true,attemptId:'saved-original'};
+ const wrong=mergeMarkedEvidence(state.formalAttemptLog,[{...archived,dailyTaskId:'another-task'}]);
+ assert.equal(planV3PracticeRecovery({...input,state:{...state,formalAttemptLog:wrong}}).reason,'historical-evidence-mismatch');
+ const journal=mergeMarkedEvidence(state.formalAttemptLog,[archived,archived]);
+ assert.equal(journal.length,1);
+ const plan=planV3PracticeRecovery({...input,state:{...state,formalAttemptLog:journal}});
+ assert.equal(plan.eligible,true,JSON.stringify(plan));
+ assert.equal(plan.originalCorrect,1);assert.equal(plan.remainingCredit,9);
+ assert.equal(plan.items.length,14);assert.equal(JSON.stringify(state),before);
+});
