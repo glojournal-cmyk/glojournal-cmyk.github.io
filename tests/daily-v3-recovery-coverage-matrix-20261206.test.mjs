@@ -593,3 +593,47 @@ test('historical French Quick rules requires exact archived answer evidence and 
  assert.equal(plan.originalCorrect,1);assert.equal(plan.remainingCredit,9);
  assert.equal(plan.items.length,14);assert.equal(JSON.stringify(state),before);
 });
+
+import fs from 'node:fs';
+import {HISTORICAL_FRENCH_RECOVERY_APPROVED} from '../assets/historical-french-recovery-approved-20261213.js';
+test('screenshot French Mastery A/B exact topics use only 40 individually reviewed questions and retain dated targets',()=>{
+ const date='2026-12-11',today='2026-12-13',storageData=new Map();
+ const storage={getItem:k=>storageData.get(k)??null,setItem:(k,v)=>storageData.set(k,v)};
+ const tasks=HISTORICAL_FRENCH_RECOVERY_APPROVED.map((entry,i)=>({id:'y8-mastery-'+['a','b'][i],dailyV3:true,planDate:date,target:20,progress:0,done:false,
+ assignedSubject:'french',assignedYear:8,assignedTopic:entry.topicId,href:'/study/french/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-'+['a','b'][i]+'&topic='+entry.topicId}));
+ const state={today,daily:[],dailyLog:{[date]:{date,tasks}},formalAttemptLog:[],xp:7902,mp:40};
+ const before=JSON.stringify(state);
+ for(const [i,entry] of HISTORICAL_FRENCH_RECOVERY_APPROVED.entries()){
+  const taskId=tasks[i].id;
+  const bank=JSON.parse(fs.readFileSync(new URL('../content/topics/'+entry.topicId+'.json',import.meta.url),'utf8'));
+  assert.equal(entry.concepts.length,20);
+  assert.equal(new Set(entry.concepts.map(g=>g.conceptId)).size,20);
+  assert.ok(!V3_ACADEMIC_WHITELIST.french.some(e=>e.topicId===entry.topicId),'Recovery-only approval must not broaden new Daily selection');
+  for(const group of entry.concepts){
+   const q=bank.questions.find(q=>q.id===group.ids[0]);
+   assert.ok(q&&q.status==='enabled'&&q.formal!==false&&q.format==='mc_single');
+   assert.equal(q.conceptId,group.conceptId);
+   assert.deepEqual(q.answer.accepted,[group.expectedAnswer]);
+   assert.equal(q.options.filter(o=>o===group.expectedAnswer).length,1);
+  }
+  const input={state,date,today,taskId,storage,now:today+'T12:00:00Z'};
+  const prepared=prepareV3PracticeRecovery(input);
+  assert.equal(prepared.eligible,true,JSON.stringify(prepared));
+  const items=prepared.record.allocation.items;
+  assert.equal(items.length,25);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,20);
+  assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+  assert.equal(new Set(items.map(q=>q.slotId)).size,25);
+  assert.ok(items.every(q=>entry.concepts.some(g=>g.ids.includes(q.questionId))));
+  const links=pinnedV3RecoveryLinks(input);
+  assert.equal(links.eligible,true,JSON.stringify(links));
+  const session=pinnedV3RecoverySession({...input,subject:'french',search:new URL(links.sections[0].href,'https://example.invalid').search,questions:bank.questions});
+  assert.equal(session.eligible,true,JSON.stringify(session));
+  assert.equal(session.remainingIds.length,25);
+ }
+ assert.equal(JSON.stringify(state),before);
+});
+test('spring Boyle topic remains held without proof of earlier teaching',()=>{
+ const date='2026-12-11',today='2026-12-13',taskId='year9-light';
+ const task={id:taskId,dailyV3:true,planDate:date,target:15,progress:0,done:false,assignedSubject:'physics',assignedYear:9,assignedTopic:'phys-y9-p11',href:'/study/physics/practise?daily=1&locked=1&year=9&mode=standard&task='+taskId+'&topic=phys-y9-p11'};
+ assert.equal(planV3PracticeRecovery({state:{dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[]},date,today,taskId}).reason,'unapproved-topic');
+});
