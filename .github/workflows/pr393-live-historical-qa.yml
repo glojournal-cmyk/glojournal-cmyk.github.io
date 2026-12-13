@@ -1,0 +1,44 @@
+name: Independent live PR393 historical Recovery acceptance
+on:
+  push:
+    branches: [qa/pr393-live-historical-20261213]
+    paths: ['.github/workflows/pr393-live-historical-qa.yml']
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify all published historical Recovery repair assets
+        run: |
+          set -euo pipefail
+          for n in $(seq 1 60); do
+            ok=1
+            for path in assets/quest-recovery-20261011.js assets/math-study/higher-recovery-20261206.js assets/daily-v3-practice-recovery-plan-20261206.js assets/historical-french-recovery-approved-20261213.js assets/year8-daily-v2-20261018.js; do
+              if ! curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/$path?qa=c89dda2c046096e25a66b788bbdcac715b994197" -o /tmp/pr393-live.js || ! cmp -s /tmp/pr393-live.js "$path"; then
+                ok=0
+                break
+              fi
+            done
+            if [ "$ok" = 1 ]; then echo "LIVE PR393 BYTE MATCH"; exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Complete exact screenshot historical French tasks on public site
+        run: node tests/historical-screenshot-recovery-browser-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
+          QA_BASE_URL: https://glojournal-cmyk.github.io
