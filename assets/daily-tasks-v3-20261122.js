@@ -1,3 +1,4 @@
+import {prepareMasteryDailyPracticeCandidate,reservePendingMasteryRecovery} from './v3-mastery-practice-family-candidate-20261212.js';
 import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
@@ -348,7 +349,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,masterySlotPilot=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -397,6 +398,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
   if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
+  if(productionManifest&&masterySlotPilot===true)recoveryReservations=reservePendingMasteryRecovery(state,day,recoveryReservations);
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
       !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
@@ -619,6 +621,16 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
         // a prior task across a different approved assignment.
         plan[index]=tagged({...result.task,title,detail,xp:15,assignedLabel:entry.title||entry.topicId,supplyBlocked:false},day);
       }
+    }
+  }
+  // Held pilot: only convert the exact existing proposed topic, and only
+  // on an unissued date with verified question-level supply. Home does not
+  // opt in yet. No changes to legacy academic progression or other quotas.
+  if(productionManifest&&masterySlotPilot===true&&recoveryReservations?.ready===true){
+    for(const id of ['y8-mastery-a','y8-mastery-b']){
+      const index=plan.findIndex(t=>t.id===id),task=plan[index];
+      const candidate=prepareMasteryDailyPracticeCandidate({state,task,day,heldLatinPilot:true,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
+      if(candidate.eligible)plan[index]=candidate.task;
     }
   }
   // Distinct cards, fixed normal quotas, never copied completion credit.
