@@ -1,0 +1,516 @@
+{
+  "date": "2026-12-13",
+  "topicId": "chem-y8-formulae-valency",
+  "sourceCommit": "3557a07ca2199ee898659c3956bf5069ac683dc1",
+  "sourceBlob": "72ac095b9f495c8861ac6d7449a0b6c82e65ac97",
+  "releaseAuthorized": false,
+  "status": "REVIEW_ONLY",
+  "reviewer": "ChatGPT fresh content correction, not external examiner",
+  "sourceScope": "Existing formulae teaching; ionic/molecular distinction corrects scientific accuracy, not permission to assess untaught terminology.",
+  "noteReplacement": {
+    "title": "Chemical symbols, formulae, valency and the Periodic Table",
+    "overview": "Chemical symbols identify elements. Chemical formulae show the elements and the numbers or proportions of their atoms or ions. Ionic formulae give the simplest whole-number ratio of ions.",
+    "learningGoals": [
+      "Recall the precise Year 8 scientific vocabulary and symbols.",
+      "Apply the idea to an unfamiliar example rather than relying on recognition.",
+      "Use the command word, show working where needed and include every mark point."
+    ],
+    "mustMemoriseRules": [
+      "An element symbol has one capital letter and, where needed, one lower-case letter: Co is cobalt but CO is carbon monoxide.",
+      "A subscript applies only to the symbol or bracket immediately before it; no written subscript means one.",
+      "For ionic compounds, balance charges or use given valencies to find the simplest whole-number ratio.",
+      "Keep element symbols correct. Simplify ionic ratios where appropriate, not actual molecular formulae.",
+      "Groups are vertical columns and periods are horizontal rows in the Periodic Table.",
+      "Most metals lie to the left and centre; most non-metals lie to the right."
+    ],
+    "mustMemoriseVocabulary": [
+      {
+        "term": "element",
+        "meaning": "a substance made from only one type of atom",
+        "direction": ""
+      },
+      {
+        "term": "symbol",
+        "meaning": "the one- or two-letter code for an element",
+        "direction": ""
+      },
+      {
+        "term": "compound",
+        "meaning": "two or more different elements chemically bonded",
+        "direction": ""
+      },
+      {
+        "term": "formula",
+        "meaning": "symbols and subscripts showing the elements and their ratio",
+        "direction": ""
+      },
+      {
+        "term": "subscript",
+        "meaning": "a small number showing how many of the preceding atom or bracketed group are represented",
+        "direction": ""
+      },
+      {
+        "term": "valency",
+        "meaning": "an atom's combining power in a simple compound",
+        "direction": ""
+      },
+      {
+        "term": "group",
+        "meaning": "a vertical column of the Periodic Table",
+        "direction": ""
+      },
+      {
+        "term": "period",
+        "meaning": "a horizontal row of the Periodic Table",
+        "direction": ""
+      }
+    ],
+    "workedExamples": [
+      {
+        "prompt": "Write the formula for magnesium chloride using Mg valency 2 and Cl valency 1.",
+        "answer": "MgCl2",
+        "why": "One Mg supplies two combining units, so it pairs with two Cl atoms."
+      },
+      {
+        "prompt": "Explain H2O.",
+        "answer": "It contains hydrogen and oxygen in a 2:1 atom ratio.",
+        "why": "Explain chemistry through particles, substances and evidence. Name the particles or substances involved, describe the change or interaction, and connect observations to a balanced scientific explanation."
+      },
+      {
+        "prompt": "Without using options, what capitalisation rule is used for element symbols?",
+        "answer": "The first letter is capital and any second letter is lower-case.",
+        "why": "Key answer: The first letter is capital and any second letter is lower-case."
+      },
+      {
+        "prompt": "Explain why Co and CO cannot be interchanged.",
+        "answer": "Co is the symbol for cobalt.; CO contains carbon and oxygen and represents carbon monoxide.; Capitalisation changes the chemical meaning.",
+        "why": "Key answer: Co is the symbol for cobalt.; CO contains carbon and oxygen and represents carbon monoxide.; Capitalisation changes the chemical meaning."
+      },
+      {
+        "prompt": "For Symbol capitalisation, a student says: ‘Every letter is capital.’ Correct the statement and explain the science.",
+        "answer": "State that the claim is incorrect.; The first letter is capital and any second letter is lower-case.",
+        "why": "Key answer: The claim is incorrect. The first letter is capital and any second letter is lower-case."
+      }
+    ],
+    "commonMistakes": [
+      "Writing a two-letter symbol with two capitals.",
+      "Using coefficients inside a formula.",
+      "Crossing valencies but forgetting to simplify the ratio.",
+      "Every letter is capital.",
+      "Giving a related fact without the defining scientific point.",
+      "A compound is any mixture and an element is always a gas."
+    ],
+    "detailedExplanation": [
+      "Chemical symbols identify elements. Chemical formulae show the elements and the numbers or proportions of their atoms or ions. Ionic formulae give the simplest whole-number ratio of ions.",
+      "Explain chemistry through particles, substances and evidence. Name the particles or substances involved, describe the change or interaction, and connect observations to a balanced scientific explanation."
+    ],
+    "examTips": [
+      "Say each symbol and subscript aloud before submitting.",
+      "Check the total combining power on both sides.",
+      "A formula is not balanced by changing its subscripts later.",
+      "Use the command word and number of marks to decide how many distinct points are required.",
+      "Use precise terminology and link cause to effect rather than listing disconnected facts.",
+      "For calculations, show the relationship, substitution, working and unit."
+    ],
+    "quickCheck": [
+      {
+        "question": "Without using options, what capitalisation rule is used for element symbols?",
+        "answer": "The first letter is capital and any second letter is lower-case.",
+        "explanation": "Key answer: The first letter is capital and any second letter is lower-case."
+      },
+      {
+        "question": "Explain why Co and CO cannot be interchanged.",
+        "answer": "Co is the symbol for cobalt.; CO contains carbon and oxygen and represents carbon monoxide.; Capitalisation changes the chemical meaning.",
+        "explanation": "Key answer: Co is the symbol for cobalt.; CO contains carbon and oxygen and represents carbon monoxide.; Capitalisation changes the chemical meaning."
+      },
+      {
+        "question": "For Symbol capitalisation, a student says: ‘Every letter is capital.’ Correct the statement and explain the science.",
+        "answer": "State that the claim is incorrect.; The first letter is capital and any second letter is lower-case.",
+        "explanation": "Key answer: The claim is incorrect. The first letter is capital and any second letter is lower-case."
+      },
+      {
+        "question": "Without using options, how does a compound differ from an element?",
+        "answer": "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom.",
+        "explanation": "Key answer: A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+      }
+    ],
+    "beforeStartingPractice": [
+      "Read the key rules once, cover them, then retrieve them aloud or in writing.",
+      "Use MC first for confidence, but finish with typed, calculation, practical or explanation evidence.",
+      "After an error, study the explanation; the same concept returns later in a different format and again after 2 and 7 days."
+    ],
+    "additionalSourceSections": []
+  },
+  "questions": [
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "mc_single",
+      "prompt": "What information does a chemical formula give?",
+      "difficulty": 1,
+      "status": "disabled",
+      "options": [
+        "It gives the colour and state only.",
+        "It gives the reaction rate.",
+        "It gives the exact number of particles in any sample.",
+        "It identifies the elements present and the numbers or proportions of their atoms or ions."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "It identifies the elements present and the numbers or proportions of their atoms or ions."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Identify the elements and their atom counts or proportions. Molecular formulae need not be in the simplest ratio.",
+        "steps": [
+          "Identify the elements and their atom counts or proportions.",
+          "Molecular formulae need not be in the simplest ratio."
+        ],
+        "remember": "Molecular formulae need not be in the simplest ratio.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "typed_short",
+      "prompt": "What information does a chemical formula give?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "It identifies the elements present and the numbers or proportions of their atoms or ions.",
+          "It shows the elements and the numbers of atoms or ratio of ions."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Identify the elements and their atom counts or proportions. Molecular formulae need not be in the simplest ratio.",
+        "steps": [
+          "Identify the elements and their atom counts or proportions.",
+          "Molecular formulae need not be in the simplest ratio."
+        ],
+        "remember": "Molecular formulae need not be in the simplest ratio.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Write the precise short answer requested."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-meaning-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-meaning",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "mark_points",
+      "prompt": "A student says a chemical formula only gives colour and state. Correct the statement.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "mark_points",
+        "totalMarks": 2,
+        "markPoints": [
+          "It identifies the elements present.",
+          "It shows the numbers or proportions of their atoms or ions."
+        ],
+        "modelAnswer": "It identifies the elements present and the numbers or proportions of their atoms or ions."
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Identify the elements and their atom counts or proportions. Molecular formulae need not be in the simplest ratio.",
+        "steps": [
+          "Identify the elements and their atom counts or proportions.",
+          "Molecular formulae need not be in the simplest ratio."
+        ],
+        "remember": "Molecular formulae need not be in the simplest ratio.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "SHORT EXAM ANSWER",
+        "instruction": "Write enough distinct scientific points for the available marks."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-mc",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "mc_single",
+      "prompt": "What rule determines the ratio of ions in the formula of an ionic compound?",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": [
+        "Because subscripts may never be larger than two.",
+        "An ionic formula gives the simplest whole-number ratio of ions that balances their charges.",
+        "Because every compound contains only two atoms.",
+        "Because coefficients and subscripts mean the same thing."
+      ],
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "An ionic formula gives the simplest whole-number ratio of ions that balances their charges."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Balance total positive and negative charges. Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula.",
+        "steps": [
+          "Balance total positive and negative charges.",
+          "Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula."
+        ],
+        "remember": "Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-typed",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "typed_short",
+      "prompt": "What rule determines the ratio of ions in the formula of an ionic compound?",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "equivalent",
+        "accepted": [
+          "An ionic formula gives the simplest whole-number ratio of ions that balances their charges.",
+          "An ionic formula gives the simplest ratio of ions for a neutral compound."
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Balance total positive and negative charges. Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula.",
+        "steps": [
+          "Balance total positive and negative charges.",
+          "Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula."
+        ],
+        "remember": "Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "WRITE A SHORT ANSWER",
+        "instruction": "Write the precise short answer requested."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-formula-ratio-repair",
+      "conceptId": "chem-y8-formulae-valency-concept-formula-ratio",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "mark_points",
+      "prompt": "A student says every ionic compound contains only two atoms. Explain the rule for writing its formula.",
+      "difficulty": 4,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "mark_points",
+        "totalMarks": 2,
+        "markPoints": [
+          "The positive and negative charges balance.",
+          "The ionic formula uses the smallest whole-number ratio of ions."
+        ],
+        "modelAnswer": "An ionic formula gives the simplest whole-number ratio of ions that balances their charges."
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Balance total positive and negative charges. Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula.",
+        "steps": [
+          "Balance total positive and negative charges.",
+          "Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula."
+        ],
+        "remember": "Use the smallest whole-number ratio of ions. Do not simplify an actual molecular formula.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "SHORT EXAM ANSWER",
+        "instruction": "Write enough distinct scientific points for the available marks."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-groups-periods-apply",
+      "conceptId": "chem-y8-formulae-valency-concept-groups-periods",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "mark_points",
+      "prompt": "Two elements are directly above and below each other in the Periodic Table. State the table feature they share.",
+      "difficulty": 3,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "mark_points",
+        "totalMarks": 1,
+        "markPoints": [
+          "They are in the same group."
+        ],
+        "modelAnswer": "They are in the same group."
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Vertical columns are groups; horizontal rows are periods.",
+        "steps": [
+          "Vertical columns are groups; horizontal rows are periods."
+        ],
+        "remember": "Vertical columns are groups; horizontal rows are periods.",
+        "commonError": "Confusing rows with columns."
+      },
+      "task": {
+        "label": "SHORT EXAM ANSWER",
+        "instruction": "Write enough distinct scientific points for the available marks."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-synthesis-match",
+      "conceptId": "chem-y8-formulae-valency-concept-synthesis",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "matching",
+      "prompt": "For Chemical symbols, formulae, valency and the Periodic Table, match each key idea to its correct scientific statement.",
+      "difficulty": 2,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "pair_map",
+        "totalMarks": 4,
+        "pairs": [
+          {
+            "left": "Symbol capitalisation",
+            "right": "The first letter is capital and any second letter is lower-case."
+          },
+          {
+            "left": "Element and compound",
+            "right": "A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom."
+          },
+          {
+            "left": "Meaning of a formula",
+            "right": "It identifies the elements present and the numbers or proportions of their atoms or ions."
+          },
+          {
+            "left": "Meaning of subscript 2 in H2O",
+            "right": "Each water molecule contains two hydrogen atoms."
+          }
+        ]
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "Symbol capitalisation: The first letter is capital and any second letter is lower-case. Element and compound: A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom. Meaning of a formula: It identifies the elements present and the numbers or proportions of their atoms or ions. Meaning of subscript 2 in H2O: Each water molecule contains two hydrogen atoms.",
+        "steps": [
+          "Symbol capitalisation: The first letter is capital and any second letter is lower-case.",
+          "Element and compound: A compound contains atoms of two or more different elements chemically bonded; an element contains one type of atom.",
+          "Meaning of a formula: It identifies the elements present and the numbers or proportions of their atoms or ions.",
+          "Meaning of subscript 2 in H2O: Each water molecule contains two hydrogen atoms."
+        ],
+        "remember": "Meaning of subscript 2 in H2O: Each water molecule contains two hydrogen atoms.",
+        "commonError": "Confusing an ionic ratio with actual molecular atom counts."
+      },
+      "task": {
+        "label": "MATCH THE PAIRS",
+        "instruction": "Match every item to its correct partner."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    },
+    {
+      "id": "chem-y8-formulae-valency-boss",
+      "conceptId": "chem-y8-formulae-valency-concept-synthesis",
+      "topicId": "chem-y8-formulae-valency",
+      "topic": "Chemical symbols, formulae, valency and the Periodic Table",
+      "format": "extended_response",
+      "prompt": "Using valencies Al = 3 and O = 2, explain how to work out the formula of aluminium oxide. Show the balancing of combining powers and the final simplest ratio.",
+      "difficulty": 4,
+      "status": "disabled",
+      "options": null,
+      "answer": {
+        "mode": "mark_points",
+        "totalMarks": 5,
+        "markPoints": [
+          "The total combining powers of aluminium and oxygen must balance.",
+          "The smallest common total for 3 and 2 is 6.",
+          "Two aluminium atoms give a total combining power of 6.",
+          "Three oxygen atoms give a total combining power of 6.",
+          "The formula is Al2O3, in the simplest 2:3 ratio."
+        ],
+        "modelAnswer": "The total combining powers of aluminium and oxygen must balance. The smallest common total for 3 and 2 is 6. Two aluminium atoms give a total combining power of 6. Three oxygen atoms give a total combining power of 6. The formula is Al2O3, in the simplest 2:3 ratio."
+      },
+      "stimulus": {},
+      "feedback": {
+        "short": "The total combining powers of aluminium and oxygen must balance. The smallest common total for 3 and 2 is 6. Two aluminium atoms give a total combining power of 6. Three oxygen atoms give a total combining power of 6. The formula is Al2O3, in the simplest 2:3 ratio.",
+        "steps": [
+          "The total combining powers of aluminium and oxygen must balance.",
+          "The smallest common total for 3 and 2 is 6.",
+          "Two aluminium atoms give a total combining power of 6.",
+          "Three oxygen atoms give a total combining power of 6.",
+          "The formula is Al2O3, in the simplest 2:3 ratio."
+        ],
+        "remember": "The formula is Al2O3, in the simplest 2:3 ratio.",
+        "commonError": "Using valencies as subscripts without balancing."
+      },
+      "task": {
+        "label": "EXTENDED RESPONSE",
+        "instruction": "Build a linked answer using the mark points as a checklist after submitting."
+      },
+      "preview": false,
+      "ordinary": false,
+      "dailyEligible": false,
+      "formal": false,
+      "reviewOnly": true
+    }
+  ]
+}
