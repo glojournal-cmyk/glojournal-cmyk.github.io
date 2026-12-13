@@ -12,27 +12,54 @@ permissions:
 jobs:
   verify-live:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
     steps:
-      - name: Verify published PRs 411 and 412
+      - name: Diagnose published source and request a stale legacy build only for the verified main revision
+        shell: bash
         run: |
           set -euo pipefail
-          for entry in 'daily-record-integrity-20261018.js 335ffad3540b298c1dceb040c4cbdb4d9e154dca' 'quest-recovery-20261011.js 3e64533dc0ab83f9bfb07fdeba2ef39fb758d8da' 'v3-quick-rules-archive-proof-20261213.js 02d538ccb5be1bcd67e2829a73402b4151979d7d' 'historical-french-recovery-approved-20261213.js 07e61f4201fb125a3b17b440d80b0b134cdd7bbd'; do
-            read -r file expected <<< "$entry"
-            matched=0
-            for attempt in 1 2 3 4; do
-              if curl --fail --silent --show-error --location --max-time 30 "https://glojournal-cmyk.github.io/assets/$file?verify=d9128dc-$GITHUB_RUN_ID-$attempt" -o /tmp/published.js; then
+          release=d9128dcfb6bdb3c50fc07ad4bf747e9ef46b2b1e
+          files=('daily-record-integrity-20261018.js 335ffad3540b298c1dceb040c4cbdb4d9e154dca' 'quest-recovery-20261011.js 3e64533dc0ab83f9bfb07fdeba2ef39fb758d8da' 'v3-quick-rules-archive-proof-20261213.js 02d538ccb5be1bcd67e2829a73402b4151979d7d' 'historical-french-recovery-approved-20261213.js 07e61f4201fb125a3b17b440d80b0b134cdd7bbd')
+          verify() {
+            local failed=0 file expected actual entry
+            for entry in "${files[@]}"; do
+              read -r file expected <<< "$entry"
+              if curl --fail --silent --show-error --location --max-time 20 "https://glojournal-cmyk.github.io/assets/$file?verify=$release-$GITHUB_RUN_ID-$1" -o /tmp/published.js; then
                 actual=$(git hash-object /tmp/published.js)
-                echo "LIVE_COMPARE $file expected=$expected actual=$actual attempt=$attempt"
-                if test "$actual" = "$expected"; then
-                  echo "LIVE_MATCH $file $actual"
-                  matched=1
-                  break
-                fi
+                echo "LIVE_COMPARE $file expected=$expected actual=$actual"
+                if test "$actual" = "$expected"; then echo "LIVE_MATCH $file $actual"; else failed=1; fi
+              else failed=1
               fi
-              sleep 15
             done
-            test "$matched" -eq 1
+            return "$failed"
+          }
+          if verify initial; then exit 0; fi
+          config="$(gh api "repos/$GITHUB_REPOSITORY/pages")"
+          printf '%s' "$config" | jq '{build_type,source,status}'
+          gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '{status,commit,updated_at,error}' || true
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" || "$current" != "$release" ]]; then
+            echo 'No build requested: unverified or changed main revision.'
+            exit 1
+          fi
+          if [[ "$(jq -r '.build_type // "legacy"' <<< "$config")" != legacy || "$(jq -r '.source.branch' <<< "$config")" != main ]]; then
+            echo 'No build requested: publishing source does not match audited legacy main configuration.'
+            exit 1
+          fi
+          echo 'Requesting a fresh build of the existing configured Pages source; no settings changed.'
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '{status,url}' || echo 'Pages build request refused; keeping release verification strict.'
+          for attempt in 1 2 3 4 5 6; do
+            sleep 20
+            if verify "$attempt"; then exit 0; fi
           done
+          gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '{status,commit,updated_at,error}' || true
+          exit 1
   content:
     runs-on: ubuntu-24.04
     steps:
