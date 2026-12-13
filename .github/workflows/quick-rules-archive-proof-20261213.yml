@@ -1,0 +1,51 @@
+name: Quick Rules archived evidence Recovery
+on:
+  pull_request:
+    paths:
+      - 'assets/v3-quick-rules-archive-proof-20261213.js'
+      - 'assets/quest-recovery-20261011.js'
+      - 'tests/v3-quick-rules-archive-*'
+      - '.github/workflows/quick-rules-archive-proof-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-published-alcohol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact already-merged alcohol Recovery files on public Pages
+        run: |
+          set -euo pipefail
+          for entry in 'historical-biology-alcohol-recovery-approved-20261213.js be8b0faa1e54cb9ccc5827e081cc1cd96df99002' 'daily-v3-practice-recovery-plan-20261206.js 942ce03ce7a1d53d61701d12f985cbdc3e39d362'; do
+            read -r file expected <<< "$entry"
+            curl --fail --silent --show-error --location --max-time 30 "https://glojournal-cmyk.github.io/assets/$file?verify=3557a07-$GITHUB_RUN_ID" -o /tmp/verified-published.js
+            actual=$(git hash-object /tmp/verified-published.js)
+            test "$actual" = "$expected"
+            echo "LIVE_MATCH $file $actual"
+          done
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-quick-rules-archive-proof-20261213.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.66.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/v3-quick-rules-archive-browser-20261213.mjs
+        env:
+          ORIENTATION: ${{ matrix.orientation }}
