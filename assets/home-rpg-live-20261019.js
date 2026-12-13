@@ -18,7 +18,7 @@ if (!window.__luxRpgLiveHome) {
     const css = document.createElement('link');
     css.id = 'lux-rpg-live-css';
     css.rel = 'stylesheet';
-    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261206';
+    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1';
     document.head.append(css);
   }
   const root = document.createElement('div');
@@ -29,6 +29,14 @@ if (!window.__luxRpgLiveHome) {
   let greetingCount = 0;
   let greetingMessage = '';
   let scheduled = false;
+  let questTouch=false,questScrollAt=0,questPaintTimer=0;
+  const inQuests=target=>!!target?.closest?.('.rpg-quests-live');
+  root.addEventListener('touchstart',event=>{if(inQuests(event.target))questTouch=true},{passive:true,capture:true});
+  const endQuestTouch=()=>{if(questTouch){questTouch=false;questScrollAt=performance.now();schedule()}};
+  root.addEventListener('touchend',endQuestTouch,{passive:true,capture:true});
+  root.addEventListener('touchcancel',endQuestTouch,{passive:true,capture:true});
+  root.addEventListener('scroll',event=>{if(inQuests(event.target))questScrollAt=performance.now()},{passive:true,capture:true});
+
   let ready = !!window.__luxAppReady;
   let lastRenderSignature = '';
   let pendingPaint = 0;
@@ -529,7 +537,18 @@ if (!window.__luxRpgLiveHome) {
       if(img?.complete && img.naturalWidth>0) img.style.visibility='visible';
       if(img && (!img.complete || img.naturalWidth>0))return;
     }
+    // Replacing the touched DOM during a Safari swipe cancels native
+    // scrolling. Wait until the touch and momentum have settled; keep the
+    // actual scroll offset through a genuine progress/HUD repaint.
+    const oldPanel=root.querySelector('.rpg-quests-live');
+    if(oldPanel&&(questTouch||performance.now()-questScrollAt<250)){
+      clearTimeout(questPaintTimer);questPaintTimer=setTimeout(schedule,300);
+      return;
+    }
+    const previousTop=oldPanel?.scrollTop||0;
     render(state);
+    const nextPanel=root.querySelector('.rpg-quests-live');
+    if(nextPanel)nextPanel.scrollTop=previousTop;
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
     document.documentElement.classList.add('lux-rpg-live-active');
