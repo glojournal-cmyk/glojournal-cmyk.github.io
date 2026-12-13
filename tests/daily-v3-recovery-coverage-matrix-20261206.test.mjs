@@ -655,6 +655,10 @@ test('historical Quick rules remains playable when every original approved quest
  assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
  assert.equal(new Set(items.map(q=>q.slotId)).size,14);
  assert.ok(items.every(q=>!Object.keys(pins).includes(q.questionId)&&HISTORICAL_QUICK_RULES_EXTRA.some(g=>g.ids.includes(q.questionId))));
- assert.equal(new Set(items.map(q=>q.questionId)).size,3);
+ // Exactly the seven individually reviewed Recovery-only questions, not any
+ // of today's reserved questions or arbitrary unreviewed bank entries.
+ assert.equal(HISTORICAL_QUICK_RULES_EXTRA.length,7);
+ assert.deepEqual([...new Set(items.map(q=>q.questionId))].sort(),
+   HISTORICAL_QUICK_RULES_EXTRA.flatMap(g=>g.ids).sort());
  assert.equal(JSON.stringify(state),before);
 });
