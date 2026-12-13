@@ -1,3 +1,4 @@
+import {heldLatinMasterySource} from './v3-mastery-latin-source-candidate-20261212.js';
 import {reservePendingReviewedRetention} from './v3-reviewed-retention-slot-candidate-20261213.js';
 import {prepareMasteryDailyPracticeCandidate,reservePendingMasteryRecovery,prepareReviewedRetentionCandidate} from './v3-mastery-practice-family-candidate-20261212.js';
 import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
@@ -644,6 +645,9 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   if(productionManifest&&masterySlotPilot===true&&recoveryReservations?.ready===true){
     for(const id of ['y8-mastery-a','y8-mastery-b']){
       const index=plan.findIndex(t=>t.id===id),task=plan[index];
+      // The Home pilot is restricted to source-reviewed Latin topics. Do
+      // not downgrade another subject's existing Mastery to practice-only.
+      if(task.assignedSubject!=='latin'||!heldLatinMasterySource(task.assignedTopic))continue;
       const candidate=prepareMasteryDailyPracticeCandidate({state,task,day,heldLatinPilot:true,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==id)});
       if(candidate.eligible)plan[index]=candidate.task;
     }
