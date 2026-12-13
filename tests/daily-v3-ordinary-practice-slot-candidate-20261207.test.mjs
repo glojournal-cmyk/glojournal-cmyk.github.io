@@ -247,3 +247,23 @@ test('strict French migration preflight rejects unavailable archives, existing r
  records.drafts=[['invalid-key',{}]];
  assert.equal((await preflight(input)).verified,false);
 });
+
+import {planFrenchVaultPatch as planVault} from '../assets/saved-french-standard-a-vault-20261213.js';
+test('French vault patch changes only one untouched card and refuses any concurrent dated-row change',()=>{
+ const old=taskFor('y8-standard-a','fr-y8-s01-quick-rules',10);
+ const targets=[30,30,10,10,20,20,10,10,15,10];
+ const others=targets.map((target,i)=>({id:'synthetic-'+i,target,progress:i===0?12:0,done:false}));
+ const tasks=[old,...others],row={date:day,tasks,total:11,done:0,complete:false};
+ const source={...state,daily:tasks,dailyLog:{[day]:row}};
+ const proposal=repairSaved({state:source,day,reservations,archive:{verified:true,rows:[]},receiptCheck:{verified:true,hasEvidence:false}});
+ assert.equal(proposal.eligible,true,proposal.reason);
+ const patch=planVault({current:row,expected:row,proposal,day});
+ assert.ok(patch);assert.deepEqual(patch.tasks.slice(1),others);
+ assert.equal(patch.tasks[0].approvedSlots.length,10);assert.equal(patch.tasks[0].target,10);
+ assert.equal(patch.tasks[0].progress,0);assert.equal(patch.done,row.done);
+ assert.deepEqual(row.tasks[0],old);
+ assert.equal(planVault({current:{...row,tasks:[old,{...others[0],progress:13},...others.slice(1)]},expected:row,proposal,day}),null);
+ const started={...row,tasks:[{...old,progress:1},...others]};
+ assert.equal(planVault({current:started,expected:started,proposal,day}),null);
+ assert.equal(planVault({current:null,expected:row,proposal,day}),null);
+});
