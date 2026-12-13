@@ -184,4 +184,60 @@ try{
   }catch(err){console.error('REVIEWED_RETENTION_BROWSER_FAIL',engine.name(),stage,wrongCount,page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
+ // Browser Recovery acceptance from an incomplete first-five recall.
+ // Seed the following date with a separate, non-conflicting synthetic plan;
+ // this tests the player/storage path, not live Home issuance.
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+  let page=await context.newPage();
+  const id='due-review',topic=e.topicId,prior={state:'practising',attempted:23,correct:15,masteryV2:{stage:'check2',sourceFamilyVersion:1,due:day,passedMasteryAt:'2026-12-10',checks:[]}};
+  const prepared=prepareReviewedRetentionCandidate({state:{today:day,topicStats:{[topic]:prior}},day,task:{id,dailyV3:true,planDate:day,assignedSubject:'latin',assignedYear:8,assignedTopic:topic,target:10,progress:0,done:false,masteryCheck:true},reservations:{ready:true,ids:new Set(),concepts:new Set()}});
+  assert.equal(prepared.eligible,true,prepared.reason);
+  const recall={...prepared.task,title:'Due Review · Latin recall',xp:15,assignedLabel:e.title};
+  const receipt=plan.map(t=>t.id===id?recall:t);
+  const nextPlan=buildDailyV3({today:next,daily:[],dailyLog:{},formalAttemptLog:[]},[],V3_APPROVED,{}); 
+  const setup=async(p,date,minute=0)=>p.clock.setFixedTime(new Date(Date.parse(date+'T12:00:00Z')+minute*60000));
+  const ready=async p=>p.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
+  const status=()=>page.evaluate(({day,id,topic})=>{const s=window.__luxStore.getState();return {task:s.dailyLog?.[day]?.tasks?.find(t=>t.id===id),mastery:s.topicStats?.[topic]?.masteryV2,xp:s.xp,mp:s.mp,daily:s.daily.map(t=>[t.id,t.progress,t.done===true,t.href,t.assignedTopic])}}, {day,id,topic});
+  const answer=async(date,i)=>{
+   const item=page.locator('.lux-practice-view [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
+   const qid=await item.getAttribute('data-question-id'),a=answers.get(qid);assert.ok(a&&a.format==='typed_exact');
+   await setup(page,date,i+1);await item.locator('textarea').fill(a.correct);await item.getByRole('button',{name:'Check answer',exact:true}).tap();
+   await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+  };
+  try{
+   await setup(page,'2026-12-05');await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   await page.goto(origin+'/__ordinary_fixture_seed__');await setup(page,day);
+   await page.evaluate(({day,receipt,topic,prior})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');if(!saved?.state)throw Error('Missing fixture baseline');
+    saved.state={...saved.state,today:day,daily:receipt,formalAttemptLog:[],topicStats:{...saved.state.topicStats,[topic]:prior},dailyLog:{...saved.state.dailyLog,[day]:{date:day,tasks:receipt,done:0,total:11,complete:false}}};
+    localStorage.setItem(k,JSON.stringify(saved));
+   },{day,receipt,topic,prior});
+   await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);const initial=await status();
+   await page.goto(origin+recall.href,{waitUntil:'networkidle'});
+   for(let i=0;i<3;i++){await answer(day,i);await page.getByRole('button',{name:'Continue',exact:true}).tap();}
+   const original=await status();assert.equal(original.task.progress,3);assert.deepEqual(original.mastery,initial.mastery);
+   await page.goto(origin+'/__ordinary_fixture_seed__');await setup(page,next);
+   await page.evaluate(({next,nextPlan})=>{
+    const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)||'null');if(!saved?.state)throw Error('Missing fixture baseline');
+    saved.state={...saved.state,today:next,daily:nextPlan,dailyLog:{...saved.state.dailyLog,[next]:{date:next,tasks:nextPlan,done:0,total:11,complete:false}}};localStorage.setItem(k,JSON.stringify(saved));
+   },{next,nextPlan});
+   await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   assert.equal((await status()).task.progress,3);
+   await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).click();
+   await page.locator('#lux-recovery-date').selectOption(day);
+   const card=page.locator('#lux-recovery-quests .lux-recovery-item').filter({has:page.locator('strong',{hasText:'Due Review'})});
+   await card.getByRole('button',{name:'Prepare fixed Recovery'}).tap();
+   const link=card.getByRole('link',{name:/^Continue .+ Recovery/});await link.waitFor({state:'visible',timeout:30000});
+   const href=await link.getAttribute('href');await page.goto(new URL(href,origin).href,{waitUntil:'networkidle'});
+   const before=(await status()).daily;
+   for(let i=0;i<12;i++){await answer(next,i);await page.getByRole('button',{name:i===11?'View result':'Continue',exact:true}).tap();}
+   await page.getByText('Recovery completed · credited to '+day,{exact:true}).waitFor();
+   await page.close();page=await context.newPage();await setup(page,next,20);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
+   const final=await status();assert.equal(final.task.progress,10);assert.equal(final.task.done,true);assert.equal(final.task.v3RecoveryOriginalCorrect,3);assert.equal(final.task.v3RecoveryExtraSubmitted,5);
+   assert.deepEqual(final.mastery,initial.mastery);assert.deepEqual(final.daily,before);assert.equal(final.xp,initial.xp);assert.equal(final.mp,initial.mp);
+   console.log('REVIEWED_RETENTION_UI_RECOVERY_PASS',engine.name(),JSON.stringify({original:3,recovered:7,extras:5,stage:final.mastery.stage,reopened:true}));
+  }catch(err){console.error('REVIEWED_RETENTION_RECOVERY_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
+  finally{await context.close();await browser.close()}
+ }
 }finally{await new Promise(r=>server.close(r))}
