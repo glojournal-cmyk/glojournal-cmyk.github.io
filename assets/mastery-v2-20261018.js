@@ -21,6 +21,11 @@ export function masteryStage(stat = {}) {
 
 export function addMasteryEvidence(stat = {}, entry = {}) {
   const current = stat.masteryV2 || {};
+  // Reviewed-family assessments use immutable first-slot receipts in the
+  // dedicated player. Legacy adaptive marking must not advance or replace
+  // their academic stages, including a deferred or interrupted recall.
+  // Existing legacy stages without this source marker retain their rules.
+  if (current.sourceFamilyVersion === 1) return current;
   // Assisted answers remain useful practice, but cannot prove independent
   // Mastery or retention. Do not replay or invalidate historical saved rounds.
   if (!entry.questionId || entry.formal === false || entry.repair || entry.recoveryFor ||
