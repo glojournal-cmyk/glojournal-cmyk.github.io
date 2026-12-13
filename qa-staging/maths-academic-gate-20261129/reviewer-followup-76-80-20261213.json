@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 5,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 76,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-036",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "2.34375×10^4",
+      "reason": "Volume=.0625 m³; initial mass130 kg, initial density2080; final mass100 kg. Replaced volume=30/(2080−800)=.0234375 m³=23437.5 cm³.",
+      "scope": "Mixture density and cubic unit conversion prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 77,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-037",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "5",
+      "reason": "a²<50 gives a≤7; a³>20 gives a≥3; integers3–7.",
+      "scope": "Index inequalities prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 78,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-038",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "4",
+      "reason": "a²≤40 gives a≤6; a³≥27 gives a≥3; integers3–6.",
+      "scope": "Index inequalities prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 79,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-039",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "3.6×10^2",
+      "reason": "Time2.6×10^-6 s; 3x+2(600−x)=1560 gives x=360.",
+      "scope": "Time conversion and linear equation prerequisite.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 80,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-040",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "22.2",
+      "reason": "S in [10450,10550), D in [9450,9550). Ratio=1+2D/(S−D), largest limiting value at S=10450,D=9550, 20000/900=22.222…",
+      "scope": "Bounds and monotonic reasoning prerequisite; upper bound is a supremum, not attained.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
