@@ -1,4 +1,5 @@
-import {prepareMasteryDailyPracticeCandidate,reservePendingMasteryRecovery} from './v3-mastery-practice-family-candidate-20261212.js';
+import {reservePendingReviewedRetention} from './v3-reviewed-retention-slot-candidate-20261213.js';
+import {prepareMasteryDailyPracticeCandidate,reservePendingMasteryRecovery,prepareReviewedRetentionCandidate} from './v3-mastery-practice-family-candidate-20261212.js';
 import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
@@ -399,7 +400,10 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
   if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
-  if(productionManifest&&masterySlotPilot===true)recoveryReservations=reservePendingMasteryRecovery(state,day,recoveryReservations);
+  if(productionManifest&&masterySlotPilot===true){
+    recoveryReservations=reservePendingMasteryRecovery(state,day,recoveryReservations);
+    recoveryReservations=reservePendingReviewedRetention(state,day,recoveryReservations);
+  }
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
       !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
@@ -622,6 +626,16 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
         // a prior task across a different approved assignment.
         plan[index]=tagged({...result.task,title,detail,xp:15,assignedLabel:entry.title||entry.topicId,supplyBlocked:false},day);
       }
+    }
+  }
+  // Held reviewed recall is issued before the new mastery assignments.
+  // Its five-family academic test remains separate from its ten Daily credits.
+  if(productionManifest&&masterySlotPilot===true&&recoveryReservations?.ready===true){
+    const index=plan.findIndex(t=>t.id==='due-review'),task=plan[index];
+    if(task.masteryCheck===true&&state.topicStats?.[task.assignedTopic]?.masteryV2?.sourceFamilyVersion===1){
+      const candidate=prepareReviewedRetentionCandidate({state,task,day,reservations:recoveryReservations,otherTasks:plan.filter(t=>t.id!==task.id)});
+      if(candidate.eligible)plan[index]=candidate.task;
+      else plan[index]={...task,href:'/study',supplyBlocked:true,done:false,detail:'Reviewed recall deferred: '+candidate.reason+'. Academic due date retained.'};
     }
   }
   // Held pilot: only convert the exact existing proposed topic, and only
