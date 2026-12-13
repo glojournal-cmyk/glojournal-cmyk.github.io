@@ -33,9 +33,140 @@ for(const [id,topic] of specs){
  const raw=JSON.parse(fs.readFileSync(path.join(root,'content/topics',topic+'.json'),'utf8'));
  for(const q of raw.questions)if(q.answer?.accepted?.length)answers.set(q.id,{format:q.format,correct:q.answer.accepted[0],wrong:q.format==='mc_single'?q.options?.find(o=>!q.answer.accepted.includes(o)):'deliberately incorrect test answer'});
 }
+// Exercise the REAL legacy route, with a saved V3 plan and an independently
+// stored dated row; do not infer route activation from a pure transaction test.
+async function verifyFrenchLegacyEntry(browser,engineName){
+ const context=await browser.newContext({timezoneId:'Europe/London',hasTouch:true,viewport:{width:1194,height:834},serviceWorkers:'block'});
+ const date='2026-12-09';
+ try{
+  const page=await context.newPage();
+  await page.clock.setFixedTime(new Date(date+'T12:00:00Z'));
+  await page.goto(origin+'/',{waitUntil:'networkidle'});
+  await page.waitForFunction(d=>window.__luxAppReady&&window.__luxStore?.getState().dailyLog?.[d]?.tasks?.length===11,date,{timeout:60000});
+  const fixture=await page.evaluate(async date=>{
+   const state=window.__luxStore.getState();
+   const fixed=state.daily.find(t=>t.id==='y8-standard-a');
+   if(fixed?.assignedTopic!=='fr-y8-s01-quick-rules'||fixed.approvedSlotVersion!==1)
+     throw Error('Expected reviewed French fixture on '+date+': '+JSON.stringify(fixed));
+   const legacy=t=>{
+    const copy={...t,href:t.href.replace(/&v3slots=1$/,''),progress:0,done:false};
+    for(const key of ['approvedSlotVersion','approvedSlots','approvedQuestionIds','approvedConceptByQuestion','approvedReuse'])delete copy[key];
+    return copy;
+   };
+   const live=state.daily.map(t=>t.id===fixed.id?legacy(t):t);
+   const row={...state.dailyLog[date],tasks:state.dailyLog[date].tasks.map(t=>t.id===fixed.id?legacy(t):t)};
+   return {live,row,xp:state.xp,mp:state.mp};
+  },date);
+  await page.goto(origin+'/__ordinary_fixture_seed__');
+  await page.evaluate(async ({date,fixture})=>{
+   const key='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(key));
+   saved.state={...saved.state,today:date,daily:fixture.live,dailyLog:{...saved.state.dailyLog,[date]:fixture.row},formalAttemptLog:[]};
+   localStorage.setItem(key,JSON.stringify(saved));
+   const open=(name,table,keyPath)=>new Promise((resolve,reject)=>{
+    const req=indexedDB.open(name,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(table,keyPath?{keyPath}:undefined);
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+   });
+   for(const [name,table,keyPath] of [['lux-scholar-answer-evidence-v1','marked','id'],['lux-daily-completed-sessions-v1','receipts','key'],['lux-practice-drafts-v2','drafts',null]])(await open(name,table,keyPath)).close();
+   const db=await open('lux-daily-record-vault-v1','dated-rows');
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction('dated-rows','readwrite');tx.objectStore('dated-rows').put(fixture.row,date);
+    tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);
+   });
+   db.close();
+  },{date,fixture});
+  const href=fixture.live.find(t=>t.id==='y8-standard-a').href;
+  await page.goto(origin+href,{waitUntil:'domcontentloaded'});
+  try{
+   await page.waitForURL('**&v3slots=1',{timeout:45000});
+   await page.waitForSelector('.lux-practice-view [data-slot-id]',{timeout:30000});
+  }catch(error){
+   console.error('FRENCH_LEGACY_ENTRY_DIAGNOSTIC '+JSON.stringify({engine:engineName,url:page.url(),body:await page.locator('body').innerText().catch(()=>''),task:await page.evaluate(()=>window.__luxStore?.getState().daily?.find(t=>t.id==='y8-standard-a')).catch(()=>null)}));
+   throw error;
+  }
+  const stat=await page.evaluate(date=>{
+   const state=window.__luxStore.getState();
+   return {task:state.daily.find(t=>t.id==='y8-standard-a'),saved:state.dailyLog[date].tasks.find(t=>t.id==='y8-standard-a'),xp:state.xp,mp:state.mp,others:state.daily.filter(t=>t.id!=='y8-standard-a').map(t=>[t.id,t.progress,t.done])};
+  },date);
+  assert.equal(stat.task.approvedSlots.length,10);
+  assert.equal(stat.task.savedFrenchRepairVersion,1);
+  assert.deepEqual(stat.saved.approvedSlots,stat.task.approvedSlots);
+  assert.equal(stat.task.progress,0);assert.equal(stat.xp,fixture.xp);assert.equal(stat.mp,fixture.mp);
+  assert.deepEqual(stat.others,fixture.live.filter(t=>t.id!=='y8-standard-a').map(t=>[t.id,t.progress,t.done]));
+  const item=page.locator('.lux-practice-view [data-slot-id]').first();
+  const qid=await item.getAttribute('data-question-id');
+  const raw=JSON.parse(fs.readFileSync(path.join(root,'content/topics/fr-y8-s01-quick-rules.json'),'utf8'));
+  const answer=raw.questions.find(q=>q.id===qid)?.answer?.accepted?.[0];
+  assert.ok(answer);
+  await item.locator('textarea').fill(answer);
+  await item.getByRole('button',{name:'Check answer',exact:true}).tap();
+  await page.getByText('Well done!',{exact:true}).waitFor({timeout:30000});
+  await page.reload();
+  await page.waitForFunction(date=>window.__luxStore?.getState().dailyLog?.[date]?.tasks?.find(t=>t.id==='y8-standard-a')?.progress===1,date,{timeout:30000});
+  console.log('FRENCH_LEGACY_ENTRY_PASS '+JSON.stringify({engine:engineName,slots:10,reloadedCredit:1}));
+ }finally{await context.close()}
+}
+// Exercise the actual IndexedDB compare-and-swap and origin-wide Web Lock
+// independently of the production player. No real learner data is loaded.
+async function verifyFrenchRepairTransaction(browser,engineName){
+ const context=await browser.newContext({timezoneId:'Europe/London',serviceWorkers:'block'});
+ try{
+  const page=await context.newPage(),second=await context.newPage();
+  await page.goto(origin+'/__ordinary_fixture_seed__');
+  await second.goto(origin+'/__ordinary_fixture_seed__');
+  await page.evaluate(async day=>{
+   const {commitSavedFrenchStandardARepair}=await import('/assets/saved-french-standard-a-transaction-20261213.js');
+   const open=(name,table,keyPath)=>new Promise((resolve,reject)=>{
+    const req=indexedDB.open(name,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(table,keyPath?{keyPath}:undefined);
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+   });
+   for(const [name,table,keyPath] of [['lux-scholar-answer-evidence-v1','marked','id'],['lux-daily-completed-sessions-v1','receipts','key'],['lux-practice-drafts-v2','drafts',null]])(await open(name,table,keyPath)).close();
+   const db=await open('lux-daily-record-vault-v1','dated-rows');
+   const old={id:'y8-standard-a',title:'French Quick rules',assignedSubject:'french',assignedYear:8,assignedTopic:'fr-y8-s01-quick-rules',target:10,progress:0,done:false,dailyV3:true,planDate:day,href:'/study/french/practise?daily=1&locked=1&year=8&mode=standard&task=y8-standard-a&topic=fr-y8-s01-quick-rules'};
+   const others=[30,30,10,10,20,20,10,10,15,10].map((target,i)=>({id:'other-'+i,target,progress:i===0?12:0,done:false}));
+   const tasks=[old,...others],row={date:day,tasks,total:11,done:0,complete:false};
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction('dated-rows','readwrite');tx.objectStore('dated-rows').put(row,day);
+    tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);
+   });
+   let state={today:day,daily:tasks,dailyLog:{[day]:row},formalAttemptLog:[],xp:42,mp:21};
+   const store={getState:()=>state,setState:patch=>{state={...state,...patch}}};
+   window.__testRunFrenchRepair=()=>commitSavedFrenchStandardARepair({store,day,db,local:localStorage,session:sessionStorage,indexedDB,locks:navigator.locks,
+     loadBank:async topic=>(await (await fetch('/content/topics/'+topic+'.json')).json()).questions});
+   window.__testFrenchRepairState=()=>state;
+  },day);
+  await second.evaluate(()=>{
+   void navigator.locks.request('lux-v3-recovery-plan-write-v1',async()=>{
+    window.__testRepairLockHeld=true;
+    await new Promise(resolve=>{window.__testUnlockRepair=resolve});
+   });
+  });
+  await second.waitForFunction(()=>window.__testRepairLockHeld===true);
+  const busy=await page.evaluate(()=>window.__testRunFrenchRepair());
+  assert.equal(busy.reason,'recovery-write-busy',engineName);
+  await second.evaluate(()=>window.__testUnlockRepair());
+  await second.close();
+  const success=await page.evaluate(()=>window.__testRunFrenchRepair());
+  assert.equal(success.eligible,true,success.reason);
+  const state=await page.evaluate(()=>window.__testFrenchRepairState());
+  assert.equal(state.daily[1].progress,12);assert.equal(state.xp,42);assert.equal(state.mp,21);
+  assert.equal(state.daily[0].approvedSlots.length,10);assert.equal(state.daily[0].progress,0);
+  await page.reload();
+  const persisted=await page.evaluate(async day=>{
+   const {readFrenchRepairStore}=await import('/assets/saved-french-standard-a-evidence-20261213.js');
+   const rows=await readFrenchRepairStore(indexedDB,'lux-daily-record-vault-v1','dated-rows');
+   return rows.find(([key])=>key===day)[1];
+  },day);
+  assert.deepEqual(persisted,success.row);
+  console.log('FRENCH_REPAIR_TRANSACTION_PASS '+JSON.stringify({engine:engineName,slots:10,preservedProgress:12}));
+ }finally{await context.close()}
+}
 try{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true});
+  await verifyFrenchRepairTransaction(browser,engine.name());
+  await verifyFrenchLegacyEntry(browser,engine.name());
   const context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
   let page=await context.newPage();
   const setup=async(p,date,minute=0)=>p.clock.setFixedTime(new Date(Date.parse(date+'T12:00:00Z')+minute*60000));

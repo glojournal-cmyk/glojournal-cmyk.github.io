@@ -1,0 +1,24 @@
+name: Verify published Chemistry and Maths repairs
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-daily-repair-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  published-repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '32342eb5bf710537e7a410700095f5aed880bf16'
+      - name: Compare actual public assets with the merged repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in assets/study._subject.practise-y8fix-20260920.js study/maths/higher-practice/practice.js; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 35 "https://glojournal-cmyk.github.io/$file?verify=32342eb5bf710537e7a410700095f5aed880bf16" -o /tmp/actual-live.js
+            cmp "$file" /tmp/actual-live.js
+            echo "LIVE_DAILY_REPAIR_MATCH $file $(sha256sum /tmp/actual-live.js)"
+          done

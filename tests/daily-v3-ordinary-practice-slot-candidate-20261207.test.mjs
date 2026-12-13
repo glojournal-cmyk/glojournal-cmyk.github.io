@@ -213,3 +213,113 @@ test('saved French Quick rules repair preserves unrelated progress and requires 
   {state:{...source,recoveryTaskByDay:{[day]:{[old.id]:{items:{}}}}}}
  ])assert.equal(repairSaved({...base,...override}).eligible,false);
 });
+
+import {checkSavedFrenchRepairEvidence as preflight} from '../assets/saved-french-standard-a-evidence-20261213.js';
+test('strict French migration preflight rejects unavailable archives, existing receipts, drafts and concurrent storage changes',async()=>{
+ const localValues=new Map(),sessionValues=new Map();
+ const local={getItem:k=>localValues.get(k)??null},session={getItem:k=>sessionValues.get(k)??null};
+ const records={marked:[],receipts:[],drafts:[]};
+ const input={day,local,session,indexedDB:{},readStore:async(db,name,table)=>records[table]};
+ const empty=await preflight(input);
+ assert.equal(empty.verified,true);assert.equal(empty.receiptCheck.hasEvidence,false);
+ records.marked=[['answer',{day,dailyTaskId:'y8-standard-a',correct:false}]];
+ assert.equal((await preflight(input)).archive.rows.length,1);
+ records.marked=[];
+ records.receipts=[['receipt',{day,taskId:'y8-standard-a'}]];
+ assert.equal((await preflight(input)).receiptEvidence,true);
+ records.receipts=[];
+ const key=JSON.stringify(['french',8,'locked-task','fr-y8-s01-quick-rules','y8-standard-a','standard','y8-standard-a','',day]);
+ records.drafts=[[key,{planDate:day,N:'unsaved answer'}]];
+ assert.equal((await preflight(input)).draftEvidence,true);
+ records.drafts=[];
+ sessionValues.set('lux-practice-draft-tab-v2',JSON.stringify({key,record:{planDate:day}}));
+ assert.equal((await preflight(input)).receiptCheck.hasEvidence,true);
+ sessionValues.clear();
+ localValues.set('lux-practice-drafts-v1','{invalid json');
+ assert.equal((await preflight(input)).verified,false);
+ localValues.clear();
+ assert.equal((await preflight({...input,readStore:async()=>{throw Error('blocked')}})).verified,false);
+ assert.equal((await preflight({...input,readStore:async(db,name,table)=>{
+   localValues.set('lux-marked-answer-fallback-v1','[{"day":"'+day+'"}]');
+   return records[table];
+ }})).verified,false);
+ localValues.clear();
+ records.drafts=[['invalid-key',{}]];
+ assert.equal((await preflight(input)).verified,false);
+});
+
+import {planFrenchVaultPatch as planVault} from '../assets/saved-french-standard-a-vault-20261213.js';
+test('French vault patch changes only one untouched card and refuses any concurrent dated-row change',()=>{
+ const old=taskFor('y8-standard-a','fr-y8-s01-quick-rules',10);
+ const targets=[30,30,10,10,20,20,10,10,15,10];
+ const others=targets.map((target,i)=>({id:'synthetic-'+i,target,progress:i===0?12:0,done:false}));
+ const tasks=[old,...others],row={date:day,tasks,total:11,done:0,complete:false};
+ const source={...state,daily:tasks,dailyLog:{[day]:row}};
+ const proposal=repairSaved({state:source,day,reservations,archive:{verified:true,rows:[]},receiptCheck:{verified:true,hasEvidence:false}});
+ assert.equal(proposal.eligible,true,proposal.reason);
+ const patch=planVault({current:row,expected:row,proposal,day});
+ assert.ok(patch);assert.deepEqual(patch.tasks.slice(1),others);
+ assert.equal(patch.tasks[0].approvedSlots.length,10);assert.equal(patch.tasks[0].target,10);
+ assert.equal(patch.tasks[0].progress,0);assert.equal(patch.done,row.done);
+ assert.deepEqual(row.tasks[0],old);
+ assert.equal(planVault({current:{...row,tasks:[old,{...others[0],progress:13},...others.slice(1)]},expected:row,proposal,day}),null);
+ const started={...row,tasks:[{...old,progress:1},...others]};
+ assert.equal(planVault({current:started,expected:started,proposal,day}),null);
+ assert.equal(planVault({current:null,expected:row,proposal,day}),null);
+});
+
+import {readFileSync as readFrenchFixture} from 'node:fs';
+import {commitSavedFrenchStandardARepair as transactFrench} from '../assets/saved-french-standard-a-transaction-20261213.js';
+test('French transaction validates actual approved bank, rechecks evidence, preserves all other tasks and rejects a busy lock',async()=>{
+ const old=taskFor('y8-standard-a','fr-y8-s01-quick-rules',10);
+ const others=[30,30,10,10,20,20,10,10,15,10].map((target,i)=>({id:'other-'+i,target,progress:i===0?12:0,done:false}));
+ const tasks=[old,...others],row={date:day,tasks,total:11,done:0,complete:false};
+ const source={...state,daily:tasks,dailyLog:{[day]:row}};
+ const approvedBank=JSON.parse(readFrenchFixture(new URL('../content/topics/fr-y8-s01-quick-rules.json',import.meta.url),'utf8')).questions;
+ const noEvidence={verified:true,archive:{verified:true,rows:[]},receiptCheck:{verified:true,hasEvidence:false}};
+ const locks={request:async(name,options,callback)=>callback({name})};
+ const busyLocks={request:async(name,options,callback)=>callback(null)};
+ let live=source,calls=0,writes=0;
+ const store={getState:()=>live,setState:patch=>{live={...live,...patch};writes++}};
+ const input={day,store,locks,loadBank:async()=>approvedBank,scan:async()=>noEvidence,getReservations:()=>reservations,
+   commit:async({day,expected,proposal})=>{calls++;return planVault({current:row,expected,proposal,day})}};
+ const success=await transactFrench(input);
+ assert.equal(success.eligible,true,success.reason);
+ assert.equal(calls,1);assert.equal(writes,1);assert.deepEqual(live.daily.slice(1),others);
+ assert.equal(live.daily[0].approvedSlots.length,10);assert.equal(live.daily[0].progress,0);
+ assert.equal(live.xp,source.xp);assert.equal(live.mp,source.mp);
+ live=source;calls=0;writes=0;
+ assert.equal((await transactFrench({...input,locks:busyLocks})).eligible,false);
+ assert.equal((await transactFrench({...input,loadBank:async()=>[]})).eligible,false);
+ let scans=0;
+ assert.equal((await transactFrench({...input,scan:async()=>++scans===1?noEvidence:{...noEvidence,receiptCheck:{verified:true,hasEvidence:true}}})).eligible,false);
+ assert.equal(calls,0);assert.equal(writes,0);
+ const changed=await transactFrench({...input,commit:async({day,expected,proposal})=>{
+   live={...source,daily:[old,{...others[0],progress:13},...others.slice(1)]};
+   return planVault({current:row,expected,proposal,day});
+ }});
+ assert.equal(changed.reason,'vault-committed-reconcile-required');
+ assert.equal(changed.committed,true);assert.equal(live.daily[1].progress,13);assert.equal(writes,0);
+});
+
+import {isSavedFrenchLegacyRoute,FRENCH_LEGACY_HREF,hasSavedFrenchV3Scope} from '../assets/saved-french-standard-a-entry-20261213.js';
+test('French saved route cannot bypass the repair entry through reordered query parameters',()=>{
+ const url=new URL(FRENCH_LEGACY_HREF,'https://example.invalid');
+ const reversed=new URLSearchParams([...url.searchParams].reverse());
+ assert.equal(isSavedFrenchLegacyRoute(url.pathname+'/',reversed.toString()),true);
+ assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search),true);
+ for(const suffix of ['&recover=2026-12-08','&v3slots=1','&v3recovery=1'])
+   assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search+suffix),false);
+ assert.equal(isSavedFrenchLegacyRoute('/study/latin/practise',url.search),false);
+ assert.equal(isSavedFrenchLegacyRoute(url.pathname,url.search.replace('year=8','year=9')),false);
+});
+
+test('French migration is scoped to a matching hydrated V3 dated assignment, not a general legacy link',()=>{
+ const task={...taskFor('y8-standard-a','fr-y8-s01-quick-rules',10),dailyV3:true,planDate:day};
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[task]},day),true);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[],dailyLog:{[day]:{tasks:[task]}}},day),true);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[{...task,dailyV3:false}]},day),false);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[{...task,assignedTopic:'fr-y8-s06-present-tense'}]},day),false);
+ assert.equal(hasSavedFrenchV3Scope({today:'2026-12-07',daily:[task]},day),false);
+ assert.equal(hasSavedFrenchV3Scope({today:day,daily:[],dailyLog:{}},day),false);
+});

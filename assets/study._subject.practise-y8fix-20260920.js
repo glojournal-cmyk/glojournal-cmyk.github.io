@@ -3,6 +3,7 @@ import {currentDailyRecoveryReservations,dailyQuestionReserved} from './recovery
 import {v3RecoveryPending,recoveryCorrectCount} from './recovery-task-ledger-20261017.js';
 import {PinnedRecoveryView} from './daily-v3-pinned-recovery-view-20261206.js';
 import {ApprovedDailySlotView} from './daily-approved-slot-view-20261206.js';
+import {SavedFrenchRepairEntry,isSavedFrenchLegacyRoute} from './saved-french-standard-a-entry-20261213.js';
 import {loadFrenchRecoveryBank} from './french-recovery-bank-20261129.js';
 import {otherYear8DailyReservations,excludeOtherYear8Reservations} from './daily-question-reservations-20261101.js?v=20261101-reservations1';
 import {selectUnfinishedDailyQuestions} from './daily-unfinished-retry-20261025.js?v=20261026-bio-year9-savefix2';
@@ -368,6 +369,7 @@ function ApprovedDailySlotEntry(){
  return (0,T.jsx)(ApprovedDailySlotView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
 }
 function PracticeEntry(){
+ if(isSavedFrenchLegacyRoute(location.pathname,location.search))return (0,T.jsx)(SavedFrenchRepairEntry,{react:w,jsx:T,store:s,today:l,Legacy:E});
  if(new URLSearchParams(location.search).has('v3slots'))return (0,T.jsx)(ApprovedDailySlotEntry,{});
  // Separate component boundary: the legacy quiz must not mount or restore a
  // V2 draft for a V3 fixed allocation, even for an invalid recovery URL.
