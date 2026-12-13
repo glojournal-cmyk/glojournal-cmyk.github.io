@@ -637,3 +637,24 @@ test('spring Boyle topic remains held without proof of earlier teaching',()=>{
  const task={id:taskId,dailyV3:true,planDate:date,target:15,progress:0,done:false,assignedSubject:'physics',assignedYear:9,assignedTopic:'phys-y9-p11',href:'/study/physics/practise?daily=1&locked=1&year=9&mode=standard&task='+taskId+'&topic=phys-y9-p11'};
  assert.equal(planV3PracticeRecovery({state:{dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[]},date,today,taskId}).reason,'unapproved-topic');
 });
+
+import {HISTORICAL_QUICK_RULES_EXTRA} from '../assets/historical-french-recovery-approved-20261213.js';
+test('historical Quick rules remains playable when every original approved question is reserved by today',()=>{
+ const date='2026-12-11',today='2026-12-13',taskId='y8-standard-a';
+ const topic=V3_ACADEMIC_WHITELIST.french.find(e=>e.topicId==='fr-y8-s01-quick-rules');
+ const original=topic.concepts[0],task={id:taskId,dailyV3:true,planDate:date,target:10,progress:1,done:false,
+ assignedSubject:'french',assignedYear:8,assignedTopic:topic.topicId,href:'/study/french/practise?daily=1&locked=1&year=8&mode=standard&task='+taskId+'&topic='+topic.topicId};
+ const archived={questionId:original.ids[0],subject:'french',year:8,topicId:topic.topicId,day:date,at:date+'T12:00:00Z',dailyTaskId:taskId,mode:'standard',formal:true,repair:false,correct:true,attemptId:'old-quick'};
+ const pins=Object.fromEntries(topic.concepts.map(g=>[g.ids[0],g.conceptId]));
+ const state={today,daily:[{...task,planDate:today,progress:0,approvedQuestionIds:Object.keys(pins),approvedConceptByQuestion:pins}],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[archived],xp:7902,mp:40};
+ const before=JSON.stringify(state),data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const input={state,date,today,taskId,storage,now:today+'T12:00:00Z'};
+ const result=prepareV3PracticeRecovery(input);assert.equal(result.eligible,true,JSON.stringify(result));
+ const items=result.record.allocation.items;
+ assert.equal(items.length,14);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,9);
+ assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+ assert.equal(new Set(items.map(q=>q.slotId)).size,14);
+ assert.ok(items.every(q=>!Object.keys(pins).includes(q.questionId)&&HISTORICAL_QUICK_RULES_EXTRA.some(g=>g.ids.includes(q.questionId))));
+ assert.equal(new Set(items.map(q=>q.questionId)).size,3);
+ assert.equal(JSON.stringify(state),before);
+});
