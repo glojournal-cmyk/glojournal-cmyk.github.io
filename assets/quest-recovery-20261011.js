@@ -27,6 +27,7 @@ const recoveryHoldMessage=reason=>({
  'unapproved-topic':'This assignment is not on the approved Recovery list, so it was not replaced.',
  'outside-window':'This date is outside the next two calendar dates. That is not a rolling 48-hour clock.',
  'missing-original-plan':'No saved assignment exists for this date. A replacement plan was not created.',
+ 'historical-evidence-mismatch':'Saved score kept. The original marked answers could not be fully verified in the journal or existing backups; no historical credit was erased.',
  'retention-requires-separate-policy':'Day 2/7 recall is not ordinary Recovery and was left unchanged.'
 }[reason]||('Recovery unavailable: '+(reason||'not-available')));
 const mathsTask=task=>task?.dailyV3===true&&task.id==='maths-daily'&&task.href==='/study/maths/higher-practice/?daily=1';
@@ -538,7 +539,24 @@ function mount(){
              const history=reconcileV3VocabRecoveryHistory(input);
              if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
-             const prepared=await retryV3VocabPlanWrite(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
+             const prepare=()=>retryV3VocabPlanWrite(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
+             let prepared=await prepare();
+             if(!prepared.eligible&&prepared.reason==='historical-evidence-mismatch'){
+               status.textContent='Checking existing local backups for the original marked words…';
+               const {restoreArchivedVocabProof}=await import('./v3-vocab-recovery-archive-proof-20261213.js');
+               let timer,snapshots;
+               try{
+                 snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})]);
+               }catch{}finally{clearTimeout(timer)}
+               const live=store.getState();
+               if(snapshots&&todayKey()===input.today){
+                 const restored=restoreArchivedVocabProof({...input,state:live,snapshots});
+                 if(restored.restored){
+                   store.setState({formalAttemptLog:restored.journal});
+                   prepared=await prepare();
+                 }
+               }
+             }
              if(!prepared.eligible){status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;return}
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
              if(score.eligible&&score.exhausted){
