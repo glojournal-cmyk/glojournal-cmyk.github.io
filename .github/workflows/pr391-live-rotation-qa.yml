@@ -1,0 +1,55 @@
+name: Independent live PR391 eight-day Daily rotation
+on:
+  push:
+    branches: [qa/pr391-live-mastery-20261213]
+    paths: ['.github/workflows/pr391-live-rotation-qa.yml']
+permissions:
+  contents: read
+jobs:
+  rotation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published PR391 runtime
+        run: |
+          set -euo pipefail
+          path=assets/study._subject.practise-y8fix-20260920.js
+          for n in $(seq 1 60); do
+            if curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/$path?qa=a5a073a72001bd1efbb4841dfb1ba972871d1d12" -o /tmp/pr391-live.js && cmp -s /tmp/pr391-live.js "$path"; then
+              echo "LIVE PR391 BYTE MATCH"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exercise eight-day Daily rotation and vocabulary on public site
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('tests/daily-v3-ipad-browser-20261122.mjs').read_text()
+          old="const base='http://127.0.0.1:'+server.address().port;"
+          assert old in s
+          s=s.replace(old,"const base='https://glojournal-cmyk.github.io';")
+          old=" watchJSON(context,phase,events);"
+          assert old in s
+          s=s.replace(old," await context.route('**/*',r=>['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());\n"+old)
+          old="for(const [name,engine] of [['chromium-ipad',chromium],['webkit-ipad',webkit]])await run(name,engine);"
+          assert old in s
+          s=s.replace(old,"for(const [name,engine] of [['chromium-ipad',chromium],['webkit-ipad',webkit]])if(name===process.env.ENGINE+'-ipad')await run(name,engine);")
+          Path('tests/pr391-live-rotation-temp.mjs').write_text(s)
+          PY
+          node tests/pr391-live-rotation-temp.mjs
