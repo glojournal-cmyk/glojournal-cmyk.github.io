@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh content review, not external examiner",
+  "sourceCommit": "b25d4f6f3c77e77c863b5adaf4fd48323853fe56",
+  "reviewed": 29,
+  "scope": "B1 and B2 text-only questions; diagram-bearing items excluded from this pass.",
+  "sources": [
+    "AP1 feedback - cells .pptx",
+    "WTO Intro to DNA and chromosomes.pptx"
+  ],
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "The damage may reduce the membrane’s control of movement of substances.",
+      "rationale": "Concentration convergence is consistent with impaired membrane regulation; no causal claim about other organelles.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-002",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "Ribosome",
+      "rationale": "Ribosome: translation/protein synthesis; retain recall hold.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-003",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "Nucleus",
+      "rationale": "Nucleus contains most DNA in typical animal cell; mitochondrial DNA exception covered by most.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-004",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "It has three times as many mitochondria, but energy release rate also depends on their activity.",
+      "rationale": "30/10=3; activity and substrate/oxygen matter, not number alone.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-005",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "Cellulose",
+      "rationale": "Cellulose strengthens plant cell walls; recall hold.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "A non-photosynthetic plant cell",
+      "rationale": "Wall plus permanent vacuole and absence of chloroplasts supports nonphotosynthetic plant cell.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-007",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "Cell membrane and ribosomes",
+      "rationale": "Membrane and ribosomes occur in both typical cells.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "P and Q differ in whether cellulose was detected; the test does not identify the material in Q’s wall.",
+      "rationale": "Observation supports detection difference, not Q wall identity; no inference beyond premise.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-015",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "Immediately inside the cell wall",
+      "rationale": "Plasma membrane lies inside wall.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-018",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "A membrane-bound nucleus",
+      "rationale": "Membrane-bound nucleus differentiates typical cells; recall hold.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "It is a specialised cell of a eukaryotic organism that lost its nucleus during development",
+      "rationale": "Mature mammalian erythrocyte loses nucleus during development, remains eukaryotic-derived.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-022",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "Ribosomes and mitochondria",
+      "rationale": "Ribosomes then mitochondria; recall hold.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-025",
+      "sourceBlob": "94c68794c62cdb03f3b4a48ed325ca422bdd7d3c",
+      "reviewedKey": "One photosynthetic cell cannot establish a property of all plant cell types",
+      "rationale": "One example cannot establish all; root hair cells typically lack chloroplasts.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "P could carry twice as much oxygen as Q when fully saturated.",
+      "rationale": "Equal concentration times twice volume gives twice haemoglobin and oxygen capacity at saturation.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "P has both a larger surface area and a shorter diffusion distance, so the model predicts faster exchange in P.",
+      "rationale": "150>120 and 1<2; both favour exchange, not exact rate.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-028",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "More space is available for haemoglobin",
+      "rationale": "Nucleus loss increases room for haemoglobin.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-029",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Equal mitochondria counts do not establish equal rates; energy demand can differ.",
+      "rationale": "Equal counts do not determine rate; demand and organelle activity may differ.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-030",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "A reduction in functional mitochondria",
+      "rationale": "Fewer functioning mitochondria most directly lowers aerobic capacity.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-035",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "It is specialised for absorption in soil rather than photosynthesis",
+      "rationale": "Absorption in soil rather than light capture.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-036",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "P captures 75% as much light as Q.",
+      "rationale": "24*0.5/16=0.75; stated model.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-037",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Chloroplast number alone is insufficient to predict the measured photosynthesis rate.",
+      "rationale": "Equal measured rates despite different counts; count alone insufficient.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-041",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Hollow tubes formed from dead cells with end walls broken down",
+      "rationale": "Dead hollow xylem elements with perforated/broken-down end walls facilitate water movement.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-042",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Water can flow along the continuous lumen without having to cross end walls.",
+      "rationale": "Continuous lumen removes end-wall obstruction in hypothetical model.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-043",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Water and mineral ions",
+      "rationale": "Water and mineral ions; recall hold; teacher recap supports xylem structure, direct transport wording not visible in retrieved excerpt.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "exact classroom transport wording remains to be verified"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-044",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Dissolved sugars",
+      "rationale": "Dissolved sugars; recall hold; direct transport wording not visible in retrieved excerpt.",
+      "rotationCandidate": false,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "exact classroom transport wording remains to be verified"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-045",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Xylem vessel elements are dead; phloem sieve tube elements are living and supported by companion cells",
+      "rationale": "Mature xylem dead, sieve elements alive supported by companion cells.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-048",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Biconcavity aids diffusion and haemoglobin binds oxygen",
+      "rationale": "Biconcavity favours exchange; haemoglobin binds oxygen.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-049",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Companion cell",
+      "rationale": "Companion cell supports sieve element.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    },
+    {
+      "id": "Y9BIO-CELLDNA-050",
+      "sourceBlob": "2e2254e5e56ceaaf1d7c42084525dc49bb2cd12c",
+      "reviewedKey": "Palisade cells have many chloroplasts for photosynthesis, whereas root hair cells normally lack them and have a long extension for absorption",
+      "rationale": "Palisade chloroplasts vs root-hair absorption; the retrieved recap supports these adaptations.",
+      "rotationCandidate": true,
+      "disposition": "KEY_AND_OPTIONS_CHECKED_HELD",
+      "scope": "teacher source excerpts checked for broad scope; no external reviewer or release authorization"
+    }
+  ]
+}
