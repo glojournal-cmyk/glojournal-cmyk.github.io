@@ -28,18 +28,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Compare actual published modules with merged PRs 401 and 402
+      - name: Compare actual published modules with latest verified merged release (including PR 408)
         shell: bash
         run: |
           set -euo pipefail
-          release=44828f312d93772a2bcb33856de5767c3b2150ad
+          release=3557a07ca2199ee898659c3956bf5069ac683dc1
           files=(assets/daily-vocab-20261003.js assets/study._subject.practise-D_PWgUd7.js assets/study._subject.practise-y8fix-20260920.js assets/home-rpg-live-20261019.js assets/home-rpg-live-20261019.css assets/practice-drafts-20261004.js assets/quiz-session-y8fix-20260920.js)
           for file in "${files[@]}"; do
             git show "$release:$file" > /tmp/expected-vocab
             matched=0
             for attempt in 1 2 3; do
               if curl -fsSL --max-time 30 "https://glojournal-cmyk.github.io/$file?verify=$release-$attempt" -o /tmp/live-vocab && cmp -s /tmp/expected-vocab /tmp/live-vocab; then
-                echo "LIVE_PR401_402_MATCH $file $(sha256sum /tmp/live-vocab)"
+                echo "LIVE_CURRENT_RELEASE_MATCH $file $(sha256sum /tmp/live-vocab)"
                 matched=1
                 break
               fi
