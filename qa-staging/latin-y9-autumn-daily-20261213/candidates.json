@@ -34,7 +34,7 @@
         "food",
         "for the mistress"
       ],
-      "variants": "food for the mistress;food for her mistress;food for the lady;food for her lady;she was preparing food for the mistress;she was preparing food for her mistress;the slave-girl was preparing food for the mistress",
+      "variants": "food for the mistress;food for her mistress;food for the lady;food for her lady;she was preparing food for the mistress;she was preparing food for her mistress;the slave-girl was preparing food for the mistress;the food for the mistress;food for the lady of the house",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -49,14 +49,17 @@
           "food for her lady",
           "she was preparing food for the mistress",
           "she was preparing food for her mistress",
-          "the slave-girl was preparing food for the mistress"
+          "the slave-girl was preparing food for the mistress",
+          "the food for the mistress",
+          "food for the lady of the house"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Food for the mistress.",
@@ -75,9 +78,10 @@
         "note": "parabat imperfect; dominae dative recipient in context; both elements required.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-002",
@@ -121,7 +125,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "A letter.",
@@ -139,9 +144,10 @@
         "note": "dedit perfect, epistulam accusative object; article choice immaterial.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-003",
@@ -187,7 +193,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Angry.",
@@ -205,9 +212,10 @@
         "note": "iratus nominative masculine singular predicate adjective; avoids unsupported claim that reading caused anger.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-004",
@@ -254,7 +262,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Dative singular.",
@@ -273,9 +282,10 @@
         "note": "dominae formally ambiguous in isolation, but dative recipient in this sentence.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-005",
@@ -322,7 +332,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Vocative singular.",
@@ -341,9 +352,10 @@
         "note": "serve is 2nd-declension masculine singular vocative, not nominative.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-006",
@@ -430,7 +442,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-007",
@@ -502,7 +515,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-008",
@@ -568,7 +582,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P1"
     },
     {
       "id": "LA-Y9-AUT26-R1-009",
@@ -639,7 +654,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-009"
     },
     {
       "id": "LA-Y9-AUT26-R1-010",
@@ -706,7 +722,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-010"
     },
     {
       "id": "LA-Y9-AUT26-R1-011",
@@ -733,7 +750,7 @@
         "could not sail",
         "to land"
       ],
-      "variants": "they could not sail to land;they couldn't sail to land;they were unable to sail to land;unable to sail to land;they could not sail to the land;they couldn't sail to the land;they were unable to sail to the land;they could not sail to shore;they couldn't sail to shore;they were unable to sail to shore;could not sail to land;could not sail to shore",
+      "variants": "they could not sail to land;they couldn't sail to land;they were unable to sail to land;unable to sail to land;they could not sail to the land;they couldn't sail to the land;they were unable to sail to the land;they could not sail to shore;they couldn't sail to shore;they were unable to sail to shore;could not sail to land;could not sail to shore;they couldn't sail to the shore;they could not sail to the shore;they were unable to sail to the shore",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -753,14 +770,18 @@
           "they couldn't sail to shore",
           "they were unable to sail to shore",
           "could not sail to land",
-          "could not sail to shore"
+          "could not sail to shore",
+          "they couldn't sail to the shore",
+          "they could not sail to the shore",
+          "they were unable to sail to the shore"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "They could not sail to land.",
@@ -779,9 +800,10 @@
         "note": "poterant imperfect third plural; negative scope is essential; terra also land/shore here.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-012",
@@ -831,7 +853,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "A beautiful temple.",
@@ -850,9 +873,10 @@
         "note": "templum pulchrum neuter accusative singular; constrain answer to stated find and adjective.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-013",
@@ -878,7 +902,7 @@
       "markPoints": [
         "stay"
       ],
-      "variants": "stay;remain;to stay;to remain;stay there;remain there;he told them to stay;he told them to remain",
+      "variants": "stay;remain;to stay;to remain;stay there;remain there;he told them to stay;he told them to remain;stay put",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -894,14 +918,16 @@
           "stay there",
           "remain there",
           "he told them to stay",
-          "he told them to remain"
+          "he told them to remain",
+          "stay put"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Stay.",
@@ -919,9 +945,10 @@
         "note": "manete plural imperative; am ici plural vocative; stay/remain equivalent.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-014",
@@ -987,7 +1014,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-015",
@@ -1014,7 +1042,7 @@
         "imperfect",
         "third person plural"
       ],
-      "variants": "imperfect third person plural;third person plural imperfect;imperfect 3rd person plural;3rd person plural imperfect;imperfect tense third person plural;imperfect tense 3rd person plural;imperfect third plural;third plural imperfect",
+      "variants": "imperfect third person plural;third person plural imperfect;imperfect 3rd person plural;3rd person plural imperfect;imperfect tense third person plural;imperfect tense 3rd person plural;imperfect third plural;third plural imperfect;3rd person plural imperfect tense;third person plural imperfect tense;imperfect 3rd plural",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1030,14 +1058,18 @@
           "imperfect tense third person plural",
           "imperfect tense 3rd person plural",
           "imperfect third plural",
-          "third plural imperfect"
+          "third plural imperfect",
+          "3rd person plural imperfect tense",
+          "third person plural imperfect tense",
+          "imperfect 3rd plural"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Imperfect, third person plural.",
@@ -1056,9 +1088,10 @@
         "note": "poterant is imperfect third plural of possum; order of metadata words not material.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-016",
@@ -1133,7 +1166,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-017",
@@ -1208,7 +1242,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-018",
@@ -1274,7 +1309,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P2"
     },
     {
       "id": "LA-Y9-AUT26-R1-019",
@@ -1345,7 +1381,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-019"
     },
     {
       "id": "LA-Y9-AUT26-R1-020",
@@ -1412,7 +1449,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-020"
     },
     {
       "id": "LA-Y9-AUT26-R1-021",
@@ -1438,7 +1476,7 @@
       "markPoints": [
         "in the marketplace"
       ],
-      "variants": "in the marketplace;in the forum;the forum;the marketplace;in the market;the market;marketplace;forum;market;in the market place;market place;in the town square;town square",
+      "variants": "in the marketplace;in the forum;the forum;the marketplace;in the market;the market;marketplace;forum;market;in the market place;market place;in the town square;town square;at the forum;at the market;at the marketplace",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1459,14 +1497,18 @@
           "in the market place",
           "market place",
           "in the town square",
-          "town square"
+          "town square",
+          "at the forum",
+          "at the market",
+          "at the marketplace"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "In the marketplace/forum.",
@@ -1484,9 +1526,10 @@
         "note": "in foro ablative of place; forum/marketplace/town square accepted.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-022",
@@ -1532,7 +1575,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "New walls.",
@@ -1551,9 +1595,10 @@
         "note": "muros novos accusative masculine plural; both new and walls required.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-023",
@@ -1579,7 +1624,7 @@
       "markPoints": [
         "freedman"
       ],
-      "variants": "a freedman;the freedman;freedman;a freed slave;freed slave;an ex-slave;ex-slave;a former slave;former slave",
+      "variants": "a freedman;the freedman;freedman;a freed slave;freed slave;an ex-slave;ex-slave;a former slave;former slave;a formerly enslaved man;an emancipated slave",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1596,14 +1641,17 @@
           "an ex-slave",
           "ex-slave",
           "a former slave",
-          "former slave"
+          "former slave",
+          "a formerly enslaved man",
+          "an emancipated slave"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "A freedman.",
@@ -1621,9 +1669,10 @@
         "note": "libertus nominative singular; former slave acceptable.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-024",
@@ -1650,7 +1699,7 @@
         "imperfect",
         "nuntius"
       ],
-      "variants": "imperfect nuntius;nuntius imperfect;imperfect tense nuntius;nuntius imperfect tense",
+      "variants": "imperfect nuntius;nuntius imperfect;imperfect tense nuntius;nuntius imperfect tense;imperfect; nuntius;nuntius; imperfect",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1662,14 +1711,17 @@
           "imperfect nuntius",
           "nuntius imperfect",
           "imperfect tense nuntius",
-          "nuntius imperfect tense"
+          "nuntius imperfect tense",
+          "imperfect; nuntius",
+          "nuntius; imperfect"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Imperfect; nuntius.",
@@ -1688,9 +1740,10 @@
         "note": "currebat imperfect; nuntius subject; prompt specifies Latin answer.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-025",
@@ -1753,7 +1806,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-026",
@@ -1825,7 +1879,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-027",
@@ -1894,7 +1949,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-028",
@@ -1963,7 +2019,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P3"
     },
     {
       "id": "LA-Y9-AUT26-R1-029",
@@ -2032,7 +2089,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-029"
     },
     {
       "id": "LA-Y9-AUT26-R1-030",
@@ -2102,7 +2160,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-030"
     },
     {
       "id": "LA-Y9-AUT26-R1-031",
@@ -2145,7 +2204,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Books.",
@@ -2163,9 +2223,10 @@
         "note": "libros accusative plural; legebant imperfect; books.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-032",
@@ -2192,7 +2253,7 @@
         "read",
         "words of the book"
       ],
-      "variants": "read the words of the book;to read the words of the book;read the book's words;to read the book's words;she could not read the words of the book;read the words in the book;read the words from the book;to read the words in the book",
+      "variants": "read the words of the book;to read the words of the book;read the book's words;to read the book's words;she could not read the words of the book;read the words in the book;read the words from the book;to read the words in the book;reading the words of the book",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2208,14 +2269,16 @@
           "she could not read the words of the book",
           "read the words in the book",
           "read the words from the book",
-          "to read the words in the book"
+          "to read the words in the book",
+          "reading the words of the book"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Read the words of the book.",
@@ -2234,9 +2297,10 @@
         "note": "non poterat + legere; verba libri object with possessive genitive; meaning rather than exact wording.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-033",
@@ -2283,7 +2347,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Happy.",
@@ -2301,9 +2366,10 @@
         "note": "laeta nominative feminine singular; happy/glad/pleased.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-034",
@@ -2363,7 +2429,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-035",
@@ -2411,7 +2478,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Imperative singular.",
@@ -2430,9 +2498,10 @@
         "note": "lege singular imperative of lego; command accepted.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-036",
@@ -2501,7 +2570,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-037",
@@ -2573,7 +2643,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-038",
@@ -2636,7 +2707,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P4"
     },
     {
       "id": "LA-Y9-AUT26-R1-039",
@@ -2705,7 +2777,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-039"
     },
     {
       "id": "LA-Y9-AUT26-R1-040",
@@ -2776,7 +2849,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-040"
     },
     {
       "id": "LA-Y9-AUT26-R1-041",
@@ -2802,7 +2876,7 @@
       "markPoints": [
         "mistress"
       ],
-      "variants": "mistress;the mistress;lady;the lady;their mistress",
+      "variants": "mistress;the mistress;lady;the lady;their mistress;the lady of the house",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2815,14 +2889,16 @@
           "the mistress",
           "lady",
           "the lady",
-          "their mistress"
+          "their mistress",
+          "the lady of the house"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "The mistress.",
@@ -2840,9 +2916,10 @@
         "note": "domina nominative subject of misit; mistress/lady in class vocabulary.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-042",
@@ -2887,7 +2964,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Gifts.",
@@ -2905,9 +2983,10 @@
         "note": "dona neuter accusative plural; gifts/presents.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-043",
@@ -2933,7 +3012,7 @@
       "markPoints": [
         "mistress"
       ],
-      "variants": "the mistress;mistress;the lady;lady;their mistress",
+      "variants": "the mistress;mistress;the lady;lady;their mistress;the lady of the house",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2946,14 +3025,16 @@
           "mistress",
           "the lady",
           "lady",
-          "their mistress"
+          "their mistress",
+          "the lady of the house"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "The mistress.",
@@ -2971,9 +3052,10 @@
         "note": "cum domina ablative accompaniment; same answer as 041 but distinct event; reserve same passage to avoid feedback leakage.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-044",
@@ -3020,7 +3102,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Accusative plural.",
@@ -3039,9 +3122,10 @@
         "note": "ancillas first-declension accusative plural object.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-045",
@@ -3089,7 +3173,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Imperative plural.",
@@ -3108,9 +3193,10 @@
         "note": "venite second plural imperative; plural command equivalent.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-046",
@@ -3179,7 +3265,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-047",
@@ -3257,7 +3344,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-048",
@@ -3320,7 +3408,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P5"
     },
     {
       "id": "LA-Y9-AUT26-R1-049",
@@ -3389,7 +3478,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-049"
     },
     {
       "id": "LA-Y9-AUT26-R1-050",
@@ -3458,7 +3548,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-050"
     },
     {
       "id": "LA-Y9-AUT26-R1-051",
@@ -3506,7 +3597,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Guarding the gate.",
@@ -3524,9 +3616,10 @@
         "note": "custodiebat imperfect; portam accusative; guarding/keeping watch acceptable.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-052",
@@ -3572,7 +3665,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "They were angry.",
@@ -3590,9 +3684,10 @@
         "note": "irati masculine nominative plural modifying viri; angry/cross/furious.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-053",
@@ -3618,7 +3713,7 @@
       "markPoints": [
         "to villa"
       ],
-      "variants": "to the villa;to the house;the villa;the house;villa;house;to a villa;to a house",
+      "variants": "to the villa;to the house;the villa;the house;villa;house;to a villa;to a house;they hurried to the villa;they hurried to the house",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -3634,14 +3729,17 @@
           "villa",
           "house",
           "to a villa",
-          "to a house"
+          "to a house",
+          "they hurried to the villa",
+          "they hurried to the house"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "To the villa.",
@@ -3659,9 +3757,10 @@
         "note": "ad villam direction; villa/house equivalent.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-054",
@@ -3710,7 +3809,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Nominative masculine plural.",
@@ -3730,9 +3830,10 @@
         "note": "irati nominative masculine plural in context; all metadata orders permissible.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-055",
@@ -3792,7 +3893,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-056",
@@ -3861,7 +3963,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-057",
@@ -3933,7 +4036,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-058",
@@ -3996,7 +4100,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "P6"
     },
     {
       "id": "LA-Y9-AUT26-R1-059",
@@ -4067,7 +4172,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-059"
     },
     {
       "id": "LA-Y9-AUT26-R1-060",
@@ -4136,7 +4242,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "composition-LA-Y9-AUT26-R1-060"
     },
     {
       "id": "LA-Y9-AUT26-R1-061",
@@ -4177,7 +4284,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Achilles.",
@@ -4191,12 +4299,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
-        "note": "Directly supported by Achilles Hectorem necavit in teacher slide.",
+        "note": "Directly supported by Achilles Hectorem necavit in teacher slide. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-hector"
     },
     {
       "id": "LA-Y9-AUT26-R1-062",
@@ -4241,7 +4350,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Victory.",
@@ -4255,12 +4365,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
-        "note": "Directly supported by Graeci victoriam non habebant; overlaps 068.",
+        "note": "Directly supported by Graeci victoriam non habebant; overlaps 068. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-victory"
     },
     {
       "id": "LA-Y9-AUT26-R1-063",
@@ -4303,7 +4414,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Ulixes (Odysseus).",
@@ -4317,12 +4429,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
-        "note": "Ulixes consilium cepit; standard equivalent names accepted.",
+        "note": "Ulixes consilium cepit; standard equivalent names accepted. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-planner"
     },
     {
       "id": "LA-Y9-AUT26-R1-064",
@@ -4380,7 +4493,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-plan-actions"
     },
     {
       "id": "LA-Y9-AUT26-R1-065",
@@ -4404,7 +4518,7 @@
       "markPoints": [
         "gift for gods"
       ],
-      "variants": "a gift for the gods;a gift to the gods;an offering to the gods;an offering for the gods;a present for the gods;a present to the gods",
+      "variants": "a gift for the gods;a gift to the gods;an offering to the gods;an offering for the gods;a present for the gods;a present to the gods;an offering for the deities;a gift to the deities",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4419,14 +4533,17 @@
           "an offering to the gods",
           "an offering for the gods",
           "a present for the gods",
-          "a present to the gods"
+          "a present to the gods",
+          "an offering for the deities",
+          "a gift to the deities"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "A gift for the gods.",
@@ -4440,12 +4557,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
-        "note": "equus donum deis est; gift/present/offering synonymous.",
+        "note": "equus donum deis est; gift/present/offering synonymous. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-gift"
     },
     {
       "id": "LA-Y9-AUT26-R1-066",
@@ -4469,7 +4587,7 @@
       "markPoints": [
         "inside city"
       ],
-      "variants": "into Troy;into the city;inside Troy;inside the city;within their city walls;inside the city walls;within the walls of Troy;into the walls of Troy;within the city walls",
+      "variants": "into Troy;into the city;inside Troy;inside the city;within their city walls;inside the city walls;within the walls of Troy;into the walls of Troy;within the city walls;within the city",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4487,14 +4605,16 @@
           "inside the city walls",
           "within the walls of Troy",
           "into the walls of Troy",
-          "within the city walls"
+          "within the city walls",
+          "within the city"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Into Troy/within their city walls.",
@@ -4508,12 +4628,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
-        "note": "equum in muros Troiae trahebant; accept inside city/within walls.",
+        "note": "equum in muros Troiae trahebant; accept inside city/within walls. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-location"
     },
     {
       "id": "LA-Y9-AUT26-R1-067",
@@ -4571,7 +4692,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-celebration"
     },
     {
       "id": "LA-Y9-AUT26-R1-068",
@@ -4626,7 +4748,8 @@
         "overlapHold": true,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-victory"
     },
     {
       "id": "LA-Y9-AUT26-R1-069",
@@ -4681,7 +4804,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-departure"
     },
     {
       "id": "LA-Y9-AUT26-R1-070",
@@ -4739,7 +4863,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "horse-gift"
     },
     {
       "id": "LA-Y9-AUT26-R1-071",
@@ -4783,7 +4908,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Inside the wooden horse.",
@@ -4791,8 +4917,8 @@
           "inside horse"
         ]
       },
-      "dailyCandidate": true,
-      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "dailyCandidate": false,
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -4800,9 +4926,11 @@
         "note": "sunt Graeci in equo; inside horse.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "markerStatus": "regression fixture prepared; execution pending",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-concealment"
     },
     {
       "id": "LA-Y9-AUT26-R1-072",
@@ -4846,7 +4974,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "At midnight.",
@@ -4854,8 +4983,8 @@
           "midnight"
         ]
       },
-      "dailyCandidate": true,
-      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "dailyCandidate": false,
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -4863,9 +4992,11 @@
         "note": "media nocte; midnight/middle of night.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "markerStatus": "regression fixture prepared; execution pending",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-midnight"
     },
     {
       "id": "LA-Y9-AUT26-R1-073",
@@ -4889,7 +5020,7 @@
       "markPoints": [
         "sleeping"
       ],
-      "variants": "sleeping;asleep;they were sleeping;they were asleep;they slept",
+      "variants": "sleeping;asleep;they were sleeping;they were asleep;they slept;they were fast asleep",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4903,14 +5034,16 @@
           "asleep",
           "they were sleeping",
           "they were asleep",
-          "they slept"
+          "they slept",
+          "they were fast asleep"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Sleeping.",
@@ -4918,8 +5051,8 @@
           "sleeping"
         ]
       },
-      "dailyCandidate": true,
-      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "dailyCandidate": false,
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -4927,9 +5060,11 @@
         "note": "dum Troiani dormiunt; sleeping.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "markerStatus": "regression fixture prepared; execution pending",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-sleep"
     },
     {
       "id": "LA-Y9-AUT26-R1-074",
@@ -4953,7 +5088,7 @@
       "markPoints": [
         "opened gates"
       ],
-      "variants": "they opened the gates;opened the gates;opening the gates;the hidden soldiers opened the gates;the Greeks opened the gates;opened the city gates;they opened the city gates",
+      "variants": "they opened the gates;opened the gates;opening the gates;the hidden soldiers opened the gates;the Greeks opened the gates;opened the city gates;they opened the city gates;opening the city gates",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4969,14 +5104,16 @@
           "the hidden soldiers opened the gates",
           "the Greeks opened the gates",
           "opened the city gates",
-          "they opened the city gates"
+          "they opened the city gates",
+          "opening the city gates"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "The hidden soldiers opened the gates.",
@@ -4984,8 +5121,8 @@
           "opened gates"
         ]
       },
-      "dailyCandidate": true,
-      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "dailyCandidate": false,
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -4993,9 +5130,11 @@
         "note": "portas aperierunt directly explains other Greeks' entrance; overlap group 075/079.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "markerStatus": "regression fixture prepared; execution pending",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-gates"
     },
     {
       "id": "LA-Y9-AUT26-R1-075",
@@ -5047,7 +5186,7 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -5056,8 +5195,10 @@
         "sourceStatus": "checked",
         "overlapHold": true,
         "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-gates"
     },
     {
       "id": "LA-Y9-AUT26-R1-076",
@@ -5101,7 +5242,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "The Greeks.",
@@ -5109,8 +5251,8 @@
           "Greeks"
         ]
       },
-      "dailyCandidate": true,
-      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "dailyCandidate": false,
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -5118,9 +5260,11 @@
         "note": "Graeci victoriam habuerunt; Greeks won in classroom narrative.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "markerStatus": "regression fixture prepared; execution pending",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-outcome"
     },
     {
       "id": "LA-Y9-AUT26-R1-077",
@@ -5161,7 +5305,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Aeneas.",
@@ -5169,8 +5314,8 @@
           "Aeneas"
         ]
       },
-      "dailyCandidate": true,
-      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "dailyCandidate": false,
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -5178,9 +5323,11 @@
         "note": "unus vir, Aeneas, cum familia et deis Troiae effugit; ask named Trojan, not claim only historical survivor.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "markerStatus": "regression fixture prepared; execution pending",
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-escape"
     },
     {
       "id": "LA-Y9-AUT26-R1-078",
@@ -5228,7 +5375,7 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -5237,8 +5384,10 @@
         "sourceStatus": "checked",
         "overlapHold": false,
         "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-family"
     },
     {
       "id": "LA-Y9-AUT26-R1-079",
@@ -5286,7 +5435,7 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -5295,8 +5444,10 @@
         "sourceStatus": "checked",
         "overlapHold": true,
         "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-gates"
     },
     {
       "id": "LA-Y9-AUT26-R1-080",
@@ -5344,7 +5495,7 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "holdReason": "Extension completion not confirmed; exclude from Autumn Daily until evidenced.",
       "academicReview": {
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
@@ -5353,8 +5504,10 @@
         "sourceStatus": "checked",
         "overlapHold": true,
         "markerStatus": "not tested",
-        "crossBankConceptStatus": "partial comparison only"
-      }
+        "crossBankConceptStatus": "partial comparison only",
+        "extensionStatus": "Teacher slide explicitly marked Extension; student completion not confirmed"
+      },
+      "sessionFamily": "horse-escape"
     },
     {
       "id": "LA-Y9-AUT26-R1-081",
@@ -5412,7 +5565,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "aeneas-ancestry"
     },
     {
       "id": "LA-Y9-AUT26-R1-082",
@@ -5470,7 +5624,8 @@
         "overlapHold": false,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "aeneas-ancestry"
     },
     {
       "id": "LA-Y9-AUT26-R1-083",
@@ -5514,7 +5669,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Building new walls.",
@@ -5528,12 +5684,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "in Thracia Aeneas novos muros aedificabat; imperfect action.",
+        "note": "in Thracia Aeneas novos muros aedificabat; imperfect action. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "thrace-walls"
     },
     {
       "id": "LA-Y9-AUT26-R1-084",
@@ -5557,7 +5714,7 @@
       "markPoints": [
         "blood fell from trees"
       ],
-      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees;blood dropped from the trees;blood fell out of the trees",
+      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees;blood dropped from the trees;blood fell out of the trees;blood came down from the trees",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -5571,14 +5728,16 @@
           "blood fell from trees",
           "blood was falling from the trees",
           "blood dropped from the trees",
-          "blood fell out of the trees"
+          "blood fell out of the trees",
+          "blood came down from the trees"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Blood fell from the trees.",
@@ -5592,12 +5751,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "sanguis de arboribus cecidit; source detail; culture question need not enforce tense rigidly.",
+        "note": "sanguis de arboribus cecidit; source detail; culture question need not enforce tense rigidly. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "thrace-omen"
     },
     {
       "id": "LA-Y9-AUT26-R1-085",
@@ -5641,7 +5801,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "His dead friend Polydorus.",
@@ -5655,12 +5816,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "vocem amici mortui, Polydori, audivit; name required.",
+        "note": "vocem amici mortui, Polydori, audivit; name required. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "thrace-voice"
     },
     {
       "id": "LA-Y9-AUT26-R1-086",
@@ -5684,7 +5846,7 @@
       "markPoints": [
         "leave Thrace"
       ],
-      "variants": "leave Thrace;to leave Thrace;depart from Thrace;to depart from Thrace;sail away from Thrace;go away from Thrace",
+      "variants": "leave Thrace;to leave Thrace;depart from Thrace;to depart from Thrace;sail away from Thrace;go away from Thrace;depart Thrace",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -5699,14 +5861,16 @@
           "depart from Thrace",
           "to depart from Thrace",
           "sail away from Thrace",
-          "go away from Thrace"
+          "go away from Thrace",
+          "depart Thrace"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Leave Thrace.",
@@ -5720,12 +5884,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "Polydorus Aenean iussit a Thracia discedere; leave Thrace.",
+        "note": "Polydorus Aenean iussit a Thracia discedere; leave Thrace. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "thrace-departure"
     },
     {
       "id": "LA-Y9-AUT26-R1-087",
@@ -5766,7 +5931,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Delos.",
@@ -5780,12 +5946,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "ad parvam insulam, Delon, advenerunt; island Delos.",
+        "note": "ad parvam insulam, Delon, advenerunt; island Delos. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "delos-arrival"
     },
     {
       "id": "LA-Y9-AUT26-R1-088",
@@ -5831,7 +5998,8 @@
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Gifts/offerings.",
@@ -5845,12 +6013,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "in templo Aeneas dona deis dedit; gifts/offerings.",
+        "note": "in templo Aeneas dona deis dedit; gifts/offerings. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "delos-gifts"
     },
     {
       "id": "LA-Y9-AUT26-R1-089",
@@ -5874,7 +6043,7 @@
       "markPoints": [
         "Crete"
       ],
-      "variants": "Crete;he thought it meant Crete;he believed it referred to Crete;the island of Crete",
+      "variants": "Crete;he thought it meant Crete;he believed it referred to Crete;the island of Crete;Crete was his interpretation",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -5887,14 +6056,16 @@
           "Crete",
           "he thought it meant Crete",
           "he believed it referred to Crete",
-          "the island of Crete"
+          "the island of Crete",
+          "Crete was his interpretation"
         ],
         "normalization": {
           "ignoreCase": true,
           "ignoreExtraWhitespace": true,
           "ignoreTerminalPunctuation": true,
           "ignoreApostrophes": false
-        }
+        },
+        "optionalParentheticalAnnotations": false
       },
       "feedback": {
         "short": "Crete — this was his interpretation, not confirmation that it was their true destination.",
@@ -5908,12 +6079,13 @@
         "date": "2026-12-13",
         "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
         "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
-        "note": "Father identifies Crete as his interpretation; do not require belief that it actually was the correct destination.",
+        "note": "Father identifies Crete as his interpretation; do not require belief that it actually was the correct destination. Standalone recall, not a substitute for authentic Latin translation.",
         "sourceStatus": "checked",
         "overlapHold": false,
-        "markerStatus": "not tested",
+        "markerStatus": "regression fixture prepared; execution pending",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "delos-crete"
     },
     {
       "id": "LA-Y9-AUT26-R1-090",
@@ -5971,7 +6143,8 @@
         "overlapHold": true,
         "markerStatus": "not tested",
         "crossBankConceptStatus": "partial comparison only"
-      }
+      },
+      "sessionFamily": "aeneas-ancestry"
     }
   ],
   "sourceScope": "Autumn 2026: Taylor Chapters 1–3 only, plus teacher culture material",
@@ -5983,21 +6156,23 @@
     "Composition alternatives are examples, not complete accepted coverage.",
     "Candidate flag is readiness triage only, never release approval.",
     "Marks/meaning units here are review notes, not an official GCSE mark scheme.",
-    "Second-pass QA: all 90 read; 87 content checked, 3 source holds; 5 overlapping items (one overlaps source hold); 43–45 short-answer availability depends on final technical and cross-bank gates. No production approval."
+    "Second-pass QA: all 90 read; 87 content checked, 3 source holds; 5 overlapping items (one overlaps source hold); 43–45 short-answer availability depends on final technical and cross-bank gates. No production approval.",
+    "Third pass: extension 071–080 held because teacher marked that text optional; no confirmation pupil completed it. Short-answer annotation stripping disabled to protect contradictory parenthetical content; actual scorer regression pending. Preserve 90 IDs."
   ],
   "academicReview": {
     "reviewed": 90,
     "contentChecked": 87,
     "sourceHold": 3,
     "overlapHold": 5,
-    "shortCandidates": 44,
+    "shortCandidates": 38,
     "correctedRecords": 49,
     "reviewType": "Second-pass model academic review, not external independent examiner sign-off",
     "releaseAuthorized": false,
     "sourceVocabulary": "assets/latin-vocabulary-booklet-20261023.js Chapters 1–3, not direct six Quizlet exports",
-    "crossBankDedup": "sampled assessment and six topic banks only; full packed school-update and all live pools not checked",
+    "crossBankDedup": "Normalized exact stem check against existing 5 unseen passages, 6 November mocks and exam-data.js: no exact text hits; semantic overlap and packed banks still need audit.",
     "scoring": "Open responses semantic review only; no actual marker regression yet",
-    "samePassagePolicy": "Reserve passageId across Daily assignment and pending Recovery; no feedback leakage; implementation pending",
-    "reviewedCommit": "ed86dafbbd6519444f203e1b4e46e5937801ccb0"
+    "samePassagePolicy": "Candidate sessionFamily groups each entire unseen passage, with culture families for directly linked facts. Do not issue repeated families with answer feedback, including pending Recovery. Check feasibility before release; existing generic repetition filler is not sufficient.",
+    "reviewedCommit": "ed86dafbbd6519444f203e1b4e46e5937801ccb0",
+    "extensionHold": 10
   }
 }
