@@ -98,6 +98,65 @@ export function selectFreshOrdinaryPracticeSlotCandidate(input={}){
  }
  return direct;
 }
+// Review-only migration proposal for a saved, untouched French Standard A.
+// It deliberately requires independent durable-journal and receipt checks by
+// its caller. No production caller yet: a zero counter alone is NOT proof.
+export function prepareSavedFrenchStandardARepair({state={},day,archive,receiptCheck,reservations}={}){
+ const taskId='y8-standard-a',row=state.dailyLog?.[day];
+ if(state.today!==day||!dayOk(day)||row?.date!==day||row.recoveryFallback||row.replacementCreatedAt||
+    !Array.isArray(state.daily)||!Array.isArray(row.tasks)||state.daily.length!==row.tasks.length)
+   return stop('invalid-dated-plan');
+ const live=state.daily.filter(t=>t.id===taskId),saved=row.tasks.filter(t=>t.id===taskId);
+ if(live.length!==1||saved.length!==1)return stop('missing-or-duplicate-assignment');
+ const task=live[0],context=scope(task,day);
+ if(!context||task.assignedSubject!=='french'||task.assignedTopic!=='fr-y8-s01-quick-rules')
+   return stop('not-reviewed-legacy-scope');
+ const signature=t=>JSON.stringify([t.id,t.planDate,t.assignedSubject,t.assignedYear,t.assignedTopic,t.target,t.href]);
+ if(signature(task)!==signature(saved[0])||task.href!==route(task,context.entry)||
+    [task,saved[0]].some(t=>t.done===true||Number(t.progress)!==0||t.supplyBlocked||t.approvedSlotVersion!=null||
+      t.approvedSlots||t.approvedQuestionIds||t.verifiedCorrectIds||t.recovered||t.v3RecoveryCompleted))
+   return stop('started-or-mismatched-assignment');
+ if(archive?.verified!==true||!Array.isArray(archive.rows)||receiptCheck?.verified!==true||receiptCheck.hasEvidence!==false)
+   return stop('durable-evidence-not-verified');
+ const log=[...(state.formalAttemptLog||[]),...archive.rows];
+ // A wrong or assisted answer also makes an assignment started. Include
+ // legacy records with the same topic but no reliable task id.
+ if(log.some(e=>e&&(e.day===day||e.recoveryFor===day)&&
+   (e.dailyTaskId===taskId||(!e.dailyTaskId&&e.subject==='french'&&e.topicId===task.assignedTopic))))
+   return stop('answer-evidence-exists');
+ if(state.recoveryTaskByDay?.[day]?.[taskId]||state.dailyCurriculumEvidenceByDay?.[day]?.[taskId])
+   return stop('additional-evidence-exists');
+ if(reservations?.ready!==true||!(reservations.ids instanceof Set)||!(reservations.concepts instanceof Set))
+   return stop('reservation-unavailable');
+ // Use both live and dated other-task receipts. Do not allocate a concept
+ // already owned by Languages Standard, another Daily or Recovery.
+ const others=[...state.daily,...row.tasks].filter(t=>t.id!==taskId);
+ if(others.some(t=>t.assignedTopic===task.assignedTopic||Object.values(t.languageSplit||{}).some(p=>p.topicId===task.assignedTopic)))
+   return stop('other-task-scope-conflict');
+ const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
+ for(const t of others)for(const part of [t,...Object.values(t.languageSplit||{})]){
+   for(const id of part.approvedQuestionIds||[])ids.add(id);
+   for(const c of Object.values(part.approvedConceptByQuestion||{}))concepts.add(c);
+ }
+ for(const e of log){
+   if(e?.day!==day||e.recoveryFor)continue;
+   if(e.questionId)ids.add(String(e.questionId).split('@')[0]);
+   if(e.conceptId)concepts.add(e.conceptId);
+ }
+ const slots=buildApprovedDailySlots({entry:context.entry,state,target:10,reservedIds:ids,reservedConcepts:concepts});
+ if(!slots||new Set(slots.map(q=>q.family)).size<3)return stop('insufficient-unreserved-families');
+ const updated={...task,approvedSlotVersion:1,approvedReuse:slots.some(q=>q.repeated),approvedSlots:slots,
+   approvedQuestionIds:[...new Set(slots.map(q=>q.questionId))],
+   approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),
+   href:route(task,context.entry,true),progress:0,done:false,
+   detail:'Approved taught practice: ten correct presentations; repeated concepts do not establish independent mastery.'};
+ if(!resolveOrdinaryPracticeSlotCandidate(updated,day))return stop('invalid-repair-proposal');
+ // Return both rows together; an integration must verify the latest
+ // storage and persist this narrow patch atomically, not regenerate the day.
+ return {eligible:true,original:task,task:updated,independentConcepts:new Set(slots.map(q=>q.conceptId)).size,
+   patch:{daily:state.daily.map(t=>t===task?updated:t),
+    dailyLog:{...state.dailyLog,[day]:{...row,tasks:row.tasks.map(t=>t===saved[0]?updated:t)}}}};
+}
 export function resolveOrdinaryPracticeSlotCandidate(task,day){
  const context=scope(task,day);
  if(!context||task.approvedSlotVersion!==1||task.href!==route(task,context.entry,true))return null;
