@@ -20,7 +20,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -34,7 +34,7 @@
         "food",
         "for the mistress"
       ],
-      "variants": "food for the mistress;food for her mistress;she was preparing food for the mistress",
+      "variants": "food for the mistress;food for her mistress;food for the lady;food for her lady;she was preparing food for the mistress;she was preparing food for her mistress;the slave-girl was preparing food for the mistress",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -45,7 +45,11 @@
         "accepted": [
           "food for the mistress",
           "food for her mistress",
-          "she was preparing food for the mistress"
+          "food for the lady",
+          "food for her lady",
+          "she was preparing food for the mistress",
+          "she was preparing food for her mistress",
+          "the slave-girl was preparing food for the mistress"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -62,8 +66,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "parabat imperfect; dominae dative recipient in context; both elements required.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-002",
@@ -76,7 +90,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -116,8 +130,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "dedit perfect, epistulam accusative object; article choice immaterial.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-003",
@@ -130,12 +154,12 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
       "lineReference": 3,
-      "prompt": "A messenger at the villa\n1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae legit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n\nHow did the master feel after reading the letter?",
+      "prompt": "A messenger at the villa\n1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae legit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt.\n\nWhat emotion does iratus describe in line 3?",
       "stimulus": {
         "text": "1. puella laeta in horto sedebat. ancilla cibum dominae parabat.\n2. subito nuntius ad villam festinavit. nuntius epistulam domino dedit.\n3. dominus verba epistulae legit et iratus erat.\n4. “serve, voca pueros!” dominus clamavit.\n5. servus per hortum cucurrit. pueri ad villam festinaverunt."
       },
@@ -143,7 +167,7 @@
       "markPoints": [
         "angry"
       ],
-      "variants": "angry;he was angry;cross;furious",
+      "variants": "angry;anger;cross;furious;he was angry",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -153,9 +177,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "angry",
-          "he was angry",
+          "anger",
           "cross",
-          "furious"
+          "furious",
+          "he was angry"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -171,8 +196,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "iratus nominative masculine singular predicate adjective; avoids unsupported claim that reading caused anger.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-004",
@@ -185,7 +220,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -199,7 +234,7 @@
         "dative",
         "singular"
       ],
-      "variants": "dative singular;singular dative",
+      "variants": "dative singular;singular dative;dative case singular;dative singular feminine;feminine dative singular",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -209,7 +244,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "dative singular",
-          "singular dative"
+          "singular dative",
+          "dative case singular",
+          "dative singular feminine",
+          "feminine dative singular"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -226,8 +264,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "dominae formally ambiguous in isolation, but dative recipient in this sentence.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-005",
@@ -240,7 +288,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -254,7 +302,7 @@
         "vocative",
         "singular"
       ],
-      "variants": "vocative singular;singular vocative",
+      "variants": "vocative singular;singular vocative;vocative case singular;vocative singular masculine;masculine vocative singular",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -264,7 +312,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "vocative singular",
-          "singular vocative"
+          "singular vocative",
+          "vocative case singular",
+          "vocative singular masculine",
+          "masculine vocative singular"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -281,8 +332,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "serve is 2nd-declension masculine singular vocative, not nominative.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-006",
@@ -295,7 +356,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -358,8 +419,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "All four clauses checked; sedebat/parabat imperfect; festinavit/dedit perfect; preserve both recipients.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-007",
@@ -372,7 +443,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -420,8 +491,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "legit can be present or perfect without macrons; past narrative strongly supports perfect; serve vocative, voca imperative; avoid automatic literal matching.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-008",
@@ -434,7 +515,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -476,8 +557,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "cucurrit and festinaverunt perfect; per + accusative; ad + accusative.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-009",
@@ -490,7 +581,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -537,8 +628,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "puella subject, cibum object, parabat imperfect; all six permutations of these three forms are valid examples.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-010",
@@ -551,7 +652,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P1",
       "passageTitle": "A messenger at the villa",
@@ -594,8 +695,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "per + accusative hortum; ambulamus first plural present; optional nos, do not accept wrong case.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-011",
@@ -608,7 +719,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -622,7 +733,7 @@
         "could not sail",
         "to land"
       ],
-      "variants": "they could not sail to land;they couldn't sail to land;they were unable to sail to land;unable to sail to land",
+      "variants": "they could not sail to land;they couldn't sail to land;they were unable to sail to land;unable to sail to land;they could not sail to the land;they couldn't sail to the land;they were unable to sail to the land;they could not sail to shore;they couldn't sail to shore;they were unable to sail to shore;could not sail to land;could not sail to shore",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -634,7 +745,15 @@
           "they could not sail to land",
           "they couldn't sail to land",
           "they were unable to sail to land",
-          "unable to sail to land"
+          "unable to sail to land",
+          "they could not sail to the land",
+          "they couldn't sail to the land",
+          "they were unable to sail to the land",
+          "they could not sail to shore",
+          "they couldn't sail to shore",
+          "they were unable to sail to shore",
+          "could not sail to land",
+          "could not sail to shore"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -651,8 +770,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "poterant imperfect third plural; negative scope is essential; terra also land/shore here.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-012",
@@ -665,12 +794,12 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
       "lineReference": 4,
-      "prompt": "The sailors and the island\n1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant.\n\nWhat did they find on the island? Give two details.",
+      "prompt": "The sailors and the island\n1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant.\n\nWhat did the sailors find on the island in line 4? Include the adjective describing it.",
       "stimulus": {
         "text": "1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant."
       },
@@ -679,7 +808,7 @@
         "temple",
         "beautiful"
       ],
-      "variants": "a beautiful temple;beautiful temple;they found a beautiful temple",
+      "variants": "a beautiful temple;beautiful temple;they found a beautiful temple;a lovely temple;lovely temple;a fine temple;fine temple;they found a lovely temple",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -690,7 +819,12 @@
         "accepted": [
           "a beautiful temple",
           "beautiful temple",
-          "they found a beautiful temple"
+          "they found a beautiful temple",
+          "a lovely temple",
+          "lovely temple",
+          "a fine temple",
+          "fine temple",
+          "they found a lovely temple"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -707,8 +841,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "templum pulchrum neuter accusative singular; constrain answer to stated find and adjective.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-013",
@@ -721,7 +865,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -734,7 +878,7 @@
       "markPoints": [
         "stay"
       ],
-      "variants": "stay;remain;to stay;to remain",
+      "variants": "stay;remain;to stay;to remain;stay there;remain there;he told them to stay;he told them to remain",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -746,7 +890,11 @@
           "stay",
           "remain",
           "to stay",
-          "to remain"
+          "to remain",
+          "stay there",
+          "remain there",
+          "he told them to stay",
+          "he told them to remain"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -762,8 +910,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "manete plural imperative; am ici plural vocative; stay/remain equivalent.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-014",
@@ -776,7 +934,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -785,10 +943,12 @@
       "stimulus": {
         "text": "1. nautae ad parvam insulam navigabant. in periculo erant.\n2. nautae diu laborabant sed ad terram navigare non poterant.\n3. deinde nautae insulam viderunt et ad insulam navigaverunt.\n4. in insula templum pulchrum invenerunt. dona deis dederunt.\n5. “amici, manete!” nauta clamavit. nautae laeti erant."
       },
-      "modelAnswer": "It agrees with insulam, feminine accusative singular.",
+      "modelAnswer": "parvam agrees with insulam in gender, number and case: feminine, singular, accusative.",
       "markPoints": [
-        "agreement with insulam",
-        "feminine accusative singular"
+        "agrees with insulam",
+        "feminine",
+        "singular",
+        "accusative"
       ],
       "variants": null,
       "task": {
@@ -798,22 +958,36 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "It agrees with insulam, feminine accusative singular.",
+        "modelAnswer": "parvam agrees with insulam in gender, number and case: feminine, singular, accusative.",
         "points": [
-          "agreement with insulam",
-          "feminine accusative singular"
+          "agrees with insulam",
+          "feminine",
+          "singular",
+          "accusative"
         ]
       },
       "feedback": {
-        "short": "It agrees with insulam, feminine accusative singular.",
+        "short": "parvam agrees with insulam in gender, number and case: feminine, singular, accusative.",
         "steps": [
-          "agreement with insulam",
-          "feminine accusative singular"
+          "agrees with insulam",
+          "feminine",
+          "singular",
+          "accusative"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "parvam agrees with insulam, ad requires accusative; record all three agreement features separately.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-015",
@@ -826,7 +1000,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -840,7 +1014,7 @@
         "imperfect",
         "third person plural"
       ],
-      "variants": "imperfect third person plural;third person plural imperfect;imperfect 3rd person plural;3rd person plural imperfect",
+      "variants": "imperfect third person plural;third person plural imperfect;imperfect 3rd person plural;3rd person plural imperfect;imperfect tense third person plural;imperfect tense 3rd person plural;imperfect third plural;third plural imperfect",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -852,7 +1026,11 @@
           "imperfect third person plural",
           "third person plural imperfect",
           "imperfect 3rd person plural",
-          "3rd person plural imperfect"
+          "3rd person plural imperfect",
+          "imperfect tense third person plural",
+          "imperfect tense 3rd person plural",
+          "imperfect third plural",
+          "third plural imperfect"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -869,8 +1047,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "poterant is imperfect third plural of possum; order of metadata words not material.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-016",
@@ -883,7 +1071,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -934,8 +1122,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "navigabant/laborabant imperfect; non poterant negative ability; land/shore equivalent; distinguish sailing towards island from reaching land.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-017",
@@ -948,7 +1146,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -999,8 +1197,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "viderunt/navigaverunt/invenerunt/dederunt perfect; pulchrum modifies templum; deis dative.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-018",
@@ -1013,7 +1221,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -1055,8 +1263,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "manete plural imperative; nauta singular; nautae laeti masculine nominative plural.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-019",
@@ -1069,7 +1287,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -1116,8 +1334,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "nautae masculine nominative plural despite first declension; ad insulam accusative; navigare with non possunt; other valid orders possible.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-020",
@@ -1130,7 +1358,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P2",
       "passageTitle": "The sailors and the island",
@@ -1173,8 +1401,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "quinque horas duration accusative; laborabam imperfect first singular; optional ego.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-021",
@@ -1187,7 +1425,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1200,7 +1438,7 @@
       "markPoints": [
         "in the marketplace"
       ],
-      "variants": "in the marketplace;in the forum;the forum;the marketplace;in the market;the market;marketplace;forum",
+      "variants": "in the marketplace;in the forum;the forum;the marketplace;in the market;the market;marketplace;forum;market;in the market place;market place;in the town square;town square",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1216,7 +1454,12 @@
           "in the market",
           "the market",
           "marketplace",
-          "forum"
+          "forum",
+          "market",
+          "in the market place",
+          "market place",
+          "in the town square",
+          "town square"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1232,8 +1475,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "in foro ablative of place; forum/marketplace/town square accepted.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-022",
@@ -1246,7 +1499,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1260,7 +1513,7 @@
         "new",
         "walls"
       ],
-      "variants": "new walls;the new walls;they had to build new walls",
+      "variants": "new walls;the new walls;they had to build new walls;build new walls",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1271,7 +1524,8 @@
         "accepted": [
           "new walls",
           "the new walls",
-          "they had to build new walls"
+          "they had to build new walls",
+          "build new walls"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1288,8 +1542,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "muros novos accusative masculine plural; both new and walls required.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-023",
@@ -1302,7 +1566,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1315,7 +1579,7 @@
       "markPoints": [
         "freedman"
       ],
-      "variants": "a freedman;the freedman;freedman;a freed slave;an ex-slave",
+      "variants": "a freedman;the freedman;freedman;a freed slave;freed slave;an ex-slave;ex-slave;a former slave;former slave",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1328,7 +1592,11 @@
           "the freedman",
           "freedman",
           "a freed slave",
-          "an ex-slave"
+          "freed slave",
+          "an ex-slave",
+          "ex-slave",
+          "a former slave",
+          "former slave"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1344,8 +1612,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "libertus nominative singular; former slave acceptable.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-024",
@@ -1358,12 +1636,12 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
       "lineReference": 1,
-      "prompt": "A plan for the town\n1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat.\n\nWhat tense is currebat, and what is its subject?",
+      "prompt": "A plan for the town\n1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat.\n\nGive the tense of currebat and its subject in line 1. Answer with the tense and the Latin subject.",
       "stimulus": {
         "text": "1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat."
       },
@@ -1372,7 +1650,7 @@
         "imperfect",
         "nuntius"
       ],
-      "variants": "imperfect nuntius;nuntius imperfect;imperfect messenger;imperfect the messenger",
+      "variants": "imperfect nuntius;nuntius imperfect;imperfect tense nuntius;nuntius imperfect tense",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1383,8 +1661,8 @@
         "accepted": [
           "imperfect nuntius",
           "nuntius imperfect",
-          "imperfect messenger",
-          "imperfect the messenger"
+          "imperfect tense nuntius",
+          "nuntius imperfect tense"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1401,8 +1679,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "currebat imperfect; nuntius subject; prompt specifies Latin answer.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-025",
@@ -1415,20 +1703,20 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
       "lineReference": 5,
-      "prompt": "A plan for the town\n1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat.\n\nExplain the case of Romam and its meaning here.",
+      "prompt": "A plan for the town\n1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat.\n\nGive the case of Romam and translate Romam as used in line 5. Explain why no preposition is needed.",
       "stimulus": {
         "text": "1. viri in foro sedebant. nuntius per forum currebat.\n2. “Romani, audite!” nuntius clamavit. “in periculo sumus.”\n3. viri muros novos aedificare debebant. pueri laborabant.\n4. libertus pecuniam viris dedit. viri muros aedificaverunt.\n5. deinde nuntius Romam festinavit. Romae amicus nuntii habitabat."
       },
       "modelAnswer": "Accusative; motion towards Rome without a preposition.",
       "markPoints": [
-        "accusative",
-        "motion to Rome",
-        "no preposition"
+        "accusative singular",
+        "to Rome",
+        "city-name motion-towards rule omits preposition"
       ],
       "variants": null,
       "task": {
@@ -1440,22 +1728,32 @@
         "mode": "review_only_mark_points",
         "modelAnswer": "Accusative; motion towards Rome without a preposition.",
         "points": [
-          "accusative",
-          "motion to Rome",
-          "no preposition"
+          "accusative singular",
+          "to Rome",
+          "city-name motion-towards rule omits preposition"
         ]
       },
       "feedback": {
         "short": "Accusative; motion towards Rome without a preposition.",
         "steps": [
-          "accusative",
-          "motion to Rome",
-          "no preposition"
+          "accusative singular",
+          "to Rome",
+          "city-name motion-towards rule omits preposition"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "Romam accusative singular motion towards city; no ad; explicitly requests reason.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-026",
@@ -1468,7 +1766,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1516,8 +1814,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "sedebant/currebat imperfect; audite imperative; sumus present within direct speech.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-027",
@@ -1530,7 +1838,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1575,8 +1883,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "debebant obligation imperfect; laborabant/dedit/aedificaverunt checked; viris dative recipient.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-028",
@@ -1589,7 +1907,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1634,8 +1952,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "Romam motion towards, Romae locative; nuntii genitive; habitabat imperfect.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-029",
@@ -1648,7 +1976,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1693,8 +2021,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "muros accusative plural; debemus with infinitive; optional nos; preserve obligation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-030",
@@ -1707,7 +2045,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P3",
       "passageTitle": "A plan for the town",
@@ -1753,8 +2091,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "libertus subject; pecuniam accusative; pueris dative plural; dabat imperfect; more word orders valid.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-031",
@@ -1767,7 +2115,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -1806,8 +2154,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "libros accusative plural; legebant imperfect; books.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-032",
@@ -1820,7 +2178,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -1834,7 +2192,7 @@
         "read",
         "words of the book"
       ],
-      "variants": "read the words of the book;to read the words of the book;read the book's words;she could not read the words of the book",
+      "variants": "read the words of the book;to read the words of the book;read the book's words;to read the book's words;she could not read the words of the book;read the words in the book;read the words from the book;to read the words in the book",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1846,7 +2204,11 @@
           "read the words of the book",
           "to read the words of the book",
           "read the book's words",
-          "she could not read the words of the book"
+          "to read the book's words",
+          "she could not read the words of the book",
+          "read the words in the book",
+          "read the words from the book",
+          "to read the words in the book"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1863,8 +2225,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "non poterat + legere; verba libri object with possessive genitive; meaning rather than exact wording.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-033",
@@ -1877,7 +2249,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -1890,7 +2262,7 @@
       "markPoints": [
         "happy"
       ],
-      "variants": "happy;glad;she was happy;she was glad",
+      "variants": "happy;glad;pleased;she was happy;she was glad;she was pleased",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -1901,8 +2273,10 @@
         "accepted": [
           "happy",
           "glad",
+          "pleased",
           "she was happy",
-          "she was glad"
+          "she was glad",
+          "she was pleased"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -1918,8 +2292,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "laeta nominative feminine singular; happy/glad/pleased.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-034",
@@ -1932,19 +2316,19 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
       "lineReference": 2,
-      "prompt": "The book and the lesson\n1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri legit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba legit. puella nunc laeta erat et librum amabat.\n\nIdentify the case of libri and explain its relationship to verba.",
+      "prompt": "The book and the lesson\n1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri legit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba legit. puella nunc laeta erat et librum amabat.\n\nGive the case and number of libri and translate verba libri.",
       "stimulus": {
         "text": "1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri legit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba legit. puella nunc laeta erat et librum amabat."
       },
       "modelAnswer": "Genitive singular; the words of the book.",
       "markPoints": [
         "genitive singular",
-        "of the book"
+        "words of the book (or the book's words)"
       ],
       "variants": null,
       "task": {
@@ -1957,19 +2341,29 @@
         "modelAnswer": "Genitive singular; the words of the book.",
         "points": [
           "genitive singular",
-          "of the book"
+          "words of the book (or the book's words)"
         ]
       },
       "feedback": {
         "short": "Genitive singular; the words of the book.",
         "steps": [
           "genitive singular",
-          "of the book"
+          "words of the book (or the book's words)"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "libri genitive singular modifies verba; prompt explicitly elicits number and translation.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-035",
@@ -1982,7 +2376,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -1996,7 +2390,7 @@
         "imperative",
         "singular"
       ],
-      "variants": "imperative singular;singular imperative",
+      "variants": "imperative singular;singular imperative;imperative mood singular;singular imperative mood;singular command;command singular",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2006,7 +2400,11 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "imperative singular",
-          "singular imperative"
+          "singular imperative",
+          "imperative mood singular",
+          "singular imperative mood",
+          "singular command",
+          "command singular"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2023,8 +2421,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "lege singular imperative of lego; command accepted.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-036",
@@ -2037,7 +2445,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -2082,8 +2490,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "legebant imperfect plural, erat/poterat imperfect singular; location in villa; negative ability.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-037",
@@ -2096,7 +2514,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -2144,8 +2562,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "salutavit/clamavit perfect; legit past narrative; audi/lege singular imperatives.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-038",
@@ -2158,7 +2586,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -2167,11 +2595,11 @@
       "stimulus": {
         "text": "1. puellae libros in villa legebant. dominus in villa erat.\n2. puella verba libri legere non poterat.\n3. dominus puellam salutavit et verba libri legit.\n4. “puella, audi! lege verba!” dominus clamavit.\n5. puella verba legit. puella nunc laeta erat et librum amabat."
       },
-      "modelAnswer": "The girl read the words. The girl was now happy and loved the book.",
+      "modelAnswer": "The girl read the words. The girl was now happy and liked/loved the book.",
       "markPoints": [
-        "girl read words",
-        "now happy",
-        "loved book"
+        "girl read the words",
+        "girl was now happy",
+        "liked or loved the book"
       ],
       "variants": null,
       "task": {
@@ -2181,24 +2609,34 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "The girl read the words. The girl was now happy and loved the book.",
+        "modelAnswer": "The girl read the words. The girl was now happy and liked/loved the book.",
         "points": [
-          "girl read words",
-          "now happy",
-          "loved book"
+          "girl read the words",
+          "girl was now happy",
+          "liked or loved the book"
         ]
       },
       "feedback": {
-        "short": "The girl read the words. The girl was now happy and loved the book.",
+        "short": "The girl read the words. The girl was now happy and liked/loved the book.",
         "steps": [
-          "girl read words",
-          "now happy",
-          "loved book"
+          "girl read the words",
+          "girl was now happy",
+          "liked or loved the book"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "legit read in past narrative; amabat can mean liked or loved; nunc must be conveyed.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-039",
@@ -2211,7 +2649,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -2256,8 +2694,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "librum accusative; potes present second singular; legere infinitive; optional tu.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-040",
@@ -2270,7 +2718,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P4",
       "passageTitle": "The book and the lesson",
@@ -2317,8 +2765,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "puellae subject plural; verba object; libri genitive; legebant imperfect plural; flexible word order.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-041",
@@ -2331,7 +2789,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2344,7 +2802,7 @@
       "markPoints": [
         "mistress"
       ],
-      "variants": "mistress;the mistress",
+      "variants": "mistress;the mistress;lady;the lady;their mistress",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2354,7 +2812,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "mistress",
-          "the mistress"
+          "the mistress",
+          "lady",
+          "the lady",
+          "their mistress"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2370,8 +2831,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "domina nominative subject of misit; mistress/lady in class vocabulary.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-042",
@@ -2384,7 +2855,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2425,8 +2896,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "dona neuter accusative plural; gifts/presents.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-043",
@@ -2439,7 +2920,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2452,7 +2933,7 @@
       "markPoints": [
         "mistress"
       ],
-      "variants": "the mistress;mistress",
+      "variants": "the mistress;mistress;the lady;lady;their mistress",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2462,7 +2943,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "the mistress",
-          "mistress"
+          "mistress",
+          "the lady",
+          "lady",
+          "their mistress"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2478,8 +2962,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "cum domina ablative accompaniment; same answer as 041 but distinct event; reserve same passage to avoid feedback leakage.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-044",
@@ -2492,7 +2986,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2506,7 +3000,7 @@
         "accusative",
         "plural"
       ],
-      "variants": "accusative plural;plural accusative",
+      "variants": "accusative plural;plural accusative;accusative case plural;accusative plural feminine;feminine accusative plural",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2516,7 +3010,10 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "accusative plural",
-          "plural accusative"
+          "plural accusative",
+          "accusative case plural",
+          "accusative plural feminine",
+          "feminine accusative plural"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2533,8 +3030,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ancillas first-declension accusative plural object.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-045",
@@ -2547,7 +3054,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2561,7 +3068,7 @@
         "imperative",
         "plural"
       ],
-      "variants": "imperative plural;plural imperative",
+      "variants": "imperative plural;plural imperative;imperative mood plural;plural imperative mood;plural command;command plural",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2571,7 +3078,11 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "imperative plural",
-          "plural imperative"
+          "plural imperative",
+          "imperative mood plural",
+          "plural imperative mood",
+          "plural command",
+          "command plural"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2588,8 +3099,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "venite second plural imperative; plural command equivalent.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-046",
@@ -2602,7 +3123,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2647,8 +3168,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "misit perfect, portabant imperfect; pulchrum predicate adjective; laetae nominative feminine plural.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-047",
@@ -2661,7 +3192,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2715,8 +3246,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "paraverunt/venit/clamavit perfect in narrative, quaerebant imperfect; venite plural imperative; diu duration adverb.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-048",
@@ -2729,7 +3270,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2768,8 +3309,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ambulaverunt perfect; cum + ablative; per + accusative; cena erat imperfect.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-049",
@@ -2782,7 +3333,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2827,8 +3378,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "dona object; ad templum direction; portamus present first plural; optional nos; valid order flexibility.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-050",
@@ -2841,7 +3402,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P5",
       "passageTitle": "The gift for the goddess",
@@ -2886,8 +3447,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ancillae plural subject; cum domina ablative; ambulabant imperfect; valid order flexibility.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-051",
@@ -2900,7 +3471,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -2913,7 +3484,7 @@
       "markPoints": [
         "guarding gate"
       ],
-      "variants": "guarding the gate;he was guarding the gate;guarding a gate;keeping watch at the gate",
+      "variants": "guarding the gate;he was guarding the gate;guarding a gate;keeping watch at the gate;watching over the gate;he was keeping watch at the gate;guarding the gateway",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2925,7 +3496,10 @@
           "guarding the gate",
           "he was guarding the gate",
           "guarding a gate",
-          "keeping watch at the gate"
+          "keeping watch at the gate",
+          "watching over the gate",
+          "he was keeping watch at the gate",
+          "guarding the gateway"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2941,8 +3515,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "custodiebat imperfect; portam accusative; guarding/keeping watch acceptable.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-052",
@@ -2955,7 +3539,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -2968,7 +3552,7 @@
       "markPoints": [
         "angry"
       ],
-      "variants": "angry;they were angry;the men were angry",
+      "variants": "angry;they were angry;the men were angry;cross;furious",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -2979,7 +3563,9 @@
         "accepted": [
           "angry",
           "they were angry",
-          "the men were angry"
+          "the men were angry",
+          "cross",
+          "furious"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -2995,8 +3581,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "irati masculine nominative plural modifying viri; angry/cross/furious.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-053",
@@ -3009,7 +3605,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "comprehension",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3022,7 +3618,7 @@
       "markPoints": [
         "to villa"
       ],
-      "variants": "to the villa;to the house;the villa;the house",
+      "variants": "to the villa;to the house;the villa;the house;villa;house;to a villa;to a house",
       "task": {
         "label": "ANSWER",
         "instruction": "Type your answer independently."
@@ -3034,7 +3630,11 @@
           "to the villa",
           "to the house",
           "the villa",
-          "the house"
+          "the house",
+          "villa",
+          "house",
+          "to a villa",
+          "to a house"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3050,8 +3650,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ad villam direction; villa/house equivalent.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-054",
@@ -3064,7 +3674,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3111,8 +3721,18 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "irati nominative masculine plural in context; all metadata orders permissible.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-055",
@@ -3125,19 +3745,19 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "grammar_in_context",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
       "lineReference": 4,
-      "prompt": "A danger at the gate\n1. pueri circum portam ambulabant. servus portam custodiebat.\n2. subito viri irati ad portam cucurrerunt. servi periculum viderunt.\n3. “pueri, discedite!” servus clamavit. pueri ad villam festinaverunt.\n4. dominus in villa erat. pueri auxilium domini quaerebant.\n5. dominus servos vocavit. servi ad portam currere poterant.\n\nIdentify the case of domini and explain its relationship to auxilium.",
+      "prompt": "A danger at the gate\n1. pueri circum portam ambulabant. servus portam custodiebat.\n2. subito viri irati ad portam cucurrerunt. servi periculum viderunt.\n3. “pueri, discedite!” servus clamavit. pueri ad villam festinaverunt.\n4. dominus in villa erat. pueri auxilium domini quaerebant.\n5. dominus servos vocavit. servi ad portam currere poterant.\n\nGive the case and number of domini and translate auxilium domini.",
       "stimulus": {
         "text": "1. pueri circum portam ambulabant. servus portam custodiebat.\n2. subito viri irati ad portam cucurrerunt. servi periculum viderunt.\n3. “pueri, discedite!” servus clamavit. pueri ad villam festinaverunt.\n4. dominus in villa erat. pueri auxilium domini quaerebant.\n5. dominus servos vocavit. servi ad portam currere poterant."
       },
       "modelAnswer": "Genitive singular; the master’s help.",
       "markPoints": [
         "genitive singular",
-        "master's help"
+        "the master's help (or help of the master)"
       ],
       "variants": null,
       "task": {
@@ -3150,19 +3770,29 @@
         "modelAnswer": "Genitive singular; the master’s help.",
         "points": [
           "genitive singular",
-          "master's help"
+          "the master's help (or help of the master)"
         ]
       },
       "feedback": {
         "short": "Genitive singular; the master’s help.",
         "steps": [
           "genitive singular",
-          "master's help"
+          "the master's help (or help of the master)"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "domini genitive singular; auxilium domini means master's help; explicit number.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-056",
@@ -3175,7 +3805,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3220,8 +3850,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ambulabant/custodiebat imperfect; cucurrerunt/viderunt perfect; circum/ad + accusative.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-057",
@@ -3234,7 +3874,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3282,8 +3922,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "discedite plural imperative; clamavit/festinaverunt perfect; erat/quaerebant imperfect; genitive domini.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-058",
@@ -3296,7 +3946,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "latin_to_english",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3335,8 +3985,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "vocavit perfect; poterant imperfect ability, not necessarily successful action; currere infinitive.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-059",
@@ -3349,7 +4009,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3396,8 +4056,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "servi nominative plural; portam accusative; custodiunt present third plural fourth conjugation; six permutations.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-060",
@@ -3410,7 +4080,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "english_to_latin",
       "passageId": "P6",
       "passageTitle": "A danger at the gate",
@@ -3455,8 +4125,18 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Word-order and valid alternative coverage requires actual marker regression",
-      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles"
+      "holdReason": "Valid Latin word-order alternatives not exhausted; actual marker must be tested",
+      "source": "TGS Y9 November 2026 revision guide.docx; teacher vocabulary booklet Taylor Chapters 1–3; original unseen passages; GCSE-inspired question styles",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "TGS November revision guide and repo teacher vocabulary booklet Chapters 1–3; original passage",
+        "note": "ad villam direction; poteratis second plural imperfect; currere infinitive; optional vos.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-061",
@@ -3469,12 +4149,12 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
-      "prompt": "Who had killed Hector?",
+      "prompt": "In the teacher’s Trojan Horse story (Exercise 2.36), who killed Hector?",
       "stimulus": {
-        "text": "Who had killed Hector?"
+        "text": "In the teacher’s Trojan Horse story (Exercise 2.36), who killed Hector?"
       },
       "modelAnswer": "Achilles.",
       "markPoints": [
@@ -3506,7 +4186,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Directly supported by Achilles Hectorem necavit in teacher slide.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-062",
@@ -3519,18 +4209,18 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
-      "prompt": "What had the Greeks still not achieved?",
+      "prompt": "At the start of the teacher’s Trojan Horse story, what had the Greeks not yet achieved?",
       "stimulus": {
-        "text": "What had the Greeks still not achieved?"
+        "text": "At the start of the teacher’s Trojan Horse story, what had the Greeks not yet achieved?"
       },
       "modelAnswer": "Victory.",
       "markPoints": [
         "victory"
       ],
-      "variants": "victory;a victory;winning the war",
+      "variants": "victory;a victory;winning the war;a win;they had not won the war",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -3542,7 +4232,9 @@
         "accepted": [
           "victory",
           "a victory",
-          "winning the war"
+          "winning the war",
+          "a win",
+          "they had not won the war"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3558,7 +4250,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Directly supported by Graeci victoriam non habebant; overlaps 068.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-063",
@@ -3571,7 +4273,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
       "prompt": "Who devised the horse plan?",
@@ -3610,7 +4312,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Ulixes consilium cepit; standard equivalent names accepted.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-064",
@@ -3623,14 +4335,14 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
       "prompt": "What two actions did Ulixes order?",
       "stimulus": {
         "text": "What two actions did Ulixes order?"
       },
-      "modelAnswer": "Build a wooden horse and sail away from Troy.",
+      "modelAnswer": "He ordered the Greeks to build a wooden horse and sail away from Troy.",
       "markPoints": [
         "build wooden horse",
         "sail away from Troy"
@@ -3644,21 +4356,31 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "Build a wooden horse and sail away from Troy.",
+        "modelAnswer": "He ordered the Greeks to build a wooden horse and sail away from Troy.",
         "points": [
           "build wooden horse",
           "sail away from Troy"
         ]
       },
       "feedback": {
-        "short": "Build a wooden horse and sail away from Troy.",
+        "short": "He ordered the Greeks to build a wooden horse and sail away from Troy.",
         "steps": [
           "build wooden horse",
           "sail away from Troy"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "iussit Graecos equum ligneum aedificare et Troia navigare; both actions required.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-065",
@@ -3671,7 +4393,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
       "prompt": "What did the Trojans think the horse was intended to be?",
@@ -3682,7 +4404,7 @@
       "markPoints": [
         "gift for gods"
       ],
-      "variants": "a gift for the gods;a gift to the gods;an offering to the gods;an offering for the gods",
+      "variants": "a gift for the gods;a gift to the gods;an offering to the gods;an offering for the gods;a present for the gods;a present to the gods",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -3695,7 +4417,9 @@
           "a gift for the gods",
           "a gift to the gods",
           "an offering to the gods",
-          "an offering for the gods"
+          "an offering for the gods",
+          "a present for the gods",
+          "a present to the gods"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3711,7 +4435,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "equus donum deis est; gift/present/offering synonymous.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-066",
@@ -3724,7 +4458,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
       "prompt": "Where did the Trojans take the horse?",
@@ -3735,7 +4469,7 @@
       "markPoints": [
         "inside city"
       ],
-      "variants": "into Troy;into the city;inside Troy;inside the city;within their city walls;inside the city walls",
+      "variants": "into Troy;into the city;inside Troy;inside the city;within their city walls;inside the city walls;within the walls of Troy;into the walls of Troy;within the city walls",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -3750,7 +4484,10 @@
           "inside Troy",
           "inside the city",
           "within their city walls",
-          "inside the city walls"
+          "inside the city walls",
+          "within the walls of Troy",
+          "into the walls of Troy",
+          "within the city walls"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -3766,7 +4503,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "equum in muros Troiae trahebant; accept inside city/within walls.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-067",
@@ -3779,7 +4526,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
       "prompt": "Give two actions showing the Trojans were celebrating.",
@@ -3814,11 +4561,21 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "vinum bibebant et gratis deis agebant; both celebration details required.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-068",
-      "conceptId": "LA-Y9-AUT26-R1-C068",
+      "conceptId": "LA-Y9-AUT26-R1-C062",
       "subject": "latin",
       "year": 9,
       "topicId": "la-y9-autumn-gcse-revision-20261213",
@@ -3827,16 +4584,16 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
-      "prompt": "Why did the Greeks need a new plan?",
+      "prompt": "Why did the Greeks need a new plan even after Achilles killed Hector?",
       "stimulus": {
-        "text": "Why did the Greeks need a new plan?"
+        "text": "Why did the Greeks need a new plan even after Achilles killed Hector?"
       },
-      "modelAnswer": "They had not won despite Hector’s death.",
+      "modelAnswer": "They still had not won the war.",
       "markPoints": [
-        "no victory despite Hector's death"
+        "Greeks had not achieved victory despite Hector's death"
       ],
       "variants": null,
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
@@ -3847,19 +4604,29 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "They had not won despite Hector’s death.",
+        "modelAnswer": "They still had not won the war.",
         "points": [
-          "no victory despite Hector's death"
+          "Greeks had not achieved victory despite Hector's death"
         ]
       },
       "feedback": {
-        "short": "They had not won despite Hector’s death.",
+        "short": "They still had not won the war.",
         "steps": [
-          "no victory despite Hector's death"
+          "Greeks had not achieved victory despite Hector's death"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Same fact as 062; hold as overlapping concept, not independent evidence.",
+        "sourceStatus": "checked",
+        "overlapHold": true,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-069",
@@ -3872,16 +4639,16 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
-      "prompt": "Why was the apparent departure useful to the deception?",
+      "prompt": "Why did the Trojans interpret the Greeks' departure as a sign that they had won?",
       "stimulus": {
-        "text": "Why was the apparent departure useful to the deception?"
+        "text": "Why did the Trojans interpret the Greeks' departure as a sign that they had won?"
       },
-      "modelAnswer": "It made the Trojans believe the danger had passed.",
+      "modelAnswer": "They believed the Greeks were fleeing.",
       "markPoints": [
-        "Trojans believed danger had passed"
+        "Trojans believed Greeks were fleeing"
       ],
       "variants": null,
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
@@ -3892,19 +4659,29 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "It made the Trojans believe the danger had passed.",
+        "modelAnswer": "They believed the Greeks were fleeing.",
         "points": [
-          "Trojans believed danger had passed"
+          "Trojans believed Greeks were fleeing"
         ]
       },
       "feedback": {
-        "short": "It made the Trojans believe the danger had passed.",
+        "short": "They believed the Greeks were fleeing.",
         "steps": [
-          "Trojans believed danger had passed"
+          "Trojans believed Greeks were fleeing"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "nunc fugiunt and victoriam habemus support reasoning; avoid requiring unsupported danger claim.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-070",
@@ -3917,17 +4694,17 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C1",
       "prompt": "Explain the difference between the Trojans’ interpretation of the horse and its actual role in the Greek plan.",
       "stimulus": {
         "text": "Explain the difference between the Trojans’ interpretation of the horse and its actual role in the Greek plan."
       },
-      "modelAnswer": "They believed it was a religious gift; it was part of a Greek deception.",
+      "modelAnswer": "The Trojans thought it was a gift to the gods; in reality it concealed Greek soldiers.",
       "markPoints": [
-        "religious gift",
-        "Greek deception"
+        "gift for the gods",
+        "concealed Greek soldiers"
       ],
       "variants": null,
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
@@ -3938,21 +4715,31 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "They believed it was a religious gift; it was part of a Greek deception.",
+        "modelAnswer": "The Trojans thought it was a gift to the gods; in reality it concealed Greek soldiers.",
         "points": [
-          "religious gift",
-          "Greek deception"
+          "gift for the gods",
+          "concealed Greek soldiers"
         ]
       },
       "feedback": {
-        "short": "They believed it was a religious gift; it was part of a Greek deception.",
+        "short": "The Trojans thought it was a gift to the gods; in reality it concealed Greek soldiers.",
         "steps": [
-          "religious gift",
-          "Greek deception"
+          "gift for the gods",
+          "concealed Greek soldiers"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "donum deis versus sunt Graeci in equo; contrast both beliefs and reality.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-071",
@@ -3965,7 +4752,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "Where were Greek soldiers concealed?",
@@ -4005,7 +4792,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "sunt Graeci in equo; inside horse.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-072",
@@ -4018,7 +4815,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "At what point did the hidden Greeks emerge?",
@@ -4029,7 +4826,7 @@
       "markPoints": [
         "midnight"
       ],
-      "variants": "midnight;at midnight;in the middle of the night",
+      "variants": "midnight;at midnight;in the middle of the night;the middle of the night",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4041,7 +4838,8 @@
         "accepted": [
           "midnight",
           "at midnight",
-          "in the middle of the night"
+          "in the middle of the night",
+          "the middle of the night"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4057,7 +4855,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "media nocte; midnight/middle of night.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-073",
@@ -4070,7 +4878,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "What were the Trojans doing when the Greeks emerged?",
@@ -4081,7 +4889,7 @@
       "markPoints": [
         "sleeping"
       ],
-      "variants": "sleeping;asleep;they were sleeping;they were asleep",
+      "variants": "sleeping;asleep;they were sleeping;they were asleep;they slept",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4094,7 +4902,8 @@
           "sleeping",
           "asleep",
           "they were sleeping",
-          "they were asleep"
+          "they were asleep",
+          "they slept"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4110,7 +4919,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "dum Troiani dormiunt; sleeping.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-074",
@@ -4123,7 +4942,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "What action allowed the other Greeks into the city?",
@@ -4134,7 +4953,7 @@
       "markPoints": [
         "opened gates"
       ],
-      "variants": "they opened the gates;opened the gates;the hidden soldiers opened the gates;the Greeks opened the gates",
+      "variants": "they opened the gates;opened the gates;opening the gates;the hidden soldiers opened the gates;the Greeks opened the gates;opened the city gates;they opened the city gates",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4146,8 +4965,11 @@
         "accepted": [
           "they opened the gates",
           "opened the gates",
+          "opening the gates",
           "the hidden soldiers opened the gates",
-          "the Greeks opened the gates"
+          "the Greeks opened the gates",
+          "opened the city gates",
+          "they opened the city gates"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4163,7 +4985,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "portas aperierunt directly explains other Greeks' entrance; overlap group 075/079.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-075",
@@ -4176,7 +5008,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "How did the returning Greeks enter?",
@@ -4215,7 +5047,17 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Potential overlapping concept; do not count as separate mastery evidence"
+      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "per portas veniebant; linked to 074/079; hold for duplicate family.",
+        "sourceStatus": "checked",
+        "overlapHold": true,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-076",
@@ -4228,18 +5070,18 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
-      "prompt": "Which side won the war in the account?",
+      "prompt": "Which side won the war in the teacher’s Trojan Horse account?",
       "stimulus": {
-        "text": "Which side won the war in the account?"
+        "text": "Which side won the war in the teacher’s Trojan Horse account?"
       },
       "modelAnswer": "The Greeks.",
       "markPoints": [
         "Greeks"
       ],
-      "variants": "Greeks;the Greeks",
+      "variants": "Greeks;the Greeks;Greek side;the Greek side",
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
       "task": {
         "label": "ANSWER",
@@ -4250,7 +5092,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "Greeks",
-          "the Greeks"
+          "the Greeks",
+          "Greek side",
+          "the Greek side"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4266,7 +5110,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "Graeci victoriam habuerunt; Greeks won in classroom narrative.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-077",
@@ -4279,12 +5133,12 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
-      "prompt": "Who escaped from Troy?",
+      "prompt": "Which named Trojan escaped with his family in the teacher’s account?",
       "stimulus": {
-        "text": "Who escaped from Troy?"
+        "text": "Which named Trojan escaped with his family in the teacher’s account?"
       },
       "modelAnswer": "Aeneas.",
       "markPoints": [
@@ -4316,7 +5170,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "unus vir, Aeneas, cum familia et deis Troiae effugit; ask named Trojan, not claim only historical survivor.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-078",
@@ -4329,7 +5193,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "Name the two things or groups Aeneas took with him.",
@@ -4364,11 +5228,21 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Open response needs semantic meaning-unit marking; no substring-only scoring",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "cum familia et deis Troiae; both elements required.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-079",
-      "conceptId": "LA-Y9-AUT26-R1-C079",
+      "conceptId": "LA-Y9-AUT26-R1-C074",
       "subject": "latin",
       "year": 9,
       "topicId": "la-y9-autumn-gcse-revision-20261213",
@@ -4377,17 +5251,17 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "Explain why the wooden horse alone was not enough to secure victory.",
       "stimulus": {
         "text": "Explain why the wooden horse alone was not enough to secure victory."
       },
-      "modelAnswer": "The hidden soldiers had to emerge and open the gates for the others.",
+      "modelAnswer": "The concealed soldiers had to climb out and open the gates, allowing the other Greeks to enter.",
       "markPoints": [
-        "emerge",
-        "open gates for others"
+        "hidden soldiers emerged",
+        "opened the gates for the other Greeks"
       ],
       "variants": null,
       "source": "TGS COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx; Ex 2.36 and Extension",
@@ -4398,25 +5272,35 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "The hidden soldiers had to emerge and open the gates for the others.",
+        "modelAnswer": "The concealed soldiers had to climb out and open the gates, allowing the other Greeks to enter.",
         "points": [
-          "emerge",
-          "open gates for others"
+          "hidden soldiers emerged",
+          "opened the gates for the other Greeks"
         ]
       },
       "feedback": {
-        "short": "The hidden soldiers had to emerge and open the gates for the others.",
+        "short": "The concealed soldiers had to climb out and open the gates, allowing the other Greeks to enter.",
         "steps": [
-          "emerge",
-          "open gates for others"
+          "hidden soldiers emerged",
+          "opened the gates for the other Greeks"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "descenderunt et portas aperierunt and per portas veniebant; overlap 074/075.",
+        "sourceStatus": "checked",
+        "overlapHold": true,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-080",
-      "conceptId": "LA-Y9-AUT26-R1-C080",
+      "conceptId": "LA-Y9-AUT26-R1-C077",
       "subject": "latin",
       "year": 9,
       "topicId": "la-y9-autumn-gcse-revision-20261213",
@@ -4425,16 +5309,16 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C2",
       "prompt": "Give the two contrasting outcomes for the Trojans as a group and for Aeneas personally.",
       "stimulus": {
         "text": "Give the two contrasting outcomes for the Trojans as a group and for Aeneas personally."
       },
-      "modelAnswer": "Many Trojans died, whereas Aeneas escaped.",
+      "modelAnswer": "Very many Trojans were killed, but Aeneas escaped.",
       "markPoints": [
-        "many Trojans died",
+        "many Trojans were killed",
         "Aeneas escaped"
       ],
       "variants": null,
@@ -4446,21 +5330,31 @@
       "format": "mark_points",
       "answer": {
         "mode": "review_only_mark_points",
-        "modelAnswer": "Many Trojans died, whereas Aeneas escaped.",
+        "modelAnswer": "Very many Trojans were killed, but Aeneas escaped.",
         "points": [
-          "many Trojans died",
+          "many Trojans were killed",
           "Aeneas escaped"
         ]
       },
       "feedback": {
-        "short": "Many Trojans died, whereas Aeneas escaped.",
+        "short": "Very many Trojans were killed, but Aeneas escaped.",
         "steps": [
-          "many Trojans died",
+          "many Trojans were killed",
           "Aeneas escaped"
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Overlapping concept family; do not count independent mastery",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "COVER Lesson 3_ Chapter 3 vocab; The Trojan horse.pptx (Exercise 2.36 and extension)",
+        "note": "plurimos Troianos necaverunt sed ... Aeneas ... effugit; many killed vs escaped; linked 077.",
+        "sourceStatus": "checked",
+        "overlapHold": true,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-081",
@@ -4473,7 +5367,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "source_hold",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "How does Aeneas link Troy to the Roman people in mythology?",
@@ -4508,7 +5402,17 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Original classroom evidence not verified; do not release",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "Ancestry claim not supported by retrieved teacher passage; requires actual lesson source, not general mythology knowledge.",
+        "sourceStatus": "unverified",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-082",
@@ -4521,7 +5425,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "source_hold",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "Is Aeneas presented as the literal founder of the city of Rome in this account? Explain briefly.",
@@ -4556,7 +5460,17 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Open translation/reasoning: semantic marking and slot-format support not verified"
+      "holdReason": "Original classroom evidence not verified; do not release",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "Literal founder distinction not established by retrieved teacher passage; source hold.",
+        "sourceStatus": "unverified",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-083",
@@ -4569,7 +5483,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "What was Aeneas doing in Thrace before the omen?",
@@ -4580,7 +5494,7 @@
       "markPoints": [
         "building new walls"
       ],
-      "variants": "building new walls;he was building new walls",
+      "variants": "building new walls;he was building new walls;he was constructing new walls;constructing new walls",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -4591,7 +5505,9 @@
         "mode": "exact_or_equivalent",
         "accepted": [
           "building new walls",
-          "he was building new walls"
+          "he was building new walls",
+          "he was constructing new walls",
+          "constructing new walls"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4607,7 +5523,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "in Thracia Aeneas novos muros aedificabat; imperfect action.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-084",
@@ -4620,7 +5546,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "What disturbing physical sign occurred in Thrace?",
@@ -4631,7 +5557,7 @@
       "markPoints": [
         "blood fell from trees"
       ],
-      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees",
+      "variants": "blood fell from the trees;blood fell from trees;blood was falling from the trees;blood dropped from the trees;blood fell out of the trees",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -4643,7 +5569,9 @@
         "accepted": [
           "blood fell from the trees",
           "blood fell from trees",
-          "blood was falling from the trees"
+          "blood was falling from the trees",
+          "blood dropped from the trees",
+          "blood fell out of the trees"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4659,7 +5587,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "sanguis de arboribus cecidit; source detail; culture question need not enforce tense rigidly.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-085",
@@ -4672,7 +5610,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "Whose voice did Aeneas hear?",
@@ -4683,7 +5621,7 @@
       "markPoints": [
         "Polydorus"
       ],
-      "variants": "Polydorus;his dead friend Polydorus;the voice of Polydorus",
+      "variants": "Polydorus;his dead friend Polydorus;the voice of Polydorus;his friend Polydorus",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -4695,7 +5633,8 @@
         "accepted": [
           "Polydorus",
           "his dead friend Polydorus",
-          "the voice of Polydorus"
+          "the voice of Polydorus",
+          "his friend Polydorus"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4711,7 +5650,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "vocem amici mortui, Polydori, audivit; name required.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-086",
@@ -4724,7 +5673,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "What instruction did Polydorus give?",
@@ -4735,7 +5684,7 @@
       "markPoints": [
         "leave Thrace"
       ],
-      "variants": "leave Thrace;to leave Thrace;depart from Thrace;to depart from Thrace",
+      "variants": "leave Thrace;to leave Thrace;depart from Thrace;to depart from Thrace;sail away from Thrace;go away from Thrace",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -4748,7 +5697,9 @@
           "leave Thrace",
           "to leave Thrace",
           "depart from Thrace",
-          "to depart from Thrace"
+          "to depart from Thrace",
+          "sail away from Thrace",
+          "go away from Thrace"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4764,7 +5715,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "Polydorus Aenean iussit a Thracia discedere; leave Thrace.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-087",
@@ -4777,7 +5738,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "Which island did the Trojans reach after leaving Thrace in the classroom account?",
@@ -4814,7 +5775,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "ad parvam insulam, Delon, advenerunt; island Delos.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-088",
@@ -4827,7 +5798,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "What did Aeneas give the gods on Delos?",
@@ -4838,7 +5809,7 @@
       "markPoints": [
         "gifts"
       ],
-      "variants": "gifts;offerings;presents;gifts to the gods",
+      "variants": "gifts;offerings;presents;gifts to the gods;offerings to the gods;presents to the gods",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -4851,7 +5822,9 @@
           "gifts",
           "offerings",
           "presents",
-          "gifts to the gods"
+          "gifts to the gods",
+          "offerings to the gods",
+          "presents to the gods"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4867,7 +5840,17 @@
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "in templo Aeneas dona deis dedit; gifts/offerings.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-089",
@@ -4880,18 +5863,18 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "second_pass_content_checked",
       "kind": "culture",
       "passageId": "C3",
-      "prompt": "How did Aeneas’s father interpret the message about their ancient mother?",
+      "prompt": "Which island did Aeneas’s father THINK the gods meant by 'ancient mother'?",
       "stimulus": {
-        "text": "How did Aeneas’s father interpret the message about their ancient mother?"
+        "text": "Which island did Aeneas’s father THINK the gods meant by 'ancient mother'?"
       },
-      "modelAnswer": "He thought it meant Crete.",
+      "modelAnswer": "Crete — this was his interpretation, not confirmation that it was their true destination.",
       "markPoints": [
         "Crete"
       ],
-      "variants": "Crete;he thought it meant Crete;he believed it referred to Crete;their ancient mother was Crete",
+      "variants": "Crete;he thought it meant Crete;he believed it referred to Crete;the island of Crete",
       "source": "TGS Aeneid Translation.pptx; Revision before assessment 2026.pptx; Year 9 Autumn curriculum (ancestry questions require further source verification)",
       "task": {
         "label": "ANSWER",
@@ -4904,7 +5887,7 @@
           "Crete",
           "he thought it meant Crete",
           "he believed it referred to Crete",
-          "their ancient mother was Crete"
+          "the island of Crete"
         ],
         "normalization": {
           "ignoreCase": true,
@@ -4914,13 +5897,23 @@
         }
       },
       "feedback": {
-        "short": "He thought it meant Crete.",
+        "short": "Crete — this was his interpretation, not confirmation that it was their true destination.",
         "steps": [
           "Crete"
         ]
       },
       "dailyCandidate": true,
-      "holdReason": "Independent source, academic and marker checks pending"
+      "holdReason": "Content checked; actual marker, cross-bank dedup and route tests pending",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "Father identifies Crete as his interpretation; do not require belief that it actually was the correct destination.",
+        "sourceStatus": "checked",
+        "overlapHold": false,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     },
     {
       "id": "LA-Y9-AUT26-R1-090",
@@ -4933,7 +5926,7 @@
       "formal": false,
       "ordinary": false,
       "dailyEligible": false,
-      "academicQA": "pending",
+      "academicQA": "source_hold",
       "kind": "culture",
       "passageId": "C3",
       "prompt": "Explain why Aeneas’s escape from Troy matters to Roman mythology.",
@@ -4968,7 +5961,17 @@
         ]
       },
       "dailyCandidate": false,
-      "holdReason": "Potential overlapping concept; do not count as separate mastery evidence"
+      "holdReason": "Original classroom evidence not verified; do not release",
+      "academicReview": {
+        "date": "2026-12-13",
+        "reviewer": "ChatGPT second-pass content review (not external independent examiner)",
+        "sourceEvidence": "Aeneid Translation.pptx (The Journey Begins Part II)",
+        "note": "Same ancestry claim as 081; lacks verified original source and duplicates concept.",
+        "sourceStatus": "unverified",
+        "overlapHold": true,
+        "markerStatus": "not tested",
+        "crossBankConceptStatus": "partial comparison only"
+      }
     }
   ],
   "sourceScope": "Autumn 2026: Taylor Chapters 1–3 only, plus teacher culture material",
@@ -4979,6 +5982,22 @@
     "Long translations and multi-point explanations are not allowed by existing ordinary slot candidate format guard. Do not switch them to exact string scoring.",
     "Composition alternatives are examples, not complete accepted coverage.",
     "Candidate flag is readiness triage only, never release approval.",
-    "Marks/meaning units here are review notes, not an official GCSE mark scheme."
-  ]
+    "Marks/meaning units here are review notes, not an official GCSE mark scheme.",
+    "Second-pass QA: all 90 read; 87 content checked, 3 source holds; 5 overlapping items (one overlaps source hold); 43–45 short-answer availability depends on final technical and cross-bank gates. No production approval."
+  ],
+  "academicReview": {
+    "reviewed": 90,
+    "contentChecked": 87,
+    "sourceHold": 3,
+    "overlapHold": 5,
+    "shortCandidates": 44,
+    "correctedRecords": 49,
+    "reviewType": "Second-pass model academic review, not external independent examiner sign-off",
+    "releaseAuthorized": false,
+    "sourceVocabulary": "assets/latin-vocabulary-booklet-20261023.js Chapters 1–3, not direct six Quizlet exports",
+    "crossBankDedup": "sampled assessment and six topic banks only; full packed school-update and all live pools not checked",
+    "scoring": "Open responses semantic review only; no actual marker regression yet",
+    "samePassagePolicy": "Reserve passageId across Daily assignment and pending Recovery; no feedback leakage; implementation pending",
+    "reviewedCommit": "ed86dafbbd6519444f203e1b4e46e5937801ccb0"
+  }
 }
