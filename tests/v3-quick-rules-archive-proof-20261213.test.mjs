@@ -28,3 +28,16 @@ test('conflicting attempts, overclaimed marks and duplicate archives are safe',(
  const r=run({a:snap(marks),b:snap(marks)});
  assert.equal(r.restored,true);assert.equal(r.added,9);
 });
+
+import {readAllEvidenceBackups,MANUAL_KEY} from '../assets/backup-vault-20261011.js';
+test('older local backup can restore Quick Rules even when newer vault copy has no answers',async()=>{
+ const local=snap(marks),vault=snap([]);
+ local.savedAt=date+'T13:00:00Z';vault.savedAt=today+'T08:00:00Z';
+ const raw=JSON.stringify(local),storage={getItem:k=>k===MANUAL_KEY?raw:null,setItem:()=>assert.fail('read only'),removeItem:()=>assert.fail('read only')};
+ const snapshots=await readAllEvidenceBackups({storage,readSnapshot:async k=>k===MANUAL_KEY?vault:null});
+ assert.equal(Object.keys(snapshots).length,2);
+ const result=run(snapshots);assert.equal(result.restored,true,JSON.stringify(result));assert.equal(result.added,9);
+ assert.equal(storage.getItem(MANUAL_KEY),raw);
+ const conflict=await readAllEvidenceBackups({storage,readSnapshot:async k=>k===MANUAL_KEY?snap([{...marks[0],correct:false}]):null});
+ assert.equal(run(conflict).restored,false);
+});
