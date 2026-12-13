@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh mathematical re-solution, not external examiner",
+  "sourceCommit": "53ef2309b4bb0e482afe16fab01d3616af157c13",
+  "bankBlob": "ae423ca14d2db6037fd44401959248fb686f02b1",
+  "reviewed": 8,
+  "keyDiscrepancies": 0,
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "bankIndex": 45,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-005",
+      "correctOption": "F",
+      "independentlyRecomputedAnswer": "9.24×10^0",
+      "reason": "Upper distance 365, lower time 39.5; 365/39.5=9.240506...; 3 s.f. 9.24.",
+      "scope": "Bounds and rounding prerequisite to confirm.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 46,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-006",
+      "correctOption": "E",
+      "independentlyRecomputedAnswer": "2.90×10^0",
+      "reason": "Lower mass 595, upper volume 205; 595/205=2.902439...; 3 s.f. 2.90.",
+      "scope": "Bounds and density calculation prerequisite to confirm.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 47,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-007",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "2.6×10^4",
+      "reason": "Volume factor 27; (400×27−400)×2.5=26000.",
+      "scope": "Similar solids and cubic scale factors require taught confirmation.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 48,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-008",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "9.72×10^1",
+      "reason": "Area factor 9; linear factor 3; 2000×27×0.75×2.4/1000=97.2 kg.",
+      "scope": "Similar solids, percentage and density prerequisites to confirm.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 49,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-009",
+      "correctOption": "D",
+      "independentlyRecomputedAnswer": "2×10^-2",
+      "reason": "Final volume factor 15.625; linear factor 2.5; area 0.0032×6.25=0.02.",
+      "scope": "Area/volume scale factors and cube roots require taught confirmation.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 50,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-010",
+      "correctOption": "C",
+      "independentlyRecomputedAnswer": "21",
+      "reason": "Divide by 10^n; 4×10^n<5×10^6 iff n≤6 for integer n. 0+1+...+6=21.",
+      "scope": "Index inequality within confirmed taught scope to verify.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 51,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-011",
+      "correctOption": "A",
+      "independentlyRecomputedAnswer": "3.125×10^4",
+      "reason": "Inverse square relation; 20000×(5/4)^2=31250.",
+      "scope": "Inverse square proportionality requires taught confirmation.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    },
+    {
+      "bankIndex": 52,
+      "sourceId": "LUX-MATH-Y9-STANDARD_FORM-012",
+      "correctOption": "B",
+      "independentlyRecomputedAnswer": "1.5×10^2",
+      "reason": "450×(20/30)^2×0.75=150.",
+      "scope": "Inverse square proportionality requires taught confirmation.",
+      "disposition": "KEY_AND_DISTRACTORS_CHECKED_HELD"
+    }
+  ]
+}
