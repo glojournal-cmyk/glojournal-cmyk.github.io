@@ -1,0 +1,22 @@
+name: Latin Y9 autumn Daily candidate QA
+on:
+  push:
+    branches:
+      - qa/y9-latin-autumn-daily-20261213
+    paths:
+      - 'qa-staging/latin-y9-autumn-daily-20261213/**'
+      - 'tests/latin-y9-autumn-daily-candidate-20261213.test.mjs'
+      - '.github/workflows/latin-y9-autumn-daily-candidate-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/latin-y9-autumn-daily-candidate-20261213.test.mjs
