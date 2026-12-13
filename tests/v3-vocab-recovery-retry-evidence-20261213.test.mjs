@@ -43,3 +43,18 @@ test('exhausted approved Recovery can retry wrong words using new immutable slot
  const slots=extension.record.items.map(q=>q.slotId||q.questionId);assert.equal(new Set(slots).size,slots.length);
  assert.equal(scoreV3VocabRecovery(marked).progress,0);
 });
+
+import {readAllEvidenceBackups,MANUAL_KEY} from '../assets/backup-vault-20261011.js';
+test('both copies preserve original 12 vocabulary answers and exact 8+4 year split',async()=>{
+ const snap=log=>({data:JSON.stringify({app:'lux-scholar-garden',state:{today:date,xp:0,daily:[task],formalAttemptLog:log}})});
+ const local={...snap(original),savedAt:date+'T13:00:00Z'},vault={...snap([]),savedAt:today+'T08:00:00Z'};
+ const raw=JSON.stringify(local),storage={getItem:k=>k===MANUAL_KEY?raw:null,setItem:()=>assert.fail('read only'),removeItem:()=>assert.fail('read only')};
+ const snapshots=await readAllEvidenceBackups({storage,readSnapshot:async k=>k===MANUAL_KEY?vault:null});
+ const result=restoreArchivedVocabProof({state,date,today,subject,pool,snapshots});
+ assert.equal(result.restored,true,JSON.stringify(result));assert.equal(result.added,12);assert.equal(result.proof.older,8);assert.equal(result.proof.newer,4);
+ const identical=await readAllEvidenceBackups({storage,readSnapshot:async k=>k===MANUAL_KEY?local:null});
+ assert.equal(Object.keys(identical).length,1);
+ const missing=await readAllEvidenceBackups({storage:{getItem:()=>null},readSnapshot:async()=>null});
+ assert.equal(restoreArchivedVocabProof({state,date,today,subject,pool,snapshots:missing}).restored,false);
+ assert.equal(storage.getItem(MANUAL_KEY),raw);
+});
