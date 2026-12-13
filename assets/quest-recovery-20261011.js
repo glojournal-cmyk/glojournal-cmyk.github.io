@@ -18,6 +18,7 @@ import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconc
 import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
 import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
+import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js';
 import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
 const recoveryHoldMessage=reason=>({
  'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
@@ -557,7 +558,11 @@ function mount(){
                  }
                }
              }
-             if(!prepared.eligible){status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;return}
+             if(!prepared.eligible){
+               status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;
+               if(subject==='french'&&prepared.reason==='historical-evidence-mismatch')addUncreditedReview(item,async()=>frenchVocabReview(pool));
+               return;
+             }
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
              if(score.eligible&&score.exhausted){
                const extension=await retryV3VocabPlanWrite(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
@@ -597,6 +602,13 @@ function mount(){
            const dynamic=dynamicRecoveryTask(task),preview=dynamic?planV3PracticeRecovery(input):planPinnedV3Recovery(input);
            if(!preview.eligible){
              status.textContent=recoveryHoldMessage(preview.reason);
+             if(task.id==='weakness-review'&&task.assignedTopic==='fr-y8-s01-quick-rules'&&['historical-evidence-mismatch','historical-concept-mismatch'].includes(preview.reason)){
+               addUncreditedReview(item,async()=>{
+                 const response=await fetch('/content/topics/fr-y8-s01-quick-rules.json');
+                 if(!response.ok)throw Error('Approved bank unavailable');
+                 return quickRulesReview(await response.json());
+               });
+             }
              if(['historical-evidence-mismatch','historical-concept-mismatch'].includes(preview.reason)){
                const restore=document.createElement('button');restore.type='button';restore.textContent='Check saved answer evidence';
                restore.addEventListener('click',async()=>{
@@ -618,11 +630,21 @@ function mount(){
                      try{snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
                      catch{}finally{clearTimeout(timer)}
                      const latest=store.getState();
-                     if(latest.formalAttemptLog!==fresh.formalAttemptLog||latest.dailyLog?.[date]!==fresh.dailyLog?.[date]||todayKey()!==input.today){status.textContent='Saved evidence changed. Reopen Recovery to check again.';restore.disabled=false;return}
+                     // Hydration can recreate equivalent row/journal objects while
+                     // the vault is read. Revalidate the current assignment and
+                     // merge into the CURRENT journal, never the stale snapshot.
+                     const assignment=s=>s.dailyLog?.[date]?.tasks?.find(t=>t.id===task.id);
+                     if(todayKey()!==input.today||JSON.stringify(assignment(latest))!==JSON.stringify(assignment(fresh))){
+                       status.textContent='Saved assignment changed. Reopen Recovery to check again.';restore.disabled=false;return;
+                     }
                      fresh=latest;
-                     candidate={...fresh,formalAttemptLog:journal};
-                     const restored=restoreArchivedQuickRulesProof({...input,state:candidate,today:todayKey(),snapshots});
-                     if(restored.restored){recoveredJournal=restored.journal;verified=restored.proof}
+                     recoveredJournal=mergeMarkedEvidence(fresh.formalAttemptLog,archived);
+                     candidate={...fresh,formalAttemptLog:recoveredJournal};
+                     verified=planV3PracticeRecovery({...input,state:candidate,today:todayKey()});
+                     if(!verified.eligible){
+                       const restored=restoreArchivedQuickRulesProof({...input,state:candidate,today:todayKey(),snapshots});
+                       if(restored.restored){recoveredJournal=restored.journal;verified=restored.proof}
+                     }
                    }
                    if(!verified.eligible){status.textContent=recoveryHoldMessage(verified.reason)+' · Saved marks retained.';restore.disabled=false;return}
                    if(recoveredJournal!==fresh.formalAttemptLog)store.setState({formalAttemptLog:recoveredJournal});
