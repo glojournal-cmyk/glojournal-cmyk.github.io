@@ -282,7 +282,10 @@ async function verifyStandardRotation(browser,events){
      if(i===1){
        await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
        const panel=page.locator('#lux-recovery-quests');
+       await panel.locator('select').waitFor({state:'visible'});
+       assert.equal(await page.locator('.rpg-modal-dimmer-live').count(),1,'Recovery touch must leave the dialog open');
        await panel.locator('select').selectOption(days[0]);
+       assert.equal(await panel.locator('select').inputValue(),days[0]);
        // Unopened and saved V3 vocabulary stays fail-closed until its own
        // pinned recovery scorer is verified. A missing link is the gate,
        // not a cancelled school-JSON load.

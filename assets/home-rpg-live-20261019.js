@@ -43,11 +43,13 @@ if (!window.__luxRpgLiveHome) {
   // A real pointer press on Recovery must survive a Home redraw between
   // pointerdown and the synthesized Safari click. Keep the same DOM alive
   // for the gesture, then open once from a verified pointer release.
-  let recoveryPress=null;
+  let recoveryPress=null,recoveryFallback=0;
   const recoveryButton=target=>target?.closest?.('button[data-lux-open-recovery]');
-  const cancelRecoveryPress=()=>{if(recoveryPress){recoveryPress=null;schedule()}};
+  const clearRecoveryFallback=()=>{if(recoveryFallback){clearTimeout(recoveryFallback);recoveryFallback=0}};
+  const cancelRecoveryPress=()=>{clearRecoveryFallback();if(recoveryPress){recoveryPress=null;schedule()}};
   root.addEventListener('pointerdown',event=>{
     if(event.isPrimary===false||event.button!==0||gardenModal)return;
+    clearRecoveryFallback();
     const button=recoveryButton(event.target);
     if(button&&button.isConnected)recoveryPress={button,id:event.pointerId,x:event.clientX,y:event.clientY};
   },true);
@@ -58,7 +60,15 @@ if (!window.__luxRpgLiveHome) {
     const hit=document.elementFromPoint(event.clientX,event.clientY);
     if(onHome()&&!gardenModal&&press.button.isConnected&&press.button.contains(hit)&&
        Math.hypot(event.clientX-press.x,event.clientY-press.y)<=12){
-      openNativeRecovery();
+      // A touch release can be followed by a synthesized click. Opening
+      // the backdrop before that click may route it to the new close surface.
+      // Let the ordinary button click open first; retain a guarded fallback
+      // for engines that omit the click after a valid press.
+      clearRecoveryFallback();
+      recoveryFallback=setTimeout(()=>{
+        recoveryFallback=0;
+        if(onHome()&&!gardenModal&&press.button.isConnected)openNativeRecovery();
+      },400);
     }
     schedule();
   },true);
@@ -156,6 +166,7 @@ if (!window.__luxRpgLiveHome) {
     document.body.append(back);
   }
   function openNativeRecovery() {
+    clearRecoveryFallback();
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
     gardenModal = 'recovery';
