@@ -845,7 +845,12 @@ test('full Recovery backup carries all four fixed plan maps and merges append-on
  assert.deepEqual(stageV3RecoveryPlanRestore(storage,undefined),[]);
  assert.equal(JSON.stringify([...data]),before);
  const blank={getItem:()=>null};
- assert.deepEqual(Object.fromEntries(stageV3RecoveryPlanRestore(blank,backup)),backup.plans);
+ const expectedRestore={...backup.plans};
+ if(Object.hasOwn(backup,'frenchReassessment')){
+  assert.deepEqual(backup.frenchReassessment,{});
+  expectedRestore['lux-french-separate-reassessment-v1']=backup.frenchReassessment;
+ }
+ assert.deepEqual(Object.fromEntries(stageV3RecoveryPlanRestore(blank,backup)),expectedRestore);
  const conflict=JSON.parse(JSON.stringify(backup));conflict.plans[p][v3Date+'|languages-standard'].allocation.items[0].questionId='different';
  assert.throws(()=>stageV3RecoveryPlanRestore(storage,conflict),/Conflicting Recovery/);
  assert.equal(JSON.stringify([...data]),before);
