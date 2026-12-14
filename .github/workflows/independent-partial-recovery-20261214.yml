@@ -48,11 +48,12 @@ jobs:
           const {chromium,webkit,devices}=require('playwright');
           const assert=require('node:assert/strict');
           const base='https://glojournal-cmyk.github.io';
-          const old='2026-12-14',today='2026-12-15',id='year9-light';
+          const old='2026-12-14',id='year9-light';
           const failed=[];
           const core='/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b';
           (async()=>{
-            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]])for(const scenario of ['day1','day2','expiry']){
+              const today=scenario==='day1'?'2026-12-15':'2026-12-16';
               const browser=await engine.launch();
               const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
               let page=await context.newPage();
@@ -91,6 +92,8 @@ jobs:
                 await page.close();page=await context.newPage();await clock(page,today);await ready(today);
                 const baseline=await page.evaluate(()=>{const s=window.__luxStore.getState();return {daily:s.daily.map(t=>[t.id,t.progress,t.done===true,t.planDate,t.target,t.assignedTopic,t.href]),xp:s.xp,mp:s.mp}});
                 await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+                const dates=await page.locator('#lux-recovery-date option').evaluateAll(els=>els.map(e=>e.value));
+                assert.deepEqual(dates,today==='2026-12-15'?['2026-12-14','2026-12-13']:['2026-12-15','2026-12-14']);
                 await page.locator('#lux-recovery-date').selectOption(old);
                 const item=page.locator('#lux-recovery-quests .lux-recovery-item').filter({has:page.getByText(original.row.title,{exact:true})});
                 await item.waitFor({state:'visible',timeout:30000});
@@ -105,6 +108,19 @@ jobs:
                 assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
                 const route=new URL(await link.getAttribute('href'),base).href;
                 await page.goto(route,{waitUntil:'load'});
+                if(scenario==='expiry'){
+                  await answer(bank);
+                  await page.close();page=await context.newPage();await clock(page,'2026-12-17');await ready('2026-12-17');
+                  await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+                  assert.deepEqual(await page.locator('#lux-recovery-date option').evaluateAll(els=>els.map(e=>e.value)),['2026-12-16','2026-12-15']);
+                  await page.goto(route,{waitUntil:'load'});
+                  await page.getByText('outside-window',{exact:true}).waitFor({state:'visible',timeout:30000});
+                  assert.equal(await page.locator('.lux-practice-view [data-question-id]').count(),0);
+                  assert.equal(errors.length,0);
+                  console.log('RECOVERY_EXPIRED_ROUTE_REJECTED',JSON.stringify({name,date:old,today:'2026-12-17',partiallyAnswered:true}));
+                  await page.screenshot({path:'evidence/'+name+'-expired-recovery.png',fullPage:true});
+                  continue;
+                }
                 for(let i=0;i<17;i++){
                   await answer(bank);
                   if(i===5){await page.close();page=await context.newPage();await clock(page,today);await page.goto(route,{waitUntil:'load'})}
@@ -116,9 +132,9 @@ jobs:
                 assert.deepEqual(result.marks,original.marks);
                 assert.deepEqual({daily:result.daily,xp:result.xp,mp:result.mp},baseline);
                 assert.equal(errors.length,0);
-                console.log('PARTIAL_RECOVERY_PASS',JSON.stringify({name,originalCorrect:3,originalWrong:1,missing:12,extra:5,completed:15,originalMarksUnchanged:true,todayUnchanged:true}));
-                await page.screenshot({path:'evidence/'+name+'-partial-complete.png',fullPage:true});
-              }catch(e){failed.push(name+': '+e.message);console.error('PARTIAL_RECOVERY_FAILURE',JSON.stringify({name,error:e.message,body:(await page.locator('body').innerText().catch(()=> '')).slice(-6000)}));await page.screenshot({path:'evidence/'+name+'-partial-failure.png',fullPage:true}).catch(()=>{})}
+                console.log('PARTIAL_RECOVERY_PASS',JSON.stringify({name,today,originalCorrect:3,originalWrong:1,missing:12,extra:5,completed:15,originalMarksUnchanged:true,todayUnchanged:true}));
+                await page.screenshot({path:'evidence/'+name+'-'+today+'-partial-complete.png',fullPage:true});
+              }catch(e){failed.push(name+' '+today+': '+e.message);console.error('PARTIAL_RECOVERY_FAILURE',JSON.stringify({name,error:e.message,body:(await page.locator('body').innerText().catch(()=> '')).slice(-6000)}));await page.screenshot({path:'evidence/'+name+'-'+today+'-partial-failure.png',fullPage:true}).catch(()=>{})}
               finally{await context.close();await browser.close()}
             }
             if(failed.length)throw Error(failed.join('; '));
