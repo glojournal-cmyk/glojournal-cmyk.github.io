@@ -1,0 +1,141 @@
+name: Independent live Maths and Languages acceptance
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/independent-maths-languages-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live asset bytes against reviewed repository
+        run: |
+          set -euo pipefail
+          for file in assets/quest-recovery-20261011.js assets/v3-french-separate-reassessment-20261213.js assets/daily-v3-recovery-backup-20261206.js; do
+            curl -fsSL --max-time 30 "https://glojournal-cmyk.github.io/$file?independent=$GITHUB_RUN_ID" -o /tmp/live-asset
+            expected=$(git hash-object "$file")
+            actual=$(git hash-object /tmp/live-asset)
+            echo "$file expected=$expected actual=$actual"
+            test "$expected" = "$actual"
+          done
+      - name: Install browser tooling outside repository
+        run: |
+          mkdir -p /tmp/lux-independent
+          cd /tmp/lux-independent
+          npm install --no-save playwright@1.56.1
+          npx playwright --version
+          test -d /ms-playwright
+      - name: Complete Maths and both Languages sections on production
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > special.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='https://glojournal-cmyk.github.io';
+          const failures=[];
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              const ready=async()=>{
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false&&window.__luxStore?.getState()?.daily?.length===11,null,{timeout:60000});
+              };
+              const task=async id=>page.evaluate(id=>window.__luxStore.getState().daily.find(t=>t.id===id),id);
+              const complete=async(id,target)=>{
+                await ready();
+                await page.waitForFunction(({id,target})=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done===true&&t.progress===target},{id,target},{timeout:45000});
+              };
+              try{
+                await ready();
+                const math=await task('maths-daily');
+                assert.equal(math.target,10);
+                await page.locator('#lux-rpg-live-home').getByText(math.title,{exact:true}).first().tap();
+                await page.waitForURL(/study\/maths\/higher-practice/);
+                const card=page.locator('#questions [data-question]:visible');
+                for(let i=0;i<10;i++){
+                  await card.waitFor({state:'visible',timeout:30000});
+                  const id=await card.getAttribute('data-question');
+                  const answer=math.approvedCorrectOptionByQuestion[id];
+                  assert.ok(answer,'approved Maths ID: '+id);
+                  await card.locator('[data-choice="'+answer+'"]').tap();
+                  await card.getByText('Correct. First answer saved.',{exact:true}).waitFor({state:'visible',timeout:40000});
+                  await page.locator('#next').tap();
+                  if(i<9)await page.waitForFunction(id=>{const c=document.querySelector('#questions [data-question]:not([hidden])');return c&&c.dataset.question!==id},id,{timeout:30000});
+                  if(i===4)await page.reload({waitUntil:'domcontentloaded'});
+                }
+                await page.getByText('10/10 correct · Counted into today’s Daily Tasks.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                await complete('maths-daily',10);
+                console.log('MATHS_DAILY_PASS',JSON.stringify({name,credited:10,reopened:true}));
+                await page.screenshot({path:'evidence/'+name+'-maths-complete.png',fullPage:true});
+              }catch(e){
+                failures.push(name+' maths '+e.message);
+                console.error('MATHS_DAILY_FAILURE',JSON.stringify({name,error:e.message,body:(await page.locator('body').innerText().catch(()=> '')).slice(0,5000)}));
+              }
+              try{
+                await ready();
+                const lang=await task('languages-standard');
+                await page.locator('#lux-rpg-live-home').getByText(lang.title,{exact:true}).first().tap();
+                await page.waitForURL(/study\/languages\/standard/);
+                const menu=page.url();
+                let count=0;
+                for(const subject of ['latin','french']){
+                  if(count)await page.goto(menu,{waitUntil:'domcontentloaded'});
+                  await page.locator('#'+subject).tap();
+                  await page.waitForURL(u=>u.searchParams.get('part')===subject);
+                  const card=page.locator('.lux-practice-view [data-question-id]').first();
+                  await card.waitFor({state:'visible',timeout:45000});
+                  const bank=await page.evaluate(async topic=>{
+                    const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+                    return questionsForTopic(await readTopic(topic),{includePreview:false});
+                  },lang.languageSplit[subject].topicId);
+                  for(let i=0;i<5;i++){
+                    await card.waitFor({state:'visible',timeout:30000});
+                    const id=await card.getAttribute('data-question-id'),q=bank.find(q=>q.id===id);
+                    const answer=q?.answer?.accepted?.[0]??q?.answer?.modelAnswer;
+                    assert.ok(answer,'approved language question: '+id);
+                    if(q.format==='mc_single')await card.getByRole('button',{name:answer,exact:true}).tap();
+                    else{
+                      await card.getByLabel('Your answer',{exact:true}).fill(answer);
+                      await card.getByRole('button',{name:'Check answer',exact:true}).tap();
+                    }
+                    await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+                    count++;
+                    await page.waitForFunction(count=>window.__luxStore.getState().daily.find(t=>t.id==='languages-standard').progress===count,count,{timeout:30000});
+                    await page.getByRole('button',{name:'Continue',exact:true}).tap();
+                    if(i===2)await page.reload({waitUntil:'domcontentloaded'});
+                  }
+                  await page.getByText('Language section completed. Return to Languages Standard for the other section.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                }
+                await complete('languages-standard',10);
+                console.log('LANGUAGES_DAILY_PASS',JSON.stringify({name,credited:10,reopened:true}));
+                await page.screenshot({path:'evidence/'+name+'-languages-complete.png',fullPage:true});
+              }catch(e){
+                failures.push(name+' languages '+e.message);
+                console.error('LANGUAGES_DAILY_FAILURE',JSON.stringify({name,error:e.message,body:(await page.locator('body').innerText().catch(()=> '')).slice(0,5000)}));
+              }finally{await context.close();await browser.close()}
+              if(errors.length)failures.push(name+' page errors '+errors.join('; '));
+            }
+            if(failures.length)throw Error(failures.join('; '));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node special.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-special-task-evidence
+          path: /tmp/lux-independent/evidence
