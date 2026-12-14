@@ -7,7 +7,12 @@ import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
- const state=store(s=>s),day=today(),search=location.search;
+ const state=store(s=>s),day=today();
+ // Home appends this exact cache-busting suffix to practice links. It is
+ // transport metadata, not part of the immutable assignment receipt.
+ // Strip only the single known trailing suffix; all other params still
+ // undergo the existing exact-route and saved-slot validation.
+ const search=location.search.replace(/&v=20261010-chem-marking1$/,'');
  const taskId=new URLSearchParams(search).get('task');
  const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day,subject);
  const signature=resolved?JSON.stringify([day,resolved.href,resolved.slots]):'';
