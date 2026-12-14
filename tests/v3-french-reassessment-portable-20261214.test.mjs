@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import {FRENCH_REASSESSMENT_KEY,exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from '../assets/daily-v3-recovery-backup-20261206.js';
+import {REASSESS_KEY,reassessmentScope,reassessmentQuestions,reassessmentState,submitReassessment} from '../assets/v3-french-separate-reassessment-20261213.js';
+const date='2026-12-12',today='2026-12-14';
+const task={id:'weakness-review',dailyV3:true,planDate:date,done:false,supplyBlocked:false,progress:9,target:10,assignedSubject:'french',assignedYear:8,assignedTopic:'fr-y8-s01-quick-rules',href:'/study/french/practise?daily=1&locked=1&year=8&mode=weak&task=weakness-review&topic=fr-y8-s01-quick-rules'};
+const bank=JSON.parse(fs.readFileSync(new URL('../content/topics/fr-y8-s01-quick-rules.json',import.meta.url),'utf8'));
+const scope=reassessmentScope({date,today,task}),rows=reassessmentQuestions({task,bank}),mark=(q,a)=>({ok:q.answer.accepted.includes(a),model:q.answer.accepted[0]});
+const storage=()=>{const map=new Map;return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}};
+const save=(s,i)=>submitReassessment({scope,rows,storage:s,mark,slot:rows[i].slot,answer:rows[i].question.answer.accepted[0]});
+const restore=(s,b)=>{for(const [k,v] of stageV3RecoveryPlanRestore(s,b))s.setItem(k,JSON.stringify(v))};
+test('portable backup round-trip preserves independently marked answers without changing historical marks',()=>{
+ assert.equal(FRENCH_REASSESSMENT_KEY,REASSESS_KEY);
+ const source=storage(),dest=storage(),original=JSON.stringify(task);
+ for(let i=0;i<rows.length;i++)assert.equal(save(source,i).ok,true);
+ const backup=exportV3RecoveryPlans(source);
+ restore(dest,JSON.parse(JSON.stringify(backup)));
+ const result=reassessmentState({scope,rows,storage:dest,mark});
+ assert.equal(result.passed,true);assert.equal(result.correct,10);assert.equal(JSON.stringify(task),original);
+});
+test('old or shorter backups cannot erase new evidence; conflicts stop before writing',()=>{
+ const s=storage();assert.equal(save(s,0).ok,true);
+ const shorter=exportV3RecoveryPlans(s);assert.equal(save(s,1).ok,true);
+ const before=s.getItem(REASSESS_KEY);
+ restore(s,shorter);assert.equal(s.getItem(REASSESS_KEY),before);
+ const legacy=structuredClone(shorter);delete legacy.frenchReassessment;
+ restore(s,legacy);assert.equal(s.getItem(REASSESS_KEY),before);
+ const conflicting=structuredClone(shorter);conflicting.frenchReassessment[scope.key].answers[0].answer='conflicting';
+ assert.throws(()=>stageV3RecoveryPlanRestore(s,conflicting),/Conflicting French/);assert.equal(s.getItem(REASSESS_KEY),before);
+ const malformed=structuredClone(shorter);malformed.frenchReassessment[scope.key].pins[0][3]=9;
+ assert.throws(()=>stageV3RecoveryPlanRestore(s,malformed),/Invalid French/);
+});

@@ -34,8 +34,47 @@ function read(storage,k){
  const raw=storage.getItem(k);
  return validMap(k,raw===null?{}:JSON.parse(raw));
 }
+// Separate reassessments are portable, but never formal historical credit.
+// Structural validation here; the assessment player re-marks every answer.
+export const FRENCH_REASSESSMENT_KEY='lux-french-separate-reassessment-v1';
+function validatedFrenchReassessments(map){
+ if(!object(map)||Object.keys(map).length>1000)throw Error('Invalid French reassessment backup');
+ for(const [key,r] of Object.entries(map)){
+  const [date,id,...rest]=key.split('|'),target=id==='french-vocab'?30:id==='weakness-review'?10:0;
+  if(!day(date)||!target||rest.length||!object(r)||typeof r.signature!=='string'||r.signature.length>100000||!Array.isArray(r.pins)||r.pins.length!==target+5||!Array.isArray(r.answers)||r.answers.length>r.pins.length)throw Error('Invalid French reassessment record: '+key);
+  const t=JSON.parse(r.signature);
+  const href=id==='french-vocab'?'/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab':'/study/french/practise?daily=1&locked=1&year=8&mode=weak&task=weakness-review&topic=fr-y8-s01-quick-rules';
+  if(!object(t)||t.id!==id||t.planDate!==date||t.dailyV3!==true||t.done||t.supplyBlocked||t.target!==target||!(t.progress>0&&t.progress<target)||t.href!==href||(id==='french-vocab'?t.vocabSplit!==true:t.assignedSubject!=='french'||t.assignedYear!==8||t.assignedTopic!=='fr-y8-s01-quick-rules'))throw Error('Invalid French reassessment assignment: '+key);
+  const ids=new Set(),concepts=new Set();
+  for(let i=0;i<r.pins.length;i++){
+   const p=r.pins[i];
+   if(!Array.isArray(p)||p.length!==5||typeof p[1]!=='string'||!p[1]||p[1].length>500||typeof p[2]!=='string'||!p[2]||p[2].length>500||p[0]!==String(i+1)+':'+p[1]||p[3]!==((id==='french-vocab'&&i>=20&&i<30)?9:8)||p[4]!== (i>=target))throw Error('Invalid French reassessment pin: '+key);
+   if((id==='french-vocab'||i<target)&&(ids.has(p[1])||concepts.has(p[2])))throw Error('Repeated French reassessment core: '+key);
+   ids.add(p[1]);concepts.add(p[2]);
+  }
+  for(let i=0;i<r.answers.length;i++){
+   const a=r.answers[i];
+   if(!object(a)||a.slot!==r.pins[i][0]||typeof a.answer!=='string'||!a.answer.trim()||a.answer.length>2000||typeof a.correct!=='boolean')throw Error('Invalid French reassessment answer: '+key);
+  }
+ }
+ return map;
+}
+function readFrenchReassessments(storage){
+ const raw=storage.getItem(FRENCH_REASSESSMENT_KEY);
+ return validatedFrenchReassessments(raw===null?{}:JSON.parse(raw));
+}
+function mergeFrenchReassessments(old,incoming){
+ const out={...old};
+ for(const [key,r] of Object.entries(incoming)){
+  if(!Object.hasOwn(old,key)){out[key]=r;continue}
+  const a=old[key];
+  if(a.signature!==r.signature||!equal(a.pins,r.pins)||!equal(a.answers.slice(0,Math.min(a.answers.length,r.answers.length)),r.answers.slice(0,Math.min(a.answers.length,r.answers.length))))throw Error('Conflicting French reassessment first answers: '+key);
+  out[key]=a.answers.length>=r.answers.length?a:r;
+ }
+ return out;
+}
 export function exportV3RecoveryPlans(storage){
- return {version:1,plans:Object.fromEntries(V3_RECOVERY_PLAN_KEYS.map(k=>[k,read(storage,k)]))};
+ return {version:1,plans:Object.fromEntries(V3_RECOVERY_PLAN_KEYS.map(k=>[k,read(storage,k)])),frenchReassessment:readFrenchReassessments(storage)};
 }
 function baseline(k,r){
  if(k===V3_RECOVERY_PLAN_KEYS[3])return r;
@@ -62,5 +101,7 @@ export function stageV3RecoveryPlanRestore(storage,backup){
  if(!object(backup)||backup.version!==1||!object(backup.plans)||
    Object.keys(backup.plans).length!==V3_RECOVERY_PLAN_KEYS.length||
    V3_RECOVERY_PLAN_KEYS.some(k=>!Object.hasOwn(backup.plans,k)))throw Error('Invalid V3 Recovery backup');
- return V3_RECOVERY_PLAN_KEYS.map(k=>[k,merge(k,read(storage,k),validMap(k,backup.plans[k]))]);
+ const staged=V3_RECOVERY_PLAN_KEYS.map(k=>[k,merge(k,read(storage,k),validMap(k,backup.plans[k]))]);
+ if(Object.hasOwn(backup,'frenchReassessment'))staged.push([FRENCH_REASSESSMENT_KEY,mergeFrenchReassessments(readFrenchReassessments(storage),validatedFrenchReassessments(backup.frenchReassessment))]);
+ return staged;
 }
