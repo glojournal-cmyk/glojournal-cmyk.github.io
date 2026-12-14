@@ -83,5 +83,5 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     const field=event.currentTarget.form?.querySelector('textarea');
     event.preventDefault();void submit(field?.value||'');
    },children:busy?'Saving answer…':'Check answer'})]})
- ]}),error?h('p',{role:'alert',children:error}):null,home]);
+ ]},q.slotId),error?h('p',{role:'alert',children:error}):null,home]);
 }
