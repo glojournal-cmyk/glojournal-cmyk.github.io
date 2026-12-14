@@ -80,6 +80,46 @@ jobs:
                 console.log(name,'French entry URL',page.url());
                 assert.equal(errors.length,0,'Uncaught page errors: '+errors.join('; '));
                 console.log(name,'PASS: Home ready, Recovery dates selectable, French Daily navigation');
+                for(const subject of ['french','latin']){
+                  if(subject==='latin'){
+                    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
+                    await page.locator('#lux-rpg-live-home').getByText('Latin Vocab',{exact:true}).first().tap({timeout:30000});
+                    await page.waitForURL(/study\/latin\/practise/,{timeout:30000});
+                  }
+                  const route=page.url();
+                  const taskId=subject+'-vocab';
+                  const card=page.locator('.lux-practice-view [data-question-id]').first();
+                  const day=await page.evaluate(()=>window.__luxStore.getState().today);
+                  const pool=await page.evaluate(async({subject,day})=>{
+                    const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js');
+                    return (await loadV3VocabRecoveryPool(subject,day)).map(q=>({id:q.questionId,concept:q.concept,year:q.year,answer:q.question.answer.accepted[0],format:q.question.format}));
+                  },{subject,day});
+                  const byId=new Map(pool.map(q=>[q.id,q]));
+                  const seen=new Set(),years={8:0,9:0};
+                  for(let i=0;i<30;i++){
+                    await card.waitFor({state:'visible',timeout:45000});
+                    const id=await card.getAttribute('data-question-id');
+                    const q=byId.get(id);
+                    assert.ok(q && q.answer,subject+' approved answer missing: '+id);
+                    assert.ok(!seen.has(q.concept),subject+' duplicate vocabulary concept: '+q.concept);
+                    seen.add(q.concept);years[q.year]++;
+                    await page.getByLabel('Your answer',{exact:true}).fill(q.answer);
+                    await page.getByRole('button',{name:'Check answer',exact:true}).tap();
+                    await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+                    console.log(name,subject,'marked',i+1,id);
+                    if(i===2){
+                      await page.reload({waitUntil:'domcontentloaded'});
+                      continue;
+                    }
+                    const next=page.getByRole('button',{name:/^(Continue|Next question|View result|Finish)$/i}).filter({visible:true}).first();
+                    await next.tap({timeout:30000});
+                  }
+                  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(id=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done===true&&t.progress===30},taskId,{timeout:30000});
+                  await page.screenshot({path:'evidence/'+name+'-'+subject+'-daily-complete.png',fullPage:true});
+                  console.log('ORDINARY_VOCAB_COMPLETION_PASS',JSON.stringify({name,subject,years,unique:seen.size,reopened:true,route}));
+                }
               }catch(e){failures.push(name+': '+e.message);console.error(name,e, 'PAGE ERRORS',errors); console.log('BODY', (await page.locator('body').innerText().catch(()=> '')).slice(-10000));await page.screenshot({path:'evidence/'+name+'-failure.png',fullPage:true}).catch(()=>{});}
               finally{await context.close();await browser.close();}
             }
