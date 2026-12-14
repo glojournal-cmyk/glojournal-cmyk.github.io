@@ -68,8 +68,7 @@ jobs:
                 await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
                 const link=page.locator('#lux-rpg-live-home').getByText('French Vocab',{exact:true}).first();
                 await link.waitFor({timeout:30000});
-                await link.scrollIntoViewIfNeeded();
-                await link.tap();
+                await link.tap({timeout:30000});
                 await page.waitForURL(/study\/french\/practise/, {timeout:30000});
                 await page.locator('.lux-practice-view [data-question-id]').first().waitFor({state:'visible',timeout:45000});
                 await page.screenshot({path:'evidence/'+name+'-french-entry.png',fullPage:true});
