@@ -126,6 +126,38 @@ jobs:
                   await page.screenshot({path:'evidence/'+name+'-'+subject+'-daily-complete.png',fullPage:true});
                   console.log('ORDINARY_VOCAB_COMPLETION_PASS',JSON.stringify({name,subject,years,unique:seen.size,reopened:true,route}));
                 }
+                // Independently exercise the reported Quick Rules Next Question issue.
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
+                const quick=await page.evaluate(()=>window.__luxStore.getState().daily.find(t=>/quick.rules/i.test(t.title||'')));
+                if(!quick) throw Error('No Quick Rules assignment today; fixed-date fixture required');
+                await page.locator('#lux-rpg-live-home').getByText(quick.title,{exact:true}).first().tap({timeout:30000});
+                await page.waitForURL(u=>u.searchParams.get('task')===quick.id,{timeout:30000});
+                const quickCard=page.locator('.lux-practice-view [data-question-id]').first();
+                await quickCard.waitFor({state:'visible',timeout:45000});
+                const topic=quick.assignedTopic||quick.focusTopic||new URL(page.url()).searchParams.get('topic');
+                const bank=await page.evaluate(async topic=>{
+                  const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+                  return questionsForTopic(await readTopic(topic),{includePreview:false}).map(q=>({id:q.id,format:q.format,answer:q.answer?.accepted?.[0]??q.answer?.modelAnswer}));
+                },topic);
+                for(let n=0;n<quick.target;n++){
+                  await quickCard.waitFor({state:'visible',timeout:30000});
+                  const id=await quickCard.getAttribute('data-question-id');
+                  const q=bank.find(x=>x.id===id);
+                  assert.ok(q?.answer,'Approved Quick Rules answer missing: '+id);
+                  if(q.format==='mc_single') await quickCard.getByRole('button',{name:q.answer,exact:true}).tap();
+                  else{
+                    await page.locator('.lux-practice-view').locator('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').filter({visible:true}).fill(q.answer);
+                    await page.getByRole('button',{name:/^(Submit|Check answer)$/i}).filter({visible:true}).tap();
+                  }
+                  await page.waitForFunction(({id,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===id)?.progress===count,{id:quick.id,count:n+1},{timeout:30000});
+                  await page.getByRole('button',{name:/^(Continue|Next question|Next|View result|Finish|Finish session|See results)$/i}).filter({visible:true}).first().tap({timeout:30000});
+                  if(n<quick.target-1)await page.waitForFunction(previous=>{const el=document.querySelector('.lux-practice-view [data-question-id]');return el&&el.getAttribute('data-question-id')!==previous},id,{timeout:30000});
+                }
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(({id,target})=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done&&t.progress===target},{id:quick.id,target:quick.target},{timeout:30000});
+                assert.equal(errors.length,0);
+                console.log('QUICK_RULES_COMPLETION_PASS',JSON.stringify({name,target:quick.target}));
               }catch(e){failures.push(name+': '+e.message);console.error(name,e, 'PAGE ERRORS',errors); console.log('BODY', (await page.locator('body').innerText().catch(()=> '')).slice(-10000));await page.screenshot({path:'evidence/'+name+'-failure.png',fullPage:true}).catch(()=>{});}
               finally{await context.close();await browser.close();}
             }
