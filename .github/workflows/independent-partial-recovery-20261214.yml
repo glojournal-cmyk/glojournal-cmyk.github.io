@@ -1,0 +1,132 @@
+name: Independent current-main partial Recovery and Science regression
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/independent-partial-recovery-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live asset bytes against reviewed repository
+        run: |
+          set -euo pipefail
+          for file in assets/quest-recovery-20261011.js assets/v3-french-separate-reassessment-20261213.js assets/daily-v3-recovery-backup-20261206.js; do
+            curl -fsSL --max-time 30 "https://glojournal-cmyk.github.io/$file?independent=$GITHUB_RUN_ID" -o /tmp/live-asset
+            expected=$(git hash-object "$file")
+            actual=$(git hash-object /tmp/live-asset)
+            echo "$file expected=$expected actual=$actual"
+            test "$expected" = "$actual"
+          done
+      - name: Install browser tooling outside repository
+        run: |
+          mkdir -p /tmp/lux-independent
+          cd /tmp/lux-independent
+          npm install --no-save playwright@1.56.1
+          npx playwright --version
+          test -d /ms-playwright
+      - name: Recheck legacy Science rotation on latest main
+        run: |
+          test -e node_modules || ln -s /tmp/lux-independent/node_modules node_modules
+          SCIENCE_BROWSER_SUITE=rotation node tests/science-standard-b-browser-20261206.mjs
+      - name: Exercise actual partial historical Year 9 Light
+        if: always()
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > partial.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='https://glojournal-cmyk.github.io';
+          const old='2026-12-14',today='2026-12-15',id='year9-light';
+          const failed=[];
+          const core='/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b';
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
+              let page=await context.newPage();
+              const errors=[];
+              const clock=async(p,date)=>{p.on('pageerror',e=>errors.push(e.message));await p.clock.setFixedTime(new Date(date+'T12:00:00Z'))};
+              const ready=async(date)=>{await page.goto(base+'/',{waitUntil:'load'});await page.waitForFunction(date=>window.__luxAppReady===true&&window.__luxStore?.getState()?.today===date&&window.__luxStore.getState().daily?.length===11,date,{timeout:60000})};
+              const answer=async(bank,correct=true)=>{
+                const card=page.locator('.lux-practice-view [data-question-id]').first();
+                await card.waitFor({state:'visible',timeout:45000});
+                const qid=await card.getAttribute('data-question-id'),q=bank.find(q=>q.id===qid);
+                assert.ok(q,'approved question required: '+qid);
+                const a=q.answer?.accepted?.[0]??q.answer?.modelAnswer;
+                assert.ok(a,'approved answer required');
+                if(q.format==='mc_single'){
+                  const choice=correct?a:q.options.find(x=>x!==a);
+                  await card.getByRole('button',{name:choice,exact:true}).tap();
+                }else{
+                  await card.getByLabel('Your answer',{exact:true}).fill(correct?a:'incorrect test answer');
+                  await card.getByRole('button',{name:'Check answer',exact:true}).tap();
+                }
+                await page.getByText(correct?'Well done!':'Not quite.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                await page.getByRole('button',{name:/^(Continue|View result)$/}).tap();
+              };
+              try{
+                await clock(page,old);await ready(old);
+                const task=await page.evaluate(id=>window.__luxStore.getState().daily.find(t=>t.id===id),id);
+                assert.equal(task.target,15);
+                await page.locator('#lux-rpg-live-home').getByText(task.title,{exact:true}).first().tap();
+                await page.waitForURL(u=>u.searchParams.get('task')===id);
+                const bank=await page.evaluate(async({core,topic})=>{const {at:readTopic,lt:questionsForTopic}=await import(core);return questionsForTopic(await readTopic(topic),{includePreview:false})},{core,topic:task.assignedTopic});
+                for(let i=0;i<4;i++)await answer(bank,i!==3);
+                await page.waitForFunction(id=>window.__luxStore.getState().daily.find(t=>t.id===id).progress===3,id);
+                await ready(old);
+                const original=await page.evaluate(({old,id})=>{const s=window.__luxStore.getState();return {row:s.dailyLog[old].tasks.find(t=>t.id===id),marks:s.formalAttemptLog.filter(e=>e.day===old&&e.dailyTaskId===id)}},{old,id});
+                assert.equal(original.row.progress,3);assert.equal(original.marks.length,4);
+                await page.close();page=await context.newPage();await clock(page,today);await ready(today);
+                const baseline=await page.evaluate(()=>{const s=window.__luxStore.getState();return {daily:s.daily.map(t=>[t.id,t.progress,t.done]),xp:s.xp,mp:s.mp}});
+                await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+                await page.locator('#lux-recovery-date').selectOption(old);
+                const item=page.locator('#lux-recovery-quests .lux-recovery-item').filter({has:page.getByText(original.row.title,{exact:true})});
+                await item.waitFor({state:'visible',timeout:30000});
+                console.log('PARTIAL_RECOVERY_CARD',JSON.stringify({name,body:await item.innerText()}));
+                await item.getByRole('button',{name:/^Prepare (fixed Recovery|or continue .+ Recovery)$/}).tap();
+                const link=item.getByRole('link',{name:/^Continue .+ Recovery/}).first();
+                await link.waitFor({state:'visible',timeout:30000});
+                const allocation=await page.evaluate(({old,id})=>['lux-v3-pinned-recovery-plans-v1','lux-v3-practice-recovery-plans-v1'].map(k=>JSON.parse(localStorage.getItem(k)||'{}')[old+'|'+id]).find(Boolean),{old,id});
+                assert.ok(allocation?.allocation?.items);
+                const items=allocation.allocation.items;
+                assert.equal(items.filter(q=>q.purpose==='missing-credit').length,12);
+                assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+                const route=new URL(await link.getAttribute('href'),base).href;
+                await page.goto(route,{waitUntil:'load'});
+                for(let i=0;i<17;i++){
+                  await answer(bank);
+                  if(i===5){await page.close();page=await context.newPage();await clock(page,today);await page.goto(route,{waitUntil:'load'})}
+                }
+                await page.getByText('Recovery completed · credited to '+old,{exact:true}).waitFor({state:'visible',timeout:30000});
+                await ready(today);
+                const result=await page.evaluate(({old,id})=>{const s=window.__luxStore.getState();return {row:s.dailyLog[old].tasks.find(t=>t.id===id),marks:s.formalAttemptLog.filter(e=>e.day===old&&e.dailyTaskId===id&&!e.recoveryFor),daily:s.daily.map(t=>[t.id,t.progress,t.done]),xp:s.xp,mp:s.mp}},{old,id});
+                assert.equal(result.row.progress,15);assert.equal(result.row.done,true);
+                assert.deepEqual(result.marks,original.marks);
+                assert.deepEqual({daily:result.daily,xp:result.xp,mp:result.mp},baseline);
+                assert.equal(errors.length,0);
+                console.log('PARTIAL_RECOVERY_PASS',JSON.stringify({name,originalCorrect:3,originalWrong:1,missing:12,extra:5,completed:15,originalMarksUnchanged:true,todayUnchanged:true}));
+                await page.screenshot({path:'evidence/'+name+'-partial-complete.png',fullPage:true});
+              }catch(e){failed.push(name+': '+e.message);console.error('PARTIAL_RECOVERY_FAILURE',JSON.stringify({name,error:e.message,body:(await page.locator('body').innerText().catch(()=> '')).slice(-6000)}));await page.screenshot({path:'evidence/'+name+'-partial-failure.png',fullPage:true}).catch(()=>{})}
+              finally{await context.close();await browser.close()}
+            }
+            if(failed.length)throw Error(failed.join('; '));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node partial.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-partial-recovery-evidence
+          path: /tmp/lux-independent/evidence
