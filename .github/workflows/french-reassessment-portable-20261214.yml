@@ -1,0 +1,33 @@
+name: French reassessment portable backup
+on:
+  pull_request:
+    paths:
+      - 'assets/daily-v3-recovery-backup-20261206.js'
+      - 'tests/v3-french-reassessment-portable-20261214.test.mjs'
+      - '.github/workflows/french-reassessment-portable-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v3-french-reassessment-portable-20261214.test.mjs
+  verify-release-416:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check merged reassessment files on public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          for entry in 'quest-recovery-20261011.js 66c7bf24533e47efbd4d18c33263305045197c2e' 'v3-french-separate-reassessment-20261213.js 384c5500c36ac5712bf3880e40bede7d7ac416bc'; do
+            read -r file expected <<< "$entry"
+            curl -fsSL --max-time 25 "https://glojournal-cmyk.github.io/assets/$file?verify=53d31fd-$GITHUB_RUN_ID" -o /tmp/live.js
+            actual=$(git hash-object /tmp/live.js)
+            echo "LIVE_COMPARE $file expected=$expected actual=$actual"
+            test "$actual" = "$expected"
+            echo "LIVE_MATCH $file $actual"
+          done
