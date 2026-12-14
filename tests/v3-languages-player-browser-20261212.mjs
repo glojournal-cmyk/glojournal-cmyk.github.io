@@ -38,11 +38,11 @@ async function visual(page,selector,tag){
   const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
   const bg=n=>{let chain=[];for(let p=n;p;p=p.parentElement)chain.push(parse(getComputedStyle(p).backgroundColor));return chain.reverse().reduce((b,a)=>over(a,b),[8,26,45])};
   const nodes=[...el.querySelectorAll('h1,h2,p,label,textarea,button,a')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&getComputedStyle(n).visibility==='visible'&&(!n.disabled));
-  return {overflow:document.documentElement.scrollWidth>innerWidth+2,items:nodes.map(n=>({text:(n.textContent||n.tagName).trim().slice(0,90),contrast:ratio(over(parse(getComputedStyle(n).color),bg(n)),bg(n)),height:n.getBoundingClientRect().height,control:n.matches('button,a.action,textarea')}))};
+  return {overflow:document.documentElement.scrollWidth>innerWidth+2,items:nodes.map(n=>({text:(n.textContent||n.tagName).trim().slice(0,90),contrast:ratio(over(parse(getComputedStyle(n).color),bg(n)),bg(n)),height:n.getBoundingClientRect().height,background:getComputedStyle(n).backgroundColor,backgroundImage:getComputedStyle(n).backgroundImage,foreground:getComputedStyle(n).color,control:n.matches('button,a.action,a.btn-primary,textarea')}))};
  });
  assert.equal(report.overflow,false,tag+' horizontal overflow');
  assert.ok(report.items.length>=2,tag+' missing visible text');
- for(const x of report.items){assert.ok(x.contrast>=4.5,tag+' contrast '+JSON.stringify(x));if(x.control)assert.ok(x.height>=44,tag+' target too small '+JSON.stringify(x))}
+ for(const x of report.items){if(x.text==='Check answer'||x.text==='Continue')assert.equal(x.backgroundImage,'none',tag+' expected solid button surface');assert.ok(x.contrast>=4.5,tag+' contrast '+JSON.stringify(x));if(x.control)assert.ok(x.height>=44,tag+' target too small '+JSON.stringify(x))}
  console.log('VISUAL_QA_PASS',tag,JSON.stringify(report));
  fs.mkdirSync('visual-qa',{recursive:true});await page.screenshot({path:'visual-qa/'+tag+'.png',fullPage:true});
 }
@@ -60,6 +60,7 @@ try{
    if(a.format==='mc_single')await item.getByRole('button',{name:a.correct,exact:true}).tap();
    else{await item.locator('textarea').fill(a.correct);await item.getByRole('button',{name:'Check answer',exact:true}).tap()}
    await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+   if(date===day&&(i===0||i===5)) await visual(page,'.lux-practice-view',engine.name()+'-feedback-'+date+'-'+i);
    return slot;
   };
   try{
