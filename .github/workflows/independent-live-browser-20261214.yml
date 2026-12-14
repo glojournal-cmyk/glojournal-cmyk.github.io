@@ -215,6 +215,86 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node qa.cjs
+      - name: Verify Year 9 Light candidate against live dependencies (isolated asset override)
+        if: always()
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > candidate.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const base='https://glojournal-cmyk.github.io';
+          const file='assets/daily-approved-slot-view-20261206.js';
+          const candidate=fs.readFileSync(path.join(process.env.GITHUB_WORKSPACE,file),'utf8');
+          const failed=[];
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              let overrides=0;
+              page.on('pageerror',e=>errors.push(e.message));
+              try{
+                await context.route(url=>url.origin===base&&url.pathname==='/'+file,async route=>{
+                  overrides++;
+                  await route.fulfill({status:200,contentType:'application/javascript',body:candidate});
+                });
+                await page.clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.getState()?.daily?.length===11);
+                const task=await page.evaluate(()=>window.__luxStore.getState().daily.find(t=>t.id==='year9-light'));
+                assert.equal(task.target,15);
+                assert.equal(task.assignedTopic,'fr-y9-u2-teacher-four-tenses-dictation-20261212');
+                await page.locator('#lux-rpg-live-home').getByText(task.title,{exact:true}).first().tap({timeout:30000});
+                await page.waitForURL(u=>u.searchParams.get('task')===task.id,{timeout:30000});
+                assert.equal(new URL(page.url()).searchParams.get('v'),'20261010-chem-marking1','exercise original Home URL');
+                const card=page.locator('.lux-practice-view [data-question-id]').first();
+                await card.waitFor({state:'visible',timeout:45000});
+                assert.ok(overrides>0,'candidate asset must actually be loaded');
+                const bank=await page.evaluate(async topic=>{
+                  const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+                  return questionsForTopic(await readTopic(topic),{includePreview:false});
+                },task.assignedTopic);
+                const seen=new Set();
+                const originalURL=page.url();
+                for(let n=0;n<15;n++){
+                  await card.waitFor({state:'visible',timeout:30000});
+                  const id=await card.getAttribute('data-question-id'),slot=await card.getAttribute('data-slot-id');
+                  assert.ok(slot&&!seen.has(slot),'distinct presentation slot required');
+                  seen.add(slot);
+                  const q=bank.find(x=>x.id===id),answer=q?.answer?.accepted?.[0]??q?.answer?.modelAnswer;
+                  assert.ok(answer,'approved answer required: '+id);
+                  if(q.format==='mc_single')await card.getByRole('button',{name:answer,exact:true}).tap();
+                  else{
+                    await card.getByLabel('Your answer',{exact:true}).fill(answer);
+                    await card.getByRole('button',{name:'Check answer',exact:true}).tap();
+                  }
+                  await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+                  await page.waitForFunction(n=>window.__luxStore.getState().daily.find(t=>t.id==='year9-light').progress===n,n+1,{timeout:30000});
+                  await page.getByRole('button',{name:'Continue',exact:true}).tap();
+                  if(n===4)await page.reload({waitUntil:'domcontentloaded'});
+                }
+                await page.getByText('Daily task completed.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                await page.getByRole('link',{name:'Return to Daily Tasks',exact:true}).tap();
+                await page.waitForFunction(()=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id==='year9-light');return t?.done===true&&t.progress===15},{},{timeout:30000});
+                await page.screenshot({path:'evidence/'+name+'-year9-candidate-completed.png',fullPage:true});
+                await page.goto(originalURL+'&unexpected=1',{waitUntil:'domcontentloaded'});
+                await page.getByText('No verified fixed Daily assignment.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                assert.equal(errors.length,0);
+                console.log('YEAR9_CANDIDATE_COMPLETION_PASS',JSON.stringify({name,credited:15,uniqueSlots:seen.size,overrides,unexpectedParameterRejected:true}));
+              }catch(e){
+                failed.push(name+': '+e.message);
+                console.error('YEAR9_CANDIDATE_FAILURE',JSON.stringify({name,error:e.message,overrides,body:(await page.locator('body').innerText().catch(()=> '')).slice(-6000)}));
+                await page.screenshot({path:'evidence/'+name+'-year9-candidate-failure.png',fullPage:true}).catch(()=>{});
+              }finally{await context.close();await browser.close()}
+            }
+            if(failed.length)throw Error(failed.join('; '));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node candidate.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
