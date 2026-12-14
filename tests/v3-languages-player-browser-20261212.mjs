@@ -29,6 +29,23 @@ const task={...prepared.task,title:'Languages Standard · Latin 5 + French 5',xp
 const fixture=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[]},[],V3_APPROVED,{}).map(t=>t.id===taskId?task:t);
 const answers=new Map();
 for(const topic of Object.values(topicIds))for(const q of JSON.parse(fs.readFileSync(path.join(root,'content/topics',topic+'.json'),'utf8')).questions)if(q.answer?.accepted?.length)answers.set(q.id,{format:q.format,correct:q.answer.accepted[0]});
+// Visual acceptance: computed colours on the actual painted card, not just CSS source.
+async function visual(page,selector,tag){
+ const report=await page.locator(selector).first().evaluate(el=>{
+  const parse=s=>{const a=s.match(/[\d.]+/g)?.map(Number)||[];return a.length>=3?a:[0,0,0,0]};
+  const over=(a,b)=>{const alpha=a[3]??1;return a.slice(0,3).map((v,i)=>v*alpha+b[i]*(1-alpha))};
+  const lum=a=>a.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  const bg=n=>{let chain=[];for(let p=n;p;p=p.parentElement)chain.push(parse(getComputedStyle(p).backgroundColor));return chain.reverse().reduce((b,a)=>over(a,b),[8,26,45])};
+  const nodes=[...el.querySelectorAll('h1,h2,p,label,textarea,button,a')].filter(n=>n.getBoundingClientRect().width&&n.getBoundingClientRect().height&&getComputedStyle(n).visibility==='visible'&&(!n.disabled));
+  return {overflow:document.documentElement.scrollWidth>innerWidth+2,items:nodes.map(n=>({text:(n.textContent||n.tagName).trim().slice(0,90),contrast:ratio(over(parse(getComputedStyle(n).color),bg(n)),bg(n)),height:n.getBoundingClientRect().height,background:getComputedStyle(n).backgroundColor,backgroundImage:getComputedStyle(n).backgroundImage,foreground:getComputedStyle(n).color,control:n.matches('button,a.action,a.btn-primary,textarea')}))};
+ });
+ assert.equal(report.overflow,false,tag+' horizontal overflow');
+ assert.ok(report.items.length>=2,tag+' missing visible text');
+ for(const x of report.items){if(x.text==='Check answer'||x.text==='Continue')assert.equal(x.backgroundImage,'none',tag+' expected solid button surface');assert.ok(x.contrast>=4.5,tag+' contrast '+JSON.stringify(x));if(x.control)assert.ok(x.height>=44,tag+' target too small '+JSON.stringify(x))}
+ console.log('VISUAL_QA_PASS',tag,JSON.stringify(report));
+ fs.mkdirSync('visual-qa',{recursive:true});await page.screenshot({path:'visual-qa/'+tag+'.png',fullPage:true});
+}
 try{
  for(const engine of [chromium,webkit]){
   const browser=await engine.launch({headless:true}),context=await browser.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
@@ -43,6 +60,7 @@ try{
    if(a.format==='mc_single')await item.getByRole('button',{name:a.correct,exact:true}).tap();
    else{await item.locator('textarea').fill(a.correct);await item.getByRole('button',{name:'Check answer',exact:true}).tap()}
    await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+   if(date===day&&(i===0||i===5)) await visual(page,'.lux-practice-view',engine.name()+'-feedback-'+date+'-'+i);
    return slot;
   };
   try{
@@ -60,7 +78,12 @@ try{
     await page.goto(origin+task.href,{waitUntil:'networkidle'});
     const link=page.getByRole('link',{name:'Continue '+(subject==='latin'?'Latin':'French'),exact:true});
     const href=await link.getAttribute('href');assert.ok(href.includes('v3slots=1'));
+    for(const [width,height] of [[1194,834],[834,1194]]){await page.setViewportSize({width,height});await visual(page,'main',engine.name()+'-launcher-'+subject+'-'+width)}
+    await page.setViewportSize({width:1194,height:834});
     await link.tap();
+    await page.locator('.lux-practice-view [data-slot-id]').first().waitFor({state:'visible',timeout:30000});
+    for(const [width,height] of [[1194,834],[834,1194]]){await page.setViewportSize({width,height});await visual(page,'.lux-practice-view',engine.name()+'-daily-'+subject+'-'+width)}
+    await page.setViewportSize({width:1194,height:834});
     for(let i=0;i<count;i++){
      const slot=await answer(day,(subject==='latin'?0:5)+i);assert.ok(!slots.has(slot));slots.add(slot);
      const saved=await stat();assert.equal(saved.task.progress,(subject==='latin'?0:5)+i+1);assert.equal(saved.task.done,false);
