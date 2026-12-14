@@ -19,6 +19,10 @@ import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
 import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
 import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js';
+import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-reassessment-20261213.js';
+const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&modeguard=20261030-2&dailyfix=20261103a&nov10Fix=20261110c&dailyPlayerUX=20261206b&y8xc=20261207b&touchSubmit=20261213-next1')).markPinnedRecoveryQuestion;
+const offerFrenchReassessment=(item,date,task,load)=>addFrenchReassessment(item,{date,task,getState:()=>store.getState(),today:todayKey,load,loadMarker:loadReassessmentMarker,withLock:withV3RecoveryWriteLock,storage:localStorage});
+
 import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
 const recoveryHoldMessage=reason=>({
  'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
@@ -560,7 +564,10 @@ function mount(){
              }
              if(!prepared.eligible){
                status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;
-               if(subject==='french'&&prepared.reason==='historical-evidence-mismatch')addUncreditedReview(item,async()=>frenchVocabReview(pool));
+               if(subject==='french'&&prepared.reason==='historical-evidence-mismatch'){
+                 addUncreditedReview(item,async()=>frenchVocabReview(pool));
+                 offerFrenchReassessment(item,date,task,async()=>reassessmentQuestions({task,pool}));
+               }
                return;
              }
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
@@ -607,6 +614,11 @@ function mount(){
                  const response=await fetch('/content/topics/fr-y8-s01-quick-rules.json');
                  if(!response.ok)throw Error('Approved bank unavailable');
                  return quickRulesReview(await response.json());
+               });
+               offerFrenchReassessment(item,date,task,async()=>{
+                 const response=await fetch('/content/topics/fr-y8-s01-quick-rules.json');
+                 if(!response.ok)throw Error('Approved bank unavailable');
+                 return reassessmentQuestions({task,bank:await response.json()});
                });
              }
              if(['historical-evidence-mismatch','historical-concept-mismatch'].includes(preview.reason)){
