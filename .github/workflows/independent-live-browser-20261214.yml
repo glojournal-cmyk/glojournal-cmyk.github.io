@@ -104,15 +104,18 @@ jobs:
                     assert.ok(q && q.answer,subject+' approved answer missing: '+id);
                     assert.ok(!seen.has(q.concept),subject+' duplicate vocabulary concept: '+q.concept);
                     seen.add(q.concept);years[q.year]++;
-                    await page.getByLabel('Your answer',{exact:true}).fill(q.answer);
-                    await page.getByRole('button',{name:'Check answer',exact:true}).tap();
-                    await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+                    const answer=page.locator('.lux-practice-view').locator('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').filter({visible:true});
+                    assert.equal(await answer.count(),1,'exactly one visible answer field required');
+                    await answer.fill(q.answer);
+                    await page.getByRole('button',{name:'Submit',exact:true}).tap();
+                    await page.waitForFunction(({taskId,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===taskId)?.progress===count,{taskId,count:i+1},{timeout:30000});
                     console.log(name,subject,'marked',i+1,id);
                     if(i===2){
                       await page.reload({waitUntil:'domcontentloaded'});
+                      await page.waitForFunction(({taskId,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===taskId)?.progress===count,{taskId,count:3},{timeout:30000});
                       continue;
                     }
-                    const next=page.getByRole('button',{name:/^(Continue|Next question|View result|Finish)$/i}).filter({visible:true}).first();
+                    const next=page.getByRole('button',{name:/^(Continue|Next question|Next|View result|Finish|Finish session|See results)$/i}).filter({visible:true}).first();
                     await next.tap({timeout:30000});
                   }
                   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
