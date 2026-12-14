@@ -99,6 +99,7 @@ jobs:
                   const seen=new Set(),years={8:0,9:0};
                   for(let i=0;i<30;i++){
                     await card.waitFor({state:'visible',timeout:45000});
+                    await page.waitForFunction(()=>!![...document.querySelectorAll('.lux-practice-view [data-question-id]')].find(el=>el.getBoundingClientRect().width>0&&el.querySelector('input:not([disabled]),textarea:not([disabled])')),{},{timeout:30000});
                     const id=await card.getAttribute('data-question-id');
                     const q=byId.get(id);
                     assert.ok(q && q.answer,subject+' approved answer missing: '+id);
@@ -113,10 +114,12 @@ jobs:
                     if(i===2){
                       await page.reload({waitUntil:'domcontentloaded'});
                       await page.waitForFunction(({taskId,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===taskId)?.progress===count,{taskId,count:3},{timeout:30000});
-                      continue;
+                      await card.waitFor({state:'visible',timeout:45000});
+                      if(await card.getAttribute('data-question-id')!==id) continue;
                     }
                     const next=page.getByRole('button',{name:/^(Continue|Next question|Next|View result|Finish|Finish session|See results)$/i}).filter({visible:true}).first();
                     await next.tap({timeout:30000});
+                    if(i<29) await page.waitForFunction(previous=>{const el=document.querySelector('.lux-practice-view [data-question-id]');return el&&el.getAttribute('data-question-id')!==previous},id,{timeout:30000});
                   }
                   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
                   await page.waitForFunction(id=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done===true&&t.progress===30},taskId,{timeout:30000});
