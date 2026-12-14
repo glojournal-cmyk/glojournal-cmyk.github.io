@@ -281,8 +281,15 @@ jobs:
                 await page.getByRole('link',{name:'Return to Daily Tasks',exact:true}).tap();
                 await page.waitForFunction(()=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id==='year9-light');return t?.done===true&&t.progress===15},{},{timeout:30000});
                 await page.screenshot({path:'evidence/'+name+'-year9-candidate-completed.png',fullPage:true});
-                await page.goto(originalURL+'&unexpected=1',{waitUntil:'domcontentloaded'});
-                await page.getByText('No verified fixed Daily assignment.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                console.log('YEAR9_CANDIDATE_ANSWER_PASS',JSON.stringify({name,credited:15,uniqueSlots:seen.size,overrides}));
+                await page.waitForURL(u=>u.pathname==='/'||u.pathname==='/index.html',{timeout:30000});
+                await page.waitForLoadState('load');
+                const rejectionPage=await context.newPage();
+                rejectionPage.on('pageerror',e=>errors.push(e.message));
+                await rejectionPage.clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
+                await rejectionPage.goto(originalURL+'&unexpected=1',{waitUntil:'domcontentloaded'});
+                await rejectionPage.getByText('No verified fixed Daily assignment.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                await rejectionPage.close();
                 assert.equal(errors.length,0);
                 console.log('YEAR9_CANDIDATE_COMPLETION_PASS',JSON.stringify({name,credited:15,uniqueSlots:seen.size,overrides,unexpectedParameterRejected:true}));
               }catch(e){
