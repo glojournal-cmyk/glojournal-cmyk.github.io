@@ -1,0 +1,87 @@
+name: Independent live browser QA 20261214
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/independent-live-browser-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live asset bytes against reviewed repository
+        run: |
+          set -euo pipefail
+          for file in assets/quest-recovery-20261011.js assets/v3-french-separate-reassessment-20261213.js assets/daily-v3-recovery-backup-20261206.js; do
+            curl -fsSL --max-time 30 "https://glojournal-cmyk.github.io/$file?independent=$GITHUB_RUN_ID" -o /tmp/live-asset
+            expected=$(git hash-object "$file")
+            actual=$(git hash-object /tmp/live-asset)
+            echo "$file expected=$expected actual=$actual"
+            test "$expected" = "$actual"
+          done
+      - name: Install browser tooling outside repository
+        run: |
+          mkdir -p /tmp/lux-independent
+          cd /tmp/lux-independent
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Run isolated touch-browser acceptance smoke
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > qa.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='https://glojournal-cmyk.github.io';
+          const failures=[];
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              try{
+                await page.goto(base+'/?independentQA='+Date.now(),{waitUntil:'domcontentloaded',timeout:60000});
+                await page.locator('html[data-lux-ready]').waitFor({timeout:60000});
+                const recovery=page.locator('#lux-recovery-quests');
+                await recovery.waitFor({state:'visible',timeout:30000});
+                await recovery.locator('summary').tap();
+                const date=page.locator('#lux-recovery-date');
+                await date.waitFor({state:'visible'});
+                const options=await date.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
+                console.log(name,'Recovery dates',JSON.stringify(options));
+                assert(options.length>=2,'two Recovery date choices required');
+                for(const option of options.filter(x=>x.value)){
+                  await date.selectOption(option.value);
+                  assert.equal(await date.inputValue(),option.value);
+                  await page.screenshot({path:'evidence/'+name+'-recovery-'+option.value.replace(/[^0-9-]/g,'')+'.png',fullPage:true});
+                }
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.locator('html[data-lux-ready]').waitFor({timeout:60000});
+                const link=page.locator('a[href*="task=french-vocab"]').filter({visible:true}).first();
+                await link.waitFor({timeout:30000});
+                await link.scrollIntoViewIfNeeded();
+                await link.tap();
+                await page.waitForURL(/study\/french\/practise/, {timeout:30000});
+                await page.screenshot({path:'evidence/'+name+'-french-entry.png',fullPage:true});
+                console.log(name,'French entry URL',page.url());
+                assert.equal(errors.length,0,'Uncaught page errors: '+errors.join('; '));
+                console.log(name,'PASS: Home ready, Recovery dates selectable, French Daily navigation');
+              }catch(e){failures.push(name+': '+e.message);console.error(name,e);await page.screenshot({path:'evidence/'+name+'-failure.png',fullPage:true}).catch(()=>{});}
+              finally{await context.close();await browser.close();}
+            }
+            if(failures.length)throw Error(failures.join('\n'));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-browser-evidence
+          path: /tmp/lux-independent/evidence
