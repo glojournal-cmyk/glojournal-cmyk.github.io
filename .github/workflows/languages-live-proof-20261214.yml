@@ -1,0 +1,24 @@
+name: Verify published Languages layout
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/languages-live-proof-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare production assets against the tested release
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://glojournal-cmyk.github.io
+          for file in study/languages/standard/index.html assets/daily-approved-slot-view-20261206.js; do
+            curl --fail --silent --show-error --location --retry 3 --max-time 30 "$base/$file?verify=${GITHUB_RUN_ID}" -o /tmp/live-asset
+            cmp "$file" /tmp/live-asset
+            echo "LIVE_ASSET_MATCH $file"
+            sha256sum /tmp/live-asset
+          done
+          echo "Published Languages launcher and player match the checked-out release."
