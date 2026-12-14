@@ -89,7 +89,7 @@ jobs:
                 const original=await page.evaluate(({old,id})=>{const s=window.__luxStore.getState();return {row:s.dailyLog[old].tasks.find(t=>t.id===id),marks:s.formalAttemptLog.filter(e=>e.day===old&&e.dailyTaskId===id)}},{old,id});
                 assert.equal(original.row.progress,3);assert.equal(original.marks.length,4);
                 await page.close();page=await context.newPage();await clock(page,today);await ready(today);
-                const baseline=await page.evaluate(()=>{const s=window.__luxStore.getState();return {daily:s.daily.map(t=>[t.id,t.progress,t.done]),xp:s.xp,mp:s.mp}});
+                const baseline=await page.evaluate(()=>{const s=window.__luxStore.getState();return {daily:s.daily.map(t=>[t.id,t.progress,t.done===true,t.planDate,t.target,t.assignedTopic,t.href]),xp:s.xp,mp:s.mp}});
                 await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
                 await page.locator('#lux-recovery-date').selectOption(old);
                 const item=page.locator('#lux-recovery-quests .lux-recovery-item').filter({has:page.getByText(original.row.title,{exact:true})});
@@ -111,7 +111,7 @@ jobs:
                 }
                 await page.getByText('Recovery completed · credited to '+old,{exact:true}).waitFor({state:'visible',timeout:30000});
                 await ready(today);
-                const result=await page.evaluate(({old,id})=>{const s=window.__luxStore.getState();return {row:s.dailyLog[old].tasks.find(t=>t.id===id),marks:s.formalAttemptLog.filter(e=>e.day===old&&e.dailyTaskId===id&&!e.recoveryFor),daily:s.daily.map(t=>[t.id,t.progress,t.done]),xp:s.xp,mp:s.mp}},{old,id});
+                const result=await page.evaluate(({old,id})=>{const s=window.__luxStore.getState();return {row:s.dailyLog[old].tasks.find(t=>t.id===id),marks:s.formalAttemptLog.filter(e=>e.day===old&&e.dailyTaskId===id&&!e.recoveryFor),daily:s.daily.map(t=>[t.id,t.progress,t.done===true,t.planDate,t.target,t.assignedTopic,t.href]),xp:s.xp,mp:s.mp}},{old,id});
                 assert.equal(result.row.progress,15);assert.equal(result.row.done,true);
                 assert.deepEqual(result.marks,original.marks);
                 assert.deepEqual({daily:result.daily,xp:result.xp,mp:result.mp},baseline);
