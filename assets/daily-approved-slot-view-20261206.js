@@ -73,11 +73,11 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
   q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled,className:'block w-full rounded-lg border p-3 text-left',style:{minHeight:'48px',background:'#10283f',color:'#f8e9c9',fontSize:'18px'},onClick:()=>submit(option),children:option},option))}):hs('form',{style:{display:'grid',gap:'10px',maxWidth:'100%'},onSubmit:e=>{e.preventDefault();const field=e.currentTarget.querySelector('textarea');void submit(field?.value||'')},children:[h('label',{htmlFor:'approved-slot-answer',children:'Your answer'}),h('textarea',{id:'approved-slot-answer',value:answer,disabled,onInput:e=>setAnswer(e.currentTarget.value),onChange:e=>setAnswer(e.currentTarget.value),className:'w-full rounded-lg border p-3',rows:2,style:{minHeight:'64px',fontSize:'20px',boxSizing:'border-box',color:'#fff4dc',background:'#07172a'}}),h('button',{type:'submit',disabled,className:'approved-slot-submit',style:{touchAction:'manipulation',minHeight:'48px',padding:'10px 20px',justifySelf:'start',fontSize:'18px',background:'#e9c483',color:'#102033',border:'1px solid #ca9a55',borderRadius:'12px',fontWeight:700},
    // WebKit can deliver the final click to the form after a textarea loses focus.
    // Commit a deliberate primary touch on the same slot without relying on that click.
-   onPointerDown:event=>{if(event.pointerType==='touch'&&event.isPrimary)touchPress.current={id:event.pointerId,x:event.clientX,y:event.clientY,slot:q.slotId}},
+   onPointerDown:event=>{if(event.isPrimary&&event.button===0)touchPress.current={id:event.pointerId,x:event.clientX,y:event.clientY,slot:q.slotId}},
    onPointerCancel:()=>{touchPress.current=null},
    onPointerUp:event=>{
     const press=touchPress.current;touchPress.current=null;
-    if(event.pointerType!=='touch'||!event.isPrimary||!press||press.id!==event.pointerId||press.slot!==q.slotId||
+    if(!event.isPrimary||!press||press.id!==event.pointerId||press.slot!==q.slotId||
        Math.hypot(event.clientX-press.x,event.clientY-press.y)>16||event.currentTarget.disabled||
        !event.currentTarget.contains(document.elementFromPoint(event.clientX,event.clientY)))return;
     const field=event.currentTarget.form?.querySelector('textarea');
