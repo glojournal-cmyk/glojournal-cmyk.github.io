@@ -136,7 +136,7 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
   if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
   storage.setItem(V3_PINNED_RECOVERY_KEY,payload);
   if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-write-not-verified');
- }catch{return fail('plan-write-failed')}
+ }catch(error){return {...fail('plan-write-failed'),quotaExceeded:error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'}}
  return verified;
 }
 export function readPinnedV3Recovery({state={},date,today,taskId,storage}={}){
@@ -294,6 +294,6 @@ export function extendPinnedV3Recovery(input={}){
  const payload=JSON.stringify({...all,[key(date,taskId)]:next});
  try{if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
   storage.setItem(V3_PINNED_RECOVERY_KEY,payload);if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-retry-write-not-verified')}
- catch{return fail('plan-retry-write-failed')}
+ catch(error){return {...fail('plan-retry-write-failed'),quotaExceeded:error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'}}
  return {...checked,added:additions.length};
 }

@@ -597,7 +597,7 @@ function mount(){
                    if(retry.disabled)return;retry.disabled=true;
                    try{
                      const extend=dynamicRecoveryTask(task)?extendV3PracticeRecovery:extendPinnedV3Recovery;
-                     const result=await withV3RecoveryWriteLock(()=>extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+                     const result=await retryV3VocabPlanWrite(()=>extend({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
                      if(!result.eligible){status.textContent=recoveryHoldMessage(result.reason);retry.disabled=false;return}
                      host.dataset.signature='';mount();
                    }catch{status.textContent='Could not save additional questions. Original answers retained.';retry.disabled=false}
@@ -672,7 +672,8 @@ function mount(){
              if(start.disabled)return;start.disabled=true;
              try{
                const prepare=dynamic?prepareV3PracticeRecovery:preparePinnedV3Recovery;
-               const prepared=await withV3RecoveryWriteLock(()=>prepare({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}));
+               status.textContent='Checking approved questions and saving your Recovery plan…';
+               const prepared=await retryV3VocabPlanWrite(()=>prepare({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
                if(!prepared.eligible){status.textContent=recoveryHoldMessage(prepared.reason);start.disabled=false;return}
                host.dataset.signature='';mount();
              }catch{status.textContent='Recovery storage unavailable. Saved progress retained.';start.disabled=false}
@@ -852,13 +853,33 @@ const style=document.createElement("style");style.textContent=`
 #lux-recovery-quests .lux-recovery-item span{color:#586777;flex:1 1 180px}
 #lux-recovery-quests .lux-recovery-item a{display:inline-block;padding:9px 12px;border-radius:10px;background:#23495b;color:white;min-height:44px;text-decoration:none}
 `;document.head.append(style);
+// Store subscriptions can fire between touchstart and Safari's click.
+// Preserve the actual Recovery control until the gesture settles.
+let recoveryGesture=false,recoveryGestureAt=0,recoveryRefreshTimer=null;
+const recoveryTarget=target=>!!target?.closest?.('#lux-recovery-quests');
+document.addEventListener('touchstart',event=>{
+ if(recoveryTarget(event.target))recoveryGesture=true;
+},{capture:true,passive:true});
+function endRecoveryGesture(){
+ if(!recoveryGesture)return;
+ recoveryGesture=false;recoveryGestureAt=performance.now();schedule();
+}
+document.addEventListener('touchend',endRecoveryGesture,{capture:true,passive:true});
+document.addEventListener('touchcancel',endRecoveryGesture,{capture:true,passive:true});
+window.addEventListener('blur',endRecoveryGesture);
 let queued=false;function schedule(){
  // Coalesce Home mutations into one frame, and skip the new RPG Home where
  // historical Recovery is already linked separately.
  if(location.pathname!=="/"&&location.pathname!=="/index.html")return;
  if(document.getElementById("lux-rpg-live-home") &&
     !document.documentElement.classList.contains("lux-rpg-recovery-open"))return;
- if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;mount()})}
+ if(!queued){queued=true;requestAnimationFrame(()=>{
+   queued=false;
+   if(recoveryGesture||performance.now()-recoveryGestureAt<350){
+     clearTimeout(recoveryRefreshTimer);recoveryRefreshTimer=setTimeout(schedule,400);return;
+   }
+   try{mount()}catch(error){console.warn('Recovery refresh unavailable; saved records retained',error)}
+ })}
 }
 // Protect history across router pages, but don't re-scan every historical
 // answer after unrelated XP, sound, pet animation or input-state changes.

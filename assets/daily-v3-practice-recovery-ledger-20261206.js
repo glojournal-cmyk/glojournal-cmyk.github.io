@@ -84,7 +84,7 @@ export function prepareV3PracticeRecovery(input={}){
  const payload=JSON.stringify({...all,[k]:record});
  try{if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
   storage.setItem(V3_PRACTICE_RECOVERY_KEY,payload);if(storage.getItem(V3_PRACTICE_RECOVERY_KEY)!==payload)return fail('practice-plan-write-not-verified')}
- catch{return fail('practice-plan-write-failed')}
+ catch(error){return {...fail('practice-plan-write-failed'),quotaExceeded:error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'}}
  return checked;
 }
 export function scoreV3PracticeRecovery(input={}){
