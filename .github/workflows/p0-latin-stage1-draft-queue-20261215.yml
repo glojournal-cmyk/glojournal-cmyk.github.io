@@ -1,0 +1,24 @@
+name: P0 Latin Stage 1 draft queue
+on:
+  pull_request:
+    paths:
+      - 'assets/practice-drafts-20261004.js'
+      - 'assets/quiz-session-y8fix-20260920.js'
+      - 'tests/p0-latin-stage1-draft-queue-20261215.mjs'
+      - '.github/workflows/p0-latin-stage1-draft-queue-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/practice-drafts-20261004.js && node --check assets/quiz-session-y8fix-20260920.js
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/p0-latin-stage1-draft-queue-20261215.mjs
