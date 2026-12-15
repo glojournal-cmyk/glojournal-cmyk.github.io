@@ -44,6 +44,35 @@ try{
    const restored=await page.evaluate(async k=>{await LuxPracticeDrafts.ready();return LuxPracticeDrafts.read(k)},result.k);
    assert.equal(restored.j,1);assert.deepEqual(restored.sessionLog,result.read.sessionLog);
    console.log('FRENCH_NEXT_STORAGE_RECOVERY_PASS '+JSON.stringify({engine:engine.name(),cursor:restored.j,marks:restored.sessionLog.length,staleDenied:true}));
+   // Model a readwrite transaction which never delivers its first get.
+   // After the timeout, a delayed event must NOT write to that old transaction.
+   const result2=await page.evaluate(async k=>{
+    const drafts=window.LuxPracticeDrafts, prior=drafts.read(k);
+    const original=IDBDatabase.prototype.transaction;
+    let held=null,aborts=0,latePuts=0;
+    IDBDatabase.prototype.transaction=function(name,mode,...rest){
+     if(mode!=='readwrite'||held)return original.call(this,name,mode,...rest);
+     const request={result:prior};
+     held=request;
+     return {abort(){aborts++;this.onabort?.()},objectStore(){return {get(){return request},put(){latePuts++}}}};
+    };
+    try{
+     const marked={...prior,G:{ok:true,given:'second answer'},sessionLog:[...prior.sessionLog,{questionId:'approved-b',correct:true}]};
+     const ok=await drafts.save(k,marked);
+     if(!held)throw Error('fault injection did not exercise a readwrite transaction');
+     held.onsuccess?.();
+     const actual=drafts.read(k);
+     return {ok,aborts,latePuts,marks:actual?.sessionLog?.length,cursor:actual?.j};
+    }finally{IDBDatabase.prototype.transaction=original}
+   },result.k);
+   assert.deepEqual(result2,{ok:true,aborts:1,latePuts:0,marks:2,cursor:1});
+   await page.reload();
+   await page.addScriptTag({content:script});
+   const verified=await page.evaluate(async k=>{await LuxPracticeDrafts.ready();return LuxPracticeDrafts.read(k)},result.k);
+   assert.equal(verified.sessionLog.length,2);
+   assert.equal(verified.j,1);
+   console.log('DRAFT_STALLED_TRANSACTION_PASS '+engine.name());
+
   }finally{await browser.close()}
  }
 }finally{await new Promise(r=>server.close(r))}
