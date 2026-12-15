@@ -7,37 +7,73 @@ export const MANUAL_KEY="lux-daily-manual-backup-v1";
 export const BEFORE_KEY="lux-progress-before-restore-v1";
 export const KEYS=[AUTO_KEY,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY];
 let opening=null;
+const VAULT_WAIT_MS=3500;
+// A suspended Safari/standalone PWA can leave IDB events pending indefinitely.
+// Fail closed: never remove a local snapshot when its archive cannot be read back.
 function dbOpen(){
  if(opening)return opening;
- opening=new Promise((resolve,reject)=>{
+ let pending;
+ pending=new Promise((resolve,reject)=>{
   if(typeof indexedDB==="undefined")return reject(new Error("IndexedDB unavailable"));
-  const request=indexedDB.open(DB_NAME,1);
-  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME);};
-  request.onerror=()=>reject(request.error||new Error("Cannot open recovery vault"));
-  request.onblocked=()=>reject(new Error("Recovery vault is blocked by another page"));
-  request.onsuccess=()=>resolve(request.result);
- }).catch(error=>{opening=null;throw error});
- return opening;
+  let request,settled=false;
+  const timer=setTimeout(()=>finish(new Error("Recovery vault open timed out")),VAULT_WAIT_MS);
+  function finish(error,db){
+   if(settled){if(db)try{db.close()}catch{};return}
+   settled=true;clearTimeout(timer);
+   if(error)reject(error);else resolve(db);
+  }
+  try{
+   request=indexedDB.open(DB_NAME,1);
+   request.onupgradeneeded=()=>{
+    if(settled){try{request.transaction.abort()}catch{};return}
+    const db=request.result;
+    if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME);
+   };
+   request.onerror=()=>finish(request.error||new Error("Cannot open recovery vault"));
+   request.onblocked=()=>finish(new Error("Recovery vault is blocked by another page"));
+   request.onsuccess=()=>{
+    const db=request.result;
+    if(!settled)db.onversionchange=()=>{if(opening===pending)opening=null;db.close()};
+    finish(null,db);
+   };
+  }catch(error){finish(error)}
+ }).catch(error=>{if(opening===pending)opening=null;throw error});
+ opening=pending;
+ return pending;
 }
-async function read(key){
- const db=await dbOpen();
+async function transact(mode,key,data){
+ const connection=dbOpen(),db=await connection;
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE_NAME,"readonly"),request=tx.objectStore(STORE_NAME).get(key);
-  request.onsuccess=()=>resolve(request.result??null);
-  request.onerror=()=>reject(request.error);
-  tx.onerror=()=>reject(tx.error);
+  let tx,request,settled=false;
+  const timer=setTimeout(()=>{
+   // Abort before allowing retries; a late callback cannot authorize deletion.
+   finish(new Error("Recovery vault "+mode+" timed out"));
+   try{tx?.abort()}catch{}
+   if(opening===connection)opening=null;
+   try{db.close()}catch{}
+  },VAULT_WAIT_MS);
+  function finish(error,value){
+   if(settled)return;
+   settled=true;clearTimeout(timer);
+   if(error)reject(error);else resolve(value);
+  }
+  try{
+   tx=db.transaction(STORE_NAME,mode);
+   const st=tx.objectStore(STORE_NAME);
+   request=mode==="readonly"?st.get(key):st.put(data,key);
+   request.onerror=()=>finish(request.error||new Error("Recovery vault request failed"));
+   tx.oncomplete=()=>finish(null,mode==="readonly"?(request.result??null):true);
+   tx.onerror=()=>finish(tx.error||new Error("Recovery vault transaction failed"));
+   tx.onabort=()=>finish(tx.error||new Error("Recovery vault transaction aborted"));
+  }catch(error){
+   if(opening===connection)opening=null;
+   try{db.close()}catch{}
+   finish(error);
+  }
  });
 }
-async function write(key,data){
- const db=await dbOpen();
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE_NAME,"readwrite");
-  tx.objectStore(STORE_NAME).put(data,key);
-  tx.oncomplete=()=>resolve(true);
-  tx.onerror=()=>reject(tx.error||new Error("Recovery vault write failed"));
-  tx.onabort=()=>reject(tx.error||new Error("Recovery vault write aborted"));
- });
-}
+function read(key){return transact("readonly",key)}
+function write(key,data){return transact("readwrite",key,data)}
 export function validSnapshot(saved){
  if(!saved||typeof saved.data!=="string"||!saved.data.length)return false;
  try {const p=JSON.parse(saved.data);return p?.app==="lux-scholar-garden"&&typeof p.state?.xp==="number"&&Array.isArray(p.state?.daily);}

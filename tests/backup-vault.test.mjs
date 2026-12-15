@@ -9,14 +9,29 @@ function environment({failure=false}={}){
  const db={
   objectStoreNames:{contains:name=>storeNames.has(name)},
   createObjectStore:name=>storeNames.add(name),
+  close(){},
   transaction(){
+   let aborted=false;
    const tx={oncomplete:null,onerror:null,onabort:null,
+    abort(){aborted=true;queueMicrotask(()=>tx.onabort?.())},
     objectStore:()=>({
      put:(value,key)=>{
-      if(failure){queueMicrotask(()=>{tx.error=new Error("Vault full");tx.onerror?.()});return}
-      data.set(key,structuredClone(value));queueMicrotask(()=>tx.oncomplete?.());
+      const req={result:null,onsuccess:null,onerror:null};
+      queueMicrotask(()=>{
+       if(aborted)return;
+       if(failure){req.error=tx.error=new Error("Vault full");req.onerror?.();tx.onerror?.();tx.abort();return}
+       req.result=key;req.onsuccess?.();
+       queueMicrotask(()=>{if(!aborted){data.set(key,structuredClone(value));tx.oncomplete?.()}});
+      });
+      return req;
      },
-     get:key=>{const req={result:null,onsuccess:null,onerror:null};queueMicrotask(()=>{req.result=data.get(key)??null;req.onsuccess?.()});return req}
+     get:key=>{
+      const req={result:null,onsuccess:null,onerror:null};
+      queueMicrotask(()=>{if(aborted)return;req.result=data.get(key)??null;req.onsuccess?.();
+       queueMicrotask(()=>{if(!aborted)tx.oncomplete?.()});
+      });
+      return req;
+     }
     })};
    return tx;
   }
