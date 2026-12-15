@@ -30,6 +30,30 @@ if (!window.__luxRpgLiveHome) {
   let greetingMessage = '';
   let scheduled = false;
   let questTouch=false,questScrollAt=0,questPaintTimer=0;
+  // A stationary real touch must open the same assigned quest even when
+  // Safari drops its compatibility click. Never turn a swipe into a tap.
+  let questPress=null;
+  const questTarget=target=>target?.closest?.('[data-lux-quest-href]');
+  root.addEventListener('touchstart',event=>{
+    questPress=null;
+    if(event.touches.length!==1||gardenModal)return;
+    const target=questTarget(event.target),touch=event.changedTouches[0];
+    if(target?.isConnected&&touch)questPress={target,href:target.dataset.luxQuestHref,id:touch.identifier,x:touch.clientX,y:touch.clientY};
+  },{capture:true,passive:true});
+  document.addEventListener('touchmove',event=>{
+    if(!questPress)return;
+    const t=Array.from(event.touches).find(t=>t.identifier===questPress.id);
+    if(event.touches.length!==1||!t||Math.hypot(t.clientX-questPress.x,t.clientY-questPress.y)>12)questPress=null;
+  },{capture:true,passive:true});
+  document.addEventListener('touchcancel',()=>{questPress=null;questTouch=false;questScrollAt=performance.now();schedule()},{capture:true,passive:true});
+  document.addEventListener('touchend',event=>{
+    const press=questPress;questPress=null;
+    if(!press||event.touches.length||gardenModal||!onHome()||!press.target.isConnected||press.target.dataset.luxQuestHref!==press.href)return;
+    const t=Array.from(event.changedTouches).find(t=>t.identifier===press.id);
+    if(!t||Math.hypot(t.clientX-press.x,t.clientY-press.y)>12||!press.target.contains(document.elementFromPoint(t.clientX,t.clientY)))return;
+    if(event.cancelable)event.preventDefault();
+    location.assign(press.href);
+  },{capture:true,passive:false});
   const inQuests=target=>!!target?.closest?.('.rpg-quests-live');
   root.addEventListener('touchstart',event=>{if(inQuests(event.target))questTouch=true},{passive:true,capture:true});
   const endQuestTouch=()=>{if(questTouch){questTouch=false;questScrollAt=performance.now();schedule()}};
@@ -347,6 +371,7 @@ if (!window.__luxRpgLiveHome) {
     // Isolate quest labels from native Home link/button decorators.
     const a = make('div',row.href ? 'rpg-task-live' : 'rpg-task-live rpg-task-unavailable');
     if (row.href) {
+      a.dataset.luxQuestHref=row.href;
       a.setAttribute('role','link');
       a.tabIndex = 0;
       a.addEventListener('click', () => location.assign(row.href));
@@ -536,6 +561,7 @@ if (!window.__luxRpgLiveHome) {
         action.replaceChildren(make('strong',null,actionLabel),make('span',null,next.subtitle));
       }
       // Replace the handler rather than accumulating one per Home redraw.
+      action.dataset.luxQuestHref=next.href;
       action.onclick = () => location.assign(next.href);
       panel.append(action);
     }
