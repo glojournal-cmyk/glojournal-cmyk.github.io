@@ -92,6 +92,8 @@ jobs:
                 await page.close();page=await context.newPage();await clock(page,today);await ready(today);
                 const baseline=await page.evaluate(()=>{const s=window.__luxStore.getState();return {daily:s.daily.map(t=>[t.id,t.progress,t.done===true,t.planDate,t.target,t.assignedTopic,t.href]),xp:s.xp,mp:s.mp}});
                 await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+                await page.locator('#lux-recovery-date').waitFor({state:'visible',timeout:30000});
+                await page.waitForFunction(()=>document.querySelectorAll('#lux-recovery-date option').length===2,null,{timeout:30000});
                 const dates=await page.locator('#lux-recovery-date option').evaluateAll(els=>els.map(e=>e.value));
                 assert.deepEqual(dates,today==='2026-12-15'?['2026-12-14','2026-12-13']:['2026-12-15','2026-12-14']);
                 await page.locator('#lux-recovery-date').selectOption(old);
@@ -112,6 +114,8 @@ jobs:
                   await answer(bank);
                   await page.close();page=await context.newPage();await clock(page,'2026-12-17');await ready('2026-12-17');
                   await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap();
+                await page.locator('#lux-recovery-date').waitFor({state:'visible',timeout:30000});
+                await page.waitForFunction(()=>document.querySelectorAll('#lux-recovery-date option').length===2,null,{timeout:30000});
                   assert.deepEqual(await page.locator('#lux-recovery-date option').evaluateAll(els=>els.map(e=>e.value)),['2026-12-16','2026-12-15']);
                   await page.goto(route,{waitUntil:'load'});
                   await page.getByText('outside-window',{exact:true}).waitFor({state:'visible',timeout:30000});
