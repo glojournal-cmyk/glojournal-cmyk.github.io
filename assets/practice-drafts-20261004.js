@@ -2,7 +2,7 @@
    Previous localStorage drafts are migrated only after the IndexedDB copy is verified. */
 (function(root){
  "use strict";
- if(root.LuxPracticeDrafts?.revision==="20261213-next-retry1")return;
+ if(root.LuxPracticeDrafts?.revision==="20261215-tx-deadline1")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
@@ -65,66 +65,91 @@
  function draftConflict(){const e=Error("A newer Daily draft contains different checked work");e.name="DraftConflictError";return e;}
  function openDB(){
    if(dbPromise)return dbPromise;
-   dbPromise=new Promise((resolve,reject)=>{
+   let pending;
+   pending=new Promise((resolve,reject)=>{
      if(!root.indexedDB)return reject(Error("IndexedDB unavailable"));
-     const req=root.indexedDB.open(DB_NAME,1);
-     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))
-       req.result.createObjectStore(STORE);};
-     req.onsuccess=()=>resolve(req.result);
-     req.onerror=()=>reject(req.error||Error("Cannot open draft storage"));
-     req.onblocked=()=>reject(Error("Draft storage blocked"));
-   }).catch(error=>{dbPromise=null;throw error});
-   return dbPromise;
+     let req,settled=false;
+     const timer=typeof setTimeout==='function'?setTimeout(()=>finish(Error("Draft storage open timed out")),DRAFT_WAIT_MS):null;
+     function finish(error,db){
+       if(settled){if(db)try{db.close()}catch{};return}
+       settled=true;if(timer!=null)clearTimeout(timer);
+       if(error)reject(error);else resolve(db);
+     }
+     try{
+       req=root.indexedDB.open(DB_NAME,1);
+       req.onupgradeneeded=()=>{
+         if(settled){try{req.transaction.abort()}catch{};return}
+         if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);
+       };
+       req.onsuccess=()=>{
+         const db=req.result;
+         if(!settled)db.onversionchange=()=>{if(dbPromise===pending)dbPromise=null;db.close()};
+         finish(null,db);
+       };
+       req.onerror=()=>finish(req.error||Error("Cannot open draft storage"));
+       req.onblocked=()=>finish(Error("Draft storage blocked"));
+     }catch(error){finish(error)}
+   }).catch(error=>{if(dbPromise===pending)dbPromise=null;throw error});
+   dbPromise=pending;return pending;
  }
- async function dbRead(k){
-   const db=await openDB();
+ // Bound the actual transaction, not just the caller's wait. A timed-out
+ // transaction must not write a stale snapshot after a retry starts.
+ async function transaction(mode,action,label){
+   const connection=openDB(),db=await connection;
    return new Promise((resolve,reject)=>{
-     const tx=db.transaction(STORE,"readonly"),req=tx.objectStore(STORE).get(k);
-     req.onsuccess=()=>resolve(req.result??null);
-     req.onerror=()=>reject(req.error||Error("Draft read failed"));
-     tx.onabort=()=>reject(tx.error||Error("Draft read aborted"));
+     let tx,settled=false,conflict=false,result;
+     const timer=typeof setTimeout==='function'?setTimeout(()=>{
+       finish(Error(label+" timed out"));
+       try{tx?.abort()}catch{}
+       if(dbPromise===connection)dbPromise=null;
+       try{db.close()}catch{}
+     },DRAFT_WAIT_MS):null;
+     function finish(error,value){
+       if(settled)return;
+       settled=true;if(timer!=null)clearTimeout(timer);
+       if(error)reject(error);else resolve(value);
+     }
+     try{
+       tx=db.transaction(STORE,mode);
+       const st=tx.objectStore(STORE);
+       tx.oncomplete=()=>finish(null,typeof result==='function'?result():result);
+       tx.onerror=()=>finish(conflict?draftConflict():tx.error||Error(label+" failed"));
+       tx.onabort=()=>finish(conflict?draftConflict():tx.error||Error(label+" aborted"));
+       result=action(st,()=>settled,()=>{conflict=true;tx.abort()});
+     }catch(error){
+       finish(error);try{tx?.abort()}catch{}
+       if(dbPromise===connection)dbPromise=null;
+       try{db.close()}catch{}
+     }
    });
  }
- async function dbAll(){
-   const db=await openDB();
-   return new Promise((resolve,reject)=>{
-     const tx=db.transaction(STORE,"readonly"),st=tx.objectStore(STORE);
+ function dbRead(k){
+   return transaction("readonly",st=>{const req=st.get(k);return ()=>req.result??null},"Draft read");
+ }
+ function dbAll(){
+   return transaction("readonly",st=>{
      const keys=st.getAllKeys(),values=st.getAll();
-     tx.oncomplete=()=>resolve(keys.result.map((k,i)=>[k,values.result[i]]));
-     tx.onerror=()=>reject(tx.error||Error("Draft list failed"));
-     tx.onabort=()=>reject(tx.error||Error("Draft list aborted"));
-   });
+     return ()=>keys.result.map((k,i)=>[k,values.result[i]]);
+   },"Draft list");
  }
  async function dbWrite(k,d){
-   const db=await openDB();
-   await new Promise((resolve,reject)=>{
-     const tx=db.transaction(STORE,"readwrite"),st=tx.objectStore(STORE);
-     let conflict=false;
+   await transaction("readwrite",(st,finished,conflict)=>{
      if(protectedDailyKey(k)){
        const req=st.get(k);
        req.onsuccess=()=>{
-         if(!advancesCheckedDraft(req.result,d)){conflict=true;tx.abort();return}
+         if(finished())return;
+         if(!advancesCheckedDraft(req.result,d)){conflict();return}
          st.put(d,k);
        };
      }else st.put(d,k);
-     tx.oncomplete=resolve;
-     tx.onerror=()=>reject(conflict?draftConflict():tx.error||Error("Draft save failed"));
-     tx.onabort=()=>reject(conflict?draftConflict():tx.error||Error("Draft save aborted"));
-   });
+   },"Draft save");
    const verified=await dbRead(k);
    if(!verified||JSON.stringify(verified)!==JSON.stringify(d))
      throw Error("Draft save could not be verified");
    return true;
  }
  async function dbDelete(k){
-   const db=await openDB();
-   await new Promise((resolve,reject)=>{
-     const tx=db.transaction(STORE,"readwrite");
-     tx.objectStore(STORE).delete(k);
-     tx.oncomplete=resolve;
-     tx.onerror=()=>reject(tx.error||Error("Draft removal failed"));
-     tx.onabort=()=>reject(tx.error||Error("Draft removal aborted"));
-   });
+   await transaction("readwrite",st=>{st.delete(k)},"Draft removal");
    return (await dbRead(k))==null;
  }
  function enqueue(k,fn){
@@ -255,7 +280,7 @@
        // In no-IDB contexts there is no database to delete; clear only the
        // matching local/session drafts, never the Scholar progress journal.
        if(root.indexedDB)for(const item of keys)
-         if(!(await withDeadline(dbDelete(item),"Draft removal")))return false;
+         if(!(await dbDelete(item)))return false;
        let changed=false;
        for(const item of keys)if(Object.prototype.hasOwnProperty.call(legacy,item)){
          delete legacy[item];changed=true;
@@ -293,7 +318,7 @@
            // A new transaction on the same store still observes its result.
            if(previous)void previous.then(db=>db.close()).catch(()=>{});
          }
-         try{ok=await withDeadline(dbWrite(k,snapshot),"Draft save");break}
+         try{ok=await dbWrite(k,snapshot);break}
          catch(error){
            if(error?.name==="DraftConflictError"||attempt===1)throw error;
            idbTimedOut=true;
@@ -324,7 +349,7 @@
    if(tab)rows.set(tab.key,newer(rows.get(tab.key),tab.record));
    return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
  }
- root.LuxPracticeDrafts={revision:"20261213-next-retry1",key,read,save,clear,ready,entries,isReady:()=>loaded};
+ root.LuxPracticeDrafts={revision:"20261215-tx-deadline1",key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});
