@@ -1,0 +1,22 @@
+name: P0 dated vault transaction regression
+on:
+  pull_request:
+    paths:
+      - 'assets/daily-ledger-vault-20261023.js'
+      - 'tests/p0-dated-vault-stall-20261215.mjs'
+      - '.github/workflows/p0-dated-vault-stall-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fault-injection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/daily-ledger-vault-20261023.js
+      - run: node tests/p0-dated-vault-stall-20261215.mjs
+      - run: node --test tests/daily-v3-unopened-replacement-20261207.test.mjs tests/v3-dated-assignment-proof-isolation-20261213.test.mjs
