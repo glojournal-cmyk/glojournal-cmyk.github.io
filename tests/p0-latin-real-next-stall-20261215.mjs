@@ -45,7 +45,17 @@ try{for(const engine of [chromium,webkit]){
   await card.waitFor({state:'visible',timeout:45000});
   const id=await card.getAttribute('data-question-id'),source=answers.get(id);
   assert.ok(source?.answer?.accepted?.length,'source question must be Stage 1: '+id);
-  await page.waitForFunction(()=>window.LuxPracticeDrafts?.entries().some(([k,d])=>k.includes('due-review')&&k.includes('la-y8-stage-1-vocabulary')&&d.j===0),null,{timeout:30000});
+  // Due/weak mode intentionally omits the topic argument in the legacy
+  // player key. Identify its actual protected sitting by date, route task,
+  // subject and source question rather than assuming the topic key field.
+  const sitting=await page.waitForFunction(({id,day,topic})=>{
+   const matches=(window.LuxPracticeDrafts?.entries()||[]).filter(([key,d])=>{
+    const k=JSON.parse(key);
+    return k[0]==='latin'&&k[2]==='locked-task'&&k[6]==='due-review'&&k[8]===day&&d.j===0&&d.base?.[0]?.id===id&&d.base.every(q=>q.topicId===topic);
+   });
+   return matches.length===1?matches[0][0]:false;
+  },{id,day,topic},{timeout:30000});
+  const sittingKey=await sitting.jsonValue();
   await page.evaluate(()=>{
    const original=IDBDatabase.prototype.transaction;
    window.__qaFault={aborted:0,latePuts:0,intercepted:0};
@@ -69,11 +79,12 @@ try{for(const engine of [chromium,webkit]){
   await next.tap();
   await page.waitForFunction(({selector,id})=>{const q=document.querySelector(selector);return q&&q.dataset.questionId!==id},{selector,id},{timeout:35000});
   const following=await card.getAttribute('data-question-id');
-  const proof=await page.evaluate(()=>{
+  const proof=await page.evaluate(key=>{
    window.__qaLate?.();
-   const row=window.LuxPracticeDrafts.entries().find(([k,d])=>k.includes('due-review')&&k.includes('la-y8-stage-1-vocabulary')&&d.j===1);
-   return {fault:window.__qaFault,key:row?.[0],marks:row?.[1]?.sessionLog};
-  });
+   const row=window.LuxPracticeDrafts.read(key);
+   return {fault:window.__qaFault,key,cursor:row?.j,marks:row?.sessionLog};
+  },sittingKey);
+  assert.equal(proof.cursor,1);
   assert.equal(proof.fault.intercepted,1);assert.equal(proof.fault.aborted,1);assert.equal(proof.fault.latePuts,0);
   assert.equal(proof.marks.length,1);assert.equal(proof.marks[0].questionId,id);assert.equal(proof.marks[0].correct,true);
   await page.reload();
