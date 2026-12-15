@@ -1,0 +1,111 @@
+name: Home real-touch Daily and Recovery entry acceptance
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/home-task-touch-20261215.yml'
+      - 'assets/home-rpg-live-20261019.js'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live asset bytes against reviewed repository
+        run: |
+          set -euo pipefail
+          for file in assets/quest-recovery-20261011.js assets/v3-french-separate-reassessment-20261213.js assets/daily-v3-recovery-backup-20261206.js; do
+            curl -fsSL --max-time 30 "https://glojournal-cmyk.github.io/$file?independent=$GITHUB_RUN_ID" -o /tmp/live-asset
+            expected=$(git hash-object "$file")
+            actual=$(git hash-object /tmp/live-asset)
+            echo "$file expected=$expected actual=$actual"
+            test "$expected" = "$actual"
+          done
+      - name: Install browser tooling outside repository
+        run: |
+          mkdir -p /tmp/lux-independent
+          cd /tmp/lux-independent
+          npm install --no-save playwright@1.56.1
+          npx playwright --version
+          test -d /ms-playwright
+      - name: Coordinate touch on every dated task with candidate Home asset
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > touch.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const base='https://glojournal-cmyk.github.io',day='2026-12-15';
+          const asset='/assets/home-rpg-live-20261019.js';
+          const candidate=fs.readFileSync(path.join(process.env.GITHUB_WORKSPACE,asset.slice(1)),'utf8');
+          const failures=[];
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'allow'});
+              let overrides=0;
+              await context.route(url=>url.origin===base&&url.pathname===asset,async route=>{overrides++;await route.fulfill({status:200,contentType:'application/javascript',body:candidate})});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+              const ready=async()=>{
+                await page.goto(base+'/',{waitUntil:'load'});
+                await page.waitForFunction(day=>window.__luxAppReady===true&&window.__luxStore?.getState()?.today===day&&window.__luxStore.getState().daily?.length===11,day,{timeout:60000});
+                await page.locator('#lux-rpg-live-home .rpg-quests-live').waitFor({state:'visible',timeout:30000});
+              };
+              const tap=async locator=>{
+                await locator.scrollIntoViewIfNeeded();
+                const hit=await locator.evaluate(el=>{const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;return {x,y,ok:el.contains(document.elementFromPoint(x,y)),top:document.elementFromPoint(x,y)?.outerHTML?.slice(0,300)}});
+                assert.ok(hit.ok,'tap intercepted: '+JSON.stringify(hit));
+                await page.touchscreen.tap(hit.x,hit.y);
+              };
+              try{
+                await ready();
+                const tasks=await page.evaluate(()=>window.__luxStore.getState().daily.map(t=>({id:t.id,title:t.title,href:t.href})));
+                assert.equal(tasks.length,11);
+                for(const task of tasks){
+                  await ready();
+                  const row=page.locator('#lux-rpg-live-home .rpg-task-live').filter({has:page.getByText(task.title,{exact:true})});
+                  await row.waitFor({state:'visible'});
+                  assert.ok(await row.getAttribute('data-lux-quest-href'),'task must have a playable route '+task.id);
+                  // Suppress compatibility clicks, not the real touchscreen gesture.
+                  await page.evaluate(()=>document.addEventListener('click',e=>{if(e.target?.closest?.('[data-lux-quest-href]')){e.preventDefault();e.stopImmediatePropagation()}},true));
+                  await tap(row);
+                  await page.waitForURL(u=>u.pathname.replace(/\/$/,'')===new URL(task.href,base).pathname.replace(/\/$/,''),{timeout:30000});
+                  console.log('HOME_COORDINATE_TASK_PASS',JSON.stringify({name,id:task.id,url:page.url()}));
+                }
+                await ready();
+                await tap(page.locator('#lux-rpg-live-home .rpg-continue-live'));
+                await page.waitForURL(u=>u.pathname!=='/',{timeout:30000});
+                await ready();
+                await tap(page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}));
+                await page.locator('#lux-recovery-date').waitFor({state:'visible',timeout:30000});
+                await page.waitForFunction(()=>document.querySelectorAll('#lux-recovery-date option').length===2,null,{timeout:30000});
+                assert.deepEqual(await page.locator('#lux-recovery-date option').evaluateAll(els=>els.map(e=>e.value)),['2026-12-14','2026-12-13']);
+                assert.ok(overrides>=1,'candidate asset must be loaded');
+                assert.equal(errors.length,0);
+                console.log('HOME_REAL_TOUCH_PASS',JSON.stringify({name,tasks:11,continue:true,recovery:true,overrides}));
+                await page.screenshot({path:'evidence/'+name+'-recovery-entry.png',fullPage:true});
+              }catch(e){failures.push(name+': '+e.message);console.error('HOME_REAL_TOUCH_FAILURE',JSON.stringify({name,error:e.message,body:(await page.locator('body').innerText().catch(()=> '')).slice(-5000)}));await page.screenshot({path:'evidence/'+name+'-touch-failure.png',fullPage:true}).catch(()=>{})}
+              finally{await context.close();await browser.close()}
+            }
+            if(failures.length)throw Error(failures.join('; '));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node touch.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-real-touch-evidence
+          path: /tmp/lux-independent/evidence
