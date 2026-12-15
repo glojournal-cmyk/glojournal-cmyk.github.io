@@ -1,0 +1,24 @@
+name: P0 Recovery quota and touch entry
+on:
+  pull_request:
+    paths:
+      - 'assets/quest-recovery-20261011.js'
+      - 'assets/daily-v3-pinned-recovery-ledger-20261206.js'
+      - 'assets/daily-v3-practice-recovery-ledger-20261206.js'
+      - 'tests/p0-recovery-quota-touch-20261215.mjs'
+      - '.github/workflows/p0-recovery-quota-touch-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/p0-recovery-quota-touch-20261215.mjs

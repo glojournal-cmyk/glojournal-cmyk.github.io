@@ -28,11 +28,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Compare actual published modules with latest verified merged release (including PR 408)
+      - name: Compare actual published modules with the PR's merged base release
         shell: bash
+        env:
+          VERIFIED_BASE: ${{ github.event.pull_request.base.sha || github.sha }}
         run: |
           set -euo pipefail
-          release=3557a07ca2199ee898659c3956bf5069ac683dc1
+          release="$VERIFIED_BASE"
+          test -n "$release"
           files=(assets/daily-vocab-20261003.js assets/study._subject.practise-D_PWgUd7.js assets/study._subject.practise-y8fix-20260920.js assets/home-rpg-live-20261019.js assets/home-rpg-live-20261019.css assets/practice-drafts-20261004.js assets/quiz-session-y8fix-20260920.js)
           for file in "${files[@]}"; do
             git show "$release:$file" > /tmp/expected-vocab
