@@ -2,12 +2,12 @@
    Previous localStorage drafts are migrated only after the IndexedDB copy is verified. */
 (function(root){
  "use strict";
- if(root.LuxPracticeDrafts?.revision==="20261215-tx-deadline1")return;
+ if(root.LuxPracticeDrafts?.revision==="20261215-latest-background1")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
  const LIFE_MS=7*86400000;
- const cache=new Map(), writes=new Map(), completedKeys=new Set();
+ const cache=new Map(), writes=new Map(), completedKeys=new Set(), pendingBackground=new Map();
  let dbPromise=null, readyPromise=null, loaded=false, idbTimedOut=false;
  // Safari/iPad IndexedDB requests can remain pending without firing an error.
  // Never let this optional draft store indefinitely block practice or saving.
@@ -295,7 +295,7 @@
      }catch{return false;}
    });
  }
- function save(k,d){
+ function save(k,d,{background=false}={}){
    if(d.ce){recoveryReceipt(d);return clear(k);}
    completedKeys.delete(k);
    const snapshot={...d,version:1,savedAt:Date.now()};
@@ -303,7 +303,29 @@
    // Do not make a rejected competing snapshot appear newer on the next
    // read. Protected drafts become resumable only after a shared save ACK.
    if(!protectedDaily){cache.set(k,snapshot);tabSave(k,snapshot);}
+   // React autosaves may be queued for each keystroke. A newer snapshot
+   // can replace only WAITING background snapshots whose checked-answer
+   // prefix it preserves. Never cancel an active transaction or a Next ACK.
+   const ticket={snapshot,background,started:false,superseded:false};
+   let pending;
+   if(protectedDaily){
+     pending=pendingBackground.get(k)||new Set();
+     pendingBackground.set(k,pending);
+     for(const old of pending){
+       if(old.background&&!old.started&&advancesCheckedDraft(old.snapshot,snapshot))
+         old.superseded=true;
+     }
+     if(background)pending.add(ticket);
+   }
    return enqueue(k,async()=>{
+     ticket.started=true;
+     if(pending){
+       pending.delete(ticket);
+       if(!pending.size&&pendingBackground.get(k)===pending)pendingBackground.delete(k);
+     }
+     // null means no write was attempted: a newer queued snapshot covers
+     // this background request. Never report it as a verified save.
+     if(ticket.superseded)return null;
      await ready();
      try{
        if(!root.indexedDB)throw Error("Draft storage unavailable");
@@ -349,7 +371,7 @@
    if(tab)rows.set(tab.key,newer(rows.get(tab.key),tab.record));
    return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
  }
- root.LuxPracticeDrafts={revision:"20261215-tx-deadline1",key,read,save,clear,ready,entries,isReady:()=>loaded};
+ root.LuxPracticeDrafts={revision:"20261215-latest-background1",key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});

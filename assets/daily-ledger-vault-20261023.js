@@ -34,34 +34,64 @@ function db(timeoutMs=10000){
  opening=connection;
  return connection;
 }
-async function all(){
- const d=await db();
+// Bound the actual transaction so a stalled archive cannot permanently
+// block the serial record queue. Retry reads the current durable row again.
+async function datedTransaction(mode,action,timeoutMs=10000){
+ const connection=db(timeoutMs),d=await connection;
  return new Promise((resolve,reject)=>{
-  const t=d.transaction(TABLE,"readonly"),rows=t.objectStore(TABLE).getAll();
-  t.oncomplete=()=>resolve(rows.result||[]);
-  t.onerror=()=>reject(t.error||Error("Cannot read dated records"));
-  t.onabort=()=>reject(t.error||Error("Read dated records aborted"));
+   let t,settled=false,readResult;
+   const deadline=setTimeout(()=>{
+     finish(Error("Dated record "+mode+" timed out"));
+     try{t?.abort()}catch{}
+     if(opening===connection)opening=null;
+     try{d.close()}catch{}
+   },timeoutMs);
+   function finish(error,result){
+     if(settled)return;
+     settled=true;clearTimeout(deadline);
+     if(error)reject(error);else resolve(result);
+   }
+   try{
+     t=d.transaction(TABLE,mode);
+     t.oncomplete=()=>{
+       if(settled)return;
+       try{finish(null,readResult())}catch(error){finish(error)}
+     };
+     t.onerror=()=>finish(t.error||Error("Dated record transaction failed"));
+     t.onabort=()=>finish(t.error||Error("Dated record transaction aborted"));
+     readResult=action(t.objectStore(TABLE),t,()=>settled);
+   }catch(error){
+     finish(error);try{t?.abort()}catch{}
+     if(opening===connection)opening=null;
+     try{d.close()}catch{}
+   }
  });
 }
-// A different page can insert or advance a dated row after record() reads
-// its initial snapshot. Recheck within the same exclusive IDB transaction.
-export async function mergeDatedVaultRow(row){
- if(!verifiedRow(row))throw Error("Invalid dated record");
- const d=await db();
- return new Promise((resolve,reject)=>{
-  const t=d.transaction(TABLE,"readwrite"),table=t.objectStore(TABLE),request=table.get(row.date);
-  let merged;
-  request.onsuccess=()=>{
-   const current=request.result;
-   if(current!==undefined&&!verifiedRow(current)){t.abort();return}
-   merged=current===undefined?clone(row):mergeDailyRecordRow(current,row,row.date);
-   if(!verifiedRow(merged)){t.abort();return}
-   if(JSON.stringify(current)!==JSON.stringify(merged))table.put(clone(merged),row.date);
-  };
-  t.oncomplete=()=>resolve(merged);
-  t.onerror=()=>reject(t.error||Error("Cannot save dated record"));
-  t.onabort=()=>reject(t.error||Error("Dated record save aborted"));
+function all(){
+ return datedTransaction("readonly",table=>{
+   const rows=table.getAll();
+   return ()=>rows.result||[];
  });
+}
+// Recheck within the same exclusive IDB transaction. A delayed callback
+// after abort must never overwrite an original or a later verified row.
+export async function mergeDatedVaultRow(row,timeoutMs=10000){
+ if(!verifiedRow(row))throw Error("Invalid dated record");
+ return datedTransaction("readwrite",(table,t,finished)=>{
+   const request=table.get(row.date);
+   let merged;
+   request.onsuccess=()=>{
+     if(finished())return;
+     try{
+       const current=request.result;
+       if(current!==undefined&&!verifiedRow(current)){t.abort();return}
+       merged=current===undefined?clone(row):mergeDailyRecordRow(current,row,row.date);
+       if(!verifiedRow(merged)){t.abort();return}
+       if(JSON.stringify(current)!==JSON.stringify(merged))table.put(clone(merged),row.date);
+     }catch{try{t.abort()}catch{}}
+   };
+   return ()=>{if(!verifiedRow(merged))throw Error("Dated row not verified");return merged};
+ },timeoutMs);
 }
 // Explicit replacement creation is an insert, never a put. The vault owns
 // the atomic check so an older archived original cannot be overwritten.
