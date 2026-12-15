@@ -1,0 +1,47 @@
+name: P0 published storage asset verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/p0-published-storage-assets-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify current production bytes and cache headers
+        shell: bash
+        env:
+          RELEASE: '478681949d3692143b6d30bf724f3ddde37c0156'
+        run: |
+          set -euo pipefail
+          origin=https://glojournal-cmyk.github.io
+          files=(assets/practice-drafts-20261004.js assets/quiz-session-y8fix-20260920.js assets/daily-ledger-vault-20261023.js assets/backup-vault-20261011.js assets/quest-recovery-20261011.js assets/daily-v3-practice-recovery-ledger-20261206.js assets/daily-v3-pinned-recovery-ledger-20261206.js assets/home-rpg-live-20261019.js assets/study._subject.practise-y8fix-20260920.js assets/index-BLVOhKhN.js assets/index-BLVOhKhN.core.js index.html)
+          for file in "${files[@]}"; do
+            git show "$RELEASE:$file" > /tmp/expected-p0
+            curl -fsSL --max-time 30 -D /tmp/p0-headers "$origin/$file?release-verification=$RELEASE" -o /tmp/actual-p0
+            cmp /tmp/expected-p0 /tmp/actual-p0
+            echo "LIVE_P0_RELEASE_MATCH $file $(sha256sum /tmp/actual-p0 | cut -d' ' -f1)"
+            grep -Ei '^(cache-control|age|etag|last-modified):' /tmp/p0-headers || true
+          done
+          # Fetch the exact existing import URLs, not only cache-busted URLs.
+          while IFS= read -r url; do
+            file="${url%%\?*}"
+            git show "$RELEASE:$file" > /tmp/expected-p0
+            curl -fsSL --max-time 30 -D /tmp/p0-headers "$origin/$url" -o /tmp/actual-p0
+            cmp /tmp/expected-p0 /tmp/actual-p0
+            echo "LIVE_P0_IMPORT_MATCH $url"
+            grep -Ei '^(cache-control|age|etag|last-modified):' /tmp/p0-headers || true
+          done <<'URLS'
+          assets/practice-drafts-20261004.js?v=20261025-ipad-draft-failopen1
+          assets/practice-drafts-20261004.js?v=20261215-latest-background1
+          assets/quiz-session-y8fix-20260920.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&modeguard=20261030-2&dailyfix=20261103a&nov10Fix=20261110c&dailyPlayerUX=20261206b&y8xc=20261207b&touchSubmit=20261213-next1
+          assets/quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d
+          assets/daily-ledger-vault-20261023.js?v=20261025-scorefix1
+          assets/backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2
+          URLS
