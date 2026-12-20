@@ -1,0 +1,34 @@
+name: Verify live release 414
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-live-414-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  published:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify exact public production assets against merged release
+        shell: bash
+        run: |
+          set -euo pipefail
+          for entry in 'quest-recovery-20261011.js dc1beb62bec66e78459b27352e9b6ed5766363f0' 'v3-uncredited-evidence-hold-review-20261213.js 0c04204f91e1360e990646e23fbc8444bccb4e07' 'daily-record-integrity-20261018.js 335ffad3540b298c1dceb040c4cbdb4d9e154dca'; do
+            read -r file expected <<< "$entry"
+            matched=0
+            for attempt in 1 2 3 4; do
+              if curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/assets/$file?verify=1f830633-$GITHUB_RUN_ID-$attempt" -o /tmp/live.js; then
+                actual=$(git hash-object /tmp/live.js)
+                echo "LIVE_COMPARE $file expected=$expected actual=$actual"
+                if test "$actual" = "$expected"; then
+                  echo "LIVE_MATCH $file $actual"
+                  matched=1
+                  break
+                fi
+              fi
+              sleep 10
+            done
+            test "$matched" -eq 1
+          done
