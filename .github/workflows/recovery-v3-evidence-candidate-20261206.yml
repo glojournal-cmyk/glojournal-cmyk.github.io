@@ -1,0 +1,23 @@
+name: V3 Recovery evidence core (candidate only)
+on:
+  pull_request:
+    paths:
+      - 'assets/recovery-v3-evidence-candidate-20261206.js'
+      - 'tests/recovery-v3-evidence-candidate-20261206.test.mjs'
+      - 'assets/recovery-v3-coverage-candidate-20261206.js'
+      - 'tests/recovery-v3-coverage-candidate-20261206.test.mjs'
+      - '.github/workflows/recovery-v3-evidence-candidate-20261206.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/recovery-v3-evidence-candidate-20261206.js
+      - run: node --check assets/recovery-v3-coverage-candidate-20261206.js
+      - run: node --test tests/recovery-v3-evidence-candidate-20261206.test.mjs tests/recovery-v3-coverage-candidate-20261206.test.mjs
