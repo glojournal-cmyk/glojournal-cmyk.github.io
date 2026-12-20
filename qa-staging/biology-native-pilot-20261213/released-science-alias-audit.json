@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-13",
+  "sourceBlob": "2a6d003dd9cbf6149cdd9f6dbf828ab66e059211",
+  "releaseAuthorized": false,
+  "checkedCandidates": 15,
+  "candidatesWithKnownReleasedMatches": 7,
+  "method": "Match recorded concept aliases to released science concept IDs and families, including typed-ID suffix aliases. Not a comprehensive semantic audit.",
+  "evidence": [
+    {
+      "id": "Y9BIO-CELLDNA-001",
+      "originalRotationGroups": [
+        "concept:bio-y9-b1-cell-membrane-fae9fbdf9d-concept",
+        "family:Y9BIO-CELLDNA-001"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed",
+          "sessionFamily": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed",
+          "ids": [
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708"
+          ],
+          "originalIds": [
+            "bio-y9-b1-cell-membrane-fae9fbdf9d-typed"
+          ],
+          "label": "Name the biological term described below."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-01",
+          "conceptId": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed",
+          "sessionFamily": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed",
+          "ids": [
+            "bio-school-20260927-008-sb-4925f3a61cbb"
+          ],
+          "originalIds": [
+            "bio-school-20260927-008"
+          ],
+          "label": "Which structure controls movement of substances in and out of a cell?"
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-004",
+      "originalRotationGroups": [
+        "concept:bio-y9-b1-mitochondrion-bd24164e26-concept",
+        "family:mitochondria-count-versus-rate"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-mitochondrion-bd24164e26-typed",
+          "sessionFamily": "bio-y9-b1-mitochondrion-bd24164e26-typed",
+          "ids": [
+            "bio-y9-b1-mitochondrion-bd24164e26-typed"
+          ],
+          "originalIds": [
+            "bio-y9-b1-mitochondrion-bd24164e26-typed"
+          ],
+          "label": "Name the biological term described below."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-01",
+          "conceptId": "bio-y9-b1-mitochondrion-bd24164e26-typed",
+          "sessionFamily": "bio-y9-b1-mitochondrion-bd24164e26-typed",
+          "ids": [
+            "bio-school-20260927-003"
+          ],
+          "originalIds": [
+            "bio-school-20260927-003"
+          ],
+          "label": "Which cell structure is the main site of aerobic respiration?"
+        },
+        {
+          "topicId": "bio-y9-b2",
+          "conceptId": "bio-y9-b1-mitochondrion-bd24164e26-typed",
+          "sessionFamily": "bio-y9-b1-mitochondrion-bd24164e26-typed",
+          "ids": [
+            "bio-y9-b2-many-sperm-cell-mitochondria-3c12ca2095-typed-sb-15866aff97ee"
+          ],
+          "originalIds": [
+            "bio-y9-b2-many-sperm-cell-mitochondria-3c12ca2095-typed"
+          ],
+          "label": "Which organelles in the midpiece of a sperm cell supply energy through aerobic respiration?"
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-006",
+      "originalRotationGroups": [
+        "concept:bio-y9-b1-app-sort-cell-structures-concept",
+        "concept:bio-y9-b1-diagram-bio-cell-comparison-concept",
+        "family:nonphotosynthetic-plant-identification"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-011",
+      "originalRotationGroups": [
+        "concept:bio-y9-b1-cellulose-6e711e5223-concept",
+        "family:Y9BIO-CELLDNA-011"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-cellulose-6e711e5223-typed",
+          "sessionFamily": "bio-y9-b1-cellulose-6e711e5223-typed",
+          "ids": [
+            "bio-y9-b1-cellulose-6e711e5223-typed"
+          ],
+          "originalIds": [
+            "bio-y9-b1-cellulose-6e711e5223-typed"
+          ],
+          "label": "Name the biological term described below."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-01",
+          "conceptId": "bio-y9-b1-cellulose-6e711e5223-typed",
+          "sessionFamily": "bio-y9-b1-cellulose-6e711e5223-typed",
+          "ids": [
+            "bio-school-20260927-011-sb-6b77a8956621"
+          ],
+          "originalIds": [
+            "bio-school-20260927-011"
+          ],
+          "label": "Which structural carbohydrate makes the plant cell wall strong and helps it resist deformation?"
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-021",
+      "originalRotationGroups": [
+        "concept:bio-y9-b1-nucleus-14d84707fa-concept",
+        "family:red-cell-nucleus-adaptation"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b1",
+          "conceptId": "bio-y9-b1-nucleus-14d84707fa-typed",
+          "sessionFamily": "bio-y9-b1-nucleus-14d84707fa-typed",
+          "ids": [
+            "bio-y9-b1-nucleus-14d84707fa-typed"
+          ],
+          "originalIds": [
+            "bio-y9-b1-nucleus-14d84707fa-typed"
+          ],
+          "label": "Name the biological term described below."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-01",
+          "conceptId": "bio-y9-b1-nucleus-14d84707fa-typed",
+          "sessionFamily": "bio-y9-b1-nucleus-14d84707fa-typed",
+          "ids": [
+            "bio-school-20260927-002"
+          ],
+          "originalIds": [
+            "bio-school-20260927-002"
+          ],
+          "label": "Name the organelle in an animal cell that contains its DNA."
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-026",
+      "originalRotationGroups": [
+        "family:Y9BIO-CELLDNA-026"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-027",
+      "originalRotationGroups": [
+        "family:red-cell-oxygen-adaptation"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-041",
+      "originalRotationGroups": [
+        "concept:bio-y9-b2-xylem-a2a2e0ba30-concept",
+        "family:xylem-open-tube"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b2",
+          "conceptId": "bio-y9-b2-xylem-a2a2e0ba30-typed",
+          "sessionFamily": "bio-y9-b2-xylem-a2a2e0ba30-typed",
+          "ids": [
+            "bio-y9-b2-xylem-a2a2e0ba30-typed"
+          ],
+          "originalIds": [
+            "bio-y9-b2-xylem-a2a2e0ba30-typed"
+          ],
+          "label": "Name the biological term described below."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-04",
+          "conceptId": "bio-y9-b2-xylem-a2a2e0ba30-typed",
+          "sessionFamily": "bio-y9-b2-xylem-a2a2e0ba30-typed",
+          "ids": [
+            "bio-school-20260927-041"
+          ],
+          "originalIds": [
+            "bio-school-20260927-041"
+          ],
+          "label": "Which transport tissue is formed from dead hollow cells and carries water?"
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-049",
+      "originalRotationGroups": [
+        "concept:bio-y9-b2-phloem-cfb20290c6-concept",
+        "family:Y9BIO-CELLDNA-049"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b2",
+          "conceptId": "bio-y9-b2-phloem-cfb20290c6-typed",
+          "sessionFamily": "bio-y9-b2-phloem-cfb20290c6-typed",
+          "ids": [
+            "bio-y9-b2-phloem-cfb20290c6-typed"
+          ],
+          "originalIds": [
+            "bio-y9-b2-phloem-cfb20290c6-typed"
+          ],
+          "label": "Name the biological term described below."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-04",
+          "conceptId": "bio-y9-b2-phloem-cfb20290c6-typed",
+          "sessionFamily": "bio-y9-b2-phloem-cfb20290c6-typed",
+          "ids": [
+            "bio-school-20260927-042"
+          ],
+          "originalIds": [
+            "bio-school-20260927-042"
+          ],
+          "label": "Which transport tissue carries dissolved sugars from leaves?"
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-071",
+      "originalRotationGroups": [
+        "concept:bio-y9-b3-app-real-size-1-concept",
+        "concept:bio-y9-b3-magnification-equation-b82a873dea-concept",
+        "family:actual-size-unit-conversion"
+      ],
+      "knownReleasedMatches": [
+        {
+          "topicId": "bio-y9-b3",
+          "conceptId": "bio-y9-b3-app-real-size-1",
+          "sessionFamily": "image-size-calculation",
+          "ids": [
+            "bio-y9-b3-app-real-size-1-sb-6450153364fc"
+          ],
+          "originalIds": [
+            "bio-y9-b3-app-real-size-1"
+          ],
+          "label": "A drawing is 30 mm wide at ×600 magnification. Calculate the real width in micrometres. A number on its own will be read in μm."
+        },
+        {
+          "topicId": "bio-y9-school-20260927-02",
+          "conceptId": "bio-y9-b3-app-real-size-1",
+          "sessionFamily": "image-size-calculation",
+          "ids": [
+            "bio-school-20260927-015",
+            "bio-school-20260927-018"
+          ],
+          "originalIds": [
+            "bio-school-20260927-015",
+            "bio-school-20260927-018"
+          ],
+          "label": "A cell image is 24 mm wide at ×800. What is its actual width in μm?"
+        },
+        {
+          "topicId": "bio-y9-school-20260927-03",
+          "conceptId": "bio-y9-b3-app-real-size-1",
+          "sessionFamily": "image-size-calculation",
+          "ids": [
+            "bio-school-20260927-032-sb-7c0af1bcb107"
+          ],
+          "originalIds": [
+            "bio-school-20260927-032"
+          ],
+          "label": "A biological drawing is 40 mm long at ×800 magnification. Calculate the actual length in micrometres. Include the unit."
+        }
+      ],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-080",
+      "originalRotationGroups": [
+        "family:cell-size-ratio"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-178",
+      "originalRotationGroups": [
+        "family:Y9BIO-CELLDNA-178"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-170",
+      "originalRotationGroups": [
+        "concept:bio-y8-concept-dna-pairs",
+        "concept:bio-y9-b7-complementary-base-pairing-a6fec43799-concept",
+        "family:DNA-complement-count"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-172",
+      "originalRotationGroups": [
+        "concept:bio-y8-concept-dna-structure-nucleotide",
+        "concept:bio-y9-b7-app-nucleotide-parts-concept",
+        "concept:bio-y9-b7-nucleotide-0c238b1c8c-concept",
+        "family:DNA-nucleotide-count"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    },
+    {
+      "id": "Y9BIO-CELLDNA-184",
+      "originalRotationGroups": [
+        "concept:bio-y8-concept-dna-genes-gene",
+        "concept:bio-y9-b7-app-gene-v-chromosome-concept",
+        "concept:bio-y9-b7-gene-c1bdd1d72a-concept",
+        "family:Y9BIO-CELLDNA-184"
+      ],
+      "knownReleasedMatches": [],
+      "disposition": "HOLD_FOR_CROSS_BANK_RESERVATION_AND_SCOPE",
+      "note": "No match is not proof of independence; existing and review-only aliases must be respected."
+    }
+  ]
+}
