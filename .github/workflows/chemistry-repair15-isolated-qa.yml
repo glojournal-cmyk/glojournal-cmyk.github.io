@@ -1,0 +1,31 @@
+name: Chemistry Repair 15 isolated integration QA
+on:
+  push:
+    branches: ['qa/chemistry-y9-repair13-reconstruction-20261206']
+    paths:
+      - 'qa-staging/chemistry-y9-repair15-20261206/**'
+      - '.github/workflows/chemistry-repair15-isolated-qa.yml'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'qa-staging/chemistry-y9-repair15-20261206/**'
+      - '.github/workflows/chemistry-repair15-isolated-qa.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.event_name == 'push' || github.head_ref == 'qa/chemistry-y9-repair13-reconstruction-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual repository function interface tests (no deployment)
+        run: node qa-staging/chemistry-y9-repair15-20261206/integration-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chemistry-repair15-integration
+          path: test-results/chemistry-repair15-integration.json

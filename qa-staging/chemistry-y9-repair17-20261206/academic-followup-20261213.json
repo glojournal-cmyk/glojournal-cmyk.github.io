@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh chemistry content calculation; not external examiner",
+  "sourceCommit": "61cd9827567f51e37a1fe604c09c69d305c2a18e",
+  "sourceBankBlob": "8131683a328a4b07185a078ea70c5f7239ea358e",
+  "reviewed": 13,
+  "matching": 13,
+  "scope": "Repair16 subset text/table only; no original diagram or source-document verification. Original 127 bank count is not assumed to be byte-identical to these later revisions.",
+  "releaseAuthorized": false,
+  "rows": [
+    {
+      "id": "CHEM-Y9-AUT-AT-024",
+      "sourceRevisionHash": "6957f08324d99aa234be44b3a43ac4de21e9a726079da89ed710eed70757f822",
+      "independentlyComputedAnswer": "31",
+      "reason": "15+16=31 nucleons.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-029",
+      "sourceRevisionHash": "c5f343e2007a564c30735c45b1407b1391c8cb8dbf4d569d8e34fac3bc3e5b3e",
+      "independentlyComputedAnswer": [
+        "protons and neutrons",
+        "greater"
+      ],
+      "reason": "Both are nuclear particles and each has relative mass approximately 1 versus electron approximately 1/1836.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-030",
+      "sourceRevisionHash": "4a86c67008e920a11e82f2a0e299b03ecc586cb2ddf7689f4f179f482ff6fb79",
+      "independentlyComputedAnswer": "9; 19; 0",
+      "reason": "Atomic number 9; mass number 9+10=19; charge 9−9=0.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": "Check valid comma/semicolon and neutral/zero variants in production marker."
+    },
+    {
+      "id": "CHEM-Y9-AUT-AM-011",
+      "sourceRevisionHash": "fadbbd5889f74dcfa2c538830c290f6ca532e557142763e3c27d6d1b67c59ff4",
+      "independentlyComputedAnswer": "0.5",
+      "reason": "5/(980+15+5)*100=0.5%.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-AM-012",
+      "sourceRevisionHash": "b3450d21b9fda32f9e22c0740ac9245f1937ad61f13123b6bd773ce09d42bc3b",
+      "independentlyComputedAnswer": [
+        "96",
+        "X"
+      ],
+      "reason": "1920/2000=96%; Y=1%. Both violate zero prediction; X higher.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-019",
+      "sourceRevisionHash": "6c9ca67a65460ec441890f066b3422711b7b66e38dba6a40340890d0b00911aa",
+      "independentlyComputedAnswer": "2NaHCO₃ → Na₂CO₃ + H₂O + CO₂",
+      "reason": "Na2 H2 C2 O6 on each side; smallest integers.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": "Older register07 uses CaCO3 decomposition for the same ID; confirm revision-specific source rather than treating ID as identical."
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-020",
+      "sourceRevisionHash": "fa814902f1604058f628d529a9147fde472a3065afc10c0f3bd8e805e49b43fd",
+      "independentlyComputedAnswer": "Fe₃O₄ + 4H₂ → 3Fe + 4H₂O",
+      "reason": "Fe3 O4 H8 on each side; smallest integers.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": "Confirm revised reaction and source before claiming original source match."
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-021",
+      "sourceRevisionHash": "186e8f18b802ec6bb9b84228cd01196043e1420067f93d91233200cdd233c8e0",
+      "independentlyComputedAnswer": "18",
+      "reason": "3×2×3=18 O atoms.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-022",
+      "sourceRevisionHash": "dea999c88f75decca8d109c7a76cd5a16f3e6713108f87e7973be999f4f70111",
+      "independentlyComputedAnswer": "34",
+      "reason": "2×(2+3+12)=34 atoms.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-024",
+      "sourceRevisionHash": "389509a3c4e4a58fbddc7d5b1fc38971164ea2f14c05cd3c1d0ea7be812fb031",
+      "independentlyComputedAnswer": "Na₂S",
+      "reason": "Na:S=2:1, correct symbol case.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-EQ-030",
+      "sourceRevisionHash": "3b36810256eeb7eadd7da0e520d46262035f3770aabbc397381d538ff46a9a96",
+      "independentlyComputedAnswer": [
+        "2,1,2",
+        "2"
+      ],
+      "reason": "2H₂+O₂→2H₂O; two product O atoms; no changed subscripts.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    },
+    {
+      "id": "CHEM-Y9-AUT-SP-012",
+      "sourceRevisionHash": "35b649333836858fe61c9de1ae36c87b462259fae2e3d02f687560e4a5e364c8",
+      "independentlyComputedAnswer": "78",
+      "reason": "Lower boiling point at comparable pressure is more volatile; stem should say same pressure for precision.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": "Explicit same-pressure condition and taught term volatility to verify."
+    },
+    {
+      "id": "CHEM-Y9-AUT-CH-023",
+      "sourceRevisionHash": "7815e3c3002d4d9812e17f4028794757ef0426360a3822771b7abca252fbd550",
+      "independentlyComputedAnswer": [
+        "1.26",
+        "invalid"
+      ],
+      "reason": "Corrected 44/35=1.257...; apparent Rf exceeds 1.",
+      "modelMatches": true,
+      "disposition": "CONTENT_CHECKED_NOT_RELEASED",
+      "followup": null
+    }
+  ]
+}
