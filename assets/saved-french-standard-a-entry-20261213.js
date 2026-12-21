@@ -1,11 +1,11 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 // Narrow entry gate for the original saved French Quick rules Daily card.
 // The fixed player is mounted only after the durable transaction has ACKed.
 // No other subject, historical Recovery route or newly allocated card is touched.
-import {commitSavedFrenchStandardARepair} from './saved-french-standard-a-transaction-20261213.js?runtime=26de9916b0ce0101';
-import {openExistingFrenchVault,restoreFrenchVaultPointer} from './saved-french-standard-a-vault-20261213.js';
+import {commitSavedFrenchStandardARepair} from './saved-french-standard-a-transaction-20261213.js?runtime=3d252bedc0210001';
+import {openExistingFrenchVault,restoreFrenchVaultPointer} from './saved-french-standard-a-vault-20261213.js?runtime=3d252bedc0210001';
 import {checkSavedFrenchRepairEvidence,readFrenchRepairStore} from './saved-french-standard-a-evidence-20261213.js';
-import {resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
 export const FRENCH_LEGACY_HREF='/study/french/practise?daily=1&locked=1&year=8&mode=standard&task=y8-standard-a&topic=fr-y8-s01-quick-rules';
 // Query ordering and a canonical trailing slash must not bypass the gate.
 export function isSavedFrenchLegacyRoute(pathname,search){

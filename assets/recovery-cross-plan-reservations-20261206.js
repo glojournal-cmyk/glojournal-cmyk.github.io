@@ -1,4 +1,3 @@
-import {approvedPracticeRecoveryTopics,recoveryScope} from './academic-registry.js?runtime=26de9916b0ce0101';
 import * as recoveryClock from './recovery-policy.js';
 // Shared reservation boundary for both V3 academic practice ledgers.
 // Plans from overlapping recovery dates must not reserve the same
@@ -124,7 +123,7 @@ export function dailyQuestionReserved(q,reservations){
 }
 
 export function dailyAcademicReservations(storage,day,state,taskId){
- const held=pendingPracticeSupply(state,day,currentDailyRecoveryReservations(storage,day,'academic'));
+ const held=currentDailyRecoveryReservations(storage,day,'academic');
  return includeOtherDailyDrafts(held,state,day,taskId);
 }
 
@@ -135,11 +134,13 @@ export function dailySubmissionReservation({storage,day,taskId,state,question,re
  if(recovery||!taskId||question?._repair||question?.formal===false)return {allowed:true};
  const assignment=state?.daily?.find(t=>t.id===taskId&&t.planDate===day);
  if(assignment?.dailyV3!==true)return {allowed:true};
- const held=question?._vocabConcept
-  ?dailyVocabReservations(storage,day,question._dailyVocab||question.subject,state)
-  :dailyAcademicReservations(storage,day,state,taskId);
+ const scope=question?._vocabConcept?question._dailyVocab||question.subject:'academic';
+ const recoveryHeld=currentDailyRecoveryReservations(storage,day,scope);
+ if(!recoveryHeld.ready)return {allowed:false,reason:'reservation-unavailable'};
+ if(dailyQuestionReserved(question,recoveryHeld))return {allowed:false,reason:'reserved-for-recovery'};
+ const held=question?._vocabConcept?dailyVocabReservations(storage,day,scope,state):includeOtherDailyDrafts(recoveryHeld,state,day,taskId);
  if(!held.ready)return {allowed:false,reason:'reservation-unavailable'};
- return dailyQuestionReserved(question,held)?{allowed:false,reason:'reserved-for-recovery'}:{allowed:true};
+ return dailyQuestionReserved(question,held)?{allowed:false,reason:'reserved-for-daily'}:{allowed:true};
 }
 
 // A replacement is permitted only from the current route's eligible pool,
@@ -235,15 +236,16 @@ export function academicPlanInput(input,kind){
  const practice=kind==='practice';
  const held=reservedAcademicRecoveryItems({storage,date,taskId,
    ownKey:ACADEMIC_RECOVERY_KEYS[practice?1:0],preview:true});
- for(const q of activeDailyDraftQuestions(state,today)){
+ const dailyDrafts=activeDailyDraftQuestions(state,today);
+ for(const q of dailyDrafts){
   const questionId=q.id.split('@')[0];
   held.push({questionId,conceptId:q.conceptId||questionId});
  }
- if(practice)return {...input,reservedItems:[...(input.reservedItems||[]),...held]};
- if(!held.length)return input;
+ if(practice)return {...input,reservedItems:[...(input.reservedItems||[]),...held],dailyDrafts};
+ if(!held.length)return {...input,dailyDrafts};
  const pins={approvedQuestionIds:held.map(q=>q.questionId),
    approvedConceptByQuestion:Object.fromEntries(held.map(q=>[q.questionId,q.conceptId]))};
- return {...input,state:{...state,daily:[...(state.daily||[]),pins]}};
+ return {...input,dailyDrafts,state:{...state,daily:[...(state.daily||[]),pins]}};
 }
 
 export function reservedFamilies(tasks,items=[]){
@@ -252,31 +254,26 @@ export function reservedFamilies(tasks,items=[]){
  for(const t of tasks)for(const part of [t,...Object.values(t?.languageSplit||{})]){
   for(const id of part?.approvedQuestionIds||[])reservedIds.add(id);
   for(const c of Object.values(part?.approvedConceptByQuestion||{}))reservedConcepts.add(c);
+  for(const slot of part?.approvedSlots||[]){
+   if(slot.questionId)reservedIds.add(slot.questionId);
+   if(slot.conceptId)reservedConcepts.add(slot.conceptId);
+  }
  }
  return {reservedIds,reservedConcepts};
 }
 
-// Protect an unfinished approved practice topic before a later Daily
-// assignment takes its last family. Never rewrite a saved assignment.
-export function pendingPracticeSupply(state,day,reservations){
- if(!reservations?.ready)return reservations;
- const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts),topics=new Set(reservations.topics);
- for(const [date,row] of Object.entries(state.dailyLog||{})){
-  if(date>=day||!Array.isArray(row?.tasks)||!recoveryClock.inWindow(day,date))continue;
-  for(const t of row.tasks){
-   if(!t?.dailyV3||t.done||t.supplyBlocked||Number(t.progress)>=Number(t.target)||
-      !['weakness-review','due-review','y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(t.id))continue;
-   const entry=recoveryScope(date,day,t).topics.find(e=>e.topicId===t.assignedTopic&&e.subject===t.assignedSubject&&
-     e.year===Number(t.assignedYear)&&e.taughtVerified===true&&e.academicQA==='approved');
-   if(!entry)continue;
-   topics.add(entry.topicId);
-   for(const g of entry.concepts){
-    concepts.add(g.conceptId);
-    for(const id of g.ids)ids.add(id);
-   }
-  }
- }
- for(const entry of approvedPracticeRecoveryTopics)
-  if(entry.concepts.length&&entry.concepts.every(g=>concepts.has(g.conceptId)||g.ids.some(id=>ids.has(id))))topics.add(entry.topicId);
- return {...reservations,ids,concepts,topics};
+// An unopened Recovery has no reservation. When creating a real allocation,
+// keep enough free approved families for any already-issued adaptive Daily
+// on that topic. Explicit pins and saved drafts are protected separately.
+export function preservesDailyCapacity({state,today,topic,available,items,dailyDrafts=[]}){
+ const adaptive=(state.daily||[]).filter(t=>t.planDate===today&&t.dailyV3&&
+  t.assignedTopic===topic.topicId&&t.assignedSubject===topic.subject&&Number(t.assignedYear)===Number(topic.year)&&
+  !t.done&&!t.supplyBlocked&&!t.approvedQuestionIds?.length&&!t.approvedSlots?.length);
+ if(!adaptive.length)return true;
+ const canonical=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
+ const savedFamilies=new Set(dailyDrafts.filter(q=>q.topicId===topic.topicId)
+  .map(q=>canonical.get(q.id.split('@')[0])).filter(Boolean));
+ const needed=Math.max(0,adaptive.reduce((sum,t)=>sum+Math.max(0,Number(t.target)-Number(t.progress||0)),0)-savedFamilies.size);
+ const selected=new Set(items.map(q=>q.conceptId));
+ return available.filter(q=>!selected.has(q.conceptId)).length>=needed;
 }

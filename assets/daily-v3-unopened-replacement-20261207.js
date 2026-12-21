@@ -1,9 +1,9 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 import * as recoveryClock from './recovery-policy.js';
 // Explicit replacement only: an unopened date never had a personalised
 // assignment. Do not infer lost progress or overwrite any historical trace.
-import {V3_START_DATE,V3_TASK_SPEC,V3_TARGET,buildDailyV3} from './daily-tasks-v3-20261122.js';
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
+import {V3_START_DATE,V3_TASK_SPEC,V3_TARGET,buildDailyV3} from './daily-tasks-v3-20261122.js?runtime=3d252bedc0210001';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001';
 const replacementModes={'y8-standard-a':'standard','y8-mastery-a':'mastery','y8-mastery-b':'mastery','weakness-review':'weak','due-review':'weak','year9-light':'standard'};
 // This is an explicitly new assignment, not a reconstruction of the
 // original day's adaptive topic. Select only the existing item-level

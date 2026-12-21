@@ -89,7 +89,7 @@ schedule();
   let loading = null;
   let leaving=false,retried=false;
   const isHome = () => location.pathname === '/' || location.pathname === '/index.html';
-  const url='/assets/home-rpg-live-20261019.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3&runtime=26de9916b0ce0101';
+  const url='/assets/home-rpg-live-20261019.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3&runtime=3d252bedc0210001';
   function loadForHome() {
     if (!isHome() || loading || leaving || document.hidden) return;
     loading=import(retried?url+'&foregroundRetry=1':url).catch(async error=>{

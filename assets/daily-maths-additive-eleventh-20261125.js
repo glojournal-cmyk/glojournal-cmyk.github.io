@@ -1,6 +1,6 @@
 // Staged additive Maths planner: never replaces a legacy task or mutates a dated record.
 // Not wired into production until signed content, date-aware persistence and WebKit gates pass.
-import {validateMathQuestion,mathsEvidence} from './daily-tasks-v3-20261122.js';
+import {validateMathQuestion,mathsEvidence} from './daily-tasks-v3-20261122.js?runtime=3d252bedc0210001';
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 const ids=ts=>ts.map(t=>t?.id);

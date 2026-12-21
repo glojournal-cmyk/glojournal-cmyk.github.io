@@ -1,9 +1,9 @@
 // Load the same Year 8 topic banks, learned-word settings, legacy word lists
 // and taught Year 9 selector as ordinary Daily Vocabulary. Fail closed on
 // a missing bank: a partial download must never become a new fixed plan.
-import {st as getTopicCatalog,at as readTopic,lt as questionsForTopic,Ot as frenchLegacy,bt as latinLegacy} from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=26de9916b0ce0101';
+import {st as getTopicCatalog,at as readTopic,lt as questionsForTopic,Ot as frenchLegacy,bt as latinLegacy} from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001';
 import {readVocabularyBanks} from './vocabulary-bank-read.js';
-import {selectDailyVocabulary} from './daily-vocab-20261003.js';
+import {selectDailyVocabulary} from './daily-vocab-20261003.js?runtime=3d252bedc0210001';
 import {year9DailyVocabulary} from './daily-vocab-y9-20261021.js';
 import {frenchY9PracticeVocab as FY9} from './french-y9-practice-vocab.js?ux=20261013-corrections2';
 // Bound read-only question loading; no partial plans on timeout.

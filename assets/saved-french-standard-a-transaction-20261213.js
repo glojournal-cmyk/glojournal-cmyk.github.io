@@ -1,12 +1,12 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 // Review-only transaction coordinator. Do not attach to a student route until
 // every legacy submission path participates in the same origin-wide barrier.
 // A successful commit changes only one dated task, not marks, XP or MP.
-import {prepareSavedFrenchStandardARepair,resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
-import {approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
+import {prepareSavedFrenchStandardARepair,resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
+import {approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
 import {checkSavedFrenchRepairEvidence} from './saved-french-standard-a-evidence-20261213.js';
-import {compareAndSwapFrenchVault} from './saved-french-standard-a-vault-20261213.js';
-import {currentDailyRecoveryReservations,withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {compareAndSwapFrenchVault} from './saved-french-standard-a-vault-20261213.js?runtime=3d252bedc0210001';
+import {currentDailyRecoveryReservations,withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 const stop=reason=>({eligible:false,reason});
 const signature=state=>JSON.stringify([state.today,state.daily,state.dailyLog?.[state.today],state.formalAttemptLog||[],state.recoveryTaskByDay?.[state.today],state.dailyCurriculumEvidenceByDay?.[state.today]]);
 export async function commitSavedFrenchStandardARepair({store,day,db,local,session,indexedDB,loadBank,locks,

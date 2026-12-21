@@ -1,7 +1,7 @@
 // Opt-in per-device automatic encrypted backups. No secrets ship in static code.
 // Browser-stored credentials are readable to scripts on this origin: protect the origin.
 import {encryptProgress,decryptProgress,uploadEncrypted,verifyUploadedBackup,readBackEncrypted} from './cloud-backup-client-20261022.js?v=20261206-protection';
-import {captureFullProgress,protectCheckpoint,verifyCheckpoint,startLocalProtection} from './permanent-progress-protection-20261206.js?v=2';
+import {captureFullProgress,protectCheckpoint,verifyCheckpoint,startLocalProtection} from './permanent-progress-protection-20261206.js?runtime=3d252bedc0210001';
 const DB='gloria-cloud-backup-device-v1', STORE='settings';
 const INTERVAL=24*60*60*1000, RETRY=30*60*1000;
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));

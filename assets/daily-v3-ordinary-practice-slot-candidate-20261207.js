@@ -1,9 +1,9 @@
 import * as recoveryClock from './recovery-policy.js';
 // Candidate only: extend immutable ordinary practice slots beyond Standard B.
 // No production route, planner, XP, MP or Mastery integration in this stage.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
 const approvedPracticeRecoveryTopics=Object.freeze([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9]);
-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
 const SPECS=Object.freeze({'y8-standard-a':{year:8,target:10},'year9-light':{year:9,target:15}});
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const stop=reason=>({eligible:false,reason});

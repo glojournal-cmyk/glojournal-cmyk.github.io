@@ -1,8 +1,8 @@
 import * as recoveryClock from './recovery-policy.js';
 // A new, explicitly separate assessment, never evidence of an old answer.
 // No calls to Daily/Recovery writers or reward functions.
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
-import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001';
+import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
 export const REASSESS_KEY='lux-french-separate-reassessment-v1';
 const topic='fr-y8-s01-quick-rules',clone=x=>JSON.parse(JSON.stringify(x));
 const fail=reason=>({ok:false,reason});

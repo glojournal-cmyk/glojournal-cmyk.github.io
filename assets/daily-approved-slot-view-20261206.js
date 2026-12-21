@@ -1,11 +1,11 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 import {questionDiagram} from './daily-question-diagram.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js';
-import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js';
-import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
-import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=3d252bedc0210001';
+import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
+import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;

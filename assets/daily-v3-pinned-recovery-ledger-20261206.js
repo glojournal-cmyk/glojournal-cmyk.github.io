@@ -1,13 +1,13 @@
-import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=3d252bedc0210001';
 import * as recoveryClock from './recovery-policy.js';
-import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 // Fixed-plan V3 Recovery ledger. Separate from legacy receipts and the
 // learner's main store. No XP/MP, no mutation of today's Daily or original row.
 // The production route must not open a quiz before prepare() succeeds.
-import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=3d252bedc0210001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
+import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001';
 export const V3_PINNED_RECOVERY_KEY='lux-v3-pinned-recovery-plans-v1';
 const manifest={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};

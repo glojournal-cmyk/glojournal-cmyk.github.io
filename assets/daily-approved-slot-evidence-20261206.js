@@ -1,7 +1,7 @@
 // Pure helpers for explicit, immutable Daily repetition allocations.
 // Not yet connected to the ordinary Daily planner, player or reward code.
 // Only the caller's trusted approved topic may supply questions.
-import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=26de9916b0ce0101';
+import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=3d252bedc0210001';
 const valid=x=>typeof x==='string'&&x.length>0;
 const base=x=>String(x||'').split('@')[0];
 const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;

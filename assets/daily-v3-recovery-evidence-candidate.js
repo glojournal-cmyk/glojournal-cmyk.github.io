@@ -1,11 +1,11 @@
 import * as recoveryClock from './recovery-policy.js';
-import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js';
-import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
-import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
+import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001';
+import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
 // stage transitions and replacement plans need separate policies.
-import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
+import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&
  Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(today,date)=>validDay(today)&&validDay(date)?

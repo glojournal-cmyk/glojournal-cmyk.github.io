@@ -1,7 +1,7 @@
 // Review-only compare-and-swap of a single untouched dated French card.
 // Never regenerate a day, overwrite a changed row, or write on a missing
 // vault. The caller still must hold a verified cross-tab submission barrier.
-import {resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
 const id='y8-standard-a',topic='fr-y8-s01-quick-rules';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function planFrenchVaultPatch({current,expected,proposal,day}={}){

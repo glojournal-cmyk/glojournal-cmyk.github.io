@@ -2,7 +2,10 @@
    Previous localStorage drafts are migrated only after the IndexedDB copy is verified. */
 (function(root){
  "use strict";
- if(root.LuxPracticeDrafts?.revision==="20261215-checkpoint-rc2")return;
+ const source=root.document?.currentScript?.src;
+ if(source&&new URL(source).searchParams.get('runtime')!=='3d252bedc0210001')
+  throw Error('Reload the current Scholar Garden version before opening saved practice.');
+ if(root.LuxPracticeDrafts?.revision==="20261221-checkpoint-rc3")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
@@ -183,7 +186,7 @@
  async function checkedEvidence(){
    if(!root.indexedDB)return [];
    // Compatibility API for callers with a saved practice session.
-   return (await import('./durable-study-evidence-20261018.js')).readCheckedEvidence();
+   return (await import('./durable-study-evidence-20261018.js?runtime=3d252bedc0210001')).readCheckedEvidence();
  }
  async function recoverPositions(){
    if(!root.indexedDB)return;
@@ -210,16 +213,21 @@
              if(prior.result){
                if(JSON.stringify(prior.result)!==JSON.stringify(attempt)){tx.abort();return}
              }else answers.add(attempt,id);
-             positions.put({key,draft:d,id},key);set(true);
+             positions.put({key,draft:d,id},key);set(d);
            }
+         }else if(advance&&req.result&&old.j===d.j&&!old.G&&!d.G&&
+             JSON.stringify(old.sessionLog)===JSON.stringify(d.sessionLog)&&
+             old.base[old.j]?.id===d.base[d.j]?.id){
+           // A retry after a committed advance must preserve the saved cursor.
+           set(old);
          }else if(advance&&old&&old.j===d.j-1&&old.G&&
              old.sessionLog.length===d.sessionLog.length){
-           positions.put({key,draft:d},key);set(true);
+           positions.put({key,draft:d},key);set(d);
          }else set(false);
        }
      });
-     if(result){checkpoints.set(key,d);tabSave(key,d);cache.set(key,d)}
-     return result;
+     if(result){checkpoints.set(key,result);tabSave(key,result);cache.set(key,result)}
+     return !!result;
    }catch{return false}
  }
  async function releasePosition(key){
@@ -458,7 +466,7 @@
    for(const [key,d] of checkpoints)if(valid(d))rows.set(key,d);
    return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
  }
- root.LuxPracticeDrafts={checkedEvidence,checkpoint,protectedDailyKey,revision:"20261215-checkpoint-rc2",key,read,save,clear,ready,entries,isReady:()=>loaded};
+ root.LuxPracticeDrafts={checkedEvidence,checkpoint,protectedDailyKey,revision:"20261221-checkpoint-rc3",key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});

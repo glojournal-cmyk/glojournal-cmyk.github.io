@@ -1,6 +1,6 @@
 // Science Standard B integration. No ordinary-practice fallback and no storage writes.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
+import {validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
 import {standardRotationContext,rankStandardGroups,STANDARD_REVISIT_DAYS} from './daily-v3-standard-rotation-20261205.js';
 
 export function scienceStandardGroups(entry,state,entries,quota=10,reserved=new Set()){

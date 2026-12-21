@@ -1,30 +1,30 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 import {dailyURL as higherMathsURL,includeEarnedMaths} from "./math-study/higher-daily-20261125.js";
-import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?v=20261026-bio-savefix2&modeguard=20261030-2&runtime=26de9916b0ce0101";
+import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?runtime=3d252bedc0210001";
 import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
-import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=26de9916b0ce0101";
+import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=3d252bedc0210001";
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
 import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
-import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js";
-import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101";
+import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001";
+import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
-import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1&runtime=26de9916b0ce0101";
-import {saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js";
+import "./daily-ledger-vault-20261023.js?runtime=3d252bedc0210001";
+import {saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001";
 import {recordRecoveryAnswer,canRecover,reconcileRecoveredTaskHistory,prepareUnopenedRecovery,UNOPENED_FALLBACK_TASKS,RECOVERY_IDS,matchesAssignedPracticeEvidence} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {applyRecoveryReceipts, saveRecoveryReceipt} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {curriculumRank,curriculumTopics,curriculumFrontier,curriculumAssignment,curriculumHref,creditCurriculumAttempt} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-20261018.js?v=20261023-mastery-count20-v1";
-import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=26de9916b0ce0101";
-import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1";
-import {dailyAcademicReservations} from "./recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101";
-import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=26de9916b0ce0101";
-import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js?runtime=26de9916b0ce0101";
-import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js?runtime=26de9916b0ce0101";
+import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=3d252bedc0210001";
+import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1&runtime=3d252bedc0210001";
+import {dailyAcademicReservations} from "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001";
+import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=3d252bedc0210001";
+import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001";
+import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js?runtime=3d252bedc0210001";
 import "./journey-navigation-20261004.js?v=20261024-latin-ipad-date2&ux=20261013-corrections2";
 import "./weekly-evidence-20261004.js?ux=20261013-corrections2";
 import {mistakeReviewTask,creditMistakeReview,retainMistakeReview} from "./mistake-review-plan-20261003.js?v=20261011-storage-qa1&ux=20261013-corrections2";
-import("/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101").catch(()=>{});
-export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=26de9916b0ce0101";
+import("/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001").catch(()=>{});
+export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=3d252bedc0210001";
 import {
   C as store,
   A as medicalOutfitCatalog,
@@ -40,7 +40,7 @@ import {
   Dt as frenchLegacyQuestions,
   Nt as biologyLegacyQuestions,
   st as getTopicCatalog,
-} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=26de9916b0ce0101";
+} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=3d252bedc0210001";
 
 // festival-xp-rewards-v2: Halloween free, nine paired XP rewards.
 // Migrate auto-granted Festival items without changing XP, study or mastery history.
@@ -4391,7 +4391,7 @@ if(typeof window!=="undefined"){
 mountDailyRecord();
 mountDailyRecordButton();
 
-if(typeof window!=="undefined")import("./daily-progress-save.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101").catch(console.error);
+if(typeof window!=="undefined")import("./daily-progress-save.js?runtime=3d252bedc0210001").catch(console.error);
 
 // Give every locked reward its concrete requirement, current evidence and remaining gap.
 export function rewardCountdown(condition,stats){

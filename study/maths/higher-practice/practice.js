@@ -1,6 +1,9 @@
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js';
+import {readMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
+import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='3d252bedc0210001')
+  throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
 
 function openPractice(reserved) {
   const prefix = 'lux-maths-higher-practice:';
@@ -125,36 +128,80 @@ async function openDaily() {
     panel.replaceChildren(active);
     active.hidden=false;
     progress.textContent='Question '+(score.submitted+1)+' of 10 · '+score.correct+' correct';
+    const saved=readPending(active);
+    if(saved){
+      pendingChoice={card:active,choice:saved.choice,onDisk:true};
+      for(const button of active.querySelectorAll('[data-choice]'))button.disabled=true;
+      progress.textContent='Original choice held. Retry saving the same answer to continue.';
+      retry.hidden=false;
+    }
   }
-  // Keep a failed submission's original choice in this page. The durable
-  // insert-only journal remains the sole source of credit; retries cannot
-  // select another answer or make a timeout count as a completed question.
-  let pendingChoice=null;
+  // This staged choice can be resumed after reload. Only the insert-only answer
+  // journal counts towards a score or completion, never this local draft.
+  const pendingKey=card=>'lux-maths-daily-pending-v1:'+day+':'+card.dataset.question;
+  function readPending(card){
+    try{
+      const value=JSON.parse(localStorage.getItem(pendingKey(card)));
+      return value&&[...card.querySelectorAll('[data-choice]')].some(b=>b.dataset.choice===value.choice)?value:null;
+    }catch{return null}
+  }
+  function stageChoice(card,choice){
+    try{
+      const prior=readPending(card);
+      if(prior)return {choice:prior.choice,onDisk:true};
+      const value=JSON.stringify({choice});
+      localStorage.setItem(pendingKey(card),value);
+      return {choice,onDisk:localStorage.getItem(pendingKey(card))===value};
+    }catch{return {choice,onDisk:false}}
+  }
+  function clearPending(card){
+    try{localStorage.removeItem(pendingKey(card))}catch{}
+  }
+  let pendingChoice=null,staging=false;
   const retry=document.createElement('button');
   retry.type='button';retry.textContent='Retry saving the same answer';retry.hidden=true;
   retry.style.marginBottom='1rem';progress.after(retry);
   async function submitChoice(event) {
     const button=event.currentTarget;
-    if (!active||!button||!active.contains(button)||busy||button.disabled||pendingChoice) return;
-    pendingChoice={card:active,choice:button.dataset.choice};
+    if (!active||!button||!active.contains(button)||busy||staging||button.disabled||pendingChoice) return;
+    const card=active,choice=button.dataset.choice;
+    staging=true;
+    try{
+      const staged=navigator.locks?.request
+        ?await acquireStudyLock(navigator.locks,pendingKey(card),lock=>lock?stageChoice(card,choice):null)
+        :stageChoice(card,choice);
+      if(!staged){
+        progress.textContent='Another page is saving this question. Keep the original question open.';
+        return;
+      }
+      pendingChoice={card,...staged};
+    }catch{
+      pendingChoice={card,choice,onDisk:false};
+    }finally{staging=false;}
     await savePendingChoice();
   }
   async function savePendingChoice(){
     if(busy||!pendingChoice||active!==pendingChoice.card)return;
     busy=true;retry.hidden=true;
-    const {card,choice}=pendingChoice,buttons=[...card.querySelectorAll('[data-choice]')];
+    const {card,choice,onDisk}=pendingChoice,buttons=[...card.querySelectorAll('[data-choice]')];
     buttons.forEach(b=>b.disabled=true);
     progress.textContent='Saving your answer…';
-    let reminder,timeout;
+    let reminder;
     try {
+      if(schoolDay()!==day)throw Error('This assignment is from a previous day. The saved choice was left in place.');
       const answer=dailyAnswer(day,card.dataset.question,choice);
       reminder=setTimeout(()=>{if(busy)progress.textContent='Storage is slow. Your original choice is held; no credit has been awarded yet.'},5000);
-      // The underlying save is insert-only. Even if it commits after the
-      // deadline, retrying the identical key and choice cannot replace it.
-      const first=await Promise.race([saveFirstMathsAnswer(answer),new Promise((_,reject)=>{
-        timeout=setTimeout(()=>reject(Error('Storage did not respond within 35 seconds.')),35000);
-      })]);
+      let first;
+      try{
+        first=await withSaveDeadline(saveFirstMathsAnswer(answer),8000,'Answer save confirmation timed out.');
+      }catch(error){
+        // A transaction may commit just as its acknowledgement deadline expires.
+        // Only an exact dated first-answer journal read can settle that case.
+        first=await withSaveDeadline(readFirstMathsAnswer(answer),2000).catch(()=>null);
+        if(!first)throw error;
+      }
       if (!dailyScore([first],day).choices.has(card.dataset.question)) throw Error('The saved answer could not be verified.');
+      clearPending(card);
       for(const b of buttons){
         b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);
         b.classList.toggle('correct',b.dataset.choice===card.dataset.correct);
@@ -168,9 +215,9 @@ async function openDaily() {
       pendingChoice=null;
       next.focus();
     } catch(e) {
-      progress.textContent='Your first choice is held on this page, but saving has not been verified. '+e.message;
+      progress.textContent=(onDisk?'Your first choice is held and can be retried after reopening. ':'Your first choice is held on this page. ')+'Saving has not been verified. '+e.message;
       retry.hidden=false;retry.focus();
-    } finally {clearTimeout(reminder);clearTimeout(timeout);busy=false;}
+    } finally {clearTimeout(reminder);busy=false;}
   }
   retry.addEventListener('click',()=>savePendingChoice());
   for(const card of cards) for(const button of card.querySelectorAll('[data-choice]')) {
@@ -185,8 +232,8 @@ function fail(error) {
 }
 
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=26de9916b0ce0101');
-  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=3d252bedc0210001');
+  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.

@@ -1,13 +1,13 @@
-import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js';
+import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 // Explicit ordinary Daily slot assignments. This stage recognises saved
 // Standard B allocations, including exact released Science payloads.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
-import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
-import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
-import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,reconcileOrdinaryPracticeCandidate,scoreOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateJournal} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
-import {resolveReviewSlotCandidate,scopedReviewSlotCandidate,reconcileReviewSlotCandidate,scoreReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
+import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001';
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001';
+import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
+import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,reconcileOrdinaryPracticeCandidate,scoreOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateJournal} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
+import {resolveReviewSlotCandidate,scopedReviewSlotCandidate,reconcileReviewSlotCandidate,scoreReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 const reviewId=id=>['weakness-review','due-review'].includes(id);
 const candidateId=id=>['y8-standard-a','year9-light'].includes(id);
 // The current planner still cannot issue these candidates. Only an explicit

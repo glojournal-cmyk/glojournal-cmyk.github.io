@@ -2,12 +2,12 @@
 // The app's memory is authoritative for today's work; the on-device persisted
 // store and independent IndexedDB journal can supply older dated evidence.
 // Missing dated records are labelled missing; no XP or completion is invented.
-import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js";
+import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js";
 import {assertFullProgressBackup,backupDailyPlanReady} from "./full-progress-backup-guard-20261023.js";
 import {includePetWalletBackup} from "./pet-wallet-backup-20261030.js";
-import {firstAnswerBackup,mergeProtectedIntoHistory,combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
+import {firstAnswerBackup,mergeProtectedIntoHistory,combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001';
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 const object=value=>value&&typeof value==="object"&&!Array.isArray(value);
 const dayValid=d=>DATE.test(String(d||""))&&

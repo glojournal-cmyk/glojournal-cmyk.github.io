@@ -1,5 +1,5 @@
 // Full recovery runs on a standalone page, never in a mounted student store.
-import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?v=2";
+import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?runtime=3d252bedc0210001";
 const MAIN="lux-scholar-garden-v1",SAFETY_DB="lux-private-progress-protection-v1",SAFETY_TABLE="snapshots";
 const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

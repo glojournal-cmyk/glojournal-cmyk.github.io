@@ -1,4 +1,4 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 // Gloria historical Daily reconciliation — one safe pass on settled iPad hydration.
 // Never import the main app again. No XP, Mastery or new answer creation.
 import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js";

@@ -1,7 +1,7 @@
 // Recover only original dated vocabulary evidence from existing local backup
 // snapshots. Never infer a year split from a saved aggregate or import a
 // complete old state over live progress. No writes in this helper.
-import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js';
+import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001';
 const key=e=>String(e.attemptId||[e.at,e.subject,e.questionId,e.dailyTaskId||'',e.recoveryFor||''].join(':'));
 export function restoreArchivedVocabProof({state,date,today,subject,pool,snapshots}={}){
  const input={state,date,today,subject,pool},before=evaluateV3VocabularyRecovery(input);

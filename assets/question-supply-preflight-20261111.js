@@ -2,7 +2,7 @@
  * Question IDs are ORIGINAL source IDs grouped by concept in the audited manifest.
  * It never writes progress, grades, XP/MP, Recovery records or task assignments.
  */
-import {year8SupplyGroups} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {year8SupplyGroups} from './academic-registry.js?runtime=3d252bedc0210001';
 
 const BASE=id=>String(id||'').split('@')[0];
 const SAFE_DAY=/^\d{4}-\d{2}-\d{2}$/;

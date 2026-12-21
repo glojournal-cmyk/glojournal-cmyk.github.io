@@ -1,10 +1,10 @@
-import {availablePracticeFamilies,academicPlanInput,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {availablePracticeFamilies,academicPlanInput,preservesDailyCapacity,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Fixed allocation for the non-pinned V3 practice tasks. Never treat an
 // enabled question or a capacity certificate as independent Academic QA.
-import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=26de9916b0ce0101';
-import {approvedPracticeRecoveryTopics,recoveryScope} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=3d252bedc0210001';
+import {approvedPracticeRecoveryTopics,recoveryScope} from './academic-registry.js?runtime=3d252bedc0210001';
 export {approvedPracticeRecoveryTopics};
 const fail=reason=>({eligible:false,reason,items:[]});
 const baseId=id=>String(id||'').split('@')[0];
@@ -17,7 +17,7 @@ const independent=e=>e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&e.s
 export function planV3PracticeRecovery(input={}){
  let prepared;
  try{prepared=academicPlanInput(input,'practice')}catch{return fail('practice-plan-reservation-unavailable')}
- const {state={},date,today,taskId,reservedItems=[]}=prepared;
+ const {state={},date,today,taskId,reservedItems=[],dailyDrafts=[]}=prepared;
  const original=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
  const {topics,recognitionHeld}=recoveryScope(date,today,original);
  if(recognitionHeld)return {...fail('recognition-not-mastery'),recognitionHeld};
@@ -64,6 +64,8 @@ export function planV3PracticeRecovery(input={}){
  const slots=allocateApprovedSlots(supply,required,{distinct:topic.recognitionOnly});
  if(!slots)return fail('insufficient-approved-concepts');
  const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated||usedConcepts.has(g.conceptId),presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
+ const available=candidates.filter(q=>!usedConcepts.has(q.conceptId));
+ if(!preservesDailyCapacity({state,today,topic,available,items,dailyDrafts}))return fail('daily-assignment-capacity-held');
  return {eligible:true,reason:slots.some(g=>g.repeated)?'approved-repetition':'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
   target:Number(task.target),originalCorrect:proof.originalCorrect,remainingCredit:missing,extraItems:requiredExtras(date),items,
   ...(proof.originalSlotVersion===1?{originalSlotVersion:1,originalAssignmentSignature:proof.originalAssignmentSignature}:{}),originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};

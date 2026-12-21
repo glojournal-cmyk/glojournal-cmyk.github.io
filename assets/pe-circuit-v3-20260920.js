@@ -1,7 +1,7 @@
 import{i as e,n as t,t as n}from"./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2";
-import{C as s,Qt as u,d as ok,g as bad,u as finishSound}from"./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=26de9916b0ce0101";
-import{t as Button}from"./button-CgT0JZ5s.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101";
-import{t as Card}from"./card-t5JqoXqT.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101";
+import{C as s,Qt as u,d as ok,g as bad,u as finishSound}from"./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001";
+import{t as Button}from"./button-CgT0JZ5s.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001";
+import{t as Card}from"./card-t5JqoXqT.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001";
 var R=e(t(),1),J=n();
 const meta={id:"pe-circuit",name:"Scholar Sprint 3.0",kicker:"PE · Active Arcade",blurb:"Eight iPad-first circuits with large controls, clear rules and a real difficulty curve.",levels:8};
 const C=[

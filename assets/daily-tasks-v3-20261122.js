@@ -1,13 +1,13 @@
-import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js';
+import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js';
+import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
-import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
-import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
-import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
-import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001';
+import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js?runtime=3d252bedc0210001';
+import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
+import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';

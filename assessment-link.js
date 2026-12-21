@@ -7,14 +7,14 @@
   const jobs=[
     ['/assets/biology-nov2-entry-20261017.js?v=1&ux=20261013-corrections2', eligible],
     ['/assets/phase7-voice-cheers-20261011.js?v=20261012-phase3&ux=20261013-corrections2', eligible],
-    ['/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
-    ['/assets/memory-stars-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001', eligible],
+    ['/assets/memory-stars-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001', eligible],
     ['/assets/daily-task-presentation-20261004.js?v=20261012-level10&ux=20261013-corrections2', eligible],
-    ['/assets/companion-experience-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/assets/companion-experience-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001', eligible],
     ['/assets/ipad-experience-20261004.js?v=20261008-accent1&ux=20261013-corrections2', always],
-    ['/assets/school-revision-home-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/assets/school-revision-home-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001', eligible],
     ['/pet/evolution-art-fix.js?v=20260927-evolution3&ux=20261013-corrections2', always],
-    ['/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', outsidePet]
+    ['/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001', outsidePet]
   ];
   const acquired=new Set(),running=new Set();
   const attempts=new Map();
@@ -103,7 +103,7 @@
   if (typeof window === 'undefined' || window.__luxPlayHallBootRequested) return;
   window.__luxPlayHallBootRequested = true;
   const boot = document.createElement('script');
-  boot.src = '/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101';
+  boot.src = '/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001';
   boot.defer = true;
   (document.head || document.documentElement).append(boot);
 })();

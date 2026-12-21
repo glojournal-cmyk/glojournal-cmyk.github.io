@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {publishProgress,publishRecovery} from '../assets/recovery-core.js'
 import {planV3PracticeRecovery,approvedPracticeRecoveryTopics} from '../assets/daily-v3-practice-recovery-plan-20261206.js'
 import {prepareV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY as key} from '../assets/daily-v3-practice-recovery-ledger-20261206.js'
-import {pendingPracticeSupply,currentDailyRecoveryReservations} from '../assets/recovery-cross-plan-reservations-20261206.js'
+import {dailyAcademicReservations,currentDailyRecoveryReservations,preservesDailyCapacity} from '../assets/recovery-cross-plan-reservations-20261206.js'
 const topic='fr-y8-s02-weather-activities-and-opinions'
 const approved=approvedPracticeRecoveryTopics.find(t=>t.topicId===topic)
 const day='2026-12-29',today='2026-12-30',id='y8-mastery-a'
@@ -38,17 +38,22 @@ test('Partial hold selects only unreserved authorised alternatives and keeps exp
  assert.equal(new Set(plan.items.map(q=>q.slotId)).size,25)
  assert(plan.items.every(q=>items.slice(3).some(i=>i.questionId===q.questionId&&i.conceptId===q.conceptId)))
 })
-test('Daily protects missing French practice before allocating a new language split',()=>{
+test('Unopened French Recovery does not reserve the topic before an allocation exists',()=>{
  const x=input(),date='2026-12-10',topicId='fr-y8-s12-ks3-extension-irregular-verbs'
  const row=record(date,'weakness-review',topicId)
  Object.assign(row.tasks[0],{target:10,href:row.tasks[0].href.replace('mode=mastery','mode=weak')})
  const state={dailyLog:{[date]:row}},base=currentDailyRecoveryReservations(x.storage,'2026-12-13','academic')
- const held=pendingPracticeSupply(state,'2026-12-13',base)
- const groups=approvedPracticeRecoveryTopics.find(t=>t.topicId===topicId).concepts
- assert.equal(groups.length,5)
- assert(groups.every(g=>held.concepts.has(g.conceptId)&&g.ids.every(id=>held.ids.has(id))))
- assert.equal(base.ids.size,0)
- assert(!pendingPracticeSupply(state,'2026-12-14',base).topics.has(topicId))
+ const held=dailyAcademicReservations(x.storage,'2026-12-13',state,'languages-standard')
+ assert.deepEqual(held,base)
+ assert.equal(held.ids.size,0)
+ assert(!held.topics.has(topicId))
+})
+test('A new Recovery plan leaves enough approved families for issued adaptive Daily',()=>{
+ const topicRecord={topicId:topic,subject:'french',year:8,concepts:approved.concepts};
+ const task={...record(today,'y8-mastery-b').tasks[0],target:5,progress:2};
+ const options={today,state:{daily:[task]},topic:topicRecord,available:items.slice(0,4)};
+ assert.equal(preservesDailyCapacity({...options,items:items.slice(0,1)}),true);
+ assert.equal(preservesDailyCapacity({...options,items:items.slice(0,2)}),false);
 })
 test('Daily and Recovery share the same publisher and refuse an interleaved answer or assignment',()=>{
  assert.equal(publishRecovery,publishProgress)

@@ -1,11 +1,11 @@
-import {supportsRecovery} from './academic-registry.js?runtime=26de9916b0ce0101';
-import {submitRecovery} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {supportsRecovery} from './academic-registry.js?runtime=3d252bedc0210001';
+import {submitRecovery} from './recovery-core.js?runtime=3d252bedc0210001';
 // Dedicated mark bridge: use the actual loaded bank, normal production
 // marker, atomic first-mark writer and the existing durable formal journal.
 // No general XP, Mastery MP, ordinary Daily bump or repair-variant credit.
-import {pinnedV3RecoverySession,dynamicRecoveryInput} from './daily-v3-pinned-recovery-route-20261206.js?runtime=26de9916b0ce0101';
-import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
-import {scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
+import {pinnedV3RecoverySession,dynamicRecoveryInput} from './daily-v3-pinned-recovery-route-20261206.js?runtime=3d252bedc0210001';
+import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
+import {scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
 const fail=reason=>({saved:false,reason});
 export async function submitPinnedV3Recovery({store,storage,date,today,taskId,subject,search,questions,questionId,slotId,answer,now,
  markQuestion,saveFirstAnswer,mergeEvidence,pendingReviews}={}){

@@ -1,13 +1,17 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 // Durable receipts for fully answered, locked Daily practice sessions.
 // This does not award XP or claim wrong answers were correct. The source quiz
 // supplies individual marked outcomes; only the exact saved assignment can use them.
-import {reconcileDailySession,verifiedQuizSlots} from './daily-session-credit-20261021.js?v=20261026-bio-savefix1&modeguard=20261030-2&runtime=26de9916b0ce0101';
+import {reconcileDailySession,verifiedQuizSlots} from './daily-session-credit-20261021.js?v=20261026-bio-savefix1&modeguard=20261030-2&runtime=3d252bedc0210001';
+const moduleUrl=new URL(import.meta.url);
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='3d252bedc0210001')
+ throw Error('Reload the current Scholar Garden version before opening Daily receipts.');
 const DB='lux-daily-completed-sessions-v1',TABLE='receipts';
 const FALLBACK='lux-daily-completed-sessions-safe-v1';
 const supported=new Set(['latin-standard','y8-standard-a','y8-standard-b',
   'y8-mastery-a','y8-mastery-b','y8-mastery-topup-a','y8-mastery-topup-b',
   'weakness-review','due-review','year9-light']);
+export const supportsCompletedDailyReceipt=taskId=>supported.has(taskId);
 const validDay=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'') &&
   !Number.isNaN(Date.parse(d+'T12:00:00Z'));
 const key=r=>[r.day,r.taskId,r.subject,r.topicId,r.mode,r.target].join('|');
@@ -64,10 +68,12 @@ function readFallback(){
 }
 function writeFallback(receipt){
   try{
-    const found=readFallback().filter(r=>r.key!==receipt.key);
-    found.push(receipt);
-    localStorage.setItem(FALLBACK,JSON.stringify(found.slice(-45)));
-    return true;
+    const saved=readFallback();
+    const found=saved.filter(r=>r.key!==receipt.key);
+    found.push(mergeReceipts(saved.find(r=>r.key===receipt.key),receipt));
+    const serialized=JSON.stringify(found.slice(-45));
+    localStorage.setItem(FALLBACK,serialized);
+    return localStorage.getItem(FALLBACK)===serialized;
   }catch{return false}
 }
 async function put(receipt){
@@ -76,8 +82,9 @@ async function put(receipt){
   return boundedIDB(new Promise(resolve=>{
     try{
       const tx=db.transaction(TABLE,'readwrite');
-      const request=tx.objectStore(TABLE).put(receipt);
-      request.onerror=()=>resolve(false);
+      const table=tx.objectStore(TABLE);
+      const request=table.get(receipt.key);
+      request.onsuccess=()=>table.put(mergeReceipts(request.result,receipt));
       tx.oncomplete=()=>{db.close();resolve(true)};
       tx.onerror=()=>{db.close();resolve(false)};
       tx.onabort=()=>{db.close();resolve(false)};
@@ -213,12 +220,14 @@ export async function saveCompletedDailyReceipt(state,source){
   if(marked<eligible.length)return false;
   // Save only the actually marked answers; never promote a partial 10/15
   // quiz to completion or turn an incorrect answer into a correct one.
-  const previous=[...readFallback(),...(await all())].filter(row=>valid(row)&&
-    row.key===receipt.key).sort((a,b)=>(Number(b.at)||0)-(Number(a.at)||0))[0];
-  const combined=mergeReceipts(previous,receipt);
-  const fallback=writeFallback(combined);
-  const persisted=await put(combined);
-  return persisted||fallback;
+  const fallback=writeFallback(receipt);
+  if(fallback){
+    // The verified fallback is sufficient. The IDB mirror merges within its
+    // own write transaction and can finish without blocking the pupil.
+    void put(receipt);
+    return true;
+  }
+  return put(receipt);
 }
 
 /** Trusted persisted outcome for one dated locked assignment. Used only to

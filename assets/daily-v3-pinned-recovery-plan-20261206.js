@@ -1,11 +1,11 @@
-import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {academicPlanInput,preservesDailyCapacity} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=26de9916b0ce0101';
+import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=3d252bedc0210001';
 const MANIFEST={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const baseId=id=>String(id||'').split('@')[0];
@@ -19,7 +19,7 @@ export const V3_RECOVERY_EXTRA_ITEMS=5;
 export function planPinnedV3Recovery(input={}){
  let prepared;
  try{prepared=academicPlanInput(input,'pinned')}catch{return stop('plan-reservation-unavailable')}
- const {state={},date,today,taskId,reservedItems=[]}=prepared;
+ const {state={},date,today,taskId,dailyDrafts=[]}=prepared;
  const proof=evaluateV3PinnedRecovery({state,date,today,taskId,manifest:MANIFEST});
  if(!proof.eligible)return stop(proof.reason);
  if(proof.recoveryCorrect!==0)return stop('existing-recovery-requires-saved-plan');
@@ -67,7 +67,7 @@ export function planPinnedV3Recovery(input={}){
    return {questionId:id,conceptId:group.conceptId,subject:part.subject,year:part.year,topicId:part.topicId,attempts:reserved?100000:priority.get(id)??0};
   });
   if(!pool.length)return stop('insufficient-approved-credit-supply');
-  pools.push({part,correct,needed,pool});
+  pools.push({part,correct,needed,pool,entry});
  }
  if(pools.reduce((sum,p)=>sum+p.correct,0)!==proof.originalCorrect)return stop('historical-evidence-mismatch');
  const chosen=[];
@@ -84,6 +84,10 @@ export function planPinnedV3Recovery(input={}){
  for(let i=0;i<requiredExtras(date);i++){
   const choices=pools.map((_,j)=>pools[(i+j)%pools.length]).filter(p=>p.pool.length);
   if(!choices.some(p=>take(p,'extra-practice')))return stop('insufficient-approved-concepts');
+ }
+ for(const p of pools){
+  if(!preservesDailyCapacity({state,today,topic:p.entry,available:p.pool.filter(q=>q.attempts<100000),items,dailyDrafts}))
+   return stop('daily-assignment-capacity-held');
  }
  return {eligible:true,reason:'allocation-only',date,today,taskId,originalCorrect:proof.originalCorrect,
    remainingCredit:10-proof.originalCorrect,extraItems:requiredExtras(date),

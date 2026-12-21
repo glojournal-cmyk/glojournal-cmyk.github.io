@@ -1,8 +1,8 @@
-import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
+import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
 // Isolated Year 9 ordinary review candidate. Never imports or alters Mastery state.
 // Year 8 Day 2/7 and legacy review remain on their original path.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
-import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
+import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
 const modes=Object.freeze({'weakness-review':'weak','due-review':'due'});
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const stop=reason=>({eligible:false,reason});

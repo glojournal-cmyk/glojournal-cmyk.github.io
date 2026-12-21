@@ -1,15 +1,15 @@
-import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {backupPreview} from "./progress-backup-preview-20261004.js?ux=20261013-corrections2";
 import {readBackup,putBackup,migrateOldBackups,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY} from "./backup-vault-20261011.js";
-import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=26de9916b0ce0101";
+import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001";
 import { assertFullProgressBackup,backupDailyPlanReady } from "./full-progress-backup-guard-20261023.js";
-import {prepareLatest30DayExport} from "./latest-30-day-export-20261023.js?v=1";
+import {prepareLatest30DayExport} from "./latest-30-day-export-20261023.js?runtime=3d252bedc0210001";
 import {assessImport,mergeImportProgress} from "./backup-import-safety-20261023.js";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import {requestJsonDownload,nextAutoBackupDelay,verifiedDailyDone} from "./backup-download-reliable-20261023.js";
 
-import {readProtectedFirstAnswers,restoreProtectedFirstAnswers} from "./durable-study-evidence-20261018.js";
-import {readFirstAnswerBackup,firstAnswerBackup,combineProtectedFirstAnswers,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js";
+import {readProtectedFirstAnswers,restoreProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001";
+import {readFirstAnswerBackup,firstAnswerBackup,combineProtectedFirstAnswers,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001";
 const SNAPSHOT_KEY = "lux-daily-manual-backup-v1";
 const AUTO_KEY = "lux-progress-auto-v1";
 const BEFORE_RESTORE_KEY = "lux-progress-before-restore-v1";

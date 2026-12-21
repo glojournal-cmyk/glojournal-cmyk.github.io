@@ -1,7 +1,10 @@
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001';
+const moduleUrl=new URL(import.meta.url);
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='3d252bedc0210001')
+ throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
@@ -41,11 +44,11 @@ function fallbackSave(entry){
   return localStorage.getItem(FALLBACK)===serialized;
  }catch{return false}
 }
-function deadline(work,ms=3500){
+export function withSaveDeadline(work,ms=3500,message="IndexedDB answer journal timeout"){
  return new Promise((resolve,reject)=>{
   let settled=false;
   const timer=setTimeout(()=>{
-   if(!settled){settled=true;reject(Error("IndexedDB answer journal timeout"));}
+   if(!settled){settled=true;reject(Error(message));}
   },ms);
   Promise.resolve(work).then(
    value=>{if(!settled){settled=true;clearTimeout(timer);resolve(value)}},
@@ -53,6 +56,7 @@ function deadline(work,ms=3500){
   );
  });
 }
+const deadline=withSaveDeadline;
 // WebKit can leave an open request pending after the app resumes. Retire
 // that request and open a new connection without replacing the database.
 function open(){
@@ -146,7 +150,7 @@ export async function hasDatedAnswerTrace(date){
 // A suspended page can keep its IndexedDB connection stalled. A dedicated
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry){
- const worker=new Worker(new URL('./first-answer-worker-20261212.js',import.meta.url),{type:'module'});
+ const worker=new Worker(new URL('./first-answer-worker-20261212.js?runtime=3d252bedc0210001',import.meta.url),{type:'module'});
  const result=new Promise((resolve,reject)=>{
    worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.value);
    worker.onerror=()=>reject(Error('Answer journal worker unavailable'));
@@ -295,6 +299,16 @@ export async function saveFirstMathsAnswer(answer){
  const attemptId=['maths-daily',answer.day,answer.questionId].join(':');
  const entry={...answer,attemptId,id:attemptId};
  return insertFirstAnswer(entry);
+}
+
+export async function readFirstMathsAnswer(answer){
+ const id=['maths-daily',answer.day,answer.questionId].join(':');
+ const db=await open();
+ return deadline(new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).get(id);
+   tx.oncomplete=()=>resolve(request.result||null);
+   tx.onerror=tx.onabort=()=>reject(tx.error||Error('Maths first answer could not be read back'));
+ }),1800);
 }
 
 

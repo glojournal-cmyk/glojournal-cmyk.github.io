@@ -1,36 +1,37 @@
-import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
-import {publishRecovery} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
+import {publishRecovery} from './recovery-core.js?runtime=3d252bedc0210001';
 import * as recoveryClock from './recovery-policy.js';
-import {withV3RecoveryWriteLock,currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
-import {historicalV3Trace,unopenedV3ReplacementStatus,createUnopenedV3Replacement} from './daily-v3-unopened-replacement-20261207.js?runtime=26de9916b0ce0101';
-import {insertUnopenedV3Replacement} from './daily-ledger-vault-20261023.js?v=20261025-scorefix1&runtime=26de9916b0ce0101';
+import {withV3RecoveryWriteLock,currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {historicalV3Trace,unopenedV3ReplacementStatus,createUnopenedV3Replacement} from './daily-v3-unopened-replacement-20261207.js?runtime=3d252bedc0210001';
+import {insertUnopenedV3Replacement} from './daily-ledger-vault-20261023.js?runtime=3d252bedc0210001';
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
-import {hasDatedAnswerTrace,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js';
+import {hasDatedAnswerTrace,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
 import {hasDatedBackupTrace} from './backup-vault-20261011.js';
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
-import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=26de9916b0ce0101";
-import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=26de9916b0ce0101';
+import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001";
+import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=3d252bedc0210001';
 import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
-import {readMarkedAnswers} from "./durable-study-evidence-20261018.js";
+import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js";
-import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
-import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js?runtime=26de9916b0ce0101';
-import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
-import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory,retryV3VocabPlanWrite} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
-import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=26de9916b0ce0101';
-import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
-import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
-import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js?runtime=26de9916b0ce0101';
-import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-reassessment-20261213.js?runtime=26de9916b0ce0101';
-const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&modeguard=20261030-2&dailyfix=20261103a&y8xc=20261207b&touchSubmit=20261213-next1&runtime=26de9916b0ce0101')).markPinnedRecoveryQuestion;
+import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
+import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js?runtime=3d252bedc0210001';
+import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=3d252bedc0210001';
+import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory,retryV3VocabPlanWrite} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
+import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=3d252bedc0210001';
+import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
+import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001';
+import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js?runtime=3d252bedc0210001';
+import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-reassessment-20261213.js?runtime=3d252bedc0210001';
+const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?runtime=3d252bedc0210001')).markPinnedRecoveryQuestion;
 const offerFrenchReassessment=(item,date,task,load)=>addFrenchReassessment(item,{date,task,getState:()=>store.getState(),today:todayKey,load,loadMarker:loadReassessmentMarker,withLock:withV3RecoveryWriteLock,storage:localStorage});
 
-import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=26de9916b0ce0101';
+import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=3d252bedc0210001';
 const recoveryHoldMessage=reason=>({
  'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
  'insufficient-approved-concepts':'No unreserved approved questions for this assignment. Progress is kept. Recheck availability or ask a parent about outage relief.',
+ 'daily-assignment-capacity-held':'This Recovery would use questions needed for an active Daily assignment. Both assignments and saved answers are kept.',
  'conflicting-recovery-reservation':'Another assignment holds these questions. Your first answers are kept. Recheck before continuing.',
  'insufficient-approved-credit-supply':'This topic has no approved question left for the original target.',
  'insufficient-five-extra-vocab':'There is no approved vocabulary left to repeat for the five extra words.',
@@ -519,7 +520,7 @@ function mount(){
          start.addEventListener('click',async()=>{
            if(start.disabled)return;start.disabled=true;
            try{
-             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js');
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?runtime=3d252bedc0210001');
              const archived=await readMarkedAnswers(),current=store.getState();
              const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
              const history=reconcileMathsRecoveryHistory({state,today:todayKey(),storage:localStorage});
@@ -538,8 +539,8 @@ function mount(){
            if(start.disabled)return;
            start.disabled=true;status.textContent='Checking saved vocabulary and loading learned words…';
            try{
-             const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js?runtime=26de9916b0ce0101');
-             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js');
+             const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js?runtime=3d252bedc0210001');
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?runtime=3d252bedc0210001');
              const pool=await loadV3VocabRecoveryPool(subject,date);
              const draftStore=globalThis.LuxPracticeDrafts;
              await draftStore?.ready();
@@ -554,7 +555,7 @@ function mount(){
              let prepared=await prepare();
              if(!prepared.eligible&&prepared.reason==='historical-evidence-mismatch'){
                status.textContent='Checking existing local backups for the original marked words…';
-               const {restoreArchivedVocabProof}=await import('./v3-vocab-recovery-archive-proof-20261213.js');
+               const {restoreArchivedVocabProof}=await import('./v3-vocab-recovery-archive-proof-20261213.js?runtime=3d252bedc0210001');
                let timer,snapshots;
                try{
                  snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})]);
@@ -641,7 +642,7 @@ function mount(){
                restore.addEventListener('click',async()=>{
                  if(restore.disabled)return;restore.disabled=true;
                  try{
-                   const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js');
+                   const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?runtime=3d252bedc0210001');
                    const archived=await readMarkedAnswers(),current=store.getState();
                    const journal=mergeMarkedEvidence(current.formalAttemptLog,archived);
                    let fresh=store.getState();
@@ -652,7 +653,7 @@ function mount(){
                    let recoveredJournal=journal;
                    if(!verified.eligible&&dynamic&&task.id==='weakness-review'&&task.assignedTopic==='fr-y8-s01-quick-rules'&&['historical-evidence-mismatch','historical-concept-mismatch'].includes(verified.reason)){
                      status.textContent='Checking original marks in existing local backups…';
-                     const {restoreArchivedQuickRulesProof}=await import('./v3-quick-rules-archive-proof-20261213.js?runtime=26de9916b0ce0101');
+                     const {restoreArchivedQuickRulesProof}=await import('./v3-quick-rules-archive-proof-20261213.js?runtime=3d252bedc0210001');
                      let timer,snapshots;
                      try{snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
                      catch{}finally{clearTimeout(timer)}
