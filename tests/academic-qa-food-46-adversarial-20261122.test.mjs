@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ const base=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const science=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  .toLowerCase().replace(/[^a-z0-9 ']/g,'').replace(/\s+/g,' ').trim();
 const exact=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ');
-const B=new Function('a','d','x',script.slice(from,to)+';return B;')(science,base,exact);
+const B=new Function('reviewedMark','reviewedBiologyPointMark','a','d','x',script.slice(from,to)+';return B;')(reviewedMark,reviewedBiologyPointMark,science,base,exact);
 const byId=new Map(bank.questions.map(q=>[q.id,q]));
 
 const invalidStatements=[

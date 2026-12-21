@@ -38,7 +38,7 @@ test('Finish receipt counts distinct correct original-topic answers only after r
  assert.deepEqual(applyRecoveryReceipts(complete),complete);
 }));
 test('Finish receipt refuses absent assignment, wrong subject/year, expired day and V3',()=>receiptFixture(()=>{
- for(const other of [{assignment:null},{subject:'chemistry'},{year:9},{today:'2026-12-07'},{today:missed},{assignment:{...bioTask,dailyV3:true}},{assignment:{...bioTask,id:'y8-standard-b'}}]){
+ for(const other of [{assignment:null},{subject:'chemistry'},{year:9},{today:'2026-12-08'},{today:missed},{assignment:{...bioTask,dailyV3:true}},{assignment:{...bioTask,id:'y8-standard-b'}}]){
   assert.equal(finish([answer('q1')],other),false);
  }
  assert.deepEqual(listRecoveryReceipts(),[]);
@@ -90,7 +90,7 @@ test('V3 candidate enforces language split, dates, QA and historical evidence',(
  assert.equal(f.run().recoveryCorrect,5);assert.equal(f.run().complete,false);
  f.state.formalAttemptLog.push(...Array.from({length:5},(_,i)=>f.e(i+5)));
  assert.equal(f.run().complete,true);
- assert.equal(f.run({today:'2026-12-09'}).eligible,false);
+ assert.equal(f.run({today:'2026-12-10'}).eligible,false);
  f.task.progress=1;assert.equal(f.run().reason,'historical-evidence-mismatch');f.task.progress=0;
  f.manifest.languageGrammar.latin[0].taughtVerified=false;assert.equal(f.run().reason,'unapproved-topic');
 });
@@ -137,7 +137,7 @@ test('V3 vocabulary requires original split evidence and verified pool',()=>{
  f.state.dailyVocabByDay={[v3Date]:{latin:{splitConcepts:{[f.pool[0].concept]:true}}}};
  assert.equal(f.run().originalCorrect,1);
  assert.equal(f.run({pool:[]}).reason,'missing-verified-pool');
- assert.equal(f.run({today:'2026-12-09'}).eligible,false);
+ assert.equal(f.run({today:'2026-12-10'}).eligible,false);
  f.task.supplyBlocked=true;assert.equal(f.run().eligible,false);
 });
 
@@ -201,7 +201,7 @@ test('V3 practice blocks missing QA, shortage, missing original evidence and inv
  assert.equal(f.run().reason,'insufficient-approved-concepts');
  const g=practiceRecoveryFixture();g.task.progress=2;assert.equal(g.run().reason,'historical-evidence-mismatch');g.task.progress=0;
  g.task.href=g.task.href.replace('locked=1','locked=0');assert.equal(g.run().reason,'invalid-original-route');
- assert.equal(g.run({today:'2026-12-09'}).eligible,false);
+ assert.equal(g.run({today:'2026-12-10'}).eligible,false);
 });
 test('Year 8 review candidates exclude historical retention stages and do not borrow Year9 scorer',()=>{
  for(const id of ['weakness-review','due-review']){
@@ -249,7 +249,7 @@ test('Maths Recovery rejects fake grading, changed release keys and blocked task
 test('Maths Recovery preserves first wrong answer even if journal order changes and prevents cross-date credit',()=>{
  const f=mathsRecoveryFixture();
  f.state.formalAttemptLog=[f.event(0,{at:v3Today+'T13:00:00Z'}),f.event(0,{wrong:true}),f.event(1),f.event(1,{recoveryFor:null}),f.event(2,{day:'2026-12-09',at:'2026-12-09T12:00:00Z'}),f.event(3)];
- const out=f.run();assert.equal(out.submitted,2);assert.equal(out.correct,1);assert.equal(f.run({today:'2026-12-09'}).eligible,false);
+ const out=f.run();assert.equal(out.submitted,2);assert.equal(out.correct,1);assert.equal(f.run({today:'2026-12-10'}).eligible,false);
 });
 
 
@@ -360,7 +360,7 @@ test('fixed Recovery ledger rejects cross-date, wrong-topic, replay, hints, conf
   f.event(q[7],{day:'2026-12-09',at:'2026-12-09T12:00:00Z'})
  ];
  const score=f.score();assert.equal(score.recoveryCorrect,1);assert.equal(score.complete,false);
- assert.equal(f.score({today:'2026-12-09'}).eligible,false);
+ assert.equal(f.score({today:'2026-12-10'}).eligible,false);
 });
 test('fixed Recovery ledger refuses corrupted or unavailable saves without touching the main learner record',()=>{
  const f=fixedRecoveryFixture();const before=JSON.stringify(f.state);
@@ -395,7 +395,7 @@ test('pinned V3 reconciliation commits only fully evidenced original-date comple
 });
 test('archive reconciliation does not accept new work after expiry or malformed stored items',()=>{
  const f=fixedRecoveryFixture(),out=f.prepare();assert.equal(out.eligible,true);
- f.state.formalAttemptLog=out.record.allocation.items.map(q=>f.event(q,{day:'2026-12-09',at:'2026-12-09T12:00:00Z'}));
+ f.state.formalAttemptLog=out.record.allocation.items.map(q=>f.event(q,{day:'2026-12-10',at:'2026-12-10T12:00:00Z'}));
  assert.equal(reconcilePinnedV3RecoveryHistory({state:f.state,today:'2026-12-10',storage:f.storage}),f.state.dailyLog);
  const data=JSON.parse(f.data.get(V3_PINNED_RECOVERY_KEY));data[f.date+'|'+f.task.id].allocation.items[0]=null;
  f.data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify(data));
@@ -525,7 +525,7 @@ test('fixed vocabulary Recovery rejects first-wrong replay, reverse variants, wr
   f.event(q[4]),f.event(q[4]),f.event(q[0],{questionId:f.pool.at(-1).questionId}),
   f.event(q[5],{topicId:'unapproved'}),f.event(q[6],{day:'2026-12-09',at:'2026-12-09T12:00:00Z'})];
  assert.equal(f.score().progress,1);assert.equal(f.score().complete,false);
- assert.equal(f.score({today:'2026-12-09'}).eligible,false);
+ assert.equal(f.score({today:'2026-12-10'}).eligible,false);
 });
 test('fixed vocabulary Recovery fails closed on quota shortage and storage failure, reserves other dates',()=>{
  const f=fixedVocabFixture('latin');
@@ -730,7 +730,7 @@ test('Maths fixed recovery blocks corrupted storage, forged extra keys, cross-da
  const first=f.releasedAssignment[0],event=mathsRecoveryAnswer(f.input,first[0],first[1],v3Today+'T10:00:00Z');
  f.state.formalAttemptLog=[event,{...event,recoveryFor:null,attemptId:'maths-daily:'+v3Today+':'+first[0]}];
  assert.equal(f.score().correct,0);assert.ok(f.score().blockedQuestionIds.includes(first[0]));
- assert.equal(f.score({today:'2026-12-09'}).eligible,false);
+ assert.equal(f.score({today:'2026-12-10'}).eligible,false);
  const data=JSON.parse(f.data.get(MATHS_RECOVERY_KEY));data[v3Date].extra[0].key='Z';
  f.data.set(MATHS_RECOVERY_KEY,JSON.stringify(data));assert.equal(f.score().eligible,false);
 });
@@ -987,7 +987,7 @@ test('fresh Daily Vocabulary excludes all directions of an active Recovery lexic
  assert.equal(selected.filter(q=>q._dailyYear9).length,10);
  assert.equal(selected.filter(q=>q._dailyYear8).length,20);
  assert.deepEqual(selectDailyVocabulary({...args,evidencePoolOnly:true,recoveryReservations:holds}),pool);
- assert.equal(currentDailyRecoveryReservations(storage,'2026-12-09').vocab.size,0);
+ assert.equal(currentDailyRecoveryReservations(storage,'2026-12-10').vocab.size,0);
  assert.equal(selectDailyVocabulary({...args,recoveryReservations:currentDailyRecoveryReservations({getItem:()=>'{bad'},today)}).length,0);
 });
 
@@ -1173,3 +1173,35 @@ test('shared Recovery write lock fails closed when busy or unsupported and relea
  assert.equal((await withV3RecoveryWriteLock(()=>({eligible:true}),locks)).eligible,true);
  assert.equal(entered,2);
 });
+
+import {approve as approveOutage} from '../assets/recovery-policy.js';
+test('outage approval preserves existing first answers and waives extras only, including new plans',()=>receiptFixture(()=>{
+ const previous=fixedMathsRecoveryFixture();
+ previous.task.progress=4;
+ previous.state.formalAttemptLog=Array.from({length:5},(_,i)=>previous.event(i,{original:true,wrong:i===0}));
+ const saved=previous.prepare().record;
+ const before=JSON.stringify(previous.state);
+ assert.equal(saved.extra.length,5);
+ approveOutage(v3Date,'extend',Date.parse(v3Today+'T10:00:00Z'));
+ assert.deepEqual(previous.prepare().record,saved);
+ assert.equal(previous.score().remainingItems.length,5);
+ assert.equal(JSON.stringify(previous.state),before);
+ const fresh=fixedMathsRecoveryFixture().prepare();
+ assert.equal(fresh.eligible,true,fresh.reason);assert.equal(fresh.record.extra.length,0);
+ for(const language of ['latin','french']){
+  const f=fixedVocabFixture(language),made=f.prepare();
+  assert.equal(made.eligible,true,made.reason);
+  assert.equal(made.record.items.length,30);
+  assert.equal(f.score().complete,false);
+  assert.deepEqual(f.prepare().record,made.record);
+ }
+ for(const split of [true,false]){
+  const p=pinnedRecoveryPlanFixture(split).run();
+  assert.equal(p.eligible,true,p.reason);assert.equal(p.items.length,10);
+ }
+ const f=realPracticeRecoveryFixture('y8-standard-a','la-y8-perfect-cues','standard');
+ const p=f.prepare();assert.equal(p.eligible,true,p.reason);
+ assert.equal(p.record.allocation.items.length,10);
+ assert.equal(f.score().complete,false);
+ assert.equal(f.state.xp,100);assert.equal(f.state.mp,20);
+}));

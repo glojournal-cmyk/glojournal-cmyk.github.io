@@ -1,3 +1,5 @@
+import {publishProgress} from '../assets/recovery-core.js';
+const compileWithProgress=(...args)=>new Function('publishProgress',...args).bind(null,publishProgress);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -142,7 +144,7 @@ test('Home hydration does not recreate fourteen Daily tasks or remove verified e
  // visible to the writer; current date must still preserve just ten slots.
  const merge=(old,row)=>({...old,...row,tasks:[
    ...(old?.tasks||[]),...row.tasks.filter(t=>!(old?.tasks||[]).some(x=>x.id===t.id))]});
- const write=new Function('mergeDailyRecordRow','todayKey','store',
+ const write=compileWithProgress('mergeDailyRecordRow','todayKey','store',
    code.slice(first,last)+';return writeDailyLog;')(merge,()=>today,{subscribe:()=>{}});
  const canonical=['latin-vocab','french-vocab','latin-standard','y8-standard-a',
    'y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light']
@@ -164,7 +166,7 @@ test('Home hydration does not recreate fourteen Daily tasks or remove verified e
 test('historical Nov 3 cleanup works safely after midnight without altering XP or other days',()=>{
  const code=fs.readFileSync('assets/index-BLVOhKhN.js','utf8');
  const start=code.indexOf('function compactDailyTasks('),end=code.indexOf('function sealDailyLog(',start);
- const fn=new Function('mergeDailyRecordRow','todayKey','store',
+ const fn=compileWithProgress('mergeDailyRecordRow','todayKey','store',
    code.slice(start,end)+';return archiveNov3ZeroCreditLegacyHistory;')((a,b)=>b,()=> '2026-11-04',{subscribe:()=>{}});
  const canonical=['latin-vocab','french-vocab','latin-standard','y8-standard-a','y8-standard-b',
    'y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light']
@@ -459,7 +461,7 @@ test('11 Nov 4 and later 10-task History resists asynchronous legacy shell reins
  const first=code.indexOf('function compactDailyTasks('),last=code.indexOf('function sealDailyLog(',first);
  const callbacks=[],writes=[];
  const store={subscribe:fn=>{callbacks.push(fn)},setState:patch=>{writes.push(patch)}};
- const api=new Function('mergeDailyRecordRow','todayKey','store',
+ const api=compileWithProgress('mergeDailyRecordRow','todayKey','store',
   code.slice(first,last)+';return {archiveZeroCreditLegacyDailyV2History,preventLateLegacyDailyV2Rows,writeDailyLog};')(
     (old,row)=>({...old,...row,tasks:[...(old?.tasks||[]),...row.tasks.filter(t=>
      !(old?.tasks||[]).some(x=>x.id===t.id))]}),()=> '2026-11-04',store);
@@ -468,7 +470,7 @@ test('11 Nov 4 and later 10-task History resists asynchronous legacy shell reins
  const subscriberStart=code.indexOf('let repairingLateLegacyDaily=false;');
  const subscriberEnd=code.indexOf('// Repair historical Vocab omissions',subscriberStart);
  assert.ok(subscriberStart>last&&subscriberEnd>subscriberStart);
- new Function('store','preventLateLegacyDailyV2Rows',
+ compileWithProgress('store','preventLateLegacyDailyV2Rows',
   code.slice(subscriberStart,subscriberEnd))(store,api.preventLateLegacyDailyV2Rows);
  assert.equal(callbacks.length,1);
  const date='2026-11-04';
@@ -482,7 +484,9 @@ test('11 Nov 4 and later 10-task History resists asynchronous legacy shell reins
  const restored=api.preventLateLegacyDailyV2Rows(delayed,baseline);
  assert.deepEqual(restored,baseline,
   'a greeting-triggered zero-credit V1 write must not alter any valid dated history');
- callbacks[0]({dailyLog:delayed},{dailyLog:baseline});
+ const latest={dailyLog:delayed};
+ store.getState=()=>latest;
+ callbacks[0](latest,{dailyLog:baseline});
  assert.equal(writes.length,1,'late iPad subscriber must immediately restore canonical row');
  assert.deepEqual(writes[0].dailyLog,baseline);
 
@@ -505,7 +509,7 @@ test('core hydrate preserves dated V2 and V3 task identities without resurrectin
  const code=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
  const start=code.indexOf('function KT('),end=code.indexOf('function qT(',start);
  assert.ok(start>=0&&end>start);
- const hydrate=new Function('AT','TT',code.slice(start,end)+';return KT;')(
+ const hydrate=compileWithProgress('AT','TT',code.slice(start,end)+';return KT;')(
   ()=>{throw Error('canonical plans must not invoke old defaults')},{});
  const ids=['latin-vocab','french-vocab','latin-standard','y8-standard-a','y8-standard-b','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'];
  const v2=ids.map((id,i)=>({id,planDate:'2026-12-05',target:10,progress:i===0?10:i===1?3:0,done:i===0,assignedTopic:'topic-'+i}));
@@ -538,7 +542,7 @@ test('same-day hydrate drops V3 cards that were appended onto a started V2 plan'
   {id:'maths-daily',planDate:'2026-12-06',target:10,progress:0,dailyV3:true}
  ];
  const fresh=v2.map(task=>({...task}));
- const hydrate=new Function('AT','TT',code.slice(start,end)+';return KT;')(()=>fresh.map(task=>({...task})),{});
+ const hydrate=compileWithProgress('AT','TT',code.slice(start,end)+';return KT;')(()=>fresh.map(task=>({...task})),{});
  const result=hydrate(corrupted.map(task=>({...task})));
  assert.deepEqual(result.map(task=>task.id),ids);
  assert.equal(result.find(task=>task.id==='latin-vocab').progress,15);
@@ -562,7 +566,7 @@ test('same-day hydrate drops appended V3 cards when the fresh plan is the retire
   {id:'tend-garden',target:1,progress:0},
   {id:'play-game',target:1,progress:0}
  ];
- const hydrate=new Function('AT','TT',code.slice(start,end)+';return KT;')(shell,{});
+ const hydrate=compileWithProgress('AT','TT',code.slice(start,end)+';return KT;')(shell,{});
  const result=hydrate(corrupted.map(task=>({...task})));
  assert.deepEqual(result.map(task=>task.id),ids);
  assert.equal(result.find(task=>task.id==='latin-vocab').progress,15);

@@ -126,7 +126,7 @@ test('language Recovery preserves repeated original Latin credit separately from
   const marks=recovered.map((q,i)=>i===firstFrench?{...q,...bad}:q);
   assert.equal(scorePinnedV3Recovery({...input,state:{...state,formalAttemptLog:[...original,...marks]}}).complete,false);
  }
- assert.equal(scorePinnedV3Recovery({...input,today:'2026-12-15'}).eligible,false);
+ assert.equal(scorePinnedV3Recovery({...input,today:'2026-12-16'}).eligible,false);
  const history=reconcilePinnedV3RecoveryHistory({state:withMarks,today,storage});
  assert.equal(history[day].tasks[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,7);
  assert.equal(withMarks.xp,800);assert.equal(withMarks.mp,20);
@@ -150,5 +150,5 @@ test('unfinished exact language receipt protects both source pools from fresh da
   const result=preparePinnedV3Recovery({state:{...state,daily:plan},date:day,today,taskId,storage,now:today+'T10:00:00Z'});
   assert.equal(result.eligible,true,result.reason);
  }
- assert.equal(reservePendingLanguageRecovery({...stateFor(t,journal),today:'2026-12-15'},'2026-12-15',res()).ids.size,0);
+ assert.equal(reservePendingLanguageRecovery({...stateFor(t,journal),today:'2026-12-16'},'2026-12-16',res()).ids.size,0);
 });

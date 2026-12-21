@@ -1,7 +1,7 @@
 import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js';
 // Explicit ordinary Daily slot assignments. This stage recognises saved
 // Standard B allocations, including exact released Science payloads.
-import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js';
 import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';

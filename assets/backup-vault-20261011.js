@@ -1,3 +1,4 @@
+const sharedVault=globalThis[Symbol.for("lux.rc1.backup-vault-20261011")]??={};
 /* IndexedDB vault for full Scholar backup snapshots.
    Does not touch the main Zustand store or any Pet/wardrobe record. */
 const DB_NAME="lux-scholar-recovery-v1", STORE_NAME="snapshots";
@@ -6,12 +7,12 @@ export const PREVIOUS_KEY=AUTO_KEY+"-previous";
 export const MANUAL_KEY="lux-daily-manual-backup-v1";
 export const BEFORE_KEY="lux-progress-before-restore-v1";
 export const KEYS=[AUTO_KEY,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY];
-let opening=null;
+
 const VAULT_WAIT_MS=3500;
 // A suspended Safari/standalone PWA can leave IDB events pending indefinitely.
 // Fail closed: never remove a local snapshot when its archive cannot be read back.
 function dbOpen(){
- if(opening)return opening;
+ if(sharedVault.opening)return sharedVault.opening;
  let pending;
  pending=new Promise((resolve,reject)=>{
   if(typeof indexedDB==="undefined")return reject(new Error("IndexedDB unavailable"));
@@ -33,12 +34,12 @@ function dbOpen(){
    request.onblocked=()=>finish(new Error("Recovery vault is blocked by another page"));
    request.onsuccess=()=>{
     const db=request.result;
-    if(!settled)db.onversionchange=()=>{if(opening===pending)opening=null;db.close()};
+    if(!settled)db.onversionchange=()=>{if(sharedVault.opening===pending)sharedVault.opening=null;db.close()};
     finish(null,db);
    };
   }catch(error){finish(error)}
- }).catch(error=>{if(opening===pending)opening=null;throw error});
- opening=pending;
+ }).catch(error=>{if(sharedVault.opening===pending)sharedVault.opening=null;throw error});
+ sharedVault.opening=pending;
  return pending;
 }
 async function transact(mode,key,data){
@@ -49,7 +50,7 @@ async function transact(mode,key,data){
    // Abort before allowing retries; a late callback cannot authorize deletion.
    finish(new Error("Recovery vault "+mode+" timed out"));
    try{tx?.abort()}catch{}
-   if(opening===connection)opening=null;
+   if(sharedVault.opening===connection)sharedVault.opening=null;
    try{db.close()}catch{}
   },VAULT_WAIT_MS);
   function finish(error,value){
@@ -66,7 +67,7 @@ async function transact(mode,key,data){
    tx.onerror=()=>finish(tx.error||new Error("Recovery vault transaction failed"));
    tx.onabort=()=>finish(tx.error||new Error("Recovery vault transaction aborted"));
   }catch(error){
-   if(opening===connection)opening=null;
+   if(sharedVault.opening===connection)sharedVault.opening=null;
    try{db.close()}catch{}
    finish(error);
   }
@@ -103,10 +104,10 @@ export async function putBackup(key,saved){
  if(!validSnapshot(again)||again.data!==saved.data)throw Error("Backup verification failed");
  return true;
 }
-let archiving=null;
+
 export function migrateOldBackups(){
- if(archiving)return archiving;
- archiving=(async()=>{
+ if(sharedVault.archiving)return sharedVault.archiving;
+ sharedVault.archiving=(async()=>{
   let moved=0,failed=0;
   for(const key of KEYS){
    let original;
@@ -126,8 +127,8 @@ export function migrateOldBackups(){
    }catch{failed++}
   }
   return {moved,failed};
- })().finally(()=>{archiving=null});
- return archiving;
+ })().finally(()=>{sharedVault.archiving=null});
+ return sharedVault.archiving;
 }
 // Check BOTH copies, not just the newest selected by readBackup. A corrupt
 // or unreadable archive is not evidence that a date was never opened.
@@ -172,10 +173,10 @@ export async function readAllBackups(){
 
 /* Retry the live primary save after moving verified duplicate snapshots.
    Never restore an older snapshot over the live answer state. */
-let recovering=null;
+
 export function recoverProgressStorage(store){
- if(recovering)return recovering;
- recovering=(async()=>{
+ if(sharedVault.recovering)return sharedVault.recovering;
+ sharedVault.recovering=(async()=>{
   if(!store?.getState||!store?.setState||store.persist?.hasHydrated?.()===false)return false;
   const options=store.persist?.getOptions?.();
   if(!options||options.name!=="lux-scholar-garden-v1")return false;
@@ -219,6 +220,6 @@ export function recoverProgressStorage(store){
   }
   // Never restore an older backup over the newest live learner state.
   return attempt();
- })().catch(()=>false).finally(()=>{recovering=null});
- return recovering;
+ })().catch(()=>false).finally(()=>{sharedVault.recovering=null});
+ return sharedVault.recovering;
 }

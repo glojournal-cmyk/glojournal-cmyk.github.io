@@ -141,6 +141,9 @@ export function reconcileDailySession(state,receipt={}) {
     Math.max(0,Number(task.verifiedCorrectSlots)||0):0;
   verifiedSlotCount=Math.max(verifiedSlotCount,trustedOldSlots);
   const target=Math.max(1,Number(task.target)||1),old=progressOf(task);
+  // Keep a verified receipt for recovery. Only scoped V3 evidence may
+  // project a score, never an older session's summary.
+  if(task.dailyV3===true)return {...unchanged('v3-evidence-owned'),progress:old,target};
   // Physics P1 had only eight assignable questions for a fifteen-credit Daily.
   // Supplementary IDs were not available before the fix, so a NEW correct
   // supplementary answer cannot duplicate an older unitemised Home credit.

@@ -79,6 +79,8 @@ try{for(const engine of [chromium,webkit]){
   await next.tap();
   await page.waitForFunction(({selector,id})=>{const q=document.querySelector(selector);return q&&q.dataset.questionId!==id},{selector,id},{timeout:35000});
   const following=await card.getAttribute('data-question-id');
+  // Movement may precede the mirror timeout. Still require cancellation and no late put.
+  await page.waitForFunction(()=>window.__qaFault.aborted===1,null,{timeout:15000});
   const proof=await page.evaluate(key=>{
    window.__qaLate?.();
    const row=window.LuxPracticeDrafts.read(key);

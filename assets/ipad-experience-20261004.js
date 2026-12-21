@@ -17,8 +17,34 @@
   dialog.onclick=e=>{const a=e.target.dataset.action;if(a==='close')dialog.close();else if(a){zoom=a==='in'?Math.min(5,zoom+.5):a==='out'?Math.max(1,zoom-.5):1;paint()}};
   viewerImage.src=img.currentSrc||img.src;viewerImage.alt=img.alt;dialog.showModal();paint();
  }
- function enhance(){observeScenes();for(const img of document.querySelectorAll('[data-question-id] img,.assessment-diagram,section[aria-label="Cell structure practice"] form img')){if(img.dataset.luxZoom)return;img.dataset.luxZoom='true';const b=document.createElement('button');b.type='button';b.className='lux-figure-button';b.textContent='Enlarge figure';b.onclick=()=>enlarge(img);img.after(b)}}
- let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;enhance()})};new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});schedule();
+ // The shared viewer owns its controls, including React replacing an image
+ // in place. A failed stimulus must never open an empty figure dialog.
+ const figures=new Map();
+ function enhance(){
+  observeScenes();
+  for(const [img,control] of figures){
+   if(img.isConnected)continue;
+   img.removeEventListener('load',control.update);
+   img.removeEventListener('error',control.update);
+   control.button.remove();
+   figures.delete(img);
+  }
+  for(const img of document.querySelectorAll('[data-question-id] img,.assessment-diagram,section[aria-label="Cell structure practice"] form img')){
+   if(!figures.has(img)){
+    const button=document.createElement('button');
+    button.type='button';button.className='lux-figure-button';button.textContent='Enlarge figure';
+    const ready=()=>img.isConnected&&img.complete&&img.naturalWidth>0;
+    const update=()=>{button.disabled=!ready()};
+    button.onclick=()=>{if(ready())enlarge(img)};
+    img.addEventListener('load',update);img.addEventListener('error',update);
+    figures.set(img,{button,update});
+   }
+   const {button,update}=figures.get(img);
+   update();
+   if(!button.isConnected)img.after(button);
+  }
+ }
+ let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;enhance()})};new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});schedule();
  // New Daily Practice handles its own keyboard sizing in CSS. Never resize it twice.
  const isPracticePage=()=>/^\/study\/[^/]+\/practise\/?$/.test(location.pathname);
  function grow(e){if(isPracticePage()||!e||e.tagName!=='TEXTAREA')return;const desk=document.body.classList.contains('lux-desk');const view=window.visualViewport?.height||window.innerHeight;const cap=desk?Math.max(88,Math.round(view*0.32)):Math.max(180,view*0.6);const floor=desk?64:150;e.style.height='auto';e.style.height=Math.min(Math.max(floor,e.scrollHeight),cap)+'px'}

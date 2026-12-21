@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ const between=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert.ok(i>=0&&j>
 const core=read('assets/index-BLVOhKhN.core.js');
 const {AS,MS,jS}=new Function(between(core,'function AS(e){','var NS=')+';return {AS,MS,jS}')();
 const quiz=read('assets/quiz-session-y8fix-20260920.js');
-const mark=new Function('a','d','x',between(quiz,'function A(e){','function V(e){')+';return B;')(MS,AS,jS);
+const mark=new Function('reviewedMark','reviewedBiologyPointMark','a','d','x',between(quiz,'function A(e){','function V(e){')+';return B;')(reviewedMark,reviewedBiologyPointMark,MS,AS,jS);
 const wrong={
 1:['food','the mistress','food for the master'],
 2:['money','not a letter'],3:['happy','not angry'],4:['genitive singular','dative plural'],5:['nominative singular','vocative plural'],

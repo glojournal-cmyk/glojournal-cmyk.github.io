@@ -19,7 +19,7 @@ test('no replacement over saved plans or historical evidence even with zero reco
  }
 });
 test('calendar window, real creation date and reservations fail closed',()=>{
- assert.equal(unopenedV3ReplacementStatus({...input,today:'2026-12-09',state:{...state,today:'2026-12-09'}}).eligible,false);
+ assert.equal(unopenedV3ReplacementStatus({...input,today:'2026-12-10',state:{...state,today:'2026-12-10'}}).eligible,false);
  assert.equal(unopenedV3ReplacementStatus({...input,date:'2026-12-05'}).eligible,false);
  assert.equal(prepareUnopenedV3Replacement({...input,now:date+'T12:00:00Z'}).eligible,false);
  assert.equal(prepareUnopenedV3Replacement({...input,recoveryReservations:{ready:false}}).eligible,false);

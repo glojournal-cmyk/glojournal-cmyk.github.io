@@ -1,6 +1,7 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
 // Gloria historical Daily reconciliation — one safe pass on settled iPad hydration.
 // Never import the main app again. No XP, Mastery or new answer creation.
-import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js?v=20261023-three-day-proof1";
+import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js";
 let attached=false,checked=false,scheduled=false;
 function attach(){
  if(attached)return true;
@@ -17,7 +18,7 @@ function attach(){
    checked=true;
    try {
     const state=store.getState(),patch=rebuildDatedDailyRecords(state);
-    if(patch?.dailyLog)store.setState(patch);
+    if(patch?.dailyLog)publishProgress(store,state,patch);
    } catch(error){console.warn("Dated Daily receipt check skipped",error)}
   };
   setTimeout(()=>{

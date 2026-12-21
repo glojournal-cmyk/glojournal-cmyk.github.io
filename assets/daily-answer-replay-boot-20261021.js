@@ -1,3 +1,4 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
 // Attach to the existing app store. Do NOT import the main app a second time:
 // it can race the iPad route's initialization and delay other pages.
 import {replayDailyAnswerCredit} from './daily-answer-replay-20261021.js?v=20261024-festival-scenes1';
@@ -11,10 +12,10 @@ function attach(){
   let applying=false;
   reconcile=()=>{
     if(applying||store.persist?.hasHydrated?.()===false)return;
-    const patch=replayDailyAnswerCredit(store.getState());
+    const snapshot=store.getState(),patch=replayDailyAnswerCredit(snapshot);
     if(!patch)return;
     applying=true;
-    try{store.setState(patch)}finally{applying=false}
+    try{publishProgress(store,snapshot,patch)}finally{applying=false}
   };
   store.subscribe((next,prior)=>{
     if(!applying&&(next.formalAttemptLog!==prior?.formalAttemptLog||

@@ -1,6 +1,7 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
 // Small, independent IndexedDB receipt vault for real dated Daily tasks.
 // It never stores the 593MB app, never creates XP/answers and never clears data.
-import {mergeDailyHistory,mergeDailyRecordRow} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1";
+import {mergeDailyHistory,mergeDailyRecordRow} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 
 const DB="lux-daily-record-vault-v1",TABLE="dated-rows";
 let opening=null,recording=Promise.resolve(),initializing=false,initialized=false;
@@ -133,11 +134,11 @@ function actualRows(s){
   if(!validDate(date)||!Array.isArray(row?.tasks)||!row.tasks.length)continue;
   rows[date]=row;
  }
- if(validDate(s.today)&&Array.isArray(s.daily)&&s.daily.length===10){
-  const current=s.daily.map(t=>({...t,done:t.done===true||
+ if(validDate(s.today)&&Array.isArray(s.daily)&&(s.daily.length===10||(s.daily.length===11&&s.daily.every(t=>t.dailyV3===true&&t.planDate===s.today)))){
+  const current=s.daily.map(t=>({...t,done:t.done===true||s.daily.length===10&&
       (Number(t.target)>0&&Number(t.progress)>=Number(t.target))}));
-  const n=count(current);
-  const incoming={date:s.today,tasks:current,done:n,total:10,complete:n===10};
+  const n=current.length===11?current.filter(t=>t.done===true).length:count(current);
+  const incoming={date:s.today,tasks:current,done:n,total:current.length,complete:n===current.length};
   rows[s.today]=mergeDailyRecordRow(rows[s.today],incoming,s.today);
  }
  return rows;
@@ -149,10 +150,27 @@ function verifiedRow(row){
      Number.isFinite(Number(t.target))&&Number(t.target)>0&&
      Number.isFinite(Number(t.progress))&&Number(t.progress)>=0);
 }
+// Oversized historical layouts are not score proofs. Keep each distinct
+// payload under a separate, non-date IDB key. Never feed it to reconciliation.
+async function archiveLayout(date,row){
+ const bytes=new TextEncoder().encode(JSON.stringify(row));
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+ const key=["layout-v1",date,hash];
+ await datedTransaction("readwrite",(table,t,finished)=>{
+   const req=table.get(key);
+   req.onsuccess=()=>{
+     if(finished())return;
+     if(!req.result)table.add({kind:"unverified-layout",payload:clone(row)},key);
+     else if(JSON.stringify(req.result.payload)!==JSON.stringify(row))t.abort();
+   };
+   return ()=>true;
+ });
+}
 async function record(state){
  const rows=actualRows(state);
  recording=recording.catch(()=>{}).then(async()=>{
    const saved=await all();
+   for(const [date,row] of Object.entries(rows))if(row?.tasks?.length>15&&date<state.today&&!saved.some(v=>v?.kind==="unverified-layout"&&JSON.stringify(v.payload)===JSON.stringify(row)))await archiveLayout(date,row);
    const byDate=Object.fromEntries(saved.filter(verifiedRow).map(r=>[r.date,r]));
    // Preserve both checked original tasks and later genuine same-assignment
    // progress. Incoming new task IDs cannot rewrite a started ten-task day.
@@ -173,7 +191,7 @@ async function restore(store){
  // This is monotonic by task/date; do not touch user's XP, mastery or answers.
  const merged=mergeDailyHistory(archived,s.dailyLog);
  if(JSON.stringify(merged)!==JSON.stringify(s.dailyLog||{}))
-   store.setState({dailyLog:merged});
+   publishProgress(store,s,{dailyLog:merged});
  reconcileCurrentDay(store,merged);
 }
 
@@ -198,7 +216,7 @@ function reconcileCurrentDay(store,archived){
    changed=true;
    return {...task,progress,done:task.done===true||saved.done===true||progress>=target};
  });
- if(changed)store.setState({daily});
+ if(changed)publishProgress(store,state,{daily});
  return changed;
 }
 
@@ -212,7 +230,9 @@ function start(){
    console.warn("Gloria dated record vault restore unavailable",e?.name||e);
  }).then(()=>{
    initialized=true;initializing=false;
-   void record(store.getState()).catch(e=>console.warn("Dated record vault unavailable",e?.name||e));
+   const initial=record(store.getState());
+   window[Symbol.for("lux.dated.flush")]=()=>recording;
+   void initial.catch(e=>console.warn("Dated record vault unavailable",e?.name||e));
    if(attached)return;
    attached=true;
    let last=null;
@@ -225,7 +245,7 @@ function start(){
        const archive=Object.fromEntries(saved.map(r=>[r.date,r]));
        const current=store.getState();
        const merged=mergeDailyHistory(archive,current.dailyLog);
-       if(JSON.stringify(current.dailyLog||{})!==JSON.stringify(merged))store.setState({dailyLog:merged});
+       if(JSON.stringify(current.dailyLog||{})!==JSON.stringify(merged))publishProgress(store,current,{dailyLog:merged});
        reconcileCurrentDay(store,merged);
      }).catch(e=>console.warn('Daily progress reconciliation unavailable',e?.name||e))},450);
    });

@@ -12,7 +12,7 @@ const marker=(q,a)=>({ok:q.answer.accepted.includes(a),model:q.answer.accepted[0
 const store=()=>{const map=new Map;return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}};
 test('exact scope, full replacement quotas, no unapproved year or mixed subjects',()=>{
  assert.ok(reassessmentScope({date,today,task:vocab}));assert.ok(reassessmentScope({date,today,task:quick}));
- assert.equal(reassessmentScope({date,today:'2026-12-15',task:vocab}),null);
+ assert.equal(reassessmentScope({date,today:'2026-12-16',task:vocab}),null);
  assert.equal(reassessmentScope({date,today,task:{...quick,assignedSubject:'chemistry'}}),null);
  const rows=reassessmentQuestions({task:vocab,pool});
  assert.equal(rows.length,35);assert.equal(rows.filter(r=>!r.extra&&r.year===8).length,20);assert.equal(rows.filter(r=>!r.extra&&r.year===9).length,10);assert.equal(new Set(rows.map(r=>r.concept)).size,35);

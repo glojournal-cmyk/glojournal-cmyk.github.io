@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -51,7 +52,7 @@ assert.ok(start >= 0 && end > start, 'deployed Practice scorer found');
 const accent = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/g, 'ae').replace(/œ/g, 'oe').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const exact = s => String(s ?? '').normalize('NFC').trim().replace(/\s+/g, ' ');
 const latin = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ']/g, '').replace(/\s+/g, ' ').trim();
-const {B: grade} = new Function('a', 'd', 'x', quiz.slice(start, end) + ';return {B};')(latin, accent, exact);
+const {B: grade} = new Function('reviewedMark','reviewedBiologyPointMark','a', 'd', 'x', quiz.slice(start, end) + ';return {B};')(reviewedMark,reviewedBiologyPointMark,latin, accent, exact);
 
 test('62 distinct assessment items distributed across school topics', () => {
   assert.equal(added.length, 62);

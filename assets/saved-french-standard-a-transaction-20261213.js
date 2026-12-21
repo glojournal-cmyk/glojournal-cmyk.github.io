@@ -1,3 +1,4 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
 // Review-only transaction coordinator. Do not attach to a student route until
 // every legacy submission path participates in the same origin-wide barrier.
 // A successful commit changes only one dated task, not marks, XP or MP.
@@ -5,7 +6,7 @@ import {prepareSavedFrenchStandardARepair,resolveOrdinaryPracticeSlotCandidate} 
 import {approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 import {checkSavedFrenchRepairEvidence} from './saved-french-standard-a-evidence-20261213.js';
 import {compareAndSwapFrenchVault} from './saved-french-standard-a-vault-20261213.js';
-import {currentDailyRecoveryReservations,withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js';
+import {currentDailyRecoveryReservations,withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
 const stop=reason=>({eligible:false,reason});
 const signature=state=>JSON.stringify([state.today,state.daily,state.dailyLog?.[state.today],state.formalAttemptLog||[],state.recoveryTaskByDay?.[state.today],state.dailyCurriculumEvidenceByDay?.[state.today]]);
 export async function commitSavedFrenchStandardARepair({store,day,db,local,session,indexedDB,loadBank,locks,
@@ -40,7 +41,7 @@ export async function commitSavedFrenchStandardARepair({store,day,db,local,sessi
   const live=store.getState();
   if(signature(live)!==before)return {eligible:false,reason:'vault-committed-reconcile-required',committed:true,row};
   const task=row.tasks.find(t=>t.id===checked.task.id);
-  store.setState({daily:live.daily.map(t=>t.id===task.id?task:t),dailyLog:{...live.dailyLog,[day]:row}});
+  publishProgress(store,live,{daily:live.daily.map(t=>t.id===task.id?task:t),dailyLog:{...live.dailyLog,[day]:row}});
   const saved=store.getState();
   if(JSON.stringify(saved.dailyLog?.[day])!==JSON.stringify(row)||
      JSON.stringify(saved.daily?.find(t=>t.id===task.id))!==JSON.stringify(task))

@@ -6,10 +6,11 @@ function fixture(){
  const tasks=[{id:'y8-practise',progress:8,target:10,done:false},{id:'latin-vocab',progress:30,target:30,done:true},{id:'play-game',progress:0,target:1,done:false}];
  return {today:'2026-10-17',xp:135,pet:{name:'Moonveil'},daily:[{id:'y8-practise',progress:3}],dailyLog:{'2026-10-16':{date:'2026-10-16',tasks,done:1,total:3,complete:false}}};
 }
-test('only calendar yesterday and day before yesterday are eligible',()=>{
+test('ordinary London week permits all three recovery days',()=>{
  assert.equal(canRecover('2026-10-17','2026-10-16'),true);
  assert.equal(canRecover('2026-10-17','2026-10-15'),true);
- for(const date of ['2026-10-17','2026-10-14','2026-10-18','2026-02-30','garbage'])assert.equal(canRecover('2026-10-17',date),false);
+ assert.equal(canRecover('2026-10-17','2026-10-14'),true);
+ for(const date of ['2026-10-17','2026-10-13','2026-10-18','2026-02-30','garbage'])assert.equal(canRecover('2026-10-17',date),false);
  assert.equal(validDay('2026-02-30'),false);
 });
 test('missing historical assignment is not silently invented',()=>{
@@ -44,7 +45,7 @@ test('runtime wires matching practice answers into recovery and leaves XP untouc
  assert.match(source,/taskId===evidenceTask/);
  assert.match(source,/canRecover\(todayKey\(\),date\)/);
  assert.match(source,/matchesAssignedPracticeEvidence\(entry,task,id\)/);
- assert.match(source,/if\(outcome.accepted\)store.setState/);
+ assert.match(source,/if\(outcome.accepted\)publishProgress\(store,/);
 });
 
 test('proof repairs the 30-day view without modifying persisted original',()=>{
@@ -89,7 +90,7 @@ test('fallback never overwrites existing history or expired days',()=>{
  const initial=fixture();
  const existing=prepareUnopenedRecovery(initial,'2026-10-16','2026-10-17');
  assert.equal(existing.created,false);assert.equal(existing.state,initial);
- const expired=prepareUnopenedRecovery(initial,'2026-10-14','2026-10-17');
+ const expired=prepareUnopenedRecovery(initial,'2026-10-13','2026-10-17');
  assert.equal(expired.created,false);assert.equal(expired.state,initial);
 });
 

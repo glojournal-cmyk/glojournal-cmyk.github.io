@@ -1,3 +1,4 @@
+import {canRecover as recoveryOpen} from '../assets/recovery-task-ledger-20261017.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,11 @@ const restorer = read('assets/home-extras-restorer-20261023.js');
 const html = read('index.html');
 
 test('RPG Recovery actually loads the dated task panel on tap, not an empty-state timer', () => {
- assert.match(home, /void import\('\.\/quest-recovery-20261011\.js\?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d'\)/);
+ const runtime=html.match(/index-BLVOhKhN\.js\?[^"']*&runtime=([a-f0-9]{16})["']/)?.[1];
+ assert.ok(runtime, 'The shell must identify the running version');
+ const recoveryURL='./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime='+runtime;
+ assert.ok(home.includes("void import('"+recoveryURL+"')"),'Recovery must use the same runtime as Home');
+ assert.ok(restorer.includes(recoveryURL.slice(2)),'Restorer must load the same dated panel');
  assert.match(home, /module\.mountRecoveryPanel\(\)/);
  assert.doesNotMatch(home, /No Recovery tasks are currently available/);
  assert.match(quest, /export function mountRecoveryPanel\(\)/);
@@ -52,7 +57,8 @@ test('iPad module bootstrap cache versions match after Recovery fix', () => {
 test('no result is credited merely by opening a Recovery modal', () => {
  assert.doesNotMatch(home, /\bstore\.setState\s*\(/);
  const ledger=read('assets/recovery-task-ledger-20261017.js');
- assert.match(ledger, /return n===1\|\|n===2/);
+ assert.equal(recoveryOpen('2026-12-15','2026-12-12'),true);
+ assert.equal(recoveryOpen('2026-12-16','2026-12-12'),false);
  // #306: a V3-owned historical task is also never credited by the legacy Recovery ledger.
  assert.match(ledger, /if\(!task\|\|task\.dailyV3===true\|\|Number\(task\.target\)<=0/);
  const engine=read('assets/index-BLVOhKhN.js');

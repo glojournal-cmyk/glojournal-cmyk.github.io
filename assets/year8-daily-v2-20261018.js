@@ -1,10 +1,11 @@
 import {curriculumTopics,curriculumHref} from './daily-curriculum-20261004.js';
 import {coveredTopic,masteryStage} from './mastery-v2-20261018.js';
-import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1';
+import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=26de9916b0ce0101';
 import {datedAssignmentEvidence} from './daily-dated-assignment-evidence-20261103.js';
 import {latinDailyUncreditedConcepts} from './latin-daily-capacity-20261107.js';
 import {canAssignVerifiedYear8Mastery,canAssignVerifiedYear8Standard} from './year8-mastery-source-capacity-20261103.js';
 import {preflightYear8Task} from './question-supply-preflight-20261111.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 
 const savedDatedMode=t=>{try{return new URL(t?.href,'https://scholar.invalid').searchParams.get('mode')}catch{return null}};
 
@@ -150,7 +151,7 @@ function restoreVerifiedOct23Daily(state,getCatalog){
   });
   return [vocab('latin'),vocab('french'),...restored];
 }
-export function buildYear8DailyV2(state,getCatalog,learning={}) {
+export function buildYear8DailyV2(state,getCatalog,learning={},reservations=null) {
   // Only Oct 23's already-proven receipts are frozen. Future dates always
   // follow the normal 20+20 Mastery policy, with retention kept separately.
   if(state.today==='2026-10-23'){
@@ -161,6 +162,9 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
   // Read-only learner preflight: count distinct UNcredited Year 8 source concepts.
   const supply=(topicId,count,taskId)=>preflightYear8Task(topicId,state,count,
     {taskId,day:today,countReservations:!!taskId});
+  // Pick a different certified source before issuing a new card when a
+  // still-open dated Recovery depends on this topic. Saved topics stay pinned.
+  const freeOfRecovery=topicId=>!reservations?.topics?.has(topicId);
   const canStart=(topicId,count,taskId)=>supply(topicId,count,taskId).canStart;
   const hasBuffer=(topicId,count)=>supply(topicId,count).buffered;
   // Read actual dated task receipts, including an archived pre-reassignment
@@ -214,7 +218,7 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
   // Choose the balanced subject among independently certifiable sources,
   // while retaining each already-started assignment below.
   const standardPools=Object.fromEntries(rotation.map(subject=>[
-    subject,pools[subject].filter(t=>canAssignVerifiedYear8Standard(t.topicId)&&canStart(t.topicId,10))]));
+    subject,pools[subject].filter(t=>freeOfRecovery(t.topicId)&&canAssignVerifiedYear8Standard(t.topicId)&&canStart(t.topicId,10))]));
   const exposure=recentSubjectExposure(state,today);
   const active=rotation.filter(subject=>standardPools[subject].some(t=>!coveredTopic(state,t.topicId)));
   const available=active.length?active:rotation.filter(subject=>
@@ -277,10 +281,11 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
       unopenedDepletedLatin||unopenedRepeatedLatin)&&old?.assignedTopic&&
       (pool.find(t=>t.topicId===old.assignedTopic)||
       {topicId:old.assignedTopic,topicLabel:old.assignedLabel,subject:old.assignedSubject,year:old.assignedYear||8});
-    const eligible=pool.filter(t=>!assigned.has(t.topicId)&&condition(t));
+    const free=t=>!assigned.has(t.topicId)&&freeOfRecovery(t.topicId);
+    const eligible=pool.filter(t=>free(t)&&condition(t));
     // Do not reuse a reserved topic merely because the eligible pool ran out.
     const choice=frozen||(compare?[...eligible].sort(compare)[0]:eligible[0])||
-      pool.find(t=>!assigned.has(t.topicId))||null;
+      pool.find(free)||null;
     if(choice)assigned.add(choice.topicId);
     return choice;
   };
@@ -472,8 +477,12 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     cyclicRank(a.subject,subjects,today)-cyclicRank(b.subject,subjects,today);
   const answerableDue=generalDue.filter(t=>canAssignVerifiedYear8Standard(t.topicId));
   const hasActualDue=dueMastery.length>0||answerableDue.length>0;
-  const due=pick('due-review',dueMastery.length?dueMastery:answerableDue.length?answerableDue:
-    reviewWindow.length?reviewWindow:allTopics.filter(t=>!pendingRecall(t)&&canAssignVerifiedYear8Standard(t.topicId)),()=>true,
+  const dueFallback=allTopics.filter(t=>!pendingRecall(t)&&canAssignVerifiedYear8Standard(t.topicId));
+  const duePrimary=dueMastery.length?dueMastery:answerableDue.length?answerableDue:
+    reviewWindow.length?reviewWindow:dueFallback;
+  const duePool=duePrimary.some(t=>!assigned.has(t.topicId)&&freeOfRecovery(t.topicId))?duePrimary:
+    dueFallback.filter(t=>freeOfRecovery(t.topicId)&&canStart(t.topicId,10));
+  const due=pick('due-review',duePool,()=>true,
     hasActualDue?undefined:reviewCompare);
   if(due?.subject)reviewSubjects[due.subject]++;
   const oldDue=previous.get('due-review');
@@ -616,11 +625,18 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
   // Only a genuinely untouched out-of-scope slot may be changed.
   if(examCandidates.length&&oldYear9&&!y9Started&&!examCandidates.some(t=>t.topicId===oldYear9.assignedTopic))
     previous.delete('year9-light');
-  const year9Pool=examCandidates.length?examCandidates:
-    unmasteredY9.length?unmasteredY9:taught;
-  const year9=pick('year9-light',year9Pool,examCandidates.length?()=>true:
-    t=>!coveredTopic(state,t.topicId),examCandidates.length?examCompare:
-    (a,b)=>balancedCompare(a,b,exposure.year9,exposure.flex,subjects,today));
+  const freeExam=examCandidates.filter(t=>freeOfRecovery(t.topicId)&&!assigned.has(t.topicId));
+  // The preferred exam topic can belong to an original-date Recovery.
+  // Preflight existing taught Year 9 alternatives before issuing a new card.
+  const verifiedAlternatives=examCandidates.length&&!freeExam.length?taught.filter(t=>freeOfRecovery(t.topicId)&&
+    !assigned.has(t.topicId)&&V3_ACADEMIC_WHITELIST.y9.some(e=>e.topicId===t.topicId&&e.subject===t.subject&&
+      e.academicQA==='approved'&&e.taughtVerified===true&&e.concepts.filter(g=>
+        !reservations?.concepts?.has(g.conceptId)&&!g.ids.some(id=>reservations?.ids?.has(id))).length>=15)):null;
+  const year9Pool=freeExam.length?freeExam:verifiedAlternatives??(unmasteredY9.length?unmasteredY9:taught);
+  const year9Balance=(a,b)=>balancedCompare(a,b,exposure.year9,exposure.flex,subjects,today);
+  const year9=pick('year9-light',year9Pool,freeExam.length||verifiedAlternatives?()=>true:
+    t=>!coveredTopic(state,t.topicId),freeExam.length?examCompare:verifiedAlternatives?
+    (a,b)=>Number(b.subject==='french')-Number(a.subject==='french')||year9Balance(a,b):year9Balance);
   const vocab=s=>{
     const old=previous.get(s+'-vocab')||state.daily?.find(t=>t.id===s+'-vocab');
     // The 2026-10-19 home task used to read ONLY the new ledger, so an
@@ -638,7 +654,7 @@ export function buildYear8DailyV2(state,getCatalog,learning={}) {
     ...makeUpMastery,
     task('weakness-review',weak,'weak',10,availableWeak.length?'Repair weak concepts':'Consolidation · no recorded weak topic'),
     task('due-review',due,dueMode,dueCheck?5:10,dueCheck?'Year 8 Day 2/7 recall · five questions':dueMode==='weak'?'Consolidation · nothing due today':'Due review',dueCheck),
-    task('year9-light',year9,'standard',15,examCandidates.length&&year9?.subject==='french'?(unit2TeacherWindow?'Teacher Unit 2 · four tenses and dictation · 15 questions':'Exam focus · French holidays, perfect/future tenses & written sentence practice · 15 questions'):'Year 9 · light daily study')];
+    task('year9-light',year9,'standard',15,freeExam.some(t=>t.topicId===year9?.topicId)?(unit2TeacherWindow?'Teacher Unit 2 · four tenses and dictation · 15 questions':'Exam focus · French holidays, perfect/future tenses & written sentence practice · 15 questions'):'Year 9 · light daily study')];
 }
 
 /* Restore an older 23 October Daily Record from the user's verified earlier

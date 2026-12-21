@@ -1,3 +1,4 @@
+import * as recoveryClock from './recovery-policy.js';
 /**
  * Read-only, date-scoped reservations for CURRENT ordinary Year 8 locked Daily.
  * Do not mutate scores, save queues, Recovery receipts, XP, MP or the question bank.
@@ -83,11 +84,11 @@ export function otherYear8DailyReservations(state,loaded,options={}){
      ev.recoveryFor||!ev.questionId||typeof ev.correct!=='boolean')continue;
   claim(ev.questionId,ev.dailyTaskId);
  }
- // A genuine, still-open 48-hour Recovery owns its *historically marked*
+ // A genuine, still-open 72-hour Recovery owns its *historically marked*
  // question IDs. Do not consume them in today's fresh assignments.
  const recoveryFamilies=new Set();
  for(const [past,proofs] of Object.entries(state.recoveryTaskByDay||{})){
-  if(![1,2].includes(dayOffset(day,past)))continue;
+  if(!recoveryClock.inWindow(day,past))continue;
   const old=state.dailyLog?.[past]?.tasks||[];
   for(const [id,proof] of Object.entries(proofs||{})){
    const t=old.find(row=>row.id===id);

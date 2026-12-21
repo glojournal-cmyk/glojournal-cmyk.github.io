@@ -8,7 +8,8 @@ const catalog={topics:[],bySubjectYear:[],totals:{topics:0,questions:0,enabled:0
 const packs=new Map();
 const fetchReleased=async()=>({ok:true,json:async()=>({questions:[{id:'q',prompt:'Question',answer:{accepted:['yes']}}],groups:[{questions:[{id:'q',prompt:'Question',answer:{accepted:['yes']}}]}]})});
 const ctx=vm.createContext({examReleaseToday:()=> '2026-09-30',fetch:fetchReleased,schoolContentFetch:(input,init)=>fetchReleased(input,init),examReleaseQuestion:(q,p)=>({...q,topicId:p.topicId,format:'typed_exact'}),releasedStudyNote:async p=>({title:p.title,overview:'Valid lesson'}),xC:packs,console});
-vm.runInContext(block,ctx);
+Object.assign(ctx,{AbortController,DOMException,setTimeout,clearTimeout,schoolContentLeaving:false,schoolContentAbortController:null});
+vm.runInContext(core.slice(core.indexOf('async function readSchoolJSON('),core.indexOf('let catalogueRead;'))+block,ctx);
 await Promise.all([ctx.attachReleasedExamPapers(catalog),ctx.attachReleasedExamPapers(catalog),ctx.attachReleasedExamPapers(catalog)]);
 assert.equal(catalog.topics.length,3,'Concurrent loading must register each released paper only once');
 assert.equal(new Set(catalog.topics.map(t=>t.topicId)).size,3);

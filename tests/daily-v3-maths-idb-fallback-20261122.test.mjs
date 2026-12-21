@@ -37,7 +37,9 @@ test('IndexedDB unavailable: compact local fallback preserves original A-F and a
   assert.equal(recovered[0].correct,false);
   assert.deepEqual([...local.data.keys()],[key],'must not overwrite Scholar progress, XP, MP or Recovery');
   // Same attemptId must not silently rewrite first wrong answer.
-  assert.equal(await saveMarkedAnswer({...e,correct:true,selectedOptionId:'B'}),true);
+  assert.equal(await saveMarkedAnswer({...e}),true,'identical retry is idempotent');
+  assert.equal(await saveMarkedAnswer({...e,correct:true,selectedOptionId:'B'}),false,'conflicting retry must not report a save');
+  assert.equal(JSON.parse(local.getItem(key))[0].selectedOptionId,'A');
   assert.equal(JSON.parse(local.getItem(key)).length,1);
   assert.equal(JSON.parse(local.getItem(key))[0].correct,false);
  }finally{if(original===undefined)delete globalThis.localStorage;else globalThis.localStorage=original}

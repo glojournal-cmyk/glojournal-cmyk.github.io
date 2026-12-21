@@ -1,13 +1,14 @@
+import * as recoveryClock from './recovery-policy.js';
 // A new, explicitly separate assessment, never evidence of an old answer.
 // No calls to Daily/Recovery writers or reward functions.
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js';
-import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
+import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
 export const REASSESS_KEY='lux-french-separate-reassessment-v1';
 const topic='fr-y8-s01-quick-rules',clone=x=>JSON.parse(JSON.stringify(x));
 const fail=reason=>({ok:false,reason});
 const day=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
 export function reassessmentScope({date,today,task}){
- if(!day(date)||!day(today)||![1,2].includes((Date.parse(today)-Date.parse(date))/86400000)||task?.dailyV3!==true||task.planDate!==date||task.done||task.supplyBlocked||!(Number(task.progress)>0&&Number(task.progress)<Number(task.target)))return null;
+ if(!day(date)||!day(today)||!recoveryClock.inWindow(today,date)||task?.dailyV3!==true||task.planDate!==date||task.done||task.supplyBlocked||!(Number(task.progress)>0&&Number(task.progress)<Number(task.target)))return null;
  const vocab=task.id==='french-vocab'&&task.vocabSplit===true&&task.target===30&&task.href==='/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab';
  const quick=task.id==='weakness-review'&&task.target===10&&task.assignedSubject==='french'&&task.assignedYear===8&&task.assignedTopic===topic&&task.href==='/study/french/practise?daily=1&locked=1&year=8&mode=weak&task=weakness-review&topic='+topic;
  return vocab||quick?{key:date+'|'+task.id,signature:JSON.stringify(task),target:task.target}:null;
@@ -53,7 +54,7 @@ export function reassessmentState({scope,rows,storage,mark}){
    if(a?.slot!==rows[i].slot||typeof a.answer!=='string'||!a.answer.trim()||a.answer.length>2000||typeof a.correct!=='boolean'||(rows[i].question.format==='mc_single'&&!rows[i].question.options.includes(a.answer))||a.correct!==mark(rows[i].question,a.answer,'french',{}).ok)throw Error('invalid saved answer');
    return a.correct;
   });
-  return {ok:true,answers,submitted:answers.length,correct:marks.slice(0,scope.target).filter(Boolean).length,extraSubmitted:Math.max(0,answers.length-scope.target),finished:answers.length===rows.length,passed:answers.length===rows.length&&marks.slice(0,scope.target).every(Boolean)};
+  return {ok:true,answers,submitted:answers.length,correct:marks.slice(0,scope.target).filter(Boolean).length,extraSubmitted:Math.max(0,answers.length-scope.target),finished:answers.length>=scope.target+recoveryClock.extras(scope.key.slice(0,10)),passed:answers.length>=scope.target+recoveryClock.extras(scope.key.slice(0,10))&&marks.slice(0,scope.target).every(Boolean)};
  }catch{return fail('saved-proof-unavailable')}
 }
 export function submitReassessment({scope,rows,storage,mark,slot,answer}){
@@ -80,7 +81,7 @@ export function addFrenchReassessment(item,{date,task,getState,today,load,loadMa
   const sc=scope(),state=reassessmentState({scope:sc,rows,storage,mark});
   const note=document.createElement('p');note.textContent='New assessment only. Original '+task.progress+'/'+task.target+' remains unchanged. No historical Recovery credit, Daily credit or rewards.';body.append(note);
   if(!state.ok){body.append(document.createTextNode('Reassessment unavailable: '+state.reason));open.disabled=false;return}
-  const stats=document.createElement('p');stats.textContent=state.correct+'/'+sc.target+' correct · '+state.submitted+'/'+rows.length+' submitted · '+state.extraSubmitted+'/5 extra';body.append(stats);
+  const stats=document.createElement('p');stats.textContent=state.correct+'/'+sc.target+' correct · '+state.submitted+'/'+(sc.target+recoveryClock.extras(date))+' submitted'+(recoveryClock.extras(date)?' · '+state.extraSubmitted+'/5 extra':' · Extra practice waived');body.append(stats);
   if(state.finished){const p=document.createElement('p');p.textContent=state.passed?'Separate reassessment passed. Original record unchanged.':'Separate reassessment finished; not all core questions correct. Original record unchanged.';body.append(p);open.disabled=false;return}
   const row=rows[state.submitted],q=row.question,p=document.createElement('p');p.textContent=q.prompt;p.style.whiteSpace='pre-wrap';body.append(p);
   const status=document.createElement('p');status.setAttribute('role','status');

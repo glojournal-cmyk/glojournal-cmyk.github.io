@@ -1,3 +1,5 @@
+import {publishProgress} from '../assets/recovery-core.js';
+import {canRecover} from '../assets/recovery-task-ledger-20261017.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -17,7 +19,7 @@ function harness(search,pathname='/study/french/practise') {
   ],dailyLog:{},dailyVocabByDay:{},recoveryVocabByDay:{},
     formalAttemptLog:[],seenCorrect:{},recoveryAwarded:{}};
   const bump=[],awards=[],receipts=[];
-  const box=vm.createContext({URLSearchParams,Date,
+  const box=vm.createContext({publishProgress,canRecover,URLSearchParams,Date,
     window:{location:{search,pathname}},todayKey:()=>day,dailyVocabTotal,
     store:{getState:()=>state,setState:patch=>Object.assign(state,patch)},
     scheduleNormalizeState:()=>{},originalBumpDaily:(...a)=>bump.push(a),

@@ -18,7 +18,7 @@ test('Answer submission defers full-history scan instead of synchronously repeat
 });
 test('Vocabulary and spelling keep immediate answer writes, but coalesce history scan',()=>{
  const v=source.slice(source.indexOf('function recordDailyVocabAttempt('),source.indexOf('function patchedRecordSpelling('));
- assert.match(v,/store\.setState\(\{ dailyVocabByDay: all \}\);/);
+ assert.match(v,/publishProgress\(store,store\.getState\(\),\{ dailyVocabByDay: all \}\);/);
  assert.match(v,/scheduleNormalizeState\(\)/);
  const spelling=source.slice(source.indexOf('function patchedRecordSpelling('),source.indexOf('store.setState({\n  award:',source.indexOf('function patchedRecordSpelling(')));
  assert.match(spelling,/scheduleNormalizeState\(\)/);

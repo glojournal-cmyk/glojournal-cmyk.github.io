@@ -1,6 +1,7 @@
+import * as recoveryClock from './recovery-policy.js';
 import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 // Isolated Languages Standard 5+5 candidate; no production imports or state writes.
-import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 const subjects=['latin','french'],taskId='languages-standard';
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
@@ -107,7 +108,7 @@ export function reservePendingLanguageRecovery(state,day,reservations){
  if(!validDay(day)||reservations?.ready!==true)return reservations;
  const ids=new Set(reservations.ids),concepts=new Set(reservations.concepts);
  for(const [date,row] of Object.entries(state.dailyLog||{})){
-  if(!validDay(date)||row?.date!==date||![1,2].includes((Date.parse(day+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000))continue;
+  if(!validDay(date)||row?.date!==date||!recoveryClock.inWindow(day,date))continue;
   const tasks=(row.tasks||[]).filter(t=>t.id===taskId);
   if(tasks.length!==1)continue;
   const t=tasks[0],parts=resolveLanguagesSlotTask(t,date);

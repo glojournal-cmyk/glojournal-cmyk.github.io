@@ -75,3 +75,33 @@ export function dailyVocabTotal(state = {}, subject, day) {
     progress: Math.min(DAILY_VOCAB_TARGET, correct)
   };
 }
+
+// Read-only bridge for last-answer receipts from older iPads. Never use
+// before=29 as a score. Require the matching 29 independently on this day.
+export function legacyFinalCredit(state,subject,questionId){
+  const day=state.today,id=subject+'-vocab';
+  const task=state.daily?.find(t=>t.id===id&&t.planDate===day);
+  const dated=state.dailyLog?.[day]?.tasks?.find(t=>t.id===id);
+  if(!task||[task,dated].some(t=>t&&(t.dailyV3||t.vocabSplit||t.planVersion===3||
+     (t.planDate&&t.planDate!==day)||Number(t.target)!==DAILY_VOCAB_TARGET||
+     (t.approvedQuestionIds?.length&&!t.approvedQuestionIds.includes(questionId)))))return null;
+  const row=state.dailyVocabByDay?.[day]?.[subject]||{};
+  const total=dailyVocabTotal(state,subject,day);
+  if(total.progress!==DAILY_VOCAB_TARGET-1)return null;
+  const concepts=new Map(Object.entries(row.conceptByQuestion||{}));
+  const known=new Set(row.baselineKnownIds||[]);
+  for(const source of [row.items,row.additionalCorrectIds])
+    for(const [k,ok] of Object.entries(source||{}))if(ok===true)known.add(k);
+  for(const a of state.formalAttemptLog||[]){
+    if(a?.day!==day||a.recoveryFor||a.repair||a.formal===false||
+      (a.subject&&a.subject!==subject)||(a.dailyTaskId&&a.dailyTaskId!==id)||
+      (a.dailyVocab&&a.dailyVocab!==subject)||!(a.dailyTaskId===id||a.dailyVocab===subject))continue;
+    if(a.vocabConcept)concepts.set(a.questionId,a.vocabConcept);
+    if(a.correct===true)known.add(a.questionId);
+  }
+  const concept=k=>concepts.get(k)||k;
+  if([...known].some(k=>k===questionId||concept(k)===concept(questionId)))return null;
+  // Fold previously counted extras into the proven baseline just once.
+  return {...row,baselineProgress:total.progress,baselineKnownIds:[...known],
+    additionalCorrectIds:{[questionId]:true}};
+}

@@ -1,9 +1,11 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {questionDiagram} from './daily-question-diagram.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
 import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js';
 import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js';
-import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js';
-import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
+import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
@@ -27,7 +29,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     const archived=await readFirstApprovedDailySlots();if(!active)return;
     const live=store.getState(),journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day,taskId);
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');
-    store.setState({formalAttemptLog:journal,...patch});
+    publishProgress(store,live,{formalAttemptLog:journal,...patch});
     const questions=await loadOrdinaryDailySlotBank({task,day,subject,readTopic,questionsForTopic});if(!active)return;
     setBank(questions);
    }catch(e){if(active)setError(e?.message||'Unable to restore saved Daily answers.')}
@@ -40,7 +42,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const languagesUI=taskId==='languages-standard';
  const card=children=>languagesUI?hs('section',{className:'lux-practice-view approved-slot-view space-y-4 rounded-xl p-6',style:{background:'#0b2035f5',color:'#f8e9c9',border:'1px solid #ca9a55',padding:'clamp(14px,2vw,24px)',maxWidth:'100%',boxSizing:'border-box'},children:[h('style',{children:`html.lux-daily-ux-ready .lux-practice-view.approved-slot-view [data-question-id] button.approved-slot-submit[type="submit"],html.lux-daily-ux-ready .lux-practice-view.approved-slot-view button.approved-slot-continue{background:#e9c483!important;background-image:none!important;color:#102033!important;border:1px solid #ca9a55!important;min-height:48px!important} .approved-slot-view .btn-primary{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px} .approved-slot-view button:focus-visible,.approved-slot-view a:focus-visible{outline:3px solid #fff;outline-offset:3px}`}),...children]}) :hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
  const heading=hs('div',{...(languagesUI?{style:{padding:'8px 12px',borderBottom:'1px solid #ca9a55',color:'#ffdda4'}}:{}),children:[h('h1',{className:languagesUI?'font-display text-3xl font-semibold':'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review','languages-standard':'Languages Standard · '+(subject==='latin'?'Latin':'French')})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
- const stimulus=q?.stimulus||{},diagram=typeof stimulus.image==='string'&&/^\/content\/diagrams\/[A-Za-z0-9_./-]+\.(?:svg|png|webp|jpe?g)$/i.test(stimulus.image)&&!stimulus.image.includes('..')?stimulus.image:'';
+ const stimulus=q?.stimulus||{},diagram=questionDiagram(stimulus.image,task?.scienceStandardB);
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
  const supported=q&&(allowed.has(q.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
  const submit=async value=>{
@@ -50,15 +52,15 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    const live=store.getState(),current=ordinaryDailySlotRoute({state:live,day:today(),subject,search,questions:bank});
    if(!current.eligible||current.items[0]?.slotId!==q.slotId)throw Error('Assignment changed. Reopen Daily Tasks.');
    const pin=current.resolved.slots.find(p=>p.questionId===q.id);
-   const held=currentDailyRecoveryReservations(localStorage,day);
+   const held=currentDailyRecoveryReservations(localStorage,day,"academic");
    const family=pin?.family;
    const related=[current.resolved.entry,...(current.resolved.entry.reservationEntries||[])].flatMap(e=>e.concepts||[]).filter(g=>(g.sessionFamily||g.conceptId)===family);
    if(!pin||!held.ready||related.some(g=>held.concepts.has(g.conceptId)||g.ids.some(id=>held.ids.has(id)||held.ids.has(g.originalById?.[id]))))throw Error('Question reserved for Recovery. Your previous answers remain saved.');
    const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,taskId),mode:current.resolved.mode||'standard',slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:saveFirstApprovedDailySlot});
    if(!result.saved)throw Error(result.reason);
    const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day,taskId);
-   if(!patch){store.setState({formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
-   store.setState({formalAttemptLog:journal,...patch});
+   if(!patch){publishProgress(store,latest,{formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
+   publishProgress(store,latest,{formalAttemptLog:journal,...patch});
    if(mounted.current)setFeedback({correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});
   }catch(e){if(mounted.current)setError(e?.message||'Answer could not be saved.')}
   finally{lock.current=false;if(mounted.current)setBusy(false)}

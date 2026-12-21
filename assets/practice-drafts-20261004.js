@@ -2,7 +2,7 @@
    Previous localStorage drafts are migrated only after the IndexedDB copy is verified. */
 (function(root){
  "use strict";
- if(root.LuxPracticeDrafts?.revision==="20261215-latest-background1")return;
+ if(root.LuxPracticeDrafts?.revision==="20261215-checkpoint-rc2")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
@@ -152,6 +152,90 @@
    await transaction("readwrite",st=>{st.delete(k)},"Draft removal");
    return (await dbRead(k))==null;
  }
+ // One atomic checked answer and cursor per locked sitting. The older draft
+ // store is a compatibility mirror, never the authority for a checked card.
+ const checkpoints=new Map();
+ function journal(run,readOnly=false){
+   return new Promise((resolve,reject)=>{
+     let db,tx,done=false,value;
+     function finish(error){
+       if(done)return;done=true;clearTimeout(timer);
+       try{db?.close()}catch{}
+       error?reject(error):resolve(value);
+     }
+     const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},4000);
+     try{
+       const request=indexedDB.open('lux-checked-sittings-v1',1);
+       request.onupgradeneeded=()=>{request.result.createObjectStore('positions');request.result.createObjectStore('answers')};
+       request.onerror=request.onblocked=()=>finish(Error('Checkpoint unavailable'));
+       request.onsuccess=()=>{
+         db=request.result;if(done){db.close();return}
+         try{
+           tx=db.transaction(['positions','answers'],readOnly?'readonly':'readwrite');
+           tx.onabort=tx.onerror=()=>finish(Error('Checkpoint rejected'));
+           tx.oncomplete=()=>finish();
+           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{value=v},tx);
+         }catch(err){finish(err)}
+       }
+     }catch(err){finish(err)}
+   });
+ }
+ async function checkedEvidence(){
+   if(!root.indexedDB)return [];
+   // Compatibility API for callers with a saved practice session.
+   return (await import('./durable-study-evidence-20261018.js')).readCheckedEvidence();
+ }
+ async function recoverPositions(){
+   if(!root.indexedDB)return;
+   try{
+     const rows=await journal((positions,answers,set)=>{
+       const req=positions.getAll();req.onsuccess=()=>set(req.result);
+     },true);
+     for(const {key,draft} of rows)if(valid(draft))checkpoints.set(key,draft);
+   }catch{} // Never remove older copies after a failed read.
+ }
+ async function checkpoint(key,draft,attempt,advance=false){
+   if(!protectedDailyKey(key))return false;
+   const d={...draft,version:1,savedAt:Date.now()};
+   try{
+     const result=await journal((positions,answers,set,tx)=>{
+       const req=positions.get(key);
+       req.onsuccess=()=>{
+         const old=req.result?.draft||(!checkpoints.has(key)&&advance?read(key):null);
+         if((req.result&&!valid(old))||(old&&valid(old)&&!advancesCheckedDraft(old,d))){tx.abort();return}
+         if(attempt){
+           if(old?.G&&old.j===d.j&&req.result?.id!==attempt.attemptId){tx.abort();return}
+           const id=attempt.attemptId,prior=answers.get(id);
+           prior.onsuccess=()=>{
+             if(prior.result){
+               if(JSON.stringify(prior.result)!==JSON.stringify(attempt)){tx.abort();return}
+             }else answers.add(attempt,id);
+             positions.put({key,draft:d,id},key);set(true);
+           }
+         }else if(advance&&old&&old.j===d.j-1&&old.G&&
+             old.sessionLog.length===d.sessionLog.length){
+           positions.put({key,draft:d},key);set(true);
+         }else set(false);
+       }
+     });
+     if(result){checkpoints.set(key,d);tabSave(key,d);cache.set(key,d)}
+     return result;
+   }catch{return false}
+ }
+ async function releasePosition(key){
+   if(!protectedDailyKey(key)||!checkpoints.has(key))return true;
+   try{
+     const expected=checkpoints.get(key);
+     await journal((positions,answers,set,tx)=>{
+       const req=positions.get(key);
+       req.onsuccess=()=>{
+         if(JSON.stringify(req.result?.draft)!==JSON.stringify(expected)){tx.abort();return}
+         positions.delete(key);
+       }
+     });
+     checkpoints.delete(key);return true;
+   }catch{return false}
+ }
  function enqueue(k,fn){
    const previous=writes.get(k)||Promise.resolve();
    const next=previous.catch(()=>{}).then(fn);
@@ -195,7 +279,7 @@
    }
  }
  function ready(){
-   if(!readyPromise)readyPromise=withDeadline(hydrate(),"Draft loading")
+   if(!readyPromise)readyPromise=withDeadline(Promise.all([hydrate(),recoverPositions()]),"Draft loading")
      .catch(()=>{}) // Keep IDB/legacy records untouched if this device stalls.
      .then(()=>{loaded=true;return true;});
    return readyPromise;
@@ -252,7 +336,8 @@
      if(valid(draft)&&(!best||Number(draft.savedAt)>Number(best.savedAt)))
        best=draft;
    }
-   return best;
+   const acknowledged=checkpoints.get(k);
+   return valid(acknowledged)&&(!valid(best)||!advancesCheckedDraft(acknowledged,best)||best.j<=acknowledged.j)?acknowledged:best;
  }
  function recoveryReceipt(d){
    try{
@@ -266,6 +351,7 @@
    }catch{}
  }
  async function clear(k){
+   if(!await releasePosition(k))return false;
    // Mark expired synchronously; preserve all Scholar progress separately.
    completedKeys.add(k);
    await ready();
@@ -369,9 +455,10 @@
    for(const [key,draft] of Object.entries(oldMap()))rows.set(key,newer(rows.get(key),draft));
    const tab=inTab();
    if(tab)rows.set(tab.key,newer(rows.get(tab.key),tab.record));
+   for(const [key,d] of checkpoints)if(valid(d))rows.set(key,d);
    return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
  }
- root.LuxPracticeDrafts={revision:"20261215-latest-background1",key,read,save,clear,ready,entries,isReady:()=>loaded};
+ root.LuxPracticeDrafts={checkedEvidence,checkpoint,protectedDailyKey,revision:"20261215-checkpoint-rc2",key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});

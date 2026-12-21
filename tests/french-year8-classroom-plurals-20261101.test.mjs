@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,7 +27,7 @@ const norm=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const raw=fs.readFileSync('assets/quiz-session-rWAnuDVj.js','utf8');
 const start=raw.indexOf('function A(e){'),end=raw.indexOf('function re(e)',start);
 assert.ok(start>=0&&end>start,'live quiz scorer functions must be available');
-const context=vm.createContext({d:norm,a:norm,x:value=>value.normalize('NFC').trim().replace(/\s+/g,' ')});
+const context=vm.createContext({reviewedMark,reviewedBiologyPointMark,d:norm,a:norm,x:value=>value.normalize('NFC').trim().replace(/\s+/g,' ')});
 vm.runInContext(raw.slice(start,end),context);
 const mark=(q,value)=>context.B(q,value,'french');
 

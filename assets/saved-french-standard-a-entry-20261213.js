@@ -1,7 +1,8 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
 // Narrow entry gate for the original saved French Quick rules Daily card.
 // The fixed player is mounted only after the durable transaction has ACKed.
 // No other subject, historical Recovery route or newly allocated card is touched.
-import {commitSavedFrenchStandardARepair} from './saved-french-standard-a-transaction-20261213.js';
+import {commitSavedFrenchStandardARepair} from './saved-french-standard-a-transaction-20261213.js?runtime=26de9916b0ce0101';
 import {openExistingFrenchVault,restoreFrenchVaultPointer} from './saved-french-standard-a-vault-20261213.js';
 import {checkSavedFrenchRepairEvidence,readFrenchRepairStore} from './saved-french-standard-a-evidence-20261213.js';
 import {resolveOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
@@ -75,9 +76,9 @@ export function SavedFrenchRepairEntry({react,jsx,store,today,Legacy}){
       if(!scan.verified||scan.receiptCheck.hasEvidence||scan.archive.rows.some(e=>
          (e.day===day||e.recoveryFor===day)&&(e.dailyTaskId==='y8-standard-a'||(!e.dailyTaskId&&e.subject==='french'&&e.topicId==='fr-y8-s01-quick-rules'))&&
          !String(e.attemptId||'').startsWith('v3-daily-slot:')))return fail('Existing work needs reconciliation. No answers were removed.');
-      const patch=restoreFrenchVaultPointer(store.getState(),row,day);
+      const snapshot=store.getState(),patch=restoreFrenchVaultPointer(snapshot,row,day);
       if(!patch)return fail('Saved repaired assignment could not be safely restored.');
-      store.setState(patch);
+      publishProgress(store,snapshot,patch);
       const next=store.getState().daily?.find(t=>exact(t,day));
       if(next?.href!==archived.href)return fail('Repaired assignment needs reconciliation.');
       location.replace(next.href);return;

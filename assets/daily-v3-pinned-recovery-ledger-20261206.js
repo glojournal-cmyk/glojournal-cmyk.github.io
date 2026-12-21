@@ -1,9 +1,11 @@
-import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js';
+import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=26de9916b0ce0101';
+import * as recoveryClock from './recovery-policy.js';
+import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
 // Fixed-plan V3 Recovery ledger. Separate from legacy receipts and the
 // learner's main store. No XP/MP, no mutation of today's Daily or original row.
 // The production route must not open a quiz before prepare() succeeds.
-import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js';
-import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
 export const V3_PINNED_RECOVERY_KEY='lux-v3-pinned-recovery-plans-v1';
@@ -16,10 +18,8 @@ const londonDay=stamp=>{
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(stamp)).map(x=>[x.type,x.value]));
  return [p.year,p.month,p.day].join('-');
 };
-const fail=reason=>({eligible:false,reason,complete:false});
 const copy=value=>JSON.parse(JSON.stringify(value));
 const baseId=id=>String(id||'').split('@')[0];
-const key=(date,taskId)=>date+'|'+taskId;
 const tasksFor=(state,date,id)=>(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.id===id);
 function scope(task){
  const part=p=>({subject:p.subject,year:Number(p.year),topicId:p.topicId,target:Number(p.target),
@@ -52,7 +52,7 @@ function validate(record,state,date,today,taskId){
 }
 function validateRecord(record,state,date,today,taskId){
  if(!record||record.version!==1||record.date!==date||record.taskId!==taskId||
-    ![1,2].includes(age(record.createdOn,date))||record.createdOn>today||
+    !recoveryClock.inWindow(record.createdOn,date,record.createdAt)||record.createdOn>today||
     londonDay(record.createdAt)!==record.createdOn)return fail('invalid-saved-plan');
  const tasks=tasksFor(state,date,taskId),task=tasks[0],p=record.allocation;
  if(tasks.length!==1||!task||task.dailyV3!==true||task.planDate!==date||task.supplyBlocked===true||
@@ -62,10 +62,10 @@ function validateRecord(record,state,date,today,taskId){
  if(!proof.eligible||proof.originalCorrect!==record.originalCorrect)return fail('original-evidence-changed');
  if(!p||p.eligible!==true||p.date!==date||p.today!==record.createdOn||p.taskId!==taskId||
     p.originalCorrect!==record.originalCorrect||p.remainingCredit!==10-record.originalCorrect||
-    p.extraItems!==V3_RECOVERY_EXTRA_ITEMS||!Array.isArray(p.parts)||!Array.isArray(p.items)||
-    p.items.length<p.remainingCredit+V3_RECOVERY_EXTRA_ITEMS)return fail('invalid-saved-allocation');
- const initial=p.items.slice(0,p.remainingCredit+V3_RECOVERY_EXTRA_ITEMS),retries=p.items.slice(initial.length);
- if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||![1,2].includes(age(londonDay(q.allocatedAt),date))||
+    ![5,recoveryClock.extras(date)].includes(p.extraItems)||!Array.isArray(p.parts)||!Array.isArray(p.items)||
+    p.items.length<p.remainingCredit+p.extraItems)return fail('invalid-saved-allocation');
+ const initial=p.items.slice(0,p.remainingCredit+p.extraItems),retries=p.items.slice(initial.length);
+ if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||!recoveryClock.inWindow(londonDay(q.allocatedAt),date,q.allocatedAt)||
   londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
  const parts=scope(task);
  if(p.parts.length!==parts.length)return fail('invalid-saved-parts');
@@ -98,14 +98,14 @@ function validateRecord(record,state,date,today,taskId){
    slots.add(slot);
   }
  }
- if(slots.size!==p.items.length||initial.filter(q=>q.purpose==='extra-practice').length!==5||
+ if(slots.size!==p.items.length||initial.filter(q=>q.purpose==='extra-practice').length!==p.extraItems||
     p.parts.reduce((n,x)=>n+x.originalCorrect,0)!==record.originalCorrect)return fail('invalid-saved-allocation');
  return {eligible:true,record:copy(record)};
 }
 // Storage failure is fail-closed. Never clear the learner's existing caches
 // or history to make room. A separate durable plan must exist before work.
 export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}={}){
- if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ if(!recoveryClock.inWindow(today,date,now)||londonDay(now)!==today)return fail('outside-window');
  const all=read(storage);
  if(!all)return fail('plan-storage-unavailable');
  const k=key(date,taskId);
@@ -115,13 +115,7 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
   catch{return fail('plan-reservation-unavailable')}
   return checked;
  }
- let reserved;
- try{reserved=reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})}
- catch{return fail('plan-reservation-unavailable')}
- const plan=planPinnedV3Recovery({state:{...state,daily:[...(state.daily||[]),{
-  approvedQuestionIds:reserved.map(q=>q.questionId),
-  approvedConceptByQuestion:Object.fromEntries(reserved.map(q=>[q.questionId,q.conceptId]))
- }]},date,today,taskId});
+ const plan=planPinnedV3Recovery({state,date,today,taskId,storage});
  if(!plan.eligible)return plan;
  const task=tasksFor(state,date,taskId)[0];
  const record={version:1,date,taskId,createdOn:today,createdAt:now,originalCorrect:plan.originalCorrect,scope:copy(scope(task)),allocation:copy(plan)};
@@ -129,18 +123,12 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
  if(!verified.eligible)return verified;
  try{if(academicRecoveryReservationConflict(record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
  catch{return fail('plan-reservation-unavailable')}
- const next={...all,[k]:record},payload=JSON.stringify(next);
- try{
-  // Refuse to overwrite a changed map observed since allocation. This is
-  // optimistic protection, not an atomic cross-tab lock.
-  if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
-  storage.setItem(V3_PINNED_RECOVERY_KEY,payload);
-  if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-write-not-verified');
- }catch(error){return {...fail('plan-write-failed'),quotaExceeded:error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'}}
+ const error=savePlan({storage,read,name:V3_PINNED_RECOVERY_KEY,prior:all,key:k,record:record,error:'plan',quota:true});
+ if(error)return error;
  return verified;
 }
 export function readPinnedV3Recovery({state={},date,today,taskId,storage}={}){
- if(![1,2].includes(age(today,date)))return fail('outside-window');
+ if(!recoveryClock.inWindow(today,date))return fail('outside-window');
  const all=read(storage);
  if(!all)return fail('plan-storage-unavailable');
  return validate(all[key(date,taskId)],state,date,today,taskId);
@@ -170,7 +158,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   const owners=byQuestion.get(id)||[];
   const slot=e?.slotId&&bySlot.has(e.slotId)?e.slotId:owners.length===1?slotOf(owners[0]):null;
   const q=slot?bySlot.get(slot):null;
-  if(!q||id!==q.questionId||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||
+  if(!q||id!==q.questionId||e.formal!==true||e.repair===true||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||
     londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(slot);continue}
   if(Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
@@ -192,14 +180,14 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  });
  const recoveryCorrect=parts.reduce((n,p)=>n+p.recoveryCorrect,0),progress=record.originalCorrect+recoveryCorrect;
  const extraSubmitted=Math.min(5,plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(slotOf(q))?.independent===true).length);
- const remainingItems=plan.items.filter(q=>!first.has(slotOf(q))).map(slotOf);
+ const remainingItems=plan.items.filter(q=>(q.purpose!=='extra-practice'||recoveryClock.extras(date))&&!first.has(slotOf(q))).map(slotOf);
  return {eligible:true,record,parts,originalCorrect:record.originalCorrect,recoveryCorrect,progress,
-   extraSubmitted,extraRequired:5,remainingItems,complete:progress===10&&extraSubmitted===5,
-   exhausted:remainingItems.length===0&&!(progress===10&&extraSubmitted===5)};
+   extraSubmitted,extraRequired:recoveryClock.extras(date),remainingItems,complete:progress===10&&extraSubmitted>=recoveryClock.extras(date),
+   exhausted:remainingItems.length===0&&!(progress===10&&extraSubmitted>=recoveryClock.extras(date))};
 }
 
 
-// The archive may restore a previously completed plan after the 48-hour
+// The archive may restore a previously completed plan after the 72-hour
 // window closes, but scoring still considers ONLY events from that window.
 // Incomplete sessions never write partial marks into the original baseline;
 // in particular 10 correct with extra practice unfinished is not "done".
@@ -215,16 +203,12 @@ export function reconcilePinnedV3RecoveryHistory({state={},history=state.dailyLo
   if(!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)continue;
   const task=tasks.find(t=>t.id===taskId);
   if(task.done===true)continue;
-  const lastDay=new Date(Date.parse(date+'T12:00:00Z')+2*86400000).toISOString().slice(0,10);
+  const lastDay=recoveryClock.lastDay(date);
   const through=today<lastDay?today:lastDay;
   const score=scorePinnedV3Recovery({state:{...state,dailyLog:result},date,today:through,taskId,storage});
   if(!score.eligible||!score.complete)continue;
-  const updated=tasks.map(t=>t.id===taskId?{...t,progress:10,done:true,recovered:true,
-   v3RecoveryOriginalCorrect:score.originalCorrect,v3RecoveryCorrect:score.recoveryCorrect,
-   v3RecoveryExtraSubmitted:score.extraSubmitted,v3RecoveryCompleted:true}:t);
-  const done=updated.filter(t=>t.supplyBlocked!==true&&(t.id==='maths-daily'?t.done===true:
-    t.done===true||(Number(t.target)>0&&Number(t.progress)>=Number(t.target)))).length;
-  result={...result,[date]:{...row,tasks:updated,done,total:updated.length,complete:done===updated.length}};
+  result=projectCompletion(result,date,taskId,score,{target:10,
+   original:score.originalCorrect,correct:score.recoveryCorrect});
  }
  return result;
 }
@@ -232,7 +216,7 @@ export function reconcilePinnedV3RecoveryHistory({state={},history=state.dailyLo
 // Append only the remaining deficits, never replace a first answer.
 export function extendPinnedV3Recovery(input={}){
  const {state={},date,today,taskId,storage,now}=input;
- if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ if(!recoveryClock.inWindow(today,date,now)||londonDay(now)!==today)return fail('outside-window');
  const score=scorePinnedV3Recovery(input);if(!score.eligible)return score;
  if(score.complete)return fail('already-complete');
  if(!score.exhausted)return fail('finish-current-allocation-first');
@@ -286,14 +270,12 @@ export function extendPinnedV3Recovery(input={}){
   additions.push({questionId,conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,purpose,allocatedAt:now,...(versioned?{presentation:n,repeated:n>1,slotId:n===1?questionId:questionId+'#'+n}:{})});return true;
  };
  for(const pool of pools)for(let i=0;i<pool.missing;i++)if(!take(pool,'missing-credit'))return fail('insufficient-fresh-approved-retry-supply');
- for(let i=score.extraSubmitted;i<5;i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');
+ for(let i=score.extraSubmitted;i<recoveryClock.extras(date);i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');
  const next={...record,allocation:{...plan,items:[...plan.items,...additions]}};
  const checked=validate(next,state,date,today,taskId);if(!checked.eligible)return checked;
  try{if(academicRecoveryReservationConflict(next.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
  catch{return fail('plan-reservation-unavailable')}
- const payload=JSON.stringify({...all,[key(date,taskId)]:next});
- try{if(JSON.stringify(read(storage))!==JSON.stringify(all))return fail('plan-changed-reopen');
-  storage.setItem(V3_PINNED_RECOVERY_KEY,payload);if(storage.getItem(V3_PINNED_RECOVERY_KEY)!==payload)return fail('plan-retry-write-not-verified')}
- catch(error){return {...fail('plan-retry-write-failed'),quotaExceeded:error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'}}
+ const error=savePlan({storage,read,name:V3_PINNED_RECOVERY_KEY,prior:all,key:key(date,taskId),record:next,error:'plan-retry',quota:true});
+ if(error)return error;
  return {...checked,added:additions.length};
 }

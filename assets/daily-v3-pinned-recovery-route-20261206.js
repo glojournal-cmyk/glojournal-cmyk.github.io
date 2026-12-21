@@ -1,7 +1,8 @@
+import {reviewSlots} from './recovery-review-receipt.js';
 // Dedicated pinned V3 Recovery route adapter. No writes or UI enablement.
 // A quiz must use an existing persisted allocation, never V2 adaptive filler.
-import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js';
-import {scoreV3PracticeRecovery} from './daily-v3-practice-recovery-ledger-20261206.js';
+import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
+import {scoreV3PracticeRecovery} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
 export function dynamicRecoveryTask(task){
  return task?.dailyV3===true&&(['y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(task.id)||
   (['weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===8));
@@ -33,7 +34,8 @@ export function pinnedV3RecoveryLinks(input){
  const ctx=context(input);
  if(!ctx.eligible)return ctx;
  const {score}=ctx,{record}=score;
- const pending=new Set(score.remainingItems);
+ const reviews=reviewSlots(record,input.pendingReviews);
+ const pending=new Set(score.remainingItems.filter(slot=>!reviews.has(slot)));
  const sections=record.scope.map(part=>{
   const items=record.allocation.items.filter(q=>q.subject===part.subject&&q.year===part.year&&q.topicId===part.topicId);
   return {subject:part.subject,year:part.year,topicId:part.topicId,
@@ -41,7 +43,7 @@ export function pinnedV3RecoveryLinks(input){
     remaining:items.filter(q=>pending.has(q.slotId||q.questionId)).length};
  });
  return {eligible:true,sections,progress:score.progress,target:score.target||10,extraSubmitted:score.extraSubmitted,
-   complete:score.complete,exhausted:score.exhausted};
+   complete:score.complete,exhausted:score.exhausted&&!reviews.size,pendingReviewCount:reviews.size};
 }
 function parse(search){
  if(typeof search!=='string')return null;
@@ -69,16 +71,17 @@ export function pinnedV3RecoverySession(input){
  if(!part)return fail('incorrect-recovery-section');
  const allocated=record.allocation.items.filter(p=>p.subject===part.subject&&p.year===part.year&&p.topicId===part.topicId);
  const key=p=>p.slotId||p.questionId;
- const pending=new Set(score.remainingItems);
+ const reviews=reviewSlots(record,input.pendingReviews);
+ const pending=new Set(score.remainingItems.filter(slot=>!reviews.has(slot)));
  const remaining=allocated.filter(p=>pending.has(key(p)));
- if(!remaining.length)return {...fail('section-finished'),finished:true,progress:score.progress,extraSubmitted:score.extraSubmitted};
+ if(!remaining.length)return {...fail('section-finished'),finished:true,pendingReviewCount:reviews.size,progress:score.progress,extraSubmitted:score.extraSubmitted};
  if(!Array.isArray(input.questions))return fail('bank-not-loaded');
  const found=new Map(),allowed=new Set(remaining.map(p=>p.questionId));
  for(const item of input.questions){
   if(!item||!allowed.has(item.id))continue;
   if(found.has(item.id))return fail('ambiguous-bank-question');
   if(item.topicId!==part.topicId||item.formal===false||item._repair||item.status==='preview'||
-     item.status==='disabled'||!item.answer||item.answer.reviewOnly||item.answer.practiceFeedbackOnly)
+     item.status==='disabled'||item.enabled===false||!item.answer||item.answer.reviewOnly||item.answer.practiceFeedbackOnly)
     return fail('ineligible-bank-question');
   found.set(item.id,item);
  }

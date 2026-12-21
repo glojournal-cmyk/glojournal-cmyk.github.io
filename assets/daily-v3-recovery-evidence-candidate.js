@@ -1,3 +1,4 @@
+import * as recoveryClock from './recovery-policy.js';
 import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js';
 import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
@@ -37,7 +38,7 @@ export function originalOrdinarySlotProof({state,date,task,manifest}={}){
 }
 export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={}){
  const stop=reason=>({eligible:false,reason,originalCorrect:0,recoveryCorrect:0,complete:false});
- if(![1,2].includes(age(today,date)))return stop('outside-window');
+ if(!recoveryClock.inWindow(today,date))return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id===taskId);
@@ -110,7 +111,7 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  if(!Number.isInteger(Number(task.progress))||Number(task.progress)!==originalCorrect)return stop('historical-evidence-mismatch');
  for(const e of journal){
   if(!relevant(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
-     ![1,2].includes(age(e.day,date))||e.day>today)continue;
+     !recoveryClock.inWindow(e.day,date,e.at)||e.day>today)continue;
   const id=baseId(e.questionId),pin=allowed.get(id);
   if(!pin||elsewhere.has(id)||currentDayReservations.has(e.day+':'+id)||e.subject!==pin.subject||
      Number(e.year)!==pin.year||e.topicId!==pin.topicId||
@@ -129,7 +130,7 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
 // Never derive the pool from a student's answer log or a URL parameter.
 export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}={}){
  const stop=reason=>({eligible:false,reason,complete:false});
- if(!['french','latin'].includes(subject)||![1,2].includes(age(today,date)))return stop('outside-window-or-subject');
+ if(!['french','latin'].includes(subject)||!recoveryClock.inWindow(today,date))return stop('outside-window-or-subject');
  const taskId=subject+'-vocab',row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id===taskId);
@@ -164,7 +165,7 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
   if(e.day===date&&!e.recoveryFor&&e.dailyVocab===subject)original.add(concept);
   // Do not award the same word to two missed dates or to today's task
   // on the same physical day. The earlier, already credited assignment wins.
-  if(e.day!==date&&[1,2].includes(age(e.day,date))&&e.day<=today&&
+  if(e.day!==date&&recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today&&
      e.recoveryFor!==date)reserved.add(e.day+':'+concept);
  }
  const count=set=>({older:[...set].filter(c=>c.startsWith(prefix8)).length,
@@ -173,7 +174,7 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
  if(Number(task.progress)!==totals(original))return stop('historical-evidence-mismatch');
  for(const e of journal){
   const concept=qualifies(e);
-  if(!concept||e.recoveryFor!==date||![1,2].includes(age(e.day,date))||e.day>today||
+  if(!concept||e.recoveryFor!==date||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||
     original.has(concept)||reserved.has(e.day+':'+concept))continue;
   recovered.add(concept);
  }
@@ -190,7 +191,7 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
 // A Daily recovery completion is NOT a Mastery pass, recall stage or XP/MP award.
 export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedTopics}={}){
  const stop=reason=>({eligible:false,reason,complete:false});
- if(![1,2].includes(age(today,date)))return stop('outside-window');
+ if(!recoveryClock.inWindow(today,date))return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id===taskId);
@@ -237,7 +238,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
   const c=family(e);
   if(e.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&spec.modes.includes(e.mode)&&independent(e))orig.add(c);
   if(e.dailyTaskId&&((e.day===date&&!e.recoveryFor&&e.dailyTaskId!==taskId)||
-     ([1,2].includes(age(e.day,date))&&e.day<=today&&(e.recoveryFor!==date||e.dailyTaskId!==taskId))))reservations.add(c);
+     (recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today&&(e.recoveryFor!==date||e.dailyTaskId!==taskId))))reservations.add(c);
  }
  // For versioned practice, the immutable ordinary presentation journal
  // is authoritative; concept deduplication cannot recreate its score.
@@ -250,7 +251,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
  if(Number(task.progress)!==Math.min(spec.target,orig.size))return stop('historical-evidence-mismatch');
  for(const e of journal){
   if(!valid(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
-     ![1,2].includes(age(e.day,date))||e.day>today||!spec.modes.includes(e.mode)||!independent(e))continue;
+     !recoveryClock.inWindow(e.day,date,e.at)||e.day>today||!spec.modes.includes(e.mode)||!independent(e))continue;
   const c=family(e);
   if(!orig.has(c)&&!reservations.has(c))recover.add(c);
  }
@@ -268,7 +269,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
 // only, not rewrite an already submitted wrong answer or award XP/MP.
 export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,releaseId}={}){
  const stop=reason=>({eligible:false,reason,complete:false});
- if(![1,2].includes(age(today,date)))return stop('outside-window');
+ if(!recoveryClock.inWindow(today,date))return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id==='maths-daily').length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id==='maths-daily');
@@ -299,7 +300,7 @@ export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,
   if(e?.dailyTaskId!=='maths-daily'||e.formal!==true||!keys.has(e.questionId))continue;
   if(e.day===date&&!e.recoveryFor){
    remember(original,e,wellFormed(e)&&e.attemptId===['maths-daily',date,e.questionId].join(':'));
-  }else if(e.recoveryFor===date&&[1,2].includes(age(e.day,date))&&e.day<=today){
+  }else if(e.recoveryFor===date&&recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today){
    remember(recovery,e,wellFormed(e)&&e.attemptId===['maths-recovery',date,e.questionId].join(':'));
   }
  }
@@ -309,7 +310,7 @@ export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,
  // until it passes, at which point it displays ten completed.
  if(Number(task.progress)!==originalCorrect)return stop('historical-evidence-mismatch');
  const reserved=new Set(journal.filter(e=>e?.dailyTaskId==='maths-daily'&&e.formal===true&&
-  [1,2].includes(age(e.day,date))&&e.day<=today&&e.recoveryFor!==date).map(e=>e.questionId));
+  recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today&&e.recoveryFor!==date).map(e=>e.questionId));
  const combined=new Map(original);
  for(const [id,a] of recovery)if(!combined.has(id)&&!reserved.has(id))combined.set(id,a);
  const submitted=[...combined.values()].filter(a=>a.choice!==null).length;

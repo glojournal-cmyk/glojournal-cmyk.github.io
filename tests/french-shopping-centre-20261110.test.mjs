@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,7 +15,7 @@ const markFrom=path=>{
  const src=readFileSync(path,'utf8');
  const start=src.indexOf('function A(e)'),end=src.indexOf('function re(e)');
  assert.ok(start>=0&&end>start,path+': parser marker missing');
- const context=vm.createContext({d:norm,a:norm,x:s=>s.normalize('NFC').trim().replace(/\s+/g,' ')});
+ const context=vm.createContext({reviewedMark,reviewedBiologyPointMark,d:norm,a:norm,x:s=>s.normalize('NFC').trim().replace(/\s+/g,' ')});
  vm.runInContext(src.slice(start,end),context);
  return (q,response)=>context.B(q,response,'french');
 };

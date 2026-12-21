@@ -99,7 +99,7 @@ async function fetchSchoolNote(url){
     return fetch(url);
   }
 }
-export async function releasedStudyNote(paper) {
+export async function releasedStudyNote(paper, readJSON) {
   if (paper.topicId === 'exam-latin-verbs') return normalizeStudyNote({title:paper.title,
     overview:'Use the verb ending and tense stem to distinguish present, imperfect and perfect actions.',
     mustMemoriseRules:['Present: amat = he/she loves or is loving.', 'Imperfect: amabat = he/she was loving or used to love.', 'Perfect: amavit = he/she loved or has loved.', 'Learn the perfect stem from the dictionary entry; do not assume every verb adds v.'],
@@ -114,17 +114,18 @@ export async function releasedStudyNote(paper) {
   };
   if (sources[paper.topicId]) {
     try {
-      const response = await fetchSchoolNote(sources[paper.topicId]);
+      const response = readJSON ? {ok:true,json:()=>readJSON(sources[paper.topicId])} : await fetchSchoolNote(sources[paper.topicId]);
       if (response.ok) {
         const pack = await response.json();
+        if(readJSON&&!pack.note)throw Error("Missing study note");
         if (paper.topicId === 'exam-chemistry-school' && pack.note) {
-          const extras=await Promise.all(['chem-y9-c1','chem-y9-c3'].map(async id=>{try{const r=await fetchSchoolNote(`/content/topics/${id}.json`);return r.ok?(await r.json()).note:null}catch{return null}}));
+          const extras=await Promise.all(['chem-y9-c1','chem-y9-c3'].map(async id=>{if(readJSON){const extra=await readJSON("/content/topics/"+id+".json");if(!extra.note)throw Error(id);return extra.note}try{const r=await fetchSchoolNote(`/content/topics/${id}.json`);return r.ok?(await r.json()).note:null}catch{return null}}));
           const sections=extras.filter(Boolean).map(n=>({heading:n.title,body:[n.overview,...(n.mustMemoriseRules||[]).slice(0,5)].join('\n')}));
           pack.note={...pack.note,overview:'Review the periodic table, separation methods and chromatography calculations.',detailedExplanation:[...sections.map(s=>`${s.heading}: ${s.body}`),...(pack.note.detailedExplanation||[])]};
         }
         if (pack.note) return normalizeStudyNote({...pack.note, title: paper.title, overview: `${pack.note.overview} This released paper also revisits earlier school topics.`});
       }
-    } catch (error) { console.error('Released paper notes unavailable', error); }
+    } catch (error) { if(readJSON)throw error;console.error('Released paper notes unavailable', error); }
   }
   return normalizeStudyNote({title: paper.title,
     overview: 'Revisit the passage and support each comprehension answer with the event or detail that proves it.',

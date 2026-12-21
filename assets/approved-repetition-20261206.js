@@ -2,7 +2,7 @@
 // assignment. Never invent a question, and never fill from an empty pool.
 // The first presentation keeps the question id as its slot id so existing
 // attempt ids stay valid. A later presentation gets its own slot id.
-export function allocateApprovedSlots(candidates, count){
+export function allocateApprovedSlots(candidates, count, {distinct=false}={}){
  const rows=(Array.isArray(candidates)?candidates:[]).filter(c=>c&&typeof c.questionId==='string'&&c.questionId);
  if(!count)return [];
  if(!rows.length)return null;
@@ -10,8 +10,10 @@ export function allocateApprovedSlots(candidates, count){
  const items=[];
  let last=null;
  for(let n=0;n<count;n++){
-  const ranked=rows.map(c=>({c,load:(Number(c.attempts)||0)+(uses.get(c.questionId)||0)}))
+  const ranked=rows.filter(c=>!distinct||(!uses.has(c.questionId)&&!items.some(x=>x.conceptId===c.conceptId)))
+   .map(c=>({c,load:(Number(c.attempts)||0)+(uses.get(c.questionId)||0)}))
    .sort((a,b)=>a.load-b.load||String(a.c.questionId).localeCompare(String(b.c.questionId))||String(a.c.conceptId||'').localeCompare(String(b.c.conceptId||'')));
+  if(!ranked.length)return null;
   const pick=(ranked.find(row=>row.c.questionId!==last)||ranked[0]).c;
   const seen=(uses.get(pick.questionId)||0)+1;
   uses.set(pick.questionId,seen);

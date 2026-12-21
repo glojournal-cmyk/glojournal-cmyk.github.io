@@ -7,12 +7,13 @@ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const boot=read('assets/study-rpg-live-boot-20261020.js');
 
 test('return-to-Study bridge is available from Pet and every React top-level shell',()=>{
-  assert.match(read('pet/home-pet.js'),/import\('\/assets\/study-rpg-live-boot-20261020\.js\?v=20261026-bio-year9-urgent1(?:&uxfix=[a-z0-9-]+)?'\)/);
+  const bridge=read('pet/home-pet.js').match(/import\('(\/assets\/study-rpg-live-boot-20261020\.js\?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=[a-f0-9]{16})'\)/);
+  assert.ok(bridge,'Pet must load the versioned Study bridge');
   for(const p of ['pet/index.html','play/index.html','garden/index.html','scholar/index.html','index.html','404.html','study/index.html']){
     assert.match(read(p),/home-pet\.js\?v=20261026-bio-year9-savefix2/,p);
   }
   for(const p of ['index.html','404.html','study/index.html']){
-    assert.match(read(p),/study-rpg-live-boot-20261020\.js\?v=20261026-bio-year9-savefix2/,p);
+    assert.ok(read(p).includes(bridge[1]),p+' must load the exact same Study bridge as Pet');
   }
   for(const p of ['pet/index.html','assessment/index.html']){
     assert.match(read(p),/shell-frame\.js\?v=20261020-return-nav1/,p);

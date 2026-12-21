@@ -1,36 +1,43 @@
-import {withV3RecoveryWriteLock,currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js';
-import {historicalV3Trace,unopenedV3ReplacementStatus,createUnopenedV3Replacement} from './daily-v3-unopened-replacement-20261207.js';
-import {insertUnopenedV3Replacement} from './daily-ledger-vault-20261023.js?v=20261025-scorefix1';
-import {hasDatedAnswerTrace} from './durable-study-evidence-20261018.js?v=20261026-journal-fallback3';
-import {hasDatedBackupTrace} from './backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2';
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import {publishRecovery} from './recovery-core.js?runtime=26de9916b0ce0101';
+import * as recoveryClock from './recovery-policy.js';
+import {withV3RecoveryWriteLock,currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {historicalV3Trace,unopenedV3ReplacementStatus,createUnopenedV3Replacement} from './daily-v3-unopened-replacement-20261207.js?runtime=26de9916b0ce0101';
+import {insertUnopenedV3Replacement} from './daily-ledger-vault-20261023.js?v=20261025-scorefix1&runtime=26de9916b0ce0101';
+import {downloadRecoveryReview} from './recovery-review-receipt.js';
+import {hasDatedAnswerTrace,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js';
+import {hasDatedBackupTrace} from './backup-vault-20261011.js';
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
-import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b";
-import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&y8fill=20261207b';
+import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=26de9916b0ce0101";
+import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=26de9916b0ce0101';
 import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
-import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261023-preserve-ten1";
-import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?v=20261018-evidence-v1";
+import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
+import {readMarkedAnswers} from "./durable-study-evidence-20261018.js";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
-import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js?v=20261011-vault2&ux=20261013-corrections2";
-import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js';
-import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js';
-import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js';
-import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory,retryV3VocabPlanWrite} from './daily-v3-vocab-recovery-ledger-20261206.js';
-import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js';
-import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js';
-import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js';
-import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js';
-import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-reassessment-20261213.js';
-const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&modeguard=20261030-2&dailyfix=20261103a&nov10Fix=20261110c&dailyPlayerUX=20261206b&y8xc=20261207b&touchSubmit=20261213-next1')).markPinnedRecoveryQuestion;
+import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js";
+import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
+import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js?runtime=26de9916b0ce0101';
+import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
+import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory,retryV3VocabPlanWrite} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
+import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=26de9916b0ce0101';
+import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=26de9916b0ce0101';
+import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
+import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js?runtime=26de9916b0ce0101';
+import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-reassessment-20261213.js?runtime=26de9916b0ce0101';
+const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&modeguard=20261030-2&dailyfix=20261103a&y8xc=20261207b&touchSubmit=20261213-next1&runtime=26de9916b0ce0101')).markPinnedRecoveryQuestion;
 const offerFrenchReassessment=(item,date,task,load)=>addFrenchReassessment(item,{date,task,getState:()=>store.getState(),today:todayKey,load,loadMarker:loadReassessmentMarker,withLock:withV3RecoveryWriteLock,storage:localStorage});
 
-import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js';
+import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=26de9916b0ce0101';
 const recoveryHoldMessage=reason=>({
  'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
+ 'insufficient-approved-concepts':'No unreserved approved questions for this assignment. Progress is kept. Recheck availability or ask a parent about outage relief.',
+ 'conflicting-recovery-reservation':'Another assignment holds these questions. Your first answers are kept. Recheck before continuing.',
  'insufficient-approved-credit-supply':'This topic has no approved question left for the original target.',
  'insufficient-five-extra-vocab':'There is no approved vocabulary left to repeat for the five extra words.',
  'insufficient-five-released-maths-extras':'There is no released Maths question left to repeat for the five extra items.',
+ 'recognition-not-mastery':'The approved choices test recognition only. This mastery assignment needs other approved questions. Progress is kept.',
  'unapproved-topic':'This assignment is not on the approved Recovery list, so it was not replaced.',
- 'outside-window':'This date is outside the next two calendar dates. That is not a rolling 48-hour clock.',
+ 'outside-window':'Recovery opens at London midnight for 72 hours. This assignment is outside its window.',
  'missing-original-plan':'No saved assignment exists for this date. A replacement plan was not created.',
  'historical-evidence-mismatch':'Saved score kept. The original marked answers could not be fully verified in the journal or existing backups; no historical credit was erased.',
  'retention-requires-separate-policy':'Day 2/7 recall is not ordinary Recovery and was left unchanged.'
@@ -44,8 +51,7 @@ const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,t
 const dateAt=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*DAY_MS).toISOString().slice(0,10);
 function recoveryRows(state){
  const today=todayKey(),out=[];
- for(let back=1;back<=2;back++){
-  const date=dateAt(today,-back);
+ for(const date of recoveryClock.datesFor(today)){
   for(const subject of ["french","latin"]){
    const task=globalThis.LuxRecoveryVocabSource?.(state,date,subject)?.task || null;
    if(!task)continue;
@@ -61,32 +67,8 @@ function recoveryRows(state){
  }
  return out;
 }
-function reconcileCompletedRecoveries(){
- // A completed recovery can survive in its proof ledger even if the
- // corresponding historical dailyLog write was lost under iPad quota.
- const state=store.getState(),today=todayKey();
- const log={...(state.dailyLog||{})};
- let changed=false;
- for(let back=1;back<=2;back++){
-  const date=dateAt(today,-back);
-  for(const subject of ["french","latin"]){
-   const proof=state.recoveryVocabByDay?.[date]?.[subject];
-   if(proof?.completed!==true)continue;
-   const id=subject+"-vocab";
-   const source=globalThis.LuxRecoveryVocabSource?.(state,date,subject);
-   const existing=log[date];
-   const tasks=Array.isArray(existing?.tasks)&&existing.tasks.length
-    ? existing.tasks : (source?.tasks||[]);
-   if(!tasks.some(task=>task.id===id))continue;
-   if(tasks.some(task=>task.id===id&&(task.done||Number(task.progress)>=Number(task.target))))continue;
-   const repaired=tasks.map(task=>task.id===id?{...task,progress:Number(task.target)||30,done:true,recovered:true}:task);
-   const done=repaired.filter(task=>task.done||Number(task.target)>0&&Number(task.progress)>=Number(task.target)).length;
-   log[date]={...(existing||{}),date,tasks:repaired,done,total:repaired.length,complete:done===repaired.length};
-   changed=true;
-  }
- }
- if(changed)store.setState({dailyLog:log});
-}
+// Legacy completed vocabulary is projected once by normalizeState.
+// V3 requires the actual dated plan and first answers, never a legacy flag.
 // Repair dated formal practice on the home page too. This module is
 // independently cache-busted so older iPads running a cached core still
 // recover genuine saved answers without clearing Safari data or replaying
@@ -133,7 +115,7 @@ function commitCompletedRecoverySession(input){
   const prior=current.recoverySessionProofByDay||{},key=date+":"+taskId;
   const priorQuestions=prior[key]?.questionIds||[];
   const evidence=[...new Set([...priorQuestions,...unique])];
-  store.setState({
+  publishProgress(store,current,{
     recoveryTaskByDay:next.recoveryTaskByDay,
     dailyLog:next.dailyLog,
     recoverySessionProofByDay:{...prior,[key]:{
@@ -164,8 +146,8 @@ function reclaimRedirectedRecovery(state){
  if(!entries.length)return state;
  let next=state;
  const used=new Set();
- for(const back of [2,1]){
-   const date=dateAt(today,-back);
+ for(const date of recoveryClock.datesFor(today).reverse()){
+   if(recoveryClock.relief(date))continue;
    for(const taskId of ['y8-practise','y8-mastery','year8-long-review']){
      const task=next.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
      if(!task||task.done||Number(task.progress)>=Number(task.target))continue;
@@ -201,8 +183,7 @@ function reclaimRedirectedRecovery(state){
 function backfillDatedFocusEvidence(){
  const original=store.getState(),today=todayKey();
  let next=reclaimRedirectedRecovery(original);
- for(let back=1;back<=2;back++){
-   const date=dateAt(today,-back);
+ for(const date of recoveryClock.datesFor(today)){
    const day=next.dailyLog?.[date];
    if(!Array.isArray(day?.tasks)||!day.tasks.length)continue;
    const entries=(original.formalAttemptLog||[]).filter(a=>
@@ -264,7 +245,7 @@ function backfillDatedFocusEvidence(){
  }
  if(JSON.stringify(next.recoveryTaskByDay||{})!==JSON.stringify(original.recoveryTaskByDay||{})||
     JSON.stringify(next.dailyLog||{})!==JSON.stringify(original.dailyLog||{})){
-   store.setState({
+   publishProgress(store,original,{
      recoveryTaskByDay:next.recoveryTaskByDay,
      dailyLog:next.dailyLog
    });
@@ -286,7 +267,7 @@ function protectDailyRecord(){
  const repaired=reconcileOriginalCurriculumHistory(state,recovered);
  bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired);
  const saved=applyRecoveryReceipts(mergeDailyHistory(live,bestDailyHistory));
- if(JSON.stringify(saved)!==JSON.stringify(live))store.setState({dailyLog:saved});
+ if(JSON.stringify(saved)!==JSON.stringify(live))publishProgress(store,state,{dailyLog:saved});
 }
 async function restoreArchivedDailyRecord(){
  if(archiveChecked)return;
@@ -337,7 +318,7 @@ async function restoreArchivedDailyRecord(){
      const changed=Object.entries(repaired).filter(([date,row])=>
        JSON.stringify(current[date])!==JSON.stringify(row)).length;
      bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired);
-     if(changed){archiveRecoveredDays+=changed;store.setState({dailyLog:repaired})}
+     if(changed){archiveRecoveredDays+=changed;publishProgress(store,before,{dailyLog:repaired})}
    }catch(error){
      // A blocked/offline iPad vault is not a reason to clear existing data.
      console.warn("Daily Record archived restore unavailable",error);
@@ -383,23 +364,23 @@ function mount(){
  // on iPad. The Recovery dialog reads existing dated records immediately;
  // archival reconstruction remains available via an explicit button below.
  if(!archiveChecked&&!rpgHome)void restoreArchivedDailyRecord();
- reconcileCompletedRecoveries();
+
  backfillDatedFocusEvidence();
 
  const state=store.getState(),today=todayKey(),rows=recoveryRows(state);
- const dates=[dateAt(today,-1),dateAt(today,-2)];
+ const dates=recoveryClock.datesFor(today);
  const byDate=Object.fromEntries(dates.map(date=>[date,eligibleRecoveryTasks(state,date,today)]));
  const v3Rows=Object.fromEntries(dates.map(date=>[date,(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.dailyV3===true)]));
  let pinnedStorageSignature='';
  try{pinnedStorageSignature=(localStorage.getItem(V3_PINNED_RECOVERY_KEY)||'')+'|'+(localStorage.getItem(V3_PRACTICE_RECOVERY_KEY)||'')}catch{}
- const signature=JSON.stringify([dates,rows,byDate,v3Rows,pinnedStorageSignature,state.formalAttemptLog?.length||0]);
+ const signature=JSON.stringify([dates,dates.map(recoveryClock.relief),rows,byDate,v3Rows,pinnedStorageSignature,state.formalAttemptLog?.length||0]);
  if(host.dataset.signature===signature)return;
  const hadRendered=host.dataset.recoveryRendered==="1";
  const keptOpen=host.open;
  const previous=host.querySelector('select')?.value;
  host.dataset.signature=signature;
  host.replaceChildren();
- const unfinished=dates.reduce((sum,date)=>sum+(v3Rows[date].length?
+ const unfinished=dates.filter(d=>recoveryClock.relief(d)?.action!=="exempt").reduce((sum,date)=>sum+(v3Rows[date].length?
  v3Rows[date].filter(t=>(pinnedTask(t)||vocabTask(t)||dynamicRecoveryTask(t)||mathsTask(t))&&!t.done&&!t.supplyBlocked).length:
  byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
  // A completed answer must NOT collapse or hide Recovery on return Home.
@@ -410,6 +391,20 @@ function mount(){
  summary.textContent=unfinished?'Recovery · '+unfinished+' tasks available':'Recovery · choose a date';
  host.append(summary);
  const title=document.createElement('h3');title.textContent='Quest Recovery · choose a date';host.append(title);
+ const reviewStatus=document.createElement('span');
+ reviewStatus.setAttribute('role','status');
+ const reviewButton=document.createElement('button');
+ reviewButton.type='button';reviewButton.textContent='Check saved answers for adult review';
+ reviewButton.addEventListener('click',async()=>{
+  reviewButton.disabled=true;reviewStatus.textContent='';
+  try{
+   const receipts=await readPendingRecoveryReviews();
+   if(!downloadRecoveryReview(receipts))reviewStatus.textContent='No saved answers are awaiting review.';
+   else reviewStatus.textContent='Review file downloaded. Marks remain pending.';
+  }catch{reviewStatus.textContent='Saved reviews could not be verified. Please retry.'}
+  finally{reviewButton.disabled=false}
+ });
+ host.append(reviewButton,reviewStatus);
  const label=document.createElement('label');label.textContent='Missed date ';label.htmlFor='lux-recovery-date';
  const select=document.createElement('select');select.id='lux-recovery-date';
  for(const date of dates){const option=document.createElement('option');option.value=date;option.textContent=date;select.append(option)}
@@ -464,6 +459,14 @@ function mount(){
  }
  function showDate(){
    list.replaceChildren();const date=select.value;
+   if(!date)return;
+   recoveryClock.attachRelief(list,date);
+   if(recoveryClock.relief(date)?.action==='exempt'){
+     const notice=document.createElement('p');
+     notice.textContent='Unfinished work exempt. Completed work retained. No new academic credit.';
+     list.append(notice);
+     return;
+   }
    const existing=state.dailyLog?.[date];
    if(v3RecoveryPending(state.dailyLog,date)){
      const note=document.createElement('p');
@@ -472,7 +475,7 @@ function mount(){
      if(!existing){
        const gate=unopenedV3ReplacementStatus({state,date,today});
        if(gate.eligible){
-         note.textContent='No saved V3 assignment. Prepare an explicitly labelled replacement for this missed date (11 tasks, 175 original targets; each eligible task also needs 5 extra practice questions). Previously saved work is never replaced.';
+         note.textContent='No saved V3 assignment. Prepare an explicitly labelled replacement for this missed date (11 tasks, 175 original targets'+(recoveryClock.extras(date)?', plus 5 extra practice questions per eligible task':' · extra practice waived')+'). Previously saved work is never replaced.';
          const status=document.createElement('p');status.setAttribute('role','status');
          const create=document.createElement('button');create.type='button';create.textContent='Prepare V3 replacement Recovery';
          create.addEventListener('click',async()=>{
@@ -492,7 +495,7 @@ function mount(){
                if(!['latin','french','biology','chemistry','physics'].every(s=>[8,9].every(y=>(getTopicCatalog(s,y)||[]).length)))throw Error('Catalogue unavailable');
                return fallbackFor(current,d);
              },
-             recoveryReservations:d=>currentDailyRecoveryReservations(localStorage,d),
+             recoveryReservations:d=>currentDailyRecoveryReservations(localStorage,d,"academic"),
              insert:insertUnopenedV3Replacement
            }));
            if(result.eligible){host.dataset.signature='';mount();return}
@@ -510,17 +513,17 @@ function mount(){
        const status=document.createElement('span');item.append(status);
        if(task.done===true){
          status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
-       }else if(mathsTask(task)&&task.supplyBlocked!==true){
-         status.textContent='Finish the original 10 first answers (9 correct to pass) + five separate practice questions.';
+       }else if(recoveryClock.relief(date)?.action==='exempt'){status.textContent='Exempt · no academic credit';}else if(mathsTask(task)&&task.supplyBlocked!==true){
+         status.textContent='Finish the original 10 first answers (9 correct to pass).'+(recoveryClock.extras(date)?' Then submit five separate practice questions.':' Extra practice waived.');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue Maths Recovery';
          start.addEventListener('click',async()=>{
            if(start.disabled)return;start.disabled=true;
            try{
-             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js');
              const archived=await readMarkedAnswers(),current=store.getState();
              const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
              const history=reconcileMathsRecoveryHistory({state,today:todayKey(),storage:localStorage});
-             if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+             publishRecovery(store,current,{formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
              const prepared=await retryV3VocabPlanWrite(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
              if(!prepared.eligible){status.textContent='Maths Recovery: '+recoveryHoldMessage(prepared.reason);start.disabled=false;return}
@@ -529,22 +532,25 @@ function mount(){
          });item.append(start);
        }else if(vocabTask(task)&&task.supplyBlocked!==true){
          const subject=task.id.slice(0,-6);
-         status.textContent=Number(task.progress||0)+'/30 original correct · separate 20+10 quotas and five extra practice questions';
+         status.textContent=Number(task.progress||0)+'/30 original correct · separate 20+10 quotas'+(recoveryClock.extras(date)?' and five extra practice questions':' · extras waived');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue '+subject+' vocabulary Recovery';
          start.addEventListener('click',async()=>{
            if(start.disabled)return;
            start.disabled=true;status.textContent='Checking saved vocabulary and loading learned words…';
            try{
-             const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js');
-             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+             const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js?runtime=26de9916b0ce0101');
+             const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js');
              const pool=await loadV3VocabRecoveryPool(subject,date);
+             const draftStore=globalThis.LuxPracticeDrafts;
+             await draftStore?.ready();
+             const drafts=()=>draftStore?.entries()||[];
              const archived=await readMarkedAnswers(),current=store.getState();
              const journal=mergeMarkedEvidence(current.formalAttemptLog,archived),state={...current,formalAttemptLog:journal};
              const input={state,date,today:todayKey(),subject,pool,storage:localStorage};
              const history=reconcileV3VocabRecoveryHistory(input);
-             if(journal!==current.formalAttemptLog||history!==current.dailyLog)store.setState({formalAttemptLog:journal,dailyLog:history});
+             publishRecovery(store,current,{formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
-             const prepare=()=>retryV3VocabPlanWrite(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
+             const prepare=()=>retryV3VocabPlanWrite(()=>prepareV3VocabRecovery({...input,state:store.getState(),today:todayKey(),now:new Date().toISOString(),drafts:drafts()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
              let prepared=await prepare();
              if(!prepared.eligible&&prepared.reason==='historical-evidence-mismatch'){
                status.textContent='Checking existing local backups for the original marked words…';
@@ -557,7 +563,7 @@ function mount(){
                if(snapshots&&todayKey()===input.today){
                  const restored=restoreArchivedVocabProof({...input,state:live,snapshots});
                  if(restored.restored){
-                   store.setState({formalAttemptLog:restored.journal});
+                   publishRecovery(store,live,{formalAttemptLog:restored.journal});
                    prepared=await prepare();
                  }
                }
@@ -572,7 +578,7 @@ function mount(){
              }
              const savedInput={...input,state:store.getState()},score=scoreV3VocabRecovery(savedInput);
              if(score.eligible&&score.exhausted){
-               const extension=await retryV3VocabPlanWrite(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
+               const extension=await retryV3VocabPlanWrite(()=>extendV3VocabRecovery({...savedInput,state:store.getState(),today:todayKey(),now:new Date().toISOString(),drafts:drafts()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
                if(!extension.eligible){status.textContent=recoveryHoldMessage(extension.reason);start.disabled=false;return}
              }
              location.assign(vocabRecoveryHref(date,subject));
@@ -585,7 +591,7 @@ function mount(){
            const current=store.getState(),input={state:current,date,today:todayKey(),taskId:task.id,storage:localStorage};
            const links=pinnedV3RecoveryLinks(input);
            if(links.eligible){
-             status.textContent='Correct credit '+links.progress+'/'+(links.target||10)+' · Extra practice '+links.extraSubmitted+'/5';
+             status.textContent='Correct credit '+links.progress+'/'+(links.target||10)+(recoveryClock.extras(date)?' · Extra practice '+links.extraSubmitted+'/5':' · Extra practice waived');
              for(const part of links.sections.filter(p=>p.remaining>0)){
                const a=document.createElement('a');a.href=part.href;a.textContent='Continue '+part.subject+' Recovery ('+part.remaining+' left)';item.append(a);
              }
@@ -608,7 +614,16 @@ function mount(){
            }
            const dynamic=dynamicRecoveryTask(task),preview=dynamic?planV3PracticeRecovery(input):planPinnedV3Recovery(input);
            if(!preview.eligible){
-             status.textContent=recoveryHoldMessage(preview.reason);
+             status.textContent=Number.isInteger(preview.available)
+               ? 'Only '+preview.available+' of '+preview.required+' distinct approved questions are available. Your progress is kept.'
+               : recoveryHoldMessage(preview.reason);
+             if(['insufficient-approved-concepts','conflicting-recovery-reservation','insufficient-approved-credit-supply'].includes(preview.reason)){
+               status.setAttribute('role','status');
+               const check=document.createElement('button');
+               check.type='button';check.textContent='Recheck availability';
+               check.onclick=()=>{host.dataset.signature='';mount()};
+               item.append(check);
+             }
              if(task.id==='weakness-review'&&task.assignedTopic==='fr-y8-s01-quick-rules'&&['historical-evidence-mismatch','historical-concept-mismatch'].includes(preview.reason)){
                addUncreditedReview(item,async()=>{
                  const response=await fetch('/content/topics/fr-y8-s01-quick-rules.json');
@@ -626,7 +641,7 @@ function mount(){
                restore.addEventListener('click',async()=>{
                  if(restore.disabled)return;restore.disabled=true;
                  try{
-                   const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?v=20261026-journal-fallback3');
+                   const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js');
                    const archived=await readMarkedAnswers(),current=store.getState();
                    const journal=mergeMarkedEvidence(current.formalAttemptLog,archived);
                    let fresh=store.getState();
@@ -637,7 +652,7 @@ function mount(){
                    let recoveredJournal=journal;
                    if(!verified.eligible&&dynamic&&task.id==='weakness-review'&&task.assignedTopic==='fr-y8-s01-quick-rules'&&['historical-evidence-mismatch','historical-concept-mismatch'].includes(verified.reason)){
                      status.textContent='Checking original marks in existing local backups…';
-                     const {restoreArchivedQuickRulesProof}=await import('./v3-quick-rules-archive-proof-20261213.js');
+                     const {restoreArchivedQuickRulesProof}=await import('./v3-quick-rules-archive-proof-20261213.js?runtime=26de9916b0ce0101');
                      let timer,snapshots;
                      try{snapshots=await Promise.race([readAllBackups(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Backup check timed out')),15000)})])}
                      catch{}finally{clearTimeout(timer)}
@@ -659,14 +674,14 @@ function mount(){
                      }
                    }
                    if(!verified.eligible){status.textContent=recoveryHoldMessage(verified.reason)+' · Saved marks retained.';restore.disabled=false;return}
-                   if(recoveredJournal!==fresh.formalAttemptLog)store.setState({formalAttemptLog:recoveredJournal});
+                   if(recoveredJournal!==fresh.formalAttemptLog)publishRecovery(store,fresh,{formalAttemptLog:recoveredJournal});
                    host.dataset.signature='';mount();
                  }catch{status.textContent='Could not check saved answer evidence. Original marks retained.';restore.disabled=false}
                });item.append(restore);
              }
              return;
            }
-           status.textContent=preview.remainingCredit+' missing correct answers + 5 extra practice questions';
+           status.textContent=preview.remainingCredit+' missing correct answers'+(recoveryClock.extras(date)?' + 5 extra practice questions':' · extra practice waived');
            const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
            start.addEventListener('click',async()=>{
              if(start.disabled)return;start.disabled=true;
@@ -692,7 +707,7 @@ function mount(){
      create.textContent='Prepare ten recovery tasks';
      create.addEventListener('click',()=>{
        const current=store.getState(),result=prepareUnopenedRecovery(current,date,todayKey(),fallbackFor(current,date));
-       if(result.created)store.setState({dailyLog:result.state.dailyLog});
+       if(result.created)publishRecovery(store,current,{dailyLog:result.state.dailyLog});
      });list.append(create);
    }else{
      if(existing.recoveryFallback){
@@ -843,6 +858,9 @@ function mount(){
  }).catch(()=>{if(journalStatus.isConnected)
    journalStatus.textContent='Independent answer journal could not be read.';});
 }
+export function mountRecoveryPanel(){return window[Symbol.for("lux.rc1.mountRecovery")]()}
+if(!window[Symbol.for("lux.rc1.mountRecovery")]){
+window[Symbol.for("lux.rc1.mountRecovery")]=()=>{mount();return !!document.getElementById("lux-recovery-quests")};
 const style=document.createElement("style");style.textContent=`
 #lux-recovery-quests{margin:14px 0;padding:15px;border:1px solid #d4c7ac;border-radius:16px;background:#fffaf0;color:#193449}
 #lux-recovery-quests[hidden]{display:none}
@@ -928,7 +946,7 @@ window.addEventListener("lux:app-ready",()=>{
 // Do not observe every DOM mutation: the RPG garden animates and React
 // rerenders frequently, producing a feedback loop on memory-constrained iPads.
 // The modal calls this explicit refresh, and ledger changes are subscribed above.
-export function mountRecoveryPanel(){mount();return !!document.getElementById("lux-recovery-quests")}
+
 // Older iPad home shells still wait for #lux-recovery-quests after opening.
 // A single delegated click handles that shell without any persistent DOM scan.
 document.addEventListener("click",event=>{
@@ -943,3 +961,4 @@ window.addEventListener("popstate",schedule);
 window.addEventListener("lux:app-ready",schedule);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule()});
 schedule();
+}

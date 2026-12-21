@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ const normalized=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,''
 const scientific=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[^a-z0-9 ']/g,'').replace(/\s+/g,' ').trim();
 const exact=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ');
-const {B}=new Function('a','d','x',script.slice(begin,end)+';return {B};')(
+const {B}=new Function('reviewedMark','reviewedBiologyPointMark','a','d','x',script.slice(begin,end)+';return {B};')(reviewedMark,reviewedBiologyPointMark,
   scientific,normalized,exact
 );
 const find=suffix=>{

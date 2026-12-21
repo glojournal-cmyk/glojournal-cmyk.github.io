@@ -1,3 +1,4 @@
+import * as recoveryClock from './recovery-policy.js';
 // Remain import-free: legacy Recovery QA and standalone repair tools load
 // this isolated module through a data: URL (which cannot resolve imports).
 // Keep these 10 IDs and four archived IDs aligned with the read-only
@@ -36,8 +37,7 @@ export function recoveryAge(today, date) {
   if (!validDay(today)||!validDay(date)) return null;
   return Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/DAY_MS);
 }
-// 48-hour Recovery means the next two calendar dates only (age 1 or 2).
-// It is not a rolling 48 elapsed hours from an arbitrary clock time.
+// Open at London midnight for 72 elapsed hours.
 // The additional five questions are extra practice on a prepared V3
 // vocabulary plan or a released Maths plan. They do not raise the original
 // credit target: vocabulary still completes at 20 older + 10 Year 9, and
@@ -45,8 +45,7 @@ export function recoveryAge(today, date) {
 // still finish at their original remaining target. If the approved extra
 // pool is short, that plan fails closed. No question is invented.
 export function canRecover(today,date) {
-  const n=recoveryAge(today,date);
-  return n===1||n===2;
+  return recoveryClock.inWindow(today,date);
 }
 export function eligibleRecoveryTasks(state,date,today) {
   if(!canRecover(today,date)) return [];

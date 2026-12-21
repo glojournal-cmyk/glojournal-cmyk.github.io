@@ -17,28 +17,6 @@ const inDaily=subject=>{
     p.get("mode")==="y8vocab"&&p.get("task")===subject+"-vocab"&&
     !p.has("recover")&&String(root.location.pathname||"").replace(/\/+$/,"")==="/study/"+subject+"/practise";
 };
-function recorded(state,subject,day,id){
-  if(state.dailyVocabByDay?.[day]?.[subject]?.items?.[id]===true)return true;
-  return (state.formalAttemptLog||[]).some(a=>a?.questionId===id&&
-    a.day===day&&a.correct===true&&a.formal!==false&&
-    !a.repair&&!a.recoveryFor&&(a.dailyVocab===subject||
-    (a.dailyTaskId===subject+"-vocab"&&a.subject===subject)));
-}
-function progress(state,subject,day){
-  const id=subject+"-vocab",row=state.dailyVocabByDay?.[day]?.[subject]||{};
-  const credited=new Set(Object.keys(row.items||{}).filter(x=>row.items[x]===true));
-  for(const a of state.formalAttemptLog||[]){
-    if(a?.day===day&&a.correct===true&&a.questionId&&a.formal!==false&&
-       !a.repair&&!a.recoveryFor&&(a.dailyVocab===subject||
-       (a.dailyTaskId===id&&a.subject===subject)))credited.add(String(a.questionId));
-  }
-  const saved=[...(state.today===day?state.daily||[]:[]),
-    ...(state.dailyLog?.[day]?.tasks||[])].filter(t=>t?.id===id)
-    .reduce((n,t)=>Math.max(n,Number(t.progress)||0),0);
-  const extras=Object.values(row.additionalCorrectIds||{}).filter(Boolean).length;
-  return Math.min(30,Math.max(credited.size,saved,
-    (Number(row.baselineProgress)||0)+extras));
-}
 function sessionRows(){
   try{
     const rows=JSON.parse(root.sessionStorage?.getItem(KEY)||"[]");
@@ -109,17 +87,17 @@ function apply(receipts){
   let ledger=state.dailyVocabByDay||{},daily=state.daily||[],
     log=state.dailyLog||{},changed=false;
   for(const [subject,proofs] of groups){
-    const id=subject+"-vocab",current=ledger[day]?.[subject]||{};
-    // Receipt was issued only when the learner had verified 29/30 before
-    // answering; the exact marked question ID is the 30th independent proof.
-    const extra={...(current.additionalCorrectIds||{})};
-    for(const proof of proofs)extra[proof.questionId]=true;
-    const base=Math.max(29,Number(current.baselineProgress)||0);
-    const corrected=Math.min(30,base+Object.values(extra).filter(Boolean).length);
-    if(corrected<=progress({...state,daily,dailyLog:log,dailyVocabByDay:ledger},subject,day))continue;
+    const id=subject+"-vocab";
+    // Only one final slot. Retain all raw receipts, even if not applicable.
+    let proof,credit;
+    for(proof of proofs){
+      credit=s.legacyFinalCredit?.(state,subject,proof.questionId);
+      if(credit)break;
+    }
+    if(!credit)continue;
+    const corrected=credit.baselineProgress+1;
     ledger={...ledger,[day]:{...(ledger[day]||{}),[subject]:{
-      ...current,baselineProgress:base,additionalCorrectIds:extra,
-      lastVerifiedFinalAnswerAt:new Date(Math.max(...proofs.map(r=>r.at))).toISOString()
+      ...credit,lastVerifiedFinalAnswerAt:new Date(proof.at).toISOString()
     }}};
     daily=daily.map(t=>t?.id===id&&t.planDate===day?
       {...t,progress:Math.max(Number(t.progress)||0,corrected),
@@ -138,7 +116,7 @@ function apply(receipts){
   }
   if(!changed)return false;
   applying=true;
-  try{s.setState({dailyVocabByDay:ledger,daily,dailyLog:log});}
+  try{s.publishProgress(s,state,{dailyVocabByDay:ledger,daily,dailyLog:log});}
   finally{applying=false}
   return true;
 }
@@ -153,7 +131,8 @@ function onMarked(event){
     d.correct!==true||typeof d.questionId!=="string"||!d.questionId)return;
   const s=store(),state=s?.getState?.(),day=state?.today;
   if(!state||s.persist?.hasHydrated?.()===false||!dayOK(day)||
-    progress(state,subject,day)!==29||recorded(state,subject,day,d.questionId))return;
+    d.repair||d.assisted||d.hintUsed||d.recoveryFor||d.scaffolded||d.formal===false||
+    !s.legacyFinalCredit?.(state,subject,d.questionId))return;
   const r={day,subject,questionId:d.questionId,correct:true,before:29,at:Date.now()};
   const sessionOK=putSession(r);
   if(sessionOK)queueApply(sessionRows());

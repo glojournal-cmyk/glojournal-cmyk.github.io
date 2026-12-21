@@ -95,7 +95,9 @@ test('Both deployed Science and Latin/French Practice wait for saved original wr
   if(file.endsWith('y8fix-20260920.js')){
    // The V3 snapshot must still wait for original receipts, and must use
    // the post-Recovery-reservation question pool, not the unfiltered pool.
-   assert.match(s,/freshRecoverySafeU=dailyLocked&&assignment\?\.dailyV3===true[\s\S]*?safeU\.filter\(q=>!dailyQuestionReserved\(q,holds\)\)/);
+   assert.match(s,/eligibleBank=academicHolds\?z\.filter\(q=>!dailyQuestionReserved\(q,academicHolds\)\):z/);
+   assert.match(s,/fillDailyLockedQuestions\(U,eligibleBank,/);
+   assert.match(s,/freshRecoverySafeU=academicHolds\?safeU\.filter\(q=>!dailyQuestionReserved\(q,academicHolds\)\)/);
    assert.match(s,/retryReady&&freshRecoverySafeU\.length&&!sessionSnapshot\.current/);
    assert.match(s,/sessionSnapshot\.current=\{key:sessionKey,items:N===8\?freshRecoverySafeU\.map\([\s\S]*?\):freshRecoverySafeU\}/);
   }else assert.match(s,/retryReady&&safeU.length&&!sessionSnapshot.current/);

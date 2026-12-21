@@ -114,7 +114,7 @@ test('review Recovery preserves six legitimate repetitions of one concept and co
  assert.equal(history[day].tasks[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,6);
  assert.equal(after.xp,900);assert.equal(after.mp,20);
  assert.equal(scorePinnedV3Recovery({...input,state:{...after,formalAttemptLog:[...original,...marks.map((m,i)=>i===0?{...m,mode:'weak'}:m)]}}).complete,false);
- assert.equal(scorePinnedV3Recovery({...input,today:'2026-12-15'}).eligible,false);
+ assert.equal(scorePinnedV3Recovery({...input,today:'2026-12-16'}).eligible,false);
  const forged={...state,dailyLog:{[day]:{date:day,tasks:[{...t,progress:7}]}}};
  assert.equal(scorePinnedV3Recovery({...input,state:forged}).eligible,false);
 });

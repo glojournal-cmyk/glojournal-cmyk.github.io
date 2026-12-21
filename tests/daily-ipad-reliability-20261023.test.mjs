@@ -1,3 +1,5 @@
+import {publishProgress} from '../assets/recovery-core.js';
+const compileWithProgress=(...args)=>new Function('publishProgress',...args).bind(null,publishProgress);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -101,7 +103,7 @@ test('iPad retained 29/30 task but lost word IDs: exactly one NEW marked correct
  const core=read('assets/index-BLVOhKhN.js');
  const block=core.slice(core.indexOf('function recordDailyVocabAttempt('),core.indexOf('function patchedRecordSpelling('));
  assert.ok(block.includes('function recordDailyVocabAttempt('));
- const record=new Function('store','todayKey','dailyVocabTotal',
+ const record=compileWithProgress('store','todayKey','dailyVocabTotal',
    'originalBumpDaily','scheduleNormalizeState','findRecoveryVocabSource',
    'saveRecoveryReceipt','originalAward',block+'\nreturn recordDailyVocabAttempt;');
  const first={today:day,daily:[{id:'french-vocab',target:30,progress:29,planDate:day}],

@@ -1,3 +1,6 @@
+import {publishProgress} from '../assets/recovery-core.js';
+const compileWithProgress=(...args)=>new Function('publishProgress',...args).bind(null,publishProgress);
+import {canRecover} from '../assets/recovery-task-ledger-20261017.js';
 // Regression tests for the production Recovery handler; no live student data.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -12,7 +15,7 @@ const start=js.indexOf("function findRecoveryVocabSource(");
 const end=js.indexOf("function patchedRecordSpelling(",start);
 assert.ok(start>=0&&end>start,"Recovery handler must be present in deployed module");
 assert.ok(js.split("\n").some(l=>l.startsWith("import {")&&/\bUNOPENED_FALLBACK_TASKS\b/.test(l)&&l.includes('from "./recovery-task-ledger-20261017.js')),"deployed module must import UNOPENED_FALLBACK_TASKS");
-const factory=new Function("store","todayKey","originalAward","normalizeState","originalBumpDaily",
+const factory=compileWithProgress("canRecover","store","todayKey","originalAward","normalizeState","originalBumpDaily",
  "window","URLSearchParams","saveRecoveryReceipt","dailyVocabTotal","scheduleNormalizeState","UNOPENED_FALLBACK_TASKS",js.slice(start,end)+";return recordDailyVocabAttempt");
 
 function fixture({today="2026-10-11",recover="2026-10-10",days={"2026-10-10":{french:20,latin:9}}}={}){
@@ -25,7 +28,7 @@ function fixture({today="2026-10-11",recover="2026-10-10",days={"2026-10-10":{fr
  const store={getState:()=>state,setState:changes=>Object.assign(state,changes)};
  const search=recover===null?"?daily=1&locked=1&mode=y8vocab&task=french-vocab":"?recover="+recover;
  const env={location:{search}};
- const fn=factory(store,()=>state.today,(_,o)=>{xp+=o.amount||0},()=>{},()=>{bump++},env,URLSearchParams,()=>true,dailyVocabTotal,()=>{},UNOPENED_FALLBACK_TASKS);
+ const fn=factory(canRecover,store,()=>state.today,(_,o)=>{xp+=o.amount||0},()=>{},()=>{bump++},env,URLSearchParams,()=>true,dailyVocabTotal,()=>{},UNOPENED_FALLBACK_TASKS);
  return {state,answer:(subject,id,correct=true)=>fn(subject,id,correct),
   xp:()=>xp,bumped:()=>bump,selectRecovery:date=>env.location.search="?recover="+date};
 }
@@ -52,9 +55,14 @@ test("end of second recovery day remains eligible",()=>{
  for(let i=0;i<3;i++)f.answer("latin","q"+i);
  assert.equal(f.xp(),15);
 });
-test("third day and future date cannot be recovered",()=>{
+test("third day still accepts ten genuine answers",()=>{
+ const f=fixture({recover:"2026-10-08",days:{"2026-10-08":{french:20}}});
+ for(let i=0;i<10;i++)f.answer("french","q"+i);
+ assert.equal(f.xp(),15);
+});
+test("fourth day and future date cannot be recovered",()=>{
  for(const [recover,days] of [
-  ["2026-10-08",{"2026-10-08":{french:20}}],
+  ["2026-10-07",{"2026-10-07":{french:20}}],
   ["2026-10-12",{"2026-10-12":{french:20}}]]){
   const f=fixture({recover,days});for(let i=0;i<30;i++)f.answer("french","q"+i);
   assert.equal(f.xp(),0);
@@ -107,7 +115,7 @@ test("unopened second day is recoverable but expired and malformed dates are rej
  const f=fixture({recover:'2026-10-09',days:{}});
  for(let i=0;i<30;i++)f.answer('latin','q'+i);
  assert.equal(f.xp(),15);assert.equal(f.state.dailyLog['2026-10-09'].done,1);
- for(const date of ['2026-10-08','2026-10-12','2026-02-30','2026-10-11']) {
+ for(const date of ['2026-10-07','2026-10-12','2026-02-30','2026-10-11']) {
   const g=fixture({recover:date,days:{}});for(let i=0;i<30;i++)g.answer('french','q'+i);
   assert.equal(g.xp(),0);assert.deepEqual(g.state.dailyLog,{});
  }

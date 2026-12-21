@@ -1,9 +1,11 @@
+import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {extras as requiredExtras} from './recovery-policy.js';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
-import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=26de9916b0ce0101';
 const MANIFEST={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const baseId=id=>String(id||'').split('@')[0];
@@ -14,7 +16,10 @@ export const V3_RECOVERY_EXTRA_ITEMS=5;
 // First submission on the original day remains untouched. A fresh concept
 // may replace a missing credit in the *separate* recovery allocation.
 // The five extra items are separate practice, not extra Daily credit.
-export function planPinnedV3Recovery({state={},date,today,taskId}={}){
+export function planPinnedV3Recovery(input={}){
+ let prepared;
+ try{prepared=academicPlanInput(input,'pinned')}catch{return stop('plan-reservation-unavailable')}
+ const {state={},date,today,taskId,reservedItems=[]}=prepared;
  const proof=evaluateV3PinnedRecovery({state,date,today,taskId,manifest:MANIFEST});
  if(!proof.eligible)return stop(proof.reason);
  if(proof.recoveryCorrect!==0)return stop('existing-recovery-requires-saved-plan');
@@ -76,12 +81,12 @@ export function planPinnedV3Recovery({state={},date,today,taskId}={}){
   return true;
  };
  for(const p of pools)for(let i=0;i<p.needed;i++)if(!take(p,'missing-credit'))return stop('insufficient-approved-credit-supply');
- for(let i=0;i<V3_RECOVERY_EXTRA_ITEMS;i++){
+ for(let i=0;i<requiredExtras(date);i++){
   const choices=pools.map((_,j)=>pools[(i+j)%pools.length]).filter(p=>p.pool.length);
   if(!choices.some(p=>take(p,'extra-practice')))return stop('insufficient-approved-concepts');
  }
  return {eligible:true,reason:'allocation-only',date,today,taskId,originalCorrect:proof.originalCorrect,
-   remainingCredit:10-proof.originalCorrect,extraItems:V3_RECOVERY_EXTRA_ITEMS,
+   remainingCredit:10-proof.originalCorrect,extraItems:requiredExtras(date),
    parts:pools.map(p=>({subject:p.part.subject,topicId:p.part.topicId,target:p.part.target,originalCorrect:p.correct,remainingCredit:p.needed})),
    items};
 }

@@ -1,7 +1,10 @@
+import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
+const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
+import * as recoveryClock from './recovery-policy.js';
 import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js';
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
-const DB="lux-scholar-answer-evidence-v1",TABLE="marked";let opening=null;
+const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
 const day=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const valid=e=>e&&e.questionId&&e.subject&&typeof e.correct==="boolean"&&
  typeof e.at==="string"&&(day(e.day)||day(e.recoveryFor))&&e.formal!==false&&
@@ -12,10 +15,11 @@ const key=e=>String(e.attemptId||[e.at,e.subject,e.questionId,e.dailyTaskId||"",
 const FALLBACK="lux-marked-answer-fallback-v1";
 const FIELD_NAMES=["at","day","attemptId","questionId","correct","subject","year",
  "topicId","formal","repair","format","mode","dailyTaskId","dailyVocab",
- "vocabConcept","recoveryFor","slotId",
+ "vocabConcept","recoveryFor","slotId","rubricVersion","marksEarned","marksPossible",
  // Preserve Maths first-A-F-attempt and assistance flags even when IndexedDB
  // is unavailable and Safari falls back to its compact local answer journal.
  "bankVersion","selectedOptionId","assisted","hintUsed","scaffolded"];
+const sameEvidence=(a,b)=>FIELD_NAMES.every(k=>(a[k]??null)===(b[k]??null));
 function fallbackRead(){
  try{
   const rows=JSON.parse(localStorage.getItem(FALLBACK)||"[]");
@@ -25,13 +29,13 @@ function fallbackRead(){
 function fallbackSave(entry){
  try{
   if(typeof localStorage==="undefined")return false;
-  const rows=fallbackRead(),id=key(entry);
-  if(rows.some(e=>key(e)===id))return true;
+  const rows=JSON.parse(localStorage.getItem(FALLBACK)??"[]"),id=key(entry);
+  if(!Array.isArray(rows)||!rows.every(valid))return false;
+  const prior=rows.find(e=>key(e)===id);
+  if(prior)return sameEvidence(prior,entry);
   const compact={};
   for(const field of FIELD_NAMES)if(entry[field]!=null)compact[field]=entry[field];
-  const cutoff=Date.now()-92*86400000;
-  const out=[...rows.filter(e=>Date.parse(e.at)>=cutoff),compact]
-    .sort((a,b)=>a.at.localeCompare(b.at)).slice(-2500);
+  const out=[...rows,compact].sort((a,b)=>a.at.localeCompare(b.at));
   const serialized=JSON.stringify(out);
   localStorage.setItem(FALLBACK,serialized);
   return localStorage.getItem(FALLBACK)===serialized;
@@ -53,7 +57,7 @@ function deadline(work,ms=3500){
 // that request and open a new connection without replacing the database.
 function open(){
  if(typeof indexedDB==="undefined")return Promise.reject(Error("IndexedDB unavailable"));
- if(opening)return opening;
+ if(sharedVault.opening)return sharedVault.opening;
  const connect=()=>new Promise((resolve,reject)=>{
    const req=indexedDB.open(DB,1);
    let expired=false;
@@ -67,7 +71,7 @@ function open(){
      clearTimeout(timer);
      const db=req.result;
      if(expired){db.close();return}
-     const reset=()=>{if(opening===connection)opening=null};
+     const reset=()=>{if(sharedVault.opening===connection)sharedVault.opening=null};
      db.onversionchange=()=>{db.close();reset()};
      db.onclose=reset;
      resolve(db);
@@ -75,10 +79,10 @@ function open(){
    req.onerror=()=>{clearTimeout(timer);reject(req.error||Error("Answer journal unavailable"))};
  });
  const connection=connect().catch(connect).catch(error=>{
-   if(opening===connection)opening=null;
+   if(sharedVault.opening===connection)sharedVault.opening=null;
    throw error;
  });
- opening=connection;
+ sharedVault.opening=connection;
  return connection;
 }
 function warn(error){try{window.dispatchEvent(new CustomEvent("scholar:storage-status",{
@@ -88,15 +92,31 @@ export function saveMarkedAnswer(entry){
  if(!valid(entry)||String(entry.attemptId||'').startsWith('v3-daily-slot:'))return Promise.resolve(false);
  // Vocabulary answers are checked synchronously before the async IDB write.
  // This prevents a correct word from being lost on Safari pagehide.
+ const existing=fallbackRead().find(e=>key(e)===key(entry));
+ if(existing&&!sameEvidence(existing,entry)){warn(Error("Conflicting answer receipt"));return Promise.resolve(false)}
+ let aborted=false,active,conflict=false;
  const protectedVocab=!!entry.dailyVocab&&fallbackSave(entry);
  const write=open().then(db=>new Promise((resolve,reject)=>{
-   const tx=db.transaction(TABLE,"readwrite");
-   tx.objectStore(TABLE).put({...entry,id:key(entry)});
+   if(aborted){reject(Error("Late journal open"));return}
+   const tx=active=db.transaction(TABLE,"readwrite");
+
+   const table=tx.objectStore(TABLE),id=key(entry);
+   const prior=table.get(id);
+   prior.onsuccess=()=>{
+     if(aborted)return;
+     if(!prior.result)table.add({...entry,id});
+     else if(!sameEvidence(prior.result,entry)){
+       conflict=true;
+       tx.abort();
+     }
+   };
    tx.oncomplete=()=>resolve(true);
    tx.onerror=()=>reject(tx.error||Error("Answer write failed"));
    tx.onabort=()=>reject(tx.error||Error("Answer write aborted"));
  }));
  return deadline(write).catch(error=>{
+   aborted=true;try{active?.abort()}catch{}
+   if(conflict){warn(Error("Conflicting durable answer receipt"));return false}
    const preserved=protectedVocab||fallbackSave(entry);
    if(!preserved)warn(error);
    return preserved;
@@ -150,6 +170,49 @@ async function readWithReconnect(){
    return workerRequest('read');
  }
 }
+// All readers use one ordered snapshot, independent of route hydration.
+// Pair primary keys and values in the same transaction. An openCursor()
+// round trip per answer exceeded the WebKit read deadline on large journals.
+export function readCheckedEvidence(){
+ if(typeof indexedDB==='undefined')return Promise.resolve([]);
+ return new Promise((resolve,reject)=>{
+   let db,tx,done=false,absent=false;
+   const finish=(error,rows=[])=>{
+     if(done)return;
+     done=true;clearTimeout(timer);db?.close();
+     if(error)reject(error);else resolve(rows);
+   };
+   const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error("Checked answer read timed out"))},3500);
+   try{
+     const req=indexedDB.open('lux-checked-sittings-v1');
+     req.onupgradeneeded=()=>{absent=true;req.transaction.abort()};
+     req.onerror=()=>finish(absent?null:req.error||Error("Checked answers unavailable"));
+     req.onblocked=()=>finish(Error("Checked answers blocked"));
+     req.onsuccess=()=>{
+       db=req.result;
+       if(done){db.close();return}
+       try{
+         tx=db.transaction("answers","readonly");
+         const answers=tx.objectStore("answers");
+         const keys=answers.getAllKeys(),values=answers.getAll();
+         tx.oncomplete=()=>{
+           if(done)return;
+           try{
+             const ids=keys.result,rows=values.result;
+             if(ids.length!==rows.length)throw Error("Inconsistent checked answer snapshot");
+             finish(null,rows.filter((e,i)=>e?.schema===2&&ids[i]===e.attemptId&&e.day&&e.dailyTaskId&&e.questionId&&e.at));
+           }catch(error){finish(error)}
+         };
+         tx.onerror=tx.onabort=()=>finish(tx.error||Error("Checked answer read aborted"));
+       }catch(e){finish(e)}
+     };
+   }catch(e){finish(e)}
+ });
+}
+export async function readPendingRecoveryReviews(){
+ const rows=await readWithReconnect();
+ return combineProtectedFirstAnswers(rows.filter(row=>row?.reviewStatus==='pending')).filter(row=>!row.adultGrade);
+}
 export async function readMarkedAnswers(){
  let dbEntries=[];
  try{
@@ -157,10 +220,17 @@ export async function readMarkedAnswers(){
  }catch(error){
    if(!fallbackRead().length)warn(error);
  }
+ // A page can close after atomic check-in and before the regular evidence mirror.
+ // Never let a checkpoint override a formal first answer.
+ let checked=[];
+ try{
+   checked=await readCheckedEvidence();
+ }catch(error){warn(error)}
  const cutoff=Date.now()-92*86400000;
- const rows=[...dbEntries,...fallbackRead()].filter(e=>valid(e)&&Date.parse(e.at)>=cutoff);
+ const rows=[...dbEntries,...fallbackRead()].map(e=>e?.reviewStatus==='pending'?recoveryReviewMark(e):e).filter(e=>valid(e)&&Date.parse(e.at)>=cutoff);
  const seen=new Map();
- for(const entry of rows)seen.set(key(entry),entry);
+ for(const entry of rows)if(!seen.has(key(entry)))seen.set(key(entry),entry);
+ for(const e of checked)if(valid(e)&&Date.parse(e.at)>=cutoff&&!seen.has(key(e)))seen.set(key(e),e);
  return [...seen.values()].sort((a,b)=>a.at.localeCompare(b.at)).slice(-10000);
 }
 export function mergeMarkedEvidence(current,archived){
@@ -175,11 +245,11 @@ export function mergeMarkedEvidence(current,archived){
 
 // Keep the exact first choice through one reconnect. An earlier transaction
 // may have committed during suspension, so every retry reads before inserting.
-let preferWorkerWrites=false;
+
 async function insertFirstAnswer(entry){
- if(preferWorkerWrites){
+ if(sharedVault.preferWorkerWrites){
    try{return await workerRequest('insert',entry)}
-   catch{preferWorkerWrites=false}
+   catch{sharedVault.preferWorkerWrites=false}
  }
  for(let attempt=0;attempt<2;attempt++){
    let db,tx;
@@ -200,12 +270,12 @@ async function insertFirstAnswer(entry){
      }),3000);
    }catch(error){
      try{tx?.abort()}catch{}
-     if(db){if(opening&&await opening===db)opening=null;db.close()}
+     if(db){if(sharedVault.opening&&await sharedVault.opening===db)sharedVault.opening=null;db.close()}
      if(attempt===1)throw error;
      if(typeof window!=='undefined'&&typeof Worker==='function'){
        try{
          const first=await workerRequest('insert',entry);
-         preferWorkerWrites=true;
+         sharedVault.preferWorkerWrites=true;
          return first;
        }catch{}
      }
@@ -237,16 +307,18 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
    answer.mode==='y8vocab'&&typeof answer.vocabConcept==='string'&&
    answer.vocabConcept.startsWith(answer.subject+'-y'+answer.year+'-vocab-')&&
    answer.vocabConcept.length>(answer.subject+'-y'+answer.year+'-vocab-').length&&!answer.dailyVocab;
- if(!valid(answer)||!(validVocab||['languages-standard','y8-standard-b','weakness-review','due-review','y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(answer.dailyTaskId))||
+ if((!valid(answer)&&!pendingRecoveryReview(answer))||!(validVocab||['languages-standard','y8-standard-b','weakness-review','due-review','y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(answer.dailyTaskId))||
     !day(answer.recoveryFor)||!day(answer.day)||answer.formal!==true||answer.repair!==false||
     answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
     !['latin','french','chemistry','biology','physics'].includes(answer.subject)||
     ![8,9].includes(answer.year)||!answer.topicId||!answer.mode||
-    ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z')))
+    !recoveryClock.inWindow(answer.day,answer.recoveryFor,answer.at))
    throw Error('Invalid pinned Recovery answer.');
  const slot=answer.slotId||answer.questionId;
  const attemptId=['v3-pinned-recovery',answer.recoveryFor,answer.dailyTaskId,slot].join(':');
  const entry={...answer,attemptId,id:attemptId};
+ if(entry.adultGrade)throw Error('Adult grades require a separate authorised decision.');
+ if(entry.reviewStatus!=null)combineProtectedFirstAnswers([entry]);
  return insertFirstAnswer(entry);
 }
 
@@ -258,7 +330,7 @@ export async function saveFirstMathsRecoveryAnswer(answer){
  if(!valid(answer)||answer.subject!=='maths'||answer.year!==9||answer.dailyTaskId!=='maths-daily'||
   answer.formal!==true||answer.repair!==false||answer.assisted!==false||answer.hintUsed!==false||answer.scaffolded!==false||
   !day(answer.day)||!day(answer.recoveryFor)||!answer.bankVersion||!['A','B','C','D','E','F'].includes(answer.selectedOptionId)||
-  ![86400000,172800000].includes(Date.parse(answer.day+'T12:00:00Z')-Date.parse(answer.recoveryFor+'T12:00:00Z'))||
+  !recoveryClock.inWindow(answer.day,answer.recoveryFor,answer.at)||
   !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,slot].join(':')))
   throw Error('Invalid Maths Recovery answer.');
  return insertFirstAnswer({...answer,id:answer.attemptId});
@@ -301,8 +373,12 @@ export async function restoreProtectedFirstAnswers(entries){
   req.onsuccess=()=>{
    try{
     const existing=req.result||[],merged=combineProtectedFirstAnswers(existing,fallbackRead(),incoming);
-    const ids=new Set(existing.map(key));
-    for(const e of merged)if(!ids.has(e.attemptId))table.add({...e,id:e.attemptId});
+    const current=new Map(existing.map(row=>[key(row),row]));
+    for(const e of merged){
+     const old=current.get(e.attemptId);
+     if(!old)table.add({...e,id:e.attemptId});
+     else if(e.adultGrade&&!old.adultGrade)table.put({...old,adultGrade:e.adultGrade});
+    }
    }catch(error){conflict=error;tx.abort()}
   };
   tx.oncomplete=()=>resolve(true);
@@ -311,7 +387,7 @@ export async function restoreProtectedFirstAnswers(entries){
  }),10000);
  const readback=await readProtectedFirstAnswers();
  const verified=combineProtectedFirstAnswers(readback,incoming);
- const ids=new Set(readback.map(e=>e.attemptId));
- if(verified.some(e=>!ids.has(e.attemptId)))throw Error('First-answer restore readback incomplete');
+ const rowsById=new Map(readback.map(e=>[e.attemptId,e]));
+ if(verified.some(e=>JSON.stringify(rowsById.get(e.attemptId))!==JSON.stringify(e)))throw Error('First-answer restore readback incomplete');
  return readback;
 }

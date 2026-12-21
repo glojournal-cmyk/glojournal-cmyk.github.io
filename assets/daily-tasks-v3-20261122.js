@@ -7,7 +7,7 @@ import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20
 import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js';
 import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js';
 import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js';
-import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';

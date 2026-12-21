@@ -1,29 +1,30 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
 import {dailyURL as higherMathsURL,includeEarnedMaths} from "./math-study/higher-daily-20261125.js";
-import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?v=20261026-bio-savefix2&modeguard=20261030-2";
+import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?v=20261026-bio-savefix2&modeguard=20261030-2&runtime=26de9916b0ce0101";
 import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
-import {dailyVocabTotal} from "./daily-vocab-total-20261020.js?v=20261026-vocabqa7";
+import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=26de9916b0ce0101";
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
 import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
 import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js";
-import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1";
+import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
-import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1";
-import {saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?v=20261026-journal-fallback3";
-import {recordRecoveryAnswer,canRecover,reconcileRecoveredTaskHistory,prepareUnopenedRecovery,UNOPENED_FALLBACK_TASKS,RECOVERY_IDS,matchesAssignedPracticeEvidence} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1";
+import "./daily-ledger-vault-20261023.js?v=20261025-scorefix1&runtime=26de9916b0ce0101";
+import {saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js";
+import {recordRecoveryAnswer,canRecover,reconcileRecoveredTaskHistory,prepareUnopenedRecovery,UNOPENED_FALLBACK_TASKS,RECOVERY_IDS,matchesAssignedPracticeEvidence} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {applyRecoveryReceipts, saveRecoveryReceipt} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {curriculumRank,curriculumTopics,curriculumFrontier,curriculumAssignment,curriculumHref,creditCurriculumAttempt} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-20261018.js?v=20261023-mastery-count20-v1";
-import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b";
+import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=26de9916b0ce0101";
 import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1";
-import {currentDailyRecoveryReservations} from "./recovery-cross-plan-reservations-20261206.js";
-import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js";
-import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js";
-import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js";
+import {dailyAcademicReservations} from "./recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101";
+import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=26de9916b0ce0101";
+import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js?runtime=26de9916b0ce0101";
+import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js?runtime=26de9916b0ce0101";
 import "./journey-navigation-20261004.js?v=20261024-latin-ipad-date2&ux=20261013-corrections2";
 import "./weekly-evidence-20261004.js?ux=20261013-corrections2";
 import {mistakeReviewTask,creditMistakeReview,retainMistakeReview} from "./mistake-review-plan-20261003.js?v=20261011-storage-qa1&ux=20261013-corrections2";
-import("/pet/pet-care-global.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1").catch(()=>{});
-export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b";
+import("/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101").catch(()=>{});
+export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=26de9916b0ce0101";
 import {
   C as store,
   A as medicalOutfitCatalog,
@@ -39,7 +40,7 @@ import {
   Dt as frenchLegacyQuestions,
   Nt as biologyLegacyQuestions,
   st as getTopicCatalog,
-} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b";
+} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=26de9916b0ce0101";
 
 // festival-xp-rewards-v2: Halloween free, nine paired XP rewards.
 // Migrate auto-granted Festival items without changing XP, study or mastery history.
@@ -73,6 +74,9 @@ if(typeof window!=="undefined"){
  queueMicrotask(()=>{if(store.persist?.hasHydrated?.()!==false)syncFestivalXPCollections();});
 }
 if(typeof window!=="undefined"){
+ // The classic iPad reader is loaded before the module graph.
+ store.publishProgress=publishProgress;
+ store.legacyFinalCredit=legacyFinalCredit;
  window.__luxStore=store;
  store.subscribe(()=>window.dispatchEvent(new Event("lux:ux-state")));
 }
@@ -1311,8 +1315,10 @@ function buildAdaptiveDaily(state) {
     // Rebuilding before the topic catalogs load erases assignedTopic and the
     // next pass then treats a saved 10/10 as a brand-new task.
     if(!dailyCatalogReady())return Array.isArray(state.daily)?state.daily:[];
-    const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning());
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,recoveryReservations:typeof localStorage==='undefined'?null:currentDailyRecoveryReservations(localStorage,state.today)}) : legacyPlan;
+    const reservations=state.today>=V3_START_DATE&&typeof localStorage!=='undefined'
+      ? dailyAcademicReservations(localStorage,state.today,state) : null;
+    const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning(),reservations);
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,recoveryReservations:reservations}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1474,7 +1480,7 @@ function unopenedPlan(state,date){
 // One marked Year 8 question is an event, not a one-time vocabulary word.
  // Sessions may repeat question IDs; track each genuine marked event so the
  // 10 + 15 foundation/mastery target remains achievable with smaller banks.
-let recoveryAttemptSequence=0;
+
 const YEAR8_RECOVERY_TASKS=["y8-practise","y8-mastery","year8-long-review","latin-standard",
   "y8-standard-a","y8-standard-b","y8-mastery-a","y8-mastery-b","y8-mastery-topup-a","y8-mastery-topup-b","weakness-review","due-review","year9-light"];
 function recoveryAnswerEventKey(entry,proof){
@@ -1654,7 +1660,7 @@ function writeDailyLog(existing, date, daily) {
   if (prev && JSON.stringify(prev) === JSON.stringify(row)) return base;
   const log = { ...base, [date]: row };
   const keys = Object.keys(log).sort();
-  while (keys.length > 45) delete log[keys.shift()];
+  // Retain all dated evidence, including older unarchived rows.
   return log;
 }
 
@@ -1736,8 +1742,7 @@ function sealDailyLog(date, daily, existing) {
   const next = writeDailyLog(base, date, daily);
   if (next !== base) {
     sealingDay = true;
-    store.setState({ dailyLog: next });
-    sealingDay = false;
+    try{publishProgress(store,store.getState(),{ dailyLog: next })}finally{sealingDay=false}
   }
   return next;
 }
@@ -1749,7 +1754,7 @@ store.subscribe((next,previous)=>{
  const safe=preventLateLegacyDailyV2Rows(next.dailyLog,previous?.dailyLog);
  if(safe===next.dailyLog)return;
  repairingLateLegacyDaily=true;
- try{store.setState({dailyLog:safe})}finally{repairingLateLegacyDaily=false;}
+ try{publishProgress(store,next,{dailyLog:safe})}finally{repairingLateLegacyDaily=false;}
 });
 
 // Repair historical Vocab omissions only from 30 distinct, correct,
@@ -1774,7 +1779,7 @@ function verifiedVocabHistory(state, currentLog) {
   }
   return log;
 }
-// Reconcile completed 48-hour Recovery proofs into the original day's Vocab
+// Reconcile completed 72-hour Recovery proofs into the original day's Vocab
 // task. This also repairs older iPad saves where the Recovery ledger persisted
 // but the historical dailyLog update was lost or overwritten.
 function reconcileRecoveredVocabHistory(state, existingLog) {
@@ -2024,8 +2029,7 @@ function normalizeState() {
 
   if (Object.keys(patch).length) {
     normalizing = true;
-    store.setState(patch);
-    normalizing = false;
+    try{publishProgress(store,state,patch)}finally{normalizing=false}
   }
   // Idempotent retroactive XP: persist the award key before granting it.
   for (const awardKey of retroAwards) {
@@ -2217,7 +2221,7 @@ function patchedRecordPe(points, stars, level) {
       today:todayKey(),date:gameDate,taskId:"play-game",
       questionId:"pe-circuit:"+level,correct:true
     });
-    if(outcome.accepted)store.setState({
+    if(outcome.accepted)publishProgress(store,store.getState(),{
       recoveryTaskByDay:outcome.state.recoveryTaskByDay,
       dailyLog:outcome.state.dailyLog,
       recoveryPendingGame:null
@@ -2274,7 +2278,7 @@ function recordGamePractice(gameId, conceptKey, correct, options = {}) {
 
 function markDailyGamePlayed(existing, day) {
   const days = { ...(existing || {}), [day]: true };
-  for (const oldDay of Object.keys(days).sort().slice(0, -45)) delete days[oldDay];
+
   return days;
 }
 
@@ -2324,7 +2328,7 @@ function patchedRecordGame(gameId, points, stars, level) {
       today:todayKey(),date:gameDate,taskId:"play-game",
       questionId:"game:"+gameId+":"+level,correct:true
     });
-    store.setState({
+    publishProgress(store,store.getState(),{
       recoveryPendingGame:null,
       ...(response.accepted?{recoveryTaskByDay:response.state.recoveryTaskByDay}:{}),
       ...(response.completed?{dailyLog:response.state.dailyLog}:{})
@@ -2834,12 +2838,17 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
   const recoveryTaskId = meta.recoveryTaskId || route.get("task") || null;
   const inRecovery = typeof recoverDate==="string" && /^\d{4}-\d{2}-\d{2}$/.test(recoverDate);
   const markedAt=new Date().toISOString();
-  const attemptId=markedAt+":"+(++recoveryAttemptSequence);
+  const attemptId=meta.attemptId || crypto.randomUUID();
+  const prior=before.formalAttemptLog?.find(row=>row.attemptId===attemptId);
+  if(prior){
+    if(prior.questionId!==questionId||prior.subject!==subject||prior.correct!==!!correct)throw Error("Conflicting attempt identity");
+    return;
+  }
   const coreMeta = { ...meta, topicId: undefined, excludeGeneralDaily: inRecovery };
   const result = originalRecordAttempt(questionId, correct, subject, coreMeta);
   // Core question learning may still earn ordinary XP, but dated catch-up
   // answers must not increase today's Study or Subject Focus task credit.
-  if(inRecovery)store.setState({questionsToday:before.questionsToday,daily:before.daily});
+  if(inRecovery)publishProgress(store,store.getState(),{questionsToday:before.questionsToday,daily:before.daily});
   const after = store.getState();
   // Recover only an explicitly assigned, dated practice task with a verified
   // answer event. Never infer a recovered task from a generic page visit.
@@ -2851,7 +2860,7 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
     const supported = ["mistake-review","adaptive-focus","study-session",...YEAR8_RECOVERY_TASKS];
     const savedDay = before.dailyLog?.[date];
     const preparedDay = !savedDay ? prepareUnopenedRecovery(before,date,todayKey(),unopenedPlan(before,date)).state : before;
-    if(preparedDay!==before) store.setState({dailyLog:preparedDay.dailyLog});
+    if(preparedDay!==before) publishProgress(store,store.getState(),{dailyLog:preparedDay.dailyLog});
     const actual = preparedDay.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
     // An unopened day never had a personalised curriculum assignment.
     // Accept real, formally marked answers from the replacement practice
@@ -2898,7 +2907,7 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
         });
         if(outcome.accepted){nextState=outcome.state;accepted=true;if(id===taskId)creditedExplicit=true;}
       }
-      if(accepted)store.setState({
+      if(accepted)publishProgress(store,store.getState(),{
         recoveryTaskByDay:nextState.recoveryTaskByDay,
         dailyLog:nextState.dailyLog
       });
@@ -2945,8 +2954,8 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
   (evidenceEntry.correct===true&&!!evidenceEntry.dailyVocab)))void saveMarkedAnswer({
     ...evidenceEntry,day:todayKey()
   });
-  store.setState({formalAttemptLog:globalThis.LuxWeeklyEvidence.append(
-    before.formalAttemptLog,evidenceEntry),evidenceStartedAt:
+  publishProgress(store,store.getState(),{formalAttemptLog:globalThis.LuxWeeklyEvidence.append(
+    store.getState().formalAttemptLog,evidenceEntry),evidenceStartedAt:
     before.evidenceStartedAt || markedAt});
 
   if (meta?.formal === false) {
@@ -3072,13 +3081,13 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
       topicAttemptsToday(before, resolved.topicId)
     ) + 1;
     dailyTopicAttemptsByDay[attemptDay] = dayCounts;
-    for (const oldDay of Object.keys(dailyTopicAttemptsByDay).sort().slice(0, -45)) delete dailyTopicAttemptsByDay[oldDay];
+
   }
   const dailyCurriculumEvidenceByDay=inRecovery ? (after.dailyCurriculumEvidenceByDay||{}) : creditCurriculumAttempt(after.dailyCurriculumEvidenceByDay,{
     day:attemptDay,task:meta.progressionTask,mode:meta.progressionMode,topicId:resolved.topicId,questionId,
     formal:meta.formal,repair:isRepair,
   });
-  store.setState({
+  publishProgress(store,store.getState(),{
     dailyCurriculumEvidenceByDay,
     topicStats: { ...(after.topicStats || {}), [resolved.topicId]: { ...nextTopic, due: reviews[meta?.repairOf || questionId]?.due || nextTopic.due } },
     dailyTopicAttemptsByDay,
@@ -3144,10 +3153,10 @@ function findRecoveryVocabSource(state, date, subject) {
   if(task?.dailyV3===true)return null; // V3 split-vocabulary recovery requires pinned evidence.
   const recoveryProof = state.recoveryVocabByDay?.[date]?.[subject];
   // An unopened day has no saved assignment. Offer the fixed Year 7–8
-  // Vocab tasks during the two-day window without borrowing today's progress.
+  // Vocab tasks during the 72-hour window without borrowing today's progress.
   const elapsed = Math.round((Date.parse(todayKey()+"T12:00:00Z")-Date.parse(date+"T12:00:00Z"))/86400000);
   const validDate = Number.isFinite(elapsed) && new Date(Date.parse(date+"T12:00:00Z")).toISOString().slice(0,10) === date;
-  const unopened = !tasks.length && validDate && (elapsed >= 1 && elapsed <= 2 || elapsed >= 1 && recoveryProof);
+  const unopened = !tasks.length && validDate && (canRecover(todayKey(),date) || elapsed >= 1 && recoveryProof);
   if (unopened) {
     // Keep the full ten-task denominator. Recovering two Vocab tasks must
     // never turn an otherwise missed day into “All done”. These generic
@@ -3170,10 +3179,9 @@ function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, v
   const recover = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("recover") : null;
   if (recover && /^\d{4}-\d{2}-\d{2}$/.test(recover)) {
     const now = todayKey();
-    const elapsed = Math.round((Date.parse(now + "T12:00:00Z") - Date.parse(recover + "T12:00:00Z")) / 86400000);
     const source=findRecoveryVocabSource(state,recover,subject);
     const previous=source?.task;
-    if (elapsed < 1 || elapsed > 2 || !previous || Number(previous.progress) >= Number(previous.target)) return;
+    if (!canRecover(now,recover) || !previous || Number(previous.progress) >= Number(previous.target)) return;
     const all = { ...(state.recoveryVocabByDay || {}) };
     const perDay = { ...(all[recover] || {}) };
     const row = perDay[subject] || {};
@@ -3204,11 +3212,11 @@ function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, v
       const awardKey = recover + ":" + subject;
       const grant = !awarded[awardKey];
       if (grant) awarded[awardKey] = true;
-      store.setState({ recoveryVocabByDay: all, dailyLog: log, recoveryAwarded: awarded });
+      publishProgress(store,store.getState(),{ recoveryVocabByDay: all, dailyLog: log, recoveryAwarded: awarded });
       // Award once; never invoke bumpDaily, which would credit today's task.
       if (grant) originalAward("vocab_review", { amount: 15, detail: "recovery:" + awardKey });
     } else {
-      store.setState({ recoveryVocabByDay: all });
+      publishProgress(store,store.getState(),{ recoveryVocabByDay: all });
     }
     return;
   }
@@ -3280,7 +3288,7 @@ function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, v
   all[day] = dayRow;
   const days = Object.keys(all).sort();
   while (days.length > 30) delete all[days.shift()];
-  store.setState({ dailyVocabByDay: all });
+  publishProgress(store,store.getState(),{ dailyVocabByDay: all });
   scheduleNormalizeState();
   originalBumpDaily(subject === "french" ? "french-vocab" : "latin-vocab", 0);
 }
@@ -3469,7 +3477,7 @@ async function restoreDurableMarkedAnswers(){
      const patch={};
      if(merged!==state.formalAttemptLog)patch.formalAttemptLog=merged;
      if(reconstructed)patch.dailyLog=dailyLog;
-     store.setState(patch);
+     publishProgress(store,store.getState(),patch);
    }
  }catch(error){console.warn("Evidence journal replay unavailable",error)}
  finally{evidenceReadBusy=false}
@@ -4041,7 +4049,7 @@ function mountDailyRecord() {
         detail.className = "lux-record-detail";
         if (!row) {
           const empty = document.createElement("p");
-          empty.textContent = "No saved record for this date. Within 48-hour Recovery you can start a clearly labelled replacement plan for missed daily tasks. Only real completed activities will count.";
+          empty.textContent = "No saved record for this date. Within 72-hour Recovery you can start a clearly labelled replacement plan for missed daily tasks. Only real completed activities will count.";
           detail.append(empty);
         } else {
           const missed = row.tasks.filter((task) => !task.done);
@@ -4068,8 +4076,7 @@ function mountDailyRecord() {
           addGroup("Not finished", missed, false);
           addGroup("Finished", finished, true);
         }
-        const recoveryAge = Math.round((Date.parse(today+"T12:00:00Z")-Date.parse(day+"T12:00:00Z"))/86400000);
-        if (recoveryAge >= 1 && recoveryAge <= 2) {
+        if (canRecover(today,day)) {
           const fallback = !row?.tasks?.length;
           const recoveryTasks = fallback
             ? (unopenedPlan(state,day)||(day<"2026-10-19"?UNOPENED_FALLBACK_TASKS.map(([id,title,target])=>({id,title,target,progress:0,done:false,recoveryFallback:true})):[]))
@@ -4120,7 +4127,7 @@ function mountDailyRecord() {
             link.addEventListener("click",()=>{
               const current=store.getState();
               const prepared=prepareUnopenedRecovery(current,day,todayKey(),unopenedPlan(current,day));
-              if(prepared.created)store.setState({dailyLog:prepared.state.dailyLog});
+              if(prepared.created)publishProgress(store,store.getState(),{dailyLog:prepared.state.dailyLog});
               if(task.id==="play-game")store.setState({recoveryPendingGame:{date:day,taskId:"play-game",startedAt:Date.now()}});
             });
             detail.append(link);
@@ -4377,14 +4384,14 @@ if(typeof window!=="undefined"){
        state.wateredOn!==todayKey() || before===todayKey())return;
     saveRecoveryReceipt({date,taskId:"tend-garden",questionIds:["watered"]});
     const outcome=recordRecoveryAnswer(state,{today:todayKey(),date,taskId:"tend-garden",questionId:"garden-water:"+todayKey(),correct:true});
-    if(outcome.accepted)store.setState({recoveryTaskByDay:outcome.state.recoveryTaskByDay,dailyLog:outcome.state.dailyLog});
+    if(outcome.accepted)publishProgress(store,store.getState(),{recoveryTaskByDay:outcome.state.recoveryTaskByDay,dailyLog:outcome.state.dailyLog});
   });
 }
 
 mountDailyRecord();
 mountDailyRecordButton();
 
-if(typeof window!=="undefined")import("./daily-progress-save.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1").catch(console.error);
+if(typeof window!=="undefined")import("./daily-progress-save.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101").catch(console.error);
 
 // Give every locked reward its concrete requirement, current evidence and remaining gap.
 export function rewardCountdown(condition,stats){
@@ -4465,7 +4472,7 @@ store.subscribe((next,previous)=>{
       patch.dailyLog={...next.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
     }
     reconcilingVocabHome=true;
-    try{store.setState(patch);}finally{reconcilingVocabHome=false;}
+    try{publishProgress(store,store.getState(),patch);}finally{reconcilingVocabHome=false;}
   }
 });
 

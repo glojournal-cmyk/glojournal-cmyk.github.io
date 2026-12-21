@@ -1,5 +1,5 @@
 // Full recovery runs on a standalone page, never in a mounted student store.
-import {LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?v=2";
+import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?v=2";
 const MAIN="lux-scholar-garden-v1",SAFETY_DB="lux-private-progress-protection-v1",SAFETY_TABLE="snapshots";
 const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -7,24 +7,27 @@ const keyId=k=>JSON.stringify(k);
 const keyPaths={"lux-scholar-answer-evidence-v1":"id","lux-daily-completed-sessions-v1":"key"};
 function validKey(k){return typeof k==="string"&&k.length>0||typeof k==="number"&&Number.isFinite(k)}
 export function validateCheckpoint(p){
- if(!object(p)||p.app!=="lux-scholar-garden"||p.storageKey!==MAIN||![1,2].includes(p.protectionVersion)||typeof p.raw!=="string")throw Error("This is not a full protected checkpoint");
+ if(!object(p)||p.app!=="lux-scholar-garden"||p.storageKey!==MAIN||![1,2,3].includes(p.protectionVersion)||typeof p.raw!=="string")throw Error("This is not a full protected checkpoint");
  const n=JSON.parse(p.raw);if(!object(n.state)||!Number.isFinite(n.state.xp)||n.state.xp<0||!Array.isArray(n.state.daily)||!same(n.state,p.state))throw Error("Checkpoint state and native storage disagree");
  if(!object(p.linkedStorage)||!object(p.journals))throw Error("Linked checkpoint datasets missing");
  for(const [k,v] of Object.entries(p.linkedStorage)){
-  if(!LINKED_KEYS.includes(k)||typeof v!=="string")throw Error("Unrecognized linked data");
-  const decoded=JSON.parse(v);if(!object(decoded)&&!Array.isArray(decoded))throw Error("Invalid linked data: "+k);
+  if((!LINKED_KEYS.includes(k)&&!/^lux-parent-outage-v1:\d{4}-\d\d-\d\d$/.test(k))||typeof v!=="string")throw Error("Unrecognized linked data");
+  const decoded=JSON.parse(v);
+  if(k.startsWith("lux-parent-outage-v1:")&&(decoded?.day!==k.slice(-10)||decoded.approved!==true||!["extend","exempt"].includes(decoded.action)||!Number.isFinite(decoded.at)||decoded.until!==decoded.at+72*3600000))throw Error("Invalid relief record");if(!object(decoded)&&!Array.isArray(decoded))throw Error("Invalid linked data: "+k);
   if(k==="lux-pet-companion-v1"){
    if(!object(decoded)||decoded.masteryPoints!=null&&(!Number.isFinite(decoded.masteryPoints)||decoded.masteryPoints<0)||Object.values(decoded.petLevels||{}).some(n=>!Number.isInteger(n)||n<1||n>10))throw Error("Invalid pet wallet");
   }
  }
- const expected=p.protectionVersion===1?JOURNALS.slice(0,3):JOURNALS;
+ const expected=p.protectionVersion===1?JOURNALS.slice(0,3):p.protectionVersion===2&&Object.keys(p.journals).length===5?JOURNALS.slice(0,5):JOURNALS;
  if(Object.keys(p.journals).length!==expected.length)throw Error("Incomplete journal manifest");
  for(const [name,table] of expected){
   const j=p.journals[name];
   if(!j||j.table!==table||!["read","absent"].includes(j.status)||!Array.isArray(j.rows)||j.status==="absent"&&j.rows.length)throw Error("Invalid journal: "+name);
   const seen=new Set();
   for(const row of j.rows){
-   if(!validKey(row?.key)||!object(row.value)||seen.has(keyId(row.key)))throw Error("Invalid or duplicate journal row");
+   const archive=name==="lux-daily-record-vault-v1"&&Array.isArray(row?.key)&&row.key.length===3&&row.key[0]==="layout-v1"&&/^\d{4}-\d\d-\d\d$/.test(row.key[1])&&/^[a-f0-9]{64}$/.test(row.key[2])&&row.value?.kind==="unverified-layout"&&row.value?.payload?.date===row.key[1];
+   if((!archive&&!validKey(row?.key))||!object(row.value)||seen.has(keyId(row.key)))throw Error("Invalid or duplicate journal row");
+   if(name===CHECKED&&row.value.attemptId!==row.key||name===POSITION&&(row.value.key!==row.key||!object(row.value.draft)))throw Error("Checked session identity mismatch");
    if(keyPaths[name]&&row.value[keyPaths[name]]!==row.key)throw Error("Journal key mismatch");
    seen.add(keyId(row.key));
   }
@@ -41,7 +44,7 @@ export function planFullRestore(candidate,current){
  if(current?.raw&&meaningful(current.state)&&current.raw!==candidate.raw)throw Error("Existing learning progress differs. Full replacement blocked; use protected merge/recovery.");
  const writes=[];
  if(current?.raw!==candidate.raw)writes.push([MAIN,candidate.raw]);
- for(const k of LINKED_KEYS){
+ for(const k of new Set([...LINKED_KEYS,...Object.keys(current?.linkedStorage||{}),...Object.keys(candidate.linkedStorage)])){
   const old=current?.linkedStorage?.[k],next=candidate.linkedStorage[k];
   if(old!=null&&old!==next)throw Error("Existing linked record differs: "+k);
   if(next!=null&&old==null)writes.push([k,next]);
@@ -58,19 +61,25 @@ export function planFullRestore(candidate,current){
 }
 function open(name,table,create=false){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(name,1);let expired=false;
+  const req=indexedDB.open(name===POSITION?CHECKED:name,1);let expired=false;
   const timer=setTimeout(()=>{expired=true;reject(Error("Restore storage timed out: "+name))},5000);
-  req.onupgradeneeded=()=>{if(expired||!create){req.transaction.abort();return}if(!req.result.objectStoreNames.contains(table))req.result.createObjectStore(table,keyPaths[name]?{keyPath:keyPaths[name]}:undefined)};
+  req.onupgradeneeded=()=>{if(expired||!create){req.transaction.abort();return}if(name===CHECKED||name===POSITION){req.result.createObjectStore("positions");req.result.createObjectStore("answers");return}if(!req.result.objectStoreNames.contains(table))req.result.createObjectStore(table,keyPaths[name]?{keyPath:keyPaths[name]}:undefined)};
   req.onerror=()=>{clearTimeout(timer);reject(req.error||Error("Restore storage unavailable"))};
   req.onblocked=()=>{clearTimeout(timer);expired=true;reject(Error("Restore storage blocked"))};
   req.onsuccess=()=>{clearTimeout(timer);if(expired){req.result.close();return}resolve(req.result)};
  });
 }
+function timedTransaction(db,...args){
+ const tx=db.transaction(...args);
+ const timer=setTimeout(()=>{try{tx.abort()}catch{}},6000);
+ for(const e of ["complete","abort","error"])tx.addEventListener(e,()=>clearTimeout(timer),{once:true});
+ return tx;
+}
 async function journalAdd(group){
  if(!group.rows.length)return;
  const db=await open(group.name,group.table,true);
  try{await new Promise((resolve,reject)=>{
-  const tx=db.transaction(group.table,"readwrite"),s=tx.objectStore(group.table);
+  const tx=timedTransaction(db,group.table,"readwrite"),s=tx.objectStore(group.table);
   for(const row of group.rows){
    const req=s.get(row.key);
    req.onsuccess=()=>{
@@ -85,7 +94,7 @@ async function journalUndo(group){
  if(!group.rows.length)return;
  const db=await open(group.name,group.table,false);
  try{await new Promise((resolve,reject)=>{
-  const tx=db.transaction(group.table,"readwrite"),s=tx.objectStore(group.table);
+  const tx=timedTransaction(db,group.table,"readwrite"),s=tx.objectStore(group.table);
   for(const row of group.rows){
    const req=s.get(row.key);
    req.onsuccess=()=>{if(same(req.result,row.value))s.delete(row.key)};
@@ -98,11 +107,11 @@ async function preserveSafety(current,candidate){
  const key="before-full-restore:"+new Date().toISOString()+":"+crypto.randomUUID();
  try{
   await new Promise((resolve,reject)=>{
-   const tx=db.transaction(SAFETY_TABLE,"readwrite");tx.objectStore(SAFETY_TABLE).add({current,candidate},key);
+   const tx=timedTransaction(db,SAFETY_TABLE,"readwrite");tx.objectStore(SAFETY_TABLE).add({current,candidate},key);
    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });
   await new Promise((resolve,reject)=>{
-   const tx=db.transaction(SAFETY_TABLE,"readonly"),req=tx.objectStore(SAFETY_TABLE).get(key);
+   const tx=timedTransaction(db,SAFETY_TABLE,"readonly"),req=tx.objectStore(SAFETY_TABLE).get(key);
    tx.oncomplete=()=>same(req.result,{current,candidate})?resolve():reject(Error("Restore safety checkpoint mismatch"));
    tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });
@@ -111,13 +120,20 @@ async function preserveSafety(current,candidate){
 export async function captureRestoreDestination(storage=localStorage,read=readJournal){
  const raw=storage.getItem(MAIN),state=raw==null?null:JSON.parse(raw).state;
  if(raw!=null&&(!object(state)||!Number.isFinite(state.xp)||!Array.isArray(state.daily)))throw Error("Existing progress unreadable");
- const linkedStorage={};for(const k of LINKED_KEYS){const v=storage.getItem(k);if(v!=null)linkedStorage[k]=v}
- const journals=Object.fromEntries(await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}])));
- if(storage.getItem(MAIN)!==raw||LINKED_KEYS.some(k=>(storage.getItem(k)??null)!==(linkedStorage[k]??null)))throw Error("Destination changed during preview");
+ const linkedStorage={};for(const k of linkedKeys(storage)){const v=storage.getItem(k);if(v!=null)linkedStorage[k]=v}
+ const journals=Object.fromEntries(await captureJournals(read));
+ if(storage.getItem(MAIN)!==raw||[...new Set([...linkedKeys(storage),...Object.keys(linkedStorage)])].some(k=>(storage.getItem(k)??null)!==(linkedStorage[k]??null)))throw Error("Destination changed during preview");
  return {raw,state,linkedStorage,journals};
 }
 export async function restoreFullCheckpoint(candidate,{storage=localStorage,read=readJournal,add=journalAdd,undo=journalUndo,safety=preserveSafety}={}){
  if(typeof window!=="undefined"&&window.__luxStore)throw Error("Use standalone recovery page, not the running study app");
+ validateCheckpoint(candidate);
+ for(const row of candidate.journals['lux-daily-record-vault-v1'].rows){
+  if(!Array.isArray(row.key))continue;
+  const bytes=new TextEncoder().encode(JSON.stringify(row.value.payload));
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+  if(hash!==row.key[2])throw Error("Archived layout digest mismatch");
+ }
  const before=await captureRestoreDestination(storage,read),plan=planFullRestore(candidate,before);
  await safety(before,candidate);
  const actual=await captureRestoreDestination(storage,read);

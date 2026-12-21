@@ -60,7 +60,7 @@ test('saved route, first answer reconciliation and dated Recovery use the same e
  const proof=recoveryProof({state:historical,date:day,today,taskId:task.id});
  assert.equal(proof.eligible,true,proof.reason);assert.equal(proof.originalCorrect,1);assert.equal(proof.remainingCredit,9);assert.equal(proof.extraItems,5);
  assert.equal(recoveryProof({state:{...historical,formalAttemptLog:[]},date:day,today,taskId:task.id}).eligible,false);
- assert.equal(recoveryProof({state:{...historical,today:'2026-12-11'},date:day,today:'2026-12-11',taskId:task.id}).eligible,false);
+ assert.equal(recoveryProof({state:{...historical,today:'2026-12-12'},date:day,today:'2026-12-12',taskId:task.id}).eligible,false);
 });
 
 import {ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,resolveOrdinaryDailySlotTask,ordinaryDailySlotSubmissionJournal} from '../assets/daily-approved-slot-route-20261206.js';

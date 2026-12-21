@@ -131,7 +131,7 @@
   // navigation. It is CSS-only and never mutates question state or scoring.
   function installStabilitySkin() {
     const id='gloria-practice-stability';
-    const href='/assets/gloria-practice-stability-20261024.css?v=night-art1';
+    const href='/assets/gloria-practice-stability-20261024.css?v=stability-touch3';
     let link=document.getElementById(id);
     if(!link) {
       link=document.createElement('link');
@@ -487,6 +487,12 @@
     installMockupSkin();
     installStabilitySkin();
     buildNav();
+    // Direct-route hydration may append the practice shell after the rail.
+    // Keep the rail after that shell without putting it inside React's DOM.
+    const shell = q?.closest('body > *');
+    if (shell && (shell.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_PRECEDING)) {
+      shell.after(nav);
+    }
     // Expand the actual React-owned activity picker once on first free Practice
     // mount. Respect the student's manual collapse afterwards.
     if (root.classList.contains('lux-practice-choosing') && !q) {

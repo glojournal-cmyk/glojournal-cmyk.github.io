@@ -87,14 +87,22 @@ schedule();
 (function installRpgHomeRouteLoader() {
   if (typeof document === 'undefined') return;
   let loading = null;
+  let leaving=false,retried=false;
   const isHome = () => location.pathname === '/' || location.pathname === '/index.html';
+  const url='/assets/home-rpg-live-20261019.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3&runtime=26de9916b0ce0101';
   function loadForHome() {
-    if (!isHome() || loading) return;
-    loading = import('/assets/home-rpg-live-20261019.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3').catch(error => {
-      loading = null; // A failed module load must be retryable after coming back.
-      console.warn('RPG Home unavailable', error);
+    if (!isHome() || loading || leaving || document.hidden) return;
+    loading=import(retried?url+'&foregroundRetry=1':url).catch(async error=>{
+      await new Promise(resolve=>setTimeout(resolve,250));
+      if(leaving||!isHome()||document.hidden){loading=null;return}
+      if(!retried&&error instanceof TypeError&&/^(?:Importing a module script failed\.?|Failed to fetch dynamically imported module:)/i.test(error.message)){
+        retried=true;loading=null;loadForHome();return;
+      }
+      console.warn('RPG Home unavailable',error);
     });
   }
+  window.addEventListener('pagehide',()=>{leaving=true});
+  window.addEventListener('pageshow',()=>{leaving=false;loadForHome()});
   for (const key of ['pushState', 'replaceState']) {
     const previous = history[key];
     history[key] = function () {

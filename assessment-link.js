@@ -1,11 +1,62 @@
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/biology-nov2-entry-20261017.js?v=1&ux=20261013-corrections2').catch(console.error);
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/phase7-voice-cheers-20261011.js?v=20261012-phase3&ux=20261013-corrections2').catch(()=>{});
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1').catch(console.error);
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/memory-stars-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1').catch(console.error);
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/daily-task-presentation-20261004.js?v=20261012-level10&ux=20261013-corrections2').catch(console.error);
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/companion-experience-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1').catch(console.error);
-import('/assets/ipad-experience-20261004.js?v=20261008-accent1&ux=20261013-corrections2').catch(console.error);
-if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/school-revision-home-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1').catch(error=>console.error('School revision panel could not load',error));
+// Optional decorations do not gate navigation or question loading.
+(() => {
+  let leaving=false;
+  const eligible=()=>!/^\/(pet|assessment)(\/|$)/.test(location.pathname);
+  const outsidePet=()=>!location.pathname.startsWith('/pet');
+  const always=()=>true;
+  const jobs=[
+    ['/assets/biology-nov2-entry-20261017.js?v=1&ux=20261013-corrections2', eligible],
+    ['/assets/phase7-voice-cheers-20261011.js?v=20261012-phase3&ux=20261013-corrections2', eligible],
+    ['/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/assets/memory-stars-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/assets/daily-task-presentation-20261004.js?v=20261012-level10&ux=20261013-corrections2', eligible],
+    ['/assets/companion-experience-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/assets/ipad-experience-20261004.js?v=20261008-accent1&ux=20261013-corrections2', always],
+    ['/assets/school-revision-home-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', eligible],
+    ['/pet/evolution-art-fix.js?v=20260927-evolution3&ux=20261013-corrections2', always],
+    ['/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101', outsidePet]
+  ];
+  const acquired=new Set(),running=new Set();
+  const attempts=new Map();
+  const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const fetchFailure=e=>e instanceof TypeError&&/^(?:Importing a module script failed\.?|Failed to fetch dynamically imported module:|error loading dynamically imported module)/i.test(e.message);
+  async function load(url,applies){
+    if(leaving||document.hidden||!applies()||acquired.has(url)||running.has(url))return;
+    running.add(url);
+    const tries=attempts.get(url)||0;
+    try{
+      // A rejected fetch can poison a module URL for the current document.
+      // Retry only these optional entry points, never shared runtime modules.
+      await import(tries?url+'&foregroundRetry=1':url);
+      acquired.add(url);
+    }catch(error){
+      if(!fetchFailure(error)){
+        acquired.add(url);
+        if(!leaving)console.warn('Optional study feature failed',url,error);
+        return;
+      }
+      if(!tries)attempts.set(url,1);
+      // WebKit can reject before pagehide arrives during document teardown.
+      await delay(250);
+      if(leaving||document.hidden)return;
+      if(!tries){
+        running.delete(url);
+        return load(url,applies);
+      }
+      acquired.add(url);
+      console.warn('Optional study feature unavailable',url,error);
+    }finally{running.delete(url)}
+  }
+  const start=()=>jobs.forEach(([url,applies])=>void load(url,applies));
+  addEventListener('pagehide',()=>{leaving=true});
+  addEventListener('pageshow',()=>{leaving=false;start()});
+  addEventListener('online',start);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)start();
+  });
+  if(document.readyState==='complete')start();
+  else addEventListener('load',start,{once:true});
+})();
 (() => {
   if (!document.querySelector('link[href*="lux-theme.css?ux=20261013-corrections2"]')) {
     const l = document.createElement('link');
@@ -21,8 +72,6 @@ if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/school-
   }
 })();
 (()=>{
-  import('/pet/evolution-art-fix.js?v=20260927-evolution3&ux=20261013-corrections2').catch(()=>{});
-  if(!location.pathname.startsWith('/pet')) import('/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1').catch(()=>{});
   const icon='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
   const assessmentUrl='/assessment/?v=20260926-v3';
   function add(){
@@ -54,7 +103,7 @@ if(!/^\/(pet|assessment)(\/|$)/.test(location.pathname)) import('/assets/school-
   if (typeof window === 'undefined' || window.__luxPlayHallBootRequested) return;
   window.__luxPlayHallBootRequested = true;
   const boot = document.createElement('script');
-  boot.src = '/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-urgent1&uxfix=20261022-priority-ux1';
+  boot.src = '/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=26de9916b0ce0101';
   boot.defer = true;
   (document.head || document.documentElement).append(boot);
 })();

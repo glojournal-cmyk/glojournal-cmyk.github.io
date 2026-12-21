@@ -1,23 +1,32 @@
 // Private single-learner checkpoint vault. No credentials, public uploads or
 // destructive automatic restore. All snapshots stay on this device until the
 // existing authenticated AES-GCM cloud backup sends them.
+export const CHECKED="lux-checked-sittings-v1";
+export const POSITION=CHECKED+"/positions";
+export function linkedKeys(storage){
+ const keys=new Set(LINKED_KEYS);
+ for(const k of Object.keys(storage))if(/^lux-parent-outage-v1:\d{4}-\d\d-\d\d$/.test(k))keys.add(k);
+ return [...keys];
+}
 export const LINKED_KEYS=[
  "lux-pet-companion-v1","lux-practice-drafts-v1","scholar-biology-cell-practice-v1",
  "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1",
- "lux-marked-answer-fallback-v1","lux-recovery-receipts-v1","lux-daily-completed-sessions-safe-v1","lux-garden-life-v1"
+ "lux-marked-answer-fallback-v1","lux-recovery-receipts-v1","lux-daily-completed-sessions-safe-v1","lux-garden-life-v1",
+ "lux-v3-pinned-recovery-plans-v1","lux-v3-practice-recovery-plans-v1","lux-v3-vocab-recovery-plans-v1","lux-v3-maths-recovery-plans-v1","lux-french-separate-reassessment-v1"
 ];
 export const JOURNALS=[
  ["lux-scholar-answer-evidence-v1","marked"],
  ["lux-practice-drafts-v2","drafts"],
  ["lux-daily-record-vault-v1","dated-rows"],
  ["lux-daily-completed-sessions-v1","receipts"],
- ["lux-daily-vocab-last-answer-v1","marked"]
+ ["lux-daily-vocab-last-answer-v1","marked"],
+ [CHECKED,"answers"],[POSITION,"positions"]
 ];
 const MAIN="lux-scholar-garden-v1",DB="lux-private-progress-protection-v1",TABLE="snapshots";
 const record=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 export function captureLinked(storage){
  const result={};
- for(const key of LINKED_KEYS){
+ for(const key of linkedKeys(storage)){
   const raw=storage.getItem(key);
   if(raw===null||raw===undefined)continue;
   let value;try{value=JSON.parse(raw)}catch{throw Error("Unreadable linked progress: "+key)}
@@ -33,7 +42,7 @@ export function readJournal(name,table){
   let db,done=false,absent=false;
   const finish=(err,value)=>{if(done)return;done=true;clearTimeout(timer);try{db?.close()}catch{};err?reject(err):resolve(value)};
   const timer=setTimeout(()=>finish(Error("Journal read timed out: "+name)),5000);
-  const req=indexedDB.open(name);
+  const req=indexedDB.open(name===POSITION?CHECKED:name);
   req.onupgradeneeded=()=>{absent=true;req.transaction.abort()};
   req.onerror=()=>absent?finish(null,{status:"absent",rows:[]}):finish(req.error||Error("Journal unavailable"));
   req.onblocked=()=>finish(Error("Journal blocked: "+name));
@@ -49,14 +58,31 @@ export function readJournal(name,table){
   };
  });
 }
+export async function captureJournals(read=readJournal){
+ const entries=await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}]));
+ // Reject a torn snapshot if a checked submission/advance raced the two reads.
+ if(read===readJournal){
+   for(const [name,j] of entries.slice(-2)){
+     const check=await read(name,j.table);
+     if(JSON.stringify(check.rows)!==JSON.stringify(j.rows))throw Error('Checked session changed during backup. Retry.');
+   }
+ }
+ return entries;
+}
 export async function captureFullProgress(storage=localStorage,read=readJournal){
  const raw=storage.getItem(MAIN),native=JSON.parse(raw||"null"),state=native?.state;
  if(!record(state)||!Number.isFinite(state.xp)||state.xp<0||!Array.isArray(state.daily))throw Error("No validated current progress");
  if(!(state.xp>0||state.formalAttemptLog?.length||state.studyDays?.length||state.history?.length||state.daily.some(t=>Number(t.progress)>0)))throw Error("No established learner progress; recover existing backup before uploading a blank device");
+ const flush=globalThis[Symbol.for("lux.dated.flush")];
+ if(flush&&read===readJournal){
+   let timer;
+   try{await Promise.race([flush(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Dated archive still pending. Retry backup.')),8000)})])}
+   finally{clearTimeout(timer)}
+ }
  const linked=captureLinked(storage);
- const journalEntries=await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}]));
+ const journalEntries=await captureJournals(read);
  if(storage.getItem(MAIN)!==raw||JSON.stringify(captureLinked(storage))!==JSON.stringify(linked))throw Error("Progress changed during checkpoint; retry");
- return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,protectionVersion:2,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
+ return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,protectionVersion:3,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
 }
 export function regressionReasons(previous,current){
  if(!previous)return [];
@@ -88,7 +114,7 @@ export function regressionReasons(previous,current){
  for(const [name,oldJournal] of Object.entries(previous.journals||{})){
   const fresh=current.journals?.[name],keys=new Set((fresh?.rows||[]).map(x=>JSON.stringify(x.key)));
   // Drafts may legitimately be deleted on completion; answer and dated receipts may not.
-  if(!["lux-practice-drafts-v2","lux-daily-vocab-last-answer-v1","lux-daily-completed-sessions-v1"].includes(name)&&(oldJournal.rows||[]).some(x=>!keys.has(JSON.stringify(x.key))))issues.push("Journal evidence missing: "+name);
+  if(![POSITION,"lux-practice-drafts-v2","lux-daily-vocab-last-answer-v1","lux-daily-completed-sessions-v1"].includes(name)&&(oldJournal.rows||[]).some(x=>!keys.has(JSON.stringify(x.key))))issues.push("Journal evidence missing: "+name);
  }
  return [...new Set(issues)];
 }

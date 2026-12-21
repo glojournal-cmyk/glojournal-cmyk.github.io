@@ -1,3 +1,4 @@
+import * as recoveryClock from './recovery-policy.js';
 // Small completion receipts, separate from the large Scholar progress file.
 // A finished Recovery session must survive even when iPad localStorage is full.
 const KEY = "lux-recovery-receipts-v1";
@@ -30,7 +31,7 @@ function recoveryDayAllowed(today,date) {
   if (!Number.isFinite(a)||!Number.isFinite(b)||
       new Date(a).toISOString().slice(0,10)!==today||
       new Date(b).toISOString().slice(0,10)!==date) return false;
-  return a-b===86400000||a-b===172800000;
+  return recoveryClock.inWindow(today,date);
 }
 
 

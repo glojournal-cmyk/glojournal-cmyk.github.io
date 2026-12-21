@@ -1,3 +1,4 @@
+import * as recoveryClock from './recovery-policy.js';
 // Linked storage backup for the four immutable V3 Recovery allocations.
 // No restore operation grants credit; individual scorers still require
 // original dated assignment, approved supply and formal answer evidence.
@@ -19,7 +20,7 @@ function validMap(k,map){
  if(!object(map))throw Error('Invalid V3 Recovery plan map: '+k);
  for(const [id,r] of Object.entries(map)){
   if(!object(r)||r.version!==1||!day(r.date)||!day(r.createdOn)||!Number.isFinite(Date.parse(r.createdAt))||
-    ![86400000,172800000].includes(Date.parse(r.createdOn+'T12:00:00Z')-Date.parse(r.date+'T12:00:00Z')))throw Error('Invalid saved Recovery record: '+id);
+    !recoveryClock.inWindow(r.createdOn,r.date,r.createdAt))throw Error('Invalid saved Recovery record: '+id);
   const maths=k===V3_RECOVERY_PLAN_KEYS[3],vocab=k===V3_RECOVERY_PLAN_KEYS[2];
   if(id!==(maths?r.date:r.date+'|'+(vocab?r.subject:r.taskId))||
     (vocab&&!['latin','french'].includes(r.subject))||(!maths&&!vocab&&!taskIds.has(r.taskId)))throw Error('Invalid Recovery record identity: '+id);

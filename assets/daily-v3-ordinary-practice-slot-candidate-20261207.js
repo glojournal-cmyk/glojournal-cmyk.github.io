@@ -1,6 +1,7 @@
+import * as recoveryClock from './recovery-policy.js';
 // Candidate only: extend immutable ordinary practice slots beyond Standard B.
 // No production route, planner, XP, MP or Mastery integration in this stage.
-import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=26de9916b0ce0101';
 const approvedPracticeRecoveryTopics=Object.freeze([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9]);
 import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js';
 const SPECS=Object.freeze({'y8-standard-a':{year:8,target:10},'year9-light':{year:9,target:15}});
@@ -218,7 +219,7 @@ export function reconcileOrdinaryPracticeCandidate(state,day,taskId){
 // of unique concept IDs. A partial historical receipt must match the
 // original-day first marks exactly; no credit from later Recovery marks.
 export function ordinaryPracticeCandidateRecoveryProof({state={},date,today,taskId}={}){
- if(!dayOk(date)||!dayOk(today)||![1,2].includes((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/86400000) )return stop('outside-window');
+ if(!dayOk(date)||!dayOk(today)||!recoveryClock.inWindow(today,date) )return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=(row?.tasks||[]).filter(t=>t.id===taskId);
  if(row?.date!==date||tasks.length!==1)return stop('missing-original-plan');
  const task=tasks[0],resolved=resolveOrdinaryPracticeSlotCandidate(task,date);

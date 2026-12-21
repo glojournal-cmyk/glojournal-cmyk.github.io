@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import fs from "node:fs";
 import assert from "node:assert/strict";
 
@@ -44,7 +45,7 @@ for (const bundle of ["assets/quiz-session-rWAnuDVj.js", "assets/quiz-session-y8
   const as=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/æ/g,"ae").replace(/œ/g,"oe").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
   const js=s=>String(s??"").normalize("NFC").trim().replace(/\s+/g," ");
   const ms=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ']/g,"").replace(/\s+/g," ").trim();
-  const {B,NX}=new Function("a","d","x",script.slice(start,end)+";return {B,NX};")(ms,as,js);
+  const {B,NX}=new Function('reviewedMark','reviewedBiologyPointMark',"a","d","x",script.slice(start,end)+";return {B,NX};")(reviewedMark,reviewedBiologyPointMark,ms,as,js);
 
   const bmi=readJson("content/topics/bio-y8-energy-bmi.json").questions.find(q=>q.id==="bio-y8-app-bmi-60-150");
   const chem=readJson("content/topics/chem-y8-energy-changes.json").questions.find(q=>q.id==="chem-y8-energy-changes-profile-exo-apply");

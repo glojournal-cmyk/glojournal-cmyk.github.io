@@ -1,9 +1,30 @@
+import {activeDailyDraftQuestions} from './recovery-cross-plan-reservations-20261206.js?runtime=26de9916b0ce0101';
+import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=26de9916b0ce0101';
+import * as recoveryClock from './recovery-policy.js';
 // V3 vocabulary Recovery: fixed lexical allocation from the actual Daily
 // selector pool. Keep 20 older + 10 taught Year 9 credits independent.
 // This module is not yet a learner-facing route or a Daily credit writer.
 import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js';
 export const V3_VOCAB_RECOVERY_KEY='lux-v3-vocab-recovery-plans-v1';
-const fail=reason=>({eligible:false,reason,complete:false});
+// Preview through the same allocator used by the write path. A projected
+// Recovery set protects both age quotas while today's vocabulary is chosen.
+export function protectPendingVocabulary({state,today,subject,pool,storage,now,drafts},held){
+ if(!held.ready)return held;
+ const plans=read(storage);
+ if(!plans)return {...held,ready:false};
+ const simulated={...plans};
+ const snapshot={getItem:name=>name===V3_VOCAB_RECOVERY_KEY?JSON.stringify(simulated):storage.getItem(name)};
+ for(const date of recoveryClock.datesFor(today).sort()){
+  const k=key(date,subject);
+  const task=state.dailyLog?.[date]?.tasks?.find(t=>t.id===subject+'-vocab');
+  if(!task?.dailyV3||task.done||task.supplyBlocked||Object.hasOwn(simulated,k))continue;
+  const result=prepareV3VocabRecovery({state,date,today,subject,pool,storage:snapshot,now,drafts,preview:true});
+  if(!result.eligible)continue;
+  simulated[k]=result.record;
+  for(const q of result.record.items){held.ids.add(q.questionId);held.vocab.add(q.concept)}
+ }
+ return held;
+}
 const quotaFailure=error=>error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED';
 // Reacquire lock and rerun allocation/validation; never replay stale payload.
 export async function retryV3VocabPlanWrite(action,withLock,reclaim){
@@ -21,7 +42,6 @@ const londonDay=at=>{
  return [p.year,p.month,p.day].join('-');
 };
 const idOf=e=>String(e?.questionId||'').split('@')[0];
-const key=(date,subject)=>date+'|'+subject;
 const clone=x=>JSON.parse(JSON.stringify(x));
 function read(storage){
  try{const raw=storage.getItem(V3_VOCAB_RECOVERY_KEY),data=raw===null?{}:JSON.parse(raw);
@@ -44,18 +64,71 @@ export function renderableVocabRecoveryQuestion(q){
 }
 const allocatable=p=>!Object.hasOwn(p,'question')||renderableVocabRecoveryQuestion(p.question);
 const pin=p=>({questionId:p.questionId,concept:p.concept,topicId:p.topicId,year:Number(p.year),direction:p.direction||p.question?.stimulus?.direction||null});
+// Both allocations consume the same taught words. Reserve the outstanding
+// distinct Daily quota before Recovery takes fresh words from that age band.
+// Older journal rows may have a lexical alias for a question. The current
+// bank identity and any saved lexical identity must agree across reservations.
+function addEncounterConcepts(set,e,byId){
+ const bank=byId.get(idOf(e));
+ if(bank?.concept)set.add(bank.concept);
+ if(e.vocabConcept)set.add(e.vocabConcept);
+}
+function reserveDailyPins(state,today,subject,byId,exclusive){
+ for(const t of state.daily||[]){
+  if(t.planDate!==today||!t.dailyV3||t.id===subject+'-vocab')continue;
+  const part=t.languageSplit?.[subject]||(t.assignedSubject===subject?t:null);
+  if(!part)continue;
+  if(part.approvedQuestionIds?.length){
+   for(const id of part.approvedQuestionIds)addEncounterConcepts(exclusive,{questionId:id},byId);
+  }else if(part.assignedTopic){
+   // Adaptive Daily sets have a locked topic before exact question IDs are
+   // selected. Keep that source available to the issued assignment.
+   for(const q of byId.values())if(q.topicId===part.assignedTopic)exclusive.add(q.concept);
+  }
+ }
+}
+function reservedVocabularyDraft({state={},today,subject,drafts=[]},byId){
+ const concepts=new Set();
+ for(const q of activeDailyDraftQuestions(state,today,{drafts,taskId:subject+'-vocab'})){
+  const pinned=byId.get(idOf({questionId:q.id}));
+  if(pinned?.concept)concepts.add(pinned.concept);
+ }
+ return concepts;
+}
+function dailyQuota({state={},today,subject,pool},protectedDraft){
+ const task=state.daily?.find(t=>t?.planDate===today&&t.id===subject+'-vocab'&&t.dailyV3&&t.vocabSplit);
+ const quota={8:0,9:0};
+ if(!task||task.done||task.supplyBlocked)return quota;
+ const words=new Map(pool.map(q=>[q.concept,Number(q.year)]));
+ const row=state.dailyVocabByDay?.[today]?.[subject]||{},credits=new Set();
+ for(const [id,ok] of Object.entries(row.items||{}))if(ok===true)credits.add(row.conceptByQuestion?.[id]||pool.find(q=>q.questionId===id)?.concept);
+ for(const [c,ok] of Object.entries(row.splitConcepts||{}))if(ok===true)credits.add(c);
+ for(const e of state.formalAttemptLog||[]){
+  if(e?.day===today&&e.subject===subject&&e.dailyTaskId===task.id&&e.dailyVocab===subject&&e.formal===true&&e.correct===true&&
+    !e.repair&&!e.recoveryFor&&!e.assisted&&!e.hintUsed&&!e.scaffolded)credits.add(e.vocabConcept);
+ }
+ quota[8]=20;quota[9]=10;
+ for(const c of new Set([...credits,...protectedDraft])){const year=words.get(c);if(quota[year]>0)quota[year]--}
+ return quota;
+}
+function repeatSlot(questionId,occupied){
+ let n=2;
+ while(occupied.has(questionId+'#'+n))n++;
+ return {slotId:questionId+'#'+n,presentation:n};
+}
 const samePin=(a,b)=>a.questionId===b.questionId&&a.concept===b.concept&&a.topicId===b.topicId&&Number(a.year)===Number(b.year);
 function validate(record,input){
  try{
   const {state={},date,today,subject,pool}=input,proof=original(input);
   if(!proof.eligible)return fail(proof.reason);
   if(!record||record.version!==1||record.date!==date||record.subject!==subject||
-     ![1,2].includes(age(record.createdOn,date))||record.createdOn>today||londonDay(record.createdAt)!==record.createdOn||
+     !recoveryClock.inWindow(record.createdOn,date,record.createdAt)||record.createdOn>today||londonDay(record.createdAt)!==record.createdOn||
      record.originalCorrect!==proof.originalCorrect||record.originalOlder!==proof.older||record.originalNewer!==proof.newer||
      JSON.stringify(record.originalConcepts)!==JSON.stringify(proof.originalConcepts))return fail('original-vocab-baseline-changed');
-  if(!Array.isArray(record.items)||record.items.length<proof.remainingOlder+proof.remainingNewer+5)return fail('invalid-saved-vocab-plan');
-  const initial=record.items.slice(0,proof.remainingOlder+proof.remainingNewer+5),retries=record.items.slice(initial.length);
-  if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||![1,2].includes(age(londonDay(q.allocatedAt),date))||
+  const extraCount=record.extraItems??5;
+  if(![5,recoveryClock.extras(date)].includes(extraCount)||!Array.isArray(record.items)||record.items.length<proof.remainingOlder+proof.remainingNewer+extraCount)return fail('invalid-saved-vocab-plan');
+  const initial=record.items.slice(0,proof.remainingOlder+proof.remainingNewer+extraCount),retries=record.items.slice(initial.length);
+  if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||!recoveryClock.inWindow(londonDay(q.allocatedAt),date,q.allocatedAt)||
     londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
   const concepts=new Set(),ids=new Set(),slots=new Set(),originals=new Set(proof.originalConcepts);
   const pins=new Map(pool.map(p=>[p.questionId,p]));
@@ -69,13 +142,13 @@ function validate(record,input){
   }
   if(initial.filter(q=>q.purpose==='missing-credit'&&q.year===8).length!==proof.remainingOlder||
      initial.filter(q=>q.purpose==='missing-credit'&&q.year===9).length!==proof.remainingNewer||
-     initial.filter(q=>q.purpose==='extra-practice').length!==5)return fail('invalid-saved-vocab-quota');
+     initial.filter(q=>q.purpose==='extra-practice').length!==extraCount)return fail('invalid-saved-vocab-quota');
   return {eligible:true,record:clone(record)};
  }catch{return fail('invalid-saved-vocab-plan')}
 }
 export function prepareV3VocabRecovery(input={}){
  const {state={},date,today,subject,pool,storage,now}=input;
- if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ if(!recoveryClock.inWindow(today,date,now)||londonDay(now)!==today)return fail('outside-window');
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
  const k=key(date,subject);
  if(Object.hasOwn(all,k))return validate(all[k],input);
@@ -83,7 +156,7 @@ export function prepareV3VocabRecovery(input={}){
  if(proof.complete)return fail('already-complete');
  const journal=state.formalAttemptLog||[],taskId=subject+'-vocab';
  if(journal.some(e=>e?.recoveryFor===date&&e.dailyTaskId===taskId&&e.formal===true&&!e.repair))return fail('existing-recovery-requires-saved-plan');
- const used=new Set(proof.originalConcepts);
+ const used=new Set(proof.originalConcepts),exclusive=new Set();
  const byId=new Map(pool.map(p=>[p.questionId,p]));
  // Reserve all lexical encounters within the original day and subsequent
  // recovery window, including reverse translations, wrong marks and
@@ -91,65 +164,75 @@ export function prepareV3VocabRecovery(input={}){
  // is allowed; it must not permanently exhaust a vocabulary curriculum.
  for(const e of journal){
   if(e?.subject!==subject||e.formal!==true||e.repair===true||e.day<date||e.day>today||londonDay(e.at)!==e.day)continue;
-  const p=byId.get(idOf(e));if(p)used.add(p.concept);
+  addEncounterConcepts(used,e,byId);
+  if(e.day!==date&&e.recoveryFor!==date)addEncounterConcepts(exclusive,e,byId);
  }
  for(const [d,rows] of Object.entries(state.dailyVocabByDay||{})){
   if(d<date||d>today)continue;
-  for(const [concept,correct] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(correct===true)used.add(concept);
+  for(const [concept,correct] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(correct===true){
+   used.add(concept);if(d!==date)exclusive.add(concept);
+  }
  }
  for(const p of Object.values(all)){
-  if(p?.subject!==subject||!dayOk(p.date)||Math.abs(age(p.date,date))>2||!Array.isArray(p.items))continue;
-  for(const q of p.items)if(q?.concept)used.add(q.concept);
+  if(p?.subject!==subject||!dayOk(p.date)||!recoveryClock.intersects(p.date,date)||!Array.isArray(p.items))continue;
+  for(const q of p.items)if(q?.concept){used.add(q.concept);exclusive.add(q.concept)}
  }
+ const draft=reservedVocabularyDraft(input,byId);
+ for(const c of draft)exclusive.add(c);
  const available={8:[],9:[]},added=new Set();
+ reserveDailyPins(state,today,subject,byId,exclusive);
  for(const q of pool){
-  if(used.has(q.concept)||added.has(q.concept)||!allocatable(q))continue;
+  if(used.has(q.concept)||exclusive.has(q.concept)||added.has(q.concept)||!allocatable(q))continue;
   added.add(q.concept);available[Number(q.year)].push(pin(q));
  }
- const items=[],uses=new Map();
+ const items=[],occupied=new Set(),daily=dailyQuota(input,draft);
  const reusePool={8:[],9:[]};
- for(const q of pool)if(allocatable(q)&&[8,9].includes(Number(q.year)))reusePool[Number(q.year)].push(pin(q));
+ for(const q of pool)if(allocatable(q)&&!exclusive.has(q.concept)&&[8,9].includes(Number(q.year)))reusePool[Number(q.year)].push(pin(q));
  const takeFresh=(year,purpose)=>{
-  const q=available[year].shift();if(!q)return false;
+  if(available[year].length<=daily[year])return false;
+  const q=available[year].shift();occupied.add(q.questionId);
   items.push({...q,purpose,repeated:false,presentation:1,slotId:q.questionId});return true;
  };
  const takeRepeat=(year,purpose)=>{
-  const bank=reusePool[year];
+  // A separate Recovery presentation may use a word already owned by this
+  // allocation. It must not draw from the distinct Daily quota.
+  const owned=new Set([...proof.originalConcepts,...items.map(q=>q.concept)]);
+  const bank=daily[year]>0?reusePool[year].filter(q=>owned.has(q.concept)):reusePool[year];
   if(!bank.length)return false;
   const last=items[items.length-1];
   const choice=bank.find(q=>q.questionId!==last?.questionId&&!(last&&q.concept===last.concept&&q.direction&&last.direction&&q.direction!==last.direction))||bank[0];
-  const n=(uses.get(choice.questionId)||0)+1;
-  uses.set(choice.questionId,n);
-  items.push({...choice,purpose,repeated:true,presentation:n,slotId:choice.questionId+'#'+n});
+  const repeat=repeatSlot(choice.questionId,occupied);
+  occupied.add(repeat.slotId);
+  items.push({...choice,purpose,repeated:true,...repeat});
   return true;
  };
  const take=(year,purpose)=>takeFresh(year,purpose)||takeRepeat(year,purpose);
  for(const [year,remaining] of [[8,proof.remainingOlder],[9,proof.remainingNewer]]){
   for(let i=0;i<remaining;i++)if(!take(year,'missing-credit'))return fail('insufficient-year-'+year+'-approved-vocab');
  }
- for(const year of [8,9,8,9,8])if(!take(year,'extra-practice')&&!take(year===8?9:8,'extra-practice'))return fail('insufficient-five-extra-vocab');
- const record={version:1,date,subject,createdOn:today,createdAt:now,originalCorrect:proof.originalCorrect,
+ for(const year of [8,9,8,9,8].slice(0,recoveryClock.extras(date)))if(!take(year,'extra-practice')&&!take(year===8?9:8,'extra-practice'))return fail('insufficient-five-extra-vocab');
+ const record={version:1,...(recoveryClock.extras(date)===0?{extraItems:0}:{}),date,subject,createdOn:today,createdAt:now,originalCorrect:proof.originalCorrect,
   originalOlder:proof.older,originalNewer:proof.newer,originalConcepts:proof.originalConcepts,items};
  const checked=validate(record,input);if(!checked.eligible)return checked;
- const payload=JSON.stringify({...all,[k]:record});
- try{storage.setItem(V3_VOCAB_RECOVERY_KEY,payload);if(storage.getItem(V3_VOCAB_RECOVERY_KEY)!==payload)return fail('vocab-plan-write-not-verified')}
- catch(error){return {...fail('vocab-plan-write-failed'),quotaExceeded:quotaFailure(error)}}
+ if(input.preview===true)return checked;
+ const error=savePlan({storage,read,name:V3_VOCAB_RECOVERY_KEY,prior:all,key:k,record:record,error:'vocab-plan',quota:true});
+ if(error)return error;
  return checked;
 }
 export function scoreV3VocabRecovery(input={}){
  const {state={},date,today,subject,storage,pool}=input;
- if(![1,2].includes(age(today,date)))return fail('outside-window');
+ if(!recoveryClock.inWindow(today,date))return fail('outside-window');
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
  const checked=validate(all[key(date,subject)],input);if(!checked.eligible)return checked;
  const record=checked.record,taskId=subject+'-vocab',pins=new Map(record.items.map(q=>[q.slotId||q.questionId,q])),
   byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),slots=new Map(),conflicts=new Set();
  for(const e of state.formalAttemptLog||[]){
-  if(e?.subject!==subject||e.formal!==true||e.repair===true||![1,2].includes(age(e.day,date))||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
+  if(e?.subject!==subject||e.formal!==true||e.repair===true||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   const p=byId.get(idOf(e));if(!p)continue;
-  if(e.dailyTaskId!==taskId||e.recoveryFor!==date){conflicts.add(p.concept);continue}
+  if(e.dailyTaskId!==taskId||e.recoveryFor!==date){addEncounterConcepts(conflicts,e,byId);continue}
   const slot=e.slotId&&pins.has(e.slotId)?e.slotId:null;
   const q=slot?pins.get(slot):record.items.find(item=>!item.repeated&&item.questionId===idOf(e)&&item.concept===p.concept);
-  if(!q||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
+  if(!q||idOf(e)!==q.questionId||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
   const bucket=q.repeated?slots:first,key=q.repeated?q.slotId:q.concept;
@@ -159,7 +242,7 @@ export function scoreV3VocabRecovery(input={}){
    bucket.set(key,{time:mark.time,correct:false,independent:false,id:null});
  }
  for(const [d,rows] of Object.entries(state.dailyVocabByDay||{})){
-  if(![1,2].includes(age(d,date))||d>today)continue;
+  if(!recoveryClock.inWindow(d,date)||d>today)continue;
   for(const [concept,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true)conflicts.add(concept);
  }
  for(const concept of conflicts)first.set(concept,{correct:false,independent:false,conflict:true});
@@ -167,8 +250,8 @@ export function scoreV3VocabRecovery(input={}){
  const credits=year=>record.items.filter(q=>q.year===year&&q.purpose==='missing-credit'&&marked(q)?.correct).length;
  const older=Math.min(20,record.originalOlder+credits(8)),newer=Math.min(10,record.originalNewer+credits(9));
  const extraSubmitted=Math.min(5,record.items.filter(q=>q.purpose==='extra-practice'&&marked(q)?.independent).length);
- const remainingItems=record.items.filter(q=>!marked(q)).map(q=>q.slotId||q.questionId);
- const complete=older===20&&newer===10&&extraSubmitted===5;
+ const remainingItems=record.items.filter(q=>(q.purpose!=='extra-practice'||recoveryClock.extras(date))&&!marked(q)).map(q=>q.slotId||q.questionId);
+ const complete=older===20&&newer===10&&extraSubmitted>=recoveryClock.extras(date);
  return {eligible:true,record,older,newer,progress:older+newer,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length};
 }
 
@@ -182,38 +265,38 @@ export function reconcileV3VocabRecoveryHistory(input={}){
  if(task.done===true)return history;
  const result=scoreV3VocabRecovery({...input,state:{...state,dailyLog:history}});
  if(!result.eligible||!result.complete)return history;
- const tasks=row.tasks.map(t=>t.id!==taskId?t:{...t,progress:30,done:true,recovered:true,v3RecoveryCompleted:true,
-  v3RecoveryOriginalCorrect:result.record.originalCorrect,v3RecoveryCorrect:30-result.record.originalCorrect,
-  v3RecoveryOlder:20,v3RecoveryNewer:10,v3RecoveryExtraSubmitted:5});
- const done=tasks.filter(t=>!t.supplyBlocked&&(t.id==='maths-daily'?t.done===true:t.done===true||
-    (Number(t.target)>0&&Number(t.progress)>=Number(t.target)))).length;
- return {...history,[date]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}};
+ return projectCompletion(history,date,taskId,result,{target:30,original:result.record.originalCorrect,
+  correct:30-result.record.originalCorrect,split:{v3RecoveryOlder:20,v3RecoveryNewer:10}});
 }
 
 export function extendV3VocabRecovery(input={}){
  const {state={},date,today,subject,pool,storage,now}=input;
- if(![1,2].includes(age(today,date))||londonDay(now)!==today)return fail('outside-window');
+ if(!recoveryClock.inWindow(today,date,now)||londonDay(now)!==today)return fail('outside-window');
  const score=scoreV3VocabRecovery(input);if(!score.eligible)return score;
  if(score.complete)return fail('already-complete');
  if(!score.exhausted)return fail('finish-current-allocation-first');
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
- const record=score.record,used=new Set([...record.originalConcepts,...record.items.map(q=>q.concept)]),byId=new Map(pool.map(q=>[q.questionId,q]));
+ const record=score.record,owned=new Set([...record.originalConcepts,...record.items.map(q=>q.concept)]);
+ const used=new Set(owned),byId=new Map(pool.map(q=>[q.questionId,q])),draft=reservedVocabularyDraft(input,byId);
+ const exclusive=new Set(draft),daily=dailyQuota(input,draft);
  for(const e of state.formalAttemptLog||[]){
   if(e?.subject!==subject||e.formal!==true||e.repair===true||e.day<date||e.day>today||londonDay(e.at)!==e.day)continue;
-  const q=byId.get(idOf(e));if(q)used.add(q.concept);
+  addEncounterConcepts(used,e,byId);
+  if(e.day!==date&&e.recoveryFor!==date)addEncounterConcepts(exclusive,e,byId);
  }
  for(const [d,rows] of Object.entries(state.dailyVocabByDay||{})){
   if(d<date||d>today)continue;
-  for(const [c,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true)used.add(c);
+  for(const [c,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true){used.add(c);if(d!==date)exclusive.add(c)}
  }
  for(const other of Object.values(all)){
-  if(other?.subject!==subject||!dayOk(other.date)||Math.abs(age(other.date,date))>2)continue;
-  for(const q of other.items||[])if(q?.concept)used.add(q.concept);
+  if(other?.subject!==subject||!dayOk(other.date)||!recoveryClock.intersects(other.date,date))continue;
+  for(const q of other.items||[])if(q?.concept){used.add(q.concept);if(other.date!==date)exclusive.add(q.concept)}
  }
  // As with initial allocation, exhaust fresh approved words first, then
  // allow separately identified repeat presentations rather than deadlocking.
  // The immutable first answer for every previous slot stays unchanged.
  const additions=[],occupied=new Set(record.items.map(q=>q.slotId||q.questionId));
+ reserveDailyPins(state,today,subject,byId,exclusive);
  const correctConcepts=new Set(record.originalConcepts);
  for(const e of state.formalAttemptLog||[]){
   if(e?.subject===subject&&e.dailyTaskId===subject+'-vocab'&&e.recoveryFor===date&&e.correct===true&&
@@ -222,27 +305,26 @@ export function extendV3VocabRecovery(input={}){
   }
  }
  const take=(year,purpose)=>{
-  const fresh=pool.find(q=>Number(q.year)===year&&!used.has(q.concept)&&allocatable(q)&&!occupied.has(q.questionId));
-  if(fresh){
-   used.add(fresh.concept);occupied.add(fresh.questionId);
-   additions.push({...pin(fresh),purpose,allocatedAt:now});return true;
+  const fresh=pool.filter(q=>Number(q.year)===year&&!used.has(q.concept)&&!exclusive.has(q.concept)&&allocatable(q)&&!occupied.has(q.questionId));
+  if(new Set(fresh.map(q=>q.concept)).size>daily[year]){
+   const q=fresh[0];used.add(q.concept);owned.add(q.concept);occupied.add(q.questionId);
+   additions.push({...pin(q),purpose,allocatedAt:now});return true;
   }
   const last=additions.at(-1)||record.items.at(-1);
-  const eligible=pool.filter(q=>Number(q.year)===year&&allocatable(q));
+  const eligible=pool.filter(q=>Number(q.year)===year&&allocatable(q)&&!exclusive.has(q.concept)&&(daily[year]===0||owned.has(q.concept)));
   const q=eligible.find(q=>!correctConcepts.has(q.concept)&&q.concept!==last?.concept)||
     eligible.find(q=>!correctConcepts.has(q.concept))||
     eligible.find(q=>q.concept!==last?.concept)||eligible[0];
   if(!q)return false;
-  let n=1;while(occupied.has(q.questionId+'#'+n))n++;
-  const slotId=q.questionId+'#'+n;occupied.add(slotId);used.add(q.concept);
-  additions.push({...pin(q),purpose,allocatedAt:now,repeated:true,presentation:n,slotId});return true;
+  const repeat=repeatSlot(q.questionId,occupied);
+  occupied.add(repeat.slotId);used.add(q.concept);
+  additions.push({...pin(q),purpose,allocatedAt:now,repeated:true,...repeat});return true;
  };
  for(const [year,n] of [[8,20-score.older],[9,10-score.newer]])for(let i=0;i<n;i++)if(!take(year,'missing-credit'))return fail('insufficient-fresh-year-'+year+'-vocab');
- for(let i=score.extraSubmitted;i<5;i++)if(!take(i%2?9:8,'extra-practice')&&!take(i%2?8:9,'extra-practice'))return fail('insufficient-fresh-extra-vocab');
+ for(let i=score.extraSubmitted;i<recoveryClock.extras(date);i++)if(!take(i%2?9:8,'extra-practice')&&!take(i%2?8:9,'extra-practice'))return fail('insufficient-fresh-extra-vocab');
  const next={...record,items:[...record.items,...additions]},checked=validate(next,input);
  if(!checked.eligible)return checked;
- const payload=JSON.stringify({...all,[key(date,subject)]:next});
- try{storage.setItem(V3_VOCAB_RECOVERY_KEY,payload);if(storage.getItem(V3_VOCAB_RECOVERY_KEY)!==payload)return fail('vocab-retry-write-not-verified')}
- catch(error){return {...fail('vocab-retry-write-failed'),quotaExceeded:quotaFailure(error)}}
+ const error=savePlan({storage,read,name:V3_VOCAB_RECOVERY_KEY,prior:all,key:key(date,subject),record:next,error:'vocab-retry',quota:true});
+ if(error)return error;
  return {...checked,added:additions.length};
 }

@@ -15,7 +15,7 @@ function isStuck(){
   const body=document.body;
   if(!body)return false;
   if(body.querySelector('[data-question-id], input:not([type=hidden]), textarea, .lux-session-complete, [data-testid*=question]'))return false;
-  return /Opening saved practi[cs]e/i.test(body.textContent||'');
+  return /Opening saved practi[cs]e|Loading this topic.s questions|Loading the verified/i.test(body.textContent||'');
 }
 function softRetry(){
   const url=new URL(location.href);
@@ -32,7 +32,7 @@ function showNotice(auto){
   const message=document.createElement('p');
   message.textContent=auto
     ? 'Saved practice is still loading. Automatically retrying once…'
-    : 'This saved practice has not loaded. Your existing answers and Daily progress have not been reset.';
+    : 'Practice could not load. Check the connection and Recovery records. Retry or return to Daily without resetting progress.';
   const retry=document.createElement('button');retry.textContent=auto?'Retry now':'Retry saved practice';retry.type='button';retry.style.cssText='padding:12px 20px;border-radius:12px;background:#173a52;color:white;margin-right:12px';
   retry.onclick=()=>softRetry();
   const home=document.createElement('a');home.textContent='Return to Daily';home.href='/';home.style.cssText='color:#173a52;text-decoration:underline';

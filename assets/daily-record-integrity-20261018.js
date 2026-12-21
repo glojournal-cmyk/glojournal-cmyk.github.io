@@ -1,3 +1,4 @@
+import {extras as requiredExtras} from './recovery-policy.js';
 // Append-only, monotonic completion reconciliation for dated Daily Records.
 // Do not infer answers or XP: this only preserves already SAVED dated credit.
 const validDate=d=>{
@@ -87,7 +88,7 @@ function mergeTask(previous,incoming,date){
    // task without its Recovery identity and refuses to reconcile it.
    const receipt=t=>t?.dailyV3===true&&t.planDate===date&&t.done===true&&
      t.recovered===true&&t.v3RecoveryCompleted===true&&Number(t.progress)===10&&
-     Number(t.v3RecoveryExtraSubmitted)===5&&[9,10].includes(t.v3RecoveryMathsCorrect)&&
+     Number.isInteger(t.v3RecoveryExtraSubmitted)&&t.v3RecoveryExtraSubmitted<=5&&t.v3RecoveryExtraSubmitted>=requiredExtras(date)&&[9,10].includes(t.v3RecoveryMathsCorrect)&&
      Number.isInteger(t.v3RecoveryOriginalCorrect)&&t.v3RecoveryOriginalCorrect>=0&&
      Number.isInteger(t.v3RecoveryCorrect)&&t.v3RecoveryCorrect>=0&&
      t.v3RecoveryOriginalCorrect+t.v3RecoveryCorrect===t.v3RecoveryMathsCorrect;

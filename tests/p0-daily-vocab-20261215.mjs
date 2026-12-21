@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict'
+import {chromium,webkit} from 'playwright'
+const base=process.env.QA_BASE_URL||'http://127.0.0.1:8777'
+assert.equal(new URL(base).hostname,'127.0.0.1')
+async function run(engine,subject){
+ const n=engine.name()+'-'+subject,b=await engine.launch({headless:true}),ctx=await b.newContext({viewport:{width:1194,height:834},hasTouch:true,timezoneId:'Europe/London'}),p=await ctx.newPage()
+ const log=console.log,concepts=new Set(),years=[]
+ await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort())
+ p.setDefaultTimeout(30000)
+ const progress=()=>p.evaluate(sub=>{const s=window.__luxStore.getState(),t=s.daily.find(x=>x.id===sub+'-vocab');return [t.progress,t.done,s.formalAttemptLog?.length]},subject)
+ try{
+ log('start',b.version(),new Date())
+ await p.clock.setFixedTime(new Date('2026-12-15T12:00:00Z'))
+ await p.goto(base,{waitUntil:'networkidle'})
+ const panel=p.locator('.rpg-quests-live'),row=panel.locator('[data-daily-quest]').filter({hasText:new RegExp(subject+'.*vocab','i')}).first()
+ await row.waitFor()
+ const scroll=()=>panel.evaluate(x=>[x.scrollTop,x.scrollHeight,x.clientHeight,x.querySelectorAll('[data-daily-quest]').length])
+ assert.equal((await scroll())[3],11)
+ await panel.hover();await p.mouse.wheel(0,1400);await p.waitForTimeout(650);log('after',await scroll())
+ await p.mouse.wheel(0,-1400);await p.waitForTimeout(650)
+ log('task',await row.innerText())
+ await row.tap()
+ const card=p.locator('.lux-practice-view [data-question-id]').first()
+ for(let j=1;j<=30;j++){
+ await card.waitFor()
+ const id=await card.getAttribute('data-question-id')
+ const q=await p.waitForFunction(id=>window.LuxPracticeDrafts?.entries().flatMap(x=>x[1].base||[]).find(q=>q.id===id),id).then(x=>x.jsonValue())
+ assert.ok(q._vocabConcept);concepts.add(q._vocabConcept);years.push(q._dailyYear9?9:8)
+ const a=q.answer.accepted[0]
+ if(q.format==='mc_single')await card.getByRole('button',{name:a,exact:true}).tap()
+ else{await card.locator('input:not([type=hidden]),textarea').first().fill(a);await card.getByRole('button',{name:/^(Submit|Check answer)$/i}).tap()}
+ await p.getByText('Well done!',{exact:true}).waitFor()
+ if(j===29||j===30){log('accepted',j,await progress(),(await p.locator('body').innerText()).slice(-240))}
+ if(j<30){
+ await p.getByRole('button',{name:/^(Next question|Continue)$/i}).first().tap()
+ await p.waitForFunction(id=>{const q=document.querySelector('.lux-practice-view [data-question-id]');return q&&q.dataset.questionId!==id},id)
+ if(j===29){const following=await card.getAttribute('data-question-id');await p.reload({waitUntil:'networkidle'});await card.waitFor();assert.equal(await card.getAttribute('data-question-id'),following);assert.deepEqual(await progress(),[29,false,29])}
+ }else{const done=p.getByRole('button',{name:/^(View result[s]?|Finish|Next question|Continue)$/i}).first();if(await done.isVisible())await done.tap();await p.waitForTimeout(1200);await p.goto(base,{waitUntil:'networkidle'});assert.deepEqual(await progress(),[30,true,30]);assert.equal(concepts.size,30);assert.equal(years.filter(y=>y===9).length,10);log('DAILY_30_PASS',n)}
+ }
+ }finally{await b.close()}
+}
+for(const engine of [chromium,webkit])for(const language of ['latin','french'])await run(engine,language)

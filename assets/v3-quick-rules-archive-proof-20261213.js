@@ -1,5 +1,5 @@
 // Recover missing original Quick Rules marks from genuine local backups only.
-import {planV3PracticeRecovery,approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js';
+import {planV3PracticeRecovery,approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
 const key=e=>String(e.attemptId||[e.at,e.subject,e.questionId,e.dailyTaskId||'',e.recoveryFor||''].join(':'));
 const signature=e=>JSON.stringify([e.at,e.day,e.questionId,e.subject,Number(e.year),e.dailyTaskId,e.topicId,e.mode,e.correct,e.formal===true,!!e.repair,!!e.recoveryFor,!!e.assisted,!!e.hintUsed,!!e.scaffolded]);
 const stop=reason=>({restored:false,reason});

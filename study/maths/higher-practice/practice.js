@@ -1,5 +1,6 @@
+import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?maths=20261125';
+import {readMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js';
 
 function openPractice(reserved) {
   const prefix = 'lux-maths-higher-practice:';
@@ -184,14 +185,14 @@ function fail(error) {
 }
 
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js');
-  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?maths=20261125');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=26de9916b0ce0101');
+  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.
   // Home reconciles those marks into the dated record on return.
   let snapshot;
-  const input=()=>({state:snapshot,date,today,storage:localStorage});
+  const input=()=>{if(today!==schoolDay()||!inWindow(today,date))throw Error('Recovery date changed. Reopen Recovery.');return {state:snapshot,date,today,storage:localStorage}};
   const restore=async()=>{
     const archive=await readMarkedAnswers();
     const live=JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
@@ -201,7 +202,7 @@ async function openMathsRecovery(date){
   };
   document.title='Maths Recovery · Scholar’s Garden';
   document.querySelector('h1').textContent='Year 9 Maths Recovery';
-  document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct, then submit five separate practice questions.';
+  document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct.'+(recoveryExtras(date)?' Then submit five separate practice questions.':' Extra practice waived.');
   const switcher=document.getElementById('switch-mode');switcher.href='/';switcher.textContent='Back to Recovery';
   document.querySelector('label[for="jump"]').hidden=true;
   document.getElementById('jump').hidden=true;document.getElementById('prev').hidden=true;
@@ -235,7 +236,7 @@ async function openMathsRecovery(date){
     const score=scoreMathsRecovery(input());
     if(!score.eligible)throw Error('Maths Recovery unavailable: '+score.reason);
     const q=score.remainingItems[0];
-    progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct · '+score.extraSubmitted+'/5 extra practice';
+    progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct'+(recoveryExtras(date)?' · '+score.extraSubmitted+'/5 extra practice':' · Extra practice waived');
     if(!q){panel.hidden=true;progress.textContent+=' · Original first-answer target not met.';return}
     active=all.get(q.questionId);active.hidden=false;
     active.querySelector('.practice-category').textContent=q.purpose==='extra'?'Extra practice · no Daily credit':'Original unanswered question';

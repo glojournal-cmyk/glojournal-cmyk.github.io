@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,8 +10,8 @@ const MS=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowe
 const AS=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/æ/g,"ae").replace(/œ/g,"oe").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 const JS=x=>String(x??"").normalize("NFC").trim().replace(/\s+/g," ");
 const block=between(quiz,"function A(e){","function V(e){");
-const L= new Function("a","d","x",block+";return {I,B};")(MS,AS,JS);
-const LL=new Function("a","d","x",between(legacy,"function A(e){","function V(e){")+";return {I,B};")(MS,AS,JS);
+const L= new Function('reviewedMark','reviewedBiologyPointMark',"a","d","x",block+";return {I,B};")(reviewedMark,reviewedBiologyPointMark,MS,AS,JS);
+const LL=new Function('reviewedMark','reviewedBiologyPointMark',"a","d","x",between(legacy,"function A(e){","function V(e){")+";return {I,B};")(reviewedMark,reviewedBiologyPointMark,MS,AS,JS);
 const A=new Function(between(src("assessment/app-v2.js"),"function acceptedForMarking(e){","function textWords(x){")+";return acceptedForMarking;")();
 const assessmentGrade=new Function("normal","acceptedForMarking",between(src("assessment/app-v2.js"),"function mark(q,value){","function correct(q,value){")+";return mark;")((s,rule)=>String(s??"").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").replace(/[.!?]+$/g,""),A);
 const q=(format,answer,prompt="Translate ONE meaning.")=>({id:"test-equivalent",format,prompt,answer:{accepted:[answer]}});

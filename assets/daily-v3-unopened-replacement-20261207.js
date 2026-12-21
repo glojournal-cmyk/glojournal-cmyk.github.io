@@ -1,7 +1,9 @@
+import {publishProgress} from './recovery-core.js?runtime=26de9916b0ce0101';
+import * as recoveryClock from './recovery-policy.js';
 // Explicit replacement only: an unopened date never had a personalised
 // assignment. Do not infer lost progress or overwrite any historical trace.
 import {V3_START_DATE,V3_TASK_SPEC,V3_TARGET,buildDailyV3} from './daily-tasks-v3-20261122.js';
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=26de9916b0ce0101';
 const replacementModes={'y8-standard-a':'standard','y8-mastery-a':'mastery','y8-mastery-b':'mastery','weakness-review':'weak','due-review':'weak','year9-light':'standard'};
 // This is an explicitly new assignment, not a reconstruction of the
 // original day's adaptive topic. Select only the existing item-level
@@ -58,7 +60,7 @@ export function historicalV3Trace(state={},date){
  return null;
 }
 export function unopenedV3ReplacementStatus({state={},date,today}={}){
- if(!valid(date)||date<V3_START_DATE||![1,2].includes(age(today,date))||state.today!==today)return fail('outside-window-or-stale-day');
+ if(!valid(date)||date<V3_START_DATE||!recoveryClock.inWindow(today,date)||state.today!==today)return fail('outside-window-or-stale-day');
  const trace=historicalV3Trace(state,date);if(trace)return fail(trace);
  return {eligible:true,reason:'explicit-replacement-only'};
 }
@@ -112,7 +114,7 @@ export async function createUnopenedV3Replacement({store,date,today,now,verifyAr
   if(await insert(result.row)!==true)return fail('existing-archived-assignment');
   state=store.getState();gate=unopenedV3ReplacementStatus({state,date,today:today()});
   if(!gate.eligible||today()!==currentDay)return fail('saved-reopen-to-verify');
-  store.setState({dailyLog:{...state.dailyLog,[date]:result.row}});
+  publishProgress(store,state,{dailyLog:{...state.dailyLog,[date]:result.row}});
   if(JSON.stringify(store.getState().dailyLog?.[date])!==JSON.stringify(result.row))return fail('saved-reopen-to-verify');
   return result;
  }catch{return fail('replacement-storage-unavailable')}
