@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -37,7 +37,8 @@ jobs:
           baseline="$(value baseline)"
           first="$(value a)"
           fallback="$(value b)"
-          test "$(git rev-parse HEAD^)" = "$baseline"
+          test "$(git rev-parse HEAD^)" = "42e687810c846cef07d21d4612c34233a7138492"
+          test "$(git rev-parse HEAD^^)" = "$baseline"
           test "$(git rev-parse "$baseline^{tree}")" = "$(value baseTree)"
           pack="$RUNNER_TEMP/daily-source.pack"
           : > "$pack"
@@ -53,6 +54,7 @@ jobs:
             GIT_INDEX_FILE="$RUNNER_TEMP/index-$ref" git checkout-index --all --prefix="$source/"
             python3 "$source/scripts/stage-compact-pages-20261108.py" --output "$RUNNER_TEMP/stage-$ref"
           done
+          node "$transport/recreate-verified-staging.cjs" "$RUNNER_TEMP/stage-$first" "$transport/stage-transport-crlf.json"
           test "$(git rev-parse "$first^{tree}")" = "$(value targetTree)"
           test "$(git rev-parse "$fallback^{tree}")" = "$(value baseTree)"
           pnpm --dir "$transport/tools" install --frozen-lockfile --ignore-scripts
