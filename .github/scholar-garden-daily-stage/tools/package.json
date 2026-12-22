@@ -1,0 +1,11 @@
+{
+  "name": "scholar-garden-release-packaging",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "acorn": "8.15.0",
+    "parse5": "7.3.0",
+    "postcss": "8.5.15",
+    "postcss-value-parser": "4.2.0"
+  }
+}

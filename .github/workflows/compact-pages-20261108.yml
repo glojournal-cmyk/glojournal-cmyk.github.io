@@ -1,7 +1,5 @@
 name: Compact Pages publish (safe staging)
 on:
-  push:
-    branches: [main]
   pull_request:
     paths:
       - '.github/workflows/compact-pages-20261108.yml'
