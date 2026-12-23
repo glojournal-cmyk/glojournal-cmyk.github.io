@@ -26,3 +26,6 @@ jobs:
           trap 'kill $!' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8777/ -o /dev/null && break; sleep 1; done
           QA_BASE_URL=http://127.0.0.1:8777 node tests/standard-b-recovery-browser-20261216.mjs
+
+      - name: Languages Standard Recovery answering and saved credit
+        run: node tests/v3-languages-player-browser-20261212.mjs
