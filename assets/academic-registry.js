@@ -40,11 +40,10 @@ import {originalDate,recognitionGroups} from './recovery-permissions-20261215.js
 import {inWindow} from './recovery-policy.js';
 import {authorisedRecovery} from './isolated-recovery-58-20261220.js';
 function isolatedApprovedTopic(date,today,task,recognition){
- if(typeof location==='undefined'||!['127.0.0.1','localhost'].includes(location.hostname))return null;
- const fixture=globalThis.__scholarRecoveryAcceptance;
- if(!['synthetic','history'].includes(fixture))return null;
+ // Match only the exact parent-authorised assignment receipts, not arbitrary topics.
+ const fixture=typeof location!=='undefined'&&['127.0.0.1','localhost'].includes(location.hostname)?globalThis.__scholarRecoveryAcceptance:null;
  for(const {exact,items} of Object.values(authorisedRecovery)){
-  const first=items[0],pin=exact[fixture];
+  const first=items[0],pin=(['synthetic','history'].includes(fixture)?[exact[fixture]]:Object.values(exact)).find(p=>p&&p[0]===task.id&&p[1]===task.href&&p[2]===task.target);
   if(!pin||pin[0]!==task.id||pin[1]!==task.href||pin[2]!==task.target||first.topicId!==task.assignedTopic||
      first.subject!==task.assignedSubject||first.year!==Number(task.assignedYear))continue;
   const mastery=task.id.startsWith('y8-mastery');
@@ -70,11 +69,11 @@ const scopedRows=Object.values(recognitionGroups).map(({subject,year,topicId,tar
  }));
 export function recoveryScope(date,today,task){
  const normal={topics:approvedPracticeRecoveryTopics};
- if(date!==originalDate||today<'2026-12-16'||today>'2026-12-18'||!inWindow(today,date)||
+ if(!inWindow(today,date)||
     !task?.dailyV3||task.planDate!==date||task.masteryCheck||task.supplyBlocked||task.approvedSlotVersion!==undefined)return normal;
- const entry=scopedRows.find(t=>t.topicId===task.assignedTopic&&t.subject===task.assignedSubject&&
+ const entry=date===originalDate&&today>='2026-12-16'&&today<='2026-12-18'?scopedRows.find(t=>t.topicId===task.assignedTopic&&t.subject===task.assignedSubject&&
   t.year===Number(task.assignedYear)&&t.target===task.target&&Object.hasOwn(t.assignments,task.id)&&
-  t.assignments[task.id]===task.href);
+  t.assignments[task.id]===task.href):undefined;
  const isolated=isolatedApprovedTopic(date,today,task,entry);
  if(isolated)return {topics:[isolated]};
  if(!entry)return normal;
