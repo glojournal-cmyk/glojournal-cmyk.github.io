@@ -89,6 +89,6 @@ export function pinnedV3RecoverySession(input){
  return {eligible:true,reason:'fixed-recovery-section',date:record.date,taskId:record.taskId,
   subject:part.subject,year:part.year,topicId:part.topicId,mode:part.mode||modes[record.taskId],
   items:remaining.map(p=>({...found.get(p.questionId),slotId:key(p),repeated:p.repeated===true,_v3RecoveryPurpose:p.purpose,_v3RecoveryDate:record.date})),
-  required:remaining.length,allocatedIds:allocated.map(key),
+  createdAt:record.createdAt,required:remaining.length,allocatedIds:allocated.map(key),
   remainingIds:remaining.map(key),progress:score.progress,extraSubmitted:score.extraSubmitted};
 }
