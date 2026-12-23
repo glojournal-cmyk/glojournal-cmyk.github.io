@@ -1,0 +1,110 @@
+name: Scholar Garden compatible Daily release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/scholar-compatible-daily/phase.json']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: compact-pages-publish
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - name: Rebuild the reviewed artifact and enforce the authorised release phase
+        shell: bash
+        run: |
+          set -euo pipefail
+          transport="$GITHUB_WORKSPACE/.github/scholar-garden-daily-stage"
+          cfg="$transport/config.json"
+          next="$GITHUB_WORKSPACE/.github/scholar-compatible-daily"
+          publication="$next/phase.json"
+          publish() { node -p "require(process.argv[1])[process.argv[2]]" "$publication" "$1"; }
+          value() { node -p "require(process.argv[1])[process.argv[2]]" "$cfg" "$1"; }
+          baseline="$(value baseline)"
+          first="$(value a)"
+          fallback="$(value b)"
+          test "$(git rev-parse HEAD^)" = "$(publish parent)"
+          git fetch --no-tags --depth=1 origin "$baseline"
+          test "$(git rev-parse "$baseline^{tree}")" = "$(value baseTree)"
+          pack="$RUNNER_TEMP/daily-source.pack"
+          : > "$pack"
+          for chunk in "$transport"/objects/pack-*.b64; do base64 --decode "$chunk" >> "$pack"; done
+          printf '%s  %s\n' "$(value packDigest)" "$pack" | sha256sum --check
+          git index-pack --fix-thin --stdin < "$pack"
+          for ref in "$first" "$fallback"; do
+            actual="$(base64 --decode "$transport/objects/$ref.commit.b64" | git hash-object -w -t commit --stdin)"
+            test "$actual" = "$ref"
+            source="$RUNNER_TEMP/source-$ref"
+            mkdir "$source"
+            GIT_INDEX_FILE="$RUNNER_TEMP/index-$ref" git read-tree "$ref"
+            GIT_INDEX_FILE="$RUNNER_TEMP/index-$ref" git checkout-index --all --prefix="$source/"
+            python3 "$source/scripts/stage-compact-pages-20261108.py" --output "$RUNNER_TEMP/stage-$ref"
+          done
+          node "$transport/recreate-verified-staging.cjs" "$RUNNER_TEMP/stage-$first" "$transport/stage-transport-crlf.json"
+          test "$(git rev-parse "$first^{tree}")" = "$(value targetTree)"
+          test "$(git rev-parse "$fallback^{tree}")" = "$(value baseTree)"
+          pnpm --dir "$transport/tools" install --frozen-lockfile --ignore-scripts
+          candidate="$RUNNER_TEMP/production-maintenance"
+          node "$transport/tools/build.mjs" "$candidate" --production-maintenance "$RUNNER_TEMP/stage-$first" "$first" "$RUNNER_TEMP/stage-$fallback" "$fallback" > "$RUNNER_TEMP/daily-build.json"
+          node "$transport/tools/verify.mjs" "$candidate"
+          test "$(node -p 'require(process.argv[1]).current.id' "$candidate/release-pointer.json")" = "$(value release)"
+
+          baseline_payload="$RUNNER_TEMP/current-daily"
+          node "$transport/tools/pages-payload.cjs" "$candidate" "$baseline_payload" active 2
+          git show HEAD:.github/scholar-compatible-daily/daily.patch >/tmp/sg-daily.patch
+          printf '%s  %s\n' "$(publish patch)" /tmp/sg-daily.patch | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/daily-compatible-index"
+          git read-tree "$first"
+          git apply --cached --binary /tmp/sg-daily.patch
+          test "$(git write-tree)" = "$(publish tree)"
+          actual="$(base64 --decode "$next/commit.b64" | git hash-object -w -t commit --stdin)"
+          test "$actual" = "$(publish source)"
+          test "$(git rev-parse "$actual^{tree}")" = "$(publish tree)"
+          source="$RUNNER_TEMP/compatible-source"
+          mkdir "$source"
+          git checkout-index --all --prefix="$source/"
+          unset GIT_INDEX_FILE
+          stage="$RUNNER_TEMP/compatible-stage"
+          python3 "$source/scripts/stage-compact-pages-20261108.py" --output "$stage"
+          node "$transport/recreate-verified-staging.cjs" "$stage" "$next/compatible-crlf.json"
+          pnpm --dir "$next/tools" install --frozen-lockfile --ignore-scripts
+          packaged="$RUNNER_TEMP/compatible-package"
+          node "$next/tools/build.mjs" "$packaged" --production-maintenance "$stage" "$actual" "$RUNNER_TEMP/stage-$first" "$first" > "$RUNNER_TEMP/compatible-build.json"
+          node "$next/tools/verify.mjs" "$packaged"
+          test "$(node -p 'require(process.argv[1]).current.descriptorSha256' "$packaged/release-pointer.json")" = "$(publish descriptor)"
+          node "$next/promote.cjs" "$baseline_payload" "$packaged" "$(publish phase)" "$RUNNER_TEMP/daily-output"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: '${{ runner.temp }}/daily-output'
+  deploy:
+    needs: stage
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Verify the approved commit still owns this publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+      - uses: actions/deploy-pages@v5
+        id: deployment
+        with:
+          timeout: 600000

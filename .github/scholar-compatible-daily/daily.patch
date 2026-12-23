@@ -1,0 +1,378 @@
+diff --git a/assets/daily-approved-slot-evidence-20261206.js b/assets/daily-approved-slot-evidence-20261206.js
+index 583e7900b..71ec6b4fe 100644
+--- a/assets/daily-approved-slot-evidence-20261206.js
++++ b/assets/daily-approved-slot-evidence-20261206.js
+@@ -5,6 +5,19 @@ import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runti
+ const valid=x=>typeof x==='string'&&x.length>0;
+ const base=x=>String(x||'').split('@')[0];
+ const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
++
++export function protectEarlierDailyQuestions(session, journal, resolved){
++ if(!session.eligible)return session;
++ const {day,entry,taskId}=resolved;
++ const prior=new Set(journal.filter(row=>
++  row?.day===day&&row.dailyTaskId===taskId&&scope(row,entry)&&row.mode==='standard'&&
++  row.formal===true&&!row.repair&&!row.recoveryFor&&typeof row.correct==='boolean'&&
++  (!row.slotId||row.attemptId!==['v3-daily-slot',day,taskId,row.slotId].join(':'))
++ ).map(row=>base(row.questionId)));
++ const items=session.items.filter(q=>!prior.has(q.id));
++ const held=session.items.filter(q=>prior.has(q.id));
++ return {...session,items,remaining:items.length,held};
++}
+ function reservedFamilies(entry,ids,concepts){
+  const families=new Set();
+  for(const g of [entry,...(entry.reservationEntries||[])].flatMap(e=>e.concepts||[])){
+diff --git a/assets/daily-approved-slot-route-20261206.js b/assets/daily-approved-slot-route-20261206.js
+index 903f7bb19..a305924ee 100644
+--- a/assets/daily-approved-slot-route-20261206.js
++++ b/assets/daily-approved-slot-route-20261206.js
+@@ -1,4 +1,4 @@
+-import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0220001';
++import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal,languagesSlotCandidateSession} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0220001';
+ // Explicit ordinary Daily slot assignments. This stage recognises saved
+ // Standard B allocations, including exact released Science payloads.
+ import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0220001';
+@@ -10,6 +10,18 @@ import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,re
+ import {resolveReviewSlotCandidate,scopedReviewSlotCandidate,reconcileReviewSlotCandidate,scoreReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0220001';
+ const reviewId=id=>['weakness-review','due-review'].includes(id);
+ const candidateId=id=>['y8-standard-a','year9-light'].includes(id);
++
++export function canonicalDailySlotSearch(search,resolved){
++ const params=new URLSearchParams(search.replace(/&v=20261010-chem-marking1$/,''));
++ const language=resolved?.taskId==='languages-standard'||
++   resolved?.taskId==='year9-light'&&['french','latin'].includes(resolved.entry.subject);
++ if(!language||params.get('task')!==resolved.taskId)return params.toString();
++ const exact=new URLSearchParams(resolved.href.split('?')[1]);
++ if([...params].some(([key,value])=>params.getAll(key).length!==1||exact.get(key)!==value))return params.toString();
++ const optional=new Set(['part','v3slots']);
++ if([...exact].some(([key,value])=>!optional.has(key)&&params.get(key)!==value))return params.toString();
++ return exact.toString();
++}
+ // The current planner still cannot issue these candidates. Only an explicit
+ // matching versioned saved receipt can open the shared player.
+ export function resolveOrdinaryDailySlotTask(task,day,subject){
+@@ -44,7 +56,7 @@ export function ordinaryDailySlotRoute({state,day,subject,search,questions}={}){
+  if(params.get('task')==='languages-standard'){
+   const p=scopedLanguagesSlotTask(state,day)?.[subject];
+   if(!p||params.toString()!==p.href.split('?')[1])return {eligible:false,reason:'invalid-language-slot-route',items:[]};
+-  return {...approvedDailySlotSession({...p,questions,journal:languagesSlotJournal(state,day)}),resolved:p};
++  return languagesSlotCandidateSession({state,day,subject,questions});
+  }
+  if(reviewId(params.get('task'))){
+   const p=scopedReviewSlotCandidate(state,day,params.get('task'));
+diff --git a/assets/daily-approved-slot-view-20261206.js b/assets/daily-approved-slot-view-20261206.js
+index f21b56d19..790c72eaa 100644
+--- a/assets/daily-approved-slot-view-20261206.js
++++ b/assets/daily-approved-slot-view-20261206.js
+@@ -2,7 +2,7 @@ import {publishProgress} from './recovery-core.js?runtime=3d252bedc0220001';
+ import {questionDiagram} from './daily-question-diagram.js';
+ // Dedicated fixed-slot Daily player; only an explicit saved assignment can
+ // open this route. Normal Daily planning does not yet issue slot plans.
+-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=3d252bedc0220001';
++import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal,canonicalDailySlotSearch} from './daily-approved-slot-route-20261206.js?runtime=3d252bedc0220001';
+ import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0220001';
+ import {currentDailyRecoveryReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0220001';
+ import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=3d252bedc0220001';
+@@ -14,15 +14,16 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
+  // transport metadata, not part of the immutable assignment receipt.
+  // Strip only the single known trailing suffix; all other params still
+  // undergo the existing exact-route and saved-slot validation.
+- const search=location.search.replace(/&v=20261010-chem-marking1$/,'');
+- const taskId=new URLSearchParams(search).get('task');
++ const taskId=new URLSearchParams(location.search).get('task');
+  const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day,subject);
++ const search=canonicalDailySlotSearch(location.search,resolved);
+  const signature=resolved?JSON.stringify([day,resolved.href,resolved.slots]):'';
+  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false),[diagramLoaded,setDiagramLoaded]=useState(''),[diagramFailed,setDiagramFailed]=useState('');
++ const [reviewIndex,setReviewIndex]=useState(0);
+  const mounted=useRef(false),lock=useRef(false),touchPress=useRef(null);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[]);
+  useEffect(()=>{
+-  let active=true;setBank(null);setError('');setAnswer('');setFeedback(null);setDiagramLoaded('');setDiagramFailed('');
++  let active=true;setBank(null);setError('');setAnswer('');setFeedback(null);setDiagramLoaded('');setDiagramFailed('');setReviewIndex(0);
+   (async()=>{
+    try{
+     if(!resolved||resolved.entry.subject!==subject||state.today!==day||new URLSearchParams(search).toString()!==resolved.href.split('?')[1])throw Error('No verified fixed Daily assignment.');
+@@ -42,6 +43,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
+  const languagesUI=taskId==='languages-standard';
+  const card=children=>languagesUI?hs('section',{className:'lux-practice-view approved-slot-view space-y-4 rounded-xl p-6',style:{background:'#0b2035f5',color:'#f8e9c9',border:'1px solid #ca9a55',padding:'clamp(14px,2vw,24px)',maxWidth:'100%',boxSizing:'border-box'},children:[h('style',{children:`html.lux-daily-ux-ready .lux-practice-view.approved-slot-view [data-question-id] button.approved-slot-submit[type="submit"],html.lux-daily-ux-ready .lux-practice-view.approved-slot-view button.approved-slot-continue{background:#e9c483!important;background-image:none!important;color:#102033!important;border:1px solid #ca9a55!important;min-height:48px!important} .approved-slot-view .btn-primary{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px} .approved-slot-view button:focus-visible,.approved-slot-view a:focus-visible{outline:3px solid #fff;outline-offset:3px}`}),...children]}) :hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
+  const heading=hs('div',{...(languagesUI?{style:{padding:'8px 12px',borderBottom:'1px solid #ca9a55',color:'#ffdda4'}}:{}),children:[h('h1',{className:languagesUI?'font-display text-3xl font-semibold':'text-xl font-semibold',children:({'y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review','languages-standard':'Languages Standard · '+(subject==='latin'?'Latin':'French')})[taskId]+' · Approved practice'}),h('p',{children:task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
++ const protectedProgress=(taskId==='languages-standard'||taskId==='year9-light'&&['french','latin'].includes(subject))&&
++   Number(task?.progress)>Number(task?.languageEvidence?.progress??session?.score?.correct??0);
++ const retained=protectedProgress?h('p',{children:'Earlier Daily progress is kept. This section shows answers verified against this assignment.'}):null;
+  const stimulus=q?.stimulus||{},diagram=questionDiagram(stimulus.image,task?.scienceStandardB);
+  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
+  const supported=q&&(allowed.has(q.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
+@@ -68,10 +72,19 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
+  if(feedback)return card([heading,h('h2',{children:feedback.prompt}),h('p',{role:'status',children:feedback.already?'Your first answer was already saved.':feedback.correct?'Well done!':'Not quite.'}),!feedback.correct&&feedback.model?h('p',{children:'Correct answer: '+feedback.model}):null,h('button',{type:'button',className:languagesUI?'approved-slot-continue':'btn-primary',...(languagesUI?{style:{minHeight:'48px',padding:'10px 20px',background:'#e9c483',color:'#102033',borderRadius:'12px',fontWeight:700}}:{}),onClick:()=>{setAnswer('');setFeedback(null)},children:'Continue'}),home]);
+  if(!bank)return card([heading,h('p',{role:'status',children:error||'Restoring saved Daily questions…'}),error?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading questions'}):null,home]);
+  if(!session?.eligible)return card([heading,h('p',{role:'alert',children:session?.reason||'Assignment unavailable.'}),home]);
++ if(!q&&session.held?.length){
++  const review=session.held[reviewIndex];
++  return card([heading,retained,
++    h('p',{role:'status',children:'Earlier first answers are protected. These questions can be reviewed without awarding new credit.'}),
++    review?h('h2',{'data-held-language-question':review.id,children:review.prompt}):null,
++    review?h('p',{children:'Model answer: '+(review.answer?.modelAnswer||review.answer?.accepted?.[0]||'')}):null,
++    reviewIndex+1<session.held.length?h('button',{type:'button',onClick:()=>setReviewIndex(n=>n+1),children:'Next saved question'}):null,
++    home]);
++ }
+  if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?(taskId==='languages-standard'?'Language section completed. Return to Languages Standard for the other section.':'Daily task completed.'):'All allocated slots answered. Your marks are saved; further approved practice is required.'}),home]);
+  if(!supported)return card([heading,h('p',{role:'alert',children:'This question requires a format not yet supported by this player.'}),home]);
+  const disabled=busy||!diagramReady;
+- return card([heading,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId,children:[
++ return card([heading,retained,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId,children:[
+   q.repeated?h('p',{children:'Repeated practice'}):null,
+   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,
+   diagram?h('img',{key:diagramKey,src:diagram,alt:stimulus.imageAlt||'Question diagram',className:'block max-w-full h-auto mx-auto',onLoad:()=>{setDiagramLoaded(diagramKey);setDiagramFailed('')},onError:()=>{setDiagramLoaded('');setDiagramFailed(diagramKey)}}):null,
+diff --git a/assets/daily-tasks-v3-20261122.js b/assets/daily-tasks-v3-20261122.js
+index 376d4241f..23d42bae1 100644
+--- a/assets/daily-tasks-v3-20261122.js
++++ b/assets/daily-tasks-v3-20261122.js
+@@ -1,11 +1,11 @@
+-import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0220001';
++import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery,languageDailyProgress} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0220001';
+ // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
+ import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
+ import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0220001';
+ import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
+ import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0220001';
+ import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js?runtime=3d252bedc0220001';
+-import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0220001';
++import {selectFreshOrdinaryPracticeSlotCandidate,isLightLanguageAssignment,retainedLightLanguageProgress} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0220001';
+ import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0220001';
+ import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0220001';
+ import {approvedDailyWords} from './daily-v3-approved-words.js';
+@@ -383,14 +383,14 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
+     const maths=mathsEvidence(mathAttempts,day,assignedMath||{supplyBlocked:true});
+     const released=assignedMath?.href===dailyURL ? includeEarnedMaths(dated,mathAttempts,day).find(t=>t.id==='maths-daily') : null;
+     return dated.map(t=>t.id==='languages-standard'?
+-      {...t,progress:languages.progress,done:languages.completed,
++      {...t,progress:t.approvedLanguageSlotVersion===1?languageDailyProgress(t.progress,languages):languages.progress,
++        done:languages.completed||(t.approvedLanguageSlotVersion===1&&t.done===true),
+         languageEvidence:languages}:t.id==='maths-daily'?
+       released||{...t,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
+       (['y8-standard-a','year9-light'].includes(t.id)&&t.approvedSlotVersion===1)||
+       (t.id==='y8-standard-b'&&Number(t.assignedYear)===9)||
+       (['due-review','weakness-review'].includes(t.id)&&Number(t.assignedYear)===9)
+-      ? {...t,progress:v3ScopedQuestionEvidence(state,t,day).correct,
+-          done:v3ScopedQuestionEvidence(state,t,day).completed}
++      ? refreshScopedProgress(state,t,day)
+       :refreshLegacyProgress(t,legacy));
+   }
+   // Only fresh plans are filtered. Never regenerate a saved dated plan.
+@@ -625,3 +625,11 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
+     plan.reduce((n,t)=>n+t.target,0)!==V3_TARGET)throw Error('Daily V3 specification mismatch');
+   return plan;
+ }
++
++function refreshScopedProgress(state,task,day){
++ const proof=v3ScopedQuestionEvidence(state,task,day);
++ if(!isLightLanguageAssignment(task))return {...task,progress:proof.correct,done:proof.completed};
++ const saved=state.dailyLog?.[day]?.tasks?.find(row=>row.id===task.id&&row.planDate===day&&
++   row.href===task.href&&JSON.stringify(row.approvedSlots)===JSON.stringify(task.approvedSlots));
++ return {...task,progress:retainedLightLanguageProgress(task,saved,proof.correct),done:task.done===true||proof.completed};
++}
+diff --git a/assets/daily-v3-ordinary-practice-slot-candidate-20261207.js b/assets/daily-v3-ordinary-practice-slot-candidate-20261207.js
+index b73cc0488..ac7887cca 100644
+--- a/assets/daily-v3-ordinary-practice-slot-candidate-20261207.js
++++ b/assets/daily-v3-ordinary-practice-slot-candidate-20261207.js
+@@ -3,7 +3,7 @@ import * as recoveryClock from './recovery-policy.js';
+ // No production route, planner, XP, MP or Mastery integration in this stage.
+ import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0220001';
+ const approvedPracticeRecoveryTopics=Object.freeze([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9]);
+-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0220001';
++import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession,protectEarlierDailyQuestions} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0220001';
+ const SPECS=Object.freeze({'y8-standard-a':{year:8,target:10},'year9-light':{year:9,target:15}});
+ const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
+ const stop=reason=>({eligible:false,reason});
+@@ -196,12 +196,18 @@ function liveScope(state,day,taskId){
+  return {task:live[0],saved:saved[0],resolved:resolveOrdinaryPracticeSlotCandidate(live[0],day)};
+ }
+ export function ordinaryPracticeCandidateJournal(state,day,taskId){return scopedJournal(state,day,taskId)}
++export const isLightLanguageAssignment=task=>task?.id==='year9-light'&&task.approvedSlotVersion===1&&['french','latin'].includes(task.assignedSubject);
++export function retainedLightLanguageProgress(task,saved,correct){
++ const retained=[task.progress,saved?.progress].filter(n=>Number.isInteger(n)&&n>=0&&n<=task.target);
++ return Math.max(correct,...retained);
++}
+ export function ordinaryPracticeCandidateSession({state,day,subject,search,questions}={}){
+  const params=new URLSearchParams(search),current=liveScope(state,day,params.get('task'));
+  if(!current||current.resolved.entry.subject!==subject||params.toString()!==current.resolved.href.split('?')[1])return stop('invalid-saved-practice-route');
+  const allowed=new Set(current.resolved.slots.map(q=>q.questionId));
+  if(!Array.isArray(questions)||questions.some(q=>allowed.has(q?.id)&&!formats.has(q.format)))return stop('unsupported-practice-bank-format');
+- return {...approvedDailySlotSession({...current.resolved,questions,journal:scopedJournal(state,day,current.task.id)}),resolved:current.resolved};
++ const session=approvedDailySlotSession({...current.resolved,questions,journal:scopedJournal(state,day,current.task.id)});
++ return {...(isLightLanguageAssignment(current.task)?protectEarlierDailyQuestions(session,state.formalAttemptLog||[],current.resolved):session),resolved:current.resolved};
+ }
+ // The candidate returns a narrow patch. No reward/level mutation, no
+ // inferred mastery, no update if the saved receipt has been changed.
+@@ -209,8 +215,11 @@ export function reconcileOrdinaryPracticeCandidate(state,day,taskId){
+  const current=liveScope(state,day,taskId);
+  if(!current)return null;
+  const proof=scoreOrdinaryPracticeSlotCandidate(state,current.task,day);
+- if(!proof.valid||[current.task,current.saved].some(t=>Number(t.progress||0)>proof.correct||t.done===true&&!proof.completed))return null;
+- const update=t=>({...t,progress:proof.correct,done:proof.completed});
++ const language=isLightLanguageAssignment(current.task);
++ if(!proof.valid||[current.task,current.saved].some(t=>(!language&&Number(t.progress||0)>proof.correct)||
++   (t.done===true&&!proof.completed)))return null;
++ const progress=language?retainedLightLanguageProgress(current.task,current.saved,proof.correct):proof.correct;
++ const update=t=>({...t,progress,done:proof.completed});
+  const row=state.dailyLog[day],tasks=row.tasks.map(t=>t===current.saved?update(t):t);
+  const done=tasks.filter(t=>t.done===true&&!t.supplyBlocked).length;
+  return {daily:state.daily.map(t=>t===current.task?update(t):t),dailyLog:{...state.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}}};
+diff --git a/assets/study._subject.practise-y8fix-20260920.js b/assets/study._subject.practise-y8fix-20260920.js
+index 684695ec9..8ec3323bf 100644
+--- a/assets/study._subject.practise-y8fix-20260920.js
++++ b/assets/study._subject.practise-y8fix-20260920.js
+@@ -426,6 +426,11 @@ function ApprovedDailySlotEntry(){
+  return (0,T.jsx)(ApprovedDailySlotView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
+ }
+ function PracticeEntry(){
++ const params=new URLSearchParams(location.search);
++ const pinnedLanguages=s(state=>state.daily?.some(task=>task.id===params.get('task')&&task.planDate===l()&&
++   (task.id==='languages-standard'&&task.approvedLanguageSlotVersion===1||
++    task.id==='year9-light'&&task.approvedSlotVersion===1&&['french','latin'].includes(task.assignedSubject))));
++ if(pinnedLanguages&&params.get('daily')==='1'&&params.get('locked')==='1'&&!params.has('recover')&&!params.has('v3recovery'))return (0,T.jsx)(ApprovedDailySlotEntry,{});
+  if(isSavedFrenchLegacyRoute(location.pathname,location.search))return (0,T.jsx)(SavedFrenchRepairEntry,{react:w,jsx:T,store:s,today:l,Legacy:E});
+  if(new URLSearchParams(location.search).has('v3slots'))return (0,T.jsx)(ApprovedDailySlotEntry,{});
+  // Separate component boundary: the legacy quiz must not mount or restore a
+diff --git a/assets/v3-languages-slot-candidate-20261212.js b/assets/v3-languages-slot-candidate-20261212.js
+index bbfd302c4..53842d509 100644
+--- a/assets/v3-languages-slot-candidate-20261212.js
++++ b/assets/v3-languages-slot-candidate-20261212.js
+@@ -2,7 +2,7 @@ import * as recoveryClock from './recovery-policy.js';
+ import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0220001';
+ // Isolated Languages Standard 5+5 candidate; no production imports or state writes.
+ import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0220001';
+-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0220001';
++import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession,protectEarlierDailyQuestions} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0220001';
+ const subjects=['latin','french'],taskId='languages-standard';
+ const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
+ const entryFor=(s,id)=>V3_ACADEMIC_WHITELIST[s].find(e=>e.topicId===id&&e.year===8&&e.academicQA==='approved'&&e.taughtVerified===true&&e.concepts.every(g=>formats.has(g.format)));
+@@ -77,6 +77,7 @@ export function languagesSlotJournal(state,day){
+  return (state.formalAttemptLog||[]).filter(e=>e?.day!==day||e.dailyTaskId!==taskId||
+    (e.mode==='standard'&&dayOf(e.at)===day&&typeof e.assisted==='boolean'&&typeof e.hintUsed==='boolean'&&typeof e.scaffolded==='boolean'));
+ }
++
+ export function scoreLanguagesSlotCandidate(state,day){
+  const parts=scopedLanguagesSlotTask(state,day);
+  if(!parts)return {valid:false,progress:0,completed:false};
+@@ -88,15 +89,25 @@ export function scoreLanguagesSlotCandidate(state,day){
+ export function languagesSlotCandidateSession({state,day,subject,questions}={}){
+  const parts=scopedLanguagesSlotTask(state,day);
+  if(!parts||!subjects.includes(subject))return stop('invalid-saved-assignment');
+- return approvedDailySlotSession({...parts[subject],questions,journal:languagesSlotJournal(state,day)});
++ const resolved=parts[subject];
++ const session=approvedDailySlotSession({...resolved,questions,journal:languagesSlotJournal(state,day)});
++ return {...protectEarlierDailyQuestions(session,state.formalAttemptLog||[],resolved),resolved};
++}
++
++// A legacy score is retained as a display floor, never as pinned-slot evidence.
++// Valid new first answers can continue against the original locked assignment.
++export function languageDailyProgress(recorded,proof){
++ const prior=Number(recorded);
++ return Math.max(Number.isInteger(prior)&&prior>=0&&prior<=10?prior:0,proof.valid?proof.progress:0);
+ }
+ 
+ export function reconcileLanguagesSlotTask(state,day){
+  const proof=scoreLanguagesSlotCandidate(state,day);
+  if(!proof.valid)return null;
+  const live=state.daily.find(t=>t.id===taskId),row=state.dailyLog[day],saved=row.tasks.find(t=>t.id===taskId);
+- if([live,saved].some(t=>Number(t.progress||0)>proof.progress||t.done===true&&!proof.completed))return null;
+- const update=t=>({...t,progress:proof.progress,done:proof.completed});
++ if([live,saved].some(t=>t.done===true&&!proof.completed))return null;
++ const progress=languageDailyProgress(Math.max(Number(live.progress)||0,Number(saved.progress)||0),proof);
++ const update=t=>({...t,progress,done:proof.completed});
+  const tasks=row.tasks.map(t=>t===saved?update(t):t),done=tasks.filter(t=>t.done===true&&!t.supplyBlocked).length;
+  return {daily:state.daily.map(t=>t===live?update(t):t),dailyLog:{...state.dailyLog,[day]:{...row,tasks,done,total:tasks.length,complete:done===tasks.length}}};
+ }
+diff --git a/tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs b/tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs
+index fd5a6332c..b27eeb1a3 100644
+--- a/tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs
++++ b/tests/daily-v3-ordinary-practice-slot-candidate-20261207.test.mjs
+@@ -22,6 +22,26 @@ test('Year 9 Light preserves 15-slot target in twelve-concept Chemistry topic',(
+  assert.equal(p.eligible,true,p.reason);assert.equal(p.task.approvedSlots.length,15);assert.equal(p.independentConcepts,12);
+  assert.ok(resolve(p.task,day));
+ });
++test('Year 9 language continuation retains dated progress and protects an older first answer',()=>{
++ const topic=approvedPracticeRecoveryTopics.find(t=>t.subject==='french'&&t.year===9);
++ const p=prepare({state,task:taskFor('year9-light',topic.topicId,15),day,reservations});
++ assert.equal(p.eligible,true,p.reason);
++ const t={...p.task,progress:2},q=t.approvedSlots[0];
++ const earlier={day,at:day+'T12:00:00Z',attemptId:'earlier',dailyTaskId:t.id,
++  subject:q.subject,year:q.year,topicId:q.topicId,mode:'standard',questionId:q.questionId,formal:true,correct:true};
++ const live={...state,daily:[t],dailyLog:{[day]:{date:day,tasks:[t]}},formalAttemptLog:[earlier]};
++ const bank=[...new Set(t.approvedSlots.map(x=>x.questionId))].map(id=>
++  ({id,topicId:topic.topicId,status:'enabled',format:'mc_single',answer:{accepted:['yes']}}));
++ const opened=session({state:live,day,subject:t.assignedSubject,search:t.href.split('?')[1],questions:bank});
++ assert.equal(opened.eligible,true,opened.reason);
++ assert.ok(opened.held.some(x=>x.id===q.questionId));
++ assert.ok(opened.items.every(x=>x.id!==q.questionId));
++ assert.equal(opened.score.correct,0);
++ const patch=reconcile(live,day,t.id);
++ assert.equal(patch.daily[0].progress,2);
++ assert.equal(patch.daily[0].done,false);
++ assert.equal(recoveryProof({state:{...live,today:'2026-12-09'},date:day,today:'2026-12-09',taskId:t.id}).eligible,false);
++});
+ test('fail closed for empty supply, unavailable reservations, other task scope and saved date',()=>{
+  const e=approvedPracticeRecoveryTopics.find(t=>t.topicId===task.assignedTopic);
+  for(const overrides of [{reservations:{ready:false}},{reservations:{ready:true,ids:new Set(e.concepts.flatMap(g=>g.ids)),concepts:new Set()}},{otherTasks:[{id:'languages-standard',languageSplit:{latin:{topicId:task.assignedTopic}}}]},{state:{...state,dailyLog:{[day]:{tasks:[]}}}},{state:{...state,formalAttemptLog:[{day,dailyTaskId:task.id}]}},{task:{...task,id:'y8-mastery-a',target:20}},{task:{...task,assignedTopic:'unapproved'}}]){
+diff --git a/tests/v3-languages-slot-candidate-20261212.test.mjs b/tests/v3-languages-slot-candidate-20261212.test.mjs
+index bcb99e1ab..7a5c55bf4 100644
+--- a/tests/v3-languages-slot-candidate-20261212.test.mjs
++++ b/tests/v3-languages-slot-candidate-20261212.test.mjs
+@@ -66,6 +66,55 @@ import {ordinaryDailySlotRoute,reconcileOrdinaryDailySlotState,ordinaryDailySlot
+ import {submitApprovedDailySlot} from '../assets/daily-approved-slot-evidence-20261206.js';
+ import {languageEvidence,buildDailyV3,V3_APPROVED} from '../assets/daily-tasks-v3-20261122.js';
+ import fs from 'node:fs';
++import {canonicalDailySlotSearch} from '../assets/daily-approved-slot-route-20261206.js';
++
++test('legacy recorded credit remains visible but cannot complete issued Language slots',()=>{
++ const t={...make().task,progress:5};
++ const slot=all(t)[0];
++ const legacy=mark(slot,{attemptId:'legacy',topicId:'different-topic',slotId:undefined,assisted:undefined});
++ const before=stateFor(t,[legacy]);
++ const patch=reconcileOrdinaryDailySlotState(before,day,taskId);
++ assert.equal(patch.daily[0].progress,5);
++ assert.equal(patch.daily[0].done,false);
++ assert.equal(scoreLanguagesSlotCandidate(before,day).progress,0);
++ const exact=all(t).map(q=>mark(q));
++ const inProgress=stateFor(t,[legacy,...exact.slice(0,6)]);
++ const advancing=reconcileOrdinaryDailySlotState(inProgress,day,taskId);
++ assert.equal(advancing.daily[0].progress,6);
++ assert.equal(advancing.daily[0].done,false);
++ const finished=reconcileOrdinaryDailySlotState(stateFor(t,[legacy,...exact]),day,taskId);
++ assert.equal(finished.daily[0].progress,10);
++ assert.equal(finished.daily[0].done,true);
++ assert.deepEqual(before.formalAttemptLog,[legacy]);
++ const fresh={today:day,daily:[],dailyLog:{},formalAttemptLog:[]};
++ const issued=buildDailyV3(fresh,[],V3_APPROVED,{languageSlotPilot:true,recoveryReservations:res()});
++ const tasks=issued.map(task=>task.id===taskId?t:task);
++ const held={...before,daily:tasks,dailyLog:{[day]:{date:day,tasks:structuredClone(tasks)}}};
++ assert.equal(buildDailyV3(held,[],V3_APPROVED).find(row=>row.id===taskId).progress,5);
++});
++
++test('only aliases for the exact locked subject and topic may restore missing slot metadata',()=>{
++ const latin=resolveLanguagesSlotTask(make().task,day).latin;
++ const exact=new URL(latin.href,'https://example.test').searchParams;
++ const old=new URLSearchParams(exact);
++ old.delete('part');old.delete('v3slots');
++ assert.equal(canonicalDailySlotSearch('?'+old,latin),exact.toString());
++ old.set('topic','wrong-topic');
++ assert.equal(canonicalDailySlotSearch('?'+old,latin),old.toString());
++ old.set('topic',latin.entry.topicId);old.append('topic',latin.entry.topicId);
++ assert.equal(canonicalDailySlotSearch('?'+old,latin),old.toString());
++});
++
++test('an earlier answer to the same question is reviewable without a second first answer',()=>{
++ const t=make().task,french=t.languageSplit.french.approvedSlots;
++ const prior=mark(french[0],{attemptId:'legacy',slotId:undefined,assisted:undefined});
++ const questions=JSON.parse(fs.readFileSync('content/topics/'+topicIds.french+'.json','utf8')).questions;
++ const result=languagesSlotCandidateSession({state:stateFor(t,[prior]),day,subject:'french',questions});
++ assert.equal(result.eligible,true);
++ assert.deepEqual(result.held.map(q=>q.id),[prior.questionId]);
++ assert.equal(result.items.some(q=>q.id===prior.questionId),false);
++ assert.equal(result.score.correct,0);
++});
+ test('real released banks open in both versioned sections, mark and reconcile independently',async()=>{
+  const t=make().task,parts=resolveLanguagesSlotTask(t,day);
+  let s=stateFor(t);s.xp=800;s.mp=20;
