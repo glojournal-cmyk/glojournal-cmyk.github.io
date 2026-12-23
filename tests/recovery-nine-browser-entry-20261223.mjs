@@ -42,6 +42,28 @@ for(const engine of [chromium,webkit]){
  for(const letter of ['A','B','C','D','E','F'])await p.getByText(letter,{exact:true}).first().waitFor();
  }else await p.locator('.lux-practice-view [data-question-id], #daily-options button, [data-slot-id]').first().waitFor();
  console.log('RECOVERY_ENTRY_PASS',engine.name(),id,p.url());
+ if(id==='maths-daily'){
+  const card=p.locator('article[data-question]:visible');
+  const before=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done]));
+  const seen=new Set();
+  for(let i=0;i<15;i++){
+   await card.waitFor();const q=await card.getAttribute('data-question'),key=await card.getAttribute('data-correct');
+   assert.ok(q&&!seen.has(q));seen.add(q);assert.match(key,/^[A-F]$/);
+   await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
+   await card.locator('button[data-choice="'+key+'"]').tap();
+   await p.getByText('Correct. First answer saved.',{exact:true}).waitFor();
+   await p.locator('#next').tap();
+   if(i===2)await p.reload({waitUntil:'networkidle'});
+  }
+  await p.getByText(/Recovery completed/).first().waitFor();
+  await home();
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done])}},{day,id});
+  assert.equal(final.task.done,true);assert.deepEqual(final.daily,before);
+  console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
+ }
+ if(id.endsWith('-vocab')){
+  console.log('VOCAB_UI_DIAGNOSTIC',engine.name(),id,JSON.stringify(await p.evaluate(()=>({html:document.querySelector('.lux-practice-view')?.outerHTML.slice(0,9000),options:document.querySelector('#daily-options')?.outerHTML,plans:JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1')||'{}')}))));
+ }
  if(['y8-standard-a','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(id)){
   const bank=await p.evaluate(async topic=>(await (await fetch('/content/topics/'+topic+'.json')).json()).questions,task.assignedTopic);
   const answers=new Map(bank.map(q=>[q.id,q]));
