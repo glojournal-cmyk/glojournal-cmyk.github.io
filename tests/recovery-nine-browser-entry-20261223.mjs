@@ -21,6 +21,15 @@ for(const engine of [chromium,webkit]){
  await p.locator('#lux-recovery-date').selectOption(day);
  const row=p.locator('#lux-recovery-quests .lux-recovery-item').filter({has:p.getByText(task.title,{exact:true})}).first();
  await row.waitFor();
+ if(['y8-standard-a','weakness-review','due-review'].includes(id)){
+  const diagnostic=await p.evaluate(async ({day,next,id})=>{
+   const {planV3PracticeRecovery}=await import('/assets/daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001');
+   const state=window.__luxStore.getState();
+   const plan=planV3PracticeRecovery({state,date:day,today:next,taskId:id,storage:localStorage});
+   return {reason:plan.reason,eligible:plan.eligible,task:state.dailyLog[day].tasks.find(t=>t.id===id),today:state.daily.map(t=>({id:t.id,topic:t.assignedTopic,target:t.target,pins:t.approvedQuestionIds?.length,slots:t.approvedSlots?.length}))};
+  },{day,next,id});
+  console.log('RECOVERY_ALLOCATION_DIAGNOSTIC',engine.name(),id,JSON.stringify(diagnostic));
+ }
  if(id.endsWith('-vocab')||id==='maths-daily'){
  await row.getByRole('button',{name:/Prepare or continue/}).tap();
  }else{
