@@ -395,14 +395,10 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
-  if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
-  if(recoveryReservations){
-    const keep=g=>recoveryReservations.ready&&
-      !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));
-    const filter=entries=>(entries||[]).map(entry=>({...entry,concepts:(entry.concepts||[]).filter(keep)}));
-    manifest={...manifest,languageGrammar:{latin:filter(manifest.languageGrammar?.latin),french:filter(manifest.languageGrammar?.french)},
-      year9Standard:filter(manifest.year9Standard),year9Due:filter(manifest.year9Due)};
-  }
+  // Daily learning is independent of historical Recovery allocations.
+  // Keep the approved manifest intact and preserve the saved-plan return above.
+  // Slot builders still enforce academic eligibility and within-task identity.
+  recoveryReservations={ready:true,ids:new Set(),concepts:new Set(),vocab:new Set(),topics:new Set()};
   const old=new Map(legacy.map(t=>[t.id,t]));
   const passthrough=id=>old.get(id)?tagged(old.get(id),day):
     blocked(id,'Supply unavailable · '+id,V3_TASK_SPEC.find(e=>e[0]===id)?.[1]||10,8,'Existing planner source unavailable.',day);
