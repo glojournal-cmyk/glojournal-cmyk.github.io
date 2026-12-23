@@ -28,20 +28,32 @@
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  function load(item){
   if(installed.has(item.id))return installed.get(item.id);
-  const promise=new Promise(resolve=>{
+  const attempt=()=>new Promise(resolve=>{
    const script=document.createElement('script');
    script.dataset.luxRestoredExtra=item.id;
    if(item.module)script.type='module';
    else script.async=false;
    let settled=false;
-   const done=()=>{if(!settled){settled=true;resolve();}};
-   script.onload=done;
-   script.onerror=()=>{console.warn('Optional feature unavailable:',item.id);done();};
+   let timer;
+   const done=ok=>{
+    if(settled)return;
+    settled=true;clearTimeout(timer);
+    script.onload=null;script.onerror=null;
+    if(!ok)script.remove();
+    resolve(ok);
+   };
+   script.onload=()=>done(true);
+   script.onerror=()=>done(false);
    script.src=item.src;
+   timer=setTimeout(()=>done(false),4500);
    document.head.appendChild(script);
-   // Optional assets should never block further features if a request stalls.
-   setTimeout(done,4500);
   });
+  const promise=(async()=>{
+   const ok=await attempt();
+   if(ok||item.id!=='recovery-panel')return ok;
+   await wait(250);
+   return attempt();
+  })();
   installed.set(item.id,promise);
   return promise;
  }
@@ -50,7 +62,7 @@
   if(homeLoading||!home()||isLite())return;
   homeLoading=true;
   try{
-   for(const feature of features){
+   for(const feature of [...features].sort((a,b)=>Number(b.id==='recovery-panel')-Number(a.id==='recovery-panel'))){
     if(!home()||isLite())break;
     await load(feature);
     await wait(120);
