@@ -1,0 +1,41 @@
+name: Isolated Recovery QA
+on:
+  push:
+    branches: [fix/recovery-loader-retry-20261223]
+permissions:
+  contents: read
+jobs:
+  recovery-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets/home-extras-restorer-20261023.js
+            assets/home-rpg-live-20261019.js
+            assets/recovery-policy.js
+            assets/quest-recovery-20261011.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax checks
+        run: |
+          for f in assets/*.js; do node --input-type=module --check < "$f"; done
+      - name: London recovery policy boundary checks
+        run: |
+          cp assets/recovery-policy.js /tmp/recovery-policy.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {HOURS,opens,inWindow,expiry,london} from '/tmp/recovery-policy.mjs';
+          assert.equal(HOURS,72);
+          for(const day of ['2026-12-21','2026-03-29','2026-10-25']){
+            const start=opens(day),end=expiry(day);
+            assert.equal(end-start,72*3600000);
+            assert.equal(inWindow(london(start),day,start),true);
+            assert.equal(inWindow(london(end-1),day,end-1),true);
+            assert.equal(inWindow(london(end),day,end),false);
+          }
+          console.log('PASS: winter and DST 72-hour boundaries');
+          JS
