@@ -1,0 +1,42 @@
+{
+  "status": "partial-static-scan",
+  "results": [
+    {
+      "path": "/assets/v8-focused-entry-20261116.js",
+      "blob": "7171f15424e7ed161eee0faefe2ef50e15e0224a",
+      "imports": []
+    },
+    {
+      "path": "/assets/verified-level-recovery-20261206.js",
+      "blob": "0a51459b289866249b0c6925e2185b07ed9c3865",
+      "imports": [
+        "./backup-vault-20261011.js"
+      ]
+    },
+    {
+      "path": "/assets/jsx-runtime-Cltr0gcK.js",
+      "blob": "07eae9ba679de78431a071ff2f77032db99ab516",
+      "imports": []
+    },
+    {
+      "path": "/assets/link-bW0ClP5B.js",
+      "blob": "4ffced76a70c493a8ab51476576a718d049948df",
+      "imports": [
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2",
+        "./useStore-DtQQzqbU.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/not-found-i5RsCZif.js",
+      "blob": "fde893f2ba03e00c4851ef5b0d73afc3269b4197",
+      "imports": []
+    },
+    {
+      "path": "/assets/matchContext-D7fiU5TJ.js",
+      "blob": "c492eb57c4643780b5e1cf208f48cd83116f283f",
+      "imports": [
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2"
+      ]
+    }
+  ]
+}
