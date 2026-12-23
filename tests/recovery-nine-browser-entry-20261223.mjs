@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+const base=process.env.QA_BASE_URL||'http://127.0.0.1:8777';
+assert.equal(new URL(base).hostname,'127.0.0.1');
+const day='2026-12-22', next='2026-12-23';
+const ids=['french-vocab','latin-vocab','y8-standard-a','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light','maths-daily'];
+let failures=[];
+for(const engine of [chromium,webkit]){
+ const browser=await engine.launch();
+ try{
+ for(const id of ids){
+ const context=await browser.newContext({hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+ const p=await context.newPage();p.setDefaultTimeout(30000);
+ try{
+ const home=async()=>{await p.goto(base,{waitUntil:'networkidle'});await p.locator('[data-daily-quest]').nth(10).waitFor()};
+ await p.clock.setFixedTime(new Date(day+'T12:00Z'));await home();
+ await p.clock.setFixedTime(new Date(next+'T12:00Z'));await home();
+ const task=await p.evaluate(({day,id})=>window.__luxStore.getState().dailyLog[day].tasks.find(t=>t.id===id),{day,id});
+ assert.ok(task,id);
+ await p.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).tap();
+ await p.locator('#lux-recovery-date').selectOption(day);
+ const row=p.locator('#lux-recovery-quests .lux-recovery-item').filter({has:p.getByText(task.title,{exact:true})}).first();
+ await row.waitFor();
+ if(id.endsWith('-vocab')||id==='maths-daily'){
+ await row.getByRole('button',{name:/Prepare or continue/}).tap();
+ }else{
+ await row.getByRole('button',{name:'Prepare fixed Recovery'}).tap();
+ await row.getByRole('link',{name:/^Continue/}).first().tap();
+ }
+ await p.waitForURL(u=>u.pathname!=='/'&&u.search.length>0);
+ await p.locator('.lux-practice-view [data-question-id], #daily-options button, [data-slot-id]').first().waitFor();
+ console.log('RECOVERY_ENTRY_PASS',engine.name(),id,p.url());
+ }catch(e){failures.push(engine.name()+' '+id+': '+e.message);console.error('RECOVERY_ENTRY_FAIL',engine.name(),id,(await p.locator('body').innerText().catch(()=>'' )).slice(0,3000))}
+ finally{await context.close()}
+ }
+ }finally{await browser.close()}
+}
+assert.deepEqual(failures,[]);
