@@ -52,6 +52,19 @@ jobs:
               await page.waitForTimeout(1000);
               console.log('SESSION SCREEN',await page.locator('body').innerText());
               const matching=page.locator('[data-question-format="matching"]');
+              for(let step=0;step<9 && !await matching.count();step++){
+                const card=page.locator('[data-question-id]').first();
+                console.log('QUESTION FORMAT',await card.getAttribute('data-question-format'));
+                const known=card.getByText('Use equal volumes, clean equipment, a colour chart or standards, good lighting and repeats.',{exact:true});
+                if(await known.isVisible()) await known.click();
+                else {
+                  const choice=card.locator('button:enabled').first();
+                  await choice.click();
+                }
+                const next=page.getByRole('button',{name:/next|continue/i}).first();
+                await next.click({timeout:10000});
+                await page.waitForTimeout(500);
+              }
               if(await matching.count()){
                 const left=matching.locator('.grid.gap-3 > div.space-y-2').nth(0).locator('button');
                 const right=matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button');
