@@ -19,7 +19,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const search=location.search,params=new URLSearchParams(search),date=params.get('recover'),taskId=params.get('task');
  const vocab=['latin','french'].includes(subject)&&taskId===subject+'-vocab';
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);
- const [answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false);
+ const [feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false);
  const [pendingReviews,setPendingReviews]=useState([]);
  const [loadedDiagram,setLoadedDiagram]=useState(''),[failedDiagram,setFailedDiagram]=useState('');
  const lock=useRef(false),mounted=useRef(false),touchPress=useRef(null),continuation=useRef(null);
@@ -31,7 +31,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  },[]);
  useEffect(()=>{
   let alive=true;
-  setBank(null);setError('');setFeedback(null);setAnswer('');setPendingReviews([]);
+  setBank(null);setError('');setFeedback(null);setPendingReviews([]);
   continuation.current=null;
   (async()=>{
    try{
@@ -109,7 +109,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const continueReview=()=>{
   if(!feedback||continuation.current!==feedback)return;
   continuation.current=null;
-  setFeedback(null);setAnswer('');
+  setFeedback(null);
   if(feedback.reason==='journal-saved-reopen-required')setRetry(n=>n+1);
  };
  if(feedback)return card([header,reviewExport,h('h2',{children:feedback.prompt}),
@@ -169,9 +169,15 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
   failedDiagram===diagramKey?h('button',{type:'button',onClick:()=>{setFailedDiagram('');setLoadedDiagram('');setRetry(n=>n+1)},children:'Retry loading questions'}):null,
   h('h2',{className:'whitespace-pre-wrap font-medium',children:q.prompt}),
   q.task?.instruction?h('p',{className:'text-sm',children:q.task.instruction}):null,
-  recoveryResponse({jsx,q,answer,setAnswer,controlsDisabled,busy,activate,submit,typed,slot})]}),
+  h(RecoveryAnswerInput,{react,jsx,q,controlsDisabled,busy,activate,submit,typed,slot},slot)]}),
   busy?h('p',{role:'status',children:'Saving your first answer…'}):null,
   error?h('p',{role:'alert',children:error}):null,home]);
+}
+
+// Keep typing local to the keyed answer control; parent scoring stays unchanged.
+function RecoveryAnswerInput({react,...props}){
+ const [answer,setAnswer]=react.useState('');
+ return recoveryResponse({...props,answer,setAnswer});
 }
 
 // Shared answer control. A multi-part calculation uses one value and one submit.
