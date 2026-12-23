@@ -1,0 +1,57 @@
+{
+  "status": "partial-static-scan",
+  "remaining": 29,
+  "results": [
+    {
+      "path": "/assets/restore-earned-rewards-20261206.js",
+      "blob": "5951f690913ed572751412149d37e6eeccb47cb1",
+      "imports": []
+    },
+    {
+      "path": "/assets/progress-preflight-20261007.js",
+      "blob": "820bad276250565a542a7c9722187f33e48023a6",
+      "imports": []
+    },
+    {
+      "path": "/pet/home-pet.js",
+      "blob": "053641a9aad3ab2517b6524e4f33db6143ccbff2",
+      "imports": [
+        "/assets/study-rpg-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./pet-evolution-config-20261012.js?ux=20261013-corrections2",
+        "/pet/pet-art-hd-20261009.js?v=20261019-baphomet1&ux=20261013-corrections2",
+        "/pet/pet-care-state.js?v=20261003-care1&ux=20261013-corrections2",
+        "/pet/quest-home-reaction-20261010.js?ux=20261013-corrections2",
+        "/pet/home-personality-20261010.js?v=20261019-baphomet1&ux=20261013-corrections2",
+        "/assets/progression-guard-20260927.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/loading-recovery-20261007.js",
+      "blob": "34c778a5ada000e4f1473443dcd6a21ba441d8be",
+      "imports": []
+    },
+    {
+      "path": "/assets/garden-life-20261007.js",
+      "blob": "458eec82fad10a390da121e115b88720e614b104",
+      "imports": []
+    },
+    {
+      "path": "/assets/practice-studio-20261023.js",
+      "blob": "fb2201d2110b58cf0374a85fd15d3666825b4999",
+      "imports": [
+        "/pet/pet-art-hd-20261009.js",
+        "/assets/companion-goals-state-20261004.js"
+      ]
+    },
+    {
+      "path": "/assets/home-extras-restorer-20261023.js",
+      "blob": "987f1d3591b8eb5534f0dd0d0396355e9f5a9e55",
+      "imports": []
+    },
+    {
+      "path": "/assets/ipad-vocab-final-receipt-20261023.js",
+      "blob": "4d8b09d50182d132c54b75a61308c008e9e6a224",
+      "imports": []
+    }
+  ]
+}
