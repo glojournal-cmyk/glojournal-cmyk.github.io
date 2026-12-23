@@ -28,7 +28,7 @@
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  function load(item){
   if(installed.has(item.id))return installed.get(item.id);
-  const attempt=()=>new Promise(resolve=>{
+  const attempt=(retry=false)=>new Promise(resolve=>{
    const script=document.createElement('script');
    script.dataset.luxRestoredExtra=item.id;
    if(item.module)script.type='module';
@@ -44,7 +44,7 @@
    };
    script.onload=()=>done(true);
    script.onerror=()=>done(false);
-   script.src=item.src;
+   script.src=item.src+(retry?'&luxLoaderRetry=1':'');
    timer=setTimeout(()=>done(false),4500);
    document.head.appendChild(script);
   });
@@ -52,7 +52,7 @@
    const ok=await attempt();
    if(ok||item.id!=='recovery-panel')return ok;
    await wait(250);
-   return attempt();
+   return attempt(true);
   })();
   installed.set(item.id,promise);
   return promise;
