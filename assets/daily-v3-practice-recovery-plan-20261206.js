@@ -45,7 +45,11 @@ export function planV3PracticeRecovery(input={}){
  if(proof.originalSlotVersion!==1&&firstCorrect.size<proof.originalCorrect)return fail('historical-concept-mismatch');
  const otherTasks=[...(state.daily||[]),...state.dailyLog[date].tasks.filter(t=>t.id!==taskId),
   ...Object.entries(state.dailyLog||{}).filter(([d])=>d!==date&&d>=date&&d<=today).flatMap(([,r])=>Array.isArray(r?.tasks)?r.tasks:[])];
- const {reservedIds,reservedConcepts}=reservedFamilies(otherTasks,reservedItems);
+ // Parent-authorised outage recovery: reuse historical Daily pins as
+ // separate Recovery presentations, but retain active Daily and Recovery locks.
+ const reuseHistorical=['y8-standard-a','weakness-review','due-review'].includes(taskId)&&
+ ['phys-y8-energy-stores-transfers','bio-y8-balanced-diet','la-y8-stage-1-vocabulary'].includes(topic.topicId);
+ const {reservedIds,reservedConcepts}=reservedFamilies(reuseHistorical?(state.daily||[]):otherTasks,reservedItems);
  const used=topic.concepts.filter(g=>own.has(g.conceptId)||blocked.has(g.conceptId)||reservedConcepts.has(g.conceptId)||g.ids.some(id=>reservedIds.has(id)));
  const usedConcepts=new Set(used.map(g=>g.conceptId));
  const missing=Number(task.target)-proof.originalCorrect;
