@@ -90,7 +90,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const reviewExport=pendingReviews.length?h('button',{type:'button',onClick:()=>downloadRecoveryReview(pendingReviews),children:'Download answers for adult review'}):null;
  const supports=q=>supportsRecovery(q,state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId));
  const submit=async value=>{
-  if(lock.current||!q||!supports(q)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+q.stimulus.image))return;
+  if(lock.current||continuation.current||!q||!supports(q)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+questionDiagram(q.stimulus.image,state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.scienceStandardB)))return;
   lock.current=true;setBusy(true);setError('');
   try{
    const args={store,storage:localStorage,date,today:today(),taskId,subject,search,
