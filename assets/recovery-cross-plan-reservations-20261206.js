@@ -130,17 +130,11 @@ export function dailyAcademicReservations(storage,day,state,taskId){
 // Recheck the live reservation at the marking boundary. Existing Daily
 // sessions/drafts may predate a Recovery allocation. Do not discard their
 // previously checked work or treat the blocked question as answered.
-export function dailySubmissionReservation({storage,day,taskId,state,question,recovery=false}={}){
- if(recovery||!taskId||question?._repair||question?.formal===false)return {allowed:true};
- const assignment=state?.daily?.find(t=>t.id===taskId&&t.planDate===day);
- if(assignment?.dailyV3!==true)return {allowed:true};
- const scope=question?._vocabConcept?question._dailyVocab||question.subject:'academic';
- const recoveryHeld=currentDailyRecoveryReservations(storage,day,scope);
- if(!recoveryHeld.ready)return {allowed:false,reason:'reservation-unavailable'};
- if(dailyQuestionReserved(question,recoveryHeld))return {allowed:false,reason:'reserved-for-recovery'};
- const held=question?._vocabConcept?dailyVocabReservations(storage,day,scope,state):includeOtherDailyDrafts(recoveryHeld,state,day,taskId);
- if(!held.ready)return {allowed:false,reason:'reservation-unavailable'};
- return dailyQuestionReserved(question,held)?{allowed:false,reason:'reserved-for-daily'}:{allowed:true};
+export function dailySubmissionReservation(){
+ // Repetition across independent learning tasks is permitted.
+ // This is only the cross-task reservation gate, not answer identity,
+ // academic eligibility, durable persistence or reward idempotency.
+ return {allowed:true};
 }
 
 // A replacement is permitted only from the current route's eligible pool,
