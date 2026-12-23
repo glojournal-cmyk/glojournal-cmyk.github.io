@@ -1,3 +1,4 @@
+import { datesFor, london } from './recovery-policy.js';
 import { scholarMetrics } from './scholar-metrics-20261022.js';
 import { dailyHistorySummary } from './daily-history-display-20261030.js';
 /* Lux et Labor RPG Home — presentation layer only.
@@ -149,7 +150,7 @@ if (!window.__luxRpgLiveHome) {
   const recoveryCount = state => {
     // This is NOT the number of tasks available. Only the native Recovery
     // module calculates eligible tasks, which depend on saved evidence.
-    const dates = [dayBefore(1), dayBefore(2)];
+    const dates = datesFor(london(Date.now()));
     return dates.filter(date => {
       const row=state.dailyLog?.[date];
       const summary=dailyHistorySummary(row,date);
@@ -192,7 +193,7 @@ if (!window.__luxRpgLiveHome) {
     back.addEventListener('click',closeGardenModal);
     document.body.append(back);
   }
-  function openNativeRecovery() {
+  function openNativeRecovery(retryAttempt=false) {
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
     gardenModal = 'recovery';
@@ -202,9 +203,9 @@ if (!window.__luxRpgLiveHome) {
     // Recovery was paused during the iPad memory emergency, so a DOM-only
     // poll reported "no tasks" even when the feature had never been loaded.
     // Import on demand: no background Recovery observer on ordinary Home.
-    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=3d252bedc0210001')
+    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=3d252bedc0210001' + (retryAttempt ? '&recoveryRetry=1' : ''))
       .then(module => {
-        if (gardenModal !== 'recovery' || !onHome()) return;
+        if (gardenModal !== 'recovery' || !onHome() || !hint.isConnected) return;
         module.mountRecoveryPanel();
         const panel = document.getElementById('lux-recovery-quests');
         if (!panel) throw Error('Recovery panel did not mount');
@@ -216,7 +217,11 @@ if (!window.__luxRpgLiveHome) {
       .catch(error => {
         console.error('Recovery could not be opened',error);
         if (gardenModal === 'recovery' && hint.isConnected) {
-          hint.textContent = 'Recovery could not load on this device. Your saved answers have not been cleared. Please try again after reconnecting.';
+          hint.textContent = 'Recovery could not load on this device. Your saved answers have not been cleared. ';
+          const retry = make('button',null,'Retry Recovery');
+          retry.type = 'button';
+          retry.addEventListener('click',()=>{closeGardenModal();openNativeRecovery(true);},{once:true});
+          hint.append(retry);
         }
       });
   }
