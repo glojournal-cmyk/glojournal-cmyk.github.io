@@ -29,3 +29,10 @@ jobs:
 
       - name: Languages Standard Recovery answering and saved credit
         run: node tests/v3-languages-player-browser-20261212.mjs
+
+      - name: Nine remaining Recovery entry checks
+        run: |
+          python3 -m http.server 8777 --bind 127.0.0.1 >/tmp/recovery-nine.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8777/ -o /dev/null && break; sleep 1; done
+          node tests/recovery-nine-browser-entry-20261223.mjs
