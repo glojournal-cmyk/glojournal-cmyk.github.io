@@ -52,7 +52,7 @@ for(const engine of [chromium,webkit]){
    assert.ok(q&&!seen.has(q));seen.add(q);assert.match(key,/^[A-F]$/);
    await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
    await card.locator('button[data-choice="'+key+'"]').tap();
-   await p.getByText('Correct. First answer saved.',{exact:true}).waitFor();
+   await card.getByText('Correct. First answer saved.',{exact:true}).waitFor();
    await p.locator('#next').tap();
    if(i===2)await p.reload({waitUntil:'networkidle'});
   }
@@ -66,7 +66,10 @@ for(const engine of [chromium,webkit]){
   const subject=id.split('-')[0];
   const plan=await p.evaluate(({day,subject})=>JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1'))[day+'|'+subject],{day,subject});
   assert.equal(plan.items.length,35);
-  const bank=await p.evaluate(async topics=>(await Promise.all(topics.map(async t=>(await (await fetch('/content/topics/'+t+'.json')).json()).questions))).flat(),[...new Set(plan.items.map(q=>q.topicId))]);
+  const bank=await p.evaluate(async ({subject,day})=>{
+   const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js?runtime=3d252bedc0210001');
+   return await loadV3VocabRecoveryPool(subject,day);
+  },{subject,day:next});
   const answers=new Map(bank.map(q=>[q.id,q]));
   const item=p.locator('.lux-practice-view [data-slot-id]').first(),seen=new Set();
   for(let i=0;i<35;i++){
