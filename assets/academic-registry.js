@@ -9,7 +9,14 @@ import {holds} from './academic-review-holds.js';
 export {V3_ACADEMIC_WHITELIST,year8SupplyGroups};
 function reviewedTopic(t){
  if(!t.concepts?.some(g=>g.ids.some(id=>Object.hasOwn(holds,id))))return t;
- const concepts=t.concepts.map(g=>({...g,ids:g.ids.filter(id=>!Object.hasOwn(holds,id))})).filter(g=>g.ids.length);
+ const concepts=t.concepts.map(g=>({...g,ids:g.ids.filter(id=>{
+  const h=holds[id];
+  if(!h)return true;
+  // Parent authorised reuse of released Daily questions. Only route-test
+  // candidates may enter this Recovery QA; scope, repair and marker holds stay.
+  return releasedDailyRecoveryTopics.includes(t)&&h[0]===t.topicId&&h[1]===g.conceptId&&
+   h[2]==='CANDIDATE_AFTER_SCOPE_PARENT_AND_RUNTIME_GATES'&&h[3]==='HOLD_RECOVERY_ROUTE_E2E';
+ })})).filter(g=>g.ids.length);
  return {...t,concepts};
 }
 // Parent-authorised reuse of existing released Year 8 Daily question families.
