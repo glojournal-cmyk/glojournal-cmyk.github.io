@@ -28,7 +28,10 @@ for(const engine of [chromium,webkit]){
  await row.getByRole('link',{name:/^Continue/}).first().tap();
  }
  await p.waitForURL(u=>u.pathname!=='/'&&u.search.length>0);
- await p.locator('.lux-practice-view [data-question-id], #daily-options button, [data-slot-id]').first().waitFor();
+ if(id==='maths-daily'){
+ await p.getByText('Original unanswered question',{exact:true}).waitFor();
+ for(const letter of ['A','B','C','D','E','F'])await p.getByText(letter,{exact:true}).first().waitFor();
+ }else await p.locator('.lux-practice-view [data-question-id], #daily-options button, [data-slot-id]').first().waitFor();
  console.log('RECOVERY_ENTRY_PASS',engine.name(),id,p.url());
  }catch(e){failures.push(engine.name()+' '+id+': '+e.message);console.error('RECOVERY_ENTRY_FAIL',engine.name(),id,(await p.locator('body').innerText().catch(()=>'' )).slice(0,3000))}
  finally{await context.close()}
