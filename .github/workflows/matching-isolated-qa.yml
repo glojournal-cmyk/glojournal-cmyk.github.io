@@ -23,9 +23,12 @@ jobs:
             for(const engine of [chromium,webkit]){
               const browser=await engine.launch();
               const page=await browser.newPage({viewport:{width:1024,height:768},hasTouch:true});
-              const response=await page.goto('http://localhost:8765/study/chemistry/practise/');
+              const response=await page.goto('http://localhost:8765/study/chemistry/practise/?year=8');
               if(!response.ok())throw Error('Route failed');
-              await page.getByText('Practical skills & calculations',{exact:false}).first().click();
+              await page.waitForTimeout(1500);
+              console.log('INITIAL YEAR',await page.locator('body').innerText());
+              const initialGroup=page.getByText('Practical skills & calculations',{exact:false}).first();
+              if(await initialGroup.isVisible()) await initialGroup.click();
               console.log('EXPANDED',await page.locator('body').innerText());
               let topic=page.getByText(/working scientifically/i).first();
               if(!await topic.isVisible()){
