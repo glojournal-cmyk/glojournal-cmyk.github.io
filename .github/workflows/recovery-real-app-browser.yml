@@ -7,7 +7,12 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +24,7 @@ jobs:
           npm install --prefix /tmp/recovery-browser --no-save --no-package-lock playwright@1.56.1
           mkdir -p node_modules
           ln -sfn /tmp/recovery-browser/node_modules/playwright node_modules/playwright
-          /tmp/recovery-browser/node_modules/.bin/playwright install --with-deps chromium webkit
+          /tmp/recovery-browser/node_modules/.bin/playwright install --list
       - name: Run actual app Recovery answering and persistence
         run: |
           python3 -m http.server 8777 --bind 127.0.0.1 > /tmp/recovery-server.log 2>&1 &
