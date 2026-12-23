@@ -30,7 +30,14 @@ jobs:
               let topic=page.getByText(/working scientifically/i).first();
               if(!await topic.isVisible()){
                 const year=page.getByText(/Year 8 · Previous year revision/i).first();
-                if(await year.isVisible()) await year.click();
+                if(await year.isVisible()){
+                  const tag=await year.evaluate(e=>e.tagName);
+                  if(tag==='OPTION') await year.locator('..').selectOption({label:'Year 8 · Previous year revision'});
+                  else await year.click();
+                  await page.waitForTimeout(1500);
+                }
+                const group=page.getByText('Practical skills & calculations',{exact:false}).first();
+                if(!await topic.isVisible() && await group.isVisible()) await group.click();
                 console.log('YEAR 8',await page.locator('body').innerText());
               }
               await page.screenshot({path:engine.name()+'-topic.png',fullPage:true});
