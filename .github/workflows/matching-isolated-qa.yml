@@ -25,7 +25,23 @@ jobs:
               const page=await browser.newPage({viewport:{width:1024,height:768},hasTouch:true});
               const response=await page.goto('http://localhost:8765/study/chemistry/practise/');
               if(!response.ok())throw Error('Route failed');
-              await page.waitForTimeout(3000);
+              await page.getByText('Practical skills & calculations',{exact:false}).first().click();
+              await page.getByText('Working scientifically',{exact:false}).first().click();
+              await page.waitForTimeout(1000);
+              console.log('TOPIC SCREEN',await page.locator('body').innerText());
+              const start=page.getByRole('button',{name:/start|begin/i}).first();
+              if(await start.isVisible()) await start.click();
+              await page.waitForTimeout(1000);
+              console.log('SESSION SCREEN',await page.locator('body').innerText());
+              const matching=page.locator('[data-question-format="matching"]');
+              if(await matching.count()){
+                const left=matching.locator('.grid.gap-3 > div.space-y-2').nth(0).locator('button');
+                const right=matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button');
+                const n=await left.count();
+                for(let i=0;i<n;i++){await left.nth(i).click();await right.locator('visible=true').filter({}).nth(i).click();}
+                await page.getByRole('button',{name:'Submit matches'}).click();
+                console.log('SUBMITTED',await page.locator('body').innerText());
+              }else{throw Error('Matching question not reached; inspect session screen');}
               console.log(engine.name(),await page.locator('body').innerText());
               await page.screenshot({path:engine.name()+'.png',fullPage:true});
               await browser.close();
