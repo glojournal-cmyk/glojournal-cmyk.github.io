@@ -70,7 +70,7 @@ for(const engine of [chromium,webkit]){
    const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js?runtime=3d252bedc0210001');
    return await loadV3VocabRecoveryPool(subject,day);
   },{subject,day:next});
-  const answers=new Map(bank.map(q=>[q.id,q]));
+  const answers=new Map(bank.map(row=>[row.question.id,row.question]));
   const item=p.locator('.lux-practice-view [data-slot-id]').first(),seen=new Set();
   for(let i=0;i<35;i++){
    await item.waitFor();
