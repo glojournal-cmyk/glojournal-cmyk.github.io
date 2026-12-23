@@ -16,6 +16,16 @@ jobs:
             assets/home-rpg-live-20261019.js
             assets/recovery-policy.js
             assets/quest-recovery-20261011.js
+            assets/daily-history-display-20261030.js
+            tests/rpg-home-record-recovery.test.mjs
+            tests/recovery-rpg-on-demand-20261024.test.mjs
+            assets/recovery-task-ledger-20261017.js
+            assets/home-rpg-live-20261019.css
+            assets/home-continue-20261010.js
+            assets/index-BLVOhKhN.js
+            index.html
+            404.html
+            package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -70,6 +80,8 @@ jobs:
           console.log('PASS: priority, failure retry, cleanup and remaining features');
           JS
 
+      - name: Historical Recovery and runtime regression
+        run: node --test tests/rpg-home-record-recovery.test.mjs tests/recovery-rpg-on-demand-20261024.test.mjs
       - name: Install WebKit test runner
         run: |
           mkdir -p /tmp/recovery-browser
