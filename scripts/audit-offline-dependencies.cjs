@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const root=process.cwd();
-const inventory=JSON.parse(fs.readFileSync(path.join(root,'qa/offline-entry-inventory-20261223.json'),'utf8'));
+const inventory=JSON.parse(fs.readFileSync(path.resolve(root,process.argv[2]||'qa/offline-entry-inventory-20261223.json'),'utf8'));
 const origin='https://offline-audit.invalid';
 const urls=new Set(inventory.urls), visited=new Set(), missing=[], external=new Set();
 const queue=[...urls];
