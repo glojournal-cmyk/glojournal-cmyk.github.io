@@ -20,7 +20,7 @@ jobs:
           node <<'JS'
           const {chromium,webkit}=require('/tmp/matching-qa/node_modules/playwright');
           (async()=>{
-            for(const engine of [chromium,webkit]){
+            for(const engine of [chromium,webkit]) for(const wrong of [false,true]){
               const browser=await engine.launch();
               const page=await browser.newPage({viewport:{width:1024,height:768},hasTouch:true});
               const response=await page.goto('http://localhost:8765/study/chemistry/practise/?year=8');
@@ -73,9 +73,25 @@ jobs:
                 const left=matching.locator('.grid.gap-3 > div.space-y-2').nth(0).locator('button');
                 const right=matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button');
                 const n=await left.count();
-                for(let i=0;i<n;i++){await left.nth(i).click();await matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button:enabled').first().click();}
+                if(n<2)throw Error('Insufficient pairs');
+                const id=await matching.getAttribute('data-question-id');
+                console.log('MATCH ID',id,'wrong case',wrong);
+                console.log('MATCH STYLES',await left.first().evaluate(e=>({color:getComputedStyle(e).color,background:getComputedStyle(e).backgroundColor,height:e.getBoundingClientRect().height})));
+                for(let i=0;i<n;i++){await left.nth(i).click();await matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button:enabled').nth(wrong&&i===0?1:0).click();}
                 await page.getByRole('button',{name:'Submit matches'}).click();
-                console.log('SUBMITTED',await page.locator('body').innerText());
+                const feedback=await page.locator('body').innerText();
+                console.log('SUBMITTED',feedback);
+                if(wrong ? /Correct · 4\/4 mark points/.test(feedback) : !/Correct · 4\/4 mark points/.test(feedback))throw Error('Unexpected marking');
+                await page.screenshot({path:engine.name()+'-'+wrong+'-marked.png',fullPage:true});
+                await page.getByRole('button',{name:/next|continue/i}).first().click();
+                const nextId=await page.locator('[data-question-id]').first().getAttribute('data-question-id');
+                if(nextId===id)throw Error('Next did not advance');
+                console.log('NEXT ID',nextId);
+                const before=await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]));
+                await page.reload();
+                const after=await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]));
+                console.log('STORAGE KEY COUNTS',before.length,after.length);
+                console.log('RELOAD SCREEN',await page.locator('body').innerText());
               }else{throw Error('Matching question not reached; inspect session screen');}
               console.log(engine.name(),await page.locator('body').innerText());
               await page.screenshot({path:engine.name()+'.png',fullPage:true});
