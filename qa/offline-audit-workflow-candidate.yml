@@ -1,0 +1,24 @@
+# Candidate only: move into .github/workflows after review.
+name: Offline dependency audit
+on:
+  push:
+    branches: [perf/checkpoint-throttle-20261223]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-offline-dependencies.cjs > offline-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-dependency-audit
+          path: offline-audit.json
