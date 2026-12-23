@@ -193,7 +193,7 @@ if (!window.__luxRpgLiveHome) {
     back.addEventListener('click',closeGardenModal);
     document.body.append(back);
   }
-  function openNativeRecovery() {
+  function openNativeRecovery(retryAttempt=false) {
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
     gardenModal = 'recovery';
@@ -203,9 +203,9 @@ if (!window.__luxRpgLiveHome) {
     // Recovery was paused during the iPad memory emergency, so a DOM-only
     // poll reported "no tasks" even when the feature had never been loaded.
     // Import on demand: no background Recovery observer on ordinary Home.
-    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=3d252bedc0210001')
+    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=3d252bedc0210001' + (retryAttempt ? '&recoveryRetry=1' : ''))
       .then(module => {
-        if (gardenModal !== 'recovery' || !onHome()) return;
+        if (gardenModal !== 'recovery' || !onHome() || !hint.isConnected) return;
         module.mountRecoveryPanel();
         const panel = document.getElementById('lux-recovery-quests');
         if (!panel) throw Error('Recovery panel did not mount');
@@ -220,7 +220,7 @@ if (!window.__luxRpgLiveHome) {
           hint.textContent = 'Recovery could not load on this device. Your saved answers have not been cleared. ';
           const retry = make('button',null,'Retry Recovery');
           retry.type = 'button';
-          retry.addEventListener('click',()=>{closeGardenModal();openNativeRecovery();},{once:true});
+          retry.addEventListener('click',()=>{closeGardenModal();openNativeRecovery(true);},{once:true});
           hint.append(retry);
         }
       });
