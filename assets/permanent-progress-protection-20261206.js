@@ -182,18 +182,31 @@ export function checkpointCurrent(){
 export function startLocalProtection(){
  if(typeof window==="undefined"||window.__luxPermanentProtectionStarted)return;
  window.__luxPermanentProtectionStarted=true;
- let timer;
+ // Full checkpoints are secondary protection, not the per-answer durable journal.
+ // Coalesce changes into a bounded 30-second window; never postpone indefinitely.
+ let timer=null,running=false,dirty=true;
  const run=async()=>{
-  const status=await checkpointCurrent();window.__luxPermanentProtectionStatus=status;
-  window.dispatchEvent(new Event("lux:protection-status"));
+  if(timer!==null){clearTimeout(timer);timer=null}
+  if(running)return;
+  running=true;dirty=false;
+  try{
+   const status=await checkpointCurrent();window.__luxPermanentProtectionStatus=status;
+   if(status.status!=="secured-local")dirty=true;
+   window.dispatchEvent(new Event("lux:protection-status"));
+  }finally{running=false;if(dirty&&!document.hidden)schedule()}
  };
- const schedule=()=>{clearTimeout(timer);timer=setTimeout(run,3000)};
+ const schedule=()=>{
+  dirty=true;
+  if(timer!==null||running||document.hidden)return;
+  timer=setTimeout(run,30000);
+ };
  const attach=()=>{const store=window.__luxStore;if(store&&!window.__luxProtectionSubscribed){window.__luxProtectionSubscribed=true;store.subscribe(schedule)}schedule()};
  window.addEventListener("lux:app-ready",attach);
  window.addEventListener("scholar:pet-changed",schedule);
  window.addEventListener("scholar:pet-care-changed",schedule);
  window.addEventListener("pageshow",attach);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();else void run()});
- setInterval(()=>{if(!document.hidden)schedule()},60000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();else if(dirty)void run()});
+ // Periodic fallback covers writes that do not emit a store event.
+ setInterval(()=>{if(!document.hidden)schedule()},120000);
  attach();
 }
