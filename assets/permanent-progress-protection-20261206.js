@@ -184,16 +184,20 @@ export function startLocalProtection(){
  window.__luxPermanentProtectionStarted=true;
  // Full checkpoints are secondary protection, not the per-answer durable journal.
  // Coalesce changes into a bounded 30-second window; never postpone indefinitely.
- let timer=null,running=false,dirty=true;
+ let timer=null,running=false,dirty=true,backgroundFollowup=false;
  const run=async()=>{
   if(timer!==null){clearTimeout(timer);timer=null}
-  if(running)return;
+  if(running){if(document.hidden)backgroundFollowup=true;return}
   running=true;dirty=false;
   try{
    const status=await checkpointCurrent();window.__luxPermanentProtectionStatus=status;
    if(status.status!=="secured-local")dirty=true;
    window.dispatchEvent(new Event("lux:protection-status"));
-  }finally{running=false;if(dirty&&!document.hidden)schedule()}
+  }finally{
+   running=false;
+   const follow=backgroundFollowup; backgroundFollowup=false;
+   if(follow&&document.hidden){void run()}else if(dirty&&!document.hidden)schedule();
+  }
  };
  const schedule=()=>{
   dirty=true;
