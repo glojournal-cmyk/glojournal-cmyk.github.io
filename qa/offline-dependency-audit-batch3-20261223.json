@@ -1,0 +1,69 @@
+{
+  "status": "partial-static-scan",
+  "results": [
+    {
+      "path": "/assets/home-continue-20261010.js",
+      "blob": "b5dbe7a6506926e27e9ca6c9cec2b2f5e65253fa",
+      "imports": []
+    },
+    {
+      "path": "/assets/quest-recovery-20261011.js",
+      "blob": "2c5b578cf34fdfe5fb349b3d9dd55ee29336c9ca",
+      "imports": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-unopened-replacement-20261207.js?runtime=3d252bedc0210001",
+        "./daily-ledger-vault-20261023.js?runtime=3d252bedc0210001",
+        "./recovery-review-receipt.js",
+        "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001",
+        "./backup-vault-20261011.js",
+        "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=3d252bedc0210001",
+        "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1",
+        "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b",
+        "./recovery-receipt-20261018.js?v=20261025-recovery-correct1",
+        "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-pinned-recovery-route-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-pinned-recovery-plan-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-vocab-recovery-submit-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001",
+        "./v3-uncredited-evidence-hold-review-20261213.js?runtime=3d252bedc0210001",
+        "./v3-french-separate-reassessment-20261213.js?runtime=3d252bedc0210001",
+        "./quiz-session-y8fix-20260920.js?runtime=3d252bedc0210001",
+        "./math-study/higher-recovery-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-vocab-recovery-pool-20261206.js?runtime=3d252bedc0210001",
+        "./v3-vocab-recovery-archive-proof-20261213.js?runtime=3d252bedc0210001",
+        "./v3-quick-rules-archive-proof-20261213.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/storage-health-20261011.js",
+      "blob": "dfb8d47d995158093321ee36c5140d07fff629b1",
+      "imports": [
+        "./backup-vault-20261011.js"
+      ]
+    },
+    {
+      "path": "/assets/study-rpg-live-boot-20261020.js",
+      "blob": "98079ebce2da37c1615b8d4d0abc4d9be3007de5",
+      "imports": [
+        "/assets/study-rpg-integrated-20261019.js?v=20261026-bio-year9-urgent1&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/play-hall-live-boot-20261020.js",
+      "blob": "285903680f8e3799764f24dbc26fb680f6661f2a",
+      "imports": [
+        "/assets/play-hall-preview-20261020.js?v=20261026-bio-year9-urgent1&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/scholar-image-recovery-20261020.js",
+      "blob": "5c3d6bc3d5c414a192b13d0045d27ec8e9d4e314",
+      "imports": []
+    }
+  ]
+}
