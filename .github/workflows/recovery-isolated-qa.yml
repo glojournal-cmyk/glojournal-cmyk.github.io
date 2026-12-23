@@ -7,7 +7,7 @@ permissions:
 jobs:
   recovery-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,4 +68,46 @@ jobs:
             assert.equal(new Set(calls).size,7);
           }
           console.log('PASS: priority, failure retry, cleanup and remaining features');
+          JS
+
+      - name: Install WebKit test runner
+        run: |
+          mkdir -p /tmp/recovery-browser
+          cd /tmp/recovery-browser
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps webkit
+      - name: Real WebKit loader smoke test
+        run: |
+          export LOADER="$GITHUB_WORKSPACE/assets/home-extras-restorer-20261023.js"
+          cd /tmp/recovery-browser
+          node --input-type=module <<'JS'
+          import {webkit} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const source=fs.readFileSync(process.env.LOADER,'utf8');
+          const browser=await webkit.launch();
+          try {
+            for(const failFirst of [false,true]){
+              const page=await browser.newPage({viewport:{width:820,height:1180},hasTouch:true,isMobile:true});
+              const calls=[];
+              await page.route('https://qa.invalid/**',async route=>{
+                const url=new URL(route.request().url());
+                if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<html><head></head><body></body></html>'});
+                calls.push(url.pathname);
+                if(failFirst&&calls.length===1)return route.abort();
+                return route.fulfill({contentType:'application/javascript',body:'/* isolated fixture */'});
+              });
+              await page.goto('https://qa.invalid/');
+              await page.evaluate(()=>{window.__luxAppReady=true});
+              await page.addScriptTag({content:source});
+              await page.waitForFunction(()=>document.querySelectorAll('script[data-lux-restored-extra]').length===7,{},{timeout:15000});
+              await page.waitForTimeout(500);
+              assert.match(calls[0],/quest-recovery/);
+              assert.equal(calls.filter(x=>x.includes('quest-recovery')).length,failFirst?2:1);
+              assert.equal(new Set(calls).size,7);
+              assert.equal(await page.evaluate(()=>localStorage.length),0);
+              await page.close();
+            }
+          } finally {await browser.close()}
+          console.log('PASS: WebKit isolated loader success and failed request retry');
           JS
