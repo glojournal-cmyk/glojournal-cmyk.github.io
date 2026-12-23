@@ -26,7 +26,15 @@ jobs:
               const response=await page.goto('http://localhost:8765/study/chemistry/practise/');
               if(!response.ok())throw Error('Route failed');
               await page.getByText('Practical skills & calculations',{exact:false}).first().click();
-              await page.getByText('Working scientifically',{exact:false}).first().click();
+              console.log('EXPANDED',await page.locator('body').innerText());
+              let topic=page.getByText(/working scientifically/i).first();
+              if(!await topic.isVisible()){
+                const year=page.getByText(/Year 8 · Previous year revision/i).first();
+                if(await year.isVisible()) await year.click();
+                console.log('YEAR 8',await page.locator('body').innerText());
+              }
+              await page.screenshot({path:engine.name()+'-topic.png',fullPage:true});
+              await topic.click({timeout:10000});
               await page.waitForTimeout(1000);
               console.log('TOPIC SCREEN',await page.locator('body').innerText());
               const start=page.getByRole('button',{name:/start|begin/i}).first();
@@ -38,7 +46,7 @@ jobs:
                 const left=matching.locator('.grid.gap-3 > div.space-y-2').nth(0).locator('button');
                 const right=matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button');
                 const n=await left.count();
-                for(let i=0;i<n;i++){await left.nth(i).click();await right.locator('visible=true').filter({}).nth(i).click();}
+                for(let i=0;i<n;i++){await left.nth(i).click();await matching.locator('.grid.gap-3 > div.space-y-2').nth(1).locator('button:enabled').first().click();}
                 await page.getByRole('button',{name:'Submit matches'}).click();
                 console.log('SUBMITTED',await page.locator('body').innerText());
               }else{throw Error('Matching question not reached; inspect session screen');}
