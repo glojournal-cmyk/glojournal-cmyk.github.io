@@ -1,0 +1,45 @@
+{
+  "status": "partial-static-scan",
+  "results": [
+    {
+      "path": "/assets/scholar-play-chrome-20261021.js",
+      "blob": "a67c68c7785e7000ba22ef9cfbca2676d7dee238",
+      "imports": []
+    },
+    {
+      "path": "/assets/daily-answer-replay-boot-20261021.js",
+      "blob": "1327b182f7ef3668f7c8e478bcd3d8b5e15bf4f6",
+      "imports": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./daily-answer-replay-20261021.js?v=20261024-festival-scenes1"
+      ]
+    },
+    {
+      "path": "/assets/daily-dated-answer-reconcile-boot-20261023.js",
+      "blob": "dfe504dfe6f698e2f9b5a8c838ecd1967a308919",
+      "imports": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./daily-dated-answer-reconcile-20261023.js"
+      ]
+    },
+    {
+      "path": "/assets/question-supply-dashboard-20261111.js",
+      "blob": "806f1c9dd8bb47fe73df0900ca7296859f11bbc0",
+      "imports": [
+        "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=3d252bedc0210001",
+        "./question-supply-preflight-20261111.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/gloria-practice-loading-guard-20261025.js",
+      "blob": "cee5460212480805f62ce251b7f7411d1016ef1d",
+      "imports": []
+    },
+    {
+      "path": "/assets/french-nov26-daily-boost-20261114.js",
+      "blob": "0028023e0d8d5c0cbb3c80f54dceac22eaa4e1e1",
+      "imports": []
+    }
+  ]
+}
