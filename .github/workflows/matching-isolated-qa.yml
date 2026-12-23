@@ -57,7 +57,11 @@ jobs:
                 console.log('QUESTION FORMAT',await card.getAttribute('data-question-format'));
                 const known=card.getByText('Use equal volumes, clean equipment, a colour chart or standards, good lighting and repeats.',{exact:true});
                 if(await known.isVisible()) await known.click();
-                else {
+                else if(await card.locator('input:not([type=hidden]),textarea').count()){
+                  await card.locator('input:not([type=hidden]),textarea').first().fill('QA test answer');
+                  console.log('TYPED SCREEN',await card.innerText());
+                  await card.getByRole('button',{name:/check|submit|mark/i}).first().click();
+                }else {
                   const choice=card.locator('button:enabled').first();
                   await choice.click();
                 }
