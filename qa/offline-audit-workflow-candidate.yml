@@ -16,7 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/audit-offline-dependencies.cjs > offline-audit.json
+      - name: Run regression tests
+        run: node --test tests/offline-dependency-audit.test.cjs
+      - name: Scan repository
+        if: always()
+        run: node scripts/audit-offline-dependencies.cjs > offline-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
