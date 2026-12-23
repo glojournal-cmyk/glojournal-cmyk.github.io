@@ -243,7 +243,8 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   // refreshed device retains the cycle; historical dated ledgers are a fallback.
   const rows=[];
   for(const [concept,variants] of words){
-    if(v3&&recoveryReservations&&(!recoveryReservations.ready||recoveryReservations.vocab.has(concept)||variants.some(q=>recoveryReservations.ids.has(q.id)||recoveryReservations.concepts.has(q.conceptId))))continue;
+    // Normal Daily vocabulary may repeat words from historical Recovery.
+    if(recoveryQuestionPoolOnly&&v3&&recoveryReservations&&(!recoveryReservations.ready||recoveryReservations.vocab.has(concept)||variants.some(q=>recoveryReservations.ids.has(q.id)||recoveryReservations.concepts.has(q.conceptId))))continue;
     const last=latest.get(concept);
     const correctInQuestions=variants.reduce((sum,q)=>sum+Math.max(0,Number(seenCorrect[q.id])||0),0);
     const correctInDaily=encounters.get(concept)||0;
