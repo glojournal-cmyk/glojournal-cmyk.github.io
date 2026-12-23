@@ -1,0 +1,44 @@
+{
+  "status": "entry-static-scan-final-batch",
+  "results": [
+    {
+      "path": "/assets/useStore-DtQQzqbU.js",
+      "blob": "8596b71854749aa1981419914da3b9ac243d4ee9",
+      "imports": [
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/routes-BEd1a0JC.js",
+      "blob": "8ed89c1697fe448deeb0f83d900e988b96d08185",
+      "imports": [
+        "./routes-BEd1a0JC.core.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/book-open-DyPOsZXh.js",
+      "blob": "18753e910b7f102eaeaa14348eac9f12b9baa168",
+      "imports": [
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/card-t5JqoXqT.js",
+      "blob": "f39a657c0338d32959da9c549680edee23e36ff0",
+      "imports": [
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2",
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/badge-CPzsc-62.js",
+      "blob": "466e5b652bdb944dd4f61b7d5930e14913e9742f",
+      "imports": [
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2",
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./dist-BvKyFzPZ.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001"
+      ]
+    }
+  ]
+}
