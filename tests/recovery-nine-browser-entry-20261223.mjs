@@ -17,6 +17,7 @@ for(const engine of [chromium,webkit]){
  await p.clock.setFixedTime(new Date(next+'T12:00Z'));await home();
  const task=await p.evaluate(({day,id})=>window.__luxStore.getState().dailyLog[day].tasks.find(t=>t.id===id),{day,id});
  assert.ok(task,id);
+ const dailyBefore=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done===true]));
  await p.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).tap();
  await p.locator('#lux-recovery-date').selectOption(day);
  const row=p.locator('#lux-recovery-quests .lux-recovery-item').filter({has:p.getByText(task.title,{exact:true})}).first();
@@ -44,7 +45,7 @@ for(const engine of [chromium,webkit]){
  console.log('RECOVERY_ENTRY_PASS',engine.name(),id,p.url());
  if(id==='maths-daily'){
   const card=p.locator('article[data-question]:visible');
-  const before=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done]));
+  const before=dailyBefore;
   const seen=new Set();
   for(let i=0;i<15;i++){
    await card.waitFor();const q=await card.getAttribute('data-question'),key=await card.getAttribute('data-correct');
@@ -57,18 +58,39 @@ for(const engine of [chromium,webkit]){
   }
   await p.getByText(/Recovery completed/).first().waitFor();
   await home();
-  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done])}},{day,id});
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done===true])}},{day,id});
   assert.equal(final.task.done,true);assert.deepEqual(final.daily,before);
   console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
  }
  if(id.endsWith('-vocab')){
-  console.log('VOCAB_UI_DIAGNOSTIC',engine.name(),id,JSON.stringify(await p.evaluate(()=>({html:document.querySelector('.lux-practice-view')?.outerHTML.slice(0,9000),options:document.querySelector('#daily-options')?.outerHTML,plans:JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1')||'{}')}))));
+  const subject=id.split('-')[0];
+  const plan=await p.evaluate(({day,subject})=>JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1'))[day+'|'+subject],{day,subject});
+  assert.equal(plan.items.length,35);
+  const bank=await p.evaluate(async topics=>(await Promise.all(topics.map(async t=>(await (await fetch('/content/topics/'+t+'.json')).json()).questions))).flat(),[...new Set(plan.items.map(q=>q.topicId))]);
+  const answers=new Map(bank.map(q=>[q.id,q]));
+  const item=p.locator('.lux-practice-view [data-slot-id]').first(),seen=new Set();
+  for(let i=0;i<35;i++){
+   await item.waitFor();
+   const qid=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),q=answers.get(qid);
+   assert.ok(slot&&!seen.has(slot));seen.add(slot);
+   const a=q?.answer?.accepted?.[0];assert.ok(typeof a==='string'&&a.length,'missing bank answer '+qid);
+   await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
+   if(q.format==='mc_single')await item.getByRole('button',{name:a,exact:true}).tap();
+   else{await item.locator('textarea').fill(a);await item.getByRole('button',{name:'Check answer',exact:true}).tap()}
+   await p.getByText('Well done!',{exact:true}).waitFor();
+   await p.getByRole('button',{name:i===34?'View result':'Continue',exact:true}).tap();
+   if(i===2)await p.reload({waitUntil:'networkidle'});
+  }
+  await home();
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done===true])}},{day,id});
+  assert.equal(final.task.progress,30);assert.equal(final.task.done,true);assert.deepEqual(final.daily,dailyBefore);
+  console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
  }
  if(['y8-standard-a','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(id)){
   const bank=await p.evaluate(async topic=>(await (await fetch('/content/topics/'+topic+'.json')).json()).questions,task.assignedTopic);
   const answers=new Map(bank.map(q=>[q.id,q]));
   const item=p.locator('.lux-practice-view [data-slot-id]').first();
-  const before=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done]));
+  const before=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done===true]));
   const seen=new Set();
   for(let i=0;i<task.target+5;i++){
    await item.waitFor();
@@ -83,7 +105,7 @@ for(const engine of [chromium,webkit]){
    if(i===2)await p.reload({waitUntil:'networkidle'});
   }
   await home();
-  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done])}},{day,id});
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done===true])}},{day,id});
   assert.equal(final.task.progress,task.target);assert.equal(final.task.done,true);assert.deepEqual(final.daily,before);
   console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
  }
