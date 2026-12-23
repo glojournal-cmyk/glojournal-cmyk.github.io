@@ -35,6 +35,9 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
   (async()=>{
    try{
     // Rehydrate durable first marks before deciding which allocated item is next.
+    // Read-only review receipts can load alongside the durable answer journal.
+    // Wrap rejection immediately; only rubric questions require these receipts.
+    const reviewRead=vocab?null:Promise.resolve().then(()=>readPendingRecoveryReviews()).then(value=>({value}),error=>({error}));
     const archived=await readMarkedAnswers();if(!alive)return;
     const live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archived);
     const pinnedHistory=reconcilePinnedV3RecoveryHistory({state:{...live,formalAttemptLog:journal},today:today(),storage:localStorage});
@@ -69,7 +72,9 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     const questions=[...base.filter(q=>!scoped.has(q.id)),...approved];
     if(!Array.isArray(questions))throw Error('bank unavailable');
     if(questions.some(q=>q.answer?.reviewRule)){
-    const pending=await readPendingRecoveryReviews();if(!alive)return;
+    const review=await reviewRead;if(!alive)return;
+    if(review.error)throw review.error;
+    const pending=review.value;
     setPendingReviews(pending.filter(r=>r.recoveryFor===date&&r.dailyTaskId===taskId&&r.subject===subject));
    }
    setBank(questions);
