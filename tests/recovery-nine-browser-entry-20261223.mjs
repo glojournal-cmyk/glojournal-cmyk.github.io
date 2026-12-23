@@ -42,6 +42,29 @@ for(const engine of [chromium,webkit]){
  for(const letter of ['A','B','C','D','E','F'])await p.getByText(letter,{exact:true}).first().waitFor();
  }else await p.locator('.lux-practice-view [data-question-id], #daily-options button, [data-slot-id]').first().waitFor();
  console.log('RECOVERY_ENTRY_PASS',engine.name(),id,p.url());
+ if(['y8-standard-a','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(id)){
+  const bank=await p.evaluate(async topic=>(await (await fetch('/content/topics/'+topic+'.json')).json()).questions,task.assignedTopic);
+  const answers=new Map(bank.map(q=>[q.id,q]));
+  const item=p.locator('.lux-practice-view [data-slot-id]').first();
+  const before=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done]));
+  const seen=new Set();
+  for(let i=0;i<task.target+5;i++){
+   await item.waitFor();
+   const qid=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),q=answers.get(qid);
+   assert.ok(slot&&!seen.has(slot),'missing or repeated slot '+slot);seen.add(slot);
+   const answer=q?.answer?.accepted?.[0];assert.ok(typeof answer==='string'&&answer.length,'missing bank answer '+qid);
+   await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
+   if(q.format==='mc_single')await item.getByRole('button',{name:answer,exact:true}).tap();
+   else{await item.locator('textarea').fill(answer);await item.getByRole('button',{name:'Check answer',exact:true}).tap()}
+   await p.getByText('Well done!',{exact:true}).waitFor();
+   await p.getByRole('button',{name:i===task.target+4?'View result':'Continue',exact:true}).tap();
+   if(i===2)await p.reload({waitUntil:'networkidle'});
+  }
+  await home();
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done])}},{day,id});
+  assert.equal(final.task.progress,task.target);assert.equal(final.task.done,true);assert.deepEqual(final.daily,before);
+  console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
+ }
  }catch(e){failures.push(engine.name()+' '+id+': '+e.message);console.error('RECOVERY_ENTRY_FAIL',engine.name(),id,(await p.locator('body').innerText().catch(()=>'' )).slice(0,3000))}
  finally{await context.close()}
  }
