@@ -1,7 +1,7 @@
 name: Isolated Recovery QA
 on:
   push:
-    branches: [fix/recovery-loader-retry-20261223]
+    branches: [fix/recovery-loader-retry-20261223, qa/recovery-matching-integrated-20261223]
 permissions:
   contents: read
 jobs:
