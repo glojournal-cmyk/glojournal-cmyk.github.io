@@ -24,7 +24,7 @@ export async function submitPinnedV3Recovery({store,storage,date,today,taskId,su
  const versioned=originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1||originalTask?.approvedLanguageSlotVersion===1;
  if((versioned||slotId!==undefined)&&slotId!==(q.slotId||q.id))return fail('not-next-approved-slot');
  const input={state,storage,date,today,taskId};
- return submitRecovery({store,input,q,answer,now,createdAt:scoreRecovery(input).record?.createdAt,taskId,subject,
+ return submitRecovery({store,input,q,answer,now,createdAt:session.createdAt,taskId,subject,
   scope:{slotId:q.slotId||q.id,year:session.year,topicId:session.topicId,mode:session.mode},
   markQuestion,saveFirstAnswer,mergeEvidence,score:scoreRecovery,reconcile:reconcileRecovery});
 }
