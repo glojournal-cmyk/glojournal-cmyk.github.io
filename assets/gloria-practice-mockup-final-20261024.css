@@ -1334,3 +1334,7 @@ html.lux-daily-ux-ready .lux-practice-view [data-question-id][data-question-form
 html.lux-daily-ux-ready .lux-practice-view [data-question-id][data-question-format="matching"] .grid.gap-3 > div.space-y-2 > button.bg-navy{background:#183c59!important;color:#fff7e8!important;-webkit-text-fill-color:#fff7e8!important;outline:2px solid #e2b268!important;}
 html.lux-daily-ux-ready .lux-practice-view [data-question-id][data-question-format="matching"] .grid.gap-3 > div.space-y-2 > button>span{color:inherit!important;-webkit-text-fill-color:inherit!important;opacity:1!important;}
 html.lux-daily-ux-ready .lux-practice-view [data-question-id][data-question-format="matching"] .grid.gap-3 > div.space-y-2 > button:disabled{background:#dce3e8!important;color:#34465a!important;-webkit-text-fill-color:#34465a!important;cursor:default;}
+
+/* Keep matching prompt readable even when lexical cue styling is applied. */
+html.lux-daily-ux-ready:has(.lux-practice-view [data-question-id]) .lux-practice-view [data-question-id][data-question-format="matching"] [data-lux-question-card] > [data-lux-prompt][data-lux-prompt]{order:1!important;color:#fff0cd!important;-webkit-text-fill-color:#fff0cd!important;opacity:1!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+html.lux-daily-ux-ready:has(.lux-practice-view [data-question-id]) .lux-practice-view [data-question-id][data-question-format="matching"] [data-lux-prompt][data-lux-prompt]::before{content:none!important;display:none!important;}
