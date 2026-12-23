@@ -205,7 +205,8 @@ export function startLocalProtection(){
  window.addEventListener("scholar:pet-changed",schedule);
  window.addEventListener("scholar:pet-care-changed",schedule);
  window.addEventListener("pageshow",attach);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();else if(dirty)void run()});
+ // Backgrounding must also capture writes that did not emit a store event.
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();else {dirty=true;void run()}});
  // Periodic fallback covers writes that do not emit a store event.
  setInterval(()=>{if(!document.hidden)schedule()},120000);
  attach();
