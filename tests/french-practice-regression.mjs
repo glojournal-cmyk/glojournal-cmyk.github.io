@@ -1,3 +1,4 @@
+import { reviewedMark, reviewedBiologyPointMark } from '../assets/reviewed-marking.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ const read=p=>process.env.REGRESSION_BASELINE==='1' ? execFileSync('git',['show'
 const quiz=read('assets/quiz-session-rWAnuDVj.js');
 const practice=read('assets/study._subject.practise-y8fix-20260920.js');
 const norm=(value)=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ']/g,'').replace(/\s+/g,' ').trim();
-const context=vm.createContext({d:norm,a:norm,x:s=>s.normalize('NFC').trim().replace(/\s+/g,' ')});
+const context=vm.createContext({reviewedMark,reviewedBiologyPointMark,d:norm,a:norm,x:s=>s.normalize('NFC').trim().replace(/\s+/g,' ')});
 vm.runInContext(quiz.slice(quiz.indexOf('function A(e)'),quiz.indexOf('function re(e)')),context);
 const mark=(q,value)=>context.B(q,value,'french');
 const numbers=JSON.parse(read('content/topics/fr-y8-s24-numbers-and-age.json')).questions;
@@ -61,7 +62,7 @@ function flatten(node,out=[]){if(node==null||node===false)return out;if(Array.is
 function textOf(node){return flatten(node).filter(n=>typeof n==='string'||typeof n==='number').join('');}
 function button(tree,label){const node=flatten(tree).find(n=>n?.props?.children===label&&typeof n.props.onClick==='function');assert.ok(node,`button ${label}`);return node;}
 const empty=()=>{};
-function env(state,runner){const store=selector=>selector(state);store.getState=()=>state;return {recoveryDate,recoveryTask,legacyRecoveryMatches,recoveryReplay,RecoveryProgress:()=>null,o:store,w:runner.api,T:{jsx,jsxs:jsx},C:'Card',S:'Button',l:'Input',i:'Progress',r:'Link',ne:'Audio',s:a=>[...a],y:a=>[...a],m:()=>({}),v:q=>q.feedback,_:q=>q,ee:empty,h:empty,te:empty,u:empty,b:empty,E:empty,dayKey:()=> '2026-09-18',URL,URLSearchParams,location:{href:'https://glojournal-cmyk.github.io/study/french/practise/',search:'',pathname:'/study/french/practise/'},window:{dispatchEvent:empty,addEventListener:empty,removeEventListener:empty,location:{href:'https://glojournal-cmyk.github.io/study/french/practise/',search:'',pathname:'/study/french/practise/'}},CustomEvent:class{},Event:class{},LuxPracticeDrafts:{key:()=>'draft',read:()=>null,save:()=>true,clear:()=>true},LuxJourney:{day:()=>'2026-09-18',completion:()=>null},questionReason:()=>'',DailyNext:()=>null,SessionResult:()=>null,ReviewProgress:()=>null,sessionGains:()=>({}),ProgressSummary:()=>null,buildCorrection:()=>null,selectTransferQuestion:()=>null,captureReviewHistory:(items,state,saved)=>saved||Object.fromEntries(Object.entries({...state.reviews,...state.spellingDue}).filter(([id])=>new Set(items.map(q=>q.id)).has(id)))};}
+function env(state,runner){const store=selector=>selector(state);store.getState=()=>state;return {recoveryDate,recoveryTask,legacyRecoveryMatches,recoveryReplay,RecoveryProgress:()=>null,o:store,w:runner.api,T:{jsx,jsxs:jsx},C:'Card',S:'Button',l:'Input',i:'Progress',r:'Link',ne:'Audio',s:a=>[...a],y:a=>[...a],m:()=>({}),v:q=>q.feedback,_:q=>q,ee:empty,h:empty,te:empty,u:empty,b:empty,E:empty,dayKey:()=> '2026-09-18',URL,URLSearchParams,location:{href:'https://glojournal-cmyk.github.io/study/french/practise/',search:'',pathname:'/study/french/practise/'},window:{dispatchEvent:empty,addEventListener:empty,removeEventListener:empty,location:{href:'https://glojournal-cmyk.github.io/study/french/practise/',search:'',pathname:'/study/french/practise/'}},CustomEvent:class{},Event:class{},LuxPracticeDrafts:{isReady:()=>true,key:()=>'draft',read:()=>null,save:()=>true,clear:()=>true},LuxJourney:{day:()=>'2026-09-18',completion:()=>null},questionReason:()=>'',DailyNext:()=>null,SessionResult:()=>null,ReviewProgress:()=>null,sessionGains:()=>({}),ProgressSummary:()=>null,buildCorrection:()=>null,selectTransferQuestion:()=>null,captureReviewHistory:(items,state,saved)=>saved||Object.fromEntries(Object.entries({...state.reviews,...state.spellingDue}).filter(([id])=>new Set(items.map(q=>q.id)).has(id)))};}
 // The visible question body is separate from its task label. Feedback may also
 // repeat prompt words, so inspect the question paragraph and recorded ID directly.
 function questionBody(tree){return flatten(tree).find(n=>n?.type==='p'&&n.props.className?.includes('leading-snug'))?.props.children;}
