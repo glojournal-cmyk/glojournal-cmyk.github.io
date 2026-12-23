@@ -1,3 +1,4 @@
+import {datesFor,london} from '../assets/recovery-policy.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ const start=code.indexOf('  const todayStatus =');
 const end=code.indexOf('  function nativePanel(',start);
 assert.ok(start>0 && end>start,'record helpers must be present in the actual RPG UI');
 const scope=vm.createContext({
-  dailyHistorySummary,
+  dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-19T12:00:00Z')} },
   number:v=>Math.max(0,Number(v)||0),
   dayBefore:n=>['2026-10-19','2026-10-18','2026-10-17'][n]||''
 });
@@ -18,7 +19,7 @@ const {todayStatus,recoveryCount}=scope.q;
 // The modern iPad fixture is 29 October, while the older recovery fixtures
 // above intentionally exercise the 17/18 October legacy plan.
 const modernScope=vm.createContext({
-  dailyHistorySummary,
+  dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-30T12:00:00Z')} },
   number:v=>Math.max(0,Number(v)||0),
   dayBefore:n=>['2026-10-30','2026-10-29','2026-10-28'][n]||''
 });
@@ -47,8 +48,8 @@ test('historical 10/10 stays done and a 9/10 day stays partial',()=>{
   assert.equal(todayStatus(state,'2026-10-18'),'partial');
   assert.equal(todayStatus(state,'2026-10-19'),'');
 });
-test('Recovery badge is informational; original 48h engine remains authoritative',()=>{
-  assert.equal(recoveryCount(state),1);
+test('Recovery badge is informational; 72h engine remains authoritative',()=>{
+  assert.equal(recoveryCount(state),2);
   assert.match(code,/nativePanel\('recovery'\)/);
   assert.match(code,/getElementById\('lux-recovery-quests'\)/);
   assert.doesNotMatch(code,/\b(?:localStorage|sessionStorage)\.setItem\s*\(/);
