@@ -1,0 +1,43 @@
+name: Recovery real app browser
+on:
+  push:
+    branches: [qa/recovery-only-release-20261223]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser tools outside application dependencies
+        run: |
+          mkdir -p /tmp/recovery-browser
+          npm install --prefix /tmp/recovery-browser --no-save --no-package-lock playwright@1.56.1
+          mkdir -p node_modules
+          ln -sfn /tmp/recovery-browser/node_modules/playwright node_modules/playwright
+          /tmp/recovery-browser/node_modules/.bin/playwright install --list
+      - name: Run actual app Recovery answering and persistence
+        run: |
+          python3 -m http.server 8777 --bind 127.0.0.1 > /tmp/recovery-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8777/ -o /dev/null && break; sleep 1; done
+          QA_BASE_URL=http://127.0.0.1:8777 node tests/standard-b-recovery-browser-20261216.mjs
+
+      - name: Languages Standard Recovery answering and saved credit
+        run: node tests/v3-languages-player-browser-20261212.mjs
+
+      - name: Nine remaining Recovery entry checks
+        run: |
+          python3 -m http.server 8777 --bind 127.0.0.1 >/tmp/recovery-nine.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8777/ -o /dev/null && break; sleep 1; done
+          node tests/recovery-nine-browser-entry-20261223.mjs

@@ -1,4 +1,5 @@
 import * as recoveryClock from './recovery-policy.js';
+import {year8SupplyGroups} from './year8-question-supply-manifest-20261111.js';
 // Shared reservation boundary for both V3 academic practice ledgers.
 // Plans from overlapping recovery dates must not reserve the same
 // approved question or concept, even before any answer has been marked.
@@ -265,7 +266,7 @@ export function reservedFamilies(tasks,items=[]){
 // An unopened Recovery has no reservation. When creating a real allocation,
 // keep enough free approved families for any already-issued adaptive Daily
 // on that topic. Explicit pins and saved drafts are protected separately.
-export function preservesDailyCapacity({state,today,topic,available,items,dailyDrafts=[]}){
+export function preservesDailyCapacity({state,today,topic,available,items,dailyDrafts=[],reservedItems=[]}){
  const adaptive=(state.daily||[]).filter(t=>t.planDate===today&&t.dailyV3&&
   t.assignedTopic===topic.topicId&&t.assignedSubject===topic.subject&&Number(t.assignedYear)===Number(topic.year)&&
   !t.done&&!t.supplyBlocked&&!t.approvedQuestionIds?.length&&!t.approvedSlots?.length);
@@ -275,5 +276,18 @@ export function preservesDailyCapacity({state,today,topic,available,items,dailyD
   .map(q=>canonical.get(q.id.split('@')[0])).filter(Boolean));
  const needed=Math.max(0,adaptive.reduce((sum,t)=>sum+Math.max(0,Number(t.target)-Number(t.progress||0)),0)-savedFamilies.size);
  const selected=new Set(items.map(q=>q.conceptId));
+ // Daily supply is independently certified; Recovery approval is a narrower
+ // permission. Count Daily families by question identity, not Recovery whitelist.
+ if(topic.topicId==='phys-y8-energy-stores-transfers'&&topic.subject==='physics'&&Number(topic.year)===8){
+  const groups=year8SupplyGroups[topic.topicId]?.[1]||[];
+  const recoveryIds=new Set(items.map(q=>q.questionId));
+  const selectedIds=new Set(topic.concepts.filter(g=>selected.has(g.conceptId)).flatMap(g=>g.ids));
+  const pinned=reservedFamilies(state.daily||[],reservedItems);
+  const heldConceptIds=new Set(topic.concepts.filter(g=>pinned.reservedConcepts.has(g.conceptId)).flatMap(g=>g.ids));
+  const attemptedIds=new Set((state.formalAttemptLog||[]).filter(a=>a.day===today&&a.formal===true&&!a.repair&&!a.recoveryFor&&a.questionId).map(a=>a.questionId.split('@')[0]));
+  const draftIds=new Set(dailyDrafts.map(q=>q.id.split('@')[0]));
+  const free=groups.filter(g=>!g.some(id=>recoveryIds.has(id)||selectedIds.has(id)||pinned.reservedIds.has(id)||heldConceptIds.has(id)||draftIds.has(id)||attemptedIds.has(id)));
+  return free.length>=needed;
+ }
  return available.filter(q=>!selected.has(q.conceptId)).length>=needed;
 }

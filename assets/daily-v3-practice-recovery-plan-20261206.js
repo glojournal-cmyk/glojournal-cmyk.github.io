@@ -45,7 +45,11 @@ export function planV3PracticeRecovery(input={}){
  if(proof.originalSlotVersion!==1&&firstCorrect.size<proof.originalCorrect)return fail('historical-concept-mismatch');
  const otherTasks=[...(state.daily||[]),...state.dailyLog[date].tasks.filter(t=>t.id!==taskId),
   ...Object.entries(state.dailyLog||{}).filter(([d])=>d!==date&&d>=date&&d<=today).flatMap(([,r])=>Array.isArray(r?.tasks)?r.tasks:[])];
- const {reservedIds,reservedConcepts}=reservedFamilies(otherTasks,reservedItems);
+ // Parent-authorised outage recovery: reuse historical Daily pins as
+ // separate Recovery presentations, but retain active Daily and Recovery locks.
+ const reuseHistorical=['y8-standard-a','weakness-review','due-review'].includes(taskId)&&
+ ['phys-y8-energy-stores-transfers','bio-y8-balanced-diet','la-y8-stage-1-vocabulary'].includes(topic.topicId);
+ const {reservedIds,reservedConcepts}=reservedFamilies(reuseHistorical?(state.daily||[]):otherTasks,reservedItems);
  const used=topic.concepts.filter(g=>own.has(g.conceptId)||blocked.has(g.conceptId)||reservedConcepts.has(g.conceptId)||g.ids.some(id=>reservedIds.has(id)));
  const usedConcepts=new Set(used.map(g=>g.conceptId));
  const missing=Number(task.target)-proof.originalCorrect;
@@ -61,11 +65,20 @@ export function planV3PracticeRecovery(input={}){
  if(topic.recognitionOnly&&supply.length<required)
   return {...fail('insufficient-approved-concepts'),available:supply.length,required,remainingCredit:missing,
     excluded:topic.concepts.filter(g=>usedConcepts.has(g.conceptId)).map(g=>g.ids[0])};
- const slots=allocateApprovedSlots(supply,required,{distinct:topic.recognitionOnly});
+ // Keep the full Daily capacity guard, but try smaller Recovery pools when
+ // the initial distinct-first allocation would consume today's capacity.
+ let slots=allocateApprovedSlots(supply,required,{distinct:topic.recognitionOnly});
+ const available=candidates.filter(q=>!usedConcepts.has(q.conceptId));
+ if(slots&&!topic.recognitionOnly&&!preservesDailyCapacity({state,today,topic,available,items:slots,dailyDrafts,reservedItems})){
+  const ranked=[...supply].sort((a,b)=>Number(!usedConcepts.has(a.conceptId))-Number(!usedConcepts.has(b.conceptId))||a.attempts-b.attempts||a.questionId.localeCompare(b.questionId));
+  for(let n=Math.min(ranked.length,required);n>=1;n--){
+   const trial=allocateApprovedSlots(ranked.slice(0,n),required);
+   if(trial&&preservesDailyCapacity({state,today,topic,available,items:trial,dailyDrafts,reservedItems})){slots=trial;break;}
+  }
+ }
  if(!slots)return fail('insufficient-approved-concepts');
  const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated||usedConcepts.has(g.conceptId),presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
- const available=candidates.filter(q=>!usedConcepts.has(q.conceptId));
- if(!preservesDailyCapacity({state,today,topic,available,items,dailyDrafts}))return fail('daily-assignment-capacity-held');
+ if(!preservesDailyCapacity({state,today,topic,available,items,dailyDrafts,reservedItems}))return fail('daily-assignment-capacity-held');
  return {eligible:true,reason:slots.some(g=>g.repeated)?'approved-repetition':'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
   target:Number(task.target),originalCorrect:proof.originalCorrect,remainingCredit:missing,extraItems:requiredExtras(date),items,
   ...(proof.originalSlotVersion===1?{originalSlotVersion:1,originalAssignmentSignature:proof.originalAssignmentSignature}:{}),originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};

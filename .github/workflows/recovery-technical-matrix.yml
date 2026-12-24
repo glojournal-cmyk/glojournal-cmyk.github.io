@@ -1,0 +1,17 @@
+name: Recovery technical matrix
+on:
+  push:
+    branches: [qa/recovery-only-release-20261223]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recovery allocation, credit, persistence and route regression
+        run: node --test tests/daily-v3-recovery-coverage-matrix-20261206.test.mjs tests/rpg-home-record-recovery.test.mjs tests/recovery-rpg-on-demand-20261024.test.mjs

@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+const base=process.env.QA_BASE_URL||'http://127.0.0.1:8777';
+assert.equal(new URL(base).hostname,'127.0.0.1');
+const day='2026-12-22', next='2026-12-23';
+const ids=['french-vocab','latin-vocab','y8-standard-a','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light','maths-daily'];
+let failures=[];
+for(const engine of [chromium,webkit]){
+ const browser=await engine.launch();
+ try{
+ for(const id of ids){
+ const context=await browser.newContext({hasTouch:true,timezoneId:'Europe/London',serviceWorkers:'block'});
+ const p=await context.newPage();p.setDefaultTimeout(30000);
+ try{
+ const home=async()=>{await p.goto(base,{waitUntil:'networkidle'});await p.locator('[data-daily-quest]').nth(10).waitFor()};
+ await p.clock.setFixedTime(new Date(day+'T12:00Z'));await home();
+ await p.clock.setFixedTime(new Date(next+'T12:00Z'));await home();
+ const task=await p.evaluate(({day,id})=>window.__luxStore.getState().dailyLog[day].tasks.find(t=>t.id===id),{day,id});
+ assert.ok(task,id);
+ const dailyBefore=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done===true]));
+ await p.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).tap();
+ await p.locator('#lux-recovery-date').selectOption(day);
+ const row=p.locator('#lux-recovery-quests .lux-recovery-item').filter({has:p.getByText(task.title,{exact:true})}).first();
+ await row.waitFor();
+ if(['y8-standard-a','weakness-review','due-review'].includes(id)){
+  const diagnostic=await p.evaluate(async ({day,next,id})=>{
+   const {planV3PracticeRecovery}=await import('/assets/daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001');
+   const state=window.__luxStore.getState();
+   const plan=planV3PracticeRecovery({state,date:day,today:next,taskId:id,storage:localStorage});
+   return {reason:plan.reason,eligible:plan.eligible,task:state.dailyLog[day].tasks.find(t=>t.id===id),today:state.daily.map(t=>({id:t.id,topic:t.assignedTopic,target:t.target,pins:t.approvedQuestionIds?.length,slots:t.approvedSlots?.length}))};
+  },{day,next,id});
+  console.log('RECOVERY_ALLOCATION_DIAGNOSTIC',engine.name(),id,JSON.stringify(diagnostic));
+ }
+ if(id.endsWith('-vocab')||id==='maths-daily'){
+ await row.getByRole('button',{name:/Prepare or continue/}).tap();
+ }else{
+ await row.getByRole('button',{name:'Prepare fixed Recovery'}).tap();
+ await row.getByRole('link',{name:/^Continue/}).first().tap();
+ }
+ await p.waitForURL(u=>u.pathname!=='/'&&u.search.length>0);
+ if(id==='maths-daily'){
+ await p.getByText('Original unanswered question',{exact:true}).waitFor();
+ for(const letter of ['A','B','C','D','E','F'])await p.getByText(letter,{exact:true}).first().waitFor();
+ }else await p.locator('.lux-practice-view [data-question-id], #daily-options button, [data-slot-id]').first().waitFor();
+ console.log('RECOVERY_ENTRY_PASS',engine.name(),id,p.url());
+ if(id==='maths-daily'){
+  const card=p.locator('article[data-question]:visible');
+  const before=dailyBefore;
+  const seen=new Set();
+  for(let i=0;i<15;i++){
+   await card.waitFor();const q=await card.getAttribute('data-question'),key=await card.getAttribute('data-correct');
+   assert.ok(q&&!seen.has(q));seen.add(q);assert.match(key,/^[A-F]$/);
+   await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
+   await card.locator('button[data-choice="'+key+'"]').tap();
+   await card.getByText('Correct. First answer saved.',{exact:true}).waitFor();
+   await p.locator('#next').tap();
+   if(i===2)await p.reload({waitUntil:'networkidle'});
+  }
+  await p.getByText(/Recovery completed/).first().waitFor();
+  await home();
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done===true])}},{day,id});
+  assert.equal(final.task.done,true);assert.deepEqual(final.daily,before);
+  console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
+ }
+ if(id.endsWith('-vocab')){
+  const subject=id.split('-')[0];
+  const plan=await p.evaluate(({day,subject})=>JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1'))[day+'|'+subject],{day,subject});
+  assert.equal(plan.items.length,35);
+  const bank=await p.evaluate(async ({subject,day})=>{
+   const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js?runtime=3d252bedc0210001');
+   return await loadV3VocabRecoveryPool(subject,day);
+  },{subject,day:next});
+  const answers=new Map(bank.map(row=>[row.question.id,row.question]));
+  const item=p.locator('.lux-practice-view [data-slot-id]').first(),seen=new Set();
+  for(let i=0;i<35;i++){
+   await item.waitFor();
+   const qid=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),q=answers.get(qid);
+   assert.ok(slot&&!seen.has(slot));seen.add(slot);
+   const a=q?.answer?.accepted?.[0];assert.ok(typeof a==='string'&&a.length,'missing bank answer '+qid);
+   await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
+   if(q.format==='mc_single')await item.getByRole('button',{name:a,exact:true}).tap();
+   else{await item.locator('textarea').fill(a);await item.getByRole('button',{name:'Check answer',exact:true}).tap()}
+   await p.getByText('Well done!',{exact:true}).waitFor();
+   await p.getByRole('button',{name:i===34?'View result':'Continue',exact:true}).tap();
+   if(i===2)await p.reload({waitUntil:'networkidle'});
+  }
+  await home();
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done===true])}},{day,id});
+  assert.equal(final.task.progress,30);assert.equal(final.task.done,true);assert.deepEqual(final.daily,dailyBefore);
+  console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
+ }
+ if(['y8-standard-a','y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light'].includes(id)){
+  const bank=await p.evaluate(async topic=>(await (await fetch('/content/topics/'+topic+'.json')).json()).questions,task.assignedTopic);
+  const answers=new Map(bank.map(q=>[q.id,q]));
+  const item=p.locator('.lux-practice-view [data-slot-id]').first();
+  const before=await p.evaluate(()=>window.__luxStore.getState().daily.map(t=>[t.id,t.progress,t.done===true]));
+  const seen=new Set();
+  for(let i=0;i<task.target+5;i++){
+   await item.waitFor();
+   const qid=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),q=answers.get(qid);
+   assert.ok(slot&&!seen.has(slot),'missing or repeated slot '+slot);seen.add(slot);
+   const answer=q?.answer?.accepted?.[0];assert.ok(typeof answer==='string'&&answer.length,'missing bank answer '+qid);
+   await p.clock.setFixedTime(new Date(Date.parse(next+'T12:00Z')+(i+1)*60000));
+   if(q.format==='mc_single')await item.getByRole('button',{name:answer,exact:true}).tap();
+   else{await item.locator('textarea').fill(answer);await item.getByRole('button',{name:'Check answer',exact:true}).tap()}
+   await p.getByText('Well done!',{exact:true}).waitFor();
+   await p.getByRole('button',{name:i===task.target+4?'View result':'Continue',exact:true}).tap();
+   if(i===2)await p.reload({waitUntil:'networkidle'});
+  }
+  await home();
+  const final=await p.evaluate(({day,id})=>{const s=window.__luxStore.getState();return {task:s.dailyLog[day].tasks.find(t=>t.id===id),daily:s.daily.map(t=>[t.id,t.progress,t.done===true])}},{day,id});
+  assert.equal(final.task.progress,task.target);assert.equal(final.task.done,true);assert.deepEqual(final.daily,before);
+  console.log('RECOVERY_COMPLETION_PASS',engine.name(),id,seen.size);
+ }
+ }catch(e){failures.push(engine.name()+' '+id+': '+e.message);console.error('RECOVERY_ENTRY_FAIL',engine.name(),id,(await p.locator('body').innerText().catch(()=>'' )).slice(0,3000))}
+ finally{await context.close()}
+ }
+ }finally{await browser.close()}
+}
+assert.deepEqual(failures,[]);
