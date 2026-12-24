@@ -1,0 +1,119 @@
+{
+  "status": "literal-import-audit",
+  "results": [
+    {
+      "path": "/assets/daily-v3-pinned-recovery-plan-20261206.js",
+      "sha": "100d2957b6fc5a6ae05503c2907b2fa79d034252",
+      "refs": [
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./academic-registry.js?runtime=3d252bedc0210001",
+        "./science-standard-b-release-20261206.js",
+        "./daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001",
+        "./approved-repetition-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-pinned-recovery-route-20261206.js",
+      "sha": "f6ec0195a23f76567fc79b870de6e47e42ce9d54",
+      "refs": [
+        "./recovery-review-receipt.js",
+        "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-practice-recovery-ledger-20261206.js",
+      "sha": "de6462517c0079aa8f028cf572139bf685485a87",
+      "refs": [
+        "./academic-registry.js?runtime=3d252bedc0210001",
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001",
+        "./approved-repetition-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001",
+        "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-practice-recovery-plan-20261206.js",
+      "sha": "3ed1eab21ec9060b7e84b443181d306fd0b77269",
+      "refs": [
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001",
+        "./approved-repetition-20261206.js?runtime=3d252bedc0210001",
+        "./academic-registry.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-recovery-backup-20261206.js",
+      "sha": "e7903f7859444792b3139b222f101c0d6f108da1",
+      "refs": [
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-unopened-replacement-20261207.js",
+      "sha": "73eeb2eb40e2effead358b09426dae10d4e3bc02",
+      "refs": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./daily-tasks-v3-20261122.js?runtime=3d252bedc0210001",
+        "./daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-vocab-recovery-ledger-20261206.js",
+      "sha": "cc7bca5ca9c5220fa39860ec170e833986e82289",
+      "refs": [
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-vocab-recovery-pool-20261206.js",
+      "sha": "c5fe3fbe11ea8875b53d0978dcc51b53c7cbe999",
+      "refs": [
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./vocabulary-bank-read.js",
+        "./daily-vocab-20261003.js?runtime=3d252bedc0210001",
+        "./daily-vocab-y9-20261021.js",
+        "./french-y9-practice-vocab.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-vocab-recovery-submit-20261206.js",
+      "sha": "a406bd2fc2603419ce372b9a333de91a2925563c",
+      "refs": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-vocab-total-20261020.js",
+      "sha": "658f4bd96029039ef779277387e42b0c00ead5df",
+      "refs": []
+    },
+    {
+      "path": "/assets/dist-BvKyFzPZ.js",
+      "sha": "8fd0fe3fce0966f20bf72ff77ce9aef8c479324c",
+      "refs": [
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/durable-study-evidence-20261018.js",
+      "sha": "82fc51d9824f836a052c55ddf4985f2aabed70c8",
+      "refs": [
+        "./recovery-review-receipt.js",
+        "./recovery-policy.js",
+        "./recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001"
+      ]
+    }
+  ]
+}
