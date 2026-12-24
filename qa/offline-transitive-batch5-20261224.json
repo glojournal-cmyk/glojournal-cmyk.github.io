@@ -1,0 +1,97 @@
+{
+  "status": "literal-import-audit",
+  "results": [
+    {
+      "path": "/assets/today-record-sync-20261024.js",
+      "sha": "74f4d3db6aae3b5b3efc31e7b6e653ecd6a0b32d",
+      "refs": []
+    },
+    {
+      "path": "/assets/v3-french-separate-reassessment-20261213.js",
+      "sha": "fc682b5fffb689c66f34ce66dda91f609021a16e",
+      "refs": [
+        "./recovery-policy.js",
+        "./daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/v3-quick-rules-archive-proof-20261213.js",
+      "sha": "6151a730ff1b4293796b7051e05b4a4611866d79",
+      "refs": [
+        "./daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/v3-uncredited-evidence-hold-review-20261213.js",
+      "sha": "96c9ff5064a4a727a21f06de3ff791d1f55d2796",
+      "refs": [
+        "./daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/v3-vocab-recovery-archive-proof-20261213.js",
+      "sha": "940f0921fb9407288a8eb4b990ecbabfafaed3b6",
+      "refs": [
+        "./daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/weekly-evidence-20261004.js",
+      "sha": "97e8f77efb202ab2c821c4dc94ff6e8cb997f61f",
+      "refs": []
+    },
+    {
+      "path": "/assets/year8-daily-v2-20261018.js",
+      "sha": "c39c6422ccfca53c61259ffa74e4c9e4ab0231cd",
+      "refs": [
+        "./daily-curriculum-20261004.js",
+        "./mastery-v2-20261018.js",
+        "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=3d252bedc0210001",
+        "./daily-dated-assignment-evidence-20261103.js",
+        "./latin-daily-capacity-20261107.js",
+        "./year8-mastery-source-capacity-20261103.js",
+        "./question-supply-preflight-20261111.js?runtime=3d252bedc0210001",
+        "./academic-registry.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/pet/home-personality-20261010.js",
+      "sha": "3105a4ae083340d49d5a5df2cee77c718515d01e",
+      "refs": [
+        "./pet-evolution-config-20261012.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/pet/pet-art-hd-20261009.js",
+      "sha": "f8c97ae9098c25a3bc5bb93fc0f60112bb2a4b98",
+      "refs": [
+        "./pet-evolution-config-20261012.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/pet/pet-care-global.js",
+      "sha": "69604e9c6fcc0a2dc3c8e67923b85a2a57fbda8a",
+      "refs": [
+        "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "/pet/pet-care-state.js?v=20261003-care1&ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/pet/pet-care-state.js",
+      "sha": "251e3b2180b1f883d5904ddea939694d5e7adcf3",
+      "refs": []
+    },
+    {
+      "path": "/pet/pet-evolution-config-20261012.js",
+      "sha": "e50d0e5fd5a99248a36ac23585cedc02d6a850bd",
+      "refs": []
+    },
+    {
+      "path": "/pet/quest-home-reaction-20261010.js",
+      "sha": "eedd93286f50fc08cfcf6d39c61af03d1fc11b76",
+      "refs": []
+    }
+  ]
+}
