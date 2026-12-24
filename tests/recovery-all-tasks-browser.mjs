@@ -565,7 +565,7 @@ async function checkDailyDraftCollision(browser,engine){
   const first=await context.newPage(),second=await context.newPage();
   const open=async page=>{
    await page.goto(origin+"/__qa_recovery_lock__");
-   await page.addScriptTag({url:origin+"/assets/practice-drafts-20261004.js"});
+   await page.addScriptTag({url:origin+"/assets/practice-drafts-20261004.js?runtime=3d252bedc0210001"});
    await page.evaluate(()=>globalThis.LuxPracticeDrafts.ready());
   };
   await Promise.all([open(first),open(second)]);
