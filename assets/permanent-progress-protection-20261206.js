@@ -193,6 +193,10 @@ export function startLocalProtection(){
    const status=await checkpointCurrent();window.__luxPermanentProtectionStatus=status;
    if(status.status!=="secured-local")dirty=true;
    window.dispatchEvent(new Event("lux:protection-status"));
+  }catch(error){
+   dirty=true;
+   window.__luxPermanentProtectionStatus={status:"checkpoint-failed",error:String(error)};
+   window.dispatchEvent(new Event("lux:protection-status"));
   }finally{
    running=false;
    const follow=backgroundFollowup; backgroundFollowup=false;
