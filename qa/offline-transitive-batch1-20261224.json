@@ -1,0 +1,101 @@
+{
+  "status": "literal-import-audit",
+  "results": [
+    {
+      "path": "/assets/backup-download-reliable-20261023.js",
+      "sha": "06347f4cc67bd77e5e749b2d75b1a88286eed185",
+      "refs": []
+    },
+    {
+      "path": "/assets/backup-import-safety-20261023.js",
+      "sha": "27660676d321f66379defb6518c877a367b6b0a9",
+      "refs": [
+        "./full-progress-backup-guard-20261023.js"
+      ]
+    },
+    {
+      "path": "/assets/backup-vault-20261011.js",
+      "sha": "8f365d2013314decb15af6dfa3808e2cf45a6417",
+      "refs": []
+    },
+    {
+      "path": "/assets/companion-goals-state-20261004.js",
+      "sha": "f39009b6d276a254820f3a2063635c6f26b22644",
+      "refs": [
+        "../pet/pet-evolution-config-20261012.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/daily-answer-replay-20261021.js",
+      "sha": "abcf281860d6f11e1ef11014703f1217aa71165c",
+      "refs": []
+    },
+    {
+      "path": "/assets/daily-completed-session-receipts-20261024.js",
+      "sha": "3d2a6e674ad5fe675cbaef84cbb9a6e69c986bb3",
+      "refs": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./daily-session-credit-20261021.js?v=20261026-bio-savefix1&modeguard=20261030-2&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/daily-curriculum-20261004.js",
+      "sha": "f08bb89eeef3b89e222f04a4e494dd5565756763",
+      "refs": [
+        "./mastery-v2-20261018.js"
+      ]
+    },
+    {
+      "path": "/assets/daily-dated-answer-reconcile-20261023.js",
+      "sha": "9970daa54ef90b569c82f3ec6b2ebc8536e2a37d",
+      "refs": []
+    },
+    {
+      "path": "/assets/daily-ledger-vault-20261023.js",
+      "sha": "2f10f931e5268a35460ffc3d75358346690bbc7c",
+      "refs": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b"
+      ]
+    },
+    {
+      "path": "/assets/daily-record-integrity-20261018.js",
+      "sha": "2cffd9d507010572c23c6baec05c9dd6029bfa28",
+      "refs": [
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/daily-tasks-v3-20261122.js",
+      "sha": "1a61a0d1528b34111e0217b43d3211076f4ee615",
+      "refs": [
+        "./v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001",
+        "./science-standard-b-release-20261206.js",
+        "./science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-standard-rotation-20261205.js",
+        "./v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001",
+        "./daily-approved-slot-route-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001",
+        "./daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001",
+        "./academic-registry.js?runtime=3d252bedc0210001",
+        "./daily-v3-approved-words.js",
+        "./math-study/higher-daily-20261125.js",
+        "./math-study/daily-v31-selector.js",
+        "./math-study/math-v311-grade-demand-gate.js"
+      ]
+    },
+    {
+      "path": "/assets/daily-v3-pinned-recovery-ledger-20261206.js",
+      "sha": "6e778de6dce328cd6ae86b488f737a84166271da",
+      "refs": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./recovery-policy.js",
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./daily-v3-pinned-recovery-plan-20261206.js?runtime=3d252bedc0210001",
+        "./academic-registry.js?runtime=3d252bedc0210001",
+        "./science-standard-b-release-20261206.js",
+        "./daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001"
+      ]
+    }
+  ]
+}
