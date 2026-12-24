@@ -69,16 +69,16 @@ export function planV3PracticeRecovery(input={}){
  // the initial distinct-first allocation would consume today's capacity.
  let slots=allocateApprovedSlots(supply,required,{distinct:topic.recognitionOnly});
  const available=candidates.filter(q=>!usedConcepts.has(q.conceptId));
- if(slots&&!topic.recognitionOnly&&!preservesDailyCapacity({state,today,topic,available,items:slots,dailyDrafts})){
+ if(slots&&!topic.recognitionOnly&&!preservesDailyCapacity({state,today,topic,available,items:slots,dailyDrafts,reservedItems})){
   const ranked=[...supply].sort((a,b)=>Number(!usedConcepts.has(a.conceptId))-Number(!usedConcepts.has(b.conceptId))||a.attempts-b.attempts||a.questionId.localeCompare(b.questionId));
   for(let n=Math.min(ranked.length,required);n>=1;n--){
    const trial=allocateApprovedSlots(ranked.slice(0,n),required);
-   if(trial&&preservesDailyCapacity({state,today,topic,available,items:trial,dailyDrafts})){slots=trial;break;}
+   if(trial&&preservesDailyCapacity({state,today,topic,available,items:trial,dailyDrafts,reservedItems})){slots=trial;break;}
   }
  }
  if(!slots)return fail('insufficient-approved-concepts');
  const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated||usedConcepts.has(g.conceptId),presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
- if(!preservesDailyCapacity({state,today,topic,available,items,dailyDrafts}))return fail('daily-assignment-capacity-held');
+ if(!preservesDailyCapacity({state,today,topic,available,items,dailyDrafts,reservedItems}))return fail('daily-assignment-capacity-held');
  return {eligible:true,reason:slots.some(g=>g.repeated)?'approved-repetition':'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
   target:Number(task.target),originalCorrect:proof.originalCorrect,remainingCredit:missing,extraItems:requiredExtras(date),items,
   ...(proof.originalSlotVersion===1?{originalSlotVersion:1,originalAssignmentSignature:proof.originalAssignmentSignature}:{}),originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};
