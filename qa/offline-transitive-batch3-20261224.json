@@ -1,0 +1,95 @@
+{
+  "status": "literal-import-audit",
+  "results": [
+    {
+      "path": "/assets/export-linked-storage-20261023.js",
+      "sha": "9a7774c880010243db95d8ade9e39683c994ea96",
+      "refs": []
+    },
+    {
+      "path": "/assets/full-progress-backup-guard-20261023.js",
+      "sha": "090f7c6f38ea6a18bc89b7a4b08e640bad95a9ab",
+      "refs": []
+    },
+    {
+      "path": "/assets/index-BLVOhKhN.core.js",
+      "sha": "43a07d19d3ce9496ffa6ffb98fce9cc5a4278d2f",
+      "refs": [
+        "./study-content-20260930.js?runtime=3d252bedc0210001",
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2",
+        "./link-bW0ClP5B.js?ux=20261013-corrections2",
+        "./not-found-i5RsCZif.js?ux=20261013-corrections2",
+        "./matchContext-D7fiU5TJ.js?ux=20261013-corrections2",
+        "./useStore-DtQQzqbU.js?ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/journey-navigation-20261004.js",
+      "sha": "fb6631defb834513c032a60b83e0724b639f0bfe",
+      "refs": []
+    },
+    {
+      "path": "/assets/latest-30-day-export-20261023.js",
+      "sha": "5863a35ba8e675007ca8c3a031e3d2e1051b8e73",
+      "refs": [
+        "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001",
+        "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b",
+        "./daily-dated-answer-reconcile-20261023.js",
+        "./full-progress-backup-guard-20261023.js",
+        "./pet-wallet-backup-20261030.js",
+        "./recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/mastery-v2-20261018.js",
+      "sha": "d250f48413d42e51b4aeb2fb53d472f934f9fe1e",
+      "refs": []
+    },
+    {
+      "path": "/assets/math-study/higher-daily-20261125.js",
+      "sha": "876f01502f9c8608a84927c9ce7a9aed16ac7f95",
+      "refs": [
+        "./higher-daily-150-candidate-20261129.js",
+        "./y9-word-papers-daily-20261216.js"
+      ]
+    },
+    {
+      "path": "/assets/math-study/higher-recovery-20261206.js",
+      "sha": "c63e1e5fa4f3eb9f1c8374812eab98bf738e4f90",
+      "refs": [
+        "../recovery-core.js?runtime=3d252bedc0210001",
+        "../recovery-policy.js",
+        "./higher-daily-20261125.js?v=word-papers-20261206",
+        "../daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001",
+        "../approved-repetition-20261206.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/mistake-review-plan-20261003.js",
+      "sha": "f7eb590355d388c53b7b6d5852899b748ea37d05",
+      "refs": [
+        "./practice-evidence-bridge-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/play-hall-preview-20261020.js",
+      "sha": "2dee126a04f961353226a8f33ace0be119669045",
+      "refs": [
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/player-ux-20261013.js",
+      "sha": "68ad00f5c44995ba5393c4f060659e392bf8e5cf",
+      "refs": [
+        "./daily-practice-layout-20261020.js?v=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1",
+        "./home-continue-20261010.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/progress-backup-preview-20261004.js",
+      "sha": "1cb79ab94ca3fd2adde050a10a9cae14807ccd2a",
+      "refs": []
+    }
+  ]
+}
