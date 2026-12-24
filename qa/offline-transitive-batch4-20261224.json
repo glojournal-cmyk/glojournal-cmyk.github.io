@@ -1,0 +1,120 @@
+{
+  "status": "literal-import-audit",
+  "results": [
+    {
+      "path": "/assets/progression-guard-20260927.js",
+      "sha": "1e2b8d7b7d74d20ac7b5697825ee3fadee14ce4a",
+      "refs": [
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2"
+      ]
+    },
+    {
+      "path": "/assets/question-supply-preflight-20261111.js",
+      "sha": "6a2ac4ee28b2a3c45590af90ceeac0cfbc64d96d",
+      "refs": [
+        "./academic-registry.js?runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/quiz-session-y8fix-20260920.js",
+      "sha": "3ae29876b544749da657b6c61f3442bf889c0733",
+      "refs": [
+        "./recovery-core.js?runtime=3d252bedc0210001",
+        "./reviewed-marking.js",
+        "./recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001",
+        "./academic-registry.js?runtime=3d252bedc0210001",
+        "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1&runtime=3d252bedc0210001",
+        "./category-map-marking-20261110.js",
+        "./practice-session-year-20261026.js",
+        "./daily-completed-session-receipts-20261024.js?runtime=3d252bedc0210001",
+        "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001",
+        "./daily-session-credit-20261021.js?v=20261026-bio-savefix1&modeguard=20261030-2&runtime=3d252bedc0210001",
+        "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=3d252bedc0210001",
+        "./recovery-progress-20261012.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./recovery-session-20261012.js?ux=20261013-corrections2",
+        "./session-reflection-20261004.js?v=20261023-home-return-stable1&ux=20261013-corrections2",
+        "./recovery-receipt-20261018.js?v=20261025-recovery-correct1",
+        "./practice-drafts-20261004.js?runtime=3d252bedc0210001",
+        "./journey-navigation-ui-20261004.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./learning-feedback-20261003.js?v=20261010-chem-marking1&ux=20261013-corrections2",
+        "./question-reason-20261003.js?ux=20261013-corrections2",
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2",
+        "./link-bW0ClP5B.js?ux=20261013-corrections2",
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./button-CgT0JZ5s.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./card-t5JqoXqT.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/recovery-core.js",
+      "sha": "07969802373b8d4b4abed8bbbfc293f4774e8eb8",
+      "refs": [
+        "./recovery-review-receipt.js",
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/recovery-cross-plan-reservations-20261206.js",
+      "sha": "e2c1307e5997acd27479da3fed3c88131f5e0f0c",
+      "refs": [
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/recovery-first-answer-backup-20261206.js",
+      "sha": "ace2ee37e3c773b5dc52d4fd5b59583dc7111030",
+      "refs": [
+        "./recovery-review-receipt.js",
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/recovery-policy.js",
+      "sha": "c3d00c0732d28647a53902132423ad75064f2567",
+      "refs": []
+    },
+    {
+      "path": "/assets/recovery-receipt-20261018.js",
+      "sha": "37429c24d48a232e8e170dfecaa496197c01ae88",
+      "refs": [
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/recovery-review-receipt.js",
+      "sha": "7e27186c76cd875a40a8e2676c8c14e3f7740ca6",
+      "refs": [
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/recovery-task-ledger-20261017.js",
+      "sha": "70b802b08c8767f144e5638a507e24bf6c838af2",
+      "refs": [
+        "./recovery-policy.js"
+      ]
+    },
+    {
+      "path": "/assets/routes-BEd1a0JC.core.js",
+      "sha": "c1fe8e72fcf659faeb28ee0ab06adb8c46b31a34",
+      "refs": [
+        "./journey-navigation-ui-20261004.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./jsx-runtime-Cltr0gcK.js?ux=20261013-corrections2",
+        "./link-bW0ClP5B.js?ux=20261013-corrections2",
+        "./book-open-DyPOsZXh.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "./card-t5JqoXqT.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001",
+        "./badge-CPzsc-62.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=3d252bedc0210001"
+      ]
+    },
+    {
+      "path": "/assets/study-rpg-integrated-20261019.js",
+      "sha": "b30db92a7ce292a9d9b63bf5ef4531eff307c6e5",
+      "refs": [
+        "./index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=3d252bedc0210001",
+        "/pet/pet-art-hd-20261009.js?v=20261019-baphomet1&ux=20261013-corrections2"
+      ]
+    }
+  ]
+}
