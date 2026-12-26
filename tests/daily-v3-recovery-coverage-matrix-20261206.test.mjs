@@ -662,3 +662,21 @@ test('historical Quick rules remains playable when every original approved quest
    HISTORICAL_QUICK_RULES_EXTRA.flatMap(g=>g.ids).sort());
  assert.equal(JSON.stringify(state),before);
 });
+
+test('partially corrected pinned Daily keeps its nine earned credits entering 72h Recovery',()=>{
+ const topic=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
+ const date='2026-12-06',taskId='y8-standard-b',ids=topic.concepts.slice(0,10).map(g=>g.ids[0]);
+ const task={id:taskId,dailyV3:true,planDate:date,target:10,progress:9,done:false,
+  assignedSubject:topic.subject,assignedYear:9,assignedTopic:topic.topicId,
+  approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(topic.concepts.slice(0,10).map(g=>[g.ids[0],g.conceptId])),
+  href:'/study/'+topic.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task='+taskId+'&topic='+topic.topicId};
+ const initial=ids.map((questionId,i)=>({at:date+'T12:00:00Z',day:date,dailyTaskId:taskId,questionId,subject:topic.subject,year:9,topicId:topic.topicId,formal:true,correct:i>1,attemptId:'first-'+i}));
+ const correction={...initial[0],at:date+'T12:05:00Z',correct:true,attemptId:'v3-daily-correction:'+date+':'+taskId+':retry'};
+ const state={dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog:[...initial,correction],daily:[]};
+ const plan=planPinnedV3Recovery({state,date,today:'2026-12-07',taskId});
+ assert.equal(plan.eligible,true,plan.reason);
+ assert.equal(plan.originalCorrect,9);
+ assert.equal(plan.remainingCredit,1);
+ assert.equal(plan.items.length,6);
+ assert.equal(initial[0].correct,false);
+});

@@ -246,3 +246,27 @@ test('cross-task duplicate question credited in Standard A or Year9 Light cannot
  assert.equal(languageEvidence(s,day).latin.correct,0);
  assert.equal(s.xp,1243);assert.equal(s.mp,89);
 });
+
+test('explicit Standard B correction only after first round, preserving 9/10 original evidence',()=>{
+ const tasks=plan(),b=tasks.find(x=>x.id==='y8-standard-b'),ids=b.approvedQuestionIds;
+ const initial=ids.map((id,i)=>entry(b,id,i!==0,{attemptId:'initial-'+i}));
+ const correction=entry(b,ids[0],true,{attemptId:'v3-daily-correction:'+day+':'+b.id+':attempt-1'});
+ const score=rows=>v3ScopedQuestionEvidence({...base(),daily:tasks,formalAttemptLog:rows},b,day);
+ assert.equal(score([initial[0],correction,...initial.slice(1)]).correct,9);
+ assert.equal(score([...initial,{...correction,hintUsed:true}]).correct,9);
+ assert.equal(score([...initial,{...correction,topicId:'different'}]).correct,9);
+ assert.equal(score([...initial,correction,correction]).correct,10);
+ assert.equal(score([...initial,correction]).completed,true);
+ assert.equal(initial[0].correct,false);
+});
+
+test('language correction must stay within its original approved five-question section',()=>{
+ const tasks=plan(),task=tasks.find(t=>t.id==='languages-standard'),part=task.languageSplit.latin;
+ const rows=part.approvedQuestionIds.map((id,i)=>({day,year:8,subject:'latin',topicId:part.topicId,dailyTaskId:task.id,questionId:id,correct:i!==0,formal:true,attemptId:'latin-first-'+i}));
+ const correction={...rows[0],correct:true,attemptId:'v3-daily-correction:'+day+':'+task.id+':latin-retry'};
+ const score=entries=>languageEvidence({...base(),daily:tasks,formalAttemptLog:entries},day);
+ assert.equal(score([rows[0],correction,...rows.slice(1)]).latin.correct,4);
+ assert.equal(score([...rows,correction]).latin.correct,5);
+ assert.equal(score([...rows,correction]).french.correct,0);
+ assert.equal(rows[0].correct,false);
+});

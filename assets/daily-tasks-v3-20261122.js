@@ -1,3 +1,4 @@
+import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
@@ -116,24 +117,14 @@ export function v3ScopedQuestionEvidence(state,task,day){
     e?.day===day&&e?.dailyTaskId&&e.dailyTaskId!==task?.id&&
     e.formal===true&&e.repair!==true&&!e.recoveryFor&&e.questionId)
     .map(e=>String(e.questionId).split('@')[0]));
-  const attempts=new Map();
-  for(const e of state.formalAttemptLog||[]){
-    if(e?.day!==day||e?.dailyTaskId!==task?.id||
-       e?.subject!==task.assignedSubject||Number(e?.year)!==Number(task.assignedYear)||
-       e?.topicId!==task.assignedTopic||e.formal!==true||e.repair===true||
-       e.recoveryFor||typeof e.correct!=='boolean'||!e.questionId)continue;
-    const id=String(e.questionId).split('@')[0];
-    if(elsewhere.has(id)||!allowed.has(id)||!Object.hasOwn(concepts,id))continue;
-    const key=concepts[id];
-    // Once the first formal concept answer is submitted, a wrong answer or
-    // one exposing hints/scaffolding reserves that concept with zero credit.
-    // Later retries cannot change it to correct within this dated assignment.
-    if(!attempts.has(key))attempts.set(key,
-      e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&
-      e.scaffolded!==true);
-  }
-  const correct=[...attempts.values()].filter(Boolean).length;
-  return {attempts:attempts.size,correct:Math.min(Number(task.target)||10,correct),
+  const journal=(state.formalAttemptLog||[]).filter(e=>
+    e?.day===day&&e.dailyTaskId===task.id&&e.subject===task.assignedSubject&&
+    Number(e.year)===Number(task.assignedYear)&&e.topicId===task.assignedTopic&&e.formal===true&&
+    !e.repair&&!e.recoveryFor&&typeof e.correct==='boolean'&&e.questionId&&
+    allowed.has(String(e.questionId).split('@')[0])&&!elsewhere.has(String(e.questionId).split('@')[0]));
+  const round=pinnedCorrectionRound(journal,concepts,day,task.id);
+  const correct=round.credited.size;
+  return {attempts:round.first.size,correct:Math.min(Number(task.target)||10,correct),
     completed:correct>=Number(task.target)};
 }
 
@@ -175,23 +166,9 @@ export function languageEvidence(state,day,taskId='languages-standard'){
       e?.day===day&&e.dailyTaskId===taskId&&e.subject===subject&&Number(e.year)===8&&
       e.formal===true&&e.repair!==true&&e.recoveryFor==null&&
       e.questionId&&typeof e.correct==='boolean');
-    const unique=new Map();
     const split=parts[subject],concepts=split.approvedConceptByQuestion;
-    for(const e of journal){
-      const id=String(e.questionId).split('@')[0];
-      // No unsigned, unassigned or wrong-topic answer can mint a Daily
-      // concept; reverse translation is still reserved under ONE concept.
-      if(elsewhere.has(id)||!Object.hasOwn(concepts,id)||
-         e.topicId!==split.topicId)continue;
-      const concept=concepts[id];
-      // Keep the FIRST formal submission for this concept, including an
-      // assisted/hint/scaffolded attempt as a non-credit reservation. Correct
-      // retries cannot overwrite the initial question exposure.
-      if(!unique.has(concept))unique.set(concept,
-        e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&
-        e.scaffolded!==true);
-    }
-    result[subject]={attempts:unique.size,correct:Math.min(5,[...unique.values()].filter(Boolean).length)};
+    const round=pinnedCorrectionRound(journal.filter(e=>!elsewhere.has(String(e.questionId).split('@')[0])&&e.topicId===split.topicId),concepts,day,taskId);
+    result[subject]={attempts:round.first.size,correct:Math.min(5,round.credited.size)};
   }
   return {...result,progress:result.latin.correct+result.french.correct,
     completed:result.latin.correct>=5&&result.french.correct>=5};

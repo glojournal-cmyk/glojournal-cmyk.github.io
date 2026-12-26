@@ -70,3 +70,15 @@ for (const route of ['study._subject.practise-D_PWgUd7.js','study._subject.pract
     assert.equal(continuation(1,true,new URLSearchParams(),{vocabSplit:true,progress:9,target:10},'standard'),5);
   });
 }
+
+for(const subject of ['french','latin'])test(subject+' same-date missing credit retries the actual wrong word before fresh vocabulary',()=>{
+ const {items,year9Items,event,run}=fixture(subject);
+ for(const missed of [items[19],year9Items[9]]){
+  const full=[...items.slice(0,20),...year9Items.slice(0,10)];
+  const log=full.map(q=>event(q,{correct:q!==missed}));
+  const one=run({size:1,formalAttemptLog:log,ledger:{},seenCorrect:{[missed.id]:9},
+   reviews:{[missed.id]:{wrong:true,due:'2026-12-15',last:day}}});
+  assert.equal(one.length,1);
+  assert.equal(one[0]._vocabConcept,event(missed).vocabConcept);
+ }
+});

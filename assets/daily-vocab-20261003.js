@@ -221,9 +221,11 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   // if the dedicated items ledger did not survive an iPad save. Resume must
   // use those same current-day credits, otherwise a remaining 9-question
   // session can allocate 9 Year 9 words even though only 3 are still needed.
+  const wrongToday=new Set();
   if(v3){
     for(const [concept,ok] of Object.entries(todayRow.splitConcepts||{})){
       if(ok===true&&words.has(concept))credited.add(concept);
+      else if(ok===false&&words.has(concept))wrongToday.add(concept);
     }
     for(const a of formalAttemptLog||[]){
       if(a?.day!==day||a.dailyTaskId!==subject+'-vocab'||a.subject!==subject||
@@ -234,7 +236,7 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
       if(a.correct===true){
         credited.add(concept);
         if(a.questionId)creditedQuestionIds.add(a.questionId);
-      }
+      }else wrongToday.add(concept);
     }
   }
   // A completed *word*, not a direction-specific question, moves to the next
@@ -250,7 +252,7 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
     const correctTimes=Math.max(correctInQuestions,correctInDaily,last?.correct?1:0);
     const dueDate=last?.due||dueDates.get(concept);
     rows.push({concept,variants,correctTimes,due:!!dueDate&&dueDate<=day,
-      wrong:last?.correct===false,recent:recent.has(concept),
+      wrong:last?.correct===false||wrongToday.has(concept),retryToday:wrongToday.has(concept)&&!credited.has(concept),recent:recent.has(concept),
       year9:concept.includes('-y9-vocab-'),
       order:hash(`${seed}:${subject}:${concept}:rotation`)});
   }
@@ -268,13 +270,14 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   const creditedNewerToday=[...credited].filter(c=>c.includes('-y9-vocab-')).length;
   const year9Remaining=v3?Math.max(0,10-creditedNewerToday):Math.max(0,3-seenYear9Today.size);
   const year9Target=Math.min(size,year9Remaining,rows.filter(r=>
-    r.year9&&!credited.has(r.concept)&&(!r.wrong||r.due)).length);
+    r.year9&&!credited.has(r.concept)&&(!r.wrong||r.due||r.retryToday)).length);
   const selected=[],used=new Set();
   // Only repeat a successfully recalled word when the remaining pool in that
   // year is insufficient to fill the quota. Unanswered and wrong words lead.
   // Remaining-credit mode MUST prefer a never-credited word over one that
   // was already answered correctly today, even if it has more historic passes.
   const rank=(a,b)=>Number(credited.has(a.concept))-Number(credited.has(b.concept)) ||
+    Number(!a.retryToday)-Number(!b.retryToday) ||
     a.correctTimes-b.correctTimes ||
     Number(!(a.wrong&&a.due))-Number(!(b.wrong&&b.due)) ||
     Number(a.recent)-Number(b.recent) || a.order-b.order ||
@@ -286,7 +289,7 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
       if(used.has(row.concept))continue;
       used.add(row.concept);
       const groupCycle=Math.min(...pool.map(x=>x.correctTimes));
-      const bucket=row.wrong&&row.due?'vocabulary-error-review':
+      const bucket=(row.retryToday||row.wrong&&row.due)?'vocabulary-error-review':
         row.correctTimes>groupCycle?'vocabulary-next-cycle':
         row.correctTimes===0?'vocabulary-first-cycle':'vocabulary-cycle-review';
       result.push({...row,bucket:prefix+bucket});
@@ -294,16 +297,16 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
     return result;
   }
   const y9=rows.filter(r=>r.year9),y8=rows.filter(r=>!r.year9);
-  const selectedY9=choose(y9.filter(r=>!credited.has(r.concept)&&(!r.wrong||r.due)),year9Target,'year9-');
+  const selectedY9=choose(y9.filter(r=>!credited.has(r.concept)&&(!r.wrong||r.due||r.retryToday)),year9Target,'year9-');
   selected.push(...selectedY9);
   // Repair no more than ten DUE mistakes in each 30-word session. Remaining
-  // due mistakes stay eligible for a later session; a not-yet-due mistake must
-  // never be silently pulled forward as normal vocabulary.
+  // Older mistakes keep the spaced review schedule. Today’s uncredited
+  // assigned words are immediate correction practice, not spaced review.
   // V3 preserves the 20/10 split across resumed sessions; short Year 9 supply must not be replaced by older words.
   const year8Quota=v3?Math.min(size-selected.length,Math.max(0,20-creditedOlderToday.size)):size-selected.length;
   const selectionLimit=selected.length+year8Quota;
-  const dueMistakes=y8.filter(r=>r.wrong&&r.due&&!credited.has(r.concept)).sort(rank);
-  const selectedRepairs=dueMistakes.slice(0,Math.min(10,year8Quota)).map(row=>{
+  const dueMistakes=y8.filter(r=>r.wrong&&(r.due||r.retryToday)&&!credited.has(r.concept)).sort(rank);
+  const selectedRepairs=dueMistakes.slice(0,Math.min(Math.max(10,dueMistakes.filter(r=>r.retryToday).length),year8Quota)).map(row=>{
     used.add(row.concept);
     return {...row,bucket:'vocabulary-error-review'};
   });
@@ -315,15 +318,15 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   selected.push(...selectedY8);
   // If all unused fresh words in a small/filtered pool are exhausted, keep
   // the assigned 30-word quota achievable without re-crediting today's words.
-  // Not-yet-due wrong words must wait until their spaced-review due date.
+  // Earlier-date errors still wait until due; today’s open Daily errors may be corrected now.
   if(selected.length<selectionLimit){
-    const fallback=y8.filter(r=>r.wrong&&r.due&&!used.has(r.concept)&&!credited.has(r.concept));
+    const fallback=y8.filter(r=>r.wrong&&(r.due||r.retryToday)&&!used.has(r.concept)&&!credited.has(r.concept));
     selected.push(...choose(fallback,selectionLimit-selected.length,'fallback-'));
   }
   // Keep a genuinely completed word out of this date's set. If the whole
   // bank has been completed, the next cycle can still use prior-day words.
   if(selected.length<selectionLimit){
-    const other=y8.filter(r=>!used.has(r.concept)&&!credited.has(r.concept)&&(!r.wrong||r.due));
+    const other=y8.filter(r=>!used.has(r.concept)&&!credited.has(r.concept)&&(!r.wrong||r.due||r.retryToday));
     selected.push(...choose(other,selectionLimit-selected.length,'next-cycle-'));
   }
   // Keep the order of cycle tiers (all still-unanswered words before old

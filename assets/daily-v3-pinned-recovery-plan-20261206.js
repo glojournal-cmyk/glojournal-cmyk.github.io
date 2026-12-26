@@ -1,3 +1,4 @@
+import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {academicPlanInput,preservesDailyCapacity} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
@@ -48,16 +49,16 @@ export function planPinnedV3Recovery(input={}){
   const entry=part.entries.find(e=>e.subject===part.subject&&Number(e.year)===part.year&&e.topicId===part.topicId&&
     (task.scienceStandardB===true?e.releaseId===task.scienceReleaseId:!e.releaseId||part.ids.every(id=>e.concepts.some(g=>g.ids.includes(id)))));
   if(!entry)return stop('unapproved-recovery-topic');
-  const first=new Map();
+  const scoped=[];
   for(const e of journal){
    const id=baseId(e?.questionId);
    if(e?.day!==date||e.recoveryFor||e.dailyTaskId!==taskId||e.subject!==part.subject||
       Number(e.year)!==part.year||e.topicId!==part.topicId||e.formal!==true||e.repair===true||
       typeof e.correct!=='boolean'||!part.ids.includes(id))continue;
-   const c=part.concepts[id];
-   if(!first.has(c))first.set(c,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
+   scoped.push(e);
   }
-  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:[...first.values()].filter(Boolean).length;
+  const round=pinnedCorrectionRound(scoped,part.concepts,date,taskId),first=round.first;
+  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:round.credited.size;
   const needed=part.target-correct;
   // Prefer untouched original pins, then new approved concepts in the same topic.
   const priority=new Map(part.ids.map((id,i)=>[id,i]));

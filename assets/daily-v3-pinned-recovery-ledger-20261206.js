@@ -1,3 +1,4 @@
+import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=3d252bedc0210001';
 import * as recoveryClock from './recovery-policy.js';
 import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
@@ -77,15 +78,15 @@ function validateRecord(record,state,date,today,taskId){
    t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&t.academicQA==='approved'&&t.taughtVerified===true&&
    (task.scienceStandardB===true?t.releaseId===task.scienceReleaseId:true));
   if(!entry||!pp||pp.target!==part.target)return fail('unapproved-saved-part');
-  const first=new Map();
+  const scoped=[];
   for(const e of journal){
    const id=baseId(e.questionId);
    if(e.subject!==part.subject||Number(e.year)!==part.year||e.topicId!==part.topicId||
       !part.ids.includes(id)||typeof e.correct!=='boolean'||londonDay(e.at)!==e.day)continue;
-   const concept=part.concepts[id];
-   if(!first.has(concept))first.set(concept,e.correct===true&&e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true);
+   scoped.push(e);
   }
-  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:[...first.values()].filter(Boolean).length;
+  const round=pinnedCorrectionRound(scoped,part.concepts,date,taskId),first=round.first;
+  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:round.credited.size;
   if(pp.originalCorrect!==correct||pp.remainingCredit!==part.target-correct)return fail('saved-part-credit-mismatch');
   const items=p.items.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year);
   if(initial.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');

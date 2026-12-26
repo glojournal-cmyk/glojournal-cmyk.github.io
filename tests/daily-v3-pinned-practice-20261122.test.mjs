@@ -82,3 +82,13 @@ test('legacy free practice and existing Recovery never accidentally trigger this
   assert.equal(result.applicable,false);
  }
 });
+
+test('pinned wrong-only round restores just unchecked or incorrect items, never already credited pins',()=>{
+ const subject='french',p=parts[subject];
+ const journal=p.approvedQuestionIds.map((id,i)=>({day,subject,year:8,topicId:p.topicId,dailyTaskId:'languages-standard',questionId:id,formal:true,correct:i!==0,attemptId:'first-'+i}));
+ const pick=rows=>pinnedV3DailyPractice({...input(subject),questions:questions(subject),journal:rows});
+ assert.deepEqual(pick(journal.slice(0,4)).items.map(q=>q.id),[p.approvedQuestionIds[4]]);
+ assert.deepEqual(pick(journal).items.map(q=>q.id),[p.approvedQuestionIds[0]]);
+ assert.equal(pick(journal).items[0]._dailyCorrection,true);
+ assert.equal(pick([...journal,{...journal[0],correct:true,attemptId:'v3-daily-correction:'+day+':languages-standard:retry'}]).items.length,0);
+});

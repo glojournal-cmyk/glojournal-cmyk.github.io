@@ -61,3 +61,36 @@ test('Do not overwrite stronger existing credit and other dated tasks',()=>{
  assert.equal(patch.daily[0].progress,10);
  assert.equal(patch.dailyLog['2026-10-20'],before.dailyLog['2026-10-20']);
 });
+
+test('V3 does not replay same-day marks from a different assignment or override pinned first-answer scoring',()=>{
+ const day='2026-12-26',id='y8-standard-b',topic='bio-y9-b3';
+ const t={id,planDate:day,dailyV3:true,assignedSubject:'biology',assignedYear:9,assignedTopic:topic,
+  href:'/study/biology/practise?daily=1&locked=1&year=9&mode=standard&task='+id+'&topic='+topic,
+  target:10,progress:0,done:false,approvedQuestionIds:Array.from({length:10},(_,i)=>topic+'-'+i)};
+ const oldMarks=Array.from({length:9},(_,i)=>({day,questionId:'bio-y9-b2-'+i,topicId:'bio-y9-b2',subject:'biology',year:9,
+  correct:true,formal:true,repair:false,dailyTaskId:id}));
+ const fixture={today:day,daily:[t],dailyLog:{[day]:{date:day,tasks:[t],done:0,total:1,complete:false}},formalAttemptLog:oldMarks,xp:123};
+ assert.equal(replayDailyAnswerCredit(fixture),null);
+ // Even an on-topic mark is owned by the pinned V3 scorer, not legacy replay.
+ assert.equal(replayDailyAnswerCredit({...fixture,formalAttemptLog:[...oldMarks,{...oldMarks[0],questionId:t.approvedQuestionIds[0],topicId:topic}]}),null);
+ assert.equal(fixture.formalAttemptLog.length,9);
+ assert.equal(fixture.xp,123);
+});
+test('V3 ordinary replay requires exact dated subject, year and topic and cannot merge a different dated assignment',()=>{
+ const day='2026-12-26',id='y8-standard-a',topic='phys-y8-forces-newton-motion';
+ const t={id,planDate:day,dailyV3:true,assignedSubject:'physics',assignedYear:8,assignedTopic:topic,
+  href:'/study/physics/practise?daily=1&locked=1&year=8&mode=standard&task='+id+'&topic='+topic,target:10,progress:1,done:false};
+ const event={day,questionId:topic+'-0',topicId:topic,subject:'physics',year:8,correct:true,formal:true,dailyTaskId:id};
+ const fixture={today:day,daily:[t],dailyLog:{[day]:{date:day,tasks:[t],done:0,total:1,complete:false}},
+  formalAttemptLog:[event,{...event,questionId:'wrong-topic-1',topicId:'phys-y8-other'},{...event,questionId:'wrong-year-1',year:9},
+   {...event,questionId:'assisted-1',assisted:true}]};
+ assert.equal(replayDailyAnswerCredit(fixture),null);
+ const patch=replayDailyAnswerCredit({...fixture,formalAttemptLog:[...fixture.formalAttemptLog,{...event,questionId:topic+'-1'}]});
+ assert.equal(patch.daily[0].progress,2);
+ assert.equal(patch.dailyLog[day].tasks[0].progress,2);
+ const other={...t,assignedTopic:'phys-y8-other',href:t.href.replace(topic,'phys-y8-other'),progress:0};
+ const mismatch=replayDailyAnswerCredit({...fixture,dailyLog:{[day]:{date:day,tasks:[other],done:0,total:1,complete:false}},
+  formalAttemptLog:[...fixture.formalAttemptLog,{...event,questionId:topic+'-1'}]});
+ assert.equal(mismatch.daily[0].progress,2);
+ assert.equal(mismatch.dailyLog,undefined);
+});
