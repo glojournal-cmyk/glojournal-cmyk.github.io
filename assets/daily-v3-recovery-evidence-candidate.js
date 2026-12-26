@@ -99,10 +99,6 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
  const relevant=e=>e?.formal===true&&e.repair!==true&&typeof e.correct==='boolean'&&e.questionId&&actualDay(e.at)===e.day;
  const original=new Map(),recovered=new Map();
- const elsewhere=new Set(journal.filter(e=>relevant(e)&&e.dailyTaskId&&e.dailyTaskId!==taskId&&
-  (e.day===date&&!e.recoveryFor||e.recoveryFor===date||e.day===today&&!e.recoveryFor)).map(e=>baseId(e.questionId)));
- const currentDayReservations=new Set(journal.filter(e=>relevant(e)&&e.day!==date&&
-  !e.recoveryFor&&e.dailyTaskId).map(e=>e.day+':'+baseId(e.questionId)));
  // Match the original day's Daily correction scoring, independently for each
  // language part, retaining all attempted concepts as reserved for Recovery.
  let originalCorrect=0;
@@ -111,7 +107,7 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
   const rows=journal.filter(e=>{
    if(!relevant(e)||e.day!==date||e.recoveryFor||e.dailyTaskId!==taskId||e.subject!==subject)return false;
    const id=baseId(e.questionId),pin=allowed.get(id);
-   return pin&&!elsewhere.has(id)&&Number(e.year)===pin.year&&e.topicId===pin.topicId;
+   return pin&&Number(e.year)===pin.year&&e.topicId===pin.topicId;
   });
   const proof=pinnedCorrectionRound(rows,pins,date,taskId);
   for(const [concept,ok] of proof.first)original.set(concept,ok);
@@ -122,7 +118,7 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
   if(!relevant(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
      !recoveryClock.inWindow(e.day,date,e.at)||e.day>today)continue;
   const id=baseId(e.questionId),pin=allowed.get(id);
-  if(!pin||elsewhere.has(id)||currentDayReservations.has(e.day+':'+id)||e.subject!==pin.subject||
+  if(!pin||e.subject!==pin.subject||
      Number(e.year)!==pin.year||e.topicId!==pin.topicId||
      original.has(pin.concept)||recovered.has(pin.concept))continue;
   recovered.set(pin.concept,independent(e));
@@ -158,7 +154,7 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
  }
  if([...newerTerms].some(t=>olderTerms.has(t)))return stop('cross-year-duplicate');
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
- const original=new Set(),recovered=new Set(),reserved=new Set();
+ const original=new Set(),recovered=new Set();
  const qualifies=e=>{
   const pin=pins.get(baseId(e?.questionId));
   return pin&&e.subject===subject&&e.dailyTaskId===taskId&&e.vocabConcept===pin.concept&&
@@ -172,10 +168,6 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
   const concept=qualifies(e);
   if(!concept)continue;
   if(e.day===date&&!e.recoveryFor&&e.dailyVocab===subject)original.add(concept);
-  // Do not award the same word to two missed dates or to today's task
-  // on the same physical day. The earlier, already credited assignment wins.
-  if(e.day!==date&&recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today&&
-     e.recoveryFor!==date)reserved.add(e.day+':'+concept);
  }
  const count=set=>({older:[...set].filter(c=>c.startsWith(prefix8)).length,
   newer:[...set].filter(c=>c.startsWith(prefix9)).length});
@@ -184,7 +176,7 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
  for(const e of journal){
   const concept=qualifies(e);
   if(!concept||e.recoveryFor!==date||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||
-    original.has(concept)||reserved.has(e.day+':'+concept))continue;
+    original.has(concept))continue;
   recovered.add(concept);
  }
  const combined=new Set([...original,...recovered]),c=count(combined);
@@ -268,13 +260,12 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
  const valid=e=>e?.formal===true&&e.repair!==true&&typeof e.correct==='boolean'&&
   e.subject===subject&&e.topicId===topicId&&Number(e.year)===spec.year&&actualDay(e.at)===e.day&&allowed.has(baseId(e.questionId));
  const family=e=>allowed.get(baseId(e.questionId));
- const orig=new Set(),recover=new Set(),reservations=new Set();
+ const orig=new Set(),recover=new Set();
  for(const e of journal){
   if(!valid(e))continue;
   const c=family(e);
   if(e.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&spec.modes.includes(e.mode)&&independent(e))orig.add(c);
-  if(e.dailyTaskId&&((e.day===date&&!e.recoveryFor&&e.dailyTaskId!==taskId)||
-     (recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today&&(e.recoveryFor!==date||e.dailyTaskId!==taskId))))reservations.add(c);
+
  }
  // For versioned practice, the immutable ordinary presentation journal
  // is authoritative; concept deduplication cannot recreate its score.
@@ -292,7 +283,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
   if(!valid(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
      !recoveryClock.inWindow(e.day,date,e.at)||e.day>today||!spec.modes.includes(e.mode)||!independent(e))continue;
   const c=family(e);
-  if(!orig.has(c)&&!reservations.has(c))recover.add(c);
+  if(!orig.has(c))recover.add(c);
  }
  const originalCorrect=originalDailyEvidence??ordinaryScore,recoveryCorrect=Math.min(spec.target-originalCorrect,recover.size);
  const progress=originalCorrect+recoveryCorrect;

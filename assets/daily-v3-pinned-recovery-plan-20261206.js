@@ -1,5 +1,5 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
-import {academicPlanInput,preservesDailyCapacity} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
@@ -62,7 +62,7 @@ export function planPinnedV3Recovery(input={}){
   const needed=part.target-correct;
   // Prefer untouched original pins, then new approved concepts in the same topic.
   const priority=new Map(part.ids.map((id,i)=>[id,i]));
-  const pool=entry.concepts.filter(g=>(task.approvedReviewSlotVersion!==1&&task.approvedLanguageSlotVersion!==1)||(!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id)||reservedIds.has(g.originalById?.[id])))).map(group=>{
+  const pool=entry.concepts.map(group=>{
    const id=group.ids.find(x=>priority.has(x))||group.ids[0];
    const reserved=first.has(group.conceptId)||reservedConcepts.has(group.conceptId)||group.ids.some(x=>attempted.has(x)||reservedIds.has(x));
    return {questionId:id,conceptId:group.conceptId,subject:part.subject,year:part.year,topicId:part.topicId,attempts:reserved?100000:priority.get(id)??0};
@@ -85,10 +85,6 @@ export function planPinnedV3Recovery(input={}){
  for(let i=0;i<requiredExtras(date);i++){
   const choices=pools.map((_,j)=>pools[(i+j)%pools.length]).filter(p=>p.pool.length);
   if(!choices.some(p=>take(p,'extra-practice')))return stop('insufficient-approved-concepts');
- }
- for(const p of pools){
-  if(!preservesDailyCapacity({state,today,topic:p.entry,available:p.pool.filter(q=>q.attempts<100000),items,dailyDrafts}))
-   return stop('daily-assignment-capacity-held');
  }
  return {eligible:true,reason:'allocation-only',date,today,taskId,originalCorrect:proof.originalCorrect,
    remainingCredit:10-proof.originalCorrect,extraItems:requiredExtras(date),

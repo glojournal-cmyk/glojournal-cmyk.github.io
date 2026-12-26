@@ -1,5 +1,4 @@
 import {readVocabularyBanks} from './vocabulary-bank-read.js';
-import {protectPendingVocabulary} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
 import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 import {dailyLockedTopicTitle} from './daily-locked-topic-title-20261206.js?v=20261206a';
 import {dailyAcademicReservations,dailyQuestionReserved,dailyVocabReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
@@ -47,11 +46,8 @@ const options={subject,items,formalAttemptLog:recoveryDate?[]:state.formalAttemp
   Math.max(1,Math.min(30,Number(requestedSize)||30-dailyVocabTotal(state,subject,R).progress)):30),
  topicLearning:(()=>{try{return JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}')}catch{return {}}})()};
 if(!recoveryDate&&R>='2026-12-06'&&typeof localStorage!=='undefined'){
- const held=dailyVocabReservations(localStorage,R,subject,state);
- const pool=selectDailyVocabulary({...options,recoveryQuestionPoolOnly:true});
- options.recoveryReservations=protectPendingVocabulary({
-   state,today:R,subject,pool,storage:localStorage,now:new Date().toISOString(),drafts:globalThis.LuxPracticeDrafts?.entries()||[]
- },held);
+ // Other dates' proposed Recovery slots must not reduce today's available bank.
+ options.recoveryReservations=dailyVocabReservations(localStorage,R,subject,state);
 }
 return selectDailyVocabulary(options)}
 

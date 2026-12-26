@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildApprovedDailySlots,scoreApprovedDailySlots} from '../assets/daily-approved-slot-evidence-20261206.js';
+import {dailySubmissionReservation} from '../assets/recovery-cross-plan-reservations-20261206.js';
+import {mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from '../assets/daily-record-integrity-20261018.js';
+const day='2026-12-26',entry={subject:'biology',year:9,topicId:'approved-topic',taughtVerified:true,academicQA:'approved',concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
+const slots=buildApprovedDailySlots({entry,target:3,reservedIds:['q1','q2']});
+const answer=(q,taskId,date=day,correct=true)=>({questionId:q.questionId,slotId:q.slotId,attemptId:['v3-daily-slot',date,taskId,q.slotId].join(':'),day:date,dailyTaskId:taskId,subject:entry.subject,topicId:entry.topicId,year:entry.year,formal:true,correct});
+test('approved supply may be reused, but three independently issued presentation receipts are required for each task/date',()=>{
+ assert.equal(slots.length,3);assert.equal(new Set(slots.map(q=>q.slotId)).size,3);
+ const a=slots.map(q=>answer(q,'standard-b')),b=slots.map(q=>answer(q,'review'));
+ const proof=(taskId,journal)=>scoreApprovedDailySlots({entry,slots,target:3,day,taskId,journal});
+ assert.equal(proof('standard-b',[...a,...b]).completed,true);
+ assert.equal(proof('review',a).correct,0);
+ assert.equal(proof('review',[...a,...b]).completed,true);
+ assert.equal(proof('review',a.map(x=>({...x,dailyTaskId:'review'}))).correct,0);
+ assert.equal(proof('review',b.map(x=>({...x,day:'2026-12-25'}))).correct,0);
+ assert.equal(proof('review',[b[0],b[0],b[0]]).correct,1);
+ assert.equal(buildApprovedDailySlots({entry:{...entry,taughtVerified:false},target:3}),null);
+});
+test('an existing Recovery question does not override the independent Daily assignment',()=>{
+ const storage={getItem:()=>JSON.stringify({'2026-12-25|review':{date:'2026-12-25',items:[{questionId:'q1'}]}})};
+ assert.equal(dailySubmissionReservation({storage,day,taskId:'standard-b',state:{daily:[{id:'standard-b',planDate:day,dailyV3:true}]},question:{id:'q1'}}).allowed,true);
+});
+test('a dated zero-score pin is not replaced by another topic; exact original receipts recover stale score only',()=>{
+ const ids=Array.from({length:10},(_,i)=>'q'+i),map=Object.fromEntries(ids.map(q=>[q,'c'+q]));
+ const a={id:'y8-standard-b',planDate:day,target:10,progress:0,done:false,dailyV3:true,assignedSubject:'biology',assignedYear:9,assignedTopic:'original',href:'/study/biology/practise?topic=original',approvedQuestionIds:ids,approvedConceptByQuestion:map};
+ const b={...a,assignedTopic:'competing',href:'/study/biology/practise?topic=competing',progress:7};
+ const row=t=>({date:day,tasks:[t],complete:false,done:0,total:1});
+ const merged=mergeDailyRecordRow(row(a),row(b),day);
+ assert.equal(merged.tasks[0].assignedTopic,'original');assert.deepEqual(merged.preRestoreTasks,[b]);
+ const logs=ids.map((questionId,i)=>({questionId,attemptId:'original-'+i,day,at:day+'T12:00:00Z',dailyTaskId:a.id,year:9,subject:'biology',topicId:'original',formal:true,correct:i<9}));
+ const state={formalAttemptLog:[...logs,{...logs[9],attemptId:'other',topicId:'competing',correct:true}]};
+ const before=JSON.stringify(state);
+ const repaired=reconcileOriginalCurriculumHistory(state,{[day]:merged});
+ assert.equal(repaired[day].tasks[0].progress,9);
+ assert.equal(repaired[day].tasks[0].assignedTopic,'original');
+ assert.deepEqual(repaired[day].preRestoreTasks,[b]);
+ assert.equal(JSON.stringify(state),before);
+});

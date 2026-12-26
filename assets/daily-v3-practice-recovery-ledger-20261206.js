@@ -2,7 +2,7 @@ import {recoveryScope} from './academic-registry.js?runtime=3d252bedc0210001';
 import {availablePracticeFamilies,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=3d252bedc0210001';
 import * as recoveryClock from './recovery-policy.js';
-import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {reservedAcademicRecoveryItems} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 // Immutable non-pinned V3 Recovery plan, independent first-mark evidence,
 // and dated completion. Never awards mastery, XP, MP or today's credit.
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001';
@@ -71,8 +71,7 @@ export function prepareV3PracticeRecovery(input={}){
  const k=key(date,taskId);
  if(Object.hasOwn(all,k)){
   const checked=validate(all[k],input);if(!checked.eligible)return checked;
-  try{if(academicRecoveryReservationConflict(checked.record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
-  catch{return fail('practice-plan-reservation-unavailable')}
+
   return checked;
  }
  const allocation=planV3PracticeRecovery(input);
@@ -80,8 +79,7 @@ export function prepareV3PracticeRecovery(input={}){
  const task=state.dailyLog[date].tasks.find(t=>t.id===taskId);
  const record={version:1,date,taskId,createdOn:today,createdAt:now,href:task.href,allocation};
  const checked=validate(record,input);if(!checked.eligible)return checked;
- try{if(academicRecoveryReservationConflict(record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
- catch{return fail('practice-plan-reservation-unavailable')}
+
  const error=savePlan({storage,read,name:V3_PRACTICE_RECOVERY_KEY,prior:all,key:k,record:record,error:'practice-plan',quota:true});
  if(error)return error;
  return checked;
@@ -92,19 +90,15 @@ export function scoreV3PracticeRecovery(input={}){
  const all=read(storage);if(!all)return fail('practice-plan-storage-unavailable');
  const checked=validate(all[key(date,taskId)],input);if(!checked.eligible)return checked;
  const record=checked.record,p=record.allocation,topic=recoveryScope(date,today,state.dailyLog[date].tasks.find(t=>t.id===taskId)).topics.find(t=>t.topicId===p.topicId&&t.subject===p.subject&&Number(t.year)===p.year);
- try{
-  if(academicRecoveryReservationConflict(p.items,reservedAcademicRecoveryItems({storage,date,today,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))
-   return fail('conflicting-recovery-reservation');
- }catch{return fail('practice-plan-reservation-unavailable')}
+
  const byId=new Map(topic.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
  const slotOf=q=>q.slotId||q.questionId;
  const pins=new Map(p.items.map(q=>[slotOf(q),q]));
- const first=new Map(),conflicts=new Set();
+ const first=new Map();
  for(const e of state.formalAttemptLog||[]){
   if(e?.formal!==true||e.repair===true||e.subject!==p.subject||e.topicId!==p.topicId||Number(e.year)!==p.year||
    !recoveryClock.inWindow(e.day,date,e.at)||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   const c=byId.get(baseId(e.questionId));if(!c)continue;
-  if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(c);continue}
   const owners=p.items.filter(q=>q.conceptId===c&&(q.questionId===baseId(e.questionId)));
   const slot=e.slotId&&pins.has(e.slotId)?e.slotId:owners.length===1?slotOf(owners[0]):null;
   const q=slot?pins.get(slot):null;
@@ -117,7 +111,6 @@ export function scoreV3PracticeRecovery(input={}){
   if(!prior||mark.time<prior.time)first.set(slot,mark);
   else if(mark.time===prior.time&&(mark.id!==prior.id||mark.correct!==prior.correct||mark.independent!==prior.independent))first.set(slot,{time:mark.time,correct:false,independent:false,id:null});
  }
- for(const q of p.items)if(conflicts.has(q.conceptId)&&(p.originalSlotVersion===1||!q.repeated))first.set(slotOf(q),{correct:false,independent:false,conflict:true});
  const recoveryCorrect=Math.min(p.remainingCredit,p.items.filter(q=>q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct).length);
  const progress=p.originalCorrect+recoveryCorrect,extraSubmitted=Math.min(5,p.items.filter(q=>q.purpose==='extra-practice'&&first.get(slotOf(q))?.independent).length);
  const conceptsCovered=[...new Set(p.items.filter(q=>first.get(slotOf(q))?.correct).map(q=>q.conceptId))];
@@ -200,8 +193,7 @@ export function extendV3PracticeRecovery(input={}){
  if(additions.length!==missing+extras)return fail('insufficient-approved-concepts');
  const next={...record,allocation:{...p,items:[...p.items,...additions]}};
  const verified=validate(next,input);if(!verified.eligible)return verified;
- try{if(academicRecoveryReservationConflict(next.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PRACTICE_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
- catch{return fail('practice-plan-reservation-unavailable')}
+
  const error=savePlan({storage,read,name:V3_PRACTICE_RECOVERY_KEY,prior:all,key:key(date,taskId),record:next,error:'practice-retry',quota:false});
  if(error)return error;
  return {...verified,added:additions.length};

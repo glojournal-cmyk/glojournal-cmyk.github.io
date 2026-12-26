@@ -1,4 +1,5 @@
-import {extras as requiredExtras} from './recovery-policy.js';
+import {extras as requiredExtras,london} from './recovery-policy.js';
+import {v3ScopedQuestionEvidence} from './daily-tasks-v3-20261122.js';
 // Append-only, monotonic completion reconciliation for dated Daily Records.
 // Do not infer answers or XP: this only preserves already SAVED dated credit.
 const validDate=d=>{
@@ -88,7 +89,7 @@ function mergeTask(previous,incoming,date){
  if(different&&left.dailyV3===true&&right.dailyV3===true&&
     left.planDate===date&&right.planDate===date&&left.assignedSubject&&
     right.assignedSubject&&left.assignedTopic&&right.assignedTopic){
-   const original=started?left:(nonneg(right.progress)>0||isDone(right))?right:left;
+   const original=left;
    return {...original,done:isDone(original)};
  }
  if(started&&different)return {...left,done:isDone(left)};
@@ -287,6 +288,16 @@ export function reconcileOriginalCurriculumHistory(state,history){
    if(!validDate(date)||!tasksOf(row).length)continue;
    let changed=false;
    const tasks=row.tasks.map(task=>{
+     // Exact original pinned marks can repair a stale zero-score dated row.
+     // Never promote a competing assignment or transfer marks between topics.
+     if(task.dailyV3===true&&!task.recovered&&!isDone(task)&&
+        ['y8-standard-b','due-review','weakness-review'].includes(task.id)&&Number(task.assignedYear)===9){
+       const journal=attemptLog.filter(a=>a?.day===date&&a.attemptId&&Number.isFinite(Date.parse(a.at))&&london(Date.parse(a.at))===date);
+       const evidence=v3ScopedQuestionEvidence({...state,formalAttemptLog:journal},task,date);
+       if(evidence.correct>nonneg(task.progress)){
+         changed=true;return {...task,progress:evidence.correct,done:evidence.completed};
+       }
+     }
      if(!ids.has(task.id)||isDone(task))return task;
      let topic=task.assignedTopic||task.reviewTopic||null;
      let subject=task.assignedSubject||task.reviewSubject||null;

@@ -1,7 +1,7 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=3d252bedc0210001';
 import * as recoveryClock from './recovery-policy.js';
-import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {reservedAcademicRecoveryItems} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 // Fixed-plan V3 Recovery ledger. Separate from legacy receipts and the
 // learner's main store. No XP/MP, no mutation of today's Daily or original row.
 // The production route must not open a quiz before prepare() succeeds.
@@ -112,8 +112,7 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
  const k=key(date,taskId);
  if(Object.hasOwn(all,k)){
   const checked=validate(all[k],state,date,today,taskId);if(!checked.eligible)return checked;
-  try{if(academicRecoveryReservationConflict(checked.record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
-  catch{return fail('plan-reservation-unavailable')}
+
   return checked;
  }
  const plan=planPinnedV3Recovery({state,date,today,taskId,storage});
@@ -122,8 +121,7 @@ export function preparePinnedV3Recovery({state={},date,today,taskId,storage,now}
  const record={version:1,date,taskId,createdOn:today,createdAt:now,originalCorrect:plan.originalCorrect,scope:copy(scope(task)),allocation:copy(plan)};
  const verified=validate(record,state,date,today,taskId);
  if(!verified.eligible)return verified;
- try{if(academicRecoveryReservationConflict(record.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
- catch{return fail('plan-reservation-unavailable')}
+
  const error=savePlan({storage,read,name:V3_PINNED_RECOVERY_KEY,prior:all,key:k,record:record,error:'plan',quota:true});
  if(error)return error;
  return verified;
@@ -148,12 +146,9 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const bySlot=new Map(plan.items.map(q=>[slotOf(q),q]));
  const byQuestion=new Map();
  for(const q of plan.items){const list=byQuestion.get(q.questionId)||[];list.push(q);byQuestion.set(q.questionId,list)}
- try{
-  if(academicRecoveryReservationConflict(plan.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))
-   return fail('conflicting-recovery-reservation');
- }catch{return fail('plan-reservation-unavailable')}
+
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
- const first=new Map(),conflicts=new Set();
+ const first=new Map();
  for(const e of journal){
   const id=baseId(e?.questionId);
   const owners=byQuestion.get(id)||[];
@@ -161,7 +156,6 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   const q=slot?bySlot.get(slot):null;
   if(!q||id!==q.questionId||e.formal!==true||e.repair===true||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||
     londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
-  if(e.dailyTaskId&&(e.dailyTaskId!==taskId||e.recoveryFor!==date)){conflicts.add(slot);continue}
   if(Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt)||e.dailyTaskId!==taskId||e.recoveryFor!==date||e.subject!==q.subject||Number(e.year)!==q.year||
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
   if(originalTask?.approvedLanguageSlotVersion===1&&(e.mode!=='standard'||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
@@ -174,7 +168,6 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   else if(time===prior.time&&(prior.attemptId!==mark.attemptId||prior.correct!==mark.correct||prior.independent!==mark.independent))
    first.set(slot,{time,correct:false,independent:false,attemptId:null});
  }
- for(const slot of conflicts)first.set(slot,{correct:false,independent:false,conflict:true});
  const parts=plan.parts.map(p=>{
   const credit=plan.items.filter(q=>q.subject===p.subject&&q.topicId===p.topicId&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true).length;
   return {...p,recoveryCorrect:Math.min(p.remainingCredit,credit),progress:p.originalCorrect+Math.min(p.remainingCredit,credit)};
@@ -253,12 +246,13 @@ export function extendPinnedV3Recovery(input={}){
    const c=byId.get(baseId(e.questionId));if(c)used.add(c);
   }
   const progress=score.parts.find(p=>p.subject===part.subject&&p.topicId===part.topicId).progress;
-  const safeGroups=versioned?entry.concepts.filter(g=>!otherConcepts.has(g.conceptId)&&!g.ids.some(id=>otherIds.has(id)||otherIds.has(g.originalById?.[id]))):entry.concepts;
+  const safeGroups=entry.concepts;
   pools.push({part,groups:safeGroups,missing:part.target-progress});
  }
  const take=(pool,purpose)=>{
   const p=pool.part,prior=[...plan.items,...additions];
   let g=pool.groups.find(g=>!used.has(g.conceptId)),questionId=g?.ids[0];
+  if(!g&&!versioned){g=pool.groups.find(g=>!prior.some(q=>q.conceptId===g.conceptId));questionId=g?.ids[0];}
   if(!g&&versioned){
    const candidates=pool.groups.flatMap(g=>g.ids.map(id=>({g,id,count:prior.filter(q=>q.questionId===id).length})));
    candidates.sort((a,b)=>a.count-b.count||a.id.localeCompare(b.id));
@@ -274,8 +268,7 @@ export function extendPinnedV3Recovery(input={}){
  for(let i=score.extraSubmitted;i<recoveryClock.extras(date);i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');
  const next={...record,allocation:{...plan,items:[...plan.items,...additions]}};
  const checked=validate(next,state,date,today,taskId);if(!checked.eligible)return checked;
- try{if(academicRecoveryReservationConflict(next.allocation.items,reservedAcademicRecoveryItems({storage,date,taskId,ownKey:V3_PINNED_RECOVERY_KEY})))return fail('conflicting-recovery-reservation')}
- catch{return fail('plan-reservation-unavailable')}
+
  const error=savePlan({storage,read,name:V3_PINNED_RECOVERY_KEY,prior:all,key:key(date,taskId),record:next,error:'plan-retry',quota:true});
  if(error)return error;
  return {...checked,added:additions.length};

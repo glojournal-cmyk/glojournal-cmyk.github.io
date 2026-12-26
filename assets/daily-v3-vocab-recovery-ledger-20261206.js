@@ -187,7 +187,7 @@ export function prepareV3VocabRecovery(input={}){
  }
  const items=[],occupied=new Set(),daily=dailyQuota(input,draft);
  const reusePool={8:[],9:[]};
- for(const q of pool)if(allocatable(q)&&!exclusive.has(q.concept)&&[8,9].includes(Number(q.year)))reusePool[Number(q.year)].push(pin(q));
+ for(const q of pool)if(allocatable(q)&&[8,9].includes(Number(q.year)))reusePool[Number(q.year)].push(pin(q));
  const takeFresh=(year,purpose)=>{
   if(available[year].length<=daily[year])return false;
   const q=available[year].shift();occupied.add(q.questionId);
@@ -197,7 +197,8 @@ export function prepareV3VocabRecovery(input={}){
   // A separate Recovery presentation may use a word already owned by this
   // allocation. It must not draw from the distinct Daily quota.
   const owned=new Set([...proof.originalConcepts,...items.map(q=>q.concept)]);
-  const bank=daily[year]>0?reusePool[year].filter(q=>owned.has(q.concept)):reusePool[year];
+  const preferred=reusePool[year].filter(q=>!exclusive.has(q.concept)),ownedPreferred=preferred.filter(q=>owned.has(q.concept));
+  const bank=daily[year]>0&&ownedPreferred.length?ownedPreferred:preferred.length?preferred:reusePool[year];
   if(!bank.length)return false;
   const last=items[items.length-1];
   const choice=bank.find(q=>q.questionId!==last?.questionId&&!(last&&q.concept===last.concept&&q.direction&&last.direction&&q.direction!==last.direction))||bank[0];
@@ -225,11 +226,11 @@ export function scoreV3VocabRecovery(input={}){
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
  const checked=validate(all[key(date,subject)],input);if(!checked.eligible)return checked;
  const record=checked.record,taskId=subject+'-vocab',pins=new Map(record.items.map(q=>[q.slotId||q.questionId,q])),
-  byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),slots=new Map(),conflicts=new Set();
+  byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),slots=new Map();
  for(const e of state.formalAttemptLog||[]){
   if(e?.subject!==subject||e.formal!==true||e.repair===true||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   const p=byId.get(idOf(e));if(!p)continue;
-  if(e.dailyTaskId!==taskId||e.recoveryFor!==date){addEncounterConcepts(conflicts,e,byId);continue}
+  if(e.dailyTaskId!==taskId||e.recoveryFor!==date)continue;
   const slot=e.slotId&&pins.has(e.slotId)?e.slotId:null;
   const q=slot?pins.get(slot):record.items.find(item=>!item.repeated&&item.questionId===idOf(e)&&item.concept===p.concept);
   if(!q||idOf(e)!==q.questionId||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
@@ -241,11 +242,6 @@ export function scoreV3VocabRecovery(input={}){
   else if(mark.time===prior.time&&(mark.id!==prior.id||mark.correct!==prior.correct||mark.independent!==prior.independent))
    bucket.set(key,{time:mark.time,correct:false,independent:false,id:null});
  }
- for(const [d,rows] of Object.entries(state.dailyVocabByDay||{})){
-  if(!recoveryClock.inWindow(d,date)||d>today)continue;
-  for(const [concept,ok] of Object.entries(rows?.[subject]?.splitConcepts||{}))if(ok===true)conflicts.add(concept);
- }
- for(const concept of conflicts)first.set(concept,{correct:false,independent:false,conflict:true});
  const marked=q=>q.repeated?slots.get(q.slotId):first.get(q.concept);
  const credits=year=>record.items.filter(q=>q.year===year&&q.purpose==='missing-credit'&&marked(q)?.correct).length;
  const older=Math.min(20,record.originalOlder+credits(8)),newer=Math.min(10,record.originalNewer+credits(9));
@@ -311,7 +307,9 @@ export function extendV3VocabRecovery(input={}){
    additions.push({...pin(q),purpose,allocatedAt:now});return true;
   }
   const last=additions.at(-1)||record.items.at(-1);
-  const eligible=pool.filter(q=>Number(q.year)===year&&allocatable(q)&&!exclusive.has(q.concept)&&(daily[year]===0||owned.has(q.concept)));
+  const bank=pool.filter(q=>Number(q.year)===year&&allocatable(q));
+  const preferred=bank.filter(q=>!exclusive.has(q.concept)),ownedPreferred=preferred.filter(q=>owned.has(q.concept));
+  const eligible=daily[year]>0&&ownedPreferred.length?ownedPreferred:preferred.length?preferred:bank;
   const q=eligible.find(q=>!correctConcepts.has(q.concept)&&q.concept!==last?.concept)||
     eligible.find(q=>!correctConcepts.has(q.concept))||
     eligible.find(q=>q.concept!==last?.concept)||eligible[0];

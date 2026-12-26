@@ -69,8 +69,7 @@ export function pinnedV3DailyPractice({dailyLocked=false,taskId=null,assignment=
    return blocked('approved-question-id-missing-from-loaded-bank');
  const concepts=taskId==='languages-standard'?assignment.languageSplit[subject].approvedConceptByQuestion:assignment.approvedConceptByQuestion;
  if(concepts&&Object.keys(concepts).length===required&&allowed.every(id=>nonEmpty(concepts[id]))&&new Set(Object.values(concepts)).size===required){
-  const other=new Set(journal.filter(e=>e?.day===day&&e.dailyTaskId&&e.dailyTaskId!==taskId&&e.formal===true&&!e.repair&&!e.recoveryFor).map(e=>String(e.questionId).split('@')[0]));
-  const eligible=journal.filter(e=>e?.day===day&&e.dailyTaskId===taskId&&e.subject===subject&&Number(e.year)===Number(year)&&e.topicId===topicId&&e.formal===true&&!e.repair&&!e.recoveryFor&&!other.has(String(e.questionId).split('@')[0]));
+  const eligible=journal.filter(e=>e?.day===day&&e.dailyTaskId===taskId&&e.subject===subject&&Number(e.year)===Number(year)&&e.topicId===topicId&&e.formal===true&&!e.repair&&!e.recoveryFor);
   const round=pinnedCorrectionRound(eligible,concepts,day,taskId);
   if(round.ready){
    const retry=allowed.filter(id=>!round.credited.has(concepts[id]));

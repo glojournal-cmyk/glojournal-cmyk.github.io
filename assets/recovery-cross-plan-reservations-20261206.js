@@ -97,52 +97,22 @@ function includeOtherDailyDrafts(held,state,day,taskId){
 }
 // The vocabulary pool can include grammar IDs. Protect both issued pins
 // and formal evidence so a later vocabulary session cannot revoke another card.
-export function dailyVocabReservations(storage,day,subject,state){
- const held=currentDailyRecoveryReservations(storage,day,subject);
- if(!held.ready||!['latin','french'].includes(subject)||day<'2026-12-06')return held;
- const add=id=>{if(typeof id==='string'&&id)held.ids.add(id.split('@')[0])};
- for(const task of state?.daily||[]){
-  if(task?.planDate!==day||!task.dailyV3||task.id===subject+'-vocab')continue;
-  const part=task.languageSplit?.[subject]||(task.assignedSubject===subject?task:null);
-  if(!part)continue;
-  for(const id of part.approvedQuestionIds||[])add(id);
-  for(const slot of part.approvedSlots||[])add(slot.questionId);
-  for(const id of Object.values(part.approvedConceptByQuestion||{}))if(id)held.concepts.add(id);
- }
- for(const a of state?.formalAttemptLog||[]){
-  if(a?.day!==day||!a.dailyTaskId||a.dailyTaskId===subject+'-vocab'||a.subject!==subject||
-     a.formal!==true||a.recoveryFor||a.repair)continue;
-  add(a.questionId);
-  if(a.conceptId)held.concepts.add(a.conceptId);
- }
- return includeOtherDailyDrafts(held,state,day,subject+'-vocab');
-}
+// Assignment ownership is scoped by date, task and slot, not by the bank ID.
+ // Other assignments are not hard exclusions; each retains its own receipts.
+function reusableDailySupply(){return {ready:true,ids:new Set(),concepts:new Set(),vocab:new Set(),topics:new Set()}}
+export function dailyVocabReservations(){return reusableDailySupply()}
+
 export function dailyQuestionReserved(q,reservations){
  if(!reservations?.ready)return true;
  return reservations.ids.has(String(q?.id||'').split('@')[0])||
    reservations.concepts.has(q?.conceptId)||reservations.vocab.has(q?._vocabConcept);
 }
 
-export function dailyAcademicReservations(storage,day,state,taskId){
- const held=currentDailyRecoveryReservations(storage,day,'academic');
- return includeOtherDailyDrafts(held,state,day,taskId);
-}
+export function dailyAcademicReservations(){return reusableDailySupply()}
 
-// Recheck the live reservation at the marking boundary. Existing Daily
-// sessions/drafts may predate a Recovery allocation. Do not discard their
-// previously checked work or treat the blocked question as answered.
-export function dailySubmissionReservation({storage,day,taskId,state,question,recovery=false}={}){
- if(recovery||!taskId||question?._repair||question?.formal===false)return {allowed:true};
- const assignment=state?.daily?.find(t=>t.id===taskId&&t.planDate===day);
- if(assignment?.dailyV3!==true)return {allowed:true};
- const scope=question?._vocabConcept?question._dailyVocab||question.subject:'academic';
- const recoveryHeld=currentDailyRecoveryReservations(storage,day,scope);
- if(!recoveryHeld.ready)return {allowed:false,reason:'reservation-unavailable'};
- if(dailyQuestionReserved(question,recoveryHeld))return {allowed:false,reason:'reserved-for-recovery'};
- const held=question?._vocabConcept?dailyVocabReservations(storage,day,scope,state):includeOtherDailyDrafts(recoveryHeld,state,day,taskId);
- if(!held.ready)return {allowed:false,reason:'reservation-unavailable'};
- return dailyQuestionReserved(question,held)?{allowed:false,reason:'reserved-for-daily'}:{allowed:true};
-}
+// The submitter still validates its own persisted assignment and receipt.
+// A different date/task may present the same approved question independently.
+export function dailySubmissionReservation(){return {allowed:true}}
 
 // A replacement is permitted only from the current route's eligible pool,
 // and only for an unchecked adaptive slot. Immutable pinned assignments
@@ -223,9 +193,9 @@ export async function withV3RecoveryWriteLock(action,locks=globalThis.navigator?
 
 // A first allocation and an extension must reserve the same entire family.
 export function availablePracticeFamilies(topic,reservedIds,reservedConcepts,used,attempts){
- return topic.concepts.filter(g=>!reservedConcepts.has(g.conceptId)&&!g.ids.some(id=>reservedIds.has(id))).map(g=>({
+ return topic.concepts.map(g=>({
   questionId:g.ids[0],conceptId:g.conceptId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,
-  attempts:(used.has(g.conceptId)?100000:0)+(attempts(g)||0)
+  attempts:(used.has(g.conceptId)||reservedConcepts.has(g.conceptId)||g.ids.some(id=>reservedIds.has(id))?100000:0)+(attempts(g)||0)
  }));
 }
 

@@ -31,7 +31,7 @@ function candidates({entry,state={},reservedIds=[],reservedConcepts=[]}={}){
 export function buildApprovedDailySlots(input={}){
  const {target}=input;
  if(!Number.isInteger(target)||target<1||target>200)return null;
- const rows=candidates(input);
+ const preferred=candidates(input),rows=preferred.length?preferred:candidates({...input,reservedIds:[],reservedConcepts:[]});
  if(!rows.length)return null;
  // First use as many distinct semantic families as possible. Then fill
  // only from the same approved topic. Avoid adjacent repeats if possible.
@@ -82,9 +82,6 @@ export function approvedDailySlotSession({entry,slots,target,day,taskId,question
 function markedDailySlots({entry,slots,day,taskId,journal,after=-1}){
  const pins=new Map(slots.map(q=>[q.slotId,q])),first=new Map(),seenAttempts=new Set();
  let lastIndex=after;
- const other=journal.filter(e=>e?.day===day&&e.formal===true&&!e.repair&&!e.recoveryFor&&e.dailyTaskId&&e.dailyTaskId!==taskId);
- const elsewhere=new Set(other.map(e=>base(e.questionId)));
- const blockedFamilies=reservedFamilies(entry,elsewhere,new Set(other.filter(e=>e.subject===entry.subject&&Number(e.year)===Number(entry.year)&&valid(e.conceptId)).map(e=>e.conceptId)));
  for(const [index,e] of journal.entries()){
   if(e?.day!==day||e.dailyTaskId!==taskId||e.formal!==true||e.repair===true||e.recoveryFor||typeof e.correct!=='boolean'||!valid(e.attemptId)||seenAttempts.has(e.attemptId))continue;
   // An attempt already present before this round opened cannot be replayed
@@ -92,7 +89,7 @@ function markedDailySlots({entry,slots,day,taskId,journal,after=-1}){
   seenAttempts.add(e.attemptId);
   if(index<=after)continue;
   const q=pins.get(e.slotId);
-  if(!q||e.attemptId!==['v3-daily-slot',day,taskId,q.slotId].join(':')||!scope(e,q)||e.questionId!==q.questionId||elsewhere.has(q.questionId)||blockedFamilies.has(q.family))continue;
+  if(!q||e.attemptId!==['v3-daily-slot',day,taskId,q.slotId].join(':')||!scope(e,q)||e.questionId!==q.questionId)continue;
   if(!first.has(q.slotId)){
    first.set(q.slotId,e.correct===true&&!e.assisted&&!e.hintUsed&&!e.scaffolded);
    lastIndex=index;

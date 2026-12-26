@@ -1,5 +1,5 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
-import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate,reservePendingLanguageRecovery} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
+import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001';
@@ -111,17 +111,12 @@ export function v3ScopedQuestionEvidence(state,task,day){
      ids.some(id=>typeof id!=='string'||!id||
        typeof concepts[id]!=='string'||!concepts[id]))return none;
   const allowed=new Set(ids);
-  // Same-day cross-task reservation: an assessed question cannot be counted
-  // in another Daily task, even when it appears under a different task ID.
-  const elsewhere=new Set((state.formalAttemptLog||[]).filter(e=>
-    e?.day===day&&e?.dailyTaskId&&e.dailyTaskId!==task?.id&&
-    e.formal===true&&e.repair!==true&&!e.recoveryFor&&e.questionId)
-    .map(e=>String(e.questionId).split('@')[0]));
+  // Only marks explicitly attributed to this assignment can count.
   const journal=(state.formalAttemptLog||[]).filter(e=>
     e?.day===day&&e.dailyTaskId===task.id&&e.subject===task.assignedSubject&&
     Number(e.year)===Number(task.assignedYear)&&e.topicId===task.assignedTopic&&e.formal===true&&
     !e.repair&&!e.recoveryFor&&typeof e.correct==='boolean'&&e.questionId&&
-    allowed.has(String(e.questionId).split('@')[0])&&!elsewhere.has(String(e.questionId).split('@')[0]));
+    allowed.has(String(e.questionId).split('@')[0]));
   const round=pinnedCorrectionRound(journal,concepts,day,task.id);
   const correct=round.credited.size;
   return {attempts:round.first.size,correct:Math.min(Number(task.target)||10,correct),
@@ -157,17 +152,13 @@ export function languageEvidence(state,day,taskId='languages-standard'){
       return true;
     });
   if(!approved)return {...result,progress:0,completed:false};
-  const elsewhere=new Set((state.formalAttemptLog||[]).filter(e=>
-    e?.day===day&&e?.dailyTaskId&&e.dailyTaskId!==taskId&&
-    e.formal!==false&&e.repair!==true&&!e.recoveryFor&&e.questionId)
-    .map(e=>String(e.questionId).split('@')[0]));
   for(const subject of ['latin','french']){
     const journal=(state.formalAttemptLog||[]).filter(e=>
       e?.day===day&&e.dailyTaskId===taskId&&e.subject===subject&&Number(e.year)===8&&
       e.formal===true&&e.repair!==true&&e.recoveryFor==null&&
       e.questionId&&typeof e.correct==='boolean');
     const split=parts[subject],concepts=split.approvedConceptByQuestion;
-    const round=pinnedCorrectionRound(journal.filter(e=>!elsewhere.has(String(e.questionId).split('@')[0])&&e.topicId===split.topicId),concepts,day,taskId);
+    const round=pinnedCorrectionRound(journal.filter(e=>e.topicId===split.topicId),concepts,day,taskId);
     result[subject]={attempts:round.first.size,correct:Math.min(5,round.credited.size)};
   }
   return {...result,progress:result.latin.correct+result.french.correct,
@@ -386,7 +377,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
-  if(productionManifest&&languageSlotPilot===true)recoveryReservations=reservePendingLanguageRecovery(state,day,recoveryReservations);
+  // Pending Recovery remains independently scoped; its prospective pins do not remove Daily supply.
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
       !recoveryReservations.concepts.has(g.conceptId)&&!g.ids.some(id=>recoveryReservations.ids.has(id));

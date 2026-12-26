@@ -1,4 +1,4 @@
-import {availablePracticeFamilies,academicPlanInput,preservesDailyCapacity,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {availablePracticeFamilies,academicPlanInput,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Fixed allocation for the non-pinned V3 practice tasks. Never treat an
 // enabled question or a capacity certificate as independent Academic QA.
@@ -50,7 +50,7 @@ export function planV3PracticeRecovery(input={}){
  const reuseHistorical=['y8-standard-a','weakness-review','due-review'].includes(taskId)&&
  ['phys-y8-energy-stores-transfers','bio-y8-balanced-diet','la-y8-stage-1-vocabulary'].includes(topic.topicId);
  const {reservedIds,reservedConcepts}=reservedFamilies(reuseHistorical?(state.daily||[]):otherTasks,reservedItems);
- const used=topic.concepts.filter(g=>own.has(g.conceptId)||blocked.has(g.conceptId)||reservedConcepts.has(g.conceptId)||g.ids.some(id=>reservedIds.has(id)));
+ const used=topic.concepts.filter(g=>own.has(g.conceptId)||blocked.has(g.conceptId));
  const usedConcepts=new Set(used.map(g=>g.conceptId));
  const missing=Number(task.target)-proof.originalCorrect;
  const attemptCount=new Map();
@@ -65,20 +65,9 @@ export function planV3PracticeRecovery(input={}){
  if(topic.recognitionOnly&&supply.length<required)
   return {...fail('insufficient-approved-concepts'),available:supply.length,required,remainingCredit:missing,
     excluded:topic.concepts.filter(g=>usedConcepts.has(g.conceptId)).map(g=>g.ids[0])};
- // Keep the full Daily capacity guard, but try smaller Recovery pools when
- // the initial distinct-first allocation would consume today's capacity.
- let slots=allocateApprovedSlots(supply,required,{distinct:topic.recognitionOnly});
- const available=candidates.filter(q=>!usedConcepts.has(q.conceptId));
- if(slots&&!topic.recognitionOnly&&!preservesDailyCapacity({state,today,topic,available,items:slots,dailyDrafts,reservedItems})){
-  const ranked=[...supply].sort((a,b)=>Number(!usedConcepts.has(a.conceptId))-Number(!usedConcepts.has(b.conceptId))||a.attempts-b.attempts||a.questionId.localeCompare(b.questionId));
-  for(let n=Math.min(ranked.length,required);n>=1;n--){
-   const trial=allocateApprovedSlots(ranked.slice(0,n),required);
-   if(trial&&preservesDailyCapacity({state,today,topic,available,items:trial,dailyDrafts,reservedItems})){slots=trial;break;}
-  }
- }
+ const slots=allocateApprovedSlots(supply,required,{distinct:topic.recognitionOnly});
  if(!slots)return fail('insufficient-approved-concepts');
  const items=slots.map((g,i)=>({questionId:g.questionId,slotId:g.slotId,repeated:g.repeated||usedConcepts.has(g.conceptId),presentation:g.presentation,conceptId:g.conceptId,subject:g.subject,year:g.year,topicId:g.topicId,purpose:i<missing?'missing-credit':'extra-practice'}));
- if(!preservesDailyCapacity({state,today,topic,available,items,dailyDrafts,reservedItems}))return fail('daily-assignment-capacity-held');
  return {eligible:true,reason:slots.some(g=>g.repeated)?'approved-repetition':'fixed-practice-allocation',date,today,taskId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,mode,
   target:Number(task.target),originalCorrect:proof.originalCorrect,remainingCredit:missing,extraItems:requiredExtras(date),items,
   ...(proof.originalSlotVersion===1?{originalSlotVersion:1,originalAssignmentSignature:proof.originalAssignmentSignature}:{}),originalConcepts:[...firstCorrect].sort(),masteryAwarded:false};
