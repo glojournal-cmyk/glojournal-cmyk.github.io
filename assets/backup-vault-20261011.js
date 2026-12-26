@@ -219,7 +219,36 @@ export function recoverProgressStorage(store){
     }
   }
   // Never restore an older backup over the newest live learner state.
-  return attempt();
+  if(attempt())return true;
+  // Prefer lossless compaction over moving local answer fallback receipts:
+  // keeping the second storage path is valuable when WebKit IndexedDB is
+  // temporarily unavailable. The exact live snapshot must first be verified
+  // in the existing backup vault before any compact primary is enabled.
+  const codec=globalThis.__luxPrimaryProgressCodec;
+  if(codec&&globalThis.__luxStoreQuotaFailed===true){
+    let expected;
+    try{
+      expected=snapshot();
+      const parsed=JSON.parse(expected),key="primary-compact-migration:"+new Date().toISOString();
+      const checkpoint={savedAt:new Date().toISOString(),day:parsed.state.today,
+        data:JSON.stringify({app:"lux-scholar-garden",state:parsed.state,version:parsed.version}),
+        primaryRaw:expected};
+      await write(key,checkpoint);
+      const verified=await read(key);
+      if(verified?.primaryRaw!==expected||snapshot()!==expected)return false;
+      codec.enable();
+      if(attempt())return true;
+    }catch{}
+    finally{codec.disable()}
+  }
+  // Only if compact storage cannot resolve the capacity issue, reclaim a
+  // byte-verified journal duplicate after inserting and rereading every row.
+  // Never remove an unverified fallback or use archive success as save success.
+  try{
+    const {archiveVerifiedAnswerFallback}=await import("./durable-study-evidence-20261018.js?runtime=3d252bedc0210001");
+    if(await archiveVerifiedAnswerFallback()&&attempt())return true;
+  }catch{}
+  return false;
  })().catch(()=>false).finally(()=>{sharedVault.recovering=null});
  return sharedVault.recovering;
 }

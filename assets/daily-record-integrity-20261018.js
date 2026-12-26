@@ -11,14 +11,38 @@ const tasksOf=row=>Array.isArray(row?.tasks)?row.tasks.filter(t=>t&&typeof t.id=
 const isMaths=t=>t?.id==='maths-daily';
 const isDone=t=>isMaths(t)?t.done===true&&t.supplyBlocked!==true:t?.done===true||(Number(t?.target)>0&&nonneg(t?.progress)>=Number(t.target));
 const isFallback=t=>t?.recoveryFallback===true;
+// Include pinned language/question/option identities, not just task names.
+export const v3AssignmentSignature=t=>JSON.stringify([
+ t?.id,t?.planDate,t?.target,t?.href,t?.assignedSubject,t?.assignedYear,t?.assignedTopic,
+ t?.approvedSlotVersion,t?.approvedReviewSlotVersion,t?.approvedLanguageSlotVersion,
+ t?.approvedSlots,t?.approvedQuestionIds,t?.approvedConceptByQuestion,
+ t?.approvedCorrectOptionByQuestion,t?.languageSplit
+]);
 function mergeTask(previous,incoming,date){
  const left=previous||{},right=incoming||{};
+ // Languages has no assignedSubject/Topic on the parent card; the split is
+ // its scope. Never carry old marks onto another set of French/Latin slots.
+ if(left.id==='languages-standard'&&right.id===left.id&&
+    left.dailyV3===true&&right.dailyV3===true&&
+    left.planDate===date&&right.planDate===date&&
+    v3AssignmentSignature(left)!==v3AssignmentSignature(right)){
+   // A restored, started scope must not be discarded behind an empty
+   // hydration-generated row. Keep the whole scored task, never its marks
+   // alone. The competing scope is separately retained by the row merge.
+   const original=nonneg(left.progress)>0||isDone(left)?left:
+     nonneg(right.progress)>0||isDone(right)?right:left;
+   return {...original,done:isDone(original)};
+ }
  // A versioned practice assignment is immutable even before its first mark.
  // Never merge progress or pin metadata from a different saved assignment.
  const versioned=t=>['y8-standard-a','year9-light'].includes(t?.id)&&t.approvedSlotVersion===1;
  if(left.id&&right.id&&(versioned(left)||versioned(right))){
    const signature=t=>JSON.stringify([t.id,t.planDate,t.target,t.assignedSubject,t.assignedYear,t.assignedTopic,t.href,t.approvedSlotVersion,t.approvedSlots,t.approvedQuestionIds,t.approvedConceptByQuestion]);
-   if(signature(left)!==signature(right))return {...left,done:isDone(left)};
+   if(signature(left)!==signature(right)){
+     const original=nonneg(left.progress)>0||isDone(left)?left:
+       nonneg(right.progress)>0||isDone(right)?right:left;
+     return {...original,done:isDone(original)};
+   }
  }
  // Previously exhausted banks used to shrink target=progress, creating a
  // fake completed task. From 3 November, if the CURRENT recomputed task has
@@ -117,6 +141,35 @@ function mergeTask(previous,incoming,date){
  if(hasOld&&hasNew&&(!isFallback(left)||!isFallback(right)))delete merged.recoveryFallback;
  return merged;
 }
+// The existing preRestoreTasks archive is audit-only: it never supplies
+// credit, XP or a Recovery assignment. Retain the exact losing scoped task
+// when two dated V3 assignments conflict, even if both have zero correct
+// (a zero score can still represent a completed incorrect first round).
+function retainV3ScopeConflicts(previous,incoming,row,date){
+ const archive=[];
+ const add=t=>{
+   if(!t?.id)return;
+   if(archive.some(old=>JSON.stringify(old)===JSON.stringify(t)))return;
+   archive.push(t);
+ };
+ for(const source of [previous,incoming])
+   for(const t of Array.isArray(source?.preRestoreTasks)?source.preRestoreTasks:[])add(t);
+ const old=tasksOf(previous),next=tasksOf(incoming);
+ for(const left of old){
+   const right=next.find(t=>t.id===left.id),winner=row.tasks.find(t=>t.id===left.id);
+   if(!right||!winner||left.dailyV3!==true||right.dailyV3!==true||
+      left.planDate!==date||right.planDate!==date||
+      v3AssignmentSignature(left)===v3AssignmentSignature(right))continue;
+   for(const t of [left,right]){
+     if(v3AssignmentSignature(t)===v3AssignmentSignature(winner))continue;
+     // Do not repeat a previously archived scope receipt on every store
+     // subscription. A higher amount of work in that scope is retained.
+     if(!archive.some(a=>v3AssignmentSignature(a)===v3AssignmentSignature(t)&&
+       nonneg(a.progress)>=nonneg(t.progress)&&(!isDone(t)||isDone(a))))add(t);
+   }
+ }
+ return archive.length?{...row,preRestoreTasks:archive}:row;
+}
 export function mergeDailyRecordRow(previous,incoming,date){
  const oldTasks=tasksOf(previous),newTasks=tasksOf(incoming);
  if(!oldTasks.length&&!newTasks.length)return previous||incoming||null;
@@ -172,8 +225,8 @@ export function mergeDailyRecordRow(previous,incoming,date){
      return matching?mergeTask(old,matching,date):old;
    });
    const done=tasks.filter(isDone).length;
-   return {...previous,date:date||previous?.date,tasks,done,total:tasks.length,
-     complete:done===tasks.length};
+   return retainV3ScopeConflicts(previous,incoming,{...previous,date:date||previous?.date,tasks,done,total:tasks.length,
+     complete:done===tasks.length},date);
  }
  const base=!oldTasks.length?incoming:!newTasks.length?previous:previous;
  const merged=[];
@@ -210,7 +263,7 @@ export function mergeDailyRecordRow(previous,incoming,date){
    row.complete=row.done===row.total;
  }
  if(previous&&incoming&&(!originalFallback||!newFallback))delete row.recoveryFallback;
- return row;
+ return retainV3ScopeConflicts(previous,incoming,row,date);
 }
 export function mergeDailyHistory(existing,incoming){
  const a=existing&&typeof existing==="object"&&!Array.isArray(existing)?existing:{};

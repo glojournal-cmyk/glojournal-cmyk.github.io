@@ -348,7 +348,21 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     e?.day===day&&V2_IDS.includes(e?.dailyTaskId)&&!e.recoveryFor);
   if(Array.isArray(legacy)&&legacy.some(t=>t?.id==='latin-standard')&&
      persisted.some(t=>t.id==='latin-standard')&&(started||canonical))return legacy;
-  const dated=(state.daily||[]).filter(t=>t?.planDate===day);
+  let dated=(state.daily||[]).filter(t=>t?.planDate===day);
+  // A stale six-card Home snapshot can coexist with an independently saved
+  // complete V3 dated plan. Reuse that exact plan instead of issuing new
+  // topics or question IDs. Do not substitute a dated plan for an existing
+  // complete V3 live assignment, including a conflicting one.
+  const canonicalV3=tasks=>Array.isArray(tasks)&&tasks.length===11&&
+    tasks.every(t=>t?.dailyV3===true&&t.planDate===day)&&
+    ['french-vocab','latin-vocab','languages-standard','y8-standard-a','y8-standard-b',
+     'y8-mastery-a','y8-mastery-b','weakness-review','due-review','year9-light','maths-daily']
+      .every(id=>tasks.filter(t=>t.id===id).length===1);
+  const savedPlan=state.dailyLog?.[day]?.tasks;
+  if(!canonicalV3(dated)&&canonicalV3(savedPlan)){
+    dated=savedPlan;
+    state={...state,daily:dated};
+  }
   // Never overwrite an already-started V2 date. Historical ledgers remain
   // wholly owned by the existing planner/recovery implementation.
   if(dated.length&&!dated.every(t=>t.dailyV3===true)&&

@@ -1,3 +1,4 @@
+import {v3AssignmentSignature} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 // Validate that an exported Scholar file contains the dated evidence used by
 // the real ten-task Home and 30-day Record. Read-only: no credit or restore.
 const record = value => value && typeof value==="object" && !Array.isArray(value);
@@ -44,11 +45,13 @@ export function assertFullProgressBackup(payload, liveState) {
       const target=saved.dailyLog[day];
       if(!record(target)||!Array.isArray(target.tasks))
         throw Error("Missing dated task record for "+day+".");
-      const byId=new Map(target.tasks.map(t=>[t.id,t]));
-      for(const t of source.tasks) {
-        const copy=byId.get(t.id);
-        if(!copy || nonnegative(copy.progress)<nonnegative(t.progress))
-          throw Error("Dated record "+day+" has lost completed question progress.");
+      const available=[...target.tasks,...(Array.isArray(target.preRestoreTasks)?target.preRestoreTasks:[])];
+      for(const t of [...source.tasks,...(Array.isArray(source.preRestoreTasks)?source.preRestoreTasks:[])]) {
+        const copy=available.find(candidate=>candidate.id===t.id&&
+          (t.dailyV3!==true||v3AssignmentSignature(candidate)===v3AssignmentSignature(t))&&
+          nonnegative(candidate.progress)>=nonnegative(t.progress)&&
+          (t.done!==true||candidate.done===true));
+        if(!copy)throw Error("Dated record "+day+" has lost completed question progress or assignment identity.");
       }
     }
   }

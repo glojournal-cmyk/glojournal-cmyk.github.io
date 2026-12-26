@@ -3,7 +3,7 @@
 // store and independent IndexedDB journal can supply older dated evidence.
 // Missing dated records are labelled missing; no XP or completion is invented.
 import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=3d252bedc0210001";
-import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
+import {mergeDailyHistory,v3AssignmentSignature} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js";
 import {assertFullProgressBackup,backupDailyPlanReady} from "./full-progress-backup-guard-20261023.js";
 import {includePetWalletBackup} from "./pet-wallet-backup-20261030.js";
@@ -76,7 +76,17 @@ function mergeSnapshot(live,stored,archived){
      const old=datedById.get(task.id);
      // V3 current assignments are evidence-scoped. A stale dated row
      // must never replace the live plan or auto-pass Maths on progress.
-     if(task.dailyV3===true)return task;
+     if(task.dailyV3===true){
+       // Current Home is exported separately in state.daily. A different
+       // saved dated assignment is historical evidence, not live credit.
+       // Preserve that row (and its exact scope) rather than overwriting it
+       // or inflating the active task with its unrelated results.
+       if(old?.dailyV3===true&&old.planDate===live.today&&
+          (v3AssignmentSignature(old)!==v3AssignmentSignature(task)||
+           Number(old.progress)>Number(task.progress)||
+           (old.done===true&&task.done!==true)))return old;
+       return task;
+     }
      if(!old || Number(old.target)!==Number(task.target) ||
         (old.planDate && old.planDate!==live.today)) return task;
      const progress=Math.max(Number(task.progress)||0,Number(old.progress)||0);

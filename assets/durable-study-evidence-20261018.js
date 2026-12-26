@@ -126,6 +126,56 @@ export function saveMarkedAnswer(entry){
    return preserved;
  });
 }
+// Reclaim only a byte-verified local representation of receipts already
+// durably archived in the existing journal. Unique fallback rows must first
+// be inserted, not discarded. A conflict, timeout, or concurrent local write
+// leaves the entire original fallback intact.
+export async function archiveVerifiedAnswerFallback(){
+ let raw,rows,active,expired=false;
+ try{
+   raw=localStorage.getItem(FALLBACK);
+   if(raw===null)return 0;
+   rows=JSON.parse(raw);
+   if(!Array.isArray(rows)||!rows.length||!rows.every(valid)||
+      new Set(rows.map(key)).size!==rows.length)return 0;
+   const exact=(stored,source)=>stored&&Object.keys(source).every(k=>
+     JSON.stringify(stored[k])===JSON.stringify(source[k]));
+   const db=await open();
+   const write=new Promise((resolve,reject)=>{
+     const tx=active=db.transaction(TABLE,"readwrite"),table=tx.objectStore(TABLE);
+     tx.oncomplete=()=>resolve(true);
+     tx.onerror=()=>reject(tx.error||Error("Fallback archive write failed"));
+     tx.onabort=()=>reject(tx.error||Error("Fallback archive conflict or abort"));
+     for(const source of rows){
+       const id=key(source),req=table.get(id);
+       req.onsuccess=()=>{
+         if(expired)return;
+         if(req.result===undefined)table.add({...source,id});
+         else if(!exact(req.result,source))tx.abort();
+       };
+     }
+   });
+   await deadline(write,10000,"Fallback archive write timed out");
+   active=null;
+   const verified=await deadline(new Promise((resolve,reject)=>{
+     const tx=active=db.transaction(TABLE,"readonly"),req=tx.objectStore(TABLE).getAll();
+     tx.oncomplete=()=>{
+       const archived=new Map((req.result||[]).map(row=>[row.id,row]));
+       resolve(rows.every(row=>exact(archived.get(key(row)),row)));
+     };
+     tx.onerror=()=>reject(tx.error||Error("Fallback archive read failed"));
+     tx.onabort=()=>reject(tx.error||Error("Fallback archive read aborted"));
+   }),10000,"Fallback archive verification timed out");
+   if(!verified||localStorage.getItem(FALLBACK)!==raw)return 0;
+   // Only the redundant local representation is removed; every original
+   // field is present in a separately committed and read-back journal row.
+   localStorage.removeItem(FALLBACK);
+   return rows.length;
+ }catch{
+   expired=true;try{active?.abort()}catch{}
+   return 0;
+ }
+}
 // A replacement requires a strict absence check, not the normal best-effort
 // journal replay (which can return an empty list on storage failure).
 export async function hasDatedAnswerTrace(date){

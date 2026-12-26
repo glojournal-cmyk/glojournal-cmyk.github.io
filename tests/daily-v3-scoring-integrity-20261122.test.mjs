@@ -270,3 +270,10 @@ test('language correction must stay within its original approved five-question s
  assert.equal(score([...rows,correction]).french.correct,0);
  assert.equal(rows[0].correct,false);
 });
+test('a stale six-card primary uses the complete independently saved dated assignment, not a fresh rotation',()=>{
+ const original=plan(),s={...base(),daily:[{id:'study-session',target:10,progress:0}],
+   dailyLog:{[day]:{date:day,tasks:original}}};
+ const rebuilt=buildDailyV3(s,legacy());
+ assert.deepEqual(rebuilt.map(t=>[t.id,t.href,t.approvedQuestionIds,t.languageSplit]),
+   original.map(t=>[t.id,t.href,t.approvedQuestionIds,t.languageSplit]));
+});
