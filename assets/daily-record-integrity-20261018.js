@@ -26,23 +26,17 @@ function mergeTask(previous,incoming,date){
     left.dailyV3===true&&right.dailyV3===true&&
     left.planDate===date&&right.planDate===date&&
     v3AssignmentSignature(left)!==v3AssignmentSignature(right)){
-   // A restored, started scope must not be discarded behind an empty
-   // hydration-generated row. Keep the whole scored task, never its marks
-   // alone. The competing scope is separately retained by the row merge.
-   const original=nonneg(left.progress)>0||isDone(left)?left:
-     nonneg(right.progress)>0||isDone(right)?right:left;
-   return {...original,done:isDone(original)};
+   // The original issued split remains the dated assignment, even before
+   // its first mark. The competing complete receipt is retained separately
+   // as audit data by the row merge, never cross-credited.
+   return {...left,done:isDone(left)};
  }
  // A versioned practice assignment is immutable even before its first mark.
  // Never merge progress or pin metadata from a different saved assignment.
  const versioned=t=>['y8-standard-a','year9-light'].includes(t?.id)&&t.approvedSlotVersion===1;
  if(left.id&&right.id&&(versioned(left)||versioned(right))){
    const signature=t=>JSON.stringify([t.id,t.planDate,t.target,t.assignedSubject,t.assignedYear,t.assignedTopic,t.href,t.approvedSlotVersion,t.approvedSlots,t.approvedQuestionIds,t.approvedConceptByQuestion]);
-   if(signature(left)!==signature(right)){
-     const original=nonneg(left.progress)>0||isDone(left)?left:
-       nonneg(right.progress)>0||isDone(right)?right:left;
-     return {...original,done:isDone(original)};
-   }
+   if(signature(left)!==signature(right))return {...left,done:isDone(left)};
  }
  // Previously exhausted banks used to shrink target=progress, creating a
  // fake completed task. From 3 November, if the CURRENT recomputed task has

@@ -29,13 +29,13 @@ test('different language split never receives the earlier five marks',()=>{
  const incoming={...old,progress:0,languageSplit:{latin:{topicId:'new',approvedQuestionIds:['new-1']}}};
  assert.deepEqual(mergeDailyRecordRow(row(old),row(incoming),date).tasks[0],{...old,done:false});
 });
-test('restore scored language and pinned practice behind empty stale scope without losing either',()=>{
+test('retain scored competing language behind empty original issued scope without losing either',()=>{
  const prev={id:'languages-standard',dailyV3:true,planDate:date,target:10,progress:0,done:false,languageSplit:{latin:{topicId:'stale',approvedQuestionIds:['stale-q']}}};
  const restored={...prev,progress:5,languageSplit:{latin:{topicId:'original',approvedQuestionIds:['original-q']}}};
  const result=mergeDailyRecordRow(row(prev),row(restored),date);
- assert.deepEqual(result.tasks[0],restored);
- assert.deepEqual(result.preRestoreTasks,[prev]);
- assert.deepEqual(mergeDailyRecordRow(result,row(restored),date).preRestoreTasks,[prev]);
+ assert.deepEqual(result.tasks[0],prev);
+ assert.deepEqual(result.preRestoreTasks,[restored]);
+ assert.deepEqual(mergeDailyRecordRow(result,row(restored),date).preRestoreTasks,[restored]);
 });
 test('zero-score competing scoped assignments remain separate in audit history',()=>{
  const first=task('chemistry','old-topic',0),second=task('biology','new-topic',0);
