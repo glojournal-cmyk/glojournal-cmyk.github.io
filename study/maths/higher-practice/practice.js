@@ -113,6 +113,33 @@ async function openDaily() {
   let active;
   let busy=false;
   let score;
+  // Corrections are a separate review pass. Never write to the immutable
+  // first-answer journal or change Daily completion/XP.
+  const review=document.createElement('button');
+  review.type='button';review.hidden=true;review.textContent='Review incorrect answers';
+  progress.after(review);
+  let correctionQueue=[],correctionIndex=-1,correctionAnswered=false;
+  function showCorrection(){
+    if(correctionIndex>=correctionQueue.length){
+      correctionIndex=-1;active=null;panel.hidden=true;next.hidden=true;
+      progress.textContent='Correction practice complete. Original score: '+score.correct+'/10.';
+      review.hidden=false;return;
+    }
+    active=correctionQueue[correctionIndex];correctionAnswered=false;panel.hidden=false;
+    panel.replaceChildren(active);active.hidden=false;
+    active.querySelector('.solution').hidden=true;
+    for(const button of active.querySelectorAll('[data-choice]')){
+      button.disabled=false;button.classList.remove('picked','correct');
+    }
+    next.hidden=true;
+    progress.textContent='Correction practice · '+(correctionIndex+1)+' of '+correctionQueue.length+' · Original score unchanged';
+  }
+  review.addEventListener('click',()=>{
+    if(busy||score?.submitted!==10)return;
+    correctionQueue=cards.filter(card=>score.choices.get(card.dataset.question)!==card.dataset.correct);
+    if(!correctionQueue.length)return;
+    review.hidden=true;correctionIndex=0;showCorrection();
+  });
   async function show() {
     next.hidden=true;
     if (active) active.hidden=true;
@@ -123,6 +150,7 @@ async function openDaily() {
       panel.hidden=true;
       progress.textContent=score.correct+'/10 correct · '+(score.passed?'Counted into today’s Daily Tasks.':'Finished. The Daily target is 9/10.');
       switcher.href='/';switcher.textContent='Back to Daily Tasks';
+      review.hidden=score.submitted!==10||score.correct===10;
       return;
     }
     panel.replaceChildren(active);
@@ -163,6 +191,20 @@ async function openDaily() {
   retry.style.marginBottom='1rem';progress.after(retry);
   async function submitChoice(event) {
     const button=event.currentTarget;
+    if(correctionIndex>=0){
+      if(!active||!button||!active.contains(button)||button.disabled||correctionAnswered)return;
+      correctionAnswered=true;
+      const correct=button.dataset.choice===active.dataset.correct;
+      for(const option of active.querySelectorAll('[data-choice]')){
+        option.disabled=true;option.classList.toggle('picked',option===button);
+        option.classList.toggle('correct',option.dataset.choice===active.dataset.correct);
+      }
+      active.querySelector('.result').textContent=correct?'Correct · practice only.':'Not quite. Review the worked solution and try again.';
+      active.querySelector('.solution').hidden=false;
+      if(!correct)correctionQueue.push(active);
+      next.textContent=correct&&correctionIndex+1===correctionQueue.length?'Finish corrections':'Next correction';
+      next.hidden=false;next.focus();return;
+    }
     if (!active||!button||!active.contains(button)||busy||staging||button.disabled||pendingChoice) return;
     const card=active,choice=button.dataset.choice;
     staging=true;
@@ -223,7 +265,7 @@ async function openDaily() {
   for(const card of cards) for(const button of card.querySelectorAll('[data-choice]')) {
     button.addEventListener('click',submitChoice);
   }
-  next.addEventListener('click',()=>show().catch(fail));
+  next.addEventListener('click',()=>{if(correctionIndex>=0){if(correctionAnswered){correctionIndex++;showCorrection()}return;}if(!busy)void show().catch(fail);});
   await show();
 }
 function fail(error) {
