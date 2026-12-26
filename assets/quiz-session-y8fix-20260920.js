@@ -553,7 +553,8 @@ const position=JSON.stringify([draftKey,j,Y.id]);
 if(!globalThis.crypto?.randomUUID){setCheckError(true);return}
 if(submission.current?.position===position&&submission.current.active)return;
 const previous=submission.current?.position===position?submission.current:null;
-const attemptId=previous?.id||crypto.randomUUID();
+const correction=Y._dailyCorrection===true&&!Y._repair&&!recoveryDate(location.search)&&sessionPlanDay===dayKey();
+const attemptId=previous?.id||(correction?'v3-daily-correction:'+sessionPlanDay+':'+(journeyTaskId||c)+':':'')+crypto.randomUUID();
 submission.current={position,id:attemptId,active:true,given:t,envelope:previous?.envelope};
 const drafts=globalThis.LuxPracticeDrafts;
 if(drafts?.protectedDailyKey?.(draftKey)){
@@ -589,7 +590,7 @@ K(feedback),setSessionLog(rows=>[...rows,markRow]),window.dispatchEvent(new Cust
  }
 }catch(err){console.warn('Biology immediate answer receipt failed',err)}})(),x(Y.id,n.ok,a,{attemptId,topicId:Y.topicId||g,topicTitle:Y.topic,previewFirst:r,errorKind:n.errorKind,format:Y.format,skills:skillEvidence,cognitiveDepth:Y._sessionDepth||2,formal:Y.formal!==!1,repair:!!Y._repair,repairOf:Y._repairOf||null,excludeGeneralDaily:!!Y._dailyYear8||!!Y._dailyVocab,yearOverride:Y._dailyYear9?9:sessionYear,dailyVocab:Y._dailyVocab||null,vocabConcept:Y._vocabConcept||Y.conceptId||null,progressionTask:journeyTaskId||c,progressionMode:resumeMode,recoveryFor:recoveryDate(location.search)||(()=>{
   try{return recoveryDate(new URL(saved?.href||"",location.origin).search)}catch{return null}
- })(),recoveryTaskId:journeyTaskId||c}),!n.ok&&!Y._repair&&Y.formal!==!1&&setRr(e=>{if(e.some(e=>e._repairOf===Y.id)||e.length>=repairCap)return e;let baseIndex=A.findIndex(q=>q.id===Y.id),reserve=[...repairSeed,...k],t=selectTransferQuestion(Y,reserve,[...A.map(q=>q.id),...e.map(q=>q.id)]);return t?[...e,{...t,_repair:!0,_repairOf:Y.id,_repairVariant:!0,_repairAfterBaseIndex:Math.min(A.length-1,Math.max(0,baseIndex+2)),_repairSourceSkills:Y.skills||[]}]:e}),n.ok&&c&&!Y._repair&&c!==`study-session`&&![`y8-practise`,`y8-mastery`,`french-vocab`,`latin-vocab`].includes(c)&&E(c,1),_&&(n.ok?ee:h)()}(0,w.useEffect)(()=>{let resumeURL=new URL(location.href);resumeURL.pathname=`/study/${a}/practise`;resumeURL.searchParams.set("year",String(sessionYear));resumeURL.searchParams.set("mode",resumeMode||resumeURL.searchParams.get("mode")||"standard");if(g)resumeURL.searchParams.set("topic",g);let isDaily=!!journeyTaskId||!!c, data={base:A,rr,j,N,F,R,H,oe,G,q,ce,sessionLog,J,reviewHistory,rewardStartXP,href:resumeURL.pathname+resumeURL.search,title:e,daily:isDaily,dailyTaskId:journeyTaskId||c,planDate:isDaily?sessionPlanDay:null},persist=()=>{if(discardDraft.current||(ce&&finishFailure))return;Promise.resolve(globalThis.LuxPracticeDrafts.save(draftKey,data,{background:true})).then(ok=>{if(discardDraft.current||ok===null||globalThis.LuxPracticeDrafts?.protectedDailyKey?.(draftKey)&&G)return;setDraftError(!ok);if(ok&&legacyKey!==draftKey&&saved===legacySaved)void globalThis.LuxPracticeDrafts.clear(legacyKey)}).catch(()=>setDraftError(true));};persist();window.addEventListener("pagehide",persist);return()=>window.removeEventListener("pagehide",persist)},[A,rr,j,N,F,R,H,oe,G,q,ce,sessionLog,J,draftKey,e,journeyTaskId,c,resumeMode,sessionYear,g,finishFailure]);async function pe(){window.dispatchEvent(new Event("scholar:question-clear"));if(j+1>=X){
+ })(),recoveryTaskId:journeyTaskId||c}),!n.ok&&!Y._repair&&!Y._dailyCorrection&&Y.formal!==!1&&setRr(e=>{if(e.some(e=>e._repairOf===Y.id)||e.length>=repairCap)return e;let baseIndex=A.findIndex(q=>q.id===Y.id),reserve=[...repairSeed,...k],t=selectTransferQuestion(Y,reserve,[...A.map(q=>q.id),...e.map(q=>q.id)]);return t?[...e,{...t,_repair:!0,_repairOf:Y.id,_repairVariant:!0,_repairAfterBaseIndex:Math.min(A.length-1,Math.max(0,baseIndex+2)),_repairSourceSkills:Y.skills||[]}]:e}),n.ok&&c&&!Y._repair&&c!==`study-session`&&![`y8-practise`,`y8-mastery`,`french-vocab`,`latin-vocab`].includes(c)&&E(c,1),_&&(n.ok?ee:h)()}(0,w.useEffect)(()=>{let resumeURL=new URL(location.href);resumeURL.pathname=`/study/${a}/practise`;resumeURL.searchParams.set("year",String(sessionYear));resumeURL.searchParams.set("mode",resumeMode||resumeURL.searchParams.get("mode")||"standard");if(g)resumeURL.searchParams.set("topic",g);let isDaily=!!journeyTaskId||!!c, data={base:A,rr,j,N,F,R,H,oe,G,q,ce,sessionLog,J,reviewHistory,rewardStartXP,href:resumeURL.pathname+resumeURL.search,title:e,daily:isDaily,dailyTaskId:journeyTaskId||c,planDate:isDaily?sessionPlanDay:null},persist=()=>{if(discardDraft.current||(ce&&finishFailure))return;Promise.resolve(globalThis.LuxPracticeDrafts.save(draftKey,data,{background:true})).then(ok=>{if(discardDraft.current||ok===null||globalThis.LuxPracticeDrafts?.protectedDailyKey?.(draftKey)&&G)return;setDraftError(!ok);if(ok&&legacyKey!==draftKey&&saved===legacySaved)void globalThis.LuxPracticeDrafts.clear(legacyKey)}).catch(()=>setDraftError(true));};persist();window.addEventListener("pagehide",persist);return()=>window.removeEventListener("pagehide",persist)},[A,rr,j,N,F,R,H,oe,G,q,ce,sessionLog,J,draftKey,e,journeyTaskId,c,resumeMode,sessionYear,g,finishFailure]);async function pe(){window.dispatchEvent(new Event("scholar:question-clear"));if(j+1>=X){
   // The result card must reconcile actual checked answers with the missed
   // date, even if an older per-question Recovery route failed to persist.
   const recoverOnFinish=recoveryDate(location.search)||(/^\d{4}-\d{2}-\d{2}$/.test(sessionPlanDay||"")&&sessionPlanDay!==dayKey()?sessionPlanDay:null);
@@ -669,6 +670,17 @@ K(feedback),setSessionLog(rows=>[...rows,markRow]),window.dispatchEvent(new Cust
           const live=languageEvidence(o.getState(),sessionPlanDay);
           splitSaved=recorded[a].attempts===part.target&&recorded[a].correct===live[a].correct;
         }
+      }
+      // Vocab has no completed-session receipt adapter: its journal and
+      // split-concept ledger are authoritative. Verify the saved marks before
+      // releasing the old draft, rather than trapping every imperfect round.
+      if(pendingDaily.id===a+'-vocab'&&['french','latin'].includes(a)){
+        const saved=globalThis.LuxMissionCompleteV2?.readSaved(localStorage)||
+          JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
+        const rows=(saved?.formalAttemptLog||[]).filter(x=>x.day===sessionPlanDay&&x.dailyTaskId===pendingDaily.id&&x.subject===a&&x.formal===true&&!x.repair&&!x.recoveryFor);
+        const answers=sessionLog.filter(x=>x.formal!==false&&!x.repair);
+        splitSaved=saved?.today===sessionPlanDay&&answers.length>0&&answers.every(x=>rows.some(y=>y.questionId===x.questionId&&y.correct===x.correct))&&
+          dailyVocabTotal(saved,a,sessionPlanDay).progress===dailyVocabTotal(o.getState(),a,sessionPlanDay).progress;
       }
       if(!splitSaved&&!receiptSaved)throw Error('Daily receipt could not be verified; keep the current draft');
       const refreshed=o.getState().daily?.find(t=>t.id===pendingDaily.id&&t.planDate===sessionPlanDay);

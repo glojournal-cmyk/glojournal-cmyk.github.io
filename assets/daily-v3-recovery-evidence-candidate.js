@@ -1,3 +1,4 @@
+import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import * as recoveryClock from './recovery-policy.js';
 import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001';
@@ -101,13 +102,20 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
   (e.day===date&&!e.recoveryFor||e.recoveryFor===date||e.day===today&&!e.recoveryFor)).map(e=>baseId(e.questionId)));
  const currentDayReservations=new Set(journal.filter(e=>relevant(e)&&e.day!==date&&
   !e.recoveryFor&&e.dailyTaskId).map(e=>e.day+':'+baseId(e.questionId)));
- for(const e of journal){
-  if(!relevant(e)||e.dailyTaskId!==taskId)continue;
-  const id=baseId(e.questionId),pin=allowed.get(id);
-  if(!pin||elsewhere.has(id)||e.subject!==pin.subject||Number(e.year)!==pin.year||e.topicId!==pin.topicId)continue;
-  if(e.day===date&&!e.recoveryFor&&!original.has(pin.concept))original.set(pin.concept,independent(e));
+ // Match the original day's Daily correction scoring, independently for each
+ // language part, retaining all attempted concepts as reserved for Recovery.
+ let originalCorrect=0;
+ for(const subject of new Set([...allowed.values()].map(p=>p.subject))){
+  const pins=Object.fromEntries([...allowed].filter(([,p])=>p.subject===subject).map(([id,p])=>[id,p.concept]));
+  const rows=journal.filter(e=>{
+   if(!relevant(e)||e.day!==date||e.recoveryFor||e.dailyTaskId!==taskId||e.subject!==subject)return false;
+   const id=baseId(e.questionId),pin=allowed.get(id);
+   return pin&&!elsewhere.has(id)&&Number(e.year)===pin.year&&e.topicId===pin.topicId;
+  });
+  const proof=pinnedCorrectionRound(rows,pins,date,taskId);
+  for(const [concept,ok] of proof.first)original.set(concept,ok);
+  originalCorrect+=proof.credited.size;
  }
- const originalCorrect=[...original.values()].filter(Boolean).length;
  if(!Number.isInteger(Number(task.progress))||Number(task.progress)!==originalCorrect)return stop('historical-evidence-mismatch');
  for(const e of journal){
   if(!relevant(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||

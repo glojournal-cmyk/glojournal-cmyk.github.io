@@ -18,7 +18,7 @@ import {listRecoveryReceipts} from './recovery-receipt-20261018.js?v=20261025-re
 import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=3d252bedc0210001';
 import {uniqueFrenchQuestions} from "./french-unique-questions-20261018.js";
 import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001';
-import {pinnedV3DailyPractice} from './daily-v3-pinned-practice-20261122.js';
+import {pinnedV3DailyPractice} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {fillDailyLockedQuestions,dailyCorrectQuestionIds,enforceDistinctYear8MasteryAfterRetry} from "./daily-locked-question-fallback-20261021.js?v=20261101-year8-reservation2&supply=20261111a";
 import {selectProgressionQuestions} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {BiologyCellPractice} from "./biology-cell-practice-20261003.js?v=20261010-chem-marking1&ux=20261013-corrections2";
@@ -265,8 +265,8 @@ const U=(0,w.useMemo)(()=>{let t=e===`biology`&&N===9&&E!==`due`&&E!==`weak`?eli
 // The legacy filler, adaptive ranking and retry bank must never override them.
 v3Pin=pinnedV3DailyPractice({dailyLocked,taskId:canonicalTask,
  assignment,subject:e,year:N,topicId:pinnedTopic,day:R,
- recovery:dailyParams.has('recover'),questions:z}),
-sessionSnapshot=(0,w.useRef)(null),
+ recovery:dailyParams.has('recover'),questions:z,journal:s.getState().formalAttemptLog||[]}),
+sessionSnapshot=(0,w.useRef)(null),pinnedSnapshot=(0,w.useRef)(null),
 sessionKey=[R,frenchBankKey,e,N,E,O,dailyParams.get(`task`)||``,dailyParams.get(`recover`)||``].join(`:`),
 // A started, frozen Daily quiz must not remount when its first credit
 // makes the historical retry lookup eligible. The lookup belongs to entry,
@@ -321,7 +321,10 @@ if(draftReservationsReady&&vocabReady&&assignedBankReady&&fullFrenchSetReady&&da
  sessionSnapshot.current={key:sessionKey,items:N===8?freshRecoverySafeU.map(q=>({...q,_dailyYear8:!0})):freshRecoverySafeU};
 const sessionItemsRaw=dailyLocked&&keepSession&&sessionSnapshot.current?.key===sessionKey
  ?sessionSnapshot.current.items:!retryReady?[]:dailyLocked&&N===8?freshRecoverySafeU.map(q=>({...q,_dailyYear8:!0})):freshRecoverySafeU;
-const sessionItems=v3Pin.applicable?v3Pin.items.map(q=>N===8?{...q,_dailyYear8:!0}:q):sessionItemsRaw;
+if(pinnedSnapshot.current?.key!==sessionKey)pinnedSnapshot.current=null;
+if(v3Pin.applicable&&v3Pin.items.length&&!v3Pin.issue&&!V&&!pinnedSnapshot.current)
+ pinnedSnapshot.current={key:sessionKey,items:v3Pin.items.map(q=>N===8?{...q,_dailyYear8:!0}:q)};
+const sessionItems=v3Pin.applicable?(pinnedSnapshot.current?.items||v3Pin.items):sessionItemsRaw;
 // The frozen assignment is already verified. Catalogue refresh can continue
 // in the background; its loading state must not replace the active editor.
 const frozenDailyReady=dailyLocked&&!dailyParams.has('recover')&&!v3Pin.applicable&&W>0&&
