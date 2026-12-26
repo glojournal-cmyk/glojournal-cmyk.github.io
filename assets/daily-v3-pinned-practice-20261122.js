@@ -83,3 +83,15 @@ export function pinnedV3DailyPractice({dailyLocked=false,taskId=null,assignment=
  }
  return {applicable:true,items:allowed.map(id=>byId.get(id)),required,issue:null};
 }
+
+
+// A rendered sitting owns its verified question count until the learner
+// advances/finishes it. Recording its last first-round answer can make the
+// next correction round larger than the current one. Never compare that new
+// round's count to the already-open sitting. A changed scope still invalidates it.
+export function freezePinnedPractice(previous,{key,scope,pin,ready,year}){
+ if(!pin.applicable)return null;
+ if(previous?.key===key&&previous?.scope===scope)return previous;
+ if(!ready||pin.issue||!pin.items.length||pin.items.length!==pin.required)return null;
+ return {key,scope,required:pin.required,items:pin.items.map(q=>Number(year)===8?{...q,_dailyYear8:true}:q)};
+}

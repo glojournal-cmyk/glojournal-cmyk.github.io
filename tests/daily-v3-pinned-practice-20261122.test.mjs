@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pinnedV3DailyPractice} from '../assets/daily-v3-pinned-practice-20261122.js';
+import {pinnedV3DailyPractice,freezePinnedPractice} from '../assets/daily-v3-pinned-practice-20261122.js';
 import {V3_ACADEMIC_WHITELIST} from '../assets/daily-v3-approved-content-20261122.js';
 
 const day='2026-11-23';
@@ -91,4 +91,20 @@ test('pinned wrong-only round restores just unchecked or incorrect items, never 
  assert.deepEqual(pick(journal).items.map(q=>q.id),[p.approvedQuestionIds[0]]);
  assert.equal(pick(journal).items[0]._dailyCorrection,true);
  assert.equal(pick([...journal,{...journal[0],correct:true,attemptId:'v3-daily-correction:'+day+':languages-standard:retry'}]).items.length,0);
+});
+
+test('a resumed final first-round card stays mounted when checking it opens a larger correction round',()=>{
+ const subject='latin',p=parts[subject];
+ const journal=p.approvedQuestionIds.map((id,i)=>({day,subject,year:8,topicId:p.topicId,dailyTaskId:'languages-standard',questionId:id,formal:true,correct:i>1,attemptId:'first-'+i}));
+ const pick=rows=>pinnedV3DailyPractice({...input(subject),questions:questions(subject),journal:rows});
+ const first=pick(journal.slice(0,4)),after=pick(journal);
+ assert.equal(first.required,1);assert.equal(after.required,2);
+ const opts={key:'same sitting',scope:'same pin',ready:true,year:8};
+ const frozen=freezePinnedPractice(null,{...opts,pin:first});
+ assert.equal(frozen.required,1);
+ assert.equal(freezePinnedPractice(frozen,{...opts,pin:after}),frozen);
+ const newRound=freezePinnedPractice(frozen,{...opts,key:'new sitting',pin:after});
+ assert.equal(newRound.required,2);
+ assert.ok(newRound.items.every(q=>q._dailyCorrection));
+ assert.equal(freezePinnedPractice(frozen,{...opts,scope:'changed pin',pin:{...after,issue:'invalid'}}),null);
 });

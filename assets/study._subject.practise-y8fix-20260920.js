@@ -18,7 +18,7 @@ import {listRecoveryReceipts} from './recovery-receipt-20261018.js?v=20261025-re
 import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=3d252bedc0210001';
 import {uniqueFrenchQuestions} from "./french-unique-questions-20261018.js";
 import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001';
-import {pinnedV3DailyPractice} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
+import {pinnedV3DailyPractice,freezePinnedPractice} from './daily-v3-pinned-practice-20261122.js?corrections=20261226c';
 import {fillDailyLockedQuestions,dailyCorrectQuestionIds,enforceDistinctYear8MasteryAfterRetry} from "./daily-locked-question-fallback-20261021.js?v=20261101-year8-reservation2&supply=20261111a";
 import {selectProgressionQuestions} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {BiologyCellPractice} from "./biology-cell-practice-20261003.js?v=20261010-chem-marking1&ux=20261013-corrections2";
@@ -321,9 +321,11 @@ if(draftReservationsReady&&vocabReady&&assignedBankReady&&fullFrenchSetReady&&da
  sessionSnapshot.current={key:sessionKey,items:N===8?freshRecoverySafeU.map(q=>({...q,_dailyYear8:!0})):freshRecoverySafeU};
 const sessionItemsRaw=dailyLocked&&keepSession&&sessionSnapshot.current?.key===sessionKey
  ?sessionSnapshot.current.items:!retryReady?[]:dailyLocked&&N===8?freshRecoverySafeU.map(q=>({...q,_dailyYear8:!0})):freshRecoverySafeU;
-if(pinnedSnapshot.current?.key!==sessionKey)pinnedSnapshot.current=null;
-if(v3Pin.applicable&&v3Pin.items.length&&!v3Pin.issue&&!V&&!pinnedSnapshot.current)
- pinnedSnapshot.current={key:sessionKey,items:v3Pin.items.map(q=>N===8?{...q,_dailyYear8:!0}:q)};
+const pinSource=canonicalTask==='languages-standard'?assignment?.languageSplit?.[e]:assignment;
+const pinScope=JSON.stringify([assignment?.planDate,canonicalTask,e,N,pinnedTopic,assignment?.supplyBlocked===true,
+ pinSource?.subject||pinSource?.assignedSubject,pinSource?.year||pinSource?.assignedYear,pinSource?.topicId||pinSource?.assignedTopic,
+ pinSource?.target,pinSource?.approvedQuestionIds,pinSource?.approvedConceptByQuestion]);
+pinnedSnapshot.current=freezePinnedPractice(pinnedSnapshot.current,{key:sessionKey,scope:pinScope,pin:v3Pin,ready:!V,year:N});
 const sessionItems=v3Pin.applicable?(pinnedSnapshot.current?.items||v3Pin.items):sessionItemsRaw;
 // The frozen assignment is already verified. Catalogue refresh can continue
 // in the background; its loading state must not replace the active editor.
@@ -337,7 +339,7 @@ const frozenVocabReady=fixedVocab&&O==='y8vocab'&&frozenDailyReady;
 // already-credited attempts and the original pinned assignment intact.
 const stillNeeded=Math.max(0,(Number(assignment?.target)||0)-(Number(assignment?.progress)||0));
 const actualRequiredRaw=dailyLocked&&!dailyParams.has('recover')&&stillNeeded>0?Math.min(W,stillNeeded):W;
-const actualRequired=v3Pin.applicable?Math.min(actualRequiredRaw,v3Pin.required):actualRequiredRaw;
+const actualRequired=v3Pin.applicable?Math.min(actualRequiredRaw,pinnedSnapshot.current?.required??v3Pin.required):actualRequiredRaw;
 const vocabShortage=fixedVocab&&!V&&loadedCatalog&&loadedReview&&O==='y8vocab'&&!frozenVocabReady;
 const dailyQuestionShortage=dailyLocked&&E!=='y8vocab'&&retryReady&&!V&&actualRequired>0&&z.length>0&&sessionItems.length<actualRequired;
 const G=[{id:`quick`,label:`Quick 5`,hint:`Warm-up`},{id:`standard`,label:`Standard 10`,hint:`A focused set`},{id:`mastery`,label:dailyLocked&&/^y8-mastery-(?:a|b|topup-a|topup-b)$/.test(canonicalTask||``)?`Mastery ${assignment?.target||20}`:`Mastery 15`,hint:`Stay until it sticks`},...e===`french`&&N===9?[{id:`exam`,label:`Exam Mix 15`,hint:`15 mixed questions · includes production`}]:[],...e===`english`&&N===9?[{id:`engmix`,label:`Year 9 Mix 15`,hint:`5 units · recall + analysis + MC`}]:[],...e===`biology`?[{id:`cellstructure`,label:`Cell structure · 72`,hint:`School assessment revision · short answers + diagrams`}]:[],...e===`biology`&&N===9?[{id:`biomix`,label:`Year 9 Mix 16`,hint:`All 16 topics · one question per topic · varied skills`}]:[],...e===`chemistry`&&N===9?[{id:`chemmix`,label:`Year 9 Mix 15`,hint:`Atoms + organic/rates + atmosphere · varied skills`}]:[],...e===`physics`&&N===9?[{id:`physmix`,label:`Year 9 Mix 15`,hint:`Autumn + Spring + Summer · varied skills`}]:[],{id:`weak`,label:`Weakness Review`,hint:`Target gaps`},{id:`due`,label:`Due Review`,hint:L?`${L} waiting`:`Nothing due`},...n?[{id:`dictation`,label:`Dictation`,hint:e===`french`?`Use the learned vocabulary bank`:`Spelling from the learned word bank`},{id:`vocab`,label:`Vocabulary Bank`,hint:e===`french`?`Year 7–8 revision words`:`Full learned word bank`}]:[]];
