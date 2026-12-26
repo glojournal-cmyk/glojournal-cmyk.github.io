@@ -18,8 +18,23 @@ function savedAssignment(task,day){
 const marked=e=>e?.questionId&&typeof e.correct==='boolean'&&
   (e.day<'2026-10-24'||e.correct===true)&&e.formal!==false&&
   e.repair!==true&&!e.recoveryFor&&!e.dailyVocab;
+// V3 pinned/slot assignments have a first-answer and exact-concept scorer.
+ // The legacy replay must not override it, including via the dated row.
+const hasV3ScopedScorer=task=>task?.dailyV3===true&&(
+  task.supplyBlocked===true||task.approvedSlotVersion!=null||
+  task.approvedReviewSlotVersion!=null||Array.isArray(task.approvedQuestionIds));
+const sameV3Assignment=(a,b)=>a?.dailyV3===true&&b?.dailyV3===true&&
+  a.planDate===b.planDate&&a.assignedSubject===b.assignedSubject&&
+  a.assignedTopic===b.assignedTopic&&Number(a.assignedYear)===Number(b.assignedYear)&&
+  a.href===b.href&&Number(a.target)===Number(b.target);
 function evidenceFor(task,event){
   if(!marked(event)||event.subject!==task.assignedSubject)return false;
+  // The old alias exception is strictly a legacy repair. A V3 task ID
+  // can recur under a different topic on the same date after a restore
+  // or replacement. Retain those events, but never credit this assignment.
+  if(task.dailyV3===true)return event.dailyTaskId===task.id&&
+    event.topicId===task.assignedTopic&&Number(event.year)===Number(task.assignedYear)&&
+    event.formal===true&&!event.assisted&&!event.hintUsed&&!event.scaffolded;
   // Task-scoped event is reliable even when an old quiz labelled its topic
   // differently; it came from the saved, locked Daily assignment.
   if(event.dailyTaskId===task.id)return true;
@@ -42,7 +57,7 @@ export function replayDailyAnswerCredit(state){
   if(!events.length)return null;
   let changed=false;
   const daily=state.daily.map(task=>{
-    if(!savedAssignment(task,day))return task;
+    if(!savedAssignment(task,day)||hasV3ScopedScorer(task))return task;
     const seen=new Set(events.filter(e=>evidenceFor(task,e)).map(key));
     const target=Math.max(1,Number(task.target)||1);
     const old=Math.max(0,Number(task.progress)||0);
@@ -62,6 +77,8 @@ export function replayDailyAnswerCredit(state){
     const tasks=row.tasks.map(t=>{
       const repaired=current.get(t.id);
       if(!repaired)return t;
+      if((t.dailyV3===true||repaired.dailyV3===true)&&
+         (!sameV3Assignment(t,repaired)||hasV3ScopedScorer(t)||hasV3ScopedScorer(repaired)))return t;
       const target=Math.max(1,Number(t.target)||Number(repaired.target)||1);
       // Merge monotonically: a repair must never erase previously saved credit.
       const progress=Math.min(target,Math.max(0,Number(t.progress)||0,Number(repaired.progress)||0));
