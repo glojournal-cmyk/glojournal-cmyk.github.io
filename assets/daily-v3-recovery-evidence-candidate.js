@@ -1,5 +1,6 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import * as recoveryClock from './recovery-policy.js';
+import {year8SupplyGroups} from './year8-question-supply-manifest-20261111.js';
 import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
@@ -197,6 +198,33 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
 // Dynamic legacy-planner assignments within V3. Require a trusted per-item
 // academic whitelist; a nominal topic capacity or an enabled bank is not proof.
 // A Daily recovery completion is NOT a Mastery pass, recall stage or XP/MP award.
+// Legacy Mastery Daily and Recovery use different approved supply lists.
+// Verify the already-recorded original mark from the exact full Daily sitting,
+// not from the narrower bank of questions permitted for NEW Recovery marks.
+// This cannot authorise a new Recovery topic, question or credit.
+function originalLegacyMasteryCount(journal,task,date,mode){
+ if(!['y8-mastery-a','y8-mastery-b'].includes(task.id)||Number(task.assignedYear)!==8||
+    Number(task.target)!==20||mode!=='mastery'||task.approvedSlotVersion!==undefined)return null;
+ const source=year8SupplyGroups[task.assignedTopic];
+ if(source?.[0]!==task.assignedSubject||!Array.isArray(source[1]))return null;
+ const allowed=new Map();
+ for(const [i,group] of source[1].entries())for(const id of group){
+   if(allowed.has(id)&&allowed.get(id)!==i)return null;
+   allowed.set(id,i);
+ }
+ const rows=journal.filter(e=>e?.day===date&&e.dailyTaskId===task.id&&e.formal===true&&!e.repair&&!e.recoveryFor);
+ if(rows.length!==20)return null;
+ const attempts=new Set(),families=new Set();
+ for(const e of rows){
+   const family=allowed.get(baseId(e.questionId));
+   if(e.subject!==task.assignedSubject||e.topicId!==task.assignedTopic||Number(e.year)!==8||
+      e.mode!==mode||actualDay(e.at)!==date||typeof e.correct!=='boolean'||!e.attemptId||
+      family===undefined||families.has(family)||attempts.has(e.attemptId)||e.assisted||e.hintUsed||e.scaffolded)return null;
+   families.add(family);attempts.add(e.attemptId);
+ }
+ const score=rows.filter(e=>e.correct===true).length;
+ return Number(task.progress)===score?score:null;
+}
 export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedTopics}={}){
  const stop=reason=>({eligible:false,reason,complete:false});
  if(!recoveryClock.inWindow(today,date))return stop('outside-window');
@@ -256,16 +284,19 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
   return {...proof,reason:'approved-ordinary-presentation-evidence',progress:proof.originalCorrect,remaining:proof.remainingCredit,recoveryCorrect:0};
  }
  // Never infer missing historical IDs or reduce a previously saved score.
- if(Number(task.progress)!==Math.min(spec.target,orig.size))return stop('historical-evidence-mismatch');
+ const ordinaryScore=Math.min(spec.target,orig.size);
+ const originalDailyEvidence=Number(task.progress)!==ordinaryScore
+   ?originalLegacyMasteryCount(journal,task,date,mode):null;
+ if(Number(task.progress)!==ordinaryScore&&originalDailyEvidence===null)return stop('historical-evidence-mismatch');
  for(const e of journal){
   if(!valid(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
      !recoveryClock.inWindow(e.day,date,e.at)||e.day>today||!spec.modes.includes(e.mode)||!independent(e))continue;
   const c=family(e);
   if(!orig.has(c)&&!reservations.has(c))recover.add(c);
  }
- const originalCorrect=Math.min(spec.target,orig.size),recoveryCorrect=Math.min(spec.target-originalCorrect,recover.size);
+ const originalCorrect=originalDailyEvidence??ordinaryScore,recoveryCorrect=Math.min(spec.target-originalCorrect,recover.size);
  const progress=originalCorrect+recoveryCorrect;
- return {eligible:true,reason:'approved-practice-evidence-only',originalCorrect,recoveryCorrect,progress,
+ return {eligible:true,reason:'approved-practice-evidence-only',...(originalDailyEvidence!==null?{originalDailyEvidence:true}:{}),originalCorrect,recoveryCorrect,progress,
    remaining:spec.target-progress,complete:progress===spec.target,masteryAwarded:false};
 }
 

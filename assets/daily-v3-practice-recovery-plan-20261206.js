@@ -42,7 +42,7 @@ export function planV3PracticeRecovery(input={}){
  }
  // Preserve all original progress, including credit awarded after a
  // genuine later correct practice attempt. No replay of those concepts.
- if(proof.originalSlotVersion!==1&&firstCorrect.size<proof.originalCorrect)return fail('historical-concept-mismatch');
+ if(proof.originalSlotVersion!==1&&proof.originalDailyEvidence!==true&&firstCorrect.size<proof.originalCorrect)return fail('historical-concept-mismatch');
  const otherTasks=[...(state.daily||[]),...state.dailyLog[date].tasks.filter(t=>t.id!==taskId),
   ...Object.entries(state.dailyLog||{}).filter(([d])=>d!==date&&d>=date&&d<=today).flatMap(([,r])=>Array.isArray(r?.tasks)?r.tasks:[])];
  // Parent-authorised outage recovery: reuse historical Daily pins as
