@@ -20,7 +20,7 @@ import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recov
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=3d252bedc0210001';
 import {prepareV3VocabRecovery,scoreV3VocabRecovery,extendV3VocabRecovery,reconcileV3VocabRecoveryHistory,retryV3VocabPlanWrite} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
 import {vocabRecoveryHref} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=3d252bedc0210001';
-import {prepareV3PracticeRecovery,extendV3PracticeRecovery,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
+import {prepareV3PracticeRecovery,extendV3PracticeRecovery,reconcileV3PracticeRecoveryHistory,V3_PRACTICE_RECOVERY_KEY} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
 import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=3d252bedc0210001';
 import {addUncreditedReview,quickRulesReview,frenchVocabReview} from './v3-uncredited-evidence-hold-review-20261213.js?runtime=3d252bedc0210001';
 import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-reassessment-20261213.js?runtime=3d252bedc0210001';
@@ -267,7 +267,7 @@ function protectDailyRecord(){
  const recovered=reconcileRecoveredTaskHistory(state,live);
  const repaired=reconcileOriginalCurriculumHistory(state,recovered);
  bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired,state);
- const saved=applyRecoveryReceipts(mergeDailyHistory(live,bestDailyHistory,state));
+ const saved=reconcileV3PracticeRecoveryHistory({state,history:applyRecoveryReceipts(mergeDailyHistory(live,bestDailyHistory,state)),today:todayKey(),storage:localStorage});
  if(JSON.stringify(saved)!==JSON.stringify(live))publishProgress(store,state,{dailyLog:saved});
 }
 async function restoreArchivedDailyRecord(){
@@ -315,7 +315,7 @@ async function restoreArchivedDailyRecord(){
        candidates=reconcileOriginalCurriculumHistory(old,candidates);
      }
      const before=store.getState(),current=before.dailyLog||{};
-     const repaired=mergeDailyHistory(current,candidates,before);
+     const repaired=reconcileV3PracticeRecoveryHistory({state:before,history:mergeDailyHistory(current,candidates,before),today:todayKey(),storage:localStorage});
      const changed=Object.entries(repaired).filter(([date,row])=>
        JSON.stringify(current[date])!==JSON.stringify(row)).length;
      bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired,before);

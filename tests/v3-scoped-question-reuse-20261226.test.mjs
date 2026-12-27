@@ -99,7 +99,7 @@ test('reconcile an archived schema-2 language sitting from exact approved first 
 test('parent-authorised original-only Recovery retains exact legacy first credit and reissues only independently receipted supported questions',async()=>{
  const {readFileSync}=await import('node:fs');
  const {recoveryScope,originalReceiptRecoveryIds}=await import('../assets/academic-registry.js');
- const {prepareV3PracticeRecovery,scoreV3PracticeRecovery}=await import('../assets/daily-v3-practice-recovery-ledger-20261206.js');
+ const {prepareV3PracticeRecovery,scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory}=await import('../assets/daily-v3-practice-recovery-ledger-20261206.js');
  const today='2026-12-27';
  for(const [id,subject,year,topic,target,correct] of [['y8-standard-a','physics',8,'phys-y8-forces-newton-motion',10,5],['year9-light','chemistry',9,'chem-y9-c1',15,11]]){
   const bank=JSON.parse(readFileSync(new URL('../content/topics/'+topic+'.json',import.meta.url))).questions;
@@ -126,6 +126,19 @@ test('parent-authorised original-only Recovery retains exact legacy first credit
   const additions=allocation.items.map(q=>({attemptId:['v3-pinned-recovery',day,id,q.slotId].join(':'),slotId:q.slotId,day:today,at:today+'T12:01:00Z',recoveryFor:day,dailyTaskId:id,questionId:q.questionId,subject,year,topicId:topic,mode:'standard',formal:true,repair:false,correct:true}));
   const score=marks=>scoreV3PracticeRecovery({...input,state:{...state,formalAttemptLog:[...journal,...marks]}});
   assert.equal(score(additions).complete,true);
+  if(id==='year9-light'){
+   const completedState={...state,formalAttemptLog:[...journal,...additions]};
+   const completed=reconcileV3PracticeRecoveryHistory({state:completedState,history:state.dailyLog,today,storage});
+   assert.equal(completed[day].tasks[0].progress,15);
+   const stale={...task,progress:0,assignedTopic:'competing',approvedSlotVersion:1};
+   const vault={[day]:{date:day,tasks:[stale],preRestoreTasks:[task,completed[day].tasks[0]],done:0,total:1,complete:false}};
+   const merged=mergeDailyHistory(vault,completed,completedState);
+   assert.equal(merged[day].tasks[0].progress,11);
+   const rechecked=reconcileV3PracticeRecoveryHistory({state:completedState,history:merged,today,storage});
+   assert.equal(rechecked[day].tasks[0].progress,15);assert.equal(rechecked[day].tasks[0].recovered,true);
+   const incomplete=reconcileV3PracticeRecoveryHistory({state:{...completedState,formalAttemptLog:[...journal,...additions.slice(0,-1)]},history:merged,today,storage});
+   assert.equal(incomplete[day].tasks[0].progress,11);
+  }
   assert.equal(score(additions.slice(0,-1)).complete,false);
   assert.equal(score(additions.map((a,i)=>i===1?{...a,attemptId:additions[0].attemptId}:a)).complete,false);
   assert.equal(JSON.stringify(state),baseline);

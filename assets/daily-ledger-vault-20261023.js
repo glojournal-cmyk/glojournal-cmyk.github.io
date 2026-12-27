@@ -1,3 +1,4 @@
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=3d252bedc0210001';
 import {publishProgress} from './recovery-core.js?runtime=3d252bedc0210001';
 // Small, independent IndexedDB receipt vault for real dated Daily tasks.
 // It never stores the 593MB app, never creates XP/answers and never clears data.
@@ -182,6 +183,14 @@ async function record(state){
  });
  return recording;
 }
+// Reapply the existing durable Recovery plan after an older assignment
+// receipt wins the identity merge. The scorer checks all original and new
+// marks; neither the vault nor a completed counter can manufacture credit.
+function mergeVerifiedVaultHistory(archived,state){
+ const history=mergeDailyHistory(archived,state.dailyLog,state);
+ try{return reconcileV3PracticeRecoveryHistory({state,history,today:state.today,storage:localStorage})}
+ catch{return history}
+}
 async function restore(store){
  const rows=(await all()).filter(verifiedRow);
  if(!rows.length)return;
@@ -189,7 +198,7 @@ async function restore(store){
  const archived=Object.fromEntries(rows.map(r=>[r.date,r]));
  // The independent older original plan is first, live evidence is second.
  // This is monotonic by task/date; do not touch user's XP, mastery or answers.
- const merged=mergeDailyHistory(archived,s.dailyLog,s);
+ const merged=mergeVerifiedVaultHistory(archived,s);
  if(JSON.stringify(merged)!==JSON.stringify(s.dailyLog||{}))
    publishProgress(store,s,{dailyLog:merged});
  reconcileCurrentDay(store,merged);
@@ -244,7 +253,7 @@ function start(){
        const saved=(await all()).filter(verifiedRow);
        const archive=Object.fromEntries(saved.map(r=>[r.date,r]));
        const current=store.getState();
-       const merged=mergeDailyHistory(archive,current.dailyLog,current);
+       const merged=mergeVerifiedVaultHistory(archive,current);
        if(JSON.stringify(current.dailyLog||{})!==JSON.stringify(merged))publishProgress(store,current,{dailyLog:merged});
        reconcileCurrentDay(store,merged);
      }).catch(e=>console.warn('Daily progress reconciliation unavailable',e?.name||e))},450);

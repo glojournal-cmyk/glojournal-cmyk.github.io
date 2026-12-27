@@ -336,7 +336,7 @@ export function reconcileOriginalCurriculumHistory(state,history){
  }
  const matching=(a,t)=>a.subject===t.assignedSubject&&Number(a.year)===Number(t.assignedYear)&&a.topicId===t.assignedTopic;
  const savedLight=t=>t?.id==='year9-light'&&t.dailyV3===true&&Number(t.assignedYear)===9&&Number(t.target)===15&&
-   t.approvedSlotVersion===undefined&&typeof t.assignedTopic==='string'&&typeof t.assignedSubject==='string'&&nonneg(t.progress)>0;
+   t.approvedSlotVersion===undefined&&!t.recovered&&!isDone(t)&&typeof t.assignedTopic==='string'&&typeof t.assignedSubject==='string'&&nonneg(t.progress)>0;
  for(const [date,row] of Object.entries(existing)){
    if(!validDate(date)||!tasksOf(row).length)continue;
    let changed=false,scopeRepaired=false;
