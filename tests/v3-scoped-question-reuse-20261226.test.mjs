@@ -56,6 +56,7 @@ test('restore the sole proven legacy Year 9 Light sitting without transferring a
 test('reconcile an archived schema-2 language sitting from exact approved first receipts without rewriting attempts',async()=>{
  const {V3_ACADEMIC_WHITELIST:registry}=await import('../assets/daily-v3-approved-content-20261122.js');
  const {planPinnedV3Recovery}=await import('../assets/daily-v3-pinned-recovery-plan-20261206.js');
+ const {preparePinnedV3Recovery,scorePinnedV3Recovery}=await import('../assets/daily-v3-pinned-recovery-ledger-20261206.js');
  const parts={},marks=[];
  for(const subject of ['latin','french']){
   const topic=registry[subject].find(t=>t.academicQA==='approved'&&t.taughtVerified&&t.concepts.length>=5);
@@ -73,6 +74,18 @@ test('reconcile an archived schema-2 language sitting from exact approved first 
  assert.deepEqual(task.languageSplit,parts);assert.ok(repaired[day].preRestoreTasks.some(t=>t===different));
  const plan=planPinnedV3Recovery({state:{...state,dailyLog:repaired},date:day,today:state.today,taskId:base.id});
  assert.equal(plan.eligible,true);assert.equal(plan.originalCorrect,8);assert.equal(plan.remainingCredit,2);assert.equal(plan.extraItems,5);
+ // The five-concept source must reuse previously presented questions;
+ // durable preparation must accept the same approved scope as preview.
+ const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
+ const input={state:{...state,dailyLog:repaired},date:day,today:state.today,taskId:base.id,storage,now:state.today+'T12:00:00Z'};
+ const prepared=preparePinnedV3Recovery(input);
+ assert.equal(prepared.eligible,true,prepared.reason);
+ assert.equal(scorePinnedV3Recovery(input).progress,8);
+ const recovered=prepared.record.allocation.items.map((q,i)=>({day:state.today,at:state.today+'T12:01:00Z',recoveryFor:day,dailyTaskId:base.id,attemptId:'recovery-'+i,questionId:q.questionId,slotId:q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,formal:true,repair:false,correct:true}));
+ const score=journal=>scorePinnedV3Recovery({...input,state:{...input.state,formalAttemptLog:[...marks,...journal]}});
+ assert.equal(score(recovered).complete,true);
+ assert.equal(score(recovered.map((a,i)=>i===1?{...a,attemptId:recovered[0].attemptId}:a)).complete,false);
+
  assert.equal(JSON.stringify({state,history}),before);
  for(const bad of [marks.slice(0,9),[...marks.slice(0,9),marks[0]],marks.map((a,i)=>i===0?{...a,questionId:'unapproved'}:a),marks.map((a,i)=>i===0?{...a,slot:2}:a)]){
   assert.equal(reconcileOriginalCurriculumHistory({...state,formalAttemptLog:bad},history)[day].tasks[0],different);
