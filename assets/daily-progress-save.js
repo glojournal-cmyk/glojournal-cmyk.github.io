@@ -341,7 +341,7 @@ async function restoreUnlocked(data, name, externalSafetyConfirmed=false) {
         "). Use the button below to save a safety JSON to Files, verify it, then continue the Import. Nothing has been overwritten.","error");
     }
   }
-  const result=store.getState().importProgress(JSON.stringify(backup));
+  const result=await store.getState().importProgress(JSON.stringify(backup));
   if(!result?.ok)return status((result?.error||"Import failed")+
     ". Original and safety backup are unchanged.","error");
   // Persist and verify only after the hydrate/normalise microtasks settle.

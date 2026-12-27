@@ -2580,7 +2580,7 @@ function patchedExportProgress() {
   }
 }
 
-function patchedImportProgress(text) {
+async function patchedImportProgress(text) {
   let parsed = null;
   try { parsed = JSON.parse(text); } catch {}
   if (parsed?.assessmentProgress != null &&
@@ -2662,6 +2662,24 @@ function patchedImportProgress(text) {
         balance: Math.max(0, Number(pet.masteryPoints) || 0), restored: true
       } }));
     } catch {}
+  }
+  // The base store can return ok while its synchronous primary write has
+  // hit WebKit quota. Await the existing verified vault/compact retry before
+  // any caller may report success or reload. No backup or journal is cleared.
+  try {
+    const {recoverProgressStorage} = await import("./backup-vault-20261011.js");
+    if (!await recoverProgressStorage(store)) throw new Error("Device storage is not yet verified");
+    const durable = JSON.parse(localStorage.getItem("lux-scholar-garden-v1") || "null")?.state;
+    const live = store.getState();
+    const saved = new Map((durable?.formalAttemptLog || []).map(e => [e.attemptId, e]));
+    const same = (a,b) => a && Object.keys(b).every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+    if (!durable || Number(durable.xp) !== Number(live.xp) ||
+        (parsed?.state?.formalAttemptLog || []).some(e => !same(saved.get(e.attemptId), e)) ||
+        globalThis.__luxStoreQuotaFailed === true || globalThis.__luxUnsavedStudyChanges === true)
+      throw new Error("Imported progress is not yet verified in device storage");
+  } catch (error) {
+    return {ok:false,error:"Import reached memory but its durable save could not be verified. " +
+      "Do NOT reload or delete your backup JSON. Keep this page open and retry saving. " + (error?.message || "Storage error.")};
   }
   return result;
 }
