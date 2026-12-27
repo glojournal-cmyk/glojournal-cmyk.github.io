@@ -232,14 +232,14 @@ async function openDaily() {
     try {
       if(schoolDay()!==day)throw Error('This assignment is from a previous day. The saved choice was left in place.');
       const answer=dailyAnswer(day,card.dataset.question,choice);
-      reminder=setTimeout(()=>{if(busy)progress.textContent='Storage is slow. Your original choice is held; no credit has been awarded yet.'},5000);
+      reminder=setTimeout(()=>{if(busy)progress.textContent='Storage is slow. Still checking your original choice; please keep this page open.'},5000);
       let first;
       try{
-        first=await withSaveDeadline(saveFirstMathsAnswer(answer),8000,'Answer save confirmation timed out.');
+        first=await saveFirstMathsAnswer(answer);
       }catch(error){
         // A transaction may commit just as its acknowledgement deadline expires.
         // Only an exact dated first-answer journal read can settle that case.
-        first=await withSaveDeadline(readFirstMathsAnswer(answer),2000).catch(()=>null);
+        first=await readFirstMathsAnswer(answer).catch(()=>null);
         if(!first)throw error;
       }
       if (!dailyScore([first],day).choices.has(card.dataset.question)) throw Error('The saved answer could not be verified.');
