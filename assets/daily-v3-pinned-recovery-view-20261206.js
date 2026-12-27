@@ -1,5 +1,5 @@
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
-import {supportsRecovery,isolatedRecoveryBank} from './academic-registry.js?runtime=3d252bedc0210001';
+import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=3d252bedc0210001';
 import {publishRecovery} from './recovery-core.js?runtime=3d252bedc0210001';
 import {questionDiagram} from './daily-question-diagram.js';
 import {extras} from './recovery-policy.js';
@@ -62,7 +62,11 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
      setBank(result.items.map(q=>({...q,preview:false,formal:true})));return;
     }
     const data=await readTopic(section.topicId);if(!alive)return;
-    const base=questionsForTopic(data,{includePreview:false});
+    const originalIds=new Set(originalReceiptRecoveryIds(date,today(),historical,current));
+    const base=originalIds.size
+      ?questionsForTopic(data,{includePreview:true}).filter(q=>originalIds.has(q.id)&&q.status==='enabled'&&supportsRecovery(q,historical))
+        .map(q=>({...q,preview:false,formal:true}))
+      :questionsForTopic(data,{includePreview:false});
     if(!Array.isArray(base))throw Error('bank unavailable');
     const approved=isolatedRecoveryBank(date,today(),historical);
     const scoped=new Set(approved.map(q=>q.id));

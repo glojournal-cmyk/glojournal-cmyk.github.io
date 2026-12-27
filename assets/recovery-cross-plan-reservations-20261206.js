@@ -193,7 +193,7 @@ export async function withV3RecoveryWriteLock(action,locks=globalThis.navigator?
 
 // A first allocation and an extension must reserve the same entire family.
 export function availablePracticeFamilies(topic,reservedIds,reservedConcepts,used,attempts){
- return topic.concepts.map(g=>({
+ return topic.concepts.filter(g=>g.recoveryEligible!==false).map(g=>({
   questionId:g.ids[0],conceptId:g.conceptId,subject:topic.subject,year:Number(topic.year),topicId:topic.topicId,
   attempts:(used.has(g.conceptId)||reservedConcepts.has(g.conceptId)||g.ids.some(id=>reservedIds.has(id))?100000:0)+(attempts(g)||0)
  }));

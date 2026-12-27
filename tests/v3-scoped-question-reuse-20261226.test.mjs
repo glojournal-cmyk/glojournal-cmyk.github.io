@@ -95,3 +95,38 @@ test('reconcile an archived schema-2 language sitting from exact approved first 
  }
  assert.equal(reconcileOriginalCurriculumHistory({...state,today:day},history)[day].tasks[0],different);
 });
+
+test('parent-authorised original-only Recovery retains exact legacy first credit and reissues only independently receipted supported questions',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {recoveryScope,originalReceiptRecoveryIds}=await import('../assets/academic-registry.js');
+ const {prepareV3PracticeRecovery,scoreV3PracticeRecovery}=await import('../assets/daily-v3-practice-recovery-ledger-20261206.js');
+ const today='2026-12-27';
+ for(const [id,subject,year,topic,target,correct] of [['y8-standard-a','physics',8,'phys-y8-forces-newton-motion',10,5],['year9-light','chemistry',9,'chem-y9-c1',15,11]]){
+  const bank=JSON.parse(readFileSync(new URL('../content/topics/'+topic+'.json',import.meta.url))).questions;
+  // Public test fixture only, never the student's original journal.
+  const supported=bank.filter(q=>q.status==='enabled'&&['mc_single','typed_exact','typed_short'].includes(q.format)&&q.answer&&!q.answer.reviewOnly&&!q.answer.practiceFeedbackOnly);
+  const unsupported=bank.filter(q=>q.status==='enabled'&&q.format==='matching'&&q.answer);
+  const picked=[...supported.slice(0,target-1),unsupported[0]];
+  const task={id,dailyV3:true,planDate:day,target,progress:correct,done:false,assignedSubject:subject,assignedYear:year,assignedTopic:topic,href:'/study/'+subject+'/practise?daily=1&locked=1&year='+year+'&mode=standard&task='+id+'&topic='+topic};
+  const journal=picked.map((q,slot)=>({schema:2,slot,day,at:day+'T12:00:00Z',attemptId:'original-'+id+'-'+slot,questionId:q.id,format:q.format,subject,year,topicId:topic,dailyTaskId:id,mode:'standard',formal:true,repair:false,correct:slot<correct}));
+  const state={today,formalAttemptLog:journal,dailyLog:{[day]:{date:day,tasks:[task]}}},baseline=JSON.stringify(state);
+  const ids=originalReceiptRecoveryIds(day,today,task,state);
+  assert.ok(ids.length);assert.ok(!ids.includes(unsupported[0].id));assert.ok(ids.every(x=>picked.some(q=>q.id===x)));
+  assert.equal(recoveryScope(day,today,task,state).topics[0].originalReceiptOnly,true);
+  assert.equal(originalReceiptRecoveryIds(day,today,task,{...state,formalAttemptLog:journal.slice(1)}).length,0);
+  assert.equal(originalReceiptRecoveryIds(day,'2026-12-30',task,state).length,0);
+  assert.equal(originalReceiptRecoveryIds(day,today,{...task,assignedTopic:'different'},state).length,0);
+  const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+  const input={state,date:day,today,taskId:id,storage,now:today+'T12:00:00Z'};
+  const p=prepareV3PracticeRecovery(input);assert.equal(p.eligible,true,p.reason);
+  const allocation=p.record.allocation;assert.equal(allocation.originalCorrect,correct);assert.equal(allocation.remainingCredit,target-correct);assert.equal(allocation.extraItems,5);
+  assert.ok(allocation.items.every(q=>ids.includes(q.questionId)));
+  assert.equal(scoreV3PracticeRecovery(input).progress,correct);
+  const additions=allocation.items.map(q=>({attemptId:['v3-pinned-recovery',day,id,q.slotId].join(':'),slotId:q.slotId,day:today,at:today+'T12:01:00Z',recoveryFor:day,dailyTaskId:id,questionId:q.questionId,subject,year,topicId:topic,mode:'standard',formal:true,repair:false,correct:true}));
+  const score=marks=>scoreV3PracticeRecovery({...input,state:{...state,formalAttemptLog:[...journal,...marks]}});
+  assert.equal(score(additions).complete,true);
+  assert.equal(score(additions.slice(0,-1)).complete,false);
+  assert.equal(score(additions.map((a,i)=>i===1?{...a,attemptId:additions[0].attemptId}:a)).complete,false);
+  assert.equal(JSON.stringify(state),baseline);
+ }
+});

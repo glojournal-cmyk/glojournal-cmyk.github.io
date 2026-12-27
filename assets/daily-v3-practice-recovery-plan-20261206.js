@@ -19,7 +19,7 @@ export function planV3PracticeRecovery(input={}){
  try{prepared=academicPlanInput(input,'practice')}catch{return fail('practice-plan-reservation-unavailable')}
  const {state={},date,today,taskId,reservedItems=[],dailyDrafts=[]}=prepared;
  const original=state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
- const {topics,recognitionHeld}=recoveryScope(date,today,original);
+ const {topics,recognitionHeld}=recoveryScope(date,today,original,state);
  if(recognitionHeld)return {...fail('recognition-not-mastery'),recognitionHeld};
  const proof=evaluateV3PracticeRecovery({state,date,today,taskId,approvedTopics:topics});
  if(!proof.eligible)return fail(proof.reason);
@@ -59,7 +59,7 @@ export function planV3PracticeRecovery(input={}){
   const concept=byId.get(baseId(e.questionId));
   if(concept)attemptCount.set(concept,(attemptCount.get(concept)||0)+1);
  }
- const candidates=availablePracticeFamilies(topic,reservedIds,reservedConcepts,usedConcepts,g=>attemptCount.get(g.conceptId));
+ const candidates=availablePracticeFamilies(topic,reservedIds,reservedConcepts,usedConcepts,g=>(attemptCount.get(g.conceptId)||0)+(topic.originalReceiptOnly&&firstCorrect.has(g.conceptId)?3:0));
  const supply=topic.recognitionOnly?candidates.filter(q=>!usedConcepts.has(q.conceptId)):candidates;
  const required=missing+requiredExtras(date);
  if(topic.recognitionOnly&&supply.length<required)
