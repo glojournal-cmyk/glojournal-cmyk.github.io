@@ -353,20 +353,12 @@ export async function saveFirstMathsAnswer(answer){
 
 export async function readFirstMathsAnswer(answer){
  const id=['maths-daily',answer.day,answer.questionId].join(':');
- try {
-   const db=await open();
-   return await deadline(new Promise((resolve,reject)=>{
-     const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).get(id);
-     tx.oncomplete=()=>resolve(request.result||null);
-     tx.onerror=tx.onabort=()=>reject(tx.error||Error('Maths first answer could not be read back'));
-   }),3500,'Maths first-answer read timed out');
- } catch(error) {
-   // Read-only recovery through the existing worker. Never invent a mark
-   // or overwrite an unknown first answer when the primary journal stalls.
-   if(typeof Worker!=='function')throw error;
-   const rows=await workerRequest('read');
-   return rows.find(row=>row.id===id&&row.attemptId===id)||null;
- }
+ const db=await open();
+ return deadline(new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).get(id);
+   tx.oncomplete=()=>resolve(request.result||null);
+   tx.onerror=tx.onabort=()=>reject(tx.error||Error('Maths first answer could not be read back'));
+ }),1800);
 }
 
 

@@ -166,7 +166,7 @@
        try{db?.close()}catch{}
        error?reject(error):resolve(value);
      }
-     const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},15000);
+     const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},4000);
      try{
        const request=indexedDB.open('lux-checked-sittings-v1',1);
        request.onupgradeneeded=()=>{request.result.createObjectStore('positions');request.result.createObjectStore('answers')};
