@@ -158,7 +158,7 @@ async function openDaily() {
     progress.textContent='Question '+(score.submitted+1)+' of 10 · '+score.correct+' correct';
     const saved=readPending(active);
     if(saved){
-      pendingChoice={card:active,choice:saved.choice,onDisk:true};
+      pendingChoice={card:active,choice:saved.choice,at:saved.at,onDisk:true};
       for(const button of active.querySelectorAll('[data-choice]'))button.disabled=true;
       progress.textContent='Original choice held. Retry saving the same answer to continue.';
       retry.hidden=false;
@@ -176,10 +176,11 @@ async function openDaily() {
   function stageChoice(card,choice){
     try{
       const prior=readPending(card);
-      if(prior)return {choice:prior.choice,onDisk:true};
-      const value=JSON.stringify({choice});
+      if(prior)return {choice:prior.choice,at:prior.at,onDisk:true};
+      const at=new Date().toISOString();
+      const value=JSON.stringify({choice,at});
       localStorage.setItem(pendingKey(card),value);
-      return {choice,onDisk:localStorage.getItem(pendingKey(card))===value};
+      return {choice,at,onDisk:localStorage.getItem(pendingKey(card))===value};
     }catch{return {choice,onDisk:false}}
   }
   function clearPending(card){
@@ -232,6 +233,8 @@ async function openDaily() {
     try {
       if(schoolDay()!==day)throw Error('This assignment is from a previous day. The saved choice was left in place.');
       const answer=dailyAnswer(day,card.dataset.question,choice);
+      pendingChoice.at??=answer.at;
+      answer.at=pendingChoice.at;
       reminder=setTimeout(()=>{if(busy)progress.textContent='Storage is slow. Still checking your original choice; please keep this page open.'},5000);
       let first;
       try{
