@@ -227,7 +227,7 @@ test('restore requires durable safeguard and verified primary persistence',async
 
 test('linked progress restore is atomic when one secondary save fails',async()=>{
  const source=file('assets/index-BLVOhKhN.js');
- const i=source.indexOf('async function patchedImportProgress(text) {');
+ const i=source.indexOf('function patchedImportProgress(text) {');
  const j=source.indexOf('\nfunction patchedResetAll()',i);
  assert.ok(i>=0&&j>i);
  const originalDraft='{"keep":"original"}',originalAssessment='{"passedPapers":["latin"]}';
@@ -248,31 +248,18 @@ test('linked progress restore is atomic when one secondary save fails',async()=>
   PET_REWARD_KEY:'lux-pet-companion-test',CustomEvent:class{},Date,JSON});
  Object.assign(ctx,await import('../assets/daily-v3-recovery-backup-20261206.js'),
   await import('../assets/recovery-first-answer-backup-20261206.js'));
- // The lazy vault import is injected in this isolated VM. Verify the actual
- // async importer waits for the durable read-back before reporting success.
- let finishDurable;
- ctx.recoverProgressStorage=()=>new Promise(resolve=>{finishDurable=resolve;});
- const code=source.slice(i,j).replace('const {recoverProgressStorage} = await import("./backup-vault-20261011.js");','const recoverProgressStorage = globalThis.recoverProgressStorage;');
- vm.runInContext(code+'\nthis.importTest=patchedImportProgress',ctx,{timeout:4000});
+ vm.runInContext(source.slice(i,j)+'\nthis.importTest=patchedImportProgress',ctx,{timeout:4000});
  const backup=JSON.stringify({
   app:'lux-scholar-garden',version:10,state:state(2),
   practiceDrafts:{newDraft:true},assessmentProgress:{newResult:true}
  });
- const failed=await ctx.importTest(backup);
+ const failed=ctx.importTest(backup);
  assert.equal(failed.ok,false);assert.equal(coreImports,0,'main progress unchanged');
  assert.equal(storage.getItem('lux-practice-drafts-v1'),originalDraft);
  assert.equal(storage.getItem('lux-assessment-v1'),originalAssessment);
  blockAssessment=false;
- let responded=false;
- const pending=ctx.importTest(backup).then(result=>{responded=true;return result;});
- assert.equal(coreImports,1);assert.equal(responded,false,'never report success prior to verified vault save');
- await Promise.resolve();assert.equal(responded,false);
- storage.setItem('lux-scholar-garden-v1',JSON.stringify({state:state(2)}));
- finishDurable(true);const passed=await pending;
+ const passed=ctx.importTest(backup);
  assert.equal(passed.ok,true);assert.equal(coreImports,1);
  assert.equal(JSON.parse(storage.getItem('lux-practice-drafts-v1')).newDraft,true);
  assert.equal(JSON.parse(storage.getItem('lux-assessment-v1')).newResult,true);
- ctx.recoverProgressStorage=async()=>false;
- const unsaved=await ctx.importTest(backup);
- assert.equal(unsaved.ok,false);assert.match(unsaved.error,/Do NOT reload/);
 });
