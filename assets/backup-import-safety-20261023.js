@@ -166,9 +166,9 @@ export function mergeImportProgress(backup,current,mergeDailyHistory){
  result.dailyCompleteAwarded={...(current.dailyCompleteAwarded||{})};
  for(const [day,flag] of Object.entries(saved.dailyCompleteAwarded||{}))
    if(flag===true)result.dailyCompleteAwarded[day]=true;
- result.dailyLog=mergeDailyHistory(current.dailyLog,saved.dailyLog);
  result.dailyVocabByDay=mergeDatedVocab(current.dailyVocabByDay,saved.dailyVocabByDay);
  result.formalAttemptLog=mergedAnswers(current.formalAttemptLog,saved.formalAttemptLog);
+ result.dailyLog=mergeDailyHistory(current.dailyLog,saved.dailyLog,result);
  for(const field of ["seenTotal","seenCorrect"]){
    result[field]=maxCounts(current[field],saved[field]);
  }

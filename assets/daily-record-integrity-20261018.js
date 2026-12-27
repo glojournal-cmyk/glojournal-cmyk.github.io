@@ -261,7 +261,7 @@ export function mergeDailyRecordRow(previous,incoming,date){
  if(previous&&incoming&&(!originalFallback||!newFallback))delete row.recoveryFallback;
  return retainV3ScopeConflicts(previous,incoming,row,date);
 }
-export function mergeDailyHistory(existing,incoming){
+export function mergeDailyHistory(existing,incoming,state){
  const a=existing&&typeof existing==="object"&&!Array.isArray(existing)?existing:{};
  const b=incoming&&typeof incoming==="object"&&!Array.isArray(incoming)?incoming:{};
  let output=a;
@@ -274,7 +274,7 @@ export function mergeDailyHistory(existing,incoming){
      output[date]=merged;
    }
  }
- return output;
+ return state?reconcileOriginalCurriculumHistory(state,output):output;
 }
 
 // Historical Languages split: schema-2 first-answer receipts identify the

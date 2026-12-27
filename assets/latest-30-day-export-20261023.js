@@ -51,10 +51,11 @@ function mergeSnapshot(live,stored,archived){
    formalAttemptLog:mergeMarkedEvidence(
     mergeMarkedEvidence(original.formalAttemptLog,live.formalAttemptLog),
     archived),
-   dailyLog:mergeDailyHistory(original.dailyLog,live.dailyLog),
+   dailyLog:live.dailyLog,
    dailyVocabByDay:combineVocab(original.dailyVocabByDay,live.dailyVocabByDay),
    dailyCompleteAwarded:{...(object(original.dailyCompleteAwarded)?original.dailyCompleteAwarded:{})}
  };
+ merged.dailyLog=mergeDailyHistory(original.dailyLog,live.dailyLog,merged);
  for(const [date,flag] of Object.entries(object(live.dailyCompleteAwarded)?live.dailyCompleteAwarded:{}))
   if(flag===true)merged.dailyCompleteAwarded[date]=true;
  // Only previously persisted, dated, task-scoped facts can repair an old

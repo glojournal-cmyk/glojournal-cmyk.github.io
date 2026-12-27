@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildApprovedDailySlots,scoreApprovedDailySlots} from '../assets/daily-approved-slot-evidence-20261206.js';
 import {dailySubmissionReservation} from '../assets/recovery-cross-plan-reservations-20261206.js';
-import {mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from '../assets/daily-record-integrity-20261018.js';
+import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from '../assets/daily-record-integrity-20261018.js';
 const day='2026-12-26',entry={subject:'biology',year:9,topicId:'approved-topic',taughtVerified:true,academicQA:'approved',concepts:[{conceptId:'c1',ids:['q1']},{conceptId:'c2',ids:['q2']}]};
 const slots=buildApprovedDailySlots({entry,target:3,reservedIds:['q1','q2']});
 const answer=(q,taskId,date=day,correct=true)=>({questionId:q.questionId,slotId:q.slotId,attemptId:['v3-daily-slot',date,taskId,q.slotId].join(':'),day:date,dailyTaskId:taskId,subject:entry.subject,topicId:entry.topicId,year:entry.year,formal:true,correct});
@@ -87,6 +87,9 @@ test('reconcile an archived schema-2 language sitting from exact approved first 
  assert.equal(score(recovered.map((a,i)=>i===1?{...a,attemptId:recovered[0].attemptId}:a)).complete,false);
 
  assert.equal(JSON.stringify({state,history}),before);
+ // A stale dated receipt vault cannot replace verified original evidence on reload.
+ assert.equal(mergeDailyHistory(history,repaired,state)[day].tasks[0].progress,8);
+ assert.equal(mergeDailyHistory(repaired,history,state)[day].tasks[0].progress,8);
  for(const bad of [marks.slice(0,9),[...marks.slice(0,9),marks[0]],marks.map((a,i)=>i===0?{...a,questionId:'unapproved'}:a),marks.map((a,i)=>i===0?{...a,slot:2}:a)]){
   assert.equal(reconcileOriginalCurriculumHistory({...state,formalAttemptLog:bad},history)[day].tasks[0],different);
  }

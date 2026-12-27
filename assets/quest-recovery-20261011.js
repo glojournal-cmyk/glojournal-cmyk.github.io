@@ -266,8 +266,8 @@ function protectDailyRecord(){
  // replaced by a single completed French vocabulary placeholder.
  const recovered=reconcileRecoveredTaskHistory(state,live);
  const repaired=reconcileOriginalCurriculumHistory(state,recovered);
- bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired);
- const saved=applyRecoveryReceipts(mergeDailyHistory(live,bestDailyHistory));
+ bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired,state);
+ const saved=applyRecoveryReceipts(mergeDailyHistory(live,bestDailyHistory,state));
  if(JSON.stringify(saved)!==JSON.stringify(live))publishProgress(store,state,{dailyLog:saved});
 }
 async function restoreArchivedDailyRecord(){
@@ -315,10 +315,10 @@ async function restoreArchivedDailyRecord(){
        candidates=reconcileOriginalCurriculumHistory(old,candidates);
      }
      const before=store.getState(),current=before.dailyLog||{};
-     const repaired=mergeDailyHistory(current,candidates);
+     const repaired=mergeDailyHistory(current,candidates,before);
      const changed=Object.entries(repaired).filter(([date,row])=>
        JSON.stringify(current[date])!==JSON.stringify(row)).length;
-     bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired);
+     bestDailyHistory=mergeDailyHistory(bestDailyHistory,repaired,before);
      if(changed){archiveRecoveredDays+=changed;publishProgress(store,before,{dailyLog:repaired})}
    }catch(error){
      // A blocked/offline iPad vault is not a reason to clear existing data.
