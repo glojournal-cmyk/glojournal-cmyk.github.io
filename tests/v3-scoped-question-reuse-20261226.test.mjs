@@ -52,3 +52,30 @@ test('restore the sole proven legacy Year 9 Light sitting without transferring a
  assert.equal(reconcileOriginalCurriculumHistory({formalAttemptLog:[...attempts,competing]},history)[day].tasks[0].assignedTopic,'new');
  assert.equal(reconcileOriginalCurriculumHistory({formalAttemptLog:attempts.slice(0,9)},history)[day].tasks[0].assignedTopic,'new');
 });
+
+test('reconcile an archived schema-2 language sitting from exact approved first receipts without rewriting attempts',async()=>{
+ const {V3_ACADEMIC_WHITELIST:registry}=await import('../assets/daily-v3-approved-content-20261122.js');
+ const {planPinnedV3Recovery}=await import('../assets/daily-v3-pinned-recovery-plan-20261206.js');
+ const parts={},marks=[];
+ for(const subject of ['latin','french']){
+  const topic=registry[subject].find(t=>t.academicQA==='approved'&&t.taughtVerified&&t.concepts.length>=5);
+  const concepts=topic.concepts.slice(0,5),ids=concepts.map(g=>g.ids[0]);
+  parts[subject]={subject,year:8,target:5,topicId:topic.topicId,approvedQuestionIds:ids,approvedConceptByQuestion:Object.fromEntries(concepts.map(g=>[g.ids[0],g.conceptId]))};
+  ids.forEach((questionId,slot)=>marks.push({schema:2,slot,attemptId:subject+'-'+slot,questionId,day,at:day+'T12:00:00Z',dailyTaskId:'languages-standard',mode:'standard',formal:true,repair:false,subject,year:8,topicId:topic.topicId,correct:subject==='french'||slot<3}));
+ }
+ const base={id:'languages-standard',planDate:day,dailyV3:true,target:10,progress:0,done:false};
+ const original={...base,progress:5,languageSplit:parts};
+ const different={...base,languageSplit:{latin:{topicId:'different-latin'},french:{topicId:'different-french'}},approvedLanguageSlotVersion:1};
+ const history={[day]:{date:day,tasks:[different],preRestoreTasks:[original],done:0,total:1,complete:false}};
+ const state={today:'2026-12-27',formalAttemptLog:marks},before=JSON.stringify({state,history});
+ const repaired=reconcileOriginalCurriculumHistory(state,history),task=repaired[day].tasks[0];
+ assert.equal(task.progress,8);assert.equal(task.languageEvidence.latin.correct,3);assert.equal(task.languageEvidence.french.correct,5);
+ assert.deepEqual(task.languageSplit,parts);assert.ok(repaired[day].preRestoreTasks.some(t=>t===different));
+ const plan=planPinnedV3Recovery({state:{...state,dailyLog:repaired},date:day,today:state.today,taskId:base.id});
+ assert.equal(plan.eligible,true);assert.equal(plan.originalCorrect,8);assert.equal(plan.remainingCredit,2);assert.equal(plan.extraItems,5);
+ assert.equal(JSON.stringify({state,history}),before);
+ for(const bad of [marks.slice(0,9),[...marks.slice(0,9),marks[0]],marks.map((a,i)=>i===0?{...a,questionId:'unapproved'}:a),marks.map((a,i)=>i===0?{...a,slot:2}:a)]){
+  assert.equal(reconcileOriginalCurriculumHistory({...state,formalAttemptLog:bad},history)[day].tasks[0],different);
+ }
+ assert.equal(reconcileOriginalCurriculumHistory({...state,today:day},history)[day].tasks[0],different);
+});

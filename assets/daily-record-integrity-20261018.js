@@ -1,4 +1,5 @@
 import {extras as requiredExtras,london} from './recovery-policy.js';
+import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 // Append-only, monotonic completion reconciliation for dated Daily Records.
 // Do not infer answers or XP: this only preserves already SAVED dated credit.
@@ -276,6 +277,47 @@ export function mergeDailyHistory(existing,incoming){
  return output;
 }
 
+// Historical Languages split: schema-2 first-answer receipts identify the
+// actually presented five questions per language by their numeric slot.
+// Reconcile only a fully evidenced original sitting, with every question
+// independently approved and named in the existing assignment archive.
+// A newer versioned allocation is not evidence of an earlier sitting.
+function originalLegacyLanguageSitting(task,row,marks,date){
+ if(task?.id!=='languages-standard'||task.dailyV3!==true||task.planDate!==date||
+    task.target!==10||task.recovered||isDone(task)||nonneg(task.progress)!==0||
+    marks.length!==10||new Set(marks.map(a=>a.attemptId)).size!==10||
+    marks.some(a=>a.schema!==2||a.mode!=='standard'||Number(a.year)!==8||
+      a.slotId!==undefined||!['latin','french'].includes(a.subject)))return null;
+ const archived=(row.preRestoreTasks||[]).filter(t=>t.id===task.id&&t.dailyV3===true&&t.planDate===date&&t.target===10&&!t.recovered);
+ const subjects=['latin','french'],parts={},evidence={};
+ const topics=Object.fromEntries(subjects.map(subject=>[subject,[...new Set(marks.filter(a=>a.subject===subject).map(a=>a.topicId))]]));
+ if(subjects.some(subject=>topics[subject].length!==1)||!subjects.every(subject=>task.languageSplit?.[subject]?.topicId!==topics[subject][0]))return null;
+ const candidates=archived.filter(t=>subjects.every(subject=>t.languageSplit?.[subject]?.topicId===topics[subject][0]));
+ if(!candidates.length)return null;
+ const base=candidates.reduce((a,b)=>nonneg(b.progress)>nonneg(a.progress)?b:a);
+ for(const subject of subjects){
+   const topicId=topics[subject][0],rows=marks.filter(a=>a.subject===subject).sort((a,b)=>a.slot-b.slot);
+   const entry=V3_ACADEMIC_WHITELIST[subject].find(t=>t.topicId===topicId&&t.year===8&&t.academicQA==='approved'&&t.taughtVerified===true);
+   if(!entry||rows.length!==5||rows.some((a,i)=>a.slot!==i)||new Set(rows.map(a=>a.questionId)).size!==5)return null;
+   const approvedQuestionIds=rows.map(a=>a.questionId),approvedConceptByQuestion={};
+   for(const id of approvedQuestionIds){
+     const groups=entry.concepts.filter(g=>g.ids.includes(id));
+     if(groups.length!==1||!archived.some(t=>{const p=t.languageSplit?.[subject];return p?.topicId===topicId&&p.approvedQuestionIds?.includes(id)&&p.approvedConceptByQuestion?.[id]===groups[0].conceptId}))return null;
+     approvedConceptByQuestion[id]=groups[0].conceptId;
+   }
+   if(new Set(Object.values(approvedConceptByQuestion)).size!==5)return null;
+   const proof=pinnedCorrectionRound(rows,approvedConceptByQuestion,date,task.id);
+   parts[subject]={subject,year:8,topicId,target:5,approvedQuestionIds,approvedConceptByQuestion};
+   evidence[subject]={attempts:5,correct:proof.credited.size,completed:proof.credited.size===5};
+ }
+ const progress=evidence.latin.correct+evidence.french.correct;
+ if(progress>=10||progress===0||candidates.some(t=>isDone(t)||nonneg(t.progress)>progress))return null;
+ const {approvedLanguageSlotVersion,...original}=base;
+ return {...original,languageSplit:parts,progress,done:false,
+   languageEvidence:{...evidence,progress,completed:false},
+   href:'/study/languages/standard/?latin='+encodeURIComponent(parts.latin.topicId)+'&french='+encodeURIComponent(parts.french.topicId)};
+}
+
 // Original-day Foundation records use dailyCurriculumEvidenceByDay rather than
 // Recovery's recoveryFor marker. Rebuild only from saved, task-scoped answers.
 export function reconcileOriginalCurriculumHistory(state,history){
@@ -284,11 +326,11 @@ export function reconcileOriginalCurriculumHistory(state,history){
  const ledger=state?.dailyCurriculumEvidenceByDay||{};
  const attemptLog=Array.isArray(state?.formalAttemptLog)?state.formalAttemptLog:[];
  const ids=new Set(["y8-practise","y8-mastery","year8-long-review"]);
- // Index only the two affected V3 original task types. Do not rescan each
+ // Index only the affected V3 original task types. Do not rescan each
  // dated record or load the entire Daily planner during storage hydration.
  const byTask=new Map();
  for(const a of attemptLog){
-   if(!['y8-standard-b','year9-light'].includes(a?.dailyTaskId)||a.formal!==true||a.repair||a.recoveryFor||!a.attemptId||!a.questionId||typeof a.correct!=='boolean'||!Number.isFinite(Date.parse(a.at)))continue;
+   if(!['y8-standard-b','year9-light','languages-standard'].includes(a?.dailyTaskId)||a.formal!==true||a.repair||a.recoveryFor||!a.attemptId||!a.questionId||typeof a.correct!=='boolean'||!Number.isFinite(Date.parse(a.at)))continue;
    if(london(Date.parse(a.at))!==a.day)continue;
    const k=a.day+'|'+a.dailyTaskId,rows=byTask.get(k)||[];rows.push(a);byTask.set(k,rows);
  }
@@ -300,6 +342,10 @@ export function reconcileOriginalCurriculumHistory(state,history){
    let changed=false,scopeRepaired=false;
    const tasks=row.tasks.map(task=>{
      const marks=byTask.get(date+'|'+task.id)||[];
+     if(task.id==='languages-standard'&&validDate(state.today)&&date<state.today){
+       const original=originalLegacyLanguageSitting(task,row,marks,date);
+       if(original){changed=true;scopeRepaired=true;return original;}
+     }
      // A historical zero-score placeholder cannot supersede the sole
      // demonstrably started original Year 9 Light sitting. Both snapshots
      // remain intact in the existing audit archive; no credit is invented.
