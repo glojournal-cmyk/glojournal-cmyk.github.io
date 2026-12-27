@@ -196,13 +196,17 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
 // Dynamic legacy-planner assignments within V3. Require a trusted per-item
 // academic whitelist; a nominal topic capacity or an enabled bank is not proof.
 // A Daily recovery completion is NOT a Mastery pass, recall stage or XP/MP award.
-// Legacy Mastery Daily and Recovery use different approved supply lists.
+// Legacy Daily and Recovery use different approved supply lists.
 // Verify the already-recorded original mark from the exact full Daily sitting,
 // not from the narrower bank of questions permitted for NEW Recovery marks.
 // This cannot authorise a new Recovery topic, question or credit.
-function originalLegacyMasteryCount(journal,task,date,mode){
- if(!['y8-mastery-a','y8-mastery-b'].includes(task.id)||Number(task.assignedYear)!==8||
-    Number(task.target)!==20||mode!=='mastery'||task.approvedSlotVersion!==undefined)return null;
+function originalLegacyDailyCount(journal,task,date,mode){
+ const spec={
+  'y8-mastery-a':[20,'mastery'],'y8-mastery-b':[20,'mastery'],
+  'weakness-review':[10,'weak'],'due-review':[10,'due'],'y8-standard-a':[10,'standard']
+ }[task.id];
+ if(!spec||Number(task.assignedYear)!==8||Number(task.target)!==spec[0]||mode!==spec[1]||
+    task.approvedSlotVersion!==undefined||task.approvedReviewSlotVersion!==undefined)return null;
  const source=year8SupplyGroups[task.assignedTopic];
  if(source?.[0]!==task.assignedSubject||!Array.isArray(source[1]))return null;
  const allowed=new Map();
@@ -211,7 +215,7 @@ function originalLegacyMasteryCount(journal,task,date,mode){
    allowed.set(id,i);
  }
  const rows=journal.filter(e=>e?.day===date&&e.dailyTaskId===task.id&&e.formal===true&&!e.repair&&!e.recoveryFor);
- if(rows.length!==20)return null;
+ if(rows.length!==spec[0])return null;
  const attempts=new Set(),families=new Set();
  for(const e of rows){
    const family=allowed.get(baseId(e.questionId));
@@ -283,7 +287,7 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
  // Never infer missing historical IDs or reduce a previously saved score.
  const ordinaryScore=Math.min(spec.target,orig.size);
  const originalDailyEvidence=Number(task.progress)!==ordinaryScore
-   ?originalLegacyMasteryCount(journal,task,date,mode):null;
+   ?originalLegacyDailyCount(journal,task,date,mode):null;
  if(Number(task.progress)!==ordinaryScore&&originalDailyEvidence===null)return stop('historical-evidence-mismatch');
  for(const e of journal){
   if(!valid(e)||e.dailyTaskId!==taskId||e.recoveryFor!==date||
