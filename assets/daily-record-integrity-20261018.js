@@ -1,5 +1,5 @@
 import {extras as requiredExtras,london} from './recovery-policy.js';
-import {v3ScopedQuestionEvidence} from './daily-tasks-v3-20261122.js';
+import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 // Append-only, monotonic completion reconciliation for dated Daily Records.
 // Do not infer answers or XP: this only preserves already SAVED dated credit.
 const validDate=d=>{
@@ -284,18 +284,53 @@ export function reconcileOriginalCurriculumHistory(state,history){
  const ledger=state?.dailyCurriculumEvidenceByDay||{};
  const attemptLog=Array.isArray(state?.formalAttemptLog)?state.formalAttemptLog:[];
  const ids=new Set(["y8-practise","y8-mastery","year8-long-review"]);
+ // Index only the two affected V3 original task types. Do not rescan each
+ // dated record or load the entire Daily planner during storage hydration.
+ const byTask=new Map();
+ for(const a of attemptLog){
+   if(!['y8-standard-b','year9-light'].includes(a?.dailyTaskId)||a.formal!==true||a.repair||a.recoveryFor||!a.attemptId||!a.questionId||typeof a.correct!=='boolean'||!Number.isFinite(Date.parse(a.at)))continue;
+   if(london(Date.parse(a.at))!==a.day)continue;
+   const k=a.day+'|'+a.dailyTaskId,rows=byTask.get(k)||[];rows.push(a);byTask.set(k,rows);
+ }
+ const matching=(a,t)=>a.subject===t.assignedSubject&&Number(a.year)===Number(t.assignedYear)&&a.topicId===t.assignedTopic;
+ const savedLight=t=>t?.id==='year9-light'&&t.dailyV3===true&&Number(t.assignedYear)===9&&Number(t.target)===15&&
+   t.approvedSlotVersion===undefined&&typeof t.assignedTopic==='string'&&typeof t.assignedSubject==='string'&&nonneg(t.progress)>0;
  for(const [date,row] of Object.entries(existing)){
    if(!validDate(date)||!tasksOf(row).length)continue;
-   let changed=false;
+   let changed=false,scopeRepaired=false;
    const tasks=row.tasks.map(task=>{
-     // Exact original pinned marks can repair a stale zero-score dated row.
-     // Never promote a competing assignment or transfer marks between topics.
-     if(task.dailyV3===true&&!task.recovered&&!isDone(task)&&
-        ['y8-standard-b','due-review','weakness-review'].includes(task.id)&&Number(task.assignedYear)===9){
-       const journal=attemptLog.filter(a=>a?.day===date&&a.attemptId&&Number.isFinite(Date.parse(a.at))&&london(Date.parse(a.at))===date);
-       const evidence=v3ScopedQuestionEvidence({...state,formalAttemptLog:journal},task,date);
-       if(evidence.correct>nonneg(task.progress)){
-         changed=true;return {...task,progress:evidence.correct,done:evidence.completed};
+     const marks=byTask.get(date+'|'+task.id)||[];
+     // A historical zero-score placeholder cannot supersede the sole
+     // demonstrably started original Year 9 Light sitting. Both snapshots
+     // remain intact in the existing audit archive; no credit is invented.
+     if(task.id==='year9-light'&&task.dailyV3===true&&task.planDate===date&&
+        !task.recovered&&!isDone(task)&&nonneg(task.progress)===0&&marks.length>=1&&!marks.some(a=>matching(a,task))){
+       const candidates=(row.preRestoreTasks||[]).filter(t=>savedLight(t)&&t.planDate===date&&marks.every(a=>matching(a,t)&&a.mode==='standard'));
+       const unique=[...new Map(candidates.map(t=>[v3AssignmentSignature(t),t])).values()];
+       if(unique.length===1){
+         const original=unique[0],first=new Map(),attempts=new Set();
+         for(const a of marks){
+           if(attempts.has(a.attemptId))continue;attempts.add(a.attemptId);
+           const id=String(a.questionId).split('@')[0];
+           if(!first.has(id))first.set(id,a.correct===true&&!a.assisted&&!a.hintUsed&&!a.scaffolded);
+         }
+         const correct=[...first.values()].filter(Boolean).length;
+         if(attempts.size===marks.length&&correct===Number(original.progress)&&correct<=Number(original.target)){
+           changed=true;scopeRepaired=true;return original;
+         }
+       }
+     }
+     // Reconstruct only exact legacy Standard B pins, never a different
+     // subject/topic or a versioned assignment's slot credit.
+     if(task.id==='y8-standard-b'&&task.dailyV3===true&&task.planDate===date&&Number(task.assignedYear)===9&&
+        task.approvedSlotVersion===undefined&&!task.supplyBlocked&&!task.recovered&&!isDone(task)){
+       const pins=task.approvedQuestionIds,concepts=task.approvedConceptByQuestion||{};
+       if(Array.isArray(pins)&&pins.length===10&&new Set(pins).size===10&&Object.keys(concepts).length===10&&
+          pins.every(id=>typeof concepts[id]==='string'&&concepts[id])&&new Set(pins.map(id=>concepts[id])).size===10){
+         const proof=pinnedCorrectionRound(marks.filter(a=>matching(a,task)&&a.mode==='standard'),concepts,date,task.id);
+         if(proof.credited.size>nonneg(task.progress)){
+           changed=true;return {...task,progress:proof.credited.size,done:proof.credited.size===10};
+         }
        }
      }
      if(!ids.has(task.id)||isDone(task))return task;
@@ -339,7 +374,9 @@ export function reconcileOriginalCurriculumHistory(state,history){
        correctedFromCurriculumEvidence:true};
    });
    if(!changed)continue;
-   const repaired=mergeDailyRecordRow(row,{date,tasks},date);
+   const done=tasks.filter(isDone).length;
+   const repaired=scopeRepaired?retainV3ScopeConflicts(row,{date,tasks},{...row,date,tasks,done,total:tasks.length,complete:done===tasks.length},date):
+     mergeDailyRecordRow(row,{date,tasks},date);
    if(out===existing)out={...existing};
    out[date]=repaired;
  }

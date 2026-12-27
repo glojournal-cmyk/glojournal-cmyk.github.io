@@ -48,6 +48,12 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
  const language=taskId==='languages-standard';
  if(!language&&(!['y8-standard-b','due-review','weakness-review'].includes(taskId)||Number(task.assignedYear)!==9))return stop('unsupported-task');
  if(Number(task.target)!==10)return stop('invalid-target');
+ if(language&&Number(task.progress)===0){
+  const original=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&e.dailyTaskId===taskId&&!e.recoveryFor&&e.formal===true&&!e.repair&&actualDay(e.at)===date);
+  // A replaced split with no matching original marks must not earn credit
+  // on a different topic. Its original receipts remain archived.
+  if(original.length&&!original.some(e=>task.languageSplit?.[e.subject]?.topicId===e.topicId))return stop('historical-assignment-mismatch');
+ }
  if(task.approvedLanguageSlotVersion!==undefined){
   const sections=resolveLanguagesSlotTask(task,date);
   if(!sections||!language)return stop('invalid-original-language-assignment');

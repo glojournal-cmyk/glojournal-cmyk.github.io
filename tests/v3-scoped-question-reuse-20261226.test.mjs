@@ -29,7 +29,7 @@ test('a dated zero-score pin is not replaced by another topic; exact original re
  const row=t=>({date:day,tasks:[t],complete:false,done:0,total:1});
  const merged=mergeDailyRecordRow(row(a),row(b),day);
  assert.equal(merged.tasks[0].assignedTopic,'original');assert.deepEqual(merged.preRestoreTasks,[b]);
- const logs=ids.map((questionId,i)=>({questionId,attemptId:'original-'+i,day,at:day+'T12:00:00Z',dailyTaskId:a.id,year:9,subject:'biology',topicId:'original',formal:true,correct:i<9}));
+ const logs=ids.map((questionId,i)=>({questionId,attemptId:'original-'+i,day,at:day+'T12:00:00Z',dailyTaskId:a.id,year:9,subject:'biology',topicId:'original',mode:'standard',formal:true,correct:i<9}));
  const state={formalAttemptLog:[...logs,{...logs[9],attemptId:'other',topicId:'competing',correct:true}]};
  const before=JSON.stringify(state);
  const repaired=reconcileOriginalCurriculumHistory(state,{[day]:merged});
@@ -37,4 +37,18 @@ test('a dated zero-score pin is not replaced by another topic; exact original re
  assert.equal(repaired[day].tasks[0].assignedTopic,'original');
  assert.deepEqual(repaired[day].preRestoreTasks,[b]);
  assert.equal(JSON.stringify(state),before);
+});
+test('restore the sole proven legacy Year 9 Light sitting without transferring any marks to a zero-attempt replacement',()=>{
+ const original={id:'year9-light',planDate:day,dailyV3:true,assignedSubject:'chemistry',assignedYear:9,assignedTopic:'old',href:'/study/chemistry/practise?topic=old',target:15,progress:11,done:false};
+ const replacement={...original,assignedTopic:'new',href:'/study/chemistry/practise?topic=new',approvedSlotVersion:1,progress:0};
+ const row={date:day,tasks:[replacement],preRestoreTasks:[original],done:0,total:1,complete:false};
+ const attempts=Array.from({length:15},(_,i)=>({attemptId:'original-'+i,questionId:'old-q'+i,dailyTaskId:'year9-light',day,at:day+'T12:00:00Z',formal:true,correct:i<11,subject:'chemistry',year:9,topicId:'old',mode:'standard'}));
+ const state={formalAttemptLog:attempts},history={[day]:row},before=JSON.stringify({state,history});
+ const result=reconcileOriginalCurriculumHistory(state,history)[day];
+ assert.deepEqual(result.tasks[0],original);
+ assert.ok(result.preRestoreTasks.some(t=>t.assignedTopic==='new'));
+ assert.equal(JSON.stringify({state,history}),before);
+ const competing={...attempts[0],attemptId:'competing',topicId:'new',correct:false};
+ assert.equal(reconcileOriginalCurriculumHistory({formalAttemptLog:[...attempts,competing]},history)[day].tasks[0].assignedTopic,'new');
+ assert.equal(reconcileOriginalCurriculumHistory({formalAttemptLog:attempts.slice(0,9)},history)[day].tasks[0].assignedTopic,'new');
 });
