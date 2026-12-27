@@ -112,6 +112,7 @@ test('parent-authorised original-only Recovery retains exact legacy first credit
   const state={today,formalAttemptLog:journal,dailyLog:{[day]:{date:day,tasks:[task]}}},baseline=JSON.stringify(state);
   const ids=originalReceiptRecoveryIds(day,today,task,state);
   assert.ok(ids.length);assert.ok(!ids.includes(unsupported[0].id));assert.ok(ids.every(x=>picked.some(q=>q.id===x)));
+  assert.ok(ids.every(x=>{const q=picked.find(q=>q.id===x),st=q.stimulus||{};return !Object.entries(st).some(([k,v])=>!['text','direction','marks','image','imageAlt'].includes(k)&&v!=null&&v!=='');}));
   assert.equal(recoveryScope(day,today,task,state).topics[0].originalReceiptOnly,true);
   assert.equal(originalReceiptRecoveryIds(day,today,task,{...state,formalAttemptLog:journal.slice(1)}).length,0);
   assert.equal(originalReceiptRecoveryIds(day,'2026-12-30',task,state).length,0);
