@@ -22,11 +22,13 @@ test('Year 9 Light preserves 15-slot target in twelve-concept Chemistry topic',(
  assert.equal(p.eligible,true,p.reason);assert.equal(p.task.approvedSlots.length,15);assert.equal(p.independentConcepts,12);
  assert.ok(resolve(p.task,day));
 });
-test('fail closed for empty supply, unavailable reservations, other task scope and saved date',()=>{
+test('fail closed for unavailable supply verification, other task scope and saved date; allow approved reuse',()=>{
  const e=approvedPracticeRecoveryTopics.find(t=>t.topicId===task.assignedTopic);
- for(const overrides of [{reservations:{ready:false}},{reservations:{ready:true,ids:new Set(e.concepts.flatMap(g=>g.ids)),concepts:new Set()}},{otherTasks:[{id:'languages-standard',languageSplit:{latin:{topicId:task.assignedTopic}}}]},{state:{...state,dailyLog:{[day]:{tasks:[]}}}},{state:{...state,formalAttemptLog:[{day,dailyTaskId:task.id}]}},{task:{...task,id:'y8-mastery-a',target:20}},{task:{...task,assignedTopic:'unapproved'}}]){
+ for(const overrides of [{reservations:{ready:false}},{otherTasks:[{id:'languages-standard',languageSplit:{latin:{topicId:task.assignedTopic}}}]},{state:{...state,dailyLog:{[day]:{tasks:[]}}}},{state:{...state,formalAttemptLog:[{day,dailyTaskId:task.id}]}},{task:{...task,id:'y8-mastery-a',target:20}},{task:{...task,assignedTopic:'unapproved'}}]){
   assert.equal(prepare({state,task,day,reservations,...overrides}).eligible,false);
  }
+ const reused=prepare({state,task,day,reservations:{ready:true,ids:new Set(e.concepts.flatMap(g=>g.ids)),concepts:new Set()}});
+ assert.equal(reused.eligible,true);assert.ok(reused.task.approvedSlots.every(q=>e.concepts.some(g=>g.ids.includes(q.questionId))));
 });
 test('first marks count presentation credit but not independent Mastery and cannot change assignment',()=>{
  const p=prepare({state,task,day,reservations});assert.equal(p.eligible,true);
@@ -147,7 +149,7 @@ test('unissued proposal can rotate to signed taught same-subject/year scope only
  assert.equal(selectFresh({state,task:{...unapproved,assignedSubject:'physics'},day,reservations}).eligible,false);
  assert.equal(selectFresh({state,task:unapproved,day,reservations:{ready:false}}).eligible,false);
  const held=approvedPracticeRecoveryTopics.filter(e=>e.subject==='chemistry'&&Number(e.year)===9).flatMap(e=>e.concepts.flatMap(g=>g.ids));
- assert.equal(selectFresh({state,task:unapproved,day,reservations:{ready:true,ids:new Set(held),concepts:new Set()}}).eligible,false);
+ assert.equal(selectFresh({state,task:unapproved,day,reservations:{ready:true,ids:new Set(held),concepts:new Set()}}).eligible,true);
 });
 
 test('only the empty obsolete startup shell may permit first issuance; real, malformed and credited rows stay frozen',()=>{

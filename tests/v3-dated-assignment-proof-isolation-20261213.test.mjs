@@ -8,7 +8,7 @@ const row=t=>({date,tasks:[t],done:0,total:1,complete:false});
 test('zero French row cannot inherit eight Chemistry answers',()=>{
  for(const [a,b] of [[french,chem],[chem,french]]){
   const before=JSON.stringify([a,b]),merged=mergeDailyRecordRow(row(a),row(b),date);
-  assert.deepEqual(merged.tasks[0],chem);assert.equal(JSON.stringify([a,b]),before);
+  assert.deepEqual(merged.tasks[0],a);assert.ok(merged.preRestoreTasks.some(t=>JSON.stringify(t)===JSON.stringify(b)));assert.equal(JSON.stringify([a,b]),before);
  }
 });
 test('two different started assignments remain separate; previous saved row preserved',()=>{

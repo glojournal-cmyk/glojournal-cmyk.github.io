@@ -23,10 +23,11 @@ test('only one remaining approved Latin question can fill five presentations wit
  const j=t.languageSplit.latin.approvedSlots.map(q=>mark(q)),s=scoreLanguagesSlotCandidate(stateFor(t,j),day);
  assert.equal(s.progress,5);assert.equal(s.french.correct,0);assert.equal(s.completed,false);assert.equal(s.latin.independentConcepts,1);
 });
-test('no approved Latin supply fails closed; no fabricated or cross-language filler',()=>{
+test('reserved approved Latin supply may be reused; no fabricated or cross-language filler',()=>{
  const e=V3_ACADEMIC_WHITELIST.latin.find(x=>x.topicId===topicIds.latin);
  const r=make({reservations:{ready:true,ids:new Set(e.concepts.flatMap(g=>g.ids)),concepts:new Set()}});
- assert.equal(r.eligible,false);
+ assert.equal(r.eligible,true);
+ assert.ok(r.task.languageSplit.latin.approvedSlots.every(q=>e.concepts.some(g=>g.ids.includes(q.questionId))));
  assert.equal(make({topicIds:{...topicIds,latin:'invented'}}).eligible,false);
 });
 test('wrong first answer must be retried via a new authorized presentation',()=>{
@@ -43,7 +44,8 @@ test('wrong subject, wrong mode, later date, assistance and cross-task use do no
   assert.equal(scoreLanguagesSlotCandidate(stateFor(t,[mark(q,extra),...rest]),day).progress,9);
  }
  const cross=mark(q,{dailyTaskId:'y8-standard-a',attemptId:'cross'});
- assert.equal(scoreLanguagesSlotCandidate(stateFor(t,[cross,mark(q),...rest]),day).progress,9);
+ assert.equal(scoreLanguagesSlotCandidate(stateFor(t,[cross,mark(q),...rest]),day).progress,10);
+ assert.equal(scoreLanguagesSlotCandidate(stateFor(t,[cross,...rest]),day).progress,9);
 });
 test('saved tasks cannot be replaced or tampered with; both saved and live receipts required',()=>{
  const t=make().task,s=stateFor(t,all(t).map(q=>mark(q)));

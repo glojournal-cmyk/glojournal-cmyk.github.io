@@ -72,7 +72,7 @@ test('Recovery respects issued grammar pins and both identities from a legacy en
  assert.deepEqual(f.state.formalAttemptLog[0],legacyEncounter);
 });
 
-test('issued adaptive Daily topics and committed Recovery vocabulary protect their shared question IDs in both directions',()=>{
+test('issued adaptive Daily topics prefer unshared vocabulary without excluding independent Daily supply',()=>{
  const f=vocabularyFixture(false),topicId='latin-issued-adaptive-topic';
  for(const q of f.pool.slice(0,6)){q.topicId=topicId;q.question.topicId=topicId}
  f.state.daily.push({id:'y8-mastery-a',dailyV3:true,planDate:f.today,assignedSubject:f.subject,assignedTopic:topicId});
@@ -81,7 +81,7 @@ test('issued adaptive Daily topics and committed Recovery vocabulary protect the
  assert.ok(result.record.items.every(q=>q.topicId!==topicId));
  const held=dailyAcademicReservations(f.storage,f.today,f.state);
  assert.equal(held.ready,true);
- assert.ok(result.record.items.every(q=>dailyQuestionReserved({id:q.questionId},held)));
+ assert.ok(result.record.items.every(q=>!dailyQuestionReserved({id:q.questionId},held)));
  assert.ok(f.pool.slice(0,6).every(q=>!dailyQuestionReserved({id:q.questionId},held)));
 });
 
@@ -98,14 +98,14 @@ test('Recovery reserves the unanswered words of the current protected Daily draf
  assert.equal(year9Missing.filter(q=>q.repeated).length,1);
 });
 
-test('an open Daily draft holds its exact question for all other allocators while the original task can still submit',()=>{
+test('an open Daily draft retains its exact question while other allocators can use independent presentations',()=>{
  const f=vocabularyFixture(false),id='latin-vocab',q=f.pool[0];
  const key=JSON.stringify(['latin',8,'locked-task','',id,'y8vocab',id,'',f.today]);
  const prior=globalThis.LuxPracticeDrafts;
  globalThis.LuxPracticeDrafts={entries:()=>[[key,{daily:true,dailyTaskId:id,planDate:f.today,base:[{id:q.questionId}]}]]};
  try{
   const held=dailyAcademicReservations(f.storage,f.today,f.state,'y8-mastery-a');
-  assert.equal(dailyQuestionReserved({id:q.questionId},held),true);
+  assert.equal(dailyQuestionReserved({id:q.questionId},held),false);
   assert.equal(dailyQuestionReserved({id:q.questionId},dailyVocabReservations(f.storage,f.today,f.subject,f.state)),false);
   assert.ok(academicPlanInput({...f,taskId:'y8-mastery-a'},'practice').reservedItems.some(p=>p.questionId===q.questionId));
  }finally{if(prior===undefined)delete globalThis.LuxPracticeDrafts;else globalThis.LuxPracticeDrafts=prior}

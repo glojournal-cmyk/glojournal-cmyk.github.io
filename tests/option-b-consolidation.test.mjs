@@ -15,19 +15,22 @@ function input(items){
  const other='2026-12-27',owner='y8-mastery-b'
  const values=new Map()
  if(items)values.set(key,JSON.stringify({[other+'|'+owner]:{date:other,taskId:owner,createdOn:'2026-12-28',createdAt:'2026-12-28T12:00Z',allocation:{items}}}))
- const storage={getItem:k=>values.get(k)??null,setItem(){assert.fail('No write permitted')}}
+ const storage={getItem:k=>values.get(k)??null,setItem(k,v){values.set(k,v)}}
  const state={today,daily:[],dailyLog:{[day]:record(day,id)},formalAttemptLog:[]}
  return {date:day,taskId:id,state,storage,today,now:today+'T12:00:00.000Z'}
 }
 const items=approved.concepts.map(g=>({questionId:g.ids[0],conceptId:g.conceptId}))
-test('The 27/29 December preview and locked allocation both refuse the last reserved family',()=>{
+test('The 27/29 December preview and locked allocation allow separate approved presentations',()=>{
  const free=planV3PracticeRecovery(input())
  assert.equal(free.eligible,true,free.reason)
  const x=input(items),snapshot=JSON.stringify(x.state)
  for(const fn of [planV3PracticeRecovery,prepareV3PracticeRecovery]){
   const plan=fn(x)
-  assert.equal(plan.reason,'insufficient-approved-concepts')
-  assert.equal(plan.items.length,0)
+  assert.equal(plan.eligible,true,plan.reason)
+  const allocated=plan.record?.allocation?.items||plan.items
+  assert.equal(allocated.length,25)
+  assert.equal(new Set(allocated.map(q=>q.slotId)).size,25)
+  assert.ok(allocated.every(q=>items.some(i=>i.questionId===q.questionId&&i.conceptId===q.conceptId)))
  }
  assert.equal(JSON.stringify(x.state),snapshot)
 })

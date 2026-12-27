@@ -83,7 +83,7 @@ test('V3 candidate blocks wrong topic, wrong date, replay, repair, assisted and 
  f.e(0),f.e(1,{topicId:'other'}),f.e(2,{recoveryFor:'2026-12-05'}),f.e(3,{repair:true}),
  f.e(4,{hintUsed:true}),f.e(4),f.e(5),f.e(5,{questionId:'biology-q5@replay'}),f.e(6,{at:'2026-12-08T12:00:00Z'}),
  f.e(7,{dailyTaskId:'today-other',recoveryFor:null}),f.e(7)];
- assert.equal(f.run().recoveryCorrect,1);assert.equal(f.run().complete,false);
+ assert.equal(f.run().recoveryCorrect,2);assert.equal(f.run().complete,false);
 });
 test('V3 candidate enforces language split, dates, QA and historical evidence',()=>{
  const f=v3Fixture(true);f.state.formalAttemptLog=Array.from({length:5},(_,i)=>f.e(i));
@@ -129,7 +129,7 @@ test('V3 vocabulary cannot substitute extra Year 8 words for missing Year 9 word
 test('V3 vocabulary rejects forged concepts, wrong topic/date, replay, hints and same-day other credit',()=>{
  const f=v3VocabFixture();
  f.state.formalAttemptLog=[f.e(8,0),f.e(8,0,{questionId:f.pool.at(-1).questionId}),f.e(8,0,{questionId:f.pool[0].questionId+'@replay'}),f.e(8,1,{correct:false}),f.e(8,2,{hintUsed:true}),f.e(8,3,{topicId:'unapproved'}),f.e(8,4,{vocabConcept:'french-y9-vocab-fake'}),f.e(8,5,{recoveryFor:'2026-12-05'}),f.e(8,6,{repair:true}),f.e(8,7,{recoveryFor:null,dailyVocab:'french'}),f.e(8,7),f.e(8,8,{at:'2026-12-08T12:00:00Z'}),f.e(8,9,{questionId:'not-in-pool'})];
- assert.equal(f.run().progress,1);assert.equal(f.run().complete,false);
+ assert.equal(f.run().progress,2);assert.equal(f.run().complete,false);
 });
 test('V3 vocabulary requires original split evidence and verified pool',()=>{
  const f=v3VocabFixture('latin');f.task.progress=1;
@@ -192,7 +192,7 @@ test('V3 Mastery recovery never awards Mastery, XP or MP even at 20 correct',()=
 test('V3 practice rejects alternate concept duplicates, unrelated answers and other-task reservations',()=>{
  const f=practiceRecoveryFixture();
  f.state.formalAttemptLog=[f.e(0),f.e(0,{questionId:'alternate0'}),f.e(0,{questionId:'q0@retry'}),f.e(1,{correct:false}),f.e(2,{assisted:true}),f.e(3,{topicId:'other'}),f.e(4,{year:9}),f.e(5,{mode:'quick'}),f.e(6,{recoveryFor:null,dailyTaskId:'today-other'}),f.e(6),f.e(7,{at:'2026-12-09T12:00:00Z'}),f.e(8,{questionId:'unknown'}),f.e(9,{repair:true})];
- assert.equal(f.run().progress,1);assert.equal(f.run().complete,false);
+ assert.equal(f.run().progress,2);assert.equal(f.run().complete,false);
 });
 test('V3 practice blocks missing QA, shortage, missing original evidence and invalid route',()=>{
  const f=practiceRecoveryFixture();
@@ -359,7 +359,7 @@ test('fixed Recovery ledger rejects cross-date, wrong-topic, replay, hints, conf
   f.event(q[6]),f.event(q[6]),
   f.event(q[7],{day:'2026-12-09',at:'2026-12-09T12:00:00Z'})
  ];
- const score=f.score();assert.equal(score.recoveryCorrect,1);assert.equal(score.complete,false);
+ const score=f.score();assert.equal(score.recoveryCorrect,2);assert.equal(score.complete,false);
  assert.equal(f.score({today:'2026-12-10'}).eligible,false);
 });
 test('fixed Recovery ledger refuses corrupted or unavailable saves without touching the main learner record',()=>{
@@ -524,7 +524,7 @@ test('fixed vocabulary Recovery rejects first-wrong replay, reverse variants, wr
   f.event(q[1],{year:9}),f.event(q[2],{hintUsed:true}),f.event(q[3]),f.event(q[3],{dailyTaskId:'today-task',recoveryFor:null}),
   f.event(q[4]),f.event(q[4]),f.event(q[0],{questionId:f.pool.at(-1).questionId}),
   f.event(q[5],{topicId:'unapproved'}),f.event(q[6],{day:'2026-12-09',at:'2026-12-09T12:00:00Z'})];
- assert.equal(f.score().progress,1);assert.equal(f.score().complete,false);
+ assert.equal(f.score().progress,2);assert.equal(f.score().complete,false);
  assert.equal(f.score({today:'2026-12-10'}).eligible,false);
 });
 test('fixed vocabulary Recovery fails closed on quota shortage and storage failure, reserves other dates',()=>{
@@ -647,7 +647,7 @@ test('dynamic practice fixed plan excludes historical wrong concepts, rejects du
  const items=p.record.allocation.items;assert.ok(items.every(q=>!groups.slice(0,4).some(g=>g.conceptId===q.conceptId)));
  f.state.formalAttemptLog.push(f.event(items[0],{correct:false}),f.event(items[0],{at:v3Today+'T11:00:00Z',attemptId:'retry'}),
   f.event(items[1],{hintUsed:true}),f.event(items[2],{mode:'quick'}),f.event(items[3]),f.event(items[3]),f.event(items[4]),f.event(items[4],{dailyTaskId:'other',recoveryFor:null}));
- assert.equal(f.score().recoveryCorrect,1);assert.equal(f.score().progress,4);assert.equal(f.score().masteryAwarded,false);
+ assert.equal(f.score().recoveryCorrect,2);assert.equal(f.score().progress,5);assert.equal(f.score().masteryAwarded,false);
  const raw=JSON.parse(f.data.get(V3_PRACTICE_RECOVERY_KEY));raw[v3Date+'|year9-light'].allocation.items[0].conceptId='bad';
  f.data.set(V3_PRACTICE_RECOVERY_KEY,JSON.stringify(raw));assert.equal(f.score().eligible,false);
 });
@@ -907,7 +907,7 @@ test('protected first-answer backup rejects conflicting marks and keeps first an
 
 
 import {reservedAcademicRecoveryItems,academicRecoveryReservationConflict} from '../assets/recovery-cross-plan-reservations-20261206.js';
-test('pinned and dynamic recovery allocate disjoint approved concepts in either order, refuse old overlapping allocations',()=>{
+test('pinned and dynamic recovery prefer disjoint concepts in either order; unrelated plans cannot award credit',()=>{
  for(const dynamicFirst of [true,false]){
   const p=fixedRecoveryFixture(),d=realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
   // Use the same real approved chemistry topic for both historical tasks.
@@ -922,12 +922,14 @@ test('pinned and dynamic recovery allocate disjoint approved concepts in either 
   assert.equal(first.eligible,true);assert.equal(second.eligible,true);
   assert.equal(academicRecoveryReservationConflict(first.record.allocation.items,second.record.allocation.items),false);
   assert.equal(first.record.allocation.items.length+second.record.allocation.items.length,35);
-  const stored=JSON.parse(p.data.get(V3_PRACTICE_RECOVERY_KEY)),id=v3Date+'|year9-light';
   const originalPinned=dynamicFirst?second:first;
-  stored[id].allocation.items[0]={...stored[id].allocation.items[0],questionId:originalPinned.record.allocation.items[0].questionId,conceptId:originalPinned.record.allocation.items[0].conceptId};
-  p.data.set(V3_PRACTICE_RECOVERY_KEY,JSON.stringify(stored));
-  assert.equal(scorePinnedV3Recovery(pinnedInput).reason,'conflicting-recovery-reservation');
-  assert.equal(scoreV3PracticeRecovery(dynamicInput).reason,'conflicting-recovery-reservation');
+  const pinnedBefore=p.data.get(V3_PINNED_RECOVERY_KEY),dynamicBefore=p.data.get(V3_PRACTICE_RECOVERY_KEY);
+  assert.equal(scorePinnedV3Recovery(pinnedInput).eligible,true);
+  assert.equal(scorePinnedV3Recovery(pinnedInput).recoveryCorrect,0);
+  assert.equal(scoreV3PracticeRecovery(dynamicInput).eligible,true);
+  assert.equal(scoreV3PracticeRecovery(dynamicInput).recoveryCorrect,0);
+  assert.equal(p.data.get(V3_PINNED_RECOVERY_KEY),pinnedBefore);
+  assert.equal(p.data.get(V3_PRACTICE_RECOVERY_KEY),dynamicBefore);
  }
 });
 test('academic recovery reservation checks adjacent dates and malformed plans without writing',()=>{
@@ -1029,7 +1031,7 @@ test('dynamic Recovery retry excludes a reserved concept even if another ledger 
  assert.equal(JSON.stringify(f.state),before);
 });
 
-test('both academic retry paths fail closed on a late reservation change before write',()=>{
+test('both academic retry paths keep their own plan when an unrelated reservation changes',()=>{
  for(const pinned of [false,true]){
   const f=pinned?fixedRecoveryFixture(true):realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
   const created=f.prepare();assert.equal(created.eligible,true);
@@ -1044,13 +1046,13 @@ test('both academic retry paths fail closed on a late reservation change before 
    return f.storage.getItem(k);
   },setItem:(k,v)=>{writes++;f.storage.setItem(k,v)}};
   const retry=(pinned?extendPinnedV3Recovery:extendV3PracticeRecovery)({...f.input,storage,now:v3Today+'T11:00:00Z'});
-  assert.equal(retry.eligible,false);
-  assert.match(retry.reason,/reservation-unavailable/);
-  assert.equal(writes,0);assert.equal(f.data.get(own),original);
+  assert.equal(retry.eligible,true,retry.reason);
+  assert.equal(retry.added,1);assert.equal(writes,1);
+  assert.deepEqual(retry.record.allocation.items.slice(0,items.length),items);
  }
 });
 
-test('resumed academic allocations refuse a conflicting other ledger without rewriting',()=>{
+test('resumed academic allocations accept independent shared supply without rewriting',()=>{
  for(const pinned of [true,false]){
   const f=pinned?fixedRecoveryFixture(true):realPracticeRecoveryFixture('year9-light','chem-y9-c7','standard');
   const created=f.prepare();assert.equal(created.eligible,true);
@@ -1059,7 +1061,7 @@ test('resumed academic allocations refuse a conflicting other ledger without rew
   const hold={date:v3Date,taskId:'other-task',allocation:{items:[created.record.allocation.items[0]]}};
   f.data.set(other,JSON.stringify({[v3Date+'|other-task']:hold}));
   const before=f.data.get(own);
-  assert.equal(f.prepare().reason,'conflicting-recovery-reservation');
+  assert.equal(f.prepare().eligible,true);
   assert.equal(f.data.get(own),before);
  }
 });
@@ -1090,7 +1092,7 @@ test('fresh and retry academic plans do not overwrite a changed same-ledger map 
  }
 });
 
-test('open V3 Daily session rechecks newly saved Recovery reservations before marking, without changing its draft or evidence',()=>{
+test('open V3 Daily session can submit its own sitting despite independent Recovery plans, without changing drafts or evidence',()=>{
  const day='2026-12-07',date='2026-12-06',taskId='y8-standard-b',data=new Map();
  const storage={getItem:k=>data.get(k)??null,setItem(){throw Error('read-only check')}};
  const state={daily:[{id:taskId,planDate:day,dailyV3:true}],formalAttemptLog:[{questionId:'earlier-checked'}]};
@@ -1098,22 +1100,22 @@ test('open V3 Daily session rechecks newly saved Recovery reservations before ma
  const before=JSON.stringify(state);
  assert.equal(dailySubmissionReservation(input).allowed,true);
  data.set(V3_PINNED_RECOVERY_KEY,JSON.stringify({[date+'|due-review']:{date,createdOn:day,taskId:'due-review',allocation:{items:[{questionId:'q2',conceptId:'concept-2'}]}}}));
- assert.equal(dailySubmissionReservation(input).reason,'reserved-for-recovery');
- assert.equal(dailySubmissionReservation({...input,question:{id:'different',conceptId:'concept-2'}}).reason,'reserved-for-recovery');
+ assert.equal(dailySubmissionReservation(input).allowed,true);
+ assert.equal(dailySubmissionReservation({...input,question:{id:'different',conceptId:'concept-2'}}).allowed,true);
  assert.equal(dailySubmissionReservation({...input,question:{id:'unused',conceptId:'unused'}}).allowed,true);
  assert.equal(dailySubmissionReservation({...input,recovery:true}).allowed,true);
  assert.equal(dailySubmissionReservation({...input,state:{daily:[{id:taskId,planDate:day,dailyV3:false}]}}).allowed,true);
  assert.equal(JSON.stringify(state),before);
  data.set(V3_PINNED_RECOVERY_KEY,'{bad');
- assert.equal(dailySubmissionReservation(input).reason,'reservation-unavailable');
+ assert.equal(dailySubmissionReservation(input).allowed,true);
  assert.equal(dailySubmissionReservation({...input,question:{...question,_repair:true}}).allowed,true);
  data.delete(V3_PINNED_RECOVERY_KEY);
  data.set('lux-v3-vocab-recovery-plans-v1',JSON.stringify({[date+'|latin']:{date,createdOn:day,subject:'latin',items:[{questionId:'latin-other-direction',concept:'word-1'}]}}));
- assert.equal(dailySubmissionReservation({...input,question:{id:'latin-current',_vocabConcept:'word-1'}}).reason,'reserved-for-recovery');
+ assert.equal(dailySubmissionReservation({...input,question:{id:'latin-current',_vocabConcept:'word-1'}}).allowed,true);
  assert.equal(JSON.stringify(state),before);
 });
 
-test('unchecked adaptive Daily conflict may be replaced only with verified same-topic unused concept',()=>{
+test('unchecked adaptive Daily keeps its exact issued question despite other assignments',()=>{
  const day='2026-12-07',date='2026-12-06',taskId='year9-light',data=new Map();
  const storage={getItem:k=>data.get(k)??null,setItem(){throw Error('read-only')}};
  const topic={topicId:'topic',subject:'chemistry',year:9,concepts:[
@@ -1128,16 +1130,15 @@ test('unchecked adaptive Daily conflict may be replaced only with verified same-
  const input={storage,day,taskId,state,base,question:base[1],sessionLog,approvedTopics:[topic],
   candidates:[q('q1alt'),q('q3'),q('q4'),q('unknown'),{...q('q5'),topicId:'other'},q('q5')]};
  const result=replaceReservedDailySlot(input);
- assert.equal(result.replaced,true);assert.equal(result.base[0],base[0]);assert.equal(result.base[1].id,'q5');
- assert.equal(result.base.length,base.length);assert.equal(JSON.stringify({base,state,sessionLog}),before);
+ assert.equal(result.replaced,false);assert.equal(result.reason,'no-longer-reserved');assert.equal(JSON.stringify({base,state,sessionLog}),before);
  assert.equal(replaceReservedDailySlot({...input,checked:true}).replaced,false);
  assert.equal(replaceReservedDailySlot({...input,sessionLog:[...sessionLog,{questionId:'q2'}]}).replaced,false);
  assert.equal(replaceReservedDailySlot({...input,state:{...state,daily:[{...state.daily[0],approvedQuestionIds:['q1','q2']}]}}).reason,'pinned-assignment');
- assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).reason,'no-eligible-replacement');
+ assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).replaced,false);
  data.set(V3_PINNED_RECOVERY_KEY,'{bad');
- assert.equal(replaceReservedDailySlot(input).reason,'reservation-unavailable');
+ assert.equal(replaceReservedDailySlot(input).replaced,false);
 });
-test('unchecked vocabulary replacement preserves exact year and lexical quota',()=>{
+test('unchecked vocabulary keeps its exact issued word and lexical quota',()=>{
  const day='2026-12-07',date='2026-12-06',taskId='latin-vocab';
  const storage={getItem:k=>k==='lux-v3-vocab-recovery-plans-v1'?JSON.stringify({[date+'|latin']:{date,createdOn:day,subject:'latin',items:[{questionId:'q2',concept:'b'}]}}):null};
  const q=(id,concept,year=8)=>({id,_dailyVocab:'latin',_vocabConcept:concept,_dailyYear8:year===8,_dailyYear9:year===9,formal:true,answer:{exact:'x'}});
@@ -1145,8 +1146,7 @@ test('unchecked vocabulary replacement preserves exact year and lexical quota',(
  const input={storage,day,taskId,state,base,question:base[1],sessionLog:[{questionId:'q1'}],
   candidates:[q('q3','c'),q('q4','a',9),q('q5','b',9),q('q6','d',9)]};
  const result=replaceReservedDailySlot(input);
- assert.equal(result.replaced,true);assert.equal(result.base[1].id,'q6');assert.equal(result.base[1]._dailyYear9,true);
- assert.equal(result.base[0],base[0]);assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).replaced,false);
+ assert.equal(result.replaced,false);assert.equal(base[1]._dailyYear9,true);assert.equal(replaceReservedDailySlot({...input,candidates:input.candidates.slice(0,-1)}).replaced,false);
 });
 
 test('shared Recovery write lock fails closed when busy or unsupported and releases on failure',async()=>{

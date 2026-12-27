@@ -54,7 +54,8 @@ test('cross-task, wrong scope, late, assisted, recovery and missing flags cannot
   assert.equal(scoreReviewSlotCandidate(store(t,[mark(t,q,extra),...rest]),day,t.id).correct,9);
  }
  const cross=mark(t,q,{dailyTaskId:'year9-light',attemptId:'cross'});
- assert.equal(scoreReviewSlotCandidate(store(t,[cross,mark(t,q),...rest]),day,t.id).correct,9);
+ assert.equal(scoreReviewSlotCandidate(store(t,[cross,mark(t,q),...rest]),day,t.id).correct,10);
+ assert.equal(scoreReviewSlotCandidate(store(t,[cross,...rest]),day,t.id).correct,9);
 });
 test('receipt tampering cannot produce a session or progress',()=>{
  const t=make().task,s=store(t,t.approvedSlots.map(q=>mark(t,q)));

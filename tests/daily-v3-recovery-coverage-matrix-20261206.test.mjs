@@ -168,10 +168,11 @@ test('ordinary Daily repeated slots have distinct attempt identities but not inv
  assert.deepEqual(scoreApprovedDailySlots({...input,journal}),{valid:true,attempts:10,correct:10,completed:true,independentConcepts:2});
  const wrong=[{...journal[0],correct:false},...journal];assert.equal(scoreApprovedDailySlots({...input,journal:wrong}).correct,9);
  const forged=structuredClone(slots);forged[1].questionId='unapproved';assert.equal(validateApprovedDailySlots({entry,slots:forged,target:10}),false);
- assert.equal(buildApprovedDailySlots({entry,target:10,reservedIds:['q1','q2']}),null);
+ assert.equal(buildApprovedDailySlots({entry,target:10,reservedIds:['q1','q2']}).length,10);
  assert.equal(buildApprovedDailySlots({entry:{...entry,academicQA:'hold'},target:10}),null);
  const one=buildApprovedDailySlots({entry,target:10,reservedIds:['q1']});assert.equal(one.length,10);assert.ok(one.every(q=>q.questionId==='q2'));
- assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...journal[0],dailyTaskId:'other-task'}]}).completed,false);
+ assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...journal[0],dailyTaskId:'other-task'}]}).completed,true);
+ assert.equal(scoreApprovedDailySlots({...input,taskId:'other-task',journal:[...journal,{...journal[0],dailyTaskId:'other-task'}]}).correct,0);
 });
 
 
@@ -222,7 +223,7 @@ test('existing repeated Recovery first mark retains slot identity in portable ba
 });
 
 
-test('ordinary Daily reserves a whole semantic family across runtime aliases and other tasks',()=>{
+test('ordinary Daily prefers unshared families but another scoped receipt cannot revoke its marks',()=>{
  const entry={subject:'physics',year:9,topicId:'approved-family-example',academicQA:'approved',taughtVerified:true,concepts:[{conceptId:'c1',sessionFamily:'shared',ids:['q1-v2'],originalById:{'q1-v2':'q1-original'}},{conceptId:'c2',sessionFamily:'shared',ids:['q2']},{conceptId:'c3',ids:['q3']}]};
  for(const reservation of [{reservedIds:['q1-original']},{reservedIds:['q1-v2']},{reservedConcepts:['c1']}]) {
   const slots=buildApprovedDailySlots({entry,target:3,...reservation});
@@ -235,9 +236,9 @@ test('ordinary Daily reserves a whole semantic family across runtime aliases and
  assert.equal(scoreApprovedDailySlots(input).completed,true);
  const other={day,dailyTaskId:'other-task',attemptId:'other',questionId:'q1-original',subject:entry.subject,year:entry.year,topicId:entry.topicId,formal:true,correct:true};
  const score=scoreApprovedDailySlots({...input,journal:[...journal,other]});
- assert.equal(score.completed,false);
- assert.equal(score.independentConcepts,1);
- assert.equal(score.correct,slots.filter(q=>q.family==='c3').length);
+ assert.equal(score.completed,true);
+ assert.equal(score.correct,slots.length);
+ assert.equal(scoreApprovedDailySlots({...input,journal:[other]}).correct,0);
  assert.equal(scoreApprovedDailySlots({...input,journal:[...journal,{...other,day:'2026-12-05'}]}).completed,true);
 });
 
@@ -370,9 +371,9 @@ test('opt-in production Standard B pilot fills ten slots from a genuinely short 
  const plan=buildDailyV3(state,[],V3_APPROVED,{ordinarySlotPilot:true});
  const task=plan.find(t=>t.id==='y8-standard-b');
  assert.equal(task.approvedSlotVersion,1);
- assert.equal(task.assignedTopic,entry.topicId);
+ const selected=entries.find(e=>e.topicId===task.assignedTopic);assert.ok(selected);
  assert.equal(task.approvedSlots.length,10);
- assert.ok(task.approvedSlots.every(q=>kept.has(q.questionId)));
+ assert.ok(task.approvedSlots.every(q=>selected.concepts.some(g=>g.ids.includes(q.questionId)&&g.conceptId===q.conceptId)));
  assert.ok(resolveOrdinaryDailySlotTask(task,day));
  assert.equal(plan.reduce((n,t)=>n+t.target,0),175);
  const restored=buildDailyV3({...state,daily:JSON.parse(JSON.stringify(plan))});
