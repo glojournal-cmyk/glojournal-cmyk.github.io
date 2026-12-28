@@ -3,10 +3,10 @@ import {readJournalRows,saveFirstApprovedDailySlot,saveFirstPinnedRecoveryAnswer
 if(new URL(import.meta.url).searchParams.get('runtime')!=='3d252bedc0210001')
  throw Error('The answer journal worker version does not match this release.');
 
-self.onmessage=async ({data:{operation,entry}})=>{
+self.onmessage=async ({data:{operation,entry,prefixes}})=>{
  try{
    let value;
-   if(operation==='read')value=await readJournalRows();
+   if(operation==='read')value=await readJournalRows(prefixes??null);
    else if(operation==='insert'){
      if(entry.subject==='maths')
        value=await (entry.recoveryFor?saveFirstMathsRecoveryAnswer:saveFirstMathsAnswer)(entry);

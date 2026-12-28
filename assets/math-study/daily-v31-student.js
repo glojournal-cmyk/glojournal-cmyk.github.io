@@ -1,6 +1,6 @@
 await globalThis.__luxPrimaryProgressCodec?.ready;
 import {V3_APPROVED, mathsEvidence, validateMathQuestion} from '../daily-tasks-v3-20261122.js?runtime=3d252bedc0210001';
-import {readMarkedAnswers, mergeMarkedEvidence, saveFirstMathsAnswer} from '../durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
+import {readMathsMarkedAnswers, mergeMarkedEvidence, saveFirstMathsAnswer} from '../durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
 import {makeVerifiedMathsSubmission, verifyMathDailyAssignment} from './daily-v31-formal-submission.js';
 import {mathsRichTextHTML, mathsOptionHTML} from './math-v31-native-mathml.js';
 
@@ -42,7 +42,7 @@ async function openStudentDaily(){
    reset(); status.textContent='Loading today’s answers…';
    try{
      const {day,task,questions,attempts}=assignment(bank);
-     const history=mergeMarkedEvidence(attempts,await readMarkedAnswers());
+     const history=mergeMarkedEvidence(attempts,await readMathsMarkedAnswers(day));
      const progress=mathsEvidence(history,day,task);
      const submitted=new Set(history.filter(a=>a.day===day&&a.dailyTaskId===task.id&&a.formal===true)
        .map(a=>String(a.questionId).split('@')[0]));
@@ -75,7 +75,7 @@ async function openStudentDaily(){
          if(now.day!==day||JSON.stringify(now.task.approvedQuestionIds)!==JSON.stringify(task.approvedQuestionIds)){
            throw Error('The assignment changed. Reopen today’s Daily Tasks.');
          }
-         const prior=mergeMarkedEvidence(now.attempts,await readMarkedAnswers());
+         const prior=mergeMarkedEvidence(now.attempts,await readMathsMarkedAnswers(day));
          const result=makeVerifiedMathsSubmission({day,task:now.task,approvedQuestions:bank,
            questionId:question.id,selectedOptionId,priorAttempts:prior,submittedAt:new Date().toISOString()});
          if(result.reasons?.includes('already-submitted-first-attempt')){await show();return;}

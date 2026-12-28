@@ -199,35 +199,39 @@ export async function hasDatedAnswerTrace(date){
 }
 // A suspended page can keep its IndexedDB connection stalled. A dedicated
 // worker can reopen the same database and replay the same insert-only write.
-function workerRequest(operation,entry){
+function workerRequest(operation,entry,prefixes=null){
  const worker=new Worker(new URL('./first-answer-worker-20261212.js?runtime=3d252bedc0210001',import.meta.url),{type:'module'});
  const result=new Promise((resolve,reject)=>{
    worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.value);
    worker.onerror=()=>reject(Error('Answer journal worker unavailable'));
-   worker.postMessage({operation,entry});
+   worker.postMessage({operation,entry,prefixes});
  });
  return deadline(result,15000).finally(()=>worker.terminate());
 }
-export async function readJournalRows(){
+function keyRanges(prefixes){
+ if(prefixes==null)return [undefined];
+ if(!Array.isArray(prefixes)||!prefixes.length||prefixes.some(p=>typeof p!=="string"||!p.length))throw Error("Invalid answer journal key scope");
+ return [...new Set(prefixes)].map(p=>IDBKeyRange.bound(p,p+"\uffff"));
+}
+export async function readJournalRows(prefixes=null){
  const db=await open();
  return deadline(new Promise((resolve,reject)=>{
-   const tx=db.transaction(TABLE,'readonly'),req=tx.objectStore(TABLE).getAll();
-   req.onsuccess=()=>resolve(req.result||[]);
-   req.onerror=()=>reject(req.error||Error('Answer read failed'));
-   tx.onabort=()=>reject(tx.error||Error('Answer read aborted'));
+   const tx=db.transaction(TABLE,'readonly'),store=tx.objectStore(TABLE),requests=keyRanges(prefixes).map(range=>store.getAll(range));
+   tx.oncomplete=()=>resolve(requests.flatMap(req=>req.result||[]));
+   tx.onerror=tx.onabort=()=>reject(tx.error||Error('Answer read aborted'));
  }),3500);
 }
-async function readWithReconnect(){
- try{return await readJournalRows()}
+async function readWithReconnect(prefixes=null){
+ try{return await readJournalRows(prefixes)}
  catch(error){
    if(typeof Worker!=='function')throw error;
-   return workerRequest('read');
+   return workerRequest('read',null,prefixes);
  }
 }
 // All readers use one ordered snapshot, independent of route hydration.
 // Pair primary keys and values in the same transaction. An openCursor()
 // round trip per answer exceeded the WebKit read deadline on large journals.
-export function readCheckedEvidence(){
+export function readCheckedEvidence(prefixes=null){
  if(typeof indexedDB==='undefined')return Promise.resolve([]);
  return new Promise((resolve,reject)=>{
    let db,tx,done=false,absent=false;
@@ -248,11 +252,11 @@ export function readCheckedEvidence(){
        try{
          tx=db.transaction("answers","readonly");
          const answers=tx.objectStore("answers");
-         const keys=answers.getAllKeys(),values=answers.getAll();
+         const reads=keyRanges(prefixes).map(range=>({keys:answers.getAllKeys(range),values:answers.getAll(range)}));
          tx.oncomplete=()=>{
            if(done)return;
            try{
-             const ids=keys.result,rows=values.result;
+             const ids=reads.flatMap(read=>read.keys.result),rows=reads.flatMap(read=>read.values.result);
              if(ids.length!==rows.length)throw Error("Inconsistent checked answer snapshot");
              finish(null,rows.filter((e,i)=>e?.schema===2&&ids[i]===e.attemptId&&e.day&&e.dailyTaskId&&e.questionId&&e.at));
            }catch(error){finish(error)}
@@ -267,10 +271,10 @@ export async function readPendingRecoveryReviews(){
  const rows=await readWithReconnect();
  return combineProtectedFirstAnswers(rows.filter(row=>row?.reviewStatus==='pending')).filter(row=>!row.adultGrade);
 }
-export async function readMarkedAnswers(){
+export async function readMarkedAnswers(prefixes=null){
  let dbEntries=[];
  try{
-   dbEntries=await readWithReconnect();
+   dbEntries=await readWithReconnect(prefixes);
  }catch(error){
    if(!fallbackRead().length)warn(error);
  }
@@ -278,13 +282,22 @@ export async function readMarkedAnswers(){
  // Never let a checkpoint override a formal first answer.
  let checked=[];
  try{
-   checked=await readCheckedEvidence();
+   checked=await readCheckedEvidence(prefixes);
  }catch(error){warn(error)}
- const rows=[...dbEntries,...fallbackRead()].map(e=>e?.reviewStatus==='pending'?recoveryReviewMark(e):e).filter(e=>valid(e));
+ const inScope=e=>prefixes===null||prefixes.some(prefix=>key(e).startsWith(prefix));
+ const rows=[...dbEntries,...fallbackRead()].map(e=>e?.reviewStatus==='pending'?recoveryReviewMark(e):e).filter(e=>valid(e)&&inScope(e));
  const seen=new Map();
  for(const entry of rows)if(!seen.has(key(entry)))seen.set(key(entry),entry);
  for(const e of checked)if(valid(e)&&!seen.has(key(e)))seen.set(key(e),e);
  return [...seen.values()].sort((a,b)=>a.at.localeCompare(b.at));
+}
+// The Maths player consumes canonical date-specific attempt identities.
+ // Home/import/reporting still use the unscoped complete journal reader.
+export function readMathsMarkedAnswers(date,{recovery=false}={}){
+ if(!day(date))return Promise.reject(Error("Invalid Maths evidence date"));
+ const prefixes=["maths-daily:"+date+":"];
+ if(recovery)prefixes.push("maths-recovery:"+date+":","maths-recovery-extra:"+date+":");
+ return readMarkedAnswers(prefixes);
 }
 export function mergeMarkedEvidence(current,archived){
  const base=Array.isArray(current)?current:[],seen=new Set(base.map(key)),extra=[];
@@ -363,7 +376,7 @@ export async function readFirstMathsAnswer(answer){
    // Read-only recovery through the existing worker. Never invent a mark
    // or overwrite an unknown first answer when the primary journal stalls.
    if(typeof Worker!=='function')throw error;
-   const rows=await workerRequest('read');
+   const rows=await workerRequest('read',null,[id]);
    return rows.find(row=>row.id===id&&row.attemptId===id)||null;
  }
 }

@@ -1,7 +1,7 @@
 await globalThis.__luxPrimaryProgressCodec?.ready;
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
+import {readMathsMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
 import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
 if(new URL(import.meta.url).searchParams.get('runtime')!=='3d252bedc0210001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
@@ -144,7 +144,7 @@ async function openDaily() {
   async function show() {
     next.hidden=true;
     if (active) active.hidden=true;
-    score=dailyScore(await readMarkedAnswers(),day);
+    score=dailyScore(await readMathsMarkedAnswers(day),day);
     if (schoolDay()!==day) throw Error('A new day has started. Reopen Maths Daily.');
     active=cards.find(card => !score.choices.has(card.dataset.question));
     if (!active) {
@@ -287,7 +287,7 @@ async function openMathsRecovery(date){
   let snapshot;
   const input=()=>{if(today!==schoolDay()||!inWindow(today,date))throw Error('Recovery date changed. Reopen Recovery.');return {state:snapshot,date,today,storage:localStorage}};
   const restore=async()=>{
-    const archive=await readMarkedAnswers();
+    const archive=await readMathsMarkedAnswers(date,{recovery:true});
     const live=JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
     if(!live||!live.dailyLog)throw Error('Saved Scholar assignment unavailable. Return to Home and retry.');
     snapshot={...live,formalAttemptLog:mergeMarkedEvidence(live.formalAttemptLog,archive)};
@@ -372,7 +372,7 @@ async function start() {
     }
     return openDaily();
   }
-  const score=dailyScore(await readMarkedAnswers(),day);
+  const score=dailyScore(await readMathsMarkedAnswers(day),day);
   const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
   installRevisedPractice();
   const reserved=new Set(plan.map(([id])=>id).filter(id=>!score.choices.has(id)).map(id=>id.split('-').slice(0,5).join('-')));
