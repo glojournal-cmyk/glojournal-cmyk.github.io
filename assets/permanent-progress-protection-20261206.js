@@ -70,6 +70,7 @@ export async function captureJournals(read=readJournal){
  return entries;
 }
 export async function captureFullProgress(storage=localStorage,read=readJournal){
+ if(storage===globalThis.localStorage)await globalThis.__luxPrimaryProgressCodec?.ready;
  const raw=storage.getItem(MAIN),native=JSON.parse(raw||"null"),state=native?.state;
  if(!record(state)||!Number.isFinite(state.xp)||state.xp<0||!Array.isArray(state.daily))throw Error("No validated current progress");
  if(!(state.xp>0||state.formalAttemptLog?.length||state.studyDays?.length||state.history?.length||state.daily.some(t=>Number(t.progress)>0)))throw Error("No established learner progress; recover existing backup before uploading a blank device");
