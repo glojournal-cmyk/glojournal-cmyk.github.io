@@ -301,6 +301,11 @@
     return this===root.localStorage&&String(key)===KEY?write(String(value)):nativeSet.call(this,key,value);
   };
   if(compatible&&gate){Storage.prototype.removeItem=gate.remove;Storage.prototype.clear=gate.clear;}
+  if(!compatible&&!gate){
+    const remove=Storage.prototype.removeItem,clear=Storage.prototype.clear;
+    Storage.prototype.removeItem=function(key){if(this===root.localStorage&&(String(key)===KEY||String(key)===SAFETY))return conflict();return remove.call(this,key)};
+    Storage.prototype.clear=function(){if(this===root.localStorage)return conflict();return clear.call(this)};
+  }
   const ready=compatible?initialise():Promise.reject(Error("Incompatible Scholar release; retry without clearing data"));
   // Register a handler immediately; consumers still receive the original rejection.
   ready.catch(e=>{
@@ -310,11 +315,11 @@
       const box=root.document.createElement("div");box.id="lux-history-retry";box.setAttribute("role","alert");
       box.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff8e8;color:#17283b;padding:2rem;overflow:auto";
       const text=root.document.createElement("p");text.textContent="Saved answer history is temporarily unavailable. No progress has been deleted. Retry without clearing storage.";
-      const retry=root.document.createElement("button");retry.textContent="Retry loading saved progress";retry.onclick=()=>{const u=new URL(root.location.href);u.searchParams.set("luxRelease",release);root.location.replace(u.href)};
+      const retry=root.document.createElement("button");retry.textContent="Retry loading saved progress";retry.onclick=()=>{const u=new URL(root.location.href);u.searchParams.set("luxRelease",release);u.searchParams.set("luxRetry",Date.now());root.location.replace(u.href)};
       const backup=root.document.createElement("a");backup.href="/emergency-backup.html";backup.textContent="Emergency read-only backup";
-      box.append(text,retry,root.document.createElement("p"),backup);root.document.body.append(box);
+      box.append(text,retry,root.document.createElement("p"),backup);root.document.documentElement.append(box);
     };
-    if(!rescue){if(root.document?.body)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true})}
+    if(!rescue){if(root.document?.body)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true});if(!compatible)root.setInterval?.(show,500)}
   });
   root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,release,
     enable(){enabled=true},disable(){enabled=false},
