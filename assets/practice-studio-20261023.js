@@ -81,7 +81,7 @@
   // controls; metadata attributes below are used only for CSS styling.
   function installMockupSkin() {
     const id='gloria-practice-final-skin';
-    const href='/assets/gloria-practice-mockup-final-20261024.css?v=20261026-cue1';
+    const href='/assets/gloria-practice-mockup-final-20261024.css?v=20261026-cue1&contrast=20261228b';
     let link=document.getElementById(id);
     if(!link) {
       link=document.createElement('link');
