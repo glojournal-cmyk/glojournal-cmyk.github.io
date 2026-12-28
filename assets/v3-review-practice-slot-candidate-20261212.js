@@ -1,3 +1,4 @@
+const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
 // Isolated Year 9 ordinary review candidate. Never imports or alters Mastery state.
 // Year 8 Day 2/7 and legacy review remain on their original path.
@@ -9,7 +10,7 @@ const stop=reason=>({eligible:false,reason});
 const family=g=>g.sessionFamily||g.conceptId;
 const londonDay=at=>{
  if(typeof at!=='string'||!Number.isFinite(Date.parse(at)))return null;
- const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at)).map(x=>[x.type,x.value]));
+ const p=Object.fromEntries(londonFormatter.formatToParts(new Date(at)).map(x=>[x.type,x.value]));
  return [p.year,p.month,p.day].join('-');
 };
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&londonDay(d+'T12:00:00Z')===d;
@@ -20,9 +21,10 @@ const pendingRecall=(state,day)=>Object.values(state.topicStats||{}).some(t=>['c
 function latestIndependentFirst(state,day,entry){
  const first=new Map(),latest=new Map();
  for(const e of state.formalAttemptLog||[]){
-  if(!validDay(e?.day)||e.day>=day||londonDay(e.at)!==e.day||e.subject!==entry.subject||e.topicId!==entry.topicId||Number(e.year)!==9||
+  if(!e||e.subject!==entry.subject||e.topicId!==entry.topicId||Number(e.year)!==9||
      e.formal!==true||e.repair||e.recoveryFor||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false||
-     typeof e.correct!=='boolean'||typeof e.questionId!=='string')continue;
+     typeof e.correct!=='boolean'||typeof e.questionId!=='string'||e.day>=day||
+     !validDay(e.day)||londonDay(e.at)!==e.day)continue;
   const key=e.day+'|'+e.questionId,old=first.get(key);
   if(!old||e.at<old.at)first.set(key,e);
  }

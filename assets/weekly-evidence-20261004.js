@@ -1,8 +1,8 @@
 // Dated evidence only: repairs and same-day repeats cannot prove retention.
 (function(root){
+ const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
  function day(at){
-   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
-     year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at));
+   const parts=londonFormatter.formatToParts(new Date(at));
    return ['year','month','day'].map(type=>parts.find(part=>part.type===type).value).join('-');
  }
  const gap=(a,b)=>(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000;

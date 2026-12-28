@@ -1,3 +1,4 @@
+const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
@@ -195,9 +196,7 @@ const mathsAnswerOnSchoolDay=(stamp,day)=>{
     return false;
   const time=Date.parse(stamp);
   if(!Number.isFinite(time))return false;
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
-    timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'
-  }).formatToParts(new Date(time)).map(x=>[x.type,x.value]));
+  const parts=Object.fromEntries(londonFormatter.formatToParts(new Date(time)).map(x=>[x.type,x.value]));
   return [parts.year,parts.month,parts.day].join('-')===day;
 };
 export function mathsEvidence(attempts=[],day,task=null){

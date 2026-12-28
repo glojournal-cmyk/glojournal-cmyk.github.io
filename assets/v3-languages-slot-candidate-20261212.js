@@ -1,3 +1,4 @@
+const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import * as recoveryClock from './recovery-policy.js';
 import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
 // Isolated Languages Standard 5+5 candidate; no production imports or state writes.
@@ -8,7 +9,7 @@ const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short
 const entryFor=(s,id)=>V3_ACADEMIC_WHITELIST[s].find(e=>e.topicId===id&&e.year===8&&e.academicQA==='approved'&&e.taughtVerified===true&&e.concepts.every(g=>formats.has(g.format)));
 const dayOf=at=>{
  if(typeof at!=='string'||!Number.isFinite(Date.parse(at)))return null;
- const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at)).map(x=>[x.type,x.value]));
+ const p=Object.fromEntries(londonFormatter.formatToParts(new Date(at)).map(x=>[x.type,x.value]));
  return [p.year,p.month,p.day].join('-');
 };
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>='2026-12-06'&&dayOf(d+'T12:00:00Z')===d;

@@ -1,3 +1,4 @@
+const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import * as recoveryClock from './recovery-policy.js';
 // Candidate only: extend immutable ordinary practice slots beyond Standard B.
 // No production route, planner, XP, MP or Mastery integration in this stage.
@@ -174,7 +175,7 @@ function scopedJournal(state,day,taskId){
  return journal.filter(e=>{
   if(e?.day!==day||e.dailyTaskId!==taskId)return true; // preserve cross-task reservation evidence
   if(e.mode!=='standard'||!Number.isFinite(Date.parse(e.at)))return false;
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(e.at)).map(x=>[x.type,x.value]));
+  const parts=Object.fromEntries(londonFormatter.formatToParts(new Date(e.at)).map(x=>[x.type,x.value]));
   return [parts.year,parts.month,parts.day].join('-')===day;
  });
 }

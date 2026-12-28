@@ -1,3 +1,4 @@
+const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 // Pure helpers for explicit, immutable Daily repetition allocations.
 // Not yet connected to the ordinary Daily planner, player or reward code.
 // Only the caller's trusted approved topic may supply questions.
@@ -143,7 +144,7 @@ export async function submitApprovedDailySlot({entry,slots,target,day,taskId,que
  if(!session.eligible||!q||q.slotId!==slotId||!(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation'].includes(q.format)||(entry?.scienceStandardB===true&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value))))return fail('not-next-approved-slot');
  if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&!q.options?.includes(answer)))return fail('invalid-answer');
  if(typeof now!=='string'||!Number.isFinite(Date.parse(now)))return fail('invalid-answer-time');
- const dateParts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
+ const dateParts=Object.fromEntries(londonFormatter.formatToParts(new Date(now)).map(x=>[x.type,x.value]));
  if([dateParts.year,dateParts.month,dateParts.day].join('-')!==day)return fail('answer-date-changed');
  let mark;try{mark=markQuestion(q,answer,entry.subject,{})}catch{return fail('marking-failed')}
  if(typeof mark?.ok!=='boolean')return fail('invalid-mark');
