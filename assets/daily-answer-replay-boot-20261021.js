@@ -28,7 +28,7 @@ function attach(){
 if(typeof window!=='undefined'){
   for(const event of ['lux:app-ready','lux:ux-state','DOMContentLoaded'])
     window.addEventListener(event,attach,{once:true});
-  window.addEventListener('pageshow',()=>{attach();reconcile()});
+  window.addEventListener('pageshow',event=>{if(event.persisted){attach();reconcile()}});
   // Only used on a slow Safari cold boot; clear as soon as the original
   // app publishes its existing store. Never alter any saved learner data.
   if(!attach()){

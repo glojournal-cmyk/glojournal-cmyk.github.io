@@ -1,3 +1,4 @@
+import {historyForDay} from './formal-history-date-index-20261228.js';
 // Repair the visible Daily Task ledger from genuine, dated, saved answer events.
 // No XP, mastery, answers, rewards, or assignment identity is created/changed.
 const VALID_IDS=new Set(['latin-standard','y8-standard-a','y8-standard-b',
@@ -53,7 +54,7 @@ function key(e){
 export function replayDailyAnswerCredit(state){
   if(!validDay(state?.today)||!Array.isArray(state?.daily)||
      !Array.isArray(state?.formalAttemptLog))return null;
-  const day=state.today,events=state.formalAttemptLog.filter(e=>e?.day===day&&marked(e));
+  const day=state.today,events=historyForDay(state.formalAttemptLog,day).filter(e=>marked(e));
   if(!events.length)return null;
   let changed=false;
   const daily=state.daily.map(task=>{

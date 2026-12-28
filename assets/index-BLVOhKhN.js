@@ -3542,10 +3542,10 @@ const restoreCompletedSafely=()=>{void restoreCompletedDailyReceipts(store)
   .catch(e=>console.warn("Daily completion receipt recovery unavailable",e));};
 store.persist?.onFinishHydration?.(restoreCompletedSafely);
 if(store.persist?.hasHydrated?.())restoreCompletedSafely();
-if(typeof window!=="undefined")window.addEventListener("pageshow",restoreCompletedSafely);
+if(typeof window!=="undefined")window.addEventListener("pageshow",event=>{if(event.persisted)restoreCompletedSafely()});
 
-if(typeof window!=="undefined")window.addEventListener("pageshow",()=>{
- void restoreDurableMarkedAnswers();
+if(typeof window!=="undefined")window.addEventListener("pageshow",event=>{
+ if(event.persisted)void restoreDurableMarkedAnswers();
 });
 setTimeout(() => { allowNormalize = true; normalizeState(); retryPendingMasteryMp(); }, 0);
 setTimeout(() => {
@@ -4425,7 +4425,7 @@ export {rewardCountdown as q};
 
 if(typeof window!=="undefined"&&window.addEventListener){
  window.addEventListener("storage",event=>{if(!event.key||event.key==="lux-assessment-v1")normalizeState();});
- window.addEventListener("pageshow",()=>normalizeState());
+ window.addEventListener("pageshow",event=>{if(event.persisted)normalizeState()});
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")normalizeState();});
 }
 

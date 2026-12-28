@@ -61,7 +61,9 @@
   const isArchive=raw=>typeof raw==="string"&&raw.startsWith(H1);
   const rescue=/\/emergency-backup\.html$/.test(root.location?.pathname||"");
   let enabled=false,cachedEncoded=null,cachedRaw=null,archive=null,migrating=null,timer=null;
-  const exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const exact=(a,b)=>a===b || (a!==null&&b!==null&&typeof a==="object"&&typeof b==="object"&&JSON.stringify(a)===JSON.stringify(b));
+  let parsedRaw=null,parsedState=null;
+  function parsePrior(raw){if(raw===parsedRaw)return parsedState;parsedState=JSON.parse(raw);parsedRaw=raw;return parsedState}
   const physical=raw=>JSON.parse(unpack(PREFIX+raw.slice(H1.length)));
   function fail(message){
     root.__luxStoreQuotaFailed=true;root.__luxUnsavedStudyChanges=true;
@@ -100,7 +102,7 @@
     return decoded(raw);
   }
   function preserves(previous,next){
-    const a=JSON.parse(previous)?.state,b=JSON.parse(next)?.state;
+    const a=parsePrior(previous)?.state,b=next?.state;
     if(!a||!b)return false;
     const ids=new Map((b.formalAttemptLog||[]).map(e=>[e.attemptId,e]));
     if((a.formalAttemptLog||[]).some(e=>e.attemptId&&(!ids.has(e.attemptId)||
@@ -110,9 +112,9 @@
       if((a[k]||[]).some(v=>!(b[k]||[]).includes(v)))return false;
     return true;
   }
-  function projected(value,manifest=archive){
+  function projected(value,manifest=archive,parsed=null){
     if(!manifest?.ids.length)return pack(value);
-    const record=JSON.parse(value),full=record?.state?.formalAttemptLog;
+    const source=parsed||JSON.parse(value),full=source?.state?.formalAttemptLog;
     if(!Array.isArray(full))return historyError();
     const index=new Map(manifest.ids.map((id,i)=>[id,i])),positions=new Array(index.size),working=[];
     for(let i=0;i<full.length;i++){
@@ -122,7 +124,7 @@
       positions[j]=i;
     }
     if(positions.filter(Number.isInteger).length!==index.size)return conflict();
-    record.state.formalAttemptLog=working;
+    const record={...source,state:{...source.state,formalAttemptLog:working}};
     const body={archiveId:manifest.id,record};
     if(positions.some((p,i)=>p!==i))body.positions=positions;
     return H1+pack(JSON.stringify(body)).slice(PREFIX.length);
@@ -146,10 +148,11 @@
     }
     const prior=read();
     if(prior===value&&old?.startsWith(PREFIX)&&oldCopy===old)return;
-    if(prior&&prior!==value&&!preserves(prior,value))return conflict();
-    const encoded=projected(value);
+    const parsed=JSON.parse(value);
+    if(prior&&prior!==value&&!preserves(prior,parsed))return conflict();
+    const encoded=projected(value,archive,parsed);
     if(hydrate(encoded)!==value)throw Error("Compact primary round-trip mismatch");
-    persistPhysical(encoded,value,old);schedule();
+    persistPhysical(encoded,value,old);parsedRaw=value;parsedState=parsed;schedule();
   }
   // Open only the archive database; an absent database during a read is an error,
   // not permission to create an empty historical profile.

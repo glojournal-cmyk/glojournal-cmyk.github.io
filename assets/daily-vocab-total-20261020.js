@@ -1,3 +1,4 @@
+import {historyForDay} from './formal-history-date-index-20261228.js';
 // Shared, evidence-based total for the two Year 7–8 Daily Vocabulary tasks.
 // Session scores must never replace this count. Each question ID earns daily
 // credit at most once, and a later wrong answer cannot erase earlier credit.
@@ -18,7 +19,7 @@ export function dailyVocabTotal(state = {}, subject, day) {
       if(correct===true)bucket.add(concept);
     };
     for(const [concept,ok] of Object.entries(row.splitConcepts||{}))add(concept,ok);
-    for(const a of state.formalAttemptLog||[]){
+    for(const a of historyForDay(state.formalAttemptLog,date)){
       if(a?.day!==date || a.dailyTaskId!==subject+'-vocab' || a.subject!==subject ||
          a.dailyVocab!==subject || a.formal!==true || a.repair || a.recoveryFor ||
          a.assisted || a.hintUsed || a.scaffolded || typeof a.correct!=='boolean')continue;
@@ -32,7 +33,7 @@ export function dailyVocabTotal(state = {}, subject, day) {
   const conceptKey = id => concepts[id] || id;
   // Merge dated formal answers into the day-specific ledger. This also
   // restores genuine answers saved before the dedicated vocabulary ledger.
-  for (const answer of state.formalAttemptLog || []) {
+  for (const answer of historyForDay(state.formalAttemptLog,date)) {
     // Older saved quizzes recorded the task ID but not dailyVocab.
     const assigned = answer?.dailyVocab === subject ||
       (answer?.dailyTaskId === subject + "-vocab" && answer?.subject === subject);
@@ -92,7 +93,7 @@ export function legacyFinalCredit(state,subject,questionId){
   const known=new Set(row.baselineKnownIds||[]);
   for(const source of [row.items,row.additionalCorrectIds])
     for(const [k,ok] of Object.entries(source||{}))if(ok===true)known.add(k);
-  for(const a of state.formalAttemptLog||[]){
+  for(const a of historyForDay(state.formalAttemptLog,date)){
     if(a?.day!==day||a.recoveryFor||a.repair||a.formal===false||
       (a.subject&&a.subject!==subject)||(a.dailyTaskId&&a.dailyTaskId!==id)||
       (a.dailyVocab&&a.dailyVocab!==subject)||!(a.dailyTaskId===id||a.dailyVocab===subject))continue;
