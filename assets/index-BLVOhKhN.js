@@ -2843,6 +2843,12 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
       awarded:0,xp:0,mp:0};
   }
   const before = store.getState();
+  // The checked sitting has already been written durably by the protected
+  // player. Consolidate synchronous store mutations; flush before returning.
+  return store.persist.batch(()=>recordAttemptTransaction(questionId,correct,subject,meta,before));
+}
+
+function recordAttemptTransaction(questionId,correct,subject,meta,before) {
   const dueBefore = !!before.reviews?.[questionId]?.due && before.reviews[questionId].due <= todayKey();
   const resolved = inferAttemptMeta(questionId, subject, meta || {});
   const production = isIndependentProduction(resolved);
