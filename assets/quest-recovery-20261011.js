@@ -6,7 +6,7 @@ import {historicalV3Trace,unopenedV3ReplacementStatus,createUnopenedV3Replacemen
 import {insertUnopenedV3Replacement} from './daily-ledger-vault-20261023.js?runtime=a128202612280001';
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
 import {hasDatedAnswerTrace,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a128202612280001';
-import {hasDatedBackupTrace} from './backup-vault-20261011.js';
+import {hasDatedBackupTrace} from './backup-vault-20261011.js?runtime=a128202612280001';
 /* Recovery Quest UI: read-only display; the app records eligible answers separately. */
 import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a128202612280001";
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=a128202612280001';
@@ -14,7 +14,7 @@ import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?runtime=a128202612280001";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
-import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js";
+import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js?runtime=a128202612280001";
 import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a128202612280001';
 import {pinnedV3RecoveryLinks,dynamicRecoveryTask} from './daily-v3-pinned-recovery-route-20261206.js?runtime=a128202612280001';
 import {planPinnedV3Recovery} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=a128202612280001';

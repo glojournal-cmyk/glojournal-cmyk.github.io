@@ -2667,7 +2667,7 @@ async function patchedImportProgress(text) {
   // hit WebKit quota. Await the existing verified vault/compact retry before
   // any caller may report success or reload. No backup or journal is cleared.
   try {
-    const {recoverProgressStorage} = await import("./backup-vault-20261011.js");
+    const {recoverProgressStorage} = await import("./backup-vault-20261011.js?runtime=a128202612280001");
     if (!await recoverProgressStorage(store)) throw new Error("Device storage is not yet verified");
     const durable = JSON.parse(localStorage.getItem("lux-scholar-garden-v1") || "null")?.state;
     const live = store.getState();
