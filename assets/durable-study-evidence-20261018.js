@@ -10,7 +10,7 @@ if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
 // Optional in-memory trace, installed ONLY by the standalone Maths Daily
 // diagnostic player (or its dedicated worker). No storage reads/writes here.
-const mathsDiagnosticBuild="maths-ipad-20261228b";
+const mathsDiagnosticBuild="maths-ipad-20261228c";
 const diagnosticNow=()=>globalThis.performance?.now?.()??Date.now();
 function mathsTrace(operation,detail={},error){
  try{
@@ -218,33 +218,33 @@ export async function hasDatedAnswerTrace(date){
 }
 // A suspended page can keep its IndexedDB connection stalled. A dedicated
 // worker can reopen the same database and replay the same insert-only write.
-function workerRequest(operation,entry,prefixes=null){
+function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
  const url=new URL('./first-answer-worker-20261212.js?runtime=a128202612280001',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
- mathsTrace("Worker start",{operation});
+ mathsTrace("Worker start",{operation,saveOp});
  let worker;
  try{worker=new Worker(url,{type:'module'})}catch(error){mathsTrace("Worker constructor failed",{operation,ms:Math.round(diagnosticNow()-started)},error);throw error}
  const result=new Promise((resolve,reject)=>{
    worker.onmessage=({data})=>{
      if(tracing&&data?.mathsDiagnostic){
        const {operation:stage,detail,error}=data.mathsDiagnostic;
-       mathsTrace("Worker / "+stage,detail,error);
+       mathsTrace("Worker / "+stage,{...detail,parentOp:saveOp},error);
        return;
      }
      data.error?reject(Error(data.error)):resolve(data.value);
    };
    worker.onerror=event=>{mathsTrace("Worker error event",{operation},Error(event.message||'Answer journal worker unavailable'));reject(Error('Answer journal worker unavailable'))};
-   if(tracing)worker.onmessageerror=()=>mathsTrace("Worker message decode error",{operation});
+   worker.onmessageerror=()=>{const error=Error("Worker message could not be decoded");mathsTrace("Worker message decode error",{operation,saveOp},error);reject(error)};
    worker.postMessage({operation,entry,prefixes,...(tracing?{mathsDiagnostic:true}:{})});
-   mathsTrace("Worker request posted",{operation});
+   mathsTrace("Worker request posted",{operation,saveOp});
  });
  const bounded=deadline(result,15000);
  // Observe existing outcome; do not change its deadline or result.
  if(tracing)void bounded.then(
-   value=>mathsTrace("Worker result",{operation,ms:Math.round(diagnosticNow()-started),received:value!=null}),
-   error=>mathsTrace("Worker failed",{operation,ms:Math.round(diagnosticNow()-started)},error));
+   value=>mathsTrace("Worker result",{operation,saveOp,ms:Math.round(diagnosticNow()-started),received:value!=null}),
+   error=>mathsTrace("Worker failed",{operation,saveOp,ms:Math.round(diagnosticNow()-started)},error));
  return bounded.finally(()=>worker.terminate());
 }
 function keyRanges(prefixes){
@@ -439,9 +439,49 @@ async function insertFirstAnswer(entry){
  }
 }
 
-// Read and insert within the same transaction so two tabs cannot replace a
-// first Maths choice. Use the existing journal that Home replays on pageshow.
-export async function saveFirstMathsAnswer(answer){
+// Maths Daily has a canonical primary key. An atomic add is sufficient to
+// protect the first answer: a duplicate MUST fail, never replace the winner.
+// Avoid a readwrite get -> onsuccess -> add chain and explicitly request commit
+// where supported. Independently verify the actual stored row, including when
+// an acknowledgement is lost. Other Daily/Recovery writers are unchanged.
+let mathsOperationSequence=0;
+const nextMathsOp=()=> (typeof window==='undefined'?'worker-':'page-')+(++mathsOperationSequence);
+async function addMathsFirstAnswer(entry,saveOp){
+ const op=nextMathsOp(),started=diagnosticNow();
+ let connection,db,tx,request,requestError,stage='open';
+ const trace=(label,detail={},error)=>mathsTrace(label,{saveOp,op,ms:Math.round(diagnosticNow()-started),...detail},error);
+ try{
+   connection=open();db=await connection;stage='readwrite';
+   await deadline(new Promise((resolve,reject)=>{
+     try{
+       tx=db.transaction(TABLE,'readwrite');
+       tx.oncomplete=()=>{trace("Maths add transaction COMPLETE");resolve(true)};
+       tx.onabort=()=>{const error=requestError||tx.error||Error("Maths add transaction aborted");trace("Maths add transaction ABORT",{},error);reject(error)};
+       tx.onerror=()=>{trace("Maths add transaction error",{},requestError||tx.error||Error("Maths add request failed"))};
+       trace("Maths add transaction started");
+       // No asynchronous callback is needed to enqueue the sole write.
+       request=tx.objectStore(TABLE).add(entry);stage='add';
+       request.onsuccess=()=>{stage='commit';trace("Maths add request success")};
+       request.onerror=()=>{requestError=request.error||Error("Maths add request failed");trace("Maths add request error",{},requestError)};
+       if(typeof tx.commit==='function'){
+         try{tx.commit();trace("Maths explicit commit requested")}
+         catch(error){trace("Maths explicit commit unavailable; awaiting transaction outcome",{},error)}
+       }
+     }catch(error){reject(error)}
+   }),3000,'Maths first-answer write timed out');
+   trace("Maths add promise settled");
+ }catch(error){
+   trace("Maths add rejected",{stage},error);
+   try{tx?.abort()}catch{}
+   if(db&&error?.name!=='ConstraintError'){
+     if(sharedVault.opening===connection)sharedVault.opening=null;
+     try{db.close()}catch{}
+   }
+   throw error;
+ }
+}
+
+export async function saveFirstMathsAnswer(answer,{recoverPending=false}={}){
  if(!valid(answer)||answer.dailyTaskId!=='maths-daily'||answer.subject!=='maths'||
     answer.year!==9||answer.formal!==true||answer.repair||answer.assisted||
     answer.hintUsed||answer.scaffolded||answer.recoveryFor||
@@ -449,30 +489,73 @@ export async function saveFirstMathsAnswer(answer){
    throw Error('Invalid Maths Daily answer.');
  }
  const attemptId=['maths-daily',answer.day,answer.questionId].join(':');
- const entry={...answer,attemptId,id:attemptId};
- return insertFirstAnswer(entry);
+ const entry={...answer,attemptId,id:attemptId},saveOp=nextMathsOp();
+ const canWorker=typeof window!=='undefined'&&typeof Worker==='function';
+ let failure;
+ if(recoverPending){
+   try{
+     const first=await readFirstMathsAnswer(entry,saveOp);
+     if(first){mathsTrace("Recovered existing pending first answer",{saveOp,found:true});return first}
+   }catch(error){mathsTrace("Pending first-answer lookup failed; trying insert-only save",{saveOp},error)}
+ }
+ // A readback is required even after COMPLETE. Read the exact key before
+ // trying another insertion so an already committed first choice wins.
+ // In a worker never recursively launch further workers.
+ for(const method of canWorker?['page','worker','page']:['local']){
+   try{
+     if(method==='worker'){
+       const first=await workerRequest('insert',entry,null,saveOp);
+       if(first?.id===entry.id&&first.attemptId===entry.id)return first;
+       throw Error('Maths save worker did not return the verified answer');
+     }
+     await addMathsFirstAnswer(entry,saveOp);
+   }catch(error){
+     failure=error;mathsTrace("Maths write attempt rejected",{saveOp,method},error);
+   }
+   try{
+     const first=await readFirstMathsAnswer(entry,saveOp);
+     mathsTrace("Maths exact verification settled",{saveOp,method,found:!!first});
+     if(first)return first;
+     failure=Error('Maths first answer not present after write attempt: '+(failure?.message||'readback empty'));
+   }catch(error){failure=error;mathsTrace("Maths readback rejected",{saveOp,method},error)}
+ }
+ throw failure||Error('Maths first answer was not verified');
 }
 
-export async function readFirstMathsAnswer(answer){
+export async function readFirstMathsAnswer(answer,saveOp=null){
  const id=['maths-daily',answer.day,answer.questionId].join(':');
- const started=diagnosticNow();mathsTrace("Exact first-answer readback start");
+ const op=nextMathsOp(),started=diagnosticNow();
+ const trace=(label,detail={},error)=>mathsTrace(label,{saveOp,op,ms:Math.round(diagnosticNow()-started),...detail},error);
+ trace("Exact first-answer readback start");
+ let connection,db,tx;
  try {
-   const db=await open();
-   return await deadline(new Promise((resolve,reject)=>{
-     const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).get(id);
-     mathsTrace("Exact readback transaction started");
-     tx.oncomplete=()=>{mathsTrace("Exact readback transaction COMPLETE",{found:!!request.result,ms:Math.round(diagnosticNow()-started)});resolve(request.result||null)};
-     tx.onerror=tx.onabort=()=>{const error=tx.error||Error('Maths first answer could not be read back');mathsTrace("Exact readback transaction failed",{},error);reject(error)};
+   connection=open();db=await connection;
+   const first=await deadline(new Promise((resolve,reject)=>{
+     try{
+       tx=db.transaction(TABLE,'readonly');
+       tx.oncomplete=()=>{
+         try{
+           const row=request.result||null;
+           if(row&&(row.id!==id||row.attemptId!==id))throw Error('Maths readback identity mismatch');
+           trace("Exact readback transaction COMPLETE",{found:!!row});resolve(row);
+         }catch(error){reject(error)}
+       };
+       tx.onerror=tx.onabort=()=>reject(tx.error||Error('Maths first answer could not be read back'));
+       const request=tx.objectStore(TABLE).get(id);
+       trace("Exact readback transaction started");
+       request.onerror=()=>reject(request.error||Error('Maths exact read request failed'));
+     }catch(error){reject(error)}
    }),3500,'Maths first-answer read timed out');
- } catch(error) {
-   mathsTrace("Exact first-answer readback failed",{ms:Math.round(diagnosticNow()-started)},error);
-   // Read-only recovery through the existing worker. Never invent a mark
-   // or overwrite an unknown first answer when the primary journal stalls.
-   if(typeof Worker!=='function')throw error;
-   const rows=await workerRequest('read',null,[id]);
+   trace("Exact readback promise settled",{found:!!first});return first;
+ }catch(error){
+   trace("Exact first-answer readback failed",{},error);
+   try{tx?.abort()}catch{}
+   if(db){if(sharedVault.opening===connection)sharedVault.opening=null;try{db.close()}catch{}}
+   // The worker's scoped reader is independent of a stuck page connection.
+   if(typeof window==='undefined'||typeof Worker!=='function')throw error;
+   const rows=await workerRequest('read',null,[id],saveOp);
    const found=rows.find(row=>row.id===id&&row.attemptId===id)||null;
-   mathsTrace("Exact readback worker result",{found:!!found,ms:Math.round(diagnosticNow()-started)});
-   return found;
+   trace("Exact readback worker result",{found:!!found});return found;
  }
 }
 
