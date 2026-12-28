@@ -1,4 +1,5 @@
-(()=>{
+(async()=>{
+ await globalThis.__luxPrimaryProgressCodec?.ready;
  const {day,gap,summarize}=LuxWeeklyEvidence,esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function read(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return {}}}
  function render(){const biology=read('scholar-biology-cell-practice-v1'),assessment=read('lux-assessment-v1'),extra=[...(biology.practiceEvidence||[]),...(assessment.practiceEvidence||[])],state=read('lux-scholar-garden-v1').state||{},end=day(Date.now()-Number(document.getElementById('week').value)*86400000),subject=document.getElementById('subject').value,r=summarize([...(state.formalAttemptLog||[]),...extra],end,subject),start=day(Date.parse(end+'T12:00Z')-6*86400000);

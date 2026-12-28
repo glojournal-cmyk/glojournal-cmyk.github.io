@@ -280,12 +280,11 @@ export async function readMarkedAnswers(){
  try{
    checked=await readCheckedEvidence();
  }catch(error){warn(error)}
- const cutoff=Date.now()-92*86400000;
- const rows=[...dbEntries,...fallbackRead()].map(e=>e?.reviewStatus==='pending'?recoveryReviewMark(e):e).filter(e=>valid(e)&&Date.parse(e.at)>=cutoff);
+ const rows=[...dbEntries,...fallbackRead()].map(e=>e?.reviewStatus==='pending'?recoveryReviewMark(e):e).filter(e=>valid(e));
  const seen=new Map();
  for(const entry of rows)if(!seen.has(key(entry)))seen.set(key(entry),entry);
- for(const e of checked)if(valid(e)&&Date.parse(e.at)>=cutoff&&!seen.has(key(e)))seen.set(key(e),e);
- return [...seen.values()].sort((a,b)=>a.at.localeCompare(b.at)).slice(-10000);
+ for(const e of checked)if(valid(e)&&!seen.has(key(e)))seen.set(key(e),e);
+ return [...seen.values()].sort((a,b)=>a.at.localeCompare(b.at));
 }
 export function mergeMarkedEvidence(current,archived){
  const base=Array.isArray(current)?current:[],seen=new Set(base.map(key)),extra=[];
@@ -294,7 +293,7 @@ export function mergeMarkedEvidence(current,archived){
    seen.add(key(entry));const {id:unused,...clean}=entry;extra.push(clean);
  }
  return extra.length?[...base,...extra]
-   .sort((a,b)=>String(a.at||"").localeCompare(String(b.at||""))).slice(-10000):base;
+   .sort((a,b)=>String(a.at||"").localeCompare(String(b.at||""))):base;
 }
 
 // Keep the exact first choice through one reconnect. An earlier transaction

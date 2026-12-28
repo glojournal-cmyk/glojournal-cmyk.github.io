@@ -1,3 +1,4 @@
+await globalThis.__luxPrimaryProgressCodec?.ready;
 import {V3_APPROVED, mathsEvidence, validateMathQuestion} from '../daily-tasks-v3-20261122.js?runtime=3d252bedc0210001';
 import {readMarkedAnswers, mergeMarkedEvidence, saveFirstMathsAnswer} from '../durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
 import {makeVerifiedMathsSubmission, verifyMathDailyAssignment} from './daily-v31-formal-submission.js';

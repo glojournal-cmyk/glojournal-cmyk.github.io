@@ -10,7 +10,7 @@
   rows=Array.isArray(rows)?rows:[];const date=day(entry.at),formal=entry.formal!==false&&!entry.repair;
   const previous=[...rows].reverse().find(r=>r.questionId===entry.questionId&&r.subject===entry.subject&&r.year===entry.year&&r.formal!==false&&!r.repair);
   const retention=!!(formal&&entry.correct&&previous?.correct&&gap(date,previous.day)>=2);
-  return [...rows,{...entry,day:date,retention}].filter(r=>gap(date,r.day)<=90).slice(-10000);
+  return [...rows,{...entry,day:date,retention}];
  }
  function summarize(rows,end,subject='all'){
   const selected=(Array.isArray(rows)?rows:[]).filter(r=>gap(end,r.day)>=0&&gap(end,r.day)<7&&(subject==='all'||r.subject===subject));

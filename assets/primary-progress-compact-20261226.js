@@ -1,7 +1,8 @@
 // Lossless, versioned storage representation for the existing Scholar primary.
 // Installed before any primary reader. Ordinary JSON remains unchanged until
 // verified recovery explicitly enables compaction after a real quota failure.
-// No history fields are omitted, no question/score logic is involved.
+// Archived rows are omitted only from physical storage after verified durable readback.
+// The synchronous logical API always returns all original evidence.
 (function(root){
   "use strict";
   const KEY="lux-scholar-garden-v1",SAFETY=KEY+"-compact-safety-v1";
@@ -55,19 +56,46 @@
   if(root.__luxPrimaryProgressCodec)return;
   const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem;
   const main=()=>nativeGet.call(localStorage,KEY),safety=()=>nativeGet.call(localStorage,SAFETY);
-  let enabled=false,cachedEncoded=null,cachedRaw=null;
-  const decoded=raw=>{
-    if(raw===cachedEncoded)return cachedRaw;
-    const result=unpack(raw);cachedEncoded=raw;cachedRaw=result;return result;
-  };
-  const conflict=()=>{
+  const H1=PREFIX+"H1:",DB="lux-scholar-formal-history-v1",ROWS="rows",ORDERS="orders";
+  const TAIL=1000,BATCH=500,DAY=86400000;
+  const isArchive=raw=>typeof raw==="string"&&raw.startsWith(H1);
+  const rescue=/\/emergency-backup\.html$/.test(root.location?.pathname||"");
+  let enabled=false,cachedEncoded=null,cachedRaw=null,archive=null,migrating=null,timer=null;
+  const exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const physical=raw=>JSON.parse(unpack(PREFIX+raw.slice(H1.length)));
+  function fail(message){
     root.__luxStoreQuotaFailed=true;root.__luxUnsavedStudyChanges=true;
-    throw new DOMException("Concurrent legacy Scholar write; compact progress preserved. Reopen after reconciliation.","QuotaExceededError");
-  };
+    throw new DOMException(message,"QuotaExceededError");
+  }
+  const conflict=()=>fail("Concurrent legacy Scholar write; compact progress preserved. Reopen after reconciliation.");
+  const historyError=()=>fail("Permanent answer history is not ready. Reopen Scholar to retry; no saved history was removed.");
+  function hydrate(raw){
+    if(!isArchive(raw))return unpack(raw);
+    const envelope=physical(raw);
+    if(!archive||archive.id!==envelope.archiveId)return historyError();
+    if(!envelope.record?.state||!Array.isArray(envelope.record.state.formalAttemptLog))return historyError();
+    const working=envelope.record.state.formalAttemptLog,ids=archive.ids;
+    const positions=envelope.positions||ids.map((_,i)=>i);
+    if(positions.length!==ids.length)return historyError();
+    const total=working.length+ids.length,slots=new Array(total);
+    for(let i=0;i<ids.length;i++){
+      const position=positions[i],row=archive.rows.get(ids[i]);
+      if(!Number.isInteger(position)||position<0||position>=total||slots[position]!==undefined||!row)return historyError();
+      slots[position]=row;
+    }
+    let at=0;
+    for(let i=0;i<total;i++)if(slots[i]===undefined)slots[i]=working[at++];
+    if(at!==working.length)return historyError();
+    envelope.record.state.formalAttemptLog=slots;
+    return JSON.stringify(envelope.record);
+  }
+  function decoded(raw){
+    if(raw===cachedEncoded)return cachedRaw;
+    const result=hydrate(raw);cachedEncoded=raw;cachedRaw=result;return result;
+  }
   function read(){
     const raw=main(),copy=safety();
-    // An older cached tab cannot decode this representation. Its plain write
-    // must never overwrite the independently verified compact safety copy.
+    if(isArchive(copy)&&!isArchive(raw))return conflict();
     if(copy?.startsWith(PREFIX)&&!raw?.startsWith(PREFIX)&&raw!==decoded(copy))return conflict();
     return decoded(raw);
   }
@@ -76,36 +104,177 @@
     if(!a||!b)return false;
     const ids=new Map((b.formalAttemptLog||[]).map(e=>[e.attemptId,e]));
     if((a.formalAttemptLog||[]).some(e=>e.attemptId&&(!ids.has(e.attemptId)||
-      Object.keys(e).some(k=>JSON.stringify(e[k])!==JSON.stringify(ids.get(e.attemptId)[k])))))return false;
+      Object.keys(e).some(k=>!exact(e[k],ids.get(e.attemptId)[k])))))return false;
     if(Number(b.xp)<Number(a.xp))return false;
     for(const k of ["unlockedOutfits","unlockedScenes","collectibles","medals"])
       if((a[k]||[]).some(v=>!(b[k]||[]).includes(v)))return false;
     return true;
   }
-  function write(value){
-    const old=main(),oldCopy=safety();
-    if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
-      nativeSet.call(localStorage,KEY,value);return;
+  function projected(value,manifest=archive){
+    if(!manifest?.ids.length)return pack(value);
+    const record=JSON.parse(value),full=record?.state?.formalAttemptLog;
+    if(!Array.isArray(full))return historyError();
+    const index=new Map(manifest.ids.map((id,i)=>[id,i])),positions=new Array(index.size),working=[];
+    for(let i=0;i<full.length;i++){
+      const row=full[i],j=index.get(row?.attemptId);
+      if(j===undefined){working.push(row);continue}
+      if(positions[j]!==undefined||!exact(manifest.rows.get(row.attemptId),row))return conflict();
+      positions[j]=i;
     }
-    const prior=read();
-    if(prior===value&&old?.startsWith(PREFIX)&&oldCopy===old)return;
-    if(prior&&prior!==value&&!preserves(prior,value))return conflict();
-    const encoded=pack(value);
-    if(unpack(encoded)!==value)throw Error("Compact primary round-trip mismatch");
-    // Atomic replacement of primary; never delete old raw to make room.
-    // Safety copy protects against a stale pre-codec tab writing its old JSON.
+    if(positions.filter(Number.isInteger).length!==index.size)return conflict();
+    record.state.formalAttemptLog=working;
+    const body={archiveId:manifest.id,record};
+    if(positions.some((p,i)=>p!==i))body.positions=positions;
+    return H1+pack(JSON.stringify(body)).slice(PREFIX.length);
+  }
+  function persistPhysical(encoded,value,old){
     nativeSet.call(localStorage,KEY,encoded);
     if(main()!==encoded)throw Error("Compact primary write verification failed");
     try{
       nativeSet.call(localStorage,SAFETY,encoded);
       if(safety()!==encoded)throw Error("Compact safety verification failed");
     }catch(error){
-      // If the safety write cannot be verified, restore the prior primary
-      // where possible. The previous safety copy was never intentionally removed.
       if(old!==null)try{nativeSet.call(localStorage,KEY,old)}catch{}
       throw error;
     }
     cachedEncoded=encoded;cachedRaw=value;
+  }
+  function write(value){
+    const old=main(),oldCopy=safety();
+    if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
+      nativeSet.call(localStorage,KEY,value);schedule();return;
+    }
+    const prior=read();
+    if(prior===value&&old?.startsWith(PREFIX)&&oldCopy===old)return;
+    if(prior&&prior!==value&&!preserves(prior,value))return conflict();
+    const encoded=projected(value);
+    if(hydrate(encoded)!==value)throw Error("Compact primary round-trip mismatch");
+    persistPhysical(encoded,value,old);schedule();
+  }
+  // Open only the archive database; an absent database during a read is an error,
+  // not permission to create an empty historical profile.
+  function open(create){
+    return new Promise((resolve,reject)=>{
+      if(!root.indexedDB)return reject(Error("Permanent history IndexedDB unavailable"));
+      let settled=false;
+      const q=root.indexedDB.open(DB,1);
+      const finish=(err,db)=>{
+        if(settled){db?.close();return}
+        settled=true;clearTimeout(timeout);err?reject(err):resolve(db);
+      };
+      const timeout=setTimeout(()=>finish(Error("Permanent history database open timed out")),20000);
+      q.onupgradeneeded=()=>{
+        if(settled||!create){q.transaction.abort();return}
+        if(!q.result.objectStoreNames.contains(ROWS))q.result.createObjectStore(ROWS,{keyPath:"id"});
+        if(!q.result.objectStoreNames.contains(ORDERS))q.result.createObjectStore(ORDERS,{keyPath:"id"});
+      };
+      q.onsuccess=()=>finish(null,q.result);
+      q.onerror=()=>finish(q.error||Error("Permanent history open failed"));
+      q.onblocked=()=>finish(Error("Permanent history database blocked"));
+    });
+  }
+  async function transact(mode,create,work){
+    const db=await open(create);
+    try{return await new Promise((resolve,reject)=>{
+      const tx=db.transaction([ROWS,ORDERS],mode);
+      let value,failed=null;
+      const abort=error=>{failed=error;try{tx.abort()}catch{}};
+      const timeout=setTimeout(()=>abort(Error("Permanent history transaction timed out")),30000);
+      tx.oncomplete=()=>{clearTimeout(timeout);resolve(value)};
+      tx.onabort=tx.onerror=()=>{clearTimeout(timeout);reject(failed||tx.error||Error("Permanent history transaction failed"))};
+      try{work(tx.objectStore(ROWS),tx.objectStore(ORDERS),v=>{value=v},abort)}catch(e){abort(e)}
+    })}finally{db.close()}
+  }
+  async function load(id){
+    const data=await transact("readonly",false,(rows,orders,done)=>{
+      const a=rows.getAll(),b=orders.get(id);done({a,b});
+    });
+    const manifest=data.b.result,all=data.a.result;
+    if(!manifest||manifest.id!==id||!Array.isArray(manifest.ids)||new Set(manifest.ids).size!==manifest.ids.length)
+      throw Error("Permanent history manifest is missing or invalid");
+    const entries=new Map(all.map(r=>[r.id,r.entry]));
+    const selected=new Map();
+    for(const key of manifest.ids){
+      const row=entries.get(key);
+      if(!row||row.attemptId!==key)throw Error("Permanent historical answer is missing");
+      selected.set(key,row);
+    }
+    return {id,ids:manifest.ids,rows:selected};
+  }
+  async function commitRows(rows,id){
+    const ids=rows.map(row=>row.attemptId);
+    await transact("readwrite",true,(store,orders,done,abort)=>{
+      const request=store.getAll();
+      request.onsuccess=()=>{
+        try{
+          const existing=new Map(request.result.map(r=>[r.id,r.entry]));
+          for(const row of rows){
+            const old=existing.get(row.attemptId);
+            if(old!==undefined){if(!exact(old,row))throw Error("Immutable archived answer conflict")}
+            else store.add({id:row.attemptId,entry:row});
+          }
+          orders.add({id,ids});done(true);
+        }catch(e){abort(e)}
+      };
+    });
+    const verified=await load(id);
+    if(!exact(verified.ids,ids)||rows.some(row=>!exact(row,verified.rows.get(row.attemptId))))
+      throw Error("Permanent historical readback mismatch");
+    return verified;
+  }
+  function eligible(value){
+    const full=JSON.parse(value||"null")?.state?.formalAttemptLog;
+    if(!Array.isArray(full)||!full.length)return null;
+    const now=Date.now(),counts=new Map(),existing=archive?.rows||new Map();
+    for(const row of full)if(row?.attemptId)counts.set(row.attemptId,(counts.get(row.attemptId)||0)+1);
+    const old=[],fresh=[];
+    for(let i=0;i<full.length;i++){
+      const row=full[i],id=row?.attemptId,at=Date.parse(row?.at||"");
+      if(existing.has(id)){old.push(row);continue}
+      if(typeof id==="string"&&counts.get(id)===1&&Number.isFinite(at)&&
+        i<full.length-TAIL&&at<now-7*DAY)fresh.push(row);
+    }
+    if(fresh.length<BATCH&&!fresh.some(row=>Date.parse(row.at)<now-90*DAY))return null;
+    // Keep order in the logical record, including any non-prefix archived positions.
+    const ids=new Set([...old,...fresh].map(row=>row.attemptId));
+    return full.filter(row=>ids.has(row?.attemptId));
+  }
+  async function migrate(){
+    if(rescue||!root.indexedDB)return;
+    const snapshot=main(),copy=safety(),value=read();
+    if(!value)return;
+    const rows=eligible(value);
+    if(!rows?.length)return;
+    const id=root.crypto?.randomUUID?.()||("history-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+    const verified=await commitRows(rows,id);
+    // Never project a snapshot if a newer answer arrived during the IDB commit.
+    if(main()!==snapshot||safety()!==copy){schedule();return}
+    const before=archive;
+    try{
+      const encoded=projected(value,verified);archive=verified;
+      if(hydrate(encoded)!==value)throw Error("Archived history logical readback mismatch");
+      persistPhysical(encoded,value,snapshot);
+    }catch(e){archive=before;throw e}
+  }
+  function schedule(){
+    if(rescue||!root.indexedDB||timer!==null||typeof setTimeout!=="function")return;
+    timer=setTimeout(()=>{
+      timer=null;
+      if(migrating)return schedule();
+      migrating=migrate().catch(e=>{console.warn("History archival deferred; full saved state retained",e)}).finally(()=>{migrating=null});
+    },1500);
+  }
+  async function initialise(){
+    const raw=main(),copy=safety();
+    if(isArchive(copy)&&!isArchive(raw))return conflict();
+    if(isArchive(raw)){
+      archive=await load(physical(raw).archiveId);
+      decoded(raw);
+      if(main()!==raw)return historyError();
+    }
+    if(!rescue&&root.indexedDB){
+      try{await migrate()}catch(e){console.warn("History archival deferred; existing saved state retained",e)}
+    }
   }
   Storage.prototype.getItem=function(key){
     return this===root.localStorage&&String(key)===KEY?read():nativeGet.call(this,key);
@@ -113,9 +282,26 @@
   Storage.prototype.setItem=function(key,value){
     return this===root.localStorage&&String(key)===KEY?write(String(value)):nativeSet.call(this,key,value);
   };
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,
+  const ready=initialise();
+  // Register a handler immediately; consumers still receive the original rejection.
+  ready.catch(e=>{
+    root.__luxHistoryArchiveError=e;
+    const show=()=>{
+      if(!root.document?.body||root.document.getElementById("lux-history-retry"))return;
+      const box=root.document.createElement("div");box.id="lux-history-retry";box.setAttribute("role","alert");
+      box.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff8e8;color:#17283b;padding:2rem;overflow:auto";
+      const text=root.document.createElement("p");text.textContent="Saved answer history is temporarily unavailable. No progress has been deleted. Retry without clearing storage.";
+      const retry=root.document.createElement("button");retry.textContent="Retry loading saved progress";retry.onclick=()=>root.location.reload();
+      const backup=root.document.createElement("a");backup.href="/emergency-backup.html";backup.textContent="Emergency read-only backup";
+      box.append(text,retry,root.document.createElement("p"),backup);root.document.body.append(box);
+    };
+    if(!rescue){if(root.document?.body)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true})}
+  });
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
-    nativeLength(){return main()?.length||0}
+    nativeLength(){return main()?.length||0},
+    archiveInfo(){return {id:archive?.id||null,archived:archive?.ids.length||0}},
+    async archiveNow(){await ready;if(migrating)await migrating;await migrate()}
   });
 })(globalThis);

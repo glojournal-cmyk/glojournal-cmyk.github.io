@@ -1,3 +1,4 @@
+await globalThis.__luxPrimaryProgressCodec?.ready;
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
 import {readMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
