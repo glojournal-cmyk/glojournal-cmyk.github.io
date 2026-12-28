@@ -1397,3 +1397,9 @@ html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-lux-qui
 html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] button[data-lux-quiz-next] {
  background:#e9c483!important;background-image:none!important;color:#142238!important;-webkit-text-fill-color:#142238!important;opacity:1!important;
 }
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] button {
+ background:#10283f!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] button:disabled {
+ background:#dce3e8!important;color:#34465a!important;-webkit-text-fill-color:#34465a!important;
+}
