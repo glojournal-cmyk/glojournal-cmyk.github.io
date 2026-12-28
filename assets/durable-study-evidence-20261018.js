@@ -10,7 +10,7 @@ if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
 // Optional in-memory trace, installed ONLY by the standalone Maths Daily
 // diagnostic player (or its dedicated worker). No storage reads/writes here.
-const mathsDiagnosticBuild="maths-ipad-20261228a";
+const mathsDiagnosticBuild="maths-ipad-20261228b";
 const diagnosticNow=()=>globalThis.performance?.now?.()??Date.now();
 function mathsTrace(operation,detail={},error){
  try{
@@ -392,11 +392,12 @@ async function insertFirstAnswer(entry){
    catch(error){mathsTrace("Preferred worker failed",{},error);sharedVault.preferWorkerWrites=false}
  }
  for(let attempt=0;attempt<2;attempt++){
-   let db,tx;
+   let db,tx,connection;
    const started=diagnosticNow(),attemptNumber=attempt+1;
    mathsTrace("First insert attempt",{attempt:attemptNumber});
    try{
-     db=await open();
+     connection=open();
+     db=await connection;
      return await deadline(new Promise((resolve,reject)=>{
        tx=db.transaction(TABLE,'readwrite');
        mathsTrace("First insert transaction started",{attempt:attemptNumber});
@@ -423,7 +424,9 @@ async function insertFirstAnswer(entry){
    }catch(error){
      mathsTrace("First insert attempt failed",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started),transactionStarted:!!tx},error);
      try{tx?.abort()}catch{}
-     if(db){if(sharedVault.opening&&await sharedVault.opening===db)sharedVault.opening=null;db.close()}
+     // Retire only the failed connection. A replacement's opening promise may
+     // reject or remain unresolved; awaiting it here would block worker fallback.
+     if(db){if(sharedVault.opening===connection)sharedVault.opening=null;db.close()}
      if(attempt===1)throw error;
      if(typeof window!=='undefined'&&typeof Worker==='function'){
        try{
