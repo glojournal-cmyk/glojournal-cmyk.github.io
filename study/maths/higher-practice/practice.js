@@ -2,7 +2,7 @@ if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.releas
 await globalThis.__luxPrimaryProgressCodec?.ready;
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMathsMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=a128202612280001';
+import {readMathsMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline, readMathsDiagnosticJournalCount} from '/assets/durable-study-evidence-20261018.js?runtime=a128202612280001&mathsdiag=maths-ipad-20261228a';
 import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a128202612280001';
 if(new URL(import.meta.url).searchParams.get('runtime')!=='a128202612280001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
@@ -91,6 +91,90 @@ const params = new URLSearchParams(location.search);
 params.delete('v');
 const formal = params.size === 1 && params.get('daily') === '1';
 
+// Diagnostic-only, page-lifetime buffer. Never store or transmit the trace,
+// question IDs, answers, exact dates, archive IDs, XP or other student data.
+const DIAG_BUILD='maths-ipad-20261228a';
+const clock=()=>performance.now();
+let diagnosticPanel,diagnosticCountButton,diagnosticSaveActive=false;
+function trace(operation,detail={},error){try{globalThis.__luxMathsDailyDiagnostic?.(operation,detail,error)}catch{}}
+function revealDiagnostic(){if(diagnosticPanel)diagnosticPanel.open=true}
+function installMathsDiagnostic(){
+ if(!formal)return;
+ const boot=document.getElementById('maths-diagnostic-bootstrap');
+ const host=document.createElement('details');host.id='maths-save-diagnostics';diagnosticPanel=host;
+ host.style.cssText='margin:12px 0;padding:12px;background:#f8f2e5;color:#17283b;border:1px solid #9c865c;border-radius:8px;';
+ const summary=document.createElement('summary');summary.textContent='Maths save diagnostics · '+DIAG_BUILD;
+ summary.style.cssText='color:#17283b;font-weight:700;cursor:pointer';
+ const note=document.createElement('p');note.textContent='Read-only trace. Screenshot this panel after a save failure. No answers are displayed or uploaded.';
+ const context=document.createElement('pre'),output=document.createElement('pre');
+ for(const node of [context,output])node.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 monospace;color:#17283b;margin:8px 0;';
+ const counts=document.createElement('button');diagnosticCountButton=counts;counts.type='button';
+ counts.textContent='Compare history counts (after save attempt)';
+ counts.style.cssText='background:#17283b;color:#fff;border:1px solid #17283b;padding:8px;margin:4px 0;';
+ host.append(summary,note,context,counts,output);
+ if(boot)boot.replaceWith(host);else document.getElementById('progress').after(host);
+ const codec=globalThis.__luxPrimaryProgressCodec;
+ let estimated='not sampled',archiveCount='unavailable',nativeSize='not sampled',logicalCount='not sampled',journalCount='not sampled';
+ const mode=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches?'standalone':'browser';
+ const contextText=()=>[
+   'Player: '+DIAG_BUILD+' | codec runtime: '+(codec?.release||'missing'),
+   'Script runtime: '+(new URL(import.meta.url).searchParams.get('runtime')||'missing'),
+   'Mode: '+mode+' | visible: '+document.visibilityState,
+   'IndexedDB: '+(typeof indexedDB!=='undefined')+' | Worker: '+(typeof Worker==='function')+' | locks: '+!!navigator.locks?.request,
+   'Origin storage estimate: '+estimated,
+   'Archive records: '+archiveCount+' | primary chars: '+nativeSize,
+   'Primary history records: '+logicalCount+' | answer journal rows: '+journalCount
+ ].join('\n');
+ const events=[],started=clock();let queued=false,latestError='';
+ // Redact any record/key, timestamp, quoted value, or URL embedded by a browser.
+ const clean=value=>String(value??'').replace(/(?:https?:\/\/|blob:)[^\s]+/gi,'[url]')
+   .replace(/(?:maths-daily|maths-recovery|v3-daily-slot|v3-pinned-recovery):\S+/gi,'[record]')
+   .replace(/LUX-[A-Z0-9-]+/gi,'[question]').replace(/\d{4}-\d{2}-\d{2}(?:T[^\s]+)?/g,'[date]')
+   .replace(/"[^"]*"|'[^']*'|`[^`]*`/g,'[redacted]').slice(0,180);
+ const paint=()=>{queued=false;context.textContent=contextText();output.textContent=(latestError?'LAST ERROR: '+latestError+'\n':'')+events.join('\n')};
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
+ const record=(operation,detail={},error)=>{
+   try{
+     const fields=Object.entries(detail).filter(([k,v])=>['build','workerBuild','runtime','operation','ms','attempt','found','received','scoped','rows','transactionStarted','onDisk','pending','kind','accepted','status'].includes(k)&&['string','number','boolean'].includes(typeof v));
+     const suffix=fields.map(([k,v])=>k+'='+clean(v)).join(' ');
+     const failure=error?clean(error.name||'Error')+': '+clean(error.message||error):'';
+     const line='+'+Math.round(clock()-started)+'ms '+clean(operation)+(suffix?' '+suffix:'')+(failure?' | '+failure:'');
+     events.push(line);if(events.length>100)events.shift();
+     if(failure)latestError=line;
+     schedule();
+   }catch{}
+ };
+ globalThis.__luxMathsDailyDiagnostic=record;
+ record('Diagnostics installed');
+ // Small metadata lookup; no answer arrays or primary record decoding.
+ try{archiveCount=codec?.archiveInfo?.().archived??'unavailable'}catch{}
+ if(navigator.storage?.estimate)void navigator.storage.estimate().then(({usage,quota})=>{
+   const mib=n=>Number.isFinite(n)?(n/1048576).toFixed(1)+' MiB':'unknown';
+   estimated=mib(usage)+' / '+mib(quota);schedule();
+ }).catch(()=>{estimated='unavailable';schedule()});
+ document.addEventListener('visibilitychange',()=>{record('Visibility changed',{status:document.visibilityState});schedule()});
+ // Explicitly requested AFTER the first trace: a single logical read and
+ // native count, never a write, and never while an answer is being saved.
+ counts.addEventListener('click',async()=>{
+   if(diagnosticSaveActive)return;
+   counts.disabled=true;
+   try{
+     const at=clock();
+     try{
+       nativeSize=codec?.nativeLength?.()??'unavailable';
+       archiveCount=codec?.archiveInfo?.().archived??'unavailable';
+       const raw=localStorage.getItem('lux-scholar-garden-v1');
+       logicalCount=raw==null?0:(JSON.parse(raw)?.state?.formalAttemptLog?.length??'unavailable');
+       record('Manual primary history count',{ms:Math.round(clock()-at)});
+     }catch(error){logicalCount='unavailable';record('Manual primary count failed',{},error)}
+     try{journalCount=await readMathsDiagnosticJournalCount()}
+     catch(error){journalCount='unavailable';record('Manual journal count failed',{},error)}
+   }finally{counts.disabled=diagnosticSaveActive;paint()}
+ });
+ paint();
+}
+try{installMathsDiagnostic()}catch{}
+
 async function openDaily() {
   document.title = 'Maths Daily · Scholar’s Garden';
   document.querySelector('h1').textContent = 'Year 9 Maths Daily';
@@ -145,7 +229,9 @@ async function openDaily() {
   async function show() {
     next.hidden=true;
     if (active) active.hidden=true;
+    const started=clock();trace('Daily dated journal load start');
     score=dailyScore(await readMathsMarkedAnswers(day),day);
+    trace('Daily dated evidence reconciled',{ms:Math.round(clock()-started),rows:score.submitted});
     if (schoolDay()!==day) throw Error('A new day has started. Reopen Maths Daily.');
     active=cards.find(card => !score.choices.has(card.dataset.question));
     if (!active) {
@@ -172,21 +258,25 @@ async function openDaily() {
   function readPending(card){
     try{
       const value=JSON.parse(localStorage.getItem(pendingKey(card)));
-      return value&&[...card.querySelectorAll('[data-choice]')].some(b=>b.dataset.choice===value.choice)?value:null;
-    }catch{return null}
+      const saved=value&&[...card.querySelectorAll('[data-choice]')].some(b=>b.dataset.choice===value.choice)?value:null;
+      trace('Pending choice read',{pending:!!saved});
+      return saved;
+    }catch(error){trace('Pending choice read failed',{},error);return null}
   }
   function stageChoice(card,choice){
     try{
       const prior=readPending(card);
-      if(prior)return {choice:prior.choice,at:prior.at,onDisk:true};
+      if(prior){trace('Pending choice already present',{onDisk:true});return {choice:prior.choice,at:prior.at,onDisk:true}}
       const at=new Date().toISOString();
       const value=JSON.stringify({choice,at});
       localStorage.setItem(pendingKey(card),value);
-      return {choice,at,onDisk:localStorage.getItem(pendingKey(card))===value};
-    }catch{return {choice,onDisk:false}}
+      const onDisk=localStorage.getItem(pendingKey(card))===value;
+      trace('Pending choice staged',{onDisk});
+      return {choice,at,onDisk};
+    }catch(error){trace('Pending choice stage failed',{onDisk:false},error);return {choice,onDisk:false}}
   }
   function clearPending(card){
-    try{localStorage.removeItem(pendingKey(card))}catch{}
+    try{localStorage.removeItem(pendingKey(card));trace('Pending choice cleared')}catch(error){trace('Pending choice clear failed',{},error)}
   }
   let pendingChoice=null,staging=false;
   const retry=document.createElement('button');
@@ -210,44 +300,55 @@ async function openDaily() {
     }
     if (!active||!button||!active.contains(button)||busy||staging||button.disabled||pendingChoice) return;
     const card=active,choice=button.dataset.choice;
-    staging=true;
+    staging=true;const started=clock();trace('Choice staging start');
     try{
       const staged=navigator.locks?.request
         ?await acquireStudyLock(navigator.locks,pendingKey(card),lock=>lock?stageChoice(card,choice):null)
         :stageChoice(card,choice);
+      trace('Choice staging result',{ms:Math.round(clock()-started),onDisk:!!staged?.onDisk,pending:!!staged});
       if(!staged){
+        revealDiagnostic();
         progress.textContent='Another page is saving this question. Keep the original question open.';
         return;
       }
       pendingChoice={card,...staged};
-    }catch{
+    }catch(error){
+      trace('Choice lock or staging failed',{ms:Math.round(clock()-started)},error);
       pendingChoice={card,choice,onDisk:false};
     }finally{staging=false;}
     await savePendingChoice();
   }
   async function savePendingChoice(){
     if(busy||!pendingChoice||active!==pendingChoice.card)return;
-    busy=true;retry.hidden=true;
+    busy=true;retry.hidden=true;diagnosticSaveActive=true;if(diagnosticCountButton)diagnosticCountButton.disabled=true;
+    const started=clock();
     const {card,choice,onDisk}=pendingChoice,buttons=[...card.querySelectorAll('[data-choice]')];
     buttons.forEach(b=>b.disabled=true);
     progress.textContent='Saving your answer…';
+    trace('Save attempt start',{onDisk,pending:true});
     let reminder;
     try {
       if(schoolDay()!==day)throw Error('This assignment is from a previous day. The saved choice was left in place.');
       const answer=dailyAnswer(day,card.dataset.question,choice);
       pendingChoice.at??=answer.at;
       answer.at=pendingChoice.at;
-      reminder=setTimeout(()=>{if(busy)progress.textContent='Storage is slow. Still checking your original choice; please keep this page open.'},5000);
+      reminder=setTimeout(()=>{if(busy){trace('Five-second slow-storage notice');progress.textContent='Storage is slow. Still checking your original choice; please keep this page open.'}},5000);
       let first;
       try{
+        trace('Insert immutable first answer start');
         first=await saveFirstMathsAnswer(answer);
+        trace('Insert returned',{received:!!first});
       }catch(error){
+        trace('Insert rejected; exact readback begins',{},error);
         // A transaction may commit just as its acknowledgement deadline expires.
         // Only an exact dated first-answer journal read can settle that case.
-        first=await readFirstMathsAnswer(answer).catch(()=>null);
+        first=await readFirstMathsAnswer(answer).catch(readError=>{trace('Exact readback rejected',{},readError);return null});
+        trace('Fallback first-answer readback result',{found:!!first});
         if(!first)throw error;
       }
-      if (!dailyScore([first],day).choices.has(card.dataset.question)) throw Error('The saved answer could not be verified.');
+      const accepted=dailyScore([first],day).choices.has(card.dataset.question);
+      trace('Daily scoring evidence validation',{accepted});
+      if (!accepted) throw Error('The saved answer could not be verified.');
       clearPending(card);
       for(const b of buttons){
         b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);
@@ -260,11 +361,13 @@ async function openDaily() {
       next.textContent=score.submitted===9?'See Daily result':'Next question';
       next.hidden=false;
       pendingChoice=null;
+      trace('Next question enabled',{ms:Math.round(clock()-started),pending:false});
       next.focus();
     } catch(e) {
+      trace('Save not verified',{ms:Math.round(clock()-started),pending:true,onDisk},e);revealDiagnostic();
       progress.textContent=(onDisk?'Your first choice is held and can be retried after reopening. ':'Your first choice is held on this page. ')+'Saving has not been verified. '+e.message;
       retry.hidden=false;retry.focus();
-    } finally {clearTimeout(reminder);busy=false;}
+    } finally {clearTimeout(reminder);busy=false;diagnosticSaveActive=false;if(diagnosticCountButton)diagnosticCountButton.disabled=false;}
   }
   retry.addEventListener('click',()=>savePendingChoice());
   for(const card of cards) for(const button of card.querySelectorAll('[data-choice]')) {
@@ -274,6 +377,7 @@ async function openDaily() {
   await show();
 }
 function fail(error) {
+  trace('Maths page failure',{},error);revealDiagnostic();
   document.getElementById('progress').textContent=error.message||'Could not load the saved answers. Please reopen the page.';
   document.getElementById('questions').hidden=true;
 }

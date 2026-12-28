@@ -8,6 +8,16 @@ if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
+// Optional in-memory trace, installed ONLY by the standalone Maths Daily
+// diagnostic player (or its dedicated worker). No storage reads/writes here.
+const mathsDiagnosticBuild="maths-ipad-20261228a";
+const diagnosticNow=()=>globalThis.performance?.now?.()??Date.now();
+function mathsTrace(operation,detail={},error){
+ try{
+   globalThis.__luxMathsDailyDiagnostic?.(operation,{build:mathsDiagnosticBuild,...detail},
+     error?{name:String(error.name||"Error"),message:String(error.message||error)}:undefined);
+ }catch{}
+}
 const day=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
 const valid=e=>e&&e.questionId&&e.subject&&typeof e.correct==="boolean"&&
  typeof e.at==="string"&&(day(e.day)||day(e.recoveryFor))&&e.formal!==false&&
@@ -60,27 +70,36 @@ const deadline=withSaveDeadline;
 // WebKit can leave an open request pending after the app resumes. Retire
 // that request and open a new connection without replacing the database.
 function open(){
- if(typeof indexedDB==="undefined")return Promise.reject(Error("IndexedDB unavailable"));
- if(sharedVault.opening)return sharedVault.opening;
+ if(typeof indexedDB==="undefined"){
+   mathsTrace("IDB open unavailable",{},Error("IndexedDB unavailable"));
+   return Promise.reject(Error("IndexedDB unavailable"));
+ }
+ if(sharedVault.opening){mathsTrace("IDB reuse connection promise");return sharedVault.opening}
  const connect=()=>new Promise((resolve,reject)=>{
-   const req=indexedDB.open(DB,1);
+   const started=diagnosticNow();
+   mathsTrace("IDB open start");
+   let req;
+   try{req=indexedDB.open(DB,1)}catch(error){mathsTrace("IDB open threw",{ms:Math.round(diagnosticNow()-started)},error);throw error}
    let expired=false;
    const timer=setTimeout(()=>{
      expired=true;
+     mathsTrace("IDB open timeout",{ms:Math.round(diagnosticNow()-started)},Error("IndexedDB answer journal timeout"));
      reject(Error("IndexedDB answer journal timeout"));
    },5000);
-   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(TABLE))
+   req.onblocked=()=>mathsTrace("IDB open blocked",{ms:Math.round(diagnosticNow()-started)});
+   req.onupgradeneeded=()=>{mathsTrace("IDB upgrade needed");if(!req.result.objectStoreNames.contains(TABLE))
      req.result.createObjectStore(TABLE,{keyPath:"id"})};
    req.onsuccess=()=>{
      clearTimeout(timer);
      const db=req.result;
-     if(expired){db.close();return}
+     if(expired){mathsTrace("IDB late open closed",{ms:Math.round(diagnosticNow()-started)});db.close();return}
+     mathsTrace("IDB open success",{ms:Math.round(diagnosticNow()-started)});
      const reset=()=>{if(sharedVault.opening===connection)sharedVault.opening=null};
-     db.onversionchange=()=>{db.close();reset()};
-     db.onclose=reset;
+     db.onversionchange=()=>{mathsTrace("IDB version change");db.close();reset()};
+     db.onclose=()=>{mathsTrace("IDB connection closed");reset()};
      resolve(db);
    };
-   req.onerror=()=>{clearTimeout(timer);reject(req.error||Error("Answer journal unavailable"))};
+   req.onerror=()=>{clearTimeout(timer);const error=req.error||Error("Answer journal unavailable");mathsTrace("IDB open error",{ms:Math.round(diagnosticNow()-started)},error);reject(error)};
  });
  const connection=connect().catch(connect).catch(error=>{
    if(sharedVault.opening===connection)sharedVault.opening=null;
@@ -200,13 +219,33 @@ export async function hasDatedAnswerTrace(date){
 // A suspended page can keep its IndexedDB connection stalled. A dedicated
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry,prefixes=null){
- const worker=new Worker(new URL('./first-answer-worker-20261212.js?runtime=a128202612280001',import.meta.url),{type:'module'});
+ const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a128202612280001',import.meta.url);
+ if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
+ const started=diagnosticNow();
+ mathsTrace("Worker start",{operation});
+ let worker;
+ try{worker=new Worker(url,{type:'module'})}catch(error){mathsTrace("Worker constructor failed",{operation,ms:Math.round(diagnosticNow()-started)},error);throw error}
  const result=new Promise((resolve,reject)=>{
-   worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.value);
-   worker.onerror=()=>reject(Error('Answer journal worker unavailable'));
-   worker.postMessage({operation,entry,prefixes});
+   worker.onmessage=({data})=>{
+     if(tracing&&data?.mathsDiagnostic){
+       const {operation:stage,detail,error}=data.mathsDiagnostic;
+       mathsTrace("Worker / "+stage,detail,error);
+       return;
+     }
+     data.error?reject(Error(data.error)):resolve(data.value);
+   };
+   worker.onerror=event=>{mathsTrace("Worker error event",{operation},Error(event.message||'Answer journal worker unavailable'));reject(Error('Answer journal worker unavailable'))};
+   if(tracing)worker.onmessageerror=()=>mathsTrace("Worker message decode error",{operation});
+   worker.postMessage({operation,entry,prefixes,...(tracing?{mathsDiagnostic:true}:{})});
+   mathsTrace("Worker request posted",{operation});
  });
- return deadline(result,15000).finally(()=>worker.terminate());
+ const bounded=deadline(result,15000);
+ // Observe existing outcome; do not change its deadline or result.
+ if(tracing)void bounded.then(
+   value=>mathsTrace("Worker result",{operation,ms:Math.round(diagnosticNow()-started),received:value!=null}),
+   error=>mathsTrace("Worker failed",{operation,ms:Math.round(diagnosticNow()-started)},error));
+ return bounded.finally(()=>worker.terminate());
 }
 function keyRanges(prefixes){
  if(prefixes==null)return [undefined];
@@ -214,12 +253,16 @@ function keyRanges(prefixes){
  return [...new Set(prefixes)].map(p=>IDBKeyRange.bound(p,p+"\uffff"));
 }
 export async function readJournalRows(prefixes=null){
+ const started=diagnosticNow();mathsTrace("Journal scoped read start",{scoped:prefixes!==null});
  const db=await open();
- return deadline(new Promise((resolve,reject)=>{
+ const read=deadline(new Promise((resolve,reject)=>{
    const tx=db.transaction(TABLE,'readonly'),store=tx.objectStore(TABLE),requests=keyRanges(prefixes).map(range=>store.getAll(range));
-   tx.oncomplete=()=>resolve(requests.flatMap(req=>req.result||[]));
-   tx.onerror=tx.onabort=()=>reject(tx.error||Error('Answer read aborted'));
+   mathsTrace("Journal readonly transaction started");
+   tx.oncomplete=()=>{const rows=requests.flatMap(req=>req.result||[]);mathsTrace("Journal readonly completed",{ms:Math.round(diagnosticNow()-started),rows:rows.length});resolve(rows)};
+   tx.onerror=tx.onabort=()=>{const error=tx.error||Error('Answer read aborted');mathsTrace("Journal readonly "+(tx.error?'error':'abort'),{ms:Math.round(diagnosticNow()-started)},error);reject(error)};
  }),3500);
+ if(typeof globalThis.__luxMathsDailyDiagnostic==='function')void read.catch(error=>mathsTrace("Journal scoped read failed",{ms:Math.round(diagnosticNow()-started)},error));
+ return read;
 }
 async function readWithReconnect(prefixes=null){
  try{return await readJournalRows(prefixes)}
@@ -305,6 +348,7 @@ export async function readMarkedAnswers(prefixes=null){
  try{
    dbEntries=await readWithReconnect(prefixes);
  }catch(error){
+   mathsTrace("Journal read fallback exhausted",{},error);
    if(!fallbackRead().length)warn(error);
  }
  // A page can close after atomic check-in and before the regular evidence mirror.
@@ -312,7 +356,7 @@ export async function readMarkedAnswers(prefixes=null){
  let checked=[];
  try{
    checked=await readCheckedEvidence(prefixes);
- }catch(error){warn(error)}
+ }catch(error){mathsTrace("Checked evidence read failed",{},error);warn(error)}
  const inScope=e=>prefixes===null||prefixes.some(prefix=>key(e).startsWith(prefix));
  const rows=[...dbEntries,...fallbackRead()].map(e=>e?.reviewStatus==='pending'?recoveryReviewMark(e):e).filter(e=>valid(e)&&inScope(e));
  const seen=new Map();
@@ -343,27 +387,41 @@ export function mergeMarkedEvidence(current,archived){
 
 async function insertFirstAnswer(entry){
  if(sharedVault.preferWorkerWrites){
+   mathsTrace("Insert prefers worker");
    try{return await workerRequest('insert',entry)}
-   catch{sharedVault.preferWorkerWrites=false}
+   catch(error){mathsTrace("Preferred worker failed",{},error);sharedVault.preferWorkerWrites=false}
  }
  for(let attempt=0;attempt<2;attempt++){
    let db,tx;
+   const started=diagnosticNow(),attemptNumber=attempt+1;
+   mathsTrace("First insert attempt",{attempt:attemptNumber});
    try{
      db=await open();
      return await deadline(new Promise((resolve,reject)=>{
        tx=db.transaction(TABLE,'readwrite');
+       mathsTrace("First insert transaction started",{attempt:attemptNumber});
        const table=tx.objectStore(TABLE);
        const request=table.get(entry.id);
        let first;
+       if(typeof globalThis.__luxMathsDailyDiagnostic==='function')request.addEventListener('error',()=>mathsTrace("First existing-row get error",{attempt:attemptNumber},request.error));
        request.onsuccess=()=>{
          first=request.result||entry;
-         if(!request.result)table.add(entry);
+         mathsTrace("First existing-row get success",{attempt:attemptNumber,found:!!request.result});
+         if(!request.result){
+           const add=table.add(entry);
+           mathsTrace("First insert add requested",{attempt:attemptNumber});
+           if(typeof globalThis.__luxMathsDailyDiagnostic==='function'){
+             add.addEventListener('success',()=>mathsTrace("First insert add success",{attempt:attemptNumber}));
+             add.addEventListener('error',()=>mathsTrace("First insert add error",{attempt:attemptNumber},add.error));
+           }
+         }
        };
-       tx.oncomplete=()=>resolve(first);
-       tx.onabort=()=>reject(tx.error||Error('Answer save aborted'));
-       tx.onerror=()=>reject(tx.error||Error('Answer save failed'));
+       tx.oncomplete=()=>{mathsTrace("First insert transaction COMPLETE",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started)});resolve(first)};
+       tx.onabort=()=>{const error=tx.error||Error('Answer save aborted');mathsTrace("First insert transaction ABORT",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started)},error);reject(error)};
+       tx.onerror=()=>{const error=tx.error||Error('Answer save failed');mathsTrace("First insert transaction ERROR",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started)},error);reject(error)};
      }),3000);
    }catch(error){
+     mathsTrace("First insert attempt failed",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started),transactionStarted:!!tx},error);
      try{tx?.abort()}catch{}
      if(db){if(sharedVault.opening&&await sharedVault.opening===db)sharedVault.opening=null;db.close()}
      if(attempt===1)throw error;
@@ -372,7 +430,7 @@ async function insertFirstAnswer(entry){
          const first=await workerRequest('insert',entry);
          sharedVault.preferWorkerWrites=true;
          return first;
-       }catch{}
+       }catch(error){mathsTrace("Insert worker fallback failed",{},error)}
      }
    }
  }
@@ -394,22 +452,43 @@ export async function saveFirstMathsAnswer(answer){
 
 export async function readFirstMathsAnswer(answer){
  const id=['maths-daily',answer.day,answer.questionId].join(':');
+ const started=diagnosticNow();mathsTrace("Exact first-answer readback start");
  try {
    const db=await open();
    return await deadline(new Promise((resolve,reject)=>{
      const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).get(id);
-     tx.oncomplete=()=>resolve(request.result||null);
-     tx.onerror=tx.onabort=()=>reject(tx.error||Error('Maths first answer could not be read back'));
+     mathsTrace("Exact readback transaction started");
+     tx.oncomplete=()=>{mathsTrace("Exact readback transaction COMPLETE",{found:!!request.result,ms:Math.round(diagnosticNow()-started)});resolve(request.result||null)};
+     tx.onerror=tx.onabort=()=>{const error=tx.error||Error('Maths first answer could not be read back');mathsTrace("Exact readback transaction failed",{},error);reject(error)};
    }),3500,'Maths first-answer read timed out');
  } catch(error) {
+   mathsTrace("Exact first-answer readback failed",{ms:Math.round(diagnosticNow()-started)},error);
    // Read-only recovery through the existing worker. Never invent a mark
    // or overwrite an unknown first answer when the primary journal stalls.
    if(typeof Worker!=='function')throw error;
    const rows=await workerRequest('read',null,[id]);
-   return rows.find(row=>row.id===id&&row.attemptId===id)||null;
+   const found=rows.find(row=>row.id===id&&row.attemptId===id)||null;
+   mathsTrace("Exact readback worker result",{found:!!found,ms:Math.round(diagnosticNow()-started)});
+   return found;
  }
 }
 
+
+// Manual, read-only count for comparing device contexts AFTER the save trace.
+// Reuse an existing connection; do not open/create a database for diagnostics.
+export async function readMathsDiagnosticJournalCount(){
+ if(typeof globalThis.__luxMathsDailyDiagnostic!=='function')throw Error("Maths diagnostic not active");
+ const connection=sharedVault.opening;
+ if(!connection)throw Error("No existing journal connection");
+ const started=diagnosticNow();
+ const count=await deadline(connection.then(db=>new Promise((resolve,reject)=>{
+   const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).count();
+   tx.oncomplete=()=>resolve(request.result);
+   tx.onerror=tx.onabort=()=>reject(tx.error||Error("Journal count failed"));
+ })),3500,"Journal count timed out");
+ mathsTrace("Manual journal count",{rows:count,ms:Math.round(diagnosticNow()-started)});
+ return count;
+}
 
 // Atomic first answer for a fixed, separately allocated V3 Recovery item.
 // Unlike the legacy put() journal, this never replaces a marked answer.
