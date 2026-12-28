@@ -279,6 +279,18 @@
       try{await migrate()}catch(e){console.warn("History archival deferred; existing saved state retained",e)}
     }
   }
+  // RAW rescue: read the physical primary/safety and both IDB stores without
+  // creating an archive or migrating history. This also works when hydration
+  // fails, allowing the parent to keep every still-readable recovery source.
+  async function rawArchiveSnapshot(){
+    const primary=main(),backup=safety(),required=isArchive(primary)||isArchive(backup);
+    let snapshot={status:required?"unavailable":"not-required",rows:[],orders:[]};
+    try{
+      const data=await transact("readonly",false,(rows,orders,done)=>done({rows:rows.getAll(),orders:orders.getAll()}));
+      snapshot={status:"ok",rows:data.rows.result,orders:data.orders.result};
+    }catch(error){snapshot.error=String(error?.message||error)}
+    return {primary,safety:backup,required,...snapshot,stable:primary===main()&&backup===safety()};
+  }
   Storage.prototype.getItem=function(key){
     return this===root.localStorage&&String(key)===KEY?read():nativeGet.call(this,key);
   };
@@ -305,6 +317,8 @@
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},
     archiveInfo(){return {id:archive?.id||null,archived:archive?.ids.length||0}},
+    rawArchiveSnapshot,
+    rawArchiveStillCurrent(snapshot){return snapshot?.primary===main()&&snapshot?.safety===safety()},
     async archiveNow(){await ready;if(migrating)await migrating;await migrate()}
   });
 })(globalThis);

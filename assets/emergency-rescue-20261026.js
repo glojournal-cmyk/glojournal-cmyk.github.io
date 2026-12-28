@@ -53,6 +53,13 @@ function readStore(name,store,ms=3500){
 export async function captureEmergencyRescue({getState,standardExportError=null}={}){
   const capturedAt=new Date().toISOString(),warnings=[];
   let liveState=null,serializedMain=null,localCopies={},tabDraft=null;
+  const codec=globalThis.__luxPrimaryProgressCodec;
+  let archiveReady=true,archiveSnapshot=null;
+  try{await codec?.ready}catch(e){archiveReady=false;warnings.push("Full historical hydration unavailable: "+errorText(e))}
+  if(codec?.rawArchiveSnapshot){
+    try{archiveSnapshot=await codec.rawArchiveSnapshot()}
+    catch(e){archiveReady=false;warnings.push("Permanent archive raw capture: "+errorText(e))}
+  }
   if(typeof getState==="function"){
     try{liveState=copy(getState())}catch(e){warnings.push("Live state: "+errorText(e))}
   }
@@ -77,7 +84,11 @@ export async function captureEmergencyRescue({getState,standardExportError=null}
   for(const [name,result] of [["answer journal",answers],["practice drafts",drafts]])
     if(result.status!=="ok"&&result.status!=="absent")
       warnings.push(name+": "+(result.error||result.status));
-  if(!liveState&&!serializedMain&&!answers.records.length&&!drafts.records.length)
+  let logicalReadable=false;try{logicalReadable=Array.isArray(JSON.parse(serializedMain||"null")?.state?.formalAttemptLog)}catch{}
+  const historyComplete=archiveReady&&logicalReadable&&(!archiveSnapshot?.required||
+    (archiveSnapshot.status==="ok"&&archiveSnapshot.stable&&codec?.rawArchiveStillCurrent?.(archiveSnapshot)));
+  if(!historyComplete)warnings.push("Partial emergency rescue only: complete formal history could not be verified. Keep this raw file and retry; do not import or clear storage.");
+  if(!liveState&&!serializedMain&&!archiveSnapshot?.primary&&!archiveSnapshot?.safety&&!answers.records.length&&!drafts.records.length)
     throw Error("No usable Scholar data could be read. Do not delete Safari data.");
   const data={
     format:"lux-scholar-emergency-rescue-v1",
@@ -92,11 +103,13 @@ export async function captureEmergencyRescue({getState,standardExportError=null}
       localStorageEntries:localCopies,
       sessionPracticeDraftRaw:tabDraft,
       indexedDbAnswerJournal:answers,
-      indexedDbPracticeDrafts:drafts
+      indexedDbPracticeDrafts:drafts,
+      permanentFormalHistoryArchive:archiveSnapshot
     },
     audit:{
       hasLiveState:!!liveState,
       hasPersistedScholarState:!!serializedMain,
+      completeHistoricalEvidence:historyComplete,
       liveDay:liveState?.today||null,
       liveDailyTaskCount:Array.isArray(liveState?.daily)?liveState.daily.length:null,
       answerJournalCount:answers.records.length,
