@@ -1,4 +1,4 @@
-const DIAG_BUILD='maths-ipad-20261228c';
+const DIAG_BUILD='maths-ipad-20261228d';
 const clock=()=>performance.now();
 function trace(operation,detail={},error){try{globalThis.__luxMathsDailyDiagnostic?.(operation,detail,error)}catch{}}
 function revealDiagnostic(){try{globalThis.__luxMathsDailyRevealDiagnostic?.()}catch{}}
@@ -12,7 +12,7 @@ try{
 
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a128202612280001&mathsdiag=maths-ipad-20261228c';
+import {readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a128202612280001&mathsdiag=maths-ipad-20261228d';
 import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a128202612280001';
 if(new URL(import.meta.url).searchParams.get('runtime')!=='a128202612280001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
@@ -126,6 +126,7 @@ async function openDaily() {
   let busy=false;
   let score;
   const confirmed=new Map();
+  let loadedDailyEvidence=false;
   // Corrections are a separate review pass. Never write to the immutable
   // first-answer journal or change Daily completion/XP.
   const review=document.createElement('button');
@@ -157,7 +158,14 @@ async function openDaily() {
     next.hidden=true;
     if (active) active.hidden=true;
     const started=clock();trace('Daily dated journal load start',{group:'daily load',status:'pending'});
-    score=dailyScore([...await readMathsMarkedAnswers(day),...confirmed.values()],day);
+    if(!loadedDailyEvidence){
+      for(const row of await readMathsMarkedAnswers(day))confirmed.set(row.attemptId,row);
+      loadedDailyEvidence=true;
+    }
+    // Verified first marks are already durable; do not block each Next on
+    // unrelated dated-history or checked-evidence reads. Every new answer
+    // still checks its exact immutable ID before saving.
+    score=dailyScore([...confirmed.values()],day);
     trace('Daily dated evidence reconciled',{group:'daily load',status:'complete',ms:Math.round(clock()-started),rows:score.submitted});
     if (schoolDay()!==day) throw Error('A new day has started. Reopen Maths Daily.');
     active=cards.find(card => !score.choices.has(card.dataset.question));
@@ -179,8 +187,8 @@ async function openDaily() {
       retry.hidden=false;
     }
   }
-  // This staged choice can be resumed after reload. Only the insert-only answer
-  // journal counts towards a score or completion, never this local draft.
+  // The staged choice is not credited. Only the existing durable formal
+  // journal (IDB or verified compact local receipt) counts as a first answer.
   const pendingKey=card=>'lux-maths-daily-pending-v1:'+day+':'+card.dataset.question;
   function readPending(card){
     try{
@@ -267,7 +275,10 @@ async function openDaily() {
       trace('Daily scoring evidence validation',{accepted});
       if (!accepted) throw Error('The saved answer could not be verified.');
       confirmed.set(first.attemptId,first);
-      clearPending(card);
+      // Keep the tiny original choice if the durable row is local only.
+      // Stale older players then cannot stage a different choice; the
+      // existing verified archive cleanup retires this duplicate later.
+      if(first.id===first.attemptId)clearPending(card);
       for(const b of buttons){
         b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);
         b.classList.toggle('correct',b.dataset.choice===card.dataset.correct);
