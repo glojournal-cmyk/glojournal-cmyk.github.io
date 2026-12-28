@@ -1368,10 +1368,11 @@ html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,se
 html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(button,a) span {
  color:inherit!important;-webkit-text-fill-color:inherit!important;
 }
-html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:is([aria-pressed="true"],[aria-selected="true"],.bg-navy) {
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:not([type="submit"]):not(.btn-primary):is([aria-pressed="true"],[aria-selected="true"],.bg-navy) {
  background:#183c59!important;color:#fff!important;-webkit-text-fill-color:#fff!important;outline:2px solid #b18543!important;
 }
-html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:disabled,
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:not([type="submit"]):not(.btn-primary):disabled,
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button[type="submit"]:disabled,
 html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) button:disabled {
  background:#dce3e8!important;color:#34465a!important;-webkit-text-fill-color:#34465a!important;opacity:1!important;
 }
