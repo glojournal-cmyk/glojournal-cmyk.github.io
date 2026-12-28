@@ -2,7 +2,7 @@
 Release status: NO-GO; isolated QA branch only. No deployment approval.
 Production baseline: e73ff70186d70b00b3e9f1429a0fdf8271ee5451.
 Branch: qa/storage-performance-optimisation-20261227.
-Latest implementation SHA: 2237f69ebb5d3693c80d850b60ae22fb24c0cb0c (P4; branch HEAD includes checkpoint).
+Latest implementation SHA: fde3fa6c3dc5ea60eb64cda73b978f152e452dbd (Safety guard; branch HEAD includes checkpoint).
 Prior local commits 72a8b5af, b4562f37, f0795811, c48c7d77, c0665d38, 1f74834f, 015228e6 are not recoverable from the restored object store or remote. No private data or fixtures are included.
 Reconstruction scope:
 - P0: immutable IndexedDB archive lux-scholar-formal-history-v1, ordered manifests, verified committed readback before projecting physical primary, working tail 1000 plus recent seven days, batched migration (500 or older than 90 days), H1 envelope inside LZW1, fail closed on incomplete archive, preserve full logical reads and legacy compatibility. Remove destructive retention only with archive safety.
@@ -13,7 +13,7 @@ Reconstruction scope:
 - Safety: read-only rescue, full logical and raw archive/order capture, await readiness, stale plain versus H1 fail closed, retry UI.
 Testing: P0 codec unit tests 5/5; isolated synthetic archive browser cases 6/6 (3,059/10,000/20,000 in Chromium and WebKit): exact chronological history, immutable answer conflict rejection, new answer reload, XP and permanent fields retained, primary/safety equality. P1 unit tests 23/23; three real-fixture French vocabulary answers per Chromium/WebKit (one incorrect, two correct, reload): all original history retained and one primary plus one safety write every sample. End-to-end submit samples C 463/406/583 ms, W 977/484/770 ms. Integrated acceptance remains outstanding. Required isolated Chromium/WebKit history at 3,059/10,000/20,000, ordinary Daily and correction, Maths Daily and Recovery, backup/restore, archive-aware rollback, performance. Actual device not verified. Keep 72-hour window, XP, rewards, newer records, and all historical evidence. No academic changes or production writes.
 Risk: unmodified baseline is not a valid rollback after archive activation. Retain P0 and safety guards in rollback.
-Next: Final safety guards and integrated backup/rollback/benchmark.
+Next: Prepare P0 plus safety rollback branch, integrated benchmark and targeted regression.
 
 - P2 verified implementation 3062f1763d89e6efb9194be16221c6896c37b65f; files: assets/daily-answer-replay-20261021.js, assets/daily-answer-replay-boot-20261021.js, assets/daily-vocab-total-20261020.js, assets/formal-history-date-index-20261228.js, assets/index-BLVOhKhN.js, assets/primary-progress-compact-20261226.js. 22/22 codec, dated vocab and replay tests passed; integrated cold-start benchmark pending.
 
@@ -22,3 +22,5 @@ Next: Final safety guards and integrated backup/rollback/benchmark.
 - P3 verified implementation 2ff17355716f7879cf6b62c975f888473bb7ec9f; files: assets/durable-study-evidence-20261018.js, assets/first-answer-worker-20261212.js, assets/math-study/daily-v31-student.js, study/maths/higher-practice/practice.js, tests/storage-maths-journal-scope-20261228.py. 18/18 Maths unit tests; scoped synthetic journal 1817 full rows to one Daily row in both browsers, three Recovery prefixes, injected main read failure worker returns same first answer; actual Daily 10/10 submissions with deliberate wrong, corrections and reload both; Chromium Recovery 15/15, WebKit Recovery final in progress.
 
 - P4 verified implementation 2237f69ebb5d3693c80d850b60ae22fb24c0cb0c; files: assets/daily-ledger-vault-20261023.js, assets/durable-study-evidence-20261018.js, tests/storage-db-batch-20261228.py. 22/22 unit tests; injected dated-vault stall PASS; both browsers absent/reuse/retire/reopen and 2-date monotonic batch PASS. WebKit Maths Recovery subsequently 15/15 and reload, with all originals preserved.
+
+- Safety guard verified implementation fde3fa6c3dc5ea60eb64cda73b978f152e452dbd; files: assets/emergency-rescue-20261026.js, assets/permanent-progress-protection-20261206.js, assets/primary-progress-compact-20261226.js, emergency-backup.html, encrypted-backup-restore.html, tests/storage-archive-rollback-20261228.py. 22/22 codec/import/backup tests; isolated actual backup import/export/reimport/reload both engines preserved all originals and XP/rewards/pet; 6/6 synthetic archive rollback and rescue cases, prearchive fails closed, stale/outage blocks writes, retry recovers, read-only emergency complete logical and raw manifests. P0 reading compatibility tested, final archive-aware rollback branch still must be prepared. Final benchmark pending.
