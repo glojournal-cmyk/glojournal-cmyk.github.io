@@ -1338,3 +1338,68 @@ html.lux-daily-ux-ready .lux-practice-view [data-question-id][data-question-form
 /* Keep matching prompt readable even when lexical cue styling is applied. */
 html.lux-daily-ux-ready:has(.lux-practice-view [data-question-id]) .lux-practice-view [data-question-id][data-question-format="matching"] [data-lux-question-card] > [data-lux-prompt][data-lux-prompt]{order:1!important;color:#fff0cd!important;-webkit-text-fill-color:#fff0cd!important;opacity:1!important;white-space:normal!important;overflow-wrap:anywhere!important;}
 html.lux-daily-ux-ready:has(.lux-practice-view [data-question-id]) .lux-practice-view [data-question-id][data-question-format="matching"] [data-lux-prompt][data-lux-prompt]::before{content:none!important;display:none!important;}
+
+/* Shared fixed-slot Daily/Recovery cream panels. Structural fallback also
+   covers a cached pre-contrast view; no runtime or state version change. */
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) {
+ background:#faf6ed!important;color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(h1,h2,h3,p,label,span,[role="status"]) {
+ color:#142238!important;-webkit-text-fill-color:#142238!important;text-shadow:none!important;opacity:1!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [role="alert"] {
+ color:#8b2020!important;-webkit-text-fill-color:#8b2020!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(textarea,input:not([type="checkbox"]):not([type="radio"])) {
+ background:#0d1928!important;background-image:none!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;caret-color:#fff!important;opacity:1!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(textarea,input)::placeholder {
+ color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important;opacity:1!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(button,a),
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button[type="submit"] {
+ background:#e9c483!important;background-image:none!important;color:#142238!important;
+ -webkit-text-fill-color:#142238!important;opacity:1!important;text-shadow:none!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:not([type="submit"]):not(.btn-primary) {
+ background:#10283f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(button,a) span {
+ color:inherit!important;-webkit-text-fill-color:inherit!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:not([type="submit"]):not(.btn-primary):is([aria-pressed="true"],[aria-selected="true"],.bg-navy) {
+ background:#183c59!important;color:#fff!important;-webkit-text-fill-color:#fff!important;outline:2px solid #b18543!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button:not([type="submit"]):not(.btn-primary):disabled,
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) [data-question-id] button[type="submit"]:disabled,
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) button:disabled {
+ background:#dce3e8!important;color:#34465a!important;-webkit-text-fill-color:#34465a!important;opacity:1!important;
+}
+html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(button,a,textarea,input):focus-visible {
+ outline:3px solid #23486a!important;outline-offset:3px!important;
+}
+
+/* Checked-answer surfaces on the shared legacy practice player. */
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gloria-model] {
+ background:#fbefd6!important;background-image:none!important;color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gloria-model] :is(p,span) {
+ color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] {
+ background:#faf6ed!important;color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] :is(p,div) {
+ color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-lux-quiz-next],
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] button[data-lux-quiz-next] {
+ background:#e9c483!important;background-image:none!important;color:#142238!important;-webkit-text-fill-color:#142238!important;opacity:1!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] button {
+ background:#10283f!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] button:disabled {
+ background:#dce3e8!important;color:#34465a!important;-webkit-text-fill-color:#34465a!important;
+}

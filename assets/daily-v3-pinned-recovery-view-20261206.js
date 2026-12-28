@@ -86,7 +86,15 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const session=bank?(vocab?vocabRecoverySession({...input,subject,search,pool:bank}):pinnedV3RecoverySession({...input,subject,search,questions:bank})):null;
  const q=session?.eligible?(vocab?session.question:session.items[0]):null;
  const home=h('a',{href:'/',className:'btn-primary',children:'Return to Recovery'});
- const card=children=>hs('section',{className:'lux-practice-view space-y-4 rounded-xl bg-card p-6',children});
+ const card=children=>hs('section',{className:'lux-practice-view pinned-recovery-readable space-y-4 rounded-xl bg-card p-6',children:[h('style',{children:`
+html .lux-practice-view.pinned-recovery-readable{background:#faf6ed!important;color:#142238!important}
+html .lux-practice-view.pinned-recovery-readable :is(h1,h2,h3,p,label){color:#142238!important;text-shadow:none!important}
+html .lux-practice-view.pinned-recovery-readable [role="alert"]{color:#8b2020!important}
+html .lux-practice-view.pinned-recovery-readable textarea{background:#0d1928!important;color:#ffffff!important;caret-color:#ffffff!important}
+html .lux-practice-view.pinned-recovery-readable textarea::placeholder{color:#cbd5e1!important}
+html .lux-practice-view.pinned-recovery-readable :is(button,a){background:#e9c483!important;color:#142238!important;text-shadow:none!important}
+html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!important}
+`}),...children]});
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
   links.eligible?h('p',{children:(vocab?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':' · Extra practice waived')}):null]});
  const reviewNotice=pendingReviews.length?h('p',{role:'status',children:pendingReviews.length+' answer(s) saved for review. Marks are pending.'}):null;
