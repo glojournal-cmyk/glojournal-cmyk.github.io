@@ -1379,3 +1379,21 @@ html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,se
 html:root .lux-practice-view:is(.pinned-recovery-readable,.approved-slot-view,section.space-y-4.rounded-xl.bg-card.p-6) :is(button,a,textarea,input):focus-visible {
  outline:3px solid #23486a!important;outline-offset:3px!important;
 }
+
+/* Checked-answer surfaces on the shared legacy practice player. */
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gloria-model] {
+ background:#fbefd6!important;background-image:none!important;color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gloria-model] :is(p,span) {
+ color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] {
+ background:#faf6ed!important;color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-gemini-inline] :is(p,div) {
+ color:#142238!important;-webkit-text-fill-color:#142238!important;
+}
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] [data-lux-quiz-next],
+html.lux-daily-ux-ready:root .lux-practice-view [data-question-id] button[data-lux-quiz-next] {
+ background:#e9c483!important;background-image:none!important;color:#142238!important;-webkit-text-fill-color:#142238!important;opacity:1!important;
+}
