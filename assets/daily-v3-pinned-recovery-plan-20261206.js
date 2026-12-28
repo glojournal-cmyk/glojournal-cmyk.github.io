@@ -1,12 +1,12 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
-import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
+import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=a129202612280001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a129202612280001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=3d252bedc0210001';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=3d252bedc0210001';
+import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a129202612280001';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a129202612280001';
 const MANIFEST={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const baseId=id=>String(id||'').split('@')[0];

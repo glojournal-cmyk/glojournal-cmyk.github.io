@@ -1,9 +1,9 @@
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=3d252bedc0210001';
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=a129202612280001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='3d252bedc0210001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a129202612280001')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
@@ -200,7 +200,7 @@ export async function hasDatedAnswerTrace(date){
 // A suspended page can keep its IndexedDB connection stalled. A dedicated
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry){
- const worker=new Worker(new URL('./first-answer-worker-20261212.js?runtime=3d252bedc0210001',import.meta.url),{type:'module'});
+ const worker=new Worker(new URL('./first-answer-worker-20261212.js?runtime=a129202612280001',import.meta.url),{type:'module'});
  const result=new Promise((resolve,reject)=>{
    worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.value);
    worker.onerror=()=>reject(Error('Answer journal worker unavailable'));
