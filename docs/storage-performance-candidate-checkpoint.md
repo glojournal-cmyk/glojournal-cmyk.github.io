@@ -6,3 +6,5 @@ Never deploy unmodified pre-archive baseline over H1 data. Parent approval requi
 
 ## Verified rollback evidence
 Code commit 254f1ae2c79d9416f365d505c80d198dd2bbf7ca tested directly. 6/6 codec/rescue tests passed Chromium and WebKit at 3,059, 10,000 and 20,000 synthetic rows. Actual isolated full-app same-origin candidate -> rollback switch in both engines after three real-fixture French Vocabulary answers preserved 3,062/3,062 exact attempts, unique IDs, 7,910 XP (7,902 baseline + 8 legitimate test XP), permanent rewards/outfits/pet/progress, and no quota flag. Both engines successfully loaded rollback home. Tested with local server no-store / service workers blocked, not physical iPad or production. Do not roll back to pre-H1 baseline. No deployment.
+
+Versioned rollback 00b64c84899e5277ce0c1912bd4e2c14153ecc61, cache token a129202612280001, coordinated shell and runtime refs. Exact release rollback compatibility testing pending; not deployed.
