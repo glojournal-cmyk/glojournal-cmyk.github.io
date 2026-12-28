@@ -1,15 +1,15 @@
 const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
-import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate} from './v3-languages-slot-candidate-20261212.js?runtime=3d252bedc0210001';
+import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate} from './v3-languages-slot-candidate-20261212.js?runtime=a128202612280001';
 // Daily Tasks V3 contract and safety gates. No learner state is mutated here.
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js?runtime=3d252bedc0210001';
+import {scienceStandardGroups,reuseReleasedScienceGroups} from './science-standard-b-runtime-20261206.js?runtime=a128202612280001';
 import {standardRotationContext} from './daily-v3-standard-rotation-20261205.js';
-import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=3d252bedc0210001';
-import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js?runtime=3d252bedc0210001';
-import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=3d252bedc0210001';
-import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=3d252bedc0210001';
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=3d252bedc0210001';
+import {prepareReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a128202612280001';
+import {ordinaryDailySlotEvidence} from './daily-approved-slot-route-20261206.js?runtime=a128202612280001';
+import {selectFreshOrdinaryPracticeSlotCandidate} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a128202612280001';
+import {buildApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a128202612280001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a128202612280001';
 import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';

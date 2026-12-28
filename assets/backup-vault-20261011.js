@@ -245,7 +245,7 @@ export function recoverProgressStorage(store){
   // byte-verified journal duplicate after inserting and rereading every row.
   // Never remove an unverified fallback or use archive success as save success.
   try{
-    const {archiveVerifiedAnswerFallback}=await import("./durable-study-evidence-20261018.js?runtime=3d252bedc0210001");
+    const {archiveVerifiedAnswerFallback}=await import("./durable-study-evidence-20261018.js?runtime=a128202612280001");
     if(await archiveVerifiedAnswerFallback()&&attempt())return true;
   }catch{}
   return false;

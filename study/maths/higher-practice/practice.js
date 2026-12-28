@@ -1,9 +1,10 @@
+if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a128202612280001")throw Error("Incompatible Scholar release; retry without clearing data");
 await globalThis.__luxPrimaryProgressCodec?.ready;
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMathsMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
-import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=3d252bedc0210001';
-if(new URL(import.meta.url).searchParams.get('runtime')!=='3d252bedc0210001')
+import {readMathsMarkedAnswers, readFirstMathsAnswer, saveFirstMathsAnswer, withSaveDeadline} from '/assets/durable-study-evidence-20261018.js?runtime=a128202612280001';
+import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a128202612280001';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='a128202612280001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
 
 function openPractice(reserved) {
@@ -278,8 +279,8 @@ function fail(error) {
 }
 
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=3d252bedc0210001');
-  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?runtime=3d252bedc0210001');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a128202612280001');
+  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?runtime=a128202612280001');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.

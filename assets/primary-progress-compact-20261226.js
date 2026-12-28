@@ -54,7 +54,11 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem;
+  const release="a128202612280001",gate=root.__luxArchiveReleaseGate;
+  const script=root.document?.currentScript;
+  // Explicit inline execution is used only by isolated codec probes.
+  const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
+  const nativeGet=gate?.get||Storage.prototype.getItem,nativeSet=gate?.set||Storage.prototype.setItem;
   const main=()=>nativeGet.call(localStorage,KEY),safety=()=>nativeGet.call(localStorage,SAFETY);
   const H1=PREFIX+"H1:",DB="lux-scholar-formal-history-v1",ROWS="rows",ORDERS="orders";
   const TAIL=1000,BATCH=500,DAY=86400000;
@@ -292,12 +296,15 @@
     return {primary,safety:backup,required,...snapshot,stable:primary===main()&&backup===safety()};
   }
   Storage.prototype.getItem=function(key){
+    if(this===root.localStorage&&!compatible&&(String(key)===KEY||String(key)===SAFETY))return conflict();
     return this===root.localStorage&&String(key)===KEY?read():nativeGet.call(this,key);
   };
   Storage.prototype.setItem=function(key,value){
+    if(this===root.localStorage&&!compatible&&(String(key)===KEY||String(key)===SAFETY))return conflict();
     return this===root.localStorage&&String(key)===KEY?write(String(value)):nativeSet.call(this,key,value);
   };
-  const ready=initialise();
+  if(compatible&&gate){Storage.prototype.removeItem=gate.remove;Storage.prototype.clear=gate.clear;}
+  const ready=compatible?initialise():Promise.reject(Error("Incompatible Scholar release; retry without clearing data"));
   // Register a handler immediately; consumers still receive the original rejection.
   ready.catch(e=>{
     root.__luxHistoryArchiveError=e;
@@ -306,13 +313,13 @@
       const box=root.document.createElement("div");box.id="lux-history-retry";box.setAttribute("role","alert");
       box.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff8e8;color:#17283b;padding:2rem;overflow:auto";
       const text=root.document.createElement("p");text.textContent="Saved answer history is temporarily unavailable. No progress has been deleted. Retry without clearing storage.";
-      const retry=root.document.createElement("button");retry.textContent="Retry loading saved progress";retry.onclick=()=>root.location.reload();
+      const retry=root.document.createElement("button");retry.textContent="Retry loading saved progress";retry.onclick=()=>{const u=new URL(root.location.href);u.searchParams.set("luxRelease",release);root.location.replace(u.href)};
       const backup=root.document.createElement("a");backup.href="/emergency-backup.html";backup.textContent="Emergency read-only backup";
       box.append(text,retry,root.document.createElement("p"),backup);root.document.body.append(box);
     };
     if(!rescue){if(root.document?.body)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true})}
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,release,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

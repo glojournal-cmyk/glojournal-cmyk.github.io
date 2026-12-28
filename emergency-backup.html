@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/assets/primary-progress-compact-20261226.js"></script>
+<head><script>(function(){var t="a128202612280001",p=Storage.prototype,g=p.getItem,s=p.setItem,r=p.removeItem,c=p.clear,k="lux-scholar-garden-v1",locked=function(o,n){return o===localStorage&&(n===k||n===k+"-compact-safety-v1")},stop=function(){throw Error("Scholar update incomplete; reload without clearing data")},show=function(){var f=function(){if(!document.body||document.getElementById("lux-release-retry"))return;var b=document.createElement("button");b.id="lux-release-retry";b.textContent="Update incomplete. Tap to retry safely";b.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff8e8;color:#17283b;font-size:1.3rem";b.onclick=function(){var u=new URL(location.href);u.searchParams.set("luxRelease",t);location.replace(u.href)};document.body.append(b)};document.body?f():document.addEventListener("DOMContentLoaded",f,{once:true})};window.__luxArchiveReleaseGate={token:t,get:g,set:s,remove:r,clear:c,show:show};p.getItem=function(n){if(locked(this,n))return stop();return g.call(this,n)};p.setItem=function(n,v){if(locked(this,n))return stop();return s.call(this,n,v)};p.removeItem=function(n){if(locked(this,n))return stop();return r.call(this,n)};p.clear=function(){if(this===localStorage)return stop();return c.call(this)};window.addEventListener("DOMContentLoaded",function(){if(window.__luxPrimaryProgressCodec?.release!==t)show()},{once:true})})();</script><script src="/assets/primary-progress-compact-20261226.js?runtime=a128202612280001" onerror="window.__luxArchiveReleaseGate.show()"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><title>Scholar Garden — Emergency Rescue</title>
 <style>
@@ -24,7 +24,7 @@ small{color:#475b6c}
 <p><small>All data stays on this device until you choose to save/share a file. The backup captures separate localStorage and IndexedDB sources for later recovery analysis; it does not modify grades or progress.</small></p>
 </main>
 <script type="module">
-import {captureEmergencyRescue,saveEmergencyRescue} from "/assets/emergency-rescue-20261026.js?v=20261026-raw-rescue1";
+import {captureEmergencyRescue,saveEmergencyRescue} from "/assets/emergency-rescue-20261026.js?v=20261026-raw-rescue1&runtime=a128202612280001";
 const btn=document.getElementById("save"),out=document.getElementById("result");
 btn.addEventListener("click",async()=>{
  btn.disabled=true;out.textContent="Reading saved Scholar data…";

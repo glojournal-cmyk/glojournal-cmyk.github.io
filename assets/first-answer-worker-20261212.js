@@ -1,6 +1,6 @@
 import {readJournalRows,saveFirstApprovedDailySlot,saveFirstPinnedRecoveryAnswer,
- saveFirstMathsAnswer,saveFirstMathsRecoveryAnswer} from './durable-study-evidence-20261018.js?runtime=3d252bedc0210001';
-if(new URL(import.meta.url).searchParams.get('runtime')!=='3d252bedc0210001')
+ saveFirstMathsAnswer,saveFirstMathsRecoveryAnswer} from './durable-study-evidence-20261018.js?runtime=a128202612280001';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='a128202612280001')
  throw Error('The answer journal worker version does not match this release.');
 
 self.onmessage=async ({data:{operation,entry,prefixes}})=>{

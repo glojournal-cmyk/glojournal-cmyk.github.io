@@ -1,4 +1,4 @@
-import {historyForDay} from './formal-history-date-index-20261228.js';
+import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a128202612280001';
 // Shared, evidence-based total for the two Year 7–8 Daily Vocabulary tasks.
 // Session scores must never replace this count. Each question ID earns daily
 // credit at most once, and a later wrong answer cannot erase earlier credit.
