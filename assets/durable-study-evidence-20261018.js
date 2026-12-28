@@ -231,39 +231,68 @@ async function readWithReconnect(prefixes=null){
 // All readers use one ordered snapshot, independent of route hydration.
 // Pair primary keys and values in the same transaction. An openCursor()
 // round trip per answer exceeded the WebKit read deadline on large journals.
-export function readCheckedEvidence(prefixes=null){
- if(typeof indexedDB==='undefined')return Promise.resolve([]);
- return new Promise((resolve,reject)=>{
-   let db,tx,done=false,absent=false;
-   const finish=(error,rows=[])=>{
-     if(done)return;
-     done=true;clearTimeout(timer);db?.close();
-     if(error)reject(error);else resolve(rows);
+function openCheckedEvidence(){
+ if(typeof indexedDB==='undefined')return Promise.resolve(null);
+ if(sharedVault.checkedOpening)return sharedVault.checkedOpening;
+ let opening;
+ opening=new Promise((resolve,reject)=>{
+   let settled=false,absent=false;
+   const finish=(error,db=null)=>{
+     if(settled){db?.close();return}
+     settled=true;clearTimeout(timer);
+     error?reject(error):resolve(db);
    };
-   const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error("Checked answer read timed out"))},3500);
+   const timer=setTimeout(()=>finish(Error("Checked answer open timed out")),3500);
    try{
      const req=indexedDB.open('lux-checked-sittings-v1');
      req.onupgradeneeded=()=>{absent=true;req.transaction.abort()};
      req.onerror=()=>finish(absent?null:req.error||Error("Checked answers unavailable"));
      req.onblocked=()=>finish(Error("Checked answers blocked"));
      req.onsuccess=()=>{
-       db=req.result;
-       if(done){db.close();return}
-       try{
-         tx=db.transaction("answers","readonly");
-         const answers=tx.objectStore("answers");
-         const reads=keyRanges(prefixes).map(range=>({keys:answers.getAllKeys(range),values:answers.getAll(range)}));
-         tx.oncomplete=()=>{
-           if(done)return;
-           try{
-             const ids=reads.flatMap(read=>read.keys.result),rows=reads.flatMap(read=>read.values.result);
-             if(ids.length!==rows.length)throw Error("Inconsistent checked answer snapshot");
-             finish(null,rows.filter((e,i)=>e?.schema===2&&ids[i]===e.attemptId&&e.day&&e.dailyTaskId&&e.questionId&&e.at));
-           }catch(error){finish(error)}
-         };
-         tx.onerror=tx.onabort=()=>finish(tx.error||Error("Checked answer read aborted"));
-       }catch(e){finish(e)}
+       const db=req.result;
+       if(settled){db.close();return}
+       const reset=()=>{if(sharedVault.checkedOpening===opening)sharedVault.checkedOpening=null};
+       db.onversionchange=()=>{db.close();reset()};db.onclose=reset;
+       finish(null,db);
      };
+   }catch(e){finish(e)}
+ }).then(db=>{if(!db&&sharedVault.checkedOpening===opening)sharedVault.checkedOpening=null;return db},
+ error=>{if(sharedVault.checkedOpening===opening)sharedVault.checkedOpening=null;throw error});
+ sharedVault.checkedOpening=opening;
+ return opening;
+}
+export async function retireCheckedEvidence(){
+ const connection=sharedVault.checkedOpening;sharedVault.checkedOpening=null;
+ if(connection)try{(await connection)?.close()}catch{}
+}
+export async function readCheckedEvidence(prefixes=null){
+ const connection=openCheckedEvidence(),db=await connection;
+ if(!db)return [];
+ return new Promise((resolve,reject)=>{
+   let tx,done=false;
+   const finish=(error,rows=[])=>{
+     if(done)return;
+     done=true;clearTimeout(timer);
+     if(error){
+       if(sharedVault.checkedOpening===connection)sharedVault.checkedOpening=null;
+       try{db.close()}catch{}
+       reject(error);
+     }else resolve(rows);
+   };
+   const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error("Checked answer read timed out"))},3500);
+   try{
+     tx=db.transaction("answers","readonly");
+     const answers=tx.objectStore("answers");
+     const reads=keyRanges(prefixes).map(range=>({keys:answers.getAllKeys(range),values:answers.getAll(range)}));
+     tx.oncomplete=()=>{
+       if(done)return;
+       try{
+         const ids=reads.flatMap(read=>read.keys.result),rows=reads.flatMap(read=>read.values.result);
+         if(ids.length!==rows.length)throw Error("Inconsistent checked answer snapshot");
+         finish(null,rows.filter((e,i)=>e?.schema===2&&ids[i]===e.attemptId&&e.day&&e.dailyTaskId&&e.questionId&&e.at));
+       }catch(error){finish(error)}
+     };
+     tx.onerror=tx.onabort=()=>finish(tx.error||Error("Checked answer read aborted"));
    }catch(e){finish(e)}
  });
 }

@@ -77,23 +77,31 @@ function all(){
 }
 // Recheck within the same exclusive IDB transaction. A delayed callback
 // after abort must never overwrite an original or a later verified row.
-export async function mergeDatedVaultRow(row,timeoutMs=10000){
- if(!verifiedRow(row))throw Error("Invalid dated record");
+export async function mergeDatedVaultRows(rows,timeoutMs=10000){
+ if(!Array.isArray(rows)||rows.some(row=>!verifiedRow(row))||new Set(rows.map(row=>row.date)).size!==rows.length)
+   throw Error("Invalid dated record batch");
+ if(!rows.length)return [];
  return datedTransaction("readwrite",(table,t,finished)=>{
-   const request=table.get(row.date);
-   let merged;
-   request.onsuccess=()=>{
-     if(finished())return;
-     try{
-       const current=request.result;
-       if(current!==undefined&&!verifiedRow(current)){t.abort();return}
-       merged=current===undefined?clone(row):mergeDailyRecordRow(current,row,row.date);
-       if(!verifiedRow(merged)){t.abort();return}
-       if(JSON.stringify(current)!==JSON.stringify(merged))table.put(clone(merged),row.date);
-     }catch{try{t.abort()}catch{}}
-   };
-   return ()=>{if(!verifiedRow(merged))throw Error("Dated row not verified");return merged};
+   const merged=new Array(rows.length);
+   rows.forEach((row,i)=>{
+     const request=table.get(row.date);
+     request.onsuccess=()=>{
+       if(finished())return;
+       try{
+         const current=request.result;
+         if(current!==undefined&&!verifiedRow(current)){t.abort();return}
+         const next=current===undefined?clone(row):mergeDailyRecordRow(current,row,row.date);
+         if(!verifiedRow(next)){t.abort();return}
+         merged[i]=next;
+         if(JSON.stringify(current)!==JSON.stringify(next))table.put(clone(next),row.date);
+       }catch{try{t.abort()}catch{}}
+     };
+   });
+   return ()=>{if(merged.filter(verifiedRow).length!==rows.length)throw Error("Dated row batch not verified");return merged};
  },timeoutMs);
+}
+export async function mergeDatedVaultRow(row,timeoutMs=10000){
+ return (await mergeDatedVaultRows([row],timeoutMs))[0];
 }
 // Explicit replacement creation is an insert, never a put. The vault owns
 // the atomic check so an older archived original cannot be overwritten.
@@ -176,10 +184,8 @@ async function record(state){
    // Preserve both checked original tasks and later genuine same-assignment
    // progress. Incoming new task IDs cannot rewrite a started ten-task day.
    const merged=mergeDailyHistory(byDate,rows);
-   for(const [date,row] of Object.entries(merged)){
-     if(!verifiedRow(row)||JSON.stringify(byDate[date])===JSON.stringify(row))continue;
-     await mergeDatedVaultRow(clone(row));
-   }
+   const changed=Object.entries(merged).filter(([date,row])=>verifiedRow(row)&&JSON.stringify(byDate[date])!==JSON.stringify(row)).map(([,row])=>row);
+   await mergeDatedVaultRows(changed);
  });
  return recording;
 }
