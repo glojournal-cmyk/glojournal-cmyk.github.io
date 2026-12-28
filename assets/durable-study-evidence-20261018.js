@@ -10,7 +10,7 @@ if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=
 const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
 // Optional in-memory trace, installed ONLY by the standalone Maths Daily
 // diagnostic player (or its dedicated worker). No storage reads/writes here.
-const mathsDiagnosticBuild="maths-ipad-20261228c";
+const mathsDiagnosticBuild="maths-ipad-20261228d";
 const diagnosticNow=()=>globalThis.performance?.now?.()??Date.now();
 function mathsTrace(operation,detail={},error){
  try{
@@ -53,6 +53,37 @@ function fallbackSave(entry){
   localStorage.setItem(FALLBACK,serialized);
   return localStorage.getItem(FALLBACK)===serialized;
  }catch{return false}
+}
+// Existing compact receipt journal is also the Maths Daily durable local
+// journal. The origin lock prevents concurrent Maths pages from choosing
+// different first answers or dropping each other's receipts. Do not queue a
+// delayed mutation after an acquisition refusal.
+const MATHS_RECEIPT_LOCK="lux-maths-first-answer-fallback-v1";
+async function withMathsReceiptLock(run){
+ const locks=globalThis.navigator?.locks;
+ if(typeof locks?.request!=="function")throw Error("Maths receipt lock unavailable");
+ let waiting=true,timer;
+ return new Promise((resolve,reject)=>{
+   timer=setTimeout(()=>{waiting=false;reject(Error("Maths receipt lock unavailable"))},3000);
+   try{
+     Promise.resolve(locks.request(MATHS_RECEIPT_LOCK,{mode:"exclusive",ifAvailable:true},lock=>{
+       if(!waiting)return;
+       waiting=false;clearTimeout(timer);
+       if(!lock)throw Error("Another page is saving a Maths receipt. Retry the original choice.");
+       return run();
+     })).then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)});
+   }catch(error){waiting=false;clearTimeout(timer);reject(error)}
+ });
+}
+function strictMathsFallback(id){
+ const raw=localStorage.getItem(FALLBACK),rows=JSON.parse(raw??"[]");
+ if(!Array.isArray(rows)||!rows.every(valid))throw Error("Existing answer fallback could not be verified");
+ const matches=rows.filter(row=>key(row)===id);
+ if(!matches.length)return null;
+ // Return the canonical protected first mark; no IDB id on a local receipt.
+ const known=combineProtectedFirstAnswers(matches);
+ if(known.length!==1||known[0].attemptId!==id)throw Error("Conflicting Maths local first answer");
+ return known[0];
 }
 export function withSaveDeadline(work,ms=3500,message="IndexedDB answer journal timeout"){
  return new Promise((resolve,reject)=>{
@@ -185,11 +216,25 @@ export async function archiveVerifiedAnswerFallback(){
      tx.onerror=()=>reject(tx.error||Error("Fallback archive read failed"));
      tx.onabort=()=>reject(tx.error||Error("Fallback archive read aborted"));
    }),10000,"Fallback archive verification timed out");
-   if(!verified||localStorage.getItem(FALLBACK)!==raw)return 0;
-   // Only the redundant local representation is removed; every original
-   // field is present in a separately committed and read-back journal row.
-   localStorage.removeItem(FALLBACK);
-   return rows.length;
+   if(!verified)return 0;
+   const cleanup=()=>{
+     if(localStorage.getItem(FALLBACK)!==raw)return 0;
+     // The archive has every original field, committed and read back. Keep
+     // all pending choices except exact, now redundant Maths staging records.
+     localStorage.removeItem(FALLBACK);
+     for(const row of rows.filter(row=>String(row.attemptId||"").startsWith("maths-daily:"))){
+       try{
+         const pendingKey="lux-maths-daily-pending-v1:"+row.day+":"+row.questionId;
+         const held=JSON.parse(localStorage.getItem(pendingKey)||"null");
+         if(held?.choice===row.selectedOptionId&&held.at===row.at)localStorage.removeItem(pendingKey);
+       }catch{}
+     }
+     return rows.length;
+   };
+   // Serialize cleanup only when the existing fallback contains Maths marks.
+   if(rows.some(row=>String(row.attemptId||"").startsWith("maths-daily:"))&&typeof globalThis.navigator?.locks?.request==="function")
+     return await withMathsReceiptLock(cleanup);
+   return cleanup();
  }catch{
    expired=true;try{active?.abort()}catch{}
    return 0;
@@ -490,6 +535,53 @@ export async function saveFirstMathsAnswer(answer,{recoverPending=false}={}){
  }
  const attemptId=['maths-daily',answer.day,answer.questionId].join(':');
  const entry={...answer,attemptId,id:attemptId},saveOp=nextMathsOp();
+ // On the physical iPad the exact readonly lookup succeeds while the
+ // readwrite transaction never verifies. Use the existing compact fallback
+ // as a durable formal first-answer receipt, not a draft, with the same ID
+ // already understood by Home, backup, restore and verified archival.
+ const canLocal=typeof localStorage!=="undefined"&&typeof globalThis.navigator?.locks?.request==="function";
+ if(canLocal){
+   const local=await withMathsReceiptLock(async()=>{
+     const prior=strictMathsFallback(attemptId);
+     if(prior){mathsTrace("Existing durable Maths local receipt recovered",{saveOp,found:true});return prior}
+     // Never treat an unavailable read as absence. A prior committed IDB row
+     // wins. Exact readonly lookup is the ONLY IDB dependency for a new mark.
+     const stored=await readFirstMathsAnswer(entry,saveOp);
+     const latest=strictMathsFallback(attemptId);
+     if(stored){
+       if(latest)combineProtectedFirstAnswers([stored],[latest]); // fail closed on conflict
+       mathsTrace("Existing durable journal first answer recovered",{saveOp,found:true});return stored;
+     }
+     if(latest)return latest;
+     // Validate canonical data before writing, then use the existing
+     // insert-only byte-verified local fallback. No history/state hydration.
+     const canonical=combineProtectedFirstAnswers([entry])[0];
+     if(!canonical||canonical.attemptId!==attemptId)throw Error("Invalid Maths receipt");
+     if(fallbackSave(canonical)){
+       const verified=strictMathsFallback(attemptId);
+       if(!verified||!sameEvidence(verified,canonical))throw Error("Maths local receipt readback mismatch");
+       mathsTrace("Durable Maths local receipt verified",{saveOp,found:true});return verified;
+     }
+     // A quota error can still leave a valid receipt or an unchanged store;
+     // do not initiate an alternative write if the local result is ambiguous.
+     const after=strictMathsFallback(attemptId);
+     if(after){combineProtectedFirstAnswers([canonical],[after]);return after}
+     mathsTrace("Maths local receipt unavailable; trying compatible journal",{saveOp});
+     // Keep the same lock through the fallback so a second page cannot
+     // establish a different local first answer during an IDB insert.
+     return saveMathsViaJournal(entry,saveOp,recoverPending);
+   });
+   return local;
+ }else if(typeof localStorage!=="undefined"){
+   // Without cross-tab locking, do not create a new local first answer.
+   // Continue to honor receipts created earlier by a lock-capable browser.
+   const prior=strictMathsFallback(attemptId);
+   if(prior)return prior;
+ }
+ return saveMathsViaJournal(entry,saveOp,recoverPending);
+}
+
+async function saveMathsViaJournal(entry,saveOp,recoverPending){
  const canWorker=typeof window!=='undefined'&&typeof Worker==='function';
  let failure;
  if(recoverPending){
