@@ -1,15 +1,15 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import * as recoveryClock from './recovery-policy.js';
 import {year8SupplyGroups} from './year8-question-supply-manifest-20261111.js';
-import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=a134202612300001';
-import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a134202612300001';
-import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a134202612300001';
-import {dailyVocabTotal,vocabularyEvidence} from './daily-vocab-total-20261020.js?runtime=a134202612300001';
+import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=a137202612300001';
+import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a137202612300001';
+import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a137202612300001';
+import {dailyVocabTotal,vocabularyEvidence} from './daily-vocab-total-20261020.js?runtime=a137202612300001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
 // stage transitions and replacement plans need separate policies.
-import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a134202612300001';
+import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a137202612300001';
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&
  Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(today,date)=>validDay(today)&&validDay(date)?
@@ -377,16 +377,16 @@ function verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseI
  // The separately released Higher Maths card displays correct answers
  // until it passes, at which point it displays ten completed.
  if(Number(task.progress)!==originalCorrect)return stop('historical-evidence-mismatch');
- const reserved=new Set(journal.filter(e=>e?.dailyTaskId==='maths-daily'&&e.formal===true&&
-  recoveryClock.inWindow(e.day,date,e.at)&&e.day<=today&&e.recoveryFor!==date).map(e=>e.questionId));
+ // Only this assignment's dated first attempts above may consume its slots.
+ // Do not reserve by question ID across dates or erase a previously verified mark.
  const combined=new Map(original);
- for(const [id,a] of recovery)if(!combined.has(id)&&!reserved.has(id))combined.set(id,a);
+ for(const [id,a] of recovery)if(!combined.has(id))combined.set(id,a);
  const submitted=[...combined.values()].filter(a=>a.choice!==null).length;
  const correct=[...combined].filter(([id,a])=>a.choice===keys.get(id)).length;
  return {eligible:true,reason:'released-maths-first-submission-only',originalSubmitted:original.size,
   originalCorrect,submitted,correct,remaining:10-combined.size,attemptFinished:submitted===10,
   firstChoices:combined,
-  originalQuestionIds:[...original.keys()],remainingQuestionIds:[...keys.keys()].filter(id=>!combined.has(id)&&!reserved.has(id)),
-  blockedQuestionIds:[...keys.keys()].filter(id=>!original.has(id)&&reserved.has(id)),
+  originalQuestionIds:[...keys.keys()].filter(id=>original.has(id)),remainingQuestionIds:[...keys.keys()].filter(id=>!combined.has(id)),
+  blockedQuestionIds:[],
   complete:submitted===10&&correct>=9,masteryAwarded:false};
 }

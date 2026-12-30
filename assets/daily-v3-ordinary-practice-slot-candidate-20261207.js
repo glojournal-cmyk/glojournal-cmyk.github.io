@@ -2,9 +2,9 @@ const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
 import * as recoveryClock from './recovery-policy.js';
 // Candidate only: extend immutable ordinary practice slots beyond Standard B.
 // No production route, planner, XP, MP or Mastery integration in this stage.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a134202612300001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a137202612300001';
 const approvedPracticeRecoveryTopics=Object.freeze([...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,...V3_ACADEMIC_WHITELIST.y9]);
-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a134202612300001';
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a137202612300001';
 const SPECS=Object.freeze({'y8-standard-a':{year:8,target:10},'year9-light':{year:9,target:15}});
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const stop=reason=>({eligible:false,reason});
@@ -228,5 +228,5 @@ export function ordinaryPracticeCandidateRecoveryProof({state={},date,today,task
  const journal=scopedJournal(state,date,taskId).filter(e=>e.day===date&&!e.recoveryFor);
  const proof=scoreApprovedDailySlots({...resolved,journal});
  if(!proof.valid||Number(task.progress)!==proof.correct||Boolean(task.done)!==proof.completed)return stop('historical-evidence-mismatch');
- return {eligible:true,originalSlotVersion:1,originalAssignmentSignature:JSON.stringify([resolved.href,resolved.slots]),originalCorrect:proof.correct,originalAttempts:proof.attempts,independentConcepts:proof.independentConcepts,remainingCredit:resolved.target-proof.correct,extraItems:5,complete:proof.completed,masteryAwarded:false};
+ return {eligible:true,originalSlotVersion:1,originalAssignmentSignature:JSON.stringify([resolved.href,resolved.slots]),originalCorrect:proof.correct,originalAttempts:proof.attempts,independentConcepts:proof.independentConcepts,remainingCredit:resolved.target-proof.correct,extraItems:recoveryClock.extras(date),complete:proof.completed,masteryAwarded:false};
 }

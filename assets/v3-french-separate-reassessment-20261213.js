@@ -1,8 +1,8 @@
 import * as recoveryClock from './recovery-policy.js';
 // A new, explicitly separate assessment, never evidence of an old answer.
 // No calls to Daily/Recovery writers or reward functions.
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a134202612300001';
-import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a134202612300001';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a137202612300001';
+import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a137202612300001';
 export const REASSESS_KEY='lux-french-separate-reassessment-v1';
 const topic='fr-y8-s01-quick-rules',clone=x=>JSON.parse(JSON.stringify(x));
 const fail=reason=>({ok:false,reason});
@@ -21,7 +21,7 @@ export function reassessmentQuestions({task,pool,bank}){
   seen.add(concept);ids.add(q.id);rows.push({question:clone(q),concept,year,extra});return true;
  };
  if(task?.id==='french-vocab'){
-  for(const [year,count,extra] of [[8,20,false],[9,10,false],[8,5,true]]){
+  for(const [year,count,extra] of [[8,20,false],[9,10,false]]){
    let n=0;for(const p of pool||[]){const q=p?.question;if(Number(p?.year)!==year||q?.id!==p.questionId||q?.topicId!==p.topicId||!renderableVocabRecoveryQuestion(q))continue;if(add(q,p.concept,year,extra)&&++n===count)break}
    if(n!==count)return [];
   }
@@ -36,8 +36,7 @@ export function reassessmentQuestions({task,pool,bank}){
    add(q,g.conceptId,8,rows.length>=10);
   }
   if(rows.length<10)return [];
-  const core=rows.slice(0,10),freshCount=rows.length;while(rows.length<15)rows.push({...clone(core[(rows.length-freshCount)%core.length]),extra:true});
-  rows.length=15;
+  rows.length=10;
  }else return [];
  return rows.map((r,i)=>({...r,slot:String(i+1)+':'+r.question.id}));
 }
@@ -46,15 +45,17 @@ const pins=rows=>rows.map(r=>[r.slot,r.question.id,r.concept,r.year,r.extra]);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function reassessmentState({scope,rows,storage,mark}){
  try{
-  if(!scope||rows.length!==scope.target+5||typeof mark!=='function')return fail('unavailable');
+  if(!scope||rows.length!==scope.target||typeof mark!=='function')return fail('unavailable');
   const data=read(storage),record=data[scope.key];
-  if(record&&(!same(record.signature,scope.signature)||!same(record.pins,pins(rows))||!Array.isArray(record.answers)||record.answers.length>rows.length))return fail('saved-plan-changed');
+  if(record&&(!same(record.signature,scope.signature)||!Array.isArray(record.pins)||![scope.target,scope.target+5].includes(record.pins.length)||!same(record.pins.slice(0,scope.target),pins(rows))||!Array.isArray(record.answers)||record.answers.length>record.pins.length))return fail('saved-plan-changed');
   const answers=record?.answers||[];
-  const marks=answers.map((a,i)=>{
+  // Old optional answers remain attached to their original pins, never to core credit.
+  if(answers.slice(scope.target).some((a,i)=>!a||record.pins[scope.target+i]?.[4]!==true||a.slot!==record.pins[scope.target+i][0]||typeof a.correct!=='boolean'||typeof a.answer!=='string'||!a.answer.trim()||a.answer.length>2000))return fail('saved-proof-unavailable');
+  const marks=answers.slice(0,scope.target).map((a,i)=>{
    if(a?.slot!==rows[i].slot||typeof a.answer!=='string'||!a.answer.trim()||a.answer.length>2000||typeof a.correct!=='boolean'||(rows[i].question.format==='mc_single'&&!rows[i].question.options.includes(a.answer))||a.correct!==mark(rows[i].question,a.answer,'french',{}).ok)throw Error('invalid saved answer');
    return a.correct;
   });
-  return {ok:true,answers,submitted:answers.length,correct:marks.slice(0,scope.target).filter(Boolean).length,extraSubmitted:Math.max(0,answers.length-scope.target),finished:answers.length>=scope.target+recoveryClock.extras(scope.key.slice(0,10)),passed:answers.length>=scope.target+recoveryClock.extras(scope.key.slice(0,10))&&marks.slice(0,scope.target).every(Boolean)};
+  return {ok:true,answers,submitted:Math.min(scope.target,answers.length),correct:marks.slice(0,scope.target).filter(Boolean).length,extraSubmitted:Math.max(0,answers.length-scope.target),finished:answers.length>=scope.target+recoveryClock.extras(scope.key.slice(0,10)),passed:answers.length>=scope.target+recoveryClock.extras(scope.key.slice(0,10))&&marks.slice(0,scope.target).every(Boolean)};
  }catch{return fail('saved-proof-unavailable')}
 }
 export function submitReassessment({scope,rows,storage,mark,slot,answer}){
@@ -63,7 +64,7 @@ export function submitReassessment({scope,rows,storage,mark,slot,answer}){
   const q=rows[current.submitted].question;if(q.format==='mc_single'&&!q.options.includes(answer))return fail('invalid-choice');
   const result=mark(q,answer,'french',{});if(typeof result?.ok!=='boolean')return fail('marking-failed');
   const data=read(storage),answers=[...current.answers,{slot,answer,correct:result.ok}];
-  const updated={...data,[scope.key]:{signature:scope.signature,pins:pins(rows),answers}};
+  const updated={...data,[scope.key]:{signature:scope.signature,pins:data[scope.key]?.pins??pins(rows),answers}};
   storage.setItem(REASSESS_KEY,JSON.stringify(updated));
   if(!same(read(storage)[scope.key],updated[scope.key]))return fail('save-not-verified');
   return {...reassessmentState({scope,rows,storage,mark}),feedback:result};

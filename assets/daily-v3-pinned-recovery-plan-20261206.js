@@ -1,20 +1,20 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
-import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=a134202612300001';
+import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=a137202612300001';
 import {extras as requiredExtras,inWindow} from './recovery-policy.js';
-import {mixedDailyTask,mixedDailyEvidence,mixedRecoveryScope,subjectDailyEntry} from './daily-subject-scope-20261230.js?runtime=a134202612300001';
+import {mixedDailyTask,mixedDailyEvidence,mixedRecoveryScope,subjectDailyEntry} from './daily-subject-scope-20261230.js?runtime=a137202612300001';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a134202612300001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a137202612300001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a134202612300001';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a134202612300001';
+import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a137202612300001';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a137202612300001';
 const MANIFEST={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
 const baseId=id=>String(id||'').split('@')[0];
 const stop=reason=>({eligible:false,reason,items:[]});
 const idsOf=t=>[...(t?.approvedQuestionIds||[]),...['latin','french'].flatMap(s=>t?.languageSplit?.[s]?.approvedQuestionIds||[])];
 const pinsOf=t=>[t?.approvedConceptByQuestion,...['latin','french'].map(s=>t?.languageSplit?.[s]?.approvedConceptByQuestion)].flatMap(m=>Object.values(m||{}));
-export const V3_RECOVERY_EXTRA_ITEMS=5;
+export const V3_RECOVERY_EXTRA_ITEMS=requiredExtras();
 // First submission on the original day remains untouched. A fresh concept
 // may replace a missing credit in the *separate* recovery allocation.
 // The five extra items are separate practice, not extra Daily credit.

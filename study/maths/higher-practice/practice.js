@@ -5,17 +5,17 @@ function revealDiagnostic(){try{globalThis.__luxMathsDailyRevealDiagnostic?.()}c
 const playerVersion={build:DIAG_BUILD,runtime:new URL(import.meta.url).searchParams.get('runtime')||'missing',group:'player'};
 trace('Player module evaluated; waiting for codec',{...playerVersion,status:'pending'});
 try{
-  if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a134202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
+  if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a137202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
   await globalThis.__luxPrimaryProgressCodec?.ready;
   trace('Player codec ready',{...playerVersion,status:'complete'});
 }catch(error){trace('Player codec rejected',{...playerVersion,status:'failed'},error);throw error}
 
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {recoveryHomeHref} from '/assets/recovery-home-route-20261230.js';
-import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {mergeMarkedEvidence, readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a134202612300001&mathsdiag=maths-ipad-20261228d';
-import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a134202612300001';
-if(new URL(import.meta.url).searchParams.get('runtime')!=='a134202612300001')
+import {rotationStart, assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?runtime=a137202612300001';
+import {mergeMarkedEvidence, readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a137202612300001&mathsdiag=maths-ipad-20261228d';
+import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a137202612300001';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='a137202612300001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
 
 function openPractice(reserved) {
@@ -96,7 +96,14 @@ function openPractice(reserved) {
 }
 
 const day = schoolDay();
-const plan = assignment(day);
+function savedRotation(date){
+ if(date<'2027-01-05')return;
+ const s=JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
+ const card=rows=>rows?.find(t=>t.id==='maths-daily'&&t.planDate===date);
+ return rotationStart(date,card(s?.dailyLog?.[date]?.tasks)||card(s?.daily));
+}
+const rotation=savedRotation(day);
+const plan = assignment(day,rotation);
 const params = new URLSearchParams(location.search);
 // Home adds a version parameter to study links. It does not select a practice mode.
 params.delete('v');
@@ -166,7 +173,7 @@ async function openDaily() {
     // Verified first marks are already durable; do not block each Next on
     // unrelated dated-history or checked-evidence reads. Every new answer
     // still checks its exact immutable ID before saving.
-    score=dailyScore([...confirmed.values()],day);
+    score=dailyScore([...confirmed.values()],day,rotation);
     trace('Daily dated evidence reconciled',{group:'daily load',status:'complete',ms:Math.round(clock()-started),rows:score.submitted});
     if (schoolDay()!==day) throw Error('A new day has started. Reopen Maths Daily.');
     active=cards.find(card => !score.choices.has(card.dataset.question));
@@ -265,14 +272,14 @@ async function openDaily() {
     let reminder;
     try {
       if(schoolDay()!==day)throw Error('This assignment is from a previous day. The saved choice was left in place.');
-      const answer=dailyAnswer(day,card.dataset.question,choice);
+      const answer=dailyAnswer(day,card.dataset.question,choice,new Date(),rotation);
       pendingChoice.at??=answer.at;
       answer.at=pendingChoice.at;
       reminder=setTimeout(()=>{if(busy){trace('Five-second slow-storage notice');progress.textContent='Storage is slow. Still checking your original choice; please keep this page open.'}},5000);
       trace('Insert and verify immutable first answer',{group:'save',status:'pending'});
       const first=await saveFirstMathsAnswer(answer,{recoverPending});
       trace('Verified first answer returned',{received:!!first});
-      const accepted=dailyScore([first],day).choices.has(card.dataset.question);
+      const accepted=dailyScore([first],day,rotation).choices.has(card.dataset.question);
       trace('Daily scoring evidence validation',{accepted});
       if (!accepted) throw Error('The saved answer could not be verified.');
       confirmed.set(first.attemptId,first);
@@ -323,8 +330,8 @@ async function renderReleasedMaths(date,ids,slotIds){
   if(usesRevisedBank(date)){
     const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
     installRevisedPractice();
-  }else if(usesWordPaperBank(date)){
-    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a134202612300001');
+  }else if(usesWordPaperBank(date,savedRotation(date))){
+    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a137202612300001');
     installWordPaperDaily(ids,slotIds?{recovery:true,slotIds}:undefined);
   }
 }
@@ -341,11 +348,11 @@ function setupDatedMathsPage(date,label,intro){
 }
 
 async function openMathsMistakeReview(date){
-  const {mathsMistakeReview}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a134202612300001');
+  const {mathsMistakeReview}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a137202612300001');
   setupDatedMathsPage(date,'Review Incorrect Answers','Maths practice for '+date+'. Practice attempts leave the saved first answers and score intact and earn no Recovery Credit or Daily XP.');
   const review=mathsMistakeReview({state:await loadMathsSnapshot(date),date,today:schoolDay()});
   if(!review)throw Error('No verified incorrect first answers are available for this review.');
-  await renderReleasedMaths(date,assignment(date).map(([id])=>id));
+  await renderReleasedMaths(date,assignment(date,savedRotation(date)).map(([id])=>id));
   const panel=document.getElementById('questions'),progress=document.getElementById('progress'),next=document.getElementById('next');
   const all=new Map([...panel.querySelectorAll('article')].map(card=>[card.dataset.question,card]));
   const queue=review.items.map(item=>{
@@ -398,8 +405,8 @@ async function openMathsMistakeReview(date){
 }
 
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory,mathsMistakeReview,mathsMistakeReviewHref}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a134202612300001');
-  const {saveFirstMathsRecoveryAnswer}=await import('/assets/durable-study-evidence-20261018.js?runtime=a134202612300001');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory,mathsMistakeReview,mathsMistakeReviewHref}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a137202612300001');
+  const {saveFirstMathsRecoveryAnswer}=await import('/assets/durable-study-evidence-20261018.js?runtime=a137202612300001');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.
@@ -434,7 +441,7 @@ async function openMathsRecovery(date){
   const extra=initial.record.extra.map(q=>({...q,purpose:'extra'}));
   const questions=[...assigned,...extra];
   const slot=q=>q.purpose+':'+(q.slotId||q.questionId);
-  const wordPapers=usesWordPaperBank(date);
+  const wordPapers=usesWordPaperBank(date,savedRotation(date));
   await renderReleasedMaths(date,questions.map(q=>q.questionId),questions.map(slot));
   const all=new Map([...panel.querySelectorAll('article')].map(card=>[wordPapers?card.dataset.recoverySlot:card.dataset.question,card]));
   const cardFor=q=>all.get(wordPapers?slot(q):q.questionId);
@@ -494,7 +501,7 @@ async function start() {
     await renderReleasedMaths(day,plan.map(([id])=>id));
     return openDaily();
   }
-  const score=dailyScore(await readMathsMarkedAnswers(day),day);
+  const score=dailyScore(await readMathsMarkedAnswers(day),day,rotation);
   const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
   installRevisedPractice();
   const reserved=new Set(plan.map(([id])=>id).filter(id=>!score.choices.has(id)).map(id=>id.split('-').slice(0,5).join('-')));
