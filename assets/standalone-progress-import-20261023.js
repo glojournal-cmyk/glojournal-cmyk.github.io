@@ -31,7 +31,7 @@ export function validatePlainBackup(raw){
   let payload;
   try{payload=JSON.parse(raw)}
   catch{throw Error("This file is not valid JSON. Nothing changed.");}
-  assertPlainBackupEnvelope(payload);
+  assertPlainBackupEnvelope(payload,"This file is not a valid standard Scholar Garden progress JSON.");
   if(typeof payload.state.xp!=="number" || !Number.isFinite(payload.state.xp))
     throw Error("This file is not a valid standard Scholar Garden progress JSON.");
   for(const [field] of PAIRS)
