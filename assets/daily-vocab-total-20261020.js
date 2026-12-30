@@ -1,4 +1,4 @@
-import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a131202612300001';
+import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a133202612300001';
 import {DAILY_ELIGIBILITY_VERSION, usesLanguageVocabulary, vocabularyIdentity} from './daily-eligibility-20261230.js';
 // Shared, evidence-based total for the two Year 7–8 Daily Vocabulary tasks.
 // Session scores must never replace this count. Each question ID earns daily
