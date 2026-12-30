@@ -1,9 +1,9 @@
 const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import * as recoveryClock from './recovery-policy.js';
-import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a139202612300001';
+import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a140202612300001';
 // Isolated Languages Standard 5+5 candidate; no production imports or state writes.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a139202612300001';
-import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a139202612300001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a140202612300001';
+import {buildApprovedDailySlots,validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a140202612300001';
 const subjects=['latin','french'],taskId='languages-standard';
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const entryFor=(s,id)=>V3_ACADEMIC_WHITELIST[s].find(e=>e.topicId===id&&e.year===8&&e.academicQA==='approved'&&e.taughtVerified===true&&e.concepts.every(g=>formats.has(g.format)));

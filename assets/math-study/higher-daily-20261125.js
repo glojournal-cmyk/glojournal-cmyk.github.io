@@ -159,7 +159,7 @@ const legacyRelease = 'higher-35-20261125';
 // Scheduled cutover: London calendar day, preserving prior dates. Release branch only until merged.
 export const activationDay = '2026-12-01';
 // Re-use only the fifteen previously issued five-topic papers. No bank flags change.
-export const EXPANDED_FIVE=true;
+export const EXPANDED_FIVE=false;
 const cycleDay='2027-01-05', cycleVersion='five-150-20270105';
 function revisedSet(day,start){
  if(start===legacyRelease)return [];

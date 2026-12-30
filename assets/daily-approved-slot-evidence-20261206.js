@@ -2,7 +2,7 @@ const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
 // Pure helpers for explicit, immutable Daily repetition allocations.
 // Not yet connected to the ordinary Daily planner, player or reward code.
 // Only the caller's trusted approved topic may supply questions.
-import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=a139202612300001';
+import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=a140202612300001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
 import {validPhysicsResponse} from './physics-stage9c.js';
 const valid=x=>typeof x==='string'&&x.length>0;
