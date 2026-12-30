@@ -1,0 +1,35 @@
+name: QA only - French recovery player on b5c64ea7
+on:
+  push:
+    branches: [qa/a141-french-acceptance-only-20261230]
+permissions:
+  contents: read
+jobs:
+  french-recovery-player:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b5c64ea78710a48657d39695f61a49e969c08a6e
+          persist-credentials: false
+      - name: Verify exact candidate checkout
+        run: test "$(git rev-parse HEAD)" = "b5c64ea78710a48657d39695f61a49e969c08a6e" && git rev-parse HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise the dated French quiz in an iPad viewport
+        env:
+          ENGINE: ${{ matrix.engine }}
+          NODE_PATH: ${{ runner.temp }}/recovery-browser/node_modules
+        run: |
+          npm install --prefix "$RUNNER_TEMP/recovery-browser" --no-save playwright
+          "$RUNNER_TEMP/recovery-browser/node_modules/.bin/playwright" install --with-deps "$ENGINE"
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/recovery-http.log" 2>&1 &
+          node tests/french-recovery-ipad-20261129.mjs "$ENGINE"
