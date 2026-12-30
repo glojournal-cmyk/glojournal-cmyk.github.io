@@ -1,9 +1,9 @@
-import {approvedPracticeRecoveryTopics} from './academic-registry.js?runtime=a133202612300001';
+import {approvedPracticeRecoveryTopics} from './academic-registry.js?runtime=a134202612300001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
-import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a133202612300001';
+import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a134202612300001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {loadReviewedScienceDailyQuestions} from './science-standard-b-runtime-20261206.js?runtime=a133202612300001';
-import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a133202612300001';
+import {loadReviewedScienceDailyQuestions} from './science-standard-b-runtime-20261206.js?runtime=a134202612300001';
+import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a134202612300001';
 import {MASTERY_DAILY_SUPPLEMENT} from './daily-mastery-published-supply-20261230.js';
 import {holds} from './academic-review-holds.js';
 

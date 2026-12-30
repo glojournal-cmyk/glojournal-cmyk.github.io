@@ -1,15 +1,15 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import * as recoveryClock from './recovery-policy.js';
 import {year8SupplyGroups} from './year8-question-supply-manifest-20261111.js';
-import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=a133202612300001';
-import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a133202612300001';
-import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a133202612300001';
-import {dailyVocabTotal,vocabularyEvidence} from './daily-vocab-total-20261020.js?runtime=a133202612300001';
+import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=a134202612300001';
+import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a134202612300001';
+import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a134202612300001';
+import {dailyVocabTotal,vocabularyEvidence} from './daily-vocab-total-20261020.js?runtime=a134202612300001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
 // stage transitions and replacement plans need separate policies.
-import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a133202612300001';
+import {validateApprovedDailySlots,scoreApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a134202612300001';
 const validDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&
  Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(today,date)=>validDay(today)&&validDay(date)?
@@ -319,25 +319,8 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
 // A Recovery candidate may finish the original FIRST-submission assessment
 // only, not rewrite an already submitted wrong answer or award XP/MP.
 export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,releaseId}={}){
- if(!recoveryClock.inWindow(today,date))return {eligible:false,reason:'outside-window',complete:false};
- const {firstChoices,...result}=verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseId});
- return result;
-}
-
-// Review is read-only. A dated mistake is still available after the credit window closes.
-export function incorrectMathsFirstAnswers({state={},date,today,releasedAssignment,releaseId}={}){
- if(!Number.isFinite(recoveryClock.opens(date))||!Number.isFinite(recoveryClock.opens(today))||date>=today)return null;
- const result=verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseId});
- if(!result.eligible||result.submitted-result.correct<2)return null;
- const items=releasedAssignment.flatMap(([questionId,key])=>{
-  const choice=result.firstChoices.get(questionId)?.choice;
-  return choice&&choice!==key?[{questionId,key,choice}]:[];
- });
- return {submitted:result.submitted,correct:result.correct,items};
-}
-
-function verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseId}){
  const stop=reason=>({eligible:false,reason,complete:false});
+ if(!recoveryClock.inWindow(today,date))return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id==='maths-daily').length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id==='maths-daily');
@@ -385,7 +368,6 @@ function verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseI
  const correct=[...combined].filter(([id,a])=>a.choice===keys.get(id)).length;
  return {eligible:true,reason:'released-maths-first-submission-only',originalSubmitted:original.size,
   originalCorrect,submitted,correct,remaining:10-combined.size,attemptFinished:submitted===10,
-  firstChoices:combined,
   originalQuestionIds:[...original.keys()],remainingQuestionIds:[...keys.keys()].filter(id=>!combined.has(id)&&!reserved.has(id)),
   blockedQuestionIds:[...keys.keys()].filter(id=>!original.has(id)&&reserved.has(id)),
   complete:submitted===10&&correct>=9,masteryAwarded:false};

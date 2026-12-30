@@ -1,9 +1,9 @@
-import {savePlan,projectCompletion} from '../recovery-core.js?runtime=a133202612300001';
+import {savePlan,projectCompletion} from '../recovery-core.js?runtime=a134202612300001';
 import * as recoveryClock from '../recovery-policy.js';
 // Recovery of the released Higher Maths rotation only. No held V3.1
 // source questions, grade changes, fresh Daily credits or reward awards.
 import {assignment,releaseForDay,schoolDay} from './higher-daily-20261125.js?v=word-papers-20261206';
-import {evaluateV3MathsRecovery,incorrectMathsFirstAnswers} from '../daily-v3-recovery-evidence-candidate.js?runtime=a133202612300001';
+import {evaluateV3MathsRecovery} from '../daily-v3-recovery-evidence-candidate.js?runtime=a134202612300001';
 export const MATHS_RECOVERY_KEY='lux-v3-maths-recovery-plans-v1';
 const fail=reason=>({eligible:false,reason,complete:false});
 const dateAt=(day,n)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -12,11 +12,6 @@ const age=(a,b)=>dayOk(a)&&dayOk(b)?(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T1
 const atDay=at=>typeof at==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(at)&&Number.isFinite(Date.parse(at))?schoolDay(new Date(at)):null;
 const proof=({state,date,today})=>evaluateV3MathsRecovery({state,date,today,releasedAssignment:assignment(date),releaseId:releaseForDay(date)});
 export const mathsRecoveryHref=date=>'/study/maths/higher-practice/?daily=1&recover='+encodeURIComponent(date)+'&v3recovery=1';
-export const mathsMistakeReviewHref=date=>'/study/maths/higher-practice/?review='+encodeURIComponent(date);
-export function mathsMistakeReview({state,date,today}){
- if(!dayOk(date))return null;
- return incorrectMathsFirstAnswers({state,date,today,releasedAssignment:assignment(date),releaseId:releaseForDay(date)});
-}
 function read(storage){
  try{const raw=storage.getItem(MATHS_RECOVERY_KEY),data=raw===null?{}:JSON.parse(raw);return data&&typeof data==='object'&&!Array.isArray(data)?data:null}catch{return null}
 }
@@ -73,25 +68,8 @@ function validate(record,input){
   return {eligible:true,record:copy(record)};
  }catch{return fail('invalid-saved-maths-plan')}
 }
-function freshPlanReadiness(input){
- const {state={},date}=input;
- const original=proof(input);
- if(!original.eligible)return original;
- if(original.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
- if(original.originalSubmitted===10||original.originalSubmitted-original.originalCorrect>1)
-  return {...original,eligible:false,reason:'original-first-attempt-cannot-pass'};
- if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date&&e.dailyTaskId==='maths-daily'))return fail('existing-recovery-requires-saved-plan');
- return original;
-}
-export function mathsRecoveryReadiness(input){
- const all=read(input.storage);
- if(!all)return fail('maths-plan-storage-unavailable');
- if(!Object.hasOwn(all,input.date))return freshPlanReadiness(input);
- const score=scoreMathsRecovery(input);
- return score.exhausted?{...score,eligible:false,reason:'original-first-attempt-cannot-pass'}:score;
-}
 export function prepareMathsRecovery(input={}){
- const {date,today,storage,now}=input;
+ const {state={},date,today,storage,now}=input;
  if(!recoveryClock.inWindow(today,date,now)||atDay(now)!==today)return fail('outside-window');
  const all=read(storage);if(!all)return fail('maths-plan-storage-unavailable');
  if(Object.hasOwn(all,date)){
@@ -100,7 +78,10 @@ export function prepareMathsRecovery(input={}){
   catch{return fail('maths-reservation-unavailable')}
   return checked;
  }
- const p=freshPlanReadiness(input);if(!p.eligible)return p;
+ const p=proof(input);if(!p.eligible)return p;
+ if(p.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
+ if(p.originalSubmitted===10||p.originalSubmitted-p.originalCorrect>1)return fail('original-first-attempt-cannot-pass');
+ if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date&&e.dailyTaskId==='maths-daily'))return fail('existing-recovery-requires-saved-plan');
  const record={version:1,date,createdOn:today,createdAt:now,releaseId:releaseForDay(date),assignment:assignment(date),
   originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra:[]};
  const checked=validate(record,input);if(!checked.eligible)return checked;
