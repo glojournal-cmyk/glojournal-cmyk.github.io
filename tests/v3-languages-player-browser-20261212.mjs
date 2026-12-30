@@ -54,7 +54,7 @@ try{
   const ready=async p=>p.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
   const stat=()=>page.evaluate(({day,taskId})=>{const s=window.__luxStore.getState();return {task:s.dailyLog?.[day]?.tasks?.find(t=>t.id===taskId),xp:s.xp,mp:s.mp,daily:s.daily.map(t=>[t.id,t.progress,t.done===true,t.target,t.href,t.assignedTopic,t.languageSplit?JSON.stringify(t.languageSplit):null,t.approvedSlots?JSON.stringify(t.approvedSlots):null]),marks:s.formalAttemptLog.filter(e=>e.dailyTaskId===taskId&&(e.day===day&&!e.recoveryFor||e.recoveryFor===day))}},{day,taskId});
   const answer=async(date,i)=>{
-   const item=page.locator('.lux-practice-view [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
+   const item=page.locator(date===day?'.lux-practice-view [data-slot-id]':'.pinned-recovery-readable [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
    const q=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),a=answers.get(q);
    assert.ok(a,'Actual bank answer missing '+q);await setup(page,date,i+1);
    if(a.format==='mc_single')await item.getByRole('button',{name:a.correct,exact:true}).tap();
@@ -102,24 +102,24 @@ try{
    const links=card.getByRole('link',{name:/^Continue .+ Recovery/});
    await links.first().waitFor({state:'visible',timeout:30000});
    const urls=await links.evaluateAll(items=>items.map(a=>a.getAttribute('href')));
-   assert.equal(urls.length,2);
+   assert.equal(urls.length,1);
    const before=(await stat()).daily;
    let i=0;
    for(const href of urls){
     await page.goto(new URL(href,origin).href,{waitUntil:'networkidle'});
-    while(i<8){
-     const item=page.locator('.lux-practice-view [data-slot-id]').first();
-     await page.waitForFunction(()=>document.querySelector('.lux-practice-view [data-slot-id]')||document.body.innerText.includes('Section finished.')||document.body.innerText.includes('Recovery completed'),{},{timeout:30000});
+    while(i<3){
+     const item=page.locator('.pinned-recovery-readable [data-slot-id]').first();
+     await page.waitForFunction(()=>document.querySelector('.pinned-recovery-readable [data-slot-id]')||document.body.innerText.includes('Section finished.')||document.body.innerText.includes('Recovery completed'),{},{timeout:30000});
      if(!await item.isVisible())break;
      await answer(next,i++);
-     await page.getByRole('button',{name:i===8?'View result':'Continue',exact:true}).tap();
+     await page.getByRole('button',{name:i===3?'View result':'Continue',exact:true}).tap();
     }
    }
-   assert.equal(i,8);
+   assert.equal(i,3);
    await page.close();page=await context.newPage();await setup(page,next,20);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
-   const final=await stat();assert.equal(final.task.progress,10);assert.equal(final.task.done,true);assert.equal(final.task.v3RecoveryOriginalCorrect,7);assert.equal(final.task.v3RecoveryExtraSubmitted,5);
+   const final=await stat();assert.equal(final.task.progress,10);assert.equal(final.task.done,true);assert.equal(final.task.v3RecoveryOriginalCorrect,7);assert.equal(final.task.v3RecoveryExtraSubmitted,0);
    assert.deepEqual(final.daily,before);assert.equal(final.xp,initial.xp);assert.equal(final.mp,initial.mp);
-   console.log('LANGUAGES_UI_RECOVERY_PASS',engine.name(),JSON.stringify({originalLatin:5,originalFrench:2,recoveredFrench:3,extras:5,reopened:true}));
+   console.log('LANGUAGES_UI_RECOVERY_PASS',engine.name(),JSON.stringify({originalLatin:5,originalFrench:2,recoveredFrench:3,extras:0,reopened:true}));
   }catch(err){console.error('LANGUAGES_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
@@ -139,18 +139,30 @@ try{
    const state=await page.evaluate(d=>{const s=window.__luxStore.getState();return {daily:s.daily,saved:s.dailyLog[d].tasks}},day);
    assert.equal(state.daily.reduce((n,t)=>n+t.target,0),175);
    const task=state.daily.find(t=>t.id===taskId),saved=state.saved.find(t=>t.id===taskId);
-   assert.equal(task.approvedLanguageSlotVersion,1,JSON.stringify(task));
-   assert.deepEqual(saved.languageSplit,task.languageSplit);
+   assert.equal(task.eligibilityVersion,1);
+   assert.deepEqual(saved.mixedDailySections,task.mixedDailySections);
    assert.equal(saved.href,task.href);
    assert.equal(task.progress,0);
-   for(const subject of ['latin','french']){
-    await page.goto(origin+task.href,{waitUntil:'networkidle'});
-    await page.getByRole('link',{name:'Continue '+(subject==='latin'?'Latin':'French'),exact:true}).tap();
+   assert.deepEqual(task.mixedDailySections.map(x=>[x.subject,x.target,x.slots.length]),[['latin',5,5],['french',5,5]]);
+   await page.goto(origin+task.href,{waitUntil:'networkidle'});
+   for(const section of task.mixedDailySections){
+    const {subject,slots}=section;
+    if(subject==='french')await page.getByRole('link',{name:'Continue French',exact:true}).tap();
     const first=page.locator('.lux-practice-view [data-slot-id]').first();
-    await first.waitFor({state:'visible',timeout:30000});
-    assert.equal(await first.getAttribute('data-slot-id'),task.languageSplit[subject].approvedSlots[0].slotId);
-    console.log('LANGUAGES_HOME_PASS',engine.name(),JSON.stringify({subject,topic:task.languageSplit[subject].topicId,target:5,generatedByHome:true}));
+    for(const slot of slots){
+     await first.waitFor({state:'visible',timeout:30000});
+     assert.equal(await first.getAttribute('data-slot-id'),slot.slotId);
+     assert.equal(await first.getAttribute('data-question-id'),slot.questionId);
+     const q=JSON.parse(fs.readFileSync(path.join(root,'content/topics',slot.topicId+'.json'),'utf8')).questions.find(q=>q.id===slot.questionId);
+     const value=q.answer.accepted[0];assert.ok(value);
+     if(q.format==='mc_single')await first.getByRole('button',{name:value,exact:true}).tap();
+     else{await first.locator('textarea').fill(value);await first.getByRole('button',{name:'Check answer',exact:true}).tap()}
+     await page.getByText('Well done!',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Continue',exact:true}).tap();
+    }
+    console.log('LANGUAGES_HOME_PASS',engine.name(),JSON.stringify({subject,target:5,generatedByHome:true}));
    }
+   await page.waitForFunction(id=>window.__luxStore.getState().daily.find(t=>t.id===id)?.done===true,taskId);
   }catch(err){console.error('LANGUAGES_HOME_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }

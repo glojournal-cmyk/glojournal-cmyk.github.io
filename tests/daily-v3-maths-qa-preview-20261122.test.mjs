@@ -44,7 +44,17 @@ test('Live Maths Daily page is fail-closed, never imports Scholar state or write
  assert.ok(js.includes('root.dataset.questionId=q.id'));
  assert.ok(js.includes('optionId===q.correctOptionId'));
  assert.doesNotMatch(js,/\blocalStorage\b|\bsessionStorage\b|\bindexedDB\b|__luxStore|bumpDaily|award\(/);
- assert.doesNotMatch(html,/__luxStore|bumpDaily|localStorage|indexedDB|MathJax|cdn\.jsdelivr/);
+ // The common archive guard compares Storage identity; it must not read or write a learner value here.
+ const withoutGuard=html.replace('o===localStorage&&','').replace('this===localStorage)','false)');
+ assert.match(html,/o===localStorage&&/);
+ assert.match(html,/this===localStorage\)return stop/);
+ const student=read('assets/math-study/daily-v31-student.js');
+ const entry=student.slice(student.indexOf('async function openStudentDaily()'),student.lastIndexOf('if(typeof document'));
+ assert.ok(entry.includes("params.has(key)"));
+ const deny=()=>{throw Error('Student data accessed from preview')};
+ const run=new Function('location','localStorage','URLSearchParams','V3_APPROVED','assignment',entry+';return openStudentDaily()');
+ return run({search:'?qa=1'},new Proxy({},{get:deny}),URLSearchParams,new Proxy({},{get:deny}),deny).then(()=>{
+ assert.doesNotMatch(withoutGuard,/__luxStore|bumpDaily|localStorage|indexedDB|MathJax|cdn\.jsdelivr/);});
 });
 
 test('upgraded intake rejects unpinned file bytes, even with forged approval metadata',async()=>{

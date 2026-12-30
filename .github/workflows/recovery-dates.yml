@@ -3,13 +3,13 @@ on:
   pull_request:
     paths: ['assets/quest-recovery-20261011.js', 'assets/recovery-*20261012.js', 'assets/daily-progress-save.js', 'assets/quiz-session-*', 'assets/study._subject.practise-*', 'tests/recovery-dates*', 'tests/recovery-all-tasks-browser.mjs', '.github/workflows/recovery-dates.yml']
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths: ['assets/quest-recovery-20261011.js', 'assets/recovery-*20261012.js', 'assets/daily-progress-save.js', 'assets/quiz-session-*', 'assets/study._subject.practise-*', 'tests/recovery-dates*', 'tests/recovery-all-tasks-browser.mjs', '.github/workflows/recovery-dates.yml']
 permissions:
   contents: read
 jobs:
   logic:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +18,7 @@ jobs:
       - run: node tests/phase1-redo-20261012.mjs
       - run: node tests/route-shell-qa.mjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

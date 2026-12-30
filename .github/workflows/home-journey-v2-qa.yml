@@ -14,7 +14,7 @@ on:
       - 'assets/home-continue-20261010.js'
       - '.github/workflows/home-journey-v2-qa.yml'
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths:
       - 'index.html'
       - 'assets/phase2-quest-map-20261010.*'
@@ -30,7 +30,7 @@ permissions:
   contents: read
 jobs:
   home-journey:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Syntax check display module

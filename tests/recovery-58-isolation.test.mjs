@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {academicUse,isolatedRecoveryBank,supportsRecovery} from '../assets/academic-registry.js';
 import {authorisedRecovery} from '../assets/isolated-recovery-58-20261220.js';
 const date='2026-12-15',today='2026-12-18';
-test('58 permission records stay isolated by host, fixture, date, and exact assignment',()=>{
+test('58 authorised records: exact rolling production scope and local fixture isolation',()=>{
  const ids=new Set();
  for(const {exact,items} of Object.values(authorisedRecovery)){
   const first=items[0];
@@ -17,7 +17,13 @@ test('58 permission records stay isolated by host, fixture, date, and exact assi
    const task={id,href,target,dailyV3:true,planDate:date,assignedTopic:first.topicId,assignedSubject:first.subject,assignedYear:first.year};
    globalThis.__scholarRecoveryAcceptance=fixture;
    globalThis.location={hostname:'glojournal-cmyk.github.io'};
-   assert.deepEqual(isolatedRecoveryBank(date,today,task),[]);
+   // c7423b2: release is constrained by the exact authorised assignment, not a host switch.
+   delete globalThis.__scholarRecoveryAcceptance;
+   assert.deepEqual(isolatedRecoveryBank(date,today,task).map(q=>q.id),items.map(q=>q.id));
+   for(const bad of [{href:href+'#changed'},{target:target+1},{assignedTopic:'unapproved'},{planDate:'2026-12-14'}])
+     assert.deepEqual(isolatedRecoveryBank(date,today,{...task,...bad}),[]);
+   assert.deepEqual(isolatedRecoveryBank(date,'2026-12-19',task),[]);
+   globalThis.__scholarRecoveryAcceptance=fixture;
    globalThis.location.hostname='127.0.0.1';
    const bank=isolatedRecoveryBank(date,today,task);
    assert.deepEqual(bank.map(q=>q.id),items.map(q=>q.id));

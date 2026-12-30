@@ -1,7 +1,7 @@
 name: Recovery Phase 2 QA
 on:
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths:
       - 'index.html'
       - '404.html'
@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   recovery:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

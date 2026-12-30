@@ -7,6 +7,7 @@ async function run(engine,subject){
  const log=console.log,concepts=new Set(),years=[]
  await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort())
  p.setDefaultTimeout(30000)
+ const version=()=>p.evaluate(sub=>window.__luxStore.getState().daily.find(t=>t.id===sub+"-vocab").eligibilityVersion,subject)
  const progress=()=>p.evaluate(sub=>{const s=window.__luxStore.getState(),t=s.daily.find(x=>x.id===sub+'-vocab');return [t.progress,t.done,s.formalAttemptLog?.length]},subject)
  try{
  log('start',b.version(),new Date())
@@ -35,7 +36,7 @@ async function run(engine,subject){
  await p.getByRole('button',{name:/^(Next question|Continue)$/i}).first().tap()
  await p.waitForFunction(id=>{const q=document.querySelector('.lux-practice-view [data-question-id]');return q&&q.dataset.questionId!==id},id)
  if(j===29){const following=await card.getAttribute('data-question-id');await p.reload({waitUntil:'networkidle'});await card.waitFor();assert.equal(await card.getAttribute('data-question-id'),following);assert.deepEqual(await progress(),[29,false,29])}
- }else{const done=p.getByRole('button',{name:/^(View result[s]?|Finish|Next question|Continue)$/i}).first();if(await done.isVisible())await done.tap();await p.waitForTimeout(1200);await p.goto(base,{waitUntil:'networkidle'});assert.deepEqual(await progress(),[30,true,30]);assert.equal(concepts.size,30);assert.equal(years.filter(y=>y===9).length,10);log('DAILY_30_PASS',n)}
+ }else{const done=p.getByRole('button',{name:/^(View result[s]?|Finish|Next question|Continue)$/i}).first();if(await done.isVisible())await done.tap();await p.waitForTimeout(1200);await p.goto(base,{waitUntil:'networkidle'});assert.deepEqual(await progress(),[30,true,30]);assert.equal(concepts.size,30);if(await version()===1){assert.equal(new Set([...concepts].map(x=>x.replace(/-y[789]-vocab-/,'-vocab-'))).size,30);assert.equal(years.length,30)}else assert.equal(years.filter(y=>y===9).length,10);log('DAILY_30_PASS',n)}
  }
  }finally{await b.close()}
 }

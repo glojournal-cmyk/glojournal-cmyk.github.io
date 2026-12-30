@@ -21,7 +21,7 @@ test('exact independent full legacy Daily mastery marks can validate existing cr
   const original=JSON.stringify(input.state);const proof=evaluateV3PracticeRecovery(input);
   assert.equal(proof.eligible,true);assert.equal(proof.originalDailyEvidence,true);assert.equal(proof.originalCorrect,input.task.progress);assert.equal(proof.recoveryCorrect,0);
   const plan=planV3PracticeRecovery(input);assert.equal(plan.eligible,true,plan.reason);
-  assert.equal(plan.remainingCredit,20-input.task.progress);assert.equal(plan.items.length,25-input.task.progress);
+  assert.equal(plan.remainingCredit,20-input.task.progress);assert.equal(plan.items.length,20-input.task.progress);
   assert.ok(plan.items.every(q=>input.approvedIds.has(q.questionId)));
   assert.equal(JSON.stringify(input.state),original);
  }
@@ -48,6 +48,6 @@ test('full legacy review receipt from the Daily source recognises only exact sav
  const formalAttemptLog=ids.map((questionId,i)=>({attemptId:'test-review-'+i,day:date,at:date+'T10:'+String(i).padStart(2,'0')+':00Z',dailyTaskId:taskId,subject,topicId,questionId,year:8,mode:'weak',formal:true,repair:false,correct:i<8}));
  const state={daily:[],dailyLog:{[date]:{date,tasks:[task]}},formalAttemptLog},input={date,today,taskId,approvedTopics,state};
  const original=JSON.stringify(state);const proof=evaluateV3PracticeRecovery(input);assert.equal(proof.originalCorrect,8);assert.equal(proof.originalDailyEvidence,true);
- const plan=planV3PracticeRecovery(input);assert.equal(plan.eligible,true,plan.reason);assert.equal(plan.remainingCredit,2);assert.equal(plan.items.length,7);assert.ok(plan.items.every(q=>approvedIds.has(q.questionId)));assert.equal(JSON.stringify(state),original);
+ const plan=planV3PracticeRecovery(input);assert.equal(plan.eligible,true,plan.reason);assert.equal(plan.remainingCredit,2);assert.equal(plan.items.length,2);assert.ok(plan.items.every(q=>approvedIds.has(q.questionId)));assert.equal(JSON.stringify(state),original);
  for(const bad of [formalAttemptLog.slice(0,9),formalAttemptLog.map((e,i)=>i?e:{...e,questionId:'unknown'}),formalAttemptLog.map((e,i)=>i?e:{...e,assisted:true}),formalAttemptLog.map((e,i)=>i?e:{...e,attemptId:formalAttemptLog[1].attemptId}),formalAttemptLog.map((e,i)=>i?e:{...e,day:today}),formalAttemptLog.map((e,i)=>i?e:{...e,correct:false})])assert.equal(evaluateV3PracticeRecovery({...input,state:{...state,formalAttemptLog:bad}}).eligible,false);
 });

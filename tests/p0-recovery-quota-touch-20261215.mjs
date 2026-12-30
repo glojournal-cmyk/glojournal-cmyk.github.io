@@ -134,12 +134,12 @@ try{
       console.log('RECOVERY_QUOTA_TOUCH_PASS '+engine.name()+' '+JSON.stringify(proof));
     }
     const items=await page.evaluate(({date,id})=>JSON.parse(localStorage.getItem('lux-v3-practice-recovery-plans-v1')||'{}')[date+'|'+id].allocation.items,{date,id:task.id});
-    assert.equal(items.length,task.target-task.progress+5);
+    assert.equal(items.length,task.target-task.progress);
     const bank=JSON.parse(fs.readFileSync(path.join(root,'content/topics',task.assignedTopic+'.json'),'utf8'));
     const questions=new Map(bank.questions.map(q=>[q.id,q]));
     await reopen(route);
     for(let i=0;i<items.length;i++){
-     const q=items[i],source=questions.get(q.questionId),card=page.locator('.lux-practice-view [data-question-id]').first();
+     const q=items[i],source=questions.get(q.questionId),card=page.locator('.pinned-recovery-readable [data-question-id]').first();
      await card.waitFor({state:'visible',timeout:45000});assert.equal(await card.getAttribute('data-question-id'),q.questionId);
      const answer=source?.answer?.accepted?.[0];assert.ok(answer);
      if(source.format==='mc_single')await card.getByRole('button',{name:answer,exact:true}).tap();
@@ -152,7 +152,7 @@ try{
     await reopen();
     await page.waitForFunction(({date,id})=>window.__luxStore.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===id)?.v3RecoveryCompleted===true,{date,id:task.id},{timeout:45000});
     const result=await snapshot(page),finished=result.row.tasks.find(t=>t.id===task.id);
-    assert.equal(finished.progress,task.target);assert.equal(finished.v3RecoveryExtraSubmitted,5);assert.deepEqual(result.daily,baseline.daily);assert.equal(result.xp,baseline.xp);assert.equal(result.mp,baseline.mp);
+    assert.equal(finished.progress,task.target);assert.equal(finished.v3RecoveryExtraSubmitted,0);assert.deepEqual(result.daily,baseline.daily);assert.equal(result.xp,baseline.xp);assert.equal(result.mp,baseline.mp);
     console.log('HISTORICAL_SCREENSHOT_RECOVERY_PASS',JSON.stringify({id:task.id,topic:task.assignedTopic,original:task.progress,submitted:items.length,credited:finished.progress,reopened:true}));
    }
    assert.deepEqual(errors,[]);

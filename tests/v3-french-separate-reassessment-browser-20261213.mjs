@@ -74,7 +74,7 @@ try{
    const key='lux-french-separate-reassessment-v1';
    const ledger=()=>page.evaluate(()=>['lux-v3-practice-recovery-plans-v1','lux-v3-vocab-recovery-plans-v1'].map(k=>localStorage.getItem(k)));
    const beforePlans=await ledger();
-   for(const [id,title,count] of [['weakness-review','Quick Rules evidence hold fixture',15],['french-vocab','French vocab evidence hold fixture',35]]){
+   for(const [id,title,count] of [['weakness-review','Quick Rules evidence hold fixture',10],['french-vocab','French vocab evidence hold fixture',30]]){
     const source=await page.evaluate(async({date,id})=>{
       const {reassessmentQuestions}=await import('/assets/v3-french-separate-reassessment-20261213.js');
       const task=window.__luxStore.getState().dailyLog[date].tasks.find(t=>t.id===id);

@@ -144,11 +144,11 @@ async function checkPinnedV3Recovery(browser,engine){
    return checked.record.allocation.items.map(q=>q.questionId);
   },{date,today,taskId});
   const fixture={href,ids};
-  assert.equal(fixture.ids.length,15);
+  assert.equal(fixture.ids.length,10);
   const raw=JSON.parse(fs.readFileSync(path.join(root,"content/topics/"+topic+".json"),"utf8")).questions;
   const bank=new Map(raw.map(q=>[q.id,q]));
   await page.goto(origin+fixture.href,{waitUntil:"networkidle"});
-  const question=()=>page.locator(".lux-practice-view [data-question-id]");
+  const question=()=>page.locator(".pinned-recovery-readable [data-question-id]");
   await question().waitFor({state:"visible",timeout:60000});
   const baseline=await page.evaluate(()=>{
    const st=window.__luxStore.getState();return {daily:st.daily.map(t=>[t.id,t.progress,t.done,t.assignedTopic]),xp:st.xp,mp:st.mp};
@@ -162,7 +162,7 @@ async function checkPinnedV3Recovery(browser,engine){
     if(q.stimulus?.image){
      const image=question().locator('img');
      assert.equal(await image.getAttribute('src'),q.stimulus.image);
-     await page.waitForFunction(()=>{const img=document.querySelector('.lux-practice-view [data-question-id] img');return img?.complete&&img.naturalWidth>0;});
+     await page.waitForFunction(()=>{const img=document.querySelector('.pinned-recovery-readable [data-question-id] img');return img?.complete&&img.naturalWidth>0;});
      console.log("RECOVERY_APPROVED_DIAGRAM_PASS",engine.name(),id);
     }
     await page.getByLabel("Your answer",{exact:true}).fill(q.answer.accepted[0]);
@@ -177,12 +177,12 @@ async function checkPinnedV3Recovery(browser,engine){
     return {task:s.dailyLog[date].tasks.find(t=>t.id===taskId),count:s.formalAttemptLog.filter(e=>e.recoveryFor===date&&e.dailyTaskId===taskId).length};
    },{date,taskId});
    assert.equal(credit.count,i+1,"exactly one saved formal answer per item");
-   assert.equal(credit.task.done,i===14,"all five extra submissions required before original-date completion");
+   assert.equal(credit.task.done,i===fixture.ids.length-1,"all missing answers required before original-date completion");
    if(i===4){
     await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
     await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
     await page.goto(origin+fixture.href,{waitUntil:"networkidle"});
-   }else await page.getByRole("button",{name:i===14?"View result":"Continue",exact:true}).click();
+   }else await page.getByRole("button",{name:i===fixture.ids.length-1?"View result":"Continue",exact:true}).click();
   }
   await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
   await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
@@ -190,15 +190,15 @@ async function checkPinnedV3Recovery(browser,engine){
   await page.goto(origin+fixture.href,{waitUntil:"networkidle"});
   await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
   const after=await page.evaluate(async({date,taskId})=>{
-   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
    const archived=await readMarkedAnswers(),st=window.__luxStore.getState();
    return {daily:st.daily.map(t=>[t.id,t.progress,t.done,t.assignedTopic]),xp:st.xp,mp:st.mp,
     task:st.dailyLog[date].tasks.find(t=>t.id===taskId),ids:archived.filter(e=>e.recoveryFor===date&&e.dailyTaskId===taskId).map(e=>e.questionId)};
   },{date,taskId});
   assert.deepEqual({daily:after.daily,xp:after.xp,mp:after.mp},baseline,"no current Daily or reward changes");
   assert.equal(after.task.done,true);assert.equal(after.task.progress,10);
-  assert.equal(after.task.v3RecoveryExtraSubmitted,5);
-  assert.equal(after.ids.length,15);assert.equal(new Set(after.ids).size,15);
+  assert.equal(after.task.v3RecoveryExtraSubmitted,0);
+  assert.equal(after.ids.length,10);assert.equal(new Set(after.ids).size,10);
   assert.deepEqual(errors,[],"no uncaught browser errors");
   console.log("V3_PINNED_RECOVERY_ROUTE_PASS "+engine.name()+" actual marking, atomic journal, reopen, original date only");
  }finally{await context.close()}
@@ -236,7 +236,7 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
   await card.getByRole("button",{name:"Prepare or continue "+subject+" vocabulary Recovery",exact:true}).click();
   await page.waitForURL(url=>url.searchParams.get("v3recovery")==="1"&&url.searchParams.get("task")===taskId,{timeout:60000});
   const href=await page.evaluate(()=>location.pathname+location.search);
-  const question=()=>page.locator(".lux-practice-view [data-question-id]");
+  const question=()=>page.locator(".pinned-recovery-readable [data-question-id]");
   try{await question().waitFor({state:"visible",timeout:60000})}
   catch(error){
    console.error("V3_VOCAB_FIRST_QUESTION_FAILURE",subject,engine.name(),page.url(),await page.locator("body").innerText(),errors);
@@ -247,7 +247,7 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
    const plan=JSON.parse(localStorage.getItem("lux-v3-vocab-recovery-plans-v1"))[date+"|"+subject];
    return {items:plan.items,daily:state.daily.map(t=>[t.id,t.progress,t.done]),todayVocab:state.dailyVocabByDay?.[state.today]||null,xp:state.xp,mp:state.mp};
   },{date,subject});
-  assert.equal(initial.items.length,17);
+  assert.equal(initial.items.length,12);
   assert.equal(initial.items.filter(q=>q.year===8&&q.purpose==="missing-credit").length,5);
   assert.equal(initial.items.filter(q=>q.year===9&&q.purpose==="missing-credit").length,7);
   for(let i=0;i<initial.items.length;i++){
@@ -261,14 +261,14 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
     await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
     await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));
     await page.goto(origin+href,{waitUntil:"networkidle"});
-   }else await page.getByRole("button",{name:i===16?"View result":"Continue",exact:true}).click();
+   }else await page.getByRole("button",{name:i===initial.items.length-1?"View result":"Continue",exact:true}).click();
   }
   await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
   await page.close();page=await context.newPage();page.on("pageerror",e=>errors.push(e.message));
   await page.clock.setFixedTime(new Date(today+"T12:00:00Z"));await page.goto(origin+href,{waitUntil:"networkidle"});
   await page.getByText("Recovery completed · credited to "+date,{exact:true}).waitFor({state:"visible",timeout:30000});
   const after=await page.evaluate(async({date,taskId})=>{
-   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
    const state=window.__luxStore.getState(),journal=await readMarkedAnswers();
    return {daily:state.daily.map(t=>[t.id,t.progress,t.done]),todayVocab:state.dailyVocabByDay?.[state.today]||null,xp:state.xp,mp:state.mp,
     task:state.dailyLog[date].tasks.find(t=>t.id===taskId),marks:journal.filter(e=>e.recoveryFor===date&&e.dailyTaskId===taskId)};
@@ -276,11 +276,11 @@ async function checkV3VocabularyRecovery(browser,engine,subject){
   assert.deepEqual({daily:after.daily,todayVocab:after.todayVocab,xp:after.xp,mp:after.mp},
     {daily:initial.daily,todayVocab:initial.todayVocab,xp:initial.xp,mp:initial.mp});
   assert.equal(after.task.done,true);assert.equal(after.task.progress,30);assert.equal(after.task.v3RecoveryOlder,20);
-  assert.equal(after.task.v3RecoveryNewer,10);assert.equal(after.task.v3RecoveryExtraSubmitted,5);
-  assert.equal(after.marks.length,17);assert.equal(new Set(after.marks.map(e=>e.vocabConcept)).size,17);
+  assert.equal(after.task.v3RecoveryNewer,10);assert.equal(after.task.v3RecoveryExtraSubmitted,0);
+  assert.equal(after.marks.length,12);assert.equal(new Set(after.marks.map(e=>e.vocabConcept)).size,12);
   assert.ok(after.marks.every(e=>!e.dailyVocab&&e.formal===true&&e.correct===true));
   assert.deepEqual(errors,[]);
-  console.log("V3_VOCAB_RECOVERY_ROUTE_PASS "+engine.name()+" "+subject+" real pool "+fixture.older+"/"+fixture.newer+" and reopen, 20+10+5, original date only");
+  console.log("V3_VOCAB_RECOVERY_ROUTE_PASS "+engine.name()+" "+subject+" real pool "+fixture.older+"/"+fixture.newer+" and reopen, 20+10 without extras, original date only");
  }finally{await context.close()}
 }
 
@@ -302,7 +302,7 @@ async function checkPortableRecoveryBackup(browser,engine){
   const exported=await from.evaluate(async({date,today})=>{
    const {releasedMathsTask}=await import("/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206");
    const {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryAnswer}=await import("/assets/math-study/higher-recovery-20261206.js");
-   const {saveFirstMathsRecoveryAnswer}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
+   const {saveFirstMathsRecoveryAnswer}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
    const {prepareLatest30DayExport}=await import("/assets/latest-30-day-export-20261023.js?v=1");
    const store=window.__luxStore,live=store.getState(),task=releasedMathsTask(date,[]);
    store.setState({dailyLog:{...live.dailyLog,[date]:{date,tasks:[task],done:0,total:1,complete:false}}});
@@ -329,7 +329,7 @@ async function checkPortableRecoveryBackup(browser,engine){
   // navigation before inspecting evidence or forcing a second reload.
   await Promise.all([to.waitForNavigation({waitUntil:"load",timeout:60000}),to.evaluate(()=>document.getElementById("daily-restore-apply").click())]);
   await to.waitForFunction(async({date,attemptId})=>{
-   const {readProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const {readProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
    return window.__luxAppReady===true&&!!window.__luxStore?.getState().dailyLog?.[date]&&
     (await readProtectedFirstAnswers()).some(e=>e.attemptId===attemptId&&e.correct===false);
   },{date,attemptId:exported.mark.attemptId},{timeout:60000});
@@ -338,7 +338,7 @@ async function checkPortableRecoveryBackup(browser,engine){
   await to.close();
   const reopened=await open(target);
   const restored=await reopened.evaluate(async({date,today,mark})=>{
-   const {readProtectedFirstAnswers,restoreProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?v=20261026-journal-fallback3");
+   const {readProtectedFirstAnswers,restoreProtectedFirstAnswers}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
    const {scoreMathsRecovery}=await import("/assets/math-study/higher-recovery-20261206.js");
    const rows=await readProtectedFirstAnswers(),state=window.__luxStore.getState();
    const score=scoreMathsRecovery({state,date,today,storage:localStorage});
@@ -393,7 +393,7 @@ async function checkV3MathsRecovery(browser,engine){
   catch(error){console.error("V3_MATHS_FIRST_QUESTION_FAILURE",engine.name(),page.url(),await page.locator("body").innerText(),errors);throw error}
   const plan=await page.evaluate(date=>JSON.parse(localStorage.getItem("lux-v3-maths-recovery-plans-v1"))[date],date);
   const items=[...initial.keys.slice(5).map(([questionId,key])=>({questionId,key})),...plan.extra];
-  assert.equal(items.length,10);assert.equal(plan.extra.length,5);
+  assert.equal(items.length,5);assert.equal(plan.extra.length,0);
   for(let i=0;i<items.length;i++){
    const q=items[i];await card().waitFor({state:"visible",timeout:30000});
    assert.equal(await card().getAttribute("data-question"),q.questionId);
@@ -421,7 +421,7 @@ async function checkV3MathsRecovery(browser,engine){
     },date,{timeout:60000});
    }catch(error){
     console.error("V3_MATHS_HOME_RECONCILIATION_FAILURE",engine.name(),await page.evaluate(async({date,today})=>{
-     const {readMarkedAnswers,mergeMarkedEvidence}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
+     const {readMarkedAnswers,mergeMarkedEvidence}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
      const {scoreMathsRecovery}=await import("/assets/math-study/higher-recovery-20261206.js");
      const state=window.__luxStore?.getState()||{},archive=await readMarkedAnswers();
      const merged=mergeMarkedEvidence(state.formalAttemptLog,archive);
@@ -434,16 +434,16 @@ async function checkV3MathsRecovery(browser,engine){
    }
   const after=await page.evaluate(async date=>{
    const store=window.__luxStore;
-   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?maths=20261125");
+   const {readMarkedAnswers}=await import("/assets/durable-study-evidence-20261018.js?runtime="+window.__luxPrimaryProgressCodec.release);
    const state=store.getState(),journal=await readMarkedAnswers();
    return {daily:state.daily.map(t=>[t.id,t.progress,t.done===true]),xp:state.xp,mp:state.mp,
     task:state.dailyLog[date].tasks.find(t=>t.id==="maths-daily"),marks:journal.filter(e=>e.recoveryFor===date&&e.dailyTaskId==="maths-daily")};
   },date);
   assert.deepEqual({daily:after.daily,xp:after.xp,mp:after.mp},{daily:initial.daily,xp:initial.xp,mp:initial.mp});
-  assert.equal(after.task.done,true);assert.equal(after.task.v3RecoveryMathsCorrect,9);assert.equal(after.task.v3RecoveryExtraSubmitted,5);
-  assert.equal(after.marks.length,10);assert.equal(new Set(after.marks.map(e=>e.attemptId)).size,10);
+  assert.equal(after.task.done,true);assert.equal(after.task.v3RecoveryMathsCorrect,9);assert.equal(after.task.v3RecoveryExtraSubmitted,0);
+  assert.equal(after.marks.length,5);assert.equal(new Set(after.marks.map(e=>e.attemptId)).size,5);
   assert.deepEqual(errors,[]);
-  console.log("V3_MATHS_RECOVERY_ROUTE_PASS "+engine.name()+" released A-F first answers, worked solution, reopen and 9/10 plus 5");
+  console.log("V3_MATHS_RECOVERY_ROUTE_PASS "+engine.name()+" released A-F first answers, worked solution, reopen and 9/10 without extras");
  }finally{await context.close()}
 }
 

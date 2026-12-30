@@ -39,7 +39,9 @@ for(const file of html){
   if(r!=="emergency-backup.html"&&r!=="content/practice-guides/french-future-tense.html"&&(!src.includes('name="viewport"')||!src.includes("viewport-fit=cover"))) failures.push({type:"mobile-viewport",file:r});
   if(r==="scholar-marking-v8/index.html" && !src.includes('type="module" src="app.mjs"')) failures.push({type:"standalone-v8-app-entry",file:r});
   if(r==="progress-recovery.html" && (!src.includes("full-checkpoint-restore-20261206.js") || src.includes("/assets/index-BLVOhKhN.js"))) failures.push({type:"standalone-protected-recovery-entry",file:r});
-  if(!standaloneShells.has(r)){
+  if(r==='study/physics/thermal/index.html'){
+    if(!src.includes('type="module" src="/assets/physics-stage9c-study.js"')||src.includes('/assets/index-BLVOhKhN.js')) failures.push({type:"thermal-module",file:r});
+  }else if(!standaloneShells.has(r)){
     if(!src.includes(`/assets/index-BLVOhKhN.js?v=${runtimeVersion}`)) failures.push({type:"main-runtime-version",file:r});
   }
 }

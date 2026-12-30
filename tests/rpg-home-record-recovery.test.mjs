@@ -3,27 +3,27 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {dailyHistorySummary,CORE_DAILY_TASK_IDS} from '../assets/daily-history-display-20261030.js';
+import {dailyHistoryRecord,dailyHistorySummary,CORE_DAILY_TASK_IDS} from '../assets/daily-history-display-20261030.js';
 
 const code=fs.readFileSync(new URL('../assets/home-rpg-live-20261019.js',import.meta.url),'utf8');
-const start=code.indexOf('  const todayStatus =');
-const end=code.indexOf('  function nativePanel(',start);
+const start=code.indexOf('  let historyCache;');
+const end=code.indexOf('  function closeGardenModal(',start);
 assert.ok(start>0 && end>start,'record helpers must be present in the actual RPG UI');
 const scope=vm.createContext({
-  dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-19T12:00:00Z')} },
+  dailyHistoryRecord,dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-19T12:00:00Z')} },
   number:v=>Math.max(0,Number(v)||0),
-  dayBefore:n=>['2026-10-19','2026-10-18','2026-10-17'][n]||''
+  dayBefore:n=>['2026-10-19','2026-10-18','2026-10-17','2026-10-16'][n]||''
 });
-vm.runInContext(code.slice(start,end)+'\n globalThis.q={todayStatus,recoveryCount};',scope);
+vm.runInContext(code.slice(start,end)+'\n const localDay=()=>dayBefore(0); const todayStatus=(s,d)=>recentHistory(s).find(x=>x.date===d).status;globalThis.q={todayStatus,recoveryCount};',scope);
 const {todayStatus,recoveryCount}=scope.q;
 // The modern iPad fixture is 29 October, while the older recovery fixtures
 // above intentionally exercise the 17/18 October legacy plan.
 const modernScope=vm.createContext({
-  dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-30T12:00:00Z')} },
+  dailyHistoryRecord,dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-30T12:00:00Z')} },
   number:v=>Math.max(0,Number(v)||0),
   dayBefore:n=>['2026-10-30','2026-10-29','2026-10-28'][n]||''
 });
-vm.runInContext(code.slice(start,end)+'\n globalThis.q={todayStatus,recoveryCount};',modernScope);
+vm.runInContext(code.slice(start,end)+'\n const localDay=()=>dayBefore(0); const todayStatus=(s,d)=>recentHistory(s).find(x=>x.date===d).status;globalThis.q={todayStatus,recoveryCount};',modernScope);
 const {todayStatus:modernTodayStatus,recoveryCount:modernRecoveryCount}=modernScope.q;
 
 // Minimal anonymised fixture based on the user's 18 Oct backup:
@@ -46,7 +46,7 @@ test('older 7/10 incomplete day remains partial, not converted to complete',()=>
 test('historical 10/10 stays done and a 9/10 day stays partial',()=>{
   assert.equal(todayStatus(state,'2026-10-17'),'done');
   assert.equal(todayStatus(state,'2026-10-18'),'partial');
-  assert.equal(todayStatus(state,'2026-10-19'),'');
+  assert.equal(todayStatus(state,'2026-10-19'),'no-record');
 });
 test('Recovery badge is informational; 72h engine remains authoritative',()=>{
   assert.equal(recoveryCount(state),2);

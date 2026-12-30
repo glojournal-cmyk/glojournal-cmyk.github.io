@@ -55,7 +55,7 @@ function navigation(storage){
  vm.runInContext(file('assets/journey-navigation-20261004.js'),ctx,{timeout:4000});
  return ctx.LuxJourney;
 }
-function backupHarness(initial,live){
+async function backupHarness(initial,live){
  const source=file('assets/daily-progress-save.js'),i=source.indexOf('const SNAPSHOT_KEY'),j=source.indexOf('store.subscribe(',i);
  const a=source.indexOf('function summary('),b=source.indexOf('function savedCopy(',a);
  assert.ok(i>=0&&j>i&&a>=0&&b>a);
@@ -68,8 +68,7 @@ function backupHarness(initial,live){
   document:{getElementById:()=>({set textContent(x){statuses.push(x)}})},Date,JSON,
   setTimeout:()=>{},window:{}});
  // Mirror the real imported production guard, rather than bypassing it.
- vm.runInContext(file('assets/full-progress-backup-guard-20261023.js')
-   .replace(/\bexport /g,'')+'\nthis.assertFullProgressBackup=assertFullProgressBackup;',ctx,{timeout:4000});
+ Object.assign(ctx,await import('../assets/full-progress-backup-guard-20261023.js'));
  // Inject verified fresh Export in the isolated harness. The real 30-day
  // journal builder has dedicated tests; this harness verifies quota/backup
  // scheduling and must not attempt browser IndexedDB inside Node vm.
@@ -159,7 +158,7 @@ test('Continue skips completed and expired daily drafts',()=>{
 test('partial legacy Daily snapshot cannot replace a full automatic recovery copy',async()=>{
  const complete=JSON.parse(snapshot(fullState(2,YESTERDAY)));
  const partial={...state(1,TODAY),exportProgress(){return payload(this)}};
- const h=backupHarness({'lux-progress-auto-v1':complete},partial);
+ const h=await backupHarness({'lux-progress-auto-v1':complete},partial);
  await h.save();
  assert.deepEqual(h.copies.get('lux-progress-auto-v1'),complete);
  assert.ok(h.statuses.some(message=>/Incomplete export/.test(message)),
@@ -167,7 +166,7 @@ test('partial legacy Daily snapshot cannot replace a full automatic recovery cop
 });
 test('auto backup deduplicates unchanged progress and protects stronger same-day state',async()=>{
  const live={...fullState(1),exportProgress(){return payload(this)}};
- const h=backupHarness({},live);
+ const h=await backupHarness({},live);
  await h.save();
  const first=h.copies.get('lux-progress-auto-v1');
  assert.equal(first.day,TODAY);
@@ -180,7 +179,7 @@ test('auto backup deduplicates unchanged progress and protects stronger same-day
 test('auto backup preserves a prior-day restore point in IndexedDB vault',async()=>{
  const old=JSON.parse(snapshot(fullState(2,YESTERDAY)));
  const live={...fullState(1,TODAY),exportProgress(){return payload(this)}};
- const h=backupHarness({'lux-progress-auto-v1':old},live);
+ const h=await backupHarness({'lux-progress-auto-v1':old},live);
  await h.save();
  assert.equal(h.copies.get('lux-progress-auto-v1').day,TODAY,'AutoSave statuses: '+JSON.stringify(h.statuses));
  assert.deepEqual(h.copies.get('lux-progress-auto-v1-previous'),old);
@@ -252,7 +251,7 @@ test('linked progress restore is atomic when one secondary save fails',async()=>
  // async importer waits for the durable read-back before reporting success.
  let finishDurable;
  ctx.recoverProgressStorage=()=>new Promise(resolve=>{finishDurable=resolve;});
- const code=source.slice(i,j).replace('const {recoverProgressStorage} = await import("./backup-vault-20261011.js");','const recoverProgressStorage = globalThis.recoverProgressStorage;');
+ const code=source.slice(i,j).replace(/const \{recoverProgressStorage\} = await import\("\.\/backup-vault-20261011\.js\?runtime=[a-f0-9]{16}"\);/,'const recoverProgressStorage = globalThis.recoverProgressStorage;');
  vm.runInContext(code+'\nthis.importTest=patchedImportProgress',ctx,{timeout:4000});
  const backup=JSON.stringify({
   app:'lux-scholar-garden',version:10,state:state(2),

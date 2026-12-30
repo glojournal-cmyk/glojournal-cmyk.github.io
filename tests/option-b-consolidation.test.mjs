@@ -28,8 +28,8 @@ test('The 27/29 December preview and locked allocation allow separate approved p
   const plan=fn(x)
   assert.equal(plan.eligible,true,plan.reason)
   const allocated=plan.record?.allocation?.items||plan.items
-  assert.equal(allocated.length,25)
-  assert.equal(new Set(allocated.map(q=>q.slotId)).size,25)
+  assert.equal(allocated.length,20)
+  assert.equal(new Set(allocated.map(q=>q.slotId)).size,20)
   assert.ok(allocated.every(q=>items.some(i=>i.questionId===q.questionId&&i.conceptId===q.conceptId)))
  }
  assert.equal(JSON.stringify(x.state),snapshot)
@@ -37,8 +37,8 @@ test('The 27/29 December preview and locked allocation allow separate approved p
 test('Partial hold selects only unreserved authorised alternatives and keeps explicit slot identities',()=>{
  const x=input(items.slice(0,3)),plan=planV3PracticeRecovery(x)
  assert(plan.eligible)
- assert.equal(plan.items.length,25)
- assert.equal(new Set(plan.items.map(q=>q.slotId)).size,25)
+ assert.equal(plan.items.length,20)
+ assert.equal(new Set(plan.items.map(q=>q.slotId)).size,20)
  assert(plan.items.every(q=>items.slice(3).some(i=>i.questionId===q.questionId&&i.conceptId===q.conceptId)))
 })
 test('Unopened French Recovery does not reserve the topic before an allocation exists',()=>{

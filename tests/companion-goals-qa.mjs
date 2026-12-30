@@ -31,5 +31,7 @@ const runtime=fs.readFileSync('assets/companion-experience-20261004.js','utf8');
 assert.ok(!runtime.includes('store.setState'));
 assert.ok(runtime.includes('s.equipOutfit(v.id)')&&runtime.includes('s.equipScene(v.id)'));
 const loader=fs.readFileSync('assessment-link.js','utf8');
-assert.ok(loader.startsWith("if(!/^\\/(pet|assessment)(\\/|$)/.test(location.pathname))"),'standalone pages cannot import React root');
+const eligible=new Function("location",loader.match(/const eligible=.*?;/)[0]+"return eligible()");
+for(const pathname of ['/pet','/assessment','/assessment/biology/','/pet/'])assert.equal(eligible({pathname}),false);
+assert.equal(eligible({pathname:'/study/'}),true);
 console.log('Companion goals: 21 checks passed; cumulative MP, unlock authority, no reward mutation, standalone guard.');

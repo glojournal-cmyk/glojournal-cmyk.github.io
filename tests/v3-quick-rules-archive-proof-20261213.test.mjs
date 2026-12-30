@@ -9,10 +9,10 @@ const entry=approvedPracticeRecoveryTopics.find(e=>e.topicId===topicId);
 const marks=entry.concepts.slice(0,9).map((g,i)=>({attemptId:'synthetic-quick-'+i,day:date,at:date+'T12:00:'+String(i).padStart(2,'0')+'Z',questionId:g.ids[0],subject:'french',year:8,dailyTaskId:taskId,topicId,mode:'weak',formal:true,repair:false,correct:true}));
 const snap=(journal,row=task)=>({data:JSON.stringify({app:'lux-scholar-garden',state:{today:date,xp:0,daily:[row],formalAttemptLog:journal}})});
 const run=(snapshots,s=state)=>restoreArchivedQuickRulesProof({state:s,date,today,taskId,snapshots});
-test('genuine complete archive restores 9 marks, one missing credit and five extra',()=>{
+test('genuine complete archive restores 9 marks, one missing credit and no extras',()=>{
  const before=JSON.stringify(state),r=run({a:snap(marks)});
  assert.equal(r.restored,true,JSON.stringify(r));assert.equal(r.added,9);
- assert.equal(r.proof.originalCorrect,9);assert.equal(r.proof.remainingCredit,1);assert.equal(r.proof.items.length,6);
+ assert.equal(r.proof.originalCorrect,9);assert.equal(r.proof.remainingCredit,1);assert.equal(r.proof.items.length,1);
  assert.equal(JSON.stringify(state),before);
  assert.equal(planV3PracticeRecovery({state:{...state,formalAttemptLog:r.journal},date,today,taskId}).eligible,true);
 });

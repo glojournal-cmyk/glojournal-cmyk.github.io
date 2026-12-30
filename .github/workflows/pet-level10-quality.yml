@@ -3,13 +3,13 @@ on:
   pull_request:
     paths: ['pet/**', 'assets/companion-*', 'assets/daily-task-presentation-*', 'assets/weekly-constellation-*', 'tests/pet-*', 'tests/companion-goals-*', '.github/workflows/pet-level10-quality.yml']
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths: ['pet/**', 'assets/companion-*', 'tests/pet-*', '.github/workflows/pet-level10-quality.yml']
 permissions:
   contents: read
 jobs:
   progression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +26,7 @@ jobs:
       - run: node --test tests/pet-care-state.test.mjs
       - run: node tests/phase3-home-personality-qa.mjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4

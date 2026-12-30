@@ -33,7 +33,7 @@ for(const dailyFirst of [false,true])test('Latin Recovery preserves ten distinct
  assert.equal(result.eligible,true,result.reason);
  const items=result.record.items;
  assert.deepEqual(forecast.vocab,new Set(items.map(q=>q.concept)));
- assert.equal(new Set(items.map(q=>q.slotId)).size,35);
+ assert.equal(new Set(items.map(q=>q.slotId)).size,30);
  assert.equal(items.filter(q=>q.year===9&&q.purpose==='missing-credit').length,10);
  assert.ok(items.some(q=>q.year===9&&q.repeated&&q.purpose==='missing-credit'));
  assert.ok(items.filter(q=>q.repeated).every(q=>q.presentation>=2));

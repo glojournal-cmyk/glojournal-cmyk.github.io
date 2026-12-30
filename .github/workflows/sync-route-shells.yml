@@ -1,7 +1,7 @@
 name: Synchronize production route shells
 on:
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths:
       - 'index.html'
       - '404.html'
@@ -15,7 +15,7 @@ permissions:
   contents: write
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +31,10 @@ jobs:
           node tests/overall-app-qa.mjs
       - name: Commit synchronized shells
         run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            git diff --exit-code -- '*.html' '*.js' '*.css'
+            exit 0
+          fi
           if ! git diff --quiet -- '*.html' '*.js' '*.css'; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -17,7 +17,7 @@ for(const key of ['daily','locked','task','recover','day'])assert.equal(url.sear
 assert.equal(url.searchParams.get('year'),'8');
 assert.equal(url.searchParams.get('mode'),'y8vocab');
 assert.match(url.searchParams.get('redo'),/^\d{10,15}$/);
-assert.match(quiz,/onAgain:async\(\)=>\{const task=/,'replay must inspect the assigned daily task');
+assert.match(quiz,/onAgain:async\(\)=>\{if\(finishFailure\)\{window.location.assign\('\/'\);return;\}const task=/,'replay must inspect the assigned daily task');
 assert.match(quiz,/saveCompletedDailyReceipt\(/,'pending daily answers must be saved before a retry');
 assert.match(quiz,/discardDraft\.current=true;const cleared=await globalThis\.LuxPracticeDrafts\.clear\(draftKey\)/,'rerun must attempt to clear the completed draft');
 assert.match(quiz,/if\(!cleared\)\{discardDraft\.current=false;setFinishFailure\(/,'failed clear must keep the old draft and show an error');

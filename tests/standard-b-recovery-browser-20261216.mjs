@@ -17,8 +17,25 @@ for(const eng of [chromium,webkit]){
  const show=async()=>{await home();await p.locator('.rpg-nav-live').getByRole('button',{name:'Recovery'}).tap();await p.locator('#lux-recovery-date').selectOption(day);await p.waitForTimeout(480)}
  const log=(...x)=>console.log(eng.name(),...x)
  try{
- await p.clock.setFixedTime(new Date(day+'T12:00Z'));await home()
- await p.clock.setFixedTime(new Date('2026-12-18T12:00Z'));await show()
+ await p.clock.setFixedTime(new Date('2026-12-18T12:00Z'));await home()
+ // New Daily plans may start with Physics. Pin the historical Biology release
+ // explicitly so the outage test always exercises its real micrograph.
+ await p.evaluate(async day=>{
+   const {RELEASED_SCIENCE_STANDARD_B}=await import('/assets/science-standard-b-release-20261206.js');
+   const {SCIENCE_STANDARD_B_PAYLOADS}=await import('/assets/science-standard-b-candidate-payloads-20261206.js');
+   const {buildApprovedDailySlots}=await import('/assets/daily-approved-slot-evidence-20261206.js');
+   const entry=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='bio-y9-b1');
+   const groups=entry.concepts.map(g=>({...g,ids:g.ids.filter(id=>SCIENCE_STANDARD_B_PAYLOADS[id])})).filter(g=>g.ids.length);
+   const image=groups.find(g=>g.ids.some(id=>SCIENCE_STANDARD_B_PAYLOADS[id].stimulus?.image?.includes('science-real-micrographs')));
+   image.ids=image.ids.filter(id=>SCIENCE_STANDARD_B_PAYLOADS[id].stimulus?.image?.includes('science-real-micrographs'));
+   const slots=buildApprovedDailySlots({entry:{...entry,concepts:[image,...groups.filter(g=>g!==image)].slice(0,10)},target:10});
+   slots.sort((a,b)=>Number(Boolean(SCIENCE_STANDARD_B_PAYLOADS[b.questionId].stimulus?.image?.includes("science-real-micrographs")))-Number(Boolean(SCIENCE_STANDARD_B_PAYLOADS[a.questionId].stimulus?.image?.includes("science-real-micrographs"))));
+   const task={id:'y8-standard-b',title:'Biology Standard B',dailyV3:true,planDate:day,target:10,progress:0,done:false,assignedSubject:entry.subject,assignedYear:9,assignedTopic:entry.topicId,scienceStandardB:true,scienceReleaseId:entry.releaseId,approvedSlotVersion:1,approvedSlots:slots,approvedQuestionIds:slots.map(q=>q.questionId),approvedConceptByQuestion:Object.fromEntries(slots.map(q=>[q.questionId,q.conceptId])),href:'/study/biology/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic=bio-y9-b1&v3slots=1'};
+   const store=window.__luxStore,s=store.getState(),daily=[task];
+   store.setState({dailyLog:{...s.dailyLog,[day]:{date:day,tasks:daily,total:1,done:0,complete:false}}});
+ },day)
+ await p.waitForFunction(day=>JSON.parse(localStorage.getItem('lux-scholar-garden-v1')).state.dailyLog[day].tasks.find(t=>t.id==='y8-standard-b').scienceStandardB===true,day)
+ await show()
  p.on('dialog',d=>d.accept())
  await p.getByText('Parent · technical outage relief',{exact:true}).first().tap()
  await p.getByRole('button',{name:'Extend by outage relief'}).tap();await p.waitForTimeout(1800)
@@ -26,11 +43,11 @@ for(const eng of [chromium,webkit]){
  await show()
  const tasks=await p.evaluate(day=>window.__luxStore.getState().dailyLog[day].tasks,day)
  const i=tasks.findIndex(t=>t.id==='y8-standard-b'), t=tasks[i]
- assert.equal(t.scienceStandardB,true)
+ assert.ok(t.approvedQuestionIds[0].includes("real-micrograph"));assert.equal(t.scienceStandardB,true)
  const row=p.locator('#lux-recovery-quests .lux-recovery-item').filter({has:p.getByText(t.title,{exact:true})}).first()
  await row.getByRole('button',{name:'Prepare fixed Recovery'}).tap()
  await row.getByRole('link',{name:/^Continue/}).first().tap()
- const item=p.locator('.lux-practice-view [data-question-id]').first()
+ const item=p.locator('.pinned-recovery-readable [data-question-id]').first()
  const ids=new Set()
  let recovered=false
  for(let j=0;j<t.target;j++){
@@ -48,7 +65,7 @@ for(const eng of [chromium,webkit]){
        assert(await item.getByRole('button',{name:'Enlarge figure'}).isDisabled())
        allowRetry=true
        await item.getByRole('button',{name:'Retry loading questions'}).tap()
-       await p.waitForFunction(()=>document.querySelector('.lux-practice-view [data-question-id] img')?.naturalWidth>0)
+       await p.waitForFunction(()=>document.querySelector('.pinned-recovery-readable [data-question-id] img')?.naturalWidth>0)
        await item.getByRole('button',{name:'Enlarge figure'}).tap()
        await p.getByRole('dialog',{name:'Enlarged scientific figure'}).getByRole('button',{name:'Close figure'}).tap()
        assert.equal(await item.getAttribute('data-slot-id'),slot)

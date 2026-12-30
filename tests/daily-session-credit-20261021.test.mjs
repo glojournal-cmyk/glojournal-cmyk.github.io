@@ -76,21 +76,21 @@ test('A session with no marked answers cannot generate completion',()=>{
 
 test('iPad loads refreshed Science Daily modules from active production route',()=>{
  const file=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
- const practiceRelease='20261026-bio-year9-savefix2';
+ const practiceRelease=file('index.html').match(/index-BLVOhKhN\.js\?[^\"']*runtime=(\w+)/)[1];
  const practiceBundleRelease='20261026-bio-year9-savefix2';
  const coreRelease='20261026-bio-year9-savefix2';
  const appEntryRelease='20261026-bio-year9-savefix2';
  const creditRelease='20261026-bio-savefix1';
  assert.ok(file('assets/index-BLVOhKhN.js').includes('index-BLVOhKhN.core.js?v='+coreRelease));
  assert.ok(file('assets/index-BLVOhKhN.core.js').includes('study._subject.practise-D_PWgUd7.js?v='+practiceBundleRelease));
- assert.ok(file('assets/study._subject.practise-D_PWgUd7.js').includes('quiz-session-y8fix-20260920.js?v='+practiceRelease));
+ assert.ok(file('assets/study._subject.practise-D_PWgUd7.js').includes('quiz-session-y8fix-20260920.js?runtime='+practiceRelease));
  assert.ok(file('assets/quiz-session-y8fix-20260920.js').includes('daily-session-credit-20261021.js?v='+creditRelease));
- assert.ok(file('assets/quiz-session-y8fix-20260920.js').includes('daily-completed-session-receipts-20261024.js?v=20261026-bio-savefix2'));
+ assert.ok(file('assets/quiz-session-y8fix-20260920.js').includes('daily-completed-session-receipts-20261024.js?runtime='+practiceRelease));
  assert.ok(file('index.html').includes('index-BLVOhKhN.js?v='+appEntryRelease));
  assert.ok(file('404.html').includes('index-BLVOhKhN.js?v='+appEntryRelease));
  const biology=file('study/biology/practise/index.html');
  assert.ok(biology.includes('study._subject.practise-D_PWgUd7.js?v='+practiceBundleRelease));
- assert.ok(biology.includes('quiz-session-y8fix-20260920.js?v='+practiceRelease));
+ assert.ok(biology.includes('quiz-session-y8fix-20260920.js?runtime='+practiceRelease));
  for(const route of ['index.html',...['latin','french','biology','chemistry','physics','english'].map(s=>'study/'+s+'/practise/index.html')])
    assert.ok(file(route).includes('index-BLVOhKhN.js?v='+appEntryRelease),
      route+' must load the exact current Home store URL');

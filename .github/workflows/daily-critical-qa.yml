@@ -2,13 +2,13 @@ name: Daily critical regression
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false

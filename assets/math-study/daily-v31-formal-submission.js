@@ -100,7 +100,7 @@ export function makeVerifiedMathsSubmission({day,task,approvedQuestions,question
     return {accepted:false,reasons:['already-submitted-first-attempt']};
  const question=check.questions.find(q=>q.id===questionId);
  return {accepted:true,formalAttempt:{
-   questionId,subject:'maths',year:9,topicId:question.topicId,
+   questionId,subject:'maths',year:9,topicId:question.topicId,bankVersion:'maths-v31-formal-20261122',
    dailyTaskId:'maths-daily',day,submittedAt,at:submittedAt,
    selectedOptionId,correct:selectedOptionId===question.correctOptionId,
    formal:true,repair:false,assisted:false,hintUsed:false,

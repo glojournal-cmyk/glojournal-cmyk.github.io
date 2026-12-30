@@ -47,5 +47,5 @@ const pack=await applyStudyNoteUpdates(JSON.parse(fs.readFileSync('content/topic
 assert.ok(pack.note.detailedExplanation.length>=4);
 assert.ok(pack.note.quickCheck[2].markPoints.length===2);
 assert.ok(source.includes('questions:F.questions'));
-assert.ok(source.includes('subject:e},F.topicId)'), 'Switching topic must reset local answer/feedback state');
+assert.ok(source.includes('subject:e,revisionUnits:thermalRevision[F.topicId]},F.topicId)'), 'Switching topic must reset local answer/feedback state');
 console.log(`NOTES_QUALITY_QA passed: ${packs} file packs, ${school.t.length} school topics, summaries, deduplication, source sections, real-bank fallback and topic state reset.`);

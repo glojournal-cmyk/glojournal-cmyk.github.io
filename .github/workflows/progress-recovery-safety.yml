@@ -1,7 +1,7 @@
 name: Progress and 48-hour recovery safety
 on:
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/index-BLVOhKhN.core.js'
@@ -52,7 +52,7 @@ permissions:
   contents: read
 jobs:
   recovery-safety:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

@@ -30,8 +30,8 @@ test('recovery opens existing panel and never generates substitute Recovery task
 });
 test('30 day record uses saved dailyLog, including partial evidence but no synthetic credit',()=>{
   assert.match(js,/state\.dailyLog\?\.\[date\]/);
-  assert.match(js,/state\.formalAttemptLog\?\.some/);
-  assert.match(js,/if \(row\?\.complete/);
+  assert.match(js,/for\(const answer of formalAttemptLog\|\|\[\]\)/);
+  assert.match(js,/dailyHistoryRecord\(dailyLog\?\.\[date\],date,attempted.get\(date\)\)/);
   assert.match(js,/openThirtyDayRecord\(\)/);
 });
 test('uses original uploaded artwork and responsive layout',()=>{

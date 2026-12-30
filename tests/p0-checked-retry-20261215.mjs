@@ -1,3 +1,9 @@
+import {buildDailyV3} from '../assets/daily-tasks-v3-20261122.js';
+// Public question bank and synthetic dated assignment only.
+const day='2026-12-15',topic='la-y8-stage-1-vocabulary';
+const task={id:'due-review',title:'Due Review · Stage 1 vocabulary',progress:0,target:10,done:false,dailyV3:true,planVersion:3,supplyBlocked:false,planDate:day,assignedSubject:'latin',assignedTopic:topic,assignedYear:8,href:'/study/latin/practise?daily=1&locked=1&year=8&mode=due&task=due-review&topic='+topic};
+const plan=buildDailyV3({today:day,daily:[],dailyLog:{},formalAttemptLog:[],seenCorrect:{},reviews:{},year:9}).map(t=>t.id===task.id?task:t);
+assert.equal(plan.filter(t=>t.id===task.id).length,1);
 import assert from 'node:assert/strict'
 import {chromium,webkit} from 'playwright'
 const url=process.env.QA_BASE_URL||'http://127.0.0.1:8777'
@@ -10,8 +16,18 @@ for(const engine of [chromium,webkit]){
  const p=await c.newPage()
  p.setDefaultTimeout(15000)
  await p.clock.setFixedTime(new Date('2026-12-15T12:00Z'))
+ await p.clock.setFixedTime(new Date('2026-12-14T12:00Z'))
  await p.goto(url,{waitUntil:'networkidle'})
- await p.locator('[data-daily-quest]').filter({hasText:/Latin.*Stage 1 vocabulary/i}).first().tap()
+ await p.route('**/__seed__',r=>r.fulfill({contentType:'text/html',body:'<title>QA</title>'}))
+ const origin=new URL(p.url()).origin
+ await p.goto(origin+'/__seed__')
+ await p.clock.setFixedTime(new Date(day+'T12:00Z'))
+ await p.evaluate(({day,plan})=>{
+   const k='lux-scholar-garden-v1',saved=JSON.parse(localStorage.getItem(k)),s=saved.state
+   if(s.dailyLog?.[day])throw Error('Already issued')
+   localStorage.setItem(k,JSON.stringify({...saved,state:{...s,today:day,daily:plan,dailyLog:{...s.dailyLog,[day]:{date:day,tasks:plan,done:0,total:plan.length,complete:false}}}}))
+ },{day,plan})
+ await p.goto(origin+task.href,{waitUntil:'networkidle'})
  const card=p.locator('.lux-practice-view [data-question-id]').first()
  const id=await card.getAttribute('data-question-id')
  const q=await p.waitForFunction(id=>window.LuxPracticeDrafts.entries().flatMap(x=>x[1].base||[]).find(q=>q.id===id),id).then(x=>x.jsonValue())
@@ -36,7 +52,7 @@ for(const engine of [chromium,webkit]){
  await p.getByText(/Save not verified/).first().waitFor({timeout:7000})
  await tap()
  await p.waitForFunction(()=>window.faultCount===2)
- await p.waitForTimeout(4300)
+ await p.getByText(/Save not verified/).first().waitFor({timeout:20000});await p.waitForTimeout(4300)
  assert.equal(await p.evaluate(()=>window.__luxStore.getState().formalAttemptLog?.length||0),0)
  assert.equal(await p.getByText('Well done!',{exact:true}).count(),0)
  await tap()

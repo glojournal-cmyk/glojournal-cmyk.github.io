@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -46,14 +47,23 @@ test('Four distinct stores, aliases and exemplar',()=>{
   assert.equal(reviewedMark(q,a).score,0);
 });
 test('Review recommendations do not create new permissions',()=>{
- const counts={},topics=new Map();
+ const released=[],counts={},topics=new Map();
  for(const [questionId,[topicId,conceptId,hold]] of Object.entries(holds)){
   counts[hold]=(counts[hold]||0)+1;
   const subject=year8SupplyGroups[topicId][0];
-  assert.deepEqual(academicUse({subject,topicId,questionId,conceptId,year:8}),{dailySupply:true,practiceRecovery:false,hold});
+  const use=academicUse({subject,topicId,questionId,conceptId,year:8});
+  assert.equal(use.dailySupply,true);assert.equal(use.hold,hold);
+  if(use.practiceRecovery){
+   assert.equal(hold,'CANDIDATE_AFTER_SCOPE_PARENT_AND_RUNTIME_GATES');
+   assert.equal(holds[questionId][3],'HOLD_RECOVERY_ROUTE_E2E');
+   released.push(questionId);
+  }else assert.equal(use.practiceRecovery,false);
   if(!topics.has(topicId))topics.set(topicId,json('content/topics/'+topicId+'.json'));
   assert.equal(topics.get(topicId).questions.find(q=>q.id===questionId)?.conceptId,conceptId);
  }
+ // bf75a78: only the 50 released, route-only exceptions, pinned by exact ID set.
+ assert.equal(released.length,50);
+ assert.equal(createHash('sha256').update(JSON.stringify(released.sort())).digest('hex'),'3f3177e1aa9f8bf524ccef821c450fe65a41dbab21e680e715d9ddc6ffb402b6');
  assert.deepEqual(counts,{CANDIDATE_AFTER_SCOPE_PARENT_AND_RUNTIME_GATES:330,HOLD_REPAIR:22,HOLD_SCOPE:20});
  const q={format:'calculation',answer:{mode:'numeric',value:5}};
  assert.equal(supportsRecovery(q,{}),false);

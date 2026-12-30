@@ -118,7 +118,7 @@ test('Home, offline fallback, pet and nested shells agree on application and pra
   for(const [,key,query=''] of text.matchAll(/([\w.-]+\.js)\b(\?[^"'\x60<>\s)]*)?/g)){
    if(!modules.has(key))continue
    if(p.endsWith('.html')&&key==='index-BLVOhKhN.js')pages.add(p)
-   assert.match(query,/[?&]runtime=[a-f0-9]{16}$/,p)
+   const runtime=new URLSearchParams(query).getAll('runtime');assert.equal(runtime.length,1,p);assert.match(runtime[0],/^[a-f0-9]{16}$/,p)
    assert.equal(query,keys.get(key)??query,p)
    keys.set(key,query)
   }

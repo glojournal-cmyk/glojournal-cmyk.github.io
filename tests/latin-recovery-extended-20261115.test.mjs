@@ -91,7 +91,8 @@ test('fallback never borrows Year 9, disabled, preview or an unknown inventory',
 test('iPad route performs bounded lazy fallback without changing original target',()=>{
  const js=readFileSync('assets/study._subject.practise-y8fix-20260920.js','utf8');
  assert.ok(js.includes("latinRecoveryYear8Sources(I,pinnedTopic,s.getState()?.seenCorrect,12)"));
- assert.ok(js.includes("await import('./question-supply-preflight-20261111.js')"));
+ const runtime=readFileSync('index.html','utf8').match(/index-BLVOhKhN\.js\?[^"']*runtime=(\w+)/)[1];
+ assert.ok(js.includes("await import('./question-supply-preflight-20261111.js?runtime="+runtime+"')"));
  assert.ok(js.includes("latinRecoveryYear8ExtendedSources(I,pinnedTopic"));
  assert.ok(js.includes("countReservations:false"));
  assert.ok(js.includes('Your earlier correct answers are preserved on the missed date'));

@@ -97,7 +97,7 @@ test('Both deployed Science and Latin/French Practice wait for saved original wr
    // the post-Recovery-reservation question pool, not the unfiltered pool.
    assert.match(s,/eligibleBank=academicHolds\?z\.filter\(q=>!dailyQuestionReserved\(q,academicHolds\)\):z/);
    assert.match(s,/fillDailyLockedQuestions\(U,eligibleBank,/);
-   assert.match(s,/freshRecoverySafeU=academicHolds\?safeU\.filter\(q=>!dailyQuestionReserved\(q,academicHolds\)\)/);
+   assert.match(s,/freshRecoverySafeU=languageVocab&&E==='y8vocab'\?U:academicHolds\?safeU\.filter\(q=>!dailyQuestionReserved\(q,academicHolds\)\)/);
    assert.match(s,/retryReady&&freshRecoverySafeU\.length&&!sessionSnapshot\.current/);
    assert.match(s,/sessionSnapshot\.current=\{key:sessionKey,items:N===8\?freshRecoverySafeU\.map\([\s\S]*?\):freshRecoverySafeU\}/);
   }else assert.match(s,/retryReady&&safeU.length&&!sessionSnapshot.current/);

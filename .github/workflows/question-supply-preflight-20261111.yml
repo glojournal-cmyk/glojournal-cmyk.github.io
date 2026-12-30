@@ -10,7 +10,7 @@ on:
       - 'content/topics/**'
       - '.github/workflows/question-supply-preflight-20261111.yml'
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
     paths:
       - 'assets/year8-question-supply-manifest-20261111.js'
       - 'assets/question-supply-preflight-20261111.js'
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
 jobs:
   supply-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:

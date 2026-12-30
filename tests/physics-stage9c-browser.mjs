@@ -227,8 +227,8 @@ async function dailyTest(page, task, seen, {wrong = false, leave = 0} = {}) {
   else await page.getByText('Daily task completed.', {exact: true}).waitFor();
   assert.deepEqual(await progress(), before);
   const protectedReceipts = await page.evaluate(async ({date,id}) => {
-    const journal = await import('/assets/durable-study-evidence-20261018.js?runtime=a139202612300001');
-    const {firstAnswerBackup, readFirstAnswerBackup} = await import('/assets/recovery-first-answer-backup-20261206.js?runtime=a139202612300001');
+    const journal = await import('/assets/durable-study-evidence-20261018.js?runtime=a141202612300001');
+    const {firstAnswerBackup, readFirstAnswerBackup} = await import('/assets/recovery-first-answer-backup-20261206.js?runtime=a141202612300001');
     const rows = await journal.readFirstApprovedDailySlots(date,id);
     const first=rows.find(row=>row.questionId.includes('-workbook-'));
     const replay=await journal.saveFirstApprovedDailySlot({...first,correct:!first.correct,
@@ -257,7 +257,7 @@ async function adjacentSubjectsTest(page,tasks) {
   await article.waitFor();
   assert.notEqual(await article.getAttribute('data-question'),id);
   const scored=await page.evaluate(async ({id,day})=>{
-    const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a139202612300001');
+    const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a141202612300001');
     return (await journal.readMathsMarkedAnswers(day)).filter(row=>row.questionId===id).map(row=>row.correct);
   },{id,day:maths.planDate});
   assert.deepEqual(scored,[true]);
@@ -374,8 +374,8 @@ async function restoreFixtureTest(original, day) {
   try {
     await page.goto(base+'/study/physics/thermal/');
     const restored=await page.evaluate(async rows=>{
-      const backup=await import('/assets/recovery-first-answer-backup-20261206.js?runtime=a139202612300001');
-      const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a139202612300001');
+      const backup=await import('/assets/recovery-first-answer-backup-20261206.js?runtime=a141202612300001');
+      const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a141202612300001');
       const portable=JSON.stringify(backup.firstAnswerBackup(rows));
       const entries=backup.readFirstAnswerBackup(JSON.parse(portable));
       await journal.restoreProtectedFirstAnswers(entries);

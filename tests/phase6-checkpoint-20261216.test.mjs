@@ -52,7 +52,7 @@ test('outage time extension does not credit the outage gap or allow backdated ch
   assert.equal(policy.inWindow(today,yesterday,at-1),true)
   assert.equal(policy.inWindow(today,yesterday,at),false)
   assert.equal(policy.inWindow(today,yesterday),false)
-  assert.equal(policy.extras(yesterday),5)
+  assert.equal(policy.extras(yesterday),0)
   assert.equal(data.size,2)
  }finally{delete globalThis.localStorage}
 })

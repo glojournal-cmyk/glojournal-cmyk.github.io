@@ -73,7 +73,7 @@ test('reconcile an archived schema-2 language sitting from exact approved first 
  assert.equal(task.progress,8);assert.equal(task.languageEvidence.latin.correct,3);assert.equal(task.languageEvidence.french.correct,5);
  assert.deepEqual(task.languageSplit,parts);assert.ok(repaired[day].preRestoreTasks.some(t=>t===different));
  const plan=planPinnedV3Recovery({state:{...state,dailyLog:repaired},date:day,today:state.today,taskId:base.id});
- assert.equal(plan.eligible,true);assert.equal(plan.originalCorrect,8);assert.equal(plan.remainingCredit,2);assert.equal(plan.extraItems,5);
+ assert.equal(plan.eligible,true);assert.equal(plan.originalCorrect,8);assert.equal(plan.remainingCredit,2);assert.equal(plan.extraItems,0);
  // The five-concept source must reuse previously presented questions;
  // durable preparation must accept the same approved scope as preview.
  const memory=new Map(),storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
@@ -120,7 +120,7 @@ test('parent-authorised original-only Recovery retains exact legacy first credit
   const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
   const input={state,date:day,today,taskId:id,storage,now:today+'T12:00:00Z'};
   const p=prepareV3PracticeRecovery(input);assert.equal(p.eligible,true,p.reason);
-  const allocation=p.record.allocation;assert.equal(allocation.originalCorrect,correct);assert.equal(allocation.remainingCredit,target-correct);assert.equal(allocation.extraItems,5);
+  const allocation=p.record.allocation;assert.equal(allocation.originalCorrect,correct);assert.equal(allocation.remainingCredit,target-correct);assert.equal(allocation.extraItems,0);
   assert.ok(allocation.items.every(q=>ids.includes(q.questionId)));
   assert.equal(scoreV3PracticeRecovery(input).progress,correct);
   const additions=allocation.items.map(q=>({attemptId:['v3-pinned-recovery',day,id,q.slotId].join(':'),slotId:q.slotId,day:today,at:today+'T12:01:00Z',recoveryFor:day,dailyTaskId:id,questionId:q.questionId,subject,year,topicId:topic,mode:'standard',formal:true,repair:false,correct:true}));

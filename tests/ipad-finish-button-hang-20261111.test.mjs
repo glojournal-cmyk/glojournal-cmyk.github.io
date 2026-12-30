@@ -55,7 +55,7 @@ test('both session players always catch Finish errors and show a result',()=>{
 
 test('iPad session continuation cannot remove its draft before a verified receipt',()=>{
   const text=readFileSync('assets/quiz-session-y8fix-20260920.js','utf8');
-  assert.match(text,/if\(!receiptSaved\)throw Error/);
+  assert.match(text,/if\(!receiptSaved\)\{finishPending\(\);return;\}/);
   assert.match(text,/if\(!cleared\)\{discardDraft\.current=false;/);
   assert.match(text,/Saving results…/);
 });

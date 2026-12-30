@@ -60,7 +60,7 @@ test('saved route, first answer reconciliation and dated Recovery use the same e
  assert.equal(score({...answered,formalAttemptLog:[{...mark,at:'2026-12-09T12:00:00Z'}]},assigned,day).correct,0);
  const today='2026-12-09',historical={...answered,...patch,today};
  const proof=recoveryProof({state:historical,date:day,today,taskId:task.id});
- assert.equal(proof.eligible,true,proof.reason);assert.equal(proof.originalCorrect,1);assert.equal(proof.remainingCredit,9);assert.equal(proof.extraItems,5);
+ assert.equal(proof.eligible,true,proof.reason);assert.equal(proof.originalCorrect,1);assert.equal(proof.remainingCredit,9);assert.equal(proof.extraItems,0);
  assert.equal(recoveryProof({state:{...historical,formalAttemptLog:[]},date:day,today,taskId:task.id}).eligible,false);
  assert.equal(recoveryProof({state:{...historical,today:'2026-12-12'},date:day,today:'2026-12-12',taskId:task.id}).eligible,false);
 });

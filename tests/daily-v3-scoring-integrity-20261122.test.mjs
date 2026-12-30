@@ -242,8 +242,14 @@ test('cross-task duplicate question credited in Standard A or Year9 Light cannot
      dailyTaskId:'languages-standard',questionId:lId,correct:true,formal:true}
  ];
  const s={...base(),daily:tasks,formalAttemptLog:events};
- assert.equal(v3ScopedQuestionEvidence(s,b,day).correct,0);
- assert.equal(languageEvidence(s,day).latin.correct,0);
+ const foreign={...s,formalAttemptLog:[events[0],events[2]]};
+ assert.equal(v3ScopedQuestionEvidence(foreign,b,day).correct,0);
+ assert.equal(languageEvidence(foreign,day).latin.correct,0);
+ for(const formalAttemptLog of [events,events.slice().reverse(),events.concat(events)]){
+   const both={...s,formalAttemptLog};
+   assert.equal(v3ScopedQuestionEvidence(both,b,day).correct,1);
+   assert.equal(languageEvidence(both,day).latin.correct,1);
+ }
  assert.equal(s.xp,1243);assert.equal(s.mp,89);
 });
 

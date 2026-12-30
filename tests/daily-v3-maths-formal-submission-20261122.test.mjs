@@ -35,6 +35,7 @@ test('one wrong first formal submission is kept wrong, repeats can never rewrite
  assert.equal(wrong.accepted,true);
  assert.equal(wrong.formalAttempt.correct,false);
  assert.equal(wrong.formalAttempt.dailyTaskId,'maths-daily');
+ assert.equal(wrong.formalAttempt.bankVersion,'maths-v31-formal-20261122');
  const repeat=makeVerifiedMathsSubmission({...args,selectedOptionId:'B',priorAttempts:[wrong.formalAttempt]});
  assert.equal(repeat.accepted,false);
  assert.ok(repeat.reasons.includes('already-submitted-first-attempt'));

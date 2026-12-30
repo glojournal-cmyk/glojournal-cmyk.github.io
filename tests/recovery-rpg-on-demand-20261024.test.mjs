@@ -14,11 +14,11 @@ test('RPG Recovery actually loads the dated task panel on tap, not an empty-stat
  const runtime=html.match(/index-BLVOhKhN\.js\?[^"']*&runtime=([a-f0-9]{16})["']/)?.[1];
  assert.ok(runtime, 'The shell must identify the running version');
  const recoveryURL='./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime='+runtime;
- assert.ok(home.includes("void import('"+recoveryURL+"' + (retryAttempt ? '&recoveryRetry=1' : ''))"),'Recovery must use the same runtime as Home');
+ assert.ok(home.includes("const loadRecovery = (retry=false) => import('"+recoveryURL+"' + (retry ? '&recoveryRetry=1' : ''))"),'Recovery must use the same runtime as Home');
  assert.ok(restorer.includes(recoveryURL.slice(2)),'Restorer must load the same dated panel');
- assert.match(home, /module\.mountRecoveryPanel\(\)/);
+ assert.match(home, /module\.mountRecoveryPanel\(date\)/);
  assert.doesNotMatch(home, /No Recovery tasks are currently available/);
- assert.match(quest, /export function mountRecoveryPanel\(\)/);
+ assert.match(quest, /export function mountRecoveryPanel\(date\)/);
  assert.match(quest, /rpgHome\?document\.body/);
  assert.match(quest, /lux-rpg-recovery-open/);
 });

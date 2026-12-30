@@ -77,7 +77,7 @@ for(const subject of ['latin','french']){
     visitedYear9:visitedYear9.size,days:stages,firstNewWords:sampleNew}));
 }
 for(const [label,source] of [['current',practice],['iPad fallback',practiceFallback]]){
-  for(const phrase of ['year9Items:year9DailyVocabulary(subject,FY9)','seenCorrect:s.getState()?.seenCorrect',
+  for(const phrase of ['year9Items:year9DailyVocabulary(subject,FY9)',label==='current'?'seenCorrect:s.getState()?.seenCorrect':'seenCorrect:state.seenCorrect||{}',
     '20261023-latinbooklet277-v1'])assert.ok(source.includes(phrase),label+' missing '+phrase);
 }
 console.log('DAILY_VOCAB_COMPLETE passed: both routes, historic 27+3 and reviewed V3 20+10, scoring identities, no duplicate words');

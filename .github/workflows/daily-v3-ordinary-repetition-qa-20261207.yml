@@ -2,13 +2,13 @@ name: Daily V3 ordinary repetition and Recovery matrix
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   repetition-matrix:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

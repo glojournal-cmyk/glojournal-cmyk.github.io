@@ -1,3 +1,4 @@
+import {publishProgress} from '../assets/recovery-core.js';
 import {creditCurriculumAttempt} from "../assets/daily-curriculum-20261004.js";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ const context=vm.createContext({
   URLSearchParams,addMasteryEvidence,saveMarkedAnswer:async()=>true,recoveryAttemptSequence:0,
   creditCurriculumAttempt,
   todayKey:()=>day,inferSubjectFromTopic:()=> 'french',
-  store:{getState:()=>state,setState:patch=>{state={...state,...patch};}},
+  crypto:globalThis.crypto,publishProgress,store:{persist:{batch:fn=>fn()},getState:()=>state,setState:patch=>{state={...state,...patch};}},
   originalRecordAttempt(id,correct,subject,meta){state={...state,questionsToday:state.questionsToday+(!meta.repair&&meta.formal!==false&&!meta.excludeGeneralDaily?1:0),reviews:{...state.reviews,[id]:{last:day,due:'2026-10-02'}}};},
   inferAttemptMeta:(_id,subject,meta)=>({...meta,topicId:meta.topicId||topic,subject,topicTitle:'Numbers and age',skills:[]}),
   isIndependentProduction:()=>true,

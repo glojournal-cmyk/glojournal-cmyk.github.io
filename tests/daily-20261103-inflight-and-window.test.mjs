@@ -126,7 +126,7 @@ test('practice window only enlarges unfinished non-Mastery, non-Recovery session
   assert.match(source,/!dailyParams\.has\('recover'\)/);
   assert.match(source,/\['standard','quick','weak','due','y8vocab'\]\.includes\(E\)/);
   assert.ok(source.includes('W=Math.max(W,5)'),path);
-  assert.ok(source.includes('vocabSessionSeed,W)'),path+' vocabulary selector must receive window');
+  assert.ok(source.includes(path.includes('y8fix')?'vocabSessionSeed,W,languageVocab?assignment:null)':'vocabSessionSeed,W)'),path+' vocabulary selector must receive window');
   assert.ok(source.includes('Number(requestedSize)'),path+' vocabulary source window');
   assert.ok(source.includes('sessionItems.length<actualRequired'),path+' correct-credit shortage gate');
  }

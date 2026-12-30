@@ -56,7 +56,7 @@ async function pageFor(context){
 async function exercise(browser,score){
   const context=await browser.newContext({timezoneId:'Europe/London'});
   try{
-    await context.route(origin+planner,route=>route.fulfill({contentType:'text/javascript',body:
+    await context.route(u=>u.origin===origin&&u.pathname===planner&&!u.searchParams.has("original"),route=>route.fulfill({contentType:'text/javascript',body:
       'import * as implementation from "'+planner+'?original";export * from "'+planner+'?original";'+
       'export const V3_APPROVED={...implementation.V3_APPROVED,mathsRuntimeReady:true,maths:'+JSON.stringify(bank)+'};'}));
     let page=await pageFor(context);
@@ -108,12 +108,21 @@ async function exercise(browser,score){
     // Exercise two simultaneous writes at the journal boundary on the same key.
     // Neither a late wrong choice nor a late correct choice can replace the winner.
     const replay=await page.evaluate(async({planner,day,task})=>{
-      const {readMarkedAnswers,saveFirstMathsAnswer}=await import('/assets/durable-study-evidence-20261018.js');
+      const {readMarkedAnswers,saveFirstMathsAnswer}=await import('/assets/durable-study-evidence-20261018.js?runtime='+window.__luxPrimaryProgressCodec.release);
       const {mathsEvidence,buildDailyV3,V3_APPROVED}=await import(planner);
       const answers=await readMarkedAnswers();
       const first=answers[0];
-      const competing=await Promise.all(['A','B'].map(selectedOptionId=>
-        saveFirstMathsAnswer({...first,selectedOptionId,correct:selectedOptionId===task.approvedCorrectOptionByQuestion[first.questionId]})));
+      const writes=['A','B'].map(selectedOptionId=>({...first,selectedOptionId,correct:selectedOptionId===task.approvedCorrectOptionByQuestion[first.questionId]}));
+      const results=await Promise.allSettled(writes.map(e=>saveFirstMathsAnswer(e)));
+      if(!results.some(r=>r.status==='fulfilled'))throw Error('Neither concurrent submission verified');
+      const competing=[];
+      for(const [i,r] of results.entries()){
+        if(r.status==='fulfilled')competing.push(r.value);
+        else{
+          if(r.reason?.message!=='Another page is saving a Maths receipt. Retry the original choice.')throw r.reason;
+          competing.push(await saveFirstMathsAnswer(writes[i]));
+        }
+      }
       if(competing.some(row=>row.selectedOptionId!==first.selectedOptionId))throw Error('A saved answer changed');
       if((await readMarkedAnswers()).length!==10)throw Error('Duplicate answers in journal');
       const {state}=JSON.parse(localStorage.getItem('lux-scholar-garden-v1'));

@@ -33,7 +33,7 @@ assert.equal(picked.length,15,'partially exhausted mastery can complete 15 quest
 assert.deepEqual(picked.slice(0,4).map(q=>q.id),loaded.slice(0,4).map(q=>q.id),'keep the already-selected live question order');
 for(const path of ['assets/study._subject.practise-D_PWgUd7.js','assets/study._subject.practise-y8fix-20260920.js']){
  const source=fs.readFileSync(path,'utf8');
- assert.match(source,/fillDailyLockedQuestions\(U,z,/,'every Practice runtime must use the refill');
+ assert.match(source,path.includes("y8fix")?/fillDailyLockedQuestions\(U,eligibleBank,/:/fillDailyLockedQuestions\(U,z,/,'every Practice runtime must use the refill');
  assert.match(source,/sessionSnapshot=\(0,w\.useRef\)\(null\)/,'non-vocab session remains stable');
 }
 const guard=fs.readFileSync('assets/progression-guard-20260927.js','utf8').replace(/^import .*\n/gm,'');

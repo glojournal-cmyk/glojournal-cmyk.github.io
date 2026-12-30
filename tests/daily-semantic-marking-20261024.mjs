@@ -1,3 +1,4 @@
+import {reviewedBiologyPointMark,reviewedMark} from '../assets/reviewed-marking.js';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -61,7 +62,7 @@ function fullGrader(path){
   .replace(/[\u0300-\u036f]/g,'').toLowerCase()
   .replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
  const keep=value=>String(value??'').normalize('NFC').trim().replace(/\s+/g,' ');
- return new Function('a','d','x',source.slice(start,end)+';return B;')(normalize,normalize,keep);
+ return new Function('a','d','x','reviewedBiologyPointMark','reviewedMark',source.slice(start,end)+';return B;')(normalize,normalize,keep,reviewedBiologyPointMark,reviewedMark);
 }
 const short={id:'phys-punctuation-qa',format:'typed_short',
  answer:{accepted:['water vapour condenses on a cold surface']}};

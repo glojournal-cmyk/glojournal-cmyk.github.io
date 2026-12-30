@@ -1,11 +1,11 @@
 name: answer-key audit
 on:
   push:
-    branches: [main]
+    branches: [main, qa/a141-ci-acceptance-20261230]
   workflow_dispatch:
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
