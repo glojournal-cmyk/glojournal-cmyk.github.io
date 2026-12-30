@@ -3,7 +3,7 @@
  * hydration, localStorage access, record payloads, grading or writes. */
 (()=>{
  'use strict';
- const BUILD='maths-ipad-20261228c', RUNTIME='a140202612300001';
+ const BUILD='maths-ipad-20261228c', RUNTIME='a142202612300001';
  const boot=document.getElementById('maths-diagnostic-bootstrap');
  if(!boot)return;
  const now=()=>performance.now(),started=now();

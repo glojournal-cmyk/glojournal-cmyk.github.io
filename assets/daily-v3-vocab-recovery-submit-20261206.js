@@ -1,7 +1,7 @@
-import {submitRecovery} from './recovery-core.js?runtime=a140202612300001';
+import {submitRecovery} from './recovery-core.js?runtime=a142202612300001';
 // The vocabulary route has its own lexical quota and does not invoke
 // the legacy vocabulary award or the ordinary Daily question counter.
-import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory,renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a140202612300001';
+import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory,renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a142202612300001';
 const fail=reason=>({saved:false,reason});
 export function vocabRecoveryHref(date,subject){
  return '/study/'+subject+'/practise?daily=1&locked=1&year=8&mode=y8vocab&task='+subject+'-vocab&recover='+encodeURIComponent(date)+'&v3recovery=1';

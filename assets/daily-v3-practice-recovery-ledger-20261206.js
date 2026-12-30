@@ -1,14 +1,14 @@
-import {recoveryScope} from './academic-registry.js?runtime=a140202612300001';
-import {availablePracticeFamilies,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=a140202612300001';
-import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a140202612300001';
+import {recoveryScope} from './academic-registry.js?runtime=a142202612300001';
+import {availablePracticeFamilies,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=a142202612300001';
+import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a142202612300001';
 import * as recoveryClock from './recovery-policy.js';
-import {reservedAcademicRecoveryItems} from './recovery-cross-plan-reservations-20261206.js?runtime=a140202612300001';
+import {reservedAcademicRecoveryItems} from './recovery-cross-plan-reservations-20261206.js?runtime=a142202612300001';
 // Immutable non-pinned V3 Recovery plan, independent first-mark evidence,
 // and dated completion. Never awards mastery, XP, MP or today's credit.
-import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a140202612300001';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a140202612300001';
-import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a140202612300001';
-import {V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a140202612300001';
+import {planV3PracticeRecovery} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a142202612300001';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a142202612300001';
+import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a142202612300001';
+import {V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a142202612300001';
 export const V3_PRACTICE_RECOVERY_KEY='lux-v3-practice-recovery-plans-v1';
 const dayOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 const age=(a,b)=>dayOk(a)&&dayOk(b)?(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000:NaN;

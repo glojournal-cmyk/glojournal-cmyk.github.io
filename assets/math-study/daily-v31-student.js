@@ -1,7 +1,7 @@
-if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a140202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
+if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a142202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
 await globalThis.__luxPrimaryProgressCodec?.ready;
-import {V3_APPROVED, mathsEvidence, validateMathQuestion} from '../daily-tasks-v3-20261122.js?runtime=a140202612300001';
-import {readMathsMarkedAnswers, mergeMarkedEvidence, saveFirstMathsAnswer} from '../durable-study-evidence-20261018.js?runtime=a140202612300001';
+import {V3_APPROVED, mathsEvidence, validateMathQuestion} from '../daily-tasks-v3-20261122.js?runtime=a142202612300001';
+import {readMathsMarkedAnswers, mergeMarkedEvidence, saveFirstMathsAnswer} from '../durable-study-evidence-20261018.js?runtime=a142202612300001';
 import {makeVerifiedMathsSubmission, verifyMathDailyAssignment} from './daily-v31-formal-submission.js';
 import {mathsRichTextHTML, mathsOptionHTML} from './math-v31-native-mathml.js';
 
