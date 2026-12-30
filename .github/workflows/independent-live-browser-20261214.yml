@@ -1,0 +1,309 @@
+name: Independent live browser QA 20261214
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/independent-live-browser-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify live asset bytes against reviewed repository
+        run: |
+          set -euo pipefail
+          for file in assets/quest-recovery-20261011.js assets/v3-french-separate-reassessment-20261213.js assets/daily-v3-recovery-backup-20261206.js; do
+            curl -fsSL --max-time 30 "https://glojournal-cmyk.github.io/$file?independent=$GITHUB_RUN_ID" -o /tmp/live-asset
+            expected=$(git hash-object "$file")
+            actual=$(git hash-object /tmp/live-asset)
+            echo "$file expected=$expected actual=$actual"
+            test "$expected" = "$actual"
+          done
+      - name: Install browser tooling outside repository
+        run: |
+          mkdir -p /tmp/lux-independent
+          cd /tmp/lux-independent
+          npm install --no-save playwright@1.56.1
+          npx playwright --version
+          test -d /ms-playwright
+      - name: Run isolated touch-browser acceptance smoke
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > qa.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='https://glojournal-cmyk.github.io';
+          const failures=[];
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              try{
+                await page.goto(base+'/?independentQA='+Date.now(),{waitUntil:'domcontentloaded',timeout:60000});
+                await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.persist?.hasHydrated?.()!==false && window.__luxStore?.getState()?.daily?.length===11, null,{timeout:60000});
+                const recovery=page.locator('#lux-recovery-quests');
+                await page.locator('.rpg-nav-live').getByRole('button',{name:'Recovery',exact:true}).tap({timeout:30000});
+                await recovery.waitFor({state:'visible',timeout:30000});
+                if(!await recovery.evaluate(el=>el.open)) await recovery.locator('summary').tap();
+                const date=page.locator('#lux-recovery-date');
+                await date.waitFor({state:'visible'});
+                const options=await date.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
+                console.log(name,'Recovery dates',JSON.stringify(options));
+                assert(options.length>=2,'two Recovery date choices required');
+                for(const option of options.filter(x=>x.value)){
+                  await date.selectOption(option.value);
+                  assert.equal(await date.inputValue(),option.value);
+                  await page.screenshot({path:'evidence/'+name+'-recovery-'+option.value.replace(/[^0-9-]/g,'')+'.png',fullPage:true});
+                }
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.locator('html[data-lux-ready]').waitFor({timeout:60000});
+                await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
+                const link=page.locator('#lux-rpg-live-home').getByText('French Vocab',{exact:true}).first();
+                await link.waitFor({timeout:30000});
+                await link.tap({timeout:30000});
+                await page.waitForURL(/study\/french\/practise/, {timeout:30000});
+                await page.locator('.lux-practice-view [data-question-id]').first().waitFor({state:'visible',timeout:45000});
+                await page.screenshot({path:'evidence/'+name+'-french-entry.png',fullPage:true});
+                console.log(name,'French entry URL',page.url());
+                assert.equal(errors.length,0,'Uncaught page errors: '+errors.join('; '));
+                console.log(name,'PASS: Home ready, Recovery dates selectable, French Daily navigation');
+                for(const subject of ['french','latin']){
+                  if(subject==='latin'){
+                    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
+                    await page.locator('#lux-rpg-live-home').getByText('Latin Vocab',{exact:true}).first().tap({timeout:30000});
+                    await page.waitForURL(/study\/latin\/practise/,{timeout:30000});
+                  }
+                  const route=page.url();
+                  const taskId=subject+'-vocab';
+                  const card=page.locator('.lux-practice-view [data-question-id]').first();
+                  const day=await page.evaluate(()=>window.__luxStore.getState().today);
+                  const pool=await page.evaluate(async({subject,day})=>{
+                    const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js');
+                    return (await loadV3VocabRecoveryPool(subject,day)).map(q=>({id:q.questionId,concept:q.concept,year:q.year,answer:q.question.answer.accepted[0],format:q.question.format}));
+                  },{subject,day});
+                  const byId=new Map(pool.map(q=>[q.id,q]));
+                  const seen=new Set(),years={8:0,9:0};
+                  for(let i=0;i<30;i++){
+                    await card.waitFor({state:'visible',timeout:45000});
+                    await page.waitForFunction(()=>!![...document.querySelectorAll('.lux-practice-view [data-question-id]')].find(el=>el.getBoundingClientRect().width>0&&el.querySelector('input:not([disabled]),textarea:not([disabled])')),{},{timeout:30000});
+                    const id=await card.getAttribute('data-question-id');
+                    const q=byId.get(id);
+                    assert.ok(q && q.answer,subject+' approved answer missing: '+id);
+                    assert.ok(!seen.has(q.concept),subject+' duplicate vocabulary concept: '+q.concept);
+                    seen.add(q.concept);years[q.year]++;
+                    const answer=page.locator('.lux-practice-view').locator('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').filter({visible:true});
+                    assert.equal(await answer.count(),1,'exactly one visible answer field required');
+                    await answer.fill(q.answer);
+                    await page.getByRole('button',{name:'Submit',exact:true}).tap();
+                    await page.waitForFunction(({taskId,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===taskId)?.progress===count,{taskId,count:i+1},{timeout:30000});
+                    console.log(name,subject,'marked',i+1,id);
+                    if(i===2){
+                      await page.reload({waitUntil:'domcontentloaded'});
+                      await page.waitForFunction(({taskId,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===taskId)?.progress===count,{taskId,count:3},{timeout:30000});
+                      await card.waitFor({state:'visible',timeout:45000});
+                      if(await card.getAttribute('data-question-id')!==id) continue;
+                    }
+                    const next=page.getByRole('button',{name:/^(Continue|Next question|Next|View result|Finish|Finish session|See results)$/i}).filter({visible:true}).first();
+                    await next.tap({timeout:30000});
+                    if(i<29) await page.waitForFunction(previous=>{const el=document.querySelector('.lux-practice-view [data-question-id]');return el&&el.getAttribute('data-question-id')!==previous},id,{timeout:30000});
+                  }
+                  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                  await page.waitForFunction(id=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done===true&&t.progress===30},taskId,{timeout:30000});
+                  await page.screenshot({path:'evidence/'+name+'-'+subject+'-daily-complete.png',fullPage:true});
+                  console.log('ORDINARY_VOCAB_COMPLETION_PASS',JSON.stringify({name,subject,years,unique:seen.size,reopened:true,route}));
+                }
+                // Independently exercise the reported Quick Rules Next Question issue.
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
+                const quick=await page.evaluate(()=>window.__luxStore.getState().daily.find(t=>/quick.rules/i.test(t.title||'')));
+                if(!quick) throw Error('No Quick Rules assignment today; fixed-date fixture required');
+                await page.locator('#lux-rpg-live-home').getByText(quick.title,{exact:true}).first().tap({timeout:30000});
+                await page.waitForURL(u=>u.searchParams.get('task')===quick.id,{timeout:30000});
+                const quickCard=page.locator('.lux-practice-view [data-question-id]').first();
+                await quickCard.waitFor({state:'visible',timeout:45000});
+                const topic=quick.assignedTopic||quick.focusTopic||new URL(page.url()).searchParams.get('topic');
+                const bank=await page.evaluate(async topic=>{
+                  const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+                  return questionsForTopic(await readTopic(topic),{includePreview:false}).map(q=>({id:q.id,format:q.format,answer:q.answer?.accepted?.[0]??q.answer?.modelAnswer}));
+                },topic);
+                for(let n=0;n<quick.target;n++){
+                  await quickCard.waitFor({state:'visible',timeout:30000});
+                  const id=await quickCard.getAttribute('data-question-id');
+                  const q=bank.find(x=>x.id===id);
+                  assert.ok(q?.answer,'Approved Quick Rules answer missing: '+id);
+                  if(q.format==='mc_single') await quickCard.getByRole('button',{name:q.answer,exact:true}).tap();
+                  else{
+                    await page.locator('.lux-practice-view').locator('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').filter({visible:true}).fill(q.answer);
+                    await page.getByRole('button',{name:/^(Submit|Check answer)$/i}).filter({visible:true}).tap();
+                  }
+                  await page.waitForFunction(({id,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===id)?.progress===count,{id:quick.id,count:n+1},{timeout:30000});
+                  await page.getByRole('button',{name:/^(Continue|Next question|Next|View result|Finish|Finish session|See results)$/i}).filter({visible:true}).first().tap({timeout:30000});
+                  if(n<quick.target-1)await page.waitForFunction(previous=>{const el=document.querySelector('.lux-practice-view [data-question-id]');return el&&el.getAttribute('data-question-id')!==previous},id,{timeout:30000});
+                }
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(({id,target})=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done&&t.progress===target},{id:quick.id,target:quick.target},{timeout:30000});
+                assert.equal(errors.length,0);
+                console.log('QUICK_RULES_COMPLETION_PASS',JSON.stringify({name,target:quick.target}));
+                const remaining=await page.evaluate(()=>window.__luxStore.getState().daily.filter(t=>!t.done));
+                const ordinaryFailures=[];
+                for(const task of remaining){
+                  try{
+                    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(()=>window.__luxAppReady===true && window.__luxStore?.getState()?.daily?.length===11);
+                    await page.locator('#lux-rpg-live-home').getByText(task.title,{exact:true}).first().tap({timeout:30000});
+                    await page.waitForURL(u=>u.pathname!=='/'&&u.pathname!=='/index.html',{timeout:30000});
+                    const card=page.locator('.lux-practice-view [data-question-id]').first();
+                    const math=task.id==='maths-daily';
+                    const split=task.id==='languages-standard';
+                    if(math||split){
+                      console.log('SPECIAL_ROUTE_DISCOVERY',JSON.stringify({name,id:task.id,url:page.url(),body:(await page.locator('body').innerText()).slice(0,4500),task}));
+                      continue;
+                    }
+                    await card.waitFor({state:'visible',timeout:45000});
+                    const topic=task.assignedTopic||new URL(page.url()).searchParams.get('topic');
+                    const bank=await page.evaluate(async({topic,task})=>{
+                      const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+                      let items=questionsForTopic(await readTopic(topic),{includePreview:false});
+                      if(task.scienceStandardB){
+                        const {SCIENCE_STANDARD_B_PAYLOADS}=await import('/assets/science-standard-b-candidate-payloads-20261206.js');
+                        items=items.concat(Object.values(SCIENCE_STANDARD_B_PAYLOADS));
+                      }
+                      return items.map(q=>({id:q.id,format:q.format,answer:q.answer?.accepted?.[0]??q.answer?.modelAnswer??(q.answer?.value!=null?String(q.answer.value):null)}));
+                    },{topic,task});
+                    for(let n=0;n<task.target;n++){
+                      await card.waitFor({state:'visible',timeout:30000});
+                      const id=await card.getAttribute('data-question-id');
+                      const q=bank.find(x=>x.id===id);
+                      assert.ok(q?.answer,'Approved answer missing: '+id);
+                      if(q.format==='mc_single')await card.getByRole('button',{name:q.answer,exact:true}).tap();
+                      else{
+                        await page.locator('.lux-practice-view').locator('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').filter({visible:true}).fill(q.answer);
+                        await page.getByRole('button',{name:/^(Submit|Check answer)$/i}).filter({visible:true}).tap();
+                      }
+                      await page.waitForFunction(({id,count})=>window.__luxStore?.getState()?.daily?.find(t=>t.id===id)?.progress===count,{id:task.id,count:n+1},{timeout:30000});
+                      await page.getByRole('button',{name:/^(Continue|Next question|Next|View result|Finish|Finish session|See results)$/i}).filter({visible:true}).first().tap({timeout:30000});
+                      if(n<task.target-1)await page.waitForFunction(previous=>{const el=document.querySelector('.lux-practice-view [data-question-id]');return el&&el.getAttribute('data-question-id')!==previous},id,{timeout:30000});
+                    }
+                    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                    await page.waitForFunction(({id,target})=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id===id);return t?.done&&t.progress===target},{id:task.id,target:task.target},{timeout:30000});
+                    console.log('ORDINARY_TASK_COMPLETION_PASS',JSON.stringify({name,id:task.id,target:task.target}));
+                  }catch(e){
+                    ordinaryFailures.push(task.id+': '+e.message);
+                    console.log('ORDINARY_TASK_FAILURE',JSON.stringify({name,id:task.id,error:e.message,url:page.url(),body:(await page.locator('body').innerText().catch(()=> '')).slice(-5000)}));
+                    await page.screenshot({path:'evidence/'+name+'-'+task.id+'-failure.png',fullPage:true}).catch(()=>{});
+                  }
+                }
+                if(ordinaryFailures.length)throw Error(ordinaryFailures.join('; '));
+              }catch(e){failures.push(name+': '+e.message);console.error(name,e, 'PAGE ERRORS',errors); console.log('BODY', (await page.locator('body').innerText().catch(()=> '')).slice(-10000));await page.screenshot({path:'evidence/'+name+'-failure.png',fullPage:true}).catch(()=>{});}
+              finally{await context.close();await browser.close();}
+            }
+            if(failures.length)throw Error(failures.join('\n'));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node qa.cjs
+      - name: Verify Year 9 Light candidate against live dependencies (isolated asset override)
+        if: always()
+        run: |
+          cd /tmp/lux-independent
+          mkdir -p evidence
+          cat > candidate.cjs <<'JS'
+          const {chromium,webkit,devices}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const base='https://glojournal-cmyk.github.io';
+          const file='assets/daily-approved-slot-view-20261206.js';
+          const candidate=fs.readFileSync(path.join(process.env.GITHUB_WORKSPACE,file),'utf8');
+          const failed=[];
+          (async()=>{
+            for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
+              const browser=await engine.launch();
+              const context=await browser.newContext({...devices['iPad (gen 7)'],timezoneId:'Europe/London',serviceWorkers:'block'});
+              const page=await context.newPage();
+              const errors=[];
+              let overrides=0;
+              page.on('pageerror',e=>errors.push(e.message));
+              try{
+                await context.route(url=>url.origin===base&&url.pathname==='/'+file,async route=>{
+                  overrides++;
+                  await route.fulfill({status:200,contentType:'application/javascript',body:candidate});
+                });
+                await page.clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
+                await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.getState()?.daily?.length===11);
+                const task=await page.evaluate(()=>window.__luxStore.getState().daily.find(t=>t.id==='year9-light'));
+                assert.equal(task.target,15);
+                assert.equal(task.assignedTopic,'fr-y9-u2-teacher-four-tenses-dictation-20261212');
+                await page.locator('#lux-rpg-live-home').getByText(task.title,{exact:true}).first().tap({timeout:30000});
+                await page.waitForURL(u=>u.searchParams.get('task')===task.id,{timeout:30000});
+                assert.equal(new URL(page.url()).searchParams.get('v'),'20261010-chem-marking1','exercise original Home URL');
+                const card=page.locator('.lux-practice-view [data-question-id]').first();
+                await card.waitFor({state:'visible',timeout:45000});
+                assert.ok(overrides>0,'candidate asset must actually be loaded');
+                const bank=await page.evaluate(async topic=>{
+                  const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b');
+                  return questionsForTopic(await readTopic(topic),{includePreview:false});
+                },task.assignedTopic);
+                const seen=new Set();
+                const originalURL=page.url();
+                for(let n=0;n<15;n++){
+                  await card.waitFor({state:'visible',timeout:30000});
+                  const id=await card.getAttribute('data-question-id'),slot=await card.getAttribute('data-slot-id');
+                  assert.ok(slot&&!seen.has(slot),'distinct presentation slot required');
+                  seen.add(slot);
+                  const q=bank.find(x=>x.id===id),answer=q?.answer?.accepted?.[0]??q?.answer?.modelAnswer;
+                  assert.ok(answer,'approved answer required: '+id);
+                  if(q.format==='mc_single')await card.getByRole('button',{name:answer,exact:true}).tap();
+                  else{
+                    await card.getByLabel('Your answer',{exact:true}).fill(answer);
+                    await card.getByRole('button',{name:'Check answer',exact:true}).tap();
+                  }
+                  await page.getByText('Well done!',{exact:true}).waitFor({state:'visible',timeout:30000});
+                  await page.waitForFunction(n=>window.__luxStore.getState().daily.find(t=>t.id==='year9-light').progress===n,n+1,{timeout:30000});
+                  await page.getByRole('button',{name:'Continue',exact:true}).tap();
+                  if(n===4)await page.reload({waitUntil:'domcontentloaded'});
+                }
+                await page.getByText('Daily task completed.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                await page.getByRole('link',{name:'Return to Daily Tasks',exact:true}).tap();
+                await page.waitForFunction(()=>{const t=window.__luxStore?.getState()?.daily?.find(t=>t.id==='year9-light');return t?.done===true&&t.progress===15},{},{timeout:30000});
+                await page.screenshot({path:'evidence/'+name+'-year9-candidate-completed.png',fullPage:true});
+                console.log('YEAR9_CANDIDATE_ANSWER_PASS',JSON.stringify({name,credited:15,uniqueSlots:seen.size,overrides}));
+                await page.waitForURL(u=>u.pathname==='/'||u.pathname==='/index.html',{timeout:30000});
+                await page.waitForLoadState('load');
+                const rejectionPage=await context.newPage();
+                rejectionPage.on('pageerror',e=>errors.push(e.message));
+                await rejectionPage.clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
+                await rejectionPage.goto(originalURL+'&unexpected=1',{waitUntil:'domcontentloaded'});
+                await rejectionPage.getByText('No verified fixed Daily assignment.',{exact:true}).waitFor({state:'visible',timeout:30000});
+                await rejectionPage.close();
+                assert.equal(errors.length,0);
+                console.log('YEAR9_CANDIDATE_COMPLETION_PASS',JSON.stringify({name,credited:15,uniqueSlots:seen.size,overrides,unexpectedParameterRejected:true}));
+              }catch(e){
+                failed.push(name+': '+e.message);
+                console.error('YEAR9_CANDIDATE_FAILURE',JSON.stringify({name,error:e.message,overrides,body:(await page.locator('body').innerText().catch(()=> '')).slice(-6000)}));
+                await page.screenshot({path:'evidence/'+name+'-year9-candidate-failure.png',fullPage:true}).catch(()=>{});
+              }finally{await context.close();await browser.close()}
+            }
+            if(failed.length)throw Error(failed.join('; '));
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node candidate.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-browser-evidence
+          path: /tmp/lux-independent/evidence
