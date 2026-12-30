@@ -14,7 +14,7 @@ const {values} = parseArgs({options: {
 const {host, port, cert, key, rollback} = values;
 if (!!cert !== !!key) throw Error('Provide both --cert and --key to serve HTTPS.');
 const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
-const folders = new Set(['art','assets','assessment','content','extras','garden','pet','play','progress','repair','scholar','session','study']);
+const folders = new Set(['__grok','art','assets','assessment','content','extras','garden','pet','play','progress','repair','scholar','session','study']);
 const permittedScience = new Set(['science-visuals-20261205','science-visuals-20261206','science-real-micrographs-20261206']);
 const types = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json',
   '.webmanifest':'application/manifest+json', '.png':'image/png', '.svg':'image/svg+xml',

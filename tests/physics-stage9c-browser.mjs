@@ -369,6 +369,30 @@ async function rollbackTest(context,page,original) {
   console.log('ROLLBACK_PASS',engine,'saved Workbook credit and Recovery retained; new Physics assignment uses legacy supply');
 }
 
+async function restoreFixtureTest(original, day) {
+  const {context,page}=await open(day);
+  try {
+    await page.goto(base+'/study/physics/thermal/');
+    const restored=await page.evaluate(async rows=>{
+      const backup=await import('/assets/recovery-first-answer-backup-20261206.js?runtime=a133202612300001');
+      const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a133202612300001');
+      const portable=JSON.stringify(backup.firstAnswerBackup(rows));
+      const entries=backup.readFirstAnswerBackup(JSON.parse(portable));
+      await journal.restoreProtectedFirstAnswers(entries);
+      await journal.restoreProtectedFirstAnswers(entries);
+      return journal.readFirstApprovedDailySlots(entries[0].day,entries[0].dailyTaskId);
+    },original.receipts);
+    assert.deepEqual(restored.map(row=>row.attemptId).sort(),original.receipts.map(row=>row.attemptId).sort());
+    for(const row of restored) {
+      const expected=original.receipts.find(before=>before.attemptId===row.attemptId);
+      assert.deepEqual([row.correct,row.marksEarned,row.marksPossible],[expected.correct,expected.marksEarned,expected.marksPossible]);
+    }
+    console.log('PORTABLE_RESTORE_PASS',engine,restored.length,'first marks restored twice into a clean origin fixture without duplication');
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   if (process.argv.includes('probe')) {
     for (const day of sampleDays) {
@@ -414,6 +438,7 @@ try {
     console.log('BROWSER_WORKBOOK_IDS', [...seen].sort().join(','));
     await recoveryTest(page, dateAt(first, 3), dateAt(first, 4));
     await rollbackTest(context,page,initial);
+    await restoreFixtureTest(initial,first);
     await context.close();
     assert.deepEqual(browserErrors, []);
   }
