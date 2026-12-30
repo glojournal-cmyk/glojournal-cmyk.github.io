@@ -1,7 +1,7 @@
 name: Progress and 48-hour recovery safety
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/index-BLVOhKhN.core.js'

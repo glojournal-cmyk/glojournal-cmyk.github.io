@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['pet/**', 'assets/companion-*', 'assets/daily-task-presentation-*', 'assets/weekly-constellation-*', 'tests/pet-*', 'tests/companion-goals-*', '.github/workflows/pet-level10-quality.yml']
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths: ['pet/**', 'assets/companion-*', 'tests/pet-*', '.github/workflows/pet-level10-quality.yml']
 permissions:
   contents: read

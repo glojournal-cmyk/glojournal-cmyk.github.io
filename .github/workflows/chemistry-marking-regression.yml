@@ -1,7 +1,7 @@
 name: Chemistry marking regression
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       - 'assessment/app-v2.js'
       - 'assessment/marking-hotfix-v3.js'

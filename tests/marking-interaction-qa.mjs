@@ -1,3 +1,4 @@
+import {reviewedBiologyPointMark,reviewedMark} from '../assets/reviewed-marking.js';
 import fs from "node:fs";
 import path from "node:path";
 
@@ -15,7 +16,7 @@ const scorerBlock=grab(quiz,"function A(e){","function V(e){");
 function AS(e){return String(e??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/æ/g,"ae").replace(/œ/g,"oe").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim()}
 function jS(e){return String(e??"").normalize("NFC").trim().replace(/\s+/g," ")}
 function MS(e){return String(e??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ']/g,"").replace(/\s+/g," ").trim()}
-const scorer=new Function("a","d","x",scorerBlock+";return {A,j,M,normalizeFrenchAnswer,P,F,I,L,R,z,B};")(MS,AS,jS);
+const scorer=new Function("reviewedBiologyPointMark","reviewedMark","a","d","x",scorerBlock+";return {A,j,M,normalizeFrenchAnswer,P,F,I,L,R,z,B};")(reviewedBiologyPointMark,reviewedMark,MS,AS,jS);
 const {B,normalizeFrenchAnswer}=scorer;
 
 const root=path.resolve("content/topics");

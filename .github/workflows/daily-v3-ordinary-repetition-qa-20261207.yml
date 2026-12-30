@@ -2,7 +2,7 @@ name: Daily V3 ordinary repetition and Recovery matrix
 on:
   pull_request:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
   workflow_dispatch:
 permissions:
   contents: read

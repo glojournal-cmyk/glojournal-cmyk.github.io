@@ -1,7 +1,7 @@
 name: answer-key audit
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
   workflow_dispatch:
 jobs:
   audit:

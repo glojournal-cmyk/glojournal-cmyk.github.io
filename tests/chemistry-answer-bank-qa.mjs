@@ -1,3 +1,4 @@
+import {reviewedBiologyPointMark,reviewedMark} from '../assets/reviewed-marking.js';
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -10,7 +11,7 @@ assert.ok(a>=0&&b>a,"Practice marking block found");
 function stripAccent(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/æ/g,"ae").replace(/œ/g,"oe").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim()}
 function preserved(s){return String(s??"").normalize("NFC").trim().replace(/\s+/g," ")}
 function latinWords(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ']/g,"").replace(/\s+/g," ").trim()}
-const {B}=new Function("a","d","x",quiz.slice(a,b)+";return {B};")(latinWords,stripAccent,preserved);
+const {B}=new Function("reviewedBiologyPointMark","reviewedMark","a","d","x",quiz.slice(a,b)+";return {B};")(reviewedBiologyPointMark,reviewedMark,latinWords,stripAccent,preserved);
 
 const topicFiles=fs.readdirSync("content/topics").filter(x=>/^chem-.*\.json$/.test(x)).sort();
 const failures=[],seen=new Set(),formats={},summary={topicFiles:topicFiles.length,questions:0,acceptedVariants:0,assessmentQuestions:0,specialCases:0};

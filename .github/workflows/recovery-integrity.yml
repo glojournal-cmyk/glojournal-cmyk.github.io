@@ -1,7 +1,7 @@
 name: Recovery and Daily Record regression checks
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       # Route-shell cache revisions can split the app singleton and strand
       # previously assigned French/Latin Recovery questions.

@@ -1,3 +1,4 @@
+import {reviewedMark,reviewedBiologyPointMark} from '../assets/reviewed-marking.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -110,8 +111,8 @@ console.log('72 source-scoped questions; rubrics, units, partial marks, history 
 const masterSrc=read('assets/quiz-session-rWAnuDVj.js');
 const startB=masterSrc.indexOf('function B(e,t,n,r)');
 const endB=masterSrc.indexOf('function ',startB+9);
-const master=vm.createContext({L:q=>q.answer.modelAnswer,I:()=>[],R:points=>['a','b','c'].includes(points[0])?1:0,Math});
-const reviewedStart=masterSrc.indexOf("function reviewedMark(");
+const master=vm.createContext({reviewedMark,reviewedBiologyPointMark,L:q=>q.answer.modelAnswer,I:()=>[],R:points=>['a','b','c'].includes(points[0])?1:0,Math});
+const reviewedStart=masterSrc.indexOf("function phCategoriesLegacy(");
 assert.ok(reviewedStart>=0 && reviewedStart<startB);
 vm.runInContext(masterSrc.slice(reviewedStart,endB),master);
 const fourPoint={format:'mark_points',answer:{markPoints:['a','b','c','d'],requireFullMarks:true}};

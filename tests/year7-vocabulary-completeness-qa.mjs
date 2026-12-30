@@ -1,3 +1,4 @@
+import {reviewedBiologyPointMark,reviewedMark} from '../assets/reviewed-marking.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -39,7 +40,7 @@ for(const row of pack.note.mustMemoriseVocabulary){
  else assert.ok(matching.some(q=>vocabularyQuestion(q,'french')),'French daily headword missing '+row.term);
 }
 const quiz=fs.readFileSync('assets/quiz-session-rWAnuDVj.js','utf8');
-const context=vm.createContext({d:norm,a:norm,x:s=>s.normalize('NFC').trim().replace(/\s+/g,' ')});
+const context=vm.createContext({reviewedBiologyPointMark,reviewedMark,d:norm,a:norm,x:s=>s.normalize('NFC').trim().replace(/\s+/g,' ')});
 vm.runInContext(quiz.slice(quiz.indexOf('function A(e)'),quiz.indexOf('function re(e)')),context);
 const newQuestions=pack.questions.filter(q=>q.id.startsWith('fr-y7-foundation-'));
 assert.equal(newQuestions.length,50);

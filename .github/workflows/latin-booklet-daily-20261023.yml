@@ -1,7 +1,7 @@
 name: Latin Vocabulary Booklet 277 QA
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       - assets/latin-vocabulary-booklet-20261023.js
       - assets/daily-vocab-y9-20261021.js

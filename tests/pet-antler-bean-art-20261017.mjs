@@ -34,5 +34,16 @@ const shell=fs.readFileSync('index.html','utf8'),fallback=fs.readFileSync('404.h
 assert.equal(shell,fallback,'Home and recovery shells must match');
 assert.match(shell,/home-pet\.js\?v=20261026-bio-year9-savefix2/);
 assert.match(fs.readFileSync('pet/index.html','utf8'),/pet\.js\?v=20261026-bio-year9-savefix2/);
-assert.ok(fs.readFileSync('assessment-link.js','utf8').startsWith('if(!/^\\/(pet|assessment)(\\/|$)/.test(location.pathname)'));
+const loader=fs.readFileSync('assessment-link.js','utf8');
+const guard=loader.slice(loader.indexOf('const eligible='),loader.indexOf('const acquired='));
+const enabled=new Function('location',guard+'return jobs.filter(([,allows])=>allows()).map(([url])=>url.split("?")[0])');
+const study=enabled({pathname:'/study/'});
+assert.ok(study.includes('/assets/companion-experience-20261004.js'));
+for(const pathname of ['/pet','/pet/','/assessment','/assessment/biology/']){
+ const active=enabled({pathname});
+ assert.ok(!active.includes('/assets/companion-experience-20261004.js'));
+ assert.ok(!active.some(x=>x.includes('index-BLVOhKhN')));
+ assert.ok(active.includes('/pet/evolution-art-fix.js'));
+}
+
 console.log('PASS: Baphomet female assassin LV1–10 exact approved RGBA sprites, labels and legacy save ID');

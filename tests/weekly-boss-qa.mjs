@@ -77,7 +77,8 @@ if(chemistryMissionCount<3)failures.push({type:"chemistry-missions",count:chemis
 if(biologyMissionCount<3)failures.push({type:"biology-missions",count:biologyMissionCount});
 
 // Follow the currently deployed module import rather than a stale loading-recovery cache key.
-need(route,"route",'from"./weekly-boss-20260919.js?v=20261026-bio-year9-savefix2"');
+const runtime=fs.readFileSync('index.html','utf8').match(/index-BLVOhKhN[.]js[?][^"]*runtime=([a-f0-9]{16})/)[1];
+need(route,"route",'from"./weekly-boss-20260919.js?v=20261026-bio-year9-savefix2&runtime='+runtime+'"');
 if((route.match(/from"\.\/weekly-boss-20260919\.js\?v=[^"]+"/g)||[]).length!==1)
  failures.push({type:"duplicate-weekly-boss-runtime-import"});
 need(route,"route","if(e===WeeklyBossMeta.id)return(0,G.jsx)(WeeklyBoss,{})");

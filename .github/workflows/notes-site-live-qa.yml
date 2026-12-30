@@ -1,7 +1,7 @@
 name: Gloria Notes Public Site Check
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       - notes/catalog.json
       - notes/index.html

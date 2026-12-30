@@ -8,11 +8,12 @@ on:
       - 'tests/daily-semantic-marking-20261024.mjs'
       - '.github/workflows/daily-semantic-marking-20261024.yml'
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/quiz-session-y8fix-20260920.js'
       - 'assets/quiz-session-rWAnuDVj.js'
       - 'tests/daily-semantic-marking-20261024.mjs'
+      - '.github/workflows/daily-semantic-marking-20261024.yml'
 permissions:
   contents: read
 jobs:

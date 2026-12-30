@@ -1,7 +1,7 @@
 name: Recovery RPG Browser On Demand 20261024
 on:
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/quest-recovery-20261011.js'

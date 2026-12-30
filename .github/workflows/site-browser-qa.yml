@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ['tests/**', 'assets/**', 'content/**', 'assessment/**', 'pet/**', '**/*.html', '*.js', '*.css', '.github/workflows/site-browser-qa.yml']
   push:
-    branches: [main, qa/a141-ci-acceptance-20261230]
+    branches: [main, qa/a141-ci-final-20261230]
     paths: ['tests/**', 'assets/**', 'content/**', 'assessment/**', 'pet/**', '**/*.html', '*.js', '*.css', '.github/workflows/site-browser-qa.yml']
 jobs:
   all-features:

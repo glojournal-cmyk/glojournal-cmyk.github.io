@@ -1,3 +1,4 @@
+import {reviewedBiologyPointMark,reviewedMark} from '../assets/reviewed-marking.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import '../assets/learning-feedback-20261003.js';
@@ -10,7 +11,7 @@ const biology=read('assessment/biology-cell-structure-20261003.json').questions;
 const source=fs.readFileSync('assets/quiz-session-y8fix-20260920.js','utf8');
 const block=source.slice(source.indexOf('function A(e){'),source.indexOf('function V(e){'));
 const plain=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ']/g,'').replace(/\s+/g,' ').trim();
-const score=new Function('a','d','x',block+';return B;')(plain,plain,s=>String(s).normalize('NFC').trim());
+const score=new Function('reviewedBiologyPointMark','reviewedMark','a','d','x',block+';return B;')(reviewedBiologyPointMark,reviewedMark,plain,plain,s=>String(s).normalize('NFC').trim());
 assert.ok(score(french[1],'Il pleuvait lorsque nous sommes arrivees.','french').ok,'Accent-free French wording must receive full credit');
 assert.ok(score(french[1],'Il pleuvait lorsque nous sommes arrivées.','french').ok,'Accented feminine wording accepted');
 assert.ok(!score(french[1],'Il pleut quand nous arrivons.','french').ok,'Present-tense answer still rejected');
