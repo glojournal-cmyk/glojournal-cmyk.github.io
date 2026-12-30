@@ -1,0 +1,54 @@
+name: Verify live Recovery 404 and all reported UI repairs
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-live-recovery-404-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-bytes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify latest merged release on public website
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=5d0b363baaa03088d0caeb404f413e15249aef36
+          files=(assets/daily-vocab-20261003.js assets/study._subject.practise-D_PWgUd7.js assets/study._subject.practise-y8fix-20260920.js assets/home-rpg-live-20261019.js assets/home-rpg-live-20261019.css assets/practice-drafts-20261004.js assets/quiz-session-y8fix-20260920.js assets/quest-recovery-20261011.js assets/daily-v3-vocab-recovery-ledger-20261206.js assets/v3-vocab-recovery-archive-proof-20261213.js)
+          for file in "${files[@]}"; do
+            git show "$release:$file" > /tmp/expected-404
+            matched=0
+            for attempt in $(seq 1 12); do
+              if curl -fsSL --max-time 20 "https://glojournal-cmyk.github.io/$file?verify=$release-$attempt" -o /tmp/live-404 && cmp -s /tmp/expected-404 /tmp/live-404; then
+                echo "LIVE_PR404_MATCH $file $(sha256sum /tmp/live-404)"
+                matched=1
+                break
+              fi
+              sleep 15
+            done
+            test "$matched" -eq 1 || { echo "::error::Published file mismatch: $file"; exit 1; }
+          done
+  live-browser:
+    needs: live-bytes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - run: node tests/historical-screenshot-recovery-browser-20261213.mjs
+        env:
+          QA_BASE_URL: https://glojournal-cmyk.github.io
+          ORIENTATION: ${{ matrix.orientation }}
