@@ -5,17 +5,16 @@ function revealDiagnostic(){try{globalThis.__luxMathsDailyRevealDiagnostic?.()}c
 const playerVersion={build:DIAG_BUILD,runtime:new URL(import.meta.url).searchParams.get('runtime')||'missing',group:'player'};
 trace('Player module evaluated; waiting for codec',{...playerVersion,status:'pending'});
 try{
-  if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a131202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
+  if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a132202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
   await globalThis.__luxPrimaryProgressCodec?.ready;
   trace('Player codec ready',{...playerVersion,status:'complete'});
 }catch(error){trace('Player codec rejected',{...playerVersion,status:'failed'},error);throw error}
 
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
-import {recoveryHomeHref} from '/assets/recovery-home-route-20261230.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a131202612300001&mathsdiag=maths-ipad-20261228d';
-import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a131202612300001';
-if(new URL(import.meta.url).searchParams.get('runtime')!=='a131202612300001')
+import {readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a132202612300001&mathsdiag=maths-ipad-20261228d';
+import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a132202612300001';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='a132202612300001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
 
 function openPractice(reserved) {
@@ -313,8 +312,8 @@ function fail(error) {
 }
 
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a131202612300001');
-  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?runtime=a131202612300001');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a132202612300001');
+  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?runtime=a132202612300001');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.
@@ -331,8 +330,7 @@ async function openMathsRecovery(date){
   document.title='Maths Recovery · Scholar’s Garden';
   document.querySelector('h1').textContent='Year 9 Maths Recovery';
   document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct.'+(recoveryExtras(date)?' Then submit five separate practice questions.':' Additional practice is available in Maths Study.');
-  const switcher=document.getElementById('switch-mode');switcher.href=recoveryHomeHref(date);switcher.textContent='Back to Recovery';
-  switcher.classList.add('recovery-return');
+  const switcher=document.getElementById('switch-mode');switcher.href='/';switcher.textContent='Back to Recovery';
   document.querySelector('label[for="jump"]').hidden=true;
   document.getElementById('jump').hidden=true;document.getElementById('prev').hidden=true;
   const next=document.getElementById('next'),progress=document.getElementById('progress'),panel=document.getElementById('questions');
@@ -343,21 +341,15 @@ async function openMathsRecovery(date){
   }
   const initial=scoreMathsRecovery(input());
   if(!initial.eligible)throw Error('Maths Recovery unavailable: '+initial.reason);
-  const assigned=initial.record.assignment.map(([questionId,key])=>({questionId,key,purpose:'original'}));
-  const extra=initial.record.extra.map(q=>({...q,purpose:'extra'}));
-  const questions=[...assigned,...extra];
-  const slot=q=>q.purpose+':'+(q.slotId||q.questionId);
-  const wordPapers=usesWordPaperBank(date);
   if(usesRevisedBank(date)){
     const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');installRevisedPractice();
-  }else if(wordPapers){
-    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a131202612300001');
-    installWordPaperDaily(questions.map(q=>q.questionId),{recovery:true,slotIds:questions.map(slot)});
+  }else if(usesWordPaperBank(date)){
+    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js');
+    installWordPaperDaily([...initial.record.assignment.map(([id])=>id),...initial.record.extra.map(q=>q.questionId)],{recovery:true});
   }
-  const all=new Map([...panel.querySelectorAll('article')].map(card=>[wordPapers?card.dataset.recoverySlot:card.dataset.question,card]));
-  const cardFor=q=>all.get(wordPapers?slot(q):q.questionId);
-  for(const q of questions){
-    const card=cardFor(q);
+  const all=new Map([...panel.querySelectorAll('article')].map(card=>[card.dataset.question,card]));
+  for(const q of [...initial.record.assignment.map(([questionId,key])=>({questionId,key})),...initial.record.extra]){
+    const card=all.get(q.questionId);
     if(!card||card.dataset.correct!==q.key||card.querySelectorAll('[data-choice]').length!==6)throw Error('A released Recovery question is missing or changed.');
   }
   let active=null,busy=false;
@@ -373,7 +365,7 @@ async function openMathsRecovery(date){
     const q=score.remainingItems[0];
     progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct'+(recoveryExtras(date)?' · '+score.extraSubmitted+'/5 extra practice':'');
     if(!q){panel.hidden=true;progress.textContent+=' · Original first-answer target not met.';return}
-    active=cardFor(q);active.hidden=false;
+    active=all.get(q.questionId);active.hidden=false;
     active.querySelector('.practice-category').textContent=q.purpose==='extra'?'Extra practice · no Daily credit':'Original unanswered question';
   }
   panel.addEventListener('click',async event=>{
@@ -409,7 +401,7 @@ async function start() {
       installRevisedPractice();
     }
     else if(usesWordPaperBank(day)) {
-      const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a131202612300001');
+      const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js');
       installWordPaperDaily(plan.map(([id])=>id));
     }
     return openDaily();
