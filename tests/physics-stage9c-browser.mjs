@@ -36,6 +36,14 @@ const browserErrors = [];
 async function open(day, viewport = {width: 1194, height: 834}) {
   const context = await browser.newContext({viewport, hasTouch: true, timezoneId: 'Europe/London',
     serviceWorkers: 'block', reducedMotion: 'reduce'});
+  await context.addInitScript(() => {
+    const transaction = IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction = function(stores, mode, ...rest) {
+      if (window.blockEvidenceWrites && this.name === 'lux-scholar-answer-evidence-v1' && mode === 'readwrite')
+        throw new DOMException('Injected answer-journal write block', 'InvalidStateError');
+      return transaction.call(this, stores, mode, ...rest);
+    };
+  });
   await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
   const page = await context.newPage();
   page.on('pageerror', error => browserErrors.push(error.message));
@@ -130,7 +138,10 @@ async function studyTest(page) {
   }
   await page.goto(base + '/study/physics/practise');
   await page.getByRole('link', {name: 'Thermal Physics Workbook'}).waitFor();
-  await page.getByRole('link', {name: 'Thermal Physics Mock Paper'}).tap();
+  await page.waitForLoadState('networkidle');
+  const mockLink=page.getByRole('link', {name: 'Thermal Physics Mock Paper'});
+  const mockHref=await mockLink.getAttribute('href');
+  await page.goto(base+mockHref);
   await page.getByRole('heading', {name: 'Thermal Physics Mock Paper'}).waitFor();
   assert.equal(await page.getByLabel('Go to question').locator('option').count(), 33);
   assert.equal(await page.getByText('Original mark scheme').count(), 0);
@@ -176,6 +187,7 @@ async function dailyTest(page, task, seen, {wrong = false, leave = 0} = {}) {
     }
     const isWrong = wrong && index === pins.findIndex(pin => eligible.has(pin.questionId));
     if (isWrong) wrongId = id;
+    await page.evaluate(block => { window.blockEvidenceWrites = block; }, !!question.physicsFields);
     await respond(card, question, !isWrong);
     await page.getByText(isWrong ? 'Not quite.' : 'Well done!', {exact: true}).waitFor({timeout: 15000});
     if (question.physicsFields) {
@@ -185,6 +197,9 @@ async function dailyTest(page, task, seen, {wrong = false, leave = 0} = {}) {
       if (isWrong) assert.notEqual(await message.textContent(), 'Marks: ' + marks + ' / ' + marks);
       else assert.equal(await message.textContent(), 'Marks: ' + marks + ' / ' + marks);
       seen.add(id);
+      await page.waitForFunction(({slot, taskId}) => JSON.parse(localStorage.getItem('lux-marked-answer-fallback-v1') || '[]')
+        .some(row => row.slotId === slot && row.dailyTaskId === taskId && Number.isInteger(row.marksEarned)),
+        {slot, taskId: task.id});
     }
     if (index >= task.target) assert.equal(slot, wrongId + '#2');
     await page.getByRole('button', {name: question.physicsFields ? 'Save & Continue' : 'Continue', exact: true}).tap();
@@ -211,8 +226,70 @@ async function dailyTest(page, task, seen, {wrong = false, leave = 0} = {}) {
   if (leave) await card.waitFor();
   else await page.getByText('Daily task completed.', {exact: true}).waitFor();
   assert.deepEqual(await progress(), before);
+  const protectedReceipts = await page.evaluate(async ({date,id}) => {
+    const journal = await import('/assets/durable-study-evidence-20261018.js?runtime=a133202612300001');
+    const {firstAnswerBackup, readFirstAnswerBackup} = await import('/assets/recovery-first-answer-backup-20261206.js?runtime=a133202612300001');
+    const rows = await journal.readFirstApprovedDailySlots(date,id);
+    const first=rows.find(row=>row.questionId.includes('-workbook-'));
+    const replay=await journal.saveFirstApprovedDailySlot({...first,correct:!first.correct,
+      marksEarned:first.correct?0:first.marksPossible});
+    if(JSON.stringify(first)!==JSON.stringify(replay))throw Error('Competing first-answer retry changed the saved receipt.');
+    return readFirstAnswerBackup(JSON.parse(JSON.stringify(firstAnswerBackup(rows))));
+  }, {date: task.planDate, id: task.id});
+  assert.deepEqual(protectedReceipts.map(row => row.attemptId).sort(), before.receipts.map(row => row.attemptId).sort());
   console.log('DAILY_PASS', engine, task.planDate, picked(task).length, 'Workbook slots;', count, 'answers;', before.progress, 'persisted credits');
   return before;
+}
+
+async function adjacentSubjectsTest(page,tasks) {
+  const maths=tasks.find(task=>task.id==='maths-daily');
+  await page.goto(base+maths.href);
+  const article=page.locator('#questions article[data-question]').first();
+  await article.waitFor({timeout:15000});
+  const answer=await article.getAttribute('data-correct');
+  const id=await article.getAttribute('data-question');
+  assert.ok(answer && id);
+  await page.evaluate(()=>{window.blockEvidenceWrites=true});
+  await article.locator('[data-choice="'+answer+'"]').tap();
+  await page.waitForFunction(id=>JSON.parse(localStorage.getItem('lux-marked-answer-fallback-v1')||'[]')
+    .some(row=>row.questionId===id&&row.subject==='maths'&&row.correct===true),id);
+  await page.reload();
+  await article.waitFor();
+  assert.notEqual(await article.getAttribute('data-question'),id);
+  const scored=await page.evaluate(async ({id,day})=>{
+    const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a133202612300001');
+    return (await journal.readMathsMarkedAnswers(day)).filter(row=>row.questionId===id).map(row=>row.correct);
+  },{id,day:maths.planDate});
+  assert.deepEqual(scored,[true]);
+  console.log('MATHS_SMOKE_PASS',engine,'first correct answer under write block, replay after reload');
+
+  const languages=tasks.find(task=>task.id==='languages-standard');
+  for(const section of languages.mixedDailySections) {
+    const url=section.subject===languages.mixedDailySections[0].subject?languages.href:
+      languages.href.replace('/study/'+languages.mixedDailySections[0].subject+'/','/study/'+section.subject+'/');
+    await page.goto(base+url);
+    const card=routeCard(page);
+    await card.waitFor({timeout:15000});
+    const id=await card.getAttribute('data-question-id');
+    const pin=section.slots.find(row=>row.questionId===id);
+    assert.ok(pin);
+    await respond(card,answerBank(pin),true);
+    await page.getByText('Well done!',{exact:true}).waitFor({timeout:15000});
+  }
+  console.log('GRAMMAR_SMOKE_PASS',engine,'French and Latin each saved the first mark');
+}
+
+async function scienceSmoke(page, task) {
+  await page.goto(base+task.href);
+  const card=routeCard(page);
+  await card.waitFor({timeout:15000});
+  const id=await card.getAttribute('data-question-id');
+  const pin=task.mixedDailySections[0].slots.find(row=>row.questionId===id);
+  assert.ok(pin && !eligible.has(id));
+  if(await card.locator('img').count())await card.locator('img').evaluate(image=>image.decode());
+  await respond(card,answerBank(pin),true);
+  await page.getByText('Well done!',{exact:true}).waitFor({timeout:15000});
+  console.log('SCIENCE_SMOKE_PASS',engine,task.assignedSubject,id);
 }
 
 async function recoveryTest(page, date, today) {
@@ -232,12 +309,24 @@ async function recoveryTest(page, date, today) {
   assert.ok(pins.some(pin => eligible.has(pin.questionId)), JSON.stringify(pins));
   const card = page.locator('.pinned-recovery-readable [data-slot-id]').first();
   await page.goto(base + recovery.links.sections[0].href);
-  for (const [index, pin] of pins.entries()) {
+  const answeredSlots=new Set();
+  for (let index=0;index<pins.length;index++) {
     await card.waitFor({timeout: 15000});
+    const slot=await card.getAttribute('data-slot-id');
+    const pin=pins.find(item=>item.slotId===slot);
+    assert.ok(pin && !answeredSlots.has(slot), 'Expected a new allocated Recovery slot: '+slot);
+    answeredSlots.add(slot);
     assert.equal(await card.getAttribute('data-question-id'), pin.questionId);
+    await page.evaluate(block => { window.blockEvidenceWrites = block; }, eligible.has(pin.questionId));
     await respond(card, answerBank(pin), true);
     await page.getByText('Well done!', {exact: true}).waitFor({timeout: 15000});
-    await page.getByRole('button', {name: index === pins.length - 1 ? 'View result' : 'Continue', exact: true}).tap();
+    if (eligible.has(pin.questionId)) {
+      await page.waitForFunction(({date, id}) => JSON.parse(localStorage.getItem('lux-marked-answer-fallback-v1') || '[]')
+        .some(row => row.recoveryFor === date && row.questionId === id && row.marksEarned === row.marksPossible),
+        {date, id: pin.questionId});
+    }
+    if(index===0) await page.reload();
+    else await page.getByRole('button', {name: index === pins.length - 1 ? 'View result' : 'Continue', exact: true}).tap();
   }
   await page.getByText('Recovery completed · credited to ' + date).waitFor();
   await page.reload();
@@ -250,6 +339,34 @@ async function recoveryTest(page, date, today) {
   }, {date, taskId});
   assert.deepEqual(saved, {progress: 10, original: 6, recovered: 4, extras: 0, xp: seededXP});
   console.log('RECOVERY_PASS', engine, pins.filter(pin => eligible.has(pin.questionId)).length, 'Workbook items, four missing credits, reload');
+}
+
+async function rollbackTest(context,page,original) {
+  await context.route('**/assets/physics-stage9c.js',async route=>{
+    const response=await route.fetch();
+    const body=(await response.text()).replace('PHYSICS_WORKBOOK_ISSUANCE = true','PHYSICS_WORKBOOK_ISSUANCE = false');
+    await route.fulfill({response,body});
+  });
+  const current=await page.evaluate(async ({day,id})=>{
+    const state=window.__luxStore.getState();
+    const task=state.dailyLog[day].tasks.find(t=>t.id===id);
+    return {task, rows:state.formalAttemptLog.filter(row=>row.day===day&&row.dailyTaskId===id)};
+  },{day:original.receipts[0].day,id:taskId});
+  await page.reload();
+  await page.getByText(/Recovery completed · credited to/).waitFor();
+  const rollback=await page.evaluate(async ({task,rows})=>{
+    const state=window.__luxStore.getState();
+    const module=await import('/assets/daily-subject-scope-20261230.js');
+    const active=module.resolveMixedDailyTask(task,task.planDate,'physics');
+    const oldScore=module.mixedDailyEvidence({...state,formalAttemptLog:rows},task,task.planDate);
+    const next=module.issueMixedDailyTask({today:state.today}, {id:'y8-standard-b',assignedSubject:'physics',target:10,dailyV3:true,
+      planDate:state.today,progress:0},state.today);
+    return {available:!!active,done:oldScore.completed,correct:oldScore.correct,
+      next:next.mixedDailySections[0].slots.map(slot=>slot.questionId),xp:state.xp};
+  },current);
+  assert.deepEqual([rollback.available,rollback.done,rollback.correct,rollback.next.length,rollback.xp],[true,true,10,10,seededXP]);
+  assert.ok(rollback.next.every(id=>!eligible.has(id)));
+  console.log('ROLLBACK_PASS',engine,'saved Workbook credit and Recovery retained; new Physics assignment uses legacy supply');
 }
 
 try {
@@ -270,6 +387,7 @@ try {
     assert.equal(tasks.reduce((sum, t) => sum + t.target, 0), 175);
     const firstTask = tasks.find(t => t.id === taskId);
     const seen = new Set();
+    await adjacentSubjectsTest(page,tasks);
     const initial = await dailyTest(page, firstTask, seen, {wrong: true});
     for (let offset = 1; offset <= 3; offset++) {
       const date = dateAt(first, offset);
@@ -280,6 +398,7 @@ try {
       assert.equal(current.target, firstTask.target);
       if (offset < 3) assert.notEqual(current.assignedSubject, 'physics');
       else await dailyTest(page, current, seen, {leave: 4});
+      if(offset===1)await scienceSmoke(page,current);
     }
     const historical = await page.evaluate(({day, id}) => {
       const state = window.__luxStore.getState();
@@ -294,6 +413,7 @@ try {
     console.log('PRESERVATION_PASS', engine, historical.receipts.length, 'prior marks, completed record, XP', historical.xp);
     console.log('BROWSER_WORKBOOK_IDS', [...seen].sort().join(','));
     await recoveryTest(page, dateAt(first, 3), dateAt(first, 4));
+    await rollbackTest(context,page,initial);
     await context.close();
     assert.deepEqual(browserErrors, []);
   }

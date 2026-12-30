@@ -224,6 +224,7 @@ function showQuestions(questions) {
   data.current = question.id;
   save();
   const title = element('h1', exam ? 'Thermal Physics Mock Paper' : 'Thermal Physics Workbook');
+  const draftNotice = element('p', 'Your work is saved in this browser tab. You can reload this page and continue. Closing the tab can end the session. Use Daily Tasks for work that counts toward Daily progress.');
   const jump = element('select');
   for (const item of questions)
     jump.append(new Option(item.source_question + ' · ' + item.topic, item.source_question, false, item === question));
@@ -302,9 +303,9 @@ function showQuestions(questions) {
     const total = questions.reduce((sum, q) => sum + (data.responses[q.id]?.score ?? 0), 0);
     const marked = questions.filter(q => data.responses[q.id]?.score != null).length;
     const summary = element('p', 'Mock submitted. ' + marked + ' of ' + questions.length + ' reviewed, ' + total + ' marks recorded so far.');
-    show(title, summary, label('Go to question', jump), article);
+    show(title, draftNotice, summary, label('Go to question', jump), article);
   } else {
-    show(title, element('p', questions.length + ' questions · ' + questions.reduce((sum, q) => sum + q.marks, 0) + ' marks'),
+    show(title, draftNotice, element('p', questions.length + ' questions · ' + questions.reduce((sum, q) => sum + q.marks, 0) + ' marks'),
       label('Go to question', jump), article);
   }
 }

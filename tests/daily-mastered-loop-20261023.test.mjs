@@ -1,3 +1,5 @@
+import {mixedDailyTask} from '../assets/daily-subject-scope-20261230.js';
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -125,7 +127,7 @@ test('Oct 23 dated Record becomes the original eight completions without losing 
   const end=js.indexOf('function sealDailyLog(',start);
   assert.ok(start>0&&end>start);
   const merge=(left,right)=>right;
-  const write=new Function('mergeDailyRecordRow','store',js.slice(start,end)+';return writeDailyLog;')(merge,{subscribe:()=>{}});
+  const write=new Function('usesLanguageVocabulary','mixedDailyTask','mergeDailyRecordRow','store',js.slice(start,end)+';return writeDailyLog;')(usesLanguageVocabulary,mixedDailyTask,merge,{subscribe:()=>{}});
   const first=write(input.dailyLog,day,repaired);
   const row=first[day];
   assert.equal(row.total,10);

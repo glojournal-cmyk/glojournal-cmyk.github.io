@@ -1,5 +1,6 @@
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
 import {publishProgress} from '../assets/recovery-core.js';
-const compileWithProgress=(...args)=>new Function('publishProgress',...args).bind(null,publishProgress);
+const compileWithProgress=(...args)=>new Function('publishProgress','usesLanguageVocabulary',...args).bind(null,publishProgress,usesLanguageVocabulary);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';

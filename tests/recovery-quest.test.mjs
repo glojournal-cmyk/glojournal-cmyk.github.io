@@ -1,5 +1,6 @@
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
 import {publishProgress} from '../assets/recovery-core.js';
-const compileWithProgress=(...args)=>new Function('publishProgress',...args).bind(null,publishProgress);
+const compileWithProgress=(...args)=>new Function('publishProgress','usesLanguageVocabulary',...args).bind(null,publishProgress,usesLanguageVocabulary);
 import {canRecover} from '../assets/recovery-task-ledger-20261017.js';
 // Regression tests for the production Recovery handler; no live student data.
 import test from "node:test";

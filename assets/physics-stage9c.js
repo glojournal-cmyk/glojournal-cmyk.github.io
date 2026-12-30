@@ -2,6 +2,9 @@ import {structuredMark} from './review-rule.js';
 import {workbookRules} from './physics-stage9c-rules.js';
 
 const root = 'physics-thermal-20261230';
+// Rollback can pause new assignments while keeping the complete registry
+// available to saved slots, dated Recovery and backup replay.
+export const PHYSICS_WORKBOOK_ISSUANCE = true;
 const idFor = reference => root + '-workbook-' + reference.toLowerCase().replace('.', '-');
 const topicFor = unit => root + '-unit-' + unit;
 const rulesById = new Map();

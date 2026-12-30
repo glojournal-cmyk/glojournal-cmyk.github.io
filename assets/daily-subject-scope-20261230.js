@@ -1,5 +1,5 @@
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a133202612300001';
-import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily} from './physics-stage9c.js';
+import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
 import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a133202612300001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
@@ -71,9 +71,13 @@ export function issueMixedDailyTask(state,task,day,reservations){
   const parts=languages?['latin','french'].map(subject=>({entry:subjectDailyEntry(subject,8),target:5})):
     [{entry:scope,target:task.target}];
   if(parts.some(({entry})=>!entry))return task;
-  const sections=parts.map(({entry,target})=>({subject:entry.subject,year:entry.year,target,
-    slots:buildApprovedDailySlots({entry,state,target,mode:modes[task.id],distinct:mastery,
-      reservedIds:reservations?.ids,reservedConcepts:reservations?.concepts})}));
+  const sections=parts.map(({entry,target})=>{
+    const supply=entry.subject==='physics'&&!PHYSICS_WORKBOOK_ISSUANCE?
+      {...entry,concepts:entry.concepts.filter(group=>!isPhysicsWorkbookTopic(group.topicId))}:entry;
+    return {subject:entry.subject,year:entry.year,target,
+      slots:buildApprovedDailySlots({entry:supply,state,target,mode:modes[task.id],distinct:mastery,
+        reservedIds:reservations?.ids,reservedConcepts:reservations?.concepts})};
+  });
   if(sections.some(section=>!section.slots))return task;
   const [first]=sections;
   const title=languages?'Languages Standard · Latin 5 + French 5':

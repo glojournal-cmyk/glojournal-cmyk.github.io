@@ -175,7 +175,11 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
   if(originalTask?.approvedLanguageSlotVersion===1&&(e.mode!=='standard'||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
   if(originalTask?.approvedReviewSlotVersion===1&&(e.mode!==new URL(originalTask.href,'https://local.invalid').searchParams.get('mode')||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
   if(mixedDailyTask(originalTask)&&(e.mode!==record.scope.find(part=>partIncludesQuestion(part,q))?.mode||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
-  if(versioned&&(e.slotId!==slot||e.questionId!==q.questionId||e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))continue;
+  // Portable first-answer backups omit a redundant base slot ID. The exact
+  // protected attempt identity still proves that presentation. A repeated
+  // slot must retain its explicit suffix to match the allocation.
+  if(versioned&&((e.slotId??e.questionId)!==slot||e.questionId!==q.questionId||
+    e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))continue;
   if(received.has(e.attemptId))continue;
   received.add(e.attemptId);
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;

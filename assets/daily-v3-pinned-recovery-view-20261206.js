@@ -11,7 +11,8 @@ import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-r
 import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js?runtime=a133202612300001';
 import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a133202612300001';
 import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js?runtime=a133202612300001';
-import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a133202612300001';
+import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews,readScopedProtectedFirstAnswers} from './durable-study-evidence-20261018.js?runtime=a133202612300001';
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=a133202612300001';
 import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js?runtime=a133202612300001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 import {mixedDailyTask,loadMixedDailyQuestions,partIncludesQuestion} from './daily-subject-scope-20261230.js';
@@ -39,8 +40,14 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
   (async()=>{
    try{
     // Rehydrate durable first marks before deciding which allocated item is next.
-    const archived=await readMarkedAnswers();if(!alive)return;
-    const live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archived);
+    const physicsMixed=subject==='physics'&&mixedDailyTask(store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===taskId));
+    const prefixes=['v3-daily-slot:'+date+':'+taskId+':','v3-pinned-recovery:'+date+':'+taskId+':'];
+    const archived=physicsMixed?await readScopedProtectedFirstAnswers(prefixes):await readMarkedAnswers();
+    if(!alive)return;
+    const live=store.getState(),previous=live.formalAttemptLog||[];
+    const verified=physicsMixed?combineProtectedFirstAnswers(previous.filter(row=>
+      prefixes.some(prefix=>row.attemptId?.startsWith(prefix))),archived):archived;
+    const journal=mergeMarkedEvidence(previous,verified);
     const pinnedHistory=reconcilePinnedV3RecoveryHistory({state:{...live,formalAttemptLog:journal},today:today(),storage:localStorage});
     const history=reconcileV3PracticeRecoveryHistory({state:{...live,formalAttemptLog:journal},history:pinnedHistory,today:today(),storage:localStorage});
     publishRecovery(store,live,{formalAttemptLog:journal,dailyLog:history});

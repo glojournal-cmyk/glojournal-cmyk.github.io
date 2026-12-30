@@ -15,6 +15,7 @@ import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/high
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';
 import {mathsOriginalGradeDemandDecision} from './math-study/math-v311-grade-demand-gate.js';
 import {issueMixedDailyTask,mixedDailyEvidence,mixedDailyTask} from './daily-subject-scope-20261230.js';
+import {PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js';
 import {dailyVocabTotal,languageVocabularyTask} from './daily-vocab-total-20261020.js?runtime=a133202612300001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 // Academic QA manifests start EMPTY. Absence of verification blocks supply;
@@ -619,7 +620,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       .filter(([date])=>date<day).sort(([a],[b])=>b.localeCompare(a))
       .map(([,row])=>row?.tasks?.find(task=>task.id==='y8-standard-b'&&!task.supplyBlocked))
       .filter(Boolean).slice(0,2);
-    const rotatePhysics=productionManifest&&!recentStandardB.some(task=>task.assignedSubject==='physics');
+    const rotatePhysics=productionManifest&&PHYSICS_WORKBOOK_ISSUANCE&&!recentStandardB.some(task=>task.assignedSubject==='physics');
     plan=plan.map(task=>{
       const physics=rotatePhysics&&task.id==='y8-standard-b'&&task.assignedSubject!=='physics'?
         issueMixedDailyTask(state,{...task,assignedSubject:'physics'},day,{ids,concepts}):null;

@@ -55,8 +55,11 @@ export async function submitRecovery({store,input,q,answer,now,createdAt,taskId,
  if(rubric&&(!Number.isInteger(mark?.score)||mark.score<0||mark.score>rubric.total||
     mark.total!==rubric.total||mark.ok!==(!withhold&&mark.score===mark.total)))return rejected('invalid-mark');
  if(typeof mark?.ok!=='boolean')return rejected('invalid-mark');
+ if(q.physicsFields&&(!Number.isInteger(mark.score)||mark.score<0||mark.score>q.stimulus.marks||
+    mark.total!==q.stimulus.marks||mark.ok!==(mark.score===mark.total)))return rejected('invalid-mark');
  const proposed={at:now,day:today,attemptId:recoveryAttempt(date,taskId,scope.slotId||q.id),
   ...(rubric?{rubricVersion:rubric.version,marksPossible:mark.total}:{}),
+  ...(q.physicsFields?{marksEarned:mark.score,marksPossible:mark.total}:{}),
   ...(withhold?{reviewStatus:'pending',response:answer,reviewPrompt:q.prompt}:rubric?{marksEarned:mark.score}:{}),
   questionId:q.id,correct:withhold?null:mark.ok,subject,...scope,format:q.format,dailyTaskId:taskId,recoveryFor:date,
   formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false};

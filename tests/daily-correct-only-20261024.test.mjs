@@ -1,3 +1,5 @@
+import {mixedDailyTask} from '../assets/daily-subject-scope-20261230.js';
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -82,8 +84,8 @@ test('Current-day dated record may correct old inflated attempts without erasing
   const js=readFileSync(new URL('../assets/index-BLVOhKhN.js',import.meta.url),'utf8');
   const a=js.indexOf('function compactDailyTasks('),b=js.indexOf('function sealDailyLog(',a);
   assert.ok(a>0&&b>a);
-  const write=new Function('mergeDailyRecordRow','todayKey','store',
-    js.slice(a,b)+';return writeDailyLog;')((old,row)=>({
+  const write=new Function('usesLanguageVocabulary','mixedDailyTask','mergeDailyRecordRow','todayKey','store',
+    js.slice(a,b)+';return writeDailyLog;')(usesLanguageVocabulary,mixedDailyTask,(old,row)=>({
       ...old,tasks:old.tasks.map(t=>{
         const incoming=row.tasks.find(x=>x.id===t.id);
         return incoming?{...t,progress:Math.max(t.progress,incoming.progress)}:t;
