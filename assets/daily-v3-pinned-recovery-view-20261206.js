@@ -1,21 +1,21 @@
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
-import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a128202612280001';
-import {publishRecovery} from './recovery-core.js?runtime=a128202612280001';
+import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a129202612300001';
+import {publishRecovery} from './recovery-core.js?runtime=a129202612300001';
 import {questionDiagram} from './daily-question-diagram.js';
 import {extras} from './recovery-policy.js';
 // Separate one-question-at-a-time Recovery surface, using the existing
 // production marker but not the legacy Quiz's adaptive filler, draft or XP.
-import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-recovery-route-20261206.js?runtime=a128202612280001';
-import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js?runtime=a128202612280001';
-import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a128202612280001';
-import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js?runtime=a128202612280001';
-import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a128202612280001';
-import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js?runtime=a128202612280001';
+import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-recovery-route-20261206.js?runtime=a129202612300001';
+import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js?runtime=a129202612300001';
+import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a129202612300001';
+import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js?runtime=a129202612300001';
+import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a129202612300001';
+import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js?runtime=a129202612300001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 import {mixedDailyTask,loadMixedDailyQuestions,partIncludesQuestion} from './daily-subject-scope-20261230.js';
-import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a128202612280001';
-import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=a128202612280001';
-import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a128202612280001';
+import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a129202612300001';
+import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=a129202612300001';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a129202612300001';
 export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
  const search=location.search,params=new URLSearchParams(search),date=params.get('recover'),taskId=params.get('task');

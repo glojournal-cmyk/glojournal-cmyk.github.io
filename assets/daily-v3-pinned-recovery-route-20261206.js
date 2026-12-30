@@ -1,8 +1,8 @@
 import {reviewSlots} from './recovery-review-receipt.js';
 // Dedicated pinned V3 Recovery route adapter. No writes or UI enablement.
 // A quiz must use an existing persisted allocation, never V2 adaptive filler.
-import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a128202612280001';
-import {scoreV3PracticeRecovery} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a128202612280001';
+import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a129202612300001';
+import {scoreV3PracticeRecovery} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a129202612300001';
 import {mixedDailyTask,partIncludesQuestion} from './daily-subject-scope-20261230.js';
 export function dynamicRecoveryTask(task){
  if(mixedDailyTask(task))return false;

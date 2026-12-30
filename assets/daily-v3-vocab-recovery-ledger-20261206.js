@@ -1,10 +1,10 @@
-import {activeDailyDraftQuestions} from './recovery-cross-plan-reservations-20261206.js?runtime=a128202612280001';
-import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a128202612280001';
+import {activeDailyDraftQuestions} from './recovery-cross-plan-reservations-20261206.js?runtime=a129202612300001';
+import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a129202612300001';
 import * as recoveryClock from './recovery-policy.js';
 // V3 vocabulary Recovery: fixed lexical allocation from the actual Daily
 // selector pool. Keep 20 older + 10 taught Year 9 credits independent.
 // This module is not yet a learner-facing route or a Daily credit writer.
-import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a128202612280001';
+import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a129202612300001';
 import {DAILY_ELIGIBILITY_VERSION,vocabularyIdentity} from './daily-eligibility-20261230.js';
 export const V3_VOCAB_RECOVERY_KEY='lux-v3-vocab-recovery-plans-v1';
 // Preview through the same allocator used by the write path. A projected

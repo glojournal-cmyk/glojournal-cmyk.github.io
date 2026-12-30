@@ -1,6 +1,6 @@
 import {readJournalRows,saveFirstApprovedDailySlot,saveFirstPinnedRecoveryAnswer,
- saveFirstMathsAnswer,saveFirstMathsRecoveryAnswer} from './durable-study-evidence-20261018.js?runtime=a128202612280001&mathsdiag=maths-ipad-20261228d';
-if(new URL(import.meta.url).searchParams.get('runtime')!=='a128202612280001')
+ saveFirstMathsAnswer,saveFirstMathsRecoveryAnswer} from './durable-study-evidence-20261018.js?runtime=a129202612300001&mathsdiag=maths-ipad-20261228d';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='a129202612300001')
  throw Error('The answer journal worker version does not match this release.');
 
 self.onmessage=async ({data:{operation,entry,prefixes,mathsDiagnostic}})=>{

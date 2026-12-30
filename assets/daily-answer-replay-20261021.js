@@ -1,4 +1,4 @@
-import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a128202612280001';
+import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a129202612300001';
 // Repair the visible Daily Task ledger from genuine, dated, saved answer events.
 // No XP, mastery, answers, rewards, or assignment identity is created/changed.
 const VALID_IDS=new Set(['latin-standard','y8-standard-a','y8-standard-b',
