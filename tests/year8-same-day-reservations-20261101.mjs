@@ -74,7 +74,7 @@ test('only strictly assignment-verified correct IDs reserve other task questions
  const baseline=otherYear8DailyReservations(forged,bank,opts('y8-standard-a'));
  assert.equal(baseline.has('q5'),false,'a forged receipt is not proof to reserve q5 for task B; original deterministic slot belongs to A');
 });
-test('read-only two-day Recovery proof protects its still-unfinished source question',()=>{
+test('read-only 72-hour Recovery proof protects its still-unfinished source question',()=>{
  const oldDay='2026-10-31';
  const s=state([task('y8-standard-a')],{
   recoveryTaskByDay:{[oldDay]:{'y8-standard-a':{items:{q17:false},completed:false}}},
@@ -85,9 +85,14 @@ test('read-only two-day Recovery proof protects its still-unfinished source ques
  assert.ok(reserved.has('q17'));
  const byRecovery=otherYear8DailyReservations(s,bank,opts('y8-standard-a',{recoveryDate:oldDay}));
  assert.equal(byRecovery.size,0,'Recovery loads own dated question pool, not today partition');
- const tooOld=state(s.daily,{
+ const thirdDay=state(s.daily,{
   recoveryTaskByDay:{'2026-10-29':{'y8-standard-a':{items:{q17:false},completed:false}}},
   dailyLog:{[DAY]:{tasks:s.daily},'2026-10-29':{tasks:[task('y8-standard-a',10,{planDate:'2026-10-29'})]}}
+ });
+ assert.equal(otherYear8DailyReservations(thirdDay,bank,opts('y8-standard-a')).has('q17'),true);
+ const tooOld=state(s.daily,{
+  recoveryTaskByDay:{'2026-10-28':{'y8-standard-a':{items:{q17:false},completed:false}}},
+  dailyLog:{[DAY]:{tasks:s.daily},'2026-10-28':{tasks:[task('y8-standard-a',10,{planDate:'2026-10-28'})]}}
  });
  assert.equal(otherYear8DailyReservations(tooOld,bank,opts('y8-standard-a')).has('q17'),false);
 });

@@ -1,7 +1,7 @@
 name: Recovery and Daily Record regression checks
 on:
   push:
-    branches: [main]
+    branches: [main, qa/a139-ci-audit-20261230]
     paths:
       # Route-shell cache revisions can split the app singleton and strand
       # previously assigned French/Latin Recovery questions.
@@ -51,7 +51,7 @@ on:
   workflow_dispatch:
 jobs:
   recovery-regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -66,7 +66,7 @@ jobs:
           node --test tests/recovery-correct-count-20261025.test.mjs tests/recovery-question-diversity-20261025.test.mjs tests/recovery-empty-french-20261030.test.mjs tests/latin-recovery-extended-20261115.test.mjs tests/latin-recovery-empty-20261107.test.mjs
   french-recovery-player:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
       contents: read

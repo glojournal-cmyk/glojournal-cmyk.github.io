@@ -11,7 +11,7 @@ on:
       - 'tests/ipad-finish-button-hang-20261111.test.mjs'
       - '.github/workflows/ipad-finish-button-hang-20261111.yml'
   push:
-    branches: [main]
+    branches: [main, qa/a139-ci-audit-20261230]
     paths:
       - 'assets/quiz-session-y8fix-20260920.js'
       - 'assets/quiz-session-rWAnuDVj.js'
@@ -22,7 +22,7 @@ permissions:
   contents: read
 jobs:
   finish-qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

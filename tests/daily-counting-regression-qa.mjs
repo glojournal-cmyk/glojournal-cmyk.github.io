@@ -51,7 +51,8 @@ for (const restored of [state,JSON.parse(JSON.stringify(state))]) {
 }
 const start=practice.indexOf("function buildDaily30("),end=practice.indexOf("function qp(",start);
 assert.ok(start>=0&&end>start);
-const mixMocks={selectDailyVocabulary,c:[],f:[],FY9:[],
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
+const mixMocks={usesLanguageVocabulary,selectDailyVocabulary,c:[],f:[],FY9:[],
   year9DailyVocabulary:()=>[],s:{getState:()=>({})},
   daily30Topics:(_subject,topics)=>topics,daily30Mature:()=>false,l:()=>day,
   daily30Confirm:()=>({}),GQS:()=>[],daily30Shuffle:rows=>rows,FD:rows=>rows,

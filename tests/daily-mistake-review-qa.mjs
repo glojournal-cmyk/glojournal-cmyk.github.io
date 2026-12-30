@@ -25,6 +25,8 @@ for(const subject of ['french','latin']){
  assert.equal(ledgerOnly[0].conceptId,`${prefix}-y8-concept-vocab-22`);
 }
 const practise=fs.readFileSync('assets/study._subject.practise-y8fix-20260920.js','utf8');
-assert.ok(practise.includes('legacyVocabulary:subject===`french`?c:f'));assert.ok(practise.includes('spellingDue:s')||practise.includes('spellingDue:spellingDue||{}'));
+const expression=practise.match(/legacyVocabulary:([^,}]+)/)[1];
+const pick=new Function('subject','c','f','return '+expression);
+assert.equal(pick('french','FR','LA'),'FR');assert.equal(pick('latin','FR','LA'),'LA');assert.ok(practise.includes('spellingDue:s')||practise.includes('spellingDue:spellingDue||{}'));
 assert.ok(practise.includes('[`french-vocab`,`latin-vocab`].includes(canonicalTask)?8'),'Daily vocab must override a stored or linked Year 9');
 console.log('DAILY_MISTAKE_REVIEW_QA passed: overdue mistakes first, up to ten, old dictation records, ledger-only failures, two-day spacing, corrected words and Year 9 exclusion.');

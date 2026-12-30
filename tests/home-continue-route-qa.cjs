@@ -55,8 +55,9 @@ test('completed daily plan has priority over an unrelated saved practice',()=>{
 });
 test('navigation patch cannot award XP or store progress',()=>{
  const html=fs.readFileSync('index.html','utf8');
- assert.match(html,/\/assets\/home-continue-20261010\.js\?v=20261026-bio-year9-savefix2/);
+ assert.match(html,/\/assets\/home-continue-20261010\.js\?v=[^"]+&runtime=([a-f0-9]{16})"/);
  assert.doesNotMatch(html,/\/assets\/home-journey-v2-20261010\.js/);
+ assert.equal(html.match(/home-continue-20261010\.js\?[^"]*runtime=(\w+)/)[1],html.match(/index-BLVOhKhN\.js\?[^"]*runtime=(\w+)/)[1]);
  assert.match(code,/__luxAppReady/);
  assert.doesNotMatch(code,/\bsetState\s*\(|\bawardXP\s*\(|localStorage\.setItem\s*\(/);
 });

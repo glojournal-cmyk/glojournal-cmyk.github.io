@@ -10,19 +10,19 @@ import {prepareV3PracticeRecovery,scoreV3PracticeRecovery,extendV3PracticeRecove
 import {summariseQuestionAttempts} from '../assets/approved-repetition-20261206.js';
 import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
 
-const EXTRA=5;
+
 const rows=[
-  ['french-vocab',30,'20 older + 10 Year 9 correct','vocab ledger','approved taught words','original 30 plus 5 extra practice; credit target stays 30'],
-  ['latin-vocab',30,'20 older + 10 Year 9 correct','vocab ledger','approved taught words','original 30 plus 5 extra practice; credit target stays 30'],
-  ['languages-standard',10,'5 Latin + 5 French correct','pinned plan','approved grammar topics','original 10 plus 5 extra from the same assigned topics'],
-  ['y8-standard-a',10,'10 correct','practice plan','approved Year 8 topic on the whitelist','original 10 plus 5 extra; blocked if the topic has fewer than 15 concepts'],
-  ['y8-standard-b',10,'10 correct','pinned Year 9 plan','approved Year 9 or released science topic','original 10 plus 5 extra; no Year 8 substitution'],
-  ['y8-mastery-a',20,'20 correct, not a Mastery pass','practice plan','approved Year 8 topic','needs 25 concepts; current whitelist maximum is 20, so +5 stays blocked'],
-  ['y8-mastery-b',20,'20 correct, not a Mastery pass','practice plan','approved Year 8 topic','needs 25 concepts; current whitelist maximum is 20, so +5 stays blocked'],
-  ['weakness-review',10,'10 correct','Year 9 pinned or Year 8 practice','the saved assigned topic if approved','original 10 plus 5 extra'],
-  ['due-review',10,'10 correct','Year 9 pinned or Year 8 practice','the saved assigned topic if approved','original 10 plus 5 extra; Day 2/7 recall is a separate policy'],
-  ['year9-light',15,'15 correct','practice plan','approved Year 9 topic','original 15 plus 5 extra; needs 20 concepts'],
-  ['maths-daily',10,'10 first submissions and 9 correct','released Higher Maths plan','earlier questions in the same published release','original assessment plus 5 extra; no XP/MP']
+  ['french-vocab',30,'20 older + 10 Year 9 correct','vocab ledger','approved taught words','remaining credit only'],
+  ['latin-vocab',30,'20 older + 10 Year 9 correct','vocab ledger','approved taught words','remaining credit only'],
+  ['languages-standard',10,'5 Latin + 5 French correct','pinned plan','approved grammar topics','remaining credit only'],
+  ['y8-standard-a',10,'10 correct','practice plan','approved Year 8 topic on the whitelist','remaining credit only'],
+  ['y8-standard-b',10,'10 correct','pinned Year 9 plan','approved Year 9 or released science topic','remaining credit only'],
+  ['y8-mastery-a',20,'20 correct, not a Mastery pass','practice plan','approved Year 8 topic','remaining credit only'],
+  ['y8-mastery-b',20,'20 correct, not a Mastery pass','practice plan','approved Year 8 topic','remaining credit only'],
+  ['weakness-review',10,'10 correct','Year 9 pinned or Year 8 practice','the saved assigned topic if approved','remaining credit only'],
+  ['due-review',10,'10 correct','Year 9 pinned or Year 8 practice','the saved assigned topic if approved','remaining credit only'],
+  ['year9-light',15,'15 correct','practice plan','approved Year 9 topic','remaining credit only'],
+  ['maths-daily',10,'10 first submissions and 9 correct','released Higher Maths plan','earlier questions in the same published release','remaining credit only'],
 ];
 
 test('all 11 Daily V3 tasks have an explicit Recovery row and the same credit target',()=>{
@@ -37,8 +37,8 @@ const approved=[...V3_ACADEMIC_WHITELIST.latin,...V3_ACADEMIC_WHITELIST.french,.
 test('published pools with fewer than fifteen independent concepts are accurately named',()=>{
   const year8=approved.filter(e=>Number(e.year)===8);
   assert.equal(Math.max(...year8.map(concepts)),20);
-  assert.ok(year8.every(e=>concepts(e)<20+EXTRA));
-  const short=approved.filter(e=>concepts(e)<10+EXTRA&&['biology','chemistry','physics'].includes(e.subject));
+  assert.ok(year8.every(e=>concepts(e)<25));
+  const short=approved.filter(e=>concepts(e)<15&&['biology','chemistry','physics'].includes(e.subject));
   const names=short.map(e=>e.topicId+'='+concepts(e)).sort();
   assert.deepEqual(names,[
     'bio-y9-b1=13','bio-y9-b2=10','bio-y9-b3=13','bio-y9-school-20260927-01=11',
@@ -47,7 +47,7 @@ test('published pools with fewer than fifteen independent concepts are accuratel
   ]);
 });
 
-test('a 10-concept science topic supplies 15 Recovery slots by repeating approved questions',()=>{
+test('a 10-concept science topic supplies 10 approved Recovery slots without extras',()=>{
   const topic=RELEASED_SCIENCE_STANDARD_B.find(e=>e.topicId==='phys-y9-p5');
   assert.equal(concepts(topic),10);
   const ids=topic.concepts.slice(0,10).map(g=>g.ids[0]);
@@ -58,13 +58,13 @@ test('a 10-concept science topic supplies 15 Recovery slots by repeating approve
     href:'/study/'+topic.subject+'/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic='+encodeURIComponent(topic.topicId)};
   const plan=planPinnedV3Recovery({state:{dailyLog:{'2026-12-06':{date:'2026-12-06',tasks:[task]}},formalAttemptLog:[],daily:[]},date:'2026-12-06',today:'2026-12-07',taskId:'y8-standard-b'});
   assert.equal(plan.eligible,true);
-  assert.equal(plan.items.length,15);
-  assert.equal(plan.items.filter(q=>q.purpose==='extra-practice').length,5);
-  assert.equal(new Set(plan.items.map(q=>q.slotId)).size,15);
+  assert.equal(plan.items.length,10);
+  assert.equal(plan.items.filter(q=>q.purpose==='extra-practice').length,0);
+  assert.equal(new Set(plan.items.map(q=>q.slotId)).size,10);
   assert.ok(plan.items.every(q=>ids.includes(q.questionId)));
 });
 
-test('twelve approved concepts supply a twenty-slot Year 9 Light recovery without a second reward',()=>{
+test('twelve approved concepts supply a fifteen-slot Year 9 Light recovery without a second reward',()=>{
   const topic=V3_ACADEMIC_WHITELIST.y9.find(e=>e.topicId==='chem-y9-c4');
   assert.equal(concepts(topic),12);
   const task={id:'year9-light',dailyV3:true,planDate:'2026-12-06',target:15,progress:0,done:false,
@@ -74,7 +74,7 @@ test('twelve approved concepts supply a twenty-slot Year 9 Light recovery withou
   const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
   const prepared=prepareV3PracticeRecovery({state,date:'2026-12-06',today:'2026-12-07',taskId:'year9-light',storage,now:'2026-12-07T09:00:00.000Z'});
   assert.equal(prepared.eligible,true);
-  assert.equal(prepared.record.allocation.items.length,20);
+  assert.equal(prepared.record.allocation.items.length,15);
   assert.equal(new Set(prepared.record.allocation.items.map(q=>q.questionId)).size,12);
   const [first,repeat]=[prepared.record.allocation.items[0],prepared.record.allocation.items.find(q=>q.repeated)];
   const event=(q,changes={})=>({questionId:q.questionId,slotId:q.slotId,day:'2026-12-07',at:'2026-12-07T10:00:00.000Z',attemptId:'slot:'+q.slotId,
@@ -95,15 +95,15 @@ test('twelve approved concepts supply a twenty-slot Year 9 Light recovery withou
   assert.equal(stats.reduce((n,item)=>n+item.attempts,0),2);
 });
 
-test('Mastery recovery repeats an approved 20-concept topic to supply 25 slots',()=>{
+test('Mastery recovery uses the approved 20 concepts once each',()=>{
   const topic=V3_ACADEMIC_WHITELIST.latin.find(e=>e.topicId==='la-y8-perfect-cues');
   const task={id:'y8-mastery-a',dailyV3:true,planDate:'2026-12-06',target:20,progress:0,done:false,
     assignedSubject:'latin',assignedYear:8,assignedTopic:topic.topicId,
     href:'/study/latin/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&topic='+topic.topicId};
   const plan=planV3PracticeRecovery({state:{dailyLog:{'2026-12-06':{date:'2026-12-06',tasks:[task]}},formalAttemptLog:[],daily:[]},date:'2026-12-06',today:'2026-12-07',taskId:'y8-mastery-a'});
   assert.equal(plan.eligible,true);
-  assert.equal(plan.items.length,25);
-  assert.equal(plan.items.filter(q=>q.repeated).length,5);
+  assert.equal(plan.items.length,20);
+  assert.equal(plan.items.filter(q=>q.repeated).length,0);
   assert.equal(plan.masteryAwarded,false);
 });
 
@@ -134,13 +134,13 @@ test('Recovery Home still links to all remaining repeated slots after first pres
   assert.equal(prepared.eligible,true);
   const items=prepared.record.allocation.items;
   const mark=q=>({questionId:q.questionId,slotId:q.slotId,attemptId:'slot:'+q.slotId,day:today,at:today+'T10:00:00.000Z',recoveryFor:date,dailyTaskId:taskId,subject:'chemistry',topicId:topic.topicId,year:9,mode:'standard',formal:true,repair:false,correct:true});
-  assert.equal(pinnedV3RecoveryLinks(input).sections[0].remaining,20);
+  assert.equal(pinnedV3RecoveryLinks(input).sections[0].remaining,15);
   state.formalAttemptLog=items.filter(q=>!q.repeated).map(mark);
   const remaining=items.filter(q=>q.repeated);
-  assert.equal(remaining.length,8);
+  assert.equal(remaining.length,3);
   const links=pinnedV3RecoveryLinks(input);
   assert.equal(links.eligible,true);
-  assert.equal(links.sections[0].remaining,8);
+  assert.equal(links.sections[0].remaining,3);
   assert.equal(links.exhausted,false);
   const questions=[...new Set(items.map(q=>q.questionId))].map(id=>({id,topicId:topic.topicId,status:'enabled',formal:true,answer:{accepted:['example']}}));
   const session=pinnedV3RecoverySession({...input,subject:'chemistry',search:new URL(links.sections[0].href,'https://example.invalid').search,questions});
@@ -446,17 +446,19 @@ test('saved repeated ordinary Standard B uses original slot credit, not distinct
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
  const input={state,date,today,taskId,storage,now:today+'T09:00:00Z'};
  const plan=preparePinnedV3Recovery(input);
- assert.equal(plan.eligible,true,plan.reason);assert.equal(plan.record.originalCorrect,3);assert.equal(plan.record.allocation.items.length,12);
+ assert.equal(plan.eligible,true,plan.reason);assert.equal(plan.record.originalCorrect,3);assert.equal(plan.record.allocation.items.length,7);
  assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='missing-credit').length,7);
- assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='extra-practice').length,5);
+ assert.equal(plan.record.allocation.items.filter(q=>q.purpose==='extra-practice').length,0);
  assert.equal(scorePinnedV3Recovery(input).progress,3);
  assert.equal(preparePinnedV3Recovery(input).eligible,true);
  const allocated=plan.record.allocation.items[0];
  const correctMark={at:today+'T10:00:00Z',day:today,recoveryFor:date,dailyTaskId:taskId,attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+allocated.slotId,slotId:allocated.slotId,questionId:allocated.questionId,subject:allocated.subject,year:allocated.year,topicId:allocated.topicId,formal:true,correct:true};
- for(const forged of [{...correctMark,questionId:'unapproved'},{...correctMark,attemptId:'forged'},{...correctMark,slotId:'not-allocated'},{...correctMark,slotId:undefined}]){
+ for(const forged of [{...correctMark,questionId:'unapproved'},{...correctMark,attemptId:'forged'},{...correctMark,slotId:'not-allocated'},{...correctMark,slotId:undefined,attemptId:"forged"}]){
   const forgedState={...state,formalAttemptLog:[...state.formalAttemptLog,forged]};
   assert.equal(scorePinnedV3Recovery({...input,state:forgedState}).progress,3);
  }
+ assert.equal(allocated.slotId,allocated.questionId);
+ assert.equal(scorePinnedV3Recovery({...input,state:{...state,formalAttemptLog:[...state.formalAttemptLog,{...correctMark,slotId:undefined},correctMark]}}).progress,4,"exact archived base receipt and replay count once");
  assert.equal(scorePinnedV3Recovery({...input,state:{...state,formalAttemptLog:[...state.formalAttemptLog,correctMark,correctMark]}}).progress,4);
 
  const bad={...state,dailyLog:{[date]:{date,tasks:[{...task,progress:4}]}}};
@@ -493,11 +495,11 @@ test('published Science repeated Daily can open a dated Recovery allocation with
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
  const input={state,date,today,taskId,storage,now:today+'T09:00:00Z'};
  const plan=preparePinnedV3Recovery(input);assert.equal(plan.eligible,true,plan.reason);
- const items=plan.record.allocation.items;assert.equal(items.length,15);
+ const items=plan.record.allocation.items;assert.equal(items.length,10);
  const result=await loadScienceStandardBRecovery({task,date,items});assert.equal(result.issue,null);assert.equal(result.items.length,new Set(items.map(q=>q.questionId)).size);
  const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true);
  const session=pinnedV3RecoverySession({...input,subject:entry.subject,search:'?'+links.sections[0].href.split('?')[1],questions:result.items.map(q=>({...q,preview:false,formal:true}))});
- assert.equal(session.eligible,true,session.reason);assert.equal(session.items.length,15);
+ assert.equal(session.eligible,true,session.reason);assert.equal(session.items.length,10);
  assert.ok((await loadScienceStandardBRecovery({task:{...task,scienceReleaseId:'unreleased'},date,items})).issue);
  assert.ok((await loadScienceStandardBRecovery({task,date,items:[{...items[0],questionId:'unapproved'}]})).issue);
  assert.equal(state.xp,7902);assert.equal(state.mp,40);
@@ -515,16 +517,16 @@ test('published Science repeated Daily can open a dated Recovery allocation with
  const mark=(q,correct,at)=>({day:today,at:today+'T'+at+'Z',attemptId:'v3-pinned-recovery:'+date+':'+taskId+':'+q.slotId,questionId:q.questionId,slotId:q.slotId,recoveryFor:date,dailyTaskId:taskId,subject:'french',topicId:topic.topicId,year:8,mode:'weak',formal:true,repair:false,correct});
  const initial=p.record.allocation.items;
  state.formalAttemptLog=initial.map((q,i)=>mark(q,i!==0,'10:00:00'));
- const before=scoreV3PracticeRecovery(input);assert.equal(before.exhausted,true);assert.equal(before.progress,9);assert.equal(before.extraSubmitted,5);
+ const before=scoreV3PracticeRecovery(input);assert.equal(before.exhausted,true);assert.equal(before.progress,9);assert.equal(before.extraSubmitted,0);
  const retry=extendV3PracticeRecovery({...input,now:today+'T11:00:00Z'});assert.equal(retry.eligible,true,retry.reason);assert.equal(retry.added,1);
  const appended=retry.record.allocation.items.at(-1);
- assert.equal(new Set(retry.record.allocation.items.map(q=>q.slotId)).size,16);
- assert.deepEqual(retry.record.allocation.items.slice(0,15),initial);
+ assert.equal(new Set(retry.record.allocation.items.map(q=>q.slotId)).size,11);
+ assert.deepEqual(retry.record.allocation.items.slice(0,10),initial);
  state.formalAttemptLog.push(mark(appended,false,'11:01:00'));
  const second=extendV3PracticeRecovery({...input,now:today+'T11:02:00Z'});assert.equal(second.eligible,true,second.reason);
- const last=second.record.allocation.items.at(-1);assert.equal(new Set(second.record.allocation.items.map(q=>q.slotId)).size,17);
+ const last=second.record.allocation.items.at(-1);assert.equal(new Set(second.record.allocation.items.map(q=>q.slotId)).size,12);
  state.formalAttemptLog.push(mark(last,true,'11:03:00'));
- const done=scoreV3PracticeRecovery(input);assert.equal(done.complete,true);assert.equal(done.progress,10);assert.equal(done.extraSubmitted,5);
+ const done=scoreV3PracticeRecovery(input);assert.equal(done.complete,true);assert.equal(done.progress,10);assert.equal(done.extraSubmitted,0);
  assert.equal(state.xp,7902);assert.equal(state.mp,40);
  });
 
@@ -592,7 +594,7 @@ test('historical French Quick rules requires exact archived answer evidence and 
  const plan=planV3PracticeRecovery({...input,state:{...state,formalAttemptLog:journal}});
  assert.equal(plan.eligible,true,JSON.stringify(plan));
  assert.equal(plan.originalCorrect,1);assert.equal(plan.remainingCredit,9);
- assert.equal(plan.items.length,14);assert.equal(JSON.stringify(state),before);
+ assert.equal(plan.items.length,9);assert.equal(JSON.stringify(state),before);
 });
 
 import fs from 'node:fs';
@@ -621,15 +623,15 @@ test('screenshot French Mastery A/B exact topics use only 40 individually review
   const prepared=prepareV3PracticeRecovery(input);
   assert.equal(prepared.eligible,true,JSON.stringify(prepared));
   const items=prepared.record.allocation.items;
-  assert.equal(items.length,25);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,20);
-  assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
-  assert.equal(new Set(items.map(q=>q.slotId)).size,25);
+  assert.equal(items.length,20);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,20);
+  assert.equal(items.filter(q=>q.purpose==='extra-practice').length,0);
+  assert.equal(new Set(items.map(q=>q.slotId)).size,20);
   assert.ok(items.every(q=>entry.concepts.some(g=>g.ids.includes(q.questionId))));
   const links=pinnedV3RecoveryLinks(input);
   assert.equal(links.eligible,true,JSON.stringify(links));
   const session=pinnedV3RecoverySession({...input,subject:'french',search:new URL(links.sections[0].href,'https://example.invalid').search,questions:bank.questions});
   assert.equal(session.eligible,true,JSON.stringify(session));
-  assert.equal(session.remainingIds.length,25);
+  assert.equal(session.remainingIds.length,20);
  }
  assert.equal(JSON.stringify(state),before);
 });
@@ -652,9 +654,9 @@ test('historical Quick rules remains playable when every original approved quest
  const input={state,date,today,taskId,storage,now:today+'T12:00:00Z'};
  const result=prepareV3PracticeRecovery(input);assert.equal(result.eligible,true,JSON.stringify(result));
  const items=result.record.allocation.items;
- assert.equal(items.length,14);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,9);
- assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
- assert.equal(new Set(items.map(q=>q.slotId)).size,14);
+ assert.equal(items.length,9);assert.equal(items.filter(q=>q.purpose==='missing-credit').length,9);
+ assert.equal(items.filter(q=>q.purpose==='extra-practice').length,0);
+ assert.equal(new Set(items.map(q=>q.slotId)).size,9);
  assert.ok(items.every(q=>!Object.keys(pins).includes(q.questionId)&&HISTORICAL_QUICK_RULES_EXTRA.some(g=>g.ids.includes(q.questionId))));
  // Exactly the seven individually reviewed Recovery-only questions, not any
  // of today's reserved questions or arbitrary unreviewed bank entries.
@@ -678,6 +680,6 @@ test('partially corrected pinned Daily keeps its nine earned credits entering 72
  assert.equal(plan.eligible,true,plan.reason);
  assert.equal(plan.originalCorrect,9);
  assert.equal(plan.remainingCredit,1);
- assert.equal(plan.items.length,6);
+ assert.equal(plan.items.length,1);
  assert.equal(initial[0].correct,false);
 });

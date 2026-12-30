@@ -32,8 +32,8 @@ function practiceMarker(){
   const normalized=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
   const preserved=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ');
-  const matcher=new Function('a','d','x',source.slice(start,end)+';return B;');
-  return matcher(normalized,normalized,preserved);
+  const matcher=new Function('a','d','x','reviewedBiologyPointMark','reviewedMark',source.slice(start,end)+';return B;');
+  return matcher(normalized,normalized,preserved,...['reviewedBiologyPointMark','reviewedMark'].map(k=>require('../assets/reviewed-marking.js')[k]));
 }
 const q=id=>{
   const found=questionBank.find(row=>row.id===id);

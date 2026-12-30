@@ -1,7 +1,7 @@
 name: Daily progress regression
 on:
   push:
-    branches: [main]
+    branches: [main, qa/a139-ci-audit-20261230]
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/daily-vocab-20261003.js'
@@ -32,7 +32,7 @@ on:
   workflow_dispatch:
 jobs:
   daily-progress:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

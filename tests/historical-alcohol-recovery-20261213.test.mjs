@@ -19,11 +19,11 @@ test('six reviewed concepts match enabled bank, exact keys and allowed formats',
  }
  assert.ok(!manifest[0].concepts.some(g=>/caffeine|association/.test(g.conceptId)));
 });
-test('allocate 10 missing credits and 5 extra presentations without altering saved history',()=>{
+test('allocate 10 missing credits without extra presentations without altering saved history',()=>{
  const state=fixture(task),before=JSON.stringify(state),out=planV3PracticeRecovery({state,date,today,taskId:task.id});
- assert.equal(out.eligible,true,JSON.stringify(out));assert.equal(out.items.length,15);
- assert.equal(out.items.filter(x=>x.purpose==='missing-credit').length,10);assert.equal(out.items.filter(x=>x.purpose==='extra-practice').length,5);
- assert.equal(new Set(out.items.map(x=>x.slotId)).size,15);assert.ok(out.items.some(x=>x.repeated));
+ assert.equal(out.eligible,true,JSON.stringify(out));assert.equal(out.items.length,10);
+ assert.equal(out.items.filter(x=>x.purpose==='missing-credit').length,10);assert.equal(out.items.filter(x=>x.purpose==='extra-practice').length,0);
+ assert.equal(new Set(out.items.map(x=>x.slotId)).size,10);assert.ok(out.items.some(x=>x.repeated));
  assert.ok(out.items.every(x=>manifest[0].concepts.some(g=>g.ids.includes(x.questionId))));
  assert.equal(JSON.stringify(state),before);assert.equal(out.masteryAwarded,false);
 });
