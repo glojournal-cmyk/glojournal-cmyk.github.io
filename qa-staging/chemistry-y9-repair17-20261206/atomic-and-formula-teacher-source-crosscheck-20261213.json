@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-13",
+  "releaseAuthorized": false,
+  "reviewer": "ChatGPT",
+  "sourceEvidence": [
+    {
+      "title": "C1.6_1.7 Atomic structure and isotopes.pptx",
+      "locator": "Properties of subatomic particles; Atomic and mass numbers; How Many Neutrons?; Isotopes and Relative Atomic Mass",
+      "verified": [
+        "Proton and neutron relative mass 1; electron relative mass 1/1836",
+        "Neutral atom equal protons and electrons",
+        "Isotope same proton number different neutron number",
+        "Weighted abundance average demonstrated for chlorine and bromine"
+      ],
+      "relatedHeldItems": [
+        "CHEM-Y9-AUT-AT-024",
+        "CHEM-Y9-AUT-AT-029",
+        "CHEM-Y9-AUT-AT-030"
+      ],
+      "relatedExistingItems": [
+        "chem-y8-formulae-valency-neutron-mass-charge-mc",
+        "chem-y8-formulae-valency-neutral-atom-mc",
+        "chem-y8-formulae-valency-isotopes-mc",
+        "chem-y8-formulae-valency-neutrons-from-mass-number-typed"
+      ]
+    },
+    {
+      "title": "HW Formulae and Balancing equations (1).pptx",
+      "locator": "Valency hint, H2 + O2 → H2O worked balancing example, KI + Pb(NO3)2 worked example",
+      "verified": [
+        "Change coefficients not subscripts",
+        "2H2 + O2 → 2H2O",
+        "Count atoms on both sides and keep nitrate groups together",
+        "Valency examples silver(I) and iron(III)"
+      ],
+      "relatedHeldItems": [
+        "CHEM-Y9-AUT-EQ-021",
+        "CHEM-Y9-AUT-EQ-022",
+        "CHEM-Y9-AUT-EQ-030"
+      ],
+      "scopeLimit": "EQ-021 and EQ-022 transfer atom counting; exact revised compounds and original question source not established. EQ-019 and EQ-020 specific reactions not verified. No approval for separate isotope/ionic terminology beyond teacher evidence."
+    }
+  ],
+  "note": "Source corroboration of taught principles, not original-source identity or a new counted review. Nine repaired Year 8 items and notes remain review-only pending fair-marking acceptance and scope gate."
+}

@@ -1,0 +1,40 @@
+name: Chemistry Repair 16 real-origin browser QA
+on:
+  push:
+    branches: ['qa/chemistry-y9-repair13-reconstruction-20261206']
+    paths:
+      - 'qa-staging/chemistry-y9-repair16-20261206/**'
+      - '.github/workflows/chemistry-repair16-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and unpack the isolated QA archive
+        run: |
+          cd qa-staging/chemistry-y9-repair16-20261206
+          echo '6cf9a01fe9fcc29a7031731cc3b1bb55f93f5b84bc199be7b741864993c022ab  review16.zip' | sha256sum -c -
+          echo '113dd72aae9ab612b76a0a0004ceef51a5a56e79d0f5d022a046152c47bac3ab  index.html' | sha256sum -c -
+          unzip -o -q review16.zip
+          sha256sum -c SHA256SUMS.txt
+      - name: Node session regression
+        run: node qa-staging/chemistry-y9-repair16-20261206/test_session.mjs
+      - name: Install browser engines
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Exercise persistent profiles on isolated localhost route
+        run: node qa-staging/chemistry-y9-repair16-20261206/test-origin-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chemistry-repair16-browser-evidence
+          path: |
+            test-results/chemistry-repair16-browser/
+            qa-staging/chemistry-y9-repair16-20261206/session-results.json

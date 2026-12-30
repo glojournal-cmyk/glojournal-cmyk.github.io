@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-13",
+  "reviewer": "ChatGPT fresh count of actual reconstructed SVG geometry, not external examiner",
+  "sourceBankBlob": "8131683a328a4b07185a078ea70c5f7239ea358e",
+  "reviewed": 7,
+  "matching": 7,
+  "releaseAuthorized": false,
+  "scope": "Count filled/hollow circles excluding legend, compare actual drawn data with keys. Original source fidelity and rendered readability not verified; no release.",
+  "rows": [
+    {
+      "id": "CHEM-Y9-AUT-AT-001",
+      "sourceRevisionHash": "18c0c6de8e82d470f03e1e103600e5efc1dcbb2fd1010d76e2eab58802832e32",
+      "imageHash": "aa11f8748bcf65e257fb3c9324672bdb47885c6a85fe7898bf009b63cba9aee4",
+      "groups": [
+        {
+          "x": 360,
+          "protons": 3,
+          "neutrons": 4
+        }
+      ],
+      "independentlyComputedAnswer": "3; 7",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-003",
+      "sourceRevisionHash": "c44d51ebb633ce813bcfe4f5a7cee27a04a3e29ad4377d47227265db9769dbaf",
+      "imageHash": "aa312d1dd7b273ec413a89f7c80d15629292bb8f9fe31b006331004bb6cecda5",
+      "groups": [
+        {
+          "x": 360,
+          "protons": 8,
+          "neutrons": 9
+        }
+      ],
+      "independentlyComputedAnswer": "8",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-004",
+      "sourceRevisionHash": "3966652c06bab234965682a003884837913a86fe78dc55d52544515fcc86d218",
+      "imageHash": "cac4c365a9fe34141bcf5f7074218a3624ce57ae7651a967ebada1dca2c0fe03",
+      "groups": [
+        {
+          "x": 360,
+          "protons": 5,
+          "neutrons": 6
+        }
+      ],
+      "independentlyComputedAnswer": "12",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-005",
+      "sourceRevisionHash": "260045549027f7d9da43afe3f9cc7eb901dd44ae4d610acdc23dbad61c79096b",
+      "imageHash": "976c30fe545ea7455f57d656df1f363167575760ec99d7b075ea313b8dea3a2c",
+      "groups": [
+        {
+          "x": 360,
+          "protons": 7,
+          "neutrons": 8
+        }
+      ],
+      "independentlyComputedAnswer": "+7",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-006",
+      "sourceRevisionHash": "020ca9aaf103fe18c8940224d1f77e50b0658c731fda20e00c6f2e6b3f657f0c",
+      "imageHash": "a83fe9d57b393b2115c02547b00318ab5df3741ca2805cedc237bd4703ce168d",
+      "groups": [
+        {
+          "x": 360,
+          "protons": 4,
+          "neutrons": 5
+        }
+      ],
+      "independentlyComputedAnswer": "5:4",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-008",
+      "sourceRevisionHash": "97da5b299e3c578f6975ee5405a329a72df650592be74a290a805b03c3710d3c",
+      "imageHash": "ad5dd6232222b3e54446ecf8ff02dee7fcd2db5eb88dc6c61e65b90def49fca1",
+      "groups": [
+        {
+          "x": 120,
+          "protons": 4,
+          "neutrons": 5
+        },
+        {
+          "x": 360,
+          "protons": 5,
+          "neutrons": 4
+        },
+        {
+          "x": 600,
+          "protons": 5,
+          "neutrons": 6
+        }
+      ],
+      "independentlyComputedAnswer": "P and Q",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    },
+    {
+      "id": "CHEM-Y9-AUT-AT-009",
+      "sourceRevisionHash": "73d72235f3909a4117d918fc63c684c34d344fe20f0669d09d5472cc7786e797",
+      "imageHash": "84377873844f90fef915c7c437e830be6dbbe06bfa0620a600d4fd0bf9a6f747",
+      "groups": [
+        {
+          "x": 120,
+          "protons": 3,
+          "neutrons": 3
+        },
+        {
+          "x": 360,
+          "protons": 3,
+          "neutrons": 5
+        },
+        {
+          "x": 600,
+          "protons": 4,
+          "neutrons": 4
+        }
+      ],
+      "independentlyComputedAnswer": "Y",
+      "modelMatches": true,
+      "disposition": "RECONSTRUCTED_SVG_CONTENT_CHECKED_NOT_RELEASED"
+    }
+  ]
+}
