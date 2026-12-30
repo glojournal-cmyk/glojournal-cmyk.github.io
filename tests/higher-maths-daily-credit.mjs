@@ -8,7 +8,7 @@ assert.equal(new Set(keys.map(([id])=>id)).size,10);
 assert.equal(assignment('2026-12-11').filter(([id])=>keys.some(([previous])=>previous===id)).length,0);
 assert.throws(()=>dailyAnswer(day,keys[0][0],'A',new Date('2026-12-11T00:00Z')));
 assert.equal(dailyScore(keys.map(([questionId])=>({day,questionId,correct:true})),day).submitted,0);
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.SG_BROWSER_EXECUTABLE?{executablePath:process.env.SG_BROWSER_EXECUTABLE}:{})});
 const url='http://127.0.0.1:8765';
 async function session(goal){
   const context=await browser.newContext({timezoneId:'Europe/London'});
@@ -79,7 +79,7 @@ async function session(goal){
     console.log(goal+'/10 confirmed in the student player, Home tasks and dated Daily Record after reload.');
   } finally {await context.close();}
 }
-async function retryOriginalChoice(){
+async function retryOriginalChoice(blockLocal){
  const context=await browser.newContext({timezoneId:'Europe/London'});
  try{
    const page=await context.newPage();
@@ -87,31 +87,54 @@ async function retryOriginalChoice(){
    await page.goto(url+'/study/maths/higher-practice/?daily=1');
    const card=page.locator('article:visible');
    await card.waitFor({timeout:30000});
-   // Fail both journal write paths without interfering with the initial read.
-   await page.evaluate(()=>{
+   // Block IDB and Worker. Exercise the independent local receipt separately.
+   await page.evaluate(blockLocal=>{
      const transaction=IDBDatabase.prototype.transaction,NativeWorker=window.Worker;
-     window.__testRestoreJournal=()=>{IDBDatabase.prototype.transaction=transaction;window.Worker=NativeWorker};
+     const set=Storage.prototype.setItem;
+     if(blockLocal)Storage.prototype.setItem=function(k,v){
+       if(k==='lux-marked-answer-fallback-v1')throw new DOMException('Injected quota refusal','QuotaExceededError');
+       return set.call(this,k,v);
+     };
+     window.__testRestoreJournal=()=>{Storage.prototype.setItem=set;IDBDatabase.prototype.transaction=transaction;window.Worker=NativeWorker};
      IDBDatabase.prototype.transaction=function(names,mode,...opts){
        if(this.name==='lux-scholar-answer-evidence-v1'&&mode==='readwrite')throw Error('Injected journal write failure');
        return transaction.call(this,names,mode,...opts);
      };
      window.Worker=class {constructor(){throw Error('Injected worker unavailable')}};
-   });
+   },blockLocal);
    const [id,key]=keys[0],wrong=key==='A'?'B':'A';
    await card.locator('[data-choice="'+wrong+'"]').click();
    const retry=page.getByRole('button',{name:'Retry saving the same answer'});
-   await retry.waitFor({timeout:45000});
+   if(blockLocal){
+   await retry.waitFor({timeout:15000});
    assert.equal(await card.locator('[data-choice]:disabled').count(),6);
    assert.equal(await card.locator('.solution').isVisible(),false);
    await page.evaluate(()=>window.__testRestoreJournal());
    await retry.click();
+   }else{
+     await card.locator('.solution').waitFor({timeout:15000});
+     assert.equal(await retry.isVisible(),false);
+     const first=await page.evaluate(([id,day])=>JSON.parse(localStorage.getItem('lux-marked-answer-fallback-v1')||'[]').filter(e=>e.attemptId==='maths-daily:'+day+':'+id),[id,day]);
+     assert.equal(first.length,1);
+     assert.equal(first[0].selectedOptionId,wrong);
+     assert.equal(first[0].correct,false);
+     await page.evaluate(()=>window.__testRestoreJournal());
+   }
    await card.locator('.solution').waitFor({timeout:30000});
    assert.match(await card.locator('.result').innerText(),new RegExp('first choice was '+wrong));
    await page.reload();
    await page.getByText('Question 2 of 10 · 0 correct',{exact:true}).waitFor({timeout:30000});
    assert.notEqual(await page.locator('article:visible').getAttribute('data-question'),id);
-   console.log('MATHS_ORIGINAL_CHOICE_RETRY_PASS');
+   const proof=await page.evaluate(async day=>{
+    const j=await import('/assets/durable-study-evidence-20261018.js?runtime=a139202612300001');
+    const m=await import('/assets/math-study/higher-daily-20261125.js?runtime=a139202612300001');
+    const rows=await j.readMathsMarkedAnswers(day);
+    const score=m.dailyScore([...rows,...rows],day);
+    return [score.submitted,score.correct,rows.filter(e=>e.dailyTaskId==='maths-daily').length];
+   },day);
+   assert.deepEqual(proof,[1,0,1]);
+   console.log(blockLocal?'MATHS_ORIGINAL_CHOICE_RETRY_PASS':'MATHS_LOCAL_FIRST_PASS');
  }finally{await context.close()}
 }
-try {for(const goal of [8,9,10]) await session(goal);await retryOriginalChoice();}
+try {for(const goal of [8,9,10]) await session(goal);await retryOriginalChoice(false);await retryOriginalChoice(true);}
 finally {await browser.close();}

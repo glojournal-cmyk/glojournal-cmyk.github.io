@@ -62,11 +62,11 @@ for(let d=0;d<20;d++){
  }
 }
 assert.equal(seen.size,200);
-// Already-scheduled days are unchanged: 1-15 Dec revised rotation, earlier legacy, and fallback after 4 Jan.
+// Already-scheduled days are unchanged: 1-15 Dec revised rotation, earlier legacy, and return to five-topic papers after 4 Jan.
 for(let d=0;d<15;d++){const day=new Date(Date.UTC(2026,11,1+d)).toISOString().slice(0,10);
  assert.deepEqual(assignment(day),candidateAssignment(day,activationDay));assert.equal(releaseForDay(day),'higher-150-20261129');assert.equal(usesWordPaperBank(day),false);}
 assert.equal(releaseForDay('2026-11-30'),'higher-35-20261125');
-assert.equal(releaseForDay('2027-01-05'),'higher-35-20261125');assert.equal(assignment('2027-01-05').length,10);
+assert.equal(releaseForDay('2027-01-05'),'higher-150-20261129');assert.equal(assignment('2027-01-05').length,10);
 assert.ok(assignment('2027-01-05').every(([id])=>!bank.has(id)));
 assert.deepEqual(wordPaperAssignment('2026-12-15'),[]);assert.deepEqual(wordPaperAssignment('2027-01-05'),[]);assert.deepEqual(wordPaperAssignment('2026-12-32'),[]);
 console.log('Y9 word papers: 200 items, '+strings+' strings render, '+images+' diagrams, 20 days x 3 scores checked; 1-15 Dec unchanged.');

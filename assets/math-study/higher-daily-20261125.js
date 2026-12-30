@@ -158,17 +158,28 @@ const taskId = 'maths-daily';
 const legacyRelease = 'higher-35-20261125';
 // Scheduled cutover: London calendar day, preserving prior dates. Release branch only until merged.
 export const activationDay = '2026-12-01';
-// Keep the approved five-topic rotation after the last dated Word paper.
+// Re-use only the fifteen previously issued five-topic papers. No bank flags change.
+export const EXPANDED_FIVE=true;
+const cycleDay='2027-01-05', cycleVersion='five-150-20270105';
+function revisedSet(day,start){
+ if(start===legacyRelease)return [];
+ if(day<cycleDay||!(start===cycleVersion||(start===activationDay&&EXPANDED_FIVE)))return candidateAssignment(day,start);
+ const time=Date.parse(day+'T00:00:00Z');
+ if(!Number.isFinite(time)||new Date(time).toISOString().slice(0,10)!==day)return [];
+ const offset=((time-Date.parse(cycleDay+'T00:00:00Z'))/86400000)%15;
+ return candidateAssignment(new Date(Date.parse(activationDay+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10),activationDay);
+}
 // Retain the old 35-question assignment if a dated card was already issued.
 export function rotationStart(day,task){
  if(day<'2027-01-05'||task?.planDate!==day||task.id!==taskId||task.approvedQuestionIds?.length!==10)return activationDay;
+ if(revisedSet(day,cycleVersion).length===10&&revisedSet(day,cycleVersion).every(([id,k],i)=>task.approvedQuestionIds[i]===id&&task.approvedCorrectOptionByQuestion?.[id]===k))return cycleVersion;
  return legacyAssignment(day).every(([id,k],i)=>task.approvedQuestionIds[i]===id&&task.approvedCorrectOptionByQuestion?.[id]===k)?legacyRelease:activationDay;
 }
 function wordPaperAssignment(day,start){
  if(start===legacyRelease)return [];
  return issuedWordSet(day);
 }
-export function usesRevisedBank(day, start=activationDay){return start!==legacyRelease&&candidateAssignment(day,start).length===10;}
+export function usesRevisedBank(day, start=activationDay){return revisedSet(day,start).length===10;}
 // Y9 Word papers (200 items) follow the 15 revised days: 2026-12-16 to 2027-01-04.
 export function usesWordPaperBank(day, start=activationDay){return !usesRevisedBank(day,start)&&wordPaperAssignment(day,start).length===10;}
 export function releaseForDay(day,start=activationDay){return usesRevisedBank(day,start)?revisedRelease:usesWordPaperBank(day,start)?wordPaperRelease:legacyRelease;}
@@ -179,7 +190,7 @@ export function schoolDay(instant = new Date()) {
 }
 export function assignment(day,start=activationDay) {
   if(start===legacyRelease)return legacyAssignment(day);
-  const revised=candidateAssignment(day,start);
+  const revised=revisedSet(day,start);
   if(revised.length===10)return revised;
   const wordPapers=wordPaperAssignment(day,start);
   if(wordPapers.length===10)return wordPapers;

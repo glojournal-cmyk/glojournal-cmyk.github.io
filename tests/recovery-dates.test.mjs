@@ -266,7 +266,11 @@ test('Maths Recovery rejects fake grading, changed release keys and blocked task
 test('Maths Recovery preserves first wrong answer even if journal order changes and prevents cross-date credit',()=>{
  const f=mathsRecoveryFixture();
  f.state.formalAttemptLog=[f.event(0,{at:v3Today+'T13:00:00Z'}),f.event(0,{wrong:true}),f.event(1),f.event(1,{recoveryFor:null}),f.event(2,{day:'2026-12-09',at:'2026-12-09T12:00:00Z'}),f.event(3)];
- const out=f.run();assert.equal(out.submitted,2);assert.equal(out.correct,1);assert.equal(f.run({today:'2026-12-10'}).eligible,false);
+ const out=f.run();assert.equal(out.submitted,3);assert.equal(out.correct,2);
+ // A foreign row alone must never award credit, nor veto an independent original.
+ f.state.formalAttemptLog=[f.event(1,{recoveryFor:null})];
+ assert.equal(f.run().submitted,0);assert.equal(f.run().correct,0);
+ assert.equal(f.run({today:'2026-12-10'}).eligible,false);
 });
 
 
@@ -756,7 +760,11 @@ test('Maths fixed recovery blocks corrupted storage, forged extra keys, cross-da
  const p=f.prepare();assert.equal(p.eligible,true);
  const first=f.releasedAssignment[0],event=mathsRecoveryAnswer(f.input,first[0],first[1],v3Today+'T10:00:00Z');
  f.state.formalAttemptLog=[event,{...event,recoveryFor:null,attemptId:'maths-daily:'+v3Today+':'+first[0]}];
- assert.equal(f.score().correct,0);assert.ok(f.score().blockedQuestionIds.includes(first[0]));
+ assert.equal(f.score().correct,1);assert.equal(f.score().submitted,1);
+ f.state.formalAttemptLog=f.state.formalAttemptLog.slice(1);
+ assert.equal(f.score().correct,0);assert.equal(f.score().submitted,0);
+ f.state.formalAttemptLog.push(event,event);
+ assert.equal(f.score().correct,1);assert.equal(f.score().submitted,1);
  assert.equal(f.score({today:'2026-12-10'}).eligible,false);
  const data=JSON.parse(f.data.get(MATHS_RECOVERY_KEY));data[v3Date].assignment[0][1]='Z';
  f.data.set(MATHS_RECOVERY_KEY,JSON.stringify(data));assert.equal(f.score().eligible,false);
@@ -859,7 +867,7 @@ test('full Recovery backup carries all four fixed plan maps and merges append-on
  const pinned={...base,taskId:'languages-standard',allocation:{items:[q]}};
  const dynamic={...base,taskId:'year9-light',allocation:{items:[q]}};
  const vocab={...base,subject:'french',items:[q]};
- const maths={...base,assignment:Array.from({length:10},(_,i)=>['m'+i,'A']),extra:Array.from({length:5},(_,i)=>({questionId:'extra'+i,key:'A'}))};
+ const maths={...base,originalQuestionIds:[],assignment:Array.from({length:10},(_,i)=>['m'+i,'A']),extra:Array.from({length:5},(_,i)=>({questionId:'extra'+i,key:'A'}))};
  for(const [k,id,r] of [[p,v3Date+'|languages-standard',pinned],[d,v3Date+'|year9-light',dynamic],[v,v3Date+'|french',vocab],[m,v3Date,maths]])storage.setItem(k,JSON.stringify({[id]:r}));
  const backup=exportV3RecoveryPlans(storage);
  assert.equal(Object.keys(backup.plans).length,4);
