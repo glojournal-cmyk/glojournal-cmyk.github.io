@@ -13,7 +13,7 @@ try{
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {recoveryHomeHref} from '/assets/recovery-home-route-20261230.js';
 import {assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?v=word-papers-20261206';
-import {readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a131202612300001&mathsdiag=maths-ipad-20261228d';
+import {mergeMarkedEvidence, readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a131202612300001&mathsdiag=maths-ipad-20261228d';
 import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a131202612300001';
 if(new URL(import.meta.url).searchParams.get('runtime')!=='a131202612300001')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
@@ -312,9 +312,94 @@ function fail(error) {
   document.getElementById('questions').hidden=true;
 }
 
+async function loadMathsSnapshot(date){
+  const archive=await readMathsMarkedAnswers(date,{recovery:true});
+  const live=JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
+  if(!live?.dailyLog)throw Error('Saved Scholar assignment unavailable. Return to Home and retry.');
+  return {...live,formalAttemptLog:mergeMarkedEvidence(live.formalAttemptLog,archive)};
+}
+
+async function renderReleasedMaths(date,ids,slotIds){
+  if(usesRevisedBank(date)){
+    const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
+    installRevisedPractice();
+  }else if(usesWordPaperBank(date)){
+    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a131202612300001');
+    installWordPaperDaily(ids,slotIds?{recovery:true,slotIds}:undefined);
+  }
+}
+
+function setupDatedMathsPage(date,label,intro){
+  document.title=label+' · Scholar’s Garden';
+  document.querySelector('h1').textContent=label;
+  document.getElementById('intro').textContent=intro;
+  const back=document.getElementById('switch-mode');
+  back.href=recoveryHomeHref(date);back.textContent='Back to Recovery';back.classList.add('recovery-return');
+  document.querySelector('label[for="jump"]').hidden=true;
+  document.getElementById('jump').hidden=true;
+  document.getElementById('prev').hidden=true;
+}
+
+async function openMathsMistakeReview(date){
+  const {mathsMistakeReview}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a131202612300001');
+  setupDatedMathsPage(date,'Review Incorrect Answers','Maths practice for '+date+'. Practice attempts leave the saved first answers and score intact and earn no Recovery Credit or Daily XP.');
+  const review=mathsMistakeReview({state:await loadMathsSnapshot(date),date,today:schoolDay()});
+  if(!review)throw Error('No verified incorrect first answers are available for this review.');
+  await renderReleasedMaths(date,assignment(date).map(([id])=>id));
+  const panel=document.getElementById('questions'),progress=document.getElementById('progress'),next=document.getElementById('next');
+  const all=new Map([...panel.querySelectorAll('article')].map(card=>[card.dataset.question,card]));
+  const queue=review.items.map(item=>{
+    const card=all.get(item.questionId);
+    if(!card||card.dataset.correct!==item.key||!card.querySelector('[data-choice="'+item.choice+'"]'))
+      throw Error('A saved Maths review question is unavailable.');
+    return {...item,card};
+  });
+  const retry=document.createElement('button');
+  retry.type='button';next.before(retry);
+  const savedScore=review.submitted===10?'Saved first-answer score: '+review.correct+'/10.':
+    'Saved first answers: '+review.correct+' correct from '+review.submitted+' submitted.';
+  let index=0,answered=false;
+  function show(moveFocus=false){
+    answered=false;next.hidden=true;
+    const item=queue[index];
+    panel.hidden=!item;
+    retry.hidden=!!item;
+    retry.textContent=item?'Try again':'Review again';
+    if(!item){progress.textContent='Practice complete. '+savedScore;retry.focus();return;}
+    const {card}=item;
+    panel.replaceChildren(card);card.hidden=false;
+    card.querySelector('.practice-category').textContent='Maths practice';
+    card.querySelector('.solution').hidden=true;
+    for(const button of card.querySelectorAll('[data-choice]')){
+      button.disabled=false;button.classList.remove('picked','correct');
+    }
+    progress.textContent='Practice question '+(index+1)+' of '+queue.length+' · '+savedScore;
+    if(moveFocus){const stem=card.querySelector('h2');stem.tabIndex=-1;stem.focus();}
+  }
+  panel.addEventListener('click',event=>{
+    const button=event.target.closest('[data-choice]'),item=queue[index];
+    if(answered||!button||!item?.card.contains(button)||button.disabled)return;
+    answered=true;
+    const {card,key,choice}=item,selected=button.dataset.choice;
+    for(const option of card.querySelectorAll('[data-choice]')){
+      option.disabled=true;
+      option.classList.toggle('picked',option===button);
+      option.classList.toggle('correct',option.dataset.choice===key);
+    }
+    card.querySelector('.result').textContent=(selected===key?'Correct.':'The correct answer is '+key+'.')+
+      ' Your saved first choice was '+choice+'.';
+    card.querySelector('.solution').hidden=false;
+    retry.hidden=false;next.hidden=false;next.textContent=index+1===queue.length?'Finish practice':'Next question';
+    next.focus();
+  });
+  retry.addEventListener('click',()=>{if(index===queue.length)index=0;show(true);});
+  next.addEventListener('click',()=>{if(answered){index++;show(true);}});
+  show();
+}
+
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a131202612300001');
-  const {saveFirstMathsRecoveryAnswer,mergeMarkedEvidence}=await import('/assets/durable-study-evidence-20261018.js?runtime=a131202612300001');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory,mathsMistakeReview,mathsMistakeReviewHref}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a131202612300001');
+  const {saveFirstMathsRecoveryAnswer}=await import('/assets/durable-study-evidence-20261018.js?runtime=a131202612300001');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.
@@ -322,22 +407,24 @@ async function openMathsRecovery(date){
   let snapshot;
   const input=()=>{if(today!==schoolDay()||!inWindow(today,date))throw Error('Recovery date changed. Reopen Recovery.');return {state:snapshot,date,today,storage:localStorage}};
   const restore=async()=>{
-    const archive=await readMathsMarkedAnswers(date,{recovery:true});
-    const live=JSON.parse(localStorage.getItem('lux-scholar-garden-v1')||'null')?.state;
-    if(!live||!live.dailyLog)throw Error('Saved Scholar assignment unavailable. Return to Home and retry.');
-    snapshot={...live,formalAttemptLog:mergeMarkedEvidence(live.formalAttemptLog,archive)};
+    snapshot=await loadMathsSnapshot(date);
     snapshot={...snapshot,dailyLog:reconcileMathsRecoveryHistory({state:snapshot,today,storage:localStorage})};
   };
-  document.title='Maths Recovery · Scholar’s Garden';
-  document.querySelector('h1').textContent='Year 9 Maths Recovery';
-  document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct.'+(recoveryExtras(date)?' Then submit five separate practice questions.':' Additional practice is available in Maths Study.');
-  const switcher=document.getElementById('switch-mode');switcher.href=recoveryHomeHref(date);switcher.textContent='Back to Recovery';
-  switcher.classList.add('recovery-return');
-  document.querySelector('label[for="jump"]').hidden=true;
-  document.getElementById('jump').hidden=true;document.getElementById('prev').hidden=true;
+  setupDatedMathsPage(date,'Year 9 Maths Recovery','Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct.'+(recoveryExtras(date)?' Then submit five separate practice questions.':' Additional practice is available in Maths Study.'));
   const next=document.getElementById('next'),progress=document.getElementById('progress'),panel=document.getElementById('questions');
+  function offerReview(){
+    const review=mathsMistakeReview({state:snapshot,date,today});
+    if(!review)return false;
+    panel.hidden=true;
+    progress.textContent=review.correct+' correct from '+review.submitted+'/10 saved first answers. Recovery requires 9/10.';
+    const link=document.createElement('a');link.className='recovery-return';
+    link.href=mathsMistakeReviewHref(date);link.textContent='Review Incorrect Answers';
+    progress.after(link);
+    return true;
+  }
   next.hidden=true;
   await restore();
+  if(offerReview())return;
   if(snapshot.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
     panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
   }
@@ -348,12 +435,7 @@ async function openMathsRecovery(date){
   const questions=[...assigned,...extra];
   const slot=q=>q.purpose+':'+(q.slotId||q.questionId);
   const wordPapers=usesWordPaperBank(date);
-  if(usesRevisedBank(date)){
-    const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');installRevisedPractice();
-  }else if(wordPapers){
-    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a131202612300001');
-    installWordPaperDaily(questions.map(q=>q.questionId),{recovery:true,slotIds:questions.map(slot)});
-  }
+  await renderReleasedMaths(date,questions.map(q=>q.questionId),questions.map(slot));
   const all=new Map([...panel.querySelectorAll('article')].map(card=>[wordPapers?card.dataset.recoverySlot:card.dataset.question,card]));
   const cardFor=q=>all.get(wordPapers?slot(q):q.questionId);
   for(const q of questions){
@@ -365,6 +447,7 @@ async function openMathsRecovery(date){
     next.hidden=true;if(active)active.hidden=true;active=null;
     if(schoolDay()!==today)throw Error('A new day has started. Reopen Recovery.');
     await restore();
+    if(offerReview())return;
     if(snapshot.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
       panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
     }
@@ -399,19 +482,16 @@ async function openMathsRecovery(date){
 }
 
 async function start() {
+  if(params.has('review')){
+    if(params.size!==1||!/^\d{4}-\d{2}-\d{2}$/.test(params.get('review')||''))throw Error('Invalid Maths practice review link.');
+    return openMathsMistakeReview(params.get('review'));
+  }
   if(params.has('recover')||params.has('v3recovery')){
     if(params.size!==3||params.get('daily')!=='1'||params.get('v3recovery')!=='1'||!/^\d{4}-\d{2}-\d{2}$/.test(params.get('recover')||''))throw Error('Invalid Maths Recovery link.');
     return openMathsRecovery(params.get('recover'));
   }
   if (formal) {
-    if(usesRevisedBank(day)) {
-      const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
-      installRevisedPractice();
-    }
-    else if(usesWordPaperBank(day)) {
-      const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a131202612300001');
-      installWordPaperDaily(plan.map(([id])=>id));
-    }
+    await renderReleasedMaths(day,plan.map(([id])=>id));
     return openDaily();
   }
   const score=dailyScore(await readMathsMarkedAnswers(day),day);

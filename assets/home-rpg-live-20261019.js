@@ -280,12 +280,19 @@ if (!window.__luxRpgLiveHome) {
           row.querySelectorAll('.rpg-record-recover-live').forEach(button=>button.remove());
           const today=london(Date.now());
           if(date>=today){note.textContent='Recovery opens for missed dates.';return;}
-          if(!inWindow(today,date)){note.textContent='Recovery is closed for this date.';return;}
-          note.textContent='Checking Recovery availability…';
+          const recoveryOpen=inWindow(today,date);
+          const maths=unfinished.get('maths-daily');
+          if(!recoveryOpen)note.textContent='Recovery is closed for this date.';
+          else note.textContent='Checking Recovery availability…';
+          if(!recoveryOpen&&!maths)return;
           try{
             const recovery=await loadRecovery();
             if(current!==check||!row.isConnected)return;
-            const eligible=recovery.recoveryTaskIdsForDate(store.getState(),date);
+            const live=store.getState();
+            const review=maths&&recovery.mathsMistakeReviewLink(live,date,today);
+            if(review){review.className='rpg-record-recover-live';maths.append(review);}
+            if(!recoveryOpen)return;
+            const eligible=recovery.recoveryTaskIdsForDate(live,date);
             for(const [taskId,item] of unfinished){
               if(!eligible.has(taskId))continue;
               const button=make('button','rpg-record-recover-live','Open Recovery');button.type='button';
@@ -293,7 +300,7 @@ if (!window.__luxRpgLiveHome) {
               button.addEventListener('click',()=>openNativeRecovery({date,taskId}));item.append(button);
             }
             note.textContent=eligible.size?'Recovery is available for the tasks marked above.':'No saved task is currently eligible for Recovery.';
-          }catch{if(current===check)note.textContent='Recovery availability could not be checked. Reopen this date to retry.';}
+          }catch{if(current===check&&recoveryOpen)note.textContent='Recovery availability could not be checked. Reopen this date to retry.';}
         });
       }
       list.append(row);

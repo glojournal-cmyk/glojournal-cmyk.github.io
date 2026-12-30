@@ -3,7 +3,7 @@ import * as recoveryClock from '../recovery-policy.js';
 // Recovery of the released Higher Maths rotation only. No held V3.1
 // source questions, grade changes, fresh Daily credits or reward awards.
 import {assignment,releaseForDay,schoolDay} from './higher-daily-20261125.js?v=word-papers-20261206';
-import {evaluateV3MathsRecovery} from '../daily-v3-recovery-evidence-candidate.js?runtime=a131202612300001';
+import {evaluateV3MathsRecovery,incorrectMathsFirstAnswers} from '../daily-v3-recovery-evidence-candidate.js?runtime=a131202612300001';
 export const MATHS_RECOVERY_KEY='lux-v3-maths-recovery-plans-v1';
 const fail=reason=>({eligible:false,reason,complete:false});
 const dateAt=(day,n)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -12,6 +12,11 @@ const age=(a,b)=>dayOk(a)&&dayOk(b)?(Date.parse(a+'T12:00:00Z')-Date.parse(b+'T1
 const atDay=at=>typeof at==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(at)&&Number.isFinite(Date.parse(at))?schoolDay(new Date(at)):null;
 const proof=({state,date,today})=>evaluateV3MathsRecovery({state,date,today,releasedAssignment:assignment(date),releaseId:releaseForDay(date)});
 export const mathsRecoveryHref=date=>'/study/maths/higher-practice/?daily=1&recover='+encodeURIComponent(date)+'&v3recovery=1';
+export const mathsMistakeReviewHref=date=>'/study/maths/higher-practice/?review='+encodeURIComponent(date);
+export function mathsMistakeReview({state,date,today}){
+ if(!dayOk(date))return null;
+ return incorrectMathsFirstAnswers({state,date,today,releasedAssignment:assignment(date),releaseId:releaseForDay(date)});
+}
 function read(storage){
  try{const raw=storage.getItem(MATHS_RECOVERY_KEY),data=raw===null?{}:JSON.parse(raw);return data&&typeof data==='object'&&!Array.isArray(data)?data:null}catch{return null}
 }

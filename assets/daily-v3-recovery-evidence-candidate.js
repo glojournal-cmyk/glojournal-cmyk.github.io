@@ -319,8 +319,25 @@ export function evaluateV3PracticeRecovery({state={},date,today,taskId,approvedT
 // A Recovery candidate may finish the original FIRST-submission assessment
 // only, not rewrite an already submitted wrong answer or award XP/MP.
 export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,releaseId}={}){
+ if(!recoveryClock.inWindow(today,date))return {eligible:false,reason:'outside-window',complete:false};
+ const {firstChoices,...result}=verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseId});
+ return result;
+}
+
+// Review is read-only. A dated mistake is still available after the credit window closes.
+export function incorrectMathsFirstAnswers({state={},date,today,releasedAssignment,releaseId}={}){
+ if(!Number.isFinite(recoveryClock.opens(date))||!Number.isFinite(recoveryClock.opens(today))||date>=today)return null;
+ const result=verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseId});
+ if(!result.eligible||result.submitted-result.correct<2)return null;
+ const items=releasedAssignment.flatMap(([questionId,key])=>{
+  const choice=result.firstChoices.get(questionId)?.choice;
+  return choice&&choice!==key?[{questionId,key,choice}]:[];
+ });
+ return {submitted:result.submitted,correct:result.correct,items};
+}
+
+function verifiedMathsFirstAnswers({state,date,today,releasedAssignment,releaseId}){
  const stop=reason=>({eligible:false,reason,complete:false});
- if(!recoveryClock.inWindow(today,date))return stop('outside-window');
  const row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id==='maths-daily').length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id==='maths-daily');
@@ -368,6 +385,7 @@ export function evaluateV3MathsRecovery({state={},date,today,releasedAssignment,
  const correct=[...combined].filter(([id,a])=>a.choice===keys.get(id)).length;
  return {eligible:true,reason:'released-maths-first-submission-only',originalSubmitted:original.size,
   originalCorrect,submitted,correct,remaining:10-combined.size,attemptFinished:submitted===10,
+  firstChoices:combined,
   originalQuestionIds:[...original.keys()],remainingQuestionIds:[...keys.keys()].filter(id=>!combined.has(id)&&!reserved.has(id)),
   blockedQuestionIds:[...keys.keys()].filter(id=>!original.has(id)&&reserved.has(id)),
   complete:submitted===10&&correct>=9,masteryAwarded:false};

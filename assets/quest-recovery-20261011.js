@@ -27,7 +27,7 @@ import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-
 const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?runtime=a131202612300001')).markPinnedRecoveryQuestion;
 const offerFrenchReassessment=(item,date,task,load)=>addFrenchReassessment(item,{date,task,getState:()=>store.getState(),today:todayKey,load,loadMarker:loadReassessmentMarker,withLock:withV3RecoveryWriteLock,storage:localStorage});
 
-import {prepareMathsRecovery,mathsRecoveryReadiness,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=a131202612300001';
+import {prepareMathsRecovery,mathsRecoveryReadiness,mathsMistakeReview,mathsMistakeReviewHref,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=a131202612300001';
 const recoveryHoldMessage=reason=>({
  'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
  'insufficient-approved-concepts':'No unreserved approved questions for this assignment. Progress is kept. Recheck availability or ask a parent about outage relief.',
@@ -51,10 +51,18 @@ const pinnedTask=task=>task?.dailyV3===true&&(mixedDailyTask(task)||task.id==='l
  (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
 const hasV3Route=task=>pinnedTask(task)||vocabTask(task)||dynamicRecoveryTask(task)||mathsTask(task);
 function mathsHold(state,date,today){
- const result=mathsRecoveryReadiness({state,date,today,storage:localStorage});
- if(result.reason!=='original-first-attempt-cannot-pass')return '';
+ const review=mathsMistakeReview({state,date,today});
+ const result=review||mathsRecoveryReadiness({state,date,today,storage:localStorage});
+ if(!review&&result.reason!=='original-first-attempt-cannot-pass')return '';
  return (result.submitted??result.originalSubmitted)+'/10 first answers saved · '+(result.correct??result.originalCorrect)+
   ' correct. The saved first answers cannot reach the 9/10 pass mark.';
+}
+export function mathsMistakeReviewLink(state,date,today){
+ if(!mathsMistakeReview({state,date,today}))return null;
+ const link=document.createElement('a');
+ link.href=mathsMistakeReviewHref(date);
+ link.textContent='Review Incorrect Answers';
+ return link;
 }
 const DAY_MS=86400000;
 const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
@@ -549,7 +557,12 @@ function mount(requestedDate){
          status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
        }else if(recoveryClock.relief(date)?.action==='exempt'){status.textContent='Exempt · no academic credit';}else if(mathsTask(task)&&task.supplyBlocked!==true){
          const hold=mathsHold(state,date,today);
-         if(hold){status.textContent=hold;list.append(item);continue;}
+         if(hold){
+           status.textContent=hold;
+           const review=mathsMistakeReviewLink(state,date,today);
+           if(review)item.append(review);
+           list.append(item);continue;
+         }
          status.textContent='Finish the original 10 first answers (9 correct to pass).'+(recoveryClock.extras(date)?' Then submit five separate practice questions.':'');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue Maths Recovery';
          start.addEventListener('click',async()=>{
