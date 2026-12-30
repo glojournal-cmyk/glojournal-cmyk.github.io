@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a129202612300001",gate=root.__luxArchiveReleaseGate;
+  const release="a131202612300001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
