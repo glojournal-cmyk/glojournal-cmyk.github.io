@@ -1,6 +1,6 @@
-if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a129202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
+if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a133202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
 await globalThis.__luxPrimaryProgressCodec?.ready;
-import {assessImport, mergeImportProgress, latestStudyEvidence} from "./backup-import-safety-20261023.js";
+import {assertPlainBackupEnvelope, assessImport, mergeImportProgress, latestStudyEvidence} from "./backup-import-safety-20261023.js?runtime=a133202612300001";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 
 const KEY="lux-scholar-garden-v1";
@@ -14,6 +14,7 @@ const PAIRS=[
   ["petCompanion","lux-pet-companion-v1"]
 ];
 const $=id=>document.getElementById(id);
+const needsFullRestore=payload=>['v3RecoveryPlans','firstAnswerBackup','petWalletBackup','recent30Days'].some(key=>payload?.[key]!=null);
 let pending=null, currentRaw=null, plan=null, currentData=null, safetyAttempted=false, unsafeMerge=false;
 
 export function parseNativeState(raw){
@@ -30,11 +31,8 @@ export function validatePlainBackup(raw){
   let payload;
   try{payload=JSON.parse(raw)}
   catch{throw Error("This file is not valid JSON. Nothing changed.");}
-  if(payload?.format==="gloria-encrypted-v1")
-    throw Error("This is an encrypted Cloud Backup. Use the encrypted restore tool linked above.");
-  if(payload?.app!=="lux-scholar-garden" || !payload.state ||
-     typeof payload.state.xp!=="number" || !Number.isFinite(payload.state.xp) ||
-     !Array.isArray(payload.state.daily))
+  assertPlainBackupEnvelope(payload,"This file is not a valid standard Scholar Garden progress JSON.");
+  if(typeof payload.state.xp!=="number" || !Number.isFinite(payload.state.xp))
     throw Error("This file is not a valid standard Scholar Garden progress JSON.");
   for(const [field] of PAIRS)
     if(payload[field]!=null && (typeof payload[field]!=="object" || Array.isArray(payload[field])))
@@ -163,6 +161,8 @@ function reset(){
   $("preview").hidden=true;
   $("safety").hidden=true;
   $("warning").hidden=true;
+  $("full-restore").hidden=true;
+  $("apply-button").hidden=false;
   $("safety-confirm").checked=false;
   $("safety-confirm").disabled=true;
   $("apply-button").disabled=true;
@@ -234,6 +234,13 @@ async function previewFile(){
     pending=payload;pendingFileName=file.name;
     previewDetails();
     $("preview").hidden=false;
+    // Full portable imports need the in-app plan merge and durable answer journal.
+    if(needsFullRestore(payload)){
+      $("apply-button").hidden=true;
+      $("full-restore").hidden=false;
+      $("status").textContent="Portable backup preview ready. Continue in Scholar Garden to restore all linked progress.";
+      return;
+    }
     const warnings=[];
     if(plan.report.legacy)
       warnings.push("This is a legacy/partial file; it cannot supply dated records that were not exported.");
@@ -290,6 +297,7 @@ function updateApply(){
   }
 }
 export function commitToStorage(payload,existingRaw,storage){
+  if(needsFullRestore(payload))throw Error("Open Progress & backup in Scholar Garden to restore linked progress.");
   const native=parseNativeState(existingRaw);
   const merge=mergeImportProgress(payload,native?.state||{},mergeDailyHistory);
   if(wouldOverwriteNewerStudy(payload,native?.state||{}))
@@ -333,7 +341,7 @@ export function commitToStorage(payload,existingRaw,storage){
   }
 }
 function performImport(){
-  if(!pending||!plan)return;
+  if(!pending||!plan||needsFullRestore(pending))return;
   if(unsafeMerge){
     $("status").textContent="Import stopped: merged data did not pass the existing-record protection check.";return;
   }

@@ -12,7 +12,8 @@
   // exists for QA, while dailyUxPreview=0 remains an emergency rollback switch.
   const disabled = () => {
     const params = new URLSearchParams(location.search);
-    return params.get('dailyUxPreview') === '0' ||
+    return (params.get('v3recovery') === '1' && params.has('recover')) ||
+      params.get('dailyUxPreview') === '0' ||
       (params.get('daily') !== '1' && params.get('dailyUxPreview') !== '1');
   };
   const navSpec = [

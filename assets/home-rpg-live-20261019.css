@@ -144,6 +144,19 @@ html.lux-rpg-recovery-open #lux-recovery-quests a{
 .rpg-record-row-live span{text-align:right}
 .rpg-record-row-live.done{background:#d8e5d8}
 .rpg-record-row-live.partial{background:#f3e7bf}
+.rpg-dots-live i.not-started{background:transparent;border:1px solid #61777e}
+.rpg-record-date-live>summary{min-height:44px;cursor:pointer;justify-content:flex-start}
+.rpg-record-date-live>summary::before{content:'▸';color:#314d5c}
+.rpg-record-date-live[open]>summary::before{content:'▾'}
+.rpg-record-date-live>summary span{margin-inline-start:auto}
+.rpg-record-date-live time{font-weight:700;font-variant-numeric:tabular-nums}
+.rpg-record-tasks-live{list-style:none;margin:.3rem .4rem;padding:0}
+.rpg-record-task-live{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;padding:.55rem .3rem;border-bottom:1px solid #d8ceba;font-size:.9rem}
+.rpg-record-task-live>strong{flex:1 1 13rem}
+.rpg-record-note-live,.rpg-record-archive-live{margin:.5rem .7rem;font-size:.85rem}
+.rpg-record-archive-live>summary{min-height:44px;cursor:pointer;align-content:center}
+.rpg-record-recover-live{min-height:44px;padding:.4rem .7rem;border-radius:.45rem;background:#1e4656;color:#fff8e8;cursor:pointer;touch-action:manipulation}
+.rpg-record-date-live :focus-visible{outline:2px solid #204f64;outline-offset:2px}
 .rpg-home-live .rpg-modal-note-live{position:fixed;top:30vh;left:50%;transform:translateX(-50%);max-width:30rem;padding:1.3rem;border-radius:.7rem;background:#f8f4e9;color:#203441;z-index:45;pointer-events:none}
 .rpg-home-live .rpg-days-live{position:relative;z-index:2;flex-shrink:0;pointer-events:auto;min-height:2.25rem;min-width:0}
 .rpg-home-live .rpg-days-live span:first-child{white-space:nowrap;flex:none}

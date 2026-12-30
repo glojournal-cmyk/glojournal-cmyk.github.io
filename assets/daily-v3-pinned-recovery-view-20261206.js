@@ -1,22 +1,23 @@
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
-import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a129202612300001';
-import {publishRecovery} from './recovery-core.js?runtime=a129202612300001';
+import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a133202612300001';
+import {publishRecovery} from './recovery-core.js?runtime=a133202612300001';
 import {physicsAnswerFields,physicsFormValue,validPhysicsResponse} from './physics-stage9c.js';
 import {questionDiagram} from './daily-question-diagram.js';
 import {extras} from './recovery-policy.js';
+import {recoveryHomeHref} from './recovery-home-route-20261230.js';
 // Separate one-question-at-a-time Recovery surface, using the existing
 // production marker but not the legacy Quiz's adaptive filler, draft or XP.
-import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-recovery-route-20261206.js?runtime=a129202612300001';
-import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js?runtime=a129202612300001';
-import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a129202612300001';
-import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js?runtime=a129202612300001';
-import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a129202612300001';
-import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js?runtime=a129202612300001';
+import {pinnedV3RecoveryLinks,pinnedV3RecoverySession} from './daily-v3-pinned-recovery-route-20261206.js?runtime=a133202612300001';
+import {submitPinnedV3Recovery} from './daily-v3-pinned-recovery-submit-20261206.js?runtime=a133202612300001';
+import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a133202612300001';
+import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js?runtime=a133202612300001';
+import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a133202612300001';
+import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js?runtime=a133202612300001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 import {mixedDailyTask,loadMixedDailyQuestions,partIncludesQuestion} from './daily-subject-scope-20261230.js';
-import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a129202612300001';
-import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=a129202612300001';
-import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a129202612300001';
+import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a133202612300001';
+import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=a133202612300001';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a133202612300001';
 export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
  const search=location.search,params=new URLSearchParams(search),date=params.get('recover'),taskId=params.get('task');
@@ -97,15 +98,19 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const links=vocab?(bank?scoreV3VocabRecovery({...input,subject,pool:bank}):{eligible:false}):pinnedV3RecoveryLinks(input);
  const session=bank?(vocab?vocabRecoverySession({...input,subject,search,pool:bank}):pinnedV3RecoverySession({...input,subject,search,questions:bank})):null;
  const q=session?.eligible?(vocab?session.question:session.items[0]):null;
- const home=h('a',{href:'/',className:'btn-primary',children:'Return to Recovery'});
- const card=children=>hs('section',{className:'lux-practice-view pinned-recovery-readable space-y-4 rounded-xl bg-card p-6',children:[h('style',{children:`
-html .lux-practice-view.pinned-recovery-readable{background:#faf6ed!important;color:#142238!important}
-html .lux-practice-view.pinned-recovery-readable :is(h1,h2,h3,p,label){color:#142238!important;text-shadow:none!important}
-html .lux-practice-view.pinned-recovery-readable [role="alert"]{color:#8b2020!important}
-html .lux-practice-view.pinned-recovery-readable textarea{background:#0d1928!important;color:#ffffff!important;caret-color:#ffffff!important}
-html .lux-practice-view.pinned-recovery-readable textarea::placeholder{color:#cbd5e1!important}
-html .lux-practice-view.pinned-recovery-readable :is(button,a){background:#e9c483!important;color:#142238!important;text-shadow:none!important}
-html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!important}
+ const home=h('a',{href:recoveryHomeHref(date),className:'recovery-return',children:'Return to Recovery'});
+ const card=children=>hs('section',{className:'pinned-recovery-readable',children:[h('style',{children:`
+.pinned-recovery-readable{box-sizing:border-box;width:100%;max-width:46rem;margin:0 auto;padding:clamp(.85rem,3vw,1.6rem);border-radius:.85rem;background:#faf6ed;color:#142238;line-height:1.55;overflow-wrap:anywhere}
+.pinned-recovery-readable>*+*,.pinned-recovery-readable [data-slot-id]>*+*{margin-block-start:.75rem}
+.pinned-recovery-readable :is(h1,h2,h3,p,label){color:inherit;text-shadow:none}
+.pinned-recovery-readable [role="alert"]{color:#8b2020}
+.pinned-recovery-readable form{display:grid;justify-items:start;gap:.65rem}
+.pinned-recovery-readable textarea{width:100%;min-height:6rem;background:#fff;color:#142238;caret-color:#142238;font-size:1rem;border:1px solid #627681}
+.pinned-recovery-readable :is(button,a){min-height:44px;padding:.55rem .8rem;background:#e9c483;color:#142238;text-shadow:none;border:1px solid #8d7147;border-radius:.5rem;touch-action:manipulation}
+.pinned-recovery-readable a{display:inline-flex;align-items:center;text-decoration:underline}
+.pinned-recovery-readable .recovery-return{position:relative;background:#214961;color:#fff;border-color:#214961}
+.pinned-recovery-readable :focus-visible{outline:3px solid #286481;outline-offset:2px}
+.pinned-recovery-readable button:disabled{opacity:.75}
 `}),...children]});
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
   links.eligible?h('p',{children:(vocab&&links.older!==undefined?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(vocab?30:links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':'')}):null]});

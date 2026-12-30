@@ -1,6 +1,6 @@
 # Physics Stage 9C candidate review
 
-Branch `qa/physics-stage9c-integration-20261230` · base `78fca1b5875bffab3776f887b2cf8dbfe3737c8a`
+Branch `qa/physics-stage9c-integration-20261230` · review base `8374f3ffe95665dfb52063f21fa5def23979b904` · runtime `a133202612300001`
 
 ## Scope
 
@@ -55,7 +55,7 @@ Each suffix below follows `physics-thermal-20261230-workbook-`.
 | Historical evidence and XP | An earlier dated task retained its 11 receipts, completion and full original credit. The isolated student fixture retained 8,017 XP through rollover and Recovery. |
 | iPad-sized layout | Touch-enabled Playwright Chromium and WebKit exercised 1194 × 834 and 820 × 1180 layouts. Physical iPad and installed-PWA verification remain pending. |
 
-The broader Daily, Physics, Science and Recovery test selection produced 772 passes and 51 failures on the candidate, compared with 768 passes and the same 51 failing tests on the base commit. All four added route and source tests passed.
+The broader Daily, Physics, Science and Recovery test selection produced 774 passes and 52 failures on the candidate, compared with 770 passes and the same 52 failing tests on the review base. All four added route and source tests passed.
 
 The candidate has no progress migration. Daily uses the existing protected first-answer journal, dated reconciliation, archive and backup formats. Standalone Workbook and Mock drafts use distinct per-tab session storage keys. The existing student profile was outside the test origins. The changes add no reset, reinstall or backup-import step.
 

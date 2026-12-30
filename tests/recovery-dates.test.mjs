@@ -213,7 +213,7 @@ test('Year 8 review candidates exclude historical retention stages and do not bo
 });
 
 
-import {evaluateV3MathsRecovery} from '../assets/daily-v3-recovery-evidence-candidate.js';
+import {evaluateV3MathsRecovery,incorrectMathsFirstAnswers} from '../assets/daily-v3-recovery-evidence-candidate.js';
 import {assignment as releasedMathsAssignment,releaseForDay} from '../assets/math-study/higher-daily-20261125.js';
 function mathsRecoveryFixture(){
  const releasedAssignment=releasedMathsAssignment(v3Date),releaseId=releaseForDay(v3Date);
@@ -238,6 +238,23 @@ test('Maths Recovery cannot turn an already submitted 8/10 into 9/10',()=>{
  const f=mathsRecoveryFixture();f.task.progress=8;
  f.state.formalAttemptLog=[...Array.from({length:10},(_,i)=>f.event(i,{original:true,wrong:i<2})),f.event(0),f.event(1)];
  const out=f.run();assert.equal(out.submitted,10);assert.equal(out.correct,8);assert.equal(out.complete,false);assert.equal(out.remaining,0);
+});
+test('Maths mistake review uses verified wrong first choices during and after the credit window',()=>{
+ const f=mathsRecoveryFixture(),input={state:f.state,date:v3Date,today:v3Today,
+  releasedAssignment:f.releasedAssignment,releaseId:f.releaseId};
+ const originalWrong=f.event(0,{original:true,wrong:true});
+ const recoveredWrong=f.event(1,{wrong:true});
+ f.state.formalAttemptLog=[originalWrong,f.event(2),f.event(0)];
+ assert.equal(incorrectMathsFirstAnswers(input),null);
+ f.state.formalAttemptLog.push(recoveredWrong,f.event(3,{wrong:true,hintUsed:true}));
+ const before=JSON.stringify(f.state);
+ const expected={submitted:3,correct:1,items:[originalWrong,recoveredWrong].map(e=>({
+  questionId:e.questionId,key:f.task.approvedCorrectOptionByQuestion[e.questionId],choice:e.selectedOptionId}))};
+ assert.deepEqual(incorrectMathsFirstAnswers(input),expected);
+ const expired={...input,today:'2026-12-10'};
+ assert.deepEqual(incorrectMathsFirstAnswers(expired),expected);
+ assert.equal(evaluateV3MathsRecovery(expired).reason,'outside-window');
+ assert.equal(JSON.stringify(f.state),before);
 });
 test('Maths Recovery rejects fake grading, changed release keys and blocked tasks',()=>{
  const f=mathsRecoveryFixture();
