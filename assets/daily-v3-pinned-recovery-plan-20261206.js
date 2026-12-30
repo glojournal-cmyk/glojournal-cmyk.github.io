@@ -1,6 +1,7 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=a128202612280001';
-import {extras as requiredExtras} from './recovery-policy.js';
+import {extras as requiredExtras,inWindow} from './recovery-policy.js';
+import {mixedDailyTask,mixedDailyEvidence,mixedRecoveryScope,subjectDailyEntry} from './daily-subject-scope-20261230.js';
 // Read-only V3 Recovery allocation. No writes, no route enablement or credit.
 // Use the production academic whitelist, never a bank's self-declared status.
 import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a128202612280001';
@@ -18,6 +19,8 @@ export const V3_RECOVERY_EXTRA_ITEMS=5;
 // may replace a missing credit in the *separate* recovery allocation.
 // The five extra items are separate practice, not extra Daily credit.
 export function planPinnedV3Recovery(input={}){
+ const task=input.state?.dailyLog?.[input.date]?.tasks?.find(t=>t.id===input.taskId);
+ if(mixedDailyTask(task))return planMixedRecovery(input,task);
  let prepared;
  try{prepared=academicPlanInput(input,'pinned')}catch{return stop('plan-reservation-unavailable')}
  const {state={},date,today,taskId,dailyDrafts=[]}=prepared;
@@ -25,13 +28,13 @@ export function planPinnedV3Recovery(input={}){
  if(!proof.eligible)return stop(proof.reason);
  if(proof.recoveryCorrect!==0)return stop('existing-recovery-requires-saved-plan');
  if(proof.originalCorrect>=10)return stop('already-complete');
- const row=state.dailyLog[date],task=row.tasks.find(t=>t.id===taskId);
+ const row=state.dailyLog[date],legacyTask=row.tasks.find(t=>t.id===taskId);
  const parts=taskId==='languages-standard'?['latin','french'].map(subject=>({
-   subject,year:8,topicId:task.languageSplit[subject].topicId,target:5,
-   ids:task.languageSplit[subject].approvedQuestionIds,concepts:task.languageSplit[subject].approvedConceptByQuestion,
+   subject,year:8,topicId:legacyTask.languageSplit[subject].topicId,target:5,
+   ids:legacyTask.languageSplit[subject].approvedQuestionIds,concepts:legacyTask.languageSplit[subject].approvedConceptByQuestion,
    entries:MANIFEST.languageGrammar[subject]
- })): [{subject:task.assignedSubject,year:9,topicId:task.assignedTopic,target:10,
-   ids:task.approvedQuestionIds,concepts:task.approvedConceptByQuestion,entries:MANIFEST.year9Standard}];
+ })): [{subject:legacyTask.assignedSubject,year:9,topicId:legacyTask.assignedTopic,target:10,
+   ids:legacyTask.approvedQuestionIds,concepts:legacyTask.approvedConceptByQuestion,entries:MANIFEST.year9Standard}];
  const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
  if(journal.some(e=>e?.dailyTaskId===taskId&&e.recoveryFor===date&&e.formal===true&&e.repair!==true))
   return stop('existing-recovery-requires-saved-plan');
@@ -47,7 +50,7 @@ export function planPinnedV3Recovery(input={}){
  const pools=[],items=[],used=new Set();
  for(const part of parts){
   const entry=part.entries.find(e=>e.subject===part.subject&&Number(e.year)===part.year&&e.topicId===part.topicId&&
-    (task.scienceStandardB===true?e.releaseId===task.scienceReleaseId:!e.releaseId||part.ids.every(id=>e.concepts.some(g=>g.ids.includes(id)))));
+    (legacyTask.scienceStandardB===true?e.releaseId===legacyTask.scienceReleaseId:!e.releaseId||part.ids.every(id=>e.concepts.some(g=>g.ids.includes(id)))));
   if(!entry)return stop('unapproved-recovery-topic');
   const scoped=[];
   for(const e of journal){
@@ -58,7 +61,7 @@ export function planPinnedV3Recovery(input={}){
    scoped.push(e);
   }
   const round=pinnedCorrectionRound(scoped,part.concepts,date,taskId),first=round.first;
-  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:round.credited.size;
+  const correct=legacyTask.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(legacyTask.approvedSlotVersion===1||legacyTask.approvedReviewSlotVersion===1)?proof.originalCorrect:round.credited.size;
   const needed=part.target-correct;
   // Prefer untouched original pins, then new approved concepts in the same topic.
   const priority=new Map(part.ids.map((id,i)=>[id,i]));
@@ -90,4 +93,37 @@ export function planPinnedV3Recovery(input={}){
    remainingCredit:10-proof.originalCorrect,extraItems:requiredExtras(date),
    parts:pools.map(p=>({subject:p.part.subject,topicId:p.part.topicId,target:p.part.target,originalCorrect:p.correct,remainingCredit:p.needed})),
    items};
+}
+
+function planMixedRecovery({state,date,today,taskId},task){
+ if(!inWindow(today,date)||task.done||task.supplyBlocked||task.planDate!==date)return stop('unavailable-assignment');
+ const proof=mixedDailyEvidence(state,task,date);
+ if(!proof.valid||proof.correct!==task.progress)return stop('historical-evidence-mismatch');
+ if((state.formalAttemptLog||[]).some(e=>e?.dailyTaskId===taskId&&e.recoveryFor===date&&e.formal===true&&!e.repair))
+  return stop('existing-recovery-requires-saved-plan');
+ const parts=mixedRecoveryScope(task,date).map((part,index)=>{
+  const originalCorrect=proof.sections[index].correct;
+  return {subject:part.subject,year:part.year,target:part.target,originalCorrect,remainingCredit:part.target-originalCorrect};
+ });
+ if(!parts.length)return stop('unavailable-assignment');
+ const reserved=new Set((state.daily||[]).flatMap(t=>t.mixedDailySections?.flatMap(p=>p.slots.map(q=>q.questionId))||[]));
+ const items=[];
+ const take=(part,purpose)=>{
+  const entry=subjectDailyEntry(part.subject,part.year);
+  const previous=items.at(-1);
+  const bank=entry.concepts.flatMap(group=>group.ids.map(questionId=>({questionId,conceptId:group.conceptId,topicId:group.topicId,
+   attempts:Number(reserved.has(questionId))*10+items.filter(q=>q.conceptId===group.conceptId).length*20+
+    Number(group.topicId===previous?.topicId)})));
+  const q=allocateApprovedSlots(bank,1)?.[0];
+  if(!q)return false;
+  const count=1+items.filter(item=>item.questionId===q.questionId).length;
+  items.push({questionId:q.questionId,conceptId:q.conceptId,topicId:q.topicId,subject:part.subject,year:part.year,
+   purpose,presentation:count,repeated:count>1,slotId:count>1?q.questionId+'#'+count:q.questionId});
+  return true;
+ };
+ for(const part of parts)for(let index=0;index<part.remainingCredit;index++)if(!take(part,'missing-credit'))return stop('insufficient-reviewed-questions');
+ const extraItems=requiredExtras(date);
+ for(let index=0;index<extraItems;index++)if(!take(parts[index%parts.length],'extra-practice'))return stop('insufficient-reviewed-questions');
+ return {eligible:true,date,today,taskId,originalCorrect:proof.correct,remainingCredit:task.target-proof.correct,
+  extraItems,parts,items};
 }

@@ -40,7 +40,7 @@ export function academicUse({subject,year,topicId,conceptId,questionId}){
 const practiceFormats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function supportsRecovery(q,task){
  if(q?.answer?.reviewRule)return validReviewRule(q);
- return practiceFormats.has(q?.format)||(task?.scienceStandardB===true&&q?.format==='calculation'&&
+ return practiceFormats.has(q?.format)||((task?.scienceStandardB===true||q?._reviewedScienceDaily===true)&&q?.format==='calculation'&&
    q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value));
 }
 

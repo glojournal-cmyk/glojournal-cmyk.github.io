@@ -5,6 +5,7 @@ import * as recoveryClock from './recovery-policy.js';
 // selector pool. Keep 20 older + 10 taught Year 9 credits independent.
 // This module is not yet a learner-facing route or a Daily credit writer.
 import {evaluateV3VocabularyRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a128202612280001';
+import {DAILY_ELIGIBILITY_VERSION,vocabularyIdentity} from './daily-eligibility-20261230.js';
 export const V3_VOCAB_RECOVERY_KEY='lux-v3-vocab-recovery-plans-v1';
 // Preview through the same allocator used by the write path. A projected
 // Recovery set protects both age quotas while today's vocabulary is chosen.
@@ -117,6 +118,34 @@ function repeatSlot(questionId,occupied){
  return {slotId:questionId+'#'+n,presentation:n};
 }
 const samePin=(a,b)=>a.questionId===b.questionId&&a.concept===b.concept&&a.topicId===b.topicId&&Number(a.year)===Number(b.year);
+function allocateLanguageVocabulary({pool,subject,credited,previous=[],needed,extraCount,allocatedAt}){
+ const byConcept=new Map();
+ for(const row of pool){
+  const id=vocabularyIdentity(subject,row.concept);
+  if(!id||!allocatable(row))continue;
+  const variants=byConcept.get(id)||[];
+  variants.push(row);byConcept.set(id,variants);
+ }
+ const available=[...byConcept].filter(([id])=>!credited.has(id));
+ if(available.length<needed||(!byConcept.size&&extraCount>0))return null;
+ // Sample concepts before variants so words with several directions or
+ // editions receive the same chance of appearing as other words.
+ for(let index=available.length-1;index>0;index--){
+  const other=Math.floor(Math.random()*(index+1));
+  [available[index],available[other]]=[available[other],available[index]];
+ }
+ const occupied=new Set(previous.map(row=>row.slotId||row.questionId)),items=[];
+ const add=(variants,purpose)=>{
+  const chosen=variants.find(row=>!occupied.has(row.questionId))||variants[0];
+  const presentation=occupied.has(chosen.questionId)?repeatSlot(chosen.questionId,occupied):{slotId:chosen.questionId,presentation:1};
+  occupied.add(presentation.slotId);
+  items.push({...pin(chosen),...presentation,purpose,repeated:presentation.presentation>1,...(allocatedAt?{allocatedAt}:{})});
+ };
+ for(const [,variants] of available.slice(0,needed))add(variants,'missing-credit');
+ const extras=[...available.slice(needed),...byConcept];
+ for(let index=0;index<extraCount;index++)add(extras[index%extras.length][1],'extra-practice');
+ return items;
+}
 function validate(record,input){
  try{
   const {state={},date,today,subject,pool}=input,proof=original(input);
@@ -124,10 +153,12 @@ function validate(record,input){
   if(!record||record.version!==1||record.date!==date||record.subject!==subject||
      !recoveryClock.inWindow(record.createdOn,date,record.createdAt)||record.createdOn>today||londonDay(record.createdAt)!==record.createdOn||
      record.originalCorrect!==proof.originalCorrect||record.originalOlder!==proof.older||record.originalNewer!==proof.newer||
+     (record.eligibilityVersion===DAILY_ELIGIBILITY_VERSION)!==!!proof.languageOnly||
      JSON.stringify(record.originalConcepts)!==JSON.stringify(proof.originalConcepts))return fail('original-vocab-baseline-changed');
   const extraCount=record.extraItems??5;
-  if(![5,recoveryClock.extras(date)].includes(extraCount)||!Array.isArray(record.items)||record.items.length<proof.remainingOlder+proof.remainingNewer+extraCount)return fail('invalid-saved-vocab-plan');
-  const initial=record.items.slice(0,proof.remainingOlder+proof.remainingNewer+extraCount),retries=record.items.slice(initial.length);
+  const needed=proof.languageOnly?proof.remaining:proof.remainingOlder+proof.remainingNewer;
+  if(![5,recoveryClock.extras(date)].includes(extraCount)||!Array.isArray(record.items)||record.items.length<needed+extraCount)return fail('invalid-saved-vocab-plan');
+  const initial=record.items.slice(0,needed+extraCount),retries=record.items.slice(initial.length);
   if(initial.some(q=>q?.allocatedAt!==undefined)||retries.some(q=>!q||!recoveryClock.inWindow(londonDay(q.allocatedAt),date,q.allocatedAt)||
     londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
   const concepts=new Set(),ids=new Set(),slots=new Set(),originals=new Set(proof.originalConcepts);
@@ -136,12 +167,17 @@ function validate(record,input){
    const slot=q.slotId||q.questionId;
    if(!q||!pins.has(q.questionId)||!samePin(q,pins.get(q.questionId))||!allocatable(pins.get(q.questionId))||
       slots.has(slot)||!['missing-credit','extra-practice'].includes(q.purpose))return fail('invalid-saved-vocab-item');
-   if(!q.repeated&&(originals.has(q.concept)||concepts.has(q.concept)||ids.has(q.questionId)))return fail('invalid-saved-vocab-item');
+   if(proof.languageOnly){
+    const identity=vocabularyIdentity(subject,q.concept);
+    if(!identity||(q.purpose==='missing-credit'&&originals.has(identity)))return fail('invalid-saved-vocab-item');
+   }else if(!q.repeated&&(originals.has(q.concept)||concepts.has(q.concept)||ids.has(q.questionId)))return fail('invalid-saved-vocab-item');
    slots.add(slot);
    if(!q.repeated){concepts.add(q.concept);ids.add(q.questionId)}
   }
-  if(initial.filter(q=>q.purpose==='missing-credit'&&q.year===8).length!==proof.remainingOlder||
-     initial.filter(q=>q.purpose==='missing-credit'&&q.year===9).length!==proof.remainingNewer||
+  const initialCredits=initial.filter(q=>q.purpose==='missing-credit');
+  if(proof.languageOnly&&(initialCredits.length!==needed||new Set(initialCredits.map(q=>vocabularyIdentity(subject,q.concept))).size!==needed))return fail('invalid-saved-vocab-credits');
+  if((!proof.languageOnly&&(initial.filter(q=>q.purpose==='missing-credit'&&q.year===8).length!==proof.remainingOlder||
+     initial.filter(q=>q.purpose==='missing-credit'&&q.year===9).length!==proof.remainingNewer))||
      initial.filter(q=>q.purpose==='extra-practice').length!==extraCount)return fail('invalid-saved-vocab-quota');
   return {eligible:true,record:clone(record)};
  }catch{return fail('invalid-saved-vocab-plan')}
@@ -156,6 +192,16 @@ export function prepareV3VocabRecovery(input={}){
  if(proof.complete)return fail('already-complete');
  const journal=state.formalAttemptLog||[],taskId=subject+'-vocab';
  if(journal.some(e=>e?.recoveryFor===date&&e.dailyTaskId===taskId&&e.formal===true&&!e.repair))return fail('existing-recovery-requires-saved-plan');
+ if(proof.languageOnly){
+  const extraCount=recoveryClock.extras(date);
+  const items=allocateLanguageVocabulary({pool,subject,credited:new Set(proof.originalConcepts),needed:proof.remaining,extraCount});
+  if(!items)return fail('insufficient-distinct-vocabulary');
+  const record={version:1,eligibilityVersion:DAILY_ELIGIBILITY_VERSION,extraItems:extraCount,date,subject,
+   createdOn:today,createdAt:now,originalCorrect:proof.originalCorrect,originalConcepts:proof.originalConcepts,items};
+  const checked=validate(record,input);
+  if(!checked.eligible||input.preview===true)return checked;
+  return savePlan({storage,read,name:V3_VOCAB_RECOVERY_KEY,prior:all,key:k,record,error:'vocab-plan',quota:true})||checked;
+ }
  const used=new Set(proof.originalConcepts),exclusive=new Set();
  const byId=new Map(pool.map(p=>[p.questionId,p]));
  // Reserve all lexical encounters within the original day and subsequent
@@ -227,6 +273,7 @@ export function scoreV3VocabRecovery(input={}){
  const checked=validate(all[key(date,subject)],input);if(!checked.eligible)return checked;
  const record=checked.record,taskId=subject+'-vocab',pins=new Map(record.items.map(q=>[q.slotId||q.questionId,q])),
   byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),slots=new Map();
+ const languageOnly=record.eligibilityVersion===DAILY_ELIGIBILITY_VERSION;
  for(const e of state.formalAttemptLog||[]){
   if(e?.subject!==subject||e.formal!==true||e.repair===true||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   const p=byId.get(idOf(e));if(!p)continue;
@@ -236,17 +283,24 @@ export function scoreV3VocabRecovery(input={}){
   if(!q||idOf(e)!==q.questionId||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
-  const bucket=q.repeated?slots:first,key=q.repeated?q.slotId:q.concept;
+  const bucket=languageOnly||q.repeated?slots:first,key=languageOnly||q.repeated?q.slotId:q.concept;
   const prior=bucket.get(key);
   if(!prior||mark.time<prior.time)bucket.set(key,mark);
   else if(mark.time===prior.time&&(mark.id!==prior.id||mark.correct!==prior.correct||mark.independent!==prior.independent))
    bucket.set(key,{time:mark.time,correct:false,independent:false,id:null});
  }
- const marked=q=>q.repeated?slots.get(q.slotId):first.get(q.concept);
+ const marked=q=>languageOnly||q.repeated?slots.get(q.slotId):first.get(q.concept);
  const credits=year=>record.items.filter(q=>q.year===year&&q.purpose==='missing-credit'&&marked(q)?.correct).length;
  const older=Math.min(20,record.originalOlder+credits(8)),newer=Math.min(10,record.originalNewer+credits(9));
  const extraSubmitted=Math.min(5,record.items.filter(q=>q.purpose==='extra-practice'&&marked(q)?.independent).length);
  const remainingItems=record.items.filter(q=>(q.purpose!=='extra-practice'||recoveryClock.extras(date))&&!marked(q)).map(q=>q.slotId||q.questionId);
+ if(languageOnly){
+  const credited=[...new Set(record.items.filter(q=>q.purpose==='missing-credit'&&marked(q)?.correct)
+   .map(q=>vocabularyIdentity(subject,q.concept)))];
+  const progress=Math.min(30,record.originalCorrect+credited.length);
+  const complete=progress===30&&extraSubmitted>=recoveryClock.extras(date);
+  return {eligible:true,record,credited,progress,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length};
+ }
  const complete=older===20&&newer===10&&extraSubmitted>=recoveryClock.extras(date);
  return {eligible:true,record,older,newer,progress:older+newer,extraSubmitted,remainingItems,complete,exhausted:!complete&&!remainingItems.length};
 }
@@ -262,7 +316,7 @@ export function reconcileV3VocabRecoveryHistory(input={}){
  const result=scoreV3VocabRecovery({...input,state:{...state,dailyLog:history}});
  if(!result.eligible||!result.complete)return history;
  return projectCompletion(history,date,taskId,result,{target:30,original:result.record.originalCorrect,
-  correct:30-result.record.originalCorrect,split:{v3RecoveryOlder:20,v3RecoveryNewer:10}});
+  correct:30-result.record.originalCorrect,split:result.record.eligibilityVersion===DAILY_ELIGIBILITY_VERSION?undefined:{v3RecoveryOlder:20,v3RecoveryNewer:10}});
 }
 
 export function extendV3VocabRecovery(input={}){
@@ -273,6 +327,14 @@ export function extendV3VocabRecovery(input={}){
  if(!score.exhausted)return fail('finish-current-allocation-first');
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
  const record=score.record,owned=new Set([...record.originalConcepts,...record.items.map(q=>q.concept)]);
+ if(record.eligibilityVersion===DAILY_ELIGIBILITY_VERSION){
+  const additions=allocateLanguageVocabulary({pool,subject,credited:new Set([...record.originalConcepts,...score.credited]),
+   previous:record.items,needed:30-score.progress,extraCount:Math.max(0,recoveryClock.extras(date)-score.extraSubmitted),allocatedAt:now});
+  if(!additions)return fail('insufficient-distinct-vocabulary');
+  const next={...record,items:[...record.items,...additions]},checked=validate(next,input);
+  if(!checked.eligible)return checked;
+  return savePlan({storage,read,name:V3_VOCAB_RECOVERY_KEY,prior:all,key:key(date,subject),record:next,error:'vocab-retry',quota:true})||{...checked,added:additions.length};
+ }
  const used=new Set(owned),byId=new Map(pool.map(q=>[q.questionId,q])),draft=reservedVocabularyDraft(input,byId);
  const exclusive=new Set(draft),daily=dailyQuota(input,draft);
  for(const e of state.formalAttemptLog||[]){

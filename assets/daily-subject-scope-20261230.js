@@ -1,0 +1,142 @@
+import {approvedPracticeRecoveryTopics} from './academic-registry.js?runtime=a128202612280001';
+import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
+import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a128202612280001';
+import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
+import {loadReviewedScienceDailyQuestions} from './science-standard-b-runtime-20261206.js?runtime=a128202612280001';
+import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a128202612280001';
+
+const modes={
+  'languages-standard':'standard','y8-standard-a':'standard','y8-standard-b':'standard',
+  'weakness-review':'weak','due-review':'due','year9-light':'quick'
+};
+const sources=[...approvedPracticeRecoveryTopics,...RELEASED_SCIENCE_STANDARD_B]
+  .filter(entry=>entry.academicQA==='approved'&&!entry.recognitionOnly&&!entry.originalReceiptOnly);
+const entries=new Map();
+for(const {subject,year,topicId,concepts} of sources){
+  const key=subject+'|'+year;
+  if(!entries.has(key))entries.set(key,{subject,year,eligibilityVersion:DAILY_ELIGIBILITY_VERSION,
+    academicQA:'approved',concepts:[]});
+  const entry=entries.get(key);
+  const existing=new Set(entry.concepts.flatMap(group=>group.ids));
+  for(const group of concepts){
+    const ids=group.ids.filter(id=>!existing.has(id));
+    if(ids.length)entry.concepts.push({...group,topicId,ids});
+    for(const id of ids)existing.add(id);
+  }
+}
+
+export function mixedDailyTask(task){
+  return task?.eligibilityVersion===DAILY_ELIGIBILITY_VERSION&&Object.hasOwn(modes,task.id);
+}
+export function mixedDailyParts(task,day){
+  if(!mixedDailyTask(task)||!Array.isArray(task.mixedDailySections))return [];
+  const parts=task.mixedDailySections.map(part=>resolveMixedDailyTask(task,day,part.subject));
+  return parts.every(Boolean)?parts:[];
+}
+export function mixedRecoveryScope(task,day){
+  return mixedDailyParts(task,day).map(({entry,slots,target,mode})=>({
+    subject:entry.subject,year:entry.year,target,mode,slots
+  }));
+}
+export function partIncludesQuestion(part,question){
+  return question.subject===part.subject&&question.year===part.year&&(!part.topicId||question.topicId===part.topicId);
+}
+export function subjectDailyEntry(subject,year){
+  return entries.get(subject+'|'+Number(year));
+}
+function scopeHref(subject,year,taskId){
+  return '/study/'+subject+'/practise?daily=1&locked=1&year='+year+
+    '&mode='+modes[taskId]+'&task='+taskId+'&v3slots=1';
+}
+export function issueMixedDailyTask(state,task,day,reservations){
+  if(!Object.hasOwn(modes,task.id)||task.done||task.masteryCheck||
+     task.progress>0||mixedDailyTask(task)||task.planDate!==day)return task;
+  if(historyForDay(state.formalAttemptLog,day).some(e=>e?.dailyTaskId===task.id&&!e.recoveryFor))return task;
+  const languages=task.id==='languages-standard';
+  const selectedYear=['y8-standard-b','year9-light'].includes(task.id)?9:Number(task.assignedYear)||8;
+  const scope=subjectDailyEntry(task.assignedSubject,selectedYear)||(!task.assignedSubject&&
+    [...entries.values()].find(entry=>entry.year===selectedYear&&entry.concepts.length>=task.target));
+  const parts=languages?['latin','french'].map(subject=>({entry:subjectDailyEntry(subject,8),target:5})):
+    [{entry:scope,target:task.target}];
+  if(parts.some(({entry})=>!entry))return task;
+  const sections=parts.map(({entry,target})=>({subject:entry.subject,year:entry.year,target,
+    slots:buildApprovedDailySlots({entry,state,target,mode:modes[task.id],
+      reservedIds:reservations?.ids,reservedConcepts:reservations?.concepts})}));
+  if(sections.some(section=>!section.slots))return task;
+  const [first]=sections;
+  const title=languages?'Languages Standard · Latin 5 + French 5':
+    ({'y8-standard-a':'Standard A','y8-standard-b':'Standard B','weakness-review':'Weakness Review',
+      'due-review':'Due Review','year9-light':'Year 9 Light'})[task.id];
+  const {approvedSlotVersion,approvedReviewSlotVersion,approvedLanguageSlotVersion,approvedSlots,
+    approvedQuestionIds,approvedConceptByQuestion,languageSplit,scienceStandardB,scienceReleaseId,
+    assignedTopic,assignedLabel,...base}=task;
+  return {...base,title,detail:'Reviewed Year '+first.year+' practice from across the subject.',
+    href:scopeHref(first.subject,first.year,task.id),progress:0,done:false,supplyBlocked:false,xp:task.xp||15,
+    ...(languages?{}:{assignedYear:first.year,assignedSubject:first.subject}),
+    eligibilityVersion:DAILY_ELIGIBILITY_VERSION,mixedDailySections:sections};
+}
+export function resolveMixedDailyTask(task,day,subject){
+  if(!mixedDailyTask(task)||task.planDate!==day||task.supplyBlocked||
+     !Array.isArray(task.mixedDailySections))return null;
+  const parts=task.mixedDailySections;
+  const languages=task.id==='languages-standard';
+  if(languages?(parts.length!==2||parts[0].subject!=='latin'||parts[1].subject!=='french'||
+      parts.some(part=>part.year!==8||part.target!==5)||task.target!==10):
+      (parts.length!==1||parts[0].subject!==task.assignedSubject||
+       parts[0].year!==task.assignedYear||parts[0].target!==task.target))return null;
+  if(task.href!==scopeHref(parts[0].subject,parts[0].year,task.id))return null;
+  const part=parts.find(part=>part.subject===subject);
+  if(!part)return null;
+  const entry=subjectDailyEntry(part.subject,part.year);
+  if(!validateApprovedDailySlots({entry,slots:part.slots,target:part.target}))return null;
+  return {entry,slots:part.slots,target:part.target,day,taskId:task.id,
+    href:scopeHref(part.subject,part.year,task.id),mode:modes[task.id]};
+}
+export function mixedDailyEvidence(state,task,day){
+  const journal=historyForDay(state.formalAttemptLog,day);
+  const proofs=(task.mixedDailySections||[]).map(part=>{
+    const resolved=resolveMixedDailyTask(task,day,part.subject);
+    return resolved?scoreApprovedDailySlots({...resolved,journal}):null;
+  });
+  if(!proofs.length||proofs.some(proof=>!proof?.valid))return {valid:false,correct:0,completed:false};
+  return {valid:true,correct:proofs.reduce((total,proof)=>total+proof.correct,0),
+    completed:proofs.every(proof=>proof.completed),sections:proofs};
+}
+
+export async function loadMixedDailyQuestions(slots,subject,year,readTopic,questionsForTopic){
+  const byTopic=new Map();
+  for(const slot of slots){
+    const allowed=byTopic.get(slot.topicId)||new Map();
+    allowed.set(slot.questionId,slot.conceptId);
+    byTopic.set(slot.topicId,allowed);
+  }
+  const results=[];
+  for(const [topicId,allowed] of byTopic){
+    const release=RELEASED_SCIENCE_STANDARD_B.find(entry=>entry.topicId===topicId&&entry.subject===subject&&entry.year===year);
+    const releasedIds=new Set(release?.concepts.flatMap(g=>g.ids)||[]);
+    const released=new Map([...allowed].filter(([id])=>releasedIds.has(id)));
+    if(released.size){
+      const verified=await loadReviewedScienceDailyQuestions(subject,year,topicId,released);
+      if(verified.issue||verified.items.length!==released.size)throw Error('Reviewed Science release could not be verified.');
+      results.push(...verified.items.map(q=>({...q,preview:false,formal:true,_reviewedScienceDaily:true,
+        _eligibilityConceptId:released.get(q.id)})));
+      for(const id of released.keys())allowed.delete(id);
+    }
+    if(!allowed.size)continue;
+    const data=await readTopic(topicId);
+    if(data?.topicId!==topicId||data.subject!==subject||Number(data.year)!==Number(year))
+      throw Error('Daily question bank scope changed.');
+    const questions=questionsForTopic(data,{includePreview:false});
+    if(!Array.isArray(questions))throw Error('Daily question bank could not load.');
+    const verified=new Map();
+    for(const q of questions){
+      if(!allowed.has(q?.id))continue;
+      if(verified.has(q.id)||!reviewedDailyQuestion(q)||q.topicId!==topicId||allowed.get(q.id)!==q.conceptId)
+        throw Error('A reviewed Daily question changed.');
+      verified.set(q.id,q);
+    }
+    if(verified.size!==allowed.size)throw Error('A reviewed Daily question is unavailable.');
+    results.push(...verified.values());
+  }
+  return results;
+}

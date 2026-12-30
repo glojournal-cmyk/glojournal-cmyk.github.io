@@ -44,8 +44,10 @@ const recoveryHoldMessage=reason=>({
  'retention-requires-separate-policy':'Day 2/7 recall is not ordinary Recovery and was left unchanged.'
 }[reason]||('Recovery unavailable: '+(reason||'not-available')));
 const mathsTask=task=>task?.dailyV3===true&&task.id==='maths-daily'&&task.href==='/study/maths/higher-practice/?daily=1';
-const vocabTask=task=>task?.dailyV3===true&&task.vocabSplit===true&&['french-vocab','latin-vocab'].includes(task.id);
-const pinnedTask=task=>task?.dailyV3===true&&(task.id==='languages-standard'||
+import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
+import {mixedDailyTask} from './daily-subject-scope-20261230.js';
+const vocabTask=task=>task?.dailyV3===true&&(task.vocabSplit===true||usesLanguageVocabulary(task))&&['french-vocab','latin-vocab'].includes(task.id);
+const pinnedTask=task=>task?.dailyV3===true&&(mixedDailyTask(task)||task.id==='languages-standard'||
  (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
 const DAY_MS=86400000;
 const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
@@ -533,7 +535,8 @@ function mount(){
          });item.append(start);
        }else if(vocabTask(task)&&task.supplyBlocked!==true){
          const subject=task.id.slice(0,-6);
-         status.textContent=Number(task.progress||0)+'/30 original correct · separate 20+10 quotas'+(recoveryClock.extras(date)?' and five extra practice questions':' · extras waived');
+         const languageOnly=usesLanguageVocabulary(task);
+         status.textContent=Number(task.progress||0)+'/30 original correct'+(languageOnly?'':' · separate 20+10 quotas')+(recoveryClock.extras(date)?' · Five extra practice questions':' · Extras waived');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue '+subject+' vocabulary Recovery';
          start.addEventListener('click',async()=>{
            if(start.disabled)return;
@@ -541,7 +544,7 @@ function mount(){
            try{
              const {loadV3VocabRecoveryPool}=await import('./daily-v3-vocab-recovery-pool-20261206.js?runtime=a128202612280001');
              const {mergeMarkedEvidence}=await import('./durable-study-evidence-20261018.js?runtime=a128202612280001');
-             const pool=await loadV3VocabRecoveryPool(subject,date);
+             const pool=await loadV3VocabRecoveryPool(subject,date,{languageOnly});
              const draftStore=globalThis.LuxPracticeDrafts;
              await draftStore?.ready();
              const drafts=()=>draftStore?.entries()||[];

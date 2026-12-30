@@ -14,6 +14,9 @@ import {approvedDailyWords} from './daily-v3-approved-words.js';
 import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/higher-daily-20261125.js';
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';
 import {mathsOriginalGradeDemandDecision} from './math-study/math-v311-grade-demand-gate.js';
+import {issueMixedDailyTask,mixedDailyEvidence,mixedDailyTask} from './daily-subject-scope-20261230.js';
+import {dailyVocabTotal,languageVocabularyTask} from './daily-vocab-total-20261020.js?runtime=a128202612280001';
+import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 // Academic QA manifests start EMPTY. Absence of verification blocks supply;
 // it must never be interpreted as permission to select arbitrary catalog items.
 export const V3_START_DATE = '2026-12-06';
@@ -315,7 +318,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,singleStudentDaily=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -363,7 +366,10 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     const assignedMath=dated.find(t=>t.id==='maths-daily');
     const maths=mathsEvidence(mathAttempts,day,assignedMath||{supplyBlocked:true});
     const released=assignedMath?.href===dailyURL ? includeEarnedMaths(dated,mathAttempts,day).find(t=>t.id==='maths-daily') : null;
-    return dated.map(t=>t.id==='languages-standard'?
+    return dated.map(t=>mixedDailyTask(t)?refreshMixedDailyTask(state,t,day):
+      usesLanguageVocabulary(t)||(singleStudentDaily&&['french-vocab','latin-vocab'].includes(t.id))?
+      refreshLanguageVocabulary(state,t,day):singleStudentDaily&&t.supplyBlocked?
+      issueMixedDailyTask(state,t,day,recoveryReservations):t.id==='languages-standard'?
       {...t,progress:languages.progress,done:languages.completed,
         languageEvidence:languages}:t.id==='maths-daily'?
       released||{...t,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
@@ -547,8 +553,11 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     approvedConceptByQuestion:Object.fromEntries(stdBGroups.map(g=>[g.ids[0],g.conceptId]))
   },day):blocked('y8-standard-b','Standard B · Year 9',10,9,
     'Year 9 question supply: fewer than ten independently approved taught concepts. No Year 8 substitution.',day));
-  const vocab=id=>({...passthrough(id),title:id==='latin-vocab'?'Latin Vocab':'French Vocab',vocabSplit:true,correctOnlyEvidence:true,detail:'30 vocabulary words: target 20 Year 7–8 + 10 independently approved Year 9; short supply must be disclosed; no sentences.'});
-  const plan=[vocab('french-vocab'),vocab('latin-vocab'),language,
+  const vocab=id=>{
+    const task={...passthrough(id),title:id==='latin-vocab'?'Latin Vocab':'French Vocab',vocabSplit:true,correctOnlyEvidence:true,detail:'30 vocabulary words: target 20 Year 7–8 + 10 independently approved Year 9; short supply must be disclosed; no sentences.'};
+    return singleStudentDaily?languageVocabularyTask(state,task,day):task;
+  };
+  let plan=[vocab('french-vocab'),vocab('latin-vocab'),language,
     passthrough('y8-standard-a'),standardB,
     passthrough('y8-mastery-a'),passthrough('y8-mastery-b'),weak,due,
     passthrough('year9-light'),mathsTask];
@@ -601,8 +610,31 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
       }
     }
   }
+  if(singleStudentDaily){
+    const ids=new Set(recoveryReservations?.ids),concepts=new Set(recoveryReservations?.concepts);
+    plan=plan.map(task=>{
+      const issued=issueMixedDailyTask(state,task,day,{ids,concepts});
+      for(const part of issued.mixedDailySections||[])for(const slot of part.slots){
+        ids.add(slot.questionId);concepts.add(slot.conceptId);
+      }
+      return issued;
+    });
+  }
   // Distinct cards, fixed normal quotas, never copied completion credit.
   if(plan.length!==V3_TASK_SPEC.length||new Set(plan.map(t=>t.id)).size!==V3_TASK_SPEC.length||
     plan.reduce((n,t)=>n+t.target,0)!==V3_TARGET)throw Error('Daily V3 specification mismatch');
   return plan;
+}
+
+function refreshLanguageVocabulary(state, task, day) {
+  if (task.done) return task;
+  if (!usesLanguageVocabulary(task)) return languageVocabularyTask(state,task,day);
+  const progress = Math.max(task.progress, dailyVocabTotal(state,task.id.slice(0,-6),day).progress);
+  return {...task, progress, done:progress >= task.target};
+}
+function refreshMixedDailyTask(state,task,day){
+  if(task.done)return task;
+  const result=mixedDailyEvidence(state,task,day);
+  if(!result.valid)return task;
+  return {...task,progress:Math.max(task.progress,result.correct),done:result.completed};
 }

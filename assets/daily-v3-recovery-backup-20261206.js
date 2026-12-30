@@ -16,6 +16,22 @@ function itemsFor(k,r){
  if(k===V3_RECOVERY_PLAN_KEYS[2])return r.items;
  return r.allocation?.items;
 }
+function validItemIdentities(items,maths){
+ if(items.some(item=>!object(item)||typeof item.questionId!=='string'||!item.questionId))return false;
+ if(new Set(items.map(item=>item.questionId)).size===items.length)return true;
+ if(maths)return false;
+ const counts=new Map(),slots=new Set();
+ for(const item of items){
+  const id=item.questionId;
+  const count=(counts.get(id)||0)+1;
+  const expected=count===1?id:id+'#'+count;
+  const slot=item.slotId??id;
+  if(slots.has(slot)||slot!==expected||
+     (count>1&&item.repeated!==true)||(item.presentation!==undefined&&item.presentation!==count))return false;
+  counts.set(id,count);slots.add(slot);
+ }
+ return true;
+}
 function validMap(k,map){
  if(!object(map))throw Error('Invalid V3 Recovery plan map: '+k);
  for(const [id,r] of Object.entries(map)){
@@ -25,8 +41,8 @@ function validMap(k,map){
   if(id!==(maths?r.date:r.date+'|'+(vocab?r.subject:r.taskId))||
     (vocab&&!['latin','french'].includes(r.subject))||(!maths&&!vocab&&!taskIds.has(r.taskId)))throw Error('Invalid Recovery record identity: '+id);
   const items=itemsFor(k,r);
-  if(!Array.isArray(items)||!items.length||items.length>10000||items.some(q=>!object(q)||typeof q.questionId!=='string'||!q.questionId)||
-    new Set(items.map(q=>q.questionId)).size!==items.length)throw Error('Invalid Recovery item identities: '+id);
+  if(!Array.isArray(items)||!items.length||items.length>10000||!validItemIdentities(items,maths))
+    throw Error('Invalid Recovery item identities: '+id);
   if(maths&&(!Array.isArray(r.assignment)||r.assignment.length!==10||items.length!==5))throw Error('Invalid Maths Recovery assignment: '+id);
  }
  return map;

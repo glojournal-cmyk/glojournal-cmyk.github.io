@@ -2,6 +2,8 @@ import {mergeDailyRecordRow} from "../assets/daily-record-integrity-20261018.js"
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
+import {mixedDailyTask} from '../assets/daily-subject-scope-20261230.js';
 
 const code = readFileSync(new URL("../assets/index-BLVOhKhN.js", import.meta.url), "utf8");
 function extract(start, end) {
@@ -89,7 +91,7 @@ test("A previous day's completed tasks do not silently complete today's missions
  assert.equal(byId(now,"tend-garden").progress,0);
  assert.equal(byId(now,"play-game").progress,0);
 });
-const logs=new Function("mergeDailyRecordRow",extract("function compactDailyTasks(","function sealDailyLog(")+"return {compactDailyTasks,writeDailyLog};")(mergeDailyRecordRow);
+const logs=new Function("mergeDailyRecordRow","usesLanguageVocabulary","mixedDailyTask",extract("function compactDailyTasks(","function sealDailyLog(")+"return {compactDailyTasks,writeDailyLog};")(mergeDailyRecordRow,usesLanguageVocabulary,mixedDailyTask);
 test("Daily history persists ten items with correct done count",()=>{
  const tasks=build(make({wateredOn:day,dailyGamePlayedByDay:{[day]:true}}));
  const log=logs.writeDailyLog({},day,tasks);

@@ -11,6 +11,8 @@ import {reconcilePinnedV3RecoveryHistory,scorePinnedV3Recovery} from './daily-v3
 import {loadScienceStandardBRecovery} from './science-standard-b-runtime-20261206.js?runtime=a128202612280001';
 import {saveFirstPinnedRecoveryAnswer,readMarkedAnswers,mergeMarkedEvidence,readPendingRecoveryReviews} from './durable-study-evidence-20261018.js?runtime=a128202612280001';
 import {loadV3VocabRecoveryPool} from './daily-v3-vocab-recovery-pool-20261206.js?runtime=a128202612280001';
+import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
+import {mixedDailyTask,loadMixedDailyQuestions,partIncludesQuestion} from './daily-subject-scope-20261230.js';
 import {scoreV3VocabRecovery,reconcileV3VocabRecoveryHistory} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a128202612280001';
 import {vocabRecoveryHref,vocabRecoverySession,submitV3VocabRecovery} from './daily-v3-vocab-recovery-submit-20261206.js?runtime=a128202612280001';
 import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a128202612280001';
@@ -43,7 +45,8 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     if(vocab){
      if(search!=='?'+vocabRecoveryHref(date,subject).split('?')[1])throw Error('Invalid vocabulary recovery route');
      if(store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.v3RecoveryCompleted===true)return;
-     const pool=await loadV3VocabRecoveryPool(subject,date);if(!alive)return;
+     const task=store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
+     const pool=await loadV3VocabRecoveryPool(subject,date,{languageOnly:usesLanguageVocabulary(task)});if(!alive)return;
      const current=store.getState();
      const nextHistory=reconcileV3VocabRecoveryHistory({state:current,date,today:today(),subject,pool,storage:localStorage});
      if(nextHistory!==current.dailyLog)publishRecovery(store,current,{dailyLog:nextHistory});
@@ -53,6 +56,14 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
     const section=links.eligible&&links.sections.find(part=>part.subject===subject&&'?'+part.href.split('?')[1]===search);
     if(!section){setError(links.reason||'invalid-recovery-route');return}
     const current=store.getState(),historical=current.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId);
+    if(mixedDailyTask(historical)){
+     const proof=scorePinnedV3Recovery({state:current,date,today:today(),taskId,storage:localStorage});
+     if(!proof.eligible)throw Error(proof.reason||'invalid Recovery plan');
+     const items=proof.record.allocation.items.filter(q=>partIncludesQuestion(section,q));
+     const questions=await loadMixedDailyQuestions(items,subject,section.year,readTopic,questionsForTopic);
+     if(alive)setBank(questions);
+     return;
+    }
     if(historical?.scienceStandardB===true){
      const proof=scorePinnedV3Recovery({state:current,date,today:today(),taskId,storage:localStorage});
      if(!proof.eligible)throw Error(proof.reason||'invalid science recovery plan');
@@ -96,7 +107,7 @@ html .lux-practice-view.pinned-recovery-readable :is(button,a){background:#e9c48
 html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!important}
 `}),...children]});
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
-  links.eligible?h('p',{children:(vocab?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':' · Extra practice waived')}):null]});
+  links.eligible?h('p',{children:(vocab&&links.older!==undefined?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(vocab?30:links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':' · Extra practice waived')}):null]});
  const reviewNotice=pendingReviews.length?h('p',{role:'status',children:pendingReviews.length+' answer(s) saved for review. Marks are pending.'}):null;
  const reviewExport=pendingReviews.length?h('button',{type:'button',onClick:()=>downloadRecoveryReview(pendingReviews),children:'Download answers for adult review'}):null;
  const supports=q=>supportsRecovery(q,state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId));
@@ -138,7 +149,7 @@ html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!imp
  // Approved diagram questions must display their original stimulus before
  // any response can be marked. Unknown interactive formats still fail closed.
  const stimulus=q.stimulus||{};
- const diagram=questionDiagram(stimulus.image,state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.scienceStandardB);
+ const diagram=questionDiagram(stimulus.image,q._reviewedScienceDaily===true||state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId)?.scienceStandardB===true);
  if(Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')||
    (stimulus.image&&!diagram))return card([header,h('p',{role:'alert',children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
  const diagramKey=q.id+'|'+diagram,diagramReady=!diagram||loadedDiagram===diagramKey;

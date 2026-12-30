@@ -9,6 +9,7 @@ import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-re
 import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a128202612280001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a128202612280001';
+import {mixedDailyTask,mixedDailyEvidence,mixedRecoveryScope,subjectDailyEntry,partIncludesQuestion} from './daily-subject-scope-20261230.js';
 export const V3_PINNED_RECOVERY_KEY='lux-v3-pinned-recovery-plans-v1';
 const manifest={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
@@ -23,6 +24,7 @@ const copy=value=>JSON.parse(JSON.stringify(value));
 const baseId=id=>String(id||'').split('@')[0];
 const tasksFor=(state,date,id)=>(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.id===id);
 function scope(task){
+ if(mixedDailyTask(task))return mixedRecoveryScope(task,task.planDate);
  const part=p=>({subject:p.subject,year:Number(p.year),topicId:p.topicId,target:Number(p.target),
   ids:p.approvedQuestionIds,concepts:p.approvedConceptByQuestion,...(p.approvedSlotVersion===1?{approvedSlotVersion:1,approvedSlots:p.approvedSlots,scienceReleaseId:p.scienceReleaseId||null}: {}),...(p.approvedReviewSlotVersion===1?{approvedReviewSlotVersion:1,approvedSlots:p.approvedSlots,href:p.href}: {})});
  return task.id==='languages-standard'?['latin','french'].map(s=>part({...task.languageSplit?.[s],...(task.approvedLanguageSlotVersion===1?{approvedSlotVersion:1}: {})})):
@@ -45,6 +47,12 @@ function originalProof(state,date,today,taskId){
  // Original-day evidence is frozen in scope; recovery events never become
  // ordinary same-day credit. Later conflicting evidence is handled below.
  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor);
+ const task=tasksFor(state,date,taskId)[0];
+ if(mixedDailyTask(task)){
+  const proof=mixedDailyEvidence({...state,formalAttemptLog:journal},task,date);
+  return {eligible:proof.valid,originalCorrect:proof.correct,originalBySubject:Object.fromEntries(
+   (proof.sections||[]).map((section,index)=>[task.mixedDailySections[index].subject,section.correct]))};
+ }
  return evaluateV3PinnedRecovery({state:{...state,formalAttemptLog:journal},date,today,taskId,manifest});
 }
 function validate(record,state,date,today,taskId){
@@ -62,7 +70,7 @@ function validateRecord(record,state,date,today,taskId){
  const proof=originalProof(state,date,today,taskId);
  if(!proof.eligible||proof.originalCorrect!==record.originalCorrect)return fail('original-evidence-changed');
  if(!p||p.eligible!==true||p.date!==date||p.today!==record.createdOn||p.taskId!==taskId||
-    p.originalCorrect!==record.originalCorrect||p.remainingCredit!==10-record.originalCorrect||
+    p.originalCorrect!==record.originalCorrect||p.remainingCredit!==task.target-record.originalCorrect||
     ![5,recoveryClock.extras(date)].includes(p.extraItems)||!Array.isArray(p.parts)||!Array.isArray(p.items)||
     p.items.length<p.remainingCredit+p.extraItems)return fail('invalid-saved-allocation');
  const initial=p.items.slice(0,p.remainingCredit+p.extraItems),retries=p.items.slice(initial.length);
@@ -72,29 +80,29 @@ function validateRecord(record,state,date,today,taskId){
  if(p.parts.length!==parts.length)return fail('invalid-saved-parts');
  const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&e.formal===true&&e.repair!==true);
  const slots=new Set();
+ const mixed=mixedDailyTask(task);
  for(const part of parts){
   const pp=p.parts.find(x=>x.subject===part.subject&&x.topicId===part.topicId);
-  const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
+  const entry=mixed?subjectDailyEntry(part.subject,part.year):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
    t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&t.academicQA==='approved'&&t.taughtVerified===true&&
    (task.scienceStandardB===true?t.releaseId===task.scienceReleaseId:true));
   if(!entry||!pp||pp.target!==part.target)return fail('unapproved-saved-part');
   const scoped=[];
-  for(const e of journal){
+  for(const e of mixed?[]:journal){
    const id=baseId(e.questionId);
    if(e.subject!==part.subject||Number(e.year)!==part.year||e.topicId!==part.topicId||
       !part.ids.includes(id)||typeof e.correct!=='boolean'||londonDay(e.at)!==e.day)continue;
    scoped.push(e);
   }
-  const round=pinnedCorrectionRound(scoped,part.concepts,date,taskId);
-  const correct=task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:round.credited.size;
+  const correct=mixed||task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:pinnedCorrectionRound(scoped,part.concepts,date,taskId).credited.size;
   if(pp.originalCorrect!==correct||pp.remainingCredit!==part.target-correct)return fail('saved-part-credit-mismatch');
-  const items=p.items.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year);
-  if(initial.filter(q=>q.subject===part.subject&&q.topicId===part.topicId&&q.year===part.year&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
+  const items=p.items.filter(q=>partIncludesQuestion(part,q));
+  if(initial.filter(q=>partIncludesQuestion(part,q)&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
   const presentations=new Map();
   for(const q of items){
    const slot=q.slotId||q.questionId,n=(presentations.get(q.questionId)||0)+1;
    if(!['missing-credit','extra-practice'].includes(q.purpose)||slots.has(slot)||
-      !entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)))
+      !entry.concepts.some(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId)&&(!mixed||q.topicId===g.topicId)))
     return fail('invalid-or-repeated-saved-question');
    // Approved questions can be reused from the original Daily sitting.
    // Recovery credit is a separate presentation, not the original mark.
@@ -146,7 +154,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  if(!checked.eligible)return checked;
  const {record}=checked,plan=record.allocation;
  const originalTask=tasksFor(state,date,taskId)[0];
- const versioned=originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1||originalTask?.approvedLanguageSlotVersion===1;
+ const versioned=mixedDailyTask(originalTask)||originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1||originalTask?.approvedLanguageSlotVersion===1;
  const slotOf=q=>q.slotId||q.questionId;
  const bySlot=new Map(plan.items.map(q=>[slotOf(q),q]));
  const byQuestion=new Map();
@@ -165,6 +173,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
     e.topicId!==q.topicId||typeof e.correct!=='boolean'||typeof e.attemptId!=='string'||!e.attemptId)continue;
   if(originalTask?.approvedLanguageSlotVersion===1&&(e.mode!=='standard'||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
   if(originalTask?.approvedReviewSlotVersion===1&&(e.mode!==new URL(originalTask.href,'https://local.invalid').searchParams.get('mode')||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
+  if(mixedDailyTask(originalTask)&&(e.mode!==record.scope.find(part=>partIncludesQuestion(part,q))?.mode||e.assisted!==false||e.hintUsed!==false||e.scaffolded!==false))continue;
   if(versioned&&(e.slotId!==slot||e.questionId!==q.questionId||e.attemptId!==['v3-pinned-recovery',date,taskId,slot].join(':')))continue;
   if(received.has(e.attemptId))continue;
   received.add(e.attemptId);
@@ -176,15 +185,15 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
    first.set(slot,{time,correct:false,independent:false,attemptId:null});
  }
  const parts=plan.parts.map(p=>{
-  const credit=plan.items.filter(q=>q.subject===p.subject&&q.topicId===p.topicId&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true).length;
+  const credit=plan.items.filter(q=>q.subject===p.subject&&(!p.topicId||q.topicId===p.topicId)&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true).length;
   return {...p,recoveryCorrect:Math.min(p.remainingCredit,credit),progress:p.originalCorrect+Math.min(p.remainingCredit,credit)};
  });
  const recoveryCorrect=parts.reduce((n,p)=>n+p.recoveryCorrect,0),progress=record.originalCorrect+recoveryCorrect;
  const extraSubmitted=Math.min(5,plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(slotOf(q))?.independent===true).length);
  const remainingItems=plan.items.filter(q=>(q.purpose!=='extra-practice'||recoveryClock.extras(date))&&!first.has(slotOf(q))).map(slotOf);
- return {eligible:true,record,parts,originalCorrect:record.originalCorrect,recoveryCorrect,progress,
-   extraSubmitted,extraRequired:recoveryClock.extras(date),remainingItems,complete:progress===10&&extraSubmitted>=recoveryClock.extras(date),
-   exhausted:remainingItems.length===0&&!(progress===10&&extraSubmitted>=recoveryClock.extras(date))};
+ const target=originalTask.target,complete=progress===target&&extraSubmitted>=recoveryClock.extras(date);
+ return {eligible:true,record,parts,originalCorrect:record.originalCorrect,recoveryCorrect,progress,target,
+   extraSubmitted,extraRequired:recoveryClock.extras(date),remainingItems,complete,exhausted:remainingItems.length===0&&!complete};
 }
 
 
@@ -208,7 +217,7 @@ export function reconcilePinnedV3RecoveryHistory({state={},history=state.dailyLo
   const through=today<lastDay?today:lastDay;
   const score=scorePinnedV3Recovery({state:{...state,dailyLog:result},date,today:through,taskId,storage});
   if(!score.eligible||!score.complete)continue;
-  result=projectCompletion(result,date,taskId,score,{target:10,
+  result=projectCompletion(result,date,taskId,score,{target:score.target,
    original:score.originalCorrect,correct:score.recoveryCorrect});
  }
  return result;
@@ -234,7 +243,8 @@ export function extendPinnedV3Recovery(input={}){
  for(const q of reserved){used.add(q.conceptId);reservedIds.add(q.questionId)}
  const additions=[],pools=[];
  const originalTask=tasksFor(state,date,taskId)[0];
- const versioned=originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1||originalTask?.approvedLanguageSlotVersion===1;
+ const mixed=mixedDailyTask(originalTask);
+ const versioned=mixed||originalTask?.approvedSlotVersion===1||originalTask?.approvedReviewSlotVersion===1||originalTask?.approvedLanguageSlotVersion===1;
  // Existing allocated presentations may be retried only within this task.
  // Other dated tasks and other Recovery plans remain hard reservations.
  const others=[...(state.daily||[]),...Object.entries(state.dailyLog||{}).filter(([d])=>d>=date&&d<=today).flatMap(([,row])=>row?.tasks||[])].filter(t=>!(t.id===taskId&&t.planDate===date));
@@ -243,7 +253,7 @@ export function extendPinnedV3Recovery(input={}){
  for(const e of state.formalAttemptLog||[]){if(e?.formal===true&&!e.repair&&e.day>=date&&e.day<=today&&londonDay(e.at)===e.day&&e.dailyTaskId&&!(e.dailyTaskId===taskId&&(e.recoveryFor===date||(!e.recoveryFor&&e.day===date))))otherIds.add(baseId(e.questionId));}
  for(const part of record.scope){
   const historical=tasksFor(state,date,taskId)[0];
-  const entry=(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&
+  const entry=mixed?subjectDailyEntry(part.subject,part.year):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&
    (historical?.scienceStandardB===true?t.releaseId===historical.scienceReleaseId:true));
   if(!entry)return fail('unapproved-saved-part');
   const byId=new Map(entry.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
@@ -269,7 +279,7 @@ export function extendPinnedV3Recovery(input={}){
   if(!g)return false;
   used.add(g.conceptId);
   const n=prior.filter(q=>q.questionId===questionId).length+1;
-  additions.push({questionId,conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:p.topicId,purpose,allocatedAt:now,...(versioned?{presentation:n,repeated:n>1,slotId:n===1?questionId:questionId+'#'+n}:{})});return true;
+  additions.push({questionId,conceptId:g.conceptId,subject:p.subject,year:p.year,topicId:mixed?g.topicId:p.topicId,purpose,allocatedAt:now,...(versioned?{presentation:n,repeated:n>1,slotId:n===1?questionId:questionId+'#'+n}:{})});return true;
  };
  for(const pool of pools)for(let i=0;i<pool.missing;i++)if(!take(pool,'missing-credit'))return fail('insufficient-fresh-approved-retry-supply');
  for(let i=score.extraSubmitted;i<recoveryClock.extras(date);i++)if(!pools.some(pool=>take(pool,'extra-practice')))return fail('insufficient-fresh-approved-retry-supply');

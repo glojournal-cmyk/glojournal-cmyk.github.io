@@ -126,6 +126,11 @@ export async function loadScienceStandardBRecovery({task,date,items}={}){
  }
  return verifySciencePayloads(e,[...pins.keys()],Object.fromEntries(pins),{allowFamilyRepeat:true});
 }
+export async function loadReviewedScienceDailyQuestions(subject,year,topicId,pins){
+ const entry=RELEASED_SCIENCE_STANDARD_B.find(row=>row.subject===subject&&row.year===year&&row.topicId===topicId&&row.academicQA==='approved');
+ if(!entry||!pins.size)return fail('science-release-not-authorised');
+ return verifySciencePayloads(entry,[...pins.keys()],Object.fromEntries(pins),{allowFamilyRepeat:true});
+}
 async function verifySciencePayloads(e,ids,concepts,{allowFamilyRepeat=false}={}){
  const {topicId,subject}=e;
   try{

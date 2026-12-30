@@ -7,15 +7,15 @@ import {selectDailyVocabulary} from './daily-vocab-20261003.js?runtime=a12820261
 import {year9DailyVocabulary} from './daily-vocab-y9-20261021.js';
 import {frenchY9PracticeVocab as FY9} from './french-y9-practice-vocab.js?ux=20261013-corrections2';
 // Bound read-only question loading; no partial plans on timeout.
-export async function loadV3VocabRecoveryPool(subject,day){
+export async function loadV3VocabRecoveryPool(subject,day,{languageOnly=false}={}){
  let timer;
  try{
-  return await Promise.race([loadCompletePool(subject,day),new Promise((_,reject)=>{
+  return await Promise.race([loadCompletePool(subject,day,languageOnly),new Promise((_,reject)=>{
    timer=setTimeout(()=>reject(Error('Vocabulary question loading timed out')),45000);
   })]);
  }finally{clearTimeout(timer)}
 }
-async function loadCompletePool(subject,day){
+async function loadCompletePool(subject,day,languageOnly){
  if(!['latin','french'].includes(subject))throw Error('Unsupported vocabulary subject');
  // A standalone Practice navigation reloads the catalogue asynchronously.
  // The Home page having a ready catalogue does not prove the new page does.
@@ -31,8 +31,8 @@ async function loadCompletePool(subject,day){
   await new Promise(resolve=>setTimeout(resolve,250));
  }
  if(!Array.isArray(topics)||!topics.length)throw Error('Vocabulary catalogue is not ready');
- let topicLearning;
- try{topicLearning=JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}')}
+ let topicLearning={};
+ try{if(!languageOnly)topicLearning=JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}')}
  catch{throw Error('Could not verify learned vocabulary settings')}
  const selected=topics.filter(t=>t?.topicId&&topicLearning[t.topicId]!==false);
  const items=[];
@@ -44,5 +44,5 @@ async function loadCompletePool(subject,day){
   items.push(...rows);
  }
  return selectDailyVocabulary({subject,items,year9Items:year9DailyVocabulary(subject,FY9),day,
-  legacyVocabulary:subject==='french'?frenchLegacy:latinLegacy,topicLearning,recoveryQuestionPoolOnly:true});
+  legacyVocabulary:subject==='french'?frenchLegacy:latinLegacy,topicLearning,languageOnly,recoveryQuestionPoolOnly:true});
 }

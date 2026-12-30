@@ -3,6 +3,8 @@ import {dailyURL as higherMathsURL,includeEarnedMaths} from "./math-study/higher
 import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?runtime=a128202612280001";
 import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
 import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a128202612280001";
+import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
+import {mixedDailyTask} from './daily-subject-scope-20261230.js';
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
 import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
 import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=a128202612280001";
@@ -1318,7 +1320,7 @@ function buildAdaptiveDaily(state) {
     const reservations=state.today>=V3_START_DATE&&typeof localStorage!=='undefined'
       ? dailyAcademicReservations(localStorage,state.today,state) : null;
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning(),reservations);
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,recoveryReservations:reservations}) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,singleStudentDaily:true,recoveryReservations:reservations}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -1518,6 +1520,8 @@ function compactDailyTasks(daily) {
       ...(task.correctOnlyEvidence===true?{correctOnlyEvidence:true}:{}),
       ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
+      ...(usesLanguageVocabulary(task)?{eligibilityVersion:task.eligibilityVersion,vocabularyBaseline:task.vocabularyBaseline}:{}),
+      ...(mixedDailyTask(task)?{eligibilityVersion:task.eligibilityVersion,mixedDailySections:task.mixedDailySections}:{}),
       ...(task.dailyV3===true&&task.masteryCheck===true?{masteryCheck:true}:{}),
       // Keep immutable Standard B slot and released Science identity in the
       // dated history; never recreate an assignment from answer evidence.
@@ -3302,7 +3306,7 @@ function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, v
   if(correct&&!previouslyCreditedConcepts.has(creditKey) &&
      !Object.keys(extras).some(id => (conceptByQuestion[id] || id) === creditKey)) extras[String(questionId)]=true;
   items[String(questionId)] = !!correct || !!items[String(questionId)];
-  const split=state.daily?.some(t=>t.id===subject+'-vocab'&&t.vocabSplit&&t.planDate===day);
+  const split=state.daily?.some(t=>t.id===subject+'-vocab'&&(t.vocabSplit||usesLanguageVocabulary(t))&&t.planDate===day);
   const splitConcepts=split&&independent&&vocabConcept
     ? {...current.splitConcepts,[vocabConcept]:correct===true||current.splitConcepts?.[vocabConcept]===true}
     :current.splitConcepts;
@@ -4480,6 +4484,7 @@ store.subscribe((next,previous)=>{
     const {task,proof}=match;
     if(saved.planDate!==day || Number(saved.target)!==Number(task.target) ||
        !!saved.vocabSplit!==!!task.vocabSplit ||
+       saved.eligibilityVersion!==task.eligibilityVersion ||
        (saved.href||"")!==(task.href||"") ||
        (saved.assignedTopic||"")!==(task.assignedTopic||"") ||
        (saved.assignedSubject||"")!==(task.assignedSubject||"") ||

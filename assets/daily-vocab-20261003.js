@@ -1,5 +1,6 @@
 import {LATIN_BOOKLET_GROUPS} from './latin-vocabulary-booklet-20261023.js';
 import {V3_START_DATE,V3_APPROVED} from './daily-tasks-v3-20261122.js?runtime=a128202612280001';
+import {isVocabularySubject, reviewedDailyQuestion, vocabularyIdentity} from './daily-eligibility-20261230.js';
 // Only independent word meanings, spellings and dictionary entries count as Daily Vocab.
 // Grammar transformations, sentences and comprehension belong to their own subject practice.
 function directionOf(q) {
@@ -57,17 +58,19 @@ const wordKey = text => String(text || '').normalize('NFD').replace(/[\u0300-\u0
 
 export function selectDailyVocabulary({subject, items = [], year9Items = [], day, seed = day,
   ledger = {}, reviews = {}, spellingDue = {}, seenCorrect = {}, legacyVocabulary = [], size = 30,
-  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false, recoveryReservations = null, formalAttemptLog = []}) {
+  topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false, recoveryReservations = null, formalAttemptLog = [], languageOnly = false, vocabularyMarks = new Map(), baselineConcepts = []}) {
+  if (!isVocabularySubject(subject)) return [];
   const words=new Map(),byId=new Map(),year8Terms=new Set();
   const add=(q,year9=false)=>{
     if(!q?.id||!Array.isArray(q.answer?.accepted)||!q.answer.accepted.length)return;
+    if(languageOnly&&!reviewedDailyQuestion(q))return;
     const dir=directionOf(q);
     const term=String(q._vocabTerm||((dir==='toForeign')?q.answer.accepted[0]:q.stimulus?.text)||'').trim();
     const key=wordKey(term);
     if(!key)return;
     // A lexical item counts once, even if another Year 8 topic tests it
     // under a different conceptId or in the opposite translation direction.
-    if(year9&&year8Terms.has(key))return;
+    if(!languageOnly&&year9&&year8Terms.has(key))return;
     const concept=`${subject}-${year9?'y9':'y8'}-vocab-${key}`;
     if(!words.has(concept))words.set(concept,[]);
     if(!words.get(concept).some(x=>x.id===q.id))words.get(concept).push(q);
@@ -75,7 +78,7 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
     if(!year9)year8Terms.add(key);
   };
   for(const q of items){
-    if(!vocabularyQuestion(q,subject)||topicLearning[q.topicId]===false)continue;
+    if(!vocabularyQuestion(q,subject)||(!languageOnly&&topicLearning[q.topicId]===false))continue;
     add(q,false);
   }
   // Include the entire existing Year 7–8 learner word bank, not just words
@@ -135,15 +138,15 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   // An internal Year 9 bank entry is NOT by itself evidence of teaching.
   const v3=day>=V3_START_DATE;
   const approvedYear9=new Map((approvedYear9Vocabulary?.[subject]||[])
-    .filter(x=>x?.academicQA==='approved'&&x?.taughtVerified===true&&x?.topicId)
+    .filter(x=>x?.academicQA==='approved'&&(languageOnly||x?.taughtVerified===true)&&x?.topicId)
     .map(x=>[x.topicId+'|'+wordKey(x.term),x]));
   for(const q of year9Items){
     const entry=approvedYear9.get(q.topicId+'|'+wordKey(q._vocabTerm||(directionOf(q)==='toForeign'?q.answer?.accepted?.[0]:q.stimulus?.text)));
-    if(v3&&!entry)continue;
+    if(v3&&!languageOnly&&!entry)continue;
     const year9=Number(q.year)===9&&String(q.conceptId||'').startsWith(
       (subject==='french'?'fr':'la')+'-y9-concept-vocab-');
     if(year9&&q.status!=='disabled'&&q.formal!==false&&isHeadword(q,subject)){
-      const checked=v3&&entry.english?.length&&directionOf(q)==='toEnglish'
+      const checked=v3&&entry?.english?.length&&directionOf(q)==='toEnglish'
         ? {...q,answer:{...q.answer,accepted:entry.english}} : q;
       add(checked,true);
     }
@@ -158,6 +161,28 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
   if(recoveryQuestionPoolOnly)return [...words].flatMap(([concept,variants])=>
     variants.map(q=>({questionId:q.id,concept,topicId:q.topicId,
       year:concept.includes('-y9-vocab-')?9:8,question:{...q}})));
+  if(languageOnly){
+    const credited=new Set(baselineConcepts);
+    for(const [concept,correct] of vocabularyMarks)if(correct===true)credited.add(concept);
+    const candidates=new Map();
+    for(const [concept,variants] of words){
+      const id=vocabularyIdentity(subject,concept);
+      if(!id||credited.has(id))continue;
+      const choices=candidates.get(id)||[];
+      for(const question of variants)choices.push({question,concept});
+      candidates.set(id,choices);
+    }
+    return [...candidates].sort(([a],[b])=>Number(vocabularyMarks.get(b)===false)-Number(vocabularyMarks.get(a)===false)||
+      hash(`${seed}:word:${a}`)-hash(`${seed}:word:${b}`)||a.localeCompare(b))
+      .slice(0,size).map(([id,choices],index)=>{
+        const canonical=choices.filter(({question})=>question._bookletCanonical);
+        const pool=canonical.length?canonical:choices;
+        const {question,concept}=pool[hash(`${seed}:variant:${id}`)%pool.length];
+        const newer=concept.startsWith(`${subject}-y9-vocab-`);
+        return {...question,_vocabConcept:concept,_dailyVocab:subject,_dailyYear8:!newer,_dailyYear9:newer,
+          _adaptiveRank:index,_dailyBucket:'vocabulary'};
+      });
+  }
   // Keep legacy word-to-question history, including results saved on older iPads.
   const wordConcepts = new Map(), aliases = new Map();
   for(const [concept,variants] of words)for(const q of variants){

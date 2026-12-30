@@ -1,13 +1,60 @@
 import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a128202612280001';
+import {DAILY_ELIGIBILITY_VERSION, usesLanguageVocabulary, vocabularyIdentity} from './daily-eligibility-20261230.js';
 // Shared, evidence-based total for the two Year 7–8 Daily Vocabulary tasks.
 // Session scores must never replace this count. Each question ID earns daily
 // credit at most once, and a later wrong answer cannot erase earlier credit.
 export const DAILY_VOCAB_TARGET = 30;
 
+export function vocabularyEvidence(state, subject, day) {
+  const marks = new Map();
+  const add = (concept, correct) => {
+    const id = vocabularyIdentity(subject, concept);
+    if (id && typeof correct === 'boolean') marks.set(id, marks.get(id) === true || correct);
+  };
+  const row = state.dailyVocabByDay?.[day]?.[subject] || {};
+  for (const [concept, correct] of Object.entries(row.splitConcepts || {})) add(concept, correct);
+  for (const answer of historyForDay(state.formalAttemptLog, day)) {
+    if (answer?.day === day && answer.dailyTaskId === subject + '-vocab' &&
+        answer.subject === subject && answer.dailyVocab === subject && answer.formal === true &&
+        !answer.repair && !answer.recoveryFor && !answer.assisted && !answer.hintUsed && !answer.scaffolded) {
+      add(answer.vocabConcept, answer.correct);
+    }
+  }
+  return marks;
+}
+
+export function languageVocabularyTask(state, task, day) {
+  if (task.done || usesLanguageVocabulary(task) || task.target !== DAILY_VOCAB_TARGET) return task;
+  const subject = task.id.slice(0, -6);
+  const prior = task.vocabSplit ? dailyVocabTotal(state, subject, day).progress : 0;
+  const progress = Math.max(prior, Number(task.progress) || 0);
+  if (progress >= task.target) return task;
+  const concepts = [...vocabularyEvidence(state, subject, day)].filter(([, correct]) => correct).map(([id]) => id).sort();
+  // An aggregate without matching identities cannot safely be combined with
+  // a fresh word pool. Keep the dated legacy assignment in this case.
+  if (concepts.length < progress) return task;
+  const {vocabSplit, ...assignment} = task;
+  return {...assignment, eligibilityVersion:DAILY_ELIGIBILITY_VERSION, progress, supplyBlocked:false, xp:task.xp||15,
+    assignedSubject:subject, assignedYear:8,
+    href:`/study/${subject}/practise?daily=1&locked=1&year=8&mode=y8vocab&task=${task.id}`,
+    detail:'30 distinct correct vocabulary words across the language bank.',
+    vocabularyBaseline:{progress, concepts}};
+}
+
 export function dailyVocabTotal(state = {}, subject, day) {
   const date = day || state.today;
   const row = state.dailyVocabByDay?.[date]?.[subject] || {};
   const splitPlan=(state.today===date?state.daily:state.dailyLog?.[date]?.tasks)||[];
+  const task = splitPlan.find(item => item.id === subject + '-vocab');
+  if (usesLanguageVocabulary(task)) {
+    const marks = vocabularyEvidence(state, subject, date);
+    const baseline = task.vocabularyBaseline;
+    const known = new Set(baseline?.concepts || []);
+    const fresh = [...marks].filter(([id, correct]) => correct && !known.has(id)).length;
+    const correct = Math.min(DAILY_VOCAB_TARGET, (baseline?.progress || 0) + fresh);
+    return {subject, eligibilityVersion:task.eligibilityVersion, attempts: new Set([...known, ...marks.keys()]).size, correct,
+      target:DAILY_VOCAB_TARGET, progress:correct, passed:correct === DAILY_VOCAB_TARGET};
+  }
   if(splitPlan.some(t=>t.id===subject+'-vocab' && t.vocabSplit===true)){
     const older=new Set(), newer=new Set(), attempts=new Set();
     const add=(concept,correct)=>{
@@ -83,7 +130,7 @@ export function legacyFinalCredit(state,subject,questionId){
   const day=state.today,id=subject+'-vocab';
   const task=state.daily?.find(t=>t.id===id&&t.planDate===day);
   const dated=state.dailyLog?.[day]?.tasks?.find(t=>t.id===id);
-  if(!task||[task,dated].some(t=>t&&(t.dailyV3||t.vocabSplit||t.planVersion===3||
+  if(!task||[task,dated].some(t=>t&&(t.dailyV3||t.vocabSplit||usesLanguageVocabulary(t)||t.planVersion===3||
      (t.planDate&&t.planDate!==day)||Number(t.target)!==DAILY_VOCAB_TARGET||
      (t.approvedQuestionIds?.length&&!t.approvedQuestionIds.includes(questionId)))))return null;
   const row=state.dailyVocabByDay?.[day]?.[subject]||{};
@@ -93,7 +140,7 @@ export function legacyFinalCredit(state,subject,questionId){
   const known=new Set(row.baselineKnownIds||[]);
   for(const source of [row.items,row.additionalCorrectIds])
     for(const [k,ok] of Object.entries(source||{}))if(ok===true)known.add(k);
-  for(const a of historyForDay(state.formalAttemptLog,date)){
+  for(const a of historyForDay(state.formalAttemptLog,day)){
     if(a?.day!==day||a.recoveryFor||a.repair||a.formal===false||
       (a.subject&&a.subject!==subject)||(a.dailyTaskId&&a.dailyTaskId!==id)||
       (a.dailyVocab&&a.dailyVocab!==subject)||!(a.dailyTaskId===id||a.dailyVocab===subject))continue;

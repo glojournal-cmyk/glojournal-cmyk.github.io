@@ -53,7 +53,7 @@ for (const route of ['study._subject.practise-D_PWgUd7.js','study._subject.pract
     const start=source.lastIndexOf("if(dailyLocked&&!dailyParams.has('recover')&&assignment&&",floor);
     assert.ok(start>=0);
     const end=source.indexOf('}',floor)+1;
-    const continuation=new Function('W','dailyLocked','dailyParams','assignment','E',source.slice(start,end)+'\nreturn W;');
+    const continuation=new Function('W','dailyLocked','dailyParams','assignment','E','languageVocab=false',source.slice(start,end)+'\nreturn W;');
     for (const subject of ['french','latin']) {
       const {items,year9Items,event,run}=fixture(subject);
       for(let remaining=1;remaining<=4;remaining++){

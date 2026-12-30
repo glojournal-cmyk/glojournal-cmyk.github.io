@@ -3,7 +3,9 @@ import {reviewSlots} from './recovery-review-receipt.js';
 // A quiz must use an existing persisted allocation, never V2 adaptive filler.
 import {scorePinnedV3Recovery} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a128202612280001';
 import {scoreV3PracticeRecovery} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a128202612280001';
+import {mixedDailyTask,partIncludesQuestion} from './daily-subject-scope-20261230.js';
 export function dynamicRecoveryTask(task){
+ if(mixedDailyTask(task))return false;
  return task?.dailyV3===true&&(['y8-standard-a','y8-mastery-a','y8-mastery-b','year9-light'].includes(task.id)||
   (['weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===8));
 }
@@ -14,7 +16,7 @@ const keys=['daily','locked','year','mode','task','topic','recover','v3recovery'
 const encode=(k,v)=>encodeURIComponent(k)+'='+encodeURIComponent(v);
 const route=(date,id,part)=>'/study/'+part.subject+'/practise?'+[
  ['daily','1'],['locked','1'],['year',String(part.year)],['mode',part.mode||modes[id]],
- ['task',id],['topic',part.topicId],['recover',date],['v3recovery','1']
+ ['task',id],...(part.topicId?[['topic',part.topicId]]:[]),['recover',date],['v3recovery','1']
 ].map(([k,v])=>encode(k,v)).join('&');
 function context(input){
  if(dynamicRecoveryInput(input)){
@@ -23,7 +25,8 @@ function context(input){
   const p=dynamic.record.allocation;
   return {eligible:true,score:{...dynamic,record:{...dynamic.record,scope:[{subject:p.subject,year:p.year,topicId:p.topicId,mode:p.mode}]}}};
  }
- if(!Object.hasOwn(modes,input?.taskId||''))return fail('unsupported-pinned-task');
+ const task=input?.state?.dailyLog?.[input.date]?.tasks?.find(t=>t.id===input.taskId);
+ if(!mixedDailyTask(task)&&!Object.hasOwn(modes,input?.taskId||''))return fail('unsupported-pinned-task');
  const score=scorePinnedV3Recovery(input);
  if(!score.eligible)return fail(score.reason);
  return {eligible:true,score};
@@ -37,7 +40,7 @@ export function pinnedV3RecoveryLinks(input){
  const reviews=reviewSlots(record,input.pendingReviews);
  const pending=new Set(score.remainingItems.filter(slot=>!reviews.has(slot)));
  const sections=record.scope.map(part=>{
-  const items=record.allocation.items.filter(q=>q.subject===part.subject&&q.year===part.year&&q.topicId===part.topicId);
+  const items=record.allocation.items.filter(q=>partIncludesQuestion(part,q));
   return {subject:part.subject,year:part.year,topicId:part.topicId,
     href:route(record.date,record.taskId,part),allocated:items.length,
     remaining:items.filter(q=>pending.has(q.slotId||q.questionId)).length};
@@ -58,7 +61,7 @@ function parse(search){
    out[k]=v;
   }
  }catch{return null}
- return keys.every(k=>Object.hasOwn(out,k))?out:null;
+ return keys.filter(k=>k!=='topic').every(k=>Object.hasOwn(out,k))?out:null;
 }
 export function pinnedV3RecoverySession(input){
  const ctx=context(input);
@@ -69,18 +72,18 @@ export function pinnedV3RecoverySession(input){
   return fail('invalid-recovery-route');
  const part=record.scope.find(p=>p.subject===input.subject&&String(p.year)===q.year&&p.topicId===q.topic);
  if(!part)return fail('incorrect-recovery-section');
- const allocated=record.allocation.items.filter(p=>p.subject===part.subject&&p.year===part.year&&p.topicId===part.topicId);
+ const allocated=record.allocation.items.filter(p=>partIncludesQuestion(part,p));
  const key=p=>p.slotId||p.questionId;
  const reviews=reviewSlots(record,input.pendingReviews);
  const pending=new Set(score.remainingItems.filter(slot=>!reviews.has(slot)));
  const remaining=allocated.filter(p=>pending.has(key(p)));
  if(!remaining.length)return {...fail('section-finished'),finished:true,pendingReviewCount:reviews.size,progress:score.progress,extraSubmitted:score.extraSubmitted};
  if(!Array.isArray(input.questions))return fail('bank-not-loaded');
- const found=new Map(),allowed=new Set(remaining.map(p=>p.questionId));
+ const found=new Map(),allowed=new Map(remaining.map(p=>[p.questionId,p]));
  for(const item of input.questions){
   if(!item||!allowed.has(item.id))continue;
   if(found.has(item.id))return fail('ambiguous-bank-question');
-  if(item.topicId!==part.topicId||item.formal===false||item._repair||item.status==='preview'||
+  if(item.topicId!==allowed.get(item.id).topicId||item.formal===false||item._repair||item.status==='preview'||
      item.status==='disabled'||item.enabled===false||!item.answer||item.answer.reviewOnly||item.answer.practiceFeedbackOnly)
     return fail('ineligible-bank-question');
   found.set(item.id,item);

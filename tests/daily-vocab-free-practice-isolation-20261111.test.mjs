@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {dailyVocabTotal} from '../assets/daily-vocab-total-20261020.js';
+import {usesLanguageVocabulary} from '../assets/daily-eligibility-20261230.js';
 
 const day='2026-11-11';
 const source=readFileSync('assets/index-BLVOhKhN.js','utf8');
@@ -20,7 +21,7 @@ function harness(search,pathname='/study/french/practise') {
     formalAttemptLog:[],seenCorrect:{},recoveryAwarded:{}};
   const bump=[],awards=[],receipts=[];
   const box=vm.createContext({publishProgress,canRecover,URLSearchParams,Date,
-    window:{location:{search,pathname}},todayKey:()=>day,dailyVocabTotal,
+    window:{location:{search,pathname}},todayKey:()=>day,dailyVocabTotal,usesLanguageVocabulary,
     store:{getState:()=>state,setState:patch=>Object.assign(state,patch)},
     scheduleNormalizeState:()=>{},originalBumpDaily:(...a)=>bump.push(a),
     findRecoveryVocabSource:(s,date,subject)=>{

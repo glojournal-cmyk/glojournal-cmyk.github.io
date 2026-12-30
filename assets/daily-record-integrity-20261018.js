@@ -1,6 +1,8 @@
 import {extras as requiredExtras,london} from './recovery-policy.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
+import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
+import {mixedDailyTask} from './daily-subject-scope-20261230.js';
 // Append-only, monotonic completion reconciliation for dated Daily Records.
 // Do not infer answers or XP: this only preserves already SAVED dated credit.
 const validDate=d=>{
@@ -18,10 +20,23 @@ export const v3AssignmentSignature=t=>JSON.stringify([
  t?.id,t?.planDate,t?.target,t?.href,t?.assignedSubject,t?.assignedYear,t?.assignedTopic,
  t?.approvedSlotVersion,t?.approvedReviewSlotVersion,t?.approvedLanguageSlotVersion,
  t?.approvedSlots,t?.approvedQuestionIds,t?.approvedConceptByQuestion,
- t?.approvedCorrectOptionByQuestion,t?.languageSplit
+ t?.approvedCorrectOptionByQuestion,t?.languageSplit,t?.eligibilityVersion,t?.vocabularyBaseline,t?.mixedDailySections
 ]);
 function mergeTask(previous,incoming,date){
  const left=previous||{},right=incoming||{};
+ if(left.id&&left.id===right.id&&(mixedDailyTask(left)||mixedDailyTask(right))&&left.planDate===date&&right.planDate===date){
+   if(!mixedDailyTask(left))return left.supplyBlocked&&!isDone(left)&&!nonneg(left.progress)&&left.target===right.target?right:left;
+   if(!mixedDailyTask(right)||v3AssignmentSignature(left)!==v3AssignmentSignature(right))return left;
+ }
+ if(left.id&&left.id===right.id&&(usesLanguageVocabulary(left)||usesLanguageVocabulary(right))&&
+    left.planDate===date&&right.planDate===date){
+   if(usesLanguageVocabulary(left)){
+     if(!usesLanguageVocabulary(right)||v3AssignmentSignature(left)!==v3AssignmentSignature(right))return left;
+   }else if(!isDone(left)&&left.target===right.target&&right.vocabularyBaseline?.progress>=nonneg(left.progress)&&
+      Array.isArray(right.vocabularyBaseline?.concepts)&&right.vocabularyBaseline.concepts.length>=right.vocabularyBaseline.progress){
+     return {...right};
+   }else return left;
+ }
  // Languages has no assignedSubject/Topic on the parent card; the split is
  // its scope. Never carry old marks onto another set of French/Latin slots.
  if(left.id==='languages-standard'&&right.id===left.id&&

@@ -4,6 +4,8 @@ import {year8SupplyGroups} from './year8-question-supply-manifest-20261111.js';
 import {resolveLanguagesSlotTask} from './v3-languages-slot-candidate-20261212.js?runtime=a128202612280001';
 import {resolveReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a128202612280001';
 import {ordinaryPracticeCandidateRecoveryProof} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a128202612280001';
+import {dailyVocabTotal,vocabularyEvidence} from './daily-vocab-total-20261020.js?runtime=a128202612280001';
+import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 // Candidate V3 Recovery evidence evaluator. Read-only; NOT a scoring entrypoint.
 // Pinned, vocabulary and approved practice evidence only; Maths, retention
 // stage transitions and replacement plans need separate policies.
@@ -145,6 +147,15 @@ export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}=
  const taskId=subject+'-vocab',row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id===taskId);
+ if(usesLanguageVocabulary(task)){
+  if(task.dailyV3!==true||task.planDate!==date||task.supplyBlocked||task.done||task.target!==30)return stop('unavailable-assignment');
+  const originalCorrect=dailyVocabTotal(state,subject,date).progress;
+  const originalConcepts=new Set(task.vocabularyBaseline?.concepts||[]);
+  for(const [concept,correct] of vocabularyEvidence(state,subject,date))if(correct)originalConcepts.add(concept);
+  if(originalCorrect!==Number(task.progress)||originalConcepts.size<originalCorrect)return stop('historical-evidence-mismatch');
+  return {eligible:true,languageOnly:true,originalCorrect,originalConcepts:[...originalConcepts].sort(),
+   progress:originalCorrect,remaining:30-originalCorrect,complete:originalCorrect===30};
+ }
  if(task.dailyV3!==true||task.planDate!==date||task.vocabSplit!==true||task.supplyBlocked===true||task.done===true||Number(task.target)!==30)return stop('unavailable-assignment');
  if(!Array.isArray(pool)||!pool.length)return stop('missing-verified-pool');
  const pins=new Map(),concepts=new Set(),olderTerms=new Set(),newerTerms=new Set();
