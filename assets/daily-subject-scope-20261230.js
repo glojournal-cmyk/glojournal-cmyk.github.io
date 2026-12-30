@@ -1,4 +1,5 @@
-import {approvedPracticeRecoveryTopics} from './academic-registry.js?runtime=a129202612300001';
+import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a129202612300001';
+import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily} from './physics-stage9c.js';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
 import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a129202612300001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
@@ -13,7 +14,7 @@ const modes={
   'y8-mastery-a':'mastery','y8-mastery-b':'mastery'
 };
 const isMastery=id=>modes[id]==='mastery';
-const sources=[...approvedPracticeRecoveryTopics,...RELEASED_SCIENCE_STANDARD_B]
+const sources=[...approvedPracticeRecoveryTopics,...RELEASED_SCIENCE_STANDARD_B,...physicsWorkbookDailySupply]
   .filter(entry=>entry.academicQA==='approved'&&!entry.recognitionOnly&&!entry.originalReceiptOnly);
 const entries=new Map();
 for(const {subject,year,topicId,concepts} of sources){
@@ -125,6 +126,10 @@ export async function loadMixedDailyQuestions(slots,subject,year,readTopic,quest
   }
   const results=[];
   for(const [topicId,allowed] of byTopic){
+    if(isPhysicsWorkbookTopic(topicId)){
+      results.push(...await loadPhysicsWorkbookDaily(topicId,allowed));
+      continue;
+    }
     const release=RELEASED_SCIENCE_STANDARD_B.find(entry=>entry.topicId===topicId&&entry.subject===subject&&entry.year===year);
     const releasedIds=new Set(release?.concepts.flatMap(g=>g.ids)||[]);
     const released=new Map([...allowed].filter(([id])=>releasedIds.has(id)));

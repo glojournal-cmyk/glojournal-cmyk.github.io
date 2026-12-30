@@ -1,6 +1,7 @@
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
 import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a129202612300001';
 import {publishRecovery} from './recovery-core.js?runtime=a129202612300001';
+import {physicsAnswerFields,physicsFormValue,validPhysicsResponse} from './physics-stage9c.js';
 import {questionDiagram} from './daily-question-diagram.js';
 import {extras} from './recovery-policy.js';
 // Separate one-question-at-a-time Recovery surface, using the existing
@@ -122,7 +123,7 @@ html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!imp
    if(!mounted.current)return;
    if(!result.saved){setError(result.reason);return}
    if(result.receipt)setPendingReviews(rows=>rows.some(r=>r.attemptId===result.receipt.attemptId)?rows:[...rows,result.receipt]);
-   const next={...result,prompt:q.prompt,graded:!!q.answer?.reviewRule};
+   const next={...result,prompt:q.prompt,graded:!!q.answer?.reviewRule||!!q.physicsFields};
    continuation.current=next;
    setFeedback(next);
   }catch{if(mounted.current)setError('The answer could not be verified. Retry or reopen to restore saved work.')}
@@ -159,7 +160,7 @@ html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!imp
  // activate a new option after feedback or navigation has replaced it.
  const slot=q.slotId||q.id;
  const activate=action=>({
-  style:{touchAction:'manipulation'},
+  style:{touchAction:'manipulation',...(q.physicsFields?{minHeight:44}:{})},
   onPointerDown:e=>{
    touchPress.current=null;
    if(e.pointerType==='touch'&&e.isPrimary&&!e.currentTarget.disabled)
@@ -178,6 +179,11 @@ html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!imp
   }
  });
  const typed=form=>{
+  if(q.physicsFields&&form?.isConnected&&form.closest('[data-slot-id]')?.dataset.slotId===slot){
+   const value=physicsFormValue(form);
+   if(!controlsDisabled&&validPhysicsResponse(q,value))void submit(value);
+   return;
+  }
   const field=form?.querySelector('textarea');
   if(!field||!form.isConnected||field.disabled||!field.value.trim()||
      form.closest('[data-slot-id]')?.dataset.slotId!==slot)return;
@@ -203,8 +209,8 @@ export function recoveryResponse({jsx,q,answer,setAnswer,controlsDisabled,busy,a
  const rule=q.answer?.reviewRule;
  return q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled:controlsDisabled,className:'block w-full rounded-lg border p-3 text-left',...activate(()=>submit(option)),onClick:()=>submit(option),children:option},slot+'|'+option))}):
    hs('form',{onSubmit:event=>{event.preventDefault();typed(event.currentTarget)},children:[
-    h('label',{htmlFor:'v3-recovery-answer',children:rule?'Your answer ('+rule.total+(rule.total===1?' mark)':' marks)'):'Your answer'}),
-    h('textarea',{id:'v3-recovery-answer',rows:rule?(q.format==='extended_response'?10:4):undefined,value:answer,onInput:event=>setAnswer(event.currentTarget.value),disabled:controlsDisabled,className:'w-full rounded-lg border p-3',onChange:event=>setAnswer(event.target.value)}),
-    h('button',{type:'submit',className:'btn-primary',disabled:controlsDisabled||!answer.trim(),
+    ...(q.physicsFields?physicsAnswerFields({jsx,q,disabled:controlsDisabled}):[h('label',{htmlFor:'v3-recovery-answer',children:rule?'Your answer ('+rule.total+(rule.total===1?' mark)':' marks)'):'Your answer'}),
+    h('textarea',{id:'v3-recovery-answer',rows:rule?(q.format==='extended_response'?10:4):undefined,value:answer,onInput:event=>setAnswer(event.currentTarget.value),disabled:controlsDisabled,className:'w-full rounded-lg border p-3',onChange:event=>setAnswer(event.target.value)})]),
+    h('button',{type:'submit',className:'btn-primary',disabled:controlsDisabled||(!q.physicsFields&&!answer.trim()),
      ...activate(button=>typed(button.form)),children:busy?'Saving answer…':'Check answer'})]});
 }

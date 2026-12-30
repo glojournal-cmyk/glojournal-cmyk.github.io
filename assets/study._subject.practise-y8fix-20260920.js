@@ -1,3 +1,4 @@
+import {markPhysicsWorkbook,validPhysicsResponse} from './physics-stage9c.js';
 import {readVocabularyBanks} from './vocabulary-bank-read.js';
 import {publishProgress} from './recovery-core.js?runtime=a129202612300001';
 import {dailyLockedTopicTitle} from './daily-locked-topic-title-20261206.js?v=20261206a';
@@ -423,13 +424,28 @@ return dailyLocked&&(!draftReservationsReady||!retryReady)?(0,T.jsx)(`div`,{clas
   })});
  },children:`Excuse unavailable task (0 XP)`})
 ]}):(!O&&!dailyLocked&&![`engmix`,`biomix`,`chemmix`,`physmix`,`cellstructure`].includes(E)?(0,T.jsx)(x,{className:`p-5 text-sm text-muted`,children:`Choose a topic above. All topics is there if you want a mix.`}):(0,T.jsx)(o,{key:`${e}:${N}:${E}:${O}:${dailyParams.get(`recover`)||`today`}`,title:t.name+(E===`y8vocab`?` vocabulary test`:` practise`),kicker:E===`year8long`?`Year 8 topic mastery`:E===`due`?`Due review`:E===`weak`?`Weak areas`:E===`exam`?`Year 9 exam practice`:E===`engmix`?`Year 9 English mixed check`:E===`biomix`?`Year 9 Biology mixed check`:E===`chemmix`?`Year 9 Chemistry mixed check`:E===`physmix`?`Year 9 Physics mixed check`:E===`y8vocab`?(dailyParams.has(`recover`)?`Recovery vocabulary · remaining words`:`Daily vocabulary · 30 words`):`Easy → hard`,repairItems:dailyLocked?[]:z,items:sessionItems,subject:e,dailyTaskId:dailyLocked?canonicalTask:void 0,resumeMode:E,dailyId:dailyLocked&&[`y8-practise`,`y8-mastery`,`year8-long-review`].includes(canonicalTask)?canonicalTask:E===`year8long`?`year8-long-review`:void 0,fold:e===`french`?`french`:`latin`,backHref:`/study/${e}`,size:W,topicId:O===`all`||E===`due`||E===`weak`||E===`exam`||E===`engmix`||E===`biomix`||E===`chemmix`||E===`physmix`||E===`y8vocab`?void 0:O}))]})}let Batch6Device;
+function markPracticeSlot(question, answer, subject, options){
+ if(question.physicsFields){
+  if(!validPhysicsResponse(question,answer))throw Error('Enter at least one response.');
+  return markPhysicsWorkbook(question,answer);
+ }
+ return markPinnedRecoveryQuestion(question,answer,subject,options);
+}
 function V3PinnedRecoveryEntry(){
  const {subject}=g.useParams();
- return (0,T.jsx)(PinnedRecoveryView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
+ return (0,T.jsx)(PinnedRecoveryView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPracticeSlot});
 }
 function ApprovedDailySlotEntry(){
  const {subject}=g.useParams();
- return (0,T.jsx)(ApprovedDailySlotView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPinnedRecoveryQuestion});
+ return (0,T.jsx)(ApprovedDailySlotView,{react:w,jsx:T,store:s,subject,today:l,readTopic:u,questionsForTopic:h,markQuestion:markPracticeSlot});
+}
+function PracticeWithWorkbook(){
+ const {subject}=g.useParams(),params=new URLSearchParams(location.search);
+ if(subject!=='physics'||params.has('daily')||params.has('recover'))return (0,T.jsx)(E,{});
+ return (0,T.jsxs)(T.Fragment,{children:[(0,T.jsxs)('div',{role:'navigation','aria-label':'Thermal Physics',className:'mb-4 flex flex-wrap gap-3',children:[
+  (0,T.jsx)('a',{className:'btn-primary',href:'/study/physics/thermal/?view=workbook',children:'Thermal Physics Workbook'}),
+  (0,T.jsx)('a',{className:'btn-primary',href:'/study/physics/thermal/?view=mock',children:'Thermal Physics Mock Paper'})
+ ]}),(0,T.jsx)(E,{})]});
 }
 function PracticeEntry(){
  if(isSavedFrenchLegacyRoute(location.pathname,location.search))return (0,T.jsx)(SavedFrenchRepairEntry,{react:w,jsx:T,store:s,today:l,Legacy:E});
@@ -437,7 +453,7 @@ function PracticeEntry(){
  // Separate component boundary: the legacy quiz must not mount or restore a
  // V2 draft for a V3 fixed allocation, even for an invalid recovery URL.
  if(new URLSearchParams(location.search).has('v3recovery'))return (0,T.jsx)(V3PinnedRecoveryEntry,{});
- if(new URLSearchParams(location.search).get('batch6')!=='device'||!localStorage.getItem('lux-batch6-device-fixture-v1'))return (0,T.jsx)(E,{});
+ if(new URLSearchParams(location.search).get('batch6')!=='device'||!localStorage.getItem('lux-batch6-device-fixture-v1'))return (0,T.jsx)(PracticeWithWorkbook,{});
  Batch6Device??=w.lazy(()=>import('../preview/year8-batch6/session.js').then(m=>({default:m.DeviceSession})));
  return (0,T.jsx)(w.Suspense,{fallback:(0,T.jsx)('p',{children:'Opening device test…'}),children:(0,T.jsx)(Batch6Device,{react:w,jsx:T.jsx,store:s,Quiz:o,today:l})});
 }

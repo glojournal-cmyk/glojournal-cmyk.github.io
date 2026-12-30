@@ -1,0 +1,2186 @@
+[
+  {
+    "id": "physics-thermal-20261230-mock-01-1",
+    "source_question": "01.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 10,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 1,
+    "topic": "Energy and particles",
+    "prompt": "Define temperature in terms of particles.",
+    "marks": 1,
+    "mark_scheme": "A measure of the average kinetic energy of the particles.",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 1,
+      "source_criteria": "A measure of the average kinetic energy of the particles.",
+      "automatic_scoring_enabled": false
+    },
+    "complex_manual_rubric": {
+      "source_guidance": "A measure of the average kinetic energy of the particles.",
+      "maximum_marks": 1,
+      "automatic_scoring_enabled": false,
+      "requires_human_confirmation": true,
+      "kind": "grouped_manual_marks",
+      "groups": [
+        {
+          "maximum_marks": 1,
+          "criterion": "Measure of average kinetic energy of particles"
+        }
+      ]
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Temperature measures the mean kinetic energy of particles.",
+      "not_full_credit_example": "Temperature measures total particle energy.",
+      "expected_full_credit_marks": 1,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-01-2",
+    "source_question": "01.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 13,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 1,
+    "topic": "Energy and particles",
+    "prompt": "Define internal energy.",
+    "marks": 2,
+    "mark_scheme": "Total kinetic energy (1) plus total potential energy of particles (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Total kinetic energy (1) plus total potential energy of particles (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Total kinetic energy",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "plus total potential energy of particles",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Total kinetic energy (1) plus total potential energy of particles (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "The sum of the kinetic and potential energies of all particles.",
+      "not_full_credit_example": "The total kinetic energy only.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-01-3",
+    "source_question": "01.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 17,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 1,
+    "topic": "Energy and particles",
+    "prompt": "Explain what is meant by heating (energy transfer by heating).",
+    "marks": 2,
+    "mark_scheme": "Energy transfer (1) from a hotter to a colder object because of a temperature difference (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Energy transfer (1) from a hotter to a colder object because of a temperature difference (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Energy transfer",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "from a hotter to a colder object because of a temperature difference",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Energy transfer (1) from a hotter to a colder object because of a temperature difference (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Energy is transferred from a warmer object to a cooler one because their temperatures differ.",
+      "not_full_credit_example": "Heating is energy moving from cold to hot because of a temperature difference.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-01-4",
+    "source_question": "01.4",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 21,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 1,
+    "topic": "Energy and particles",
+    "prompt": "Object A has 12 particles with mean kinetic energy 5 units. Object B has 8 particles with mean kinetic energy 7 units. Calculate the total kinetic energy of each and identify which has the higher temperature. Give a reason.",
+    "marks": 3,
+    "mark_scheme": "A = 60 units (1); B = 56 units (1); B is hotter because its mean kinetic energy is greater (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "multipart_feedback": {
+      "enabled": false,
+      "scope": "component_feedback_only",
+      "fields": [
+        {
+          "label": "A total",
+          "kind": "number",
+          "value": 60,
+          "unit": "",
+          "absolute_tolerance": 0
+        },
+        {
+          "label": "B total",
+          "kind": "number",
+          "value": 56,
+          "unit": "",
+          "absolute_tolerance": 0
+        },
+        {
+          "label": "Hotter sample",
+          "kind": "choice",
+          "accepted": [
+            "B"
+          ]
+        }
+      ],
+      "scoring": "original_manual_rubric",
+      "unit_policy": "canonical units only; adapter required"
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "A = 60 units (1); B = 56 units (1); B is hotter because its mean kinetic energy is greater (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "A = 60 units",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "B = 56 units",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "B is hotter because its mean kinetic energy is greater",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "A = 60 units (1); B = 56 units (1); B is hotter because its mean kinetic energy is greater (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "A: 60 units; B: 56 units. B is hotter because its average particle kinetic energy is higher.",
+      "not_full_credit_example": "A: 60 units; B: 56 units. A is hotter because its total kinetic energy is higher.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": true,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-01-5",
+    "source_question": "01.5",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 26,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 1,
+    "topic": "Energy and particles",
+    "prompt": "A tiny hot metal spark and a large object made of the same metal are at the same temperature. Explain why the larger object can transfer more energy as it cools to skin temperature.",
+    "marks": 2,
+    "mark_scheme": "Larger object has more particles of the same metal (1); for the same temperature decrease it transfers more energy because its mass is greater (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Larger object has more particles of the same metal (1); for the same temperature decrease it transfers more energy because its mass is greater (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Larger object has more particles of the same metal",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "for the same temperature decrease it transfers more energy because its mass is greater",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Larger object has more particles of the same metal (1); for the same temperature decrease it transfers more energy because its mass is greater (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "The larger object contains more particles and has greater mass, so it releases more energy for the same temperature fall.",
+      "not_full_credit_example": "The larger object releases more energy because it starts at a higher temperature.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-02-1",
+    "source_question": "02.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 35,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 2,
+    "topic": "Changes of state",
+    "prompt": "Figure 1 shows a fixed mass of an unknown pure substance (not water) heated at a constant rate, with negligible energy loss. Identify the changes of state at 2–8 minutes and 12–32 minutes.",
+    "marks": 2,
+    "mark_scheme": "Melting (1); boiling/vaporisation (1).",
+    "assets": [
+      "assets/mock-34.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "multipart_feedback": {
+      "enabled": false,
+      "scope": "component_feedback_only",
+      "fields": [
+        {
+          "label": "2–8 min",
+          "kind": "choice",
+          "accepted": [
+            "melting",
+            "fusion"
+          ]
+        },
+        {
+          "label": "12–32 min",
+          "kind": "choice",
+          "accepted": [
+            "boiling",
+            "vaporisation",
+            "vaporization"
+          ]
+        }
+      ],
+      "scoring": "original_manual_rubric",
+      "unit_policy": "canonical units only; adapter required"
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Melting (1); boiling/vaporisation (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Melting",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "boiling/vaporisation",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Melting (1); boiling/vaporisation (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "2–8 min: solid melts; 12–32 min: liquid boils.",
+      "not_full_credit_example": "Both intervals show melting.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": true,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-02-2",
+    "source_question": "02.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 38,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 2,
+    "topic": "Changes of state",
+    "prompt": "Explain why the temperature remains constant during melting, although energy is supplied.",
+    "marks": 3,
+    "mark_scheme": "Average kinetic energy unchanged (1); energy increases potential energy (1); attractive forces between particles are overcome (1).",
+    "assets": [
+      "assets/mock-34.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Average kinetic energy unchanged (1); energy increases potential energy (1); attractive forces between particles are overcome (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Average kinetic energy unchanged",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "energy increases potential energy",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "attractive forces between particles are overcome",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Average kinetic energy unchanged (1); energy increases potential energy (1); attractive forces between particles are overcome (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Energy overcomes attractions and increases particle potential energy; mean kinetic energy stays unchanged.",
+      "not_full_credit_example": "The supplied energy increases average kinetic energy during melting.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-02-3",
+    "source_question": "02.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 46,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 2,
+    "topic": "Changes of state (continued)",
+    "prompt": "Compare the specific latent heats of fusion and vaporisation using Figure 1. Explain your answer.",
+    "marks": 3,
+    "mark_scheme": "Vaporisation is greater (1); plateau lasts 20 min versus 6 min (1); same mass and constant energy transfer rate (1).",
+    "assets": [
+      "assets/mock-34.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Vaporisation is greater (1); plateau lasts 20 min versus 6 min (1); same mass and constant energy transfer rate (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Vaporisation is greater",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "plateau lasts 20 min versus 6 min",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "same mass and constant energy transfer rate",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Vaporisation is greater (1); plateau lasts 20 min versus 6 min (1); same mass and constant energy transfer rate (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Vaporisation has the larger specific latent heat: its plateau lasts 20 rather than 6 minutes for the same mass and heating power.",
+      "not_full_credit_example": "Fusion has the greater latent heat because its plateau is shorter.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-02-4",
+    "source_question": "02.4",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 51,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 2,
+    "topic": "Changes of state (continued)",
+    "prompt": "Describe the changes in kinetic and potential energy during the sloping liquid section, using the simple particle model.",
+    "marks": 2,
+    "mark_scheme": "Average kinetic energy increases (1); potential energy approximately unchanged in this model (1).",
+    "assets": [
+      "assets/mock-34.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Average kinetic energy increases (1); potential energy approximately unchanged in this model (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Average kinetic energy increases",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "potential energy approximately unchanged in this model",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Average kinetic energy increases (1); potential energy approximately unchanged in this model (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Mean kinetic energy rises; potential energy is approximately constant in the simple model.",
+      "not_full_credit_example": "Mean kinetic energy stays constant and potential energy rises.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-03-1",
+    "source_question": "03.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 58,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 3,
+    "topic": "Thermal calculations",
+    "prompt": "Define specific heat capacity.",
+    "marks": 2,
+    "mark_scheme": "Energy required to raise the temperature of 1 kg of a substance (1) by 1 °C without a change of state (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Energy required to raise the temperature of 1 kg of a substance (1) by 1 °C without a change of state (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Energy required to raise the temperature of 1 kg of a substance",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "by 1 °C without a change of state",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Energy required to raise the temperature of 1 kg of a substance (1) by 1 °C without a change of state (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Energy needed to increase the temperature of one kilogram of a substance by one degree Celsius without changing state.",
+      "not_full_credit_example": "Energy needed to melt one kilogram at constant temperature.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-03-2",
+    "source_question": "03.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 62,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 3,
+    "topic": "Thermal calculations",
+    "prompt": "Define specific latent heat of fusion and specific latent heat of vaporisation.",
+    "marks": 3,
+    "mark_scheme": "Energy required per kg with no temperature change (1); solid to liquid for fusion (1); liquid to gas for vaporisation (1). Accept equivalent separate definitions.",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Energy required per kg with no temperature change (1); solid to liquid for fusion (1); liquid to gas for vaporisation (1). Accept equivalent separate definitions.",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Energy required per kg with no temperature change",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "solid to liquid for fusion",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "liquid to gas for vaporisation",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "Accept equivalent separate definitions",
+      "full_source_guidance": "Energy required per kg with no temperature change (1); solid to liquid for fusion (1); liquid to gas for vaporisation (1). Accept equivalent separate definitions.",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Energy per kilogram at constant temperature to change solid to liquid (fusion) or liquid to gas (vaporisation).",
+      "not_full_credit_example": "Fusion is liquid to gas and vaporisation is solid to liquid.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-03-3",
+    "source_question": "03.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 66,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 3,
+    "topic": "Thermal calculations",
+    "prompt": "A 350 g sample of water warms from 18 °C to 62 °C. Its specific heat capacity is 4200 J/kg °C. Calculate the energy transferred in kJ.",
+    "marks": 3,
+    "mark_scheme": "Correct substitution using 0.350 kg and 44 °C (1); 64680 J (1); 64.68 kJ (1). Accept 64.7 or 65 kJ; allow consistent conversion.",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": {
+      "value": 64.68,
+      "unit": "kJ",
+      "absolute_tolerance": 0.3234,
+      "unit_factors": {
+        "kJ": 1,
+        "J": 0.001
+      },
+      "scope": "final_value_feedback_only",
+      "method_marks": "manual_rubric",
+      "unit_requirement": "explicit_requested_unit",
+      "enabled": false,
+      "required_output_unit": "kJ",
+      "explicit_accepted_values": [
+        64.7,
+        65
+      ]
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Correct substitution using 0.350 kg and 44 °C (1); 64680 J (1); 64.68 kJ (1). Accept 64.7 or 65 kJ; allow consistent conversion.",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Correct substitution using 0.350 kg and 44 °C",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "64680 J",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "64.68 kJ",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "Accept 64.7 or 65 kJ; allow consistent conversion",
+      "full_source_guidance": "Correct substitution using 0.350 kg and 44 °C (1); 64680 J (1); 64.68 kJ (1). Accept 64.7 or 65 kJ; allow consistent conversion.",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "stage8_coverage": {
+      "numeric": true,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-03-4",
+    "source_question": "03.4",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 75,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 3,
+    "topic": "Thermal calculations (continued)",
+    "prompt": "A 0.80 kg solid absorbs 18 400 J and warms by 25 °C without melting. Calculate its specific heat capacity. Give the unit.",
+    "marks": 4,
+    "mark_scheme": "c = E/(mΔT) (1); 18400/(0.80 × 25) (1); 920 (1); J/kg °C (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": {
+      "value": 920.0,
+      "unit": "SHC",
+      "absolute_tolerance": 4.6000000000000005,
+      "unit_factors": {
+        "J/(kg °C)": 1,
+        "J/kg °C": 1,
+        "J/(kg K)": 1
+      },
+      "scope": "final_value_feedback_only",
+      "method_marks": "manual_rubric",
+      "unit_requirement": "check_original_prompt_before_enabling",
+      "enabled": false
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 4,
+      "source_criteria": "c = E/(mΔT) (1); 18400/(0.80 × 25) (1); 920 (1); J/kg °C (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "c = E/(mΔT)",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "18400/(0.80 × 25)",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "920",
+          "marks": 1
+        },
+        {
+          "id": "p4",
+          "criterion_source_fragment": "J/kg °C",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "c = E/(mΔT) (1); 18400/(0.80 × 25) (1); 920 (1); J/kg °C (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "stage8_coverage": {
+      "numeric": true,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-04-1",
+    "source_question": "04.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 85,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 4,
+    "topic": "Energy transfer in a drink",
+    "prompt": "A cup contains 0.250 kg of water at 40 °C. Ice at 0 °C is added. All the ice melts and the final temperature is 10 °C. Assume no energy is transferred to the cup or surroundings. Calculate the energy lost by the original water. SHC of water = 4200 J/kg °C.",
+    "marks": 3,
+    "mark_scheme": "ΔT = 30 (1); 0.250 × 4200 × 30 (1); 31500 J (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": {
+      "value": 31500.0,
+      "unit": "J",
+      "absolute_tolerance": 157.5,
+      "unit_factors": {
+        "J": 1,
+        "kJ": 1000
+      },
+      "scope": "final_value_feedback_only",
+      "method_marks": "manual_rubric",
+      "unit_requirement": "check_original_prompt_before_enabling",
+      "enabled": false
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "ΔT = 30 (1); 0.250 × 4200 × 30 (1); 31500 J (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "ΔT = 30",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "0.250 × 4200 × 30",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "31500 J",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "ΔT = 30 (1); 0.250 × 4200 × 30 (1); 31500 J (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "stage8_coverage": {
+      "numeric": true,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-04-2",
+    "source_question": "04.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 90,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 4,
+    "topic": "Energy transfer in a drink",
+    "prompt": "State the principle of conservation of energy. Explain how the energy lost by the original water is shared between the two processes involving the ice.",
+    "marks": 2,
+    "mark_scheme": "Energy cannot be created or destroyed, only transferred (1); energy lost by the original water equals the energy used to melt the ice and warm the resulting water combined (1).",
+    "assets": [],
+    "requires_context_ids": [
+      "physics-thermal-20261230-mock-04-1"
+    ],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Energy cannot be created or destroyed, only transferred (1); energy lost by the original water equals the energy used to melt the ice and warm the resulting water combined (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Energy cannot be created or destroyed, only transferred",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "energy lost by the original water equals the energy used to melt the ice and warm the resulting water combined",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Energy cannot be created or destroyed, only transferred (1); energy lost by the original water equals the energy used to melt the ice and warm the resulting water combined (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Energy cannot be created or destroyed, only transferred. The original water loses the same energy as is used to melt the ice and warm the melt together.",
+      "not_full_credit_example": "All energy lost by the original water is used only to melt the ice.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-04-3",
+    "source_question": "04.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 96,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 4,
+    "topic": "Energy transfer in a drink (continued)",
+    "prompt": "Specific latent heat of fusion of ice = 334 000 J/kg. Calculate the mass of ice added, in grams. Include the energy needed to warm the melted ice.",
+    "marks": 5,
+    "mark_scheme": "Energy per kg to warm melt = 42000 J/kg (1); total per kg = 376000 J/kg (1); m = 31500/376000 (1); 0.08378 kg (1); 83.8 g (1). Accept 84 g.",
+    "assets": [],
+    "requires_context_ids": [
+      "physics-thermal-20261230-mock-04-1"
+    ],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": {
+      "value": 83.8,
+      "unit": "g",
+      "absolute_tolerance": 0.419,
+      "unit_factors": {
+        "g": 1,
+        "kg": 1000
+      },
+      "scope": "final_value_feedback_only",
+      "method_marks": "manual_rubric",
+      "unit_requirement": "explicit_requested_unit",
+      "enabled": false,
+      "required_output_unit": "g",
+      "explicit_accepted_values": [
+        84
+      ]
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 5,
+      "source_criteria": "Energy per kg to warm melt = 42000 J/kg (1); total per kg = 376000 J/kg (1); m = 31500/376000 (1); 0.08378 kg (1); 83.8 g (1). Accept 84 g.",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Energy per kg to warm melt = 42000 J/kg",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "total per kg = 376000 J/kg",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "m = 31500/376000",
+          "marks": 1
+        },
+        {
+          "id": "p4",
+          "criterion_source_fragment": "0.08378 kg",
+          "marks": 1
+        },
+        {
+          "id": "p5",
+          "criterion_source_fragment": "83.8 g",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "Accept 84 g",
+      "full_source_guidance": "Energy per kg to warm melt = 42000 J/kg (1); total per kg = 376000 J/kg (1); m = 31500/376000 (1); 0.08378 kg (1); 83.8 g (1). Accept 84 g.",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "stage8_coverage": {
+      "numeric": true,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-1",
+    "source_question": "05.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 108,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation",
+    "prompt": "Explain evaporation in terms of particles and energy.",
+    "marks": 2,
+    "mark_scheme": "Higher-energy particles at the liquid surface (1); overcome attractions and escape as gas (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Higher-energy particles at the liquid surface (1); overcome attractions and escape as gas (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Higher-energy particles at the liquid surface",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "overcome attractions and escape as gas",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Higher-energy particles at the liquid surface (1); overcome attractions and escape as gas (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Energetic particles at the surface overcome attractions and leave the liquid as gas.",
+      "not_full_credit_example": "Low-energy particles escape from throughout the liquid.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-2",
+    "source_question": "05.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 113,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation",
+    "prompt": "Give two differences between evaporation and boiling.",
+    "marks": 2,
+    "mark_scheme": "Evaporation at surface vs boiling throughout (1); evaporation below boiling point vs boiling at boiling point for given pressure (1). Accept bubbles form during boiling but not during evaporation as an alternative valid difference. Award two distinct comparisons only; do not double count bubbles and boiling throughout if expressed as the same point.",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Evaporation at surface vs boiling throughout (1); evaporation below boiling point vs boiling at boiling point for given pressure (1). Accept bubbles form during boiling but not during evaporation as an alternative valid difference. Award two distinct comparisons only; do not double count bubbles and boiling throughout if expressed as the same point.",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Evaporation at surface vs boiling throughout",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "evaporation below boiling point vs boiling at boiling point for given pressure",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "Accept bubbles form during boiling but not during evaporation as an alternative valid difference. Award two distinct comparisons only; do not double count bubbles and boiling throughout if expressed as the same point",
+      "full_source_guidance": "Evaporation at surface vs boiling throughout (1); evaporation below boiling point vs boiling at boiling point for given pressure (1). Accept bubbles form during boiling but not during evaporation as an alternative valid difference. Award two distinct comparisons only; do not double count bubbles and boiling throughout if expressed as the same point.",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Evaporation occurs at the surface and below boiling point; boiling occurs throughout the liquid at its boiling point for a given pressure.",
+      "not_full_credit_example": "Boiling occurs throughout the liquid and produces bubbles, while evaporation occurs at the surface.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-3",
+    "source_question": "05.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 117,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation",
+    "prompt": "Explain why evaporation cools the remaining liquid.",
+    "marks": 2,
+    "mark_scheme": "Faster particles escape (1); mean kinetic energy of remaining particles decreases (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Faster particles escape (1); mean kinetic energy of remaining particles decreases (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Faster particles escape",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "mean kinetic energy of remaining particles decreases",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Faster particles escape (1); mean kinetic energy of remaining particles decreases (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "The fastest particles escape, reducing the mean kinetic energy of those left behind.",
+      "not_full_credit_example": "The slowest particles escape, increasing the average kinetic energy.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-4-a",
+    "source_question": "05.4(a)",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 125,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation (continued)",
+    "prompt": "Calculate the percentage of total energy loss due to evaporation halfway through the race.",
+    "marks": 2,
+    "mark_scheme": "Total halfway = 600 + 400 = 1000 J/s (1); 600/1000 × 100 = 60% (1).",
+    "assets": [
+      "assets/mock-124.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": {
+      "value": 60.0,
+      "unit": "%",
+      "absolute_tolerance": 0.3,
+      "unit_factors": {
+        "%": 1
+      },
+      "scope": "final_value_feedback_only",
+      "method_marks": "manual_rubric",
+      "unit_requirement": "check_original_prompt_before_enabling",
+      "enabled": false
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Total halfway = 600 + 400 = 1000 J/s (1); 600/1000 × 100 = 60% (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Total halfway = 600 + 400 = 1000 J/s",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "600/1000 × 100 = 60%",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Total halfway = 600 + 400 = 1000 J/s (1); 600/1000 × 100 = 60% (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "stage8_coverage": {
+      "numeric": true,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-4-b",
+    "source_question": "05.4(b)",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 129,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation (continued)",
+    "prompt": "Explain why increased evaporation is useful to the runner.",
+    "marks": 2,
+    "mark_scheme": "Evaporation transfers energy from the runner’s body (1); helps prevent overheating during exercise (1).",
+    "assets": [
+      "assets/mock-124.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Evaporation transfers energy from the runner’s body (1); helps prevent overheating during exercise (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Evaporation transfers energy from the runner’s body",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "helps prevent overheating during exercise",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Evaporation transfers energy from the runner’s body (1); helps prevent overheating during exercise (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Evaporation removes energy from the body, helping stop the runner overheating.",
+      "not_full_credit_example": "Evaporation adds energy to the runner.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-4-c",
+    "source_question": "05.4(c)",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 133,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation (continued)",
+    "prompt": "Explain how panting cools a dog.",
+    "marks": 2,
+    "mark_scheme": "Water evaporates from the dog’s moist tongue/airways (1); energy is transferred from the dog, cooling it (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Water evaporates from the dog’s moist tongue/airways (1); energy is transferred from the dog, cooling it (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Water evaporates from the dog’s moist tongue/airways",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "energy is transferred from the dog, cooling it",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Water evaporates from the dog’s moist tongue/airways (1); energy is transferred from the dog, cooling it (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Moisture evaporates from the tongue and airways, taking energy from the dog and cooling it.",
+      "not_full_credit_example": "Water condenses on the tongue and cools the dog by releasing energy.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-5",
+    "source_question": "05.5",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 137,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation (continued)",
+    "prompt": "Explain why water droplets form on the outside of a cold drinks glass.",
+    "marks": 3,
+    "mark_scheme": "Water vapour in surrounding air (1) loses energy near cold glass (1), condenses into liquid (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Water vapour in surrounding air (1) loses energy near cold glass (1), condenses into liquid (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Water vapour in surrounding air",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "loses energy near cold glass",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "condenses into liquid",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Water vapour in surrounding air (1) loses energy near cold glass (1), condenses into liquid (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Water vapour in the surrounding air loses energy near the cold glass and condenses into liquid droplets.",
+      "not_full_credit_example": "Liquid water passes through the glass from inside.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-05-6",
+    "source_question": "05.6",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 143,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 5,
+    "topic": "Evaporation and condensation (continued)",
+    "prompt": "Which has a higher maximum water vapour content per cubic metre: warm air or cool air?",
+    "marks": 1,
+    "mark_scheme": "Warm air.",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 1,
+      "source_criteria": "Warm air.",
+      "automatic_scoring_enabled": false
+    },
+    "complex_manual_rubric": {
+      "source_guidance": "Warm air.",
+      "maximum_marks": 1,
+      "automatic_scoring_enabled": false,
+      "requires_human_confirmation": true,
+      "kind": "grouped_manual_marks",
+      "groups": [
+        {
+          "maximum_marks": 1,
+          "criterion": "Warm air"
+        }
+      ]
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Warm air.",
+      "not_full_credit_example": "Cool air.",
+      "expected_full_credit_marks": 1,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-06-1",
+    "source_question": "06.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 148,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 6,
+    "topic": "Investigating evaporation",
+    "prompt": "A student dries identical wet cloths. Explain why spreading a cloth out, increasing air temperature and using a fan each increases the rate of evaporation.",
+    "marks": 5,
+    "mark_scheme": "Larger exposed surface allows more particles to escape at once (1); higher temperature increases particle kinetic energy (1), more particles have enough energy to escape (1); airflow removes water vapour (1), reducing local humidity/net return of particles (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 5,
+      "source_criteria": "Larger exposed surface allows more particles to escape at once (1); higher temperature increases particle kinetic energy (1), more particles have enough energy to escape (1); airflow removes water vapour (1), reducing local humidity/net return of particles (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Larger exposed surface allows more particles to escape at once",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "higher temperature increases particle kinetic energy",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "more particles have enough energy to escape",
+          "marks": 1
+        },
+        {
+          "id": "p4",
+          "criterion_source_fragment": "airflow removes water vapour",
+          "marks": 1
+        },
+        {
+          "id": "p5",
+          "criterion_source_fragment": "reducing local humidity/net return of particles",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Larger exposed surface allows more particles to escape at once (1); higher temperature increases particle kinetic energy (1), more particles have enough energy to escape (1); airflow removes water vapour (1), reducing local humidity/net return of particles (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Spreading increases exposed area so more particles can escape at once. Heating increases kinetic energy so more particles can escape. The fan removes vapour, reducing local humidity and the return of particles.",
+      "not_full_credit_example": "Spreading increases surface area, but heating slows particles and a fan increases local humidity.",
+      "expected_full_credit_marks": 5,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-06-2",
+    "source_question": "06.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 160,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 6,
+    "topic": "Investigating evaporation (continued)",
+    "prompt": "Explain why a person in wet clothes feels colder on a windy day than a person in dry clothes.",
+    "marks": 3,
+    "mark_scheme": "Wet clothes contain water that can evaporate, unlike dry clothes (1); wind increases the rate of evaporation (1); energy is transferred from the body faster (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Wet clothes contain water that can evaporate, unlike dry clothes (1); wind increases the rate of evaporation (1); energy is transferred from the body faster (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Wet clothes contain water that can evaporate, unlike dry clothes",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "wind increases the rate of evaporation",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "energy is transferred from the body faster",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Wet clothes contain water that can evaporate, unlike dry clothes (1); wind increases the rate of evaporation (1); energy is transferred from the body faster (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Water in wet clothes evaporates; wind speeds evaporation, transferring energy from the body more rapidly.",
+      "not_full_credit_example": "Wind prevents evaporation from wet clothes.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-06-3",
+    "source_question": "06.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 166,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 6,
+    "topic": "Investigating evaporation (continued)",
+    "prompt": "Two bathroom mirrors are at the same temperature below the dew point. One has twice the exposed area. Predict which collects more condensed water in the same time, assuming identical conditions per unit area. Explain.",
+    "marks": 2,
+    "mark_scheme": "Larger mirror collects approximately twice as much water (1); twice the area available for condensation under identical conditions per unit area (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Larger mirror collects approximately twice as much water (1); twice the area available for condensation under identical conditions per unit area (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Larger mirror collects approximately twice as much water",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "twice the area available for condensation under identical conditions per unit area",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Larger mirror collects approximately twice as much water (1); twice the area available for condensation under identical conditions per unit area (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "The larger mirror collects approximately twice as much water because it has twice the condensation area under the same conditions.",
+      "not_full_credit_example": "Both collect the same amount because their temperatures are equal.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-07-1",
+    "source_question": "07.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 173,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 7,
+    "topic": "Cooling data",
+    "prompt": "Pure water cools and freezes at normal atmospheric pressure. Plot the data on Figure 2 and join the points with straight lines. Time (min): 0, 2, 4, 6, 8, 10. Temperature (°C): 20, 10, 0, 0, 0, −10.",
+    "marks": 3,
+    "mark_scheme": "All six points correct (2; award 1 for four or five); straight segments joining points, including horizontal section (1). Accept points within half the smallest grid division in each direction. Award line mark independently for appropriate straight segments through plotted points.",
+    "assets": [
+      "assets/mock-175.png"
+    ],
+    "requires_context_ids": [],
+    "response_type": "drawing",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_graph",
+      "maximum_marks": 3,
+      "source_criteria": "All six points correct (2; award 1 for four or five); straight segments joining points, including horizontal section (1). Accept points within half the smallest grid division in each direction. Award line mark independently for appropriate straight segments through plotted points.",
+      "automatic_scoring_enabled": false,
+      "requires_visual_review": true
+    },
+    "complex_manual_rubric": {
+      "source_guidance": "All six points correct (2; award 1 for four or five); straight segments joining points, including horizontal section (1). Accept points within half the smallest grid division in each direction. Award line mark independently for appropriate straight segments through plotted points.",
+      "maximum_marks": 3,
+      "automatic_scoring_enabled": false,
+      "requires_human_confirmation": true,
+      "kind": "grouped_manual_marks",
+      "groups": [
+        {
+          "maximum_marks": 2,
+          "criterion": "All six points correct; 1 for four or five; half smallest grid division tolerance"
+        },
+        {
+          "maximum_marks": 1,
+          "criterion": "Appropriate straight segments including horizontal section; independently awarded"
+        }
+      ]
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": true,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-07-2",
+    "source_question": "07.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 176,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 7,
+    "topic": "Cooling data",
+    "prompt": "Identify the change of state from 4 to 8 minutes. Explain why the temperature stays constant although energy is transferred to the surroundings.",
+    "marks": 3,
+    "mark_scheme": "Freezing/solidification (1); potential energy decreases as energy is transferred to the surroundings (1); mean kinetic energy stays constant, so temperature stays constant (1).",
+    "assets": [],
+    "requires_context_ids": [
+      "physics-thermal-20261230-mock-07-1"
+    ],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Freezing/solidification (1); potential energy decreases as energy is transferred to the surroundings (1); mean kinetic energy stays constant, so temperature stays constant (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Freezing/solidification",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "potential energy decreases as energy is transferred to the surroundings",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "mean kinetic energy stays constant, so temperature stays constant",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Freezing/solidification (1); potential energy decreases as energy is transferred to the surroundings (1); mean kinetic energy stays constant, so temperature stays constant (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Freezing occurs. Potential energy falls as energy is transferred out, while average kinetic energy and therefore temperature remain constant.",
+      "not_full_credit_example": "Freezing occurs because average kinetic energy decreases during the plateau.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-07-3",
+    "source_question": "07.3",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 184,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 7,
+    "topic": "Cooling data (continued)",
+    "prompt": "Explain why a silvered emergency blanket reduces energy loss by infrared radiation.",
+    "marks": 2,
+    "mark_scheme": "Shiny surface is a good reflector of infrared radiation or a poor emitter of infrared radiation (1); less energy is transferred from the body to the surroundings by radiation (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 2,
+      "source_criteria": "Shiny surface is a good reflector of infrared radiation or a poor emitter of infrared radiation (1); less energy is transferred from the body to the surroundings by radiation (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Shiny surface is a good reflector of infrared radiation or a poor emitter of infrared radiation",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "less energy is transferred from the body to the surroundings by radiation",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Shiny surface is a good reflector of infrared radiation or a poor emitter of infrared radiation (1); less energy is transferred from the body to the surroundings by radiation (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "The shiny surface is a poor infrared emitter, reducing radiative energy transfer from the body to its surroundings.",
+      "not_full_credit_example": "The shiny surface is a good infrared emitter, increasing radiative heat loss.",
+      "expected_full_credit_marks": 2,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-07-4",
+    "source_question": "07.4",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 188,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 7,
+    "topic": "Cooling data (continued)",
+    "prompt": "State whether condensation releases or absorbs energy and explain why steam at 100 °C can transfer more energy to skin than the same mass of water at 100 °C.",
+    "marks": 3,
+    "mark_scheme": "Condensation releases energy (1); steam condenses on cooler skin (1); the latent heat released is additional to the energy transferred as the resulting water cools, unlike liquid water alone (1).",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Condensation releases energy (1); steam condenses on cooler skin (1); the latent heat released is additional to the energy transferred as the resulting water cools, unlike liquid water alone (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Condensation releases energy",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "steam condenses on cooler skin",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "the latent heat released is additional to the energy transferred as the resulting water cools, unlike liquid water alone",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Condensation releases energy (1); steam condenses on cooler skin (1); the latent heat released is additional to the energy transferred as the resulting water cools, unlike liquid water alone (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "Condensation releases energy. Steam condenses on cooler skin, releasing latent heat in addition to the energy released when the resulting water cools.",
+      "not_full_credit_example": "Condensation absorbs energy, so steam transfers less energy than water.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": false,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-08-1",
+    "source_question": "08.1",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 197,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 8,
+    "topic": "Extended calculation",
+    "prompt": "A research team has 0.60 kg of ice at −15 °C. Calculate the total energy required to turn it into steam at 100 °C. Give your answer in kJ. Assume normal atmospheric pressure and no energy loss. SHC of ice = 2030 J/kg °C; SHC of water = 4200 J/kg °C; SLH of fusion = 334 000 J/kg; SLH of vaporisation = 2 258 000 J/kg.",
+    "marks": 8,
+    "mark_scheme": "Award one method mark for each correct stage: 0.60 × 2030 × 15; 0.60 × 334000; 0.60 × 4200 × 100; 0.60 × 2258000 (4). Stage energies: 18270 J, 200400 J, 252000 J, 1354800 J (2 for all four; 1 for two or three). Correct addition of stage energies (1); conversion to kJ (1). Total = 1825470 J = 1825.47 kJ. Accept 1825 or 1830 kJ; allow error carried forward. Accept equivalent combined expressions or calculations performed directly in kJ; award stage method marks independently and apply consistent error carried forward to addition and conversion.",
+    "assets": [],
+    "requires_context_ids": [],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": {
+      "value": 1825.47,
+      "unit": "kJ",
+      "absolute_tolerance": 9.12735,
+      "unit_factors": {
+        "kJ": 1,
+        "J": 0.001
+      },
+      "scope": "final_value_feedback_only",
+      "method_marks": "manual_rubric",
+      "unit_requirement": "explicit_requested_unit",
+      "enabled": false,
+      "required_output_unit": "kJ",
+      "explicit_accepted_values": [
+        1825,
+        1830
+      ]
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 8,
+      "source_criteria": "Award one method mark for each correct stage: 0.60 × 2030 × 15; 0.60 × 334000; 0.60 × 4200 × 100; 0.60 × 2258000 (4). Stage energies: 18270 J, 200400 J, 252000 J, 1354800 J (2 for all four; 1 for two or three). Correct addition of stage energies (1); conversion to kJ (1). Total = 1825470 J = 1825.47 kJ. Accept 1825 or 1830 kJ; allow error carried forward. Accept equivalent combined expressions or calculations performed directly in kJ; award stage method marks independently and apply consistent error carried forward to addition and conversion.",
+      "automatic_scoring_enabled": false
+    },
+    "complex_manual_rubric": {
+      "source_guidance": "Award one method mark for each correct stage: 0.60 × 2030 × 15; 0.60 × 334000; 0.60 × 4200 × 100; 0.60 × 2258000 (4). Stage energies: 18270 J, 200400 J, 252000 J, 1354800 J (2 for all four; 1 for two or three). Correct addition of stage energies (1); conversion to kJ (1). Total = 1825470 J = 1825.47 kJ. Accept 1825 or 1830 kJ; allow error carried forward. Accept equivalent combined expressions or calculations performed directly in kJ; award stage method marks independently and apply consistent error carried forward to addition and conversion.",
+      "maximum_marks": 8,
+      "automatic_scoring_enabled": false,
+      "requires_human_confirmation": true,
+      "kind": "grouped_manual_marks",
+      "groups": [
+        {
+          "maximum_marks": 1,
+          "criterion": "0.60 × 2030 × 15"
+        },
+        {
+          "maximum_marks": 1,
+          "criterion": "0.60 × 334000"
+        },
+        {
+          "maximum_marks": 1,
+          "criterion": "0.60 × 4200 × 100"
+        },
+        {
+          "maximum_marks": 1,
+          "criterion": "0.60 × 2258000"
+        },
+        {
+          "maximum_marks": 2,
+          "criterion": "Stage energies 18270, 200400, 252000, 1354800 J; 2 for all, 1 for two or three"
+        },
+        {
+          "maximum_marks": 1,
+          "criterion": "Correct addition; allow error carried forward"
+        },
+        {
+          "maximum_marks": 1,
+          "criterion": "Conversion to kJ; allow direct kJ calculations and error carried forward"
+        }
+      ]
+    },
+    "stage8_coverage": {
+      "numeric": true,
+      "multipart": false,
+      "semantic_examples": false,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  },
+  {
+    "id": "physics-thermal-20261230-mock-08-2",
+    "source_question": "08.2",
+    "source_file": "Physics_Mock_Print.docx",
+    "source_paragraph": 212,
+    "bank": "mock",
+    "section": "mock",
+    "unit": 8,
+    "topic": "Extended calculation (continued)",
+    "prompt": "The team supplies 500 kJ to a fresh identical sample. Determine its final state and temperature, showing your reasoning. Assume normal atmospheric pressure and no energy loss.",
+    "marks": 3,
+    "mark_scheme": "Energy to reach liquid at 100 °C = 470670 J (1); 500000 exceeds this but is below full vaporisation energy (1); mixture of liquid and steam at 100 °C (1).",
+    "assets": [],
+    "requires_context_ids": [
+      "physics-thermal-20261230-mock-08-1"
+    ],
+    "response_type": "written",
+    "grading": "manual_rubric",
+    "daily_eligible": false,
+    "review_status": "source_matched_not_independently_certified",
+    "final_answer_check": null,
+    "multipart_feedback": {
+      "enabled": false,
+      "scope": "component_feedback_only",
+      "fields": [
+        {
+          "label": "Final temperature",
+          "kind": "number",
+          "value": 100,
+          "unit": "°C",
+          "absolute_tolerance": 0
+        },
+        {
+          "label": "Final state",
+          "kind": "choice",
+          "accepted": [
+            "liquid and steam",
+            "steam and liquid",
+            "liquid water and steam"
+          ]
+        }
+      ],
+      "scoring": "original_manual_rubric",
+      "unit_policy": "canonical units only; adapter required"
+    },
+    "structured_rubric": {
+      "kind": "manual_point_based",
+      "maximum_marks": 3,
+      "source_criteria": "Energy to reach liquid at 100 °C = 470670 J (1); 500000 exceeds this but is below full vaporisation energy (1); mixture of liquid and steam at 100 °C (1).",
+      "automatic_scoring_enabled": false
+    },
+    "manual_checklist_draft": {
+      "points": [
+        {
+          "id": "p1",
+          "criterion_source_fragment": "Energy to reach liquid at 100 °C = 470670 J",
+          "marks": 1
+        },
+        {
+          "id": "p2",
+          "criterion_source_fragment": "500000 exceeds this but is below full vaporisation energy",
+          "marks": 1
+        },
+        {
+          "id": "p3",
+          "criterion_source_fragment": "mixture of liquid and steam at 100 °C",
+          "marks": 1
+        }
+      ],
+      "trailing_source_guidance": "",
+      "full_source_guidance": "Energy to reach liquid at 100 °C = 470670 J (1); 500000 exceeds this but is below full vaporisation energy (1); mixture of liquid and steam at 100 °C (1).",
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false,
+      "award_policy": "Do not double count; apply full original rubric including alternatives and dependencies."
+    },
+    "semantic_review_examples": {
+      "accepted_full_credit_example": "470670 J is needed to reach liquid water at 100 °C. 500000 J exceeds this but cannot fully vaporise it, so liquid and steam coexist at 100 °C.",
+      "not_full_credit_example": "500 kJ is enough to turn all the ice into steam at 100 °C.",
+      "expected_full_credit_marks": 3,
+      "requires_human_confirmation": true,
+      "automatic_scoring_enabled": false
+    },
+    "stage8_coverage": {
+      "numeric": false,
+      "multipart": true,
+      "semantic_examples": true,
+      "manual_graph": false,
+      "automatic_scoring_enabled": false
+    }
+  }
+]

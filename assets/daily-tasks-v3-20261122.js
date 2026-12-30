@@ -612,8 +612,18 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   if(singleStudentDaily){
     const ids=new Set(recoveryReservations?.ids),concepts=new Set(recoveryReservations?.concepts);
+    // Standard B already rotates Year 9 subjects. The Workbook is available
+    // through mixed slots only, so admit Physics alongside the legacy choices
+    // after two intervening Standard B assignments, or on its first rotation.
+    const recentStandardB=Object.entries(state.dailyLog||{})
+      .filter(([date])=>date<day).sort(([a],[b])=>b.localeCompare(a))
+      .map(([,row])=>row?.tasks?.find(task=>task.id==='y8-standard-b'&&!task.supplyBlocked))
+      .filter(Boolean).slice(0,2);
+    const rotatePhysics=productionManifest&&!recentStandardB.some(task=>task.assignedSubject==='physics');
     plan=plan.map(task=>{
-      const issued=issueMixedDailyTask(state,task,day,{ids,concepts});
+      const physics=rotatePhysics&&task.id==='y8-standard-b'&&task.assignedSubject!=='physics'?
+        issueMixedDailyTask(state,{...task,assignedSubject:'physics'},day,{ids,concepts}):null;
+      const issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts});
       for(const part of issued.mixedDailySections||[])for(const slot of part.slots){
         ids.add(slot.questionId);concepts.add(slot.conceptId);
       }

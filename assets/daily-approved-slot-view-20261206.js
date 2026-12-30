@@ -1,4 +1,5 @@
 import {publishProgress} from './recovery-core.js?runtime=a129202612300001';
+import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js';
 import {questionDiagram} from './daily-question-diagram.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
@@ -60,17 +61,18 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day,taskId);
    if(!patch){publishProgress(store,latest,{formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
    publishProgress(store,latest,{formalAttemptLog:journal,...patch});
-   if(mounted.current)setFeedback({correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});
+   if(mounted.current)setFeedback({correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,physicsMark:q.physicsFields&&result.reason==='marked'?{score:result.entry.marksEarned,total:result.entry.marksPossible}:null,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});
   }catch(e){if(mounted.current)setError(e?.message||'Answer could not be saved.')}
   finally{lock.current=false;if(mounted.current)setBusy(false)}
  };
- if(feedback)return card([heading,h('h2',{children:feedback.prompt}),h('p',{role:'status',children:feedback.already?'Your first answer was already saved.':feedback.correct?'Well done!':'Not quite.'}),!feedback.correct&&feedback.model?h('p',{children:'Correct answer: '+feedback.model}):null,h('button',{type:'button',className:languagesUI?'approved-slot-continue':'btn-primary',...(languagesUI?{style:{minHeight:'48px',padding:'10px 20px',background:'#e9c483',color:'#102033',borderRadius:'12px',fontWeight:700}}:{}),onClick:()=>{setAnswer('');setFeedback(null)},children:'Continue'}),home]);
+ if(feedback)return card([heading,h('h2',{children:feedback.prompt}),h('p',{role:'status',children:feedback.already?'Your first answer was already saved.':feedback.correct?'Well done!':'Not quite.'}),feedback.physicsMark?h('p',{children:'Marks: '+feedback.physicsMark.score+' / '+feedback.physicsMark.total}):null,!feedback.correct&&feedback.model?h('p',{className:'whitespace-pre-wrap',children:(feedback.physicsMark?'Source mark scheme: ':'Correct answer: ')+feedback.model}):null,h('button',{type:'button',className:languagesUI?'approved-slot-continue':'btn-primary',...(languagesUI?{style:{minHeight:'48px',padding:'10px 20px',background:'#e9c483',color:'#102033',borderRadius:'12px',fontWeight:700}}:{}),onClick:()=>{setAnswer('');setFeedback(null)},children:feedback.physicsMark?'Save & Continue':'Continue'}),home]);
  if(!bank)return card([heading,h('p',{role:'status',children:error||'Restoring saved Daily questions…'}),error?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading questions'}):null,home]);
  if(!session?.eligible)return card([heading,h('p',{role:'alert',children:session?.reason||'Assignment unavailable.'}),home]);
  if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?(taskId==='languages-standard'&&!task.done?'Language section completed.':'Daily task completed.'):'All allocated slots answered. Your marks are saved; further approved practice is required.'}),
    other&&!task.done?h('a',{href:other.href,className:'btn-primary',children:'Continue '+(other.entry.subject==='french'?'French':'Latin')}):null,home]);
  if(!supported)return card([heading,h('p',{role:'alert',children:'This question requires a format not yet supported by this player.'}),home]);
  const disabled=busy||!diagramReady;
+ const readResponse=form=>q.physicsFields?physicsFormValue(form):form.querySelector('textarea')?.value||'';
  return card([heading,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId,children:[
   q.repeated?h('p',{children:'Repeated practice'}):null,
   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,
@@ -78,7 +80,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
   diagramFailed===diagramKey?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading diagram'}):null,
   h('h2',{className:'whitespace-pre-wrap font-medium',...(languagesUI?{style:{fontSize:'clamp(21px,2.4vw,30px)',lineHeight:1.35,color:'#102033'}}:{}),children:q.prompt}),
   q.task?.instruction?h('p',{children:q.task.instruction}):null,
-  q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled,className:'block w-full rounded-lg border p-3 text-left',...(languagesUI?{style:{minHeight:'48px',background:'#10283f',color:'#f8e9c9',fontSize:'18px'}}:{}),onClick:()=>submit(option),children:option},option))}):hs('form',{...(languagesUI?{style:{display:'grid',gap:'10px',maxWidth:'100%'}}:{}),onSubmit:e=>{e.preventDefault();const field=e.currentTarget.querySelector('textarea');void submit(field?.value||'')},children:[h('label',{htmlFor:'approved-slot-answer',children:'Your answer'}),h('textarea',{id:'approved-slot-answer',value:answer,disabled,onInput:e=>setAnswer(e.currentTarget.value),onChange:e=>setAnswer(e.currentTarget.value),className:'w-full rounded-lg border p-3',...(languagesUI?{rows:2,style:{minHeight:'64px',fontSize:'20px',boxSizing:'border-box',color:'#fff4dc',background:'#07172a'}}:{})}),h('button',{type:'submit',disabled,className:languagesUI?'approved-slot-submit':'btn-primary',style:languagesUI?{touchAction:'manipulation',minHeight:'48px',padding:'10px 20px',justifySelf:'start',fontSize:'18px',background:'#e9c483',color:'#102033',border:'1px solid #ca9a55',borderRadius:'12px',fontWeight:700}:{touchAction:'manipulation'},
+  q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled,className:'block w-full rounded-lg border p-3 text-left',...(languagesUI?{style:{minHeight:'48px',background:'#10283f',color:'#f8e9c9',fontSize:'18px'}}:{}),onClick:()=>submit(option),children:option},option))}):hs('form',{...(languagesUI?{style:{display:'grid',gap:'10px',maxWidth:'100%'}}:{}),onSubmit:e=>{e.preventDefault();void submit(readResponse(e.currentTarget))},children:[...(q.physicsFields?physicsAnswerFields({jsx,q,disabled}):[h('label',{htmlFor:'approved-slot-answer',children:'Your answer'}),h('textarea',{id:'approved-slot-answer',value:answer,disabled,onInput:e=>setAnswer(e.currentTarget.value),onChange:e=>setAnswer(e.currentTarget.value),className:'w-full rounded-lg border p-3',...(languagesUI?{rows:2,style:{minHeight:'64px',fontSize:'20px',boxSizing:'border-box',color:'#fff4dc',background:'#07172a'}}:{})})]),h('button',{type:'submit',disabled,className:languagesUI?'approved-slot-submit':'btn-primary',style:languagesUI?{touchAction:'manipulation',minHeight:'48px',padding:'10px 20px',justifySelf:'start',fontSize:'18px',background:'#e9c483',color:'#102033',border:'1px solid #ca9a55',borderRadius:'12px',fontWeight:700}:{touchAction:'manipulation',...(q.physicsFields?{minHeight:44}: {})},
    // WebKit can deliver the final click to the form after a textarea loses focus.
    // Commit a deliberate primary touch on the same slot without relying on that click.
    onPointerDown:event=>{if(event.pointerType==='touch'&&event.isPrimary)touchPress.current={id:event.pointerId,x:event.clientX,y:event.clientY,slot:q.slotId}},
@@ -88,8 +90,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     if(event.pointerType!=='touch'||!event.isPrimary||!press||press.id!==event.pointerId||press.slot!==q.slotId||
        Math.hypot(event.clientX-press.x,event.clientY-press.y)>16||event.currentTarget.disabled||
        !event.currentTarget.contains(document.elementFromPoint(event.clientX,event.clientY)))return;
-    const field=event.currentTarget.form?.querySelector('textarea');
-    event.preventDefault();void submit(field?.value||'');
+    const form=event.currentTarget.form;
+    if(!form)return;
+    event.preventDefault();void submit(readResponse(form));
    },children:busy?'Saving answer…':'Check answer'})]})
  ]}),error?h('p',{role:'alert',children:error}):null,home]);
 }

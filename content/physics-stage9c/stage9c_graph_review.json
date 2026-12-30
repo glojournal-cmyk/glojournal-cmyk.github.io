@@ -1,0 +1,226 @@
+{
+  "assets": [
+    {
+      "asset": "assets/mock-34.png",
+      "dimensions": [
+        1408,
+        583
+      ],
+      "sha256": "652573982ad2f4233de5dd269fa5b2ed8321ba65184aa3dd4f4cdf9ebf9f1345",
+      "source_matches": [
+        {
+          "file": "Physics_Mock_Print.docx",
+          "media": "word/media/image1.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-mock-02-1",
+        "physics-thermal-20261230-mock-02-2",
+        "physics-thermal-20261230-mock-02-3",
+        "physics-thermal-20261230-mock-02-4"
+      ],
+      "visual_readback": "Plateaus 2–8 and 12–32 min; duration 6 and 20 min.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/mock-175.png",
+      "dimensions": [
+        1760,
+        704
+      ],
+      "sha256": "427a962ee125bf99d94b96ffb0ca07c620982d9e31a3aad2c480c3025fd64d96",
+      "source_matches": [
+        {
+          "file": "Physics_Mock_Print.docx",
+          "media": "word/media/image3.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-mock-07-1"
+      ],
+      "visual_readback": "Grid spans 0–10 min and −10 to 20°C; all six requested points fit.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-294.png",
+      "dimensions": [
+        1440,
+        840
+      ],
+      "sha256": "8dfef742dc22cd217e0c3cfbd96a6aa772e4a3f003a215da8d943b4117fe58ed",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image8.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-13-1"
+      ],
+      "visual_readback": "Grid spans 0–12 min and −5 to 35°C; all seven points fit.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/mock-124.png",
+      "dimensions": [
+        1280,
+        500
+      ],
+      "sha256": "6d06bbc4e12755a334af634005a9a18b10f87e1d66e0c74babcb32bf56071741",
+      "source_matches": [
+        {
+          "file": "Physics_Mock_Print.docx",
+          "media": "word/media/image4.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-mock-05-4-a",
+        "physics-thermal-20261230-mock-05-4-b"
+      ],
+      "visual_readback": "Halfway 600 + 400 J/s; evaporation 60%.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-581.png",
+      "dimensions": [
+        1080,
+        450
+      ],
+      "sha256": "9580af857ce33f3e46f6a44126e26ca571bec6d7543dfe06e4119d1e626a9798",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image5.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-e40"
+      ],
+      "visual_readback": "At 6 min A=12 g, B=9 g; rates 2 and 1.5 g/min.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-84.png",
+      "dimensions": [
+        1400,
+        500
+      ],
+      "sha256": "50d6ff07bfc27cd31b1b10b3dc13a7d6b6cc05f1c7d4f7c4a1d63d017a1bde13",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image9.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-3-4"
+      ],
+      "visual_readback": "Blank sketch box; axes must be drawn by student.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-400.png",
+      "dimensions": [
+        1080,
+        450
+      ],
+      "sha256": "9ff77c3ec7f8f91367ee60ceec30bced532437997b9e58b6cfca05714838dbf0",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image4.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-e10"
+      ],
+      "visual_readback": "A at 60 s=50°C, B at 80 s=40°C; both start at 20°C; gradients 0.5 and 0.25°C/s.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-661.png",
+      "dimensions": [
+        1080,
+        450
+      ],
+      "sha256": "ff7c5ad9d0632307db9c9cb37caf1fbfe4c378c775e07131b290b57470de95bb",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image7.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-e52"
+      ],
+      "visual_readback": "Plateau 5–11 min at 30°C; 360 s; 40×360/0.12=120000 J/kg.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-273.png",
+      "dimensions": [
+        1080,
+        540
+      ],
+      "sha256": "e741cd8d44efd19ddde2fd71c6b4c31e756b4dc44cb01b0f61f17315d7a0624f",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image2.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-12-1",
+        "physics-thermal-20261230-workbook-12-2",
+        "physics-thermal-20261230-workbook-12-3"
+      ],
+      "visual_readback": "30 W start evaporation; halfway 480+320=800 W, 60%; group labels overlap upper border.",
+      "status": "layout_review_required"
+    },
+    {
+      "asset": "assets/workbook-615.png",
+      "dimensions": [
+        1080,
+        450
+      ],
+      "sha256": "f46c09dfd27890a95578aa7464095477a34041d4742426376666eeb289b9f5a6",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image6.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-e45"
+      ],
+      "visual_readback": "Rest 50+150=200 W; running 350+150=500 W; 25%,70%, factor 2.5.",
+      "status": "readback_pass"
+    },
+    {
+      "asset": "assets/workbook-72.png",
+      "dimensions": [
+        1080,
+        486
+      ],
+      "sha256": "e6e8366adda882f4f07b48edd72688c963264960790d9fb3b8f891d2cd8962f5",
+      "source_matches": [
+        {
+          "file": "Physics_Workbook_Revision_Stage2.docx",
+          "media": "word/media/image1.png"
+        }
+      ],
+      "question_ids": [
+        "physics-thermal-20261230-workbook-3-1",
+        "physics-thermal-20261230-workbook-3-2",
+        "physics-thermal-20261230-workbook-3-3"
+      ],
+      "visual_readback": "Plateaus 2–5 and 9–15 min; states match mark scheme.",
+      "status": "readback_pass"
+    }
+  ],
+  "asset_count": 11,
+  "exact_source_matches": 11,
+  "direct_question_count": 19,
+  "context_question_count": 10,
+  "limitations": "Contact sheet visual readback only; no app rendering, drawing engine or automated plot grading tested. Original images unchanged. Context dependencies must be displayed in app."
+}

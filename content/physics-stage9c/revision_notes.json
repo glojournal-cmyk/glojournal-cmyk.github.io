@@ -1,0 +1,92 @@
+[
+  {
+    "unit": 1,
+    "topic": "Heat, temperature and internal energy",
+    "must_memorise": "Temperature measures average particle kinetic energy. Internal energy is the total kinetic and potential energy of all particles. Heating is energy transfer caused by a temperature difference; heat is not a stored quantity. A larger sample of the same substance in the same state and at the same temperature has more internal energy.",
+    "worked_example": "Sample A has 4 particles with kinetic energies 2, 4, 6, 8 arbitrary units. Total = 20; mean = 5. Sample B has 2 particles with energies 7 and 9: total = 16; mean = 8. B is hotter, although A has greater total kinetic energy."
+  },
+  {
+    "unit": 2,
+    "topic": "Changes of state and particle energy",
+    "must_memorise": "During heating within one state, average kinetic energy increases. During melting or boiling of a pure substance at constant pressure, temperature remains constant: energy increases particle potential energy by overcoming attractions. Freezing and condensation release energy; potential energy decreases while average kinetic energy remains constant during the change.",
+    "worked_example": "Ice at 0°C absorbs energy as it melts. Its temperature stays at 0°C until all ice has melted (normal atmospheric pressure)."
+  },
+  {
+    "unit": 3,
+    "topic": "Heating and cooling curves",
+    "must_memorise": "Sloping sections represent temperature change. Flat sections represent changes of state for a pure substance at constant pressure. With constant net heating power, a longer plateau means more energy is needed for that change.",
+    "worked_example": "On the illustrative heating curve, an unknown pure substance melts at 20°C and boils at 80°C. The diagram is illustrative, not water."
+  },
+  {
+    "unit": 4,
+    "topic": "Specific heat capacity: foundations",
+    "must_memorise": "Specific heat capacity (c) is the energy needed to raise the temperature of 1 kg of a substance by 1°C without changing state. E = mcΔT. E in J, m in kg, c in J/(kg °C), ΔT in °C. ΔT is the size of the temperature change for energy transferred.",
+    "worked_example": "Heat 0.25 kg of water from 20°C to 60°C: E = 0.25 × 4200 × 40 = 42 000 J = 42 kJ."
+  },
+  {
+    "unit": 5,
+    "topic": "Specific heat capacity: rearranging",
+    "must_memorise": "Rearrange E = mcΔT to find c = E/(mΔT), m = E/(cΔT), or ΔT = E/(mc). Convert g to kg and kJ to J before substitution.",
+    "worked_example": "A 0.5 kg block gains 9 kJ and warms by 20°C. c = 9000/(0.5 × 20) = 900 J/(kg °C)."
+  },
+  {
+    "unit": 6,
+    "topic": "Specific latent heat",
+    "must_memorise": "Specific latent heat is energy transferred per kilogram during a change of state at constant temperature. Fusion: solid ↔ liquid. Vaporisation: liquid ↔ gas. E = mL, with L in J/kg. Energy is absorbed during melting/vaporisation and released during freezing/condensation.",
+    "worked_example": "Melting 0.2 kg of ice with L = 334 000 J/kg requires 66 800 J."
+  },
+  {
+    "unit": 7,
+    "topic": "Multi-stage calculations",
+    "must_memorise": "Divide the process into stages. Use SHC for temperature changes and SLH for state changes. Add the energies. Ice and water have different SHCs. Unless stated otherwise, assume normal atmospheric pressure and no energy losses.",
+    "worked_example": "0.1 kg ice at −10°C to water at 20°C: 0.1×2030×10 + 0.1×334000 + 0.1×4200×20 = 43 830 J."
+  },
+  {
+    "unit": 8,
+    "topic": "Energy conservation and mixing",
+    "must_memorise": "Energy cannot be created or destroyed, only transferred. In an insulated mixture with negligible container heat capacity, energy lost by warmer material equals energy gained by colder material. Check whether a change of state finishes before assuming further warming.",
+    "worked_example": "0.2 kg water cools by 20°C: energy released = 0.2×4200×20 = 16 800 J. This can melt 16800/334000 ≈ 0.0503 kg ice already at 0°C."
+  },
+  {
+    "unit": 9,
+    "topic": "Evaporation and boiling",
+    "must_memorise": "Evaporation occurs at the surface of a liquid at temperatures up to and including its boiling point. Faster particles can overcome attractions and escape. Remaining particles have lower average kinetic energy, so the liquid cools unless energy is supplied. Boiling occurs throughout a liquid at its boiling point for the given pressure; vapour bubbles form.",
+    "worked_example": "Sweat evaporates from skin. Energy is transferred from the body to the water, helping cool the body."
+  },
+  {
+    "unit": 10,
+    "topic": "Factors affecting evaporation",
+    "must_memorise": "Higher temperature increases the fraction of particles able to escape. Larger exposed surface area allows more particles to escape per second. Airflow removes vapour near the surface, reducing local humidity and increasing net evaporation.",
+    "worked_example": "Spread wet clothes apart to expose more surface; wind removes humid air and sunlight may raise temperature."
+  },
+  {
+    "unit": 11,
+    "topic": "Condensation and steam burns",
+    "must_memorise": "Condensation is gas changing to liquid. Particles transfer energy to surroundings; attractions bring them closer. During condensation at constant temperature, potential energy decreases. Warm air can have a higher saturation water-vapour content than cool air. Condensation releases latent heat to surroundings.",
+    "worked_example": "Water droplets outside a cold glass come from water vapour in surrounding air, not from water leaking through the glass."
+  },
+  {
+    "unit": 12,
+    "topic": "Data interpretation and thermal radiation",
+    "must_memorise": "Energy loss rate in J/s is power in W. Total rate is the sum of all routes. Percentage = part/total × 100. A shiny silver surface is a poor emitter and good reflector of infrared radiation.",
+    "worked_example": "If evaporation accounts for 120 W of a total 300 W, the percentage is 40%."
+  },
+  {
+    "unit": 13,
+    "topic": "Graph skills: freezing investigation",
+    "must_memorise": "Plot time on the horizontal axis and temperature on the vertical axis. Use sensible scales, accurately plotted points and an appropriate line. A freezing plateau indicates a change of state, not that energy transfer stops.",
+    "worked_example": "At a plateau, the substance continues releasing energy while its temperature remains constant."
+  },
+  {
+    "unit": 14,
+    "topic": "Higher challenge: unfamiliar situations",
+    "must_memorise": "Use a stage-by-stage energy budget. Do not assume all supplied energy causes a temperature rise. For experimental comparisons, control mass, starting temperature and relevant environmental conditions.",
+    "worked_example": "If 40 kJ is available to melt ice at 0°C, mass melted = 40000/334000 ≈ 0.120 kg; if more ice is present, the mixture stays at 0°C."
+  },
+  {
+    "unit": 15,
+    "topic": "Higher challenge: energy budgets",
+    "must_memorise": "A constant-power heater supplies energy E = power × time (extension). In ideal conditions, time spent on a stage is proportional to energy required. Use the correct material constants for each stage.",
+    "worked_example": "A 100 W heater supplies 6000 J in 60 s. Real experiments may transfer some energy to surroundings."
+  }
+]

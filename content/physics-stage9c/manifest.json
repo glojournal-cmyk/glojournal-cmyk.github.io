@@ -1,0 +1,26 @@
+{
+  "schema": "staging-v1-not-native",
+  "sources": [
+    {
+      "file": "Physics_Workbook_Revision_Stage2.docx",
+      "sha256": "8230c5f2f269fd8db749254b4a45e442149f88a6165e75b3d09de8e621a18ad6"
+    },
+    {
+      "file": "Physics_Workbook_Answers_Revision_Stage1.docx",
+      "sha256": "7ab4ed43215127a33cdd18f7311715aa660eb6cbffcc77b1f26bd6b5582ea86d"
+    },
+    {
+      "file": "Physics_Mock_Print.docx",
+      "sha256": "494bdf75a5e7160b3e8bcde68e3d0066d0dffae0ed0ab451c478b8f9712c2e15"
+    },
+    {
+      "file": "Physics_Mock_Mark_Scheme_Print.docx",
+      "sha256": "a55f206306c4088bd108f7477625ac1d4290c698a61b319f8edd85762aea7460"
+    }
+  ],
+  "questions": 153,
+  "marks": 470,
+  "assets": 11,
+  "revision_units": 15,
+  "deployment": false
+}

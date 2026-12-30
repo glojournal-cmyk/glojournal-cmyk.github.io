@@ -4,6 +4,7 @@ import {HISTORICAL_FRENCH_RECOVERY_APPROVED,HISTORICAL_QUICK_RULES_EXTRA} from '
 import {HISTORICAL_BIOLOGY_ALCOHOL_RECOVERY_APPROVED} from './historical-biology-alcohol-recovery-approved-20261213.js';
 import {year8SupplyGroups} from './year8-question-supply-manifest-20261111.js';
 import {holds} from './academic-review-holds.js';
+export {physicsWorkbookDailySupply} from './physics-stage9c.js';
 // Source lists retain their individual use permissions. The Daily capacity
 // manifest is never sufficient evidence of taught or approved Recovery scope.
 export {V3_ACADEMIC_WHITELIST,year8SupplyGroups};

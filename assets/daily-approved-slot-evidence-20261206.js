@@ -4,6 +4,7 @@ const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
 // Only the caller's trusted approved topic may supply questions.
 import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=a129202612300001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
+import {validPhysicsResponse} from './physics-stage9c.js';
 const valid=x=>typeof x==='string'&&x.length>0;
 const base=x=>String(x||'').split('@')[0];
 const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
@@ -161,15 +162,22 @@ export async function submitApprovedDailySlot({entry,slots,target,day,taskId,que
  const session=approvedDailySlotSession({entry,slots,target,day,taskId,mode,questions,journal});
  const q=session.items[0];
  if(!session.eligible||!q||q.slotId!==slotId||!(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation'].includes(q.format)||((entry?.scienceStandardB===true||q._reviewedScienceDaily===true)&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value))))return fail('not-next-approved-slot');
- if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&!q.options?.includes(answer)))return fail('invalid-answer');
+ if(typeof answer!=='string'||!answer.trim()||(q.format==='mc_single'&&!q.options?.includes(answer))||
+    !validPhysicsResponse(q,answer))return fail('invalid-answer');
  if(typeof now!=='string'||!Number.isFinite(Date.parse(now)))return fail('invalid-answer-time');
  const dateParts=Object.fromEntries(londonFormatter.formatToParts(new Date(now)).map(x=>[x.type,x.value]));
  if([dateParts.year,dateParts.month,dateParts.day].join('-')!==day)return fail('answer-date-changed');
  let mark;try{mark=markQuestion(q,answer,entry.subject,{})}catch{return fail('marking-failed')}
  if(typeof mark?.ok!=='boolean')return fail('invalid-mark');
- const proposed={at:now,day,attemptId:['v3-daily-slot',day,taskId,slotId].join(':'),questionId:q.id,slotId,subject:entry.subject,year:Number(entry.year),topicId:q.topicId,mode,format:q.format,dailyTaskId:taskId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:mark.ok};
+ if(q.physicsFields&&(!Number.isInteger(mark.score)||mark.score<0||mark.score>q.stimulus.marks||
+    mark.total!==q.stimulus.marks||mark.ok!==(mark.score===mark.total)))return fail('invalid-mark');
+ const proposed={at:now,day,attemptId:['v3-daily-slot',day,taskId,slotId].join(':'),questionId:q.id,slotId,subject:entry.subject,year:Number(entry.year),topicId:q.topicId,mode,format:q.format,dailyTaskId:taskId,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false,correct:mark.ok,
+  ...(q.physicsFields?{marksEarned:mark.score,marksPossible:mark.total}:{})};
  let saved;try{saved=await saveFirstAnswer(proposed)}catch{return fail('answer-not-durably-saved')}
  if(!saved||['attemptId','day','dailyTaskId','slotId','questionId','subject','year','topicId','mode','format','formal','repair','assisted','hintUsed','scaffolded'].some(k=>saved[k]!==proposed[k])||saved.recoveryFor||typeof saved.correct!=='boolean')return fail('saved-answer-scope-mismatch');
  const next=journal.some(e=>e.attemptId===saved.attemptId)?journal:[...journal,saved];
- return {saved:true,reason:saved.at===proposed.at&&saved.correct===proposed.correct?'marked':'already-marked',entry:saved,journal:next,score:scoreApprovedDailySlots({entry,slots,target,day,taskId,mode,journal:next})};
+ const isFirst=saved.at===proposed.at&&saved.correct===proposed.correct&&
+  saved.marksEarned===proposed.marksEarned&&saved.marksPossible===proposed.marksPossible;
+ return {saved:true,reason:isFirst?'marked':'already-marked',entry:saved,journal:next,
+  score:scoreApprovedDailySlots({entry,slots,target,day,taskId,mode,journal:next})};
 }
