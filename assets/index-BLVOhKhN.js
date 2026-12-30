@@ -6,7 +6,7 @@ import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 import {mixedDailyTask} from './daily-subject-scope-20261230.js';
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
-import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js";
+import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js?runtime=a129202612300001";
 import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=a129202612300001";
 import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=a129202612300001";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";

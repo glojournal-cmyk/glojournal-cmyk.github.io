@@ -68,8 +68,25 @@ function validate(record,input){
   return {eligible:true,record:copy(record)};
  }catch{return fail('invalid-saved-maths-plan')}
 }
+function freshPlanReadiness(input){
+ const {state={},date}=input;
+ const original=proof(input);
+ if(!original.eligible)return original;
+ if(original.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
+ if(original.originalSubmitted===10||original.originalSubmitted-original.originalCorrect>1)
+  return {...original,eligible:false,reason:'original-first-attempt-cannot-pass'};
+ if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date&&e.dailyTaskId==='maths-daily'))return fail('existing-recovery-requires-saved-plan');
+ return original;
+}
+export function mathsRecoveryReadiness(input){
+ const all=read(input.storage);
+ if(!all)return fail('maths-plan-storage-unavailable');
+ if(!Object.hasOwn(all,input.date))return freshPlanReadiness(input);
+ const score=scoreMathsRecovery(input);
+ return score.exhausted?{...score,eligible:false,reason:'original-first-attempt-cannot-pass'}:score;
+}
 export function prepareMathsRecovery(input={}){
- const {state={},date,today,storage,now}=input;
+ const {date,today,storage,now}=input;
  if(!recoveryClock.inWindow(today,date,now)||atDay(now)!==today)return fail('outside-window');
  const all=read(storage);if(!all)return fail('maths-plan-storage-unavailable');
  if(Object.hasOwn(all,date)){
@@ -78,10 +95,7 @@ export function prepareMathsRecovery(input={}){
   catch{return fail('maths-reservation-unavailable')}
   return checked;
  }
- const p=proof(input);if(!p.eligible)return p;
- if(p.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
- if(p.originalSubmitted===10||p.originalSubmitted-p.originalCorrect>1)return fail('original-first-attempt-cannot-pass');
- if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date&&e.dailyTaskId==='maths-daily'))return fail('existing-recovery-requires-saved-plan');
+ const p=freshPlanReadiness(input);if(!p.eligible)return p;
  const record={version:1,date,createdOn:today,createdAt:now,releaseId:releaseForDay(date),assignment:assignment(date),
   originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra:[]};
  const checked=validate(record,input);if(!checked.eligible)return checked;

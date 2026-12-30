@@ -1,6 +1,7 @@
-import { datesFor, london } from './recovery-policy.js';
+import { datesFor, inWindow, london } from './recovery-policy.js';
 import { scholarMetrics } from './scholar-metrics-20261022.js';
-import { dailyHistorySummary } from './daily-history-display-20261030.js';
+import { dailyHistoryRecord, dailyHistorySummary, dailyHistoryTaskComplete } from './daily-history-display-20261030.js?runtime=a129202612300001';
+import { recoveryHomeDate } from './recovery-home-route-20261230.js';
 /* Lux et Labor RPG Home — presentation layer only.
  * Integrates the original App state, never awards credit or edits a daily record.
  * The native Recovery module remains authoritative for dated recovery.
@@ -19,7 +20,7 @@ if (!window.__luxRpgLiveHome) {
     const css = document.createElement('link');
     css.id = 'lux-rpg-live-css';
     css.rel = 'stylesheet';
-    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1';
+    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1&runtime=a129202612300001';
     document.head.append(css);
   }
   const root = document.createElement('div');
@@ -132,21 +133,21 @@ if (!window.__luxRpgLiveHome) {
     try { return JSON.parse(localStorage.getItem('lux-pet-companion-v1') || '{}') || {}; }
     catch { return {}; }
   };
-  const todayStatus = (state, date) => {
-    const row = state.dailyLog?.[date];
-    const summary = dailyHistorySummary(row,date);
-    // A rescued fourteen-row log can be "complete" while some of its ten
-    // actual Daily assignments remain open. Match the canonical set first.
-    if (summary.canonicalOnly) {
-      if (summary.done === summary.total) return 'done';
-      if (summary.done > 0 || state.formalAttemptLog?.some(a => a.day === date || a.recoveryFor === date)) return 'partial';
-      return '';
+  const historyLabels = {done:'Completed', partial:'Partly completed', 'not-started':'Not started', 'no-record':'No record'};
+  let historyCache;
+  function recentHistory(state) {
+    const today=localDay(), {dailyLog, formalAttemptLog}=state;
+    if(historyCache?.today===today&&historyCache.dailyLog===dailyLog&&historyCache.formalAttemptLog===formalAttemptLog) return historyCache.days;
+    const dates=Array.from({length:30},(_,age)=>dayBefore(age));
+    const attempted=new Map(dates.map(date=>[date,new Set()]));
+    for(const answer of formalAttemptLog||[]) {
+      if(answer?.questionId&&typeof answer.correct==='boolean'&&answer.formal!==false&&!answer.repair&&answer.dailyTaskId)
+        attempted.get(answer.recoveryFor||answer.day)?.add(answer.dailyTaskId);
     }
-    if (row?.complete || (row?.total > 0 && row?.done >= row?.total)) return 'done';
-    if (row?.tasks?.some(task => number(task.progress) > 0 || task.done) ||
-        state.formalAttemptLog?.some(a => a.day === date || a.recoveryFor === date)) return 'partial';
-    return '';
-  };
+    const days=dates.map(date=>({date,...dailyHistoryRecord(dailyLog?.[date],date,attempted.get(date))}));
+    historyCache={today,dailyLog,formalAttemptLog,days};
+    return days;
+  }
   const recoveryCount = state => {
     // This is NOT the number of tasks available. Only the native Recovery
     // module calculates eligible tasks, which depend on saved evidence.
@@ -193,7 +194,8 @@ if (!window.__luxRpgLiveHome) {
     back.addEventListener('click',closeGardenModal);
     document.body.append(back);
   }
-  function openNativeRecovery(retryAttempt=false) {
+  const loadRecovery = (retry=false) => import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a129202612300001' + (retry ? '&recoveryRetry=1' : ''));
+  function openNativeRecovery({date, taskId, retry=false}={}) {
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
     gardenModal = 'recovery';
@@ -203,16 +205,21 @@ if (!window.__luxRpgLiveHome) {
     // Recovery was paused during the iPad memory emergency, so a DOM-only
     // poll reported "no tasks" even when the feature had never been loaded.
     // Import on demand: no background Recovery observer on ordinary Home.
-    void import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a129202612300001' + (retryAttempt ? '&recoveryRetry=1' : ''))
+    void loadRecovery(retry)
       .then(module => {
         if (gardenModal !== 'recovery' || !onHome() || !hint.isConnected) return;
-        module.mountRecoveryPanel();
+        module.mountRecoveryPanel(date);
         const panel = document.getElementById('lux-recovery-quests');
         if (!panel) throw Error('Recovery panel did not mount');
         hint.remove();
         panel.hidden = false;
         panel.open = true;
         panel.setAttribute('aria-label','Quest Recovery · choose a date');
+        const item = taskId && [...panel.querySelectorAll('[data-recovery-task]')].find(node => node.dataset.recoveryTask === taskId);
+        const focus = item?.querySelector('button:not(:disabled),a[href]') || panel.querySelector('select');
+        focus?.focus({preventScroll:true});
+        if(item)item.scrollIntoView({block:'nearest'});
+        if(date)void module.refreshReturnedRecovery(date).catch(error=>console.warn('Saved Recovery refresh unavailable',error));
       })
       .catch(error => {
         console.error('Recovery could not be opened',error);
@@ -220,7 +227,7 @@ if (!window.__luxRpgLiveHome) {
           hint.textContent = 'Recovery could not load on this device. Your saved answers have not been cleared. ';
           const retry = make('button',null,'Retry Recovery');
           retry.type = 'button';
-          retry.addEventListener('click',()=>{closeGardenModal();openNativeRecovery(true);},{once:true});
+          retry.addEventListener('click',()=>{closeGardenModal();openNativeRecovery({date,taskId,retry:true});},{once:true});
           hint.append(retry);
         }
       });
@@ -234,19 +241,61 @@ if (!window.__luxRpgLiveHome) {
     record.setAttribute('aria-modal','true');
     record.setAttribute('aria-label','Your past 30 days');
     record.append(make('h2',null,'Your past 30 days'));
-    record.append(make('p','rpg-record-subtitle-live','Daily totals exclude older saved task IDs · all original records are kept'));
     const state = store.getState?.() || {};
     const list = make('div','rpg-record-list-live');
-    for (let age=0;age<30;age++) {
-      const date=dayBefore(age), entry=state.dailyLog?.[date], status=todayStatus(state,date);
-      const row=make('div','rpg-record-row-live ' + (status || 'unopened'));
-      row.append(make('strong',null,date));
-      const summary=dailyHistorySummary(entry,date);
-      const total=summary.total,done=summary.done;
-      const label=status==='done'?'Completed':status==='partial'?'Partly completed':'Not opened';
-      const extra=summary.extraSavedRecords>0?' · +'+summary.extraSavedRecords+' older records kept':
-        summary.includesOldTasks?' · includes older records':'';
-      row.append(make('span',null,label + (total>0?' · ' + done + '/' + total:'') + extra));
+    for (const day of recentHistory(state)) {
+      const {date,status,total,done,tasks,archived}=day;
+      const row=make('details','rpg-record-date-live');
+      const toggle=make('summary','rpg-record-row-live '+status);
+      const time=make('time',null,date);time.dateTime=date;
+      toggle.append(time,make('span',null,historyLabels[status]+(total>0?' · '+done+'/'+total:'')));
+      row.append(toggle);
+      const taskList=make('ul','rpg-record-tasks-live');
+      const unfinished=new Map();
+      function appendTasks(parent, items, offerRecovery) {
+        for(const task of items) {
+          const complete=dailyHistoryTaskComplete(task);
+          const item=make('li','rpg-record-task-live');
+          item.append(make('strong',null,task.title||task.id));
+          const progress=Number(task.target)>0?' · '+number(task.progress)+'/'+number(task.target):'';
+          item.append(make('span',null,(complete?'Completed':task.supplyBlocked?'Assignment on hold':'Unfinished')+progress));
+          if(offerRecovery&&!complete&&!task.supplyBlocked)unfinished.set(task.id,item);
+          parent.append(item);
+        }
+      }
+      if(tasks.length){appendTasks(taskList,tasks,true);row.append(taskList);}
+      else row.append(make('p','rpg-record-note-live','No individual assignments were saved for this date.'));
+      if(archived.length){
+        const old=make('details','rpg-record-archive-live');
+        const oldTasks=make('ul','rpg-record-tasks-live');
+        appendTasks(oldTasks,archived,false);
+        old.append(make('summary',null,'Older saved tasks ('+archived.length+')'),oldTasks);row.append(old);
+      }
+      if(unfinished.size){
+        const note=make('p','rpg-record-note-live');note.setAttribute('role','status');row.append(note);
+        let check=0;
+        row.addEventListener('toggle',async()=>{
+          const current=++check;
+          if(!row.open)return;
+          row.querySelectorAll('.rpg-record-recover-live').forEach(button=>button.remove());
+          const today=london(Date.now());
+          if(date>=today){note.textContent='Recovery opens for missed dates.';return;}
+          if(!inWindow(today,date)){note.textContent='Recovery is closed for this date.';return;}
+          note.textContent='Checking Recovery availability…';
+          try{
+            const recovery=await loadRecovery();
+            if(current!==check||!row.isConnected)return;
+            const eligible=recovery.recoveryTaskIdsForDate(store.getState(),date);
+            for(const [taskId,item] of unfinished){
+              if(!eligible.has(taskId))continue;
+              const button=make('button','rpg-record-recover-live','Open Recovery');button.type='button';
+              button.setAttribute('aria-label','Open Recovery for '+item.firstChild.textContent+' on '+date);
+              button.addEventListener('click',()=>openNativeRecovery({date,taskId}));item.append(button);
+            }
+            note.textContent=eligible.size?'Recovery is available for the tasks marked above.':'No saved task is currently eligible for Recovery.';
+          }catch{if(current===check)note.textContent='Recovery availability could not be checked. Reopen this date to retry.';}
+        });
+      }
       list.append(row);
     }
     record.append(list);
@@ -372,7 +421,7 @@ if (!window.__luxRpgLiveHome) {
     const symbol = make('span','rpg-orb-face'); const pic = document.createElement('img');pic.alt='';pic.src=asset;symbol.append(pic);
     symbol.append(make('b','rpg-orb-badge',label));btn.append(symbol,make('span',null,title));parent.append(btn);
   }
-  function render(state) {
+  function render(state, historyDays) {
     const progress = modelFor(state);
     const scene = selectedRewardScene(state, rewardScenes);
     // Use the same equipped reward as Scholar and Garden, never a hardcoded scene.
@@ -548,7 +597,9 @@ if (!window.__luxRpgLiveHome) {
     const timeline=make('div','rpg-days-timeline-live');
     timeline.append(make('span','rpg-timeline-label-live','Last 30 days'));
     const dots=make('span','rpg-dots-live');
-    for(let age=29;age>=0;age--){const dot=make('i',todayStatus(state,dayBefore(age)));dot.title=dayBefore(age);dots.append(dot);}
+    for(const {date,status} of [...historyDays].reverse()){
+      const dot=make('i',status);dot.title=date+' · '+historyLabels[status];dots.append(dot);
+    }
     timeline.append(dots);
     const orbs=make('div','rpg-orbs-live');
     // Avoid displaying an invented 0/4 or borrowing an old week's score.
@@ -589,6 +640,7 @@ if (!window.__luxRpgLiveHome) {
     if (gardenModal || recoveryPress || recoveryTouch) return; // Preserve an open dialog or a real Recovery gesture.
     if (originalVisible) return;
     const state = store.getState?.() || {};
+    const historyDays=recentHistory(state);
     const pet = petState();
     const progressView = modelFor(state);
     const signature = JSON.stringify({
@@ -603,13 +655,14 @@ if (!window.__luxRpgLiveHome) {
       // Avoid repainting the entire Home, including the Continue button, for
       // unrelated in-progress answer/log writes. Official task totals, XP,
       // daily history and recovery state still trigger a visual refresh.
-      today: state.today,
+      today: state.today, record:historyDays.map(day=>day.status),
       // Today's progress is already represented by visibleQuests.
       petSpecies: pet.species,
       petLevels: pet.petLevels, petStage: pet.highestStage,
       greetingMessage, greetingCount
     });
-    if (root.isConnected && signature === lastRenderSignature &&
+    const returnDate=recoveryHomeDate(location.search);
+    if (!returnDate && root.isConnected && signature === lastRenderSignature &&
         document.documentElement.classList.contains('lux-rpg-live-active')) {
       const img=root.querySelector('img.rpg-scholar-live');
       if(img?.complete && img.naturalWidth>0) img.style.visibility='visible';
@@ -624,13 +677,19 @@ if (!window.__luxRpgLiveHome) {
       return;
     }
     const previousTop=oldPanel?.scrollTop||0;
-    render(state);
+    render(state,historyDays);
     const nextPanel=root.querySelector('.rpg-quests-live');
     if(nextPanel)nextPanel.scrollTop=previousTop;
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
     document.documentElement.classList.add('lux-rpg-live-active');
     root.classList.remove('show-native');
+    if(returnDate){
+      const url=new URL(location.href);
+      url.searchParams.delete('recoveryDate');
+      history.replaceState(history.state,'',url);
+      openNativeRecovery({date:returnDate});
+    }
   }
   function schedule(){
     if (scheduled) return;

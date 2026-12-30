@@ -2,7 +2,7 @@
 // fail-closed native MathML converter; diagrams are local PNG assets with fixed dimensions.
 import {wordPaperQuestions} from '/assets/math-study/y9-word-papers-bank-20261205.js';
 import {mathsRichTextHTML} from '/assets/math-study/math-v31-native-mathml.js';
-export function installWordPaperDaily(ids,{recovery=false}={}){
+export function installWordPaperDaily(ids,{recovery=false,slotIds=ids}={}){
  const byId=new Map(wordPaperQuestions.map(q=>[q.id,q]));
  const panel=document.getElementById('questions');
  const cards=document.createDocumentFragment();
@@ -10,6 +10,7 @@ export function installWordPaperDaily(ids,{recovery=false}={}){
   const q=byId.get(id);
   if(!q)throw Error('The question bank has changed. Reload before answering.');
   const card=document.createElement('article');card.hidden=true;card.dataset.question=q.id;card.dataset.source=q.sourceId;card.dataset.topic=q.topic;card.dataset.correct=q.key;
+  if(recovery)card.dataset.recoverySlot=slotIds[i];
   const stemId='word-paper-stem-'+i;card.setAttribute('aria-labelledby',stemId);
   const category=document.createElement('p');category.className='practice-category';category.textContent=q.paper+' · '+q.category;
   const h=document.createElement('h2');h.id=stemId;h.innerHTML=mathsRichTextHTML(q.stem);
@@ -27,6 +28,8 @@ export function installWordPaperDaily(ids,{recovery=false}={}){
  }
  // New Recovery plans retain ten original questions; historical plans may retain five extra slots.
  const validCount=recovery?[10,15].includes(ids.length):ids.length===10;
- if(!validCount||cards.childElementCount!==ids.length||new Set(ids).size!==ids.length)throw Error('Today’s question set could not be loaded.');
+ if(!validCount||cards.childElementCount!==ids.length||slotIds.length!==ids.length||
+   new Set(recovery?slotIds:ids).size!==ids.length||new Set(ids.slice(0,10)).size!==10)
+   throw Error('Today’s question set could not be loaded.');
  panel.replaceChildren(cards);
 }

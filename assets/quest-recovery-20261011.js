@@ -12,7 +12,7 @@ import { C as store, Ut as todayKey, st as getTopicCatalog } from "/assets/index
 import {buildYear8DailyV2} from './year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=a129202612300001';
 import {v3RecoveryPending,canRecover,recoveryCorrectCount,eligibleRecoveryTasks,prepareUnopenedRecovery,recordRecoveryAnswer,matchesAssignedPracticeEvidence,reconcileRecoveredTaskHistory} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {mergeDailyHistory,mergeDailyRecordRow,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
-import {readMarkedAnswers} from "./durable-study-evidence-20261018.js?runtime=a129202612300001";
+import {mergeMarkedEvidence,readMarkedAnswers,readMathsMarkedAnswers} from "./durable-study-evidence-20261018.js?runtime=a129202612300001";
 import {applyRecoveryReceipts} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {readAllBackups,reclaimVerifiedDuplicateBackups} from "./backup-vault-20261011.js?runtime=a129202612300001";
 import {preparePinnedV3Recovery,extendPinnedV3Recovery,V3_PINNED_RECOVERY_KEY} from './daily-v3-pinned-recovery-ledger-20261206.js?runtime=a129202612300001';
@@ -27,7 +27,7 @@ import {addFrenchReassessment,reassessmentQuestions} from './v3-french-separate-
 const loadReassessmentMarker=async()=>(await import('./quiz-session-y8fix-20260920.js?runtime=a129202612300001')).markPinnedRecoveryQuestion;
 const offerFrenchReassessment=(item,date,task,load)=>addFrenchReassessment(item,{date,task,getState:()=>store.getState(),today:todayKey,load,loadMarker:loadReassessmentMarker,withLock:withV3RecoveryWriteLock,storage:localStorage});
 
-import {prepareMathsRecovery,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=a129202612300001';
+import {prepareMathsRecovery,mathsRecoveryReadiness,scoreMathsRecovery,mathsRecoveryHref,reconcileMathsRecoveryHistory,MATHS_RECOVERY_KEY} from './math-study/higher-recovery-20261206.js?runtime=a129202612300001';
 const recoveryHoldMessage=reason=>({
  'insufficient-five-extra-items':'Approved questions can be repeated. This topic has no approved question left to repeat.',
  'insufficient-approved-concepts':'No unreserved approved questions for this assignment. Progress is kept. Recheck availability or ask a parent about outage relief.',
@@ -49,6 +49,13 @@ import {mixedDailyTask} from './daily-subject-scope-20261230.js';
 const vocabTask=task=>task?.dailyV3===true&&(task.vocabSplit===true||usesLanguageVocabulary(task))&&['french-vocab','latin-vocab'].includes(task.id);
 const pinnedTask=task=>task?.dailyV3===true&&(mixedDailyTask(task)||task.id==='languages-standard'||
  (['y8-standard-b','weakness-review','due-review'].includes(task.id)&&Number(task.assignedYear)===9));
+const hasV3Route=task=>pinnedTask(task)||vocabTask(task)||dynamicRecoveryTask(task)||mathsTask(task);
+function mathsHold(state,date,today){
+ const result=mathsRecoveryReadiness({state,date,today,storage:localStorage});
+ if(result.reason!=='original-first-attempt-cannot-pass')return '';
+ return (result.submitted??result.originalSubmitted)+'/10 first answers saved · '+(result.correct??result.originalCorrect)+
+  ' correct. The saved first answers cannot reach the 9/10 pass mark.';
+}
 const DAY_MS=86400000;
 const fallbackFor=(state,date)=>date>='2026-10-19'?buildYear8DailyV2({...state,today:date,daily:[]},getTopicCatalog,{}):null;
 const dateAt=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*DAY_MS).toISOString().slice(0,10);
@@ -69,6 +76,17 @@ function recoveryRows(state){
   }
  }
  return out;
+}
+export function recoveryTaskIdsForDate(state,date){
+ const today=todayKey();
+ if(!recoveryClock.datesFor(today).includes(date)||!recoveryClock.inWindow(today,date))return new Set();
+ const tasks=state.dailyLog?.[date]?.tasks||[];
+ if(v3RecoveryPending(state.dailyLog,date))return new Set(tasks.filter(t=>
+   t.dailyV3===true&&hasV3Route(t)&&!t.done&&!t.supplyBlocked&&(!mathsTask(t)||!mathsHold(state,date,today))).map(t=>t.id));
+ return new Set([
+   ...eligibleRecoveryTasks(state,date,today).filter(t=>!t.done&&!['french-vocab','latin-vocab'].includes(t.id)).map(t=>t.id),
+   ...recoveryRows(state).filter(r=>r.date===date&&!r.done).map(r=>r.subject+'-vocab')
+ ]);
 }
 // Legacy completed vocabulary is projected once by normalizeState.
 // V3 requires the actual dated plan and first answers, never a legacy flag.
@@ -329,7 +347,7 @@ async function restoreArchivedDailyRecord(){
  })().finally(()=>{archiveCheckPromise=null});
  return archiveCheckPromise;
 }
-function mount(){
+function mount(requestedDate){
  // The router can return Home without loading a fresh HTML document.
  // The recovery module now loads on practice and game entry routes as well.
  if(location.pathname!=="/"&&location.pathname!=="/index.html")return;
@@ -372,20 +390,27 @@ function mount(){
 
  const state=store.getState(),today=todayKey(),rows=recoveryRows(state);
  const dates=recoveryClock.datesFor(today);
+ const previous=host.querySelector('select')?.value;
+ const selectedDate=requestedDate||previous;
+ const unavailableDate=selectedDate&&!dates.includes(selectedDate)?selectedDate:null;
  const byDate=Object.fromEntries(dates.map(date=>[date,eligibleRecoveryTasks(state,date,today)]));
  const v3Rows=Object.fromEntries(dates.map(date=>[date,(state.dailyLog?.[date]?.tasks||[]).filter(t=>t.dailyV3===true)]));
  let pinnedStorageSignature='';
  try{pinnedStorageSignature=(localStorage.getItem(V3_PINNED_RECOVERY_KEY)||'')+'|'+(localStorage.getItem(V3_PRACTICE_RECOVERY_KEY)||'')}catch{}
- const signature=JSON.stringify([dates,dates.map(recoveryClock.relief),rows,byDate,v3Rows,pinnedStorageSignature,state.formalAttemptLog?.length||0]);
- if(host.dataset.signature===signature)return;
+ const signature=JSON.stringify([dates,unavailableDate,dates.map(recoveryClock.relief),rows,byDate,v3Rows,pinnedStorageSignature,state.formalAttemptLog?.length||0]);
+ if(host.dataset.signature===signature){
+   if(requestedDate&&previous!==requestedDate){
+     const select=host.querySelector('select');
+     select.value=requestedDate;
+     select.dispatchEvent(new Event('change'));
+   }
+   return;
+ }
  const hadRendered=host.dataset.recoveryRendered==="1";
  const keptOpen=host.open;
- const previous=host.querySelector('select')?.value;
  host.dataset.signature=signature;
  host.replaceChildren();
- const unfinished=dates.filter(d=>recoveryClock.relief(d)?.action!=="exempt").reduce((sum,date)=>sum+(v3Rows[date].length?
- v3Rows[date].filter(t=>(pinnedTask(t)||vocabTask(t)||dynamicRecoveryTask(t)||mathsTask(t))&&!t.done&&!t.supplyBlocked).length:
- byDate[date].filter(t=>!t.done).length||rows.filter(r=>r.date===date&&!r.done).length),0);
+ const unfinished=dates.reduce((sum,date)=>sum+recoveryTaskIdsForDate(state,date).size,0);
  // A completed answer must NOT collapse or hide Recovery on return Home.
  // Respect a user's deliberate open/closed choice across rerenders.
  host.open=hadRendered?keptOpen:unfinished>0;
@@ -410,8 +435,9 @@ function mount(){
  host.append(reviewButton,reviewStatus);
  const label=document.createElement('label');label.textContent='Missed date ';label.htmlFor='lux-recovery-date';
  const select=document.createElement('select');select.id='lux-recovery-date';
+ if(unavailableDate){const option=document.createElement('option');option.value=unavailableDate;option.textContent=unavailableDate;select.append(option)}
  for(const date of dates){const option=document.createElement('option');option.value=date;option.textContent=date;select.append(option)}
- if(dates.includes(previous))select.value=previous;
+ if(selectedDate)select.value=selectedDate;
  label.append(select);host.append(label);
  const list=document.createElement('div');host.append(list);
  function taskLink(task,date){
@@ -463,6 +489,11 @@ function mount(){
  function showDate(){
    list.replaceChildren();const date=select.value;
    if(!date)return;
+   if(!dates.includes(date)){
+     const notice=document.createElement('p');notice.setAttribute('role','status');
+     notice.textContent='Recovery is unavailable for '+date+'. You can view saved work in Past 30 Days.';
+     list.append(notice);return;
+   }
    recoveryClock.attachRelief(list,date);
    if(recoveryClock.relief(date)?.action==='exempt'){
      const notice=document.createElement('p');
@@ -511,12 +542,14 @@ function mount(){
        note.textContent='V3 replacement plan · prepared on '+existing.replacementCreatedOn+' for '+date+'. Not an original personalised assignment. Only eligible verified work can earn credit.';
      }
      for(const task of v3Rows[date]){
-       const item=document.createElement('div');item.className='lux-recovery-item';
+       const item=document.createElement('div');item.className='lux-recovery-item';item.dataset.recoveryTask=task.id;
        const name=document.createElement('strong');name.textContent=task.title||task.id;item.append(name);
        const status=document.createElement('span');item.append(status);
        if(task.done===true){
          status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
        }else if(recoveryClock.relief(date)?.action==='exempt'){status.textContent='Exempt · no academic credit';}else if(mathsTask(task)&&task.supplyBlocked!==true){
+         const hold=mathsHold(state,date,today);
+         if(hold){status.textContent=hold;list.append(item);continue;}
          status.textContent='Finish the original 10 first answers (9 correct to pass).'+(recoveryClock.extras(date)?' Then submit five separate practice questions.':'');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue Maths Recovery';
          start.addEventListener('click',async()=>{
@@ -529,7 +562,7 @@ function mount(){
              publishRecovery(store,current,{formalAttemptLog:journal,dailyLog:history});
              if(history?.[date]?.tasks?.find(t=>t.id===task.id)?.v3RecoveryCompleted===true){host.dataset.signature='';mount();return}
              const prepared=await retryV3VocabPlanWrite(()=>prepareMathsRecovery({state:store.getState(),date,today:todayKey(),storage:localStorage,now:new Date().toISOString()}),withV3RecoveryWriteLock,()=>reclaimVerifiedDuplicateBackups());
-             if(!prepared.eligible){status.textContent='Maths Recovery: '+recoveryHoldMessage(prepared.reason);start.disabled=false;return}
+             if(!prepared.eligible){status.textContent=mathsHold(store.getState(),date,todayKey())||'Maths Recovery: '+recoveryHoldMessage(prepared.reason);start.disabled=false;return}
              location.assign(mathsRecoveryHref(date));
            }catch{status.textContent='Could not verify the original Maths assignment. Your saved progress is retained.';start.disabled=false}
          });item.append(start);
@@ -719,7 +752,7 @@ function mount(){
      }
      for(const task of byDate[date]){
        if(task.id==='french-vocab'||task.id==='latin-vocab')continue;
-       const item=document.createElement('div');item.className='lux-recovery-item';
+       const item=document.createElement('div');item.className='lux-recovery-item';item.dataset.recoveryTask=task.id;
        const name=document.createElement('strong');name.textContent=task.title;item.append(name);
        const proof=state.recoveryTaskByDay?.[date]?.[task.id];
        const current=recoveryCorrectCount(proof?.items);
@@ -748,7 +781,7 @@ function mount(){
    }
    const selected=rows.filter(r=>r.date===date);
    for(const row of selected){
-     const item=document.createElement('div');item.className='lux-recovery-item';
+     const item=document.createElement('div');item.className='lux-recovery-item';item.dataset.recoveryTask=row.subject+'-vocab';
      const name=document.createElement('strong');name.textContent=(row.subject==='french'?'French':'Latin')+' Vocab';item.append(name);
      const status=document.createElement('span');
      status.textContent=row.done?'Recovered ✓ · credited to '+date:row.current+' / '+row.target+' correct recovery answers';item.append(status);
@@ -862,9 +895,19 @@ function mount(){
  }).catch(()=>{if(journalStatus.isConnected)
    journalStatus.textContent='Independent answer journal could not be read.';});
 }
-export function mountRecoveryPanel(){return window[Symbol.for("lux.rc1.mountRecovery")]()}
+export function mountRecoveryPanel(date){return window[Symbol.for("lux.rc1.mountRecovery")](date)}
+export async function refreshReturnedRecovery(date){
+ const task=store.getState().dailyLog?.[date]?.tasks?.find(mathsTask);
+ if(!task||task.done===true)return;
+ const archived=await readMathsMarkedAnswers(date,{recovery:true});
+ const live=store.getState(),journal=mergeMarkedEvidence(live.formalAttemptLog,archived);
+ const history=reconcileMathsRecoveryHistory({state:{...live,formalAttemptLog:journal},today:todayKey(),storage:localStorage});
+ // A standalone Maths player can save its last mark before Home sees it.
+ // Publish only the verified completion through the existing progress path.
+ if(history!==live.dailyLog)publishRecovery(store,live,{formalAttemptLog:journal,dailyLog:history});
+}
 if(!window[Symbol.for("lux.rc1.mountRecovery")]){
-window[Symbol.for("lux.rc1.mountRecovery")]=()=>{mount();return !!document.getElementById("lux-recovery-quests")};
+window[Symbol.for("lux.rc1.mountRecovery")]=date=>{mount(date);return !!document.getElementById("lux-recovery-quests")};
 const style=document.createElement("style");style.textContent=`
 #lux-recovery-quests{margin:14px 0;padding:15px;border:1px solid #d4c7ac;border-radius:16px;background:#fffaf0;color:#193449}
 #lux-recovery-quests[hidden]{display:none}

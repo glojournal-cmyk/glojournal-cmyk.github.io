@@ -3,6 +3,14 @@
 import {backupDailyPlanReady} from './full-progress-backup-guard-20261023.js';
 const isRecord=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""))?String(s):"";
+export function assertPlainBackupEnvelope(backup) {
+  if(backup?.format==="lux-scholar-emergency-rescue-v1")
+    throw Error("This is an emergency RAW rescue capture. Keep the original file for assisted recovery. For normal import, choose the portable JSON from Save progress & backup.");
+  if(backup?.format==="gloria-encrypted-v1")
+    throw Error("This is an encrypted Cloud Backup. Open it with the encrypted restore tool.");
+  if(backup?.app!=="lux-scholar-garden"||!isRecord(backup.state)||!Array.isArray(backup.state.daily))
+    throw Error("This is not a valid Scholar Garden progress backup.");
+}
 export function latestStudyEvidence(state={}) {
   let days=[];
   for(const key of ["studyDays","activityDays"]) {
@@ -21,8 +29,8 @@ export function latestStudyEvidence(state={}) {
   return days.sort().at(-1)||"";
 }
 export function assessImport(backup,current={}) {
-  if(backup?.app!=="lux-scholar-garden"||!isRecord(backup.state)||
-     !Number.isFinite(Number(backup.state.xp))||!Array.isArray(backup.state.daily))
+  assertPlainBackupEnvelope(backup);
+  if(!Number.isFinite(Number(backup.state.xp)))
     throw Error("Not a valid Scholar Garden progress backup.");
   const source=backup.state;
   const legacy=!backupDailyPlanReady(source) || !isRecord(source.dailyLog) ||

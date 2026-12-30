@@ -12,7 +12,10 @@
   const pathIsPractice = () => /^\/study\/[^/]+\/practise\/?$/.test(location.pathname);
   // New design is the default for both free Practice and assigned Daily tasks.
   // Keep the proven classic interface available only by explicit rollback.
-  const disabled = () => new URLSearchParams(location.search).get('dailyUxPreview') === '0';
+  const disabled = () => {
+    const params=new URLSearchParams(location.search);
+    return (params.get('v3recovery')==='1' && params.has('recover')) || params.get('dailyUxPreview')==='0';
+  };
   // Older saved Daily links sometimes URL-encode the value as \"1\".
   const isAssignedDaily = () => /^(1|true)$/.test(String(new URLSearchParams(location.search).get('daily') || '').replace(/^[\"']|[\"']$/g, ''));
   // Hand-drawn gold line icons based on the approved seven-item rail.

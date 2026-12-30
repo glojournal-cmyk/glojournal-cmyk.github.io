@@ -6,32 +6,40 @@ export const CORE_DAILY_TASK_IDS = Object.freeze([
 const ARCHIVED_OLD_DAILY_IDS = new Set([
   'study-session','year8-long-review','tend-garden','play-game'
 ]);
-const nonnegative = value => Math.max(0, Number(value) || 0);
-const completed = task => task?.done === true ||
-  (Number(task?.target) > 0 && nonnegative(task.progress) >= Number(task.target));
+const nonnegative = value => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+export const dailyHistoryTaskComplete = task => task?.supplyBlocked !== true && (task?.done === true ||
+  (task?.id !== 'maths-daily' && Number(task?.target) > 0 && nonnegative(task.progress) >= Number(task.target)));
 
 // The iPad 26/28 October emergency backups preserve four older Daily IDs in
 // addition to the 10 active assignments. Retain all 14 for export/recovery;
 // only the presentation of a complete, unambiguous canonical set uses 10.
-export function dailyHistorySummary(row, date) {
-  const tasks = Array.isArray(row?.tasks) ? row.tasks.filter(task => task && typeof task.id === 'string' && task.id) : [];
-  const savedTotal = nonnegative(row?.total) || tasks.length;
-  const savedDone = nonnegative(row?.done);
+function datedAssignments(row, date) {
+  const tasks = Array.isArray(row?.tasks) ? row.tasks.filter(task => typeof task?.id === 'string' && task.id &&
+    (task.dailyV3 !== true || !task.planDate || task.planDate === date)) : [];
   const coreIds = new Set(CORE_DAILY_TASK_IDS);
   const extra = tasks.filter(task => !coreIds.has(task.id));
-  const plain = {total:savedTotal,done:savedDone,extraSavedRecords:0,canonicalOnly:false,
-    includesOldTasks:tasks.length > 10 && extra.some(task => ARCHIVED_OLD_DAILY_IDS.has(task.id))};
-  if (date < '2026-10-24' || (tasks.length <= 10 && savedTotal <= 10)) return plain;
   const core = tasks.filter(task => coreIds.has(task.id));
-  // Only strip the FOUR documented archived task identities. A legitimate
-  // Mastery top-up or any unknown extra must remain visible for investigation.
-  if (core.length !== 10 || new Set(core.map(task => task.id)).size !== 10 ||
-      extra.some(task => !ARCHIVED_OLD_DAILY_IDS.has(task.id))) return plain;
+  const canonicalOnly = date >= '2026-10-24' && extra.length > 0 && tasks.every(task => task.dailyV3 !== true) &&
+    core.length === 10 && new Set(core.map(task => task.id)).size === 10 &&
+    extra.every(task => ARCHIVED_OLD_DAILY_IDS.has(task.id));
+  return {tasks:canonicalOnly ? core : tasks, archived:canonicalOnly ? extra : [],
+    canonicalOnly, includesOldTasks:!canonicalOnly && tasks.length > 10 && extra.some(task => ARCHIVED_OLD_DAILY_IDS.has(task.id))};
+}
+
+export function dailyHistorySummary(row, date) {
+  const {tasks, archived, canonicalOnly, includesOldTasks} = datedAssignments(row, date);
+  // Some older records have a saved aggregate and no individual assignment rows.
+  const total = tasks.length || (!row?.tasks?.length ? nonnegative(row?.total) : 0);
+  const done = tasks.length ? tasks.filter(dailyHistoryTaskComplete).length : Math.min(total, nonnegative(row?.done));
+  return {total, done, extraSavedRecords:archived.length, canonicalOnly, includesOldTasks};
+}
+
+export function dailyHistoryRecord(row, date, attemptedTasks) {
+  const {tasks, archived} = datedAssignments(row, date);
+  const summary = dailyHistorySummary(row, date);
+  const started = summary.done > 0 || tasks.some(task => nonnegative(task.progress) > 0 || attemptedTasks?.has(task.id));
   return {
-    total:10,
-    done:core.filter(completed).length,
-    extraSavedRecords:extra.length,
-    canonicalOnly:true,
-    includesOldTasks:false
+    ...summary, tasks, archived,
+    status:!summary.total ? 'no-record' : summary.done === summary.total ? 'done' : started ? 'partial' : 'not-started'
   };
 }
