@@ -12,7 +12,7 @@
     if (!/^\/study\/?$/.test(location.pathname)) return;
     if (loading || window.__luxStudyRpgIntegrated) return;
     loading = true;
-    import('/assets/study-rpg-integrated-20261019.js?v=20261026-bio-year9-urgent1&uxfix=20261022-priority-ux1&runtime=a135202612300001')
+    import('/assets/study-rpg-integrated-20261019.js?v=20261026-bio-year9-urgent1&uxfix=20261022-priority-ux1&runtime=a136202612300001')
       .catch(error => {
         loading = false;
         console.warn('Study classroom unavailable; native Study remains usable', error);
