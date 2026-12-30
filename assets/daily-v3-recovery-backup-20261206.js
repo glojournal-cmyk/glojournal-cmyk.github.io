@@ -41,9 +41,9 @@ function validMap(k,map){
   if(id!==(maths?r.date:r.date+'|'+(vocab?r.subject:r.taskId))||
     (vocab&&!['latin','french'].includes(r.subject))||(!maths&&!vocab&&!taskIds.has(r.taskId)))throw Error('Invalid Recovery record identity: '+id);
   const items=itemsFor(k,r);
-  if(!Array.isArray(items)||!items.length||items.length>10000||!validItemIdentities(items,maths))
+  if(!Array.isArray(items)||(!maths&&!items.length)||items.length>10000||!validItemIdentities(items,maths))
     throw Error('Invalid Recovery item identities: '+id);
-  if(maths&&(!Array.isArray(r.assignment)||r.assignment.length!==10||items.length!==5))throw Error('Invalid Maths Recovery assignment: '+id);
+  if(maths&&(!Array.isArray(r.assignment)||r.assignment.length!==10||![0,5].includes(items.length)))throw Error('Invalid Maths Recovery assignment: '+id);
  }
  return map;
 }

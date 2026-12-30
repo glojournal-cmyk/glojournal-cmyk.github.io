@@ -32,7 +32,8 @@ export function approve(day,action,at=Date.now()){
  return r
 }
 export const expiry=day=>relief(day)?.until??opens(day)+HOURS*hour
-export const extras=day=>relief(day)?.action==='extend'?0:5
+// Historical plans may contain extra slots. They are optional Study practice.
+export const extras=()=>0
 export const lastDay=day=>london(expiry(day)-1)
 export function inWindow(today,date,instant){
  if(!Number.isFinite(opens(date))||!Number.isFinite(opens(today)))return false
@@ -64,7 +65,7 @@ export function attachRelief(host,date){
  input.setAttribute('aria-label','Original outage date');box.append(input)
  const r=relief(date),info=document.createElement('p')
  box.append(info)
- if(r)info.textContent=(r.action==='exempt'?'Unfinished tasks exempt · no academic credit.':'Recovery extended · no extra practice required.')+' Approved '+new Date(r.at).toISOString()
+ if(r)info.textContent=(r.action==='exempt'?'Unfinished tasks exempt · no academic credit.':'Recovery extended.')+' Approved '+new Date(r.at).toISOString()
  for(const action of ['extend','exempt']){
  const b=document.createElement('button');b.type='button';b.textContent=action==='extend'?'Extend by outage relief':'Exempt unfinished work'
  b.onclick=async()=>{

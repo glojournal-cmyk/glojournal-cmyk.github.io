@@ -279,9 +279,9 @@
       decoded(raw);
       if(main()!==raw)return historyError();
     }
-    if(!rescue&&root.indexedDB){
-      try{await migrate()}catch(e){console.warn("History archival deferred; existing saved state retained",e)}
-    }
+    // Hydration is required for H1 reads. Archival is optional maintenance
+    // and should never delay access to the already verified logical state.
+    schedule();
   }
   // RAW rescue: read the physical primary/safety and both IDB stores without
   // creating an archive or migrating history. This also works when hydration

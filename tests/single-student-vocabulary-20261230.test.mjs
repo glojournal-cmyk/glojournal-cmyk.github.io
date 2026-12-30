@@ -80,7 +80,7 @@ for(const subject of ['french','latin']){
     assert.equal(prepared.eligible,true,prepared.reason);
     assert.equal(prepared.record.originalCorrect,29);
     assert.equal(prepared.record.items.filter(q=>q.purpose==='missing-credit').length,1);
-    assert.equal(prepared.record.items.filter(q=>q.purpose==='extra-practice').length,5);
+    assert.equal(prepared.record.items.filter(q=>q.purpose==='extra-practice').length,0);
     const search='?'+vocabRecoveryHref(day,subject).split('?')[1];
     const receipts=new Map(),store={getState:()=>state,setState:patch=>Object.assign(state,patch)};
     let timestamp=Date.parse(now);
@@ -93,7 +93,6 @@ for(const subject of ['french','latin']){
         mergeEvidence:(journal,evidence)=>[...journal,...evidence]});
     };
     assert.equal((await submit(false)).correct,false);
-    for(let index=0;index<5;index++)assert.equal((await submit(true)).correct,true);
     assert.equal(scoreV3VocabRecovery(input).progress,29);
     const extended=extendV3VocabRecovery({...input,now:new Date(++timestamp).toISOString()});
     assert.equal(extended.eligible,true,extended.reason);

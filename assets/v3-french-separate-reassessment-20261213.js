@@ -81,7 +81,7 @@ export function addFrenchReassessment(item,{date,task,getState,today,load,loadMa
   const sc=scope(),state=reassessmentState({scope:sc,rows,storage,mark});
   const note=document.createElement('p');note.textContent='New assessment only. Original '+task.progress+'/'+task.target+' remains unchanged. No historical Recovery credit, Daily credit or rewards.';body.append(note);
   if(!state.ok){body.append(document.createTextNode('Reassessment unavailable: '+state.reason));open.disabled=false;return}
-  const stats=document.createElement('p');stats.textContent=state.correct+'/'+sc.target+' correct · '+state.submitted+'/'+(sc.target+recoveryClock.extras(date))+' submitted'+(recoveryClock.extras(date)?' · '+state.extraSubmitted+'/5 extra':' · Extra practice waived');body.append(stats);
+  const stats=document.createElement('p');stats.textContent=state.correct+'/'+sc.target+' correct · '+state.submitted+'/'+(sc.target+recoveryClock.extras(date))+' submitted'+(recoveryClock.extras(date)?' · '+state.extraSubmitted+'/5 extra':'');body.append(stats);
   if(state.finished){const p=document.createElement('p');p.textContent=state.passed?'Separate reassessment passed. Original record unchanged.':'Separate reassessment finished; not all core questions correct. Original record unchanged.';body.append(p);open.disabled=false;return}
   const row=rows[state.submitted],q=row.question,p=document.createElement('p');p.textContent=q.prompt;p.style.whiteSpace='pre-wrap';body.append(p);
   const status=document.createElement('p');status.setAttribute('role','status');

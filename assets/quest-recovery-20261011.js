@@ -478,7 +478,7 @@ function mount(){
      if(!existing){
        const gate=unopenedV3ReplacementStatus({state,date,today});
        if(gate.eligible){
-         note.textContent='No saved V3 assignment. Prepare an explicitly labelled replacement for this missed date (11 tasks, 175 original targets'+(recoveryClock.extras(date)?', plus 5 extra practice questions per eligible task':' · extra practice waived')+'). Previously saved work is never replaced.';
+         note.textContent='No saved V3 assignment. Prepare an explicitly labelled replacement for this missed date (11 tasks, 175 original targets'+(recoveryClock.extras(date)?', plus 5 extra practice questions per eligible task':'')+'). Previously saved work is never replaced.';
          const status=document.createElement('p');status.setAttribute('role','status');
          const create=document.createElement('button');create.type='button';create.textContent='Prepare V3 replacement Recovery';
          create.addEventListener('click',async()=>{
@@ -517,7 +517,7 @@ function mount(){
        if(task.done===true){
          status.textContent=task.v3RecoveryCompleted===true?'Completed ✓ · credited to '+date:'Completed on original date';
        }else if(recoveryClock.relief(date)?.action==='exempt'){status.textContent='Exempt · no academic credit';}else if(mathsTask(task)&&task.supplyBlocked!==true){
-         status.textContent='Finish the original 10 first answers (9 correct to pass).'+(recoveryClock.extras(date)?' Then submit five separate practice questions.':' Extra practice waived.');
+         status.textContent='Finish the original 10 first answers (9 correct to pass).'+(recoveryClock.extras(date)?' Then submit five separate practice questions.':'');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue Maths Recovery';
          start.addEventListener('click',async()=>{
            if(start.disabled)return;start.disabled=true;
@@ -536,7 +536,7 @@ function mount(){
        }else if(vocabTask(task)&&task.supplyBlocked!==true){
          const subject=task.id.slice(0,-6);
          const languageOnly=usesLanguageVocabulary(task);
-         status.textContent=Number(task.progress||0)+'/30 original correct'+(languageOnly?'':' · separate 20+10 quotas')+(recoveryClock.extras(date)?' · Five extra practice questions':' · Extras waived');
+         status.textContent=Number(task.progress||0)+'/30 original correct'+(languageOnly?'':' · separate 20+10 quotas')+(recoveryClock.extras(date)?' · Five extra practice questions':'');
          const start=document.createElement('button');start.type='button';start.textContent='Prepare or continue '+subject+' vocabulary Recovery';
          start.addEventListener('click',async()=>{
            if(start.disabled)return;
@@ -595,7 +595,7 @@ function mount(){
            const current=store.getState(),input={state:current,date,today:todayKey(),taskId:task.id,storage:localStorage};
            const links=pinnedV3RecoveryLinks(input);
            if(links.eligible){
-             status.textContent='Correct credit '+links.progress+'/'+(links.target||10)+(recoveryClock.extras(date)?' · Extra practice '+links.extraSubmitted+'/5':' · Extra practice waived');
+             status.textContent='Correct credit '+links.progress+'/'+(links.target||10)+(recoveryClock.extras(date)?' · Extra practice '+links.extraSubmitted+'/5':'');
              for(const part of links.sections.filter(p=>p.remaining>0)){
                const a=document.createElement('a');a.href=part.href;a.textContent='Continue '+part.subject+' Recovery ('+part.remaining+' left)';item.append(a);
              }
@@ -685,7 +685,7 @@ function mount(){
              }
              return;
            }
-           status.textContent=preview.remainingCredit+' missing correct answers'+(recoveryClock.extras(date)?' + 5 extra practice questions':' · extra practice waived');
+           status.textContent=preview.remainingCredit+' missing correct answers'+(recoveryClock.extras(date)?' + 5 extra practice questions':'');
            const start=document.createElement('button');start.type='button';start.textContent='Prepare fixed Recovery';
            start.addEventListener('click',async()=>{
              if(start.disabled)return;start.disabled=true;

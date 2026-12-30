@@ -107,7 +107,7 @@ html .lux-practice-view.pinned-recovery-readable :is(button,a){background:#e9c48
 html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!important}
 `}),...children]});
  const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
-  links.eligible?h('p',{children:(vocab&&links.older!==undefined?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(vocab?30:links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':' · Extra practice waived')}):null]});
+  links.eligible?h('p',{children:(vocab&&links.older!==undefined?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(vocab?30:links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':'')}):null]});
  const reviewNotice=pendingReviews.length?h('p',{role:'status',children:pendingReviews.length+' answer(s) saved for review. Marks are pending.'}):null;
  const reviewExport=pendingReviews.length?h('button',{type:'button',onClick:()=>downloadRecoveryReview(pendingReviews),children:'Download answers for adult review'}):null;
  const supports=q=>supportsRecovery(q,state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId));
@@ -140,7 +140,8 @@ html .lux-practice-view.pinned-recovery-readable button:disabled{opacity:.75!imp
   feedback.feedback?.model?h('p',{children:'Correct answer: '+feedback.feedback.model}):null,
   feedback.complete?h('p',{children:'Recovery completed · credited to '+date}):null,
   h('button',{type:'button',className:'btn-primary',style:{touchAction:'manipulation'},onClick:continueReview,children:feedback.complete?'View result':'Continue'}),home]);
- if(historical?.v3RecoveryCompleted===true)return card([header,h('p',{role:'status',children:'Recovery completed · credited to '+date}),home]);
+ if(historical?.v3RecoveryCompleted===true)return card([header,h('p',{role:'status',children:'Recovery completed · credited to '+date}),
+  h('a',{href:'/study/'+subject+'/practise',children:'Optional Study practice'}),home]);
  if(error&&!bank)return card([header,h('p',{role:'status',children:error}),h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading questions'}),home]);
  if(!bank)return card([header,h('p',{role:'status',children:'Restoring the fixed Recovery assignment…'}),home]);
  if(!q)return card([header,reviewNotice,reviewExport,h('p',{role:'status',children:session?.finished?(session.pendingReviewCount?'Section submitted. Review is pending.':links.exhausted?'Section finished. More approved recovery work is required.':'Section finished. Continue any remaining section.'):'Recovery unavailable: '+(session?.reason||'assignment missing')}),

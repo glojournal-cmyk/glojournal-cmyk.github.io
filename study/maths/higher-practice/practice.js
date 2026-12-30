@@ -329,7 +329,7 @@ async function openMathsRecovery(date){
   };
   document.title='Maths Recovery · Scholar’s Garden';
   document.querySelector('h1').textContent='Year 9 Maths Recovery';
-  document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct.'+(recoveryExtras(date)?' Then submit five separate practice questions.':' Extra practice waived.');
+  document.getElementById('intro').textContent='Missed date: '+date+' · Original first answers stay fixed. Finish the ten original questions with at least nine correct.'+(recoveryExtras(date)?' Then submit five separate practice questions.':' Additional practice is available in Maths Study.');
   const switcher=document.getElementById('switch-mode');switcher.href='/';switcher.textContent='Back to Recovery';
   document.querySelector('label[for="jump"]').hidden=true;
   document.getElementById('jump').hidden=true;document.getElementById('prev').hidden=true;
@@ -363,7 +363,7 @@ async function openMathsRecovery(date){
     const score=scoreMathsRecovery(input());
     if(!score.eligible)throw Error('Maths Recovery unavailable: '+score.reason);
     const q=score.remainingItems[0];
-    progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct'+(recoveryExtras(date)?' · '+score.extraSubmitted+'/5 extra practice':' · Extra practice waived');
+    progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct'+(recoveryExtras(date)?' · '+score.extraSubmitted+'/5 extra practice':'');
     if(!q){panel.hidden=true;progress.textContent+=' · Original first-answer target not met.';return}
     active=all.get(q.questionId);active.hidden=false;
     active.querySelector('.practice-category').textContent=q.purpose==='extra'?'Extra practice · no Daily credit':'Original unanswered question';

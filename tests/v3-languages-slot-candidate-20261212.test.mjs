@@ -112,17 +112,17 @@ test('language Recovery preserves repeated original Latin credit separately from
  assert.equal(prepared.eligible,true,prepared.reason);
  assert.equal(prepared.record.originalCorrect,7);
  assert.deepEqual(prepared.record.allocation.parts.map(p=>[p.subject,p.originalCorrect,p.remainingCredit]),[['latin',5,0],['french',2,3]]);
- assert.equal(prepared.record.allocation.items.length,8);
+ assert.equal(prepared.record.allocation.items.length,3);
  const links=pinnedV3RecoveryLinks(input);assert.equal(links.eligible,true,links.reason);
  for(const part of links.sections){
   const questions=JSON.parse(fs.readFileSync('content/topics/'+part.topicId+'.json','utf8')).questions;
   const session=pinnedV3RecoverySession({...input,subject:part.subject,search:part.href.split('?')[1],questions});
-  assert.equal(session.eligible,true,session.reason);
+  assert.equal(session.eligible,part.remaining>0,session.reason);
  }
  const recovered=prepared.record.allocation.items.map(q=>mark(q,{day:today,at:today+'T11:00:00Z',recoveryFor:day,attemptId:['v3-pinned-recovery',day,taskId,q.slotId].join(':')}));
  const withMarks={...state,formalAttemptLog:[...original,...recovered]};
  const score=scorePinnedV3Recovery({...input,state:withMarks});assert.equal(score.complete,true,score.reason);
- assert.equal(score.progress,10);assert.equal(score.extraSubmitted,5);
+ assert.equal(score.progress,10);assert.equal(score.extraSubmitted,0);
  const firstFrench=prepared.record.allocation.items.findIndex(q=>q.purpose==='missing-credit'&&q.subject==='french');
  for(const bad of [{subject:'latin'},{mode:'mastery'},{assisted:true},{slotId:'forged'}]){
   const marks=recovered.map((q,i)=>i===firstFrench?{...q,...bad}:q);

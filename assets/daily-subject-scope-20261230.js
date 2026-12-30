@@ -4,11 +4,15 @@ import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlo
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
 import {loadReviewedScienceDailyQuestions} from './science-standard-b-runtime-20261206.js?runtime=a128202612280001';
 import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a128202612280001';
+import {MASTERY_DAILY_SUPPLEMENT} from './daily-mastery-published-supply-20261230.js';
+import {holds} from './academic-review-holds.js';
 
 const modes={
   'languages-standard':'standard','y8-standard-a':'standard','y8-standard-b':'standard',
-  'weakness-review':'weak','due-review':'due','year9-light':'quick'
+  'weakness-review':'weak','due-review':'due','year9-light':'quick',
+  'y8-mastery-a':'mastery','y8-mastery-b':'mastery'
 };
+const isMastery=id=>modes[id]==='mastery';
 const sources=[...approvedPracticeRecoveryTopics,...RELEASED_SCIENCE_STANDARD_B]
   .filter(entry=>entry.academicQA==='approved'&&!entry.recognitionOnly&&!entry.originalReceiptOnly);
 const entries=new Map();
@@ -41,8 +45,13 @@ export function mixedRecoveryScope(task,day){
 export function partIncludesQuestion(part,question){
   return question.subject===part.subject&&question.year===part.year&&(!part.topicId||question.topicId===part.topicId);
 }
-export function subjectDailyEntry(subject,year){
-  return entries.get(subject+'|'+Number(year));
+export function subjectDailyEntry(subject,year,mode){
+  const entry=entries.get(subject+'|'+Number(year));
+  if(mode!=='daily-mastery'||Number(year)!==8||!entry)return entry;
+  const existing=new Set(entry.concepts.flatMap(group=>group.ids));
+  const extra=MASTERY_DAILY_SUPPLEMENT.filter(row=>row.subject===subject).flatMap(row=>row.concepts
+    .filter(([,id])=>!existing.has(id)&&!holds[id]).map(([conceptId,id])=>({conceptId,topicId:row.topicId,ids:[id]})));
+  return {...entry,concepts:[...entry.concepts,...extra]};
 }
 function scopeHref(subject,year,taskId){
   return '/study/'+subject+'/practise?daily=1&locked=1&year='+year+
@@ -53,20 +62,22 @@ export function issueMixedDailyTask(state,task,day,reservations){
      task.progress>0||mixedDailyTask(task)||task.planDate!==day)return task;
   if(historyForDay(state.formalAttemptLog,day).some(e=>e?.dailyTaskId===task.id&&!e.recoveryFor))return task;
   const languages=task.id==='languages-standard';
+  const mastery=isMastery(task.id);
+  if(mastery&&(!task.assignedSubject||![15,20].includes(task.target)))return task;
   const selectedYear=['y8-standard-b','year9-light'].includes(task.id)?9:Number(task.assignedYear)||8;
-  const scope=subjectDailyEntry(task.assignedSubject,selectedYear)||(!task.assignedSubject&&
+  const scope=subjectDailyEntry(task.assignedSubject,selectedYear,mastery?'daily-mastery':null)||(!task.assignedSubject&&
     [...entries.values()].find(entry=>entry.year===selectedYear&&entry.concepts.length>=task.target));
   const parts=languages?['latin','french'].map(subject=>({entry:subjectDailyEntry(subject,8),target:5})):
     [{entry:scope,target:task.target}];
   if(parts.some(({entry})=>!entry))return task;
   const sections=parts.map(({entry,target})=>({subject:entry.subject,year:entry.year,target,
-    slots:buildApprovedDailySlots({entry,state,target,mode:modes[task.id],
+    slots:buildApprovedDailySlots({entry,state,target,mode:modes[task.id],distinct:mastery,
       reservedIds:reservations?.ids,reservedConcepts:reservations?.concepts})}));
   if(sections.some(section=>!section.slots))return task;
   const [first]=sections;
   const title=languages?'Languages Standard · Latin 5 + French 5':
     ({'y8-standard-a':'Standard A','y8-standard-b':'Standard B','weakness-review':'Weakness Review',
-      'due-review':'Due Review','year9-light':'Year 9 Light'})[task.id];
+      'due-review':'Due Review','year9-light':'Year 9 Light','y8-mastery-a':'Mastery A','y8-mastery-b':'Mastery B'})[task.id];
   const {approvedSlotVersion,approvedReviewSlotVersion,approvedLanguageSlotVersion,approvedSlots,
     approvedQuestionIds,approvedConceptByQuestion,languageSplit,scienceStandardB,scienceReleaseId,
     assignedTopic,assignedLabel,...base}=task;
@@ -87,10 +98,12 @@ export function resolveMixedDailyTask(task,day,subject){
   if(task.href!==scopeHref(parts[0].subject,parts[0].year,task.id))return null;
   const part=parts.find(part=>part.subject===subject);
   if(!part)return null;
-  const entry=subjectDailyEntry(part.subject,part.year);
+  const mode=isMastery(task.id)?'daily-mastery':modes[task.id];
+  const entry=subjectDailyEntry(part.subject,part.year,mode);
   if(!validateApprovedDailySlots({entry,slots:part.slots,target:part.target}))return null;
+  if(isMastery(task.id)&&new Set(part.slots.map(slot=>slot.family)).size!==part.target)return null;
   return {entry,slots:part.slots,target:part.target,day,taskId:task.id,
-    href:scopeHref(part.subject,part.year,task.id),mode:modes[task.id]};
+    href:scopeHref(part.subject,part.year,task.id),mode};
 }
 export function mixedDailyEvidence(state,task,day){
   const journal=historyForDay(state.formalAttemptLog,day);

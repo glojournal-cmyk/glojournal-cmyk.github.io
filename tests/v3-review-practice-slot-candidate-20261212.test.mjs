@@ -94,7 +94,7 @@ test('shared player route opens exact saved Year 9 review, persists first mark w
 import {preparePinnedV3Recovery,scorePinnedV3Recovery,reconcilePinnedV3RecoveryHistory} from '../assets/daily-v3-pinned-recovery-ledger-20261206.js';
 import {pinnedV3RecoveryLinks} from '../assets/daily-v3-pinned-recovery-route-20261206.js';
 const mockStorage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v))}};
-test('review Recovery preserves six legitimate repetitions of one concept and completes only remaining four plus five extras',()=>{
+test('review Recovery preserves six legitimate repetitions of one concept and completes only remaining four',()=>{
  const t=make('due-review').task;
  assert.equal(new Set(t.approvedSlots.map(q=>q.questionId)).size,1);
  const original=t.approvedSlots.slice(0,6).map(q=>mark(t,q));
@@ -104,13 +104,13 @@ test('review Recovery preserves six legitimate repetitions of one concept and co
  const prepared=preparePinnedV3Recovery(input);
  assert.equal(prepared.eligible,true,prepared.reason);
  assert.equal(prepared.record.originalCorrect,6);
- assert.equal(prepared.record.allocation.items.length,9);
+ assert.equal(prepared.record.allocation.items.length,4);
  assert.equal(pinnedV3RecoveryLinks(input).eligible,true);
  const marks=prepared.record.allocation.items.map(q=>({...base,day:today,at:today+'T11:00:00Z',dailyTaskId:t.id,mode:'due',recoveryFor:day,questionId:q.questionId,slotId:q.slotId,attemptId:['v3-pinned-recovery',day,t.id,q.slotId].join(':'),correct:true}));
  const after={...state,formalAttemptLog:[...original,...marks]};
  const score=scorePinnedV3Recovery({...input,state:after});
  assert.equal(score.complete,true,score.reason);
- assert.equal(score.progress,10);assert.equal(score.extraSubmitted,5);
+ assert.equal(score.progress,10);assert.equal(score.extraSubmitted,0);
  const history=reconcilePinnedV3RecoveryHistory({state:after,today,storage});
  assert.equal(history[day].tasks[0].done,true);assert.equal(state.dailyLog[day].tasks[0].progress,6);
  assert.equal(after.xp,900);assert.equal(after.mp,20);

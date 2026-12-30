@@ -86,7 +86,7 @@ test('shared player routes only exact saved candidate tasks, durably marks one p
 });
 
 import {prepareV3PracticeRecovery,scoreV3PracticeRecovery,reconcileV3PracticeRecoveryHistory} from '../assets/daily-v3-practice-recovery-ledger-20261206.js';
-test('versioned Standard A partial credit counts repeated slots, binds original assignment and finishes only with five extras',()=>{
+test('versioned Standard A partial credit counts repeated slots, binds original assignment and finishes with its original remainder',()=>{
  const prepared=prepare({state,task,day,reservations});assert.equal(prepared.eligible,true);
  const assigned=prepared.task;
  const original=assigned.approvedSlots.slice(0,7).map(q=>({questionId:q.questionId,slotId:q.slotId,day,at:day+'T12:00:00Z',attemptId:'v3-daily-slot:'+day+':'+task.id+':'+q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,mode:'standard',dailyTaskId:task.id,formal:true,repair:false,correct:true}));
@@ -95,14 +95,14 @@ test('versioned Standard A partial credit counts repeated slots, binds original 
  const input={state:historical,date,today,taskId:task.id,storage};
  const rec=prepareV3PracticeRecovery({...input,now:today+'T09:00:00Z'});
  assert.equal(rec.eligible,true,rec.reason);assert.equal(rec.record.allocation.originalCorrect,7);
- assert.equal(rec.record.allocation.items.length,8);assert.equal(rec.record.allocation.originalConcepts.length,5);
+ assert.equal(rec.record.allocation.items.length,3);assert.equal(rec.record.allocation.originalConcepts.length,5);
  const marks=rec.record.allocation.items.map(q=>({questionId:q.questionId,slotId:q.slotId,day:today,at:today+'T10:00:00Z',attemptId:'v3-pinned-recovery:'+date+':'+task.id+':'+q.slotId,subject:q.subject,year:q.year,topicId:q.topicId,mode:'standard',dailyTaskId:task.id,recoveryFor:date,formal:true,repair:false,correct:true}));
  const scoreAt=n=>scoreV3PracticeRecovery({...input,state:{...historical,formalAttemptLog:[...original,...marks.slice(0,n)]}});
- assert.equal(scoreAt(3).progress,10);assert.equal(scoreAt(7).complete,false);assert.equal(scoreAt(8).complete,true);
+ assert.equal(scoreAt(3).progress,10);assert.equal(scoreAt(2).complete,false);assert.equal(scoreAt(3).complete,true);
  const finalState={...historical,formalAttemptLog:[...original,...marks]};
  const final=reconcileV3PracticeRecoveryHistory({state:finalState,today,storage});
  assert.equal(final[date].tasks[0].progress,10);assert.equal(final[date].tasks[0].done,true);
- assert.equal(final[date].tasks[0].v3RecoveryExtraSubmitted,5);
+ assert.equal(final[date].tasks[0].v3RecoveryExtraSubmitted,0);
  assert.equal(finalState.xp,42);assert.equal(finalState.mp,21);
 });
 

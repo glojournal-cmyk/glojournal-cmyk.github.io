@@ -35,11 +35,12 @@ function issue(id,subject,year,target){
 for(const [id,subject,year,target] of [
   ['y8-standard-a','french',8,10],['y8-standard-b','biology',9,10],
   ['weakness-review','latin',8,10],['due-review','chemistry',9,10],['year9-light','french',9,15],
-  ['languages-standard',undefined,undefined,10]
+  ['languages-standard',undefined,undefined,10],['y8-mastery-a','biology',8,20],['y8-mastery-b','chemistry',8,20]
 ]){
   test(id+' retains each pinned topic, isolated marking and progress on reopen',async()=>{
     const {state,task}=issue(id,subject,year,target);
     const initialRecord=structuredClone(state.dailyLog);
+    state.topicStats={example:{masteryV2:{stage:'check2'}}};
     for(const part of task.mixedDailySections){
       const subject=part.subject;
       const questions=await load(state,task,subject);
@@ -71,15 +72,20 @@ for(const [id,subject,year,target] of [
     assert.equal(state.formalAttemptLog.filter(e=>e.correct===false).length,task.mixedDailySections.length);
     assert.equal(mixedDailyEvidence(structuredClone(state),state.daily[0],day).completed,true);
     assert.equal(initialRecord[day].tasks[0].progress,0);
+    assert.deepEqual(state.topicStats,{example:{masteryV2:{stage:'check2'}}});
   });
 }
 
-test('cross-topic Recovery keeps the original score, window, extra practice and wrong first answer',async()=>{
-  const {state,task}=issue('year9-light','french',9,15);
-  const route=resolveMixedDailyTask(task,day,'french');
-  const questions=await load(state,task,'french');
-  const initial=await submitApprovedDailySlot({...route,questions,slotId:route.slots[0].slotId,answer:'test',
+for(const [id,subject,year,target] of [['year9-light','french',9,15],['y8-mastery-a','biology',8,20]]){
+test(id+' Recovery keeps the original score, window and wrong first answer',async()=>{
+  const {state,task}=issue(id,subject,year,target);
+  const route=resolveMixedDailyTask(task,day,subject);
+  const questions=await load(state,task,subject);
+  const firstQuestion=questions.find(q=>q.id===route.slots[0].questionId);
+  const initial=await submitApprovedDailySlot({...route,questions,slotId:route.slots[0].slotId,
+    answer:firstQuestion.format==='mc_single'?firstQuestion.options[0]:'test',
     now:day+'T12:00:00.000Z',markQuestion:()=>({ok:true}),saveFirstAnswer:async receipt=>receipt});
+  assert.equal(initial.saved,true,initial.reason);
   state.formalAttemptLog=initial.journal;
   Object.assign(state,reconcileOrdinaryDailySlotState(state,day,task.id));
   state.today=today;
@@ -89,8 +95,8 @@ test('cross-topic Recovery keeps the original score, window, extra practice and 
   const prepared=preparePinnedV3Recovery({...input,now:today+'T12:00:00.000Z'});
   assert.equal(prepared.eligible,true,prepared.reason);
   assert.equal(prepared.record.originalCorrect,1);
-  assert.equal(prepared.record.allocation.remainingCredit,14);
-  assert.equal(prepared.record.allocation.extraItems,5);
+  assert.equal(prepared.record.allocation.remainingCredit,target-1);
+  assert.equal(prepared.record.allocation.extraItems,0);
   const section=pinnedV3RecoveryLinks(input).sections[0];
   const search=searchFor(section.href);
   assert.equal(new URLSearchParams(search).has('topic'),false);
@@ -113,16 +119,17 @@ test('cross-topic Recovery keeps the original score, window, extra practice and 
     return result;
   };
   assert.equal((await submit(false)).correct,false);
-  for(let count=0;count<18;count++)await submit(true);
-  assert.equal(scorePinnedV3Recovery(input).progress,14);
+  for(let count=0;count<target-2;count++)await submit(true);
+  assert.equal(scorePinnedV3Recovery(input).progress,target-1);
   assert.equal(state.dailyLog[day].tasks[0].progress,1);
   const extension=extendPinnedV3Recovery({...input,now:new Date(++timestamp).toISOString()});
   assert.equal(extension.eligible,true,extension.reason);
   assert.equal((await submit(true)).complete,true);
-  assert.equal(state.dailyLog[day].tasks[0].progress,15);
+  assert.equal(state.dailyLog[day].tasks[0].progress,target);
   assert.equal([...seen.values()][0].correct,false);
   assert.equal(reconcilePinnedV3RecoveryHistory(input),state.dailyLog);
 });
+}
 
 test('untouched blocked tasks can switch; started and completed assignments retain identity',()=>{
   const {task}=issue('y8-standard-a','french',8,10);

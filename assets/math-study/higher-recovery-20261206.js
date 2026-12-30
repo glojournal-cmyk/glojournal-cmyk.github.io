@@ -4,7 +4,6 @@ import * as recoveryClock from '../recovery-policy.js';
 // source questions, grade changes, fresh Daily credits or reward awards.
 import {assignment,releaseForDay,schoolDay} from './higher-daily-20261125.js?v=word-papers-20261206';
 import {evaluateV3MathsRecovery} from '../daily-v3-recovery-evidence-candidate.js?runtime=a128202612280001';
-import {allocateApprovedSlots} from '../approved-repetition-20261206.js?runtime=a128202612280001';
 export const MATHS_RECOVERY_KEY='lux-v3-maths-recovery-plans-v1';
 const fail=reason=>({eligible:false,reason,complete:false});
 const dateAt=(day,n)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -35,7 +34,7 @@ function extraPool(date,today){
  return found;
 }
 function conflictingMathsPlans(record,all){
- const ids=new Set([...record.assignment.map(([id])=>id),...record.extra.map(q=>q.questionId)]);
+ const ids=new Set(record.assignment.map(([id])=>id));
  for(const [d,other] of Object.entries(all)){
   if(d===record.date)continue;
   if(!dayOk(d)||other?.date!==d)throw Error('invalid-maths-reservation');
@@ -43,7 +42,7 @@ function conflictingMathsPlans(record,all){
   if(!Array.isArray(other.assignment)||other.assignment.length!==10||!Array.isArray(other.extra)||![5,recoveryClock.extras(d)].includes(other.extra.length)||
    other.assignment.some(q=>!Array.isArray(q)||typeof q[0]!=='string')||
    other.extra.some(q=>typeof q?.questionId!=='string'))throw Error('invalid-maths-reservation');
-  if([...other.assignment.map(([id])=>id),...other.extra.map(q=>q.questionId)].some(id=>ids.has(id)))return true;
+  if(other.assignment.some(([id])=>ids.has(id)))return true;
  }
  return false;
 }
@@ -57,7 +56,7 @@ function validate(record,input){
    JSON.stringify(record.originalQuestionIds)!==JSON.stringify(original.originalQuestionIds)||
    record.originalCorrect!==original.originalCorrect||
    !Array.isArray(record.extra)||![5,recoveryClock.extras(date)].includes(record.extra.length))return fail('invalid-saved-maths-plan');
-  const pool=extraPool(date,record.createdOn),seen=new Set();
+ const pool=record.extra.length?extraPool(date,record.createdOn):new Map(),seen=new Set();
   for(const q of record.extra){
    const slot=q?.slotId||q?.questionId;
    const fromPool=pool.get(q?.questionId);
@@ -83,24 +82,8 @@ export function prepareMathsRecovery(input={}){
  if(p.blockedQuestionIds.length)return fail('original-question-reserved-on-another-date');
  if(p.originalSubmitted===10||p.originalSubmitted-p.originalCorrect>1)return fail('original-first-attempt-cannot-pass');
  if((state.formalAttemptLog||[]).some(e=>e?.recoveryFor===date&&e.dailyTaskId==='maths-daily'))return fail('existing-recovery-requires-saved-plan');
- const used=new Set((state.formalAttemptLog||[]).filter(e=>e?.subject==='maths'&&e.day>=date&&e.day<=today).map(e=>e.questionId));
- for(const plan of Object.values(all)){
-  if(!dayOk(plan?.date)||!recoveryClock.intersects(plan.date,date))continue;
-  for(const q of plan.extra||[])used.add(q.questionId);
- }
- const fresh=[...extraPool(date,today).values()].filter(q=>!used.has(q.questionId));
- let extra=fresh.slice(0,recoveryClock.extras(date));
- if(extra.length<recoveryClock.extras(date)){
-  const candidates=[
-   ...[...extraPool(date,today).values()].map(q=>({...q,attempts:used.has(q.questionId)?1000:0})),
-   ...assignment(date).map(([questionId,key])=>({questionId,key,sourceDate:date,attempts:used.has(questionId)?5000:50}))
-  ];
-  const slots=allocateApprovedSlots(candidates,5);
-  if(!slots)return fail('insufficient-five-released-maths-extras');
-  extra=slots.map(q=>({questionId:q.questionId,key:q.key,sourceDate:q.sourceDate,slotId:q.slotId,repeated:q.repeated,presentation:q.presentation}));
- }
  const record={version:1,date,createdOn:today,createdAt:now,releaseId:releaseForDay(date),assignment:assignment(date),
-  originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra};
+  originalQuestionIds:p.originalQuestionIds,originalCorrect:p.originalCorrect,extra:[]};
  const checked=validate(record,input);if(!checked.eligible)return checked;
  try{if(conflictingMathsPlans(record,all))return fail('conflicting-maths-recovery-reservation')}
  catch{return fail('maths-reservation-unavailable')}

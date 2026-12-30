@@ -103,15 +103,18 @@ function planMixedRecovery({state,date,today,taskId},task){
   return stop('existing-recovery-requires-saved-plan');
  const parts=mixedRecoveryScope(task,date).map((part,index)=>{
   const originalCorrect=proof.sections[index].correct;
-  return {subject:part.subject,year:part.year,target:part.target,originalCorrect,remainingCredit:part.target-originalCorrect};
+  return {subject:part.subject,year:part.year,target:part.target,originalCorrect,remainingCredit:part.target-originalCorrect,
+   ...(part.mode==='daily-mastery'?{mode:part.mode,creditedFamilies:proof.sections[index].creditedFamilies}: {})};
  });
  if(!parts.length)return stop('unavailable-assignment');
  const reserved=new Set((state.daily||[]).flatMap(t=>t.mixedDailySections?.flatMap(p=>p.slots.map(q=>q.questionId))||[]));
  const items=[];
  const take=(part,purpose)=>{
-  const entry=subjectDailyEntry(part.subject,part.year);
+  const entry=subjectDailyEntry(part.subject,part.year,part.mode);
   const previous=items.at(-1);
-  const bank=entry.concepts.flatMap(group=>group.ids.map(questionId=>({questionId,conceptId:group.conceptId,topicId:group.topicId,
+  const covered=new Set(part.creditedFamilies||[]);
+  if(part.creditedFamilies)for(const item of items)covered.add(item.conceptId);
+  const bank=entry.concepts.filter(group=>!covered.has(group.sessionFamily||group.conceptId)).flatMap(group=>group.ids.map(questionId=>({questionId,conceptId:group.conceptId,topicId:group.topicId,
    attempts:Number(reserved.has(questionId))*10+items.filter(q=>q.conceptId===group.conceptId).length*20+
     Number(group.topicId===previous?.topicId)})));
   const q=allocateApprovedSlots(bank,1)?.[0];

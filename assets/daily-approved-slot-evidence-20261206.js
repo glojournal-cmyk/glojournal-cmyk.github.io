@@ -51,6 +51,7 @@ export function buildApprovedDailySlots(input={}){
  const topics=new Set();
  const diverse=mixed(entry)?[...ranked.filter(q=>{if(topics.has(q.topicId))return false;topics.add(q.topicId);return true;}),...ranked]:ranked;
  for(const q of diverse){if(families.has(q.family))continue;families.add(q.family);first.push(q);if(first.length===target)break;}
+ if(input.distinct&&first.length!==target)return null;
  const slots=first.map(q=>({...q,slotId:q.questionId,presentation:1,repeated:false}));
  const uses=new Map(slots.map(q=>[q.questionId,1]));
  const rest=target-slots.length;
@@ -148,7 +149,9 @@ export function scoreApprovedDailySlots({entry,slots,target,day,taskId,mode,jour
  if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
  const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,mode,journal});
  const correct=[...first.values()].filter(Boolean).length;
- return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:new Set(all.filter(q=>first.get(q.slotId)===true).map(q=>q.family)).size};
+ const families=new Set(all.filter(q=>first.get(q.slotId)===true).map(q=>q.family));
+ return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:families.size,
+  ...(mode==='daily-mastery'?{creditedFamilies:[...families].sort()}: {})};
 }
 
 // Submit bridge. The caller must supply a currently trusted topic and persisted

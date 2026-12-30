@@ -13,7 +13,7 @@ const restore=(s,b)=>{for(const [k,v] of stageV3RecoveryPlanRestore(s,b))s.setIt
 test('portable backup round-trip preserves independently marked answers without changing historical marks',()=>{
  assert.equal(FRENCH_REASSESSMENT_KEY,REASSESS_KEY);
  const source=storage(),dest=storage(),original=JSON.stringify(task);
- for(let i=0;i<rows.length;i++)assert.equal(save(source,i).ok,true);
+ for(let i=0;i<scope.target;i++)assert.equal(save(source,i).ok,true);
  const backup=exportV3RecoveryPlans(source);
  restore(dest,JSON.parse(JSON.stringify(backup)));
  const result=reassessmentState({scope,rows,storage:dest,mark});

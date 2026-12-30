@@ -51,7 +51,7 @@ function originalProof(state,date,today,taskId){
  if(mixedDailyTask(task)){
   const proof=mixedDailyEvidence({...state,formalAttemptLog:journal},task,date);
   return {eligible:proof.valid,originalCorrect:proof.correct,originalBySubject:Object.fromEntries(
-   (proof.sections||[]).map((section,index)=>[task.mixedDailySections[index].subject,section.correct]))};
+   (proof.sections||[]).map((section,index)=>[task.mixedDailySections[index].subject,section.correct])),families:proof.sections?.[0]?.creditedFamilies};
  }
  return evaluateV3PinnedRecovery({state:{...state,formalAttemptLog:journal},date,today,taskId,manifest});
 }
@@ -83,7 +83,7 @@ function validateRecord(record,state,date,today,taskId){
  const mixed=mixedDailyTask(task);
  for(const part of parts){
   const pp=p.parts.find(x=>x.subject===part.subject&&x.topicId===part.topicId);
-  const entry=mixed?subjectDailyEntry(part.subject,part.year):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
+  const entry=mixed?subjectDailyEntry(part.subject,part.year,part.mode):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
    t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&t.academicQA==='approved'&&t.taughtVerified===true&&
    (task.scienceStandardB===true?t.releaseId===task.scienceReleaseId:true));
   if(!entry||!pp||pp.target!==part.target)return fail('unapproved-saved-part');
@@ -96,6 +96,7 @@ function validateRecord(record,state,date,today,taskId){
   }
   const correct=mixed||task.approvedLanguageSlotVersion===1?proof.originalBySubject[part.subject]:(task.approvedSlotVersion===1||task.approvedReviewSlotVersion===1)?proof.originalCorrect:pinnedCorrectionRound(scoped,part.concepts,date,taskId).credited.size;
   if(pp.originalCorrect!==correct||pp.remainingCredit!==part.target-correct)return fail('saved-part-credit-mismatch');
+  if(part.mode==='daily-mastery'&&JSON.stringify(pp.creditedFamilies)!==JSON.stringify(proof.families))return fail('saved-mastery-credit-mismatch');
   const items=p.items.filter(q=>partIncludesQuestion(part,q));
   if(initial.filter(q=>partIncludesQuestion(part,q)&&q.purpose==='missing-credit').length!==pp.remainingCredit)return fail('saved-part-quota-mismatch');
   const presentations=new Map();
@@ -185,8 +186,15 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
    first.set(slot,{time,correct:false,independent:false,attemptId:null});
  }
  const parts=plan.parts.map(p=>{
-  const credit=plan.items.filter(q=>q.subject===p.subject&&(!p.topicId||q.topicId===p.topicId)&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true).length;
-  return {...p,recoveryCorrect:Math.min(p.remainingCredit,credit),progress:p.originalCorrect+Math.min(p.remainingCredit,credit)};
+  const correctItems=plan.items.filter(q=>q.subject===p.subject&&(!p.topicId||q.topicId===p.topicId)&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true);
+  const masteryEntry=p.creditedFamilies&&subjectDailyEntry(p.subject,p.year,'daily-mastery');
+  const recoveredFamilies=masteryEntry?[...new Set(correctItems.map(q=>{
+   const group=masteryEntry.concepts.find(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId));
+   return group?.sessionFamily||q.conceptId;
+  }))].filter(family=>!p.creditedFamilies.includes(family)):null;
+  const credit=recoveredFamilies?.length??correctItems.length;
+  return {...p,recoveryCorrect:Math.min(p.remainingCredit,credit),progress:p.originalCorrect+Math.min(p.remainingCredit,credit),
+   ...(recoveredFamilies?{recoveredFamilies}: {})};
  });
  const recoveryCorrect=parts.reduce((n,p)=>n+p.recoveryCorrect,0),progress=record.originalCorrect+recoveryCorrect;
  const extraSubmitted=Math.min(5,plan.items.filter(q=>q.purpose==='extra-practice'&&first.get(slotOf(q))?.independent===true).length);
@@ -253,7 +261,7 @@ export function extendPinnedV3Recovery(input={}){
  for(const e of state.formalAttemptLog||[]){if(e?.formal===true&&!e.repair&&e.day>=date&&e.day<=today&&londonDay(e.at)===e.day&&e.dailyTaskId&&!(e.dailyTaskId===taskId&&(e.recoveryFor===date||(!e.recoveryFor&&e.day===date))))otherIds.add(baseId(e.questionId));}
  for(const part of record.scope){
   const historical=tasksFor(state,date,taskId)[0];
-  const entry=mixed?subjectDailyEntry(part.subject,part.year):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&
+  const entry=mixed?subjectDailyEntry(part.subject,part.year,part.mode):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard).find(t=>t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&
    (historical?.scienceStandardB===true?t.releaseId===historical.scienceReleaseId:true));
   if(!entry)return fail('unapproved-saved-part');
   const byId=new Map(entry.concepts.flatMap(g=>g.ids.map(id=>[id,g.conceptId])));
@@ -262,8 +270,10 @@ export function extendPinnedV3Recovery(input={}){
    if(e?.subject!==part.subject||e.topicId!==part.topicId||e.formal!==true||e.repair===true||e.day<date||e.day>today||londonDay(e.at)!==e.day)continue;
    const c=byId.get(baseId(e.questionId));if(c)used.add(c);
   }
-  const progress=score.parts.find(p=>p.subject===part.subject&&p.topicId===part.topicId).progress;
-  const safeGroups=entry.concepts;
+  const result=score.parts.find(p=>p.subject===part.subject&&p.topicId===part.topicId);
+  const progress=result.progress;
+  const credited=new Set([...(result.creditedFamilies||[]),...(result.recoveredFamilies||[])]);
+  const safeGroups=entry.concepts.filter(group=>!credited.has(group.sessionFamily||group.conceptId));
   pools.push({part,groups:safeGroups,missing:part.target-progress});
  }
  const take=(pool,purpose)=>{
