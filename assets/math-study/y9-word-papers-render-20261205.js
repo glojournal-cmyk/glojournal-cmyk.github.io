@@ -25,6 +25,8 @@ export function installWordPaperDaily(ids,{recovery=false}={}){
   const sol=document.createElement('section');sol.className='solution';sol.hidden=true;const result=document.createElement('p');result.className='result';result.setAttribute('role','status');const title=document.createElement('h3');title.textContent='Worked solution';const list=document.createElement('ol');for(const step of q.steps){const li=document.createElement('li');li.innerHTML=mathsRichTextHTML(step);list.append(li);}sol.append(result,title,list);
   card.append(choices,sol);cards.append(card);
  }
- if(cards.childElementCount!==(recovery?15:10)||new Set(ids).size!==ids.length)throw Error('Today’s question set could not be loaded.');
+ // New Recovery plans retain ten original questions; historical plans may retain five extra slots.
+ const validCount=recovery?[10,15].includes(ids.length):ids.length===10;
+ if(!validCount||cards.childElementCount!==ids.length||new Set(ids).size!==ids.length)throw Error('Today’s question set could not be loaded.');
  panel.replaceChildren(cards);
 }
