@@ -1,4 +1,4 @@
-import {assertPlainBackupEnvelope} from './backup-import-safety-20261023.js?runtime=a133202612300001';
+import {assertPlainBackupEnvelope} from './backup-import-safety-20261023.js?runtime=a134202612300001';
 
 export function backupPreview(data, current, meta = {}) {
   const parsed = JSON.parse(data);

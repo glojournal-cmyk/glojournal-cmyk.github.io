@@ -1,6 +1,6 @@
-if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a133202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
+if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a134202612300001")throw Error("Incompatible Scholar release; retry without clearing data");
 await globalThis.__luxPrimaryProgressCodec?.ready;
-import {assertPlainBackupEnvelope, assessImport, mergeImportProgress, latestStudyEvidence} from "./backup-import-safety-20261023.js?runtime=a133202612300001";
+import {assertPlainBackupEnvelope, assessImport, mergeImportProgress, latestStudyEvidence} from "./backup-import-safety-20261023.js?runtime=a134202612300001";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 
 const KEY="lux-scholar-garden-v1";
