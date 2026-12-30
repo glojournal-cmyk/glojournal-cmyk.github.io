@@ -43,6 +43,8 @@ function validMap(k,map){
   if(!Array.isArray(items)||(!maths&&!items.length)||items.length>10000||!validItemIdentities(items))
     throw Error('Invalid Recovery item identities: '+id);
   if(maths&&(!Array.isArray(r.assignment)||r.assignment.length!==10||![0,5].includes(items.length)))throw Error('Invalid Maths Recovery assignment: '+id);
+  if(maths&&(!Array.isArray(r.originalQuestionIds)||new Set(r.originalQuestionIds).size!==r.originalQuestionIds.length||
+    r.originalQuestionIds.some(q=>typeof q!=='string'||!r.assignment.some(pair=>pair?.[0]===q))))throw Error('Invalid Maths original IDs: '+id);
  }
  return map;
 }
@@ -57,7 +59,7 @@ function validatedFrenchReassessments(map){
  if(!object(map)||Object.keys(map).length>1000)throw Error('Invalid French reassessment backup');
  for(const [key,r] of Object.entries(map)){
   const [date,id,...rest]=key.split('|'),target=id==='french-vocab'?30:id==='weakness-review'?10:0;
-  if(!day(date)||!target||rest.length||!object(r)||typeof r.signature!=='string'||r.signature.length>100000||!Array.isArray(r.pins)||r.pins.length!==target+5||!Array.isArray(r.answers)||r.answers.length>r.pins.length)throw Error('Invalid French reassessment record: '+key);
+  if(!day(date)||!target||rest.length||!object(r)||typeof r.signature!=='string'||r.signature.length>100000||!Array.isArray(r.pins)||![target,target+5].includes(r.pins.length)||!Array.isArray(r.answers)||r.answers.length>r.pins.length)throw Error('Invalid French reassessment record: '+key);
   const t=JSON.parse(r.signature);
   const href=id==='french-vocab'?'/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab':'/study/french/practise?daily=1&locked=1&year=8&mode=weak&task=weakness-review&topic=fr-y8-s01-quick-rules';
   if(!object(t)||t.id!==id||t.planDate!==date||t.dailyV3!==true||t.done||t.supplyBlocked||t.target!==target||!(t.progress>0&&t.progress<target)||t.href!==href||(id==='french-vocab'?t.vocabSplit!==true:t.assignedSubject!=='french'||t.assignedYear!==8||t.assignedTopic!=='fr-y8-s01-quick-rules'))throw Error('Invalid French reassessment assignment: '+key);
@@ -84,8 +86,11 @@ function mergeFrenchReassessments(old,incoming){
  for(const [key,r] of Object.entries(incoming)){
   if(!Object.hasOwn(old,key)){out[key]=r;continue}
   const a=old[key];
-  if(a.signature!==r.signature||!equal(a.pins,r.pins)||!equal(a.answers.slice(0,Math.min(a.answers.length,r.answers.length)),r.answers.slice(0,Math.min(a.answers.length,r.answers.length))))throw Error('Conflicting French reassessment first answers: '+key);
-  out[key]=a.answers.length>=r.answers.length?a:r;
+  const n=JSON.parse(a.signature).target;
+  if(a.signature!==r.signature||!equal(a.pins.slice(0,n),r.pins.slice(0,n))||
+     (a.pins.length===r.pins.length&&!equal(a.pins,r.pins))||!equal(a.answers.slice(0,Math.min(a.answers.length,r.answers.length)),r.answers.slice(0,Math.min(a.answers.length,r.answers.length))))throw Error('Conflicting French reassessment first answers: '+key);
+  const longest=a.answers.length>=r.answers.length?a:r;
+  out[key]={...longest,pins:a.pins.length>=r.pins.length?a.pins:r.pins};
  }
  return out;
 }
@@ -93,7 +98,10 @@ export function exportV3RecoveryPlans(storage){
  return {version:1,plans:Object.fromEntries(V3_RECOVERY_PLAN_KEYS.map(k=>[k,read(storage,k)])),frenchReassessment:readFrenchReassessments(storage)};
 }
 function baseline(k,r){
- if(k===V3_RECOVERY_PLAN_KEYS[3])return r;
+ if(k===V3_RECOVERY_PLAN_KEYS[3]){
+  // Only the set of originally submitted IDs is unordered. Never sort paper or extra slots.
+  return {...r,originalQuestionIds:[...r.originalQuestionIds].sort()};
+ }
  if(k===V3_RECOVERY_PLAN_KEYS[2]){const {items,...rest}=r;return rest}
  const {items,...allocation}=r.allocation;return {...r,allocation};
 }

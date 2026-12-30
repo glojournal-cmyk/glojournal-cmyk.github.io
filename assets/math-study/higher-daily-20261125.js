@@ -1,5 +1,5 @@
 import {candidateAssignment,release as revisedRelease} from './higher-daily-150-candidate-20261129.js';
-import {wordPaperAssignment,release as wordPaperRelease} from './y9-word-papers-daily-20261216.js';
+import {wordPaperAssignment as issuedWordSet,setCount,startDay,release as wordPaperRelease} from './y9-word-papers-daily-20261216.js';
 // This dated release pins the exact 35 published revisions and their marking keys.
 const topics = [
   [
@@ -158,9 +158,23 @@ const taskId = 'maths-daily';
 const legacyRelease = 'higher-35-20261125';
 // Scheduled cutover: London calendar day, preserving prior dates. Release branch only until merged.
 export const activationDay = '2026-12-01';
-export function usesRevisedBank(day, start=activationDay){return candidateAssignment(day,start).length===10;}
+// Reuse the 20 already released sets only after their first complete turn.
+// Retain the old 35-question assignment if a dated card was already issued.
+export function rotationStart(day,task){
+ if(day<'2027-01-05'||task?.planDate!==day||task.id!==taskId||task.approvedQuestionIds?.length!==10)return activationDay;
+ return legacyAssignment(day).every(([id,k],i)=>task.approvedQuestionIds[i]===id&&task.approvedCorrectOptionByQuestion?.[id]===k)?legacyRelease:activationDay;
+}
+function wordPaperAssignment(day,start){
+ if(start===legacyRelease)return [];
+ const initial=issuedWordSet(day);
+ if(initial.length||day<'2027-01-05'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return initial;
+ const utc=Date.parse(day+'T00:00:00Z'),first=Date.parse(startDay+'T00:00:00Z');
+ if(!Number.isFinite(utc)||new Date(utc).toISOString().slice(0,10)!==day)return [];
+ return issuedWordSet(new Date(first+(utc-first)%(setCount*86400000)).toISOString().slice(0,10));
+}
+export function usesRevisedBank(day, start=activationDay){return start!==legacyRelease&&candidateAssignment(day,start).length===10;}
 // Y9 Word papers (200 items) follow the 15 revised days: 2026-12-16 to 2027-01-04.
-export function usesWordPaperBank(day, start=activationDay){return !usesRevisedBank(day,start)&&wordPaperAssignment(day).length===10;}
+export function usesWordPaperBank(day, start=activationDay){return !usesRevisedBank(day,start)&&wordPaperAssignment(day,start).length===10;}
 export function releaseForDay(day,start=activationDay){return usesRevisedBank(day,start)?revisedRelease:usesWordPaperBank(day,start)?wordPaperRelease:legacyRelease;}
 const london = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'});
 export function schoolDay(instant = new Date()) {
@@ -168,9 +182,10 @@ export function schoolDay(instant = new Date()) {
   return [parts.year,parts.month,parts.day].join('-');
 }
 export function assignment(day,start=activationDay) {
+  if(start===legacyRelease)return legacyAssignment(day);
   const revised=candidateAssignment(day,start);
   if(revised.length===10)return revised;
-  const wordPapers=wordPaperAssignment(day);
+  const wordPapers=wordPaperAssignment(day,start);
   if(wordPapers.length===10)return wordPapers;
   return legacyAssignment(day);
 }
@@ -219,6 +234,7 @@ export function releasedMathsTask(day, rows, start=activationDay) {
 }
 // An earned bonus contributes one completed Daily task without replacing an assigned task.
 export function includeEarnedMaths(tasks,rows,day,start=activationDay) {
+  if(start===activationDay)start=rotationStart(day,tasks.find(t=>t.id===taskId));
   const release=releaseForDay(day,start);
   if (!rows?.some(a=>a?.dailyTaskId===taskId && a.day===day && a.bankVersion===release)) return tasks;
   const result=dailyScore(rows,day,start);

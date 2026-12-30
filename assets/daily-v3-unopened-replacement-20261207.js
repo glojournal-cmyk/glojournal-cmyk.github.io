@@ -1,9 +1,9 @@
-import {publishProgress} from './recovery-core.js?runtime=a134202612300001';
+import {publishProgress} from './recovery-core.js?runtime=a135202612300001';
 import * as recoveryClock from './recovery-policy.js';
 // Explicit replacement only: an unopened date never had a personalised
 // assignment. Do not infer lost progress or overwrite any historical trace.
-import {V3_START_DATE,V3_TASK_SPEC,V3_TARGET,buildDailyV3} from './daily-tasks-v3-20261122.js?runtime=a134202612300001';
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a134202612300001';
+import {V3_START_DATE,V3_TASK_SPEC,V3_TARGET,buildDailyV3} from './daily-tasks-v3-20261122.js?runtime=a135202612300001';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a135202612300001';
 const replacementModes={'y8-standard-a':'standard','y8-mastery-a':'mastery','y8-mastery-b':'mastery','weakness-review':'weak','due-review':'weak','year9-light':'standard'};
 // This is an explicitly new assignment, not a reconstruction of the
 // original day's adaptive topic. Select only the existing item-level
@@ -31,13 +31,13 @@ export function chooseReplacementPracticeScopes(plan,current,held){
   const choices=approvedPracticeRecoveryTopics.filter(e=>e.academicQA==='approved'&&e.taughtVerified===true&&Number(e.year)===year&&!used.has(e.topicId)&&
     e.concepts?.length&&e.concepts.every(g=>formats.has(g.format)&&!concepts.has(g.conceptId)&&g.ids?.length&&!g.ids.some(id=>ids.has(id))))
    .sort((a,b)=>Number(b.topicId===t.assignedTopic)-Number(a.topicId===t.assignedTopic)||
-     Math.min(b.concepts.length,t.target+5)-Math.min(a.concepts.length,t.target+5)||
+     Math.min(b.concepts.length,t.target)-Math.min(a.concepts.length,t.target)||
      Number(b.subject===t.assignedSubject)-Number(a.subject===t.assignedSubject)||a.topicId.localeCompare(b.topicId));
   const entry=choices[0];
   if(!entry){replacements.set(t.id,{...t,supplyBlocked:true,href:'/study',detail:'No separately approved Recovery topic is available without reservation conflicts.'});continue}
   const label=entry.title||entry.topicId;
   const title=({'y8-standard-a':'Standard A','y8-mastery-a':'Mastery A','y8-mastery-b':'Mastery B','weakness-review':'Weakness Review','due-review':'Due Review','year9-light':'Year 9 Light'})[t.id];
-  const next={...t,title:title+' · '+label,detail:'Replacement practice · '+t.target+' correct + five extra; no independent Mastery or historical recall award.',assignedSubject:entry.subject,assignedTopic:entry.topicId,assignedLabel:label,assignedYear:year,
+  const next={...t,title:title+' · '+label,detail:'Replacement practice · '+t.target+' correct; no independent Mastery or historical recall award.',assignedSubject:entry.subject,assignedTopic:entry.topicId,assignedLabel:label,assignedYear:year,
    href:'/study/'+entry.subject+'/practise?daily=1&locked=1&year='+year+'&mode='+mode+'&task='+t.id+'&topic='+encodeURIComponent(entry.topicId),
    supplyBlocked:false,masteryCheck:false,replacementPractice:true};
   // Do not carry stale pins or review/focus scope from a different topic.

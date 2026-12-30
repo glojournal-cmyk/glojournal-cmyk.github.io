@@ -38,12 +38,7 @@ export function recoveryAge(today, date) {
   return Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(date+'T12:00:00Z'))/DAY_MS);
 }
 // Open at London midnight for 72 elapsed hours.
-// The additional five questions are extra practice on a prepared V3
-// vocabulary plan or a released Maths plan. They do not raise the original
-// credit target: vocabulary still completes at 20 older + 10 Year 9, and
-// Maths still needs 10 first submissions with 9 correct. Other saved tasks
-// still finish at their original remaining target. If the approved extra
-// pool is short, that plan fails closed. No question is invented.
+// New plans require only the original target. Retain optional historical slots.
 export function canRecover(today,date) {
   return recoveryClock.inWindow(today,date);
 }

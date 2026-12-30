@@ -1,9 +1,9 @@
-import {C as store,st as getTopicCatalog} from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a134202612300001';
+import {C as store,st as getTopicCatalog} from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a135202612300001';
 import {curriculumFrontier,curriculumHref,progressionSubjects} from './daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2';
 function queryValue(params,key){return String(params.get(key)||'').replace(/^["']|["']$/g,'');}
 function learning(){try{return JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}')}catch{return {}}}
 function recoveryRouteShouldStay(params){
- // A 48-hour Recovery link carries the MISSED day's date. Rewriting it to
+ // A 72-hour Recovery link carries the MISSED day's date. Rewriting it to
  // today's frontier deleted that date, so a finished 10/10 never reached
  // the original Foundation task.
  const date=queryValue(params,'recover');

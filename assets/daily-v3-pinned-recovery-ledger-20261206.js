@@ -1,15 +1,15 @@
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
-import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a134202612300001';
+import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a135202612300001';
 import * as recoveryClock from './recovery-policy.js';
-import {reservedAcademicRecoveryItems} from './recovery-cross-plan-reservations-20261206.js?runtime=a134202612300001';
+import {reservedAcademicRecoveryItems} from './recovery-cross-plan-reservations-20261206.js?runtime=a135202612300001';
 // Fixed-plan V3 Recovery ledger. Separate from legacy receipts and the
 // learner's main store. No XP/MP, no mutation of today's Daily or original row.
 // The production route must not open a quiz before prepare() succeeds.
-import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=a134202612300001';
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a134202612300001';
+import {planPinnedV3Recovery,V3_RECOVERY_EXTRA_ITEMS} from './daily-v3-pinned-recovery-plan-20261206.js?runtime=a135202612300001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a135202612300001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a134202612300001';
-import {mixedDailyTask,mixedDailyEvidence,mixedRecoveryScope,subjectDailyEntry,partIncludesQuestion} from './daily-subject-scope-20261230.js?runtime=a134202612300001';
+import {evaluateV3PinnedRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a135202612300001';
+import {mixedDailyTask,mixedDailyEvidence,mixedRecoveryScope,subjectDailyEntry,partIncludesQuestion} from './daily-subject-scope-20261230.js?runtime=a135202612300001';
 export const V3_PINNED_RECOVERY_KEY='lux-v3-pinned-recovery-plans-v1';
 const manifest={languageGrammar:{latin:V3_ACADEMIC_WHITELIST.latin,french:V3_ACADEMIC_WHITELIST.french},
  year9Standard:[...V3_ACADEMIC_WHITELIST.y9,...RELEASED_SCIENCE_STANDARD_B],year9Due:V3_ACADEMIC_WHITELIST.y9};
@@ -147,8 +147,7 @@ export function readPinnedV3Recovery({state={},date,today,taskId,storage}={}){
  return validate(all[key(date,taskId)],state,date,today,taskId);
 }
 // Derive from the existing formal answer journal. Missing credit is capped
-// independently per language. Five extra items must be submitted formally
-// and independently, but they never increase the Daily score.
+// independently per language. Historical extra slots are optional and never increase credit.
 // Failed credit items do not become correct by replaying the same ID.
 export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const checked=readPinnedV3Recovery({state,date,today,taskId,storage});
@@ -212,7 +211,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
 // The archive may restore a previously completed plan after the 72-hour
 // window closes, but scoring still considers ONLY events from that window.
 // Incomplete sessions never write partial marks into the original baseline;
-// in particular 10 correct with extra practice unfinished is not "done".
+// completion depends on the original target only.
 export function reconcilePinnedV3RecoveryHistory({state={},history=state.dailyLog,today,storage}={}){
  if(!dayOk(today)||!history||typeof history!=='object')return history;
  const all=read(storage);

@@ -15,16 +15,16 @@ test('exact scope, full replacement quotas, no unapproved year or mixed subjects
  assert.equal(reassessmentScope({date,today:'2026-12-16',task:vocab}),null);
  assert.equal(reassessmentScope({date,today,task:{...quick,assignedSubject:'chemistry'}}),null);
  const rows=reassessmentQuestions({task:vocab,pool});
- assert.equal(rows.length,35);assert.equal(rows.filter(r=>!r.extra&&r.year===8).length,20);assert.equal(rows.filter(r=>!r.extra&&r.year===9).length,10);assert.equal(new Set(rows.map(r=>r.concept)).size,35);
+ assert.equal(rows.length,30);assert.equal(rows.filter(r=>!r.extra&&r.year===8).length,20);assert.equal(rows.filter(r=>!r.extra&&r.year===9).length,10);assert.equal(new Set(rows.map(r=>r.concept)).size,30);
  assert.deepEqual(reassessmentQuestions({task:vocab,pool:pool.filter(p=>p.year===8)}),[]);
  const rules=reassessmentQuestions({task:quick,bank});
- assert.equal(rules.length,15);assert.equal(new Set(rules.slice(0,10).map(r=>r.concept)).size,10);assert.equal(new Set(rules.map(r=>r.slot)).size,15);assert.equal(rules.filter(r=>r.extra).length,5);
+ assert.equal(rules.length,10);assert.equal(new Set(rules.slice(0,10).map(r=>r.concept)).size,10);assert.equal(new Set(rules.map(r=>r.slot)).size,10);assert.equal(rules.filter(r=>r.extra).length,0);
 });
 test('new evidence saved and independently re-marked, old marks untouched, replay refused',()=>{
  const storage=store(),scope=reassessmentScope({date,today,task:quick}),rows=reassessmentQuestions({task:quick,bank}),before=JSON.stringify(quick),args={scope,rows,storage,mark:marker};
  assert.equal(reassessmentState(args).correct,0);
  for(const r of rows){const result=submitReassessment({...args,slot:r.slot,answer:r.question.answer.accepted[0]});assert.equal(result.ok,true);assert.equal(submitReassessment({...args,slot:r.slot,answer:r.question.answer.accepted[0]}).ok,false)}
- const final=reassessmentState(args);assert.equal(final.passed,true);assert.equal(final.correct,10);assert.equal(final.extraSubmitted,5);assert.equal(JSON.stringify(quick),before);
+ const final=reassessmentState(args);assert.equal(final.passed,true);assert.equal(final.correct,10);assert.equal(final.extraSubmitted,0);assert.equal(JSON.stringify(quick),before);
  const saved=JSON.parse(storage.getItem(REASSESS_KEY));saved[scope.key].answers[0].correct=false;storage.setItem(REASSESS_KEY,JSON.stringify(saved));assert.equal(reassessmentState(args).ok,false);
 });
 test('wrong first answer stays wrong; quota or changed assignment fails closed',()=>{
