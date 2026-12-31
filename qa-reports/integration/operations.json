@@ -1,0 +1,249 @@
+[
+  {
+    "count": 20000,
+    "measurements": [
+      {
+        "name": "home:cold",
+        "ms": 4425.1,
+        "value": {
+          "history": 20000,
+          "quotas": [
+            [
+              "french-vocab",
+              30
+            ],
+            [
+              "latin-vocab",
+              30
+            ],
+            [
+              "languages-standard",
+              10
+            ],
+            [
+              "y8-standard-a",
+              10
+            ],
+            [
+              "y8-standard-b",
+              10
+            ],
+            [
+              "y8-mastery-a",
+              20
+            ],
+            [
+              "y8-mastery-b",
+              20
+            ],
+            [
+              "weakness-review",
+              10
+            ],
+            [
+              "due-review",
+              10
+            ],
+            [
+              "year9-light",
+              15
+            ],
+            [
+              "maths-daily",
+              10
+            ]
+          ],
+          "grammar": 10
+        },
+        "requestCount": 208,
+        "bytes": 7886325,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "http://127.0.0.1:36181/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 685,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 99450604
+      },
+      {
+        "name": "biology:first",
+        "ms": 1784.3,
+        "value": "Biology · Practise",
+        "requestCount": 75,
+        "bytes": 1359850,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 43449132
+      },
+      {
+        "name": "biology:warm",
+        "ms": 1293.6,
+        "value": "Biology · Practise",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 95584332
+      },
+      {
+        "name": "physics:first",
+        "ms": 601.8,
+        "value": "Physics · Practise",
+        "requestCount": 2,
+        "bytes": 16459,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 506,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 49082740
+      },
+      {
+        "name": "physics:warm",
+        "ms": 579.4,
+        "value": "Physics · Practise",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 506,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 86835284
+      },
+      {
+        "name": "french:first",
+        "ms": 1707.4,
+        "value": "fr-y8-src-fr-08-0751-to-drink",
+        "requestCount": 2,
+        "bytes": 47244,
+        "vocabulary": [
+          {
+            "url": "http://127.0.0.1:36181/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [],
+        "nodes": 317,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 46910408
+      },
+      {
+        "name": "french:response",
+        "feedbackMs": 728.6,
+        "tapMs": 327.3,
+        "continueMs": 376.1,
+        "nextId": "fr-y8-src-fr-24-1170-dix"
+      },
+      {
+        "name": "french:warm",
+        "ms": 680.4,
+        "value": "fr-y8-src-fr-24-1170-dix",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 352,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 101350180
+      },
+      {
+        "name": "latin:first",
+        "ms": 428.5,
+        "value": "la-y8-src-31jul-verb-01",
+        "requestCount": 2,
+        "bytes": 44599,
+        "vocabulary": [
+          {
+            "url": "http://127.0.0.1:36181/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [],
+        "nodes": 353,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 66628000
+      },
+      {
+        "name": "latin:response",
+        "feedbackMs": 546,
+        "tapMs": 63.4,
+        "continueMs": 447.6,
+        "nextId": "daily-latin-y9-novus-to-english"
+      },
+      {
+        "name": "latin:warm",
+        "ms": 427,
+        "value": "daily-latin-y9-novus-to-english",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 352,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 44613388
+      },
+      {
+        "name": "maths:first",
+        "ms": 268.6,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+        "requestCount": 7,
+        "bytes": 122484,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 201,
+        "answers": 6,
+        "articleCreations": 10,
+        "jsHeapBytes": 69119320
+      },
+      {
+        "name": "maths:response",
+        "feedbackMs": 59.6,
+        "tapMs": 33,
+        "continueMs": 67.6,
+        "nextId": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129"
+      },
+      {
+        "name": "maths:warm",
+        "ms": 301,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 238,
+        "answers": 6,
+        "articleCreations": 10,
+        "jsHeapBytes": 58622816
+      },
+      {
+        "name": "maths:offline-response",
+        "feedbackMs": 76.5,
+        "tapMs": 46.8,
+        "continueMs": 58.1,
+        "nextId": "LUX-MATH-Y9-INDICES-029-G7REASON-20261129",
+        "networkBlocked": true
+      }
+    ],
+    "errors": [],
+    "pageErrors": [],
+    "fixture": {
+      "logicalBytes": 5429680,
+      "physicalCharacters": 417445
+    }
+  }
+]

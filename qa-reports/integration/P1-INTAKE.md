@@ -1,0 +1,20 @@
+# P1 integration intake · no deployment authority
+
+Pinned base: ad6ac607c1f2cfdab01e241ed433423c69dd1d65 (a151202612310001). Predecessor: ffba1349292a4b38679b17e438260a734825c1e7. The records branch is not an application base.
+
+## Handoff gate
+Require an identifiable Work tip, branch and completed-deliverables list or equivalent commit evidence. Fetch the ref into a clean isolated clone, verify the tip and ancestry, and retain existing evidence. Run the [read-only comparison](p1-preflight.py) with the full Work SHA in that clone. Use a complete history: shallow history can hide common ancestors. Verify one merge base; inspect both sides from it rather than diffing Work straight against main. An ancestor already in core is not a new delivery. Create the integration branch from pinned a151 only after verifying a real second parent. Never merge records, temporary fixtures or an inferred Work branch.
+
+The [comparison control](a149-to-a151.json) against the known a149 predecessor produced 248 core paths: 218 runtime-only review candidates and 30 others (five runtime implementation files, 19 workflows and six test/tool/document paths). No Work changes are represented in this control. Review normalized differences against raw source before deciding; replacement of tokens is for comparison only.
+
+## Conflict map
+- assets/daily-approved-slot-view-20261206.js and assets/daily-v3-pinned-recovery-view-20261206.js: keep Work rendering and deferred content while preserving the peer hooks, immutable slot identity, corrected original date, diagram-ready gate, single activation, feedback, and verified Continue/Finish path. Never advance on placeholder content or on a peer event alone.
+- assets/recovery-choice-guard-20261231.js: retain exact receipt re-read, cleanup, pending-first-answer interlock, duplicate prevention and resume listeners. Do not overwrite protected drafts or treat unavailable history as empty.
+- assets/index-BLVOhKhN.core.js and assets/primary-progress-compact-20261226.js: retain bootstrap compatibility, versioned retry matching, scoped URL cleanup, H1 readiness and staged restore. Merge Work loader changes separately from storage changes. No unconditional reload or wipe.
+- Check Work changes to content, vocabulary selection, lazy banks, visuals and assets against its inventory and approved IDs. Keep new unapproved material outside active selectors, route lists and graded pools. Preserve issued assignments, scoring, 72-hour Recovery and original attempts. Absent approval is not approval. Keep all CI and restore assertions active.
+
+## Release gate
+1. Resolve semantic conflicts on the isolated branch. Regenerate one fresh runtime across the affected shells/import graph; run scripts/sync-route-shells.py and route-shell checks. Do not globally rewrite question IDs, dates or archives.
+2. Build into a new sibling directory: python3 scripts/core-release.py build ../stage, then python3 scripts/core-release.py verify ../stage. Compare emitted core-manifest.json to the actual preview. Verify new lazy chunks and images, service-worker registrations if added, and all live route response hashes. Exercise deployed Home, Daily and dated Recovery using tests/core-deployed.mjs and fresh browser contexts. No student writes.
+3. Extend existing workflow branch/path filters to the actual integration branch where required. Run Daily Critical, Daily Progress, Daily Quiz-to-Home, Daily Tasks and Progress Reliability, Higher Maths Daily Credit, Recovery and Daily Record, Recovery Dates and Compact Backup, and iPad Finish/Receipt Timeout against one final SHA. Require successful jobs, no silent skipped checks. Run targeted first-answer, simultaneous-tab, retry, image, keyboard/touch and stale-asset checks for changed boundaries. Exercise export/restore/rollback to a151 with synthetic nonempty data. Reuse Work evidence for unchanged academic content.
+4. Report exact parents, common ancestor, unique runtime, integration SHA, manifest, conflicts and outcomes. Stop before any combined release. Manual desktop Recovery and physical iPad Safari/PWA acceptance were waived, not passed.

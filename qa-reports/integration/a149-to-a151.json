@@ -1,0 +1,1499 @@
+{
+  "base": "ffba1349292a4b38679b17e438260a734825c1e7",
+  "core": "ad6ac607c1f2cfdab01e241ed433423c69dd1d65",
+  "work": "ffba1349292a4b38679b17e438260a734825c1e7",
+  "already_in_core": true,
+  "summary": {
+    "core-only": 248
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/core-check.yml",
+      "core": "added",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/daily-approved-touch-qa.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/daily-critical-qa.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/daily-progress-qa.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/daily-progress-regression.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/daily-session-credit-20261021.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/full-progress-backup-20261023.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/higher-maths-daily-credit.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/ipad-finish-button-hang-20261111.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/p0-saving-fault-injection.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/recovery-dates.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/recovery-integrity.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/recovery-touch-retarget-qa.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/restore-atomic.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/scholar-export-pet-wallet-20261101.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/site-browser-qa.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/storage-quota-ipad-20261020.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/sync-route-shells.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": ".github/workflows/v3-review-player-integration-20261212.yml",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "404.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assessment-link.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assessment/biology-cell-structure/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assessment/biology-nov2/practice/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assessment/french-nov26/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assessment/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assessment/latin-oct17/practice/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/academic-registry.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/ask-gemini-inline-v7.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/backup-vault-20261011.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/badge-CPzsc-62.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/banks-rpZI6Qpy.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/book-open-DyPOsZXh.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/button-CgT0JZ5s.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/card-t5JqoXqT.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/companion-experience-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-answer-replay-20261021.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-answer-replay-boot-20261021.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-approved-slot-evidence-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-approved-slot-route-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-approved-slot-view-20261206.js",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-completed-session-receipts-20261024.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-dated-answer-reconcile-boot-20261023.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-ledger-vault-20261023.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-maths-additive-eleventh-20261125.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-progress-save.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-record-integrity-20261018.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-subject-scope-20261230.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-tasks-v3-20261122.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-ordinary-practice-slot-candidate-20261207.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-pinned-recovery-ledger-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-pinned-recovery-plan-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-pinned-recovery-route-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-pinned-recovery-submit-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-pinned-recovery-view-20261206.js",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-practice-recovery-ledger-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-practice-recovery-plan-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-recovery-backup-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-recovery-evidence-candidate.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-unopened-replacement-20261207.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-vocab-recovery-ledger-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-vocab-recovery-pool-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-v3-vocab-recovery-submit-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-vocab-20261003.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/daily-vocab-total-20261020.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/dist-BvKyFzPZ.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/durable-study-evidence-20261018.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/error-hunter-20260919.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/first-answer-worker-20261212.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/full-checkpoint-restore-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/garden-CXTyDGOD.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/garden-academy-preview-20261020.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/gloria-auto-backup-20261022.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/home-continue-20261010.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/home-extras-restorer-20261023.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/home-journey-v2-20261010.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/home-rpg-live-20261019.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/home-rpg-shell-20261019.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/index-BLVOhKhN.core.js",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/index-BLVOhKhN.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/journey-navigation-ui-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/latest-30-day-export-20261023.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/lock-BwPxz9A8.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/math-study/daily-v31-student.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/math-study/higher-recovery-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/maths-ipad-diagnostic-20261228b.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/maths-ipad-diagnostic-20261228c.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/maths-ipad-diagnostic-20261228d.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/memory-stars-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/outfit-home-sync-20261020.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/pe-circuit-DPe2o8eH.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/pe-circuit-v3-20260920.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/pe-sprint-20260926.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/permanent-progress-protection-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/physics-stage9c-study.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/play-B6lojWPd.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/play-hall-live-boot-20261020.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/play-hall-preview-20261020.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/play._game-BbpxhxeZ.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/play._game-sprint20260926.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/play.index-sR2wZ5CM.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/player-ux-20261013.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/practice-drafts-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/primary-progress-compact-20261226.js",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/progress-backup-preview-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/progression-guard-20260927.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/quest-recovery-20261011.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/question-supply-dashboard-20261111.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/question-supply-preflight-20261111.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/quiz-session-rWAnuDVj.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/quiz-session-y8fix-20260920.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/recovery-choice-guard-20261231.js",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/recovery-progress-20261012.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/rotate-ccw-CnvcBu3N.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/routes-BEd1a0JC.core.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/routes-BEd1a0JC.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/saved-french-standard-a-entry-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/saved-french-standard-a-transaction-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/saved-french-standard-a-vault-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/scholar-companion-Dvhsw--m.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/scholar-iJ2ilQWG.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/scholar-rebuilt-20261021.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/school-revision-home-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/science-standard-b-runtime-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/session._kind-WQJEPsST.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/standalone-progress-import-20261023.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/star-map-challenge-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/star-map-gallery-20261004.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/storage-health-20261011.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study-B6lojWPd.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study-experience-20260927.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study-rpg-integrated-20261019.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study-rpg-live-boot-20261020.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study-year-select-Dx5P4Ogw.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject-QQDS2zXu.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.index-BzZL_sy9.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.index-safe-20260920.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.learn-BvTzW3pu.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.play-Bt4Ow-Kd.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.practise-D_PWgUd7.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.practise-y8fix-20260920.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study._subject.progress-DkPgutuL.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/study.index-CBZ0Frux.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/v3-french-separate-reassessment-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/v3-languages-slot-candidate-20261212.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/v3-quick-rules-archive-proof-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/v3-review-practice-slot-candidate-20261212.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/v3-uncredited-evidence-hold-review-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/v3-vocab-recovery-archive-proof-20261213.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/verified-level-recovery-20261206.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/weekly-boss-20260919.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "assets/year8-daily-v2-20261018.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "cloud-backup.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "emergency-backup.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "encrypted-backup-restore.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "garden/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "import-progress.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "mp-reallocation.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "notes/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "pet/home-pet.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "pet/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "pet/pet-care-global.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "pet/pet.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/case-locker/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/dictation-dash/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/element-match/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/error-hunter/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/force-match/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/forma-forge/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/manuscript/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/mot-match/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/organelle-match/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/pe-circuit/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/phrase-mosaic/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/runway-check/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/sentence-mosaic/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/sixty-blitz/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/verbum-match/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/weekly-boss/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "play/word-match/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "progress-recovery.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "progress/weekly/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "qa-reports/core/README.md",
+      "core": "added",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "repair/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "rescue.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "restore-snow-owl-level.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "restore-snow-owl.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "saving-audit.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "scholar/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "scripts/core-release.py",
+      "core": "added",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "session/french-dictation/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "session/french-vocab/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "session/french-writing/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/biology/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/biology/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/biology/play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/biology/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/biology/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/exam-revision/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/exam-revision/mock/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/chemistry/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/english/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/english/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/english/play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/english/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/english/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/exam-practice/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/french/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/french/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/french/play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/french/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/french/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/languages/standard/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/november-2026/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/november-2026/nov23/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/latin/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/daily/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/higher-practice/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/higher-practice/practice.js",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/maths/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/learn/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/mastery/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/play/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/practise/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/progress/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "study/physics/thermal/index.html",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/complete-backup-qa.mjs",
+      "core": "substantive",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/core-check.mjs",
+      "core": "added",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/core-deployed.mjs",
+      "core": "added",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/core-transition.mjs",
+      "core": "added",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/higher-maths-daily-credit.mjs",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/p0-stalled-receipt-20261231.mjs",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/physics-stage9c-browser.mjs",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    },
+    {
+      "path": "tests/stage3-index.test.mjs",
+      "core": "runtime-only-review",
+      "work": "unchanged",
+      "decision": "core-only"
+    }
+  ]
+}
