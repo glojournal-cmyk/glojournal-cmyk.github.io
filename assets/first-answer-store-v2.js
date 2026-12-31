@@ -229,6 +229,16 @@ function legacy(){
  check(Array.isArray(rows)&&rows.every(r=>r&&r.at&&r.questionId&&r.subject&&(typeof r.correct==='boolean'||r.reviewStatus==='pending')),'invalid source')
  return {text,rows}
 }
+// New synthetic partitions only. A new DB with no source records has nothing
+// to copy. Commit both control records in the versionchange transaction.
+// Non-empty or previously provisioned origins still require the staged migration.
+function pristine(){
+ const state=JSON.parse(raw(primary)||'null')?.state
+ return !current()&&!raw(epoch)&&!raw(wallet)&&!raw('lux-marked-answer-fallback-v1')&&
+  !raw('sg-v2-frozen')&&!raw('sg-v2-publishing')&&!raw('lux-restore-undo-v1')&&
+  !Object.keys(localStorage).some(k=>k.startsWith(stem)||k.startsWith(localScope))&&
+  (!state||(!state.xp&&!state.publisherRev&&!state.formalAttemptLog?.length&&!state.history?.length&&!state.studyDays?.length))
+}
 function upgrade(r,e,expired){
  if(expired||location.hostname!=='127.0.0.1'||(e.oldVersion&&(!connection.migrating||!navigator.locks?.request))){r.transaction.abort();return}
  const db=r.result,tx=r.transaction
@@ -248,8 +258,9 @@ function upgrade(r,e,expired){
     else tx.objectStore('activity').add({...row,id})
    }
    c.add(source.text,'original-array')
-   c.add({schema:2,generation,phase:'evidence-copied',verifiedCounts:{first:all.length}},'activation')
-   c.add({generation,state:'preparing',operationId:generation},'maintenance')
+   const blank=e.oldVersion===0&&connection.emptyChecked&&pristine()&&!req.result.length&&!all.length
+   c.add({schema:2,generation,phase:blank?'active':'evidence-copied',blank,verifiedCounts:{first:all.length}},'activation')
+   c.add({generation,state:blank?'idle':'preparing',operationId:generation},'maintenance')
   }catch{tx.abort()}
  }
 }
@@ -263,13 +274,25 @@ async function checked(){
    for(const k of ['positions','answers'])if(!r.result.objectStoreNames.contains(k))r.result.createObjectStore(k)
   }
   r.onerror=()=>{clearTimeout(timer);no(r.error)}
-  r.onsuccess=()=>{clearTimeout(timer);r.result.close();if(!expired)yes()}
+  r.onsuccess=()=>{
+   const db=r.result
+   if(expired){db.close();return}
+   const tx=db.transaction(['positions','answers'],'readonly')
+   const p=tx.objectStore('positions').count(),a=tx.objectStore('answers').count()
+   tx.oncomplete=()=>{clearTimeout(timer);db.close();if(!expired)yes(!p.result&&!a.result)}
+   tx.onabort=()=>{clearTimeout(timer);db.close();no(tx.error||Error('Checked proof unavailable'))}
+  }
  })
 }
 async function cutover(){
  connection.migrating=true
  try{
+  connection.emptyChecked=pristine()&&await checked()
   const a=await status()
+  if(a?.blank&&a.phase==='active'&&connection.emptyChecked&&pristine()){
+   write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation)
+   return verifyActive()
+  }
   if(a?.phase==='active'){
    check(a.source&&raw(epoch)===a.generation&&raw(primary),'missing admission')
    write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation)
@@ -299,7 +322,7 @@ async function cutover(){
   }))
   write(schemaKey,generation)
   return verifyActive()
- }finally{connection.migrating=false}
+ }finally{connection.migrating=false;connection.emptyChecked=false}
 }
 export async function ensure(){
  if(!globalThis.localStorage)throw Error('Local source unavailable')
@@ -317,4 +340,35 @@ export async function ensure(){
  const p=run();connection.ready=p
  p.catch(()=>{if(connection.ready===p)connection.ready=null})
  return p
+}
+// Full scan strictly for explicit backup or protected checkpoint, never an answer.
+export async function awardSnapshot(state){
+ if(!state||!Number.isSafeInteger(state.publisherRev)||state.publisherRev<1)throw Error('Invalid publisher sequence')
+ await ensure()
+ const gen=admitted(),db=await openEvidence()
+ const result=await new Promise((resolve,reject)=>{
+  const tx=db.transaction(control,'readonly'),c=tx.objectStore(control)
+  const a=c.get('activation'),m=c.get('maintenance'),h=c.get('publisher-head:1')
+  const range=IDBKeyRange.bound('award:','award;',false,true),keys=c.getAllKeys(range),rows=c.getAll(range)
+  const timer=setTimeout(()=>{reject(Error('Award snapshot timed out'));try{tx.abort()}catch{}},8000)
+  tx.onabort=()=>{clearTimeout(timer);reject(tx.error||Error('Award snapshot aborted'))}
+  tx.oncomplete=()=>{
+   clearTimeout(timer)
+   try{
+    check(a.result?.phase==='active'&&a.result.generation===gen&&m.result?.state==='idle'&&m.result.generation===gen,'Backup not admitted')
+    const head=h.result
+    check(head?.done&&head.gen===gen&&head.rev===state.publisherRev&&head.id===state.publisherLast&&keys.result.length===head.rev,'Award snapshot inconsistent')
+    const entries=rows.result
+    check(entries.length===head.rev&&entries.every((r,i)=>keys.result[i]==='award:'+r.id&&typeof r.signature==='string'&&Array.isArray(r.totals)&&r.totals.length===9&&r.totals.every(n=>Number.isFinite(n)&&n>=0)),'Invalid award record')
+    entries.sort((a,b)=>a.rev-b.rev)
+    check(entries.every((r,i)=>r.rev===i+1)&&entries.at(-1).id===head.id&&json(entries.at(-1).totals)===json(head.totals),'Missing award proof')
+    const pet=JSON.parse(raw(wallet)||'{}')
+    const totals=['xp','latinXp','frenchXp','physXp','chemXp','bioXp','engXp','bodyXp'].map(k=>state[k]??0)
+    totals.push(pet.masteryPoints??0)
+    check(json(totals)===json(head.totals)&&admitted()===gen&&!raw('sg-v2-publishing'),'Wallet or progress changed')
+    resolve({schema:1,head,entries})
+   }catch(e){reject(e)}
+  }
+ })
+ return result
 }

@@ -42,8 +42,8 @@ for(const engine of [chromium,webkit]){
  IDBDatabase.prototype.transaction=function(names,mode,...args){
  if(this.name==='lux-checked-sittings-v1'&&mode==='readwrite'){
  const n=++window.faultCount
- if(n===1)throw new DOMException('Synthetic full storage','QuotaExceededError')
- if(n===2)return {abort(){this.onabort?.()},objectStore(){return {get(){return {}}}}}
+ if(n<=3||n===5||n===6)throw new DOMException('Synthetic full storage','QuotaExceededError')
+ if(n===4)return {abort(){this.onabort?.()},objectStore(){return {get(){return {}}}}}
  }
  return original.call(this,names,mode,...args)
  }
@@ -51,8 +51,8 @@ for(const engine of [chromium,webkit]){
  await tap()
  await p.getByText(/Save not verified/).first().waitFor({timeout:7000})
  await tap()
- await p.waitForFunction(()=>window.faultCount===2)
- await p.getByText(/Save not verified/).first().waitFor({timeout:20000});await p.waitForTimeout(4300)
+ await p.waitForFunction(()=>window.faultCount===4)
+ await p.getByText(/Save not verified/).first().waitFor({timeout:20000});await p.waitForTimeout(4300);assert.equal(await p.evaluate(()=>window.faultCount),6)
  assert.equal(await p.evaluate(()=>window.__luxStore.getState().formalAttemptLog?.length||0),0)
  assert.equal(await p.getByText('Well done!',{exact:true}).count(),0)
  await tap()
@@ -62,10 +62,10 @@ for(const engine of [chromium,webkit]){
  const verified=await p.evaluate(()=>{const s=__luxStore.getState();return JSON.stringify([s.xp,s.formalAttemptLog,s.daily,localStorage.getItem('lux-pet-companion-v1')])})
  await p.evaluate(()=>{
   const begin=IDBDatabase.prototype.transaction
-  let once=true
+  let remaining=3
   IDBDatabase.prototype.transaction=function(...a){
-   if(once&&this.name==='lux-checked-sittings-v1'&&a[1]==='readwrite'){
-    once=false;throw Error('Injected advance-only rejection')
+   if(remaining>0&&this.name==='lux-checked-sittings-v1'&&a[1]==='readwrite'){
+    remaining--;throw Error('Injected advance-only rejection')
    }
    return begin.apply(this,a)
   }

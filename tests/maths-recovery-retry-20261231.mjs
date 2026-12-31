@@ -31,7 +31,7 @@ assert.equal(await card.getAttribute('data-question'),keys[0][0])
      const transaction=IDBDatabase.prototype.transaction,NativeWorker=window.Worker;
      const set=Storage.prototype.setItem;
      if(blockLocal)Storage.prototype.setItem=function(k,v){
-       if(k==='lux-marked-answer-fallback-v1')throw new DOMException('Injected quota refusal','QuotaExceededError');
+       if(k==='lux-marked-answer-fallback-v1'||k.startsWith('lux-first-answer-v2:'))throw new DOMException('Injected quota refusal','QuotaExceededError');
        return set.call(this,k,v);
      };
      window.__testRestoreJournal=()=>{Storage.prototype.setItem=set;IDBDatabase.prototype.transaction=transaction;window.Worker=NativeWorker};

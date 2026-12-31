@@ -1,5 +1,5 @@
 // Full recovery runs on a standalone page, never in a mounted student store.
-import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?runtime=a160202612310001";
+import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?runtime=a161202612310001";
 const MAIN="lux-scholar-garden-v1",SAFETY_DB="lux-private-progress-protection-v1",SAFETY_TABLE="snapshots";
 const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -136,6 +136,8 @@ export async function captureRestoreDestination(storage=localStorage,read=readJo
 export async function restoreFullCheckpoint(candidate,{storage=localStorage,read=readJournal,add=journalAdd,undo=journalUndo,safety=preserveSafety}={}){
  if(typeof window!=="undefined"&&window.__luxStore)throw Error("Use standalone recovery page, not the running study app");
  validateCheckpoint(candidate);
+ if(candidate.publisher||candidate.state?.publisherRev||JSON.parse(storage.getItem(MAIN)||'null')?.state?.publisherRev||storage.getItem('sg-v2-publishing'))
+   throw Error('Reconcile award history before restoring; no writes attempted')
  for(const row of candidate.journals['lux-daily-record-vault-v1'].rows){
   if(!Array.isArray(row.key))continue;
   const bytes=new TextEncoder().encode(JSON.stringify(row.value.payload));
@@ -192,6 +194,8 @@ export function permanentPetPatch(previous,current){
 export async function restorePermanentAwards({storage=localStorage,store,previous}={}){
  const prior=previous||await readProtectedCheckpoint();if(!prior)return {status:"no-checkpoint"};
  validateCheckpoint(prior);
+ if(prior.publisher||prior.state?.publisherRev||JSON.parse(storage.getItem(MAIN)||'null')?.state?.publisherRev)
+   return {status:'publisher-reconciliation-required'}
  const raw=storage.getItem(MAIN),n=JSON.parse(raw||"null");
  if(!meaningful(n?.state))return {status:"empty-destination"};
  if(store&&store.persist?.hasHydrated?.()===false)return {status:"not-ready"};

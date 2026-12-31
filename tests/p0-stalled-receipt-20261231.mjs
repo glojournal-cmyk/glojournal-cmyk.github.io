@@ -10,7 +10,7 @@ for(const engine of [chromium,webkit]){
  await p.route('**/*',r=>r.request().url()===url+'/'?r.fulfill({contentType:'text/html',body:'<title>isolated</title>'}):r.request().url().startsWith(url+'/')?r.continue():r.abort())
  await p.goto(url+'/')
  const generic=await p.evaluate(async()=>{
-  const app=await import('/assets/durable-study-evidence-20261018.js?runtime=a160202612310001')
+  const app=await import('/assets/durable-study-evidence-20261018.js?runtime=a161202612310001')
   const receiver=await import('/assets/first-answer-store-v2.js')
   await receiver.ensure()
   const orig=IDBDatabase.prototype.transaction,put=Storage.prototype.setItem
@@ -38,7 +38,7 @@ const a={attemptId:'maths-recovery:2026-12-31:qID',questionId:'qID',day:'2027-01
 const t=performance.now(),s=async()=>j.saveFirstMathsRecoveryAnswer({...a,selectedOptionId:'A',correct:true}).then(x=>x.selectedOptionId,e=>e.message)
 const r=j.saveFirstMathsRecoveryAnswer(a);await new Promise(r=>setTimeout(r,300));let during=await s(),first=(await r).selectedOptionId
 return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
-},'a160202612310001')
+},'a161202612310001')
  console.log(engine.name(),result)
  assert.equal(result.during,"B","competing call must return the locked B, never a replacement")
  assert.equal(result.first,'B')
@@ -47,7 +47,7 @@ return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
  assert.equal(result.workers,0)
  await p.reload()
  const durable=await p.evaluate(async()=>{
-  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a160202612310001')
+  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a161202612310001')
   return (await journal.readProtectedFirstAnswers()).map(x=>[x.attemptId,x.selectedOptionId,x.correct])
  })
  assert.deepEqual(durable,[['maths-recovery:2026-12-31:qID','B',false]])

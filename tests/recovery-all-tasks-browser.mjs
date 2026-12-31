@@ -485,12 +485,12 @@ try{
    assert.ok(href.includes("task=latin-standard"));
    await page.goto(origin+href,{waitUntil:"networkidle"});
    await page.waitForFunction(()=>typeof window.__luxStore?.getState()?.recordAttempt==="function");
-   const result=await page.evaluate(date=>{
+   const result=await page.evaluate(async date=>{
     const store=window.__luxStore,first=store.getState(),
       before=Object.fromEntries((first.daily||[]).map(t=>[t.id,Number(t.progress)||0])),
       assigned=first.dailyLog[date].tasks.find(t=>t.id==="latin-standard");
     for(let i=0;i<10;i++){
-      store.getState().recordAttempt("qa-recover-latin-"+i,true,"latin",{
+      await store.getState().recordAttempt("qa-recover-latin-"+i,true,"latin",{
        formal:true,progressionTask:"latin-standard",dailyTaskId:"latin-standard",
        topicId:assigned.assignedTopic,yearOverride:8
       });

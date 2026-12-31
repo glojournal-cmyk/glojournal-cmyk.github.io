@@ -83,8 +83,9 @@ export async function captureFullProgress(storage=localStorage,read=readJournal)
  }
  const linked=captureLinked(storage);
  const journalEntries=await captureJournals(read);
+ const publisher=state.publisherRev?await (await import('./first-answer-store-v2.js')).awardSnapshot(state):null;
  if(storage.getItem(MAIN)!==raw||JSON.stringify(captureLinked(storage))!==JSON.stringify(linked))throw Error("Progress changed during checkpoint; retry");
- return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,protectionVersion:3,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
+ return {app:"lux-scholar-garden",savedAt:new Date().toISOString(),storageKey:MAIN,raw,state,...(publisher?{publisher}:{}),protectionVersion:3,linkedStorage:linked,journals:Object.fromEntries(journalEntries)};
 }
 export function regressionReasons(previous,current){
  if(!previous)return [];
@@ -153,7 +154,7 @@ export async function protectCheckpoint(progress){
 }
 export async function verifyCheckpoint(progress){
  const saved=await readProtectedCheckpoint();
- if(!saved||saved.raw!==progress.raw||JSON.stringify(saved.linkedStorage)!==JSON.stringify(progress.linkedStorage)||JSON.stringify(saved.journals)!==JSON.stringify(progress.journals))throw Error("Local checkpoint readback failed");
+ if(!saved||JSON.stringify(saved.publisher)!==JSON.stringify(progress.publisher)||saved.raw!==progress.raw||JSON.stringify(saved.linkedStorage)!==JSON.stringify(progress.linkedStorage)||JSON.stringify(saved.journals)!==JSON.stringify(progress.journals))throw Error("Local checkpoint readback failed");
  return true;
 }
 let pending=null;
@@ -165,7 +166,7 @@ export function checkpointCurrent(){
   if(outcome.status==="rollback-blocked"){
    const store=typeof window!=="undefined"?window.__luxStore:null;
    if(store?.persist?.hasHydrated?.()===true){
-    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a160202612310001");
+    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a161202612310001");
     const recovery=await restorePermanentAwards({store});
     if(recovery.status==="awards-restored"){
      progress=await captureFullProgress();

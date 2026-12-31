@@ -92,7 +92,7 @@ async function retryOriginalChoice(blockLocal){
      const transaction=IDBDatabase.prototype.transaction,NativeWorker=window.Worker;
      const set=Storage.prototype.setItem;
      if(blockLocal)Storage.prototype.setItem=function(k,v){
-       if(k==='lux-marked-answer-fallback-v1')throw new DOMException('Injected quota refusal','QuotaExceededError');
+       if(k==='lux-marked-answer-fallback-v1'||k.startsWith('lux-first-answer-v2:'))throw new DOMException('Injected quota refusal','QuotaExceededError');
        return set.call(this,k,v);
      };
      window.__testRestoreJournal=()=>{Storage.prototype.setItem=set;IDBDatabase.prototype.transaction=transaction;window.Worker=NativeWorker};
@@ -114,7 +114,7 @@ async function retryOriginalChoice(blockLocal){
    }else{
      await card.locator('.solution').waitFor({timeout:15000});
      assert.equal(await retry.isVisible(),false);
-     const first=await page.evaluate(([id,day])=>JSON.parse(localStorage.getItem('lux-marked-answer-fallback-v1')||'[]').filter(e=>e.attemptId==='maths-daily:'+day+':'+id),[id,day]);
+     const first=await page.evaluate(([id,day])=>[...JSON.parse(localStorage.getItem('lux-marked-answer-fallback-v1')||'[]'),...Object.keys(localStorage).filter(k=>k.startsWith('lux-first-answer-v2:')).map(k=>JSON.parse(localStorage.getItem(k)))].filter(e=>e.attemptId==='maths-daily:'+day+':'+id),[id,day]);
      assert.equal(first.length,1);
      assert.equal(first[0].selectedOptionId,wrong);
      assert.equal(first[0].correct,false);
@@ -126,8 +126,8 @@ async function retryOriginalChoice(blockLocal){
    await page.getByText('Question 2 of 10 · 0 correct',{exact:true}).waitFor({timeout:30000});
    assert.notEqual(await page.locator('article:visible').getAttribute('data-question'),id);
    const proof=await page.evaluate(async day=>{
-    const j=await import('/assets/durable-study-evidence-20261018.js?runtime=a157202612310001');
-    const m=await import('/assets/math-study/higher-daily-20261125.js?runtime=a157202612310001');
+    const j=await import('/assets/durable-study-evidence-20261018.js?runtime='+window.__luxPrimaryProgressCodec.release);
+    const m=await import('/assets/math-study/higher-daily-20261125.js?runtime='+window.__luxPrimaryProgressCodec.release);
     const rows=await j.readMathsMarkedAnswers(day);
     const score=m.dailyScore([...rows,...rows],day);
     return [score.submitted,score.correct,rows.filter(e=>e.dailyTaskId==='maths-daily').length];
