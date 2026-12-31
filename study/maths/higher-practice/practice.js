@@ -1,3 +1,5 @@
+import {mathsPrefix,clearMarker,readDraft,markPending,interrupted,blocked,warning,stageDraft,retireDraft} from '/assets/recovery-choice-guard-20261231.js';
+import {serialRecoveryDraft} from '/assets/durable-study-evidence-20261018.js?runtime=a141202612300001';
 const DIAG_BUILD='maths-ipad-20261228d';
 const clock=()=>performance.now();
 function trace(operation,detail={},error){try{globalThis.__luxMathsDailyDiagnostic?.(operation,detail,error)}catch{}}
@@ -188,6 +190,10 @@ async function openDaily() {
     active.hidden=false;
     progress.textContent='Question '+(score.submitted+1)+' of 10 · '+score.correct+' correct';
     const saved=readPending(active);
+    if(!saved&&interrupted(pendingKey(active))){
+      for(const b of active.querySelectorAll('[data-choice]'))b.disabled=true;
+      progress.textContent=blocked;return;
+    }
     if(saved){
       pendingChoice={card:active,choice:saved.choice,at:saved.at,onDisk:true};
       for(const button of active.querySelectorAll('[data-choice]'))button.disabled=true;
@@ -245,6 +251,7 @@ async function openDaily() {
     const card=active,choice=button.dataset.choice;
     staging=true;const started=clock();trace('Choice staging start',{group:'staging',status:'pending'});
     try{
+      markPending(pendingKey(card));
       const staged=navigator.locks?.request
         ?await acquireStudyLock(navigator.locks,pendingKey(card),lock=>lock?stageChoice(card,choice):null)
         :stageChoice(card,choice);
@@ -287,6 +294,7 @@ async function openDaily() {
       // Stale older players then cannot stage a different choice; the
       // existing verified archive cleanup retires this duplicate later.
       if(first.id===first.attemptId)clearPending(card);
+      clearMarker(pendingKey(card));
       for(const b of buttons){
         b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);
         b.classList.toggle('correct',b.dataset.choice===card.dataset.correct);
@@ -302,7 +310,7 @@ async function openDaily() {
       next.focus();
     } catch(e) {
       trace('Save not verified',{group:'save',status:'failed',ms:Math.round(clock()-started),pending:true,onDisk},e);revealDiagnostic();
-      progress.textContent=(onDisk?'Your first choice is held and can be retried after reopening. ':'Your first choice is held on this page. ')+'Saving has not been verified. '+e.message;
+      progress.textContent=(onDisk?'Your first choice is held and can be retried after reopening. ':warning+' ')+'Saving has not been verified. '+e.message;
       retry.hidden=false;retry.focus();
     } finally {clearTimeout(reminder);busy=false;}
   }
@@ -431,6 +439,18 @@ async function openMathsRecovery(date){
   }
   next.hidden=true;
   await restore();
+  // Only remove redundant drafts for this exact plan and a matching verified answer.
+  const savedPlan=JSON.parse(localStorage.getItem('lux-v3-maths-recovery-plans-v1')||'{}')[date];
+  if(savedPlan){
+    for(const row of snapshot.formalAttemptLog||[]){
+      if(row?.recoveryFor!==date||row.dailyTaskId!=='maths-daily'||row.bankVersion!==savedPlan.releaseId||row.formal!==true)continue;
+      const slot=row.slotId||row.questionId;
+      for(const purpose of ['original','extra']){
+        if(row.attemptId!==['maths-recovery'+(purpose==='extra'?'-extra':''),date,slot].join(':'))continue;
+        retireDraft(mathsPrefix+JSON.stringify([date,savedPlan.createdAt,savedPlan.releaseId,purpose,slot,row.questionId]),row.selectedOptionId);
+      }
+    }
+  }
   if(offerReview())return;
   if(snapshot.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
     panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
@@ -467,6 +487,10 @@ async function openMathsRecovery(date){
     active.querySelector('.practice-category').textContent=q.purpose==='extra'?'Extra practice · no Daily credit':'Original unanswered question';
     const staged=readHeld();
     if(staged)hold(staged);
+    else if(interrupted(draftKey())){
+      active.querySelectorAll('[data-choice]').forEach(b=>b.disabled=true);
+      progress.textContent=blocked;
+    }
   }
   // A draft never earns credit. Bind it to this exact plan, date and slot.
   let held=null;
@@ -479,10 +503,8 @@ async function openMathsRecovery(date){
     return 'lux-maths-recovery-pending-v1:'+JSON.stringify([date,initial.record.createdAt,initial.record.releaseId,q.purpose,q.slotId||q.questionId,q.questionId]);
   }
   function readHeld(){
-    const key=draftKey(),choice=localStorage.getItem(key);
-    if(choice===null)return null;
-    if(!/^[A-F]$/.test(choice))throw Error('Invalid held Recovery choice. Reopen Recovery.');
-    return {key,choice};
+    const key=draftKey(),choice=readDraft(localStorage,key);
+    return choice===null?null:{key,choice};
   }
   function hold(draft){
     held=draft;
@@ -498,17 +520,14 @@ async function openMathsRecovery(date){
     progress.textContent="Saving your Recovery answer…";
     try{
       const key=draftKey();
-      const stage=()=>{
-        const prior=readHeld();
-        if(prior)return prior;
-        try{localStorage.setItem(key,choice)}catch{return {key,choice,memoryOnly:true}}
-        return readHeld()||{key,choice,memoryOnly:true};
-      };
-      const draft=navigator.locks?.request
+      input();
+      markPending(key);
+      const stage=()=>stageDraft(key,choice);
+      const selected=navigator.locks?.request
         ?await acquireStudyLock(navigator.locks,key,lock=>lock?stage():null)
-        :stage();
-      if(!draft)throw Error('Another page is saving this question.');
-      held=draft;
+        :await serialRecoveryDraft(stage);
+      if(!selected)throw Error('Another page is saving this question.');
+      held={key,choice:selected,memoryOnly:readDraft(localStorage,key)!==selected};
       const proposed=mathsRecoveryAnswer(input(),card.dataset.question,held.choice,new Date().toISOString());
       const first=await saveFirstMathsRecoveryAnswer(proposed);
       if(!first||['attemptId','questionId','subject','year','dailyTaskId','bankVersion','recoveryFor','formal','repair','assisted','hintUsed','scaffolded'].some(k=>first[k]!==proposed[k])||
@@ -520,11 +539,11 @@ async function openMathsRecovery(date){
       card.querySelector('.result').textContent=first.correct?'Correct. First answer saved.':'Your first choice was '+first.selectedOptionId+'. The correct answer is '+card.dataset.correct+'.';
       progress.textContent='Recovery answer saved.';
       card.querySelector('.solution').hidden=false;next.textContent='Continue';next.hidden=false;
-      try{if(localStorage.getItem(held.key)===held.choice)localStorage.removeItem(held.key)}catch{}
+      retireDraft(held.key,held.choice);
       held=null;
     }catch(error){
       held??={choice,memoryOnly:true};
-      progress.textContent='Could not confirm Recovery answer. '+(held.memoryOnly?'Keep this page open. ':'')+error.message;
+      progress.textContent='Could not confirm Recovery answer. '+(held.memoryOnly?warning+' ':'')+error.message;
       retry.hidden=false;
     }finally{busy=false}
   }

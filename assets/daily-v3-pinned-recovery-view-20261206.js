@@ -1,3 +1,6 @@
+import {guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js';
+import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a141202612300001';
+import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a141202612300001';
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
 import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a141202612300001';
 import {publishRecovery} from './recovery-core.js?runtime=a141202612300001';
@@ -124,16 +127,20 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const reviewNotice=pendingReviews.length?h('p',{role:'status',children:pendingReviews.length+' answer(s) saved for review. Marks are pending.'}):null;
  const reviewExport=pendingReviews.length?h('button',{type:'button',onClick:()=>downloadRecoveryReview(pendingReviews),children:'Download answers for adult review'}):null;
  const supports=q=>supportsRecovery(q,state.dailyLog?.[date]?.tasks?.find(t=>t.id===taskId));
+ const heldAnswer=useRef(null);
+ const guard=q?guardSlot(pinnedPrefix+JSON.stringify([date,taskId,q.slotId||q.id,q.id]),heldAnswer,acquireStudyLock,serialRecoveryDraft):null;
  const submit=async value=>{
+  if(!guard||guard.lost||(guard.pending!==null&&guard.pending!==value))return;
   if(lock.current||!q||!supports(q)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+q.stimulus.image))return;
   lock.current=true;setBusy(true);setError('');
   try{
    const args={store,storage:localStorage,date,today:today(),taskId,subject,search,
     questionId:q.id,slotId:q.slotId||q.id,answer:value,now:new Date().toISOString(),markQuestion,
-    saveFirstAnswer:saveFirstPinnedRecoveryAnswer,mergeEvidence:mergeMarkedEvidence,pendingReviews};
+    saveFirstAnswer:proposed=>guard.save(value,saveFirstPinnedRecoveryAnswer,proposed),mergeEvidence:mergeMarkedEvidence,pendingReviews};
    const result=vocab?await submitV3VocabRecovery({...args,pool:bank}):await submitPinnedV3Recovery({...args,questions:bank});
    if(!mounted.current)return;
    if(!result.saved){setError(result.reason);return}
+   guard.confirmed(value);
    if(result.receipt)setPendingReviews(rows=>rows.some(r=>r.attemptId===result.receipt.attemptId)?rows:[...rows,result.receipt]);
    const next={...result,prompt:q.prompt,graded:!!q.answer?.reviewRule||!!q.physicsFields};
    continuation.current=next;
@@ -167,7 +174,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  if(Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')||
    (stimulus.image&&!diagram))return card([header,h('p',{role:'alert',children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
  const diagramKey=q.id+'|'+diagram,diagramReady=!diagram||loadedDiagram===diagramKey;
- const controlsDisabled=busy||!diagramReady;
+ const controlsDisabled=busy||!diagramReady||guard.lost||guard.pending!==null;
  // Bind activation to one visible slot. A late synthetic click cannot
  // activate a new option after feedback or navigation has replaced it.
  const slot=q.slotId||q.id;
@@ -212,7 +219,10 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
   q.task?.instruction?h('p',{className:'text-sm',children:q.task.instruction}):null,
   recoveryResponse({jsx,q,answer,setAnswer,controlsDisabled,busy,activate,submit,typed,slot})]}),
   busy?h('p',{role:'status',children:'Saving your first answer…'}):null,
-  error?h('p',{role:'alert',children:error}):null,home]);
+  guard.lost?h('p',{role:'alert',children:blocked}):guard.pending!==null&&!busy?hs('div',{children:[
+   h('p',{role:'alert',children:warning}),
+   h('button',{type:'button',disabled:!diagramReady,onClick:()=>void submit(guard.pending),children:'Retry saving the same answer'})
+  ]}):error?h('p',{role:'alert',children:error}):null,home]);
 }
 
 // Shared answer control. A multi-part calculation uses one value and one submit.

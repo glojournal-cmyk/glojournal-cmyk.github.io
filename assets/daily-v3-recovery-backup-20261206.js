@@ -1,3 +1,4 @@
+import {mathsPrefix,pinnedPrefix,readDraft} from './recovery-choice-guard-20261231.js';
 import * as recoveryClock from './recovery-policy.js';
 // Linked storage backup for the four immutable V3 Recovery allocations.
 // No restore operation grants credit; individual scorers still require
@@ -94,8 +95,31 @@ function mergeFrenchReassessments(old,incoming){
  }
  return out;
 }
+// Only accept drafts bound to exact slots in the supplied validated plans.
+// Staged as JSON strings by the existing linked-data transaction, never receipts.
+function draftKeys(plans){
+ const allowed=new Set();
+ for(const [idx,k] of V3_RECOVERY_PLAN_KEYS.entries()){
+  for(const r of Object.values(plans[k])){
+   if(idx===3){
+    for(const [id] of r.assignment)allowed.add(mathsPrefix+JSON.stringify([r.date,r.createdAt,r.releaseId,'original',id,id]));
+    for(const q of r.extra)allowed.add(mathsPrefix+JSON.stringify([r.date,r.createdAt,r.releaseId,'extra',q.slotId||q.questionId,q.questionId]));
+   }else{
+    const task=idx===2?r.subject+'-vocab':r.taskId;
+    for(const q of itemsFor(k,r))allowed.add(pinnedPrefix+JSON.stringify([r.date,task,q.slotId||q.questionId,q.questionId]));
+   }
+  }
+ }
+ return allowed;
+}
 export function exportV3RecoveryPlans(storage){
- return {version:1,plans:Object.fromEntries(V3_RECOVERY_PLAN_KEYS.map(k=>[k,read(storage,k)])),frenchReassessment:readFrenchReassessments(storage)};
+ const plans=Object.fromEntries(V3_RECOVERY_PLAN_KEYS.map(k=>[k,read(storage,k)]));
+ const drafts=[];
+ for(const key of draftKeys(plans)){
+  const choice=readDraft(storage,key);
+  if(choice!==null)drafts.push([key,choice]);
+ }
+ return {version:1,plans,frenchReassessment:readFrenchReassessments(storage),...(drafts.length?{pendingChoices:drafts}:{})};
 }
 function baseline(k,r){
  if(k===V3_RECOVERY_PLAN_KEYS[3]){
@@ -127,5 +151,17 @@ export function stageV3RecoveryPlanRestore(storage,backup){
    V3_RECOVERY_PLAN_KEYS.some(k=>!Object.hasOwn(backup.plans,k)))throw Error('Invalid V3 Recovery backup');
  const staged=V3_RECOVERY_PLAN_KEYS.map(k=>[k,merge(k,read(storage,k),validMap(k,backup.plans[k]))]);
  if(Object.hasOwn(backup,'frenchReassessment'))staged.push([FRENCH_REASSESSMENT_KEY,mergeFrenchReassessments(readFrenchReassessments(storage),validatedFrenchReassessments(backup.frenchReassessment))]);
+ if(Object.hasOwn(backup,'pendingChoices')){
+  if(!Array.isArray(backup.pendingChoices))throw Error('Invalid Recovery draft list');
+  const allowed=draftKeys(backup.plans);
+  for(const pair of backup.pendingChoices){
+   if(!Array.isArray(pair)||pair.length!==2||!allowed.delete(pair[0]))throw Error('Unrecognised or duplicate Recovery slot');
+   const [key,value]=pair;
+   if(typeof value!=='string'||!value.trim()||(key.startsWith(mathsPrefix)&&!/^[A-F]$/.test(value)))throw Error('Invalid Recovery draft');
+   const local=readDraft(storage,key);
+   if(local!==null&&local!==value)throw Error('Conflicting pending Recovery choices');
+   if(local===null)staged.push([key,value]);
+  }
+ }
  return staged;
 }

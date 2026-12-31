@@ -804,3 +804,23 @@ export async function restoreProtectedFirstAnswers(entries){
  if(verified.some(e=>JSON.stringify(rowsById.get(e.attemptId))!==JSON.stringify(e)))throw Error('First-answer restore readback incomplete');
  return readback;
 }
+
+// Serialize the short synchronous draft check without Web Locks. No schema
+// changes or journal writes here. A late callback must never stage a choice.
+export async function serialRecoveryDraft(run){
+ const db=await open();
+ return new Promise((resolve,reject)=>{
+  let live=true,tx,value;
+  const fail=()=>{if(!live)return;live=false;clearTimeout(timer);reject(Error('Cannot secure the original Recovery choice.'))};
+  const timer=setTimeout(()=>{fail();try{tx?.abort()}catch{}},3000);
+  try{
+   tx=db.transaction(TABLE,'readwrite');
+   tx.onabort=tx.onerror=fail;
+   tx.oncomplete=()=>{if(live){live=false;clearTimeout(timer);resolve(value)}};
+   tx.objectStore(TABLE).count().onsuccess=()=>{
+    if(!live)return;
+    try{value=run()}catch{fail()}
+   };
+  }catch{fail()}
+ });
+}

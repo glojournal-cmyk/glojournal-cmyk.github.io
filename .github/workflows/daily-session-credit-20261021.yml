@@ -10,7 +10,7 @@ on:
       - 'tests/daily-session-credit-20261021.test.mjs'
       - '.github/workflows/daily-session-credit-20261021.yml'
   push:
-    branches: [main, qa/a141-ci-final-20261230]
+    branches: [qa/a143-first-integrity-20261231, main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/daily-session-credit-20261021.js'
       - 'assets/quiz-session-y8fix-20260920.js'

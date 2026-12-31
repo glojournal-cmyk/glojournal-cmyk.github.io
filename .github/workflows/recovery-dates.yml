@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['assets/quest-recovery-20261011.js', 'assets/recovery-*20261012.js', 'assets/daily-progress-save.js', 'assets/quiz-session-*', 'assets/study._subject.practise-*', 'tests/recovery-dates*', 'tests/recovery-all-tasks-browser.mjs', '.github/workflows/recovery-dates.yml']
   push:
-    branches: [main, qa/a141-ci-final-20261230]
+    branches: [qa/a143-first-integrity-20261231, main, qa/a141-ci-final-20261230]
     paths: ['assets/quest-recovery-20261011.js', 'assets/recovery-*20261012.js', 'assets/daily-progress-save.js', 'assets/quiz-session-*', 'assets/study._subject.practise-*', 'tests/recovery-dates*', 'tests/recovery-all-tasks-browser.mjs', '.github/workflows/recovery-dates.yml']
 permissions:
   contents: read
@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: node --test tests/recovery-dates.test.mjs tests/recovery-quest.test.mjs
+      - run: node --test tests/v3-french-reassessment-portable-20261214.test.mjs tests/recovery-policy-72.test.mjs tests/recovery-backup-historical-maths-slots-20261230.test.mjs
       - run: node tests/phase1-redo-20261012.mjs
       - run: node tests/route-shell-qa.mjs
   browser:

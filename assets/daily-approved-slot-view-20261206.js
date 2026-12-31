@@ -1,3 +1,6 @@
+import {guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js';
+import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a141202612300001';
+import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a141202612300001';
 import {publishProgress} from './recovery-core.js?runtime=a141202612300001';
 import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js';
 import {questionDiagram} from './daily-question-diagram.js';
@@ -48,7 +51,10 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const stimulus=q?.stimulus||{},diagram=questionDiagram(stimulus.image,science);
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
  const supported=q&&(allowed.has(q.format)||(science&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
+ const heldAnswer=useRef(null);
+ const guard=q?guardSlot(dailyPrefix+JSON.stringify([day,taskId,q.slotId||q.id,q.id]),heldAnswer,acquireStudyLock,serialRecoveryDraft):null;
  const submit=async value=>{
+  if(!guard||guard.lost||(guard.pending!==null&&guard.pending!==value))return;
   if(lock.current||!supported||!diagramReady)return;
   lock.current=true;setBusy(true);setError('');
   try{
@@ -56,8 +62,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    if(!current.eligible||current.items[0]?.slotId!==q.slotId)throw Error('Assignment changed. Reopen Daily Tasks.');
    const pin=current.resolved.slots.find(p=>p.questionId===q.id);
    if(!pin)throw Error('Question is not part of this assignment.');
-   const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,taskId),mode:current.resolved.mode||'standard',slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:saveFirstApprovedDailySlot});
+   const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,taskId),mode:current.resolved.mode||'standard',slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:proposed=>guard.save(value,saveFirstApprovedDailySlot,proposed)});
    if(!result.saved)throw Error(result.reason);
+   guard.confirmed(value);
    const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day,taskId);
    if(!patch){publishProgress(store,latest,{formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
    publishProgress(store,latest,{formalAttemptLog:journal,...patch});
@@ -71,7 +78,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?(taskId==='languages-standard'&&!task.done?'Language section completed.':'Daily task completed.'):'All allocated slots answered. Your marks are saved; further approved practice is required.'}),
    other&&!task.done?h('a',{href:other.href,className:'btn-primary',children:'Continue '+(other.entry.subject==='french'?'French':'Latin')}):null,home]);
  if(!supported)return card([heading,h('p',{role:'alert',children:'This question requires a format not yet supported by this player.'}),home]);
- const disabled=busy||!diagramReady;
+ const disabled=busy||!diagramReady||guard.lost||guard.pending!==null;
  const readResponse=form=>q.physicsFields?physicsFormValue(form):form.querySelector('textarea')?.value||'';
  return card([heading,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId,children:[
   q.repeated?h('p',{children:'Repeated practice'}):null,
@@ -94,5 +101,8 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     if(!form)return;
     event.preventDefault();void submit(readResponse(form));
    },children:busy?'Saving answer…':'Check answer'})]})
- ]}),error?h('p',{role:'alert',children:error}):null,home]);
+ ]}),guard.lost?h('p',{role:'alert',children:blocked}):guard.pending!==null&&!busy?hs('div',{children:[
+   h('p',{role:'alert',children:warning}),
+   h('button',{type:'button',disabled:!diagramReady,onClick:()=>void submit(guard.pending),children:'Retry saving the same answer'})
+  ]}):error?h('p',{role:'alert',children:error}):null,home]);
 }
