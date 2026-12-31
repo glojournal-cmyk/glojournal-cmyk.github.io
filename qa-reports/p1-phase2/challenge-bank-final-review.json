@@ -1,0 +1,3968 @@
+{
+  "schemaVersion": 1,
+  "status": "mathematically-verified-parent-approval-pending",
+  "questions": [
+    {
+      "id": "SG-P1-G9-I01",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Prime valuations and HCF across cases",
+      "conceptFamilyId": "challenge-indices-prime-valuations-and-hcf-across-cases",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For integer n with 1 ≤ n ≤ 8, let N=72^n·50^(9−n). Find the sum of the prime exponents in the HCF of all the values of N that are perfect cubes.",
+      "options": [
+        {
+          "id": "A",
+          "text": "27"
+        },
+        {
+          "id": "B",
+          "text": "30"
+        },
+        {
+          "id": "C",
+          "text": "33"
+        },
+        {
+          "id": "D",
+          "text": "39"
+        },
+        {
+          "id": "E",
+          "text": "21"
+        },
+        {
+          "id": "F",
+          "text": "24"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "2^(9+2n)·3^(2n)·5^(18−2n) is a cube exactly when n is a multiple of three.",
+        "The allowed values are 3 and 6.",
+        "Take the primewise minima 15, 6 and 6, giving 27."
+      ],
+      "difficultyJustification": "Combines congruence, an exhaustive domain check and an HCF across different cases.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 27,
+        "optionEvaluations": {
+          "A": 27,
+          "B": 30,
+          "C": 33,
+          "D": 39,
+          "E": 21,
+          "F": 24
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I02",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Symmetric fractional powers with a sign constraint",
+      "conceptFamilyId": "challenge-indices-symmetric-fractional-powers-with-a-sign-constraint",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For x>1, x^(1/2)+x^(−1/2)=5. Find x²−x^(−2).",
+      "options": [
+        {
+          "id": "A",
+          "text": "125√21"
+        },
+        {
+          "id": "B",
+          "text": "527"
+        },
+        {
+          "id": "C",
+          "text": "23√21"
+        },
+        {
+          "id": "D",
+          "text": "25√21"
+        },
+        {
+          "id": "E",
+          "text": "105√21"
+        },
+        {
+          "id": "F",
+          "text": "115√21"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "The reciprocal square roots have product 1.",
+        "Their positive difference is √21.",
+        "Multiplying the difference by their sum gives x−x^(−1)=5√21, while squaring their sum gives x+x^(−1)=23.",
+        "Multiply the two identities to obtain 115√21."
+      ],
+      "difficultyJustification": "The sign condition resolves a hidden radical, and two different symmetric identities must be combined to find the target.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 526.9962049199214,
+        "optionEvaluations": {
+          "A": 572.82196186948,
+          "B": 527,
+          "C": 105.39924098398431,
+          "D": 114.564392373896,
+          "E": 481.17044797036317,
+          "F": 526.9962049199215
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I03",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Least multiplier for simultaneous squares",
+      "conceptFamilyId": "challenge-indices-least-multiplier-for-simultaneous-squares",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Find the least positive integer k for which both k·3⁵/2⁷ and k·2³/3³ are positive integer perfect squares.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1152"
+        },
+        {
+          "id": "B",
+          "text": "864"
+        },
+        {
+          "id": "C",
+          "text": "216"
+        },
+        {
+          "id": "D",
+          "text": "1728"
+        },
+        {
+          "id": "E",
+          "text": "3456"
+        },
+        {
+          "id": "F",
+          "text": "6912"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "The exponent of 2 in k must be odd and at least 7, and that of 3 must be odd and at least 3.",
+        "All other primes can be absent.",
+        "The least value is 2⁷·3³=3456."
+      ],
+      "difficultyJustification": "The least multiplier must satisfy integrality and even-exponent constraints simultaneously.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 3456,
+        "optionEvaluations": {
+          "A": 1152,
+          "B": 864,
+          "C": 216,
+          "D": 1728,
+          "E": 3456,
+          "F": 6912
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I04",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Reverse finite geometric products",
+      "conceptFamilyId": "challenge-indices-reverse-finite-geometric-products",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A geometric sequence has a positive first term and a positive common ratio. The product of its first four terms is 2²⁰ and of its first eight terms is 2²⁴. Find the sum of all positive integers n for which the product of the first n terms is at least 2²⁴.",
+      "options": [
+        {
+          "id": "A",
+          "text": "14"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "18"
+        },
+        {
+          "id": "D",
+          "text": "21"
+        },
+        {
+          "id": "E",
+          "text": "28"
+        },
+        {
+          "id": "F",
+          "text": "13"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "If the first term is a and ratio r, then a⁴r⁶=2²⁰ and a⁸r²⁸=2²⁴.",
+        "Divide the second by the square of the first to get r¹⁶=2⁻¹⁶, so r=1/2 and a=2^(13/2).",
+        "The n-term product is 2^[n(14−n)/2].",
+        "Hence (n−6)(n−8)≤0 and the sum is 6+7+8=21."
+      ],
+      "difficultyJustification": "Requires reverse inference about a sequence, then a global quadratic threshold.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 21,
+        "optionEvaluations": {
+          "A": 14,
+          "B": 15,
+          "C": 18,
+          "D": 21,
+          "E": 28,
+          "F": 13
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I05",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Integer minimax of powers",
+      "conceptFamilyId": "challenge-indices-integer-minimax-of-powers",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For integer n, let M(n) be the largest of 2^(2n−3), 4^(8−n)/2 and 2^(n+3). What is n plus the minimum possible value of M(n), using the n that gives that minimum?",
+      "options": [
+        {
+          "id": "A",
+          "text": "69"
+        },
+        {
+          "id": "B",
+          "text": "128"
+        },
+        {
+          "id": "C",
+          "text": "132"
+        },
+        {
+          "id": "D",
+          "text": "133"
+        },
+        {
+          "id": "E",
+          "text": "261"
+        },
+        {
+          "id": "F",
+          "text": "68"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "The exponents in base 2 are 2n−3, 15−2n, and n+3.",
+        "At n=4 their maximum is 7.",
+        "For n≤3 the second is at least 9, and for n≥5 the third is at least 8.",
+        "The unique minimum is 128 at n=4, giving 132."
+      ],
+      "difficultyJustification": "Requires proving a discrete minimax over competing powers rather than intersecting two supplied inequalities.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 132,
+        "optionEvaluations": {
+          "A": 69,
+          "B": 128,
+          "C": 132,
+          "D": 133,
+          "E": 261,
+          "F": 68
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I06",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Inverse construction of exponential roots",
+      "conceptFamilyId": "challenge-indices-inverse-construction-of-exponential-roots",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Find the sum of all real values of k for which 4^n−k·2^n+64=0 has exactly two distinct positive integer solutions n.",
+      "options": [
+        {
+          "id": "A",
+          "text": "50"
+        },
+        {
+          "id": "B",
+          "text": "54"
+        },
+        {
+          "id": "C",
+          "text": "70"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        },
+        {
+          "id": "E",
+          "text": "20"
+        },
+        {
+          "id": "F",
+          "text": "34"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "With u=2^n the quadratic has two distinct powers of two as roots.",
+        "Their product 64 forces the exponents to sum to 6.",
+        "The unordered positive pairs are (1,5) and (2,4), since (3,3) repeats.",
+        "The sums of the roots give k=34 or 20, hence 54."
+      ],
+      "difficultyJustification": "Works backwards from the required count of discrete roots to constrain a parameter.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 54,
+        "optionEvaluations": {
+          "A": 50,
+          "B": 54,
+          "C": 70,
+          "D": 16,
+          "E": 20,
+          "F": 34
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I07",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Eliminate with fractional exponent combinations",
+      "conceptFamilyId": "challenge-indices-eliminate-with-fractional-exponent-combinations",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Positive a,b satisfy a^(1/2)b^(1/3)=12 and a^(1/3)b^(1/2)=18. Find (a/b)^(1/3)+(ab)^(5/6)/108.",
+      "options": [
+        {
+          "id": "A",
+          "text": "7/3"
+        },
+        {
+          "id": "B",
+          "text": "22/9"
+        },
+        {
+          "id": "C",
+          "text": "29/9"
+        },
+        {
+          "id": "D",
+          "text": "17/4"
+        },
+        {
+          "id": "E",
+          "text": "14/9"
+        },
+        {
+          "id": "F",
+          "text": "20/9"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "Dividing gives (a/b)^(1/6)=2/3, so the first term is 4/9.",
+        "Multiplying gives (ab)^(5/6)=216, so the second term is 2.",
+        "Their sum is 22/9."
+      ],
+      "difficultyJustification": "The target hides two independent invariants and cannot be read from either equation alone.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 2.4444444444444446,
+        "optionEvaluations": {
+          "A": 2.3333333333333335,
+          "B": 2.4444444444444446,
+          "C": 3.2222222222222223,
+          "D": 4.25,
+          "E": 1.5555555555555556,
+          "F": 2.2222222222222223
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I08",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Pythagoras with prime valuation",
+      "conceptFamilyId": "challenge-indices-pythagoras-with-prime-valuation",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A right-angled triangle has legs 3·2^a and 2^b and hypotenuse 5·2^c, where a,b,c are positive integers. Its perimeter is 96. Find a+b+c.",
+      "options": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        },
+        {
+          "id": "E",
+          "text": "9"
+        },
+        {
+          "id": "F",
+          "text": "10"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "Pythagoras gives 9·2^(2a)+2^(2b)=25·2^(2c).",
+        "If a=b the left is 10·2^(2a), which has odd power of 2, unlike the right.",
+        "If b<a then c=b and 9·2^[2(a−b)]=24 is impossible.",
+        "If a<b then c=a and 2^[2(b−a)]=16, so b=a+2.",
+        "The perimeter is 12·2^a=96, so (a,b,c)=(3,5,3)."
+      ],
+      "difficultyJustification": "Requires valuation and proof by cases before using the geometric constraint.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 11,
+        "optionEvaluations": {
+          "A": 11,
+          "B": 12,
+          "C": 14,
+          "D": 8,
+          "E": 9,
+          "F": 10
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I09",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Intersect divisibility and period restrictions",
+      "conceptFamilyId": "challenge-indices-intersect-divisibility-and-period-restrictions",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For 1≤n≤20, n integer, set A=2^n(2^(n+1)−1). Find the sum of n for which A is divisible by 96 and 7 but is not divisible by 2¹⁵.",
+      "options": [
+        {
+          "id": "A",
+          "text": "22"
+        },
+        {
+          "id": "B",
+          "text": "27"
+        },
+        {
+          "id": "C",
+          "text": "33"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        },
+        {
+          "id": "E",
+          "text": "15"
+        },
+        {
+          "id": "F",
+          "text": "16"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "The bracket is odd, so 5≤n≤14.",
+        "Powers of 2 return to remainder 1 every 2 steps modulo 3 and every 3 steps modulo 7.",
+        "Thus n+1 is a multiple of 6.",
+        "The only n in range are 5 and 11."
+      ],
+      "difficultyJustification": "Uses exact power-of-two divisibility and two interacting odd-prime cycles.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 16,
+        "optionEvaluations": {
+          "A": 22,
+          "B": 27,
+          "C": 33,
+          "D": 11,
+          "E": 15,
+          "F": 16
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-I10",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Indices",
+      "topicKey": "indices",
+      "conceptFamily": "Recover indices from a weighted sum and product",
+      "conceptFamilyId": "challenge-indices-recover-indices-from-a-weighted-sum-and-product",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Distinct positive integers a<b<c satisfy 2^a·2^b·2^c=2¹⁵ and 2^a+2^c=5·2^(b−1). Find 2^c−2^a.",
+      "options": [
+        {
+          "id": "A",
+          "text": "64"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "32"
+        },
+        {
+          "id": "D",
+          "text": "40"
+        },
+        {
+          "id": "E",
+          "text": "48"
+        },
+        {
+          "id": "F",
+          "text": "60"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "Factor the sum as 2^a(1+2^(c−a)).",
+        "The bracket is odd, so a=b−1 and the bracket is 5.",
+        "Hence c=a+2.",
+        "Now 3a+3=15, yielding a=4 and c=6.",
+        "Their powers differ by 48."
+      ],
+      "difficultyJustification": "Requires recovering an exponent from parity before reconciling a separate product constraint.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 48,
+        "optionEvaluations": {
+          "A": 64,
+          "B": 24,
+          "C": 32,
+          "D": 40,
+          "E": 48,
+          "F": 60
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S01",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Guaranteed discrete yield from rounded counts",
+      "conceptFamilyId": "challenge-standard-form-guaranteed-discrete-yield-from-rounded-counts",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A counter displays 4.2×10⁶ items to 2 significant figures. The actual numbers of passes and fails are in the exact ratio 5:2. Exactly 2.4×10⁵ passes are returned and cannot be packed. Cartons hold 1.2×10⁴ items each. How many full cartons are guaranteed from the remaining passes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "232"
+        },
+        {
+          "id": "B",
+          "text": "247"
+        },
+        {
+          "id": "C",
+          "text": "226"
+        },
+        {
+          "id": "D",
+          "text": "227"
+        },
+        {
+          "id": "E",
+          "text": "228"
+        },
+        {
+          "id": "F",
+          "text": "230"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "The least admissible total is the smallest multiple of 7 at or above 4,150,000, namely 4,150,006.",
+        "Its pass count is 2,964,290.",
+        "After returns, 2,724,290 gives 227 full cartons, with a remainder of 290."
+      ],
+      "difficultyJustification": "Combines measurement bounds, integer feasibility, a ratio and an exact guarantee.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 227,
+        "optionEvaluations": {
+          "A": 232,
+          "B": 247,
+          "C": 226,
+          "D": 227,
+          "E": 228,
+          "F": 230
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S02",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Reverse a change of standard-form normalisation",
+      "conceptFamilyId": "challenge-standard-form-reverse-a-change-of-standard-form-normalisation",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A positive quantity is p×10^n in standard form. After 1.164×10⁻⁴ is added, the standard-form exponent is n+2 and the coefficient is p/3. What was the original quantity?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.2×10⁻⁶"
+        },
+        {
+          "id": "B",
+          "text": "3.6×10⁻⁷"
+        },
+        {
+          "id": "C",
+          "text": "3.6×10⁻⁶"
+        },
+        {
+          "id": "D",
+          "text": "3.6×10⁻⁵"
+        },
+        {
+          "id": "E",
+          "text": "1.164×10⁻⁶"
+        },
+        {
+          "id": "F",
+          "text": "1.2×10⁻⁴"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "Write the original as X.",
+        "The new value is (100/3)X, so (97/3)X=1.164×10⁻⁴ and X=3.6×10⁻⁶.",
+        "The new value 1.2×10⁻⁴ verifies both normalisation conditions."
+      ],
+      "difficultyJustification": "The named coefficient and exponent changes jointly determine a multiplier that must be checked.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 0.0000036,
+        "optionEvaluations": {
+          "A": 0.0000012,
+          "B": 3.6e-7,
+          "C": 0.0000036,
+          "D": 0.000036,
+          "E": 0.000001164,
+          "F": 0.00012
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S03",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Equal-volume fragmentation, surface area and coating loss",
+      "conceptFamilyId": "challenge-standard-form-equal-volume-fragmentation-surface-area-and-coating-loss",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A sphere of surface area 3.6×10⁻³ m² is remoulded without loss into 27 equal spheres. Eight small spheres are discarded. Coating the others uses 2.5×10⁻² kg per m², and 5% of any coating purchased is wasted. What minimum mass must be purchased?",
+      "options": [
+        {
+          "id": "A",
+          "text": "6.0×10⁻⁴"
+        },
+        {
+          "id": "B",
+          "text": "1.9×10⁻⁴"
+        },
+        {
+          "id": "C",
+          "text": "2.0×10⁻⁴"
+        },
+        {
+          "id": "D",
+          "text": "2.1×10⁻⁴"
+        },
+        {
+          "id": "E",
+          "text": "1.0×10⁻⁴"
+        },
+        {
+          "id": "F",
+          "text": "2.7×10⁻⁴"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "Each radius is one third, so each area is one ninth of the original.",
+        "Nineteen areas total 7.6×10⁻³ m².",
+        "Usable mass is 1.9×10⁻⁴ kg, and dividing by 0.95 gives 2.0×10⁻⁴ kg."
+      ],
+      "difficultyJustification": "Coordinates volume-to-length inversion, exposed area and reverse percentage.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 0.00020000000000000006,
+        "optionEvaluations": {
+          "A": 0.0006,
+          "B": 0.00019,
+          "C": 0.0002,
+          "D": 0.00021,
+          "E": 0.0001,
+          "F": 0.00027
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S04",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Recover a common affine calibration",
+      "conceptFamilyId": "challenge-standard-form-recover-a-common-affine-calibration",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A meter converts readings r to true values by T=kr+c, k>0. Two readings are 3.6×10⁻⁴ and 4.8×10⁻⁴. Their true difference is 1.5×10⁻⁴ and their true sum is 1.12×10⁻³. Find the true value for reading 1.0×10⁻³.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.215×10⁻³"
+        },
+        {
+          "id": "B",
+          "text": "1.285×10⁻³"
+        },
+        {
+          "id": "C",
+          "text": "1.32×10⁻³"
+        },
+        {
+          "id": "D",
+          "text": "1.07×10⁻³"
+        },
+        {
+          "id": "E",
+          "text": "1.12×10⁻³"
+        },
+        {
+          "id": "F",
+          "text": "1.25×10⁻³"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "The difference eliminates c, giving k=1.25.",
+        "The sum gives 2c=1.12×10⁻³−1.25(8.4×10⁻⁴)=7×10⁻⁵.",
+        "The target is 1.25×10⁻³+3.5×10⁻⁵."
+      ],
+      "difficultyJustification": "Requires using sum and difference differently to reconstruct and then apply a hidden scale and offset.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 0.001285,
+        "optionEvaluations": {
+          "A": 0.001215,
+          "B": 0.001285,
+          "C": 0.00132,
+          "D": 0.00107,
+          "E": 0.00112,
+          "F": 0.00125
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S05",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Integer batch optimisation and yield",
+      "conceptFamilyId": "challenge-standard-form-integer-batch-optimisation-and-yield",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Factory A makes 2.4×10⁵ parts per batch and B makes 3.5×10⁵. Together they make exactly 1.144×10⁷ parts in whole batches with at least one batch at each factory. Choose the allocation with the greatest number of B batches. A loses exactly one sixth of its parts and B loses 12.5%. How many parts remain?",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.0×10⁷"
+        },
+        {
+          "id": "B",
+          "text": "1.04×10⁷"
+        },
+        {
+          "id": "C",
+          "text": "1.12×10⁷"
+        },
+        {
+          "id": "D",
+          "text": "9.65×10⁶"
+        },
+        {
+          "id": "E",
+          "text": "1.02×10⁷"
+        },
+        {
+          "id": "F",
+          "text": "9.8×10⁶"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "In units of 10⁴, 24a+35b=1144.",
+        "Modulo 24, 11b≡16, so b≡8.",
+        "The allowed positive b are 8 and 32.",
+        "At b=32, a=1.",
+        "The survivors total 2.0×10⁵+0.875·1.12×10⁷=1.0×10⁷."
+      ],
+      "difficultyJustification": "Combines divisibility, optimisation over whole batches, and two different yield rates.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 10000000,
+        "optionEvaluations": {
+          "A": 10000000,
+          "B": 10400000,
+          "C": 11200000,
+          "D": 9650000,
+          "E": 10200000,
+          "F": 9800000
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S06",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Reverse unordered-pair scaling",
+      "conceptFamilyId": "challenge-standard-form-reverse-unordered-pair-scaling",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A processor tests every unordered pair of distinct samples once. Excluding 1.5×10³ samples reduces the number of tests by 1.687425×10⁷. How many tests remain?",
+      "options": [
+        {
+          "id": "A",
+          "text": "7.1994×10⁷"
+        },
+        {
+          "id": "B",
+          "text": "1.102395×10⁸"
+        },
+        {
+          "id": "C",
+          "text": "5.5125×10⁷"
+        },
+        {
+          "id": "D",
+          "text": "1.574925×10⁷"
+        },
+        {
+          "id": "E",
+          "text": "1.687425×10⁷"
+        },
+        {
+          "id": "F",
+          "text": "5.511975×10⁷"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "With N original samples, removed pairs number 1500(N−1500)+1500·1499/2.",
+        "Equating to 16,874,250 gives N=12,000.",
+        "Remaining pairs number 10500·10499/2=55,119,750."
+      ],
+      "difficultyJustification": "The solver must reverse a quadratic counting rule while avoiding double-counting pairs of excluded samples.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 55119750,
+        "optionEvaluations": {
+          "A": 71994000,
+          "B": 110239500,
+          "C": 55125000,
+          "D": 15749250,
+          "E": 16874250,
+          "F": 55119750
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S07",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Two-stage expected false-alert bound",
+      "conceptFamilyId": "challenge-standard-form-two-stage-expected-false-alert-bound",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Of 2.5×10⁶ inspections, exactly 4×10⁻⁴ of items are defective. Stage 1 alerts on 90% of defective items and a fraction f of nondefective items. Stage 2 retains three quarters of the true alerts and one fifth of the false alerts. If the expected retained false alerts may be at most half the expected retained true alerts, find the largest f to 3 significant figures in standard form.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1.35×10⁻³"
+        },
+        {
+          "id": "B",
+          "text": "6.75×10⁻³"
+        },
+        {
+          "id": "C",
+          "text": "1.35×10⁻⁴"
+        },
+        {
+          "id": "D",
+          "text": "3.38×10⁻⁴"
+        },
+        {
+          "id": "E",
+          "text": "6.75×10⁻⁴"
+        },
+        {
+          "id": "F",
+          "text": "7.20×10⁻⁴"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "There are 1000 defective items and 2,499,000 nondefective items.",
+        "Expected retained true alerts number 675.",
+        "Thus 2,499,000f/5≤337.5.",
+        "Dividing gives about 6.7527×10⁻⁴, or 6.75×10⁻⁴."
+      ],
+      "difficultyJustification": "The bound depends on composing unequal rates against the correct base population.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 0.000675,
+        "optionEvaluations": {
+          "A": 0.00135,
+          "B": 0.00675,
+          "C": 0.000135,
+          "D": 0.000338,
+          "E": 0.000675,
+          "F": 0.00072
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S08",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Reverse shared overhead and quantised allocation",
+      "conceptFamilyId": "challenge-standard-form-reverse-shared-overhead-and-quantised-allocation",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A compressed dataset with 40% of payload removed occupies 1.28×10⁸ bytes including fixed overhead. With 55% removed it occupies 9.8×10⁷ bytes including the same overhead. A new format removes 75% of payload and doubles the overhead. It is stored in whole blocks of 2.5×10⁶ bytes. What is the minimum allocated capacity?",
+      "options": [
+        {
+          "id": "A",
+          "text": "5.8×10⁷"
+        },
+        {
+          "id": "B",
+          "text": "6.5×10⁷"
+        },
+        {
+          "id": "C",
+          "text": "6.6×10⁷"
+        },
+        {
+          "id": "D",
+          "text": "6.75×10⁷"
+        },
+        {
+          "id": "E",
+          "text": "7.0×10⁷"
+        },
+        {
+          "id": "F",
+          "text": "5.0×10⁷"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "The difference 3×10⁷ is 15% of the original payload, so payload is 2×10⁸ and overhead is 8×10⁶.",
+        "The new total is 6.6×10⁷.",
+        "It needs 27 blocks because 26 hold only 6.5×10⁷, giving 6.75×10⁷."
+      ],
+      "difficultyJustification": "Requires eliminating common overhead, rebuilding a new model and rounding capacity in the correct direction.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 67500000,
+        "optionEvaluations": {
+          "A": 58000000,
+          "B": 65000000,
+          "C": 66000000,
+          "D": 67500000,
+          "E": 70000000,
+          "F": 50000000
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S09",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Reverse a repeated multiplier with a fixed deduction",
+      "conceptFamilyId": "challenge-standard-form-reverse-a-repeated-multiplier-with-a-fixed-deduction",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Each year a stock is multiplied by the same positive factor and then reduced by the same fixed amount. The first three end-of-year stocks are 2.0×10⁵, 2.3×10⁵ and 2.72×10⁵. Find the first end-of-year stock above 4.0×10⁵ if the rule continues.",
+      "options": [
+        {
+          "id": "A",
+          "text": "3.308×10⁵"
+        },
+        {
+          "id": "B",
+          "text": "4.0×10⁵"
+        },
+        {
+          "id": "C",
+          "text": "4.0812×10⁵"
+        },
+        {
+          "id": "D",
+          "text": "4.1312×10⁵"
+        },
+        {
+          "id": "E",
+          "text": "4.308×10⁵"
+        },
+        {
+          "id": "F",
+          "text": "5.1312×10⁵"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "Successive differences 30,000 and 42,000 have ratio 1.4, the multiplier.",
+        "The deduction is 50,000.",
+        "The following stocks are 330,800 and 413,120, with the second the first above threshold."
+      ],
+      "difficultyJustification": "Infers both undisclosed recurrence parameters before testing a threshold.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 413120,
+        "optionEvaluations": {
+          "A": 330800,
+          "B": 400000,
+          "C": 408120,
+          "D": 413120,
+          "E": 430800,
+          "F": 513120
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-S10",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Standard Form",
+      "topicKey": "standard-form",
+      "conceptFamily": "Inverse-square superposition with an unknown separation",
+      "conceptFamilyId": "challenge-standard-form-inverse-square-superposition-with-an-unknown-separation",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A point P lies strictly between emitters A and B. The intensities they contribute at P are (1.8×10⁸)/a² and (8.0×10⁷)/b², where a and b are distances in metres. The contribution from A is four times that from B and their total is 49/9. Find the distance from A to B in standard form.",
+      "options": [
+        {
+          "id": "A",
+          "text": "9.0×10³"
+        },
+        {
+          "id": "B",
+          "text": "1.2×10⁴"
+        },
+        {
+          "id": "C",
+          "text": "1.5×10⁴"
+        },
+        {
+          "id": "D",
+          "text": "2.1×10⁴"
+        },
+        {
+          "id": "E",
+          "text": "3.0×10⁴"
+        },
+        {
+          "id": "F",
+          "text": "6.0×10³"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "The contributions are 196/45 and 49/45.",
+        "Invert the squared-distance laws to obtain a=45,000/7 and b=60,000/7.",
+        "They add to 15,000 m because P is between the emitters."
+      ],
+      "difficultyJustification": "Requires separating combined intensities before reversing two inverse-square models.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 15000,
+        "optionEvaluations": {
+          "A": 9000,
+          "B": 12000,
+          "C": 15000,
+          "D": 21000,
+          "E": 30000,
+          "F": 6000
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C01",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Invert a ratio of radical sum and difference",
+      "conceptFamilyId": "challenge-changing-subject-invert-a-ratio-of-radical-sum-and-difference",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Let a>0 and x>a. If y=[√(x+a)−√(x−a)]/[√(x+a)+√(x−a)], make x the subject.",
+      "options": [
+        {
+          "id": "A",
+          "text": "a(1+y²)/y"
+        },
+        {
+          "id": "B",
+          "text": "a(1+y²)/(2y)"
+        },
+        {
+          "id": "C",
+          "text": "a(1−y²)/(2y)"
+        },
+        {
+          "id": "D",
+          "text": "2ay/(1+y²)"
+        },
+        {
+          "id": "E",
+          "text": "a(1+y)/(2y)"
+        },
+        {
+          "id": "F",
+          "text": "a/(2y)"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "The ratio of the two radicals is (1+y)/(1−y), with 0<y<1.",
+        "Squaring gives (x+a)/(x−a)=[(1+y)/(1−y)]².",
+        "Cross-multiply, collect x and simplify to a(1+y²)/(2y)."
+      ],
+      "difficultyJustification": "A hidden ratio and a domain check are needed before collecting the subject.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "a": 2,
+              "y": 0.14589803375031543
+            },
+            [
+              7
+            ]
+          ],
+          [
+            {
+              "a": 3,
+              "y": 0.4514162296451365
+            },
+            [
+              4
+            ]
+          ],
+          [
+            {
+              "a": 0.5,
+              "y": 0.08392021690038393
+            },
+            [
+              3
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              14.000000000000002
+            ],
+            [
+              8
+            ],
+            [
+              6.000000000000003
+            ]
+          ],
+          "B": [
+            [
+              7.000000000000001
+            ],
+            [
+              4
+            ],
+            [
+              3.0000000000000013
+            ]
+          ],
+          "C": [
+            [
+              6.70820393249937
+            ],
+            [
+              2.6457513110645903
+            ],
+            [
+              2.9580398915498094
+            ]
+          ],
+          "D": [
+            [
+              0.5714285714285714
+            ],
+            [
+              2.25
+            ],
+            [
+              0.0833333333333333
+            ]
+          ],
+          "E": [
+            [
+              7.8541019662496865
+            ],
+            [
+              4.822875655532295
+            ],
+            [
+              3.229019945774905
+            ]
+          ],
+          "F": [
+            [
+              6.854101966249686
+            ],
+            [
+              3.322875655532295
+            ],
+            [
+              2.979019945774905
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C02",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Parameterised reciprocal inverse with two branches",
+      "conceptFamilyId": "challenge-changing-subject-parameterised-reciprocal-inverse-with-two-branches",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Let b>0 and y>a+2√b. If y=(x²−ax+b)/(x−a), make x the subject for the larger real solution.",
+      "options": [
+        {
+          "id": "A",
+          "text": "(a+y+√((y−a)²−4b))/2"
+        },
+        {
+          "id": "B",
+          "text": "(a+y−√((y−a)²−4b))/2"
+        },
+        {
+          "id": "C",
+          "text": "(a+y+√((y−a)²+4b))/2"
+        },
+        {
+          "id": "D",
+          "text": "(y−a+√((y−a)²−4b))/2"
+        },
+        {
+          "id": "E",
+          "text": "(a+y+√((y+a)²+4b))/2"
+        },
+        {
+          "id": "F",
+          "text": "(a+y+√((y−a)²−4b))/4"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "Multiplying by x−a gives x²−(a+y)x+ay+b=0.",
+        "Its discriminant is (y−a)²−4b>0 and at x=a the polynomial equals b.",
+        "Thus both roots are defined and the plus sign gives the larger."
+      ],
+      "difficultyJustification": "Collecting terms creates a parameterised quadratic whose discriminant and excluded point must both be checked.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "a": 1,
+              "b": 3,
+              "y": 6.6
+            },
+            [
+              6
+            ]
+          ],
+          [
+            {
+              "a": -4,
+              "b": 5,
+              "y": 2.8333333333333335
+            },
+            [
+              2
+            ]
+          ],
+          [
+            {
+              "a": 5,
+              "b": 1.8,
+              "y": 8.6
+            },
+            [
+              8
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              6
+            ],
+            [
+              2
+            ],
+            [
+              8
+            ]
+          ],
+          "B": [
+            [
+              1.6
+            ],
+            [
+              -3.166666666666667
+            ],
+            [
+              5.6
+            ]
+          ],
+          "C": [
+            [
+              7.092415526630866
+            ],
+            [
+              3.500000000000001
+            ],
+            [
+              9.044994432064364
+            ]
+          ],
+          "D": [
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              2.9999999999999996
+            ]
+          ],
+          "E": [
+            [
+              7.976122603564219
+            ],
+            [
+              1.7275707706436745
+            ],
+            [
+              13.73108938046538
+            ]
+          ],
+          "F": [
+            [
+              3
+            ],
+            [
+              1
+            ],
+            [
+              4
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C03",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Eliminate the outer radius from two chord constraints",
+      "conceptFamilyId": "challenge-changing-subject-eliminate-the-outer-radius-from-two-chord-constraints",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Two circles are concentric with inner radius x>0. Two parallel chords of the outer circle lie on the same side of its centre. The nearer chord, of length y, is tangent to the inner circle. The farther chord, of length z, is w units from the nearer chord, with w>0. Make x the subject.",
+      "options": [
+        {
+          "id": "A",
+          "text": "(y²−z²)/(8w)+w/2"
+        },
+        {
+          "id": "B",
+          "text": "(y²+z²)/(8w)−w/2"
+        },
+        {
+          "id": "C",
+          "text": "(z²−y²)/(8w)−w/2"
+        },
+        {
+          "id": "D",
+          "text": "(y²−z²)/(8w)−w"
+        },
+        {
+          "id": "E",
+          "text": "(y²−z²)/(2w)−w/2"
+        },
+        {
+          "id": "F",
+          "text": "(y²−z²)/(8w)−w/2"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "The perpendicular from the centre bisects each chord.",
+        "The outer radius squared is both x²+y²/4 and (x+w)²+z²/4.",
+        "Eliminate the radius and cancel x² to get 2wx=(y²−z²)/4−w²."
+      ],
+      "difficultyJustification": "The solver must derive two geometric expressions for an unobserved radius and eliminate it before rearranging.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "w": 4,
+              "y": 16.97056274847714,
+              "z": 11.313708498984761
+            },
+            [
+              3
+            ]
+          ],
+          [
+            {
+              "w": 2,
+              "y": 16.97056274847714,
+              "z": 12.649110640673518
+            },
+            [
+              7
+            ]
+          ],
+          [
+            {
+              "w": 1,
+              "y": 4.898979485566356,
+              "z": 4
+            },
+            [
+              0.5
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              6.999999999999997
+            ],
+            [
+              8.999999999999995
+            ],
+            [
+              1.4999999999999996
+            ]
+          ],
+          "B": [
+            [
+              11
+            ],
+            [
+              27
+            ],
+            [
+              4.5
+            ]
+          ],
+          "C": [
+            [
+              -6.999999999999997
+            ],
+            [
+              -8.999999999999995
+            ],
+            [
+              -1.4999999999999996
+            ]
+          ],
+          "D": [
+            [
+              0.9999999999999973
+            ],
+            [
+              5.999999999999995
+            ],
+            [
+              -4.440892098500626e-16
+            ]
+          ],
+          "E": [
+            [
+              17.99999999999999
+            ],
+            [
+              30.99999999999998
+            ],
+            [
+              3.4999999999999982
+            ]
+          ],
+          "F": [
+            [
+              2.9999999999999973
+            ],
+            [
+              6.999999999999995
+            ],
+            [
+              0.49999999999999956
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C04",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Quadratic inverse in a radical variable",
+      "conceptFamilyId": "challenge-changing-subject-quadratic-inverse-in-a-radical-variable",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For x>1, y=2/(√x−1)+3/(√x+1). Make x the subject.",
+      "options": [
+        {
+          "id": "A",
+          "text": "((5+√(4y²+4y+25))/(2y))²"
+        },
+        {
+          "id": "B",
+          "text": "(5+√(4y²−4y+25))/(2y)"
+        },
+        {
+          "id": "C",
+          "text": "((5+√(4y²−4y+25))/y)²"
+        },
+        {
+          "id": "D",
+          "text": "((1+√(4y²−4y+1))/(2y))²"
+        },
+        {
+          "id": "E",
+          "text": "((5+√(4y²−4y+25))/(2y))²"
+        },
+        {
+          "id": "F",
+          "text": "((5−√(4y²−4y+25))/(2y))²"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "Set t=√x>1.",
+        "Combine the fractions to give y=(5t−1)/(t²−1).",
+        "The quadratic yt²−5t+1−y has value −4 at t=1 and opens upwards, so exactly its larger root exceeds 1.",
+        "Square that root."
+      ],
+      "difficultyJustification": "The solver must find the radical substitution and prove which quadratic root lies in the domain.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "y": 3
+            },
+            [
+              4
+            ]
+          ],
+          [
+            {
+              "y": 1.75
+            },
+            [
+              9
+            ]
+          ],
+          [
+            {
+              "y": 1
+            },
+            [
+              25
+            ]
+          ],
+          [
+            {
+              "y": 21.42857142857141
+            },
+            [
+              1.21
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              5.095556595921536
+            ],
+            [
+              11.083320283938804
+            ],
+            [
+              28.86140661634507
+            ],
+            [
+              1.31415173364001
+            ]
+          ],
+          "B": [
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              1.1
+            ]
+          ],
+          "C": [
+            [
+              16
+            ],
+            [
+              36
+            ],
+            [
+              100
+            ],
+            [
+              4.840000000000001
+            ]
+          ],
+          "D": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              4
+            ],
+            [
+              9
+            ],
+            [
+              25
+            ],
+            [
+              1.2100000000000002
+            ]
+          ],
+          "F": [
+            [
+              0.1111111111111111
+            ],
+            [
+              0.02040816326530612
+            ],
+            [
+              0
+            ],
+            [
+              0.7511111111111107
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C05",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Piecewise inverse with two attainable branches",
+      "conceptFamilyId": "challenge-changing-subject-piecewise-inverse-with-two-attainable-branches",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Let a>0 and y>3a. If y=abs(2x−a)−abs(x+a), what are the two possible expressions for x?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2a−y and y−2a"
+        },
+        {
+          "id": "B",
+          "text": "−y/3 and y+2a"
+        },
+        {
+          "id": "C",
+          "text": "−y/3 and 2a−y"
+        },
+        {
+          "id": "D",
+          "text": "(y+a)/2 and (a−y)/2"
+        },
+        {
+          "id": "E",
+          "text": "2a−y and y+2a"
+        },
+        {
+          "id": "F",
+          "text": "y−2a and y+2a"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "Split at x=−a and x=a/2.",
+        "The outer regions give y=2a−x and y=x−2a, respectively.",
+        "The middle gives y=−3x≤3a and is excluded.",
+        "Both outer inverse expressions lie in their required regions."
+      ],
+      "difficultyJustification": "Requires deriving all piecewise inverses and using the range to exclude a plausible branch.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "a": 2,
+              "y": 7
+            },
+            [
+              -3,
+              11
+            ]
+          ],
+          [
+            {
+              "a": 1,
+              "y": 8
+            },
+            [
+              -6,
+              10
+            ]
+          ],
+          [
+            {
+              "a": 3,
+              "y": 15
+            },
+            [
+              -9,
+              21
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              -3,
+              3
+            ],
+            [
+              -6,
+              6
+            ],
+            [
+              -9,
+              9
+            ]
+          ],
+          "B": [
+            [
+              -2.3333333333333335,
+              11
+            ],
+            [
+              -2.6666666666666665,
+              10
+            ],
+            [
+              -5,
+              21
+            ]
+          ],
+          "C": [
+            [
+              -3,
+              -2.3333333333333335
+            ],
+            [
+              -6,
+              -2.6666666666666665
+            ],
+            [
+              -9,
+              -5
+            ]
+          ],
+          "D": [
+            [
+              -2.5,
+              4.5
+            ],
+            [
+              -3.5,
+              4.5
+            ],
+            [
+              -6,
+              9
+            ]
+          ],
+          "E": [
+            [
+              -3,
+              11
+            ],
+            [
+              -6,
+              10
+            ],
+            [
+              -9,
+              21
+            ]
+          ],
+          "F": [
+            [
+              3,
+              11
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              9,
+              21
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C06",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Eliminate a nuisance parameter between roots",
+      "conceptFamilyId": "challenge-changing-subject-eliminate-a-nuisance-parameter-between-roots",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For x>a>0, p=√(x+a)−√(x−a). Let u be the positive fourth root of x²−a² and let r=u−1/u. Make x the subject using p and r only.",
+      "options": [
+        {
+          "id": "A",
+          "text": "(p²+r²+r√(r²+4))/2"
+        },
+        {
+          "id": "B",
+          "text": "(p²+r²+2+r√(r²+4))/4"
+        },
+        {
+          "id": "C",
+          "text": "(p²+r²+2+√(r²+4))/2"
+        },
+        {
+          "id": "D",
+          "text": "(p²+r²+2+r√(r²+4))/2"
+        },
+        {
+          "id": "E",
+          "text": "(p²+r²+2−r√(r²+4))/2"
+        },
+        {
+          "id": "F",
+          "text": "(p²+r²+2+r√(r²+2))/2"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "Squaring p gives p²=2x−2u².",
+        "Also u+1/u=√(r²+4), so u²+1/u²=r²+2 and u²−1/u²=r√(r²+4).",
+        "Add these to obtain 2u² and substitute into x=p²/2+u²."
+      ],
+      "difficultyJustification": "Requires creating two complementary identities to eliminate a hidden radical without finding a.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "p": 1.4142135623730951,
+              "r": 1.5
+            },
+            [
+              5
+            ]
+          ],
+          [
+            {
+              "p": 4,
+              "r": 1.788854381999832
+            },
+            [
+              13
+            ]
+          ],
+          [
+            {
+              "p": 0.2504916501726717,
+              "r": 1.4901688769855483
+            },
+            [
+              4
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              4
+            ],
+            [
+              12
+            ],
+            [
+              2.9999999999999996
+            ]
+          ],
+          "B": [
+            [
+              2.5
+            ],
+            [
+              6.5
+            ],
+            [
+              1.9999999999999998
+            ]
+          ],
+          "C": [
+            [
+              4.375
+            ],
+            [
+              11.941640786499873
+            ],
+            [
+              3.3887315377436527
+            ]
+          ],
+          "D": [
+            [
+              5
+            ],
+            [
+              13
+            ],
+            [
+              3.9999999999999996
+            ]
+          ],
+          "E": [
+            [
+              1.25
+            ],
+            [
+              8.2
+            ],
+            [
+              0.2833493487425991
+            ]
+          ],
+          "F": [
+            [
+              4.671164609606622
+            ],
+            [
+              12.639607805437114
+            ],
+            [
+              3.6723841095368472
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C07",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Reverse order through a nested inverse",
+      "conceptFamilyId": "challenge-changing-subject-reverse-order-through-a-nested-inverse",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Let y>1 and 2√y<z<y+1. The equation √(1+1/x)+y/√(1+1/x)=z has two positive solutions. Make the smaller x the subject.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1/(((z+√(z²+4y))/2)²−1)"
+        },
+        {
+          "id": "B",
+          "text": "1/(((z+√(z²−4y))/2)²)"
+        },
+        {
+          "id": "C",
+          "text": "1/(((z+√(z²−4y))/2)²−1)"
+        },
+        {
+          "id": "D",
+          "text": "1/(((z−√(z²−4y))/2)²−1)"
+        },
+        {
+          "id": "E",
+          "text": "1/(((z+√(z²−4y))/2)²+1)"
+        },
+        {
+          "id": "F",
+          "text": "1/(((z+√(z²−4y))/2)−1)"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "Set t=√(1+1/x)>1.",
+        "Then t²−zt+y=0.",
+        "Its vertex is to the right of 1 and below zero, while the value at 1 is positive.",
+        "Hence both roots exceed 1.",
+        "Since x=1/(t²−1) decreases as t increases, use the larger t root."
+      ],
+      "difficultyJustification": "Combines an inner substitution, proof of domain eligibility and a reversal of root ordering.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "y": 1.87,
+              "z": 2.8
+            },
+            [
+              0.5291005291005292
+            ]
+          ],
+          [
+            {
+              "y": 10,
+              "z": 7
+            },
+            [
+              0.041666666666666664
+            ]
+          ],
+          [
+            {
+              "y": 15,
+              "z": 8
+            },
+            [
+              0.041666666666666664
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              0.09737375180622322
+            ],
+            [
+              0.015033313681308964
+            ],
+            [
+              0.011044584070907762
+            ]
+          ],
+          "B": [
+            [
+              0.34602076124567505
+            ],
+            [
+              0.04
+            ],
+            [
+              0.04
+            ]
+          ],
+          "C": [
+            [
+              0.5291005291005298
+            ],
+            [
+              0.041666666666666664
+            ],
+            [
+              0.041666666666666664
+            ]
+          ],
+          "D": [
+            [
+              4.761904761904738
+            ],
+            [
+              0.3333333333333333
+            ],
+            [
+              0.125
+            ]
+          ],
+          "E": [
+            [
+              0.25706940874036005
+            ],
+            [
+              0.038461538461538464
+            ],
+            [
+              0.038461538461538464
+            ]
+          ],
+          "F": [
+            [
+              1.42857142857143
+            ],
+            [
+              0.25
+            ],
+            [
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C08",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Expose a hidden squared Möbius ratio",
+      "conceptFamilyId": "challenge-changing-subject-expose-a-hidden-squared-m-bius-ratio",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For x>1, y=(x+1/x−2)/(x+1/x+2). Make x the subject.",
+      "options": [
+        {
+          "id": "A",
+          "text": "(1+√y)/(√y−1)"
+        },
+        {
+          "id": "B",
+          "text": "(1+√y)/(1−√y)"
+        },
+        {
+          "id": "C",
+          "text": "(1−√y)/(1+√y)"
+        },
+        {
+          "id": "D",
+          "text": "(1+y)/(1−y)"
+        },
+        {
+          "id": "E",
+          "text": "(1+√y)/(1+ y)"
+        },
+        {
+          "id": "F",
+          "text": "(1+y)/(1−√y)"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "Multiplying numerator and denominator by x gives y=((x−1)/(x+1))².",
+        "Since x>1, take the positive root, then solve √y(x+1)=x−1."
+      ],
+      "difficultyJustification": "A symmetric reciprocal expression conceals a square and an inverse sign constraint.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "y": 0.012345679012345635
+            },
+            [
+              1.25
+            ]
+          ],
+          [
+            {
+              "y": 0.1111111111111111
+            },
+            [
+              2
+            ]
+          ],
+          [
+            {
+              "y": 0.6049382716049383
+            },
+            [
+              8
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              -1.2499999999999996
+            ],
+            [
+              -1.9999999999999998
+            ],
+            [
+              -8
+            ]
+          ],
+          "B": [
+            [
+              1.2499999999999996
+            ],
+            [
+              1.9999999999999998
+            ],
+            [
+              8
+            ]
+          ],
+          "C": [
+            [
+              0.8000000000000003
+            ],
+            [
+              0.5000000000000001
+            ],
+            [
+              0.125
+            ]
+          ],
+          "D": [
+            [
+              1.025
+            ],
+            [
+              1.2500000000000002
+            ],
+            [
+              4.0625
+            ]
+          ],
+          "E": [
+            [
+              1.097560975609756
+            ],
+            [
+              1.2
+            ],
+            [
+              1.1076923076923075
+            ]
+          ],
+          "F": [
+            [
+              1.1388888888888888
+            ],
+            [
+              1.6666666666666665
+            ],
+            [
+              7.222222222222222
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C09",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Recover an ordered ratio from sum and product",
+      "conceptFamilyId": "challenge-changing-subject-recover-an-ordered-ratio-from-sum-and-product",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Let p>q>0, y=p+q, z=pq and x=(2p+q)/(p−q). Set d=√(y²−4z). Make x the subject in terms of y and d.",
+      "options": [
+        {
+          "id": "A",
+          "text": "(3y+d)/(2d)"
+        },
+        {
+          "id": "B",
+          "text": "(3y−d)/(2d)"
+        },
+        {
+          "id": "C",
+          "text": "(3y+d)/d"
+        },
+        {
+          "id": "D",
+          "text": "(2y+d)/(2d)"
+        },
+        {
+          "id": "E",
+          "text": "(3d+y)/(2d)"
+        },
+        {
+          "id": "F",
+          "text": "(3y+2d)/(2d)"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "The order implies p−q=d.",
+        "Hence p=(y+d)/2 and q=(y−d)/2.",
+        "The numerator becomes (3y+d)/2, and dividing by d gives (3y+d)/(2d)."
+      ],
+      "difficultyJustification": "The order resolves a hidden sign and enables the subject to be written from symmetric data.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "y": 7,
+              "d": 3
+            },
+            [
+              4
+            ]
+          ],
+          [
+            {
+              "y": 10.2,
+              "d": 9.799999999999999
+            },
+            [
+              2.061224489795918
+            ]
+          ],
+          [
+            {
+              "y": 9,
+              "d": 3
+            },
+            [
+              5
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              4
+            ],
+            [
+              2.0612244897959187
+            ],
+            [
+              5
+            ]
+          ],
+          "B": [
+            [
+              3
+            ],
+            [
+              1.0612244897959184
+            ],
+            [
+              4
+            ]
+          ],
+          "C": [
+            [
+              8
+            ],
+            [
+              4.122448979591837
+            ],
+            [
+              10
+            ]
+          ],
+          "D": [
+            [
+              2.8333333333333335
+            ],
+            [
+              1.5408163265306123
+            ],
+            [
+              3.5
+            ]
+          ],
+          "E": [
+            [
+              2.6666666666666665
+            ],
+            [
+              2.020408163265306
+            ],
+            [
+              3
+            ]
+          ],
+          "F": [
+            [
+              4.5
+            ],
+            [
+              2.561224489795918
+            ],
+            [
+              5.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-C10",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Changing the Subject",
+      "topicKey": "changing-subject",
+      "conceptFamily": "Use the triangle domain to choose an inverse branch",
+      "conceptFamilyId": "challenge-changing-subject-use-the-triangle-domain-to-choose-an-inverse-branch",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A right triangle has a leg of length x and hypotenuse x+b, where b>0. Its perimeter is y>2b. Write s=y−b. Make x the subject in terms of s and b.",
+      "options": [
+        {
+          "id": "A",
+          "text": "(2s+b+√(4sb+5b²))/4"
+        },
+        {
+          "id": "B",
+          "text": "(2s−b−√(4sb+5b²))/4"
+        },
+        {
+          "id": "C",
+          "text": "(2s+b−√(4sb+b²))/4"
+        },
+        {
+          "id": "D",
+          "text": "(2s+b−√(4sb+5b²))/2"
+        },
+        {
+          "id": "E",
+          "text": "(2s−b+√(4sb+5b²))/4"
+        },
+        {
+          "id": "F",
+          "text": "(2s+b−√(4sb+5b²))/4"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "The other leg is s−2x>0.",
+        "Pythagoras gives (s−2x)²=2bx+b², or 4x²−(4s+2b)x+s²−b²=0.",
+        "The polynomial is positive at 0 and negative at s/2, so only the smaller root is inside (0,s/2)."
+      ],
+      "difficultyJustification": "A geometric positivity constraint must be used to discard one valid algebraic root.",
+      "verification": {
+        "method": "Substitution into the original relation and branch checks on admissible witnesses",
+        "cases": [
+          [
+            {
+              "s": 10,
+              "b": 2
+            },
+            [
+              3
+            ]
+          ],
+          [
+            {
+              "s": 22,
+              "b": 8
+            },
+            [
+              5
+            ]
+          ],
+          [
+            {
+              "s": 31,
+              "b": 9
+            },
+            [
+              8
+            ]
+          ]
+        ],
+        "optionEvaluations": {
+          "A": [
+            [
+              8
+            ],
+            [
+              21
+            ],
+            [
+              27.5
+            ]
+          ],
+          "B": [
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              3.5
+            ]
+          ],
+          "C": [
+            [
+              3.20871215252208
+            ],
+            [
+              6.071796769724491
+            ],
+            [
+              9.100578053996903
+            ]
+          ],
+          "D": [
+            [
+              6
+            ],
+            [
+              10
+            ],
+            [
+              16
+            ]
+          ],
+          "E": [
+            [
+              7
+            ],
+            [
+              17
+            ],
+            [
+              23
+            ]
+          ],
+          "F": [
+            [
+              3
+            ],
+            [
+              5
+            ],
+            [
+              8
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G01",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Reverse axis intercepts from a fixed area",
+      "conceptFamilyId": "challenge-straight-line-graphs-reverse-axis-intercepts-from-a-fixed-area",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A line through (2,3) meets both positive coordinate axes. The triangle formed by the line and the axes has area 24. There are two such lines. Find the sum of their x-intercepts.",
+      "options": [
+        {
+          "id": "A",
+          "text": "24"
+        },
+        {
+          "id": "B",
+          "text": "32"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        },
+        {
+          "id": "E",
+          "text": "14"
+        },
+        {
+          "id": "F",
+          "text": "16"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "Let the intercepts be a,b.",
+        "Then ab=48, and 2/a+3/b=1.",
+        "Substitution gives a²−16a+32=0.",
+        "Both roots are positive and give positive b, so their sum is 16."
+      ],
+      "difficultyJustification": "Builds a simultaneous area and incidence model, then uses the two admissible roots together.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 16,
+        "optionEvaluations": {
+          "A": 24,
+          "B": 32,
+          "C": 8,
+          "D": 12,
+          "E": 14,
+          "F": 16
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G02",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Two tangents through a fixed point",
+      "conceptFamilyId": "challenge-straight-line-graphs-two-tangents-through-a-fixed-point",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Two lines are tangent to y=x²−6x+11 and both pass through (0,2). Together with x=4 they enclose a triangle. Find its area.",
+      "options": [
+        {
+          "id": "A",
+          "text": "192"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "48"
+        },
+        {
+          "id": "D",
+          "text": "72"
+        },
+        {
+          "id": "E",
+          "text": "96"
+        },
+        {
+          "id": "F",
+          "text": "144"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "For line y=mx+2 the intersection polynomial is x²−(6+m)x+9.",
+        "Tangency gives (6+m)²=36, hence m=0 or −12.",
+        "Their vertical separation at x=4 is 48 and the horizontal altitude is 4.",
+        "Area is 96."
+      ],
+      "difficultyJustification": "Tangency must be translated to a repeated-root condition twice and then used in an area calculation.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 96,
+        "optionEvaluations": {
+          "A": 192,
+          "B": 24,
+          "C": 48,
+          "D": 72,
+          "E": 96,
+          "F": 144
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G03",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Area of a region under competing linear constraints",
+      "conceptFamilyId": "challenge-straight-line-graphs-area-of-a-region-under-competing-linear-constraints",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Find the area of the region satisfying 0≤x≤8, 1≤y≤5, y≥3−2x, y≥x−3 and x+y≤10.",
+      "options": [
+        {
+          "id": "A",
+          "text": "25"
+        },
+        {
+          "id": "B",
+          "text": "79/4"
+        },
+        {
+          "id": "C",
+          "text": "81/4"
+        },
+        {
+          "id": "D",
+          "text": "83/4"
+        },
+        {
+          "id": "E",
+          "text": "85/4"
+        },
+        {
+          "id": "F",
+          "text": "23"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "Ignoring the last inequality, the area is 32−1−8=23 from a rectangle and two bottom triangles.",
+        "The top boundary changes at x=5.",
+        "The last inequality meets the rising lower boundary at x=6.5.",
+        "It removes two triangles, each with base and height 1.5, including the entire feasible strip to the right of x=6.5.",
+        "Subtract 9/4 to get 83/4."
+      ],
+      "difficultyJustification": "Requires determining successive active boundaries and accounting for the terminating strip.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 20.74999999999879,
+        "optionEvaluations": {
+          "A": 25,
+          "B": 19.75,
+          "C": 20.25,
+          "D": 20.75,
+          "E": 21.25,
+          "F": 23
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G04",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Tangency under reflection and translation",
+      "conceptFamilyId": "challenge-straight-line-graphs-tangency-under-reflection-and-translation",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Let f(x)=x²−6x+7 and g(x)=−f(2−x)+k. Choose k so the graphs meet exactly once. If they meet at (x,y), find k+y.",
+      "options": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        },
+        {
+          "id": "E",
+          "text": "8"
+        },
+        {
+          "id": "F",
+          "text": "2"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "Equality gives k=f(x)+f(2−x)=2(x−1)²+4.",
+        "One intersection requires k=4 and x=1.",
+        "Then y=f(1)=2 and k+y=6."
+      ],
+      "difficultyJustification": "Combines coordinate transformations and an exact intersection count using the vertex.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 6,
+        "optionEvaluations": {
+          "A": 4,
+          "B": 5,
+          "C": 6,
+          "D": 7,
+          "E": 8,
+          "F": 2
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G05",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Circle centre from a chord and axis chord length",
+      "conceptFamilyId": "challenge-straight-line-graphs-circle-centre-from-a-chord-and-axis-chord-length",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A circle through A=(−1,3) and B=(5,5) has its centre on y=x. Find the length of the chord cut by the x-axis.",
+      "options": [
+        {
+          "id": "A",
+          "text": "√5"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "5√2"
+        },
+        {
+          "id": "D",
+          "text": "25/2"
+        },
+        {
+          "id": "E",
+          "text": "25"
+        },
+        {
+          "id": "F",
+          "text": "5/2"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "The perpendicular bisector of AB through (2,4) has slope −3.",
+        "It meets y=x at (5/2,5/2).",
+        "Radius squared is 25/2.",
+        "The x-axis is 5/2 from the centre, giving half-chord √(25/2−25/4)=5/2."
+      ],
+      "difficultyJustification": "Inverts the centre constraint and then transfers radius information to a different chord.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 5,
+        "optionEvaluations": {
+          "A": 2.23606797749979,
+          "B": 5,
+          "C": 7.0710678118654755,
+          "D": 12.5,
+          "E": 25,
+          "F": 2.5
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G06",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Perpendicular intercepts with an admissibility screen",
+      "conceptFamilyId": "challenge-straight-line-graphs-perpendicular-intercepts-with-an-admissibility-screen",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Two perpendicular lines through (2,3) cut the x-axis at two positive points 10 units apart. Find the sum of their x-coordinates.",
+      "options": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "13"
+        },
+        {
+          "id": "C",
+          "text": "14"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        },
+        {
+          "id": "E",
+          "text": "10"
+        },
+        {
+          "id": "F",
+          "text": "11"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "Write the slopes as m and −1/m with m>0.",
+        "The intercepts are 2−3/m and 2+3m.",
+        "Their difference gives 3m²−10m+3=0, so m=3 or 1/3.",
+        "Only m=3 gives both positive, yielding 1+11=12."
+      ],
+      "difficultyJustification": "The geometry yields two parameter roots and positivity selects the valid configuration.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 12,
+        "optionEvaluations": {
+          "A": 12,
+          "B": 13,
+          "C": 14,
+          "D": 8,
+          "E": 10,
+          "F": 11
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G07",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Reverse a distance ratio and recover a coordinate area",
+      "conceptFamilyId": "challenge-straight-line-graphs-reverse-a-distance-ratio-and-recover-a-coordinate-area",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A=(−2,1), B=(4,3), and P=(t,2t) with 0<t<4. Given PA²=2PB², find the area of triangle ABP.",
+      "options": [
+        {
+          "id": "A",
+          "text": "15−5√7"
+        },
+        {
+          "id": "B",
+          "text": "15+5√7"
+        },
+        {
+          "id": "C",
+          "text": "20−5√7"
+        },
+        {
+          "id": "D",
+          "text": "25−5√7"
+        },
+        {
+          "id": "E",
+          "text": "30−10√7"
+        },
+        {
+          "id": "F",
+          "text": "5√7−10"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "The squared distances are 5t²+5 and 5t²−20t+25.",
+        "Their relation reduces to t²−8t+9=0, and t=4−√7 is the only root in range.",
+        "The coordinate area is abs(10t−10)/2=15−5√7."
+      ],
+      "difficultyJustification": "Integrates a geometric distance constraint, a quadratic branch and a signed-area calculation.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 1.7712434446770464,
+        "optionEvaluations": {
+          "A": 1.7712434446770473,
+          "B": 28.228756555322953,
+          "C": 6.771243444677047,
+          "D": 11.771243444677047,
+          "E": 3.5424868893540946,
+          "F": 3.2287565553229527
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G08",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Reverse the length of a parabola chord",
+      "conceptFamilyId": "challenge-straight-line-graphs-reverse-the-length-of-a-parabola-chord",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A line of gradient 2 meets y=x² at distinct A and B. If AB=6√5, find the area of triangle OAB, where O is the origin.",
+      "options": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "36"
+        },
+        {
+          "id": "C",
+          "text": "48"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        },
+        {
+          "id": "E",
+          "text": "18"
+        },
+        {
+          "id": "F",
+          "text": "24"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "The slope implies horizontal separation 6.",
+        "The sum of the intersection abscissas is 2 from x²−2x−c=0, so they are −2 and 4.",
+        "Thus A and B have ordinates 4 and 16.",
+        "The triangle area is abs(−2·16−4·4)/2=24."
+      ],
+      "difficultyJustification": "Combines metric information, root structure and coordinate area.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 24,
+        "optionEvaluations": {
+          "A": 30,
+          "B": 36,
+          "C": 48,
+          "D": 12,
+          "E": 18,
+          "F": 24
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G09",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Infer a delayed start from a second meeting",
+      "conceptFamilyId": "challenge-straight-line-graphs-infer-a-delayed-start-from-a-second-meeting",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Endpoints L and R are 48 km apart. A leaves L at 12 km/h. B leaves R at 18 km/h, starting d hours after A, where 0<d<1. Both continue at constant speed and turn instantly at each endpoint. Their second meeting is 5 hours after A starts. How far from L was their first meeting?",
+      "options": [
+        {
+          "id": "A",
+          "text": "27.6 km"
+        },
+        {
+          "id": "B",
+          "text": "40.8 km"
+        },
+        {
+          "id": "C",
+          "text": "19.2 km"
+        },
+        {
+          "id": "D",
+          "text": "20.4 km"
+        },
+        {
+          "id": "E",
+          "text": "21.6 km"
+        },
+        {
+          "id": "F",
+          "text": "24.0 km"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "By 5 hours A has turned at R and B at L, so their positions from L are 96−12t and 18(t−d)−48.",
+        "Equating at t=5 gives d=1/3.",
+        "For the first meeting use 12t=48−18(t−1/3), giving t=1.8 hours and 21.6 km.",
+        "This is before either turn."
+      ],
+      "difficultyJustification": "Requires constructing both branches of a distance–time graph and working backward from the later crossing.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 21.6,
+        "optionEvaluations": {
+          "A": 27.6,
+          "B": 40.8,
+          "C": 19.2,
+          "D": 20.4,
+          "E": 21.6,
+          "F": 24
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-G10",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Graphs",
+      "topicKey": "straight-line-graphs",
+      "conceptFamily": "Infer a reciprocal chord from its midpoint",
+      "conceptFamilyId": "challenge-straight-line-graphs-infer-a-reciprocal-chord-from-its-midpoint",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A line cuts y=12/x in two distinct points with midpoint (1,−2). Find the square of the chord length.",
+      "options": [
+        {
+          "id": "A",
+          "text": "56"
+        },
+        {
+          "id": "B",
+          "text": "84"
+        },
+        {
+          "id": "C",
+          "text": "112"
+        },
+        {
+          "id": "D",
+          "text": "140"
+        },
+        {
+          "id": "E",
+          "text": "168"
+        },
+        {
+          "id": "F",
+          "text": "28"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "A line y=mx+c gives mx²+cx−12=0.",
+        "A vertical line cannot meet the curve twice, and m cannot be zero.",
+        "The mean of the roots implies c=−2m, while the midpoint on the line gives c=−2−m.",
+        "Thus m=2, c=−4, and the roots are 1±√7.",
+        "Squared separation is (2√7)²(1+2²)=140."
+      ],
+      "difficultyJustification": "The midpoint determines the hidden linear parameters before the quadratic and metric calculation.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 139.99999999999997,
+        "optionEvaluations": {
+          "A": 56,
+          "B": 84,
+          "C": 112,
+          "D": 140,
+          "E": 168,
+          "F": 28
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E01",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Integer inventory with square and inequality constraints",
+      "conceptFamilyId": "challenge-simultaneous-equations-integer-inventory-with-square-and-inequality-constraints",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Forty prizes cost £104 in total. The counts of prizes costing £1, £3 and £5 are a, b and c respectively. All are positive integers, c is a perfect square and b>a. Find the minimum possible b.",
+      "options": [
+        {
+          "id": "A",
+          "text": "18"
+        },
+        {
+          "id": "B",
+          "text": "22"
+        },
+        {
+          "id": "C",
+          "text": "24"
+        },
+        {
+          "id": "D",
+          "text": "28"
+        },
+        {
+          "id": "E",
+          "text": "30"
+        },
+        {
+          "id": "F",
+          "text": "14"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "Subtract the total count from the cost equation to get b+2c=32.",
+        "Hence b=32−2c and a=8+c.",
+        "The inequality implies c<8.",
+        "Positive squares are 1 and 4, so the smaller b is 24."
+      ],
+      "difficultyJustification": "The system is underdetermined until an integer shape constraint and a strict inequality are combined.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 24,
+        "optionEvaluations": {
+          "A": 18,
+          "B": 22,
+          "C": 24,
+          "D": 28,
+          "E": 30,
+          "F": 14
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E02",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Shifted product with symmetric cubic target",
+      "conceptFamilyId": "challenge-simultaneous-equations-shifted-product-with-symmetric-cubic-target",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Positive x,y satisfy x²+y²=52 and (x+2)(y+2)=48. Find x³+y³.",
+      "options": [
+        {
+          "id": "A",
+          "text": "260"
+        },
+        {
+          "id": "B",
+          "text": "280"
+        },
+        {
+          "id": "C",
+          "text": "296"
+        },
+        {
+          "id": "D",
+          "text": "320"
+        },
+        {
+          "id": "E",
+          "text": "352"
+        },
+        {
+          "id": "F",
+          "text": "224"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "Let S=x+y and P=xy.",
+        "Then P+2S=44 and S²−2P=52, so S²+4S−140=0.",
+        "Positivity gives S=10 and P=24.",
+        "The numbers are 4 and 6, whose cubes sum to 280."
+      ],
+      "difficultyJustification": "Uses two symmetric invariants to eliminate nonlinear variables and enforce the sign of a root.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 280,
+        "optionEvaluations": {
+          "A": 260,
+          "B": 280,
+          "C": 296,
+          "D": 320,
+          "E": 352,
+          "F": 224
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E03",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Reverse a swap of saline solutions",
+      "conceptFamilyId": "challenge-simultaneous-equations-reverse-a-swap-of-saline-solutions",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Tank A starts at 20% salt and B at 60%, with unknown volumes. Ten litres are drawn from each of the uniform solutions and the portions are exchanged. With additive volumes, A becomes 28% and B 44%. If all the final contents are combined, what fraction of the mixture is salt?",
+      "options": [
+        {
+          "id": "A",
+          "text": "8/25"
+        },
+        {
+          "id": "B",
+          "text": "1/3"
+        },
+        {
+          "id": "C",
+          "text": "9/25"
+        },
+        {
+          "id": "D",
+          "text": "2/5"
+        },
+        {
+          "id": "E",
+          "text": "11/25"
+        },
+        {
+          "id": "F",
+          "text": "7/25"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "A gains 4 litres of salt equivalent while B loses 4.",
+        "Thus 0.08A=4 and 0.16B=4, giving 50 and 25 litres.",
+        "Total salt equivalent is conserved at 0.2·50+0.6·25=25 out of 75 litres."
+      ],
+      "difficultyJustification": "The two percentages have hidden distinct denominators determined by a common transfer.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 0.3333333333333333,
+        "optionEvaluations": {
+          "A": 0.32,
+          "B": 0.3333333333333333,
+          "C": 0.36,
+          "D": 0.4,
+          "E": 0.44,
+          "F": 0.28
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E04",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Absolute-value system and distance",
+      "conceptFamilyId": "challenge-simultaneous-equations-absolute-value-system-and-distance",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Solve the simultaneous conditions abs(x)+abs(y)=8 and x−2y=1 geometrically or algebraically. Find the squared distance between the two solution points.",
+      "options": [
+        {
+          "id": "A",
+          "text": "1280/9"
+        },
+        {
+          "id": "B",
+          "text": "160"
+        },
+        {
+          "id": "C",
+          "text": "256"
+        },
+        {
+          "id": "D",
+          "text": "256/9"
+        },
+        {
+          "id": "E",
+          "text": "512/9"
+        },
+        {
+          "id": "F",
+          "text": "1024/9"
+        }
+      ],
+      "correctOptionId": "A",
+      "workedSolution": [
+        "On the line y=(x−1)/2, split at x=0 and 1.",
+        "The same-sign regions give (−5,−3) and (17/3,7/3).",
+        "Between 0 and 1 the absolute sum is at most 1, so there is no other solution.",
+        "The squared separation is (32/3)²+(16/3)²."
+      ],
+      "difficultyJustification": "Requires accounting for all sign regions and then using the geometry of the two intersections.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 142.22222222222226,
+        "optionEvaluations": {
+          "A": 142.22222222222223,
+          "B": 160,
+          "C": 256,
+          "D": 28.444444444444443,
+          "E": 56.888888888888886,
+          "F": 113.77777777777777
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E05",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Reverse two transfers and an integer threshold",
+      "conceptFamilyId": "challenge-simultaneous-equations-reverse-two-transfers-and-an-integer-threshold",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Groups A and B share a fixed number of pupils. Moving five pupils from A to B would give an A:B ratio of 1:2. Instead, moving three from B to A would give 3:4. Starting from the original groups, what is the smallest whole number to move from B to A so A has strictly more than 60% of all pupils?",
+      "options": [
+        {
+          "id": "A",
+          "text": "21"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        },
+        {
+          "id": "E",
+          "text": "17"
+        },
+        {
+          "id": "F",
+          "text": "18"
+        }
+      ],
+      "correctOptionId": "F",
+      "workedSolution": [
+        "With total N and original A count a, a−5=N/3 and a+3=3N/7.",
+        "Their difference gives N=84 and a=33.",
+        "Require 33+t>50.4, so t≥18."
+      ],
+      "difficultyJustification": "Requires encoding two hypothetical transfers against the same total and applying a discrete target afterward.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 18,
+        "optionEvaluations": {
+          "A": 21,
+          "B": 24,
+          "C": 10,
+          "D": 15,
+          "E": 17,
+          "F": 18
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E06",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Parameterised intersections in a restricted region",
+      "conceptFamilyId": "challenge-simultaneous-equations-parameterised-intersections-in-a-restricted-region",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For integer 0≤k≤8, the parabola y=x² and line y=2kx−k²+1 intersect. Find the sum of those k for which exactly one intersection has x>0 and 4<y≤25.",
+      "options": [
+        {
+          "id": "A",
+          "text": "20"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "14"
+        },
+        {
+          "id": "E",
+          "text": "16"
+        },
+        {
+          "id": "F",
+          "text": "18"
+        }
+      ],
+      "correctOptionId": "E",
+      "workedSolution": [
+        "Equating gives (x−k)²=1.",
+        "For integer abscissas the required region has x=3,4,5.",
+        "Exactly one of k−1 and k+1 lies in this set for k=2,3,5,6.",
+        "Their sum is 16."
+      ],
+      "difficultyJustification": "The count depends on translating a geometric region into root constraints and excluding the double match.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 16,
+        "optionEvaluations": {
+          "A": 20,
+          "B": 10,
+          "C": 12,
+          "D": 14,
+          "E": 16,
+          "F": 18
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E07",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Integer linear-system solutions from divisors",
+      "conceptFamilyId": "challenge-simultaneous-equations-integer-linear-system-solutions-from-divisors",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "For each positive integer k, consider 2x+3y=36 and x−ky=3. Find the sum of the x-values over all k giving positive integer solution pairs (x,y).",
+      "options": [
+        {
+          "id": "A",
+          "text": "9"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "20"
+        },
+        {
+          "id": "D",
+          "text": "24"
+        },
+        {
+          "id": "E",
+          "text": "30"
+        },
+        {
+          "id": "F",
+          "text": "36"
+        }
+      ],
+      "correctOptionId": "D",
+      "workedSolution": [
+        "Substitute x=3+ky to get (2k+3)y=30.",
+        "The possible odd divisors of 30 at least 5 are 5 and 15.",
+        "Thus (k,y,x) is (1,6,9) or (6,2,15), giving 24."
+      ],
+      "difficultyJustification": "Requires using the eliminated coefficient as a divisor to prove the integer solution set is exhaustive.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 24,
+        "optionEvaluations": {
+          "A": 9,
+          "B": 15,
+          "C": 20,
+          "D": 24,
+          "E": 30,
+          "F": 36
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E08",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Reverse pair probabilities to identify a composition",
+      "conceptFamilyId": "challenge-simultaneous-equations-reverse-pair-probabilities-to-identify-a-composition",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A bag contains 12 coins, each either £1 or 50p. When two are drawn without replacement, the probability of equal denominations is 17/33. The original mean coin value exceeds 75p. Given that the drawn coins match, what is the probability that both are £1?",
+      "options": [
+        {
+          "id": "A",
+          "text": "2/3"
+        },
+        {
+          "id": "B",
+          "text": "8/11"
+        },
+        {
+          "id": "C",
+          "text": "14/17"
+        },
+        {
+          "id": "D",
+          "text": "17/22"
+        },
+        {
+          "id": "E",
+          "text": "3/17"
+        },
+        {
+          "id": "F",
+          "text": "7/17"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "There are 66 unordered pairs, 34 matching.",
+        "Thus the number of mixed pairs is 32.",
+        "If the counts sum to 12 and multiply to 32 they are 8 and 4.",
+        "The higher mean makes 8 the £1 count.",
+        "Of the 34 matching pairs, 28 are both £1, giving 14/17."
+      ],
+      "difficultyJustification": "Infers the hidden counts from a without-replacement event, resolves the labels, and conditions on a restricted sample space.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 0.8235294117647058,
+        "optionEvaluations": {
+          "A": 0.6666666666666666,
+          "B": 0.7272727272727273,
+          "C": 0.8235294117647058,
+          "D": 0.7727272727272727,
+          "E": 0.17647058823529413,
+          "F": 0.4117647058823529
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E09",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Exactly two true equations",
+      "conceptFamilyId": "challenge-simultaneous-equations-exactly-two-true-equations",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "Positive integers x,y make exactly two of x+y=10, 2x−y=5 and xy=21 true. Over all such ordered pairs, find the sum of (x−y)².",
+      "options": [
+        {
+          "id": "A",
+          "text": "16"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "32"
+        },
+        {
+          "id": "D",
+          "text": "36"
+        },
+        {
+          "id": "E",
+          "text": "48"
+        },
+        {
+          "id": "F",
+          "text": "0"
+        }
+      ],
+      "correctOptionId": "C",
+      "workedSolution": [
+        "The first two equations give (5,5), which fails the third.",
+        "The first and third give (3,7),(7,3), both failing the second.",
+        "The factor pairs for xy=21 have x=1,3,7,21, and none gives 2x−y=5.",
+        "The total is 0+16+16."
+      ],
+      "difficultyJustification": "Requires exhausting simultaneous subsystems and checking that the omitted equation genuinely fails.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 32,
+        "optionEvaluations": {
+          "A": 16,
+          "B": 24,
+          "C": 32,
+          "D": 36,
+          "E": 48,
+          "F": 0
+        }
+      }
+    },
+    {
+      "id": "SG-P1-G9-E10",
+      "subject": "maths",
+      "year": 9,
+      "format": "mc_single",
+      "topic": "Simultaneous Equations",
+      "topicKey": "simultaneous-equations",
+      "conceptFamily": "Recover circle centres from a chord and a line constraint",
+      "conceptFamilyId": "challenge-simultaneous-equations-recover-circle-centres-from-a-chord-and-a-line-constraint",
+      "proposedGrade": 9,
+      "approvalStatus": "pending-parent-review",
+      "dailyEligible": false,
+      "taughtVerified": false,
+      "stem": "A circle of radius 5 has centre (t,t) with t>0. The line x+2y=10 cuts a chord of length 6. Find the sum of all possible values of t.",
+      "options": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "20/3"
+        },
+        {
+          "id": "C",
+          "text": "8√5/3"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        },
+        {
+          "id": "E",
+          "text": "10/3"
+        },
+        {
+          "id": "F",
+          "text": "4√5/3"
+        }
+      ],
+      "correctOptionId": "B",
+      "workedSolution": [
+        "Half the chord is 3, so its perpendicular distance from the centre is 4.",
+        "The distance to x+2y=10 is abs(3t−10)/√5.",
+        "Thus t=(10±4√5)/3.",
+        "Both are positive and their sum is 20/3."
+      ],
+      "difficultyJustification": "Reverses a circle chord relation, converts it to a linear-distance condition and proves both branches admissible.",
+      "verification": {
+        "method": "Independent arithmetic, direct substitution or finite enumeration; see verifier",
+        "reference": 6.666666666666667,
+        "optionEvaluations": {
+          "A": 5,
+          "B": 6.666666666666667,
+          "C": 5.962847939999439,
+          "D": 10,
+          "E": 3.3333333333333335,
+          "F": 2.9814239699997196
+        }
+      }
+    }
+  ],
+  "originalAudit": "953357a6f",
+  "verification": "Replayed all 300 option checks and carried out the independent academic review in maths-review.md."
+}
