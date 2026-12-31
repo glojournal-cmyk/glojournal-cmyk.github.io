@@ -1,7 +1,149 @@
 <!doctype html>
 <html lang="en"><head><script>(function(){var t="a157202612310001",p=Storage.prototype,g=p.getItem,s=p.setItem,r=p.removeItem,c=p.clear,k="lux-scholar-garden-v1",locked=function(o,n){return o===localStorage&&(n===k||n===k+"-compact-safety-v1")},stop=function(){throw Error("Scholar update incomplete; reload without clearing data")},show=function(){var f=function(){if(!document.body||document.getElementById("lux-release-retry"))return;var b=document.createElement("button");b.id="lux-release-retry";b.textContent="Update incomplete. Tap to retry safely";b.style.cssText="position:fixed!important;inset:0!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;width:100vw!important;height:100vh!important;pointer-events:auto!important;background:#fff8e8;color:#17283b;font-size:1.3rem";b.onclick=function(){var u=new URL(location.href);u.searchParams.set("luxRelease",t);u.searchParams.set("luxRetry",Date.now());location.replace(u.href)};document.documentElement.append(b)};document.body?f():document.addEventListener("DOMContentLoaded",f,{once:true})};window.__luxArchiveReleaseGate={token:t,get:g,set:s,remove:r,clear:c,show:show};p.getItem=function(n){if(locked(this,n))return stop();return g.call(this,n)};p.setItem=function(n,v){if(locked(this,n))return stop();return s.call(this,n,v)};p.removeItem=function(n){if(locked(this,n))return stop();return r.call(this,n)};p.clear=function(){if(this===localStorage)return stop();return c.call(this)};var pending=function(){return window.__luxPrimaryProgressCodec?.release!==t};var timer=setInterval(function(){if(!pending()){clearInterval(timer);document.getElementById("lux-release-retry")?.remove();return}if(document.readyState!=="loading")show()},250);for(var ev of ["click","submit","keydown","pointerdown"])document.addEventListener(ev,function(e){if(pending()&&!e.target?.closest?.("#lux-release-retry")){e.preventDefault();e.stopImmediatePropagation();show()}},true);window.addEventListener("DOMContentLoaded",function(){if(pending())show()},{once:true})})();</script><script>(function(){var u="/assets/primary-progress-compact-20261226.js?runtime=a157202612310001",r=new URL(location.href).searchParams.get("luxRetry");if(r&&/^\d+$/.test(r))u+="&retry="+r;document.write('<script src="'+u+'" onerror="window.__luxArchiveReleaseGate.show()"><\/script>')})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Gloria — Private encrypted backup</title>
 <style>body{font:16px system-ui,sans-serif;max-width:650px;margin:2rem auto;padding:0 1rem;background:#f6f5f1;color:#223127}main{background:white;border-radius:18px;padding:1.5rem;box-shadow:0 5px 30px #16281615}label{display:block;margin:1rem 0 .4rem;font-weight:600}input{display:block;box-sizing:border-box;width:100%;padding:.75rem;border:1px solid #9aa69c;border-radius:8px;font-size:1rem}button{padding:.85rem 1.3rem;background:#235841;color:white;border:0;border-radius:9px;font-size:1rem;cursor:pointer}button:disabled{opacity:.5}p{line-height:1.55}#message{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#46594b}</style></head>
-<body><main><p><a href="/" style="color:#235841;font-weight:700">← Back to Gloria</a></p><h1>Gloria private cloud backup</h1><p><a href="/progress-recovery.html">Recover a protected backup before enrolling a new device</a></p><p>This optional tool encrypts a verified copy of the progress stored <strong>in this browser</strong> before uploading. It never changes your saved progress. If you are using another device, open this page on the device holding the progress.</p><p><strong>Important:</strong> No upload can happen without the private upload token and a separate passphrase (at least 16 characters). Manual upload keeps them only on this page. Choosing automatic backups stores the upload token and encryption passphrase in this browser's private IndexedDB storage (accessible to scripts on the same website); use only on your trusted iPad. Keep the passphrase separately for recovery. The token is not your Cloudflare API token.</p>
+<body><main><p><a href="/" style="color:#235841;font-weight:700">← Back to Gloria</a></p><section id="local-transfer" lang="zh-Hant" aria-labelledby="transfer-head" style="padding:1rem;background:#eff6ed;border:1px solid #b6cfb7;border-radius:12px;margin-bottom:2rem">
+<h2 id="transfer-head" style="margin:0">只限本機轉移</h2>
+<p>只在原本的主畫面 App 使用。先停止作答，確認沒有待存的答案或獎勵。檔案含私人學習紀錄，請只選「儲存到檔案」→「我的 iPad」，不要選 iCloud、傳送或上傳。毋須輸入下方的雲端密碼。</p>
+<label><input id="local-stop" type="checkbox" style="display:inline;width:auto"> 已停止舊版作答，沒有待存項目</label>
+<button type="button" id="local-prepare" disabled>1. 核對本機紀錄</button>
+<p id="local-note" role="status" aria-live="polite">只讀取紀錄，不會更改進度。</p>
+<div id="local-file" hidden>
+<button type="button" id="local-save">2. 儲存到「我的 iPad」</button>
+<label>3. 選回剛儲存的檔案作本機核對（不會匯入）
+<input type="file" id="local-check" accept=".json,application/json"></label>
+</div>
+</section>
+<script type="module">
+// Source capture only. No network requests for learner records, imports, or storage mutations.
+import {captureFullProgress,CHECKED,POSITION,JOURNALS} from '/assets/permanent-progress-protection-20261206.js?runtime=a157202612310001'
+import {validateCheckpoint} from '/assets/full-checkpoint-restore-20261206.js?runtime=a157202612310001'
+const guard=(ok,msg)=>{if(!ok)throw Error(msg)}
+// A failed or absent source must not appear as an empty journal.
+function strictJournal(name,table){
+ return new Promise((resolve,reject)=>{
+  let db,done=false,tx
+  const end=(error,rows)=>{
+   if(done)return
+   done=true;clearTimeout(timer);db?.close()
+   if(error)reject(error);else resolve({status:'read',rows})
+  }
+  const timer=setTimeout(()=>{end(Error('Journal unavailable'));try{tx?.abort()}catch{}},15000)
+  const r=indexedDB.open(name===POSITION?CHECKED:name)
+  r.onupgradeneeded=()=>{r.transaction.abort();end(Error('Missing source'))}
+  r.onerror=r.onblocked=()=>end(Error('Blocked source'))
+  r.onsuccess=()=>{
+   db=r.result
+   if(done)return db.close()
+   try{
+    tx=db.transaction(table,'readonly')
+    const keys=tx.objectStore(table).getAllKeys(),values=tx.objectStore(table).getAll()
+    tx.onabort=tx.onerror=()=>end(Error('Unreadable source'))
+    tx.oncomplete=()=>{
+     try{
+      guard(keys.result.length===values.result.length,'Missing value')
+      end(null,keys.result.map((key,i)=>({key,value:values.result[i]})))
+     }catch(e){end(e)}
+    }
+   }catch(e){end(e)}
+  }
+ })
+}
+
+async function localSnapshot(){
+ guard(window.__luxPrimaryProgressCodec?.release==='a157202612310001','Source release mismatch')
+ guard(!localStorage.getItem('lux-restore-undo-v1')&&!localStorage.getItem('sg-v2-active')&&!window.__luxUnsavedStudyChanges,'Not safe to export')
+ const source=validateCheckpoint(await captureFullProgress(localStorage,strictJournal))
+ for(const name of [CHECKED,POSITION]){
+  const j=source.journals[name]
+  const second=await strictJournal(name,j.table)
+  guard(JSON.stringify(j.rows)===JSON.stringify(second.rows),'Checked data changed')
+ }
+ for(const [name,table] of JOURNALS){
+  const group=source.journals[name]
+  guard(group.table===table&&group.status==='read'&&Array.isArray(group.rows),'Source not verified: '+table)
+ }
+ const history=source.state.formalAttemptLog
+ guard(Array.isArray(history),'No history proof')
+ const ids=new Map()
+ for(const row of history){
+  if(!row.attemptId)continue
+  guard(!ids.has(row.attemptId),'Duplicate attempt')
+  ids.set(row.attemptId,row)
+ }
+ for(const {key,value} of source.journals[CHECKED].rows){
+  const mark=ids.get(key)
+  guard(mark,'Unsettled checked answer')
+  for(const field of ['day','questionId','dailyTaskId','subject','at','correct','given','selectedOptionId','recoveryFor']){
+   if(value[field]!==undefined)guard(JSON.stringify(mark[field])===JSON.stringify(value[field]),'Conflicting checked answer')
+  }
+ }
+ guard(source.linkedStorage['lux-pet-companion-v1'],'Wallet unavailable')
+ return source
+}
+async function compareLocal(){
+ const a=await localSnapshot(),b=await localSnapshot()
+ const stable=({savedAt,...rest})=>JSON.stringify(rest)
+ guard(stable(a)===stable(b),'Source changed during capture')
+ return b
+}
+const el=id=>document.getElementById('local-'+id)
+const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches
+let snapshot=null,file=null,serial=0
+const note=text=>{el('note').textContent=text}
+function reset(text){
+ serial++;snapshot=file=null;el('file').hidden=true;el('check').value=''
+ el('prepare').disabled=!standalone()||!el('stop').checked
+ note(text)
+}
+const stop='已停止。未能確認完整紀錄，請保留原 App 和檔案，不要匯入或清除資料。'
+const stable=({savedAt,...data})=>JSON.stringify(data)
+const checked=async()=>{
+ const result=await Promise.race([compareLocal(),new Promise((_,no)=>setTimeout(()=>no(Error('Timeout')),45000))])
+ guard(standalone()&&el('stop').checked,'Not confirmed')
+ return result
+}
+if(!standalone()){el('stop').disabled=true;note('請從原有的主畫面 App 開啟，不要用 Safari 分頁。')}
+el('stop').onchange=()=>reset('請先核對紀錄。')
+addEventListener('storage',()=>reset('裝置上的資料有變動，請重新核對。'))
+addEventListener('pagehide',()=>{el('stop').checked=false;reset('請先確認已停止作答。')})
+el('prepare').onclick=async()=>{
+ reset('正在核對七組紀錄及首答…')
+ const token=serial
+ el('prepare').disabled=true
+ try{
+  const copy=await checked()
+  if(serial!==token)return
+  const bytes=JSON.stringify(copy)
+  const candidate=new File([bytes],'Garden-local-'+copy.savedAt.replace(/[:.]/g,'-')+'.json',{type:'application/json'})
+  guard(await candidate.text()===bytes,'File inconsistent')
+  if(serial!==token)return
+  snapshot=copy;file=candidate
+  el('file').hidden=false
+  note('已讀取七組紀錄，歷史答案 '+copy.state.formalAttemptLog.length+' 筆。檔案尚未儲存。只選「我的 iPad」。')
+ }catch{if(serial===token)reset(stop)}
+}
+el('save').onclick=async()=>{
+ if(!file||!el('stop').checked)return
+ const token=serial
+ try{
+  guard(navigator.canShare?.({files:[file]})&&navigator.share,'No local save menu')
+  await navigator.share({files:[file]})
+  if(token===serial)note('請選回剛儲存在「我的 iPad」的檔案，核對完成前不要切換。')
+ }catch(e){if(token===serial)note(e.name==='AbortError'?'已取消，尚未核對檔案。':'未能開啟本機儲存選單。請保留原 App，不要上傳。')}
+}
+el('check').onchange=async()=>{
+ const selected=el('check').files[0],token=++serial
+ if(!selected||!file||!snapshot)return reset(stop)
+ note('正在核對已儲存的檔案…')
+ try{
+  guard(selected.size===file.size&&await selected.text()===JSON.stringify(snapshot),'Wrong file')
+  guard(stable(await checked())===stable(snapshot),'Changed')
+  if(serial===token){el('stop').checked=false;reset('本機檔案核對一致。尚未轉移。請保留檔案及舊 App，暫停作答。')}
+ }catch{if(serial===token)reset(stop)}
+}
+
+</script>
+<h1>Gloria private cloud backup</h1><p><a href="/progress-recovery.html">Recover a protected backup before enrolling a new device</a></p><p>This optional tool encrypts a verified copy of the progress stored <strong>in this browser</strong> before uploading. It never changes your saved progress. If you are using another device, open this page on the device holding the progress.</p><p><strong>Important:</strong> No upload can happen without the private upload token and a separate passphrase (at least 16 characters). Manual upload keeps them only on this page. Choosing automatic backups stores the upload token and encryption passphrase in this browser's private IndexedDB storage (accessible to scripts on the same website); use only on your trusted iPad. Keep the passphrase separately for recovery. The token is not your Cloudflare API token.</p>
 <form id="form"><label for="token">Private backup upload token</label><input id="token" type="password" autocomplete="off" minlength="40" required><label for="pass">Backup encryption passphrase</label><input id="pass" type="password" autocomplete="off" minlength="16" required><p><button id="send" type="submit">Encrypt and upload a copy</button></p></form><p><button id="enroll" type="button">Enable automatic backups on this device</button></p><p><button id="disable" type="button">Disable automatic backups</button></p><p id="auto-state" aria-live="polite"></p><p><button id="verify" type="button">Verify latest cloud backup (read-only)</button></p><p id="message" role="status" aria-live="polite">No backup uploaded from this page yet.</p><small>Automatic backups are opt-in, run when this website is open/returns online, and require first successful upload; they cannot run on a powered-off iPad or closed Safari. Do not erase Safari or local progress based only on a successful upload receipt; first test a complete recovery.</small></main>
 <script type="module">
 import {encryptProgress,uploadEncrypted,decryptProgress,readBackEncrypted,verifyUploadedBackup} from '/assets/cloud-backup-client-20261022.js?v=20261206-protection';
