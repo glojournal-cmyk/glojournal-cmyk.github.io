@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['assets/quest-recovery-20261011.js', 'assets/recovery-*20261012.js', 'assets/daily-progress-save.js', 'assets/quiz-session-*', 'assets/study._subject.practise-*', 'tests/recovery-dates*', 'tests/recovery-all-tasks-browser.mjs', '.github/workflows/recovery-dates.yml']
   push:
-    branches: [qa/a143-runtime-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
     paths: ['assets/quest-recovery-20261011.js', 'assets/recovery-*20261012.js', 'assets/daily-progress-save.js', 'assets/quiz-session-*', 'assets/study._subject.practise-*', 'tests/recovery-dates*', 'tests/recovery-all-tasks-browser.mjs', '.github/workflows/recovery-dates.yml']
 permissions:
   contents: read

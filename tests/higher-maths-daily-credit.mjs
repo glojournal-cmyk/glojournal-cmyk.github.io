@@ -126,8 +126,8 @@ async function retryOriginalChoice(blockLocal){
    await page.getByText('Question 2 of 10 · 0 correct',{exact:true}).waitFor({timeout:30000});
    assert.notEqual(await page.locator('article:visible').getAttribute('data-question'),id);
    const proof=await page.evaluate(async day=>{
-    const j=await import('/assets/durable-study-evidence-20261018.js?runtime=a143202612310001');
-    const m=await import('/assets/math-study/higher-daily-20261125.js?runtime=a143202612310001');
+    const j=await import('/assets/durable-study-evidence-20261018.js?runtime=a145202612310001');
+    const m=await import('/assets/math-study/higher-daily-20261125.js?runtime=a145202612310001');
     const rows=await j.readMathsMarkedAnswers(day);
     const score=m.dailyScore([...rows,...rows],day);
     return [score.submitted,score.correct,rows.filter(e=>e.dailyTaskId==='maths-daily').length];

@@ -20,7 +20,7 @@ for(const file of html){
   const rel=path.relative(root,file).replaceAll(path.sep,"/");
   const src=fs.readFileSync(file,"utf8");
   const standalone=standaloneShells.has(rel);
-  if(rel==='study/physics/thermal/index.html'&&(!src.includes('type="module" src="/assets/physics-stage9c-study.js"')||src.includes(mainModule)))failures.push({type:'thermal-standalone-entry',file:rel});
+  if(rel==='study/physics/thermal/index.html'&&(!src.includes('type="module" src="/assets/physics-stage9c-study.js?runtime='+fs.readFileSync('index.html','utf8').match(/runtime=([a-f0-9]{16})/)[1]+'"')||src.includes(mainModule)))failures.push({type:'thermal-standalone-entry',file:rel});
   if(!standalone&&!src.includes(mainModule))failures.push({type:"missing-main-module",file:rel});
   // The November Latin exam has its own independent module and must not create a duplicate student-store instance.
   if(rel==="study/latin/november-2026/index.html" && !src.includes('type="module" src="./exam.js?v='))

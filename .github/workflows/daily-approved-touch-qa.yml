@@ -1,7 +1,7 @@
 name: Fixed-slot Daily touch retarget regression
 on:
   push:
-    branches: [qa/a143-runtime-20261231, fix/daily-approved-touch-20261212]
+    branches: [qa/a145-vocab-physics-20261231, fix/daily-approved-touch-20261212]
   pull_request:
     paths: ['assets/daily-approved-slot-view-20261206.js', '.github/workflows/daily-approved-touch-qa.yml']
 permissions:
