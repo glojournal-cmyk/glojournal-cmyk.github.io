@@ -1,9 +1,10 @@
+import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a149202612310001';
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a147202612310002';
+import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a149202612310001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a147202612310002')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a149202612310001')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
@@ -279,7 +280,7 @@ export async function hasDatedAnswerTrace(date){
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
- const url=new URL('./first-answer-worker-20261212.js?runtime=a147202612310002',import.meta.url);
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a149202612310001',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
  mathsTrace("Worker start",{operation,saveOp});
@@ -440,8 +441,7 @@ export function mergeMarkedEvidence(current,archived){
    if(!valid(entry)||seen.has(key(entry)))continue;
    seen.add(key(entry));const {id:unused,...clean}=entry;extra.push(clean);
  }
- return extra.length?[...base,...extra]
-   .sort((a,b)=>String(a.at||"").localeCompare(String(b.at||""))):base;
+ return extra.length?appendIndexed(base,extra,true):base;
 }
 
 // Keep the exact first choice through one reconnect. An earlier transaction

@@ -1,8 +1,9 @@
 name: Staged Scholar restore interruption and restart
 on:
   push:
-    branches: [qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, main]
+    branches: [qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, main]
     paths:
+      - 'tests/stage3-index.test.mjs'
       - 'tests/continuity-gates.mjs'
       - 'assets/standalone-progress-import-20261023.js'
       - 'assets/primary-progress-compact-20261226.js'

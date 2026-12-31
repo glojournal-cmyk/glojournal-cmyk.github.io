@@ -2,7 +2,7 @@ name: Daily critical regression
 on:
   pull_request:
   push:
-    branches: [qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,3 +48,4 @@ jobs:
           node tests/continuity-gates.mjs
           python3 -m http.server 8765 --bind 127.0.0.1 &
           node tests/continuity-maths-next.mjs
+          QA_BASE_URL=http://127.0.0.1:8765 node tests/stage3-transfer.mjs

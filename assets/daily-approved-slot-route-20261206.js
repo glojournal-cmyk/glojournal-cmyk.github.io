@@ -1,14 +1,15 @@
-import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js?runtime=a147202612310002';
+import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a149202612310001';
+import {resolveLanguagesSlotTask,scopedLanguagesSlotTask,scoreLanguagesSlotCandidate,reconcileLanguagesSlotTask,languagesSlotJournal} from './v3-languages-slot-candidate-20261212.js?runtime=a149202612310001';
 // Explicit ordinary Daily slot assignments. This stage recognises saved
 // Standard B allocations, including exact released Science payloads.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a147202612310002';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a149202612310001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js?runtime=a147202612310002';
-import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=a147202612310002';
-import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a147202612310002';
-import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,reconcileOrdinaryPracticeCandidate,scoreOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateJournal} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a147202612310002';
-import {resolveReviewSlotCandidate,scopedReviewSlotCandidate,reconcileReviewSlotCandidate,scoreReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a147202612310002';
-import {mixedDailyTask,resolveMixedDailyTask,mixedDailyEvidence,loadMixedDailyQuestions} from './daily-subject-scope-20261230.js?runtime=a147202612310002';
+import {loadScienceStandardBOverlay} from './science-standard-b-runtime-20261206.js?runtime=a149202612310001';
+import {combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=a149202612310001';
+import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a149202612310001';
+import {resolveOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateSession,reconcileOrdinaryPracticeCandidate,scoreOrdinaryPracticeSlotCandidate,ordinaryPracticeCandidateJournal} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a149202612310001';
+import {resolveReviewSlotCandidate,scopedReviewSlotCandidate,reconcileReviewSlotCandidate,scoreReviewSlotCandidate} from './v3-review-practice-slot-candidate-20261212.js?runtime=a149202612310001';
+import {mixedDailyTask,resolveMixedDailyTask,mixedDailyEvidence,loadMixedDailyQuestions} from './daily-subject-scope-20261230.js?runtime=a149202612310001';
 const reviewId=id=>['weakness-review','due-review'].includes(id);
 const candidateId=id=>['y8-standard-a','year9-light'].includes(id);
 // The current planner still cannot issue these candidates. Only an explicit
@@ -137,11 +138,12 @@ export function mergeOrdinaryDailySlotJournal(history,archived){
  if(!Array.isArray(archived))throw Error('Invalid Daily slot archive');
  const ordinary=e=>String(e?.attemptId||'').startsWith('v3-daily-slot:');
  if(archived.some(e=>!ordinary(e)))throw Error('Unexpected Daily slot archive entry');
- const verified=combineProtectedFirstAnswers(base.filter(ordinary),archived);
- const existing=new Set(base.filter(ordinary).map(e=>e.attemptId));
+ const scoped=base.filter(ordinary);
+ const verified=combineProtectedFirstAnswers(scoped,archived);
+ const existing=new Set(scoped.map(e=>e.attemptId));
  const extras=verified.filter(e=>!existing.has(e.attemptId));
  // Existing journal order is kept on a normal successful save. If some
  // records were missing, insert recovered rows chronologically, preserving
  // the relative order of equal-time existing events.
- return extras.length?[...base,...extras].sort((a,b)=>String(a?.at||'').localeCompare(String(b?.at||''))):base;
+ return extras.length?appendIndexed(base,extras,true):base;
 }

@@ -14,8 +14,9 @@ on:
       - 'tests/backup-download-permission-20261023.test.mjs'
       - '.github/workflows/backup-download-permission-20261023.yml'
   push:
-    branches: [qa/a147-p0-storage-20261231, main]
+    branches: [qa/a149-stage3-index-20261231, qa/a147-p0-storage-20261231, main]
     paths:
+      - 'tests/stage3-index.test.mjs'
       - 'assets/standalone-progress-import-20261023.js'
       - 'tests/restore-atomic-20261231.mjs'
       - 'assets/backup-download-reliable-20261023.js'

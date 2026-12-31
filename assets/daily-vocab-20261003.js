@@ -1,5 +1,5 @@
 import {LATIN_BOOKLET_GROUPS} from './latin-vocabulary-booklet-20261023.js';
-import {V3_START_DATE,V3_APPROVED} from './daily-tasks-v3-20261122.js?runtime=a147202612310002';
+import {V3_START_DATE,V3_APPROVED} from './daily-tasks-v3-20261122.js?runtime=a149202612310001';
 import {isVocabularySubject, reviewedDailyQuestion, vocabularyIdentity} from './daily-eligibility-20261230.js';
 // Only independent word meanings, spellings and dictionary entries count as Daily Vocab.
 // Grammar transformations, sentences and comprehension belong to their own subject practice.

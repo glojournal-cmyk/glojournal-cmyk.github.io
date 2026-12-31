@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a147202612310002",gate=root.__luxArchiveReleaseGate;
+  const release="a149202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -424,6 +424,29 @@
     // and should never delay access to the already verified logical state.
     schedule();
   }
+  // A peer can compact an already verified logical snapshot into a new
+  // H1 manifest after we boot. Never substitute [] or write from this read.
+  // A different restore generation remains fenced until a fresh page.
+  let pendingRefresh=null;
+  async function refreshArchive(){
+    if(rescue||restoring||get(UNDO)!==null||get(EPOCH)!==generation)return;
+    const raw=main();
+    if(!isArchive(raw)||raw===cachedEncoded)return;
+    const id=physical(raw).archiveId;
+    if(archive?.id===id)return;
+    if(pendingRefresh?.raw===raw)return pendingRefresh.promise;
+    const pending={raw};
+    pending.promise=(async()=>{
+      const loaded=await load(id);
+      if(restoring||get(UNDO)!==null||get(EPOCH)!==generation||
+        main()!==raw||safety()!==raw)throw Error("Archive changed while checking; retry");
+      const prior=archive;
+      try{archive=loaded;decoded(raw)}
+      catch(error){archive=prior;throw error}
+    })().finally(()=>{if(pendingRefresh===pending)pendingRefresh=null});
+    pendingRefresh=pending;
+    return pending.promise;
+  }
   // RAW rescue: read the physical primary/safety and both IDB stores without
   // creating an archive or migrating history. This also works when hydration
   // fails, allowing the parent to keep every still-readable recovery source.
@@ -499,7 +522,11 @@
     };
     if(!rescue){if(root.document?.documentElement)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true});if(!compatible)root.setInterval?.(show,500)}
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,release,commitRestore,
+  if(compatible&&!rescue)root.addEventListener?.("storage",event=>{
+    if(event.key===KEY&&isArchive(event.newValue))
+      void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
+  });
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

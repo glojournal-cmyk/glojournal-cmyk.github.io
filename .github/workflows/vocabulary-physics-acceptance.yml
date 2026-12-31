@@ -1,7 +1,7 @@
 name: Vocabulary projection and Physics first-answer presentation
 on:
   push:
-    branches: [qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231]
+    branches: [qa/a149-stage3-index-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231]
   pull_request:
     paths:
       - 'content/topics/**'

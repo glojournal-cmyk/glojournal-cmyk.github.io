@@ -1,8 +1,9 @@
 name: Progress and 48-hour recovery safety
 on:
   push:
-    branches: [qa/a147-p0-storage-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a149-stage3-index-20261231, qa/a147-p0-storage-20261231, main, qa/a141-ci-final-20261230]
     paths:
+      - 'tests/stage3-index.test.mjs'
       - 'assets/standalone-progress-import-20261023.js'
       - 'tests/restore-atomic-20261231.mjs'
       - 'assets/index-BLVOhKhN.js'

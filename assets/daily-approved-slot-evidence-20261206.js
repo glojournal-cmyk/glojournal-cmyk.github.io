@@ -1,11 +1,11 @@
-import {historyForTask} from './formal-history-date-index-20261228.js?runtime=a147202612310002';
+import {historyForTask,appendIndexed} from './formal-history-date-index-20261228.js?runtime=a149202612310001';
 const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 // Pure helpers for explicit, immutable Daily repetition allocations.
 // Not yet connected to the ordinary Daily planner, player or reward code.
 // Only the caller's trusted approved topic may supply questions.
-import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=a147202612310002';
+import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=a149202612310001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
-import {validPhysicsResponse} from './physics-stage9c.js?runtime=a147202612310002';
+import {validPhysicsResponse} from './physics-stage9c.js?runtime=a149202612310001';
 const valid=x=>typeof x==='string'&&x.length>0;
 const base=x=>String(x||'').split('@')[0];
 const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;
@@ -179,7 +179,7 @@ export async function submitApprovedDailySlot({entry,slots,target,day,taskId,que
   ...(q.physicsFields?{marksEarned:mark.score,marksPossible:mark.total}:{})};
  let saved;try{saved=await saveFirstAnswer(proposed)}catch{return fail('answer-not-durably-saved')}
  if(!saved||['attemptId','day','dailyTaskId','slotId','questionId','subject','year','topicId','mode','format','formal','repair','assisted','hintUsed','scaffolded'].some(k=>saved[k]!==proposed[k])||saved.recoveryFor||typeof saved.correct!=='boolean')return fail('saved-answer-scope-mismatch');
- const next=journal.some(e=>e.attemptId===saved.attemptId)?journal:[...journal,saved];
+ const next=journal.some(e=>e.attemptId===saved.attemptId)?journal:appendIndexed(journal,[saved]);
  const isFirst=saved.at===proposed.at&&saved.correct===proposed.correct&&
   saved.marksEarned===proposed.marksEarned&&saved.marksPossible===proposed.marksPossible;
  return {saved:true,reason:isFirst?'marked':'already-marked',entry:saved,journal:next,

@@ -19,7 +19,7 @@ const a={attemptId:'maths-recovery:2026-12-31:qID',questionId:'qID',day:'2027-01
 const t=performance.now(),s=async()=>j.saveFirstMathsRecoveryAnswer({...a,selectedOptionId:'A',correct:true}).then(x=>x.selectedOptionId,e=>e.message)
 const r=j.saveFirstMathsRecoveryAnswer(a);await new Promise(r=>setTimeout(r,300));let during=await s(),first=(await r).selectedOptionId
 return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
-},'a147202612310002')
+},'a149202612310001')
  console.log(engine.name(),result)
  assert.match(result.during,/Another page/)
  assert.equal(result.first,'B')
@@ -28,7 +28,7 @@ return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
  assert.equal(result.workers,0)
  await p.reload()
  const durable=await p.evaluate(async()=>{
-  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a147202612310002')
+  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a149202612310001')
   return (await journal.readProtectedFirstAnswers()).map(x=>[x.attemptId,x.selectedOptionId,x.correct])
  })
  assert.deepEqual(durable,[['maths-recovery:2026-12-31:qID','B',false]])
