@@ -1,0 +1,9 @@
+# Daily lane verification · QA-only
+
+Continue from 224452294918abb8c5e8492866a6cb2a0b36a323. Materialize the isolated selection-v3 fixture via qa/selection-v3/stage.py. Apply qa/lane/lane.py, then python3 qa/lane-check/bundle.py FIXTURE once. No deployed files changed.
+
+In the preceding disposable build, 17 of 1,340 checks failed. Real browser modules imported exactPacket correctly, but the real-marker extraction tests take the body of function B without ESM dependencies. The call threw a missing identifier error. bundle.py embeds the exact original function body from the one authoritative helper into both generated marking functions. All existing tests remain unchanged. No catch-and-pass or relaxed oracle. The same two bundles still reject all 243 wrong choices among the 324 transferred MC options in Chromium and WebKit. This is a packaging fix, not a new acceptance rule.
+
+Local: Node 24 --test --test-concurrency=4 tests/*.test.mjs tests/*.test.cjs tests/daily-progress-reliability.cjs tests/mastery-v2-qa.mjs. 1,340 passed; 0 skipped or cancelled. Also ran qa/selection-v3/options.mjs in both engines. See output summaries.
+
+vocab.mjs is an additional 2027-01-05 test, not a substitute for the historical December scenario. Serve the fixture on 127.0.0.1 and pass QA_BASE_URL. Run node qa/lane-check/vocab.mjs ENGINE SUBJECT (chromium/webkit and french/latin). It requires a new card with the siblingRotation tag, completes the real player, reloads after 29, and checks Finish and Home. First probe used an uninitialised profile without formalAttemptLog and correctly saw no tag. That probe did NOT exercise the new route. A separate explicit, hydrated empty synthetic history does; all four combinations passed. Missing history must never be fabricated as empty for a learner. No credit is claimed for production integration or iPad testing.
