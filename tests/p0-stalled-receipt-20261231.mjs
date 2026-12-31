@@ -65,9 +65,11 @@ for(const engine of [chromium,webkit]){
   })
   await choose(false)
   await page.getByText(/Do not close or reload it/).first().waitFor()
-  await page.reload({waitUntil:'domcontentloaded'})
-  await page.getByText(/No verified original answer is available/).first().waitFor()
-  assert.equal(await card.getAttribute('data-question-id'),id)
+  for(let reload=0;reload<2;reload++){
+   await page.reload({waitUntil:'domcontentloaded'})
+   await page.getByText(/No verified original answer is available/).first().waitFor()
+   assert.equal(await card.getAttribute('data-question-id'),id)
+  }
   await choose(true)
   await page.waitForTimeout(1000)
   assert.deepEqual(await page.evaluate(sub=>[__luxStore.getState().daily.find(x=>x.id===sub+'-vocab').progress,__luxStore.getState().formalAttemptLog?.length||0],subject),[0,0])

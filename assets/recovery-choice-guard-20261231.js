@@ -12,17 +12,31 @@ export function readDraft(storage,key){
  if(typeof value!=='string'||!value.trim()||(key.startsWith(mathsPrefix)&&!/^[A-F]$/.test(value)))throw Error('Invalid pending Recovery choice');
  return value;
 }
+// The router removes the trailing slash after each load. A subsequent
+// HTTP directory redirect discards history.state, so re-pin the URL when
+// detecting an interrupted answer too. No answer content is put in the URL.
+function pendingDirectory(){
+ if(typeof location==='undefined'||!location.href)return null;
+ const u=new URL(location.href);
+ if(!/^\/study\/[^/]+\/(?:practise|higher-practice)$/.test(u.pathname))return null;
+ u.pathname+='/';
+ return u.href;
+}
 export function interrupted(key){
- return history.state?.luxUnconfirmedRecovery===key;
+ if(history.state?.luxUnconfirmedRecovery!==key)return false;
+ const target=pendingDirectory();
+ if(target)queueMicrotask(()=>{
+  if(history.state?.luxUnconfirmedRecovery===key&&pendingDirectory()===target){
+   try{history.replaceState(history.state,'',target)}catch{}
+  }
+ });
+ return true;
 }
 export function markPending(key){
- // A redirect on reload discards history.state. While an answer is pending,
- // use the real directory form of a practice route (no answer in the URL).
- const u=typeof location!=='undefined'&&location.href?new URL(location.href):null;
- const directory=u&&/^\/study\/[^/]+\/(?:practise|higher-practice)$/.test(u.pathname);
- if(directory)u.pathname+='/';
- history.replaceState({...history.state,luxUnconfirmedRecovery:key},'',directory?u.href:undefined);
- if(!interrupted(key))throw Error('Reload protection unavailable');
+ const state={...history.state,luxUnconfirmedRecovery:key},target=pendingDirectory();
+ if(target)history.replaceState(state,'',target);
+ else history.replaceState(state,'');
+ if(history.state?.luxUnconfirmedRecovery!==key)throw Error('Reload protection unavailable');
 }
 export function retireDraft(key,value){
  try{if(readDraft(localStorage,key)===value)localStorage.removeItem(key)}catch{}
