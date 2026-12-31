@@ -16,7 +16,12 @@ export function interrupted(key){
  return history.state?.luxUnconfirmedRecovery===key;
 }
 export function markPending(key){
- history.replaceState({...history.state,luxUnconfirmedRecovery:key},'');
+ // A redirect on reload discards history.state. While an answer is pending,
+ // use the real directory form of a practice route (no answer in the URL).
+ const u=typeof location!=='undefined'&&location.href?new URL(location.href):null;
+ const directory=u&&/^\/study\/[^/]+\/(?:practise|higher-practice)$/.test(u.pathname);
+ if(directory)u.pathname+='/';
+ history.replaceState({...history.state,luxUnconfirmedRecovery:key},'',directory?u.href:undefined);
  if(!interrupted(key))throw Error('Reload protection unavailable');
 }
 export function retireDraft(key,value){

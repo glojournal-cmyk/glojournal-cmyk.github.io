@@ -26,6 +26,12 @@ return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
  assert.equal(result.retry,'B')
  assert.equal(result.txs,1)
  assert.equal(result.workers,0)
+ await p.reload()
+ const durable=await p.evaluate(async()=>{
+  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a147202612310001')
+  return (await journal.readProtectedFirstAnswers()).map(x=>[x.attemptId,x.selectedOptionId,x.correct])
+ })
+ assert.deepEqual(durable,[['maths-recovery:2026-12-31:qID','B',false]])
  }finally{await b.close()}
 }
 // A failed checked sitting must not become a fresh, creditable answer on reload.

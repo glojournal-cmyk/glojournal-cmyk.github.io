@@ -3,14 +3,14 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {dailyHistoryRecord,dailyHistorySummary,CORE_DAILY_TASK_IDS} from '../assets/daily-history-display-20261030.js';
+import {dailyHistoryRecord,dailyHistorySummary,dailyHistoryTaskComplete,CORE_DAILY_TASK_IDS} from '../assets/daily-history-display-20261030.js';
 
 const code=fs.readFileSync(new URL('../assets/home-rpg-live-20261019.js',import.meta.url),'utf8');
 const start=code.indexOf('  let historyCache;');
 const end=code.indexOf('  function closeGardenModal(',start);
 assert.ok(start>0 && end>start,'record helpers must be present in the actual RPG UI');
 const scope=vm.createContext({
-  dailyHistoryRecord,dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-19T12:00:00Z')} },
+  dailyHistoryRecord,dailyHistorySummary,dailyHistoryTaskComplete, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-19T12:00:00Z')} },
   number:v=>Math.max(0,Number(v)||0),
   dayBefore:n=>['2026-10-19','2026-10-18','2026-10-17','2026-10-16'][n]||''
 });
@@ -19,7 +19,7 @@ const {todayStatus,recoveryCount}=scope.q;
 // The modern iPad fixture is 29 October, while the older recovery fixtures
 // above intentionally exercise the 17/18 October legacy plan.
 const modernScope=vm.createContext({
-  dailyHistoryRecord,dailyHistorySummary, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-30T12:00:00Z')} },
+  dailyHistoryRecord,dailyHistorySummary,dailyHistoryTaskComplete, datesFor, london, Date: class extends Date { static now(){return Date.parse('2026-10-30T12:00:00Z')} },
   number:v=>Math.max(0,Number(v)||0),
   dayBefore:n=>['2026-10-30','2026-10-29','2026-10-28'][n]||''
 });
@@ -111,4 +111,11 @@ test('native Recovery module and its pure selector use a new iPad cache key',()=
  assert.match(code,/quest-recovery-20261011\.js[^"']*ten=20261030-1/);
  assert.match(extras,/quest-recovery-20261011\.js[^"']*ten=20261030-1/);
  assert.match(recovery,/recovery-task-ledger-20261017\.js[^"']*ten=20261030-1/);
+});
+
+test('Maths attempts alone do not establish a pass for the history badge',()=>{
+ const maths={id:'maths-daily',progress:10,target:10,done:false};
+ const fixture=t=>({dailyLog:{'2026-10-29':{tasks:[t]}}});
+ assert.equal(modernRecoveryCount(fixture(maths)),1);
+ assert.equal(modernRecoveryCount(fixture({...maths,done:true})),0);
 });

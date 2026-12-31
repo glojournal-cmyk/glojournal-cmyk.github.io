@@ -1,5 +1,5 @@
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
-import {guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js';
+import {guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a147202612310001';
 import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a147202612310001';
 import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a147202612310001';
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
