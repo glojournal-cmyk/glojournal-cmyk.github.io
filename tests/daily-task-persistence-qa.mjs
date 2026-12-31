@@ -6,6 +6,18 @@ const session=fs.readFileSync("assets/session._kind-WQJEPsST.js","utf8");
 const quiz=fs.readFileSync("assets/quiz-session-rWAnuDVj.js","utf8");
 const failures=[];
 
+// Exercise the exact production selection expression, not only its signature.
+// A recovery resumed on Home must not inherit the current URL's date.
+const start=wrapper.indexOf('function recordDailyVocabAttempt(')
+const decision=wrapper.slice(start).match(/const recover = ([^;]+);/)
+if(!decision)throw Error('Missing Vocabulary attribution')
+const resolveDate=new Function('admittedRecovery','window','return '+decision[1])
+for(const [original,route,expected] of [
+ ['2026-12-30','', '2026-12-30'],
+ ['2026-12-30','?recover=2026-12-29','2026-12-30'],
+ [null,'?recover=2026-12-29',null],
+ [undefined,'?recover=2026-12-29','2026-12-29']
+])if(resolveDate(original,{location:{search:route}})!==expected)throw Error('Wrong original date for Vocabulary')
 const requiredCore=[
   "function KT(e){let t=Array.isArray(e)?e:[]",
   "return{...e,...i,id:e.id,target:o,progress:Math.min(o,a)}",
@@ -42,7 +54,7 @@ for(const token of [
 for(const token of [
   "const lockedYear8Plan = oldYear8Review.planDate === state.today",
   "const year8Review = recoveredYear8Review || (lockedYear8Plan",
-  "function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, vocabConcept = null, verifiedFormalAttempt = false, independent = false)",
+  "function recordDailyVocabAttempt(subject, questionId, correct, preAnswerState, vocabConcept = null, verifiedFormalAttempt = false, independent = false, admittedRecovery = undefined)",
   "function completedYear8ReviewEvidence(state)",
   "const recoveredYear8Review = completedYear8ReviewEvidence(state)",
   "const year8ReviewProgress = recoveredYear8Review ? 25",
