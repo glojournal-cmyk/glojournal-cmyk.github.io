@@ -1,0 +1,8 @@
+# a149 dual-entry preview • 31 Dec 2026
+Source ffba1349292a4b38679b17e438260a734825c1e7 unchanged. Existing [dependency evidence](AUDIT.md) retained; only the preview launcher and installation metadata changed. Separate preview origin, synthetic data, app time not overridden.
+
+Hosted touch WebKit PASS: 0/10, ten distinct correct first attempts with visible Well done! feedback on every submission, all nine Continue taps and View result. Actual onion epidermis image decoded and displayed before submission. Reload after Q3 resumed Q4 at 3/10. Final completion, reload and return via launcher preserved the same ten IDs with recoveryFor 2026-12-30, same XP, no Daily advancement. Independent second context started at 0/10. 72-hour window ends 2027-01-03 00:00 London.
+
+Daily smoke PASS: first driver navigation overlapped Home startup. Retried Daily alone after Home settled: 11 tasks, Physics Standard B submission, Continue to a distinct question and reload with one non-Recovery record. Not a test of all Daily items. Desktop Daily provisionally satisfactory. Prior missing-image blocker cleared by functional verification, not a claim of user desktop retest.
+
+Standalone preview start URL reopened successfully in the authorised browser context. Standalone scope and 192/512 icons and Apple touch icon verified. Installation on device, retention of preview access across iPad app launch and physical Safari / PWA remain pending. No production approval.
