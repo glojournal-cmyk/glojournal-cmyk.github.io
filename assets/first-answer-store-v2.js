@@ -1,3 +1,4 @@
+const isolatedStudy=()=>location.origin==='https://scholars-garden-study-6b20.vercel.app'&&isSecureContext&&!!navigator.locks?.request
 import {combineProtectedFirstAnswers as union,readFirstAnswerBackup as backup,protectedFirstAnswer as protectedId} from './recovery-first-answer-backup-20261206.js'
 const check=(v,msg='precondition')=>{if(!v)throw Error(msg)}
 
@@ -265,7 +266,7 @@ function pristine(){
   (!state||(!state.xp&&!state.publisherRev&&!state.formalAttemptLog?.length&&!state.history?.length&&!state.studyDays?.length))
 }
 function upgrade(r,e,expired){
- if(expired||location.hostname!=='127.0.0.1'||(e.oldVersion&&(!connection.migrating||!navigator.locks?.request))){r.transaction.abort();return}
+ if(expired||(location.hostname!=='127.0.0.1'&&!isolatedStudy())||(e.oldVersion&&(!connection.migrating||!navigator.locks?.request))){r.transaction.abort();return}
  const db=r.result,tx=r.transaction
  if(e.oldVersion===1)tx.objectStore('marked').name='activity'
  else db.createObjectStore('activity',{keyPath:'id'})
@@ -395,7 +396,7 @@ export async function ensure(){
  if(connection.ready)return connection.ready
  const run=async()=>{
   if(current())return verifyActive()
-  check(location.hostname==='127.0.0.1','parent activation required')
+  check(location.hostname==='127.0.0.1'||isolatedStudy(),'parent activation required')
   const work=async()=>{
    if(current())return verifyActive()
    if(!navigator.locks?.request)return cutover()
