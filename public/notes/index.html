@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/qa-fixture.js"></script><script>(function(){var t="a165202612310001",p=Storage.prototype,g=p.getItem,s=p.setItem,r=p.removeItem,c=p.clear,k="lux-scholar-garden-v1",locked=function(o,n){return o===localStorage&&(n===k||n===k+"-compact-safety-v1")},stop=function(){throw Error("Scholar update incomplete; reload without clearing data")},show=function(){var f=function(){if(!document.body||document.getElementById("lux-release-retry"))return;var b=document.createElement("button");b.id="lux-release-retry";b.textContent="Update incomplete. Tap to retry safely";b.style.cssText="position:fixed!important;inset:0!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;width:100vw!important;height:100vh!important;pointer-events:auto!important;background:#fff8e8;color:#17283b;font-size:1.3rem";b.onclick=function(){var u=new URL(location.href);u.searchParams.set("luxRelease",t);u.searchParams.set("luxRetry",Date.now());location.replace(u.href)};document.documentElement.append(b)};document.body?f():document.addEventListener("DOMContentLoaded",f,{once:true})};window.__luxArchiveReleaseGate={token:t,get:g,set:s,remove:r,clear:c,show:show};p.getItem=function(n){if(locked(this,n))return stop();return g.call(this,n)};p.setItem=function(n,v){if(locked(this,n))return stop();return s.call(this,n,v)};p.removeItem=function(n){if(locked(this,n))return stop();return r.call(this,n)};p.clear=function(){if(this===localStorage)return stop();return c.call(this)};var pending=function(){return window.__luxPrimaryProgressCodec?.release!==t};var timer=setInterval(function(){if(!pending()){clearInterval(timer);document.getElementById("lux-release-retry")?.remove();return}if(document.readyState!=="loading")show()},250);for(var ev of ["click","submit","keydown","pointerdown"])document.addEventListener(ev,function(e){if(pending()&&!e.target?.closest?.("#lux-release-retry")){e.preventDefault();e.stopImmediatePropagation();show()}},true);window.addEventListener("DOMContentLoaded",function(){if(pending())show()},{once:true})})();</script><script>(function(){var u="/assets/primary-progress-compact-20261226.js?runtime=a165202612310001",r=new URL(location.href).searchParams.get("luxRetry");if(r&&/^\d+$/.test(r))u+="&retry="+r;document.write('<script src="'+u+'" onerror="window.__luxArchiveReleaseGate.show()"><\/script>')})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c48">
+<title>Notes Library · Lux et Labor</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/notes/library.css?v=20261023-generatede2-r2topics1-topicnames1">
+</head>
+<body>
+<div class="scene-tint" aria-hidden="true"></div>
+<div class="notes-app">
+  <header class="toolbar" aria-label="Notes navigation">
+    <a class="study-back" href="/study/" aria-label="Return to Study">← Study</a>
+    <label class="year-picker">
+      <span class="sr-only">Select school year</span>
+      <select id="yearSelect" aria-label="Select school year">
+        <option value="year9">Year 9</option>
+        <option value="summer">Summer / Year 8</option>
+      </select>
+    </label>
+    <span class="notes-pill">📖 Notes Library</span>
+  </header>
+  <div class="cloud-status" id="status" role="status" aria-live="polite">Loading Notes Library…</div>
+  <main>
+    <section id="subjectScreen" class="subject-screen" aria-label="Notes subjects">
+      <h1 class="sr-only">Choose a subject</h1>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+    <section id="detailScreen" class="detail-screen" aria-label="Subject PDF notes" hidden>
+      <div class="detail-heading">
+        <button id="backSubjects" class="back-subjects" type="button">← Subjects</button>
+        <div class="detail-title-wrap">
+          <span id="detailYear" class="detail-year"></span>
+          <h1 id="detailTitle">Subject notes</h1>
+          <span id="detailCount" class="detail-count"></span>
+        </div>
+      </div>
+      <label class="sr-only" for="noteSearch">Search this subject's notes</label>
+      <input id="noteSearch" type="search" placeholder="Search Topic, Chapter or keyword…" autocomplete="off">
+      <div id="noteList" class="note-list"></div>
+      <p id="empty" class="empty" hidden>No Image PDF notes here yet.</p>
+    </section>
+  </main>
+</div>
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="PDF Reader">
+  <div class="viewer-bar">
+    <button id="closeReader" type="button">← Notes</button>
+    <strong id="viewerTitle"></strong>
+    <a id="openTab" target="_blank" rel="noopener noreferrer">Full screen ↗</a>
+  </div>
+  <iframe id="pdfFrame" title="PDF notes" loading="lazy"></iframe>
+</div>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="/"><img src="/assets/math-study/nav/home.svg" alt=""><span>Home</span></a>
+  <a class="active" href="/study/"><img src="/assets/math-study/nav/study.svg" alt=""><span>Study</span></a>
+  <a href="/play/"><img src="/assets/math-study/nav/play.svg" alt=""><span>Play</span></a>
+  <a href="/garden/"><img src="/assets/math-study/nav/garden.svg" alt=""><span>Garden</span></a>
+  <a href="/pet/"><img src="/assets/math-study/nav/pet.svg" alt=""><span>Pet</span></a>
+  <a href="/assessment/"><img src="/assets/math-study/nav/assessment.svg" alt=""><span>Assessment</span></a>
+  <a href="/scholar/"><img src="/assets/math-study/nav/scholar.svg" alt=""><span>Scholar</span></a>
+</nav>
+<script src="/notes/library.js?v=20261120-latin10notes1" defer></script>
+</body>
+</html>

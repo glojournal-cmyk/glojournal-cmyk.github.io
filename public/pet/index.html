@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/qa-fixture.js"></script><script>(function(){var t="a165202612310001",p=Storage.prototype,g=p.getItem,s=p.setItem,r=p.removeItem,c=p.clear,k="lux-scholar-garden-v1",locked=function(o,n){return o===localStorage&&(n===k||n===k+"-compact-safety-v1")},stop=function(){throw Error("Scholar update incomplete; reload without clearing data")},show=function(){var f=function(){if(!document.body||document.getElementById("lux-release-retry"))return;var b=document.createElement("button");b.id="lux-release-retry";b.textContent="Update incomplete. Tap to retry safely";b.style.cssText="position:fixed!important;inset:0!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;width:100vw!important;height:100vh!important;pointer-events:auto!important;background:#fff8e8;color:#17283b;font-size:1.3rem";b.onclick=function(){var u=new URL(location.href);u.searchParams.set("luxRelease",t);u.searchParams.set("luxRetry",Date.now());location.replace(u.href)};document.documentElement.append(b)};document.body?f():document.addEventListener("DOMContentLoaded",f,{once:true})};window.__luxArchiveReleaseGate={token:t,get:g,set:s,remove:r,clear:c,show:show};p.getItem=function(n){if(locked(this,n))return stop();return g.call(this,n)};p.setItem=function(n,v){if(locked(this,n))return stop();return s.call(this,n,v)};p.removeItem=function(n){if(locked(this,n))return stop();return r.call(this,n)};p.clear=function(){if(this===localStorage)return stop();return c.call(this)};var pending=function(){return window.__luxPrimaryProgressCodec?.release!==t};var timer=setInterval(function(){if(!pending()){clearInterval(timer);document.getElementById("lux-release-retry")?.remove();return}if(document.readyState!=="loading")show()},250);for(var ev of ["click","submit","keydown","pointerdown"])document.addEventListener(ev,function(e){if(pending()&&!e.target?.closest?.("#lux-release-retry")){e.preventDefault();e.stopImmediatePropagation();show()}},true);window.addEventListener("DOMContentLoaded",function(){if(pending())show()},{once:true})})();</script><script>(function(){var u="/assets/primary-progress-compact-20261226.js?runtime=a165202612310001",r=new URL(location.href).searchParams.get("luxRetry");if(r&&/^\d+$/.test(r))u+="&retry="+r;document.write('<script src="'+u+'" onerror="window.__luxArchiveReleaseGate.show()"><\/script>')})();</script><script src="/assets/restore-earned-rewards-20261206.js?v=1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17324d">
+  <title>Companion Corner · Lux et Labor</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pet/pet.css?v=20261019-star-nav4&ux=20261013-corrections2">
+  <link rel="stylesheet" href="/responsive-foundation.css?v=20260927-care1&ux=20261013-corrections2">
+  <link rel="stylesheet" href="/pet/pet-care.css?v=20260927-care2&ux=20261013-corrections2">
+  <link rel="stylesheet" href="/shell-frame.css?v=20260930-bar1&ux=20261013-corrections2">
+  <link rel="stylesheet" href="/pet/pet-game-layout.css?v=20261012-level10&ux=20261013-corrections2">
+  <script>if(new URLSearchParams(location.search).get("petPreview")!=="0"){document.addEventListener("DOMContentLoaded",()=>{document.body.classList.add("pet-sanctuary-preview");document.querySelector(".pet-topbar")?.remove();document.querySelector(".pet-page-intro")?.remove();const nav=document.querySelector("nav.lux-shell-nav");if(nav){nav.classList.replace("lux-shell-nav","pet-preview-bottom-bar");nav.querySelectorAll("a>span").forEach(label=>{if(label.textContent==="Pets")label.textContent="Pet";if(label.textContent==="Assessments")label.textContent="Assessment"});nav.setAttribute("aria-label","Main navigation");const order=["/","/study/","/play","/garden","/pet/","/assessment","/scholar"];const anchors=[...nav.querySelectorAll("a")];anchors.sort((a,b)=>order.indexOf(a.getAttribute("href"))-order.indexOf(b.getAttribute("href"))).forEach((a,i)=>{nav.appendChild(a);const selected=a.getAttribute("aria-current")==="page";a.style.setProperty("order",String(i+1),"important");a.style.setProperty("color",selected?"#1b3b4b":"#fff4de","important");if(selected)a.style.setProperty("background","#faefda","important")})}const side=document.querySelector(".pet-side");const orderPanels=()=>{const growth=side?.querySelector("#petGrowth"),care=side?.querySelector("#petCarePanel");if(growth&&care){if(care.previousElementSibling!==growth)side.insertBefore(growth,care);return true}return false};if(!orderPanels()&&side){const observer=new MutationObserver(()=>{if(orderPanels())observer.disconnect()});observer.observe(side,{childList:true})}const need=document.querySelector("#nextText");need?.style.setProperty("color","#fff0d3","important");need?.style.setProperty("-webkit-text-fill-color","#fff0d3","important");document.querySelector(".pet-evo-track-head strong")?.style.setProperty("color","#fff0d3","important")},{once:true})}</script>
+  <script src="/shell-frame.js?v=20261020-return-nav1&ux=20261013-corrections2" defer></script>
+<script type="module" src="/pet/home-pet.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a165202612310001"></script><link rel="stylesheet" href="/lux-theme.css?v=20260930-face12&ux=20261013-corrections2">  <link rel="stylesheet" href="/pet/pet-sanctuary-ipad-preview-20261020.css?v=20261206-webkit5">
+</head>
+<body>
+  <main class="pet-shell">
+    <header class="pet-topbar">
+      <a class="pet-brand" href="/">
+        <span class="pet-brand-mark">L</span>
+        <span><strong>Lux et Labor</strong><small>The Scholar’s Garden</small></span>
+      </a>
+      <a class="pet-back" href="/">← Back to Scholar</a>
+    </header>
+
+    <div class="pet-page-intro"><p class="pet-kicker">Companion sanctuary</p><h2>A companion to grow with</h2></div>
+    <section class="pet-hero">
+      <article class="pet-stage-card">
+        <div class="pet-stage-toolbar">
+          <span class="pet-current-badge">Current pet</span>
+          <button class="pet-choose-button" id="openPetChooser" type="button" aria-haspopup="dialog" aria-controls="petChooserDialog">Choose Pet</button>
+        </div>
+
+        <div class="pet-display">
+          <div class="pet-aura stage-1" id="petAura"></div>
+          <div class="pet-sparkles" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="pet-avatar stage-1" id="petAvatar">
+            <div id="petImage" class="pet-sprite" role="img" aria-label="Moss Hornling · Foundling"></div>
+          </div>
+        </div>
+
+        <div class="pet-stage-footer">
+          <div>
+            <h1 class="pet-title" id="petTitle">Moss Hornling</h1>
+            <p class="pet-subtitle" id="petSubtitle">A little forest heart, always finding light.</p>
+            <div class="pet-stage-label" id="stageLabel">Stage 1 · Foundling</div>
+          </div>
+          <div class="pet-stage-note" id="stageNote">A small companion has joined the Scholar’s Garden.</div>
+        </div>
+      </article>
+
+      <div class="pet-side">
+        <nav class="pet-side-nav" aria-label="Companion sections">
+          <a href="#petCarePanel">Care</a><a href="#petGrowth">Evolve</a><button id="openPetCollection" type="button" aria-haspopup="dialog" aria-controls="petChooserDialog">Collection</button>
+        </nav>
+        <section class="pet-panel pet-growth-panel" id="petGrowth">
+          <p class="pet-kicker">Growth from real learning</p>
+          <h2>Evolution Path <span class="pet-evolution-mini-title">Level 1 → Level 10</span></h2>
+          <div class="pet-stat-row">
+            <div class="pet-stat pet-stat-mp"><b><span id="mpCount">0</span> MP</b><span>Shared wallet</span></div>
+            <div class="pet-stat"><b id="leafCount">0</b><span>Mastery Leaves</span></div>
+            <div class="pet-stat"><b id="retentionCount">0</b><span>Retention passes</span></div>
+            <div class="pet-stat"><b id="glowStatus">Bright</b><span>Glow</span></div>
+          </div>
+          <div class="pet-progress-wrap">
+            <div class="pet-progress-head"><span id="nextText" class="pet-mp-requirement" style="font-weight:700">3 more mastered topics to reach Stage 2.</span><span id="growthPct">0%</span></div>
+            <div class="pet-progress"><i id="growthBar" style="width:0%"></i></div>
+          </div>
+          <div class="pet-evolve-box">
+            <button class="pet-action pet-evolve" id="evolvePet" type="button">Evolve companion — 50 MP</button>
+            <span id="evolveBalance">Balance after evolution: 0 MP</span>
+          </div>
+          <div class="pet-evolve-guide" aria-label="How to earn Mastery Points and evolve">
+            <p class="pet-evolve-guide-title">How to evolve</p>
+            <div class="pet-evolve-guide-grid">
+              <span><b>+10 MP</b><small>Master a new topic</small></span>
+              <span><b>+2 MP</b><small>Pass a due 2/7-day review</small></span>
+              <span><b>Level up</b><small>Earn enough MP, then press Evolve</small></span>
+            </div>
+          </div>
+          <div class="pet-evo-track-head"><strong>Your evolution journey</strong><span>10 levels · Permanent</span></div>
+          <div class="pet-steps" id="stageSteps"></div>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="pet-extras">
+        <section class="pet-panel">
+          <p class="pet-kicker">Companion insight</p>
+          <div class="pet-message">
+            <strong id="messageTitle">Your companion is waiting</strong>
+            <span id="messageBody">The first Mastery Leaf appears when a topic reaches formal Mastery.</span>
+          </div>
+          <div class="pet-personality" id="petPersonality"></div>
+          <p class="pet-rule" id="dueNote">No mastered material is currently overdue.</p>
+        </section>
+
+        <section class="pet-panel">
+          <p class="pet-kicker">Identity</p>
+          <h2>Name your companion</h2>
+          <div class="pet-name-row">
+            <input id="petNameInput" maxlength="28" placeholder="Optional pet name" aria-label="Pet name">
+            <button id="saveName" type="button">Save</button>
+          </div>
+          <p class="pet-rule">A custom name does not change mastery or rewards. It simply makes the companion yours.</p>
+        </section>
+
+        <section class="pet-panel">
+          <p class="pet-kicker">Learning marks</p>
+          <h2>Subject Charms</h2>
+          <div class="pet-charms" id="subjectCharms"></div>
+          <details><summary>How Mastery Leaves work</summary><p class="pet-rule">Mastery Leaves remain permanent. First-time topic Mastery earns 10 MP; a scheduled 2-day or 7-day retention pass earns 2 MP once per cycle. Ordinary repeats earn 0 MP.</p></details>
+        </section>
+    </section>
+
+    <section class="pet-evolution-gallery" aria-labelledby="evolutionTitle">
+      <div class="pet-chooser-head"><div><p class="pet-kicker">Evolution journal</p><h2 id="evolutionTitle">10 evolution forms</h2></div><p>Preview every form. Your current level remains marked below.</p></div>
+      <div class="pet-form-grid" id="petFormGrid"></div>
+    </section>
+
+    <p class="pet-footer-note">XP, Mastery Points and Mastery Leaves are separate. Evolution spends MP only; Leaves and evolved levels are permanent.</p>
+  </main>
+  <dialog class="pet-chooser-dialog" id="petChooserDialog" aria-labelledby="petChooserTitle">
+    <div class="pet-chooser-head">
+      <div><p class="pet-kicker">Companion collection</p><h2 id="petChooserTitle">Choose your companion</h2></div>
+      <button class="pet-chooser-close" id="closePetChooser" type="button" aria-label="Close companion collection">Close</button>
+    </div>
+    <p class="pet-chooser-copy">Each companion keeps its own level. Your MP wallet is shared.</p>
+    <div class="pet-grid" id="petGrid"></div>
+  </dialog>
+  <dialog class="pet-confirm" id="confirmEvolution" aria-labelledby="confirmTitle">
+    <div class="pet-confirm-inner">
+      <p class="pet-kicker">Confirm evolution</p>
+      <h2 id="confirmTitle">Evolve companion?</h2>
+      <p id="confirmCopy">This will spend Mastery Points.</p>
+      <div class="pet-confirm-actions">
+        <button class="pet-cancel" id="cancelEvolution" type="button">Not yet</button>
+        <button class="pet-action" id="confirmEvolutionButton" type="button">Confirm evolution</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="/pet/pet-care-ui.js?v=20261206-evolution-first&ux=20261013-corrections2"></script>
+  <script type="module" src="/pet/pet.js?v=20261026-bio-year9-savefix2&mpcontrast=20261206a&ux=20261013-corrections2&uxfix=20261022-priority-ux1&walletsnap=20261028-9&runtime=a165202612310001"></script>
+  <script type="module" src="/pet/evolution-art-fix.js?v=20260928-antler-v3b&ux=20261013-corrections2"></script>
+<script src="/assessment-link.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a165202612310001" defer></script><link rel="stylesheet" href="/assets/phase7-companion-cheer-20261011.css?v=20261011-p7c&ux=20261013-corrections2"><script defer src="/assets/phase7-boss-pet-celebration-20261011.js?v=20261011-p7c&ux=20261013-corrections2"></script><script defer src="/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=a165202612310001"></script><script type="module">import {startAutomaticBackup} from "/assets/gloria-auto-backup-20261022.js?v=20261206-protection2&runtime=a165202612310001";startAutomaticBackup();</script></body>
+</html>

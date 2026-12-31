@@ -1,8 +1,1 @@
-{
-  "functions": {
-    "api/ask-ai.js": {
-      "maxDuration": 30
-    }
-  },
-  "ignoreCommand": "bash ignore-build-step.sh"
-}
+{"buildCommand": null, "installCommand": null, "framework": null, "cleanUrls": false, "headers": [{"source": "/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store"}, {"key": "X-Robots-Tag", "value": "noindex, nofollow"}, {"key": "Content-Security-Policy", "value": "connect-src 'self' blob:; form-action 'none'; frame-ancestors 'none'; object-src 'none'"}]}]}
