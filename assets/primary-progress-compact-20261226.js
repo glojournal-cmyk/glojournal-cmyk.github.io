@@ -145,6 +145,41 @@
     }
     cachedEncoded=encoded;cachedRaw=value;
   }
+  // H1 already holds immutable rows verified on load. Only reuse a contiguous
+  // archive prefix with identical serialized bytes. Noncanonical input,
+  // reordered history and older layouts still use the general validator.
+  const prefixCache=new WeakMap();
+  function compactPrefixWrite(old,prior,value){
+    if(!archive?.ids.length||!isArchive(old)||!prior)return false;
+    const previous=physical(old);
+    if(previous.archiveId!==archive.id||previous.positions!==undefined)return false;
+    let cache=prefixCache.get(archive);
+    if(!cache){
+      cache={text:archive.ids.map(id=>JSON.stringify(archive.rows.get(id))).join(','),ids:new Set(archive.ids)};
+      prefixCache.set(archive,cache);
+    }
+    const tag='"formalAttemptLog":[';
+    const trim=raw=>{
+      const i=raw.indexOf(tag),start=i+tag.length,end=start+cache.text.length;
+      if(i<0||!raw.startsWith(cache.text,start)||raw.indexOf(tag,end)!==-1)return null;
+      if(raw[end]!==']'&&raw[end]!==',')return null;
+      return raw.slice(0,start)+raw.slice(end+(raw[end]===','?1:0));
+    };
+    const before=trim(prior),short=trim(value);
+    if(!before||!short||before!==JSON.stringify(previous.record))return false;
+    const record=JSON.parse(short),working=record?.state?.formalAttemptLog;
+    if(!Array.isArray(working)||JSON.stringify(record)!==short||short.indexOf(tag)!==short.lastIndexOf(tag))return false;
+    if(working.some(row=>cache.ids.has(row?.attemptId))||!preserves(before,record))return conflict();
+    const encoded=H1+pack(JSON.stringify({archiveId:archive.id,record})).slice(PREFIX.length);
+    const check=physical(encoded),verified=JSON.stringify(check.record);
+    const i=verified.indexOf(tag)+tag.length;
+    if(check.archiveId!==archive.id||check.positions!==undefined||verified!==short||
+       verified.slice(0,i)+cache.text+(working.length?',':'')+verified.slice(i)!==value)
+      throw Error("Compact primary prefix round-trip mismatch");
+    persistPhysical(encoded,value,old);
+    parsedRaw=short;parsedState=record;
+    schedule();return true;
+  }
   function write(value){
     const old=main(),oldCopy=safety();
     if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
@@ -152,6 +187,7 @@
     }
     const prior=read();
     if(prior===value&&old?.startsWith(PREFIX)&&oldCopy===old)return;
+    if(compactPrefixWrite(old,prior,value))return;
     const parsed=JSON.parse(value);
     if(prior&&prior!==value&&!preserves(prior,parsed))return conflict();
     const encoded=projected(value,archive,parsed);
@@ -184,12 +220,23 @@
     const db=await open(create);
     try{return await new Promise((resolve,reject)=>{
       const tx=db.transaction([ROWS,ORDERS],mode);
-      let value,failed=null;
-      const abort=error=>{failed=error;try{tx.abort()}catch{}};
+      let value,settled=false;
+      function finish(error){
+        if(settled)return;
+        settled=true;clearTimeout(timeout);
+        if(error)reject(error);else resolve(value);
+      }
+      // Aborting is best effort, not a prerequisite for rejecting. Some
+      // suspended WebKit transactions emit neither abort nor complete.
+      function abort(error){
+        if(settled)return;
+        finish(error);
+        try{tx.abort()}catch{}
+      }
       const timeout=setTimeout(()=>abort(Error("Permanent history transaction timed out")),30000);
-      tx.oncomplete=()=>{clearTimeout(timeout);resolve(value)};
-      tx.onabort=tx.onerror=()=>{clearTimeout(timeout);reject(failed||tx.error||Error("Permanent history transaction failed"))};
-      try{work(tx.objectStore(ROWS),tx.objectStore(ORDERS),v=>{value=v},abort)}catch(e){abort(e)}
+      tx.oncomplete=()=>finish();
+      tx.onabort=tx.onerror=()=>{if(!settled)finish(tx.error||Error("Permanent history transaction failed"))};
+      try{work(tx.objectStore(ROWS),tx.objectStore(ORDERS),v=>{if(!settled)value=v},abort,()=>settled)}catch(e){abort(e)}
     })}finally{db.close()}
   }
   async function load(id){
@@ -210,9 +257,10 @@
   }
   async function commitRows(rows,id){
     const ids=rows.map(row=>row.attemptId);
-    await transact("readwrite",true,(store,orders,done,abort)=>{
+    await transact("readwrite",true,(store,orders,done,abort,settled)=>{
       const request=store.getAll();
       request.onsuccess=()=>{
+        if(settled())return;
         try{
           const existing=new Map(request.result.map(r=>[r.id,r.entry]));
           for(const row of rows){
@@ -358,7 +406,8 @@
     generation=get(EPOCH);
     if(get(UNDO)!==null){
       if(!root.navigator?.locks?.request)throw Error("Recovery requires Web Locks");
-      await root.navigator.locks.request(LOCK,()=>{
+      await root.navigator.locks.request(LOCK,{ifAvailable:true},lock=>{
+        if(!lock)throw Error("Restore still active in another tab");
         const raw=get(UNDO);
         if(raw!==null)rollbackRestore(raw);
         generation=get(EPOCH);
@@ -421,11 +470,26 @@
     Storage.prototype.clear=function(){if(this===root.localStorage)return conflict();return clear.call(this)};
   }
   const ready=compatible?initialise():Promise.reject(Error("Incompatible Scholar release; retry without clearing data"));
+  // The application and Maths player both await this promise. Paint a
+  // status independently of their module execution and DOMContentLoaded.
+  if(!rescue&&compatible&&root.document?.createElement&&typeof setTimeout==='function'){
+    let status;
+    const timer=setTimeout(()=>{
+      if(!root.document.documentElement)return;
+      status=root.document.createElement('div');
+      status.id='lux-history-pending';status.setAttribute('role','status');
+      status.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#fff8e8;color:#17283b;padding:2rem;font:1.15rem system-ui';
+      status.textContent='Checking your saved answers. Please keep this page open. If the check fails, you can retry without clearing data.';
+      root.document.documentElement.append(status);
+    },1200);
+    const clear=()=>{clearTimeout(timer);status?.remove()};
+    ready.then(clear,clear);
+  }
   // Register a handler immediately; consumers still receive the original rejection.
   ready.catch(e=>{
     root.__luxHistoryArchiveError=e;
     const show=()=>{
-      if(!root.document?.body||root.document.getElementById("lux-history-retry"))return;
+      if(!root.document?.documentElement||root.document.getElementById("lux-history-retry"))return;
       const box=root.document.createElement("div");box.id="lux-history-retry";box.setAttribute("role","alert");
       box.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff8e8;color:#17283b;padding:2rem;overflow:auto";
       const text=root.document.createElement("p");text.textContent="Saved answer history is temporarily unavailable. No progress has been deleted. Retry without clearing storage.";
@@ -433,7 +497,7 @@
       const backup=root.document.createElement("a");backup.href="/emergency-backup.html";backup.textContent="Emergency read-only backup";
       box.append(text,retry,root.document.createElement("p"),backup);root.document.documentElement.append(box);
     };
-    if(!rescue){if(root.document?.body)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true});if(!compatible)root.setInterval?.(show,500)}
+    if(!rescue){if(root.document?.documentElement)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true});if(!compatible)root.setInterval?.(show,500)}
   });
   root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,release,commitRestore,
     enable(){enabled=true},disable(){enabled=false},

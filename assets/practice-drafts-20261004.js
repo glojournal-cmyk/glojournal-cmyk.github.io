@@ -158,7 +158,7 @@
  // One atomic checked answer and cursor per locked sitting. The older draft
  // store is a compatibility mirror, never the authority for a checked card.
  const checkpoints=new Map();
- function journal(run,readOnly=false){
+ function journal(run,readOnly=false,deadline=15000){
    return new Promise((resolve,reject)=>{
      let db,tx,done=false,value;
      function finish(error){
@@ -166,7 +166,7 @@
        try{db?.close()}catch{}
        error?reject(error):resolve(value);
      }
-     const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},15000);
+     const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},deadline);
      try{
        const request=indexedDB.open('lux-checked-sittings-v1',1);
        request.onupgradeneeded=()=>{request.result.createObjectStore('positions');request.result.createObjectStore('answers')};
@@ -177,7 +177,7 @@
            tx=db.transaction(['positions','answers'],readOnly?'readonly':'readwrite');
            tx.onabort=tx.onerror=()=>finish(Error('Checkpoint rejected'));
            tx.oncomplete=()=>finish();
-           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{value=v},tx);
+           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{if(!done)value=v},tx,()=>done);
          }catch(err){finish(err)}
        }
      }catch(err){finish(err)}
@@ -200,16 +200,19 @@
  async function checkpoint(key,draft,attempt,advance=false){
    if(!protectedDailyKey(key))return false;
    const d={...draft,version:1,savedAt:Date.now()};
+   let result;
    try{
-     const result=await journal((positions,answers,set,tx)=>{
+     result=await journal((positions,answers,set,tx,settled)=>{
        const req=positions.get(key);
        req.onsuccess=()=>{
+         if(settled())return;
          const old=req.result?.draft||(!checkpoints.has(key)&&advance?read(key):null);
          if((req.result&&!valid(old))||(old&&valid(old)&&!advancesCheckedDraft(old,d))){tx.abort();return}
          if(attempt){
            if(old?.G&&old.j===d.j&&req.result?.id!==attempt.attemptId){tx.abort();return}
            const id=attempt.attemptId,prior=answers.get(id);
            prior.onsuccess=()=>{
+             if(settled())return;
              if(prior.result){
                if(JSON.stringify(prior.result)!==JSON.stringify(attempt)){tx.abort();return}
              }else answers.add(attempt,id);
@@ -225,10 +228,25 @@
            positions.put({key,draft:d},key);set(d);
          }else set(false);
        }
-     });
-     if(result){checkpoints.set(key,result);tabSave(key,result);cache.set(key,result)}
-     return !!result;
-   }catch{return false}
+     },false,advance?2500:3500);
+   }catch{
+     // An abort/timeout does not establish that the transaction lost.
+     // Accept only the exact checked answer AND its position, or the exact
+     // post-feedback cursor. Never save a different choice on uncertainty.
+     try{
+       const refs=await journal((positions,answers,set)=>{
+         set({position:positions.get(key),answer:attempt?answers.get(attempt.attemptId):null});
+       },true,2500);
+       const saved=refs.position.result,old=saved?.draft;
+       if(!valid(old)||saved.key!==key||(!attempt&&!advance))return false;
+       if(attempt?(saved.id!==attempt.attemptId||JSON.stringify(refs.answer.result)!==JSON.stringify(attempt)):
+           (saved.id!=null||old.G||d.G))return false;
+       if(JSON.stringify({...old,savedAt:0})!==JSON.stringify({...d,savedAt:0}))return false;
+       result=old;
+     }catch{return false}
+   }
+   if(result){checkpoints.set(key,result);tabSave(key,result);cache.set(key,result)}
+   return !!result;
  }
  async function releasePosition(key){
    if(!protectedDailyKey(key)||!checkpoints.has(key))return true;

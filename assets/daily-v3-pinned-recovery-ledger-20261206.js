@@ -1,3 +1,4 @@
+import {historyForDay,historyForTask} from './formal-history-date-index-20261228.js?runtime=a147202612310002';
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a147202612310002';
 import * as recoveryClock from './recovery-policy.js';
@@ -46,7 +47,7 @@ const priorPlansAsTasks=plans=>Object.values(plans).flatMap(p=>Array.isArray(p?.
 function originalProof(state,date,today,taskId){
  // Original-day evidence is frozen in scope; recovery events never become
  // ordinary same-day credit. Later conflicting evidence is handled below.
- const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor);
+ const journal=historyForDay(state.formalAttemptLog,date).filter(e=>e?.day===date&&!e.recoveryFor);
  const task=tasksFor(state,date,taskId)[0];
  if(mixedDailyTask(task)){
   const proof=mixedDailyEvidence({...state,formalAttemptLog:journal},task,date);
@@ -78,7 +79,7 @@ function validateRecord(record,state,date,today,taskId){
   londonDay(q.allocatedAt)>today||Date.parse(q.allocatedAt)<Date.parse(record.createdAt)))return fail('invalid-retry-allocation-time');
  const parts=scope(task);
  if(p.parts.length!==parts.length)return fail('invalid-saved-parts');
- const journal=(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&e.formal===true&&e.repair!==true);
+ const journal=historyForTask(state.formalAttemptLog,date,taskId).filter(e=>e?.day===date&&!e.recoveryFor&&e.dailyTaskId===taskId&&e.formal===true&&e.repair!==true);
  const slots=new Set();
  const mixed=mixedDailyTask(task);
  for(const part of parts){
@@ -160,7 +161,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  const byQuestion=new Map();
  for(const q of plan.items){const list=byQuestion.get(q.questionId)||[];list.push(q);byQuestion.set(q.questionId,list)}
 
- const journal=Array.isArray(state.formalAttemptLog)?state.formalAttemptLog:[];
+ const journal=historyForTask(state.formalAttemptLog,date,taskId,true);
  const first=new Map(),received=new Set();
  for(const e of journal){
   const id=baseId(e?.questionId);

@@ -11,8 +11,9 @@ on:
       - 'tests/ipad-finish-button-hang-20261111.test.mjs'
       - '.github/workflows/ipad-finish-button-hang-20261111.yml'
   push:
-    branches: [qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
     paths:
+      - 'tests/continuity-gates.mjs'
       - 'tests/restore-atomic-20261231.mjs'
       - 'tests/p0-stalled-receipt-20261231.mjs'
       - 'assets/quiz-session-y8fix-20260920.js'

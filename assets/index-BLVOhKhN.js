@@ -1,3 +1,4 @@
+import {recoveryHistory} from './formal-history-date-index-20261228.js?runtime=a147202612310002';
 import {publishProgress} from './recovery-core.js?runtime=a147202612310002';
 import {dailyURL as higherMathsURL,includeEarnedMaths} from "./math-study/higher-daily-20261125.js?runtime=a147202612310002";
 import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?runtime=a147202612310002";
@@ -1870,7 +1871,7 @@ function normalizeState() {
   const recoveredPractice = { ...(state.recoveryTaskByDay || {}) };
   let replayChanged = false;
   const recoveredIds = new Set(["study-session","adaptive-focus","year8-long-review","y8-practise","y8-mastery","mistake-review",...YEAR8_RECOVERY_TASKS]);
-  for (const entry of state.formalAttemptLog || []) {
+  for (const entry of recoveryHistory(state.formalAttemptLog)) {
     const date = entry?.recoveryFor;
     if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date || "") || !entry.questionId ||
       typeof entry.correct !== "boolean" || entry.repair === true || entry.formal === false) continue;

@@ -57,6 +57,23 @@ for(const engine of [chromium,webkit]){
  assert.equal(await p.getByText('Well done!',{exact:true}).count(),0)
  await tap()
  await p.getByText('Well done!',{exact:true}).waitFor()
+ // A verified answer and its cursor are two independent gates. The first
+ // advance fails without a transaction; retry must not submit a new answer.
+ const verified=await p.evaluate(()=>{const s=__luxStore.getState();return JSON.stringify([s.xp,s.formalAttemptLog,s.daily,localStorage.getItem('lux-pet-companion-v1')])})
+ await p.evaluate(()=>{
+  const begin=IDBDatabase.prototype.transaction
+  let once=true
+  IDBDatabase.prototype.transaction=function(...a){
+   if(once&&this.name==='lux-checked-sittings-v1'&&a[1]==='readwrite'){
+    once=false;throw Error('Injected advance-only rejection')
+   }
+   return begin.apply(this,a)
+  }
+ })
+ await p.getByRole('button',{name:'Next question',exact:true}).tap()
+ await p.getByText(/Your checked answer is saved/).first().waitFor()
+ assert.equal(await card.getAttribute('data-question-id'),id)
+ assert.equal(await p.evaluate(()=>{const s=__luxStore.getState();return JSON.stringify([s.xp,s.formalAttemptLog,s.daily,localStorage.getItem('lux-pet-companion-v1')])}),verified)
  await p.getByRole('button',{name:'Next question',exact:true}).tap()
  await p.waitForFunction(id=>document.querySelector('.lux-practice-view [data-question-id]')?.dataset.questionId!==id,id)
  const next=await card.getAttribute('data-question-id')

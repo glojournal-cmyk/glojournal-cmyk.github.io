@@ -469,11 +469,28 @@ async function openMathsRecovery(date){
     const card=cardFor(q);
     if(!card||card.dataset.correct!==q.key||card.querySelectorAll('[data-choice]').length!==6)throw Error('A released Recovery question is missing or changed.');
   }
-  let active=null,busy=false,activeSlot=null;
+  let active=null,busy=false,activeSlot=null,verifiedFirst=null,advancing=false;
   async function show(){
+    if(schoolDay()!==today||!inWindow(today,date))throw Error('Recovery date changed. Reopen Recovery.');
+    // Never hide a checked answer before a fresh dated snapshot proves it
+    // still exists. An unavailable journal can otherwise look like 0/10.
+    if(verifiedFirst){
+      const previous=snapshot;
+      try{
+        await restore();
+        if(!snapshot.formalAttemptLog.some(e=>e.attemptId===verifiedFirst.attemptId&&
+          e.selectedOptionId===verifiedFirst.selectedOptionId&&e.correct===verifiedFirst.correct&&
+          e.recoveryFor===date&&e.questionId===verifiedFirst.questionId))
+          throw Error('Missing verified first mark');
+      }catch{
+        snapshot=previous;
+        progress.textContent='Answer saved. Could not verify your place. Keep this page open and retry Continue.';
+        return;
+      }
+    }else await restore();
+    if(schoolDay()!==today||!inWindow(today,date))throw Error('Recovery date changed. Reopen Recovery.');
     next.hidden=true;if(active)active.hidden=true;active=null;
-    if(schoolDay()!==today)throw Error('A new day has started. Reopen Recovery.');
-    await restore();
+    verifiedFirst=null;
     if(offerReview())return;
     if(snapshot.dailyLog?.[date]?.tasks?.find(t=>t.id==='maths-daily')?.v3RecoveryCompleted===true){
       panel.hidden=true;progress.textContent='Recovery completed · credited to '+date;return;
@@ -537,6 +554,7 @@ async function openMathsRecovery(date){
         throw Error('Saved answer not yet readable. Retry the same answer.');
       buttons.forEach(b=>{b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);b.classList.toggle('correct',b.dataset.choice===card.dataset.correct)});
       card.querySelector('.result').textContent=first.correct?'Correct. First answer saved.':'Your first choice was '+first.selectedOptionId+'. The correct answer is '+card.dataset.correct+'.';
+      verifiedFirst=first;
       progress.textContent='Recovery answer saved.';
       card.querySelector('.solution').hidden=false;next.textContent='Continue';next.hidden=false;
       retireDraft(held.key,held.choice);
@@ -553,7 +571,13 @@ async function openMathsRecovery(date){
     void saveChoice(button.dataset.choice);
   });
   retry.addEventListener('click',()=>{if(held)void saveChoice(held.choice)});
-  next.addEventListener('click',()=>show().catch(fail));await show();
+  next.addEventListener('click',async()=>{
+    if(busy||advancing||!verifiedFirst)return;
+    advancing=true;next.disabled=true;
+    try{await show()}catch(error){fail(error)}
+    finally{advancing=false;next.disabled=false}
+  });
+  await show();
 }
 
 async function start() {

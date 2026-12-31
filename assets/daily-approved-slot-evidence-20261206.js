@@ -1,3 +1,4 @@
+import {historyForTask} from './formal-history-date-index-20261228.js?runtime=a147202612310002';
 const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 // Pure helpers for explicit, immutable Daily repetition allocations.
 // Not yet connected to the ordinary Daily planner, player or reward code.
@@ -81,7 +82,7 @@ export function validateApprovedDailySlots({entry,slots,target}={}){
 }
 // Rendering adapter: reject partial or ambiguous bank loads and stale scope.
 export function approvedDailySlotSession({entry,slots,target,day,taskId,mode,questions,journal=[]}={}){
- const score=scoreApprovedDailySlots({entry,slots,target,day,taskId,mode,journal});
+ const {score,rounds}=scoreWithRounds({entry,slots,target,day,taskId,mode,journal});
  const stop=reason=>({eligible:false,reason,items:[]});
  if(!score.valid||!Array.isArray(questions))return stop('invalid-assignment-or-bank');
  const allowed=new Map(slots.map(q=>[q.questionId,q])),bank=new Map();
@@ -93,7 +94,7 @@ export function approvedDailySlotSession({entry,slots,target,day,taskId,mode,que
   bank.set(q.id,q);
  }
  if([...allowed.keys()].some(id=>!bank.has(id)))return stop('approved-question-missing');
- const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,mode,journal});
+ const {all,first}=rounds;
  const items=all.filter(q=>!first.has(q.slotId)).map(q=>({...bank.get(q.questionId),slotId:q.slotId,presentation:q.presentation,repeated:q.repeated}));
  return {eligible:true,items,remaining:items.length,score};
 }
@@ -145,14 +146,17 @@ function deriveDailySlotRounds({entry,slots,day,taskId,mode,journal}){
  }
  return {all,first};
 }
-export function scoreApprovedDailySlots({entry,slots,target,day,taskId,mode,journal=[]}={}){
+export function scoreApprovedDailySlots(input={}){return scoreWithRounds(input).score}
+function scoreWithRounds({entry,slots,target,day,taskId,mode,journal=[]}){
  const empty={valid:false,attempts:0,correct:0,completed:false,independentConcepts:0};
- if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return empty;
- const {all,first}=deriveDailySlotRounds({entry,slots,day,taskId,mode,journal});
+ if(!valid(day)||!valid(taskId)||!validateApprovedDailySlots({entry,slots,target}))return {score:empty};
+ const scoped=historyForTask(journal,day,taskId);
+ const rounds=deriveDailySlotRounds({entry,slots,day,taskId,mode,journal:scoped});
+ const {all,first}=rounds;
  const correct=[...first.values()].filter(Boolean).length;
  const families=new Set(all.filter(q=>first.get(q.slotId)===true).map(q=>q.family));
- return {valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:families.size,
-  ...(mode==='daily-mastery'?{creditedFamilies:[...families].sort()}: {})};
+ return {rounds,score:{valid:true,attempts:first.size,correct,completed:correct===target,independentConcepts:families.size,
+  ...(mode==='daily-mastery'?{creditedFamilies:[...families].sort()}: {})}};
 }
 
 // Submit bridge. The caller must supply a currently trusted topic and persisted

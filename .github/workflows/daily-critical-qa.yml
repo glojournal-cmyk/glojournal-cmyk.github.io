@@ -2,7 +2,7 @@ name: Daily critical regression
 on:
   pull_request:
   push:
-    branches: [qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,3 +32,19 @@ jobs:
           for f in tests/standard-b-recovery-browser-20261216.mjs tests/checked-close-browser-20261216.mjs tests/p0-*-20261215.mjs tests/french-quick-rules-next-ui-20261213.mjs tests/v3-languages-player-browser-20261212.mjs tests/v3-french-separate-reassessment-browser-20261213.mjs tests/daily-v3-maths-student-browser-20261125.mjs; do
             node "$f"
           done
+
+  continuation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          node tests/continuity-bench.mjs
+          node tests/continuity-gates.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/continuity-maths-next.mjs
