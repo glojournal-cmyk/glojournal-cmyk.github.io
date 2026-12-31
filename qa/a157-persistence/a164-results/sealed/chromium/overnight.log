@@ -1,0 +1,9 @@
+replay source resolved
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ '65fc0415-b503-4313-91c6-80c1a99d37e6' ],
+  checked: [ '65fc0415-b503-4313-91c6-80c1a99d37e6' ],
+  awards: [ 'award:attempt:65fc0415-b503-4313-91c6-80c1a99d37e6' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"before-intent","engine":"chromium","result":[[0,0]],"before":{"xp":0,"checked":["65fc0415-b503-4313-91c6-80c1a99d37e6"],"awards":[]},"after":{"xp":4,"ids":["65fc0415-b503-4313-91c6-80c1a99d37e6"],"checked":["65fc0415-b503-4313-91c6-80c1a99d37e6"],"awards":["award:attempt:65fc0415-b503-4313-91c6-80c1a99d37e6"]},"ok":true}

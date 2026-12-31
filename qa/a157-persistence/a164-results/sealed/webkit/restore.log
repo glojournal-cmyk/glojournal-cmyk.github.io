@@ -1,0 +1,45 @@
+start linked publisher fixture, NOT UI entitlement
+{ first: 'returned', second: 'returned' }
+{"awardIDs":["award:attempt:test-a","award:attempt:test-b"],"raw":[["award:attempt:test-a",true],["award:attempt:test-b",true]],"native":[["award:attempt:test-a",true],["award:attempt:test-b",true]],"rev":2,"xp":10008,"journalFields":["table","status","rows"]}
+[
+  '/',
+  'Progress & backup\n' +
+    '\n' +
+    'Lv 1\n' +
+    'MIND\n' +
+    'XP\n' +
+    '0\n' +
+    'BODY\n' +
+    'XP\n' +
+    '0\n' +
+    'SPARK\n' +
+    'pts\n' +
+    '0\n' +
+    '\n' +
+    '▣\n' +
+    '30 days\n' +
+    'Scene: Dusk · Change\n' +
+    'Reward goal\n' +
+    'Import backup\n' +
+    '✧ Say hello\n' +
+    '\n' +
+    'SCHOOL\n' +
+    '▣\n' +
+    'Chemistry · Assessment 2 school mock\n' +
+    '16 Nov · 20 min\n' +
+    '▣\n' +
+    'Biology ·',
+  'undefined',
+  6
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 12000ms exceeded.
+    at ready (final/restore.mjs:37:89)
+    at async file://final/restore.mjs:67:2 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

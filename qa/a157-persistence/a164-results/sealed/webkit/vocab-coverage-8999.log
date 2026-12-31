@@ -1,0 +1,131 @@
+ERR french-vocab locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-daily-quest]').nth(10) to be visible
+
+RECOVERY_ENTRY_FAIL webkit french-vocab Progress & backup
+
+Lv 1
+MIND
+XP
+0
+BODY
+XP
+0
+SPARK
+pts
+0
+
+▣
+30 days
+Scene: Dusk · Change
+Reward goal
+Import backup
+✧ Say hello
+
+SCHOOL
+▣
+Chemistry · Assessment 2 school mock
+16 Nov · 20 min
+▣
+Biology · cell structure assessment
+w/c 16 Nov
+▣
+Assessment papers & notes
+Open
+RAISE YOUR SCHOLAR · 0/11
+Today's quests
+⚑
+French Vocab
+0/30
+⚑
+Latin Vocab
+0/30
+▣
+Languages Standard · Latin 5 + French 5
+0/10
+▣
+Standard A
+0/10
+▣
+Standard B
+0/10
+▣
+Mastery A
+0/20
+▣
+Mastery B
+0/20
+▣
+Weakness Review
+0/10
+▣
+Due Review
+0/10
+▣
+Year 9 Light
+0/15
+▣
+Year 9 Higher Maths MCQ
+0/10
+
+Continue next task →
+0 / 30 completed
+Last 30 days
+
+View
+Star map
+
+Next
+Cardigan
+
+Review
+Recovery
+Home
+Study
+Play
+Garden
+Pet
+Assessment
+Recovery
+Settings
+Scholar
+
+
+
+Home
+Study
+Assessments
+Play
+Garden
+Scholar
+RECOVERY_ENTRY_PASS webkit latin-vocab http://127.0.0.1:8999/study/latin/practise?daily=1&locked=1&year=8&mode=y8vocab&task=latin-vocab&recover=2026-12-22&v3recovery=1
+RECOVERY_COMPLETION_PASS webkit latin-vocab 30
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'webkit french-vocab: locator.waitFor: Timeout 30000ms exceeded.\n' +
++     'Call log:\n' +
++     "\x1B[2m  - waiting for locator('[data-daily-quest]').nth(10) to be visible\x1B[22m\n"
++ ]
+- []
+
+    at file://final/vocab-coverage.mjs:131:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'webkit french-vocab: locator.waitFor: Timeout 30000ms exceeded.\n' +
+      'Call log:\n' +
+      "\x1B[2m  - waiting for locator('[data-daily-quest]').nth(10) to be visible\x1B[22m\n"
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+1

@@ -1,0 +1,157 @@
+{
+  "candidate": "6930a04095ec4318db08a842f4896d02a98bd89e",
+  "workflows": [
+    {
+      "id": 53042481976,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Recovery and Daily Record regression checks",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245025364,
+          "name": "french-recovery-player (webkit)",
+          "conclusion": "success"
+        },
+        {
+          "id": 164245025736,
+          "name": "recovery-regression",
+          "conclusion": "success"
+        },
+        {
+          "id": 164245025770,
+          "name": "french-recovery-player (chromium)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042481917,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Daily quiz-to-Home receipt regression",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245025284,
+          "name": "receipt-regression",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042481946,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Daily tasks and progress reliability",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245027745,
+          "name": "daily-progress-regression",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042482074,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "iPad Finish button and Daily receipt timeout QA",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245026067,
+          "name": "finish-qa",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042481992,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Daily progress regression",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245025533,
+          "name": "daily-progress",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042482045,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Higher Maths Daily credit",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245025809,
+          "name": "scored-student-flow",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042482020,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Recovery dates and compact backup QA",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 164245025494,
+          "name": "logic",
+          "conclusion": "success"
+        },
+        {
+          "id": 164245025842,
+          "name": "browser",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 53042481923,
+      "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+      "name": "Daily critical regression",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 164248750743,
+          "name": "regression (browser)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 164248752439,
+          "name": "continuation",
+          "conclusion": "success"
+        },
+        {
+          "id": 164248753077,
+          "name": "regression (unit)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "firstCriticalAttempt": {
+    "name": "Daily critical regression",
+    "id": 53042481923,
+    "sha": "6930a04095ec4318db08a842f4896d02a98bd89e",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 164245025209,
+        "name": "continuation",
+        "conclusion": "success"
+      },
+      {
+        "id": 164245025526,
+        "name": "regression (unit)",
+        "conclusion": "success"
+      },
+      {
+        "id": 164245025536,
+        "name": "regression (browser)",
+        "conclusion": "failure"
+      }
+    ]
+  }
+}

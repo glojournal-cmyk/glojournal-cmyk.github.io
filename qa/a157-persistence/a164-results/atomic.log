@@ -1,0 +1,21 @@
+chromium standalone linked restore verified
+chromium cuts 18 faults+retry 36 vault and concurrent progress protected
+chromium persistent restart verified
+webkit standalone linked restore verified
+webkit cuts 18 faults+retry 36 vault and concurrent progress protected
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launchPersistentContext: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Missing libraries:                                   ║
+║     libgtk-4.so.1                                    ║
+║     libgraphene-1.0.so.0                             ║
+╚══════════════════════════════════════════════════════╝
+    at async file://next/tests/restore-atomic-20261231.mjs:178:11 {
+  name: 'Error'
+}
+
+Node.js v24.24.0

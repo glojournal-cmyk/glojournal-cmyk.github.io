@@ -1,0 +1,49 @@
+DAILY_COMPLETE languages-standard 10 [ true, 10, 0 ] 9838
+DAILY_COMPLETE y8-standard-a 10 [ true, 10, 0 ] 6145
+INCOMPLETE y8-standard-b 1 No reliable test answer physics-thermal-20261230-workbook-1-1
++ actual - expected
+
++ 'undefined'
+- 'string'
+ internal energy
+Other contribution to internal energy
+Check answer
+Return to Daily Tasks
+⌂
+Home
+▣
+Study
+◇
+Play
+♧
+Garden
+♧
+Pet
+▤
+Assessment
+✎
+Scholar
+DAILY_COMPLETE y8-mastery-a 20 [ true, 20, 0 ] 13110
+DAILY_COMPLETE y8-mastery-b 20 [ true, 20, 0 ] 15782
+DAILY_COMPLETE weakness-review 10 [ true, 10, 0 ] 11502
+DAILY_COMPLETE due-review 10 [ true, 10, 0 ] 11894
+DAILY_COMPLETE year9-light 15 [ true, 15, 0 ] 15938
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file://final/daily.mjs:68:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+1

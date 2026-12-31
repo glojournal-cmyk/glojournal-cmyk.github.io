@@ -1,0 +1,9 @@
+start linked publisher fixture, NOT UI entitlement
+{ first: 'returned', second: 'returned' }
+{"awardIDs":["award:attempt:test-a","award:attempt:test-b"],"raw":[["award:attempt:test-a",true],["award:attempt:test-b",true]],"native":[["award:attempt:test-a",true],["award:attempt:test-b",true]],"rev":2,"xp":10008,"journalFields":["table","status","rows"]}
+restore { ok: true }
+{
+  again: 'returned',
+  after: [ 10008, [ 'test-a', 'test-b' ], 2, [ [Array], [Array] ] ]
+}
+restored and replayed once; tampered sequence and stale source refused chromium

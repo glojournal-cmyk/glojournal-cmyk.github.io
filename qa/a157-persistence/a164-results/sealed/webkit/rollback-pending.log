@@ -1,0 +1,3 @@
+pending across rollback completed once; balances and entitlements unchanged on forward
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"before-intent","engine":"webkit","result":[[0,0]],"before":{"xp":0,"checked":["d141bae1-7d79-4fc1-8f09-fd36e74e8eed"],"awards":[]},"after":{"xp":4,"ids":["d141bae1-7d79-4fc1-8f09-fd36e74e8eed"],"checked":["d141bae1-7d79-4fc1-8f09-fd36e74e8eed"],"awards":["award:attempt:d141bae1-7d79-4fc1-8f09-fd36e74e8eed"]},"ok":true}

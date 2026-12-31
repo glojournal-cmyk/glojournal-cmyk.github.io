@@ -1,0 +1,21 @@
+webkit standalone linked restore verified
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'assets/primary-progress-compact-20261226.js'
+    at async open (node:internal/fs/promises:1345:25)
+    at async Object.readFile (node:internal/fs/promises:2003:14)
+    at async Frame.addScriptTag (node_modules/playwright-core/lib/client/frame.js:245:23)
+    at async Page.addScriptTag (node_modules/playwright-core/lib/client/page.js:249:12)
+    at async prepare (file://final/restart.mjs:40:2)
+    at async create (file://final/restart.mjs:65:29)
+    at async file://final/restart.mjs:107:11 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'assets/primary-progress-compact-20261226.js'
+}
+
+Node.js v24.24.0
+1

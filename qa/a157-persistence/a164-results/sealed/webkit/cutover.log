@@ -1,0 +1,23 @@
+SOURCE webkit [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+lab gate failure changed after export
+form 已停止：請保留兩邊紀錄並核對，切勿重新匯入。
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '已停止：請保留兩邊紀錄並核對，切勿重新匯入。'
+- '已完成模擬切換'
+
+    at file://final/bridge.mjs:136:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '已停止：請保留兩邊紀錄並核對，切勿重新匯入。',
+  expected: '已完成模擬切換',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,21 @@
+start serial
+pageerror undefined is not an object (evaluating 'store.getState')
+{"engine":"webkit","scenario":"serial","results":["returned","returned"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start simultaneous
+{"engine":"webkit","scenario":"simultaneous","results":["returned","returned"],"retry":"returned","after":[10008,["test-b","test-a"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",2,null],["attempt:test-b",1,null],["attempt:test-a",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start same
+pageerror undefined is not an object (evaluating 'store.getState')
+{"engine":"webkit","scenario":"same","results":["returned","returned","returned"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start quota
+pageerror undefined is not an object (evaluating 'store.getState')
+{"engine":"webkit","scenario":"quota","results":["returned","synthetic"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start closed
+pageerror undefined is not an object (evaluating 'store.getState')
+pageerror undefined is not an object (evaluating 'store.getState')
+pageerror undefined is not an object (evaluating 'store.getState')
+{"engine":"webkit","scenario":"closed","results":["returned","page closed"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start lost
+{"engine":"webkit","scenario":"lost","results":["returned","page closed"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start abort
+pageerror undefined is not an object (evaluating 'store.getState')
+{"engine":"webkit","scenario":"abort","results":["returned","Failed to store record in an IDBObjectStore: The transaction is inactive or finished."],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
