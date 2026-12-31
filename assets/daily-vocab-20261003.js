@@ -56,6 +56,65 @@ function dayDistance(today, before) {
 const wordKey = text => String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[’‘]/g,"'").toLowerCase().replace(/\([^)]*\)/g,'').replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
 
+function languageExposure({subject, day, candidates, byId, legacyVocabulary, ledger, formalAttemptLog}) {
+  const aliases=new Map(legacyVocabulary.map(row=>[
+    row.id, vocabularyIdentity(subject,subject+'-y8-vocab-'+wordKey(row[subject]))
+  ]));
+  const identities=new Map();
+  const normalise=concept=>{
+    if(!concept)return null;
+    if(!identities.has(concept))identities.set(concept,vocabularyIdentity(subject,concept));
+    return identities.get(concept);
+  };
+  const identity=(concept,id)=>normalise(concept)||normalise(byId.get(id))||aliases.get(id);
+  const exposure=new Map();
+  const record=(id,date,correct,firstAt=null)=>{
+    if(!candidates.has(id)||typeof correct!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>=day)return;
+    let dates=exposure.get(id);
+    if(!dates)exposure.set(id,dates=new Map());
+    const previous=dates.get(date);
+    // One exposure per word and date. Independent first answers take
+    // precedence over older aggregate data or results from a second direction.
+    if(!previous||(firstAt!==null&&(previous.firstAt===null||firstAt<previous.firstAt))||
+       (firstAt===null&&previous.firstAt===null&&correct&&!previous.correct)){
+      dates.set(date,{correct,firstAt});
+    }
+  };
+  for(const [date,subjects] of Object.entries(ledger)){
+    const row=subjects?.[subject];
+    for(const [concept,correct] of Object.entries(row?.splitConcepts||{}))record(identity(concept),date,correct);
+    for(const [id,correct] of Object.entries(row?.items||{}))
+      record(identity(row?.conceptByQuestion?.[id],id),date,correct);
+  }
+  for(const answer of formalAttemptLog){
+    if(answer?.subject!==subject||answer.formal!==true||typeof answer.correct!=='boolean'||
+       answer.repair||answer.recoveryFor||answer.assisted||answer.hintUsed||answer.scaffolded)continue;
+    record(identity(answer.vocabConcept,answer.questionId),answer.day,answer.correct,
+      String(answer.at||answer.day));
+  }
+  return exposure;
+}
+
+function weightedWordOrder(seed,id,dates,day) {
+  let correct=0,last='';
+  for(const [date,result] of dates||[]){
+    if(result.correct)correct++;
+    if(date>last)last=date;
+  }
+  const attempts=dates?.size||0;
+  const mastery=(correct+1.5)/(attempts+3);
+  const gap=last?dayDistance(day,last):Infinity;
+  const recency=gap<=2?0.08:gap<=7?0.33:1;
+  const weight=(1+2.5/(attempts+1))*(0.45+1.35*(1-mastery))*recency;
+  // Mix the hash before the exponential draw so related word IDs do not
+  // have closely correlated ranks. The draw remains stable across reloads.
+  let value=hash(seed+':word:'+id);
+  value=Math.imul(value^(value>>>16),0x85ebca6b);
+  value=Math.imul(value^(value>>>13),0xc2b2ae35);
+  const uniform=(((value^(value>>>16))>>>0)+0.5)/4294967296;
+  return -Math.log(uniform)/weight;
+}
+
 export function selectDailyVocabulary({subject, items = [], year9Items = [], day, seed = day,
   ledger = {}, reviews = {}, spellingDue = {}, seenCorrect = {}, legacyVocabulary = [], size = 30,
   topicLearning = {}, approvedYear9Vocabulary = V3_APPROVED.year9Vocabulary, evidencePoolOnly = false, recoveryQuestionPoolOnly = false, recoveryReservations = null, formalAttemptLog = [], languageOnly = false, vocabularyMarks = new Map(), baselineConcepts = []}) {
@@ -172,7 +231,9 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
       for(const question of variants)choices.push({question,concept});
       candidates.set(id,choices);
     }
-    const order=new Map(Array.from(candidates.keys(),id=>[id,hash(`${seed}:word:${id}`)]));
+    const exposure=languageExposure({subject,day,candidates,byId,legacyVocabulary,ledger,formalAttemptLog});
+    const order=new Map(Array.from(candidates.keys(),id=>[id,exposure.size
+      ?weightedWordOrder(seed,id,exposure.get(id),day):hash(`${seed}:word:${id}`)]));
     return [...candidates].sort(([a],[b])=>Number(vocabularyMarks.get(b)===false)-Number(vocabularyMarks.get(a)===false)||
       order.get(a)-order.get(b)||a.localeCompare(b))
       .slice(0,size).map(([id,choices],index)=>{
