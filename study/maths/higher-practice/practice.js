@@ -449,7 +449,7 @@ async function openMathsRecovery(date){
     const card=cardFor(q);
     if(!card||card.dataset.correct!==q.key||card.querySelectorAll('[data-choice]').length!==6)throw Error('A released Recovery question is missing or changed.');
   }
-  let active=null,busy=false;
+  let active=null,busy=false,activeSlot=null;
   async function show(){
     next.hidden=true;if(active)active.hidden=true;active=null;
     if(schoolDay()!==today)throw Error('A new day has started. Reopen Recovery.');
@@ -463,28 +463,77 @@ async function openMathsRecovery(date){
     const q=score.remainingItems[0];
     progress.textContent=score.submitted+'/10 original answered · '+score.correct+' correct'+(recoveryExtras(date)?' · '+score.extraSubmitted+'/5 extra practice':'');
     if(!q){panel.hidden=true;progress.textContent+=' · Original first-answer target not met.';return}
-    active=cardFor(q);active.hidden=false;
+    activeSlot=q;active=cardFor(q);active.hidden=false;
     active.querySelector('.practice-category').textContent=q.purpose==='extra'?'Extra practice · no Daily credit':'Original unanswered question';
+    const staged=readHeld();
+    if(staged)hold(staged);
   }
-  panel.addEventListener('click',async event=>{
-    const button=event.target.closest('[data-choice]');
-    if(!active||!button||!active.contains(button)||busy||button.disabled)return;
-    busy=true;const card=active,buttons=[...card.querySelectorAll('[data-choice]')];buttons.forEach(b=>b.disabled=true);
+  // A draft never earns credit. Bind it to this exact plan, date and slot.
+  let held=null;
+  const retry=document.createElement('button');
+  retry.type='button';retry.hidden=true;retry.textContent='Retry saving the same answer';
+  next.before(retry);
+  function draftKey(){
+    const q=activeSlot;
+    if(!q||q.questionId!==active.dataset.question)throw Error('Reopen Recovery to refresh this assignment.');
+    return 'lux-maths-recovery-pending-v1:'+JSON.stringify([date,initial.record.createdAt,initial.record.releaseId,q.purpose,q.slotId||q.questionId,q.questionId]);
+  }
+  function readHeld(){
+    const key=draftKey(),choice=localStorage.getItem(key);
+    if(choice===null)return null;
+    if(!/^[A-F]$/.test(choice))throw Error('Invalid held Recovery choice. Reopen Recovery.');
+    return {key,choice};
+  }
+  function hold(draft){
+    held=draft;
+    active.querySelectorAll('[data-choice]').forEach(b=>b.disabled=true);
+    progress.textContent='Original choice held. Retry saving the same answer to continue.';
+    retry.hidden=false;
+  }
+  async function saveChoice(choice){
+    if(!active||busy)return;
+    busy=true;retry.hidden=true;
+    const card=active,buttons=[...card.querySelectorAll('[data-choice]')];
+    buttons.forEach(b=>b.disabled=true);
     progress.textContent="Saving your Recovery answer…";
     try{
-      if(schoolDay()!==today)throw Error('A new day has started.');
-      const proposed=mathsRecoveryAnswer(input(),card.dataset.question,button.dataset.choice,new Date().toISOString());
+      const key=draftKey();
+      const stage=()=>{
+        const prior=readHeld();
+        if(prior)return prior;
+        try{localStorage.setItem(key,choice)}catch{return {key,choice,memoryOnly:true}}
+        return readHeld()||{key,choice,memoryOnly:true};
+      };
+      const draft=navigator.locks?.request
+        ?await acquireStudyLock(navigator.locks,key,lock=>lock?stage():null)
+        :stage();
+      if(!draft)throw Error('Another page is saving this question.');
+      held=draft;
+      const proposed=mathsRecoveryAnswer(input(),card.dataset.question,held.choice,new Date().toISOString());
       const first=await saveFirstMathsRecoveryAnswer(proposed);
       if(!first||['attemptId','questionId','subject','year','dailyTaskId','bankVersion','recoveryFor','formal','repair','assisted','hintUsed','scaffolded'].some(k=>first[k]!==proposed[k])||
         !/^[A-F]$/.test(first.selectedOptionId)||first.correct!==(first.selectedOptionId===card.dataset.correct))throw Error('Saved first answer could not be verified.');
       await restore();
+      if(!snapshot.formalAttemptLog.some(e=>e.attemptId===first.attemptId&&e.selectedOptionId===first.selectedOptionId))
+        throw Error('Saved answer not yet readable. Retry the same answer.');
       buttons.forEach(b=>{b.classList.toggle('picked',b.dataset.choice===first.selectedOptionId);b.classList.toggle('correct',b.dataset.choice===card.dataset.correct)});
       card.querySelector('.result').textContent=first.correct?'Correct. First answer saved.':'Your first choice was '+first.selectedOptionId+'. The correct answer is '+card.dataset.correct+'.';
       progress.textContent='Recovery answer saved.';
       card.querySelector('.solution').hidden=false;next.textContent='Continue';next.hidden=false;
-    }catch(error){progress.textContent='Could not confirm Recovery answer. '+error.message;buttons.forEach(b=>b.disabled=false)}
-    finally{busy=false}
+      try{if(localStorage.getItem(held.key)===held.choice)localStorage.removeItem(held.key)}catch{}
+      held=null;
+    }catch(error){
+      held??={choice,memoryOnly:true};
+      progress.textContent='Could not confirm Recovery answer. '+(held.memoryOnly?'Keep this page open. ':'')+error.message;
+      retry.hidden=false;
+    }finally{busy=false}
+  }
+  panel.addEventListener('click',event=>{
+    const button=event.target.closest('[data-choice]');
+    if(!active||!button||!active.contains(button)||button.disabled||held)return;
+    void saveChoice(button.dataset.choice);
   });
+  retry.addEventListener('click',()=>{if(held)void saveChoice(held.choice)});
   next.addEventListener('click',()=>show().catch(fail));await show();
 }
 

@@ -9,16 +9,18 @@ on:
       - 'assets/home-journey-v2-logic-20261010.js'
       - 'study/maths/higher-practice/**'
       - 'tests/higher-maths-daily-credit.mjs'
+      - 'tests/maths-recovery-retry-20261231.mjs'
       - 'tests/higher-maths-revised-browser-20261129.mjs'
       - '.github/workflows/higher-maths-daily-credit.yml'
   push:
-    branches: [main, qa/a141-ci-final-20261230, qa/higher-maths-daily-credit]
+    branches: [main, qa/a141-ci-final-20261230, qa/higher-maths-daily-credit, qa/a143-recovery-retry-20261231]
     paths:
       - 'assets/math-study/higher-daily-20261125.js'
       - 'assets/durable-study-evidence-20261018.js'
       - 'assets/index-BLVOhKhN.js'
       - 'study/maths/higher-practice/**'
       - 'tests/higher-maths-daily-credit.mjs'
+      - 'tests/maths-recovery-retry-20261231.mjs'
       - 'tests/higher-maths-revised-browser-20261129.mjs'
       - '.github/workflows/higher-maths-daily-credit.yml'
 permissions:
@@ -44,5 +46,6 @@ jobs:
         run: |
           set -e
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/maths-http.log" 2>&1 &
+          node tests/maths-recovery-retry-20261231.mjs
           node tests/higher-maths-daily-credit.mjs
           node tests/higher-maths-revised-browser-20261129.mjs
