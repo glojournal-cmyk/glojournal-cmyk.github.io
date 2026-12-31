@@ -1,7 +1,7 @@
 name: Notes quality
 on:
   push:
-    branches: [qa/a155-whole-system-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a157-practice-ready-20261231, qa/a155-whole-system-20261231, main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/study-content-20260930.js'
       - 'assets/study._subject.learn-BvTzW3pu.js'

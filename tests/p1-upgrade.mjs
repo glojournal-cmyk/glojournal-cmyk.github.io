@@ -70,12 +70,12 @@ try{
  served=candidate
  for(const [i,sub] of languages.entries()){
   const after=await read(p,sub)
-  assert.equal(after.q,old[i].q);assert.deepEqual(after.meta,['a155202612310001',null,1000])
+  assert.equal(after.q,old[i].q);assert.deepEqual(after.meta,['a157202612310001',null,1000])
  }
  const p2=await session(candidate)
  for(const [i,sub] of languages.entries()){
   const fresh=await read(p2,sub)
-  assert.deepEqual(fresh.meta,['a155202612310001','exposure-v1',1000])
+  assert.deepEqual(fresh.meta,['a157202612310001','exposure-v1',1000])
   assert.equal((await read(p2,sub)).q,fresh.q)
  }
  console.log('PASS')

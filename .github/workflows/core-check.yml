@@ -1,7 +1,7 @@
 name: Core release integrity and interactions
 on:
   push:
-    branches: [qa/a155-whole-system-20261231, qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231]
+    branches: [qa/a157-practice-ready-20261231, qa/a155-whole-system-20261231, qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231]
   workflow_dispatch:
     inputs:
       deployed:
@@ -37,13 +37,14 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 077e8df50da9efb0bb54451d585385d0a1568bfb
-          path: a153-site
+          ref: 7003d69e90a5cc3097fe7ab2fbaf3136b7c99a32
+          path: a155-site
           persist-credentials: false
       - name: Cold, interrupted, mixed, peer, keyboard, touch and restore
         run: |
           export SITE="$PWD/../stage"
-          ROLLBACK_ROOT="$PWD/a153-site" node tests/core-transition.mjs ${{ matrix.browser }}
+          node tests/practice-readiness.mjs ${{ matrix.browser }}
+          ROLLBACK_ROOT="$PWD/a155-site" node tests/core-transition.mjs ${{ matrix.browser }}
           ROLLBACK_ROOT="$PWD/rollback-site" node tests/p1-upgrade.mjs ${{ matrix.browser }}
           node tests/core-check.mjs ${{ matrix.browser }}
           node tests/complete-backup-qa.mjs ${{ matrix.browser }}

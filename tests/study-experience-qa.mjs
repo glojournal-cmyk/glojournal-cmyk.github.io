@@ -70,3 +70,30 @@ assert.equal(malformed.workedExamples[0].answer,'Le musée ouvre.');
 const latin=await releasedStudyNote({topicId:'exam-latin-verbs',title:'Regular verbs: present, imperfect, perfect'});
 assert.equal(latin.quickCheck.length,3);assert.ok(latin.workedExamples.every(x=>!x.prompt.includes('future')));
 console.log('Study QA passed: concurrent releases, unique unit groups, rendered examples, accessible Quick Checks and released Latin tense notes.');
+
+// An unfinished Learn fetch must not hold Practice, and the result of
+// Practice must never replace an enriched lesson with the bare topic.
+{
+ let release,started,reads=0;
+ const wait=new Promise(r=>release=r),seen=new Promise(r=>started=r);
+ const id='bio-y8-balanced-diet';
+ const api=vm.createContext({...ctx,bC:{schoolOverlays:indexed},xC:new Map(),
+  schoolContentFetch:async url=>{reads++;return {ok:true,json:async()=>JSON.parse(fs.readFileSync('.'+url.split('?')[0]))}},
+  applyStudyNoteUpdates:async pack=>{started();await wait;return {...pack,note:{...pack.note,check:'enriched'}}}
+ });
+ vm.runInContext(block,api);
+ const lesson=api.TC(id);
+ await seen;
+ const practice=api.TC(id,{questionsOnly:true});
+ assert.equal(practice,api.TC(id,{questionsOnly:true}));
+ const bank=await practice;
+ assert.ok(bank.questions.length>0);
+ assert.equal(api.xC.has(id),false);
+ assert.equal(reads,2);
+ release();
+ const full=await lesson;
+ assert.equal(full.note.check,'enriched');
+ assert.deepEqual(bank.questions,full.questions);
+ assert.equal(await api.TC(id),full);
+ assert.equal(await api.TC(id,{questionsOnly:true}),full);
+}

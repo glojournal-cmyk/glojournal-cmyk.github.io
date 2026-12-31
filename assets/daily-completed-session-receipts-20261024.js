@@ -1,10 +1,10 @@
-import {publishProgress} from './recovery-core.js?runtime=a155202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a157202612310001';
 // Durable receipts for fully answered, locked Daily practice sessions.
 // This does not award XP or claim wrong answers were correct. The source quiz
 // supplies individual marked outcomes; only the exact saved assignment can use them.
-import {reconcileDailySession,verifiedQuizSlots} from './daily-session-credit-20261021.js?v=20261026-bio-savefix1&modeguard=20261030-2&runtime=a155202612310001';
+import {reconcileDailySession,verifiedQuizSlots} from './daily-session-credit-20261021.js?v=20261026-bio-savefix1&modeguard=20261030-2&runtime=a157202612310001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a155202612310001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a157202612310001')
  throw Error('Reload the current Scholar Garden version before opening Daily receipts.');
 const DB='lux-daily-completed-sessions-v1',TABLE='receipts';
 const FALLBACK='lux-daily-completed-sessions-safe-v1';

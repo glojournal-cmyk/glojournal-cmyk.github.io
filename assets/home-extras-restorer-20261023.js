@@ -12,13 +12,13 @@
  const home=()=>location.pathname==='/'||location.pathname==='/index.html';
  const scholar=()=>/^\/scholar\/?$/.test(location.pathname);
  const features=[
-  {id:'study-bridge',src:'/assets/study-rpg-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=a155202612310001'},
-  {id:'play-bridge',src:'/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=a155202612310001'},
+  {id:'study-bridge',src:'/assets/study-rpg-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=a157202612310001'},
+  {id:'play-bridge',src:'/assets/play-hall-live-boot-20261020.js?v=20261026-bio-year9-savefix2&uxfix=20261022-priority-ux1&runtime=a157202612310001'},
   {id:'theme-icons',src:'/lux-theme.js?v=20261023-home-restore-safe1'},
-  {id:'home-continue',src:'/assets/home-continue-20261010.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3&runtime=a155202612310001'},
-  {id:'pet-companion',src:'/pet/home-pet.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a155202612310001',module:true},
+  {id:'home-continue',src:'/assets/home-continue-20261010.js?v=20261115-school-assess2-nav1&history=20261030-ten-core3&runtime=a157202612310001'},
+  {id:'pet-companion',src:'/pet/home-pet.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a157202612310001',module:true},
   {id:'living-garden',src:'/assets/garden-life-20261007.js?v=20261023-home-restore-safe1'},
-  {id:'recovery-panel',src:'/assets/quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a155202612310001',module:true}
+  {id:'recovery-panel',src:'/assets/quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a157202612310001',module:true}
  ];
  const scholarFeatures=[
   {id:'scholar-images',src:'/assets/scholar-image-recovery-20261020.js?v=20261023-home-restore-safe1'},

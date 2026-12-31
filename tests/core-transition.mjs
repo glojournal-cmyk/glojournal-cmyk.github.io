@@ -52,7 +52,7 @@ try{
    assert.deepEqual(await plan(tab),issued)
    return tab
  }
- const old='a153202612310001',next='a155202612310001'
+ const old='a155202612310001',next='a157202612310001'
  const listening=await load(old),stale=await load(old,true)
  served=candidate
  const active=await load(next)
@@ -75,5 +75,5 @@ try{
  served=baseline
  const rollback=await load(old)
  assert.deepEqual(await row(rollback),original)
- console.log(engine,'a153 -> a155 -> a153, stale competing answer, original mark preserved once')
+ console.log(engine,'a155 -> a157 -> a155, stale competing answer, original mark preserved once')
 }finally{await b.close();srv.close()}

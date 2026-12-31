@@ -1,7 +1,7 @@
-import {publishProgress} from './recovery-core.js?runtime=a155202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a157202612310001';
 // Attach to the existing app store. Do NOT import the main app a second time:
 // it can race the iPad route's initialization and delay other pages.
-import {replayDailyAnswerCredit} from './daily-answer-replay-20261021.js?v=20261226-v3-scope1&runtime=a155202612310001';
+import {replayDailyAnswerCredit} from './daily-answer-replay-20261021.js?v=20261226-v3-scope1&runtime=a157202612310001';
 let attached=false;
 let reconcile=()=>{};
 function attach(){
