@@ -1,5 +1,7 @@
 # Scholar’s Garden a157 persistence handover
 
+This is the historical investigation at evidence commit `c099de8fc65643845d6932f12fc8cda92a99f1b5`. The owner approved the architecture and assigned implementation and testing to Dot. Use the [master engineering handover](../../qa/a157-persistence/DOT_IMPLEMENTATION_HANDOVER.md) for current decisions, commands and release gates.
+
 **NO-GO. Decision needed before changing the authoritative first-answer storage design.** This branch contains diagnostic tests only. Base and production reference: `4262c8713fe6d4fd253501912c197bfb0d1c5cc8`, runtime `a157202612310001`. Branch: `repair/a157-daily-persistence`. The evidence commit is the first commit on this branch after the base. No release candidate, rollback candidate or deployment.
 
 ## Reproduced on the pinned baseline
