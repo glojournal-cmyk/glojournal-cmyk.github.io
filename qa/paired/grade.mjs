@@ -1,0 +1,86 @@
+import {chromium,webkit} from 'playwright'
+import fs from 'node:fs'
+import http from 'node:http'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+const engine=process.argv[2]||'chromium',root=path.resolve(process.env.SITE||'.'),id='y8-standard-b',date='2026-12-30',today='2027-01-05'
+const srv=http.createServer((req,res)=>{
+ let n=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
+ if(n==='/__fixture')return res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><title>Synthetic QA</title>')
+ let f=path.resolve(root,'.'+n)
+ if(f!==root&&!f.startsWith(root+'/'))return res.writeHead(400).end()
+ if(fs.statSync(f,{throwIfNoEntry:false})?.isDirectory())f+='/index.html'
+ if(!fs.existsSync(f))return res.writeHead(404).end()
+ const types={'.js':'text/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'}
+ res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(fs.readFileSync(f))
+})
+await new Promise(r=>srv.listen(0,'127.0.0.1',r))
+const url='http://127.0.0.1:'+srv.address().port
+const b=await (engine==='chromium'?chromium:webkit).launch(engine==='chromium'&&process.env.QA_CHROMIUM?{executablePath:process.env.QA_CHROMIUM}:process.env.QA_WEBKIT?{executablePath:process.env.QA_WEBKIT}:{})
+async function fresh(){
+ const c=await b.newContext({hasTouch:true,timezoneId:'Europe/London',viewport:{width:1194,height:834}})
+ await c.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort())
+ await c.routeWebSocket('**/*',s=>s.close())
+ const p=await c.newPage();p.setDefaultTimeout(12000)
+ await p.clock.setFixedTime(new Date(today+'T12:00Z'))
+ p.on('pageerror',e=>console.error('pageerror',e.message.slice(0,115)))
+ return p
+}
+const p=await fresh(),examples=JSON.parse(fs.readFileSync('examples.json'))
+try{
+ await p.goto(url+'/',{waitUntil:'networkidle'})
+ const result=await p.evaluate(async examples=>{
+  const {markPinnedRecoveryQuestion:mark}=await import('/assets/quiz-session-y8fix-20260920.js?runtime=a157202612310001')
+  const {resolveMixedDailyTask,loadMixedDailyQuestions}=await import('/assets/daily-subject-scope-20261230.js?runtime=a157202612310001')
+  const {at,lt}=await import('/assets/index-BLVOhKhN.core.js')
+  const m=await import('/assets/math-study/higher-daily-20261125.js'),mr=await import('/assets/math-study/higher-recovery-20261206.js')
+  const {revisedQuestions}=await import('/assets/math-study/higher-practice-revised-20261130.js')
+  const {submitApprovedDailySlot:submit}=await import('/assets/daily-approved-slot-evidence-20261206.js')
+  const rows=[]
+  for(const [key,{task,day}] of Object.entries(examples)){
+   if(task.id==='maths-daily'){
+    const q=revisedQuestions.find(x=>x.id===key),rotation=m.rotationStart(day,task)
+    const today=new Date(Date.parse(day)+864e5).toISOString().slice(0,10),store=new Map()
+    const x={state:{today,daily:[],formalAttemptLog:[],dailyLog:{[day]:{date:day,tasks:[task]}}},date:day,today,taskId:task.id,now:today+'T12:00:00Z',storage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}}
+    const r=mr.prepareMathsRecovery(x)
+    if(!r.eligible)throw Error(key+': '+r.reason)
+    for(const [id,right] of r.record.assignment){
+     if(id===key)break
+     x.state.formalAttemptLog.push(mr.mathsRecoveryAnswer(x,id,right,x.now))
+    }
+    for(const o of q.options){
+     const d=m.dailyAnswer(day,key,o.id,new Date(day+'T12:00:00Z'),rotation)
+     rows.push([key,'maths','mc_single',o.id,o.id===q.key,d.correct,mr.mathsRecoveryAnswer(x,key,o.id,x.now).correct])
+    }
+    continue
+   }
+   const subject=task.mixedDailySections.find(p=>p.slots.some(z=>z.questionId===key)).subject,part=resolveMixedDailyTask(task,day,subject)
+   const qs=await loadMixedDailyQuestions(part.slots,subject,part.entry.year,x=>at(x,{questionsOnly:true}),lt)
+   const q=qs.find(z=>z.id===key),yes=q.answer.accepted,choice=q.format==='mc_single'
+   if(choice&&q.options.filter(x=>yes.includes(x)).length!==1)throw Error(key)
+   const probes=choice?q.options:[...new Set([...yes,'zz_invalid_404','1234567890','???',...yes.map(s=>s+' zz_invalid_404')])]
+   let journal=[]
+   for(const z of part.slots){
+    const save=(answer,markQuestion)=>submit({...part,questions:qs,slotId:z.slotId,answer,now:day+'T12:00:00Z',markQuestion,saveFirstAnswer:async a=>a,journal:[...journal]})
+    if(z.questionId===key){
+     for(const v of probes){
+      const d=await save(v,mark)
+      if(!d.saved)throw Error(key+' '+d.reason)
+      rows.push([key,subject,q.format,v,yes.includes(v),d.entry.correct,mark(q,v,subject,{}).ok])
+     }
+     break
+    }
+    const prior=qs.find(x=>x.id===z.questionId)
+    const r=await save(prior.physicsFields?JSON.stringify(prior.physicsFields.map(()=>'test')):prior.options?.[0]||'test',()=>({ok:true,score:prior.stimulus?.marks,total:prior.stimulus?.marks}))
+    if(!r.saved)throw Error(key+' prior '+r.reason)
+    journal=r.journal
+   }
+  }
+  return rows
+ },examples)
+ const bad=result.filter(x=>x[4]!==x[5]||x[4]!==x[6])
+ fs.writeFileSync(engine+'.json',JSON.stringify(result))
+ console.log(result.length,'probes',bad.length,'mismatches',bad.slice(0,3))
+ assert.equal(new Set(result.map(x=>x[0])).size,206)
+ assert.equal(bad.length,0)
+}finally{await b.close();srv.close()}
