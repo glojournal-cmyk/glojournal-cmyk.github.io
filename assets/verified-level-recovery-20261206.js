@@ -1,7 +1,7 @@
 // One-time, owner-authorized minimum XP restoration. No raw learner records
 // are published. Two existing answer fingerprints scope the repair to the
 // affected profile. This is a floor, never an additive reward or full import.
-import {recoverProgressStorage} from "./backup-vault-20261011.js?runtime=a164202612310001";
+import {recoverProgressStorage} from "./backup-vault-20261011.js?runtime=a165202612310001";
 const KEY="lux-scholar-garden-v1";
 const FLOOR=7902;
 const PROOF=["ddc697ef9931d584e718cffa","09b41b749889d0052e206602"];

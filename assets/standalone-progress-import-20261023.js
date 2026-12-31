@@ -1,6 +1,6 @@
-if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a164202612310001")throw Error("Incompatible Scholar release; retry without clearing data");
+if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a165202612310001")throw Error("Incompatible Scholar release; retry without clearing data");
 await globalThis.__luxPrimaryProgressCodec?.ready;
-import {assertPlainBackupEnvelope, assessImport, mergeImportProgress, latestStudyEvidence} from "./backup-import-safety-20261023.js?runtime=a164202612310001";
+import {assertPlainBackupEnvelope, assessImport, mergeImportProgress, latestStudyEvidence} from "./backup-import-safety-20261023.js?runtime=a165202612310001";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 
 const KEY="lux-scholar-garden-v1";
@@ -310,7 +310,7 @@ export function commitToStorage(payload,existingRaw,storage){
     const before=additions.map(([k])=>[k,storage.getItem(k)]);
     const unchanged=()=>storage.getItem(KEY)===existingRaw&&before.every(([k,v])=>storage.getItem(k)===v);
     return (async()=>{
-      const {stageRestoreImage}=await import("./backup-vault-20261011.js?runtime=a164202612310001");
+      const {stageRestoreImage}=await import("./backup-vault-20261011.js?runtime=a165202612310001");
       await globalThis.__luxPrimaryProgressCodec.commitRestore(next,additions,stageRestoreImage,unchanged);
       const stored=parseNativeState(storage.getItem(KEY));
       if(JSON.stringify(stored.state)!==JSON.stringify(merge.backup.state))throw Error("Restore committed; reopen to verify.");

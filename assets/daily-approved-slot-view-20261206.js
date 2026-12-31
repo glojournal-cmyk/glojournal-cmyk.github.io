@@ -1,16 +1,16 @@
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
-import {usePeerMark,guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a164202612310001';
-import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a164202612310001';
-import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a164202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a164202612310001';
-import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js?runtime=a164202612310001';
+import {usePeerMark,guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a165202612310001';
+import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a165202612310001';
+import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a165202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a165202612310001';
+import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js?runtime=a165202612310001';
 import {questionDiagram} from './daily-question-diagram.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=a164202612310001';
-import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=a164202612310001';
-import {readScopedProtectedFirstAnswers,saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=a164202612310001';
-import {mixedDailyTask,resolveMixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a164202612310001';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=a165202612310001';
+import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=a165202612310001';
+import {readScopedProtectedFirstAnswers,saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=a165202612310001';
+import {mixedDailyTask,resolveMixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a165202612310001';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
@@ -49,6 +49,16 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const card=children=>fixedSurface(jsx,'lux-practice-view approved-slot-view',children);
  const heading=hs('div',{...(languagesUI?{style:{padding:'8px 12px',borderBottom:'1px solid #ca9a55',color:'#102033'}}:{}),children:[h('h1',{className:languagesUI?'font-display text-3xl font-semibold':'text-xl font-semibold',children:({'y8-mastery-a':'Mastery A','y8-mastery-b':'Mastery B','y8-standard-a':'Standard A','year9-light':'Year 9 Light','y8-standard-b':'Standard B','weakness-review':'Weakness Review','due-review':'Due Review','languages-standard':'Languages Standard · '+(subject==='latin'?'Latin':'French')})[taskId]+' · Approved practice'}),h('p',{children:(feedback?.topic??topicLine(q))||task?.assignedLabel||resolved?.entry.title||('Year '+(resolved?.entry.year||9))}),session?.eligible?h('p',{children:session.score.correct+'/'+(resolved?.target||10)+' correct · '+session.score.attempts+' answered'}):null]});
  const science=task?.scienceStandardB===true||q?._reviewedScienceDaily===true;
+ const following=session?.eligible?session.items[1]:null
+ const futureDiagram=questionDiagram(following?.stimulus?.image,science)
+ useEffect(()=>{
+  if(!futureDiagram)return
+  const u=new URL(futureDiagram,location.href)
+  if(u.origin!==location.origin)return
+  const img=new Image()
+  img.decoding='async';img.fetchPriority='low';img.src=u.href
+  if(img.decode)void img.decode().catch(()=>{})
+ },[futureDiagram])
  const stimulus=q?.stimulus||{},diagram=questionDiagram(stimulus.image,science);
  const diagramKey=q?.slotId+'|'+diagram,diagramReady=!diagram||diagramLoaded===diagramKey;
  const supported=q&&(allowed.has(q.format)||(science&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);

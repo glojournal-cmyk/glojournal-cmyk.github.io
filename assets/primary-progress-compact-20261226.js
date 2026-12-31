@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a164202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a165202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -182,7 +182,7 @@
   // archive prefix with identical serialized bytes. Noncanonical input,
   // reordered history and older layouts still use the general validator.
   const prefixCache=new WeakMap();
-  function compactPrefixWrite(old,prior,value){
+  function compactPrefixWrite(old,prior,value,stageOnly=false){
     if(!archive?.ids.length||!isArchive(old)||!prior)return false;
     const previous=physical(old);
     if(previous.archiveId!==archive.id||previous.positions!==undefined)return false;
@@ -209,6 +209,7 @@
     if(check.archiveId!==archive.id||check.positions!==undefined||verified!==short||
        verified.slice(0,i)+cache.text+(working.length?',':'')+verified.slice(i)!==value)
       throw Error("Compact primary prefix round-trip mismatch");
+    if(stageOnly)return {encoded,record};
     persistPhysical(encoded,value,old);
     parsedRaw=short;parsedState=record;
     schedule();return true;
@@ -513,8 +514,8 @@ function project(applyId,expected,run){
 // Local mirrors can only roll forward from known before/after bytes.
 const inflightKey='sg-v2-publishing';
 const publisherLock='lux-projection-v2',headKey='publisher-head:1'
-function effects(primary,wallet){
- const x=JSON.parse(primary).state,w=JSON.parse(wallet??'{}')
+function effects(primary,wallet,decoded){
+ const x=decoded||JSON.parse(primary).state,w=JSON.parse(wallet??'{}')
  const totals=['xp','latinXp','frenchXp','physXp','chemXp','bioXp','engXp','bodyXp'].map(k=>x[k]??0)
  totals.push(w.masteryPoints??0)
  requireEqual(totals.every(n=>Number.isFinite(n)&&n>=0))
@@ -530,7 +531,7 @@ async function ledger(id,proposal){
   const c=tx.objectStore('control'),a=c.get('activation'),m=c.get('maintenance'),prior=c.get('award:'+id),head=c.get(headKey)
   let failure,output
   const timer=setTimeout(()=>{failure=Error('Reward decision unknown');reject(failure);try{tx.abort()}catch{}},4000)
-  tx.onabort=()=>{clearTimeout(timer);reject(failure||tx.error||Error('Reward not committed'))}
+  tx.onabort=()=>{clearTimeout(timer);reject(failure||tx.error||new DOMException('Reward not committed','AbortError'))}
   tx.oncomplete=()=>{clearTimeout(timer);failure?reject(failure):resolve(output)}
   head.onsuccess=()=>{
    try{
@@ -599,20 +600,48 @@ async function settlePublisher(head){
  await ledger(id,{base:rev,gen,done:true})
  verifiedPut(inflightKey,null)
 }
+async function verifyFinishBatch(ids,base){
+ const api=await import('/assets/first-answer-store-v2.js')
+ const gen=api.admitted(),db=await api.openEvidence()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('control','readonly'),c=tx.objectStore('control')
+  const a=c.get('activation'),m=c.get('maintenance'),h=c.get(headKey)
+  const proofs=ids.map(id=>c.get('award:attempt:'+id))
+  const timer=setTimeout(()=>{reject(Error('Finish proof unavailable'));try{tx.abort()}catch{}},3500)
+  tx.onabort=()=>{clearTimeout(timer);reject(tx.error||Error('Finish proof unavailable'))}
+  tx.oncomplete=()=>{
+   clearTimeout(timer)
+   try{
+    requireEqual(api.admitted()===gen&&a.result?.generation===gen&&a.result.phase==='active'&&m.result?.state==='idle'&&m.result.generation===gen&&h.result?.done&&h.result.rev===base&&h.result.gen===gen)
+    requireEqual(proofs.every((p,i)=>p.result?.id==='attempt:'+ids[i]&&Number.isSafeInteger(p.result.rev)&&p.result.rev>0&&p.result.rev<=base))
+    resolve()
+   }catch(e){reject(e)}
+  }
+ })
+}
+// Automatic recovery never reruns scoring. Only the exact frozen intent can
+// be replayed under the same exclusion, with a strict read before retry.
+const transient=e=>['AbortError','UnknownError','InvalidStateError','TimeoutError'].includes(e?.name)
+async function readDecision(id){
+ for(const delay of [0,70,180]){
+  if(delay)await new Promise(r=>setTimeout(r,delay))
+  try{return await ledger(id)}catch(e){if(!transient(e)||delay===180)throw e}
+ }
+}
 async function publishAward(id,identity,store,compute){
  requireEqual(typeof id==='string'&&id.length>0&&!!identity)
  const signature=JSON.stringify(identity)
  return exclusive(async()=>{
-  let {head,award}=await ledger(id)
+  let {head,award}=await readDecision(id)
   if(get(inflightKey)!==null||head&&!head.done){
    await settlePublisher(head)
    ;({head,award}=await ledger(id))
   }
   const base=head?.rev||0
-  const before=[main(),safety(),get(PET)],disk=JSON.parse(read()).state
+  const before=[main(),safety(),get(PET)],logical=read(),disk=JSON.parse(logical).state
   requireEqual((disk.publisherRev||0)===base&&!get(UNDO)&&!get(PROJECTION))
   barrier(KEY)
-  if(head)requireEqual(JSON.stringify(head.totals)===JSON.stringify(effects(read(),before[2])))
+  if(head)requireEqual(JSON.stringify(head.totals)===JSON.stringify(effects(logical,before[2],disk)))
   if(award){
    requireEqual(award.signature===signature&&award.rev<=base)
    return award.value
@@ -620,8 +649,7 @@ async function publishAward(id,identity,store,compute){
   if(id.startsWith('finish:')){
    const ids=JSON.parse(id.substring(7))[3]
    requireEqual(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length)
-   const proofs=await Promise.all(ids.map(attempt=>ledger('attempt:'+attempt)))
-   requireEqual(proofs.every((r,i)=>r.award?.id==='attempt:'+ids[i]&&r.award.rev<=base))
+   await verifyFinishBatch(ids,base)
   }
   const slot={primary:null,wallet:null,afterCommit:[]}
   let value
@@ -633,25 +661,37 @@ async function publishAward(id,identity,store,compute){
     return compute()
    })
   }finally{pendingBatch=null}
-  requireEqual(slot.primary&&JSON.parse(slot.primary).state.publisherLast===id)
-  const encoded=enabled||before[0]?.startsWith(PREFIX)?projected(slot.primary):slot.primary
-  requireEqual(encoded===slot.primary||hydrate(encoded)===slot.primary)
+  // Stage using the existing byte-exact H1 prefix validator. Noncanonical
+  // or reordered input always uses the full archive round-trip validator.
+  requireEqual(slot.primary)
+  const staged=compactPrefixWrite(before[0],logical,slot.primary,true)
+  const record=staged?staged.record:JSON.parse(slot.primary)
+  requireEqual(record.state.publisherLast===id&&record.state.publisherRev===base+1)
+  const encoded=staged?staged.encoded:enabled||before[0]?.startsWith(PREFIX)?projected(slot.primary,archive,record):slot.primary
+  if(!staged)requireEqual(encoded===slot.primary||hydrate(encoded)===slot.primary)
   const after=[encoded,encoded.startsWith(PREFIX)?encoded:before[1],slot.wallet??before[2]]
   requireEqual([KEY,SAFETY,PET].every((k,i)=>get(k)===before[i]))
   const gen=get('sg-v2-active'),rev=base+1
-  const totals=effects(slot.primary,after[2])
+  const totals=effects(slot.primary,after[2],record.state)
   const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
   const key=[id,gen,rev]
   verifiedPut(inflightKey,JSON.stringify({key}))
-  try{await ledger(id,{...intent,prepare:true})}catch(error){
-   // Only the failed path stores a temporary local image. Never synthesize
-   // missing points from a later balance or a bare formal attempt.
+  try{
+   await ledger(id,{...intent,prepare:true})
+   await ledger(id,intent)
+   await settlePublisher(intent)
+  }catch(error){
    verifiedPut(inflightKey,JSON.stringify({key,intent}))
-   throw error
+   if(!transient(error))throw error
+   await new Promise(r=>setTimeout(r,80))
+   const current=await readDecision(id)
+   requireEqual(!current.head||current.head.rev===base||current.head.id===id&&current.head.rev===rev)
+   await settlePublisher(current.head)
   }
-  await ledger(id,intent)
-  await settlePublisher(intent)
-  const check=await ledger(id)
+  const check=await readDecision(id)
+  // Cache only the precise verified physical image, not a live mutable object.
+  requireEqual(main()===encoded&&safety()===after[1])
+  cachedEncoded=encoded;cachedRaw=slot.primary
   requireEqual(check.head?.done&&check.head.rev===rev&&check.award?.signature===signature&&read()===slot.primary&&get(PET)===after[2])
   for(const f of slot.afterCommit)f()
   schedule()
