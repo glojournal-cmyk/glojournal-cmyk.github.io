@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium,webkit} from 'playwright';
-const base='https://glojournal-cmyk.github.io',results=[];
+const base=process.env.PRACTICE_ORIGIN||'https://glojournal-cmyk.github.io',results=[];
 const out='test-results/gloria-live-ipad';
 fs.mkdirSync(out,{recursive:true});
 const routes=['/','/study/latin/practise/','/study/french/practise/','/study/biology/practise/','/study/chemistry/practise/','/study/physics/practise/','/study/english/practise/'];
@@ -12,15 +12,17 @@ async function checkFiles(request){
   assert.equal(r.status(),200,route+' live HTTP');
   assert.ok(html.includes('practice-studio-20261023.js?v=20261026-stability-touch4'),route+' latest runtime');
   assert.ok(html.includes('gloria-practice-stability-20261024.css?v=stability-touch3'),route+' latest CSS');
-  results.push({type:'production-route',route,ok:true});
+  results.push({base,type:'target-route',route,ok:true});
  }
  const r=await request.get(base+'/assets/gloria-practice-night-academy-20261024.png');
  assert.equal(r.status(),200,'production moonlit background HTTP');
  assert.ok((await r.body()).byteLength>2000000,'full-resolution night artwork must load, not a tiny placeholder');
- results.push({type:'production-night-background',ok:true});
+ results.push({base,type:'target-night-background',ok:true});
 }
 async function checkPractice(browser,engine,viewport){
  const context=await browser.newContext({viewport,hasTouch:true,deviceScaleFactor:2,timezoneId:'Europe/London'});
+ await context.routeWebSocket('**/*',s=>s.close());
+ await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  try{
@@ -45,9 +47,9 @@ async function checkPractice(browser,engine,viewport){
   if(info.input)assert.ok(info.input.width>=130,'typing width usable');
   assert.deepEqual(errors,[],'no live runtime exceptions');
   await page.screenshot({path:path.join(out,engine+'-'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});
-  results.push({type:'production-practice',engine,viewport,info,ok:true});
+  results.push({base,type:'target-practice',engine,viewport,info,ok:true});
  }catch(e){
-  results.push({type:'production-practice',engine,viewport,error:String(e),errors,ok:false});
+  results.push({base,type:'target-practice',engine,viewport,error:String(e),errors,ok:false});
   await page.screenshot({path:path.join(out,engine+'-'+viewport.width+'x'+viewport.height+'-failure.png'),fullPage:true}).catch(()=>{});
   throw e;
  }finally{await context.close();}
@@ -55,7 +57,7 @@ async function checkPractice(browser,engine,viewport){
 let failure=null;
 try{
  for(const [name,browserType] of [['chromium',chromium],['webkit',webkit]]){
-  const browser=await browserType.launch({headless:true});
+  const browser=await browserType.launch({headless:true,executablePath:process.env["QA_"+name.toUpperCase()]});
   try{
    if(name==='chromium'){
     const ctx=await browser.newContext();

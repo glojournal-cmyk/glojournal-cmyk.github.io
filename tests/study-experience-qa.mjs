@@ -3,17 +3,52 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {normalizeStudyNote,groupStudyTopics,releasedStudyNote} from '../assets/study-content-20260930.js';
 const core=fs.readFileSync('assets/index-BLVOhKhN.core.js','utf8');
-const block=core.slice(core.indexOf('async function attachReleasedExamPapers('),core.indexOf('function wC()'));
+// Keep the loader closure together, including the real overlay lookup,
+// conversion and in-flight read map. Only transport and date are injected.
+function section(a,b){
+ const start=core.indexOf(a),end=core.indexOf(b,start);
+ assert.ok(start>=0&&end>start,a);
+ return core.slice(start,end);
+}
+const block=section('async function readSchoolJSON(','function CC()')+
+ section('function examReleaseQuestion(','function EC(e,t)');
 const catalog={topics:[],bySubjectYear:[],totals:{topics:0,questions:0,enabled:0}};
 const packs=new Map();
 const fetchReleased=async()=>({ok:true,json:async()=>({questions:[{id:'q',prompt:'Question',answer:{accepted:['yes']}}],groups:[{questions:[{id:'q',prompt:'Question',answer:{accepted:['yes']}}]}]})});
-const ctx=vm.createContext({examReleaseToday:()=> '2026-09-30',fetch:fetchReleased,schoolContentFetch:(input,init)=>fetchReleased(input,init),examReleaseQuestion:(q,p)=>({...q,topicId:p.topicId,format:'typed_exact'}),releasedStudyNote:async p=>({title:p.title,overview:'Valid lesson'}),xC:packs,console});
+const ctx=vm.createContext({bC:catalog,examReleaseToday:()=> '2026-09-30',fetch:fetchReleased,schoolContentFetch:(input,init)=>fetchReleased(input,init),examReleaseQuestion:(q,p)=>({...q,topicId:p.topicId,format:'typed_exact'}),releasedStudyNote:async p=>({title:p.title,overview:'Valid lesson'}),xC:packs,console});
 Object.assign(ctx,{AbortController,DOMException,setTimeout,clearTimeout,schoolContentLeaving:false,schoolContentAbortController:null});
-vm.runInContext(core.slice(core.indexOf('async function readSchoolJSON('),core.indexOf('let catalogueRead;'))+block,ctx);
+vm.runInContext(block,ctx);
 await Promise.all([ctx.attachReleasedExamPapers(catalog),ctx.attachReleasedExamPapers(catalog),ctx.attachReleasedExamPapers(catalog)]);
 assert.equal(catalog.topics.length,3,'Concurrent loading must register each released paper only once');
 assert.equal(new Set(catalog.topics.map(t=>t.topicId)).size,3);
 assert.equal(catalog.totals.topics,3);
+assert.equal(packs.size,3);
+const indexed=JSON.parse(fs.readFileSync('content/catalog.json')).schoolOverlays;
+assert.ok(indexed?.releasedExams);
+for(const useIndex of [true,false]){
+ const db={topics:[],bySubjectYear:[],totals:{topics:0,questions:0,enabled:0},schoolOverlays:useIndex?indexed:null};
+ const api=vm.createContext({...ctx,bC:db,xC:new Map(),releasedStudyNote,examReleaseToday:()=> '2026-12-31',
+  schoolContentFetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync('.'+url.split('?')[0]))})});
+ vm.runInContext(block,api);
+ await Promise.all(Array.from({length:3},()=>api.attachReleasedExamPapers(db)));
+ assert.equal(db.topics.length,4);
+ assert.equal(api.xC.size,useIndex?0:4);
+ for(const paper of vm.runInContext('releasedExamPapers',api)){
+  const id=paper.topicId,rows=db.topics.filter(t=>t.topicId===id);
+  assert.equal(rows.length,1);
+  const [a,b,c]=await Promise.all([api.TC(id),api.TC(id),api.TC(id)]);
+  assert.ok(a===b&&a===c&&a.note.overview);
+  const raw=await (await api.schoolContentFetch(paper.bank)).json();
+  const qs=paper.grouped?raw.groups.flatMap(g=>g.questions):raw.questions;
+  assert.equal(a.questions.length,rows[0].questions);
+  assert.equal(qs.length,rows[0].questions);
+  qs.forEach((q,i)=>{
+   const actual=a.questions[i];assert.equal(actual.id,q.id);
+   assert.ok(Object.keys(q.answer).length);
+   for(const k of Object.keys(q.answer))assert.deepEqual(actual.answer[k],q.answer[k]);
+  });
+ }
+}
 for(const p of packs.values())assert.ok(p.note.overview,'Released topics need readable lesson notes');
 const groups=groupStudyTopics([{topicId:'a',unitId:'u1',unitName:'Unit 1'},{topicId:'a',unitId:'u1'},{topicId:'b',unitId:'u2',unitName:'Unit 2'}]);
 assert.equal(groups.length,2);assert.equal(groups.flatMap(g=>g.topics).length,2);

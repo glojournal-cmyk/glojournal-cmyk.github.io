@@ -47,7 +47,7 @@ try{
    assert.equal(await tab.evaluate(()=>__luxPrimaryProgressCodec.release),version)
    return tab
  }
- const old='a151202612310001',next='a153202612310001'
+ const old='a153202612310001',next='a155202612310001'
  const listening=await load(old),stale=await load(old,true)
  served=candidate
  const active=await load(next)
@@ -70,5 +70,5 @@ try{
  served=baseline
  const rollback=await load(old)
  assert.deepEqual(await row(rollback),original)
- console.log(engine,'a151 -> a153 -> a151, stale competing answer, original mark preserved once')
+ console.log(engine,'a153 -> a155 -> a153, stale competing answer, original mark preserved once')
 }finally{await b.close();srv.close()}

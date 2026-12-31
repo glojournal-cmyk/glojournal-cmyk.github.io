@@ -1,10 +1,10 @@
-import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a153202612310001';
+import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a155202612310001';
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a153202612310001';
+import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a155202612310001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a153202612310001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a155202612310001')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
@@ -280,7 +280,7 @@ export async function hasDatedAnswerTrace(date){
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
- const url=new URL('./first-answer-worker-20261212.js?runtime=a153202612310001',import.meta.url);
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a155202612310001',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
  mathsTrace("Worker start",{operation,saveOp});

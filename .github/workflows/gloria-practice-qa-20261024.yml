@@ -1,7 +1,7 @@
 name: Gloria Practice iPad QA (24 October)
 on:
   push:
-    branches: [main]
+    branches: [qa/a155-whole-system-20261231, main]
     paths:
       - '.github/workflows/gloria-practice-qa-20261024.yml'
       - 'assets/gloria-practice-stability-20261024.css'
@@ -10,15 +10,16 @@ on:
       - 'tests/gloria-live-ipad-20261024.mjs'
   workflow_dispatch:
 concurrency:
-  group: gloria-practice-ipad-qa-20261024
+  group: gloria-practice-ipad-qa-20261024-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: write
+  contents: read
 jobs:
   practice-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -43,11 +44,17 @@ jobs:
         if: always()
         continue-on-error: true
         run: node tests/daily-practice-v2-browser.mjs
-      - name: Verify deployed GitHub Pages in iPad Chromium and WebKit
+      - name: Check exact branch or live main in iPad Chromium and WebKit
         id: live
         if: always()
         continue-on-error: true
-        run: node tests/gloria-live-ipad-20261024.mjs
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            export PRACTICE_ORIGIN=http://127.0.0.1:8531
+            python3 -m http.server 8531 --bind 127.0.0.1 &
+            curl -fsS --retry 5 --retry-connrefused "$PRACTICE_ORIGIN/" >/dev/null
+          fi
+          node tests/gloria-live-ipad-20261024.mjs
       - name: Upload test screenshots and JSON
         if: always()
         uses: actions/upload-artifact@v4
@@ -69,14 +76,14 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           mkdir -p qa-reports
-          node -e 'const fs=require("fs");const e=process.env;const d={test:"Gloria Practice iPad QA",date:"2026-10-24",commit:e.TESTED_SHA,run:e.RUN_ID,url:"https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/"+e.RUN_ID,checks:{structural:e.STRUCTURAL,progress:e.PROGRESS,browser_install:e.BROWSER_INSTALL,ipad_browser:e.IPAD_BROWSER,live_pages:e.LIVE_PAGES},note:"Automated local-checkout and live GitHub Pages checks; virtual WebKit/Chromium iPads, not physical iPad verification"};fs.writeFileSync("qa-reports/practice-ipad-20261024.json",JSON.stringify(d,null,2)+"\n");'
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add qa-reports/practice-ipad-20261024.json
-          git commit -m "Record actual Gloria iPad Practice QA results" || exit 0
-          git pull --rebase origin main
-          git push origin HEAD:main
-
+          node -e 'const fs=require("fs");const e=process.env;const d={test:"Gloria Practice iPad QA",date:new Date().toISOString(),ref:e.GITHUB_REF,commit:e.TESTED_SHA,run:e.RUN_ID,url:"https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/"+e.RUN_ID,checks:{structural:e.STRUCTURAL,progress:e.PROGRESS,browser_install:e.BROWSER_INSTALL,ipad_browser:e.IPAD_BROWSER,target:e.LIVE_PAGES},note:"Automated local-checkout and branch (live only for main) checks; virtual WebKit/Chromium iPads, not physical iPad verification"};fs.writeFileSync("qa-reports/practice-ipad-20261024.json",JSON.stringify(d,null,2)+"\n");'
+      - name: Archive SHA-specific outcomes without source writes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practice-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qa-reports/practice-ipad-20261024.json
+          if-no-files-found: error
       - name: Enforce truthful outcome
         if: always()
         env:

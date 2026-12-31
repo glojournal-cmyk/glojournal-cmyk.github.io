@@ -134,7 +134,7 @@
   // navigation. It is CSS-only and never mutates question state or scoring.
   function installStabilitySkin() {
     const id='gloria-practice-stability';
-    const href='/assets/gloria-practice-stability-20261024.css?v=stability-touch3&runtime=a153202612310001';
+    const href='/assets/gloria-practice-stability-20261024.css?v=stability-touch3&runtime=a155202612310001';
     let link=document.getElementById(id);
     if(!link) {
       link=document.createElement('link');
@@ -490,12 +490,7 @@
     installMockupSkin();
     installStabilitySkin();
     buildNav();
-    // Direct-route hydration may append the practice shell after the rail.
-    // Keep the rail after that shell without putting it inside React's DOM.
-    const shell = q?.closest('body > *');
-    if (shell && (shell.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_PRECEDING)) {
-      shell.after(nav);
-    }
+    orderRail(q);
     // Expand the actual React-owned activity picker once on first free Practice
     // mount. Respect the student's manual collapse afterwards.
     if (root.classList.contains('lux-practice-choosing') && !q) {
@@ -564,7 +559,20 @@
     }
   });
   shellClassGuard.observe(root,{attributes:true,attributeFilter:['class']});
-  const observer = new MutationObserver(schedule);
+  function orderRail(view) {
+    if (!nav?.isConnected) return;
+    const shell = view?.closest('body > *');
+    if (shell && (shell.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_PRECEDING)) {
+      shell.after(nav);
+    }
+  }
+  // Hydration replaces the body shell after the initial rail. Restore source
+  // order at the mutation checkpoint, before paint, even before the first card.
+  const observer = new MutationObserver(records => {
+    if (nav?.nextElementSibling && records.some(r => r.addedNodes.length))
+      orderRail(document.querySelector('.lux-practice-view'));
+    schedule();
+  });
   observer.observe(document.documentElement, {childList:true,subtree:true});
   window.addEventListener('popstate',schedule);
   window.addEventListener('pageshow',schedule);

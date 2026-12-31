@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - qa/a155-whole-system-20261231
       - qa/a153-p1-core-integration-20261231
       - qa/a151-core-reliability-20261231
       - fix/scholar-export-preserve-pet-wallet-20261101

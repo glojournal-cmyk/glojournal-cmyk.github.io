@@ -1,7 +1,7 @@
 name: Synchronize production route shells
 on:
   push:
-    branches: [qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, main, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, qa/a141-ci-final-20261230]
+    branches: [qa/a155-whole-system-20261231, qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, main, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, qa/a141-ci-final-20261230]
     paths:
       - 'tests/stage3-index.test.mjs'
       - 'tests/restore-atomic-20261231.mjs'
@@ -15,14 +15,13 @@ on:
       - '.github/workflows/sync-route-shells.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   sync:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
+        with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -32,16 +31,5 @@ jobs:
         run: |
           node tests/route-shell-qa.mjs
           node tests/overall-app-qa.mjs
-      - name: Commit synchronized shells
-        run: |
-          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
-            git diff --exit-code -- '*.html' '*.js' '*.css'
-            exit 0
-          fi
-          if ! git diff --quiet -- '*.html' '*.js' '*.css'; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- '*.html' '*.js' '*.css'
-            git commit -m "Sync route shells to current production app version"
-            git push origin HEAD:main
-          fi
+      - name: Reject unsynchronized shells without writing main
+        run: git diff --exit-code -- '*.html' '*.js' '*.css'
