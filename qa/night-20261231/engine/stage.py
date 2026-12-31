@@ -76,3 +76,52 @@ patch('quiz-session-y8fix-20260920.js','',[
    return {ok,score:Number(ok),total:1,errorKind:ok?null:'choice',model:L(e),accentOnly:false}
  }
  ''')])
+# A newly offered ID is NOT necessarily eligible for a dated Recovery. Bind
+# the exception to authenticated scope and to the exact original slot.
+patch('daily-subject-scope-20261230.js','',[
+ ('export function partIncludesQuestion',"""export function issuedRecoveryEntry(task,date,part){
+ const base=subjectDailyEntry(part.subject,part.year,part.mode);
+ const issued=resolveMixedDailyTask(task,date,part.subject);
+ if(!base||!issued||issued.entry.year!==Number(part.year))return null;
+ const original=new Map(issued.slots.map(s=>[s.questionId,s]));
+ const prior=new Set(base.concepts.flatMap(g=>g.ids));
+ const extra=[];
+ for(const g of issued.entry.concepts){
+  for(const id of g.ids){
+   const pin=original.get(id);
+   if(!prior.has(id)&&pin&&pin.topicId===g.topicId&&pin.conceptId===g.conceptId&&pin.family===(g.sessionFamily||g.conceptId))
+    extra.push({...g,ids:[id],newRecoveryPin:true});
+  }
+ }
+ return extra.length?{...base,concepts:base.concepts.concat(extra)}:base;
+}
+export function partIncludesQuestion""")])
+dep="import {issuedRecoveryEntry} from './daily-subject-scope-20261230.js?runtime=a166202612310001';"
+patch('daily-v3-pinned-recovery-plan-20261206.js',dep+"\nimport {first as firstRotation} from './selection.js';\nconst rotatedBiology=new Set("+json.dumps(list(json.loads((here/'scope.json').read_text())['biology25']))+");",[
+ (' const take=(part,purpose)=>{\n  const entry=subjectDailyEntry(part.subject,part.year,part.mode);',""" const entries=new Map(parts.map(part=>[part,issuedRecoveryEntry(task,date,part)]));
+ if(parts.some(part=>!entries.get(part)))return stop('unavailable-assignment');
+ const attempted=new Set((state.formalAttemptLog||[]).filter(e=>e.day===date&&e.dailyTaskId===taskId&&!e.recoveryFor).map(e=>e.questionId));
+ const ranks=new Map();
+ for(const [part,entry] of entries){
+  const family=new Map(entry.concepts.map(g=>[g.conceptId,g.sessionFamily||g.conceptId]));
+  const pins=new Set(entry.concepts.filter(g=>g.newRecoveryPin).flatMap(g=>g.ids));
+  if(date>=firstRotation&&part.subject==='biology'){
+   for(const pin of task.mixedDailySections.find(s=>s.subject===part.subject).slots)
+    if(rotatedBiology.has(pin.questionId))pins.add(pin.questionId);
+  }
+  const held=new Set(entry.concepts.filter(g=>g.ids.some(i=>reserved.has(i))).map(g=>g.sessionFamily||g.conceptId));
+  ranks.set(part,{family,pins,held});
+ }
+ const take=(part,purpose)=>{
+  const entry=entries.get(part);"""),
+ ('  const q=allocateApprovedSlots(bank,1)?.[0];',"""  // Prefer an untouched, unreserved original extra. Keep the original
+  // alternate pool for corrections. Markers and entitlement do not change.
+  const {family,pins,held}=ranks.get(part);
+  const used=new Set(items.map(q=>family.get(q.conceptId)));
+  const allowed=bank.filter(q=>!pins.has(q.questionId)||(!attempted.has(q.questionId)&&!held.has(family.get(q.conceptId))));
+  const available=pins.size?allowed.filter(q=>!used.has(family.get(q.conceptId))):allowed;
+  const preferred=available.filter(q=>pins.has(q.questionId));
+  const q=allocateApprovedSlots(preferred.length?preferred:available.length?available:bank.filter(q=>!pins.has(q.questionId)),1)?.[0];""")])
+patch('daily-v3-pinned-recovery-ledger-20261206.js',dep,[
+ ('const entry=mixed?subjectDailyEntry(part.subject,part.year,part.mode):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find','const entry=mixed?issuedRecoveryEntry(task,date,part):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find'),
+ ("const masteryEntry=p.creditedFamilies&&subjectDailyEntry(p.subject,p.year,'daily-mastery');","const masteryEntry=p.creditedFamilies&&(mixedDailyTask(originalTask)?issuedRecoveryEntry(originalTask,date,{...p,mode:'daily-mastery'}):subjectDailyEntry(p.subject,p.year,'daily-mastery'));")])

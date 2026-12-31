@@ -1,3 +1,4 @@
+import {issuedRecoveryEntry} from './daily-subject-scope-20261230.js?runtime=a166202612310001';
 import {historyForDay,historyForTask} from './formal-history-date-index-20261228.js?runtime=a166202612310001';
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {fail,planKey as key,savePlan,projectCompletion} from './recovery-core.js?runtime=a166202612310001';
@@ -84,7 +85,7 @@ function validateRecord(record,state,date,today,taskId){
  const mixed=mixedDailyTask(task);
  for(const part of parts){
   const pp=p.parts.find(x=>x.subject===part.subject&&x.topicId===part.topicId);
-  const entry=mixed?subjectDailyEntry(part.subject,part.year,part.mode):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
+  const entry=mixed?issuedRecoveryEntry(task,date,part):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find(t=>
    t.subject===part.subject&&Number(t.year)===part.year&&t.topicId===part.topicId&&t.academicQA==='approved'&&t.taughtVerified===true&&
    (task.scienceStandardB===true?t.releaseId===task.scienceReleaseId:true));
   if(!entry||!pp||pp.target!==part.target)return fail('unapproved-saved-part');
@@ -191,7 +192,7 @@ export function scorePinnedV3Recovery({state={},date,today,taskId,storage}={}){
  }
  const parts=plan.parts.map(p=>{
   const correctItems=plan.items.filter(q=>q.subject===p.subject&&(!p.topicId||q.topicId===p.topicId)&&q.purpose==='missing-credit'&&first.get(slotOf(q))?.correct===true);
-  const masteryEntry=p.creditedFamilies&&subjectDailyEntry(p.subject,p.year,'daily-mastery');
+  const masteryEntry=p.creditedFamilies&&(mixedDailyTask(originalTask)?issuedRecoveryEntry(originalTask,date,{...p,mode:'daily-mastery'}):subjectDailyEntry(p.subject,p.year,'daily-mastery'));
   const recoveredFamilies=masteryEntry?[...new Set(correctItems.map(q=>{
    const group=masteryEntry.concepts.find(g=>g.conceptId===q.conceptId&&g.ids.includes(q.questionId));
    return group?.sessionFamily||q.conceptId;

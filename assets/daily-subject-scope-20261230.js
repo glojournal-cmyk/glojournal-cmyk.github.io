@@ -1,3 +1,4 @@
+
 import {expandedScope,scopeVersion} from './selection.js';
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a166202612310001';
 import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a166202612310001';
@@ -43,6 +44,22 @@ export function mixedRecoveryScope(task,day){
   return mixedDailyParts(task,day).map(({entry,slots,target,mode})=>({
     subject:entry.subject,year:entry.year,target,mode,slots
   }));
+}
+export function issuedRecoveryEntry(task,date,part){
+ const base=subjectDailyEntry(part.subject,part.year,part.mode);
+ const issued=resolveMixedDailyTask(task,date,part.subject);
+ if(!base||!issued||issued.entry.year!==Number(part.year))return null;
+ const original=new Map(issued.slots.map(s=>[s.questionId,s]));
+ const prior=new Set(base.concepts.flatMap(g=>g.ids));
+ const extra=[];
+ for(const g of issued.entry.concepts){
+  for(const id of g.ids){
+   const pin=original.get(id);
+   if(!prior.has(id)&&pin&&pin.topicId===g.topicId&&pin.conceptId===g.conceptId&&pin.family===(g.sessionFamily||g.conceptId))
+    extra.push({...g,ids:[id],newRecoveryPin:true});
+  }
+ }
+ return extra.length?{...base,concepts:base.concepts.concat(extra)}:base;
 }
 export function partIncludesQuestion(part,question){
   return question.subject===part.subject&&question.year===part.year&&(!part.topicId||question.topicId===part.topicId);
