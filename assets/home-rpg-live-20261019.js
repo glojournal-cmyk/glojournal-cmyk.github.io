@@ -31,7 +31,7 @@ if (!window.__luxRpgLiveHome) {
   let greetingCount = 0;
   let greetingMessage = '';
   let scheduled = false;
-  let questTouch=false,questScrollAt=0,questPaintTimer=0;
+  let questTouch=false,questScrollAt=-Infinity,questPaintTimer=0;
   const inQuests=target=>!!target?.closest?.('.rpg-quests-live');
   root.addEventListener('touchstart',event=>{if(inQuests(event.target))questTouch=true},{passive:true,capture:true});
   const endQuestTouch=()=>{if(questTouch){questTouch=false;questScrollAt=performance.now();schedule()}};
@@ -714,7 +714,7 @@ if (!window.__luxRpgLiveHome) {
     // scrolling. Wait until the touch and momentum have settled; keep the
     // actual scroll offset through a genuine progress/HUD repaint.
     const oldPanel=root.querySelector('.rpg-quests-live');
-    if(oldPanel&&(questTouch||performance.now()-questScrollAt<250)){
+    if(oldPanel&&(questTouch||(performance.now()>=questScrollAt&&performance.now()-questScrollAt<250))){
       clearTimeout(questPaintTimer);questPaintTimer=setTimeout(schedule,300);
       return;
     }
@@ -757,7 +757,23 @@ if (!window.__luxRpgLiveHome) {
   window.addEventListener('scholar:pet-changed',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')schedule();});
   window.LuxPracticeDrafts?.ready().then(schedule);
-  store.subscribe?.(schedule);
+  // A dropped WebKit frame must not swallow the next visible progress change.
+  // Coalesce the synchronous store batch; retain the gesture and modal gates.
+  let progressQueued=false;
+  function visibleProgressChanged(next,previous){
+    if(!onHome()||!previous||!next||(
+       next.xp===previous.xp&&next.daily===previous.daily&&next.today===previous.today&&
+       next.dailyLog===previous.dailyLog))return schedule();
+    if(progressQueued)return;
+    progressQueued=true;
+    queueMicrotask(()=>{
+      progressQueued=false;
+      if(!onHome()||document.hidden)return;
+      if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+      repaint();
+    });
+  }
+  store.subscribe?.(visibleProgressChanged);
   store.persist?.onFinishHydration?.(() => { lastRenderSignature = ''; schedule(); });
   schedule();
 }
