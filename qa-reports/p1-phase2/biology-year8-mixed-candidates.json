@@ -1,0 +1,1387 @@
+{
+  "status": "pending-parent-review",
+  "subject": "biology",
+  "year": 8,
+  "format": "Scholar Garden practice review export",
+  "questions": [
+    {
+      "id": "SG-P1-BIO-Y8-01",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "conceptId": "bio-y8-p1-family-maintain-concentration-gradient-in-villi",
+      "conceptFamily": "Maintain concentration gradient in villi",
+      "prompt": "Two model villi have identical surface area and membrane thickness. Nutrient-rich fluid near the inside of villus A is continually replaced by nutrient-poor fluid. The fluid in villus B is left still. Why does the nutrient enter A faster for longer?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-digestion-absorption.json",
+      "difficulty": 2,
+      "options": [
+        "Replacement maintains a steeper concentration difference across the membrane.",
+        "Replacement makes the membrane thicker.",
+        "Still fluid makes the nutrient less soluble.",
+        "The larger surface area of A allows faster movement."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Replacement maintains a steeper concentration difference across the membrane."
+        ]
+      },
+      "feedback": {
+        "short": "Blood flow removes absorbed solutes and helps maintain the concentration gradient. The problem fixes membrane thickness and surface area.",
+        "steps": [
+          "Blood flow removes absorbed solutes and helps maintain the concentration gradient. The problem fixes membrane thickness and surface area."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-02",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "conceptId": "bio-y8-p1-family-bile-physical-action-and-enzyme-access",
+      "conceptFamily": "Bile physical action and enzyme access",
+      "prompt": "Two equal oil samples are mixed with equal amounts of lipase. One is first dispersed into tiny droplets with bile. What accounts for the faster digestion of the dispersed sample?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-digestion-absorption.json",
+      "difficulty": 2,
+      "options": [
+        "Bile changes all of the oil directly into glycerol.",
+        "Small droplets contain more oil than the original sample.",
+        "Lipase is produced by bile in the test tube.",
+        "The droplets present a larger total oil surface for lipase to act on."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The droplets present a larger total oil surface for lipase to act on."
+        ]
+      },
+      "feedback": {
+        "short": "Emulsification is physical subdivision. It increases oil-water contact at constant oil volume, improving access for lipase.",
+        "steps": [
+          "Emulsification is physical subdivision. It increases oil-water contact at constant oil volume, improving access for lipase."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-03",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "conceptId": "bio-y8-p1-family-treat-undigested-material-separately-from-metabolic-waste",
+      "conceptFamily": "Treat undigested material separately from metabolic waste",
+      "prompt": "A label on a digestive-system diagram points to undigested plant material leaving the body. Which process should replace the label “excretion of this material”?",
+      "format": "typed_exact",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-digestion-absorption.json",
+      "difficulty": 1,
+      "options": null,
+      "correctOptionId": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "egestion",
+          "defecation"
+        ]
+      },
+      "feedback": {
+        "short": "Egestion removes undigested material from the gut. Excretion removes waste products of metabolism.",
+        "steps": [
+          "Egestion removes undigested material from the gut. Excretion removes waste products of metabolism."
+        ]
+      },
+      "task": {
+        "label": "WRITE YOUR ANSWER",
+        "instruction": "Give the short answer requested."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-04",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-digestion-absorption",
+      "topic": "Digestive system and absorption",
+      "conceptId": "bio-y8-p1-family-oesophageal-peristalsis-and-gravity",
+      "conceptFamily": "Oesophageal peristalsis and gravity",
+      "prompt": "A swallowed mouthful moves from the throat towards the stomach even when a person is lying flat. Which mechanism accounts for this?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-digestion-absorption.json",
+      "difficulty": 2,
+      "options": [
+        "The mouthful diffuses through the wall of the oesophagus.",
+        "Waves of contraction in the oesophageal wall squeeze the mouthful along.",
+        "The stomach pulls the mouthful with its bile ducts.",
+        "The mouthful is pulled along by gravity only."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Waves of contraction in the oesophageal wall squeeze the mouthful along."
+        ]
+      },
+      "feedback": {
+        "short": "Peristaltic muscle waves move the bolus along the tube. The lumen is the route, not transport through the wall.",
+        "steps": [
+          "Peristaltic muscle waves move the bolus along the tube. The lumen is the route, not transport through the wall."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-05",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-enzymes-gut",
+      "topic": "Enzymes and gut bacteria",
+      "conceptId": "bio-y8-p1-family-distinguish-reversible-cold-slowing-from-permanent-heat-damage",
+      "conceptFamily": "Distinguish reversible cold slowing from permanent heat damage",
+      "prompt": "A sample of a human digestive enzyme reacts slowly at 4 °C. A second sample of the same enzyme has almost no activity after holding it at 85 °C. Both samples are then tested at the original optimum temperature with fresh substrate. Which result best distinguishes cooling from heat denaturation?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-enzymes-gut.json",
+      "difficulty": 2,
+      "options": [
+        "Both must return to the same activity because the final temperature matches.",
+        "The cooled sample regains rapid activity while the heated sample remains largely inactive.",
+        "Both samples lose all activity permanently.",
+        "The heated sample rapidly recovers while the cooled sample remains inactive."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The cooled sample regains rapid activity while the heated sample remains largely inactive."
+        ]
+      },
+      "feedback": {
+        "short": "Cooling usually slows reactions without permanently changing active-site shape. Severe heating can denature a human digestive enzyme.",
+        "steps": [
+          "Cooling usually slows reactions without permanently changing active-site shape. Severe heating can denature a human digestive enzyme."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-06",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-enzymes-gut",
+      "topic": "Enzymes and gut bacteria",
+      "conceptId": "bio-y8-p1-family-active-site-and-substrate-fit",
+      "conceptFamily": "Active site and substrate fit",
+      "prompt": "An enzyme works on starch but does not digest a protein mixed into the same tube. Both substrates are present and soluble enough to reach the enzyme. Which model explains this?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-enzymes-gut.json",
+      "difficulty": 2,
+      "options": [
+        "The shape of the starch fits the enzyme’s active site sufficiently for reaction.",
+        "The protein has a larger concentration gradient into the enzyme.",
+        "The enzyme can react only with the material added first.",
+        "Protein destroys all enzyme molecules on contact."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The shape of the starch fits the enzyme’s active site sufficiently for reaction."
+        ]
+      },
+      "feedback": {
+        "short": "Specific binding to the active site accounts for the selectivity. Availability and order do not explain it.",
+        "steps": [
+          "Specific binding to the active site accounts for the selectivity. Availability and order do not explain it."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-07",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-enzymes-gut",
+      "topic": "Enzymes and gut bacteria",
+      "conceptId": "bio-y8-p1-family-infer-an-enzyme-specific-ph-optimum-from-paired-data",
+      "conceptFamily": "Infer an enzyme-specific pH optimum from paired data",
+      "prompt": "Two digestive enzymes are tested with their own substrates. At pH 2, enzyme A is rapid and B is slow. At pH 8, A is slow and B is rapid. Which conclusion is supported?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-enzymes-gut.json",
+      "difficulty": 2,
+      "options": [
+        "Every digestive enzyme works best at pH 2.",
+        "The optimum for each enzyme must be exactly halfway between pH 2 and pH 8.",
+        "Enzyme B is inactive at every acidic pH.",
+        "A is better suited to the more acidic of the two tested conditions and B to the more alkaline one."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A is better suited to the more acidic of the two tested conditions and B to the more alkaline one."
+        ]
+      },
+      "feedback": {
+        "short": "The comparisons support a relative pH preference. Two tested points cannot establish the exact optima.",
+        "steps": [
+          "The comparisons support a relative pH preference. Two tested points cannot establish the exact optima."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-08",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-enzymes-gut",
+      "topic": "Enzymes and gut bacteria",
+      "conceptId": "bio-y8-p1-family-detect-substrate-exhaustion-in-an-enzyme-time-course",
+      "conceptFamily": "Detect substrate exhaustion in an enzyme time course",
+      "prompt": "Product accumulates at first, then stops increasing. The temperature and pH are unchanged. Adding fresh substrate starts product formation again without adding enzyme. What caused the first plateau?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-enzymes-gut.json",
+      "difficulty": 2,
+      "options": [
+        "The temperature had exceeded the optimum.",
+        "The product had turned into more enzyme.",
+        "The available substrate had been used up.",
+        "The enzyme had been permanently denatured."
+      ],
+      "correctOptionId": "C",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The available substrate had been used up."
+        ]
+      },
+      "feedback": {
+        "short": "Fresh substrate restarts the reaction, so the original enzyme is still active. The earlier mixture ran short of substrate.",
+        "steps": [
+          "Fresh substrate restarts the reaction, so the original enzyme is still active. The earlier mixture ran short of substrate."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-09",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-food-tests",
+      "topic": "Food tests and laboratory safety",
+      "conceptId": "bio-y8-p1-family-identify-a-clean-negative-control",
+      "conceptFamily": "Identify a clean negative control",
+      "prompt": "A learner uses iodine to test a cloudy food sample for starch. Which comparison tests whether the reagent itself gives the negative colour when starch is absent?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-food-tests.json",
+      "difficulty": 2,
+      "options": [
+        "The cloudy food sample heated without iodine.",
+        "The same food sample with twice the amount of iodine.",
+        "Iodine solution added to distilled water in an otherwise identical tube.",
+        "Iodine solution added to a known starch suspension."
+      ],
+      "correctOptionId": "C",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Iodine solution added to distilled water in an otherwise identical tube."
+        ]
+      },
+      "feedback": {
+        "short": "Distilled water in the same setup is a known starch-free negative control. A starch suspension would be a positive control.",
+        "steps": [
+          "Distilled water in the same setup is a known starch-free negative control. A starch suspension would be a positive control."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-10",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-food-tests",
+      "topic": "Food tests and laboratory safety",
+      "conceptId": "bio-y8-p1-family-separate-dissolved-sugar-evidence-from-starch-evidence",
+      "conceptFamily": "Separate dissolved sugar evidence from starch evidence",
+      "prompt": "A food filtrate turns Benedict’s solution orange after warming. Iodine added to a separate portion stays yellow-brown. What does this combination show?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-food-tests.json",
+      "difficulty": 2,
+      "options": [
+        "All carbohydrates are absent from the filtrate.",
+        "Reducing sugar was detected, and starch was not detected by the iodine test.",
+        "Starch was detected, and reducing sugar was not detected.",
+        "Protein was detected in both portions."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Reducing sugar was detected, and starch was not detected by the iodine test."
+        ]
+      },
+      "feedback": {
+        "short": "Benedict’s positive and iodine negative have different target molecules. A negative starch test does not rule out reducing sugar.",
+        "steps": [
+          "Benedict’s positive and iodine negative have different target molecules. A negative starch test does not rule out reducing sugar."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-11",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-food-tests",
+      "topic": "Food tests and laboratory safety",
+      "conceptId": "bio-y8-p1-family-recognise-protein-evidence-despite-a-separate-lipid-result",
+      "conceptFamily": "Recognise protein evidence despite a separate lipid result",
+      "prompt": "Biuret reagent turns lilac in one portion of an unknown drink. The emulsion test on another portion remains clear. Name the nutrient class demonstrated by the lilac result.",
+      "format": "typed_exact",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-food-tests.json",
+      "difficulty": 1,
+      "options": null,
+      "correctOptionId": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "protein",
+          "proteins"
+        ]
+      },
+      "feedback": {
+        "short": "The positive Biuret colour is evidence for protein. The lipid result concerns a different class.",
+        "steps": [
+          "The positive Biuret colour is evidence for protein. The lipid result concerns a different class."
+        ]
+      },
+      "task": {
+        "label": "WRITE YOUR ANSWER",
+        "instruction": "Give the short answer requested."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-12",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-leaf-structure",
+      "topic": "Plant and leaf structure",
+      "conceptId": "bio-y8-p1-family-stomata-balance-diffusion-and-water-conservation",
+      "conceptFamily": "Stomata balance diffusion and water conservation",
+      "prompt": "Two otherwise identical leaves are in dry air. Leaf A closes most stomata while B keeps them open. What immediate pair of effects is expected in A compared with B?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-leaf-structure.json",
+      "difficulty": 2,
+      "options": [
+        "More carbon dioxide enters and more water vapour escapes.",
+        "Less carbon dioxide enters and more water vapour escapes.",
+        "More carbon dioxide enters and less water vapour escapes.",
+        "Less carbon dioxide enters and less water vapour escapes."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Less carbon dioxide enters and less water vapour escapes."
+        ]
+      },
+      "feedback": {
+        "short": "Closing stomata reduces exchange across both gradients. It limits water loss and can limit carbon dioxide supply.",
+        "steps": [
+          "Closing stomata reduces exchange across both gradients. It limits water loss and can limit carbon dioxide supply."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-13",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-leaf-structure",
+      "topic": "Plant and leaf structure",
+      "conceptId": "bio-y8-p1-family-separate-xylem-delivery-from-phloem-export",
+      "conceptFamily": "Separate xylem delivery from phloem export",
+      "prompt": "An experiment blocks the tissue carrying sugars out of one mature leaf but leaves water delivery to the leaf intact. Which tissue was blocked?",
+      "format": "typed_exact",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-leaf-structure.json",
+      "difficulty": 1,
+      "options": null,
+      "correctOptionId": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "phloem",
+          "the phloem"
+        ]
+      },
+      "feedback": {
+        "short": "Phloem transports dissolved sugars from a source leaf. Xylem delivers water and mineral ions to the leaf.",
+        "steps": [
+          "Phloem transports dissolved sugars from a source leaf. Xylem delivers water and mineral ions to the leaf."
+        ]
+      },
+      "task": {
+        "label": "WRITE YOUR ANSWER",
+        "instruction": "Give the short answer requested."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-14",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-leaf-structure",
+      "topic": "Plant and leaf structure",
+      "conceptId": "bio-y8-p1-family-explain-how-structure-accelerates-gas-distribution",
+      "conceptFamily": "Explain how structure accelerates gas distribution",
+      "prompt": "A leaf has unchanged stomatal number but substantially fewer connected air spaces in the spongy mesophyll. Which consequence is the most direct?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-leaf-structure.json",
+      "difficulty": 2,
+      "options": [
+        "Light becomes unable to pass through the upper epidermis.",
+        "Carbon dioxide production must stop in the whole leaf.",
+        "Carbon dioxide reaches some photosynthetic cells less readily.",
+        "Xylem immediately transports more sugar out of the leaf."
+      ],
+      "correctOptionId": "C",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Carbon dioxide reaches some photosynthetic cells less readily."
+        ]
+      },
+      "feedback": {
+        "short": "Connected air spaces shorten the gas diffusion path within the leaf. This change concerns internal exchange rather than light entry or transport tissues.",
+        "steps": [
+          "Connected air spaces shorten the gas diffusion path within the leaf. This change concerns internal exchange rather than light entry or transport tissues."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-15",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-limiting-factors",
+      "topic": "Limiting factors and graphs",
+      "conceptId": "bio-y8-p1-family-recover-the-limiting-factor-by-switching-inputs",
+      "conceptFamily": "Recover the limiting factor by switching inputs",
+      "prompt": "An aquatic plant’s measured rate stops rising when a lamp is brought closer. At that distance, adding dissolved carbon dioxide increases the rate while temperature is held constant. What was restricting the rate immediately before the addition?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-limiting-factors.json",
+      "difficulty": 2,
+      "options": [
+        "The number of lamps in the room irrespective of light at the plant.",
+        "Available carbon dioxide.",
+        "Lamp brightness alone.",
+        "The length of time the plant had been observed."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Available carbon dioxide."
+        ]
+      },
+      "feedback": {
+        "short": "The plant responds when carbon dioxide alone increases. Light had already reached a range where closer positioning produced no measured gain.",
+        "steps": [
+          "The plant responds when carbon dioxide alone increases. Light had already reached a range where closer positioning produced no measured gain."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-16",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-limiting-factors",
+      "topic": "Limiting factors and graphs",
+      "conceptId": "bio-y8-p1-family-recognise-and-remove-a-confounding-temperature-effect",
+      "conceptFamily": "Recognise and remove a confounding temperature effect",
+      "prompt": "A near lamp both lights and warms a plant more than a distant lamp. The near-lamp plant photosynthesises faster. What single design change most directly lets the learner isolate light intensity?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-limiting-factors.json",
+      "difficulty": 2,
+      "options": [
+        "Use a temperature-controlled water bath to keep both plant containers at the same temperature.",
+        "Use a stopwatch that reads tenths of a second but allow temperatures to differ.",
+        "Count bubbles only in the near-lamp container.",
+        "Move the distant lamp still farther away while letting it cool."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Use a temperature-controlled water bath to keep both plant containers at the same temperature."
+        ]
+      },
+      "feedback": {
+        "short": "Equal temperature removes the confound introduced by the lamp. Better timing or wider distance does not control it.",
+        "steps": [
+          "Equal temperature removes the confound introduced by the lamp. Better timing or wider distance does not control it."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-17",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-limiting-factors",
+      "topic": "Limiting factors and graphs",
+      "conceptId": "bio-y8-p1-family-compare-limiting-regimes-using-matched-interventions",
+      "conceptFamily": "Compare limiting regimes using matched interventions",
+      "prompt": "At first, doubling light increases a plant’s photosynthesis rate and adding carbon dioxide does not. Later, doubling light gives no rise and adding carbon dioxide does. What change in the evidence does this show?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-limiting-factors.json",
+      "difficulty": 2,
+      "options": [
+        "The factor that limits the measured rate has changed from light to carbon dioxide.",
+        "Carbon dioxide was limiting in both sets of conditions.",
+        "Photosynthesis ceased in the second set of conditions.",
+        "Adding carbon dioxide must always reduce the rate."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The factor that limits the measured rate has changed from light to carbon dioxide."
+        ]
+      },
+      "feedback": {
+        "short": "Changing one factor at a time diagnoses which increase can raise the rate. The response switches between the two factors.",
+        "steps": [
+          "Changing one factor at a time diagnoses which increase can raise the rate. The response switches between the two factors."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-18",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-food-chains-webs",
+      "topic": "Food chains, food webs and trophic levels",
+      "conceptId": "bio-y8-p1-family-interpret-direction-of-energy-flow-across-trophic-levels",
+      "conceptFamily": "Interpret direction of energy flow across trophic levels",
+      "prompt": "In the chain clover → snail → thrush, a pupil says an arrow points to the organism that supplies the food. Which correction is accurate?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-food-chains-webs.json",
+      "difficulty": 2,
+      "options": [
+        "Each arrow points towards the organism that is eaten.",
+        "An arrow shows which organism is fastest.",
+        "Both arrows show energy transferred directly from the thrush to clover.",
+        "Each arrow points towards the consumer receiving the food and its chemical energy."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Each arrow points towards the consumer receiving the food and its chemical energy."
+        ]
+      },
+      "feedback": {
+        "short": "Arrows indicate the direction of transfer, from food organism to consumer.",
+        "steps": [
+          "Arrows indicate the direction of transfer, from food organism to consumer."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-19",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-food-chains-webs",
+      "topic": "Food chains, food webs and trophic levels",
+      "conceptId": "bio-y8-p1-family-predict-indirect-effect-through-linked-consumers",
+      "conceptFamily": "Predict indirect effect through linked consumers",
+      "prompt": "Grass is eaten by grasshoppers, which are eaten by small birds. A short-lived increase in the birds reduces grasshopper numbers. All other conditions are initially unchanged. What is the most direct expected effect on grass?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-food-chains-webs.json",
+      "difficulty": 2,
+      "options": [
+        "Grass immediately becomes the birds’ main food.",
+        "Grass abundance is forced to stay unchanged.",
+        "Less grass is eaten, so grass abundance tends to rise.",
+        "More grass is eaten, so grass abundance tends to fall."
+      ],
+      "correctOptionId": "C",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Less grass is eaten, so grass abundance tends to rise."
+        ]
+      },
+      "feedback": {
+        "short": "The indirect effect travels through lower herbivory. “Tends” allows other longer-term responses.",
+        "steps": [
+          "The indirect effect travels through lower herbivory. “Tends” allows other longer-term responses."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-20",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-food-chains-webs",
+      "topic": "Food chains, food webs and trophic levels",
+      "conceptId": "bio-y8-p1-family-distinguish-nutrient-cycling-from-energy-recycling",
+      "conceptFamily": "Distinguish nutrient cycling from energy recycling",
+      "prompt": "Fungi break down dead plants in a woodland. Which effect links decomposition back to growing plants?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-food-chains-webs.json",
+      "difficulty": 2,
+      "options": [
+        "Decomposition prevents mineral nutrients entering the soil.",
+        "Mineral nutrients from the dead material can return to soil and be taken up.",
+        "All the original chemical energy is returned to plant tissues unchanged.",
+        "Fungi change every dead plant cell into a living plant cell."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Mineral nutrients from the dead material can return to soil and be taken up."
+        ]
+      },
+      "feedback": {
+        "short": "Decomposition releases mineral nutrients for reuse. Energy dissipates and must be supplied again, chiefly by light.",
+        "steps": [
+          "Decomposition releases mineral nutrients for reuse. Energy dissipates and must be supplied again, chiefly by light."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-21",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-pyramids-energy",
+      "topic": "Pyramids and energy transfer",
+      "conceptId": "bio-y8-p1-family-compare-individual-counts-with-combined-dry-mass",
+      "conceptFamily": "Compare individual counts with combined dry mass",
+      "prompt": "One mature tree supports hundreds of caterpillars. Which pair of diagrams can represent those two levels correctly?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-pyramids-energy.json",
+      "difficulty": 2,
+      "options": [
+        "A pyramid of numbers cannot contain a level with one organism.",
+        "A pyramid of numbers wider at the caterpillar level and a pyramid of biomass wider at the tree level.",
+        "Both pyramids must be wider at the caterpillar level.",
+        "Both pyramids must be wider at the tree level."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "A pyramid of numbers wider at the caterpillar level and a pyramid of biomass wider at the tree level."
+        ]
+      },
+      "feedback": {
+        "short": "Counts and combined biomass are different. Many small caterpillars can outnumber a single tree while having less total mass.",
+        "steps": [
+          "Counts and combined biomass are different. Many small caterpillars can outnumber a single tree while having less total mass."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-22",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-pyramids-energy",
+      "topic": "Pyramids and energy transfer",
+      "conceptId": "bio-y8-p1-family-distinguish-missing-ingestion-from-respiration-loss",
+      "conceptFamily": "Distinguish missing ingestion from respiration loss",
+      "prompt": "A herbivore eats only the leaves of a plant. Of the energy in those leaves, some is released by the herbivore’s respiration. Which pair correctly identifies the two distinct routes keeping energy out of herbivore biomass?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-pyramids-energy.json",
+      "difficulty": 2,
+      "options": [
+        "Stems were not eaten, and some ingested energy was dissipated through respiration.",
+        "Stems were excreted after eating, and respiration added energy to biomass.",
+        "Both losses happen because the stems were eaten but never digested.",
+        "Respiration transfers all the stored energy to the next consumer automatically."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Stems were not eaten, and some ingested energy was dissipated through respiration."
+        ]
+      },
+      "feedback": {
+        "short": "Uneaten material never enters the herbivore. Respiration uses some energy after feeding and much is dissipated.",
+        "steps": [
+          "Uneaten material never enters the herbivore. Respiration uses some energy after feeding and much is dissipated."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-23",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-pyramids-energy",
+      "topic": "Pyramids and energy transfer",
+      "conceptId": "bio-y8-p1-family-select-energy-flow-units-versus-standing-stock-units",
+      "conceptFamily": "Select energy-flow units versus standing stock units",
+      "prompt": "The amount of energy transferred through a square metre of a field during one year is reported. Which unit matches that quantity?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-pyramids-energy.json",
+      "difficulty": 2,
+      "options": [
+        "kg of dry mass per square metre.",
+        "Number of organisms per square metre.",
+        "kJ per organism with no time interval.",
+        "kJ per square metre per year."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "kJ per square metre per year."
+        ]
+      },
+      "feedback": {
+        "short": "The measurement is energy flow per area per time. The other units measure standing biomass, density, or a different basis.",
+        "steps": [
+          "The measurement is energy flow per area per time. The other units measure standing biomass, density, or a different basis."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-24",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-dna-genes",
+      "topic": "DNA, chromosomes, genes and alleles",
+      "conceptId": "bio-y8-p1-family-alleles-as-alternative-versions-at-the-same-locus",
+      "conceptFamily": "Alleles as alternative versions at the same locus",
+      "prompt": "Two plants have different DNA sequences at the same position for a flower-colour gene. Their chromosomes still have the same gene location. What term describes the two different versions?",
+      "format": "typed_exact",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-dna-genes.json",
+      "difficulty": 1,
+      "options": null,
+      "correctOptionId": null,
+      "answer": {
+        "mode": "exact_or_equivalent",
+        "accepted": [
+          "alleles",
+          "different alleles",
+          "alternative alleles"
+        ]
+      },
+      "feedback": {
+        "short": "Alleles are versions of the same gene. The locus can be the same although the base sequence differs.",
+        "steps": [
+          "Alleles are versions of the same gene. The locus can be the same although the base sequence differs."
+        ]
+      },
+      "task": {
+        "label": "WRITE YOUR ANSWER",
+        "instruction": "Give the short answer requested."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-25",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-dna-genes",
+      "topic": "DNA, chromosomes, genes and alleles",
+      "conceptId": "bio-y8-p1-family-use-complementary-pairing-to-reconstruct-a-strand",
+      "conceptFamily": "Use complementary pairing to reconstruct a strand",
+      "prompt": "A short piece of one DNA strand has the sequence A C G T T. Read the matching bases directly opposite it in the same left-to-right diagram order. Which sequence is correct?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-dna-genes.json",
+      "difficulty": 2,
+      "options": [
+        "U G C A A.",
+        "T C G A A.",
+        "T G C A A.",
+        "A C G T T."
+      ],
+      "correctOptionId": "C",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "T G C A A."
+        ]
+      },
+      "feedback": {
+        "short": "The complementary pairs are A–T and C–G. The question fixes alignment order to avoid the ambiguity of strand direction.",
+        "steps": [
+          "The complementary pairs are A–T and C–G. The question fixes alignment order to avoid the ambiguity of strand direction."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-26",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-dna-genes",
+      "topic": "DNA, chromosomes, genes and alleles",
+      "conceptId": "bio-y8-p1-family-distinguish-gene-loss-from-a-visible-change-in-whole-chromosomes",
+      "conceptFamily": "Distinguish gene loss from a visible change in whole chromosomes",
+      "prompt": "Two cells have the same chromosome number under a light microscope. A pupil concludes that they must have identical versions of every gene. What is the flaw?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-dna-genes.json",
+      "difficulty": 2,
+      "options": [
+        "DNA is found outside chromosomes in every human cell.",
+        "Chromosome number alone gives no information about DNA sequence differences at a particular gene.",
+        "Every chromosome contains exactly one gene, so the pupil counted the wrong objects.",
+        "Gene versions can differ only if a whole chromosome is missing."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Chromosome number alone gives no information about DNA sequence differences at a particular gene."
+        ]
+      },
+      "feedback": {
+        "short": "Chromosomes contain DNA and many genes. Counting chromosomes cannot show sequence or allele identity.",
+        "steps": [
+          "Chromosomes contain DNA and many genes. Counting chromosomes cannot show sequence or allele identity."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-27",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-punnett-squares",
+      "topic": "Punnett squares and probability",
+      "conceptId": "bio-y8-p1-family-infer-a-hidden-dominant-parent-s-genotype-from-a-recessive-offspring",
+      "conceptFamily": "Infer a hidden dominant parent's genotype from a recessive offspring",
+      "prompt": "Purple, P, is dominant to white, p. A purple plant is crossed with a white plant. One offspring is white. What must the purple parent’s genotype be under this one-gene model?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-punnett-squares.json",
+      "difficulty": 2,
+      "options": [
+        "Pp (heterozygous)",
+        "PP (homozygous dominant)",
+        "pp (homozygous recessive)",
+        "Its genotype cannot be determined."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Pp (heterozygous)"
+        ]
+      },
+      "feedback": {
+        "short": "The white offspring is pp. The white parent supplies p and the purple parent must supply the other p while having P for purple flowers. Cases in the genotype notation matter, so use a multiple-choice key.",
+        "steps": [
+          "The white offspring is pp. The white parent supplies p and the purple parent must supply the other p while having P for purple flowers. Cases in the genotype notation matter, so use a multiple-choice key."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-28",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-punnett-squares",
+      "topic": "Punnett squares and probability",
+      "conceptId": "bio-y8-p1-family-separate-genotype-and-phenotype-distributions",
+      "conceptFamily": "Separate genotype and phenotype distributions",
+      "prompt": "For a Pp × Pp cross with complete dominance, which statement correctly compares the expected outcomes?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-punnett-squares.json",
+      "difficulty": 2,
+      "options": [
+        "There are two possible genotypes and three possible phenotypes.",
+        "All three possible genotypes have different phenotypes.",
+        "Every offspring must have the same phenotype because the parents match.",
+        "There are three possible genotypes but only two possible phenotypes."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "There are three possible genotypes but only two possible phenotypes."
+        ]
+      },
+      "feedback": {
+        "short": "PP, Pp and pp are three genotypes. With complete dominance PP and Pp share the dominant phenotype.",
+        "steps": [
+          "PP, Pp and pp are three genotypes. With complete dominance PP and Pp share the dominant phenotype."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-29",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-punnett-squares",
+      "topic": "Punnett squares and probability",
+      "conceptId": "bio-y8-p1-family-keep-independent-offspring-probabilities-unchanged-after-previous-outcomes",
+      "conceptFamily": "Keep independent offspring probabilities unchanged after previous outcomes",
+      "prompt": "A pair of parents has a 1-in-4 chance of an offspring with a specified recessive phenotype. Their first two offspring both have it. What is the probability that their next offspring has it under the same model?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-punnett-squares.json",
+      "difficulty": 2,
+      "options": [
+        "1 in 16.",
+        "1 in 2.",
+        "3 in 4.",
+        "1 in 4."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "1 in 4."
+        ]
+      },
+      "feedback": {
+        "short": "The earlier outcomes do not change the parents’ genotypes or the independent model for the next offspring.",
+        "steps": [
+          "The earlier outcomes do not change the parents’ genotypes or the independent model for the next offspring."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-30",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-natural-selection",
+      "topic": "Natural selection and evolution",
+      "conceptId": "bio-y8-p1-family-recognise-that-environmental-change-can-reverse-a-selective-advantage",
+      "conceptFamily": "Recognise that environmental change can reverse a selective advantage",
+      "prompt": "A dark coat reduces detection by predators on dark rock. A population moves to pale rock, where pale individuals are detected less often. What can happen over generations if coat colour is inherited?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-natural-selection.json",
+      "difficulty": 2,
+      "options": [
+        "Individual dark animals deliberately change their inherited alleles to become pale.",
+        "All coat colours must become equally frequent after one generation.",
+        "The advantageous colour can change with the background, increasing the frequency of pale coats.",
+        "Dark coats must remain advantageous in every habitat."
+      ],
+      "correctOptionId": "C",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The advantageous colour can change with the background, increasing the frequency of pale coats."
+        ]
+      },
+      "feedback": {
+        "short": "The environment changes which existing inherited variants tend to survive and reproduce, altering population frequencies.",
+        "steps": [
+          "The environment changes which existing inherited variants tend to survive and reproduce, altering population frequencies."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-31",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-natural-selection",
+      "topic": "Natural selection and evolution",
+      "conceptId": "bio-y8-p1-family-demand-evidence-for-differential-reproduction",
+      "conceptFamily": "Demand evidence for differential reproduction",
+      "prompt": "After one cold winter, thick-furred animals are overrepresented among survivors. Which extra finding would most strengthen an explanation by natural selection over several generations?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-natural-selection.json",
+      "difficulty": 2,
+      "options": [
+        "The two coat types eat approximately the same amount.",
+        "Fur thickness is heritable and thick-furred survivors leave more offspring that survive.",
+        "Their fur appears thicker only while snow is on it.",
+        "The researcher used the same ruler on every observation."
+      ],
+      "correctOptionId": "B",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Fur thickness is heritable and thick-furred survivors leave more offspring that survive."
+        ]
+      },
+      "feedback": {
+        "short": "Heritable variation and different reproductive success connect survivor differences to changes in later generations.",
+        "steps": [
+          "Heritable variation and different reproductive success connect survivor differences to changes in later generations."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-32",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-natural-selection",
+      "topic": "Natural selection and evolution",
+      "conceptId": "bio-y8-p1-family-reject-need-directed-origin-of-an-inherited-trait",
+      "conceptFamily": "Reject need-directed origin of an inherited trait",
+      "prompt": "A pale beetle is camouflaged in a new sandy habitat. A pupil says most beetles produced pale offspring because they needed camouflage. Which explanation better fits natural selection?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-natural-selection.json",
+      "difficulty": 2,
+      "options": [
+        "Heritable colour variation already exists or arises without regard to need, and pale beetles can leave more offspring.",
+        "A perceived need directly instructs genes to make all offspring pale.",
+        "Camouflage gives all colour variants identical survival and reproduction.",
+        "The habitat changes the colour alleles of every adult to the same allele."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Heritable colour variation already exists or arises without regard to need, and pale beetles can leave more offspring."
+        ]
+      },
+      "feedback": {
+        "short": "Selection acts on inherited variation. Benefit can increase the frequency of an allele without causing the mutation that produced it.",
+        "steps": [
+          "Selection acts on inherited variation. Benefit can increase the frequency of an allele without causing the mutation that produced it."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-33",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-practical-conclusions",
+      "topic": "Practical methods and conclusions",
+      "conceptId": "bio-y8-p1-family-restrict-a-conclusion-to-the-range-of-the-evidence",
+      "conceptFamily": "Restrict a conclusion to the range of the evidence",
+      "prompt": "A class observes more bubbles from pondweed at 20 °C than at 10 °C, and more at 30 °C than at 20 °C. No other temperatures are tested. Which conclusion is justified?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-practical-conclusions.json",
+      "difficulty": 2,
+      "options": [
+        "The measured bubble rate rose across the three tested temperatures.",
+        "The bubble rate must rise at every temperature above 30 °C.",
+        "The enzyme optimum is exactly 30 °C.",
+        "Temperature alone describes every difference between individual plants."
+      ],
+      "correctOptionId": "A",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "The measured bubble rate rose across the three tested temperatures."
+        ]
+      },
+      "feedback": {
+        "short": "The data support a trend within the tested range. They do not locate an optimum or confirm behaviour beyond that range.",
+        "steps": [
+          "The data support a trend within the tested range. They do not locate an optimum or confirm behaviour beyond that range."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    },
+    {
+      "id": "SG-P1-BIO-Y8-34",
+      "subject": "biology",
+      "year": 8,
+      "topicId": "bio-y8-practical-conclusions",
+      "topic": "Practical methods and conclusions",
+      "conceptId": "bio-y8-p1-family-choose-a-direct-technique-to-reduce-proxy-measurement-error",
+      "conceptFamily": "Choose a direct technique to reduce proxy measurement error",
+      "prompt": "Two groups compare photosynthesis by counting bubbles, but bubble sizes vary noticeably. What measurement would best reduce the resulting uncertainty about how much gas was produced?",
+      "format": "mc_single",
+      "status": "preview",
+      "preview": true,
+      "formal": false,
+      "dailyEligible": false,
+      "approvalStatus": "pending-parent-review",
+      "curriculumEvidence": "content/topics/bio-y8-practical-conclusions.json",
+      "difficulty": 2,
+      "options": [
+        "Measure the colour of the bubbles under a new lamp.",
+        "Count each visibly large bubble twice.",
+        "Start timing each treatment for a different duration.",
+        "Collect and measure the volume of gas in a fixed time."
+      ],
+      "correctOptionId": "D",
+      "answer": {
+        "mode": "choice",
+        "accepted": [
+          "Collect and measure the volume of gas in a fixed time."
+        ]
+      },
+      "feedback": {
+        "short": "A gas volume over a fixed time responds to how much gas was produced, whereas counts assume a consistent volume per bubble.",
+        "steps": [
+          "A gas volume over a fixed time responds to how much gas was produced, whereas counts assume a consistent volume per bubble."
+        ]
+      },
+      "task": {
+        "label": "CHOOSE THE ANSWER",
+        "instruction": "Choose the one correct option."
+      }
+    }
+  ]
+}

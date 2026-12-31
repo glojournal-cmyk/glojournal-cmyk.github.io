@@ -1,7 +1,7 @@
 name: Complete Scholar Progress Backup QA
 on:
   push:
-    branches: [qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-p0-storage-20261231]
+    branches: [qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-p0-storage-20261231]
     paths: ['tests/stage3-index.test.mjs', 'assets/index-BLVOhKhN.js', 'assets/backup-vault-20261011.js', 'assets/primary-progress-compact-20261226.js', 'tests/restore-atomic-20261231.mjs']
   pull_request:
     paths:

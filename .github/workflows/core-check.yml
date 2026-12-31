@@ -1,7 +1,7 @@
 name: Core release integrity and interactions
 on:
   push:
-    branches: [qa/a151-core-reliability-20261231]
+    branches: [qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231]
   workflow_dispatch:
     inputs:
       deployed:
@@ -32,7 +32,7 @@ jobs:
       - name: Pin the previously approved runtime for update and rollback tests
         uses: actions/checkout@v4
         with:
-          ref: ffba1349292a4b38679b17e438260a734825c1e7
+          ref: ad6ac607c1f2cfdab01e241ed433423c69dd1d65
           path: rollback-site
           persist-credentials: false
       - name: Cold, interrupted, mixed, peer, keyboard, touch and restore

@@ -1,10 +1,10 @@
-import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a151202612310001';
-import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a151202612310001';
+import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a153202612310001';
+import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a153202612310001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
-import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a151202612310001';
+import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a153202612310001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';
-import {loadReviewedScienceDailyQuestions} from './science-standard-b-runtime-20261206.js?runtime=a151202612310001';
-import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a151202612310001';
+import {loadReviewedScienceDailyQuestions} from './science-standard-b-runtime-20261206.js?runtime=a153202612310001';
+import {historyForDay} from './formal-history-date-index-20261228.js?runtime=a153202612310001';
 import {MASTERY_DAILY_SUPPLEMENT} from './daily-mastery-published-supply-20261230.js';
 import {holds} from './academic-review-holds.js';
 
@@ -128,12 +128,11 @@ export async function loadMixedDailyQuestions(slots,subject,year,readTopic,quest
     allowed.set(slot.questionId,slot.conceptId);
     byTopic.set(slot.topicId,allowed);
   }
-  const results=[];
-  for(const [topicId,allowed] of byTopic){
+  async function loadTopic([topicId,allowed]){
     if(isPhysicsWorkbookTopic(topicId)){
-      results.push(...await loadPhysicsWorkbookDaily(topicId,allowed));
-      continue;
+      return loadPhysicsWorkbookDaily(topicId,allowed);
     }
+    const results=[];
     const release=RELEASED_SCIENCE_STANDARD_B.find(entry=>entry.topicId===topicId&&entry.subject===subject&&entry.year===year);
     const releasedIds=new Set(release?.concepts.flatMap(g=>g.ids)||[]);
     const released=new Map([...allowed].filter(([id])=>releasedIds.has(id)));
@@ -144,7 +143,7 @@ export async function loadMixedDailyQuestions(slots,subject,year,readTopic,quest
         _eligibilityConceptId:released.get(q.id)})));
       for(const id of released.keys())allowed.delete(id);
     }
-    if(!allowed.size)continue;
+    if(!allowed.size)return results;
     const data=await readTopic(topicId);
     if(data?.topicId!==topicId||data.subject!==subject||Number(data.year)!==Number(year))
       throw Error('Daily question bank scope changed.');
@@ -159,6 +158,14 @@ export async function loadMixedDailyQuestions(slots,subject,year,readTopic,quest
     }
     if(verified.size!==allowed.size)throw Error('A reviewed Daily question is unavailable.');
     results.push(...verified.values());
+    return results;
+  }
+  const results=[],topics=[...byTopic];
+  // Preserve assignment order and reject the full load on a bad pin. Cap
+  // concurrency when a mixed card spans much of the reviewed curriculum.
+  for(let start=0;start<topics.length;start+=4){
+    const batch=await Promise.all(topics.slice(start,start+4).map(loadTopic));
+    for(const rows of batch)results.push(...rows);
   }
   return results;
 }

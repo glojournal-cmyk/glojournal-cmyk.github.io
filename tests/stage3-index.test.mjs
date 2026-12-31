@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {fixture} from './continuity-fixture.mjs'
-import {historyForTask,historyForDay,recoveryHistory,appendIndexed} from '../assets/formal-history-date-index-20261228.js?runtime=a151202612310001'
-import {mergeMarkedEvidence} from '../assets/durable-study-evidence-20261018.js?runtime=a151202612310001'
-import {mergeProtectedIntoHistory,combineProtectedFirstAnswers} from '../assets/recovery-first-answer-backup-20261206.js?runtime=a151202612310001'
+import {historyForTask,historyForDay,recoveryHistory,appendIndexed} from '../assets/formal-history-date-index-20261228.js?runtime=a153202612310001'
+import {mergeMarkedEvidence} from '../assets/durable-study-evidence-20261018.js?runtime=a153202612310001'
+import {mergeProtectedIntoHistory,combineProtectedFirstAnswers} from '../assets/recovery-first-answer-backup-20261206.js?runtime=a153202612310001'
 const d='2026-12-31',tomorrow='2027-01-01',task='y8-standard-b'
 const mark=(i,day=d)=>({questionId:'q'+i,slotId:'q'+i,day,at:day+'T12:00:00Z',subject:'biology',formal:true,correct:i%2===0,dailyTaskId:task,attemptId:'v3-daily-slot:'+day+':'+task+':q'+i})
 const recovery={...mark(7,tomorrow),recoveryFor:d,attemptId:'v3-pinned-recovery:'+d+':'+task+':q7'}

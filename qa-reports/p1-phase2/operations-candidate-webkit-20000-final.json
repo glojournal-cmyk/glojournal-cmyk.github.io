@@ -1,0 +1,301 @@
+[
+  {
+    "count": 20000,
+    "measurements": [
+      {
+        "name": "home:cold",
+        "ms": 4551.3,
+        "value": {
+          "history": 20000,
+          "quotas": [
+            [
+              "french-vocab",
+              30
+            ],
+            [
+              "latin-vocab",
+              30
+            ],
+            [
+              "languages-standard",
+              10
+            ],
+            [
+              "y8-standard-a",
+              10
+            ],
+            [
+              "y8-standard-b",
+              10
+            ],
+            [
+              "y8-mastery-a",
+              20
+            ],
+            [
+              "y8-mastery-b",
+              20
+            ],
+            [
+              "weakness-review",
+              10
+            ],
+            [
+              "due-review",
+              10
+            ],
+            [
+              "year9-light",
+              15
+            ],
+            [
+              "maths-daily",
+              10
+            ]
+          ],
+          "grammar": 10
+        },
+        "requestCount": 200,
+        "bytes": 4432057,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 576,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "biology:first",
+        "ms": 1426.6,
+        "value": "Biology · Practise",
+        "requestCount": 77,
+        "bytes": 1116923,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 450,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "biology:warm",
+        "ms": 1083.6,
+        "value": "Biology · Practise",
+        "requestCount": 6,
+        "bytes": 728144,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "physics:first",
+        "ms": 750.3,
+        "value": "Physics · Practise",
+        "requestCount": 5,
+        "bytes": 102165,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 507,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "physics:warm",
+        "ms": 796.2,
+        "value": "Physics · Practise",
+        "requestCount": 5,
+        "bytes": 102165,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 489,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "french:first",
+        "ms": 1285.3,
+        "value": "fr-y8-src-fr-19-1110-la-technologie",
+        "requestCount": 4,
+        "bytes": 63606,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 232,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "french:response",
+        "feedbackMs": 711.3,
+        "tapMs": 168.9,
+        "continueMs": 191.1,
+        "nextId": "daily-french-y9-bonsoir-from-english"
+      },
+      {
+        "name": "french:warm",
+        "ms": 1559.2,
+        "value": "daily-french-y9-bonsoir-from-english",
+        "requestCount": 4,
+        "bytes": 63606,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 232,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "latin:first",
+        "ms": 1262.7,
+        "value": "daily-latin-y9-domina-to-english",
+        "requestCount": 4,
+        "bytes": 60959,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 233,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "latin:response",
+        "feedbackMs": 501.4,
+        "tapMs": 96.2,
+        "continueMs": 188.6,
+        "nextId": "daily-latin-booklet-y8-moneo-to-english"
+      },
+      {
+        "name": "latin:warm",
+        "ms": 1096.1,
+        "value": "daily-latin-booklet-y8-moneo-to-english",
+        "requestCount": 4,
+        "bytes": 60959,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 233,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "maths:first",
+        "ms": 299.3,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+        "requestCount": 8,
+        "bytes": 122112,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 201,
+        "answers": 6,
+        "articleCreations": 10,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "maths:response",
+        "feedbackMs": 156.3,
+        "tapMs": 53,
+        "continueMs": 80.2,
+        "nextId": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129"
+      },
+      {
+        "name": "maths:warm",
+        "ms": 283.2,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129",
+        "requestCount": 2,
+        "bytes": 63808,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 238,
+        "answers": 6,
+        "articleCreations": 10,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "maths:offline-response",
+        "feedbackMs": 172.8,
+        "tapMs": 66.5,
+        "continueMs": 67.7,
+        "nextId": "LUX-MATH-Y9-INDICES-029-G7REASON-20261129",
+        "networkBlocked": true
+      }
+    ],
+    "errors": [],
+    "pageErrors": [
+      "/127.0.0.1:49385/content/note-updates-20261003.json?v=20261010-chem-marking1 due to access control checks."
+    ],
+    "fixture": {
+      "logicalBytes": 5429680,
+      "physicalCharacters": 417445
+    }
+  }
+]

@@ -1,7 +1,7 @@
 name: Recovery touch retarget regression
 on:
   push:
-    branches: [qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, fix/recovery-touch-submit-20261212]
+    branches: [qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, fix/recovery-touch-submit-20261212]
   pull_request:
     paths: ['assets/daily-v3-pinned-recovery-view-20261206.js', '.github/workflows/recovery-touch-retarget-qa.yml']
 permissions:
