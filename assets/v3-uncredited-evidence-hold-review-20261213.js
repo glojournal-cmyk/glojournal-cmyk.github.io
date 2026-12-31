@@ -1,7 +1,7 @@
 // Optional answer-reveal review, deliberately NOT a Recovery or Daily session.
 // No store, journal, storage, award or answer submission is used here.
-import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a141202612300001';
-import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a141202612300001';
+import {approvedPracticeRecoveryTopics} from './daily-v3-practice-recovery-plan-20261206.js?runtime=a143202612310001';
+import {renderableVocabRecoveryQuestion} from './daily-v3-vocab-recovery-ledger-20261206.js?runtime=a143202612310001';
 const quick='fr-y8-s01-quick-rules';
 const isText=q=>typeof q?.prompt==='string'&&q.prompt.trim()&&Array.isArray(q.answer?.accepted)&&q.answer.accepted.every(x=>typeof x==='string'&&x.trim());
 const card=q=>({id:q.id,prompt:q.prompt,answers:[...q.answer.accepted],options:Array.isArray(q.options)?[...q.options]:[],explanation:typeof q.feedback?.short==='string'?q.feedback.short:''});

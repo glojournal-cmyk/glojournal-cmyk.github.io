@@ -1,7 +1,7 @@
 name: Daily tasks and progress reliability
 on:
   push:
-    branches: [qa/a143-p0-verified-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a143-runtime-20261231, main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/progress-preflight-20261007.js'
