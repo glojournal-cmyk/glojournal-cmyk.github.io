@@ -3,8 +3,14 @@
 const {chromium,webkit} = require('playwright');
 const http=require('node:http'), fs=require('node:fs'), path=require('node:path');
 const assert=require('node:assert/strict');
-assert.equal(process.argv[2],'baseline','Use baseline against the exact a157 checkout.');
-const root=process.cwd();
+const candidate=process.argv[2]==='repair',reverse=process.argv.includes('--reverse');
+if(candidate)assert.ok(process.argv.includes('--players'),'Repair mode checks the real players');
+assert.ok(candidate||process.argv[2]==='baseline');
+const root=path.resolve(process.env.SITE||'.');
+if(candidate)assert.equal(root,process.cwd(),'Use a complete candidate checkout for differential legacy resource routing');
+const runtime=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/runtime=(a\d{15})/)[1];
+const {execFileSync}=require('node:child_process');
+const base='4262c8713fe6d4fd253501912c197bfb0d1c5cc8';
 const player=process.argv.includes('--players');
 async function run(engine) {
   let signal, pending;
@@ -34,9 +40,20 @@ async function run(engine) {
     await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
     const maths=await ctx.newPage(), vocab=await ctx.newPage();
     for(const page of [maths,vocab])await page.clock.setFixedTime(new Date('2026-12-31T12:00:00Z'));
+    if(candidate){
+      const files=new Set(execFileSync('git',['diff','--name-only',base,'--']).toString().trim().split(/\r?\n/));
+      await vocab.route('**/*',async route=>{
+        const url=new URL(route.request().url());
+        let file=url.pathname.slice(1);
+        if(!file||fs.statSync(path.join(root,file),{throwIfNoEntry:false})?.isDirectory())file=path.posix.join(file,'index.html');
+        if(url.origin!==origin||!files.has(file))return route.fallback();
+        return route.fulfill({body:execFileSync('git',['show',base+':'+file],{maxBuffer:8*1024*1024}),
+          contentType:file.endsWith('.html')?'text/html':'text/javascript'});
+      });
+    }
     const load=async p=>{
       await p.goto(origin);
-      await p.evaluate(async()=>{window.j=await import('/assets/durable-study-evidence-20261018.js?runtime=a157202612310001')});
+      await p.evaluate(async rt=>{window.j=await import('/assets/durable-study-evidence-20261018.js?runtime='+rt)},p===vocab?'a157202612310001':runtime);
     };
     if(player){
       await vocab.goto(origin+'/');
@@ -45,17 +62,17 @@ async function run(engine) {
       await maths.goto(origin+'/study/maths/higher-practice/?daily=1');
       await maths.locator('#questions article [data-choice]').first().waitFor();
     }else await Promise.all([load(maths),load(vocab)]);
-    await vocab.evaluate(()=>{
+    await (reverse?maths:vocab).evaluate(reverse=>{
       const save=Storage.prototype.setItem;
       Storage.prototype.setItem=function(key,value){
-        if(this===localStorage&&key==='lux-marked-answer-fallback-v1'){
+        if(this===localStorage&&(reverse?key.startsWith('lux-first-answer-v2:'):key==='lux-marked-answer-fallback-v1')){
           Storage.prototype.setItem=save;
           const gate=new XMLHttpRequest();gate.open('GET','/hold',false);gate.send();
           if(gate.status!==200)throw Error('Could not schedule the second page');
         }
         return save.call(this,key,value);
       };
-    });
+    },reverse);
     const answerVocabulary=async()=>{
       const card=vocab.locator('.lux-practice-view [data-question-id]').first();
       const id=await card.getAttribute('data-question-id');
@@ -69,25 +86,40 @@ async function run(engine) {
       await card.locator('[data-lux-quiz-next]').waitFor();
       return true;
     };
-    const held=player?answerVocabulary():vocab.evaluate(()=>j.saveMarkedAnswer({attemptId:'qa-vocab',at:'2026-12-31T12:00:00Z',day:'2026-12-31',
+    const held=player?(reverse?null:answerVocabulary()):vocab.evaluate(()=>j.saveMarkedAnswer({attemptId:'qa-vocab',at:'2026-12-31T12:00:00Z',day:'2026-12-31',
         subject:'latin',dailyVocab:'latin',year:8,questionId:'qa-word',correct:true,formal:true}));
     // Propagate a failed or unexpectedly early submission instead of hanging.
-    await Promise.race([waiting,held.then(()=>{throw Error('Vocabulary writer missed barrier')})]);
+    if(!reverse)await Promise.race([waiting,held.then(()=>{throw Error('Vocabulary writer missed barrier')})]);
     if(player){
       const card=maths.locator('#questions article').first();
       const correct=await card.getAttribute('data-correct'), id=await card.getAttribute('data-question');
       const wrong=[...'ABCDEF'].find(x=>x!==correct);
-      await card.locator('[data-choice="'+wrong+'"]').click();
-      await maths.locator('#next').waitFor({state:'visible'});
+      const clicked=card.locator('[data-choice="'+wrong+'"]').click();
+      if(reverse){
+        await Promise.race([waiting,clicked.then(()=>waiting),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('Maths did not reach its independent receipt write')),15000);t.unref()})]);
+        await answerVocabulary();
+        if(pending.writableEnded)throw Error('Scheduling barrier expired');
+        pending.writeHead(200).end('resume');
+      }
+      await clicked;await maths.locator('#next').waitFor({state:'visible'});
       const status=await maths.locator('#progress').innerText();
       assert.match(status,/Answer saved/);
-      const rows=()=>maths.evaluate(async id=>(await (await import('/assets/durable-study-evidence-20261018.js?runtime=a157202612310001')).readProtectedFirstAnswers()).filter(r=>r.questionId===id).map(r=>r.selectedOptionId),id);
+      const rows=()=>maths.evaluate(async ([id,rt])=>(await (await import('/assets/durable-study-evidence-20261018.js?runtime='+rt)).readProtectedFirstAnswers()).filter(r=>r.questionId===id).map(r=>r.selectedOptionId),[id,runtime]);
       const before=await rows();
-      if(pending.writableEnded)throw Error('Scheduling barrier expired');
-      pending.writeHead(200).end('resume');
-      await held;
+      if(!reverse){
+       if(pending.writableEnded)throw Error('Scheduling barrier expired');
+       pending.writeHead(200).end('resume');await held;
+      }
       await maths.reload();const after=await rows();
       const retry=maths.getByRole('button',{name:'Retry saving the same answer'});
+      if(candidate){
+       assert.deepEqual(before,[wrong]);assert.deepEqual(after,[wrong]);
+       await maths.locator('#questions article [data-choice]').first().waitFor();
+       assert.notEqual(await maths.locator('#questions article').first().getAttribute('data-question'),id);
+       assert.equal(await retry.isVisible(),false);
+       console.log(engine.name(),reverse?'Maths paused, Latin saved':'Latin paused, Maths saved','reopened next question; original mark intact');
+       return;
+      }
       await retry.waitFor();
       await retry.click();await maths.locator('#next').waitFor({state:'visible'});
       const recovered=await rows();
