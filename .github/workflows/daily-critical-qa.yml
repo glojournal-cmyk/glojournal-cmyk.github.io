@@ -2,7 +2,7 @@ name: Daily critical regression
 on:
   pull_request:
   push:
-    branches: [qa/a143-first-integrity-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a143-p0-verified-20261231, main, qa/a141-ci-final-20261230]
   workflow_dispatch:
 permissions:
   contents: read

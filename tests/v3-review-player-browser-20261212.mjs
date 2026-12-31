@@ -36,9 +36,9 @@ try{
   let page=await context.newPage();
   const setup=async(p,date,minute=0)=>p.clock.setFixedTime(new Date(Date.parse(date+'T12:00:00Z')+minute*60000));
   const ready=async p=>p.waitForFunction(()=>window.__luxAppReady===true&&window.__luxStore?.persist?.hasHydrated?.()!==false,{},{timeout:60000});
-  const stat=()=>page.evaluate(({day,taskId})=>{const s=window.__luxStore.getState();return {task:s.dailyLog?.[day]?.tasks?.find(t=>t.id===taskId),xp:s.xp,mp:s.mp,daily:s.daily.map(t=>[t.id,t.progress,t.done]),marks:s.formalAttemptLog.filter(e=>e.dailyTaskId===taskId&&(e.day===day&&!e.recoveryFor||e.recoveryFor===day))}},{day,taskId});
+  const stat=()=>page.evaluate(({day,taskId})=>{const s=window.__luxStore.getState();return {task:s.dailyLog?.[day]?.tasks?.find(t=>t.id===taskId),xp:s.xp,mp:JSON.parse(localStorage.getItem("lux-pet-companion-v1")||"{}").masteryPoints??0,daily:s.daily.map(t=>[t.id,t.progress,t.done]),marks:s.formalAttemptLog.filter(e=>e.dailyTaskId===taskId&&(e.day===day&&!e.recoveryFor||e.recoveryFor===day))}},{day,taskId});
   const answer=async(date,i)=>{
-   const item=page.locator('.lux-practice-view [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
+   const item=page.locator(date===next?'.pinned-recovery-readable [data-slot-id]':'.lux-practice-view [data-slot-id]').first();await item.waitFor({state:'visible',timeout:30000});
    const q=await item.getAttribute('data-question-id'),slot=await item.getAttribute('data-slot-id'),a=answers.get(q);
    assert.ok(a,'Actual bank answer missing '+q);
    await setup(page,date,i+1);
@@ -76,12 +76,13 @@ try{
    const link=card.getByRole('link',{name:/^Continue .+ Recovery/});await link.waitFor({state:'visible',timeout:30000});
    const href=await link.getAttribute('href');await page.goto(new URL(href,origin).href,{waitUntil:'networkidle'});
    const before=(await stat()).daily;
-   for(let i=0;i<9;i++){await answer(next,i);await page.getByRole('button',{name:i===8?'View result':'Continue',exact:true}).tap()}
+   const recoverySlots=new Set();for(let i=0;i<4;i++){recoverySlots.add(await answer(next,i));await page.getByRole('button',{name:i===3?'View result':'Continue',exact:true}).tap()}
+   assert.equal(recoverySlots.size,4);
    await page.getByText('Recovery completed · credited to '+day,{exact:true}).waitFor();
    await page.close();page=await context.newPage();await setup(page,next,20);await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
-   const final=await stat();assert.equal(final.task.progress,10);assert.equal(final.task.done,true);assert.equal(final.task.v3RecoveryOriginalCorrect,6);assert.equal(final.task.v3RecoveryExtraSubmitted,5);
+   const final=await stat();assert.equal(final.task.progress,10);assert.equal(final.task.done,true);assert.equal(final.task.v3RecoveryOriginalCorrect,6);assert.equal(final.task.v3RecoveryExtraSubmitted,0);
    assert.deepEqual(final.daily,before);assert.equal(final.xp,initial.xp);assert.equal(final.mp,initial.mp);
-   console.log('REVIEW_UI_RECOVERY_PASS',engine.name(),JSON.stringify({original:6,recovered:4,extras:5,reopened:true}));
+   console.log('REVIEW_UI_RECOVERY_PASS',engine.name(),JSON.stringify({original:6,recovered:4,extras:0,reopened:true}));
   }catch(err){console.error('REVIEW_BROWSER_FAIL',engine.name(),page.url(),(await page.locator('body').innerText().catch(()=>'' )).slice(0,6000));throw err}
   finally{await context.close();await browser.close()}
  }
@@ -111,7 +112,7 @@ try{
    assert.equal(result.daily.reduce((n,t)=>n+t.target,0),175);
    for(const id of ['due-review','weakness-review']){
     const task=result.daily.find(t=>t.id===id),saved=result.saved.find(t=>t.id===id);
-    if(task.approvedReviewSlotVersion!==1){
+    if(task.eligibilityVersion!==1){
      const diagnostic=await page.evaluate(async({day,id})=>{
       const {prepareReviewSlotCandidate}=await import('/assets/v3-review-practice-slot-candidate-20261212.js');
       const {V3_ACADEMIC_WHITELIST}=await import('/assets/daily-v3-approved-content-20261122.js');
@@ -124,14 +125,21 @@ try{
      },{day,id});
      console.error('REVIEW_HOME_DIAGNOSTIC',engine.name(),id,JSON.stringify(diagnostic));
     }
-    assert.equal(task.approvedReviewSlotVersion,1,'Actual Home did not issue '+id+' '+JSON.stringify(task));
+    assert.equal(task.eligibilityVersion,1,'Actual Home did not issue '+id+' '+JSON.stringify(task));
     assert.equal(task.progress,0);assert.equal(task.target,10);assert.equal(task.assignedYear,9);
-    assert.deepEqual(saved.approvedSlots,task.approvedSlots);
+    assert.deepEqual(saved.mixedDailySections,task.mixedDailySections);
+    assert.equal(task.mixedDailySections.length,1);
+    const part=task.mixedDailySections[0];
+    assert.equal(part.subject,task.assignedSubject);
+    assert.equal(part.year,9);
+    assert.equal(part.target,10);
+    assert.equal(part.slots.length,10);
+    assert.equal(new Set(part.slots.map(slot=>slot.slotId)).size,10);
     assert.equal(saved.href,task.href);
     await page.goto(origin+task.href,{waitUntil:'networkidle'});
     const first=page.locator('.lux-practice-view [data-slot-id]').first();
     await first.waitFor({state:'visible',timeout:30000});
-    assert.equal(await first.getAttribute('data-slot-id'),task.approvedSlots[0].slotId);
+    assert.equal(await first.getAttribute('data-slot-id'),part.slots[0].slotId);
     console.log('REVIEW_HOME_PASS',engine.name(),JSON.stringify({id,topic:task.assignedTopic,target:task.target,generatedByHome:true}));
    }
   }finally{await context.close();await browser.close()}

@@ -21,7 +21,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const date='2026-12-07',today='2026-12-08';
 const snapshot=page=>page.evaluate(date=>{
  const s=window.__luxStore.getState();
- return {row:s.dailyLog?.[date]||null,today:s.today,daily:s.daily.map(t=>[t.id,t.target,t.progress,!!t.done,t.assignedTopic,t.href]),xp:s.xp,mp:s.mp,attempts:(s.formalAttemptLog||[]).length};
+ return {row:s.dailyLog?.[date]||null,today:s.today,daily:s.daily.map(t=>[t.id,t.target,t.progress,!!t.done,t.assignedTopic,t.href]),xp:s.xp,mp:JSON.parse(localStorage.getItem("lux-pet-companion-v1")||"{}").masteryPoints??0,attempts:(s.formalAttemptLog||[]).length};
 },date);
 async function ready(page){
  await page.waitForFunction(today=>{
@@ -97,15 +97,15 @@ try{
      await start.tap();
      if(vocab||maths){
       await page.waitForURL(url=>url.searchParams.get('v3recovery')==='1',{timeout:30000});
-      const first=maths?page.locator('#questions article:visible'):page.locator('.lux-practice-view [data-question-id]');
+      const first=maths?page.locator('#questions article:visible'):page.locator('.pinned-recovery-readable [data-question-id]');
       await first.first().waitFor({state:'visible',timeout:30000});
       const plan=await page.evaluate(({date,id,maths})=>{
        const key=maths?'lux-v3-maths-recovery-plans-v1':'lux-v3-vocab-recovery-plans-v1';
        return JSON.parse(localStorage.getItem(key)||'{}')[maths?date:date+'|'+id.slice(0,-6)];
       },{date,id:task.id,maths});
       assert.ok(plan,'saved allocation required');
-      if(maths){assert.equal(plan.extra.length,5);allocated=task.target+plan.extra.length;assert.equal(await first.locator('[data-choice]').count(),6)}
-      else{assert.equal(plan.items.filter(q=>q.purpose==='missing-credit').length,30);assert.equal(plan.items.filter(q=>q.purpose==='extra-practice').length,5);allocated=plan.items.length;}
+      if(maths){assert.equal(plan.extra.length,0);allocated=task.target+plan.extra.length;assert.equal(await first.locator('[data-choice]').count(),6)}
+      else{assert.equal(plan.items.filter(q=>q.purpose==='missing-credit').length,30);assert.equal(plan.items.filter(q=>q.purpose==='extra-practice').length,0);allocated=plan.items.length;}
       sections=1;
      }else{
       const links=item.getByRole('link',{name:/^Continue .+ Recovery/});
@@ -120,17 +120,17 @@ try{
       assert.ok(plan?.allocation?.items,'saved allocation required');
       const items=plan.allocation.items;
       assert.equal(items.filter(q=>q.purpose==='missing-credit').length,task.target);
-      assert.equal(items.filter(q=>q.purpose==='extra-practice').length,5);
+      assert.equal(items.filter(q=>q.purpose==='extra-practice').length,0);
       allocated=items.length;
       assert.equal(hrefs.length,task.id==='languages-standard'?2:1);
       for(const href of hrefs){
        const url=new URL(href,origin);assert.equal(url.searchParams.get('recover'),date);
        await page.goto(url.href,{waitUntil:'networkidle'});
-       await page.locator('.lux-practice-view [data-question-id]').first().waitFor({state:'visible',timeout:30000});
+       await page.locator('.pinned-recovery-readable [data-question-id]').first().waitFor({state:'visible',timeout:30000});
        sections++;
       }
      }
-     assert.equal(allocated,task.target+5);
+     assert.equal(allocated,task.target);
      outcomes.push({id:task.id,topic:task.assignedTopic,allocated,sections,passed:true});
     }catch(error){
      outcomes.push({id:task.id,topic:task.assignedTopic,passed:false,error:String(error.message).slice(0,1200),body:(await page.locator('body').innerText().catch(()=> '')).slice(-4500)});
@@ -163,7 +163,7 @@ try{
      // Do not interrupt that live navigation with a second goto (WebKit).
      if(!(vocab||maths))await page.goto(route,{waitUntil:'networkidle'});
      const subject=new URL(route).pathname.split('/')[2];
-     const card=()=>maths?page.locator('#questions article:visible'):page.locator('.lux-practice-view [data-question-id]');
+     const card=()=>maths?page.locator('#questions article:visible'):page.locator('.pinned-recovery-readable [data-question-id]');
      await card().first().waitFor({state:'visible',timeout:45000});
      const fixture=await page.evaluate(async({date,task,subject,vocab,maths})=>{
       if(maths){
@@ -209,16 +209,16 @@ try{
       if(submitted===3){
        await page.close();page=await context.newPage();await setup(page);await page.goto(route,{waitUntil:'networkidle'});
       }else{
-       await page.getByRole('button',{name:maths?'Continue':submitted===task.target+5?'View result':'Continue',exact:true}).tap();
+       await page.getByRole('button',{name:maths?'Continue':submitted===task.target?'View result':'Continue',exact:true}).tap();
       }
      }
     }
-    assert.equal(submitted,task.target+5);
+    assert.equal(submitted,task.target);
     await page.getByText('Recovery completed · credited to '+date,{exact:true}).waitFor({state:'visible',timeout:30000});
     await page.goto(origin+'/',{waitUntil:'networkidle'});await ready(page);
     await page.waitForFunction(({date,id})=>window.__luxStore.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===id)?.v3RecoveryCompleted===true,{date,id:task.id},{timeout:30000});
     const current=await snapshot(page),finished=current.row.tasks.find(t=>t.id===task.id);
-    assert.equal(finished.progress,task.target);assert.equal(finished.done,true);assert.equal(finished.v3RecoveryExtraSubmitted,5);
+    assert.equal(finished.progress,task.target);assert.equal(finished.done,true);assert.equal(finished.v3RecoveryExtraSubmitted,0);
     assert.deepEqual(current.daily,baseline.daily);assert.equal(current.xp,baseline.xp);assert.equal(current.mp,baseline.mp);
     completed.push({id:task.id,submitted,credited:finished.progress});
     console.log('UNOPENED_V3_TASK_COMPLETED '+JSON.stringify({engine:engine.name(),id:task.id,submitted,credited:finished.progress}));
@@ -228,9 +228,9 @@ try{
    const final=await snapshot(page);
    assert.equal(final.row.done,11);assert.equal(final.row.total,11);assert.equal(final.row.recoveryFallback,true);
    assert.equal(final.row.tasks.reduce((n,t)=>n+t.progress,0),175);
-   assert.equal(completed.reduce((n,t)=>n+t.submitted,0),230);
+   assert.equal(completed.reduce((n,t)=>n+t.submitted,0),175);
    assert.deepEqual(final.daily,baseline.daily);assert.equal(final.xp,baseline.xp);assert.equal(final.mp,baseline.mp);
-   console.log('UNOPENED_V3_FULL_COMPLETION_PASS '+JSON.stringify({engine:engine.name(),completed,submitted:230,credited:175,reopened:true}));
+   console.log('UNOPENED_V3_FULL_COMPLETION_PASS '+JSON.stringify({engine:engine.name(),completed,submitted:175,credited:175,reopened:true}));
    // Separate historical date, isolated browser only: simulate two stale
    // callers merging conflicting snapshots into the same IDB row.
    const race=await page.evaluate(async row=>{
@@ -245,7 +245,7 @@ try{
    },row);
    assert.deepEqual(race.final,race.original,'a stale replacement cannot overwrite an original restored by another writer');
    console.log('UNOPENED_V3_VAULT_RACE_PASS '+engine.name());
-   assert.equal(outcomes.filter(t=>t.passed).length,11,'all eleven replacement tasks must have playable approved allocation plus five extras');
+   assert.equal(outcomes.filter(t=>t.passed).length,11,'all eleven replacement tasks must have playable approved allocation without extra practice');
 
   }catch(error){
    console.error('UNOPENED_V3_UI_FAIL '+JSON.stringify({engine:engine.name(),url:page.url(),body:(await page.locator('body').innerText().catch(()=> '')).slice(0,7000),errors,snapshot:await snapshot(page).catch(()=>null)}));

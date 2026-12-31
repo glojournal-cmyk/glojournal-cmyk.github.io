@@ -13,7 +13,7 @@ on:
       - 'tests/higher-maths-revised-browser-20261129.mjs'
       - '.github/workflows/higher-maths-daily-credit.yml'
   push:
-    branches: [qa/a143-first-integrity-20261231, main, qa/a141-ci-final-20261230, qa/higher-maths-daily-credit, qa/a143-recovery-retry-20261231]
+    branches: [qa/a143-p0-verified-20261231, main, qa/a141-ci-final-20261230, qa/higher-maths-daily-credit, qa/a143-recovery-retry-20261231]
     paths:
       - 'assets/math-study/higher-daily-20261125.js'
       - 'assets/durable-study-evidence-20261018.js'

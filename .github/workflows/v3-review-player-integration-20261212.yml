@@ -1,7 +1,7 @@
 name: Review fixed slot player integration
 on:
   push:
-    branches: [qa/a143-first-integrity-20261231]
+    branches: [qa/a143-p0-verified-20261231]
   pull_request:
     paths:
       - 'assets/v3-review-practice-slot-candidate-20261212.js'

@@ -1,7 +1,7 @@
 name: Recovery touch retarget regression
 on:
   push:
-    branches: [qa/a143-first-integrity-20261231, fix/recovery-touch-submit-20261212]
+    branches: [qa/a143-p0-verified-20261231, fix/recovery-touch-submit-20261212]
   pull_request:
     paths: ['assets/daily-v3-pinned-recovery-view-20261206.js', '.github/workflows/recovery-touch-retarget-qa.yml']
 permissions:
@@ -30,7 +30,7 @@ jobs:
           await context.addInitScript(()=>{
            document.addEventListener('click',e=>{
             const button=e.target.closest?.('button');
-            if(button?.type==='submit'&&button.closest('.lux-practice-view')){
+            if(button?.type==='submit'&&button.closest('.lux-practice-view,.pinned-recovery-readable')){
              e.preventDefault();e.stopImmediatePropagation();
             }
            },true);
