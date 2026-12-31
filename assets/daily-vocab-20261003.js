@@ -172,8 +172,9 @@ export function selectDailyVocabulary({subject, items = [], year9Items = [], day
       for(const question of variants)choices.push({question,concept});
       candidates.set(id,choices);
     }
+    const order=new Map(Array.from(candidates.keys(),id=>[id,hash(`${seed}:word:${id}`)]));
     return [...candidates].sort(([a],[b])=>Number(vocabularyMarks.get(b)===false)-Number(vocabularyMarks.get(a)===false)||
-      hash(`${seed}:word:${a}`)-hash(`${seed}:word:${b}`)||a.localeCompare(b))
+      order.get(a)-order.get(b)||a.localeCompare(b))
       .slice(0,size).map(([id,choices],index)=>{
         const canonical=choices.filter(({question})=>question._bookletCanonical);
         const pool=canonical.length?canonical:choices;

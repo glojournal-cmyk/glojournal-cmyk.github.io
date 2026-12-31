@@ -1,5 +1,5 @@
-import {markPhysicsWorkbook,validPhysicsResponse} from './physics-stage9c.js';
-import {readVocabularyBanks} from './vocabulary-bank-read.js';
+import {markPhysicsWorkbook,validPhysicsResponse} from './physics-stage9c.js?runtime=a143202612310001';
+import {readVocabularyRows} from './vocabulary-rows-20261231.js';
 import {publishProgress} from './recovery-core.js?runtime=a143202612310001';
 import {dailyLockedTopicTitle} from './daily-locked-topic-title-20261206.js?v=20261206a';
 import {dailyAcademicReservations,dailyQuestionReserved,dailyVocabReservations} from './recovery-cross-plan-reservations-20261206.js?runtime=a143202612310001';
@@ -194,8 +194,8 @@ const scienceBankScope=JSON.stringify([scienceAssignmentKey,R,e,N,E,O,pinnedTopi
     let learning={};
     if(!languageVocab)learning=JSON.parse(localStorage.getItem('lux-topic-learning-v1')||'{}');
     const assigned=n.filter(row=>learning[row.topicId]!==false);
-    const banks=assigned.length?await readVocabularyBanks(assigned,u):[];
-    if(t){B(banks.flatMap(bank=>h(bank,{includePreview:true})));reviewLoaded(reviewKey)}
+    const rows=await readVocabularyRows(e,assigned,u,h);
+    if(t){B(rows);reviewLoaded(reviewKey)}
    }catch(error){if(t)setVocabReadIssue(error.message||'Vocabulary read failed')}
    finally{if(t)H(false)}
    return;
