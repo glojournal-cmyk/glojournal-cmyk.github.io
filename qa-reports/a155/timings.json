@@ -1,0 +1,2545 @@
+{
+ "nav": {
+  "o0": [
+   [
+    "/",
+    1590,
+    224,
+    19977790,
+    10,
+    722,
+    1049,
+    3,
+    7,
+    1,
+    34,
+    339,
+    62,
+    [
+     148,
+     105,
+     85,
+     56,
+     186,
+     68
+    ]
+   ],
+   [
+    "/",
+    497,
+    153,
+    6428042,
+    13,
+    424,
+    70,
+    0,
+    2,
+    0,
+    1,
+    47,
+    0,
+    [
+     125,
+     59
+    ]
+   ],
+   [
+    "/study/latin/learn/",
+    420,
+    164,
+    3975441,
+    9,
+    297,
+    121,
+    0,
+    4,
+    2,
+    6,
+    46,
+    9,
+    []
+   ],
+   [
+    "/assessment/",
+    113,
+    24,
+    790826,
+    16,
+    62,
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    []
+   ],
+   [
+    "/study/french/progress/",
+    312,
+    152,
+    3910262,
+    3,
+    219,
+    82,
+    0,
+    4,
+    1,
+    3,
+    67,
+    10,
+    []
+   ],
+   [
+    "/",
+    385,
+    162,
+    6595715,
+    14,
+    305,
+    91,
+    0,
+    2,
+    1,
+    29,
+    34,
+    0,
+    []
+   ]
+  ],
+  "opfinal": [
+   [
+    "/",
+    1538,
+    224,
+    19978255,
+    10,
+    667,
+    974,
+    3,
+    7,
+    1,
+    34,
+    35,
+    47,
+    [
+     51,
+     71,
+     88,
+     64,
+     176
+    ]
+   ],
+   [
+    "/",
+    455,
+    160,
+    6525835,
+    3,
+    352,
+    88,
+    0,
+    2,
+    0,
+    17,
+    33,
+    0,
+    []
+   ],
+   [
+    "/study/latin/learn/",
+    434,
+    164,
+    3975649,
+    12,
+    317,
+    128,
+    0,
+    5,
+    1,
+    5,
+    20,
+    9,
+    []
+   ],
+   [
+    "/assessment/",
+    142,
+    24,
+    790826,
+    14,
+    100,
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    []
+   ],
+   [
+    "/study/french/progress/",
+    604,
+    151,
+    4073999,
+    7,
+    461,
+    71,
+    1,
+    3,
+    4,
+    3,
+    87,
+    10,
+    [
+     67
+    ]
+   ],
+   [
+    "/",
+    586,
+    168,
+    6611632,
+    12,
+    481,
+    113,
+    1,
+    2,
+    1,
+    11,
+    54,
+    0,
+    [
+     59
+    ]
+   ]
+  ]
+ },
+ "samples": {
+  "operations-baseline-chromium-20000-series1.json": [
+   {
+    "name": "home:cold",
+    "ms": 3801.7,
+    "requestCount": 224,
+    "bytes": 16037856,
+    "nodes": 684,
+    "jsHeapBytes": 27836344
+   },
+   {
+    "name": "biology:first",
+    "ms": 737.2,
+    "requestCount": 231,
+    "bytes": 2935639,
+    "nodes": 535,
+    "jsHeapBytes": 57951956
+   },
+   {
+    "name": "biology:warm",
+    "ms": 1163.7,
+    "requestCount": 232,
+    "bytes": 2935953,
+    "nodes": 536,
+    "jsHeapBytes": 66051988
+   },
+   {
+    "name": "physics:first",
+    "ms": 1063.3,
+    "requestCount": 230,
+    "bytes": 2936847,
+    "nodes": 506,
+    "jsHeapBytes": 48158820
+   },
+   {
+    "name": "physics:warm",
+    "ms": 1072.4,
+    "requestCount": 230,
+    "bytes": 2936847,
+    "nodes": 507,
+    "jsHeapBytes": 48186864
+   },
+   {
+    "name": "french:first",
+    "ms": 1291.4,
+    "requestCount": 230,
+    "bytes": 2900912,
+    "nodes": 352,
+    "jsHeapBytes": 50277480
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 527.1,
+    "tapMs": 86.7,
+    "continueMs": 1675.5
+   },
+   {
+    "name": "french:warm",
+    "ms": 1013.1,
+    "requestCount": 231,
+    "bytes": 2901226,
+    "nodes": 352,
+    "jsHeapBytes": 104275200
+   },
+   {
+    "name": "latin:first",
+    "ms": 758.9,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "nodes": 353,
+    "jsHeapBytes": 85797972
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 690,
+    "tapMs": 67.8,
+    "continueMs": 398.9
+   },
+   {
+    "name": "latin:warm",
+    "ms": 980.7,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "nodes": 353,
+    "jsHeapBytes": 97232832
+   },
+   {
+    "name": "maths:first",
+    "ms": 506.1,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 201,
+    "jsHeapBytes": 11161504
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 79,
+    "tapMs": 50,
+    "continueMs": 57
+   },
+   {
+    "name": "maths:warm",
+    "ms": 209.2,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 238,
+    "jsHeapBytes": 27729000
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 82.4,
+    "tapMs": 43.3,
+    "continueMs": 124.6,
+    "networkBlocked": true
+   }
+  ],
+  "operations-baseline-chromium-20000-series2.json": [
+   {
+    "name": "home:cold",
+    "ms": 2150,
+    "requestCount": 225,
+    "bytes": 16775146,
+    "nodes": 682,
+    "jsHeapBytes": 27999608
+   },
+   {
+    "name": "biology:first",
+    "ms": 517,
+    "requestCount": 232,
+    "bytes": 2938197,
+    "nodes": 535,
+    "jsHeapBytes": 58075512
+   },
+   {
+    "name": "biology:warm",
+    "ms": 758.5,
+    "requestCount": 232,
+    "bytes": 2935953,
+    "nodes": 536,
+    "jsHeapBytes": 66032768
+   },
+   {
+    "name": "physics:first",
+    "ms": 512.5,
+    "requestCount": 230,
+    "bytes": 2936847,
+    "nodes": 507,
+    "jsHeapBytes": 63791352
+   },
+   {
+    "name": "physics:warm",
+    "ms": 647.1,
+    "requestCount": 230,
+    "bytes": 2936847,
+    "nodes": 507,
+    "jsHeapBytes": 70628452
+   },
+   {
+    "name": "french:first",
+    "ms": 605.7,
+    "requestCount": 230,
+    "bytes": 2900912,
+    "nodes": 352,
+    "jsHeapBytes": 88034216
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 544.3,
+    "tapMs": 92.6,
+    "continueMs": 131.5
+   },
+   {
+    "name": "french:warm",
+    "ms": 592.6,
+    "requestCount": 231,
+    "bytes": 2901226,
+    "nodes": 351,
+    "jsHeapBytes": 82000496
+   },
+   {
+    "name": "latin:first",
+    "ms": 742.3,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "nodes": 353,
+    "jsHeapBytes": 66832712
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 379.2,
+    "tapMs": 57.8,
+    "continueMs": 114.1
+   },
+   {
+    "name": "latin:warm",
+    "ms": 562.5,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "nodes": 352,
+    "jsHeapBytes": 76738936
+   },
+   {
+    "name": "maths:first",
+    "ms": 156.1,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 201,
+    "jsHeapBytes": 80149296
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 61.6,
+    "tapMs": 37.1,
+    "continueMs": 48.9
+   },
+   {
+    "name": "maths:warm",
+    "ms": 133.8,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 238,
+    "jsHeapBytes": 63979388
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 65.2,
+    "tapMs": 41,
+    "continueMs": 46,
+    "networkBlocked": true
+   }
+  ],
+  "operations-baseline-webkit-20000-series1.json": [
+   {
+    "name": "home:cold",
+    "ms": 5261,
+    "requestCount": 217,
+    "bytes": 7907688,
+    "nodes": 743,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:first",
+    "ms": 858.1,
+    "requestCount": 220,
+    "bytes": 2620819,
+    "nodes": 536,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:warm",
+    "ms": 1909,
+    "requestCount": 209,
+    "bytes": 2397728,
+    "nodes": 536,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:first",
+    "ms": 647.7,
+    "requestCount": 208,
+    "bytes": 2398936,
+    "nodes": 489,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:warm",
+    "ms": 666.4,
+    "requestCount": 208,
+    "bytes": 2398936,
+    "nodes": 507,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:first",
+    "ms": 1416.9,
+    "requestCount": 209,
+    "bytes": 3086788,
+    "nodes": 352,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 842.3,
+    "tapMs": 300.2,
+    "continueMs": 620.8
+   },
+   {
+    "name": "french:warm",
+    "ms": 1395.6,
+    "requestCount": 208,
+    "bytes": 3067487,
+    "nodes": 352,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:first",
+    "ms": 1464.2,
+    "requestCount": 209,
+    "bytes": 2344141,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 673.1,
+    "tapMs": 125.3,
+    "continueMs": 324.1
+   },
+   {
+    "name": "latin:warm",
+    "ms": 907.4,
+    "requestCount": 210,
+    "bytes": 3067928,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:first",
+    "ms": 400.8,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 201,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 81.4,
+    "tapMs": 49.6,
+    "continueMs": 56.8
+   },
+   {
+    "name": "maths:warm",
+    "ms": 186.3,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 238,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 58.6,
+    "tapMs": 45.3,
+    "continueMs": 46.3,
+    "networkBlocked": true
+   }
+  ],
+  "operations-baseline-webkit-20000-series2.json": [
+   {
+    "name": "home:cold",
+    "ms": 4549.2,
+    "requestCount": 208,
+    "bytes": 7882352,
+    "nodes": 682,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:first",
+    "ms": 928.9,
+    "requestCount": 220,
+    "bytes": 2620819,
+    "nodes": 518,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:warm",
+    "ms": 2103.8,
+    "requestCount": 209,
+    "bytes": 2397728,
+    "nodes": 536,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:first",
+    "ms": 828.7,
+    "requestCount": 208,
+    "bytes": 2398936,
+    "nodes": 507,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:warm",
+    "ms": 749.1,
+    "requestCount": 208,
+    "bytes": 2398936,
+    "nodes": 506,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:first",
+    "ms": 911.9,
+    "requestCount": 208,
+    "bytes": 2363001,
+    "nodes": 351,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 1173.8,
+    "tapMs": 469.1,
+    "continueMs": 80.5
+   },
+   {
+    "name": "french:warm",
+    "ms": 1343.6,
+    "requestCount": 208,
+    "bytes": 3067487,
+    "nodes": 352,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:first",
+    "ms": 873.5,
+    "requestCount": 210,
+    "bytes": 3067928,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 640.9,
+    "tapMs": 200.6,
+    "continueMs": 103.6
+   },
+   {
+    "name": "latin:warm",
+    "ms": 1784,
+    "requestCount": 210,
+    "bytes": 3067928,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:first",
+    "ms": 316.5,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 201,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 79.1,
+    "tapMs": 47.6,
+    "continueMs": 47.6
+   },
+   {
+    "name": "maths:warm",
+    "ms": 301.7,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 238,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 78,
+    "tapMs": 48.3,
+    "continueMs": 47.4,
+    "networkBlocked": true
+   }
+  ],
+  "operations-candidate-chromium-20000-series1.json": [
+   {
+    "name": "home:cold",
+    "ms": 4332.1,
+    "requestCount": 219,
+    "bytes": 14489276,
+    "nodes": 681,
+    "jsHeapBytes": 67143824
+   },
+   {
+    "name": "biology:first",
+    "ms": 800.6,
+    "requestCount": 231,
+    "bytes": 2935817,
+    "nodes": 535,
+    "jsHeapBytes": 42543408
+   },
+   {
+    "name": "biology:warm",
+    "ms": 1295.2,
+    "requestCount": 232,
+    "bytes": 2936131,
+    "nodes": 536,
+    "jsHeapBytes": 68210840
+   },
+   {
+    "name": "physics:first",
+    "ms": 803.4,
+    "requestCount": 230,
+    "bytes": 2937025,
+    "nodes": 507,
+    "jsHeapBytes": 83796068
+   },
+   {
+    "name": "physics:warm",
+    "ms": 931.8,
+    "requestCount": 231,
+    "bytes": 2937339,
+    "nodes": 507,
+    "jsHeapBytes": 35497728
+   },
+   {
+    "name": "french:first",
+    "ms": 1064.7,
+    "requestCount": 230,
+    "bytes": 2901090,
+    "nodes": 352,
+    "jsHeapBytes": 44752232
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 534.9,
+    "tapMs": 95,
+    "continueMs": 257.3
+   },
+   {
+    "name": "french:warm",
+    "ms": 1127,
+    "requestCount": 231,
+    "bytes": 2901404,
+    "nodes": 352,
+    "jsHeapBytes": 95878872
+   },
+   {
+    "name": "latin:first",
+    "ms": 1176.3,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "nodes": 353,
+    "jsHeapBytes": 85756124
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 639.4,
+    "tapMs": 126,
+    "continueMs": 273.3
+   },
+   {
+    "name": "latin:warm",
+    "ms": 1105.8,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "nodes": 352,
+    "jsHeapBytes": 76815016
+   },
+   {
+    "name": "maths:first",
+    "ms": 1880.1,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 201,
+    "jsHeapBytes": 17474760
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 361.3,
+    "tapMs": 103.7,
+    "continueMs": 54.5
+   },
+   {
+    "name": "maths:warm",
+    "ms": 558.1,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 238,
+    "jsHeapBytes": 64094768
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 96.2,
+    "tapMs": 56.6,
+    "continueMs": 96.3,
+    "networkBlocked": true
+   }
+  ],
+  "operations-candidate-chromium-20000-series2.json": [
+   {
+    "name": "home:cold",
+    "ms": 3594.1,
+    "requestCount": 203,
+    "bytes": 10256268,
+    "nodes": 570,
+    "jsHeapBytes": 89979716
+   },
+   {
+    "name": "biology:first",
+    "ms": 726.9,
+    "requestCount": 238,
+    "bytes": 2968952,
+    "nodes": 535,
+    "jsHeapBytes": 42896464
+   },
+   {
+    "name": "biology:warm",
+    "ms": 951.7,
+    "requestCount": 231,
+    "bytes": 2935817,
+    "nodes": 535,
+    "jsHeapBytes": 58765336
+   },
+   {
+    "name": "physics:first",
+    "ms": 587.5,
+    "requestCount": 230,
+    "bytes": 2937025,
+    "nodes": 507,
+    "jsHeapBytes": 70400844
+   },
+   {
+    "name": "physics:warm",
+    "ms": 558.3,
+    "requestCount": 230,
+    "bytes": 2937025,
+    "nodes": 506,
+    "jsHeapBytes": 68975960
+   },
+   {
+    "name": "french:first",
+    "ms": 842.3,
+    "requestCount": 230,
+    "bytes": 2901090,
+    "nodes": 352,
+    "jsHeapBytes": 82182052
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 482.3,
+    "tapMs": 100.3,
+    "continueMs": 159.8
+   },
+   {
+    "name": "french:warm",
+    "ms": 959.8,
+    "requestCount": 230,
+    "bytes": 2901090,
+    "nodes": 351,
+    "jsHeapBytes": 86702388
+   },
+   {
+    "name": "latin:first",
+    "ms": 970.9,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "nodes": 353,
+    "jsHeapBytes": 98581976
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 472.5,
+    "tapMs": 58.4,
+    "continueMs": 93
+   },
+   {
+    "name": "latin:warm",
+    "ms": 675.2,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "nodes": 353,
+    "jsHeapBytes": 127312700
+   },
+   {
+    "name": "maths:first",
+    "ms": 253.8,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 201,
+    "jsHeapBytes": 164146684
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 63.5,
+    "tapMs": 38,
+    "continueMs": 65.3
+   },
+   {
+    "name": "maths:warm",
+    "ms": 140.8,
+    "requestCount": 20,
+    "bytes": 218944,
+    "nodes": 238,
+    "jsHeapBytes": 11317456
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 56.2,
+    "tapMs": 29.2,
+    "continueMs": 59.3,
+    "networkBlocked": true
+   }
+  ],
+  "operations-candidate-webkit-20000-series1.json": [
+   {
+    "name": "home:cold",
+    "ms": 7564.9,
+    "requestCount": 210,
+    "bytes": 7888505,
+    "nodes": 683,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:first",
+    "ms": 2150.8,
+    "requestCount": 220,
+    "bytes": 2620997,
+    "nodes": 517,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:warm",
+    "ms": 4152.4,
+    "requestCount": 209,
+    "bytes": 2397903,
+    "nodes": 536,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:first",
+    "ms": 1601.9,
+    "requestCount": 208,
+    "bytes": 2399111,
+    "nodes": 507,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:warm",
+    "ms": 930.2,
+    "requestCount": 208,
+    "bytes": 2399111,
+    "nodes": 507,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:first",
+    "ms": 1670.5,
+    "requestCount": 208,
+    "bytes": 2363176,
+    "nodes": 352,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 1833.7,
+    "tapMs": 1012.9,
+    "continueMs": 508.7
+   },
+   {
+    "name": "french:warm",
+    "ms": 2070.7,
+    "requestCount": 207,
+    "bytes": 2343875,
+    "nodes": 300,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:first",
+    "ms": 2729.5,
+    "requestCount": 209,
+    "bytes": 2344317,
+    "nodes": 335,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 780.6,
+    "tapMs": 192.1,
+    "continueMs": 233.1
+   },
+   {
+    "name": "latin:warm",
+    "ms": 1870.5,
+    "requestCount": 210,
+    "bytes": 3068104,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:first",
+    "ms": 403,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 201,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 109.1,
+    "tapMs": 71,
+    "continueMs": 75.4
+   },
+   {
+    "name": "maths:warm",
+    "ms": 255.3,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 238,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 97.8,
+    "tapMs": 57.9,
+    "continueMs": 56.4,
+    "networkBlocked": true
+   }
+  ],
+  "operations-candidate-webkit-20000-series2.json": [
+   {
+    "name": "home:cold",
+    "ms": 3992.3,
+    "requestCount": 210,
+    "bytes": 7888505,
+    "nodes": 683,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:first",
+    "ms": 666.7,
+    "requestCount": 220,
+    "bytes": 2620997,
+    "nodes": 535,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:warm",
+    "ms": 2417.3,
+    "requestCount": 209,
+    "bytes": 2397903,
+    "nodes": 536,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:first",
+    "ms": 844.7,
+    "requestCount": 208,
+    "bytes": 2399111,
+    "nodes": 507,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:warm",
+    "ms": 719.1,
+    "requestCount": 208,
+    "bytes": 2399111,
+    "nodes": 507,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:first",
+    "ms": 862.3,
+    "requestCount": 208,
+    "bytes": 2363176,
+    "nodes": 352,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 922.7,
+    "tapMs": 343.1,
+    "continueMs": 124.6
+   },
+   {
+    "name": "french:warm",
+    "ms": 1021.8,
+    "requestCount": 208,
+    "bytes": 3067662,
+    "nodes": 352,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:first",
+    "ms": 1436.2,
+    "requestCount": 210,
+    "bytes": 3068104,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 487.5,
+    "tapMs": 88.6,
+    "continueMs": 78.6
+   },
+   {
+    "name": "latin:warm",
+    "ms": 853.6,
+    "requestCount": 209,
+    "bytes": 2344317,
+    "nodes": 353,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:first",
+    "ms": 308.5,
+    "requestCount": 22,
+    "bytes": 943045,
+    "nodes": 201,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:response",
+    "feedbackMs": 96,
+    "tapMs": 62.8,
+    "continueMs": 60.1
+   },
+   {
+    "name": "maths:warm",
+    "ms": 167,
+    "requestCount": 21,
+    "bytes": 219258,
+    "nodes": 238,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "maths:offline-response",
+    "feedbackMs": 72.3,
+    "tapMs": 52.8,
+    "continueMs": 53.9,
+    "networkBlocked": true
+   }
+  ]
+ },
+ "serialNav": {
+  "base": [
+   [
+    "/",
+    816,
+    223,
+    19240200,
+    8,
+    375,
+    889,
+    1,
+    7,
+    1,
+    31,
+    30,
+    54,
+    [
+     58,
+     94
+    ]
+   ],
+   [
+    "/",
+    331,
+    161,
+    6593379,
+    3,
+    260,
+    87,
+    0,
+    2,
+    0,
+    17,
+    27,
+    0,
+    []
+   ],
+   [
+    "/study/latin/learn/",
+    341,
+    161,
+    3953844,
+    15,
+    248,
+    86,
+    0,
+    5,
+    1,
+    5,
+    16,
+    9,
+    []
+   ],
+   [
+    "/assessment/",
+    189,
+    24,
+    790826,
+    4,
+    68,
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    []
+   ],
+   [
+    "/study/french/progress/",
+    308,
+    144,
+    3878138,
+    6,
+    236,
+    54,
+    0,
+    3,
+    1,
+    5,
+    19,
+    8,
+    []
+   ],
+   [
+    "/",
+    334,
+    167,
+    6609535,
+    4,
+    263,
+    110,
+    1,
+    2,
+    2,
+    20,
+    29,
+    0,
+    [
+     57
+    ]
+   ],
+   [
+    "/",
+    833,
+    223,
+    19240200,
+    20,
+    397,
+    942,
+    1,
+    7,
+    1,
+    31,
+    90,
+    47,
+    [
+     94
+    ]
+   ],
+   [
+    "/",
+    487,
+    161,
+    6593379,
+    3,
+    422,
+    76,
+    0,
+    2,
+    0,
+    12,
+    25,
+    0,
+    []
+   ],
+   [
+    "/study/latin/learn/",
+    394,
+    163,
+    3962973,
+    16,
+    284,
+    140,
+    1,
+    5,
+    1,
+    5,
+    28,
+    9,
+    []
+   ],
+   [
+    "/assessment/",
+    94,
+    24,
+    790826,
+    4,
+    56,
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    []
+   ],
+   [
+    "/study/french/progress/",
+    325,
+    150,
+    3900842,
+    3,
+    247,
+    67,
+    0,
+    3,
+    2,
+    5,
+    48,
+    11,
+    []
+   ],
+   [
+    "/",
+    349,
+    163,
+    6611793,
+    3,
+    280,
+    83,
+    0,
+    2,
+    1,
+    18,
+    32,
+    0,
+    [
+     63
+    ]
+   ]
+  ],
+  "final": [
+   [
+    "/",
+    1138,
+    223,
+    19240665,
+    9,
+    412,
+    1064,
+    4,
+    8,
+    1,
+    34,
+    84,
+    51,
+    [
+     56,
+     84,
+     128
+    ]
+   ],
+   [
+    "/",
+    340,
+    157,
+    6457791,
+    3,
+    291,
+    72,
+    0,
+    2,
+    0,
+    1,
+    24,
+    0,
+    [
+     55
+    ]
+   ],
+   [
+    "/study/latin/learn/",
+    360,
+    163,
+    3963181,
+    18,
+    257,
+    127,
+    0,
+    4,
+    1,
+    6,
+    22,
+    9,
+    []
+   ],
+   [
+    "/assessment/",
+    120,
+    24,
+    790826,
+    16,
+    85,
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    []
+   ],
+   [
+    "/study/french/progress/",
+    284,
+    143,
+    3872765,
+    4,
+    216,
+    59,
+    0,
+    4,
+    1,
+    3,
+    47,
+    11,
+    []
+   ],
+   [
+    "/",
+    358,
+    162,
+    6599425,
+    11,
+    291,
+    87,
+    0,
+    2,
+    1,
+    22,
+    30,
+    0,
+    []
+   ],
+   [
+    "/",
+    1048,
+    224,
+    19978255,
+    8,
+    544,
+    996,
+    3,
+    8,
+    1,
+    31,
+    18,
+    84,
+    [
+     53,
+     145,
+     56,
+     126
+    ]
+   ],
+   [
+    "/",
+    352,
+    159,
+    6515479,
+    4,
+    297,
+    80,
+    0,
+    2,
+    0,
+    14,
+    26,
+    0,
+    []
+   ],
+   [
+    "/study/latin/learn/",
+    354,
+    163,
+    3963181,
+    13,
+    262,
+    134,
+    0,
+    5,
+    1,
+    5,
+    18,
+    10,
+    []
+   ],
+   [
+    "/assessment/",
+    98,
+    24,
+    790826,
+    6,
+    54,
+    22,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    []
+   ],
+   [
+    "/study/french/progress/",
+    319,
+    143,
+    3872765,
+    3,
+    256,
+    54,
+    0,
+    3,
+    1,
+    5,
+    43,
+    7,
+    []
+   ],
+   [
+    "/",
+    431,
+    150,
+    6440199,
+    8,
+    378,
+    75,
+    2,
+    2,
+    1,
+    12,
+    32,
+    0,
+    []
+   ]
+  ]
+ },
+ "serialScale": {
+  "base": [
+   {
+    "n": 50000,
+    "route": "daily",
+    "open": 1155,
+    "feedback": [
+     940,
+     201,
+     204
+    ],
+    "next": [
+     173,
+     112,
+     104
+    ],
+    "total": [
+     1113,
+     312,
+     307
+    ]
+   },
+   {
+    "n": 50000,
+    "route": "recovery",
+    "open": 1144,
+    "feedback": [
+     1037,
+     300,
+     313
+    ],
+    "next": [
+     99,
+     245,
+     201
+    ],
+    "total": [
+     1135,
+     546,
+     515
+    ]
+   },
+   {
+    "n": 100000,
+    "route": "daily",
+    "open": 1855,
+    "feedback": [
+     1971,
+     436,
+     328
+    ],
+    "next": [
+     343,
+     323,
+     100
+    ],
+    "total": [
+     2315,
+     759,
+     427
+    ]
+   },
+   {
+    "n": 100000,
+    "route": "recovery",
+    "open": 2403,
+    "feedback": [
+     1815,
+     650,
+     296
+    ],
+    "next": [
+     242,
+     262,
+     235
+    ],
+    "total": [
+     2057,
+     911,
+     531
+    ]
+   }
+  ],
+  "final": [
+   {
+    "n": 50000,
+    "route": "daily",
+    "open": 1217,
+    "feedback": [
+     1347,
+     256,
+     250
+    ],
+    "next": [
+     90,
+     264,
+     243
+    ],
+    "total": [
+     1437,
+     521,
+     493
+    ]
+   },
+   {
+    "n": 50000,
+    "route": "recovery",
+    "open": 1052,
+    "feedback": [
+     1165,
+     286,
+     218
+    ],
+    "next": [
+     178,
+     193,
+     165
+    ],
+    "total": [
+     1343,
+     479,
+     383
+    ]
+   },
+   {
+    "n": 100000,
+    "route": "daily",
+    "open": 2213,
+    "feedback": [
+     363,
+     886,
+     651
+    ],
+    "next": [
+     321,
+     214,
+     94
+    ],
+    "total": [
+     685,
+     1100,
+     744
+    ]
+   },
+   {
+    "n": 100000,
+    "route": "recovery",
+    "open": 2311,
+    "feedback": [
+     2053,
+     571,
+     500
+    ],
+    "next": [
+     98,
+     110,
+     106
+    ],
+    "total": [
+     2151,
+     681,
+     606
+    ]
+   }
+  ]
+ },
+ "navColumns": "route,ms,resource entries,transfer bytes,TTFB,DCL,reads,read ms,writes,write ms,IDB transaction count,max txn ms,image decode wait ms,long tasks(ms)",
+ "focus": {
+  "operations-baseline-chromium-20000-focus3.json": [
+   {
+    "name": "home:cold",
+    "ms": 2738.5,
+    "requestCount": 203,
+    "bytes": 10256100,
+    "jsHeapBytes": 89043828
+   },
+   {
+    "name": "french:first",
+    "ms": 647.9,
+    "requestCount": 231,
+    "bytes": 2919397,
+    "jsHeapBytes": 51425956
+   },
+   {
+    "name": "french:response",
+    "available": 486.3,
+    "feedbackMs": 452.2,
+    "continueMs": 94.5
+   },
+   {
+    "name": "french:warm",
+    "ms": 621,
+    "requestCount": 230,
+    "bytes": 2900912,
+    "jsHeapBytes": 105936976
+   },
+   {
+    "name": "latin:first",
+    "ms": 717.4,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "jsHeapBytes": 43924944
+   },
+   {
+    "name": "latin:response",
+    "available": 447.8,
+    "feedbackMs": 410.6,
+    "continueMs": 88.8
+   },
+   {
+    "name": "latin:warm",
+    "ms": 700.5,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "jsHeapBytes": 49234068
+   }
+  ],
+  "operations-candidate-chromium-20000-focus4.json": [
+   {
+    "name": "home:cold",
+    "ms": 1971.1,
+    "requestCount": 201,
+    "bytes": 8769729,
+    "jsHeapBytes": 108945088
+   },
+   {
+    "name": "french:first",
+    "ms": 693.9,
+    "requestCount": 230,
+    "bytes": 2901090,
+    "jsHeapBytes": 45681780
+   },
+   {
+    "name": "french:response",
+    "available": 527.6,
+    "feedbackMs": 484.5,
+    "continueMs": 655.5
+   },
+   {
+    "name": "french:warm",
+    "ms": 1583.7,
+    "requestCount": 231,
+    "bytes": 2901404,
+    "jsHeapBytes": 63476788
+   },
+   {
+    "name": "latin:first",
+    "ms": 797.2,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "jsHeapBytes": 80587212
+   },
+   {
+    "name": "latin:response",
+    "available": 469.1,
+    "feedbackMs": 426.7,
+    "continueMs": 198
+   },
+   {
+    "name": "latin:warm",
+    "ms": 838.5,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "jsHeapBytes": 43963184
+   }
+  ],
+  "operations-baseline-chromium-20000-focus2.json": [
+   {
+    "name": "home:cold",
+    "ms": 2601.5,
+    "requestCount": 199,
+    "bytes": 7360871,
+    "jsHeapBytes": 35276012
+   },
+   {
+    "name": "french:first",
+    "ms": 832.6,
+    "requestCount": 230,
+    "bytes": 2900912,
+    "jsHeapBytes": 37062148
+   },
+   {
+    "name": "french:response",
+    "available": 663.5,
+    "feedbackMs": 657.2,
+    "continueMs": 88.1
+   },
+   {
+    "name": "french:warm",
+    "ms": 1037.8,
+    "requestCount": 230,
+    "bytes": 2900912,
+    "jsHeapBytes": 116921320
+   },
+   {
+    "name": "latin:first",
+    "ms": 842.9,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "jsHeapBytes": 43141284
+   },
+   {
+    "name": "latin:response",
+    "available": 577.2,
+    "feedbackMs": 547.6,
+    "continueMs": 102.6
+   },
+   {
+    "name": "latin:warm",
+    "ms": 629.9,
+    "requestCount": 232,
+    "bytes": 2901353,
+    "jsHeapBytes": 43007752
+   }
+  ],
+  "operations-candidate-chromium-20000-focus1.json": [
+   {
+    "name": "home:cold",
+    "ms": 2888.8,
+    "requestCount": 203,
+    "bytes": 10256268,
+    "jsHeapBytes": 74431248
+   },
+   {
+    "name": "french:first",
+    "ms": 945.8,
+    "requestCount": 237,
+    "bytes": 2934225,
+    "jsHeapBytes": 118530600
+   },
+   {
+    "name": "french:response",
+    "available": 807.2,
+    "feedbackMs": 798.4,
+    "continueMs": 128.9
+   },
+   {
+    "name": "french:warm",
+    "ms": 841.2,
+    "requestCount": 230,
+    "bytes": 2901090,
+    "jsHeapBytes": 76484124
+   },
+   {
+    "name": "latin:first",
+    "ms": 1054.9,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "jsHeapBytes": 44119368
+   },
+   {
+    "name": "latin:response",
+    "available": 436.2,
+    "feedbackMs": 411,
+    "continueMs": 92.9
+   },
+   {
+    "name": "latin:warm",
+    "ms": 899.3,
+    "requestCount": 232,
+    "bytes": 2901532,
+    "jsHeapBytes": 45059504
+   }
+  ]
+ },
+ "native": [
+  {
+   "name": "home:cold",
+   "ms": 3244.6,
+   "requestCount": 238,
+   "bytes": 18844487,
+   "jsHeapBytes": 122789984
+  },
+  {
+   "name": "french:first",
+   "ms": 1029.5,
+   "requestCount": 230,
+   "bytes": 2901090,
+   "jsHeapBytes": 215545840
+  },
+  {
+   "name": "french:response",
+   "available": 296.2,
+   "committed": [
+    [
+     "readonly",
+     [
+      "drafts"
+     ],
+     4
+    ],
+    [
+     "readwrite",
+     [
+      "drafts"
+     ],
+     6
+    ],
+    [
+     "readonly",
+     [
+      "drafts"
+     ],
+     6
+    ],
+    [
+     "readwrite",
+     [
+      "answers",
+      "positions"
+     ],
+     152
+    ],
+    [
+     "readwrite",
+     [
+      "marked"
+     ],
+     295
+    ],
+    [
+     "readwrite",
+     [
+      "drafts"
+     ],
+     296
+    ]
+   ],
+   "feedbackMs": 287.5,
+   "continueMs": 109.3
+  },
+  {
+   "name": "french:warm",
+   "ms": 831.1,
+   "requestCount": 230,
+   "bytes": 2901090,
+   "jsHeapBytes": 125887352
+  },
+  {
+   "name": "latin:first",
+   "ms": 734,
+   "requestCount": 232,
+   "bytes": 2901532,
+   "jsHeapBytes": 194162400
+  },
+  {
+   "name": "latin:response",
+   "available": 373.1,
+   "committed": [
+    [
+     "readonly",
+     [
+      "drafts"
+     ],
+     2
+    ],
+    [
+     "readwrite",
+     [
+      "drafts"
+     ],
+     5
+    ],
+    [
+     "readonly",
+     [
+      "drafts"
+     ],
+     5
+    ],
+    [
+     "readwrite",
+     [
+      "answers",
+      "positions"
+     ],
+     230
+    ],
+    [
+     "readwrite",
+     [
+      "marked"
+     ],
+     359
+    ],
+    [
+     "readwrite",
+     [
+      "drafts"
+     ],
+     360
+    ],
+    [
+     "readonly",
+     [
+      "drafts"
+     ],
+     361
+    ]
+   ],
+   "feedbackMs": 369.4,
+   "continueMs": 100.8
+  },
+  {
+   "name": "latin:warm",
+   "ms": 837.8,
+   "requestCount": 232,
+   "bytes": 2901532,
+   "jsHeapBytes": 84488388
+  }
+ ],
+ "alternatingCold": {
+  "base": [
+   [
+    "/",
+    1073,
+    224,
+    19977790,
+    10,
+    547,
+    1117,
+    2,
+    8,
+    1,
+    31,
+    148,
+    78,
+    [
+     71,
+     73,
+     101
+    ]
+   ],
+   [
+    "/",
+    883,
+    224,
+    19977790,
+    8,
+    430,
+    924,
+    2,
+    8,
+    1,
+    31,
+    100,
+    79,
+    [
+     129,
+     104
+    ]
+   ],
+   [
+    "/",
+    830,
+    224,
+    19977790,
+    8,
+    363,
+    943,
+    2,
+    8,
+    1,
+    31,
+    42,
+    100,
+    [
+     103
+    ]
+   ],
+   [
+    "/",
+    848,
+    223,
+    19240200,
+    9,
+    351,
+    1020,
+    2,
+    8,
+    2,
+    31,
+    122,
+    48,
+    [
+     57,
+     50,
+     93
+    ]
+   ],
+   [
+    "/",
+    838,
+    224,
+    19977790,
+    8,
+    378,
+    1045,
+    2,
+    8,
+    1,
+    31,
+    54,
+    55,
+    [
+     98
+    ]
+   ]
+  ],
+  "final": [
+   [
+    "/",
+    1130,
+    224,
+    19978255,
+    16,
+    501,
+    910,
+    3,
+    7,
+    1,
+    31,
+    35,
+    79,
+    [
+     111,
+     75,
+     166
+    ]
+   ],
+   [
+    "/",
+    1538,
+    225,
+    19980741,
+    12,
+    686,
+    994,
+    2,
+    7,
+    1,
+    36,
+    112,
+    68,
+    [
+     184,
+     57,
+     68,
+     166
+    ]
+   ],
+   [
+    "/",
+    811,
+    224,
+    19978255,
+    8,
+    338,
+    1083,
+    2,
+    8,
+    1,
+    31,
+    128,
+    62,
+    [
+     96
+    ]
+   ],
+   [
+    "/",
+    796,
+    223,
+    19240665,
+    8,
+    329,
+    1007,
+    2,
+    8,
+    1,
+    31,
+    18,
+    61,
+    [
+     117
+    ]
+   ],
+   [
+    "/",
+    860,
+    223,
+    19240665,
+    7,
+    297,
+    983,
+    1,
+    7,
+    1,
+    31,
+    283,
+    38,
+    [
+     136
+    ]
+   ]
+  ]
+ },
+ "additional50k": [
+  [
+   "final",
+   "daily",
+   1166,
+   [
+    1148,
+    357,
+    387
+   ]
+  ],
+  [
+   "final",
+   "recovery",
+   1017,
+   [
+    1110,
+    389,
+    332
+   ]
+  ],
+  [
+   "base",
+   "daily",
+   1446,
+   [
+    1452,
+    394,
+    286
+   ]
+  ],
+  [
+   "base",
+   "recovery",
+   1574,
+   [
+    932,
+    404,
+    383
+   ]
+  ],
+  [
+   "final",
+   "daily",
+   1166,
+   [
+    1148,
+    357,
+    387
+   ]
+  ],
+  [
+   "final",
+   "recovery",
+   1017,
+   [
+    1110,
+    389,
+    332
+   ]
+  ]
+ ],
+ "railTests": {
+  "operations-candidate-webkit-20000-rail.json": [
+   {
+    "name": "home:cold",
+    "ms": 4399.6,
+    "rail": [
+     0,
+     0
+    ],
+    "requestCount": 210,
+    "bytes": 7888505,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:first",
+    "ms": 1621.3,
+    "rail": [
+     2,
+     1
+    ],
+    "requestCount": 220,
+    "bytes": 2620997,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:warm",
+    "ms": 1166.4,
+    "rail": [
+     1,
+     1
+    ],
+    "requestCount": 209,
+    "bytes": 2397903,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:first",
+    "ms": 848.4,
+    "rail": [
+     8,
+     1
+    ],
+    "requestCount": 208,
+    "bytes": 2399111,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:warm",
+    "ms": 933.7,
+    "rail": [
+     8,
+     1
+    ],
+    "requestCount": 208,
+    "bytes": 2399111,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:first",
+    "ms": 1380.3,
+    "rail": [
+     9,
+     1
+    ],
+    "requestCount": 209,
+    "bytes": 3086963,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 1152.2,
+    "continueMs": 127.3
+   },
+   {
+    "name": "french:warm",
+    "ms": 1379.7,
+    "rail": [
+     8,
+     1
+    ],
+    "requestCount": 207,
+    "bytes": 2343875,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:first",
+    "ms": 845.1,
+    "rail": [
+     8,
+     1
+    ],
+    "requestCount": 210,
+    "bytes": 3068104,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 795.9,
+    "continueMs": 197.3
+   },
+   {
+    "name": "latin:warm",
+    "ms": 1051.6,
+    "rail": [
+     1,
+     0
+    ],
+    "requestCount": 209,
+    "bytes": 2344317,
+    "jsHeapBytes": null
+   }
+  ],
+  "operations-baseline-webkit-20000-rail.json": [
+   {
+    "name": "home:cold",
+    "ms": 4423.3,
+    "rail": [
+     0,
+     0
+    ],
+    "requestCount": 209,
+    "bytes": 7883393,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:first",
+    "ms": 1408.4,
+    "rail": [
+     0,
+     0
+    ],
+    "requestCount": 220,
+    "bytes": 2620819,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "biology:warm",
+    "ms": 1927.1,
+    "rail": [
+     0,
+     0
+    ],
+    "requestCount": 209,
+    "bytes": 2397728,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:first",
+    "ms": 824.3,
+    "rail": [
+     0,
+     0
+    ],
+    "requestCount": 208,
+    "bytes": 2398936,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "physics:warm",
+    "ms": 742,
+    "rail": [
+     0,
+     0
+    ],
+    "requestCount": 208,
+    "bytes": 2398936,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:first",
+    "ms": 880.4,
+    "rail": [
+     3,
+     1
+    ],
+    "requestCount": 208,
+    "bytes": 2363001,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "french:response",
+    "feedbackMs": 904.2,
+    "continueMs": 99.4
+   },
+   {
+    "name": "french:warm",
+    "ms": 1517.5,
+    "rail": [
+     3,
+     1
+    ],
+    "requestCount": 207,
+    "bytes": 2343700,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:first",
+    "ms": 1503,
+    "rail": [
+     4,
+     1
+    ],
+    "requestCount": 211,
+    "bytes": 3791715,
+    "jsHeapBytes": null
+   },
+   {
+    "name": "latin:response",
+    "feedbackMs": 478.8,
+    "continueMs": 147
+   },
+   {
+    "name": "latin:warm",
+    "ms": 1683.4,
+    "rail": [
+     3,
+     1
+    ],
+    "requestCount": 210,
+    "bytes": 3067928,
+    "jsHeapBytes": null
+   }
+  ]
+ }
+}
