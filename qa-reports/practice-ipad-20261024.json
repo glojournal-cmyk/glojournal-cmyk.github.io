@@ -1,15 +1,15 @@
 {
   "test": "Gloria Practice iPad QA",
   "date": "2026-10-24",
-  "commit": "04870f6e9b199e1ca399ea0bb5f76babfd1adcea",
-  "run": "52828476496",
-  "url": "https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/52828476496",
+  "commit": "e9322030958c8e605406fbdb751bc6f8504a6bb5",
+  "run": "52990627709",
+  "url": "https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/52990627709",
   "checks": {
     "structural": "success",
-    "progress": "failure",
+    "progress": "success",
     "browser_install": "success",
     "ipad_browser": "success",
-    "live_pages": "success"
+    "live_pages": "failure"
   },
   "note": "Automated local-checkout and live GitHub Pages checks; virtual WebKit/Chromium iPads, not physical iPad verification"
 }
