@@ -28,3 +28,45 @@ return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
  assert.equal(result.workers,0)
  }finally{await b.close()}
 }
+// A failed checked sitting must not become a fresh, creditable answer on reload.
+for(const engine of [chromium,webkit]){
+ const b=await engine.launch()
+ try{for(const subject of ['latin','french']){
+  const page=await b.newPage({timezoneId:'Europe/London',viewport:{width:1194,height:834},hasTouch:true,serviceWorkers:'block'})
+  await page.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort())
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00Z'))
+  await page.goto(url+'/',{waitUntil:'domcontentloaded'})
+  await page.locator('.rpg-quests-live [data-daily-quest]').filter({hasText:new RegExp(subject+'.*vocab','i')}).first().tap()
+  const card=page.locator('.lux-practice-view [data-question-id]').first()
+  const id=await card.getAttribute('data-question-id')
+  const q=await page.waitForFunction(id=>window.LuxPracticeDrafts?.entries().flatMap(x=>x[1].base||[]).find(q=>q.id===id),id).then(x=>x.jsonValue())
+  assert.ok(q._vocabConcept)
+  const choose=async right=>{
+   const correct=q.answer.accepted[0]
+   if(q.format==='mc_single'){
+    if(right)await card.getByRole('button',{name:correct,exact:true}).tap()
+    else await card.getByRole('button').filter({hasNotText:correct}).first().tap()
+   }else{
+    await card.locator('input:not([type=hidden]),textarea').first().fill(right?correct:'xxx')
+    await card.getByRole('button',{name:/^(Submit|Check answer)$/i}).tap()
+   }
+  }
+  await page.evaluate(()=>{
+   const orig=IDBDatabase.prototype.transaction
+   IDBDatabase.prototype.transaction=function(...args){if(args[1]==='readwrite')throw Error('fault');return orig.apply(this,args)}
+   Storage.prototype.setItem=()=>{throw Error('fault')}
+   window.Worker=class{constructor(){throw Error('fault')}}
+  })
+  await choose(false)
+  await page.getByText(/Do not close or reload it/).first().waitFor()
+  await page.reload({waitUntil:'domcontentloaded'})
+  await page.getByText(/No verified original answer is available/).first().waitFor()
+  assert.equal(await card.getAttribute('data-question-id'),id)
+  await choose(true)
+  await page.waitForTimeout(1000)
+  assert.deepEqual(await page.evaluate(sub=>[__luxStore.getState().daily.find(x=>x.id===sub+'-vocab').progress,__luxStore.getState().formalAttemptLog?.length||0],subject),[0,0])
+  assert.equal(await page.getByText('Well done!',{exact:true}).count(),0)
+  console.log(engine.name(),subject,'unverified reload interlock passed')
+  await page.context().close()
+ }}finally{await b.close()}
+}
