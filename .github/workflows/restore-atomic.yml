@@ -3,6 +3,7 @@ on:
   push:
     branches: [qa/a147-p0-storage-20261231, main]
     paths:
+      - 'assets/standalone-progress-import-20261023.js'
       - 'assets/primary-progress-compact-20261226.js'
       - 'assets/index-BLVOhKhN*.js'
       - 'assets/durable-study-evidence-20261018.js'

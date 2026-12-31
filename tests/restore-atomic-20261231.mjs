@@ -66,6 +66,44 @@ for(const engine of [chromium,webkit]){
  };
  let cut;
  try{
+  // Real standalone importer, interrupted after granting a secret but
+  // before the primary. Refuse all later writes including the first undo.
+  {
+   const c=await b.newContext({serviceWorkers:'block'});await restrict(c)
+   const tab=await c.newPage()
+   await tab.goto(fixture)
+   await tab.evaluate(({KEY,PET})=>{
+    const daily=Array.from({length:10},(_,i)=>({id:'new'+i,target:20,progress:0,done:false}))
+    localStorage.setItem(KEY,JSON.stringify({version:10,state:{xp:7902,today:'2026-10-23',daily,studyDays:['2026-10-19'],unlockedOutfits:['day']}}))
+    localStorage.setItem(PET,JSON.stringify({species:'inkling',masteryPoints:31}))
+   },{KEY,PET})
+   await tab.addInitScript(()=>{
+    const s=Storage.prototype.setItem
+    Storage.prototype.setItem=function(k,v){
+     if(window.armed&&k==='lux-scholar-garden-v1')window.failing=true
+     if(window.failing)throw Error('simulated interruption')
+     return s.apply(this,arguments)
+    }
+   })
+   await tab.goto(origin+'/import-progress.html')
+   const run=armed=>tab.evaluate(async({armed,KEY})=>{
+    const src=document.querySelector('script[src*="standalone-progress-import"]').src
+    const m=await import(src),raw=localStorage.getItem(KEY)
+    const file={...JSON.parse(raw),app:'lux-scholar-garden',exportedAt:'2026-10-23T10:59:46.800Z',petCompanion:{unlockedSecrets:{'snow-owl':true}}}
+    file.state.xp=8234;window.armed=armed
+    try{await m.commitToStorage(file,raw,localStorage);return true}catch(e){if(!window.failing)throw e;return false}
+   },{armed,KEY})
+   for(const armed of [true,false]){
+    assert.equal(await run(armed),!armed)
+    await tab.reload()
+    assert.deepEqual(await tab.evaluate(async({KEY,PET})=>{
+     await __luxPrimaryProgressCodec.ready
+     const pet=JSON.parse(localStorage.getItem(PET))
+     return [JSON.parse(localStorage.getItem(KEY)).state.xp,pet.masteryPoints,!!pet.unlockedSecrets?.['snow-owl']]
+    },{KEY,PET}),armed?[7902,31,false]:[8234,31,true])
+   }
+   await c.close();console.log(engine.name(),'standalone linked restore verified')
+  }
   const p=await create(),normal=await attempt(p,0,'none');
   assert.ok(normal.ok,normal.error);assert.deepEqual(await view(p),fresh);
   assert.equal(normal.states.length,paths.length+5);

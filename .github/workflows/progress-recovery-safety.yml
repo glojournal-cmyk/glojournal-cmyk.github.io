@@ -3,6 +3,7 @@ on:
   push:
     branches: [qa/a147-p0-storage-20261231, main, qa/a141-ci-final-20261230]
     paths:
+      - 'assets/standalone-progress-import-20261023.js'
       - 'assets/index-BLVOhKhN.js'
       - 'assets/index-BLVOhKhN.core.js'
       - 'assets/daily-progress-save.js'

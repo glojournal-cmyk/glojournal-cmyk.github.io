@@ -3,6 +3,7 @@ on:
   push:
     branches: [qa/a147-p0-storage-20261231, main]
     paths:
+      - 'assets/standalone-progress-import-20261023.js'
       - "assets/index-BLVOhKhN.core.js"
       - "tests/p0-saving-fault-injection.mjs"
       - "tests/recovery-persistence-regression.mjs"

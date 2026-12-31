@@ -304,6 +304,20 @@ export function commitToStorage(payload,existingRaw,storage){
     throw Error("Safety check failed: this merge would lose existing device records. Nothing was imported.");
   const next=nativeImportSnapshot(merge.backup);
   const additions=linkedAdditions(payload,storage);
+  // The standalone browser has no store. Use the same restart barrier as
+  // the in-app importer even when the only addition is a secret pet.
+  if(typeof window!=="undefined"&&storage===window.localStorage){
+    const before=additions.map(([k])=>[k,storage.getItem(k)]);
+    const unchanged=()=>storage.getItem(KEY)===existingRaw&&before.every(([k,v])=>storage.getItem(k)===v);
+    return (async()=>{
+      const {stageRestoreImage}=await import("./backup-vault-20261011.js?runtime=a147202612310002");
+      await globalThis.__luxPrimaryProgressCodec.commitRestore(next,additions,stageRestoreImage,unchanged);
+      const stored=parseNativeState(storage.getItem(KEY));
+      if(JSON.stringify(stored.state)!==JSON.stringify(merge.backup.state))throw Error("Restore committed; reopen to verify.");
+      return {saved:stored.state,report:merge.report,linkedCount:additions.length};
+    })();
+  }
+  // Non-browser storage adapters retain their synchronous contract.
   const staged=[];
   const undo=()=>{
     for(const [key,previous] of staged.reverse()){
@@ -340,7 +354,7 @@ export function commitToStorage(payload,existingRaw,storage){
       ". Keep your original JSON and safety copy. Do not clear browser data.");
   }
 }
-function performImport(){
+async function performImport(){
   if(!pending||!plan||needsFullRestore(pending))return;
   if(unsafeMerge){
     $("status").textContent="Import stopped: merged data did not pass the existing-record protection check.";return;
@@ -365,7 +379,7 @@ function performImport(){
     // since the preview (another Gloria tab may have saved meanwhile).
     if(localStorage.getItem(KEY)!==currentRaw)
       throw Error("The device progress changed since preview. Close other Gloria tabs and preview again.");
-    const result=commitToStorage(pending,currentRaw,localStorage);
+    const result=await commitToStorage(pending,currentRaw,localStorage);
     $("result").textContent="Import verified in browser storage. Saved "+result.saved.xp+
       " XP; linked datasets added: "+result.linkedCount+
       ". Close any other Gloria tabs before opening the Scholar app.";
