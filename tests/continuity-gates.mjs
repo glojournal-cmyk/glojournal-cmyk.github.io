@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import fs from 'node:fs';
 import http from 'node:http';
-const srv=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Isolated</title>')});
+const srv=http.createServer((req,res)=>{const file=new URL(req.url,'http://localhost').pathname.split('/').pop();if(/^[a-z0-9.-]+\.js$/i.test(file)&&fs.existsSync('assets/'+file)){res.setHeader('Content-Type','text/javascript');return res.end(fs.readFileSync('assets/'+file))}res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Isolated</title>')});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+srv.address().port;
 const path='assets/practice-drafts-20261004.js';
@@ -19,9 +19,9 @@ try{
   const d=LuxPracticeDrafts;await d.ready();
   const key=JSON.stringify(['latin',8,'locked-task','','latin-vocab','y8vocab','latin-vocab','','2027-01-01']);
   const base=[{id:'q1'},{id:'q2'}],log=[{questionId:'q1',correct:false}];
-  const checked={base,j:0,sessionLog:log,G:{given:'wrong',ok:false},rr:[],ce:false};
+  const checked={dailyTaskId:'latin-vocab',planDate:'2027-01-01',base,j:0,sessionLog:log,G:{given:'wrong',ok:false},rr:[],ce:false};
   const next={...checked,j:1,G:null};
-  const receipt={attemptId:'first',questionId:'q1',correct:false};
+  const receipt={attemptId:'first',slot:0,day:'2027-01-01',dailyTaskId:'latin-vocab',questionId:'q1',correct:false};
   const original=IDBDatabase.prototype.transaction;let mode='lost',puts=0;
   IDBDatabase.prototype.transaction=function(...args){
    if(this.name!=='lux-checked-sittings-v1'||args[1]!=='readwrite')return original.apply(this,args);
@@ -48,7 +48,7 @@ try{
   return {saved,replacement,failed,held,advanced,again,puts,rows:a.result,cursor:p.result.draft.j};
  });
  console.log(engine.name(),JSON.stringify(result));
- assert.deepEqual(result,{saved:true,replacement:false,failed:false,held:'wrong',advanced:true,again:true,puts:2,rows:[{attemptId:'first',questionId:'q1',correct:false}],cursor:1});
+ assert.deepEqual(result,{saved:true,replacement:false,failed:false,held:'wrong',advanced:true,again:true,puts:2,rows:[{attemptId:'first',slot:0,day:'2027-01-01',dailyTaskId:'latin-vocab',questionId:'q1',correct:false}],cursor:1});
  await page.reload();await page.addScriptTag({content:code});
  assert.equal(await page.evaluate(async()=>{await LuxPracticeDrafts.ready();return LuxPracticeDrafts.entries()[0]?.[1]?.j}),1);
  const peer=await c.newPage();await peer.goto(url);
@@ -57,14 +57,14 @@ try{
   const d=LuxPracticeDrafts;await d.ready();
   const [key,cursor]=d.entries()[0];
   const stale={...cursor,j:0,G:{given:'changed',ok:true},sessionLog:[{questionId:'q1',correct:true}]};
-  const accepted=await d.checkpoint(key,stale,{attemptId:'other-tab',questionId:'q1',correct:true});
+  const accepted=await d.checkpoint(key,stale,{attemptId:'other-tab',slot:0,day:'2027-01-01',dailyTaskId:'latin-vocab',questionId:'q1',correct:true});
   return [accepted,d.read(key)?.j,d.read(key)?.sessionLog[0].correct]
  });
  assert.deepEqual(conflict,[false,1,false]);
  await peer.close();
  // Same codec used by the app and Maths. Only the test clock is accelerated.
  const codec=fs.readFileSync('assets/primary-progress-compact-20261226.js','utf8');
- const probe=await c.newPage();await probe.goto(url);
+ const probe=await b.newPage({serviceWorkers:"block"});await probe.route("**/*",r=>r.request().url().startsWith(url+"/")?r.continue():r.abort());await probe.goto(url);
  await probe.addScriptTag({content:codec});
  await probe.evaluate(()=>{
    const prefix='LUX-PROGRESS-LZW1:',record={state:{xp:400,formalAttemptLog:[]},version:10};

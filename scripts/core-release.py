@@ -8,7 +8,7 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check(p):
     require(root in p.resolve().parents and p.is_file() and not p.is_symlink(),f'Invalid source {p}')
     return p.relative_to(root).as_posix()
-dirs='assessment assets art study __grok content garden progress session play scholar scholar-marking-v8 public notes extras pet'.split()
+dirs='repair assessment assets art study __grok content garden progress session play scholar scholar-marking-v8 public notes extras pet'.split()
 paths={check(p) for d in dirs for p in (root/d).rglob('*') if p.is_file()}
 paths.update(check(p) for p in root.iterdir() if p.suffix in {'.html','.css','.js','.webmanifest','.svg','.jpg'})
 paths.add('manifest-icons-reference.json')

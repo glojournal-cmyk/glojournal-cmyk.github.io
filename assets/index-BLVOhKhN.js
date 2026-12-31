@@ -1,33 +1,33 @@
-import {recoveryHistory} from './formal-history-date-index-20261228.js?runtime=a159202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a159202612310001';
-import {dailyURL as higherMathsURL,includeEarnedMaths} from "./math-study/higher-daily-20261125.js?runtime=a159202612310001";
-import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?runtime=a159202612310001";
+import {recoveryHistory} from './formal-history-date-index-20261228.js?runtime=a160202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a160202612310001';
+import {dailyURL as higherMathsURL,includeEarnedMaths} from "./math-study/higher-daily-20261125.js?runtime=a160202612310001";
+import {restoreCompletedDailyReceipts} from "./daily-completed-session-receipts-20261024.js?runtime=a160202612310001";
 import {syncTodayFromDatedRecord} from "./today-record-sync-20261024.js";
-import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a159202612310001";
+import {dailyVocabTotal,legacyFinalCredit} from "./daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a160202612310001";
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
-import {mixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a159202612310001';
+import {mixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a160202612310001';
 import {readOptionalBackupJson,linkedBackupManifest} from "./export-linked-storage-20261023.js";
-import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js?runtime=a159202612310001";
-import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=a159202612310001";
-import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=a159202612310001";
+import {exportV3RecoveryPlans,stageV3RecoveryPlanRestore} from "./daily-v3-recovery-backup-20261206.js?runtime=a160202612310001";
+import {readFirstAnswerBackup,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=a160202612310001";
+import "./player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=a160202612310001";
 import {mergeDailyRecordRow,mergeDailyHistory,reconcileOriginalCurriculumHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
-import "./daily-ledger-vault-20261023.js?runtime=a159202612310001";
-import {withRestoreReceiptLock,stageRestoreReceipts,readProtectedFirstAnswers,saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?runtime=a159202612310001";
+import "./daily-ledger-vault-20261023.js?runtime=a160202612310001";
+import {withRestoreReceiptLock,stageRestoreReceipts,readProtectedFirstAnswers,saveMarkedAnswer,readMarkedAnswers,mergeMarkedEvidence} from "./durable-study-evidence-20261018.js?runtime=a160202612310001";
 import {recordRecoveryAnswer,canRecover,reconcileRecoveredTaskHistory,prepareUnopenedRecovery,UNOPENED_FALLBACK_TASKS,RECOVERY_IDS,matchesAssignedPracticeEvidence} from "./recovery-task-ledger-20261017.js?v=20261025-recovery-correct1&ten=20261030-1";
 import {applyRecoveryReceipts, saveRecoveryReceipt} from "./recovery-receipt-20261018.js?v=20261025-recovery-correct1";
 import {curriculumRank,curriculumTopics,curriculumFrontier,curriculumAssignment,curriculumHref,creditCurriculumAttempt} from "./daily-curriculum-20261004.js?v=20261010-chem-marking1&ux=20261013-corrections2";
 import {addMasteryEvidence,masteryStage,coveredTopic} from "./mastery-v2-20261018.js?v=20261023-mastery-count20-v1";
-import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=a159202612310001";
-import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1&runtime=a159202612310001";
-import {dailyAcademicReservations} from "./recovery-cross-plan-reservations-20261206.js?runtime=a159202612310001";
-import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=a159202612310001";
-import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js?runtime=a159202612310001";
-import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js?runtime=a159202612310001";
+import {buildYear8DailyV2,verifiedOct23DatedRow} from "./year8-daily-v2-20261018.js?v=20261025-scorefix2&latinrotation=20261101a&latincapacity=20261107a&dailyfix=20261104-regression1&supply=20261111a&frenchExam=20261114b&y8fill=20261207b&runtime=a160202612310001";
+import {V3_START_DATE,buildDailyV3} from "./daily-tasks-v3-20261122.js?v=20261207-standard-b-slots1&runtime=a160202612310001";
+import {dailyAcademicReservations} from "./recovery-cross-plan-reservations-20261206.js?runtime=a160202612310001";
+import {reconcilePinnedV3RecoveryHistory} from "./daily-v3-pinned-recovery-ledger-20261206.js?runtime=a160202612310001";
+import {reconcileV3PracticeRecoveryHistory} from "./daily-v3-practice-recovery-ledger-20261206.js?runtime=a160202612310001";
+import {reconcileMathsRecoveryHistory} from "./math-study/higher-recovery-20261206.js?runtime=a160202612310001";
 import "./journey-navigation-20261004.js?v=20261024-latin-ipad-date2&ux=20261013-corrections2";
-import "./weekly-evidence-20261004.js?ux=20261013-corrections2&runtime=a159202612310001";
+import "./weekly-evidence-20261004.js?ux=20261013-corrections2&runtime=a160202612310001";
 import {mistakeReviewTask,creditMistakeReview,retainMistakeReview} from "./mistake-review-plan-20261003.js?v=20261011-storage-qa1&ux=20261013-corrections2";
-import("/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a159202612310001").catch(()=>{});
-export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=a159202612310001";
+import("/pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a160202612310001").catch(()=>{});
+export * from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=a160202612310001";
 import {
   C as store,prepareRestoreState,
   A as medicalOutfitCatalog,
@@ -43,7 +43,7 @@ import {
   Dt as frenchLegacyQuestions,
   Nt as biologyLegacyQuestions,
   st as getTopicCatalog,
-} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=a159202612310001";
+} from "./index-BLVOhKhN.core.js?v=20261026-bio-year9-savefix2&saveverify=20261030-safe-retry3&modeguard=20261030-2&latinrecover=20261107a&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&assignfreeze=20261206b&runtime=a160202612310001";
 
 // festival-xp-rewards-v2: Halloween free, nine paired XP rewards.
 // Migrate auto-granted Festival items without changing XP, study or mastery history.
@@ -1974,7 +1974,7 @@ function normalizeState() {
     if (updated !== subjects) recoveryVocab[date] = updated;
   }
   if (recoveredChanged || replayChanged) patch.recoveryVocabByDay = recoveryVocab;
-  if (retroAwards.length) patch.recoveryAwarded = awardedRecoveries;
+  if(retroAwards.length)throw Error('Legacy Recovery XP needs reconciliation; no automatic credit')
 
   const stateForDaily = { ...state, ...(patch.topicStats ? { topicStats: patch.topicStats } : {}),
     ...(patch.recoveryVocabByDay ? { recoveryVocabByDay: patch.recoveryVocabByDay } : {}),
@@ -2036,10 +2036,8 @@ function normalizeState() {
     normalizing = true;
     try{publishProgress(store,state,patch)}finally{normalizing=false}
   }
-  // Idempotent retroactive XP: persist the award key before granting it.
-  for (const awardKey of retroAwards) {
-    originalAward("vocab_review", { amount: 15, detail: "recovery:" + awardKey });
-  }
+  // A legacy balance is not proof that a retrospective award is due.
+  if(retroAwards.length)window.dispatchEvent(new CustomEvent('scholar:storage-status',{detail:{saved:false,unsaved:true,error:'Historical Recovery reward requires reconciliation'}}))
   // Evidence-driven tasks can become complete without a bumpDaily call.
   // Reconcile the completion award after the canonical daily list is stored.
   const settled = store.getState();
@@ -2093,7 +2091,10 @@ function v3EvidenceOwnedTask(task) {
 
 function patchedAward(kind, options = {}) {
   if(!globalThis.__luxPrimaryProgressCodec?.commitProjection)throw Error('Missing compatible progress codec')
-  return globalThis.__luxPrimaryProgressCodec.commitProjection(options.applyId||[todayKey(),kind,options.detail||''].join(':'),store.getState(),()=>store.persist.batch(()=>guardedAward(kind,options)))
+  const codec=globalThis.__luxPrimaryProgressCodec
+  if(codec.projecting())return guardedAward(kind,options)
+  if(!options.applyId)throw Error('Unverified award identity. Saved work needs reconciliation.')
+  return codec.publishAward('event:'+options.applyId,[kind,options.detail,options.amount],store,()=>guardedAward(kind,options))
  }
  function guardedAward(kind, options = {}) {
   // Core bumps progress-based cards and may pre-flag Daily Complete. Only
@@ -2525,7 +2526,7 @@ function awardMasteryPoints(kind, topicId, earnedDay = todayKey()) {
     const encoded = JSON.stringify(next);
     localStorage.setItem(PET_REWARD_KEY, encoded);
     if (localStorage.getItem(PET_REWARD_KEY) !== encoded) throw new Error("Mastery Points save verification failed");
-    window.dispatchEvent(new CustomEvent("scholar:mp-changed", { detail: { amount, balance: next.masteryPoints, kind, topicId } }));
+    globalThis.__luxPrimaryProgressCodec.afterAward(()=>window.dispatchEvent(new CustomEvent("scholar:mp-changed", { detail: { amount, balance: next.masteryPoints, kind, topicId } })));
     return amount;
   } catch {
     return 0;
@@ -2534,7 +2535,7 @@ function awardMasteryPoints(kind, topicId, earnedDay = todayKey()) {
 
 function emitMasteryReward(detail) {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("scholar:mastery-earned", { detail }));
+  globalThis.__luxPrimaryProgressCodec.afterAward(()=>window.dispatchEvent(new CustomEvent("scholar:mastery-earned", { detail })));
 }
 
 function readPetBackupState() {
@@ -2645,7 +2646,7 @@ async function restoreUnderReceiptLock(text) {
     const initialLinks=linked.map(([k])=>[k,localStorage.getItem(k)]);
     const input=parsed?.state??parsed;
     if(!input||!Number.isFinite(input.xp))throw Error("Invalid Scholar Garden backup");
-    const {stageRestoreImage}=await import("./backup-vault-20261011.js?runtime=a159202612310001");
+    const {stageRestoreImage}=await import("./backup-vault-20261011.js?runtime=a160202612310001");
 
     const first=await readProtectedFirstAnswers();
     const additions=stageRestoreReceipts(first,[input.formalAttemptLog,current.formalAttemptLog,readFirstAnswerBackup(parsed.firstAnswerBackup)]);
@@ -2745,10 +2746,12 @@ function settlePendingRetentionMp(topicId, earnedDay) {
 }
 
 function retryPendingMasteryMp() {
+  const codec=globalThis.__luxPrimaryProgressCodec
   for (const [topicId, stat] of Object.entries(store.getState().topicStats || {})) {
-    if (stat?.masteryMpPending === true) settlePendingFirstMasteryMp(topicId);
+    if (stat?.masteryMpPending === true&&stat.masteryRewardedAt)
+      void codec.publishAward('mp:mastery:'+topicId,[topicId,stat.masteryRewardedAt],store,()=>settlePendingFirstMasteryMp(topicId)).catch(console.error);
     for (const earnedDay of new Set(Array.isArray(stat?.masteryRetentionMpPendingDays) ? stat.masteryRetentionMpPendingDays : [])) {
-      settlePendingRetentionMp(topicId, earnedDay);
+      void codec.publishAward('mp:retention:'+topicId+':'+earnedDay,[topicId,earnedDay],store,()=>settlePendingRetentionMp(topicId,earnedDay)).catch(console.error);
     }
   }
 }
@@ -2847,7 +2850,10 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
   // The checked sitting has already been written durably by the protected
   // player. Consolidate synchronous store mutations; flush before returning.
   const attemptId=meta.attemptId||crypto.randomUUID()
-  return globalThis.__luxPrimaryProgressCodec.commitProjection(attemptId,before,()=>store.persist.batch(()=>recordAttemptTransaction(questionId,correct,subject,{...meta,attemptId},before)));
+  const codec=globalThis.__luxPrimaryProgressCodec
+  const run=()=>recordAttemptTransaction(questionId,correct,subject,{...meta,attemptId},store.getState())
+  if(codec.projecting())return run()
+  return codec.publishAward('attempt:'+attemptId,[questionId,subject,!!correct,meta.selectedOptionId,meta.recoveryFor,meta.dailyTaskId],store,run)
 }
 
 function recordAttemptTransaction(questionId,correct,subject,meta,before) {
@@ -2868,7 +2874,7 @@ function recordAttemptTransaction(questionId,correct,subject,meta,before) {
   const prior=before.formalAttemptLog?.find(row=>row.attemptId===attemptId);
   if(prior){
     if(prior.questionId!==questionId||prior.subject!==subject||prior.correct!==!!correct)throw Error("Conflicting attempt identity");
-    return;
+    throw Error("Existing attempt without verified award identity. Reconciliation required.");
   }
   const coreMeta = { ...meta, topicId: undefined, excludeGeneralDaily: inRecovery };
   const result = originalRecordAttempt(questionId, correct, subject, coreMeta);
@@ -2977,9 +2983,9 @@ function recordAttemptTransaction(questionId,correct,subject,meta,before) {
   // If localStorage rejects the large Scholar store, the marked evidence
   // still survives reload and can rebuild the correct original-date task.
   if(evidenceEntry.formal!==false&&(!evidenceEntry.repair||
-  (evidenceEntry.correct===true&&!!evidenceEntry.dailyVocab)))void saveMarkedAnswer({
+  (evidenceEntry.correct===true&&!!evidenceEntry.dailyVocab)))globalThis.__luxPrimaryProgressCodec.afterAward(()=>{void saveMarkedAnswer({
     ...evidenceEntry,day:todayKey()
-  });
+  }).catch(error=>console.warn("Journal mirror unavailable",error))});
   publishProgress(store,store.getState(),{formalAttemptLog:globalThis.LuxWeeklyEvidence.append(
     store.getState().formalAttemptLog,evidenceEntry),evidenceStartedAt:
     before.evidenceStartedAt || markedAt});
@@ -4417,7 +4423,7 @@ if(typeof window!=="undefined"){
 mountDailyRecord();
 mountDailyRecordButton();
 
-if(typeof window!=="undefined")import("./daily-progress-save.js?runtime=a159202612310001").catch(console.error);
+if(typeof window!=="undefined")import("./daily-progress-save.js?runtime=a160202612310001").catch(console.error);
 
 // Give every locked reward its concrete requirement, current evidence and remaining gap.
 export function rewardCountdown(condition,stats){

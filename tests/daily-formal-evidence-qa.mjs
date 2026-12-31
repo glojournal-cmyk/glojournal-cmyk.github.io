@@ -12,7 +12,7 @@ const context=vm.createContext({
   URLSearchParams,addMasteryEvidence,saveMarkedAnswer:async()=>true,recoveryAttemptSequence:0,
   creditCurriculumAttempt,
   todayKey:()=>day,inferSubjectFromTopic:()=> 'french',
-  crypto:globalThis.crypto,publishProgress,store:{persist:{batch:fn=>fn()},getState:()=>state,setState:patch=>{state={...state,...patch};}},
+  __luxPrimaryProgressCodec:{afterAward:f=>f(),projecting:()=>false,publishAward(id,identity,store,fn){assert.ok(id.startsWith("attempt:")&&identity[0]);return store.persist.batch(fn)}},crypto:globalThis.crypto,publishProgress,store:{persist:{batch:fn=>fn()},getState:()=>state,setState:patch=>{state={...state,...patch};}},
   originalRecordAttempt(id,correct,subject,meta){state={...state,questionsToday:state.questionsToday+(!meta.repair&&meta.formal!==false&&!meta.excludeGeneralDaily?1:0),reviews:{...state.reviews,[id]:{last:day,due:'2026-10-02'}}};},
   inferAttemptMeta:(_id,subject,meta)=>({...meta,topicId:meta.topicId||topic,subject,topicTitle:'Numbers and age',skills:[]}),
   isIndependentProduction:()=>true,

@@ -132,3 +132,16 @@ test('Recovered wardrobe, scenes and pet evolutions preserve later records and n
  m.set('lux-scholar-garden-v1',JSON.stringify({state:{xp:0,daily:[]}}));restore(storage);assert.equal(writes,2);
  for(const shell of ['index.html','404.html','scholar/index.html','pet/index.html'])assert.ok(read(shell).includes('/assets/restore-earned-rewards-20261206.js?v=1'),shell);
 });
+
+test('v2 shells never apply historical single-owner floors to an unrelated activated profile',()=>{
+ for(const shell of ['index.html','404.html','scholar/index.html']){
+  const text=read(shell),script=text.match(/<script id="lux-level14-owner-recovery-20261206">([\s\S]*?)<\/script>/)[1]
+  assert.ok(text.indexOf('__luxArchiveReleaseGate')<text.indexOf(script))
+  let writes=0
+  const localStorage={getItem:k=>JSON.stringify(k==='lux-scholar-garden-v1'?{state:{xp:2650,daily:[],studyDays:['2026-12-06']}}:{masteryPoints:37}),setItem:()=>{writes++}}
+  const ctx={window:{__luxArchiveReleaseGate:{},localStorage},localStorage}
+  runInNewContext(script,ctx)
+  runInNewContext(read('assets/restore-earned-rewards-20261206.js'),ctx)
+  assert.equal(writes,0)
+ }
+})

@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a159202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a160202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -215,6 +215,11 @@
   }
   function write(value){
     const old=main(),oldCopy=safety();
+    if(old&&get('sg-v2-active')){
+     const prev=JSON.parse(read()).state,next=JSON.parse(value).state
+     requireEqual(!projectionFailed&&prev.publisherRev===next.publisherRev&&prev.publisherLast===next.publisherLast)
+     if(prev.publisherRev)requireEqual(JSON.stringify(effects(read(),get(PET)))===JSON.stringify(effects(value,get(PET))))
+    }
     if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
       nativeSet.call(localStorage,KEY,value);schedule();return;
     }
@@ -396,6 +401,7 @@
     generation=get(EPOCH);cachedEncoded=cachedRaw=parsedRaw=parsedState=null;
   }
   async function commitRestore(value,links,stage,stillCurrent){
+    if(get(inflightKey)!==null||JSON.parse(read()||'null')?.state?.publisherRev||JSON.parse(value)?.state?.publisherRev)throw Error('Publisher archive reconciliation required before restore')
     if(!compatible||rescue||!root.navigator?.locks?.request)throw Error("Safe restore requires Web Locks");
     return root.navigator.locks.request(LOCK,{ifAvailable:true},async lock=>{
       if(!lock||restoring)throw Error("Another restore is running");
@@ -502,9 +508,147 @@ function project(applyId,expected,run){
  }
 }
 
+// Exclusive publication only; first answers use their own independent admissions.
+// The durable decision and the unique effect record are a single IDB commit.
+// Local mirrors can only roll forward from known before/after bytes.
+const inflightKey='sg-v2-publishing';
+const publisherLock='lux-projection-v2',headKey='publisher-head:1'
+function effects(primary,wallet){
+ const x=JSON.parse(primary).state,w=JSON.parse(wallet??'{}')
+ const totals=['xp','latinXp','frenchXp','physXp','chemXp','bioXp','engXp','bodyXp'].map(k=>x[k]??0)
+ totals.push(w.masteryPoints??0)
+ requireEqual(totals.every(n=>Number.isFinite(n)&&n>=0))
+ return totals
+}
+function requireEqual(ok){if(!ok)throw Error('Reward reconciliation required; no new credit confirmed')}
+async function ledger(id,proposal){
+ const api=await import('/assets/first-answer-store-v2.js')
+ await api.ensure()
+ const gen=api.admitted(),db=await api.openEvidence()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('control',proposal?'readwrite':'readonly',{durability:'strict'})
+  const c=tx.objectStore('control'),a=c.get('activation'),m=c.get('maintenance'),prior=c.get('award:'+id),head=c.get(headKey)
+  let failure,output
+  const timer=setTimeout(()=>{failure=Error('Reward decision unknown');reject(failure);try{tx.abort()}catch{}},4000)
+  tx.onabort=()=>{clearTimeout(timer);reject(failure||tx.error||Error('Reward not committed'))}
+  tx.oncomplete=()=>{clearTimeout(timer);failure?reject(failure):resolve(output)}
+  head.onsuccess=()=>{
+   try{
+    requireEqual(a.result?.phase==='active'&&a.result.generation===gen&&m.result?.state==='idle'&&m.result.generation===gen&&api.admitted()===gen)
+    output={head:head.result,award:prior.result}
+    if(head.result)requireEqual(head.result.gen===gen)
+    if(!proposal)return
+    requireEqual((head.result?.prepare?head.result.base:head.result?.rev||0)===proposal.base&&proposal.gen===gen)
+    if(proposal.prepare){
+     requireEqual(!prior.result&&(!head.result||head.result.done))
+     c.put(proposal,headKey)
+    }else if(proposal.done){
+     requireEqual(head.result?.id===id&&prior.result?.rev===proposal.base)
+     c.put({id,gen,rev:proposal.base,done:true,totals:prior.result.totals},headKey)
+    }else{
+     requireEqual(!prior.result&&head.result?.prepare&&head.result.id===id&&head.result.award.signature===proposal.award.signature)
+     c.add(proposal.award,'award:'+id)
+     c.put(proposal,headKey)
+    }
+   }catch(e){failure=e;try{tx.abort()}catch{}}
+  }
+ })
+}
+function exclusive(run){
+ if(!root.navigator?.locks?.request)return Promise.reject(Error('Publisher exclusion unavailable'))
+ return navigator.locks.request('lux-first-answer-v2-restore',{mode:'shared',signal:AbortSignal.timeout(6000)},()=>
+   navigator.locks.request(publisherLock,{signal:AbortSignal.timeout(6000)},run))
+}
+async function settlePublisher(head){
+ if(!head||head.done){
+  if(get(inflightKey)!==null)verifiedPut(inflightKey,null)
+  return
+ }
+ if(head.prepare){
+  const intent={...head,prepare:false}
+  await ledger(intent.id,intent)
+  return settlePublisher(intent)
+ }
+ barrier(KEY)
+ const {before,after,rev,id,gen}=head
+ const keys=[KEY,SAFETY,PET]
+ for(const [i,k] of keys.entries())if(![before[i],after[i]].includes(get(k)))throw Error('Divergent reward participant: '+k)
+ for(const [i,k] of keys.entries()){
+  if(get(k)!==after[i]){requireEqual(get(k)===before[i]);verifiedPut(k,after[i])}
+ }
+ cachedEncoded=cachedRaw=parsedRaw=parsedState=null
+ requireEqual(keys.every((k,i)=>get(k)===after[i]))
+ await ledger(id,{base:rev,gen,done:true})
+ verifiedPut(inflightKey,null)
+}
+async function publishAward(id,identity,store,compute){
+ requireEqual(typeof id==='string'&&id.length>0&&!!identity)
+ const signature=JSON.stringify(identity)
+ return exclusive(async()=>{
+  let {head,award}=await ledger(id)
+  if(get(inflightKey)!==null||head&&!head.done){
+   await settlePublisher(head)
+   ;({head,award}=await ledger(id))
+  }
+  const base=head?.rev||0
+  const before=[main(),safety(),get(PET)],disk=JSON.parse(read()).state
+  requireEqual((disk.publisherRev||0)===base&&!get(UNDO)&&!get(PROJECTION))
+  barrier(KEY)
+  if(head)requireEqual(JSON.stringify(head.totals)===JSON.stringify(effects(read(),before[2])))
+  if(award){
+   requireEqual(award.signature===signature&&award.rev<=base)
+   return award.value
+  }
+  if(id.startsWith('finish:')){
+   const ids=JSON.parse(id.substring(7))[3]
+   requireEqual(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length)
+   const proofs=await Promise.all(ids.map(attempt=>ledger('attempt:'+attempt)))
+   requireEqual(proofs.every((r,i)=>r.award?.id==='attempt:'+ids[i]&&r.award.rev<=base))
+  }
+  const slot={primary:null,wallet:null,afterCommit:[]}
+  let value
+  requireEqual(!pendingBatch&&!projectionFailed)
+  pendingBatch=slot
+  try{
+   value=store.persist.batch(()=>{
+    store.setState({...disk,publisherRev:base+1,publisherLast:id})
+    return compute()
+   })
+  }finally{pendingBatch=null}
+  requireEqual(slot.primary&&JSON.parse(slot.primary).state.publisherLast===id)
+  const encoded=enabled||before[0]?.startsWith(PREFIX)?projected(slot.primary):slot.primary
+  requireEqual(encoded===slot.primary||hydrate(encoded)===slot.primary)
+  const after=[encoded,encoded.startsWith(PREFIX)?encoded:before[1],slot.wallet??before[2]]
+  requireEqual([KEY,SAFETY,PET].every((k,i)=>get(k)===before[i]))
+  const gen=get('sg-v2-active'),rev=base+1
+  const totals=effects(slot.primary,after[2])
+  const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
+  verifiedPut(inflightKey,JSON.stringify([id,gen,rev]))
+  await ledger(id,{...intent,prepare:true})
+  await ledger(id,intent)
+  await settlePublisher(intent)
+  const check=await ledger(id)
+  requireEqual(check.head?.done&&check.head.rev===rev&&check.award?.signature===signature&&read()===slot.primary&&get(PET)===after[2])
+  for(const f of slot.afterCommit)f()
+  schedule()
+  return value
+ }).catch(e=>{projectionFailed=true;root.__luxUnsavedStudyChanges=true;root.dispatchEvent(new CustomEvent('scholar:storage-status',{detail:{saved:false,unsaved:true,error:'Reward unverified. Reopen to reconcile.'}}));throw e})
+}
+
+  async function walletCommit(id,identity,fn){
+   await ready
+   const adapter={persist:{batch:fn=>fn()},setState(state){
+    const current=JSON.parse(read())
+    localStorage.setItem(KEY,JSON.stringify({...current,state}))
+   }}
+   return publishAward('wallet:'+id,identity,adapter,fn)
+  }
   async function initialise(){
     generation=get(EPOCH);
+    if(get(inflightKey)!==null&&(!navigator.locks?.request||!get('sg-v2-active')||get(UNDO)||get('sg-v2-frozen')))throw Error('Publisher recovery required')
     if(get(PROJECTION))restoreProjection();
+    if(get('sg-v2-active')&&!get(UNDO)&&!get('sg-v2-frozen')&&navigator.locks?.request)
+      await exclusive(async()=>settlePublisher((await ledger('')).head));
     if(get(UNDO)!==null){
       if(!root.navigator?.locks?.request)throw Error("Recovery requires Web Locks");
       await root.navigator.locks.request(LOCK,{ifAvailable:true},lock=>{
@@ -578,12 +722,14 @@ function project(applyId,expected,run){
     return this===root.localStorage&&String(key)===KEY?read():nativeGet.call(this,key);
   };
   Storage.prototype.setItem=function(key,value){
+    if(this===root.localStorage&&[KEY,SAFETY,PET].includes(String(key))&&get(inflightKey)!==null)throw Error('Awaiting verified reward')
     if(this===root.localStorage&&protectedKey(String(key))&&(projectionFailed||get(PROJECTION)))throw Error('Unresolved projection')
     if(this===root.localStorage&&pendingBatch){
      barrier(String(key))
      if(String(key)===KEY){pendingBatch.primary=String(value);return}
      if(String(key)===PET){pendingBatch.wallet=String(value);return}
     }
+    if(this===root.localStorage&&String(key)===PET&&get('sg-v2-active'))throw Error('Wallet requires a verified publisher')
     if(this===root.localStorage)barrier(String(key));
     if(this===root.localStorage&&!compatible&&(String(key)===KEY||String(key)===SAFETY))return conflict();
     return this===root.localStorage&&String(key)===KEY?write(String(value)):nativeSet.call(this,key,value);
@@ -637,7 +783,7 @@ function project(applyId,expected,run){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

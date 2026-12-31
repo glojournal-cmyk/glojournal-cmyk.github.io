@@ -1,9 +1,9 @@
 const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
-import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a159202612310001';
+import {hasSavedAssignment} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a160202612310001';
 // Isolated Year 9 ordinary review candidate. Never imports or alters Mastery state.
 // Year 8 Day 2/7 and legacy review remain on their original path.
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a159202612310001';
-import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a159202612310001';
+import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a160202612310001';
+import {validateApprovedDailySlots,scoreApprovedDailySlots,approvedDailySlotSession} from './daily-approved-slot-evidence-20261206.js?runtime=a160202612310001';
 const modes=Object.freeze({'weakness-review':'weak','due-review':'due'});
 const formats=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 const stop=reason=>({eligible:false,reason});

@@ -2,7 +2,7 @@ import {extras as requiredExtras,london} from './recovery-policy.js';
 import {V3_ACADEMIC_WHITELIST} from './daily-v3-approved-content-20261122.js';
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
-import {mixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a159202612310001';
+import {mixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a160202612310001';
 // Append-only, monotonic completion reconciliation for dated Daily Records.
 // Do not infer answers or XP: this only preserves already SAVED dated credit.
 const validDate=d=>{

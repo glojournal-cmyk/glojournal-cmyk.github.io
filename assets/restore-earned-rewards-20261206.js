@@ -46,7 +46,9 @@
   return {main,pet}
  }
  if(typeof module!=="undefined"&&module.exports)module.exports={restore,patch,petPatch};
- if(!root||!root.localStorage)return;
+ // Legacy single-owner grants have no verified attempt ID on a new origin.
+ // Never copy those defaults into a receiver profile. Retain actual entitlements.
+ if(!root||!root.localStorage||root.__luxArchiveReleaseGate||root.__luxPrimaryProgressCodec?.publishAward)return;
  const run=()=>{root.__luxEarnedRewardsRecovery20261206=restore(root.localStorage,root.__luxStore)};
  run();
  if(root.addEventListener){

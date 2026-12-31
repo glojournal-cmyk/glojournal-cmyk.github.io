@@ -1,4 +1,4 @@
-import '../assets/player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=a159202612310001';
+import '../assets/player-ux-20261013.js?v=20261026-bio-year9-savefix2&ux=20261021-ipad-shell-lock3&uxfix=20261022-priority-ux1&runtime=a160202612310001';
 import {MAX_PET_LEVEL, EVOLUTION_COSTS, STAGE_NAMES, clampPetLevel, ADVANCED_FORMS} from './pet-evolution-config-20261012.js?v=20261019-baphomet1&ux=20261013-corrections2';
 import {petArtUrl, spriteStyle, applyPetSprite} from '/pet/pet-art-hd-20261009.js?v=20261019-baphomet1&ux=20261013-corrections2';
 const APP_KEY = "lux-scholar-garden-v1";
@@ -119,6 +119,21 @@ function readPet(){
     };
   }catch(error){window.__luxPetReadFailed=true;console.error("Pet wallet unreadable; saving blocked to prevent data loss",error);return {species:"moss-hornling",name:"",masteryPoints:0,petLevels:Object.fromEntries(pets.map(p=>[p.id,1]))}}
 }
+async function transactPet(id,identity,compute){
+ try{
+   await window.__luxPrimaryProgressCodec.walletCommit(id,identity,()=>{
+    const current=readPet()
+    if(window.__luxPetReadFailed)throw Error('Wallet inaccessible')
+    savePet(compute(current))
+   })
+   window.dispatchEvent(new CustomEvent("scholar:pet-changed"))
+   return true
+ }catch(e){
+  window.__luxPetUnlockSaveFailed=true
+  document.getElementById('petSubtitle').textContent='Wallet change unverified. Reopen to reconcile.'
+  return false
+ }
+}
 function savePet(next){
   if(window.__luxPetReadFailed) throw new Error("Pet wallet is unreadable. Save blocked to protect existing wallet. Export a backup before recovery.");
   const encoded=JSON.stringify(next);
@@ -126,7 +141,7 @@ function savePet(next){
   if(localStorage.getItem(PET_KEY)!==encoded){
     throw new Error("Pet save verification failed. Existing progress was not confirmed.");
   }
-  window.dispatchEvent(new CustomEvent("scholar:pet-changed",{detail:next}));
+
 }
 function todayKey(){
   const d=new Date();
@@ -166,9 +181,11 @@ function syncHiddenUnlocks(pet,state){
   const next={...pet,unlockedSecrets:{...pet.unlockedSecrets}};
   newlyUnlocked.forEach(id=>next.unlockedSecrets[id]=true);
   try{
-    savePet(next);
-    window.__luxPetUnlockSaveFailed=false;
-    return next;
+    void transactPet("unlock:"+JSON.stringify(newlyUnlocked),newlyUnlocked,live=>{
+     if(!newlyUnlocked.every(id=>hiddenUnlocked(live,id,readAppState())))throw Error('Unlock evidence changed')
+     return {...live,unlockedSecrets:{...live.unlockedSecrets,...Object.fromEntries(newlyUnlocked.map(id=>[id,true]))}}
+    })
+    return pet;
   }catch(error){
     window.__luxPetUnlockSaveFailed=true;
     console.error("Pet secret unlock could not be saved; original wallet preserved",error);
@@ -365,12 +382,12 @@ function renderChooser(pet,state){
 }
 function buildChooser(){
   const grid=document.getElementById("petGrid");
-  grid.addEventListener("click",event=>{
+  grid.addEventListener("click",async event=>{
     const btn=event.target.closest(".pet-choice");
     if(!btn||btn.disabled) return;
     const current=readPet();
     if(pets.find(p=>p.id===btn.dataset.pet)?.secret&&!hiddenUnlocked(current,btn.dataset.pet,readAppState())) return;
-    savePet({...current,species:btn.dataset.pet});
+    if(!await transactPet(crypto.randomUUID(),["species",btn.dataset.pet],live=>({...live,species:btn.dataset.pet})))return;
     render();
     document.getElementById("petChooserDialog")?.close();
   });
@@ -383,10 +400,10 @@ document.getElementById("closePetChooser")?.addEventListener("click",()=>chooser
 chooserDialog?.addEventListener("click",event=>{
   if(event.target===chooserDialog) chooserDialog.close();
 });
-document.getElementById("saveName").addEventListener("click",()=>{
+document.getElementById("saveName").addEventListener("click",async()=>{
   const current=readPet();
   const name=document.getElementById("petNameInput").value.trim().slice(0,28);
-  savePet({...current,name});
+  if(!await transactPet(crypto.randomUUID(),["rename",name],live=>({...live,name})))return;
   render();
 });
 document.getElementById("petNameInput").addEventListener("keydown",e=>{
@@ -402,12 +419,16 @@ document.getElementById("evolvePet").addEventListener("click",()=>{
   document.getElementById("confirmEvolution").showModal();
 });
 document.getElementById("cancelEvolution").addEventListener("click",()=>document.getElementById("confirmEvolution").close());
-document.getElementById("confirmEvolutionButton").addEventListener("click",()=>{
+document.getElementById("confirmEvolutionButton").addEventListener("click",async()=>{
   const pet=readPet();
   const stage=petLevel(pet);
   const cost=evolutionCost(stage);
   if(stage>=MAX_PET_LEVEL||pet.masteryPoints<cost){document.getElementById("confirmEvolution").close();render();return}
-  savePet({...pet,masteryPoints:pet.masteryPoints-cost,petLevels:{...pet.petLevels,[pet.species]:stage+1},mpTransactions:[...(pet.mpTransactions||[]),{id:crypto.randomUUID(),kind:'evolution',species:pet.species,from:stage,to:stage+1,amount:-cost,balance:pet.masteryPoints-cost,at:new Date().toISOString()}]});
+  const id='evolution:'+pet.species+':'+stage
+  if(!await transactPet(id,[pet.species,stage,cost],live=>{
+   if(live.species!==pet.species||petLevel(live)!==stage||live.masteryPoints<cost)throw Error('Evolution changed')
+   return {...live,masteryPoints:live.masteryPoints-cost,petLevels:{...live.petLevels,[live.species]:stage+1},mpTransactions:[...(live.mpTransactions||[]),{id,kind:'evolution',species:live.species,from:stage,to:stage+1,amount:-cost,balance:live.masteryPoints-cost,at:new Date().toISOString()}]}
+  }))return;
   document.getElementById("confirmEvolution").close();
   render();
 });

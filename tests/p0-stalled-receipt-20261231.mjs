@@ -9,9 +9,28 @@ for(const engine of [chromium,webkit]){
  await p.clock.setFixedTime(new Date('2027-01-01T12:00Z'))
  await p.route('**/*',r=>r.request().url()===url+'/'?r.fulfill({contentType:'text/html',body:'<title>isolated</title>'}):r.request().url().startsWith(url+'/')?r.continue():r.abort())
  await p.goto(url+'/')
+ const generic=await p.evaluate(async()=>{
+  const app=await import('/assets/durable-study-evidence-20261018.js?runtime=a160202612310001')
+  const receiver=await import('/assets/first-answer-store-v2.js')
+  await receiver.ensure()
+  const orig=IDBDatabase.prototype.transaction,put=Storage.prototype.setItem
+  IDBDatabase.prototype.transaction=function(...args){
+   if(this.name==='lux-scholar-answer-evidence-v1'&&args[1]==='readwrite')throw Error('blocked')
+   return orig.apply(this,args)
+  }
+  const at=new Date().toISOString(),e={day:at.slice(0,10),at,attemptId:'v31-maths-fault-qa-'+at,questionId:'math-v31-Q1',subject:'maths',year:9,topicId:'math-y9-indices',dailyTaskId:'maths-daily',selectedOptionId:'A',correct:false,formal:true,repair:false,assisted:false,hintUsed:false,scaffolded:false}
+  const snapshot=()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('lux-activity-v2:')).sort())
+  const before=snapshot(),success=await app.saveMarkedAnswer(e),retry=await app.saveMarkedAnswer({...e}),conflict=await app.saveMarkedAnswer({...e,correct:true,selectedOptionId:'B'})
+  Storage.prototype.setItem=()=>{throw new DOMException('quota','QuotaExceededError')}
+  const denied=await app.saveMarkedAnswer({...e,attemptId:e.attemptId+'2'})
+  Storage.prototype.setItem=put;IDBDatabase.prototype.transaction=orig
+  const rows=await app.readMarkedAnswers()
+  return [success,retry,conflict,denied,before===snapshot(),rows.length,Object.entries(e).every(([k,v])=>rows[0][k]===v)]
+ })
+ assert.deepEqual(generic,[true,true,false,false,true,1,true])
  const result=await p.evaluate(async rt=>{
 const j=await import('/assets/durable-study-evidence-20261018.js?runtime='+rt)
-let workers=0,txs=0
+await (await import('/assets/first-answer-store-v2.js')).ensure();let workers=0,txs=0
 window.Worker=class{postMessage(){workers++}terminate(){}}
 const orig=IDBDatabase.prototype.transaction
 IDBDatabase.prototype.transaction=function(...args){if(this.name==='lux-scholar-answer-evidence-v1'&&args[1]==='readwrite'){txs++;return {objectStore:()=>({get:()=>({addEventListener(){}})}),abort(){}}}return orig.apply(this,args)}
@@ -19,16 +38,16 @@ const a={attemptId:'maths-recovery:2026-12-31:qID',questionId:'qID',day:'2027-01
 const t=performance.now(),s=async()=>j.saveFirstMathsRecoveryAnswer({...a,selectedOptionId:'A',correct:true}).then(x=>x.selectedOptionId,e=>e.message)
 const r=j.saveFirstMathsRecoveryAnswer(a);await new Promise(r=>setTimeout(r,300));let during=await s(),first=(await r).selectedOptionId
 return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
-},'a157202612310001')
+},'a160202612310001')
  console.log(engine.name(),result)
- assert.match(result.during,/Another page/)
+ assert.equal(result.during,"B","competing call must return the locked B, never a replacement")
  assert.equal(result.first,'B')
  assert.equal(result.retry,'B')
- assert.equal(result.txs,1)
+ assert.equal(result.txs,3,"one stalled write and two readwrite identity checks on the local winner")
  assert.equal(result.workers,0)
  await p.reload()
  const durable=await p.evaluate(async()=>{
-  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a157202612310001')
+  const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a160202612310001')
   return (await journal.readProtectedFirstAnswers()).map(x=>[x.attemptId,x.selectedOptionId,x.correct])
  })
  assert.deepEqual(durable,[['maths-recovery:2026-12-31:qID','B',false]])

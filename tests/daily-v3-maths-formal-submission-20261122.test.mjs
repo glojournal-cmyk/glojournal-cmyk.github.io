@@ -205,7 +205,8 @@ test('overall Daily Complete XP requires a verified pass of every evidence-owned
    const state={daily:[{...task,progress:10,target:10,done:false}],
      dailyCompleteAwarded:{[day]:true}};
    const store={getState:()=>state,setState:patch=>Object.assign(state,patch)};
-   const award=new Function('store','todayKey',code)(store,()=>day);
+   store.persist={batch:fn=>fn()};
+   const award=new Function('store','todayKey','globalThis',code)(store,()=>day,{__luxPrimaryProgressCodec:{projecting:()=>true,commitProjection(){throw Error("unexpected nested transaction")}}});
    assert.equal(award('daily_complete',{}).awarded,0,'unpassed '+task.id);
    assert.equal(state.dailyCompleteAwarded[day],undefined,
      'unearned receipt must not consume the genuine later completion for '+task.id);

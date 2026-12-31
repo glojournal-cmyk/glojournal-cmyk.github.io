@@ -87,7 +87,7 @@ if(mode==='expiry'){
      const transaction=IDBDatabase.prototype.transaction,NativeWorker=window.Worker;
      const set=Storage.prototype.setItem;
      Storage.prototype.setItem=function(k,v){
-       if(k==='lux-marked-answer-fallback-v1'||(['memory','reload'].includes(mode)&&k.startsWith('lux-maths-recovery-pending-v1:')))throw new DOMException('Injected quota refusal','QuotaExceededError');
+       if(k==='lux-marked-answer-fallback-v1'||k.startsWith('lux-first-answer-v2:')||(['memory','reload'].includes(mode)&&k.startsWith('lux-maths-recovery-pending-v1:')))throw new DOMException('Injected quota refusal','QuotaExceededError');
        return set.call(this,k,v);
      };
      window.__testRestoreJournal=()=>{Storage.prototype.setItem=set;IDBDatabase.prototype.transaction=transaction;window.Worker=NativeWorker};

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {saveMarkedAnswer,readMarkedAnswers} from '../assets/durable-study-evidence-20261018.js';
+import {saveMarkedAnswer,readMarkedAnswers} from './fixtures/a157-durable.mjs';
 const key='lux-marked-answer-fallback-v1';
 const original=globalThis.localStorage;
 const mockStorage=({throwOnWrite=false}={})=>{
@@ -50,5 +50,15 @@ test('If IndexedDB and localStorage both fail, the promise returns false and nev
   const ok=await saveMarkedAnswer(entry());
   assert.equal(ok,false);
   assert.equal(local.data.size,0);
+ }finally{if(original===undefined)delete globalThis.localStorage;else globalThis.localStorage=original}
+});
+
+test('v2 refuses an unavailable admission source, without writing or claiming success',async()=>{
+ const local=mockStorage();globalThis.localStorage=local;
+ try{
+ const app=await import('../assets/durable-study-evidence-20261018.js');
+ assert.equal(await app.saveMarkedAnswer(entry()),false);
+ assert.equal(local.data.size,0);
+ await assert.rejects(app.readMarkedAnswers())
  }finally{if(original===undefined)delete globalThis.localStorage;else globalThis.localStorage=original}
 });

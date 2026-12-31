@@ -1,7 +1,7 @@
 // One-time, owner-authorized minimum XP restoration. No raw learner records
 // are published. Two existing answer fingerprints scope the repair to the
 // affected profile. This is a floor, never an additive reward or full import.
-import {recoverProgressStorage} from "./backup-vault-20261011.js?runtime=a159202612310001";
+import {recoverProgressStorage} from "./backup-vault-20261011.js?runtime=a160202612310001";
 const KEY="lux-scholar-garden-v1";
 const FLOOR=7902;
 const PROOF=["ddc697ef9931d584e718cffa","09b41b749889d0052e206602"];
@@ -50,6 +50,7 @@ export async function restoreVerifiedLevel({store,storage,floor=FLOOR,proof=PROO
 let pending=false,finished=false;
 export function installVerifiedLevelRecovery(store){
  if(typeof window==="undefined"||!store||window.__luxLevelRecovery20261206Installed)return;
+ if(window.__luxArchiveReleaseGate||window.__luxPrimaryProgressCodec?.publishAward)return;
  window.__luxLevelRecovery20261206Installed=true;
  const run=async()=>{
   if(pending||finished)return;
