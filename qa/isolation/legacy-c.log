@@ -1,7 +1,0 @@
-SOURCE chromium [ 3001, 3001, 9100, 67, 90, 'x² + 2', 1, false ]
-EMPTY destination
-transfer verified, all rows match
-tamper rejected
-legacy XP isolated 9104 9100
-both sides diverged: do not import
-PASS pre-v2 code switch, NOT schema rollback chromium
