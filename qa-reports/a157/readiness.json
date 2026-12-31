@@ -1,0 +1,1330 @@
+{
+ "before": {
+  "origlog": [
+   {
+    "spec": "biology",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Start topic practice \u2192Take the timed assessment \u2192Read illustrated notes \u2192",
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Balanced diet and nutrients",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3744,
+    "after": 3856,
+    "id": "bio-y8-balanced-diet-lipid-mc",
+    "requests": 3,
+    "log": [
+     [
+      "catalog.json",
+      425
+     ],
+     [
+      "bio-y8-balanced-diet.json",
+      502
+     ],
+     [
+      "note-updates-20261003.json",
+      521
+     ]
+    ]
+   },
+   {
+    "spec": "y8-mastery-a",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 3871,
+    "after": 3917,
+    "id": "la-y8-gen-s1-02-e2l-mc",
+    "requests": 12,
+    "log": [
+     [
+      "catalog.json",
+      625
+     ],
+     [
+      "la-y8-stage-1-vocabulary.json",
+      663
+     ],
+     [
+      "la-y8-core-verbs.json",
+      664
+     ],
+     [
+      "la-y8-case-functions.json",
+      664
+     ],
+     [
+      "la-y8-vocative.json",
+      665
+     ]
+    ]
+   },
+   {
+    "spec": "y8-mastery-b",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 3754,
+    "after": 3805,
+    "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+    "requests": 10,
+    "log": [
+     [
+      "catalog.json",
+      438
+     ],
+     [
+      "fr-y8-s02-weather-activities-and-opinions.json",
+      479
+     ],
+     [
+      "fr-y8-s03-home-family-and-descriptions.json",
+      479
+     ],
+     [
+      "fr-y8-s06-present-tense.json",
+      480
+     ],
+     [
+      "fr-y8-s07-passe-compose.json",
+      480
+     ]
+    ]
+   },
+   {
+    "spec": "latin",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Case functions",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3787,
+    "after": 3839,
+    "id": "la-y8-src-12aug-case-02-a",
+    "requests": 4,
+    "log": [
+     [
+      "catalog.json",
+      469
+     ],
+     [
+      "la-y8-accusative-forms.json",
+      587
+     ],
+     [
+      "la-y8-case-functions.json",
+      595
+     ],
+     [
+      "note-updates-20261003.json",
+      600
+     ]
+    ]
+   },
+   {
+    "spec": "french:quick",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Quick rules",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3762,
+    "after": 3867,
+    "id": "fr-y8-src-frv3-01-0289-negative-de-cloze",
+    "requests": 3,
+    "log": [
+     [
+      "catalog.json",
+      486
+     ],
+     [
+      "fr-y8-s01-quick-rules.json",
+      577
+     ],
+     [
+      "note-updates-20261003.json",
+      600
+     ]
+    ]
+   },
+   {
+    "spec": "physics:standard",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Energy stores, transfers and dissipation",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 4000,
+    "after": 4062,
+    "id": "phys-y8-energy-stores-transfers-system-meaning-mc",
+    "requests": 4,
+    "log": [
+     [
+      "catalog.json",
+      896
+     ],
+     [
+      "phys-y8-circuits-current-voltage.json",
+      1028
+     ],
+     [
+      "phys-y8-energy-stores-transfers.json",
+      1038
+     ],
+     [
+      "note-updates-20261003.json",
+      1045
+     ]
+    ]
+   },
+   {
+    "spec": "chemistry",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Working scientifically, safety and evidence",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3899,
+    "after": 3959,
+    "id": "chem-y8-working-scientifically-tare-balance",
+    "requests": 4,
+    "log": [
+     [
+      "catalog.json",
+      635
+     ],
+     [
+      "chem-y8-acids-indicators-ph.json",
+      718
+     ],
+     [
+      "chem-y8-working-scientifically.json",
+      752
+     ],
+     [
+      "note-updates-20261003.json",
+      757
+     ]
+    ]
+   },
+   {
+    "spec": "english",
+    "hits": 0,
+    "first": null,
+    "txt": [
+     "5 ready questions \u00b7 Building confidence",
+     "Writing & language2 topics \u00b7 10 questions",
+     "Choose a topic above. All topics is there if you want a mix.",
+     "Some study resources are unavailable. Retry missing resources"
+    ],
+    "at": 3678,
+    "after": null,
+    "id": null,
+    "requests": 6,
+    "log": [
+     [
+      "catalog.json",
+      590
+     ],
+     [
+      "narrative.json",
+      590
+     ],
+     [
+      "delta.json",
+      613
+     ],
+     [
+      "narrative.json",
+      1168
+     ],
+     [
+      "narrative.json",
+      2584
+     ]
+    ]
+   },
+   {
+    "spec": "french-vocab",
+    "hits": 0,
+    "first": 887,
+    "txt": "",
+    "at": 887,
+    "after": 887,
+    "id": "fr-y8-src-fr-08-0805-to-build",
+    "requests": 1,
+    "log": [
+     [
+      "catalog.json",
+      742
+     ]
+    ]
+   }
+  ],
+  "origwk": [
+   {
+    "spec": "y8-mastery-a",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 4085,
+    "after": 4193,
+    "id": "la-y8-gen-s1-02-e2l-mc",
+    "requests": 12,
+    "log": [
+     [
+      "catalog.json",
+      882
+     ],
+     [
+      "la-y8-stage-1-vocabulary.json",
+      964
+     ],
+     [
+      "la-y8-core-verbs.json",
+      965
+     ],
+     [
+      "la-y8-case-functions.json",
+      965
+     ],
+     [
+      "la-y8-vocative.json",
+      966
+     ]
+    ]
+   },
+   {
+    "spec": "y8-mastery-b",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 4106,
+    "after": 4161,
+    "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+    "requests": 10,
+    "log": [
+     [
+      "catalog.json",
+      866
+     ],
+     [
+      "fr-y8-s02-weather-activities-and-opinions.json",
+      1019
+     ],
+     [
+      "fr-y8-s03-home-family-and-descriptions.json",
+      1019
+     ],
+     [
+      "fr-y8-s06-present-tense.json",
+      1019
+     ],
+     [
+      "fr-y8-s07-passe-compose.json",
+      1020
+     ]
+    ]
+   },
+   {
+    "spec": "french:quick",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Quick rules",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 4027,
+    "after": 4213,
+    "id": "fr-y8-src-frv3-01-0289-negative-de-cloze",
+    "requests": 3,
+    "log": [
+     [
+      "catalog.json",
+      943
+     ],
+     [
+      "fr-y8-s01-quick-rules.json",
+      1355
+     ],
+     [
+      "note-updates-20261003.json",
+      1375
+     ]
+    ]
+   },
+   {
+    "spec": "biology:standard",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Start topic practice \u2192Take the timed assessment \u2192Read illustrated notes \u2192",
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Balanced diet and nutrients",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 4234,
+    "after": 4352,
+    "id": "bio-y8-balanced-diet-balanced-diet-mc",
+    "requests": 3,
+    "log": [
+     [
+      "catalog.json",
+      1059
+     ],
+     [
+      "bio-y8-balanced-diet.json",
+      1343
+     ],
+     [
+      "note-updates-20261003.json",
+      1365
+     ]
+    ]
+   },
+   {
+    "spec": "y8-mastery-a:mastery:catalog",
+    "hits": 1,
+    "first": 976,
+    "txt": "",
+    "at": 976,
+    "after": 976,
+    "id": "la-y8-gen-s1-02-e2l-mc",
+    "requests": 13,
+    "log": [
+     [
+      "catalog.json",
+      799
+     ],
+     [
+      "la-y8-stage-1-vocabulary.json",
+      878
+     ],
+     [
+      "la-y8-core-verbs.json",
+      879
+     ],
+     [
+      "la-y8-case-functions.json",
+      879
+     ],
+     [
+      "la-y8-vocative.json",
+      879
+     ]
+    ]
+   }
+  ],
+  "extraorig": [
+   {
+    "spec": "english:mastery:notes:eng-y9-u1-dystopian-genre",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Dystopian Literature \u2014 genre, conventions and change over time",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3626,
+    "after": 3666,
+    "id": "eng-y9-u1-dystopian-genre-013-people-are-referred-to-only-by-numbers-nev",
+    "requests": 3,
+    "log": [
+     [
+      "catalog.json",
+      441
+     ],
+     [
+      "eng-y9-u1-dystopian-genre.json",
+      554
+     ],
+     [
+      "note-updates-20261003.json",
+      569
+     ]
+    ]
+   },
+   {
+    "spec": "chemistry:mastery:exam:exam-chemistry-school",
+    "hits": 3,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "Topic: Periodic table, separation and RP6",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3875,
+    "after": 3948,
+    "id": "chem-school-1-03",
+    "requests": 4,
+    "log": [
+     [
+      "catalog.json",
+      581
+     ],
+     [
+      "chem-y9-c4.json",
+      760
+     ],
+     [
+      "chem-y9-c1.json",
+      3887
+     ],
+     [
+      "chem-y9-c3.json",
+      3888
+     ]
+    ]
+   },
+   {
+    "spec": "french:mastery:exam:exam-french-school",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "15 mixed questions \u00b7 includes production",
+     "Topic: Une visite en France",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3874,
+    "after": 3920,
+    "id": "fr-school-1-55",
+    "requests": 2,
+    "log": [
+     [
+      "catalog.json",
+      568
+     ],
+     [
+      "fr-y9-u1-paris-travel.json",
+      668
+     ]
+    ]
+   },
+   {
+    "spec": "french:mastery:notes:fr-y9-20260919-francophone-culture",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Notes first, then easier questions before harder ones.",
+     "15 mixed questions \u00b7 includes production",
+     "Topic: Francophone culture",
+     "Loading this topic\u2019s questions\u2026"
+    ],
+    "at": 3771,
+    "after": 3804,
+    "id": "fr-y9-20260919-francophone-culture-742802e9f659",
+    "requests": 15,
+    "log": [
+     [
+      "catalog.json",
+      541
+     ],
+     [
+      "fr-y9-u1-paris-travel.json",
+      629
+     ],
+     [
+      "runtime-00.txt",
+      670
+     ],
+     [
+      "runtime-01.txt",
+      672
+     ],
+     [
+      "runtime-02.txt",
+      672
+     ]
+    ]
+   },
+   {
+    "spec": "weakness-review",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 3912,
+    "after": 4028,
+    "id": "chem-y8-chemical-analysis-carbon-dioxide-test-mc",
+    "requests": 4,
+    "log": [
+     [
+      "catalog.json",
+      650
+     ],
+     [
+      "chem-y8-chemical-analysis.json",
+      669
+     ],
+     [
+      "note-updates-20261003.json",
+      684
+     ],
+     [
+      "delta.json",
+      3923
+     ]
+    ]
+   },
+   {
+    "spec": "due-review",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 3875,
+    "after": 3927,
+    "id": "la-y8-src-11aug-verb-20",
+    "requests": 12,
+    "log": [
+     [
+      "catalog.json",
+      550
+     ],
+     [
+      "la-y8-core-verbs.json",
+      580
+     ],
+     [
+      "la-y8-case-functions.json",
+      583
+     ],
+     [
+      "la-y8-vocative.json",
+      583
+     ],
+     [
+      "la-y8-adjective-agreement.json",
+      584
+     ]
+    ]
+   },
+   {
+    "spec": "year9-light",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 3733,
+    "after": 3827,
+    "id": "chem-y9-c3-fill10-01",
+    "requests": 8,
+    "log": [
+     [
+      "catalog.json",
+      414
+     ],
+     [
+      "chem-y9-c3.json",
+      447
+     ],
+     [
+      "chem-y9-c4.json",
+      447
+     ],
+     [
+      "chem-y9-c5.json",
+      447
+     ],
+     [
+      "chem-y9-c6.json",
+      447
+     ]
+    ]
+   },
+   {
+    "spec": "languages-standard",
+    "hits": 1,
+    "first": null,
+    "txt": [
+     "Restoring saved Daily questions\u2026"
+    ],
+    "at": 3786,
+    "after": 3815,
+    "id": "la-y8-gen-s1-01-e2l-mc",
+    "requests": 7,
+    "log": [
+     [
+      "catalog.json",
+      444
+     ],
+     [
+      "la-y8-stage-1-vocabulary.json",
+      473
+     ],
+     [
+      "la-y8-core-verbs.json",
+      473
+     ],
+     [
+      "la-y8-case-functions.json",
+      473
+     ],
+     [
+      "la-y8-vocative.json",
+      473
+     ]
+    ]
+   }
+  ]
+ },
+ "after": {
+  "cr": [
+   "chromium y8-mastery-a 922 la-y8-gen-s1-02-e2l-mc",
+   "chromium y8-mastery-b 1121 fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "chromium weakness-review 856 chem-y8-chemical-analysis-carbon-dioxide-test-mc",
+   "chromium due-review 1037 la-y8-src-11aug-verb-20",
+   "chromium languages-standard 1039 la-y8-gen-s1-01-e2l-mc",
+   "chromium year9-light 953 chem-y9-c3-fill10-01",
+   "chromium bio-y8-balanced-diet 967 bio-y8-balanced-diet-lipid-mc",
+   "chromium la-y8-case-functions 809 la-y8-src-12aug-case-02-a",
+   "chromium fr-y8-s01-quick-rules 1777 fr-y8-src-frv3-01-0289-negative-de-cloze",
+   "chromium chem-y8-working-scientifically 1691 chem-y8-working-scientifically-tare-balance",
+   "chromium phys-y8-energy-stores-transfers 743 phys-y8-energy-stores-transfers-system-meaning-mc",
+   "chromium eng-y9-u1-dystopian-genre 1245 eng-y9-u1-dystopian-genre-013-people-are-referred-to-only-by-numbers-nev",
+   "chromium narrative 1045 y8-e7",
+   "chromium fr-y9-20260919-francophone-culture 722 fr-y9-20260919-francophone-culture-742802e9f659",
+   "chromium exam-french-school 1009 fr-school-1-55",
+   "chromium exam-chemistry-school 584 chem-school-1-03",
+   "chromium required bank gated; original first item retained"
+  ],
+  "wk": [
+   "webkit y8-mastery-a 1371 la-y8-gen-s1-02-e2l-mc",
+   "webkit y8-mastery-b 1183 fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "webkit weakness-review 1041 chem-y8-chemical-analysis-carbon-dioxide-test-mc",
+   "webkit due-review 1676 la-y8-src-11aug-verb-20",
+   "webkit languages-standard 2179 la-y8-gen-s1-01-e2l-mc",
+   "webkit year9-light 1100 chem-y9-c3-fill10-01",
+   "webkit bio-y8-balanced-diet 1837 bio-y8-balanced-diet-lipid-mc",
+   "webkit la-y8-case-functions 2033 la-y8-src-12aug-case-02-a",
+   "webkit fr-y8-s01-quick-rules 1345 fr-y8-src-frv3-01-0289-negative-de-cloze",
+   "webkit chem-y8-working-scientifically 1737 chem-y8-working-scientifically-tare-balance",
+   "webkit phys-y8-energy-stores-transfers 1641 phys-y8-energy-stores-transfers-system-meaning-mc",
+   "webkit eng-y9-u1-dystopian-genre 1593 eng-y9-u1-dystopian-genre-013-people-are-referred-to-only-by-numbers-nev",
+   "webkit narrative 1780 y8-e7",
+   "webkit fr-y9-20260919-francophone-culture 1916 fr-y9-20260919-francophone-culture-742802e9f659",
+   "webkit exam-french-school 1888 fr-school-1-55",
+   "webkit exam-chemistry-school 1810 chem-school-1-03",
+   "webkit required bank gated; original first item retained"
+  ],
+  "reclog": [
+   "chromium y8-mastery-a /study/french/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&topic=fr-y8-s02-weather-activities-and-opinions&recover=2026-12-07&v3recovery=1 785 0 fr-y8-gen-fv-02-0001-quel-temps-fait-il-mc-f2e",
+   "chromium y8-mastery-b /study/french/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-b&topic=fr-y8-s03-home-family-and-descriptions&recover=2026-12-07&v3recovery=1 618 0 fr-y8-gen-fv-03-0060-ou-habites-tu-mc-f2e",
+   "chromium y8-standard-b /study/biology/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic=bio-y9-b1&recover=2026-12-07&v3recovery=1 643 0 bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+   "webkit y8-mastery-a /study/french/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&topic=fr-y8-s02-weather-activities-and-opinions&recover=2026-12-07&v3recovery=1 762 0 fr-y8-gen-fv-02-0001-quel-temps-fait-il-mc-f2e",
+   "webkit y8-mastery-b /study/french/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-b&topic=fr-y8-s03-home-family-and-descriptions&recover=2026-12-07&v3recovery=1 779 0 fr-y8-gen-fv-03-0060-ou-habites-tu-mc-f2e",
+   "webkit y8-standard-b /study/biology/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&topic=bio-y9-b1&recover=2026-12-07&v3recovery=1 886 0 bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708"
+  ],
+  "edges": [
+   "standalone chromium \u2190 Back to Physics",
+   "Lux et Labor \u00b7 Physics Mastery",
+   "",
+   "GCSE Higher \u00b7 Density \u00b7 Thermal Insulation \u00b7 Infrared Radiation",
+   "",
+   "Question 1 of 201 markDensity & Particle Model",
+   "",
+   "Difficulty 1/3 \u00b7 Feedback appears only after submitt",
+   "chromium required bank 503, unchanged plan and in-place retry la-y8-gen-s1-02-e2l-mc",
+   "chromium biology biomix 725 bio-y9-b1-eukaryotic-cell-57fcf093ee-mc-definition",
+   "chromium physics physmix 655 phys-y9-p7-freezing-a1d0668549-mc-term",
+   "chromium chemistry chemmix 660 chem-y9-c3-avoiding-complete-dryness-d962a4d08c-mc-definition",
+   "chromium english engmix 544 eng-y9-u1-dystopian-genre-013-people-are-referred-to-only-by-numbers-nev",
+   "chromium french mastery 812 fr-y9-20260919-unit-1-places-and-activities-v-1accb4d7c4-meaning-production-20260926",
+   "chromium latin standard 703 la-y9-s01-imp-porto-sg-mc",
+   "standalone webkit \u2190 Back to Physics",
+   "Lux et Labor \u00b7 Physics Mastery",
+   "GCSE Higher \u00b7 Density \u00b7 Thermal Insulation \u00b7 Infrared Radiation",
+   "Question 1 of 201 markDensity & Particle Model",
+   "Difficulty 1/3 \u00b7 Feedback appears only after submitting",
+   "webkit required bank 503, unchanged plan and in-place retry la-y8-gen-s1-02-e2l-mc",
+   "webkit biology biomix 2304 bio-y9-b1-eukaryotic-cell-57fcf093ee-mc-definition",
+   "webkit physics physmix 1743 phys-y9-p7-freezing-a1d0668549-mc-term",
+   "webkit chemistry chemmix 1444 chem-y9-c3-avoiding-complete-dryness-d962a4d08c-mc-definition",
+   "webkit english engmix 1060 eng-y9-u1-dystopian-genre-013-people-are-referred-to-only-by-numbers-nev",
+   "webkit french mastery 1746 fr-y9-20260919-unit-1-places-and-activities-v-1accb4d7c4-meaning-production-20260926",
+   "webkit latin standard 1446 la-y9-s01-imp-porto-sg-mc"
+  ]
+ },
+ "normal": [
+  {
+   "version": "base",
+   "engine": "chromium",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 793,
+   "txt": "",
+   "at": 793,
+   "after": 793,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 13,
+   "log": [
+    [
+     "catalog.json",
+     686
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     688
+    ],
+    [
+     "la-y8-core-verbs.json",
+     688
+    ],
+    [
+     "la-y8-case-functions.json",
+     689
+    ],
+    [
+     "la-y8-vocative.json",
+     689
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "chromium",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 676,
+   "txt": "",
+   "at": 676,
+   "after": 676,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 11,
+   "log": [
+    [
+     "catalog.json",
+     543
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     564
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     565
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     565
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     565
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "chromium",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 601,
+   "txt": "",
+   "at": 601,
+   "after": 601,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 12,
+   "log": [
+    [
+     "catalog.json",
+     471
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     485
+    ],
+    [
+     "la-y8-core-verbs.json",
+     486
+    ],
+    [
+     "la-y8-case-functions.json",
+     486
+    ],
+    [
+     "la-y8-vocative.json",
+     486
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "chromium",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 575,
+   "txt": "",
+   "at": 575,
+   "after": 575,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 10,
+   "log": [
+    [
+     "catalog.json",
+     454
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     480
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     480
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     481
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     481
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "chromium",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 924,
+   "txt": "",
+   "at": 924,
+   "after": 924,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 11,
+   "log": [
+    [
+     "catalog.json",
+     790
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     832
+    ],
+    [
+     "la-y8-core-verbs.json",
+     834
+    ],
+    [
+     "la-y8-case-functions.json",
+     834
+    ],
+    [
+     "la-y8-vocative.json",
+     834
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "chromium",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 631,
+   "txt": "",
+   "at": 631,
+   "after": 631,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 9,
+   "log": [
+    [
+     "catalog.json",
+     492
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     540
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     546
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     546
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     546
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "chromium",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 650,
+   "txt": "",
+   "at": 650,
+   "after": 650,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 12,
+   "log": [
+    [
+     "catalog.json",
+     519
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     557
+    ],
+    [
+     "la-y8-core-verbs.json",
+     557
+    ],
+    [
+     "la-y8-case-functions.json",
+     557
+    ],
+    [
+     "la-y8-vocative.json",
+     558
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "chromium",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 625,
+   "txt": "",
+   "at": 625,
+   "after": 625,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 11,
+   "log": [
+    [
+     "catalog.json",
+     493
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     525
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     526
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     526
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     527
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "webkit",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 1116,
+   "txt": "",
+   "at": 1116,
+   "after": 1116,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 12,
+   "log": [
+    [
+     "catalog.json",
+     879
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     970
+    ],
+    [
+     "la-y8-core-verbs.json",
+     971
+    ],
+    [
+     "la-y8-case-functions.json",
+     971
+    ],
+    [
+     "la-y8-vocative.json",
+     972
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "webkit",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 1702,
+   "txt": "",
+   "at": 1702,
+   "after": 1702,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 10,
+   "log": [
+    [
+     "catalog.json",
+     971
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     1090
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     1091
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     1093
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     1094
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "webkit",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 980,
+   "txt": "",
+   "at": 980,
+   "after": 980,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 11,
+   "log": [
+    [
+     "catalog.json",
+     734
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     838
+    ],
+    [
+     "la-y8-core-verbs.json",
+     839
+    ],
+    [
+     "la-y8-case-functions.json",
+     840
+    ],
+    [
+     "la-y8-vocative.json",
+     840
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "webkit",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 1167,
+   "txt": "",
+   "at": 1167,
+   "after": 1167,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 9,
+   "log": [
+    [
+     "catalog.json",
+     915
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     1033
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     1034
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     1035
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     1035
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "webkit",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 918,
+   "txt": "",
+   "at": 918,
+   "after": 918,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 11,
+   "log": [
+    [
+     "catalog.json",
+     731
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     818
+    ],
+    [
+     "la-y8-core-verbs.json",
+     818
+    ],
+    [
+     "la-y8-case-functions.json",
+     819
+    ],
+    [
+     "la-y8-vocative.json",
+     819
+    ]
+   ]
+  },
+  {
+   "version": "stage",
+   "engine": "webkit",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 1547,
+   "txt": "",
+   "at": 1547,
+   "after": 1547,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 9,
+   "log": [
+    [
+     "catalog.json",
+     787
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     892
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     893
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     894
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     894
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "webkit",
+   "spec": "y8-mastery-a:mastery:normal",
+   "hits": 0,
+   "first": 1771,
+   "txt": "",
+   "at": 1771,
+   "after": 1771,
+   "id": "la-y8-gen-s1-02-e2l-mc",
+   "requests": 13,
+   "log": [
+    [
+     "catalog.json",
+     1024
+    ],
+    [
+     "la-y8-stage-1-vocabulary.json",
+     1089
+    ],
+    [
+     "la-y8-core-verbs.json",
+     1089
+    ],
+    [
+     "la-y8-case-functions.json",
+     1090
+    ],
+    [
+     "la-y8-vocative.json",
+     1090
+    ]
+   ]
+  },
+  {
+   "version": "base",
+   "engine": "webkit",
+   "spec": "y8-mastery-b:mastery:normal",
+   "hits": 0,
+   "first": 1511,
+   "txt": "",
+   "at": 1511,
+   "after": 1511,
+   "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e",
+   "requests": 10,
+   "log": [
+    [
+     "catalog.json",
+     825
+    ],
+    [
+     "fr-y8-s02-weather-activities-and-opinions.json",
+     911
+    ],
+    [
+     "fr-y8-s03-home-family-and-descriptions.json",
+     912
+    ],
+    [
+     "fr-y8-s06-present-tense.json",
+     912
+    ],
+    [
+     "fr-y8-s07-passe-compose.json",
+     912
+    ]
+   ]
+  }
+ ],
+ "December31": [
+  "chromium y8-mastery-a /study/physics/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&v3slots=1 20 notes 0 ready true 544 after 549 first phys-y8-colour-eye-additive-mixing-mc",
+  "chromium y8-mastery-a retained phys-y8-electromagnets-current-field-mc 1",
+  "chromium y8-mastery-b /study/latin/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-b&v3slots=1 20 notes 0 ready true 565 after 569 first la-y8-gen-s1-02-e2l-mc",
+  "chromium y8-mastery-b retained la-y8-src-11aug-verb-19 1",
+  "webkit y8-mastery-a /study/physics/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&v3slots=1 20 notes 0 ready true 806 after 821 first phys-y8-colour-eye-additive-mixing-mc",
+  "webkit y8-mastery-a retained phys-y8-electromagnets-current-field-mc 1",
+  "webkit y8-mastery-b /study/latin/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-b&v3slots=1 20 notes 0 ready true 907 after 917 first la-y8-gen-s1-02-e2l-mc",
+  "webkit y8-mastery-b retained la-y8-src-11aug-verb-19 1",
+  "chromium y8-mastery-a /study/physics/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&v3slots=1 20 notes 1 ready false 11309 after 11361 first phys-y8-colour-eye-additive-mixing-mc",
+  "chromium y8-mastery-b /study/latin/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-b&v3slots=1 20 notes 1 ready false 11308 after 11443 first la-y8-gen-s1-02-e2l-mc"
+ ]
+}
