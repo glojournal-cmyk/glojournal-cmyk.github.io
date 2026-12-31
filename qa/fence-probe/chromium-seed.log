@@ -1,0 +1,6 @@
+v1 blocked [ 'VersionError', 'VersionError' ]
+before [ 10000, 10000, undefined, undefined, 0 ]
+award { awarded: 4, levelUp: false, unlocked: [] }
+after [ 10004, 10004, undefined, undefined, 0 ]
+reopened [ 10004, 10004, undefined, undefined, 0 ]
+UNSAFE: legacy writer bypassed fence
