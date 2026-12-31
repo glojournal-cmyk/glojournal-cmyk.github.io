@@ -313,15 +313,50 @@ async function cutover(){
  connection.migrating=true
  try{
   connection.emptyChecked=pristine()&&await checked()
+  const binding='sg-v2-activating'
   connection.pristine=pristine();connection.source=legacy();connection.generation=raw(epoch)||crypto.randomUUID()
-  const a=await status()
-  if(a?.blank&&a.phase==='active'&&connection.emptyChecked&&pristine()){
-   write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation)
-   return verifyActive()
+  // Tie an interrupted fresh bootstrap to this generation only. Existing
+  // activated receivers without matching proof cannot be silently re-bound.
+  if(connection.emptyChecked&&connection.pristine){
+   if(!raw(binding))write(binding,json([connection.generation,null]))
+   else{
+    const [id,era]=JSON.parse(raw(binding))
+    check(typeof id==='string'&&id.length>0&&era===null,'activation proof invalid')
+    connection.generation=id
+   }
+  }
+  let a=await status()
+  if(a?.blank&&a.phase==='active'&&raw(binding)===json([a.generation,null])&&!current()&&!raw(epoch)){
+   if(connection.emptyChecked&&pristine()){
+    write('sg-v2-bound-epoch',json(null));write(schemaKey,a.generation);write(binding,null)
+    return verifyActive()
+   }
+   // The app initialized a wallet or supplied evidence during the first open.
+   // Fence before copying; never demote a used or divergent receiver.
+   check(!raw('sg-v2-frozen')&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-publishing'),'activation conflict')
+   await transaction('readwrite',({c,f,read})=>{
+    read(c.get('activation'),v=>check(v?.blank&&v.phase==='active'&&v.generation===a.generation,'changed activation'))
+    read(c.get('maintenance'),m=>check(m?.state==='idle'&&m.generation===a.generation,'busy'))
+    read(c.get('publisher-head:1'),h=>check(!h,'published receiver'))
+    read(f.count(),n=>check(n===0,'nonempty receiver'))
+    c.put({...a,phase:'evidence-copied',blank:false},'activation')
+    c.put({generation:a.generation,state:'preparing',operationId:a.generation},'maintenance')
+   })
+   a=await status()
   }
   if(a?.phase==='active'){
-   check(a.source&&raw(epoch)===a.generation&&raw(primary),'missing admission')
-   write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation)
+   if(!a.source){
+    // Resume only an interrupted activation with the matching precommit marker.
+    check(!a.blank&&raw(binding)===json([a.generation,raw(epoch)])&&!current()&&
+      !raw('sg-v2-frozen')&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-publishing'),'missing admission')
+    const source=legacy()
+    await transaction('readonly',({c,f,read})=>guard({c,f,read},a.generation,()=>{
+     read(c.get('publisher-head:1'),head=>check(!head,'published receiver'))
+     read(f.getAll(),rows=>check(rows.length===a.verifiedCounts.first&&union(rows,source.rows).length===rows.length,'changed evidence'))
+    }))
+    check(source.text===raw('lux-marked-answer-fallback-v1'),'changed source')
+   }else check(raw(epoch)===a.generation&&raw(primary),'missing admission')
+   write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation);write(binding,null)
    return verifyActive()
   }
   check(['evidence-copied','checked-fenced','sources-verified'].includes(a?.phase),'blocked receiver')
@@ -337,7 +372,10 @@ async function cutover(){
    c.put({...a,phase:'sources-verified',verifiedCounts:{first:combined.length}},'activation')
   }))
   check(raw('lux-marked-answer-fallback-v1')===source.text,'source changed')
-  write('sg-v2-bound-epoch',json(raw(epoch)))
+  const originalEpoch=raw(epoch)
+  check(!current()&&!raw('sg-v2-frozen')&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-publishing'),'activation conflict')
+  write(binding,json([generation,originalEpoch]))
+  write('sg-v2-bound-epoch',json(originalEpoch))
   await transaction('readwrite',({c,f,read})=>read(c.get('activation'),v=>{
    read(f.getAll(),rows=>{
     check(v.phase==='sources-verified'&&rows.length===v.verifiedCounts.first&&rows.every(r=>r.id===r.attemptId),'migration readback')
@@ -347,7 +385,8 @@ async function cutover(){
    })
   }))
   check(raw('lux-marked-answer-fallback-v1')===source.text,'changed')
-  write(schemaKey,generation)
+  check(raw(epoch)===originalEpoch&&raw(binding)===json([generation,originalEpoch]),'activation changed')
+  write(schemaKey,generation);write(binding,null)
   return verifyActive()
  }finally{connection.migrating=false;connection.emptyChecked=false}
 }
