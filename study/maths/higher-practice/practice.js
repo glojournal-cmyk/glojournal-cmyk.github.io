@@ -472,10 +472,12 @@ async function openMathsRecovery(date){
   let active=null,busy=false,activeSlot=null,verifiedFirst=null,advancing=false;
   async function show(){
     if(schoolDay()!==today||!inWindow(today,date))throw Error('Recovery date changed. Reopen Recovery.');
-    // Never hide a checked answer before a fresh dated snapshot proves it
-    // still exists. An unavailable journal can otherwise look like 0/10.
+    // Remove the prior card from the active set immediately, but keep its
+    // verified feedback so a failed read can restore it without re-answering.
     if(verifiedFirst){
       const previous=snapshot;
+      next.hidden=true;active.hidden=true;
+      progress.textContent='Answer saved. Checking the next question…';
       try{
         await restore();
         if(!snapshot.formalAttemptLog.some(e=>e.attemptId===verifiedFirst.attemptId&&
@@ -484,6 +486,7 @@ async function openMathsRecovery(date){
           throw Error('Missing verified first mark');
       }catch{
         snapshot=previous;
+        active.hidden=false;next.hidden=false;
         progress.textContent='Answer saved. Could not verify your place. Keep this page open and retry Continue.';
         return;
       }

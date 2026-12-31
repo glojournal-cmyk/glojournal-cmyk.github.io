@@ -11,10 +11,11 @@ const main=await readFile(new URL("../assets/index-BLVOhKhN.js",import.meta.url)
 const start=main.indexOf("  const recoveryVocab = { ...(state.recoveryVocabByDay || {}) };");
 const end=main.indexOf("  const retroAwards = [];",start);
 assert.ok(start>=0&&end>start,"core Recovery projector exists");
-const projector=new Function("state","YEAR8_RECOVERY_TASKS","eligibleYear8Evidence",
+const {recoveryHistory}=await load("formal-history-date-index-20261228.js");
+const projector=new Function("recoveryHistory","state","YEAR8_RECOVERY_TASKS","eligibleYear8Evidence",
  "recoveryAnswerEventKey","const patch={};"+main.slice(start,end)+
  ";return patch.recoveryTaskByDay||state.recoveryTaskByDay||{};");
-const replay=state=>projector(state,["y8-practise","y8-mastery","year8-long-review"],
+const replay=state=>projector(recoveryHistory,state,["y8-practise","y8-mastery","year8-long-review"],
  ledger.matchesAssignedPracticeEvidence,(e)=>String(e.questionId)+"@"+(e.attemptId||e.at));
 const date="2026-10-16",next="2026-10-17",topic="chem-y8-working-scientifically";
 const original={id:"y8-practise",target:10,progress:0,done:false,

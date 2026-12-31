@@ -35,3 +35,10 @@ Run from repository root using Node 24. See [branch CI](https://github.com/glojo
 | 10000 | 43.95 | 23.08 | yes |
 | 15000 | 61.3 | 18.3 | yes |
 | 20000 | 67.59 | 17.15 | yes |
+
+### Compatibility and regression notes
+
+- In both Chromium and WebKit, a synthetic real IndexedDB H1 store (3,059 rows including 2,059 archived) created by a147 was loaded by the isolated codec. After a new dated wrong answer was appended, QA, a147 and a145 all read exactly the same 3,060 logical rows in order, with unchanged synthetic balances. This is a storage-format check, not a production rollback or physical iPad test.
+- Initial QA run [52942360131](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/52942360131) exposed a missing import in the extracted Recovery projector VM, not a changed entitlement. The fixture now injects the same recoveryHistory helper used by the real module. The original assertions still apply.
+- The checked-cursor browser test also reopens the same synthetic sitting in a peer tab and attempts a stale answer. The peer must retain cursor 1 and the original wrong answer. Both engines must retain the H1 bytes after a late completion.
+- [First integration run](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/52942360204) caught the old checked card still visible while advancing. Reproduced locally at tests/recovery-all-tasks-browser.mjs:399. The corrected transition hides the old card immediately, displays progress, and restores the locked card with its verified feedback if the dated read fails. No route assertion was relaxed.

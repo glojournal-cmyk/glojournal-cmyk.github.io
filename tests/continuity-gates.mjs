@@ -51,6 +51,17 @@ try{
  assert.deepEqual(result,{saved:true,replacement:false,failed:false,held:'wrong',advanced:true,again:true,puts:2,rows:[{attemptId:'first',questionId:'q1',correct:false}],cursor:1});
  await page.reload();await page.addScriptTag({content:code});
  assert.equal(await page.evaluate(async()=>{await LuxPracticeDrafts.ready();return LuxPracticeDrafts.entries()[0]?.[1]?.j}),1);
+ const peer=await c.newPage();await peer.goto(url);
+ await peer.addScriptTag({content:code});
+ const conflict=await peer.evaluate(async()=>{
+  const d=LuxPracticeDrafts;await d.ready();
+  const [key,cursor]=d.entries()[0];
+  const stale={...cursor,j:0,G:{given:'changed',ok:true},sessionLog:[{questionId:'q1',correct:true}]};
+  const accepted=await d.checkpoint(key,stale,{attemptId:'other-tab',questionId:'q1',correct:true});
+  return [accepted,d.read(key)?.j,d.read(key)?.sessionLog[0].correct]
+ });
+ assert.deepEqual(conflict,[false,1,false]);
+ await peer.close();
  // Same codec used by the app and Maths. Only the test clock is accelerated.
  const codec=fs.readFileSync('assets/primary-progress-compact-20261226.js','utf8');
  const probe=await c.newPage();await probe.goto(url);
