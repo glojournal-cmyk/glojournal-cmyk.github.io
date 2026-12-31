@@ -1,0 +1,5926 @@
+{
+  "baseline": [
+    {
+      "engine": "chromium",
+      "n": 3000,
+      "route": "daily",
+      "open": 640,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 1
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 56,
+          "nextPage": 31,
+          "feedback": 366,
+          "next": 107,
+          "total": 473,
+          "build": [
+            {
+              "length": 3001,
+              "ms": 1
+            },
+            {
+              "length": 3001,
+              "ms": 0
+            }
+          ],
+          "reuse": 44,
+          "cold": 0,
+          "warmUs": 0.08,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 45,
+          "nextPage": 54,
+          "feedback": 141,
+          "next": 104,
+          "total": 245,
+          "build": [
+            {
+              "length": 3002,
+              "ms": 0
+            },
+            {
+              "length": 3002,
+              "ms": 0
+            }
+          ],
+          "reuse": 26,
+          "cold": 0,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 73,
+          "nextPage": 55,
+          "feedback": 134,
+          "next": 103,
+          "total": 237,
+          "build": [
+            {
+              "length": 3003,
+              "ms": 0
+            },
+            {
+              "length": 3003,
+              "ms": 0
+            }
+          ],
+          "reuse": 26,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 3000,
+      "route": "recovery",
+      "open": 1024,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 1
+          }
+        ],
+        73
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 89,
+          "nextPage": 42,
+          "feedback": 278,
+          "next": 121,
+          "total": 398,
+          "build": [
+            {
+              "length": 3001,
+              "ms": 0
+            }
+          ],
+          "reuse": 51,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 50,
+          "nextPage": 46,
+          "feedback": 126,
+          "next": 88,
+          "total": 214,
+          "build": [
+            {
+              "length": 3002,
+              "ms": 0
+            }
+          ],
+          "reuse": 67,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 77,
+          "nextPage": 41,
+          "feedback": 155,
+          "next": 97,
+          "total": 253,
+          "build": [
+            {
+              "length": 3003,
+              "ms": 0
+            }
+          ],
+          "reuse": 61,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 5000,
+      "route": "daily",
+      "open": 870,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 2
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 82,
+          "nextPage": 44,
+          "feedback": 462,
+          "next": 108,
+          "total": 570,
+          "build": [
+            {
+              "length": 5001,
+              "ms": 1
+            },
+            {
+              "length": 5001,
+              "ms": 1
+            }
+          ],
+          "reuse": 65,
+          "cold": 1,
+          "warmUs": 0.1,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 80,
+          "nextPage": 52,
+          "feedback": 133,
+          "next": 134,
+          "total": 267,
+          "build": [
+            {
+              "length": 5002,
+              "ms": 0
+            },
+            {
+              "length": 5002,
+              "ms": 0
+            }
+          ],
+          "reuse": 8,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 64,
+          "nextPage": 62,
+          "feedback": 163,
+          "next": 96,
+          "total": 259,
+          "build": [
+            {
+              "length": 5003,
+              "ms": 1
+            },
+            {
+              "length": 5003,
+              "ms": 0
+            }
+          ],
+          "reuse": 26,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 5000,
+      "route": "recovery",
+      "open": 741,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 1
+          }
+        ],
+        37
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 64,
+          "nextPage": 30,
+          "feedback": 433,
+          "next": 93,
+          "total": 525,
+          "build": [
+            {
+              "length": 5001,
+              "ms": 1
+            }
+          ],
+          "reuse": 87,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 62,
+          "nextPage": 45,
+          "feedback": 146,
+          "next": 109,
+          "total": 254,
+          "build": [
+            {
+              "length": 5002,
+              "ms": 1
+            }
+          ],
+          "reuse": 67,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 95,
+          "nextPage": 49,
+          "feedback": 167,
+          "next": 81,
+          "total": 248,
+          "build": [
+            {
+              "length": 5003,
+              "ms": 0
+            }
+          ],
+          "reuse": 43,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 10000,
+      "route": "daily",
+      "open": 871,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 3
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 116,
+          "nextPage": 45,
+          "feedback": 623,
+          "next": 127,
+          "total": 750,
+          "build": [
+            {
+              "length": 10001,
+              "ms": 2
+            },
+            {
+              "length": 10001,
+              "ms": 2
+            }
+          ],
+          "reuse": 65,
+          "cold": 0,
+          "warmUs": 0.09,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 93,
+          "nextPage": 53,
+          "feedback": 160,
+          "next": 117,
+          "total": 277,
+          "build": [
+            {
+              "length": 10002,
+              "ms": 1
+            },
+            {
+              "length": 10002,
+              "ms": 1
+            }
+          ],
+          "reuse": 8,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 91,
+          "nextPage": 53,
+          "feedback": 153,
+          "next": 129,
+          "total": 282,
+          "build": [
+            {
+              "length": 10003,
+              "ms": 1
+            },
+            {
+              "length": 10003,
+              "ms": 3
+            }
+          ],
+          "reuse": 26,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 10000,
+      "route": "recovery",
+      "open": 947,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 2
+          }
+        ],
+        43
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 72,
+          "nextPage": 72,
+          "feedback": 530,
+          "next": 162,
+          "total": 692,
+          "build": [
+            {
+              "length": 10001,
+              "ms": 2
+            }
+          ],
+          "reuse": 87,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 97,
+          "nextPage": 32,
+          "feedback": 172,
+          "next": 130,
+          "total": 302,
+          "build": [
+            {
+              "length": 10002,
+              "ms": 2
+            }
+          ],
+          "reuse": 49,
+          "cold": 1,
+          "warmUs": 0.02,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 61,
+          "nextPage": 34,
+          "feedback": 152,
+          "next": 119,
+          "total": 271,
+          "build": [
+            {
+              "length": 10003,
+              "ms": 1
+            }
+          ],
+          "reuse": 61,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 15000,
+      "route": "daily",
+      "open": 942,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 2
+          }
+        ],
+        23
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 106,
+          "nextPage": 33,
+          "feedback": 528,
+          "next": 116,
+          "total": 645,
+          "build": [
+            {
+              "length": 15001,
+              "ms": 1
+            },
+            {
+              "length": 15001,
+              "ms": 1
+            }
+          ],
+          "reuse": 29,
+          "cold": 1,
+          "warmUs": 0.1,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 151,
+          "nextPage": 41,
+          "feedback": 200,
+          "next": 131,
+          "total": 331,
+          "build": [
+            {
+              "length": 15002,
+              "ms": 1
+            },
+            {
+              "length": 15002,
+              "ms": 1
+            }
+          ],
+          "reuse": 44,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 43,
+          "nextPage": 42,
+          "feedback": 140,
+          "next": 153,
+          "total": 293,
+          "build": [
+            {
+              "length": 15003,
+              "ms": 0
+            },
+            {
+              "length": 15003,
+              "ms": 1
+            }
+          ],
+          "reuse": 8,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 15000,
+      "route": "recovery",
+      "open": 753,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 2
+          }
+        ],
+        43
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 32,
+          "nextPage": 26,
+          "feedback": 561,
+          "next": 113,
+          "total": 674,
+          "build": [
+            {
+              "length": 15001,
+              "ms": 2
+            }
+          ],
+          "reuse": 69,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 98,
+          "nextPage": 47,
+          "feedback": 173,
+          "next": 124,
+          "total": 297,
+          "build": [
+            {
+              "length": 15002,
+              "ms": 4
+            }
+          ],
+          "reuse": 67,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 45,
+          "nextPage": 30,
+          "feedback": 167,
+          "next": 118,
+          "total": 285,
+          "build": [
+            {
+              "length": 15003,
+              "ms": 0
+            }
+          ],
+          "reuse": 61,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 20000,
+      "route": "daily",
+      "open": 946,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 3
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 108,
+          "nextPage": 41,
+          "feedback": 600,
+          "next": 131,
+          "total": 731,
+          "build": [
+            {
+              "length": 20001,
+              "ms": 4
+            },
+            {
+              "length": 20001,
+              "ms": 2
+            }
+          ],
+          "reuse": 47,
+          "cold": 4,
+          "warmUs": 0.07,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 69,
+          "nextPage": 45,
+          "feedback": 144,
+          "next": 153,
+          "total": 296,
+          "build": [
+            {
+              "length": 20002,
+              "ms": 1
+            },
+            {
+              "length": 20002,
+              "ms": 2
+            }
+          ],
+          "reuse": 26,
+          "cold": 2,
+          "warmUs": 0.07,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 41,
+          "nextPage": 51,
+          "feedback": 147,
+          "next": 133,
+          "total": 280,
+          "build": [
+            {
+              "length": 20003,
+              "ms": 1
+            },
+            {
+              "length": 20003,
+              "ms": 1
+            }
+          ],
+          "reuse": 26,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "chromium",
+      "n": 20000,
+      "route": "recovery",
+      "open": 737,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 2
+          }
+        ],
+        43
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 74,
+          "nextPage": 18,
+          "feedback": 761,
+          "next": 90,
+          "total": 852,
+          "build": [
+            {
+              "length": 20001,
+              "ms": 4
+            }
+          ],
+          "reuse": 87,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 99,
+          "nextPage": 42,
+          "feedback": 155,
+          "next": 115,
+          "total": 270,
+          "build": [
+            {
+              "length": 20002,
+              "ms": 2
+            }
+          ],
+          "reuse": 49,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 97,
+          "nextPage": 29,
+          "feedback": 194,
+          "next": 113,
+          "total": 308,
+          "build": [
+            {
+              "length": 20003,
+              "ms": 1
+            }
+          ],
+          "reuse": 61,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 3000,
+      "route": "daily",
+      "open": 1583,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 0
+          }
+        ],
+        59
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 231,
+          "nextPage": 51,
+          "feedback": 400,
+          "next": 91,
+          "total": 491,
+          "build": [
+            {
+              "length": 3001,
+              "ms": 1
+            },
+            {
+              "length": 3001,
+              "ms": 0
+            }
+          ],
+          "reuse": 29,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 121,
+          "nextPage": 45,
+          "feedback": 166,
+          "next": 88,
+          "total": 254,
+          "build": [
+            {
+              "length": 3002,
+              "ms": 0
+            },
+            {
+              "length": 3002,
+              "ms": 2
+            }
+          ],
+          "reuse": 26,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 97,
+          "nextPage": 111,
+          "feedback": 364,
+          "next": 206,
+          "total": 570,
+          "build": [
+            {
+              "length": 3003,
+              "ms": 0
+            },
+            {
+              "length": 3003,
+              "ms": 1
+            }
+          ],
+          "reuse": 44,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 3000,
+      "route": "recovery",
+      "open": 2314,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 0
+          }
+        ],
+        87
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 332,
+          "nextPage": 42,
+          "feedback": 519,
+          "next": 78,
+          "total": 597,
+          "build": [
+            {
+              "length": 3001,
+              "ms": 0
+            }
+          ],
+          "reuse": 43,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 59,
+          "nextPage": 45,
+          "feedback": 158,
+          "next": 318,
+          "total": 476,
+          "build": [
+            {
+              "length": 3002,
+              "ms": 1
+            }
+          ],
+          "reuse": 85,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 117,
+          "nextPage": 45,
+          "feedback": 497,
+          "next": 82,
+          "total": 579,
+          "build": [
+            {
+              "length": 3003,
+              "ms": 1
+            }
+          ],
+          "reuse": 43,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 5000,
+      "route": "daily",
+      "open": 2094,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 1
+          }
+        ],
+        50
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 269,
+          "nextPage": 13,
+          "feedback": 503,
+          "next": 117,
+          "total": 619,
+          "build": [
+            {
+              "length": 5001,
+              "ms": 1
+            },
+            {
+              "length": 5001,
+              "ms": 0
+            }
+          ],
+          "reuse": 26,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 55,
+          "nextPage": 47,
+          "feedback": 125,
+          "next": 148,
+          "total": 273,
+          "build": [
+            {
+              "length": 5002,
+              "ms": 1
+            },
+            {
+              "length": 5002,
+              "ms": 1
+            }
+          ],
+          "reuse": 26,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 46,
+          "nextPage": 54,
+          "feedback": 331,
+          "next": 105,
+          "total": 436,
+          "build": [
+            {
+              "length": 5003,
+              "ms": 0
+            },
+            {
+              "length": 5003,
+              "ms": 0
+            }
+          ],
+          "reuse": 8,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 5000,
+      "route": "recovery",
+      "open": 2267,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 1
+          }
+        ],
+        87
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 364,
+          "nextPage": 42,
+          "feedback": 424,
+          "next": 85,
+          "total": 508,
+          "build": [
+            {
+              "length": 5001,
+              "ms": 1
+            }
+          ],
+          "reuse": 43,
+          "cold": 0,
+          "warmUs": 0.06,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 70,
+          "nextPage": 45,
+          "feedback": 146,
+          "next": 209,
+          "total": 354,
+          "build": [
+            {
+              "length": 5002,
+              "ms": 0
+            }
+          ],
+          "reuse": 85,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 143,
+          "nextPage": 45,
+          "feedback": 650,
+          "next": 176,
+          "total": 826,
+          "build": [
+            {
+              "length": 5003,
+              "ms": 0
+            }
+          ],
+          "reuse": 61,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 10000,
+      "route": "daily",
+      "open": 1768,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 1
+          }
+        ],
+        41
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 112,
+          "nextPage": 45,
+          "feedback": 444,
+          "next": 88,
+          "total": 532,
+          "build": [
+            {
+              "length": 10001,
+              "ms": 3
+            },
+            {
+              "length": 10001,
+              "ms": 1
+            }
+          ],
+          "reuse": 29,
+          "cold": 0,
+          "warmUs": 0.07,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 127,
+          "nextPage": 51,
+          "feedback": 156,
+          "next": 316,
+          "total": 472,
+          "build": [
+            {
+              "length": 10002,
+              "ms": 1
+            },
+            {
+              "length": 10002,
+              "ms": 1
+            }
+          ],
+          "reuse": 44,
+          "cold": 2,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 112,
+          "nextPage": 68,
+          "feedback": 289,
+          "next": 148,
+          "total": 437,
+          "build": [
+            {
+              "length": 10003,
+              "ms": 2
+            },
+            {
+              "length": 10003,
+              "ms": 2
+            }
+          ],
+          "reuse": 26,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 10000,
+      "route": "recovery",
+      "open": 2719,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 2
+          }
+        ],
+        87
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 378,
+          "nextPage": 45,
+          "feedback": 972,
+          "next": 94,
+          "total": 1066,
+          "build": [
+            {
+              "length": 10001,
+              "ms": 1
+            }
+          ],
+          "reuse": 43,
+          "cold": 1,
+          "warmUs": 0.07,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 138,
+          "nextPage": 41,
+          "feedback": 234,
+          "next": 399,
+          "total": 633,
+          "build": [
+            {
+              "length": 10002,
+              "ms": 1
+            }
+          ],
+          "reuse": 85,
+          "cold": 1,
+          "warmUs": 0.07,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 181,
+          "nextPage": 42,
+          "feedback": 354,
+          "next": 123,
+          "total": 477,
+          "build": [
+            {
+              "length": 10003,
+              "ms": 2
+            }
+          ],
+          "reuse": 61,
+          "cold": 2,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 15000,
+      "route": "daily",
+      "open": 2046,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 3
+          }
+        ],
+        41
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 140,
+          "nextPage": 81,
+          "feedback": 485,
+          "next": 169,
+          "total": 654,
+          "build": [
+            {
+              "length": 15001,
+              "ms": 2
+            },
+            {
+              "length": 15001,
+              "ms": 2
+            }
+          ],
+          "reuse": 47,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 132,
+          "nextPage": 47,
+          "feedback": 165,
+          "next": 191,
+          "total": 356,
+          "build": [
+            {
+              "length": 15002,
+              "ms": 2
+            },
+            {
+              "length": 15002,
+              "ms": 1
+            }
+          ],
+          "reuse": 26,
+          "cold": 4,
+          "warmUs": 0.06,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 107,
+          "nextPage": 58,
+          "feedback": 638,
+          "next": 165,
+          "total": 803,
+          "build": [
+            {
+              "length": 15003,
+              "ms": 2
+            },
+            {
+              "length": 15003,
+              "ms": 1
+            }
+          ],
+          "reuse": 26,
+          "cold": 1,
+          "warmUs": 0.06,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 15000,
+      "route": "recovery",
+      "open": 2727,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 2
+          }
+        ],
+        99
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 307,
+          "nextPage": 48,
+          "feedback": 595,
+          "next": 297,
+          "total": 892,
+          "build": [
+            {
+              "length": 15001,
+              "ms": 3
+            }
+          ],
+          "reuse": 61,
+          "cold": 4,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 58,
+          "nextPage": 45,
+          "feedback": 182,
+          "next": 181,
+          "total": 363,
+          "build": [
+            {
+              "length": 15002,
+              "ms": 0
+            }
+          ],
+          "reuse": 49,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 105,
+          "nextPage": 38,
+          "feedback": 181,
+          "next": 82,
+          "total": 263,
+          "build": [
+            {
+              "length": 15003,
+              "ms": 1
+            }
+          ],
+          "reuse": 61,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 20000,
+      "route": "daily",
+      "open": 2017,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 3
+          }
+        ],
+        41
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 429,
+          "nextPage": 51,
+          "feedback": 1021,
+          "next": 212,
+          "total": 1233,
+          "build": [
+            {
+              "length": 20001,
+              "ms": 3
+            },
+            {
+              "length": 20001,
+              "ms": 1
+            }
+          ],
+          "reuse": 47,
+          "cold": 4,
+          "warmUs": 0.06,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 110,
+          "nextPage": 50,
+          "feedback": 151,
+          "next": 123,
+          "total": 273,
+          "build": [
+            {
+              "length": 20002,
+              "ms": 1
+            },
+            {
+              "length": 20002,
+              "ms": 1
+            }
+          ],
+          "reuse": 8,
+          "cold": 2,
+          "warmUs": 0.02,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 103,
+          "nextPage": 49,
+          "feedback": 144,
+          "next": 121,
+          "total": 265,
+          "build": [
+            {
+              "length": 20003,
+              "ms": 1
+            },
+            {
+              "length": 20003,
+              "ms": 2
+            }
+          ],
+          "reuse": 26,
+          "cold": 2,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a147202612310002"
+    },
+    {
+      "engine": "webkit",
+      "n": 20000,
+      "route": "recovery",
+      "open": 2758,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 5
+          }
+        ],
+        99
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 375,
+          "nextPage": 52,
+          "feedback": 763,
+          "next": 195,
+          "total": 958,
+          "build": [
+            {
+              "length": 20001,
+              "ms": 3
+            }
+          ],
+          "reuse": 61,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 144,
+          "nextPage": 43,
+          "feedback": 172,
+          "next": 139,
+          "total": 311,
+          "build": [
+            {
+              "length": 20002,
+              "ms": 2
+            }
+          ],
+          "reuse": 67,
+          "cold": 2,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 128,
+          "nextPage": 48,
+          "feedback": 315,
+          "next": 212,
+          "total": 527,
+          "build": [
+            {
+              "length": 20003,
+              "ms": 1
+            }
+          ],
+          "reuse": 61,
+          "cold": 3,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a147202612310002"
+    }
+  ],
+  "candidate": [
+    {
+      "engine": "chromium",
+      "n": 3000,
+      "route": "daily",
+      "open": 851,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 1
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 98,
+          "nextPage": 43,
+          "feedback": 366,
+          "next": 114,
+          "total": 480,
+          "build": [
+            {
+              "length": 3001,
+              "ms": null
+            },
+            {
+              "length": 3001,
+              "ms": null
+            }
+          ],
+          "reuse": 48,
+          "cold": 0,
+          "warmUs": 0.13,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 75,
+          "nextPage": 38,
+          "feedback": 140,
+          "next": 117,
+          "total": 257,
+          "build": [
+            {
+              "length": 3002,
+              "ms": null
+            },
+            {
+              "length": 3002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 1,
+          "warmUs": 0.1,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 72,
+          "nextPage": 51,
+          "feedback": 136,
+          "next": 118,
+          "total": 255,
+          "build": [
+            {
+              "length": 3003,
+              "ms": null
+            },
+            {
+              "length": 3003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 1,
+          "warmUs": 0.1,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 3000,
+      "route": "recovery",
+      "open": 926,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 2
+          }
+        ],
+        37
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 67,
+          "nextPage": 38,
+          "feedback": 218,
+          "next": 108,
+          "total": 326,
+          "build": [
+            {
+              "length": 3001,
+              "ms": null
+            }
+          ],
+          "reuse": 81,
+          "cold": 2,
+          "warmUs": 0.12,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 18,
+          "nextPage": 51,
+          "feedback": 224,
+          "next": 116,
+          "total": 340,
+          "build": [
+            {
+              "length": 3002,
+              "ms": null
+            }
+          ],
+          "reuse": 77,
+          "cold": 1,
+          "warmUs": 0.09,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 53,
+          "nextPage": 50,
+          "feedback": 138,
+          "next": 104,
+          "total": 242,
+          "build": [
+            {
+              "length": 3003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 5000,
+      "route": "daily",
+      "open": 771,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 3
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 99,
+          "nextPage": 40,
+          "feedback": 401,
+          "next": 79,
+          "total": 480,
+          "build": [
+            {
+              "length": 5001,
+              "ms": null
+            },
+            {
+              "length": 5001,
+              "ms": null
+            }
+          ],
+          "reuse": 48,
+          "cold": 1,
+          "warmUs": 0.09,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 56,
+          "nextPage": 44,
+          "feedback": 145,
+          "next": 110,
+          "total": 255,
+          "build": [
+            {
+              "length": 5002,
+              "ms": null
+            },
+            {
+              "length": 5002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 2,
+          "warmUs": 0.07,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 72,
+          "nextPage": 37,
+          "feedback": 138,
+          "next": 140,
+          "total": 278,
+          "build": [
+            {
+              "length": 5003,
+              "ms": null
+            },
+            {
+              "length": 5003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 1,
+          "warmUs": 0.09,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 5000,
+      "route": "recovery",
+      "open": 795,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 1
+          }
+        ],
+        37
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 72,
+          "nextPage": 37,
+          "feedback": 235,
+          "next": 118,
+          "total": 353,
+          "build": [
+            {
+              "length": 5001,
+              "ms": null
+            }
+          ],
+          "reuse": 81,
+          "cold": 2,
+          "warmUs": 0.09,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 81,
+          "nextPage": 64,
+          "feedback": 188,
+          "next": 125,
+          "total": 313,
+          "build": [
+            {
+              "length": 5002,
+              "ms": null
+            }
+          ],
+          "reuse": 77,
+          "cold": 0,
+          "warmUs": 0.1,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 97,
+          "nextPage": 40,
+          "feedback": 154,
+          "next": 123,
+          "total": 277,
+          "build": [
+            {
+              "length": 5003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 0,
+          "warmUs": 0.05,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 10000,
+      "route": "daily",
+      "open": 878,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 2
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 61,
+          "nextPage": 40,
+          "feedback": 427,
+          "next": 143,
+          "total": 570,
+          "build": [
+            {
+              "length": 10001,
+              "ms": null
+            },
+            {
+              "length": 10001,
+              "ms": null
+            }
+          ],
+          "reuse": 48,
+          "cold": 2,
+          "warmUs": 0.09,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 92,
+          "nextPage": 45,
+          "feedback": 150,
+          "next": 139,
+          "total": 288,
+          "build": [
+            {
+              "length": 10002,
+              "ms": null
+            },
+            {
+              "length": 10002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 2,
+          "warmUs": 0.07,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 94,
+          "nextPage": 38,
+          "feedback": 165,
+          "next": 152,
+          "total": 317,
+          "build": [
+            {
+              "length": 10003,
+              "ms": null
+            },
+            {
+              "length": 10003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 2,
+          "warmUs": 0.07,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 10000,
+      "route": "recovery",
+      "open": 737,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 3
+          }
+        ],
+        37
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 139,
+          "nextPage": 27,
+          "feedback": 416,
+          "next": 108,
+          "total": 524,
+          "build": [
+            {
+              "length": 10001,
+              "ms": null
+            }
+          ],
+          "reuse": 89,
+          "cold": 2,
+          "warmUs": 0.11,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 62,
+          "nextPage": 56,
+          "feedback": 135,
+          "next": 91,
+          "total": 226,
+          "build": [
+            {
+              "length": 10002,
+              "ms": null
+            }
+          ],
+          "reuse": 69,
+          "cold": 1,
+          "warmUs": 0.06,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 83,
+          "nextPage": 33,
+          "feedback": 172,
+          "next": 110,
+          "total": 282,
+          "build": [
+            {
+              "length": 10003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 15000,
+      "route": "daily",
+      "open": 909,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 3
+          }
+        ],
+        17
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 140,
+          "nextPage": 29,
+          "feedback": 418,
+          "next": 143,
+          "total": 561,
+          "build": [
+            {
+              "length": 15001,
+              "ms": null
+            },
+            {
+              "length": 15001,
+              "ms": null
+            }
+          ],
+          "reuse": 66,
+          "cold": 2,
+          "warmUs": 0.12,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 70,
+          "nextPage": 52,
+          "feedback": 157,
+          "next": 168,
+          "total": 325,
+          "build": [
+            {
+              "length": 15002,
+              "ms": null
+            },
+            {
+              "length": 15002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 2,
+          "warmUs": 0.09,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 42,
+          "nextPage": 50,
+          "feedback": 157,
+          "next": 138,
+          "total": 295,
+          "build": [
+            {
+              "length": 15003,
+              "ms": null
+            },
+            {
+              "length": 15003,
+              "ms": null
+            }
+          ],
+          "reuse": 12,
+          "cold": 2,
+          "warmUs": 0.08,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 15000,
+      "route": "recovery",
+      "open": 877,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 3
+          }
+        ],
+        43
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 112,
+          "nextPage": 36,
+          "feedback": 529,
+          "next": 109,
+          "total": 638,
+          "build": [
+            {
+              "length": 15001,
+              "ms": null
+            }
+          ],
+          "reuse": 71,
+          "cold": 3,
+          "warmUs": 0.1,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 44,
+          "nextPage": 47,
+          "feedback": 170,
+          "next": 133,
+          "total": 303,
+          "build": [
+            {
+              "length": 15002,
+              "ms": null
+            }
+          ],
+          "reuse": 69,
+          "cold": 2,
+          "warmUs": 0.06,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 94,
+          "nextPage": 33,
+          "feedback": 203,
+          "next": 125,
+          "total": 328,
+          "build": [
+            {
+              "length": 15003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 20000,
+      "route": "daily",
+      "open": 730,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 3
+          }
+        ],
+        5
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 39,
+          "nextPage": 54,
+          "feedback": 500,
+          "next": 94,
+          "total": 594,
+          "build": [
+            {
+              "length": 20001,
+              "ms": null
+            },
+            {
+              "length": 20001,
+              "ms": null
+            }
+          ],
+          "reuse": 51,
+          "cold": 3,
+          "warmUs": 0.12,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 112,
+          "nextPage": 63,
+          "feedback": 175,
+          "next": 161,
+          "total": 336,
+          "build": [
+            {
+              "length": 20002,
+              "ms": null
+            },
+            {
+              "length": 20002,
+              "ms": null
+            }
+          ],
+          "reuse": 48,
+          "cold": 2,
+          "warmUs": 0.06,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 92,
+          "nextPage": 38,
+          "feedback": 166,
+          "next": 92,
+          "total": 258,
+          "build": [
+            {
+              "length": 20003,
+              "ms": null
+            },
+            {
+              "length": 20003,
+              "ms": null
+            }
+          ],
+          "reuse": 12,
+          "cold": 3,
+          "warmUs": 0.08,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "chromium",
+      "n": 20000,
+      "route": "recovery",
+      "open": 796,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 5
+          }
+        ],
+        37
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 109,
+          "nextPage": 25,
+          "feedback": 654,
+          "next": 104,
+          "total": 759,
+          "build": [
+            {
+              "length": 20001,
+              "ms": null
+            }
+          ],
+          "reuse": 89,
+          "cold": 3,
+          "warmUs": 0.08,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 54,
+          "nextPage": 49,
+          "feedback": 137,
+          "next": 131,
+          "total": 268,
+          "build": [
+            {
+              "length": 20002,
+              "ms": null
+            }
+          ],
+          "reuse": 69,
+          "cold": 2,
+          "warmUs": 0.06,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 57,
+          "nextPage": 39,
+          "feedback": 209,
+          "next": 85,
+          "total": 294,
+          "build": [
+            {
+              "length": 20003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 3000,
+      "route": "daily",
+      "open": 1475,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 2
+          }
+        ],
+        53
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 369,
+          "nextPage": 51,
+          "feedback": 478,
+          "next": 118,
+          "total": 596,
+          "build": [
+            {
+              "length": 3001,
+              "ms": null
+            },
+            {
+              "length": 3001,
+              "ms": null
+            }
+          ],
+          "reuse": 51,
+          "cold": 1,
+          "warmUs": 0.08,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 87,
+          "nextPage": 302,
+          "feedback": 121,
+          "next": 501,
+          "total": 622,
+          "build": [
+            {
+              "length": 3002,
+              "ms": null
+            },
+            {
+              "length": 3002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 0,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 79,
+          "nextPage": 64,
+          "feedback": 133,
+          "next": 157,
+          "total": 289,
+          "build": [
+            {
+              "length": 3003,
+              "ms": null
+            },
+            {
+              "length": 3003,
+              "ms": null
+            }
+          ],
+          "reuse": 12,
+          "cold": 0,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 3000,
+      "route": "recovery",
+      "open": 2318,
+      "initial": [
+        [
+          {
+            "length": 3000,
+            "ms": 1
+          }
+        ],
+        99
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 332,
+          "nextPage": 39,
+          "feedback": 709,
+          "next": 80,
+          "total": 789,
+          "build": [
+            {
+              "length": 3001,
+              "ms": null
+            }
+          ],
+          "reuse": 45,
+          "cold": 2,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 114,
+          "nextPage": 69,
+          "feedback": 190,
+          "next": 169,
+          "total": 359,
+          "build": [
+            {
+              "length": 3002,
+              "ms": null
+            }
+          ],
+          "reuse": 87,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 52,
+          "nextPage": 37,
+          "feedback": 398,
+          "next": 263,
+          "total": 661,
+          "build": [
+            {
+              "length": 3003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 3003,
+        "archived": 2000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 5000,
+      "route": "daily",
+      "open": 2067,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 2
+          }
+        ],
+        62
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 92,
+          "nextPage": 50,
+          "feedback": 375,
+          "next": 96,
+          "total": 470,
+          "build": [
+            {
+              "length": 5001,
+              "ms": null
+            },
+            {
+              "length": 5001,
+              "ms": null
+            }
+          ],
+          "reuse": 12,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 95,
+          "nextPage": 47,
+          "feedback": 161,
+          "next": 728,
+          "total": 890,
+          "build": [
+            {
+              "length": 5002,
+              "ms": null
+            },
+            {
+              "length": 5002,
+              "ms": null
+            }
+          ],
+          "reuse": 48,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 111,
+          "nextPage": 55,
+          "feedback": 458,
+          "next": 125,
+          "total": 583,
+          "build": [
+            {
+              "length": 5003,
+              "ms": null
+            },
+            {
+              "length": 5003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 5000,
+      "route": "recovery",
+      "open": 2007,
+      "initial": [
+        [
+          {
+            "length": 5000,
+            "ms": 2
+          }
+        ],
+        87
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 362,
+          "nextPage": 46,
+          "feedback": 425,
+          "next": 432,
+          "total": 858,
+          "build": [
+            {
+              "length": 5001,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 2,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 106,
+          "nextPage": 52,
+          "feedback": 145,
+          "next": 105,
+          "total": 250,
+          "build": [
+            {
+              "length": 5002,
+              "ms": null
+            }
+          ],
+          "reuse": 51,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 153,
+          "nextPage": 50,
+          "feedback": 264,
+          "next": 115,
+          "total": 379,
+          "build": [
+            {
+              "length": 5003,
+              "ms": null
+            }
+          ],
+          "reuse": 81,
+          "cold": 2,
+          "warmUs": 0.02,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 5003,
+        "archived": 4000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 10000,
+      "route": "daily",
+      "open": 1658,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 2
+          }
+        ],
+        41
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 150,
+          "nextPage": 46,
+          "feedback": 554,
+          "next": 78,
+          "total": 632,
+          "build": [
+            {
+              "length": 10001,
+              "ms": null
+            },
+            {
+              "length": 10001,
+              "ms": null
+            }
+          ],
+          "reuse": 33,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 50,
+          "nextPage": 49,
+          "feedback": 99,
+          "next": 866,
+          "total": 965,
+          "build": [
+            {
+              "length": 10002,
+              "ms": null
+            },
+            {
+              "length": 10002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 1,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 145,
+          "nextPage": 44,
+          "feedback": 334,
+          "next": 309,
+          "total": 642,
+          "build": [
+            {
+              "length": 10003,
+              "ms": null
+            },
+            {
+              "length": 10003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 10000,
+      "route": "recovery",
+      "open": 2758,
+      "initial": [
+        [
+          {
+            "length": 10000,
+            "ms": 2
+          }
+        ],
+        99
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 373,
+          "nextPage": 51,
+          "feedback": 656,
+          "next": 104,
+          "total": 759,
+          "build": [
+            {
+              "length": 10001,
+              "ms": null
+            }
+          ],
+          "reuse": 45,
+          "cold": 2,
+          "warmUs": 0.09,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 63,
+          "nextPage": 51,
+          "feedback": 211,
+          "next": 416,
+          "total": 627,
+          "build": [
+            {
+              "length": 10002,
+              "ms": null
+            }
+          ],
+          "reuse": 87,
+          "cold": 2,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 70,
+          "nextPage": 12,
+          "feedback": 639,
+          "next": 93,
+          "total": 732,
+          "build": [
+            {
+              "length": 10003,
+              "ms": null
+            }
+          ],
+          "reuse": 45,
+          "cold": 1,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 10003,
+        "archived": 9000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 15000,
+      "route": "daily",
+      "open": 1811,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 3
+          }
+        ],
+        41
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 93,
+          "nextPage": 51,
+          "feedback": 454,
+          "next": 176,
+          "total": 631,
+          "build": [
+            {
+              "length": 15001,
+              "ms": null
+            },
+            {
+              "length": 15001,
+              "ms": null
+            }
+          ],
+          "reuse": 51,
+          "cold": 3,
+          "warmUs": 0.05,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 107,
+          "nextPage": 49,
+          "feedback": 169,
+          "next": 130,
+          "total": 299,
+          "build": [
+            {
+              "length": 15002,
+              "ms": null
+            },
+            {
+              "length": 15002,
+              "ms": null
+            }
+          ],
+          "reuse": 12,
+          "cold": 3,
+          "warmUs": 0.03,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 154,
+          "nextPage": 73,
+          "feedback": 192,
+          "next": 159,
+          "total": 351,
+          "build": [
+            {
+              "length": 15003,
+              "ms": null
+            },
+            {
+              "length": 15003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 3,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 15000,
+      "route": "recovery",
+      "open": 2977,
+      "initial": [
+        [
+          {
+            "length": 15000,
+            "ms": 3
+          }
+        ],
+        99
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 342,
+          "nextPage": 28,
+          "feedback": 441,
+          "next": 86,
+          "total": 527,
+          "build": [
+            {
+              "length": 15001,
+              "ms": null
+            }
+          ],
+          "reuse": 45,
+          "cold": 2,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 66,
+          "nextPage": 47,
+          "feedback": 178,
+          "next": 83,
+          "total": 260,
+          "build": [
+            {
+              "length": 15002,
+              "ms": null
+            }
+          ],
+          "reuse": 69,
+          "cold": 4,
+          "warmUs": 0.05,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 52,
+          "nextPage": 45,
+          "feedback": 724,
+          "next": 80,
+          "total": 805,
+          "build": [
+            {
+              "length": 15003,
+              "ms": null
+            }
+          ],
+          "reuse": 45,
+          "cold": 2,
+          "warmUs": 0.05,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 15003,
+        "archived": 14000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 20000,
+      "route": "daily",
+      "open": 2475,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 3
+          }
+        ],
+        44
+      ],
+      "rounds": [
+        {
+          "q": "phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "feedbackPage": 317,
+          "nextPage": 46,
+          "feedback": 683,
+          "next": 364,
+          "total": 1047,
+          "build": [
+            {
+              "length": 20001,
+              "ms": null
+            },
+            {
+              "length": 20001,
+              "ms": null
+            }
+          ],
+          "reuse": 48,
+          "cold": 3,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-1-1",
+          "feedbackPage": 113,
+          "nextPage": 55,
+          "feedback": 149,
+          "next": 143,
+          "total": 292,
+          "build": [
+            {
+              "length": 20002,
+              "ms": null
+            },
+            {
+              "length": 20002,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 1,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "physics-thermal-20261230-workbook-12-1",
+          "feedbackPage": 120,
+          "nextPage": 117,
+          "feedback": 390,
+          "next": 228,
+          "total": 618,
+          "build": [
+            {
+              "length": 20003,
+              "ms": null
+            },
+            {
+              "length": 20003,
+              "ms": null
+            }
+          ],
+          "reuse": 30,
+          "cold": 0,
+          "warmUs": 0.04,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-daily-slot:2026-12-08:y8-standard-b:phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-1-1",
+          "v3-daily-slot:2026-12-08:y8-standard-b:physics-thermal-20261230-workbook-12-1"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a149202612310001"
+    },
+    {
+      "engine": "webkit",
+      "n": 20000,
+      "route": "recovery",
+      "open": 1947,
+      "initial": [
+        [
+          {
+            "length": 20000,
+            "ms": 5
+          }
+        ],
+        69
+      ],
+      "rounds": [
+        {
+          "q": "bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "feedbackPage": 281,
+          "nextPage": 34,
+          "feedback": 712,
+          "next": 83,
+          "total": 795,
+          "build": [
+            {
+              "length": 20001,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 3,
+          "warmUs": 0.04,
+          "matched": 1
+        },
+        {
+          "q": "bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "feedbackPage": 111,
+          "nextPage": 43,
+          "feedback": 274,
+          "next": 281,
+          "total": 555,
+          "build": [
+            {
+              "length": 20002,
+              "ms": null
+            }
+          ],
+          "reuse": 87,
+          "cold": 2,
+          "warmUs": 0.04,
+          "matched": 2
+        },
+        {
+          "q": "bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938",
+          "feedbackPage": 64,
+          "nextPage": 32,
+          "feedback": 470,
+          "next": 330,
+          "total": 800,
+          "build": [
+            {
+              "length": 20003,
+              "ms": null
+            }
+          ],
+          "reuse": 63,
+          "cold": 2,
+          "warmUs": 0.03,
+          "matched": 3
+        }
+      ],
+      "end": {
+        "balance": [
+          8100,
+          null,
+          [
+            [
+              "french-vocab",
+              0,
+              false
+            ],
+            [
+              "latin-vocab",
+              0,
+              false
+            ],
+            [
+              "languages-standard",
+              0,
+              false
+            ],
+            [
+              "y8-standard-a",
+              0,
+              false
+            ],
+            [
+              "y8-standard-b",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-a",
+              0,
+              false
+            ],
+            [
+              "y8-mastery-b",
+              0,
+              false
+            ],
+            [
+              "weakness-review",
+              0,
+              false
+            ],
+            [
+              "due-review",
+              0,
+              false
+            ],
+            [
+              "year9-light",
+              0,
+              false
+            ],
+            [
+              "maths-daily",
+              0,
+              false
+            ]
+          ]
+        ],
+        "ids": [
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-cell-membrane-fae9fbdf9d-typed-sb-2113fe9f7708",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-prokaryotic-cell-c3c1b22fa6-typed",
+          "v3-pinned-recovery:2026-12-07:y8-standard-b:bio-y9-b1-real-micrograph-20261206-wall-label-sb-97f26cfea938"
+        ],
+        "count": 20003,
+        "archived": 19000
+      },
+      "runtime": "a149202612310001"
+    }
+  ]
+}
