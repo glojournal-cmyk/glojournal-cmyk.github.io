@@ -1,0 +1,21 @@
+SOURCE webkit [ 3001, 3001, 9100, 67, 90, 'x² + 2', 1, false ]
+exact primary, wallet, assessment and drafts; resumed after staging
+imported answer immutable; contested winner; IDB/local receipts survive array replacement
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+9108 !== 9104
+
+    at file:///workspace/scratch/ff986f66c379/cut/probe.mjs:129:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 9108,
+  expected: 9104,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
