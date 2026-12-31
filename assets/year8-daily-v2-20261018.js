@@ -200,13 +200,17 @@ export function buildYear8DailyV2(state,getCatalog,learning={},reservations=null
           planDate:today});
     }
   }
+  // One dated projection per synchronous build, never shared across updates.
+  // The per-task evidence validator still checks each original record.
+  const entries=(state.formalAttemptLog||[]).filter(e=>e.day===today&&!e.repair&&e.formal!==false&&!e.recoveryFor&&!e.dailyVocab);
+  const evidenceState={formalAttemptLog:entries};
   // A saved Daily card can be re-planned after a Safari restart while its
   // already-marked quiz still belongs to the ORIGINAL dated topic. Restore the
   // route/label from at least three consistent real answer IDs, never from
   // general topic stats or an unrelated same-day practice session.
   for(const [id,old] of previous){
     if(!old||old.planDate!==today)continue;
-    const evidence=datedAssignmentEvidence(state,today,id,getCatalog);
+    const evidence=datedAssignmentEvidence(evidenceState,today,id,getCatalog);
     if(!evidence)continue;
     if(old.assignedSubject===evidence.subject&&
        old.assignedTopic===evidence.topicId&&
@@ -234,7 +238,6 @@ export function buildYear8DailyV2(state,getCatalog,learning={},reservations=null
     (exposure.standard[a]||0)-(exposure.standard[b]||0)||
     cyclicRank(a,rotation,today)-cyclicRank(b,rotation,today))[0];
   const assigned=new Set();
-  const entries=(state.formalAttemptLog||[]).filter(e=>e.day===today&&!e.repair&&e.formal!==false&&!e.recoveryFor&&!e.dailyVocab);
   // One marked answer belongs to its opened assignment. Two tasks may visit
   // the same topic, but cannot both claim that answer toward the 155 total.
   // A marked answer is tied to its exact Daily task ID by the locked quiz.

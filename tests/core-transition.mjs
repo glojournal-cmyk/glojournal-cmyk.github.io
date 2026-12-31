@@ -33,6 +33,10 @@ try{
  await p.waitForFunction(()=>window.__luxAppReady&&__luxStore.getState().daily.length===11)
  const daily=await p.evaluate(id=>__luxStore.getState().daily.find(x=>x.id===id).href,id)
 
+ // A narrower dated evidence lookup must not change an issued route or quota.
+ const plan=tab=>tab.evaluate(()=>__luxStore.getState().daily.map(t=>[t.id,t.target,t.href,t.planDate]))
+ const issued=await plan(p)
+ assert.equal(issued.reduce((n,t)=>n+t[1],0),175)
  const load=async(version,suspended=false)=>{
    const tab=await p.context().newPage()
    // A suspended peer may miss notifications. Exercise its original write
@@ -45,6 +49,7 @@ try{
    await tab.goto(new URL(daily,url).href,{waitUntil:'networkidle'})
    await tab.locator('[data-question-id]').first().waitFor()
    assert.equal(await tab.evaluate(()=>__luxPrimaryProgressCodec.release),version)
+   assert.deepEqual(await plan(tab),issued)
    return tab
  }
  const old='a153202612310001',next='a155202612310001'
