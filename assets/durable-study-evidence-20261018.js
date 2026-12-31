@@ -1,14 +1,15 @@
-import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a157202612310001';
+import * as receiver from './first-answer-store-v2.js';
+import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a158202612310001';
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a157202612310001';
+import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a158202612310001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a157202612310001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a158202612310001')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
-const DB="lux-scholar-answer-evidence-v1",TABLE="marked";
+const DB="lux-scholar-answer-evidence-v1",TABLE="activity";
 // Optional in-memory trace, installed ONLY by the standalone Maths Daily
 // diagnostic player (or its dedicated worker). No storage reads/writes here.
 const mathsDiagnosticBuild="maths-ipad-20261228d";
@@ -52,54 +53,9 @@ function fallbackRead(){
  }catch{return []}
 }
 function fallbackSave(entry){
- try{
-  if(typeof localStorage==="undefined")return false;
-  const rows=JSON.parse(localStorage.getItem(FALLBACK)??"[]"),id=key(entry);
-  if(!Array.isArray(rows)||!rows.every(validLocal))return false;
-  const prior=rows.find(e=>key(e)===id);
-  if(prior)return sameEvidence(prior,entry);
-  const compact={};
-  for(const field of FIELD_NAMES)if(entry[field]!=null)compact[field]=entry[field];
-  if(entry.reviewStatus==='pending')compact.correct=null;
-  const out=[...rows,compact].sort((a,b)=>a.at.localeCompare(b.at));
-  const serialized=JSON.stringify(out);
-  localStorage.setItem(FALLBACK,serialized);
-  return localStorage.getItem(FALLBACK)===serialized;
- }catch{return false}
+ try{return receiver.addActivity(key(entry),entry)}catch{return false}
 }
-// Existing compact receipt journal is also the Maths Daily durable local
-// journal. The origin lock prevents concurrent Maths pages from choosing
-// different first answers or dropping each other's receipts. Do not queue a
-// delayed mutation after an acquisition refusal.
-const MATHS_RECEIPT_LOCK="lux-maths-first-answer-fallback-v1";
-async function withMathsReceiptLock(run){
- const locks=globalThis.navigator?.locks;
- if(typeof locks?.request!=="function")throw Error("Maths receipt lock unavailable");
- let waiting=true,timer;
- return new Promise((resolve,reject)=>{
-   timer=setTimeout(()=>{waiting=false;reject(Error("Maths receipt lock unavailable"))},3000);
-   try{
-     Promise.resolve(locks.request(MATHS_RECEIPT_LOCK,{mode:"exclusive",ifAvailable:true},lock=>{
-       if(!waiting)return;
-       waiting=false;clearTimeout(timer);
-       if(!lock)throw Error("Another page is saving a Maths receipt. Retry the original choice.");
-       return run();
-     })).then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)});
-   }catch(error){waiting=false;clearTimeout(timer);reject(error)}
- });
-}
-function strictFirstAnswerFallback(id){
- const raw=localStorage.getItem(FALLBACK),rows=JSON.parse(raw??"[]");
- if(!Array.isArray(rows)||!rows.every(validLocal))throw Error("Existing answer fallback could not be verified");
- const matches=rows.filter(row=>key(row)===id);
- if(!matches.length)return null;
- // Return the canonical protected first mark; no IDB id on a local receipt.
- const known=combineProtectedFirstAnswers(matches);
- if(known.length!==1||known[0].attemptId!==id)throw Error("Conflicting local first answer");
- return known[0];
-}
-const workbookFirstAnswer=row=>row?.subject==='physics'&&String(row.questionId||'').startsWith('physics-thermal-20261230-workbook-')&&
- ['v3-daily-slot:','v3-pinned-recovery:'].some(prefix=>String(row.attemptId||'').startsWith(prefix));
+const workbookFirstAnswer=row=>row?.subject==='physics'&&String(row.questionId||'').startsWith('physics-thermal-20261230-workbook-')
 export function withSaveDeadline(work,ms=3500,message="IndexedDB answer journal timeout"){
  return new Promise((resolve,reject)=>{
   let settled=false;
@@ -115,53 +71,19 @@ export function withSaveDeadline(work,ms=3500,message="IndexedDB answer journal 
 const deadline=withSaveDeadline;
 // WebKit can leave an open request pending after the app resumes. Retire
 // that request and open a new connection without replacing the database.
-function open(){
- if(typeof indexedDB==="undefined"){
-   mathsTrace("IDB open unavailable",{},Error("IndexedDB unavailable"));
-   return Promise.reject(Error("IndexedDB unavailable"));
- }
- if(sharedVault.opening){mathsTrace("IDB reuse connection promise");return sharedVault.opening}
- const connect=()=>new Promise((resolve,reject)=>{
-   const started=diagnosticNow();
-   mathsTrace("IDB open start");
-   let req;
-   try{req=indexedDB.open(DB,1)}catch(error){mathsTrace("IDB open threw",{ms:Math.round(diagnosticNow()-started)},error);throw error}
-   let expired=false;
-   const timer=setTimeout(()=>{
-     expired=true;
-     mathsTrace("IDB open timeout",{ms:Math.round(diagnosticNow()-started)},Error("IndexedDB answer journal timeout"));
-     reject(Error("IndexedDB answer journal timeout"));
-   },5000);
-   req.onblocked=()=>mathsTrace("IDB open blocked",{ms:Math.round(diagnosticNow()-started)});
-   req.onupgradeneeded=()=>{mathsTrace("IDB upgrade needed");if(!req.result.objectStoreNames.contains(TABLE))
-     req.result.createObjectStore(TABLE,{keyPath:"id"})};
-   req.onsuccess=()=>{
-     clearTimeout(timer);
-     const db=req.result;
-     if(expired){mathsTrace("IDB late open closed",{ms:Math.round(diagnosticNow()-started)});db.close();return}
-     mathsTrace("IDB open success",{ms:Math.round(diagnosticNow()-started)});
-     const reset=()=>{if(sharedVault.opening===connection)sharedVault.opening=null};
-     db.onversionchange=()=>{mathsTrace("IDB version change");db.close();reset()};
-     db.onclose=()=>{mathsTrace("IDB connection closed");reset()};
-     resolve(db);
-   };
-   req.onerror=()=>{clearTimeout(timer);const error=req.error||Error("Answer journal unavailable");mathsTrace("IDB open error",{ms:Math.round(diagnosticNow()-started)},error);reject(error)};
- });
- const connection=connect().catch(connect).catch(error=>{
-   if(sharedVault.opening===connection)sharedVault.opening=null;
-   throw error;
- });
- sharedVault.opening=connection;
- return connection;
+async function open(){
+ await receiver.ensure();await receiver.verifyActive()
+ return receiver.openEvidence()
 }
 function warn(error){try{window.dispatchEvent(new CustomEvent("scholar:storage-status",{
  detail:{saved:false,durableEvidence:false,error:String(error?.message||error)}
 }))}catch{}}
-export function saveMarkedAnswer(entry){
+export async function saveMarkedAnswer(entry){await receiver.ensure();
  if(!valid(entry)||String(entry.attemptId||'').startsWith('v3-daily-slot:'))return Promise.resolve(false);
  // Vocabulary answers are checked synchronously before the async IDB write.
  // This prevents a correct word from being lost on Safari pagehide.
- const existing=fallbackRead().find(e=>key(e)===key(entry));
+ if(protectedFirstAnswer(entry))return receiver.protect(entry,false).then(e=>!!e).catch(error=>{warn(error);return false})
+ const existing=JSON.parse(localStorage.getItem('lux-activity-v2:'+key(entry))||'null');
  if(existing&&!sameEvidence(existing,entry)){warn(Error("Conflicting answer receipt"));return Promise.resolve(false)}
  let aborted=false,active,conflict=false;
  const protectedVocab=!!entry.dailyVocab&&fallbackSave(entry);
@@ -195,92 +117,13 @@ export function saveMarkedAnswer(entry){
 // durably archived in the existing journal. Unique fallback rows must first
 // be inserted, not discarded. A conflict, timeout, or concurrent local write
 // leaves the entire original fallback intact.
-export async function archiveVerifiedAnswerFallback(){
- let raw,rows,active,expired=false;
- try{
-   raw=localStorage.getItem(FALLBACK);
-   if(raw===null)return 0;
-   rows=JSON.parse(raw);
-   if(!Array.isArray(rows)||!rows.length||!rows.every(validLocal)||
-      new Set(rows.map(key)).size!==rows.length)return 0;
-   const exact=(stored,source)=>stored&&Object.keys(source).every(k=>
-     JSON.stringify(stored[k])===JSON.stringify(source[k]));
-   const db=await open();
-   const write=new Promise((resolve,reject)=>{
-     const tx=active=db.transaction(TABLE,"readwrite"),table=tx.objectStore(TABLE);
-     tx.oncomplete=()=>resolve(true);
-     tx.onerror=()=>reject(tx.error||Error("Fallback archive write failed"));
-     tx.onabort=()=>reject(tx.error||Error("Fallback archive conflict or abort"));
-     for(const source of rows){
-       const id=key(source),req=table.get(id);
-       req.onsuccess=()=>{
-         if(expired)return;
-         if(req.result===undefined)table.add({...source,id});
-         else if(!exact(req.result,source))tx.abort();
-       };
-     }
-   });
-   await deadline(write,10000,"Fallback archive write timed out");
-   active=null;
-   const verified=await deadline(new Promise((resolve,reject)=>{
-     const tx=active=db.transaction(TABLE,"readonly"),req=tx.objectStore(TABLE).getAll();
-     tx.oncomplete=()=>{
-       const archived=new Map((req.result||[]).map(row=>[row.id,row]));
-       resolve(rows.every(row=>exact(archived.get(key(row)),row)));
-     };
-     tx.onerror=()=>reject(tx.error||Error("Fallback archive read failed"));
-     tx.onabort=()=>reject(tx.error||Error("Fallback archive read aborted"));
-   }),10000,"Fallback archive verification timed out");
-   if(!verified)return 0;
-   const cleanup=()=>{
-     if(localStorage.getItem(FALLBACK)!==raw)return 0;
-     // The archive has every original field, committed and read back. Keep
-     // all pending choices except exact, now redundant Maths staging records.
-     localStorage.removeItem(FALLBACK);
-     for(const row of rows.filter(row=>String(row.attemptId||"").startsWith("maths-daily:"))){
-       try{
-         const pendingKey="lux-maths-daily-pending-v1:"+row.day+":"+row.questionId;
-         const held=JSON.parse(localStorage.getItem(pendingKey)||"null");
-         if(held?.choice===row.selectedOptionId&&held.at===row.at)localStorage.removeItem(pendingKey);
-       }catch{}
-     }
-     return rows.length;
-   };
-   // Use the same origin lock as the protected writers.
-   if(rows.some(protectedFirstAnswer)&&typeof globalThis.navigator?.locks?.request==="function")
-     return await withMathsReceiptLock(cleanup);
-   return cleanup();
- }catch{
-   expired=true;try{active?.abort()}catch{}
-   return 0;
- }
-}
-// A replacement requires a strict absence check, not the normal best-effort
-// journal replay (which can return an empty list on storage failure).
+export async function archiveVerifiedAnswerFallback(){return 0} // v1 stays read-only
 export async function hasDatedAnswerTrace(date){
- const matches=e=>e?.recoveryFor===date||(e?.day===date&&e?.dailyTaskId);
- const raw=localStorage.getItem(FALLBACK),fallback=raw===null?[]:JSON.parse(raw);
- if(!Array.isArray(fallback))throw Error('Unverified answer fallback');
- if(fallback.some(matches))return true;
- const db=await open();
- return deadline(new Promise((resolve,reject)=>{
-  const tx=db.transaction(TABLE,'readonly'),request=tx.objectStore(TABLE).openCursor();
-  let found=false;
-  request.onsuccess=()=>{
-   const cursor=request.result;if(!cursor)return;
-   if(matches(cursor.value)){found=true;return}
-   cursor.continue();
-  };
-  tx.oncomplete=()=>resolve(found);
-  tx.onerror=()=>reject(tx.error||Error('Answer trace read failed'));
-  tx.onabort=()=>reject(tx.error||Error('Answer trace read aborted'));
- }),10000);
+ return (await readMarkedAnswers()).some(e=>e.recoveryFor===date||(e.day===date&&e.dailyTaskId))
 }
-// A suspended page can keep its IndexedDB connection stalled. A dedicated
-// worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
- const url=new URL('./first-answer-worker-20261212.js?runtime=a157202612310001',import.meta.url);
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a158202612310001',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
  mathsTrace("Worker start",{operation,saveOp});
@@ -312,24 +155,10 @@ function keyRanges(prefixes){
  if(!Array.isArray(prefixes)||!prefixes.length||prefixes.some(p=>typeof p!=="string"||!p.length))throw Error("Invalid answer journal key scope");
  return [...new Set(prefixes)].map(p=>IDBKeyRange.bound(p,p+"\uffff"));
 }
-export async function readJournalRows(prefixes=null){
- const started=diagnosticNow();mathsTrace("Journal scoped read start",{scoped:prefixes!==null});
- const db=await open();
- const read=deadline(new Promise((resolve,reject)=>{
-   const tx=db.transaction(TABLE,'readonly'),store=tx.objectStore(TABLE),requests=keyRanges(prefixes).map(range=>store.getAll(range));
-   mathsTrace("Journal readonly transaction started");
-   tx.oncomplete=()=>{const rows=requests.flatMap(req=>req.result||[]);mathsTrace("Journal readonly completed",{ms:Math.round(diagnosticNow()-started),rows:rows.length});resolve(rows)};
-   tx.onerror=tx.onabort=()=>{const error=tx.error||Error('Answer read aborted');mathsTrace("Journal readonly "+(tx.error?'error':'abort'),{ms:Math.round(diagnosticNow()-started)},error);reject(error)};
- }),3500);
- if(typeof globalThis.__luxMathsDailyDiagnostic==='function')void read.catch(error=>mathsTrace("Journal scoped read failed",{ms:Math.round(diagnosticNow()-started)},error));
- return read;
-}
+export async function readJournalRows(prefixes=null){return receiver.combined(prefixes)}
 async function readWithReconnect(prefixes=null){
- try{return await readJournalRows(prefixes)}
- catch(error){
-   if(typeof Worker!=='function')throw error;
-   return workerRequest('read',null,prefixes);
- }
+ const exact=Array.isArray(prefixes)&&prefixes.length>0&&prefixes.every(p=>/^(maths-(daily|recovery|recovery-extra)|v3-(daily-slot|pinned-recovery)):/.test(p))
+ return receiver.combined(prefixes,exact)
 }
 // All readers use one ordered snapshot, independent of route hydration.
 // Pair primary keys and values in the same transaction. An openCursor()
@@ -409,14 +238,14 @@ export async function readMarkedAnswers(prefixes=null){
    dbEntries=await readWithReconnect(prefixes);
  }catch(error){
    mathsTrace("Journal read fallback exhausted",{},error);
-   if(!fallbackRead().length)warn(error);
+   warn(error);throw error;
  }
  // A page can close after atomic check-in and before the regular evidence mirror.
  // Never let a checkpoint override a formal first answer.
  let checked=[];
  try{
    checked=await readCheckedEvidence(prefixes);
- }catch(error){mathsTrace("Checked evidence read failed",{},error);warn(error)}
+ }catch(error){mathsTrace("Checked evidence read failed",{},error);warn(error);throw error}
  const inScope=e=>prefixes===null||prefixes.some(prefix=>key(e).startsWith(prefix));
  const local=strictLocalRows().filter(inScope);
  const localIDs=new Set(local.filter(protectedFirstAnswer).map(key));
@@ -447,108 +276,6 @@ export function mergeMarkedEvidence(current,archived){
 // Keep the exact first choice through one reconnect. An earlier transaction
 // may have committed during suspension, so every retry reads before inserting.
 
-async function insertFirstAnswer(entry,onStall){
- if(sharedVault.preferWorkerWrites){
-   mathsTrace("Insert prefers worker");
-   try{return await workerRequest('insert',entry)}
-   catch(error){mathsTrace("Preferred worker failed",{},error);sharedVault.preferWorkerWrites=false}
- }
- for(let attempt=0;attempt<2;attempt++){
-   let db,tx,connection;
-   const started=diagnosticNow(),attemptNumber=attempt+1;
-   mathsTrace("First insert attempt",{attempt:attemptNumber});
-   try{
-     connection=open();
-     db=await connection;
-     return await deadline(new Promise((resolve,reject)=>{
-       tx=db.transaction(TABLE,'readwrite');
-       mathsTrace("First insert transaction started",{attempt:attemptNumber});
-       const table=tx.objectStore(TABLE);
-       const request=table.get(entry.id);
-       let first;
-       if(typeof globalThis.__luxMathsDailyDiagnostic==='function')request.addEventListener('error',()=>mathsTrace("First existing-row get error",{attempt:attemptNumber},request.error));
-       request.onsuccess=()=>{
-         first=request.result||entry;
-         mathsTrace("First existing-row get success",{attempt:attemptNumber,found:!!request.result});
-         if(!request.result){
-           const add=table.add(entry);
-           mathsTrace("First insert add requested",{attempt:attemptNumber});
-           if(typeof globalThis.__luxMathsDailyDiagnostic==='function'){
-             add.addEventListener('success',()=>mathsTrace("First insert add success",{attempt:attemptNumber}));
-             add.addEventListener('error',()=>mathsTrace("First insert add error",{attempt:attemptNumber},add.error));
-           }
-         }
-       };
-       tx.oncomplete=()=>{mathsTrace("First insert transaction COMPLETE",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started)});resolve(first)};
-       tx.onabort=()=>{const error=tx.error||Error('Answer save aborted');mathsTrace("First insert transaction ABORT",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started)},error);reject(error)};
-       tx.onerror=()=>{const error=tx.error||Error('Answer save failed');mathsTrace("First insert transaction ERROR",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started)},error);reject(error)};
-     }),3000);
-   }catch(error){
-     mathsTrace("First insert attempt failed",{attempt:attemptNumber,ms:Math.round(diagnosticNow()-started),transactionStarted:!!tx},error);
-     try{tx?.abort()}catch{}
-     // Retire only the failed connection. A replacement's opening promise may
-     // reject or remain unresolved; awaiting it here would block worker fallback.
-     if(db){if(sharedVault.opening===connection)sharedVault.opening=null;db.close()}
-     if(attempt===1)throw error;
-     // A second writer to the same blocked database can hold the receipt
-     // lock for another 18s. Only the locked, journal-first path may
-     // reconcile an uncertain commit before starting that worker.
-     if(tx && onStall && error?.message==="IndexedDB answer journal timeout"){
-       const saved=await onStall(error);
-       if(saved)return saved;
-     }
-     if(typeof window!=='undefined'&&typeof Worker==='function'){
-       try{
-         const first=await workerRequest('insert',entry);
-         sharedVault.preferWorkerWrites=true;
-         return first;
-       }catch(error){mathsTrace("Insert worker fallback failed",{},error)}
-     }
-   }
- }
-}
-
-// Maths Daily has a canonical primary key. An atomic add is sufficient to
-// protect the first answer: a duplicate MUST fail, never replace the winner.
-// Avoid a readwrite get -> onsuccess -> add chain and explicitly request commit
-// where supported. Independently verify the actual stored row, including when
-// an acknowledgement is lost. Other Daily/Recovery writers are unchanged.
-let mathsOperationSequence=0;
-const nextMathsOp=()=> (typeof window==='undefined'?'worker-':'page-')+(++mathsOperationSequence);
-async function addMathsFirstAnswer(entry,saveOp){
- const op=nextMathsOp(),started=diagnosticNow();
- let connection,db,tx,request,requestError,stage='open';
- const trace=(label,detail={},error)=>mathsTrace(label,{saveOp,op,ms:Math.round(diagnosticNow()-started),...detail},error);
- try{
-   connection=open();db=await connection;stage='readwrite';
-   await deadline(new Promise((resolve,reject)=>{
-     try{
-       tx=db.transaction(TABLE,'readwrite');
-       tx.oncomplete=()=>{trace("Maths add transaction COMPLETE");resolve(true)};
-       tx.onabort=()=>{const error=requestError||tx.error||Error("Maths add transaction aborted");trace("Maths add transaction ABORT",{},error);reject(error)};
-       tx.onerror=()=>{trace("Maths add transaction error",{},requestError||tx.error||Error("Maths add request failed"))};
-       trace("Maths add transaction started");
-       // No asynchronous callback is needed to enqueue the sole write.
-       request=tx.objectStore(TABLE).add(entry);stage='add';
-       request.onsuccess=()=>{stage='commit';trace("Maths add request success")};
-       request.onerror=()=>{requestError=request.error||Error("Maths add request failed");trace("Maths add request error",{},requestError)};
-       if(typeof tx.commit==='function'){
-         try{tx.commit();trace("Maths explicit commit requested")}
-         catch(error){trace("Maths explicit commit unavailable; awaiting transaction outcome",{},error)}
-       }
-     }catch(error){reject(error)}
-   }),3000,'Maths first-answer write timed out');
-   trace("Maths add promise settled");
- }catch(error){
-   trace("Maths add rejected",{stage},error);
-   try{tx?.abort()}catch{}
-   if(db&&error?.name!=='ConstraintError'){
-     if(sharedVault.opening===connection)sharedVault.opening=null;
-     try{db.close()}catch{}
-   }
-   throw error;
- }
-}
 
 export async function saveFirstMathsAnswer(answer,{recoverPending=false}={}){
  if(!valid(answer)||answer.dailyTaskId!=='maths-daily'||answer.subject!=='maths'||
@@ -558,151 +285,17 @@ export async function saveFirstMathsAnswer(answer,{recoverPending=false}={}){
    throw Error('Invalid Maths Daily answer.');
  }
  const attemptId=['maths-daily',answer.day,answer.questionId].join(':');
- const entry={...answer,attemptId,id:attemptId},saveOp=nextMathsOp();
- return saveProtectedFirstAnswer(entry,()=>saveMathsViaJournal(entry,saveOp,recoverPending),saveOp);
+ const entry={...answer,attemptId,id:attemptId};
+ return receiver.protect(entry,true);
 }
 
-async function saveProtectedFirstAnswer(entry,saveViaJournal,saveOp=null,journalFirst=false){
- const {attemptId}=entry;
- // On the physical iPad the exact readonly lookup succeeds while the
- // readwrite transaction never verifies. Use the existing compact fallback
- // as a durable formal first-answer receipt, not a draft, with the same ID
- // already understood by Home, backup, restore and verified archival.
- const canLocal=typeof localStorage!=="undefined"&&typeof globalThis.navigator?.locks?.request==="function";
- if(canLocal){
-   const local=await withMathsReceiptLock(async()=>{
-     const prior=strictFirstAnswerFallback(attemptId);
-     if(prior&&!journalFirst){mathsTrace("Existing durable Maths local receipt recovered",{saveOp,found:true});return prior}
-     // Never treat an unavailable read as absence. A prior committed IDB row
-     // wins. Exact readonly lookup is the ONLY IDB dependency for a new mark.
-     const stored=await readExactFirstAnswer(attemptId,saveOp);
-     const latest=strictFirstAnswerFallback(attemptId);
-     if(stored){
-       if(latest)return combineProtectedFirstAnswers([stored],[latest])[0];
-       mathsTrace("Existing durable journal first answer recovered",{saveOp,found:true});return stored;
-     }
-     if(latest)return latest;
-     // Validate canonical data before writing, then use the existing
-     // insert-only byte-verified local fallback. No history/state hydration.
-     const canonical=combineProtectedFirstAnswers([entry])[0];
-     if(!canonical||canonical.attemptId!==attemptId)throw Error("Invalid protected receipt");
-     if(journalFirst){
-       if(!EXTEND_PROTECTED_FALLBACK)return saveViaJournal();
-       const reconcile=async(error,allowWorker=false)=>{
-         // A timed-out insert may already have committed. Re-read before using local.
-         const committed=await readExactFirstAnswer(attemptId,saveOp);
-         const held=strictFirstAnswerFallback(attemptId);
-         if(committed||held)return combineProtectedFirstAnswers([committed,held].filter(Boolean))[0];
-         if(!fallbackSave(canonical)){
-           if(allowWorker)return null;
-           throw error;
-         }
-         const back=strictFirstAnswerFallback(attemptId);
-         if(!back||!sameEvidence(back,canonical))throw Error('Protected receipt not verified');
-         return back;
-       };
-       try{return await saveViaJournal(error=>reconcile(error,true))}
-       catch(error){return reconcile(error)}
-     }
-     if(fallbackSave(canonical)){
-       const verified=strictFirstAnswerFallback(attemptId);
-       if(!verified||!sameEvidence(verified,canonical))throw Error("Local receipt readback mismatch");
-       mathsTrace("Durable Maths local receipt verified",{saveOp,found:true});return verified;
-     }
-     // A quota error can still leave a valid receipt or an unchanged store;
-     // do not initiate an alternative write if the local result is ambiguous.
-     const after=strictFirstAnswerFallback(attemptId);
-     if(after){combineProtectedFirstAnswers([canonical],[after]);return after}
-     mathsTrace("Maths local receipt unavailable; trying compatible journal",{saveOp});
-     // Keep the same lock through the fallback so a second page cannot
-     // establish a different local first answer during an IDB insert.
-     return saveViaJournal();
-   });
-   return local;
- }else if(typeof localStorage!=="undefined"){
-   // Without cross-tab locking, do not create a new local first answer.
-   // Continue to honor receipts created earlier by a lock-capable browser.
-   const prior=strictFirstAnswerFallback(attemptId);
-   if(prior)return prior;
- }
- return saveViaJournal();
-}
-
-async function saveMathsViaJournal(entry,saveOp,recoverPending){
- const canWorker=typeof window!=='undefined'&&typeof Worker==='function';
- let failure;
- if(recoverPending){
-   try{
-     const first=await readFirstMathsAnswer(entry,saveOp);
-     if(first){mathsTrace("Recovered existing pending first answer",{saveOp,found:true});return first}
-   }catch(error){mathsTrace("Pending first-answer lookup failed; trying insert-only save",{saveOp},error)}
- }
- // A readback is required even after COMPLETE. Read the exact key before
- // trying another insertion so an already committed first choice wins.
- // In a worker never recursively launch further workers.
- for(const method of canWorker?['page','worker','page']:['local']){
-   try{
-     if(method==='worker'){
-       const first=await workerRequest('insert',entry,null,saveOp);
-       if(first?.id===entry.id&&first.attemptId===entry.id)return first;
-       throw Error('Maths save worker did not return the verified answer');
-     }
-     await addMathsFirstAnswer(entry,saveOp);
-   }catch(error){
-     failure=error;mathsTrace("Maths write attempt rejected",{saveOp,method},error);
-   }
-   try{
-     const first=await readFirstMathsAnswer(entry,saveOp);
-     mathsTrace("Maths exact verification settled",{saveOp,method,found:!!first});
-     if(first)return first;
-     failure=Error('Maths first answer not present after write attempt: '+(failure?.message||'readback empty'));
-   }catch(error){failure=error;mathsTrace("Maths readback rejected",{saveOp,method},error)}
- }
- throw failure||Error('Maths first answer was not verified');
-}
 
 export async function readFirstMathsAnswer(answer,saveOp=null){
  return readExactFirstAnswer(['maths-daily',answer.day,answer.questionId].join(':'),saveOp);
 }
-async function readExactFirstAnswer(id,saveOp){
- const op=nextMathsOp(),started=diagnosticNow();
- const trace=(label,detail={},error)=>mathsTrace(label,{saveOp,op,ms:Math.round(diagnosticNow()-started),...detail},error);
- trace("Exact first-answer readback start");
- let connection,db,tx;
- try {
-   connection=open();db=await connection;
-   const first=await deadline(new Promise((resolve,reject)=>{
-     try{
-       tx=db.transaction(TABLE,'readonly');
-       tx.oncomplete=()=>{
-         try{
-           const row=request.result||null;
-           if(row&&(row.id!==id||row.attemptId!==id))throw Error('Maths readback identity mismatch');
-           trace("Exact readback transaction COMPLETE",{found:!!row});resolve(row);
-         }catch(error){reject(error)}
-       };
-       tx.onerror=tx.onabort=()=>reject(tx.error||Error('Maths first answer could not be read back'));
-       const request=tx.objectStore(TABLE).get(id);
-       trace("Exact readback transaction started");
-       request.onerror=()=>reject(request.error||Error('Maths exact read request failed'));
-     }catch(error){reject(error)}
-   }),3500,'Maths first-answer read timed out');
-   trace("Exact readback promise settled",{found:!!first});return first;
- }catch(error){
-   trace("Exact first-answer readback failed",{},error);
-   try{tx?.abort()}catch{}
-   if(db){if(sharedVault.opening===connection)sharedVault.opening=null;try{db.close()}catch{}}
-   // The worker's scoped reader is independent of a stuck page connection.
-   if(typeof window==='undefined'||typeof Worker!=='function')throw error;
-   const rows=await workerRequest('read',null,[id],saveOp);
-   const found=rows.find(row=>row.id===id&&row.attemptId===id)||null;
-   trace("Exact readback worker result",{found:!!found});return found;
- }
+async function readExactFirstAnswer(id){
+ await receiver.ensure();return receiver.readFirst(id,{generation:receiver.admitted()})
 }
-
-
-// Manual, read-only count for comparing device contexts AFTER the save trace.
-// Reuse an existing connection; do not open/create a database for diagnostics.
 export async function readMathsDiagnosticJournalCount(){
  if(typeof globalThis.__luxMathsDailyDiagnostic!=='function')throw Error("Maths diagnostic not active");
  const connection=sharedVault.opening;
@@ -738,7 +331,7 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
  const entry={...answer,attemptId,id:attemptId};
  if(entry.adultGrade)throw Error('Adult grades require a separate authorised decision.');
  if(entry.reviewStatus!=null)combineProtectedFirstAnswers([entry]);
- return saveProtectedFirstAnswer(entry,onStall=>insertFirstAnswer(entry,onStall),null,!workbookFirstAnswer(entry)||entry.reviewStatus!=null);
+ return receiver.protect(entry,workbookFirstAnswer(entry)&&entry.reviewStatus==null);
 }
 
 
@@ -753,7 +346,7 @@ export async function saveFirstMathsRecoveryAnswer(answer){
   !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,slot].join(':')))
   throw Error('Invalid Maths Recovery answer.');
  const row={...answer,id:answer.attemptId};
- return saveProtectedFirstAnswer(row,onStall=>insertFirstAnswer(row,onStall),null,true);
+ return receiver.protect(row,false);
 }
 
 
@@ -768,7 +361,7 @@ export async function saveFirstApprovedDailySlot(answer){
    answer.formal!==true||answer.repair!==false||answer.assisted!==false||
    answer.hintUsed!==false||answer.scaffolded!==false)throw Error('Invalid Daily slot answer');
  const row={...entry,id:entry.attemptId};
- return saveProtectedFirstAnswer(row,onStall=>insertFirstAnswer(row,onStall),null,!workbookFirstAnswer(row));
+ return receiver.protect(row,workbookFirstAnswer(row));
 }
 // The ordinary fixed-slot player must not interpret a failed IndexedDB
 // read as an empty journal. Restrict the read to its own namespace so an
@@ -782,17 +375,18 @@ export async function readScopedProtectedFirstAnswers(prefixes){
  return combineProtectedFirstAnswers((await readWithReconnect(prefixes)).filter(matches),strictLocalRows().filter(matches));
 }
 export async function readProtectedFirstAnswers(){
- const rows=await readWithReconnect();
+ const rows=await receiver.combined(null,true);
  return combineProtectedFirstAnswers(rows,strictLocalRows());
 }
 export async function restoreProtectedFirstAnswers(entries){
  const incoming=combineProtectedFirstAnswers(entries);
+ combineProtectedFirstAnswers(await readProtectedFirstAnswers(),incoming);
  if(!incoming.length)return [];
  const db=await open();
  // One transaction: either all missing first marks are added, or none.
  // Existing answers cannot be overwritten by backup restore.
  await deadline(new Promise((resolve,reject)=>{
-  const tx=db.transaction(TABLE,'readwrite'),table=tx.objectStore(TABLE);
+  const tx=db.transaction(['control','first-answers'],'readwrite'),table=tx.objectStore('first-answers');
   let conflict=null;
   const req=table.getAll();
   req.onsuccess=()=>{
@@ -840,15 +434,12 @@ export async function serialRecoveryDraft(run){
 // Bridge the interval between committing a portable backup and the optional
 // journal backfill. Missing first answers use the existing verified local
 // receipt format, never a second award or a new answer namespace.
-export function withRestoreReceiptLock(run){return withMathsReceiptLock(run)}
+export function withRestoreReceiptLock(run){return receiver.restoreLock(run)}
 export function stageRestoreReceipts(existing,incoming){
  const prior=new Map(existing.map(r=>[r.attemptId,r]));
  const merged=combineProtectedFirstAnswers(existing,...incoming);
  const added=merged.filter(r=>!prior.has(r.attemptId)||JSON.stringify(prior.get(r.attemptId))!==JSON.stringify(r));
  if(!added.length)return [];
- const replacements=new Set(added.map(r=>r.attemptId));
- if(!added.every(validLocal))throw Error("Cannot stage an invalid first answer");
- const out=[...strictLocalRows().filter(r=>!replacements.has(r.attemptId)),...added];
- combineProtectedFirstAnswers(out,merged);
- return [[FALLBACK,out]];
+ if(!added.every(validLocal))throw Error('Invalid restore authority')
+ return added.map(e=>['lux-first-answer-v2:'+e.attemptId,e])
 }

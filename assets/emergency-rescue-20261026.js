@@ -78,14 +78,19 @@ export async function captureEmergencyRescue({getState,standardExportError=null}
     sessionStorage.getItem("lux-practice-draft-tab-v2")}
   catch(e){warnings.push("Tab draft: "+errorText(e))}
   const [answers,drafts]=await Promise.all([
-    readStore("lux-scholar-answer-evidence-v1","marked"),
+    (async()=>{
+      const name='lux-scholar-answer-evidence-v1'
+      const sources=await Promise.all(['marked','activity','first-answers'].map(k=>readStore(name,k)))
+      const failure=sources.find(r=>!['absent','ok'].includes(r.status))
+      return {status:failure?'error':'ok',error:failure?.error,records:sources.flatMap(r=>r.records)}
+    })(),
     readStore("lux-practice-drafts-v2","drafts")
   ]);
   for(const [name,result] of [["answer journal",answers],["practice drafts",drafts]])
     if(result.status!=="ok"&&result.status!=="absent")
       warnings.push(name+": "+(result.error||result.status));
   let logicalReadable=false;try{logicalReadable=Array.isArray(JSON.parse(serializedMain||"null")?.state?.formalAttemptLog)}catch{}
-  const historyComplete=archiveReady&&logicalReadable&&(!archiveSnapshot?.required||
+  const historyComplete=answers.status==="ok"&&archiveReady&&logicalReadable&&(!archiveSnapshot?.required||
     (archiveSnapshot.status==="ok"&&archiveSnapshot.stable&&codec?.rawArchiveStillCurrent?.(archiveSnapshot)));
   if(!historyComplete)warnings.push("Partial emergency rescue only: complete formal history could not be verified. Keep this raw file and retry; do not import or clear storage.");
   if(!liveState&&!serializedMain&&!archiveSnapshot?.primary&&!archiveSnapshot?.safety&&!answers.records.length&&!drafts.records.length)

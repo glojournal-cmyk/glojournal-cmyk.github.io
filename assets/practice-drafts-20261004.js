@@ -3,7 +3,7 @@
 (function(root){
  "use strict";
  const source=root.document?.currentScript?.src;
- if(source&&new URL(source).searchParams.get('runtime')!=='a157202612310001')
+ if(source&&new URL(source).searchParams.get('runtime')!=='a158202612310001')
   throw Error('Reload the current Scholar Garden version before opening saved practice.');
  if(root.LuxPracticeDrafts?.revision==="20261221-checkpoint-rc3")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
@@ -168,7 +168,7 @@
      }
      const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},deadline);
      try{
-       const request=indexedDB.open('lux-checked-sittings-v1',1);
+       const request=indexedDB.open('lux-checked-sittings-v1',2);
        request.onupgradeneeded=()=>{request.result.createObjectStore('positions');request.result.createObjectStore('answers')};
        request.onerror=request.onblocked=()=>finish(Error('Checkpoint unavailable'));
        request.onsuccess=()=>{
@@ -186,7 +186,7 @@
  async function checkedEvidence(){
    if(!root.indexedDB)return [];
    // Compatibility API for callers with a saved practice session.
-   return (await import('./durable-study-evidence-20261018.js?runtime=a157202612310001')).readCheckedEvidence();
+   return (await import('./durable-study-evidence-20261018.js?runtime=a158202612310001')).readCheckedEvidence();
  }
  async function recoverPositions(){
    if(!root.indexedDB)return;
@@ -197,7 +197,24 @@
      for(const {key,draft} of rows)if(valid(draft))checkpoints.set(key,draft);
    }catch{} // Never remove older copies after a failed read.
  }
+ function matchesQueue(old,d){
+   return old.planDate===d.planDate&&old.dailyTaskId===d.dailyTaskId&&
+     JSON.stringify(old.base)===JSON.stringify(d.base)&&JSON.stringify(old.rr||[])===JSON.stringify(d.rr||[])&&
+     JSON.stringify(old.sessionLog)===JSON.stringify(d.sessionLog)
+ }
  async function checkpoint(key,draft,attempt,advance=false){
+   if(!protectedDailyKey(key))return false
+   const snapshot=structuredClone(draft),pinned=attempt?structuredClone(attempt):null
+   const module=await import('./first-answer-store-v2.js')
+   await module.ensure()
+   for(const delay of [0,100,400]){
+     if(delay)await new Promise(r=>setTimeout(r,delay))
+     await module.verifyActive()
+     if(await checkedCommit(key,snapshot,pinned,advance))return true
+   }
+   return false
+ }
+ async function checkedCommit(key,draft,attempt,advance=false){
    if(!protectedDailyKey(key))return false;
    const d={...draft,version:1,savedAt:Date.now()};
    let result;
@@ -209,7 +226,11 @@
          const old=req.result?.draft||(!checkpoints.has(key)&&advance?read(key):null);
          if((req.result&&!valid(old))||(old&&valid(old)&&!advancesCheckedDraft(old,d))){tx.abort();return}
          if(attempt){
-           if(old?.G&&old.j===d.j&&req.result?.id!==attempt.attemptId){tx.abort();return}
+           const mark=d.sessionLog?.at(-1)
+           if(attempt.slot!==d.j||attempt.questionId!==mark?.questionId||attempt.correct!==mark?.correct||
+              attempt.day!==d.planDate||attempt.dailyTaskId!==d.dailyTaskId||d.G?.ok!==attempt.correct||
+              (old&&req.result&&(old.j!==d.j||JSON.stringify(old.base)!==JSON.stringify(d.base)||JSON.stringify(old.rr||[])!==JSON.stringify(d.rr||[])))||
+              (old?.G&&req.result?.id!==attempt.attemptId)){tx.abort();return}
            const id=attempt.attemptId,prior=answers.get(id);
            prior.onsuccess=()=>{
              if(settled())return;
@@ -218,14 +239,19 @@
              }else answers.add(attempt,id);
              positions.put({key,draft:d,id},key);set(d);
            }
-         }else if(advance&&req.result&&old.j===d.j&&!old.G&&!d.G&&
-             JSON.stringify(old.sessionLog)===JSON.stringify(d.sessionLog)&&
-             old.base[old.j]?.id===d.base[d.j]?.id){
-           // A retry after a committed advance must preserve the saved cursor.
-           set(old);
-         }else if(advance&&old&&old.j===d.j-1&&old.G&&
-             old.sessionLog.length===d.sessionLog.length){
-           positions.put({key,draft:d},key);set(d);
+         }else if(advance&&req.result&&!d.G&&old&&matchesQueue(old,d)){
+           const pre=!!old.G&&d.j===old.j+1,post=!old.G&&d.j===old.j
+           const id=pre?req.result.id:req.result.previousId
+           if(!id||(!pre&&!post)){set(false);return}
+           const verified=answers.get(id)
+           verified.onsuccess=()=>{
+             const r=verified.result,mark=d.sessionLog.at(-1)
+             if(!r||r.attemptId!==id||r.slot!==d.j-1||r.questionId!==mark?.questionId||
+                r.correct!==mark.correct||r.day!==d.planDate||r.dailyTaskId!==d.dailyTaskId||
+                (pre&&old.G.ok!==r.correct)){set(false);return}
+             if(pre)positions.put({key,draft:d,previousId:id},key)
+             set(pre?d:old)
+           }
          }else set(false);
        }
      },false,advance?2500:3500);
@@ -239,6 +265,7 @@
        },true,2500);
        const saved=refs.position.result,old=saved?.draft;
        if(!valid(old)||saved.key!==key||(!attempt&&!advance))return false;
+       if(advance&&(!saved.previousId||!matchesQueue(old,d)))return false;
        if(attempt?(saved.id!==attempt.attemptId||JSON.stringify(refs.answer.result)!==JSON.stringify(attempt)):
            (saved.id!=null||old.G||d.G))return false;
        if(JSON.stringify({...old,savedAt:0})!==JSON.stringify({...d,savedAt:0}))return false;

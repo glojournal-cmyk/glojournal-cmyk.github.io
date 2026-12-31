@@ -15,6 +15,7 @@ function json(storage,key,empty){
  return raw===null?empty:JSON.parse(raw);
 }
 export function readFrenchRepairStore(indexedDB,name,table,ms=5000){
+ if(name==='lux-scholar-answer-evidence-v1'&&indexedDB===globalThis.indexedDB)return import('./first-answer-store-v2.js').then(async m=>(await m.combined()).map(v=>[v.id,v]))
  // Opening a missing database would mutate storage. Abort that upgrade.
  // Treat an absent database as unverified, not as an empty archive.
  return new Promise((resolve,reject)=>{

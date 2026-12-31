@@ -1,5 +1,5 @@
 // Full recovery runs on a standalone page, never in a mounted student store.
-import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?runtime=a157202612310001";
+import {CHECKED,POSITION,linkedKeys,captureJournals,LINKED_KEYS,JOURNALS,readJournal,captureFullProgress,readProtectedCheckpoint,regressionReasons} from "./permanent-progress-protection-20261206.js?runtime=a158202612310001";
 const MAIN="lux-scholar-garden-v1",SAFETY_DB="lux-private-progress-protection-v1",SAFETY_TABLE="snapshots";
 const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -61,7 +61,7 @@ export function planFullRestore(candidate,current){
 }
 function open(name,table,create=false){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(name===POSITION?CHECKED:name,1);let expired=false;
+  const req=indexedDB.open(name===POSITION?CHECKED:name,[POSITION,CHECKED].includes(name)?2:1);let expired=false;
   const timer=setTimeout(()=>{expired=true;reject(Error("Restore storage timed out: "+name))},5000);
   req.onupgradeneeded=()=>{if(expired||!create){req.transaction.abort();return}if(name===CHECKED||name===POSITION){req.result.createObjectStore("positions");req.result.createObjectStore("answers");return}if(!req.result.objectStoreNames.contains(table))req.result.createObjectStore(table,keyPaths[name]?{keyPath:keyPaths[name]}:undefined)};
   req.onerror=()=>{clearTimeout(timer);reject(req.error||Error("Restore storage unavailable"))};
@@ -76,6 +76,10 @@ function timedTransaction(db,...args){
  return tx;
 }
 async function journalAdd(group){
+ if(group.name==='lux-scholar-answer-evidence-v1'&&group.rows.length){
+   const v2=await import('./first-answer-store-v2.js');await v2.ensure()
+   return v2.importRows(group,false)
+ }
  if(!group.rows.length)return;
  const db=await open(group.name,group.table,true);
  try{await new Promise((resolve,reject)=>{
@@ -91,6 +95,10 @@ async function journalAdd(group){
  })}finally{db.close()}
 }
 async function journalUndo(group){
+ if(group.name==='lux-scholar-answer-evidence-v1'&&group.rows.length){
+   const v2=await import('./first-answer-store-v2.js');await v2.ensure()
+   return v2.importRows(group,true)
+ }
  if(!group.rows.length)return;
  const db=await open(group.name,group.table,false);
  try{await new Promise((resolve,reject)=>{

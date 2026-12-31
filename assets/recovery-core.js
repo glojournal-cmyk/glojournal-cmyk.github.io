@@ -101,7 +101,11 @@ export function publishProgress(store,expected,delta){
   patch[key]=value;
  }
  if(!Object.keys(patch).length)return false;
- store.setState(patch);
+ const codec=globalThis.__luxPrimaryProgressCodec
+ if(codec?.commitProjection){
+  const stable=patch.formalAttemptLog?.at(-1)?.attemptId||'reconcile:'+String(expected.today)
+  codec.commitProjection(stable,live,()=>store.setState(patch))
+ }else store.setState(patch);
  return true;
 }
 // Existing consumers retain the named export, never a second writer.

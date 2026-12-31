@@ -37,6 +37,7 @@ export function captureLinked(storage){
  return result;
 }
 export function readJournal(name,table){
+ if(name==='lux-scholar-answer-evidence-v1')return import('./first-answer-store-v2.js').then(m=>m.journalSnapshot())
  return new Promise((resolve,reject)=>{
   if(typeof indexedDB==="undefined")return reject(Error("IndexedDB unavailable"));
   let db,done=false,absent=false;
@@ -62,7 +63,7 @@ export async function captureJournals(read=readJournal){
  const entries=await Promise.all(JOURNALS.map(async ([name,table])=>[name,{table,...await read(name,table)}]));
  // Reject a torn snapshot if a checked submission/advance raced the two reads.
  if(read===readJournal){
-   for(const [name,j] of entries.slice(-2)){
+   for(const [name,j] of [entries[0],...entries.slice(-2)]){
      const check=await read(name,j.table);
      if(JSON.stringify(check.rows)!==JSON.stringify(j.rows))throw Error('Checked session changed during backup. Retry.');
    }
@@ -164,7 +165,7 @@ export function checkpointCurrent(){
   if(outcome.status==="rollback-blocked"){
    const store=typeof window!=="undefined"?window.__luxStore:null;
    if(store?.persist?.hasHydrated?.()===true){
-    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a157202612310001");
+    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a158202612310001");
     const recovery=await restorePermanentAwards({store});
     if(recovery.status==="awards-restored"){
      progress=await captureFullProgress();

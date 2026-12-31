@@ -104,7 +104,7 @@ export function usePeerMark(react,attempt,question,read,lock){
   // A primary storage event can precede draft retirement. Re-read after
   // removal so a peer does not stay on a stale pending-answer screen.
   const change=e=>{
-   if(e.key==='lux-scholar-garden-v1'||e.key==='lux-marked-answer-fallback-v1'||
+   if(e.key==='lux-scholar-garden-v1'||e.key==='lux-marked-answer-fallback-v1'||e.key?.startsWith('lux-first-answer-v2:')||
       (e.newValue===null&&(e.key?.startsWith(dailyPrefix)||e.key?.startsWith(pinnedPrefix))))void check();
   };
   const resume=()=>{if(!document.hidden)void check()};

@@ -1,0 +1,320 @@
+import {combineProtectedFirstAnswers as union,readFirstAnswerBackup as backup,protectedFirstAnswer as protectedId} from './recovery-first-answer-backup-20261206.js'
+const check=(v,msg='precondition')=>{if(!v)throw Error(msg)}
+
+const dbName='lux-scholar-answer-evidence-v1',first='first-answers',control='control',stem='lux-first-answer-v2:',mutex='lux-first-answer-v2-restore'
+const primary='lux-scholar-garden-v1',wallet='lux-pet-companion-v1',undo='lux-projection-undo-v2',epoch='lux-restore-generation-v1'
+const raw=k=>localStorage.getItem(k),json=JSON.stringify
+function write(k,v){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);check(raw(k)===v,'unverified write')}
+const lock=(key,mode,f)=>navigator.locks.request(key,{mode,signal:AbortSignal.timeout(3500)},f)
+const connection=globalThis[Symbol.for("sg.v2.connection")]??={};
+export function openEvidence(){
+ if(connection.opening)return connection.opening
+ const p=new Promise((ok,no)=>{
+  let expired=false,r=indexedDB.open(dbName,2)
+  const timer=setTimeout(()=>{expired=true;no(Error('open timeout'))},2500)
+  r.onupgradeneeded=e=>upgrade(r,e,expired)
+  r.onerror=()=>{clearTimeout(timer);no(r.error)}
+  r.onsuccess=()=>{
+   clearTimeout(timer)
+   const db=r.result
+   if(expired){db.close();return}
+   db.onversionchange=db.onclose=()=>{db.close();if(connection.opening===p)connection.opening=null}
+   ok(db)
+  }
+ })
+ connection.opening=p;p.catch(()=>{if(connection.opening===p)connection.opening=null});return p
+}
+async function transaction(mode,fn){
+ const db=await openEvidence()
+ return new Promise((ok,no)=>{
+  const tx=db.transaction([control,first],mode),c=tx.objectStore(control),f=tx.objectStore(first)
+  let result,err
+  const stop=e=>{err=e;try{tx.abort()}catch{}}
+  const timer=setTimeout(()=>{const e=Error('unknown commit');stop(e);no(e)},1800)
+  tx.oncomplete=()=>{clearTimeout(timer);err?no(err):ok(result)}
+  tx.onabort=()=>{clearTimeout(timer);no(err||tx.error||Error('aborted'))}
+  const read=(req,next)=>{req.onsuccess=()=>{try{next(req.result)}catch(e){stop(e)}}}
+  try{fn({c,f,read,done:v=>{result=v},stop})}catch(e){stop(e)}
+ })
+}
+function one(e){check(protectedId(e));return union([e])[0]}
+function guard({c,f,read,done},generation,action){
+ read(c.get('activation'),a=>{
+  check(a?.phase==='active'&&a.schema===2&&a.generation===generation&&current()===generation&&raw('sg-v2-bound-epoch')===json(raw(epoch)),'inactive')
+  read(c.get('maintenance'),m=>{
+   check(m?.state==='idle'&&m.generation===generation,'busy')
+   action(f,c,read,done)
+  })
+ })
+}
+let cached,legacyById=new Map()
+function winner(id,row){
+ const value=raw(stem+id),local=value===null?null:JSON.parse(value)
+ if(row!==undefined)check(row.id===id&&row.attemptId===id,'IDB mismatch')
+ if(value!==null)check(local?.attemptId===id,'local mismatch')
+ const legacy=raw('lux-marked-answer-fallback-v1')
+ if(legacy!==cached){const rows=JSON.parse(legacy??'[]');check(Array.isArray(rows),'invalid legacy receipt');const verified=union(rows);legacyById=new Map(verified.map(e=>[e.attemptId,e]));cached=legacy}
+ const old=legacyById.get(id)
+ return union(row?[row]:[],local?[local]:[],old?[old]:[])[0]||null
+}
+function exact(id,ctx,proposed,local){
+ return transaction(proposed&&!local?'readwrite':'readonly',t=>guard(t,ctx.generation,(f,c,read,done)=>{
+  read(f.get(id),row=>{
+   const prior=winner(id,row)
+   if(!proposed||prior&&(row!==undefined||raw(stem+id)!==null)){done(prior);return}
+   if(prior)proposed=prior
+   check(!ctx.signal?.aborted&&ctx.allowed(proposed),'scope')
+   if(local)write(stem+id,json(proposed))
+   else f.add({...proposed,id})
+   done(proposed)
+  })
+ }))
+}
+export const readFirst=(id,ctx)=>exact(id,ctx)
+export function persistFirst(input,ctx){
+ const proposal=one(structuredClone(input)),id=proposal.attemptId
+ check(ctx.allowed(proposal),'scope')
+ if(!navigator.locks?.request)return exact(id,ctx,proposal,false)
+ return lock(mutex,'shared',()=>lock(stem+id,'exclusive',async()=>{
+  if(ctx.local)try{return await exact(id,ctx,proposal,true)}catch(e){if(e.name!=='QuotaExceededError')throw e}
+  return exact(id,ctx,proposal,false)
+ }))
+}
+// Synthetic preview only: never provision an existing or production partition.
+const schemaKey='sg-v2-active'
+const localScope='lux-activity-v2:'
+const current=()=>typeof localStorage==='undefined'?null:raw(schemaKey)
+export function admitted(){
+ const generation=current()
+ check(generation&&raw('sg-v2-bound-epoch')===json(raw(epoch))&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-frozen'),'Receiver not admitted')
+ return generation
+}
+export async function verifyActive(){
+ const generation=admitted()
+ await transaction('readonly',t=>guard(t,generation,()=>{}))
+ return generation
+}
+const lifecycle=new AbortController()
+if(typeof window!=='undefined')window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true})
+export async function protect(entry,local){
+ const proposal=one(structuredClone(entry));await ensure();const generation=admitted()
+ const ctx={generation,local,signal:lifecycle.signal,allowed:r=>!lifecycle.signal.aborted&&admitted()===generation&&r.attemptId===proposal.attemptId}
+ let failure
+ for(const delay of [0]){
+  if(delay)await new Promise(r=>setTimeout(r,delay))
+  check(ctx.allowed(proposal),'retired')
+  try{
+   if(delay){const known=await readFirst(proposal.attemptId,ctx);if(known)return known}
+   const value=await persistFirst(proposal,ctx)
+   check(ctx.allowed(value),'retired')
+   return value
+  }catch(e){
+   failure=e
+   if(/conflict|invalid|scope|retired|inactive|mismatch/i.test(e.message))throw e
+   if(!local&&navigator.locks?.request)ctx.local=true
+  }
+ }
+ throw failure
+}
+export function readLocalActivities(prefixes=null){
+ const out=[]
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i)
+  if(!k?.startsWith(localScope))continue
+  const id=k.slice(localScope.length)
+  if(prefixes&&!prefixes.some(p=>id.startsWith(p)))continue
+  const e=JSON.parse(raw(k))
+  check(e?.id===id&&!protectedId(e),'bad activity')
+  out.push(e)
+ }
+ return out
+}
+export function addActivity(id,entry){
+ admitted()
+ check(!protectedId(entry)&&id,'wrong channel')
+ const k=localScope+id,before=raw(k),after=json({...entry,id})
+ if(before!==null)return before===after
+ write(k,after)
+ return raw(k)===after
+}
+export async function combined(prefixes=null,onlyFirst=false){
+ await ensure();const generation=admitted(),db=await openEvidence()
+ const matches=id=>!prefixes||prefixes.some(p=>id.startsWith(p))
+ const rows=await new Promise((ok,no)=>{
+  const tx=db.transaction(onlyFirst?[control,first]:[control,first,'activity'],'readonly')
+  const timer=setTimeout(()=>{try{tx.abort()}catch{}},3500)
+  const queries=[]
+  for(const name of (onlyFirst?[first]:[first,'activity'])){
+   const st=tx.objectStore(name)
+   for(const p of prefixes||[''])queries.push(st.getAll(p?IDBKeyRange.bound(p,p+'\uffff'):undefined))
+  }
+  const a=tx.objectStore(control).get('activation'),m=tx.objectStore(control).get('maintenance')
+  tx.onabort=()=>{clearTimeout(timer);no(tx.error||Error('Journal blocked'))}
+  tx.oncomplete=()=>{
+   clearTimeout(timer)
+   try{
+    check(a.result?.generation===generation&&a.result.phase==='active'&&m.result?.state==='idle'&&m.result.generation===generation,'inactive')
+    ok(queries.flatMap(r=>r.result))
+   }catch(e){no(e)}
+  }
+ })
+ const local=[]
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i)
+  if(k?.startsWith(stem)&&matches(k.slice(stem.length)))local.push(winner(k.slice(stem.length)))
+ }
+ const generic=new Map()
+ for(const row of rows.concat(onlyFirst?[]:readLocalActivities(prefixes))){
+  if(protectedId(row)){check(row.id===row.attemptId,'miskeyed');continue}
+  const prev=generic.get(row.id)
+  if(prev)check(prev.correct===row.correct&&prev.questionId===row.questionId&&prev.at===row.at,'activity conflict')
+  else generic.set(row.id,row)
+ }
+ check(admitted()===generation,'generation changed')
+ return [...generic.values(),...union(rows,local).map(r=>({...r,id:r.attemptId}))].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
+}
+export async function journalSnapshot(){
+ const rows=await combined()
+ return {status:'read',rows:rows.map(value=>({key:value.id,value}))}
+}
+export async function restoreLock(run){await ensure();
+ return lock(mutex,'exclusive',async()=>{
+  const g=await verifyActive(),beforeEpoch=raw(epoch)
+  try{return await run()}finally{
+   const latest=raw(epoch)
+   if(beforeEpoch!==latest&&latest&&!raw('lux-restore-undo-v1')){
+    await transaction('readwrite',({c,read})=>read(c.get('activation'),a=>{
+     check(a?.generation===g&&a.phase==='active','generation conflict')
+     c.put({...a,generation:latest},'activation')
+     c.put({state:'idle',generation:latest,operationId:latest},'maintenance')
+    }))
+    write('sg-v2-bound-epoch',json(latest));write(schemaKey,latest)
+   }
+  }
+ })
+}
+export async function importRows(group,undoOnly=false){
+ const generation=await verifyActive(),db=await openEvidence()
+ return new Promise((yes,no)=>{
+  const tx=db.transaction([control,first,'activity'],'readwrite'),c=tx.objectStore(control)
+  const timer=setTimeout(()=>{try{tx.abort()}catch{}no(Error('Uncertain restore'))},6000)
+  const status=c.get('activation'),m=c.get('maintenance')
+  m.onsuccess=()=>{
+   try{
+    check(status.result?.generation===generation&&status.result.phase==='active'&&m.result?.state==='idle'&&m.result.generation===generation,'busy')
+    for(const {key,value} of group.rows){
+     check(key===value.id,'miskeyed restore')
+     const isFirst=protectedId(value)
+     if(isFirst)check(one(value).attemptId===key,'bad attempt')
+     const store=tx.objectStore(isFirst?first:'activity'),req=store.get(key)
+     req.onsuccess=()=>{
+      if(undoOnly){
+       if(json(req.result)===json(value))store.delete(key)
+       else if(req.result!==undefined)tx.abort()
+      }else if(req.result!==undefined||raw((isFirst?stem:localScope)+key)!==null)tx.abort()
+      else store.add(value)
+     }
+    }
+   }catch{tx.abort()}
+  }
+  tx.oncomplete=()=>{clearTimeout(timer);yes()}
+  tx.onabort=()=>{clearTimeout(timer);no(tx.error||Error('Restore conflict'))}
+ })
+}
+// Only synthetic loopback fixtures and origins explicitly activated by parent-gate.
+// Deployment domains cannot bootstrap a learner or silently upgrade an old profile.
+const status=()=>transaction('readonly',({c,read,done})=>read(c.get('activation'),done))
+function legacy(){
+ const text=raw('lux-marked-answer-fallback-v1'),rows=JSON.parse(text??'[]')
+ check(Array.isArray(rows)&&rows.every(r=>r&&r.at&&r.questionId&&r.subject&&(typeof r.correct==='boolean'||r.reviewStatus==='pending')),'invalid source')
+ return {text,rows}
+}
+function upgrade(r,e,expired){
+ if(expired||location.hostname!=='127.0.0.1'||(e.oldVersion&&(!connection.migrating||!navigator.locks?.request))){r.transaction.abort();return}
+ const db=r.result,tx=r.transaction
+ if(e.oldVersion===1)tx.objectStore('marked').name='activity'
+ else db.createObjectStore('activity',{keyPath:'id'})
+ const answers=db.createObjectStore(first,{keyPath:'id'}),c=db.createObjectStore(control)
+ const source=legacy(),generation=raw(epoch)||crypto.randomUUID()
+ const req=tx.objectStore('activity').getAll()
+ req.onsuccess=()=>{
+  try{
+   const all=union(req.result,source.rows)
+   for(const row of all)answers.add({...row,id:row.attemptId})
+   for(const row of source.rows.filter(row=>!protectedId(row))){
+    const id=String(row.attemptId||[row.at,row.subject,row.questionId,row.dailyTaskId||'',row.recoveryFor||''].join(':'))
+    const prior=req.result.find(r=>r.id===id)
+    if(prior)check(prior.questionId===row.questionId&&prior.correct===row.correct&&prior.at===row.at,'activity conflict')
+    else tx.objectStore('activity').add({...row,id})
+   }
+   c.add(source.text,'original-array')
+   c.add({schema:2,generation,phase:'evidence-copied',verifiedCounts:{first:all.length}},'activation')
+   c.add({generation,state:'preparing',operationId:generation},'maintenance')
+  }catch{tx.abort()}
+ }
+}
+async function checked(){
+ return new Promise((yes,no)=>{
+  let expired=false
+  const r=indexedDB.open('lux-checked-sittings-v1',2)
+  const timer=setTimeout(()=>{expired=true;no(Error('waiting for old session'))},2500)
+  r.onupgradeneeded=()=>{
+   if(expired){r.transaction.abort();return}
+   for(const k of ['positions','answers'])if(!r.result.objectStoreNames.contains(k))r.result.createObjectStore(k)
+  }
+  r.onerror=()=>{clearTimeout(timer);no(r.error)}
+  r.onsuccess=()=>{clearTimeout(timer);r.result.close();if(!expired)yes()}
+ })
+}
+async function cutover(){
+ connection.migrating=true
+ try{
+  const a=await status()
+  if(a?.phase==='active'){
+   check(a.source&&raw(epoch)===a.generation&&raw(primary),'missing admission')
+   write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation)
+   return verifyActive()
+  }
+  check(['evidence-copied','checked-fenced','sources-verified'].includes(a?.phase),'blocked receiver')
+  await checked()
+  const generation=a.generation
+  await transaction('readwrite',({c})=>c.put({...a,phase:'checked-fenced'},'activation'))
+  const source=legacy()
+  await transaction('readwrite',({c,f,read})=>read(f.getAll(),rows=>{
+   check(rows.length>=a.verifiedCounts.first,'migration count')
+   const ids=new Set(rows.map(r=>r.id))
+   const combined=union(rows,source.rows)
+   for(const entry of combined)if(!ids.has(entry.attemptId))f.add({...entry,id:entry.attemptId})
+   c.put({...a,phase:'sources-verified',verifiedCounts:{first:combined.length}},'activation')
+  }))
+  check(raw('lux-marked-answer-fallback-v1')===source.text,'source changed')
+  write('sg-v2-bound-epoch',json(raw(epoch)))
+  await transaction('readwrite',({c,f,read})=>read(c.get('activation'),v=>{
+   read(f.getAll(),rows=>{
+    check(v.phase==='sources-verified'&&rows.length===v.verifiedCounts.first&&rows.every(r=>r.id===r.attemptId),'migration readback')
+    check(raw('lux-marked-answer-fallback-v1')===source.text,'changed')
+    c.put({...v,phase:'active'},'activation')
+    c.put({generation,state:'idle',operationId:generation},'maintenance')
+   })
+  }))
+  write(schemaKey,generation)
+  return verifyActive()
+ }finally{connection.migrating=false}
+}
+export async function ensure(){
+ if(!globalThis.localStorage)throw Error('Local source unavailable')
+ if(connection.ready)return connection.ready
+ const run=async()=>{
+  if(current())return verifyActive()
+  check(location.hostname==='127.0.0.1','parent activation required')
+  const work=async()=>{
+   if(current())return verifyActive()
+   if(!navigator.locks?.request)return cutover()
+   return lock('lux-maths-first-answer-fallback-v1','exclusive',()=>lock('lux-checked-submission-v1','exclusive',cutover))
+  }
+  return navigator.locks?.request?lock(mutex,'exclusive',work):work()
+ }
+ const p=run();connection.ready=p
+ p.catch(()=>{if(connection.ready===p)connection.ready=null})
+ return p
+}

@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a157202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a158202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -362,7 +362,7 @@
     "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1",
     "lux-pet-companion-v1","lux-french-separate-reassessment-v1",
     ...["pinned","practice","vocab","maths"].map(s=>"lux-v3-"+s+"-recovery-plans-v1")]);
-  const protectedKey=k=>participants.has(k)||/^lux-(?:pinned|maths)-recovery-pending-v1:/.test(k);
+  const protectedKey=k=>participants.has(k)||k.startsWith("lux-first-answer-v2:")||/^lux-(?:pinned|maths)-recovery-pending-v1:/.test(k);
   let generation,restoring=false;
   function verifiedPut(k,v){
     if(v===null)removeNative.call(root.localStorage,k);
@@ -370,7 +370,7 @@
     if(get(k)!==v)throw Error("Restore write did not verify: "+k);
   }
   function barrier(k){
-    if(protectedKey(k)&&(generation!==get(EPOCH)||get(UNDO)!==null))
+    if(protectedKey(k)&&(generation!==get(EPOCH)||get(UNDO)!==null||get("sg-v2-frozen")!==null))
       throw Error("Restore in progress or completed elsewhere. Reopen saved progress.");
   }
   function restoreBefore(raw){
@@ -435,8 +435,76 @@
     });
   }
 
+// Real synchronous store flush: buffer both physical writes for a single checked operation.
+const PROJECTION='lux-projection-undo-v2',PET='lux-pet-companion-v1'
+let pendingBatch=null,projectionFailed=false
+function restoreProjection(){
+ const bytes=get(PROJECTION);if(bytes===null)return
+ const intent=JSON.parse(unpack(bytes))
+ if(intent.version!==2||intent.generation!==get(EPOCH)||!intent.applyId||!Array.isArray(intent.participants)||
+    intent.participants.length!==3||intent.participants.some(({key,before,after},i)=>key!==[KEY,SAFETY,PET][i]||![before,after].includes(get(key))))
+   throw Error('Different progress detected. Keep this page open for reconciliation.')
+ for(const {key,before} of intent.participants)verifiedPut(key,before)
+ verifiedPut(PROJECTION,null)
+ cachedEncoded=cachedRaw=parsedRaw=parsedState=null
+}
+function assertBalanceBase(state){
+ if(projectionFailed||get(PROJECTION)||get('sg-v2-frozen')!==null)throw Error('Progress is awaiting reconciliation')
+ barrier(KEY)
+ const prior=read()
+ if(prior&&state){
+  const disk=parsePrior(prior)?.state
+  if(!disk||['xp','latinXp','frenchXp','bioXp','chemXp','physXp','engXp','bodyXp'].some(k=>Number(disk[k]||0)!==Number(state[k]||0)))
+   throw Error('Another page changed the balance. Reopen to synchronise.')
+ }
+}
+function project(applyId,expected,run){
+ if(pendingBatch)return run()
+ if(!applyId||typeof run!=='function')throw Error('Missing projection identity')
+ assertBalanceBase(expected)
+ const before=[main(),safety(),get(PET)],slot={primary:null,wallet:null}
+ pendingBatch=slot
+ let val
+ try{
+  val=run()
+  if(val?.then)throw Error('Async projection is invalid')
+ }catch(e){projectionFailed=true;throw e}
+ finally{pendingBatch=null}
+ if(!slot.primary&&!slot.wallet)return val
+ try{
+  if(before.some((v,i)=>get([KEY,SAFETY,PET][i])!==v)||generation!==get(EPOCH)||get(UNDO)||get(PROJECTION))throw Error('Concurrent progress')
+  if(!slot.primary)throw Error('Missing primary projection')
+  // Single-key primary remains atomic through the codec. Journal only linked publications.
+  if(slot.wallet==null||slot.wallet===before[2]){
+   write(slot.primary)
+   if(read()!==slot.primary)throw Error('Unverified primary')
+   return val
+  }
+  const encoded=enabled||before[0]?.startsWith(PREFIX)?projected(slot.primary):slot.primary
+  if(encoded!==slot.primary&&hydrate(encoded)!==slot.primary)throw Error('Unverified archive projection')
+  const after=[encoded,encoded.startsWith(PREFIX)?encoded:before[1],slot.wallet]
+  const participants=[KEY,SAFETY,PET].map((key,i)=>({key,before:before[i],after:after[i]}))
+  const bytes=pack(JSON.stringify({version:2,generation,operationId:root.crypto.randomUUID(),applyId,participants}))
+  verifiedPut(PROJECTION,bytes)
+  for(const q of participants){
+   if(get(q.key)!==q.before)throw Error('Projection conflict')
+   if(q.after!==q.before)verifiedPut(q.key,q.after)
+  }
+  if(participants.some(q=>get(q.key)!==q.after))throw Error('Unverified reward')
+  verifiedPut(PROJECTION,null)
+  cachedEncoded=cachedRaw=parsedRaw=parsedState=null
+  schedule()
+  return val
+ }catch(e){
+  projectionFailed=true
+  if(get(PROJECTION))restoreProjection()
+  throw e
+ }
+}
+
   async function initialise(){
     generation=get(EPOCH);
+    if(get(PROJECTION))restoreProjection();
     if(get(UNDO)!==null){
       if(!root.navigator?.locks?.request)throw Error("Recovery requires Web Locks");
       await root.navigator.locks.request(LOCK,{ifAvailable:true},lock=>{
@@ -493,6 +561,10 @@
     return {primary,safety:backup,required,...snapshot,stable:primary===main()&&backup===safety()};
   }
   Storage.prototype.getItem=function(key){
+    if(this===root.localStorage&&pendingBatch){
+     if(String(key)===KEY&&pendingBatch.primary!==null)return pendingBatch.primary
+     if(String(key)===PET&&pendingBatch.wallet!==null)return pendingBatch.wallet
+    }
     // If a provider still refuses undo writes, expose only the old image
     // to readers. Hydration remains gated and all writes remain blocked.
     if(this===root.localStorage&&protectedKey(String(key))){
@@ -506,6 +578,12 @@
     return this===root.localStorage&&String(key)===KEY?read():nativeGet.call(this,key);
   };
   Storage.prototype.setItem=function(key,value){
+    if(this===root.localStorage&&protectedKey(String(key))&&(projectionFailed||get(PROJECTION)))throw Error('Unresolved projection')
+    if(this===root.localStorage&&pendingBatch){
+     barrier(String(key))
+     if(String(key)===KEY){pendingBatch.primary=String(value);return}
+     if(String(key)===PET){pendingBatch.wallet=String(value);return}
+    }
     if(this===root.localStorage)barrier(String(key));
     if(this===root.localStorage&&!compatible&&(String(key)===KEY||String(key)===SAFETY))return conflict();
     return this===root.localStorage&&String(key)===KEY?write(String(value)):nativeSet.call(this,key,value);
@@ -559,7 +637,7 @@
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},
