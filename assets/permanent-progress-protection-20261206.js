@@ -166,7 +166,7 @@ export function checkpointCurrent(){
   if(outcome.status==="rollback-blocked"){
    const store=typeof window!=="undefined"?window.__luxStore:null;
    if(store?.persist?.hasHydrated?.()===true){
-    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a165202612310001");
+    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a166202612310001");
     const recovery=await restorePermanentAwards({store});
     if(recovery.status==="awards-restored"){
      progress=await captureFullProgress();
@@ -190,7 +190,15 @@ export function startLocalProtection(){
   const status=await checkpointCurrent();window.__luxPermanentProtectionStatus=status;
   window.dispatchEvent(new Event("lux:protection-status"));
  };
- const schedule=()=>{clearTimeout(timer);timer=setTimeout(run,3000)};
+ // Keep explicit/visibility checkpoints immediate. A scheduled snapshot
+ // yields to an active answer or Continue instead of scanning all journals.
+ const idle=()=>{
+  if(!document.hidden&&(window[Symbol.for('lux.recent-study-input')]?.())){
+   timer=setTimeout(idle,1350);return
+  }
+  void run()
+ }
+ const schedule=()=>{clearTimeout(timer);timer=setTimeout(idle,3000)};
  const attach=()=>{const store=window.__luxStore;if(store&&!window.__luxProtectionSubscribed){window.__luxProtectionSubscribed=true;store.subscribe(schedule)}schedule()};
  window.addEventListener("lux:app-ready",attach);
  window.addEventListener("scholar:pet-changed",schedule);

@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a165202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a166202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -351,11 +351,20 @@
       persistPhysical(encoded,value,snapshot);
     }catch(e){archive=before;throw e}
   }
+  // Automatic archive scans are secondary. Explicit flush, synchronous
+  // admission, ledger, rollback, export and quota recovery do not use this gate.
+  let lastStudyInput=-Infinity
+  const markStudyInput=()=>{
+    if(root.location?.pathname?.startsWith('/study/'))lastStudyInput=performance.now()
+  }
+  for(const evt of ['pointerdown','input','keydown'])root.document?.addEventListener?.(evt,markStudyInput,{passive:true,capture:true})
+  const recentStudy=()=>lastStudyInput!==-Infinity&&performance.now()-lastStudyInput<1250
+  if(root.document)root[Symbol.for('lux.recent-study-input')]=recentStudy
   function schedule(){
     if(rescue||!root.indexedDB||timer!==null||typeof setTimeout!=="function")return;
     timer=setTimeout(()=>{
       timer=null;
-      if(migrating||restoring)return schedule();
+      if(migrating||restoring||recentStudy())return schedule();
       migrating=migrate().catch(e=>{console.warn("History archival deferred; full saved state retained",e)}).finally(()=>{migrating=null});
     },1500);
   }

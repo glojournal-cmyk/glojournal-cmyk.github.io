@@ -1,5 +1,5 @@
-import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a165202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a165202612310001';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a166202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a166202612310001';
 // Small, independent IndexedDB receipt vault for real dated Daily tasks.
 // It never stores the 593MB app, never creates XP/answers and never clears data.
 import {mergeDailyHistory,mergeDailyRecordRow} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
@@ -250,13 +250,19 @@ function start(){
    void initial.catch(e=>console.warn("Dated record vault unavailable",e?.name||e));
    if(attached)return;
    attached=true;
-   let last=null;
+   let last=null,refreshVersion=0;
    store.subscribe((next,prev)=>{
      if(!prev||(!initialized)||(
        next.daily===prev.daily&&next.dailyLog===prev.dailyLog&&next.today===prev.today))return;
      if(timer!==null)clearTimeout(timer);
+     const refresh=++refreshVersion;
      timer=setTimeout(()=>{timer=null;void record(store.getState()).then(async()=>{
+       // The durable dated write has already completed. Only the secondary
+       // view reconciliation waits for a gap between study gestures.
+       if(window[Symbol.for('lux.recent-study-input')]?.())await new Promise(resolve=>setTimeout(resolve,1300));
+       if(refresh!==refreshVersion)return;
        const saved=(await all()).filter(verifiedRow);
+       if(refresh!==refreshVersion)return;
        const archive=Object.fromEntries(saved.map(r=>[r.date,r]));
        const current=store.getState();
        const merged=mergeVerifiedVaultHistory(archive,current);

@@ -44,7 +44,7 @@ async function openRecovery(page){
    try{
      const deadline=performance.now()+5000;
      while(root.querySelector('.rpg-rail-live')===oldRail&&performance.now()<deadline)await new Promise(resolve=>requestAnimationFrame(resolve));
-     if(root.querySelector('.rpg-rail-live')===oldRail)throw Error('Expected visible Home repaint did not occur');
+     if(root.querySelector('.rpg-rail-live')===oldRail)throw Error('Expected visible Home repaint did not occur '+JSON.stringify({hidden:document.hidden,ready:window.__luxAppReady,now:performance.now(),xp,actual:store.getState().xp,hydrated:store.persist.hasHydrated(),sameRoot:root===document.getElementById('lux-rpg-live-home'),connected:root.isConnected}));
      if(!button.isConnected||nav!==root.querySelector('.rpg-nav-live')||button!==nav.querySelector('[data-lux-open-recovery]'))throw Error('Recovery nav was detached by Home repaint');
    }finally{store.setState({xp});}
  });
