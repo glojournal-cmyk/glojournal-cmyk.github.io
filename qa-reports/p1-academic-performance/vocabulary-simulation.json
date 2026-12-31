@@ -1,0 +1,3174 @@
+{
+  "reps": 48,
+  "size": 30,
+  "summary": [
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "a145",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 72.53,
+          "p10": 71.01,
+          "p90": 73.95
+        },
+        "unseenCoverage": {
+          "mean": 72.53,
+          "p10": 71.01,
+          "p90": 73.95
+        },
+        "repeat": {
+          "mean": 42.46,
+          "p10": 41.11,
+          "p90": 43.67
+        },
+        "last7": {
+          "mean": 22.62,
+          "p10": 21.33,
+          "p90": 24
+        },
+        "previousDay": {
+          "mean": 4.25,
+          "p10": 3.33,
+          "p90": 5.11
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 17.47,
+          "p10": 15.78,
+          "p90": 19.22
+        },
+        "correctRate": {
+          "mean": 64.41,
+          "p10": 62.22,
+          "p90": 67.11
+        },
+        "meanRepeatGap": {
+          "mean": 8.42,
+          "p10": 8.05,
+          "p90": 8.76
+        },
+        "firstRepeat": {
+          "mean": 2.23,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "a145",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 92.28,
+          "p10": 90.76,
+          "p90": 93.42
+        },
+        "unseenCoverage": {
+          "mean": 92.28,
+          "p10": 90.76,
+          "p90": 93.42
+        },
+        "repeat": {
+          "mean": 63.39,
+          "p10": 62.94,
+          "p90": 63.94
+        },
+        "last7": {
+          "mean": 24.46,
+          "p10": 23.5,
+          "p90": 25.5
+        },
+        "previousDay": {
+          "mean": 4.19,
+          "p10": 3.67,
+          "p90": 4.78
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 26.2,
+          "p10": 24.11,
+          "p90": 27.72
+        },
+        "correctRate": {
+          "mean": 65.53,
+          "p10": 63.5,
+          "p90": 67.67
+        },
+        "meanRepeatGap": {
+          "mean": 13.45,
+          "p10": 13.06,
+          "p90": 13.74
+        },
+        "firstRepeat": {
+          "mean": 2.23,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "a145",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.89,
+          "p10": 97.34,
+          "p90": 98.32
+        },
+        "unseenCoverage": {
+          "mean": 97.89,
+          "p10": 97.34,
+          "p90": 98.32
+        },
+        "repeat": {
+          "mean": 74.11,
+          "p10": 73.96,
+          "p90": 74.26
+        },
+        "last7": {
+          "mean": 24.96,
+          "p10": 23.96,
+          "p90": 25.63
+        },
+        "previousDay": {
+          "mean": 4.24,
+          "p10": 3.67,
+          "p90": 4.74
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 29.63,
+          "p10": 27.15,
+          "p90": 31.37
+        },
+        "correctRate": {
+          "mean": 66.57,
+          "p10": 65.11,
+          "p90": 68.22
+        },
+        "meanRepeatGap": {
+          "mean": 16.49,
+          "p10": 16.1,
+          "p90": 16.8
+        },
+        "firstRepeat": {
+          "mean": 2.23,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "random",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 72.51,
+          "p10": 70.73,
+          "p90": 74.09
+        },
+        "unseenCoverage": {
+          "mean": 72.51,
+          "p10": 70.73,
+          "p90": 74.09
+        },
+        "repeat": {
+          "mean": 42.47,
+          "p10": 41.11,
+          "p90": 43.89
+        },
+        "last7": {
+          "mean": 22.67,
+          "p10": 21.11,
+          "p90": 24
+        },
+        "previousDay": {
+          "mean": 4.09,
+          "p10": 3.22,
+          "p90": 4.78
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 17.02,
+          "p10": 15.22,
+          "p90": 18.89
+        },
+        "correctRate": {
+          "mean": 64.8,
+          "p10": 62.11,
+          "p90": 66.44
+        },
+        "meanRepeatGap": {
+          "mean": 8.42,
+          "p10": 8.06,
+          "p90": 8.73
+        },
+        "firstRepeat": {
+          "mean": 2.31,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "random",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 92.52,
+          "p10": 91.46,
+          "p90": 93.7
+        },
+        "unseenCoverage": {
+          "mean": 92.52,
+          "p10": 91.46,
+          "p90": 93.7
+        },
+        "repeat": {
+          "mean": 63.3,
+          "p10": 62.83,
+          "p90": 63.67
+        },
+        "last7": {
+          "mean": 24.32,
+          "p10": 23.22,
+          "p90": 25.67
+        },
+        "previousDay": {
+          "mean": 4.19,
+          "p10": 3.56,
+          "p90": 4.78
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 25.91,
+          "p10": 24.67,
+          "p90": 27.67
+        },
+        "correctRate": {
+          "mean": 65.76,
+          "p10": 64.11,
+          "p90": 67.33
+        },
+        "meanRepeatGap": {
+          "mean": 13.46,
+          "p10": 13.18,
+          "p90": 13.77
+        },
+        "firstRepeat": {
+          "mean": 2.31,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "random",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.85,
+          "p10": 97.2,
+          "p90": 98.6
+        },
+        "unseenCoverage": {
+          "mean": 97.85,
+          "p10": 97.2,
+          "p90": 98.6
+        },
+        "repeat": {
+          "mean": 74.12,
+          "p10": 73.93,
+          "p90": 74.3
+        },
+        "last7": {
+          "mean": 24.81,
+          "p10": 23.85,
+          "p90": 25.74
+        },
+        "previousDay": {
+          "mean": 4.21,
+          "p10": 3.74,
+          "p90": 4.74
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 29.5,
+          "p10": 27.85,
+          "p90": 31.22
+        },
+        "correctRate": {
+          "mean": 66.76,
+          "p10": 65.33,
+          "p90": 67.96
+        },
+        "meanRepeatGap": {
+          "mean": 16.59,
+          "p10": 16.31,
+          "p90": 16.82
+        },
+        "firstRepeat": {
+          "mean": 2.31,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "least-attempted",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 20.67,
+          "p10": 20.67,
+          "p90": 20.67
+        },
+        "last7": {
+          "mean": 3.85,
+          "p10": 3.22,
+          "p90": 4.44
+        },
+        "previousDay": {
+          "mean": 0.16,
+          "p10": 0,
+          "p90": 0.33
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 7.52,
+          "p10": 6.22,
+          "p90": 8.67
+        },
+        "correctRate": {
+          "mean": 63.89,
+          "p10": 61.89,
+          "p90": 65.89
+        },
+        "meanRepeatGap": {
+          "mean": 14.98,
+          "p10": 14.29,
+          "p90": 15.48
+        },
+        "firstRepeat": {
+          "mean": 24,
+          "p10": 24,
+          "p90": 24
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "least-attempted",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 60.33,
+          "p10": 60.33,
+          "p90": 60.33
+        },
+        "last7": {
+          "mean": 4,
+          "p10": 3.61,
+          "p90": 4.5
+        },
+        "previousDay": {
+          "mean": 0.16,
+          "p10": 0.06,
+          "p90": 0.28
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 26.09,
+          "p10": 24.89,
+          "p90": 27.22
+        },
+        "correctRate": {
+          "mean": 65.02,
+          "p10": 63.67,
+          "p90": 66.33
+        },
+        "meanRepeatGap": {
+          "mean": 21.85,
+          "p10": 21.77,
+          "p90": 21.92
+        },
+        "firstRepeat": {
+          "mean": 24,
+          "p10": 24,
+          "p90": 24
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "least-attempted",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 73.56,
+          "p10": 73.56,
+          "p90": 73.56
+        },
+        "last7": {
+          "mean": 4.03,
+          "p10": 3.7,
+          "p90": 4.41
+        },
+        "previousDay": {
+          "mean": 0.16,
+          "p10": 0.07,
+          "p90": 0.22
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 30.55,
+          "p10": 29.07,
+          "p90": 31.63
+        },
+        "correctRate": {
+          "mean": 66.09,
+          "p10": 64.93,
+          "p90": 67.48
+        },
+        "meanRepeatGap": {
+          "mean": 23.06,
+          "p10": 23.01,
+          "p90": 23.11
+        },
+        "firstRepeat": {
+          "mean": 24,
+          "p10": 24,
+          "p90": 24
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "weighted",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 85.81,
+          "p10": 84.73,
+          "p90": 86.69
+        },
+        "unseenCoverage": {
+          "mean": 85.81,
+          "p10": 84.73,
+          "p90": 86.69
+        },
+        "repeat": {
+          "mean": 31.92,
+          "p10": 31.22,
+          "p90": 32.78
+        },
+        "last7": {
+          "mean": 5.8,
+          "p10": 4.89,
+          "p90": 6.89
+        },
+        "previousDay": {
+          "mean": 0.26,
+          "p10": 0.11,
+          "p90": 0.44
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 14.26,
+          "p10": 12.67,
+          "p90": 15.56
+        },
+        "correctRate": {
+          "mean": 64.28,
+          "p10": 62.44,
+          "p90": 65.89
+        },
+        "meanRepeatGap": {
+          "mean": 12.39,
+          "p10": 11.92,
+          "p90": 12.7
+        },
+        "firstRepeat": {
+          "mean": 4.46,
+          "p10": 3,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "weighted",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.31,
+          "p10": 99.02,
+          "p90": 99.72
+        },
+        "unseenCoverage": {
+          "mean": 99.31,
+          "p10": 99.02,
+          "p90": 99.72
+        },
+        "repeat": {
+          "mean": 60.61,
+          "p10": 60.44,
+          "p90": 60.72
+        },
+        "last7": {
+          "mean": 7.12,
+          "p10": 6.33,
+          "p90": 7.72
+        },
+        "previousDay": {
+          "mean": 0.31,
+          "p10": 0.17,
+          "p90": 0.44
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 28.04,
+          "p10": 26.56,
+          "p90": 29.22
+        },
+        "correctRate": {
+          "mean": 65.14,
+          "p10": 63.56,
+          "p90": 66.33
+        },
+        "meanRepeatGap": {
+          "mean": 17.77,
+          "p10": 17.51,
+          "p90": 18.03
+        },
+        "firstRepeat": {
+          "mean": 4.46,
+          "p10": 3,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "no prior exposure",
+      "method": "weighted",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.98,
+          "p10": 99.86,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 99.98,
+          "p10": 99.86,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 73.56,
+          "p10": 73.56,
+          "p90": 73.59
+        },
+        "last7": {
+          "mean": 7.74,
+          "p10": 7,
+          "p90": 8.48
+        },
+        "previousDay": {
+          "mean": 0.35,
+          "p10": 0.19,
+          "p90": 0.48
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 33.16,
+          "p10": 31.96,
+          "p90": 34.78
+        },
+        "correctRate": {
+          "mean": 66.02,
+          "p10": 64.89,
+          "p90": 66.93
+        },
+        "meanRepeatGap": {
+          "mean": 20.1,
+          "p10": 19.91,
+          "p90": 20.31
+        },
+        "firstRepeat": {
+          "mean": 4.46,
+          "p10": 3,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "a145",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 72.53,
+          "p10": 71.01,
+          "p90": 73.95
+        },
+        "unseenCoverage": {
+          "mean": 73.27,
+          "p10": 69.71,
+          "p90": 76.19
+        },
+        "repeat": {
+          "mean": 42.46,
+          "p10": 41.11,
+          "p90": 43.67
+        },
+        "last7": {
+          "mean": 22.62,
+          "p10": 21.33,
+          "p90": 24
+        },
+        "previousDay": {
+          "mean": 4.25,
+          "p10": 3.33,
+          "p90": 5.11
+        },
+        "familiarShare": {
+          "mean": 29.83,
+          "p10": 26.89,
+          "p90": 31.89
+        },
+        "weakShare": {
+          "mean": 30.22,
+          "p10": 27.22,
+          "p90": 33
+        },
+        "correctRate": {
+          "mean": 69.04,
+          "p10": 66.44,
+          "p90": 71.67
+        },
+        "meanRepeatGap": {
+          "mean": 8.42,
+          "p10": 8.05,
+          "p90": 8.76
+        },
+        "firstRepeat": {
+          "mean": 2.23,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "a145",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 92.28,
+          "p10": 90.76,
+          "p90": 93.42
+        },
+        "unseenCoverage": {
+          "mean": 92.33,
+          "p10": 90.28,
+          "p90": 94.29
+        },
+        "repeat": {
+          "mean": 63.39,
+          "p10": 62.94,
+          "p90": 63.94
+        },
+        "last7": {
+          "mean": 24.46,
+          "p10": 23.5,
+          "p90": 25.5
+        },
+        "previousDay": {
+          "mean": 4.19,
+          "p10": 3.67,
+          "p90": 4.78
+        },
+        "familiarShare": {
+          "mean": 29.86,
+          "p10": 26.89,
+          "p90": 32.33
+        },
+        "weakShare": {
+          "mean": 32.37,
+          "p10": 29.67,
+          "p90": 35
+        },
+        "correctRate": {
+          "mean": 69.8,
+          "p10": 67.5,
+          "p90": 71.5
+        },
+        "meanRepeatGap": {
+          "mean": 13.45,
+          "p10": 13.06,
+          "p90": 13.74
+        },
+        "firstRepeat": {
+          "mean": 2.23,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "a145",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.89,
+          "p10": 97.34,
+          "p90": 98.32
+        },
+        "unseenCoverage": {
+          "mean": 97.86,
+          "p10": 96.73,
+          "p90": 98.79
+        },
+        "repeat": {
+          "mean": 74.11,
+          "p10": 73.96,
+          "p90": 74.26
+        },
+        "last7": {
+          "mean": 24.96,
+          "p10": 23.96,
+          "p90": 25.63
+        },
+        "previousDay": {
+          "mean": 4.24,
+          "p10": 3.67,
+          "p90": 4.74
+        },
+        "familiarShare": {
+          "mean": 29.93,
+          "p10": 26.81,
+          "p90": 32.26
+        },
+        "weakShare": {
+          "mean": 32.65,
+          "p10": 30.41,
+          "p90": 35.26
+        },
+        "correctRate": {
+          "mean": 70.55,
+          "p10": 68.96,
+          "p90": 72.19
+        },
+        "meanRepeatGap": {
+          "mean": 16.49,
+          "p10": 16.1,
+          "p90": 16.8
+        },
+        "firstRepeat": {
+          "mean": 2.23,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "random",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 72.51,
+          "p10": 70.73,
+          "p90": 74.09
+        },
+        "unseenCoverage": {
+          "mean": 72.68,
+          "p10": 67.95,
+          "p90": 76.45
+        },
+        "repeat": {
+          "mean": 42.47,
+          "p10": 41.11,
+          "p90": 43.89
+        },
+        "last7": {
+          "mean": 22.67,
+          "p10": 21.11,
+          "p90": 24
+        },
+        "previousDay": {
+          "mean": 4.09,
+          "p10": 3.22,
+          "p90": 4.78
+        },
+        "familiarShare": {
+          "mean": 29.42,
+          "p10": 25.89,
+          "p90": 32
+        },
+        "weakShare": {
+          "mean": 29.98,
+          "p10": 27.11,
+          "p90": 32.11
+        },
+        "correctRate": {
+          "mean": 69.35,
+          "p10": 66.67,
+          "p90": 71.56
+        },
+        "meanRepeatGap": {
+          "mean": 8.42,
+          "p10": 8.06,
+          "p90": 8.73
+        },
+        "firstRepeat": {
+          "mean": 2.31,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "random",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 92.52,
+          "p10": 91.46,
+          "p90": 93.7
+        },
+        "unseenCoverage": {
+          "mean": 92.54,
+          "p10": 90.87,
+          "p90": 94.64
+        },
+        "repeat": {
+          "mean": 63.3,
+          "p10": 62.83,
+          "p90": 63.67
+        },
+        "last7": {
+          "mean": 24.32,
+          "p10": 23.22,
+          "p90": 25.67
+        },
+        "previousDay": {
+          "mean": 4.19,
+          "p10": 3.56,
+          "p90": 4.78
+        },
+        "familiarShare": {
+          "mean": 29.64,
+          "p10": 26.39,
+          "p90": 32.44
+        },
+        "weakShare": {
+          "mean": 32.3,
+          "p10": 30,
+          "p90": 34.44
+        },
+        "correctRate": {
+          "mean": 69.95,
+          "p10": 68.33,
+          "p90": 71.44
+        },
+        "meanRepeatGap": {
+          "mean": 13.46,
+          "p10": 13.18,
+          "p90": 13.77
+        },
+        "firstRepeat": {
+          "mean": 2.31,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "random",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.85,
+          "p10": 97.2,
+          "p90": 98.6
+        },
+        "unseenCoverage": {
+          "mean": 97.89,
+          "p10": 96.58,
+          "p90": 99.18
+        },
+        "repeat": {
+          "mean": 74.12,
+          "p10": 73.93,
+          "p90": 74.3
+        },
+        "last7": {
+          "mean": 24.81,
+          "p10": 23.85,
+          "p90": 25.74
+        },
+        "previousDay": {
+          "mean": 4.21,
+          "p10": 3.74,
+          "p90": 4.74
+        },
+        "familiarShare": {
+          "mean": 29.72,
+          "p10": 26.59,
+          "p90": 32.41
+        },
+        "weakShare": {
+          "mean": 32.69,
+          "p10": 30.33,
+          "p90": 34.74
+        },
+        "correctRate": {
+          "mean": 70.59,
+          "p10": 69.11,
+          "p90": 71.93
+        },
+        "meanRepeatGap": {
+          "mean": 16.59,
+          "p10": 16.31,
+          "p90": 16.82
+        },
+        "firstRepeat": {
+          "mean": 2.31,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "least-attempted",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 55.52,
+          "p10": 54.34,
+          "p90": 56.58
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 55.96,
+          "p10": 54.78,
+          "p90": 56.78
+        },
+        "last7": {
+          "mean": 15.26,
+          "p10": 13.78,
+          "p90": 16.33
+        },
+        "previousDay": {
+          "mean": 0.58,
+          "p10": 0.33,
+          "p90": 0.89
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 33.85,
+          "p10": 30.78,
+          "p90": 36.44
+        },
+        "correctRate": {
+          "mean": 65.24,
+          "p10": 63.22,
+          "p90": 66.78
+        },
+        "meanRepeatGap": {
+          "mean": 10.31,
+          "p10": 10.17,
+          "p90": 10.48
+        },
+        "firstRepeat": {
+          "mean": 8.88,
+          "p10": 8,
+          "p90": 9
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "least-attempted",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 70.13,
+          "p10": 67.79,
+          "p90": 72.13
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 72.18,
+          "p10": 71.39,
+          "p90": 73.06
+        },
+        "last7": {
+          "mean": 13.29,
+          "p10": 12.39,
+          "p90": 14.11
+        },
+        "previousDay": {
+          "mean": 0.49,
+          "p10": 0.28,
+          "p90": 0.67
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 35.51,
+          "p10": 33.67,
+          "p90": 37.28
+        },
+        "correctRate": {
+          "mean": 66.97,
+          "p10": 65.44,
+          "p90": 67.89
+        },
+        "meanRepeatGap": {
+          "mean": 13.07,
+          "p10": 12.87,
+          "p90": 13.32
+        },
+        "firstRepeat": {
+          "mean": 8.88,
+          "p10": 8,
+          "p90": 9
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "least-attempted",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 70.13,
+          "p10": 67.79,
+          "p90": 72.13
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 81.45,
+          "p10": 80.93,
+          "p90": 82.04
+        },
+        "last7": {
+          "mean": 12.48,
+          "p10": 11.26,
+          "p90": 13.3
+        },
+        "previousDay": {
+          "mean": 0.48,
+          "p10": 0.33,
+          "p90": 0.63
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 33.93,
+          "p10": 31.81,
+          "p90": 35.89
+        },
+        "correctRate": {
+          "mean": 68.38,
+          "p10": 67.15,
+          "p90": 69.48
+        },
+        "meanRepeatGap": {
+          "mean": 14.58,
+          "p10": 14.1,
+          "p90": 14.97
+        },
+        "firstRepeat": {
+          "mean": 8.88,
+          "p10": 8,
+          "p90": 9
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "weighted",
+      "days": 30,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 79.11,
+          "p10": 78.01,
+          "p90": 80.25
+        },
+        "unseenCoverage": {
+          "mean": 95.73,
+          "p10": 93.8,
+          "p90": 97.14
+        },
+        "repeat": {
+          "mean": 37.24,
+          "p10": 36.33,
+          "p90": 38.11
+        },
+        "last7": {
+          "mean": 7.71,
+          "p10": 6.56,
+          "p90": 8.67
+        },
+        "previousDay": {
+          "mean": 0.35,
+          "p10": 0.11,
+          "p90": 0.56
+        },
+        "familiarShare": {
+          "mean": 18.79,
+          "p10": 16.44,
+          "p90": 20.78
+        },
+        "weakShare": {
+          "mean": 33.28,
+          "p10": 30.89,
+          "p90": 35.11
+        },
+        "correctRate": {
+          "mean": 66.79,
+          "p10": 64.78,
+          "p90": 69.11
+        },
+        "meanRepeatGap": {
+          "mean": 11.84,
+          "p10": 11.51,
+          "p90": 12.14
+        },
+        "firstRepeat": {
+          "mean": 4.21,
+          "p10": 3,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "weighted",
+      "days": 60,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 95.23,
+          "p10": 94.12,
+          "p90": 95.94
+        },
+        "unseenCoverage": {
+          "mean": 99.92,
+          "p10": 99.6,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 62.22,
+          "p10": 61.89,
+          "p90": 62.67
+        },
+        "last7": {
+          "mean": 8.48,
+          "p10": 7.78,
+          "p90": 9.17
+        },
+        "previousDay": {
+          "mean": 0.38,
+          "p10": 0.22,
+          "p90": 0.5
+        },
+        "familiarShare": {
+          "mean": 21.05,
+          "p10": 19.11,
+          "p90": 23.11
+        },
+        "weakShare": {
+          "mean": 37.84,
+          "p10": 35.78,
+          "p90": 39.89
+        },
+        "correctRate": {
+          "mean": 68.11,
+          "p10": 66.5,
+          "p90": 69.61
+        },
+        "meanRepeatGap": {
+          "mean": 16.46,
+          "p10": 16.23,
+          "p90": 16.67
+        },
+        "firstRepeat": {
+          "mean": 4.21,
+          "p10": 3,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "french",
+      "history": "uneven prior exposure",
+      "method": "weighted",
+      "days": 90,
+      "pool": {
+        "variants": 1393,
+        "identities": 714,
+        "oldIdentities": 379,
+        "newerIdentities": 384,
+        "legacyOlder": 386,
+        "legacyNewer": 29
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 98.85,
+          "p10": 98.32,
+          "p90": 99.3
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 73.86,
+          "p10": 73.74,
+          "p90": 74
+        },
+        "last7": {
+          "mean": 8.83,
+          "p10": 8.07,
+          "p90": 9.67
+        },
+        "previousDay": {
+          "mean": 0.4,
+          "p10": 0.26,
+          "p90": 0.52
+        },
+        "familiarShare": {
+          "mean": 22.43,
+          "p10": 20.37,
+          "p90": 24.74
+        },
+        "weakShare": {
+          "mean": 37.81,
+          "p10": 36.19,
+          "p90": 39.33
+        },
+        "correctRate": {
+          "mean": 68.98,
+          "p10": 67.67,
+          "p90": 70.15
+        },
+        "meanRepeatGap": {
+          "mean": 18.83,
+          "p10": 18.59,
+          "p90": 19.09
+        },
+        "firstRepeat": {
+          "mean": 4.21,
+          "p10": 3,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "a145",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 82.78,
+          "p10": 81.11,
+          "p90": 84.54
+        },
+        "unseenCoverage": {
+          "mean": 82.78,
+          "p10": 81.11,
+          "p90": 84.54
+        },
+        "repeat": {
+          "mean": 51.81,
+          "p10": 50.67,
+          "p90": 52.56
+        },
+        "last7": {
+          "mean": 29.75,
+          "p10": 27.78,
+          "p90": 31.67
+        },
+        "previousDay": {
+          "mean": 5.56,
+          "p10": 4.56,
+          "p90": 6.67
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 21.27,
+          "p10": 19.22,
+          "p90": 23.11
+        },
+        "correctRate": {
+          "mean": 65.22,
+          "p10": 62.44,
+          "p90": 68
+        },
+        "meanRepeatGap": {
+          "mean": 7.82,
+          "p10": 7.5,
+          "p90": 8.11
+        },
+        "firstRepeat": {
+          "mean": 2.13,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "a145",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.03,
+          "p10": 96.18,
+          "p90": 97.52
+        },
+        "unseenCoverage": {
+          "mean": 97.03,
+          "p10": 96.18,
+          "p90": 97.52
+        },
+        "repeat": {
+          "mean": 71.75,
+          "p10": 71.56,
+          "p90": 72
+        },
+        "last7": {
+          "mean": 31.77,
+          "p10": 30.44,
+          "p90": 33.11
+        },
+        "previousDay": {
+          "mean": 5.58,
+          "p10": 4.83,
+          "p90": 6.28
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 28.83,
+          "p10": 26.72,
+          "p90": 31.06
+        },
+        "correctRate": {
+          "mean": 66.35,
+          "p10": 64.28,
+          "p90": 68
+        },
+        "meanRepeatGap": {
+          "mean": 11.68,
+          "p10": 11.42,
+          "p90": 11.97
+        },
+        "firstRepeat": {
+          "mean": 2.13,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "a145",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.46,
+          "p10": 99.05,
+          "p90": 99.81
+        },
+        "unseenCoverage": {
+          "mean": 99.46,
+          "p10": 99.05,
+          "p90": 99.81
+        },
+        "repeat": {
+          "mean": 80.7,
+          "p10": 80.63,
+          "p90": 80.78
+        },
+        "last7": {
+          "mean": 32.44,
+          "p10": 31.33,
+          "p90": 33.41
+        },
+        "previousDay": {
+          "mean": 5.6,
+          "p10": 5,
+          "p90": 6.15
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 30.6,
+          "p10": 28.48,
+          "p90": 32.93
+        },
+        "correctRate": {
+          "mean": 67.65,
+          "p10": 65.93,
+          "p90": 69.3
+        },
+        "meanRepeatGap": {
+          "mean": 13.62,
+          "p10": 13.42,
+          "p90": 13.8
+        },
+        "firstRepeat": {
+          "mean": 2.13,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "random",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 82.96,
+          "p10": 81.3,
+          "p90": 84.73
+        },
+        "unseenCoverage": {
+          "mean": 82.96,
+          "p10": 81.3,
+          "p90": 84.73
+        },
+        "repeat": {
+          "mean": 51.7,
+          "p10": 50.67,
+          "p90": 52.67
+        },
+        "last7": {
+          "mean": 29.71,
+          "p10": 28.22,
+          "p90": 31.44
+        },
+        "previousDay": {
+          "mean": 5.57,
+          "p10": 4.67,
+          "p90": 6.44
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 21.32,
+          "p10": 19.67,
+          "p90": 23.22
+        },
+        "correctRate": {
+          "mean": 65.16,
+          "p10": 63.11,
+          "p90": 67.44
+        },
+        "meanRepeatGap": {
+          "mean": 7.82,
+          "p10": 7.53,
+          "p90": 8.01
+        },
+        "firstRepeat": {
+          "mean": 2.21,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "random",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.06,
+          "p10": 96.18,
+          "p90": 97.9
+        },
+        "unseenCoverage": {
+          "mean": 97.06,
+          "p10": 96.18,
+          "p90": 97.9
+        },
+        "repeat": {
+          "mean": 71.74,
+          "p10": 71.5,
+          "p90": 72
+        },
+        "last7": {
+          "mean": 31.84,
+          "p10": 30.94,
+          "p90": 32.78
+        },
+        "previousDay": {
+          "mean": 5.67,
+          "p10": 5,
+          "p90": 6.28
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 28.82,
+          "p10": 26.72,
+          "p90": 30.61
+        },
+        "correctRate": {
+          "mean": 66.37,
+          "p10": 64.67,
+          "p90": 67.83
+        },
+        "meanRepeatGap": {
+          "mean": 11.65,
+          "p10": 11.46,
+          "p90": 11.82
+        },
+        "firstRepeat": {
+          "mean": 2.21,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "random",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.52,
+          "p10": 99.05,
+          "p90": 99.81
+        },
+        "unseenCoverage": {
+          "mean": 99.52,
+          "p10": 99.05,
+          "p90": 99.81
+        },
+        "repeat": {
+          "mean": 80.69,
+          "p10": 80.63,
+          "p90": 80.78
+        },
+        "last7": {
+          "mean": 32.53,
+          "p10": 31.89,
+          "p90": 33.37
+        },
+        "previousDay": {
+          "mean": 5.68,
+          "p10": 5.15,
+          "p90": 6.19
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 30.58,
+          "p10": 28.89,
+          "p90": 32.04
+        },
+        "correctRate": {
+          "mean": 67.47,
+          "p10": 65.81,
+          "p90": 68.63
+        },
+        "meanRepeatGap": {
+          "mean": 13.65,
+          "p10": 13.42,
+          "p90": 13.85
+        },
+        "firstRepeat": {
+          "mean": 2.21,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "least-attempted",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 41.78,
+          "p10": 41.78,
+          "p90": 41.78
+        },
+        "last7": {
+          "mean": 5.2,
+          "p10": 4.56,
+          "p90": 5.78
+        },
+        "previousDay": {
+          "mean": 0.2,
+          "p10": 0,
+          "p90": 0.44
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 15.38,
+          "p10": 13.89,
+          "p90": 16.89
+        },
+        "correctRate": {
+          "mean": 64.3,
+          "p10": 62,
+          "p90": 65.78
+        },
+        "meanRepeatGap": {
+          "mean": 14.97,
+          "p10": 14.77,
+          "p90": 15.16
+        },
+        "firstRepeat": {
+          "mean": 18,
+          "p10": 18,
+          "p90": 18
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "least-attempted",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 70.89,
+          "p10": 70.89,
+          "p90": 70.89
+        },
+        "last7": {
+          "mean": 7.93,
+          "p10": 7.33,
+          "p90": 8.44
+        },
+        "previousDay": {
+          "mean": 0.3,
+          "p10": 0.11,
+          "p90": 0.5
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 30.99,
+          "p10": 29.39,
+          "p90": 32.28
+        },
+        "correctRate": {
+          "mean": 65.47,
+          "p10": 63.78,
+          "p90": 66.72
+        },
+        "meanRepeatGap": {
+          "mean": 16.59,
+          "p10": 16.55,
+          "p90": 16.64
+        },
+        "firstRepeat": {
+          "mean": 18,
+          "p10": 18,
+          "p90": 18
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "least-attempted",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 80.59,
+          "p10": 80.59,
+          "p90": 80.59
+        },
+        "last7": {
+          "mean": 8.14,
+          "p10": 7.7,
+          "p90": 8.52
+        },
+        "previousDay": {
+          "mean": 0.34,
+          "p10": 0.19,
+          "p90": 0.52
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 32.83,
+          "p10": 31.19,
+          "p90": 34.44
+        },
+        "correctRate": {
+          "mean": 66.77,
+          "p10": 65.41,
+          "p90": 67.85
+        },
+        "meanRepeatGap": {
+          "mean": 17.19,
+          "p10": 17.17,
+          "p90": 17.21
+        },
+        "firstRepeat": {
+          "mean": 18,
+          "p10": 18,
+          "p90": 18
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "weighted",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 96.02,
+          "p10": 95.04,
+          "p90": 96.76
+        },
+        "unseenCoverage": {
+          "mean": 96.02,
+          "p10": 95.04,
+          "p90": 96.76
+        },
+        "repeat": {
+          "mean": 44.1,
+          "p10": 43.67,
+          "p90": 44.67
+        },
+        "last7": {
+          "mean": 9.33,
+          "p10": 8.11,
+          "p90": 10
+        },
+        "previousDay": {
+          "mean": 0.42,
+          "p10": 0.11,
+          "p90": 0.67
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 20.1,
+          "p10": 18.67,
+          "p90": 21.11
+        },
+        "correctRate": {
+          "mean": 63.94,
+          "p10": 61.67,
+          "p90": 66.44
+        },
+        "meanRepeatGap": {
+          "mean": 11.61,
+          "p10": 11.35,
+          "p90": 11.88
+        },
+        "firstRepeat": {
+          "mean": 4.1,
+          "p10": 2,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "weighted",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.98,
+          "p10": 99.81,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 99.98,
+          "p10": 99.81,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 70.89,
+          "p10": 70.89,
+          "p90": 70.89
+        },
+        "last7": {
+          "mean": 11.13,
+          "p10": 10.5,
+          "p90": 11.94
+        },
+        "previousDay": {
+          "mean": 0.54,
+          "p10": 0.33,
+          "p90": 0.72
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 32.76,
+          "p10": 30.83,
+          "p90": 34.78
+        },
+        "correctRate": {
+          "mean": 65.23,
+          "p10": 63.5,
+          "p90": 66.72
+        },
+        "meanRepeatGap": {
+          "mean": 14.91,
+          "p10": 14.74,
+          "p90": 15.06
+        },
+        "firstRepeat": {
+          "mean": 4.1,
+          "p10": 2,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "no prior exposure",
+      "method": "weighted",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 80.59,
+          "p10": 80.59,
+          "p90": 80.59
+        },
+        "last7": {
+          "mean": 11.93,
+          "p10": 11.26,
+          "p90": 12.48
+        },
+        "previousDay": {
+          "mean": 0.59,
+          "p10": 0.44,
+          "p90": 0.74
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 34.76,
+          "p10": 33,
+          "p90": 36.81
+        },
+        "correctRate": {
+          "mean": 66.44,
+          "p10": 65.04,
+          "p90": 67.3
+        },
+        "meanRepeatGap": {
+          "mean": 15.88,
+          "p10": 15.76,
+          "p90": 15.98
+        },
+        "firstRepeat": {
+          "mean": 4.1,
+          "p10": 2,
+          "p90": 6
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "a145",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 82.78,
+          "p10": 81.11,
+          "p90": 84.54
+        },
+        "unseenCoverage": {
+          "mean": 83.35,
+          "p10": 80,
+          "p90": 86.77
+        },
+        "repeat": {
+          "mean": 51.81,
+          "p10": 50.67,
+          "p90": 52.56
+        },
+        "last7": {
+          "mean": 29.75,
+          "p10": 27.78,
+          "p90": 31.67
+        },
+        "previousDay": {
+          "mean": 5.56,
+          "p10": 4.56,
+          "p90": 6.67
+        },
+        "familiarShare": {
+          "mean": 29.48,
+          "p10": 26,
+          "p90": 32.67
+        },
+        "weakShare": {
+          "mean": 31.59,
+          "p10": 28.33,
+          "p90": 34.44
+        },
+        "correctRate": {
+          "mean": 69.78,
+          "p10": 66.33,
+          "p90": 72.44
+        },
+        "meanRepeatGap": {
+          "mean": 7.82,
+          "p10": 7.5,
+          "p90": 8.11
+        },
+        "firstRepeat": {
+          "mean": 2.13,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "a145",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.03,
+          "p10": 96.18,
+          "p90": 97.52
+        },
+        "unseenCoverage": {
+          "mean": 97.07,
+          "p10": 95.41,
+          "p90": 98.28
+        },
+        "repeat": {
+          "mean": 71.75,
+          "p10": 71.56,
+          "p90": 72
+        },
+        "last7": {
+          "mean": 31.77,
+          "p10": 30.44,
+          "p90": 33.11
+        },
+        "previousDay": {
+          "mean": 5.58,
+          "p10": 4.83,
+          "p90": 6.28
+        },
+        "familiarShare": {
+          "mean": 29.63,
+          "p10": 26.44,
+          "p90": 32.22
+        },
+        "weakShare": {
+          "mean": 32.7,
+          "p10": 29.56,
+          "p90": 34.94
+        },
+        "correctRate": {
+          "mean": 70.54,
+          "p10": 68.89,
+          "p90": 72.28
+        },
+        "meanRepeatGap": {
+          "mean": 11.68,
+          "p10": 11.42,
+          "p90": 11.97
+        },
+        "firstRepeat": {
+          "mean": 2.13,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "a145",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.46,
+          "p10": 99.05,
+          "p90": 99.81
+        },
+        "unseenCoverage": {
+          "mean": 99.52,
+          "p10": 98.85,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 80.7,
+          "p10": 80.63,
+          "p90": 80.78
+        },
+        "last7": {
+          "mean": 32.44,
+          "p10": 31.33,
+          "p90": 33.41
+        },
+        "previousDay": {
+          "mean": 5.6,
+          "p10": 5,
+          "p90": 6.15
+        },
+        "familiarShare": {
+          "mean": 29.63,
+          "p10": 26.7,
+          "p90": 32.19
+        },
+        "weakShare": {
+          "mean": 31.86,
+          "p10": 29,
+          "p90": 34.11
+        },
+        "correctRate": {
+          "mean": 71.55,
+          "p10": 70.26,
+          "p90": 73.19
+        },
+        "meanRepeatGap": {
+          "mean": 13.62,
+          "p10": 13.42,
+          "p90": 13.8
+        },
+        "firstRepeat": {
+          "mean": 2.13,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "random",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 82.96,
+          "p10": 81.3,
+          "p90": 84.73
+        },
+        "unseenCoverage": {
+          "mean": 83.09,
+          "p10": 79.78,
+          "p90": 86.91
+        },
+        "repeat": {
+          "mean": 51.7,
+          "p10": 50.67,
+          "p90": 52.67
+        },
+        "last7": {
+          "mean": 29.71,
+          "p10": 28.22,
+          "p90": 31.44
+        },
+        "previousDay": {
+          "mean": 5.57,
+          "p10": 4.67,
+          "p90": 6.44
+        },
+        "familiarShare": {
+          "mean": 29.61,
+          "p10": 26.56,
+          "p90": 32.11
+        },
+        "weakShare": {
+          "mean": 31.23,
+          "p10": 28.44,
+          "p90": 33.89
+        },
+        "correctRate": {
+          "mean": 69.81,
+          "p10": 67.56,
+          "p90": 71.78
+        },
+        "meanRepeatGap": {
+          "mean": 7.82,
+          "p10": 7.53,
+          "p90": 8.01
+        },
+        "firstRepeat": {
+          "mean": 2.21,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "random",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 97.06,
+          "p10": 96.18,
+          "p90": 97.9
+        },
+        "unseenCoverage": {
+          "mean": 97.15,
+          "p10": 95.29,
+          "p90": 98.9
+        },
+        "repeat": {
+          "mean": 71.74,
+          "p10": 71.5,
+          "p90": 72
+        },
+        "last7": {
+          "mean": 31.84,
+          "p10": 30.94,
+          "p90": 32.78
+        },
+        "previousDay": {
+          "mean": 5.67,
+          "p10": 5,
+          "p90": 6.28
+        },
+        "familiarShare": {
+          "mean": 29.65,
+          "p10": 26.94,
+          "p90": 32
+        },
+        "weakShare": {
+          "mean": 32.43,
+          "p10": 30.11,
+          "p90": 34.67
+        },
+        "correctRate": {
+          "mean": 70.5,
+          "p10": 69.06,
+          "p90": 71.67
+        },
+        "meanRepeatGap": {
+          "mean": 11.65,
+          "p10": 11.46,
+          "p90": 11.82
+        },
+        "firstRepeat": {
+          "mean": 2.21,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "random",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.52,
+          "p10": 99.05,
+          "p90": 99.81
+        },
+        "unseenCoverage": {
+          "mean": 99.48,
+          "p10": 98.68,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 80.69,
+          "p10": 80.63,
+          "p90": 80.78
+        },
+        "last7": {
+          "mean": 32.53,
+          "p10": 31.89,
+          "p90": 33.37
+        },
+        "previousDay": {
+          "mean": 5.68,
+          "p10": 5.15,
+          "p90": 6.19
+        },
+        "familiarShare": {
+          "mean": 29.62,
+          "p10": 26.52,
+          "p90": 31.67
+        },
+        "weakShare": {
+          "mean": 31.98,
+          "p10": 29.78,
+          "p90": 34.19
+        },
+        "correctRate": {
+          "mean": 71.35,
+          "p10": 69.89,
+          "p90": 72.81
+        },
+        "meanRepeatGap": {
+          "mean": 13.65,
+          "p10": 13.42,
+          "p90": 13.85
+        },
+        "firstRepeat": {
+          "mean": 2.21,
+          "p10": 2,
+          "p90": 3
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "least-attempted",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 63.78,
+          "p10": 62.21,
+          "p90": 65.65
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 62.87,
+          "p10": 61.78,
+          "p90": 63.67
+        },
+        "last7": {
+          "mean": 27.39,
+          "p10": 25.67,
+          "p90": 29.22
+        },
+        "previousDay": {
+          "mean": 1.02,
+          "p10": 0.56,
+          "p90": 1.44
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 34.63,
+          "p10": 32.11,
+          "p90": 37
+        },
+        "correctRate": {
+          "mean": 66.17,
+          "p10": 63.67,
+          "p90": 67.78
+        },
+        "meanRepeatGap": {
+          "mean": 8.23,
+          "p10": 8.01,
+          "p90": 8.45
+        },
+        "firstRepeat": {
+          "mean": 6.77,
+          "p10": 6,
+          "p90": 7
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "least-attempted",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 70.21,
+          "p10": 68.32,
+          "p90": 72.71
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 79.56,
+          "p10": 78.78,
+          "p90": 80.11
+        },
+        "last7": {
+          "mean": 21.79,
+          "p10": 20.61,
+          "p90": 23
+        },
+        "previousDay": {
+          "mean": 0.8,
+          "p10": 0.5,
+          "p90": 1.06
+        },
+        "familiarShare": {
+          "mean": 0,
+          "p10": 0,
+          "p90": 0
+        },
+        "weakShare": {
+          "mean": 34.05,
+          "p10": 31.89,
+          "p90": 35.94
+        },
+        "correctRate": {
+          "mean": 68.06,
+          "p10": 66.67,
+          "p90": 69.44
+        },
+        "meanRepeatGap": {
+          "mean": 10.69,
+          "p10": 10.57,
+          "p90": 10.86
+        },
+        "firstRepeat": {
+          "mean": 6.77,
+          "p10": 6,
+          "p90": 7
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "least-attempted",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 70.99,
+          "p10": 69.08,
+          "p90": 72.9
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 86.22,
+          "p10": 85.85,
+          "p90": 86.52
+        },
+        "last7": {
+          "mean": 21.33,
+          "p10": 19.44,
+          "p90": 22.85
+        },
+        "previousDay": {
+          "mean": 0.78,
+          "p10": 0.52,
+          "p90": 1.04
+        },
+        "familiarShare": {
+          "mean": 0.15,
+          "p10": 0.04,
+          "p90": 0.3
+        },
+        "weakShare": {
+          "mean": 31.83,
+          "p10": 29.85,
+          "p90": 34.11
+        },
+        "correctRate": {
+          "mean": 69.68,
+          "p10": 68.59,
+          "p90": 70.74
+        },
+        "meanRepeatGap": {
+          "mean": 11.23,
+          "p10": 10.91,
+          "p90": 11.73
+        },
+        "firstRepeat": {
+          "mean": 6.77,
+          "p10": 6,
+          "p90": 7
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "weighted",
+      "days": 30,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 89.77,
+          "p10": 88.36,
+          "p90": 91.03
+        },
+        "unseenCoverage": {
+          "mean": 99.34,
+          "p10": 98.83,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 47.73,
+          "p10": 46.89,
+          "p90": 48.44
+        },
+        "last7": {
+          "mean": 11.47,
+          "p10": 10.33,
+          "p90": 12.89
+        },
+        "previousDay": {
+          "mean": 0.56,
+          "p10": 0.33,
+          "p90": 0.78
+        },
+        "familiarShare": {
+          "mean": 20.29,
+          "p10": 18.11,
+          "p90": 22.67
+        },
+        "weakShare": {
+          "mean": 35.27,
+          "p10": 33.33,
+          "p90": 37.56
+        },
+        "correctRate": {
+          "mean": 67.4,
+          "p10": 65.67,
+          "p90": 68.78
+        },
+        "meanRepeatGap": {
+          "mean": 10.93,
+          "p10": 10.64,
+          "p90": 11.13
+        },
+        "firstRepeat": {
+          "mean": 3.9,
+          "p10": 2,
+          "p90": 5
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "weighted",
+      "days": 60,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 98.6,
+          "p10": 97.9,
+          "p90": 99.24
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 71.3,
+          "p10": 71.11,
+          "p90": 71.5
+        },
+        "last7": {
+          "mean": 12.77,
+          "p10": 12,
+          "p90": 13.44
+        },
+        "previousDay": {
+          "mean": 0.62,
+          "p10": 0.39,
+          "p90": 0.83
+        },
+        "familiarShare": {
+          "mean": 22.43,
+          "p10": 20.56,
+          "p90": 24.5
+        },
+        "weakShare": {
+          "mean": 37.48,
+          "p10": 35.11,
+          "p90": 39.44
+        },
+        "correctRate": {
+          "mean": 68.58,
+          "p10": 67.39,
+          "p90": 69.72
+        },
+        "meanRepeatGap": {
+          "mean": 13.99,
+          "p10": 13.79,
+          "p90": 14.15
+        },
+        "firstRepeat": {
+          "mean": 3.9,
+          "p10": 2,
+          "p90": 5
+        }
+      }
+    },
+    {
+      "subject": "latin",
+      "history": "uneven prior exposure",
+      "method": "weighted",
+      "days": 90,
+      "pool": {
+        "variants": 1223,
+        "identities": 524,
+        "oldIdentities": 423,
+        "newerIdentities": 189,
+        "legacyOlder": 423,
+        "legacyNewer": 19
+      },
+      "metrics": {
+        "coverage": {
+          "mean": 99.8,
+          "p10": 99.62,
+          "p90": 100
+        },
+        "unseenCoverage": {
+          "mean": 100,
+          "p10": 100,
+          "p90": 100
+        },
+        "repeat": {
+          "mean": 80.63,
+          "p10": 80.59,
+          "p90": 80.67
+        },
+        "last7": {
+          "mean": 13.22,
+          "p10": 12.56,
+          "p90": 13.89
+        },
+        "previousDay": {
+          "mean": 0.65,
+          "p10": 0.48,
+          "p90": 0.85
+        },
+        "familiarShare": {
+          "mean": 23.71,
+          "p10": 21.44,
+          "p90": 25.81
+        },
+        "weakShare": {
+          "mean": 36.23,
+          "p10": 33.81,
+          "p90": 38.37
+        },
+        "correctRate": {
+          "mean": 69.69,
+          "p10": 68.44,
+          "p90": 71.04
+        },
+        "meanRepeatGap": {
+          "mean": 15.26,
+          "p10": 15.14,
+          "p90": 15.37
+        },
+        "firstRepeat": {
+          "mean": 3.9,
+          "p10": 2,
+          "p90": 5
+        }
+      }
+    }
+  ]
+}
