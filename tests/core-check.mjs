@@ -90,11 +90,14 @@ try{
  const item=home.locator('[data-recovery-task="'+id+'"]')
  await item.getByRole('button',{name:/^Prepare fixed Recovery/}).click()
  const href=await item.getByRole('link',{name:/^Continue .+ Recovery/}).first().getAttribute('href')
+ const noteRequests=[]
+ home.context().on('request',req=>{if(new URL(req.url()).pathname==='/content/note-updates-20261003.json')noteRequests.push(req.url())})
  const r=async()=>{const t=await home.context().newPage();await t.clock.setFixedTime(new Date(today+'T12:00Z'));await t.goto(new URL(href,url).href,{waitUntil:'networkidle'});return t}
  const one=await r(),two=await r()
  await submit(one,'cell membrane',true)
  await peer(two,href,date)
  assert.equal(await two.evaluate(id=>__luxStore.getState().daily.find(t=>t.id===id).progress,id),0)
  assert.match(await two.locator('body').innerText(),/Correct credit 1\/10/)
+ assert.deepEqual(noteRequests,[],'Recovery re-entry must not wait for lesson enrichment')
  console.log('keyboard, Recovery date, no Daily credit OK')
 }finally{await b.close();srv.close()}
