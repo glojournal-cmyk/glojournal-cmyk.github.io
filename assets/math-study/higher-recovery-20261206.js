@@ -1,3 +1,4 @@
+import {version as selectionPolicy} from '../policy.js';
 import {savePlan,projectCompletion} from '../recovery-core.js?runtime=a166202612310001';
 import * as recoveryClock from '../recovery-policy.js';
 // Recovery of the released Higher Maths rotation only. No held V3.1
@@ -51,7 +52,7 @@ function conflictingMathsPlans(record,all){
    other.extra.some(q=>typeof q?.questionId!=='string'))throw Error('invalid-maths-reservation');
   // Shared IDs on distinct verified dates are not a shared answer.
   if(other.assignment.some(([id])=>ids.has(id))&&
-     ![undefined,'higher-35-20261125','five-150-20270105'].some(start=>releaseForDay(d,start)===other.releaseId&&
+     ![undefined,'higher-35-20261125','five-150-20270105',selectionPolicy].some(start=>releaseForDay(d,start)===other.releaseId&&
        JSON.stringify(assignment(d,start))===JSON.stringify(other.assignment)))return true;
  }
  return false;

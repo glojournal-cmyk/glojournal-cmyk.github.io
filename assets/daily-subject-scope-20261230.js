@@ -1,3 +1,4 @@
+import {expandedScope,scopeVersion} from './selection.js';
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a166202612310001';
 import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a166202612310001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
@@ -104,7 +105,7 @@ export function resolveMixedDailyTask(task,day,subject){
   const part=parts.find(part=>part.subject===subject);
   if(!part)return null;
   const mode=isMastery(task.id)?'daily-mastery':modes[task.id];
-  const entry=subjectDailyEntry(part.subject,part.year,mode);
+  const entry=expandedScope(subjectDailyEntry(part.subject,part.year,mode),mode,scopeVersion(task,part,day));
   if(!validateApprovedDailySlots({entry,slots:part.slots,target:part.target}))return null;
   if(isMastery(task.id)&&new Set(part.slots.map(slot=>slot.family)).size!==part.target)return null;
   return {entry,slots:part.slots,target:part.target,day,taskId:task.id,

@@ -1,0 +1,962 @@
+{
+ "bio-y8-classification-amphibians-mc": [
+  "biology",
+  8,
+  "bio-y8-classification",
+  "bio-y8-concept-classification-amphibians",
+  "5fd658dab7c1976b66454dd41c129e018a92334735edbdd131108f18256eefe3",
+  "s3"
+ ],
+ "bio-y8-classification-branching-key-mc": [
+  "biology",
+  8,
+  "bio-y8-classification",
+  "bio-y8-concept-classification-branching-key",
+  "e3d4388fb4455795cbfc57f49adfb096c35a3369b1646831c0997cfaecc40c4b",
+  "s4"
+ ],
+ "bio-y8-classification-fish-mc": [
+  "biology",
+  8,
+  "bio-y8-classification",
+  "bio-y8-concept-classification-fish",
+  "39256e5e0eb22ec2c9093de480bd5bfb87c09cb4a781f9a58c194133736bd75f",
+  "s5"
+ ],
+ "bio-y8-drugs-alcohol-association-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-association",
+  "49a2b85c9d46ab8ffe2dc778cd9fb26efe23bc46f24e75768c32b6a7570a8fe2",
+  "s44"
+ ],
+ "bio-y8-drugs-alcohol-caffeine-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-caffeine",
+  "7efe414f2b69bc232961d08cbd9990ded054a560b4a12f383fba05feda059a70",
+  "s45"
+ ],
+ "bio-y8-drugs-alcohol-depressant-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-depressant",
+  "b98fe446b1ac3abab8519fce6cc752d6a11ba85b369ec8199c04bf6d9ad453b0",
+  "s46"
+ ],
+ "bio-y8-drugs-alcohol-ethanol-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-ethanol",
+  "3ed85593130b0dc9f94010b95624b80e6ac771f71e212985a4a2055311759559",
+  "s48"
+ ],
+ "bio-y8-drugs-alcohol-liver-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-liver",
+  "23b32aa7811c414190f3924f35efe8b1c0c753cdc0b071de52fc1698e36e867a",
+  "s49"
+ ],
+ "bio-y8-drugs-alcohol-placenta-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-placenta",
+  "13fbba2b6e99b07a4a0ad7664773ec750e8897b1afac85e2e4692e1dcc856c53",
+  "s50"
+ ],
+ "bio-y8-drugs-alcohol-recreational-drug-mc": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-recreational-drug",
+  "cf1c52cf71e7e85d99c88f8ee90d17a3b5497cef14ff0f4a8542cf30f21a42fb",
+  "s51"
+ ],
+ "bio-y8-binomial-naming-class-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-class",
+  "d7d05c1afb5ad99bfc81c50ebd0ffbfa07c0f87a5155af56e2f75f4b7eea0049",
+  "s230"
+ ],
+ "bio-y8-binomial-naming-family-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-family",
+  "e48ca44f5bbe40283a45ec6074566cdcf1ad03151c9ca054919ae880741a0b9a",
+  "s232"
+ ],
+ "bio-y8-binomial-naming-genus-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-genus",
+  "cfd21c7a1b3d9e78eb5e4161089a0867bd9af1e00614b7d95fa11bb8a37a8084",
+  "s233"
+ ],
+ "bio-y8-binomial-naming-kingdom-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-kingdom",
+  "08088ce29bed92d59da69fb77079786c4043d8881d23ac571b5fb6cfdfba37f5",
+  "s234"
+ ],
+ "bio-y8-binomial-naming-order-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-order",
+  "372115f268a0bb1d539219ab61059a48d2571c4c71cfe4907430deb0156a340e",
+  "s235"
+ ],
+ "bio-y8-binomial-naming-phylum-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-phylum",
+  "9690a73e76d61865118359197d78c799956801397655eeb00579703163e1a39f",
+  "s236"
+ ],
+ "bio-y8-binomial-naming-species-name": [
+  "biology",
+  8,
+  "bio-y8-binomial-naming",
+  "bio-y8-concept-binomial-naming-species",
+  "79e53478ab5fa9c26ea164ce0bdef9cfe544942382d5f37a3a98a4817ee2e284",
+  "s237"
+ ],
+ "bio-y8-classification-birds-name": [
+  "biology",
+  8,
+  "bio-y8-classification",
+  "bio-y8-concept-classification-birds",
+  "19714f9b91990aa667f70c50a8d63bd10a0c10dc5ba8d7944dad1855a06c47fd",
+  "s240"
+ ],
+ "bio-y8-classification-mammals-name": [
+  "biology",
+  8,
+  "bio-y8-classification",
+  "bio-y8-concept-classification-mammals",
+  "1c0734155b80b6798772fbe2ee2e95d7773c368675812d67cc19992bf8bb79ed",
+  "s244"
+ ],
+ "bio-y8-drugs-alcohol-association-name": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-association",
+  "1cc055242cbc898abbb2fdc9d1f4919b59ee76273a858ba2afc0836e89ec71c2",
+  "s287"
+ ],
+ "bio-y8-drugs-alcohol-recreational-drug-name": [
+  "biology",
+  8,
+  "bio-y8-drugs-alcohol",
+  "bio-y8-concept-drugs-alcohol-recreational-drug",
+  "3626422cf1ae914c9f4ea6c364bffd65c0b565594bc71c54bdb1ff492547c7fc",
+  "s291"
+ ],
+ "chem-y8-acids-indicators-ph-litmus-repair": [
+  "chemistry",
+  8,
+  "chem-y8-acids-indicators-ph",
+  "chem-y8-acids-indicators-ph-concept-litmus",
+  "3d0c198b14015ef8cc60653706138ea91489673a7c7c8fc548eecce6eb3d9f98",
+  "o74"
+ ],
+ "phys-y8-colour-eye-eye-path-repair": [
+  "physics",
+  8,
+  "phys-y8-colour-eye",
+  "phys-y8-colour-eye-concept-eye-path",
+  "ae255d52022e04cead26e5ee05aeacd70decc48ca2c56d4d94e3340d995c9524",
+  "o231"
+ ],
+ "chem-y9-c6-nov16-2026-history-01": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-01-concept",
+  "5badadd7d12a72cf931160143604bd4e7ca0f517fe1db654663325cefd9e7657",
+  "o123"
+ ],
+ "chem-y9-c6-nov16-2026-history-02": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-02-concept",
+  "5fddf12812a9bda9f05613a0490cc2f4d9584156b24e817b1a418f45cb661c29",
+  "o124"
+ ],
+ "chem-y9-c6-nov16-2026-history-03": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-03-concept",
+  "21b288abad9bd22fe33f3caa285c4648d489b62d0f02741b73dd9e89591e2053",
+  "o125"
+ ],
+ "chem-y9-c6-nov16-2026-history-04": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-04-concept",
+  "c691744ae8b6ac6539e5261c4ef6d4bd8c53a21b3b83eea0e0f47e2dc7903e8d",
+  "o126"
+ ],
+ "chem-y9-c6-nov16-2026-history-05": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-05-concept",
+  "bd6ae43d4470aad48627048ea8dad7a3ac4e5a15f98e24ae7ea43da8a363a76e",
+  "o127"
+ ],
+ "chem-y9-c6-nov16-2026-history-06": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-06-concept",
+  "8d3bd39617bb3b46f49f233e3e41a8663fb47f994245c56e789c4a5052654b4e",
+  "o128"
+ ],
+ "chem-y9-c6-nov16-2026-history-07": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-07-concept",
+  "6eece0c67d62ddb877da5d83dc1d61f13390753d49e5f4561f240d8fa8a43ac1",
+  "o129"
+ ],
+ "chem-y9-c6-nov16-2026-history-08": [
+  "chemistry",
+  9,
+  "chem-y9-c6",
+  "chem-y9-c6-nov16-2026-history-08-concept",
+  "0957101f4c79912f57f75bc72374944c766f1290a393ceb040f235f346e6dd1b",
+  "o130"
+ ],
+ "chem-y9-c5-nov16-2026-calc-01": [
+  "chemistry",
+  9,
+  "chem-y9-c5",
+  "neutrons-A-minus-Z",
+  "56e120fdb272480905d03781cd42275324ffe40f809c6819560f3d780f1c641b",
+  "o132"
+ ],
+ "chem-y9-c5-nov16-2026-calc-02": [
+  "chemistry",
+  9,
+  "chem-y9-c5",
+  "neutrons-A-minus-Z",
+  "82c724b50eb053a8c1b0e10e2090ce958a877b7313dc250085e6f484d184b8ab",
+  "o133"
+ ],
+ "chem-y9-c5-nov16-2026-calc-03": [
+  "chemistry",
+  9,
+  "chem-y9-c5",
+  "chem-y9-c5-nov16-2026-calc-03-concept",
+  "b0672b134ea22ade912ebbd3f85b72d018205f82a6aed63a9789cac95a1f5470",
+  "o134"
+ ],
+ "chem-y9-c5-nov16-2026-calc-04": [
+  "chemistry",
+  9,
+  "chem-y9-c5",
+  "neutrons-A-minus-Z",
+  "ed963d204b8be90136a2a2f2f28633a34a48bbd73c6cdc478fb2c7af54ddd121",
+  "o135"
+ ],
+ "chem-y9-c5-nov16-2026-calc-05": [
+  "chemistry",
+  9,
+  "chem-y9-c5",
+  "chem-y9-c5-nov16-2026-calc-05-concept",
+  "7ca5a6c20a366407f8087c77a829179451a3e1fa67b911b9f03c047ee15ce013",
+  "o136"
+ ],
+ "chem-y9-c5-nov16-2026-calc-06": [
+  "chemistry",
+  9,
+  "chem-y9-c5",
+  "neutrons-A-minus-Z",
+  "f9317ec27a6b54671cd592369176902c16147850c039ddf53f4f6d13f372fead",
+  "o137"
+ ],
+ "fr-y8-gen-fv-12-0337-je-fais-mes-devoirs-apres-le-college-mc-f2e": [
+  "french",
+  8,
+  "fr-y8-s12-ks3-extension-irregular-verbs",
+  "fr-y8-concept-vocab-je-fais-mes-devoirs-apres-le-c78f090eea",
+  "f3c4b1cc3f0ed7ec44f939f4026d6bd2fd4284a5beb817f51fe3de2c139cfa89",
+  "pair26"
+ ],
+ "fr-y8-gen-fv-12-0339-je-veux-acheter-une-baguette-mc-f2e": [
+  "french",
+  8,
+  "fr-y8-s12-ks3-extension-irregular-verbs",
+  "fr-y8-concept-vocab-je-veux-acheter-une-baguette-5b3b7eb3a5",
+  "db672d6f60a14d39fd2a8efc55e456cef45275ebac5c7055e49c37ffb2c3c888",
+  "pair27"
+ ],
+ "fr-y8-gen-fv-12-0341-je-prends-le-petit-dejeuner-a-sept-heures-mc-f2e": [
+  "french",
+  8,
+  "fr-y8-s12-ks3-extension-irregular-verbs",
+  "fr-y8-concept-vocab-je-prends-le-petit-dejeuner--27f21e4788",
+  "3074f5911fe58287827c0fced604241345a9ff8eef9d2f1f141da2d146d3b7cd",
+  "pair28"
+ ],
+ "fr-y8-gen-fv-12-0343-je-lis-un-livre-le-soir-mc-f2e": [
+  "french",
+  8,
+  "fr-y8-s12-ks3-extension-irregular-verbs",
+  "fr-y8-concept-vocab-je-lis-un-livre-le-soir-858ad927e9",
+  "2206f52844cd4d3121f10918de6b461a165d16e1787afd1cedc34e770ff4b73b",
+  "pair29"
+ ],
+ "fr-y8-gen-fv-12-0345-je-viens-a-l-ecole-en-bus-mc-f2e": [
+  "french",
+  8,
+  "fr-y8-s12-ks3-extension-irregular-verbs",
+  "fr-y8-concept-vocab-je-viens-a-l-ecole-en-bus-1242b667d5",
+  "48bdd887b78e079f7a3d8ce6dc6b186a44974fdc7c78e38fdfd39ca90d7b5512",
+  "pair30"
+ ],
+ "fr-y8-src-fr-02-0264-quel-temps-fait-il": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-quel-temps-fait-il-bccaad9986",
+  "594721965baac6d8b6f72fc475ba0df8c3aaa7a1bb64b1d9b9d334579edd934a",
+  "pair31"
+ ],
+ "fr-y8-src-fr-02-0268-il-fait-froid": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-il-fait-froid-1ddc98ef20",
+  "e1a96fe16c00e6c3d694510b38cee8289049b37573fd5a97f5271d14eb1d09c6",
+  "pair32"
+ ],
+ "fr-y8-src-fr-02-0272-il-fait-gris": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-il-fait-gris-203bd538da",
+  "7353d997b25a453ed56941c9ede1f403dfe69c7ca5d18b44ead711e1b0e82715",
+  "pair33"
+ ],
+ "fr-y8-src-fr-02-0276-il-y-a-du-vent": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-il-y-a-du-vent-469597e838",
+  "987af49355fe5d8d4ff8e6d23438e11263c6c58dda8f69e029a2b7aeb9e8408c",
+  "pair34"
+ ],
+ "fr-y8-src-fr-02-0280-il-y-a-du-brouillard": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-il-y-a-du-brouillard-36899889e3",
+  "47b4c8f63b4767840bb6c06ce1b1406dfe913ffbed0ffd5f5077ade86286ce2d",
+  "pair35"
+ ],
+ "fr-y8-src-fr-02-0284-il-pleut": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-il-pleut-9e40a29bc9",
+  "4910a1294133f482562d6c8ffda1afa562ee4290cfdad0ae59ff9d0dc7958470",
+  "pair36"
+ ],
+ "fr-y8-src-fr-02-0304-je-range-ma-chambre": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-je-range-ma-chambre-acb8c8a00f",
+  "1d95ae2bb733a8519aadeb9dabeeeea6706298c6320ea78ddd378b089e50245e",
+  "pair37"
+ ],
+ "fr-y8-src-fr-02-0312-j-ecoute-de-la-musique": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-j-ecoute-de-la-musique-fc232fd6d6",
+  "0f3e0e816225e90c8a9b280c209f2128c9e1644f985d633dc512af704d9056e5",
+  "pair38"
+ ],
+ "fr-y8-src-fr-02-0320-je-fais-mes-devoirs": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-je-fais-mes-devoirs-adfd7a106d",
+  "67434bf19c233b3876f63280350e48818e55e8907011178cd1ed5ef61165ff0c",
+  "pair39"
+ ],
+ "fr-y8-src-fr-02-0344-je-prefere": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-je-prefere-1b262cd310",
+  "69d56e5997e7d9bb33e90c6202018a0bc9f0a27b085e49c60e8743ed7cc7a6d8",
+  "pair40"
+ ],
+ "fr-y8-src-fr-02-0348-parce-que": [
+  "french",
+  8,
+  "fr-y8-s02-weather-activities-and-opinions",
+  "fr-y8-concept-vocab-parce-que-37da7a5335",
+  "d053cbf541ea5b03d9d5203206cc47c964ff8d02bf49ed65ac3f31f43b9f4889",
+  "pair41"
+ ],
+ "fr-y8-src-fr-03-0384-j-habite": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-j-habite-594766f8a6",
+  "447f4ba911f9a4f7ef57ffb71eba6a61ba297ce51e35ce178ad5966b74d26cf6",
+  "pair42"
+ ],
+ "fr-y8-src-fr-03-0388-je-voudrais-habiter": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-je-voudrais-habiter-4fe09adad2",
+  "80b6d2d738a913a017cac49855b7d04582fa42b1c5a5edf0fbe0e3f6a2d96bc9",
+  "pair43"
+ ],
+ "fr-y8-src-fr-03-0396-dans-un-village": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-dans-un-village-1b87c17a4e",
+  "25299597002cf24d332c69f1cf583c50ff25e82b71082f75722ac5b64ca1f19b",
+  "pair44"
+ ],
+ "fr-y8-src-fr-03-0408-pres-de": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-pres-de-b1d8a0a18b",
+  "3020a722b2bedd09113e084bd0ea49cec7f7bfbd11e72e52090008e41cb4e7c2",
+  "pair45"
+ ],
+ "fr-y8-src-fr-03-0424-au-pays-de-galles": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-au-pays-de-galles-20cf0406e8",
+  "4673ce27204ea1209648afe70907f09ed5b4ac5ab34ddfa943da32ada8317724",
+  "pair46"
+ ],
+ "fr-y8-src-fr-03-0428-en-angleterre": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-en-angleterre-3ed091c765",
+  "6a0d73a27812e745ad51fbca636e14a9ebdfaaac7cf30d56b0eba1a510a0494d",
+  "pair47"
+ ],
+ "fr-y8-src-fr-03-0444-dans-ma-famille-il-y-a-personnes": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-dans-ma-famille-il-y-a-perso-dd018983db",
+  "13d1068eb7ce35298306719d72879469a0fe8194d71d7142a29bf32f91008bd4",
+  "pair48"
+ ],
+ "fr-y8-src-fr-03-0472-amusant-e": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-amusant-e-3b21312225",
+  "0c9b8e5d57b1e40ed9a60c27b40b3fa17c8afe58177e6595688f95a695408865",
+  "pair49"
+ ],
+ "fr-y8-src-fr-03-0476-embetant-e": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-embetant-e-8f972fe390",
+  "ba4a87aa9469d3b311cc86ccf5dbe652669696d8d29c2892775bf30aca39ee8b",
+  "pair50"
+ ],
+ "fr-y8-src-fr-03-0488-intelligent-e": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-intelligent-e-f9835dd97e",
+  "6324f8ce4a59d09fd585b454403a355aa383f96734ca778e39d60689dca19161",
+  "pair51"
+ ],
+ "fr-y8-src-fr-03-0496-petit-e": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-petit-e-82e797218f",
+  "2f45d82d03b1de23881c4ac0d4746aab3531ffbd2413bc1126042b51a4a963a4",
+  "pair52"
+ ],
+ "fr-y8-src-fr-03-0500-stresse-e": [
+  "french",
+  8,
+  "fr-y8-s03-home-family-and-descriptions",
+  "fr-y8-concept-vocab-stresse-e-d598875cf4",
+  "bb9265fac0318711595149b0ed95520eebd14f9e080e530979e3bc44192960ba",
+  "pair53"
+ ],
+ "la-y8-gen-11aug-verb-18-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-navigo-navigare-89c14c9da6",
+  "33221aaedf76b92ce4c8657f131a10ffae15e20cce8fc8ada0643b6143256926",
+  "pair55"
+ ],
+ "la-y8-gen-11aug-verb-19-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-neco-necare-36be141a30",
+  "37f7b4f5177526584b1bdc2c7b0204143ffd63f7ec8fc15943ac407fee29afa6",
+  "pair56"
+ ],
+ "la-y8-gen-11aug-verb-20-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-paro-parare-461c7854aa",
+  "90a10affe695f54eed85a2bf93d9d2c71761e6cb292d2f90d8c36ad4f5fedfbb",
+  "pair57"
+ ],
+ "la-y8-gen-11aug-verb-21-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-porto-portare-a1a7ae7e53",
+  "8a4d4bb561f79dcbc8285fb983b6aaf67d4b9c2ac1174efccd5ecf040fc0684f",
+  "pair58"
+ ],
+ "la-y8-gen-11aug-verb-22-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-pugno-pugnare-d5cb19ea89",
+  "ae32cae4fb8a93a236b8fe6eae2915ae648bffa8445eef855d4bcd2e7c2871ab",
+  "pair59"
+ ],
+ "la-y8-gen-11aug-verb-23-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-punio-punire-41e0f1cea9",
+  "2a18cac63e8a8a5c330355e319697b227c2c5c1798b3db32db61ae4d20e33c95",
+  "pair60"
+ ],
+ "la-y8-gen-11aug-verb-24-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-saluto-salutare-1002e2c1f7",
+  "678b94f4023722ded212f7b7b569a442334de654538ae16055025a4e32542b6a",
+  "pair61"
+ ],
+ "la-y8-gen-11aug-verb-25-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-scribo-scribere-5b36eb0a6b",
+  "e5cd73ab6e0aeecc78316842a81e1793c88353823fb00f595f92537d3b34a66e",
+  "pair62"
+ ],
+ "la-y8-gen-11aug-verb-26-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-sedeo-sedere-e9954b400d",
+  "26120eac7ae065aa4ba2d8343aabd465c0310aacf06de3ce1305fedcddef38d6",
+  "pair63"
+ ],
+ "la-y8-gen-11aug-verb-27-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-sum-esse-425b7c6557",
+  "470d648702fc3e1c2ba7490b676f6a230b7a089b02ab0d3db3625d27d4d56016",
+  "pair64"
+ ],
+ "la-y8-gen-11aug-verb-28-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-terreo-terrere-c446fa230f",
+  "fed2302e5152049b7dc978034879500e85329155091f63e2d830a4497bf1c715",
+  "pair65"
+ ],
+ "la-y8-gen-11aug-verb-29-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-timeo-timere-437aaacdaa",
+  "f047554c251e879d06a96efabbf97ef0513d9f0e4872ad7a48f1fb748ca089fa",
+  "pair66"
+ ],
+ "la-y8-gen-11aug-verb-30-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-traho-trahere-96f4f7512e",
+  "1c1499445545824db634d509677c9b87cd430f26279f298de9e022922fea777c",
+  "pair67"
+ ],
+ "la-y8-gen-11aug-verb-31-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-venio-venire-fbe4ea6ff0",
+  "daab22354f9fff26d80931870edda18a5e3aad51270866ecd130c9b5a4da36a7",
+  "pair68"
+ ],
+ "la-y8-gen-11aug-verb-32-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-video-videre-ad61705462",
+  "ff4c73b9707c0a9ca969726899faf20c21feed99f9613f9bd0f7e4f4bb109958",
+  "pair69"
+ ],
+ "la-y8-gen-11aug-verb-33-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-voco-vocare-33da70f776",
+  "8ffb87929e4990a2c10aecdc587007e5d196202fd421d93f88184c66443a15d9",
+  "pair70"
+ ],
+ "la-y8-gen-15aug-adj-1-f-mc": [
+  "latin",
+  8,
+  "la-y8-adjective-agreement",
+  "la-y8-concept-vocab-pulchra-4c192056bc",
+  "11ddd88bb765c0629c9fbcf32e9f09780663c01c33a384bd632181ba7671d926",
+  "pair71"
+ ],
+ "la-y8-gen-15aug-adj-1-n-mc": [
+  "latin",
+  8,
+  "la-y8-adjective-agreement",
+  "la-y8-concept-vocab-pulchrum-e15b90189a",
+  "6f5618675b3390b15119a44998dda772acb0a8e425f4bbcf4dbd28bc736a1c8f",
+  "pair72"
+ ],
+ "la-y8-gen-15aug-adj-2-f-mc": [
+  "latin",
+  8,
+  "la-y8-adjective-agreement",
+  "la-y8-concept-vocab-pulchrae-2ced2cd3d9",
+  "6bfbfc5ac11da40c0803b1074694c9bc32d45b4ba123d8705de548e896f76311",
+  "pair73"
+ ],
+ "la-y8-gen-15aug-adj-2-m-mc": [
+  "latin",
+  8,
+  "la-y8-adjective-agreement",
+  "la-y8-concept-vocab-pulchri-c97d81d838",
+  "12e2fb75e9863f59db2a78f96fb45f6564fc9c95b062cb161c810167981f7984",
+  "pair74"
+ ],
+ "la-y8-gen-15aug-adj-2-n-mc": [
+  "latin",
+  8,
+  "la-y8-adjective-agreement",
+  "la-y8-concept-vocab-pulchra-255c017bbe",
+  "18fa7bb2c0bbc581cb3b5d4ef9b6e787df8eaca29c89ec1521fd3ce0d6a1a6ed",
+  "pair75"
+ ],
+ "la-y8-gen-16aug-perfect-01-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-custodivit-f5c5c75055",
+  "c6e9aa402ac781d7055bdb57f4afc0de5b5de6f3f82e003f753d1c518bacb64c",
+  "pair76"
+ ],
+ "la-y8-gen-16aug-perfect-02-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-fugit-1058babec5",
+  "abfe599ed338a4719069ea7ee6e27d8856b4372027173492b6daa151d64f3e23",
+  "pair77"
+ ],
+ "la-y8-gen-16aug-perfect-03-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-iacuit-1f39a899ef",
+  "9f469a335fa4044ab92773f7d3a2ad10cfffd68cb4aec8f844f581a024e7d582",
+  "pair78"
+ ],
+ "la-y8-gen-16aug-perfect-04-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-misit-e88b7a4e18",
+  "d9cde748780d08e834fb8e8fd05004b4b57ffe59d1b727b6ebb5ceba6d394990",
+  "pair79"
+ ],
+ "la-y8-gen-16aug-perfect-05-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-sensit-379de93cee",
+  "65980c1a96f558120223f1f172e6e8b1b0de6e3c84b7d94d4b6d3b70b412fa69",
+  "pair80"
+ ],
+ "la-y8-gen-16aug-perfect-06-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-timuit-b7ffa28abf",
+  "bb1ad680ab5cc2e34a1e0ea51ddf61a100a780eb521a01546d1f1528b73aab57",
+  "pair81"
+ ],
+ "la-y8-gen-16aug-perfect-07-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-abiit-b3d45e60d9",
+  "956f0912c91e3c74172845f2ad6fbde221a0a4300ded662fdb2e4a5cc36d280f",
+  "pair82"
+ ],
+ "la-y8-gen-16aug-perfect-08-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-accepit-9a8343a360",
+  "214670c47bd95315aa6a7d5eb0a887cfa62c9739239f0d6a4d583fa9bd9fff8c",
+  "pair83"
+ ],
+ "la-y8-gen-16aug-perfect-09-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-habitavit-14dfa505e2",
+  "08c78c716284bb791c8aa5826ee051510dd551673ea9ce9c29eaa27342c8d0b7",
+  "pair84"
+ ],
+ "la-y8-gen-16aug-perfect-10-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-invenit-1f841f2820",
+  "2e87fc31f23d4f1602025262c5d513950b8df58f014cf452d206aab67b8972ec",
+  "pair85"
+ ],
+ "la-y8-gen-16aug-perfect-11-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-nuntiavit-07ff03e72a",
+  "f85f6b9db1bcc3a96d4dde8ce7e9dc5a3cc1ac030494fc6f67706b2860cc760d",
+  "pair86"
+ ],
+ "la-y8-gen-16aug-perfect-12-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-servavit-abac001361",
+  "c28518fc384401731b736df2ac2912df77037f7275b568ffc8933c24db828127",
+  "pair87"
+ ],
+ "la-y8-gen-16aug-perfect-13-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-tacuit-025f8af92c",
+  "fdeb0b0f83dc4317afc34b7fa72776f07d24301a03da8108b6f95c219b50e39f",
+  "pair88"
+ ],
+ "la-y8-gen-16aug-perfect-14-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-cepit-b368bcf64f",
+  "189d1d085024c12f040290131e6382b2980ea57841932a8f87d09581d3c08782",
+  "pair89"
+ ],
+ "la-y8-gen-16aug-perfect-15-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-convenit-faf688e22e",
+  "159bd8ae2fa61fd211d8ef632e4e602134216d8f9b8a59e336e1990321e846fe",
+  "pair90"
+ ],
+ "la-y8-gen-16aug-perfect-16-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-credidit-d980865555",
+  "4eed1695504ca5b8883064d1f409e4c08f1a1de4b982518135aa1b898b87cece",
+  "pair91"
+ ],
+ "la-y8-gen-16aug-perfect-17-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-favit-4e79d033a3",
+  "21f04b5bd263b09722aff50d34229e6b8f7c443b6f9a6b145435ebf9e8912178",
+  "pair92"
+ ],
+ "la-y8-gen-16aug-perfect-18-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-invitavit-87ddf2d3c9",
+  "3e6405a7cabbd36a35c87aa9aa208615947d4da9c4632448837193556e5e8d2c",
+  "pair93"
+ ],
+ "la-y8-gen-16aug-perfect-23-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-dedit-589c9ff1b7",
+  "68b11e596c774a9f014be8fec5ca1a06cc8f1c0797eee7844c67ac698efda85e",
+  "pair94"
+ ],
+ "la-y8-gen-16aug-perfect-25-mc": [
+  "latin",
+  8,
+  "la-y8-perfect-cues",
+  "la-y8-concept-vocab-mansit-2e1e4000ec",
+  "31f9e66850d609bcc52a1a10152376c3cb837f8a11c465f2241df4710da85809",
+  "pair95"
+ ],
+ "la-y8-gen-22aug-extra-verb-1-mc": [
+  "latin",
+  8,
+  "la-y8-finite-verb-control",
+  "la-y8-concept-vocab-servus-laborat-bcd4896bd5",
+  "14b3e8d8f82801b100b6e3bb318a927720fb7521e78e8bb80c2e7a5b1daa95a9",
+  "pair96"
+ ],
+ "la-y8-gen-22aug-extra-verb-2-mc": [
+  "latin",
+  8,
+  "la-y8-finite-verb-control",
+  "la-y8-concept-vocab-canis-dormit-7be4cd37bc",
+  "3a63836cd9b0839871a536856bd9451ac02933ff903a48a842b6f6a9e54f492c",
+  "pair97"
+ ],
+ "la-y8-gen-22aug-extra-verb-3-mc": [
+  "latin",
+  8,
+  "la-y8-finite-verb-control",
+  "la-y8-concept-vocab-servus-canem-portat-2932d54245",
+  "ef43cdb16bac505196609822d34f2dbb5cbccb9ee95c1b1b94a8927d90b5de89",
+  "pair98"
+ ],
+ "la-y8-gen-22aug-extra-verb-4-mc": [
+  "latin",
+  8,
+  "la-y8-finite-verb-control",
+  "la-y8-concept-vocab-servus-epistulam-fratri-dat-a76b8eea33",
+  "ab66f835c0180d91a7e376978e40c8d7f31d901fcc6fec6188765f8286157868",
+  "pair99"
+ ],
+ "la-y8-gen-22aug-extra-verb-5-mc": [
+  "latin",
+  8,
+  "la-y8-finite-verb-control",
+  "la-y8-concept-vocab-ad-hortum-ambulat-5add071219",
+  "237516d18ab381071f8e574bbb32dc421645fe1fddeb1cae2191fd1fb9cf031a",
+  "pair100"
+ ],
+ "la-y8-gen-31jul-verb-01-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-ambulo-ambulare-8eb4d22f55",
+  "79748cb4a30a153844a3e1c970399278f18edd7b45db9f6600f109630a0fd27c",
+  "pair101"
+ ],
+ "la-y8-gen-31jul-verb-04-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-bibo-bibere-9c3a63c08e",
+  "65053450ce90f33e2ccf127b9d257edf7c6e9725218b3b5115d48448a6c9e3ab",
+  "pair102"
+ ],
+ "la-y8-gen-31jul-verb-05-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-clamo-clamare-c5ff2aedc8",
+  "88c8780903380bf93abb9367ecfdf9b07d849364ee64359367c0746221961670",
+  "pair103"
+ ],
+ "la-y8-gen-31jul-verb-06-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-do-dare-ca7406875f",
+  "627c2a26b048a7a017984759b323111f2528fdae0af06b73fb9c2573be758133",
+  "pair104"
+ ],
+ "la-y8-gen-31jul-verb-07-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-dormio-dormire-03818170d6",
+  "593cb945de1526845206ff5f0205db46dd42cd96307d1f814e0b97c097d2e32c",
+  "pair105"
+ ],
+ "la-y8-gen-31jul-verb-11-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-inquiunt-9b1463917f",
+  "311500f7dbcc07946442213e0297b25d8abd8eb3d1f303f55d999ae919d309c0",
+  "pair106"
+ ],
+ "la-y8-gen-31jul-verb-12-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-invenio-invenire-2c36af53ff",
+  "f59d1ec4fef3a38f7d8ce160b8e3eb779f780be7187d5eb6b25c0799a9be7203",
+  "pair107"
+ ],
+ "la-y8-gen-31jul-verb-13-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-iubeo-iubere-25d975ffde",
+  "17e356fe0f5138d8acda93a860753516883b399b1d91d587383696ac5da1fca1",
+  "pair108"
+ ],
+ "la-y8-gen-31jul-verb-16-mc": [
+  "latin",
+  8,
+  "la-y8-core-verbs",
+  "la-y8-concept-vocab-mitto-mittere-6af07d3dc6",
+  "56744d82f1054ec8ef3c79741a564c2349196c8e6b16e01439e46bd070e0e2e0",
+  "pair109"
+ ]
+}

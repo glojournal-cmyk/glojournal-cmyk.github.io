@@ -1,0 +1,1 @@
+QA-only overlay. Starting at 601e1daa, use live I2 study-start-1.js unchanged; copy selection.js and policy.js from staged assets next to stage.py for reassembly. Compare manifest before testing. a157 label in simulation means original selector on unchanged a166. Never publish. No scoring, storage or ledger code from other branches. No live records.
