@@ -1521,7 +1521,7 @@ function compactDailyTasks(daily) {
       ...(task.correctOnlyEvidence===true?{correctOnlyEvidence:true}:{}),
       ...(task.dailyV3===true?{dailyV3:true,planVersion:3,supplyBlocked:task.supplyBlocked===true,...(/^\d{4}-\d{2}-\d{2}$/.test(task.planDate||"")?{planDate:task.planDate}:{})}:{}),
       ...(task.vocabSplit?{vocabSplit:true}:{}),
-      ...(usesLanguageVocabulary(task)?{eligibilityVersion:task.eligibilityVersion,vocabularyBaseline:task.vocabularyBaseline}:{}),
+      ...(usesLanguageVocabulary(task)?{eligibilityVersion:task.eligibilityVersion,vocabularyBaseline:task.vocabularyBaseline,...(task.vocabularyOrder==='exposure-v1'?{vocabularyOrder:task.vocabularyOrder}:{})}:{}),
       ...(mixedDailyTask(task)?{eligibilityVersion:task.eligibilityVersion,mixedDailySections:task.mixedDailySections}:{}),
       ...(task.dailyV3===true&&task.masteryCheck===true?{masteryCheck:true}:{}),
       // Keep immutable Standard B slot and released Science identity in the

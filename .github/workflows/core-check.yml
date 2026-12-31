@@ -39,6 +39,7 @@ jobs:
         run: |
           export SITE="$PWD/../stage"
           ROLLBACK_ROOT="$PWD/rollback-site" node tests/core-transition.mjs ${{ matrix.browser }}
+          ROLLBACK_ROOT="$PWD/rollback-site" node tests/p1-upgrade.mjs ${{ matrix.browser }}
           node tests/core-check.mjs ${{ matrix.browser }}
           node tests/complete-backup-qa.mjs ${{ matrix.browser }}
       - name: Check route bytes and real application states

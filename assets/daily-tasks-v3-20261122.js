@@ -557,7 +557,13 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   const vocab=id=>{
     const task={...passthrough(id),title:id==='latin-vocab'?'Latin Vocab':'French Vocab',vocabSplit:true,correctOnlyEvidence:true,detail:'30 vocabulary words: target 20 Year 7–8 + 10 independently approved Year 9; short supply must be disclosed; no sentences.'};
     // Preserve the pre-integration order for an issued task, even when it has zero answers.
-    const issued=dated.some(t=>t.id===id)||savedPlan?.some?.(t=>t.id===id);
+    // During a cold start the shell may write a six-card placeholder before
+    // V3 issuance. It is not a pinned vocabulary assignment.
+    const prior=savedPlan?.find?.(t=>t?.id===id);
+    const placeholder=prior&&savedPlan.length===6&&!started&&!isStarted(prior)&&
+      !prior.dailyV3&&!prior.planDate&&!prior.vocabSplit&&!prior.eligibilityVersion&&
+      !prior.vocabularyBaseline&&!prior.assignedSubject;
+    const issued=dated.some(t=>t?.id===id)||(prior&&!placeholder);
     return singleStudentDaily?languageVocabularyTask(state,issued?task:{...task,vocabularyOrder:'exposure-v1'},day):task;
   };
   let plan=[vocab('french-vocab'),vocab('latin-vocab'),language,

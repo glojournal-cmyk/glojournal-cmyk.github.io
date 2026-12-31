@@ -12,6 +12,9 @@ test('a151 assignments keep the issued order policy; fresh French and Latin opt 
  const legacy=fresh.map(({vocabularyOrder,...task})=>task)
  for(const id of ['french-vocab','latin-vocab']){
   const policy=tasks=>tasks.find(t=>t.id===id).vocabularyOrder
+  const shell=[{id,progress:0,target:30,done:false},...Array.from({length:5},(_,i)=>({id:'placeholder-'+i}))]
+  assert.equal(policy(issue([],{[day]:{date:day,tasks:shell}})),'exposure-v1')
+  assert.equal(policy(issue([],{[day]:{date:day,tasks:[{...shell[0],progress:1},...shell.slice(1)]}})),undefined)
   assert.equal(policy(fresh),'exposure-v1')
   assert.equal(policy(issue(fresh)),'exposure-v1')
   assert.equal(policy(issue(legacy)),undefined)

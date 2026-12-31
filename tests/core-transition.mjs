@@ -33,8 +33,14 @@ try{
  await p.waitForFunction(()=>window.__luxAppReady&&__luxStore.getState().daily.length===11)
  const daily=await p.evaluate(id=>__luxStore.getState().daily.find(x=>x.id===id).href,id)
 
- const load=async version=>{
+ const load=async(version,suspended=false)=>{
    const tab=await p.context().newPage()
+   // A suspended peer may miss notifications. Exercise its original write
+   // path as well as a live peer; never change locks or receipt checks.
+   if(suspended)await tab.addInitScript(()=>{
+     for(const name of ['storage','pageshow','visibilitychange'])
+       window.addEventListener(name,e=>e.stopImmediatePropagation(),true)
+   })
    await tab.clock.setFixedTime(new Date(today+'T12:00Z'))
    await tab.goto(new URL(daily,url).href,{waitUntil:'networkidle'})
    await tab.locator('[data-question-id]').first().waitFor()
@@ -42,7 +48,7 @@ try{
    return tab
  }
  const old='a151202612310001',next='a153202612310001'
- const stale=await load(old)
+ const listening=await load(old),stale=await load(old,true)
  served=candidate
  const active=await load(next)
  const row=async tab=>tab.evaluate(()=>__luxStore.getState().formalAttemptLog.map(x=>[x.attemptId,x.correct,x.selectedAnswer]))
@@ -55,6 +61,8 @@ try{
  await submit(active,'12')
  const original=await row(active)
  assert.equal(original.length,1);assert.equal(original[0][1],false)
+ await listening.getByRole('button',{name:'Reopen saved question'}).waitFor()
+ assert.equal(await listening.getByRole('button',{name:'Check answer',exact:true}).count(),0)
  await submit(stale,'dull black')
  assert.deepEqual(await row(stale),original)
  const resumed=await load(next)
