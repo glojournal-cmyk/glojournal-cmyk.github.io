@@ -1,0 +1,68 @@
+vocab DBTRACE open lux-checked-sittings-v1:positions,answers:readonly:1255
+vocab DBTRACE complete lux-checked-sittings-v1:positions,answers:readonly:1255 2
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:1258
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:1258 3
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:1262
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:1262 10
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:1272
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:1272 1
+vocab DBTRACE open lux-checked-sittings-v1:answers:readonly:1286
+vocab DBTRACE complete lux-checked-sittings-v1:answers:readonly:1286 1
+vocab DBTRACE open lux-checked-sittings-v1:positions,answers:readonly:1339
+vocab DBTRACE complete lux-checked-sittings-v1:positions,answers:readonly:1339 9
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:1759
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:2833
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:2833 28
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control:readonly:2861
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control:readonly:2861 8
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:3002
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:3002 -118
+vocab DBTRACE open lux-checked-sittings-v1:answers:readonly:2897
+vocab DBTRACE complete lux-checked-sittings-v1:answers:readonly:2897 6
+vocab DBTRACE open lux-checked-sittings-v1:positions,answers:readonly:3089
+vocab DBTRACE complete lux-checked-sittings-v1:positions,answers:readonly:3089 19
+maths DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:3789
+maths DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:3789 2
+maths DBTRACE open lux-scholar-answer-evidence-v1:control:readonly:3792
+maths DBTRACE complete lux-scholar-answer-evidence-v1:control:readonly:3792 6
+maths DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:3883
+maths DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:3883 3
+maths DBTRACE open lux-checked-sittings-v1:answers:readonly:3889
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:3481
+maths DBTRACE complete lux-checked-sittings-v1:answers:readonly:3889 5
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers,activity:readonly:3481 8
+vocab DBTRACE open lux-checked-sittings-v1:answers:readonly:3490
+vocab DBTRACE complete lux-checked-sittings-v1:answers:readonly:3490 3
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:3493
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:3493 13
+maths DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:4090
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:3878
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:3878 7
+vocab DBTRACE open lux-checked-sittings-v1:positions,answers:readwrite:3887
+vocab DBTRACE complete lux-checked-sittings-v1:positions,answers:readwrite:3887 1
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control:readonly:3933
+vocab DBTRACE complete lux-scholar-answer-evidence-v1:control:readonly:3933 79
+vocab DBTRACE open lux-scholar-answer-evidence-v1:control:readwrite:4017
+vocab DBTRACE status {"saved":false,"unsaved":true,"error":"Reward unverified. Reopen to reconcile."}
+vocab DBTRACE status {"saved":false,"quota":false,"unsaved":true,"error":"Awaiting verified reward"}
+vocab DBTRACE abort lux-scholar-answer-evidence-v1:control:readwrite:4017 4004
+vocab DBTRACE status {"saved":false,"quota":false,"unsaved":true,"error":"Awaiting verified reward"}
+maths DBTRACE abort lux-scholar-answer-evidence-v1:control,first-answers:readonly:4090 85
+maths DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:4278
+maths DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:4278 1029
+maths DBTRACE open lux-scholar-answer-evidence-v1:control,first-answers:readonly:5679
+maths DBTRACE complete lux-scholar-answer-evidence-v1:control,first-answers:readonly:5679 498
+progress {
+  error: 'Save not verified. Your original answer may be held only on this page. Do not close or reload it. Retry saving the sa',
+  xp: 4,
+  pending: true
+}
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.lux-practice-view [data-question-id]').first().locator('[data-lux-quiz-next]') to be visible
+
+    at answerVocabulary (acceptance/trace.cjs:92:54)
+    at async run (acceptance/trace.cjs:109:9)
+    at async acceptance/trace.cjs:158:126 {
+  name: 'TimeoutError'
+}

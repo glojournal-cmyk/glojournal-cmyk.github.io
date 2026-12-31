@@ -1,0 +1,132 @@
+SOURCE chromium [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+form 已完成模擬切換
+parent form exercised with synthetic acknowledgements
+synthetic consent, identity, final export, old module fence verified
+read-only notice: three fresh online navigation paths
+exact primary, wallet, assessment and drafts; resumed after staging
+Recovery Jan 4: nine remaining; original plan and practice draft retained
+receiver a161202612310001 2 3002
+new work did not trigger foreign-source quarantine 3003
+physical format LUX-PROGRESS-LZW1
+lab checkpoint signal timed out
+gate checkpoint signal timed out
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    care: {
+      bond: 0,
+      daily: {
+        actionCounts: {},
+...
+    petLevels: {
++     'pebble-wisp': 2,
++     'snow-owl': 2,
+      inkling: 3
+    },
+    species: 'inkling',
++   unlockedSecrets: {
++     'snow-owl': true
++   }
+  }
+
+    at file://acceptance/bridge.mjs:206:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    species: 'inkling',
+    masteryPoints: 67,
+    petLevels: { inkling: 3, 'snow-owl': 2, 'pebble-wisp': 2 },
+    equipped: 'synth-blue',
+    mpLedger: { existing: { amount: 67 } },
+    careByPet: {
+      inkling: {
+        version: 2,
+        bond: 0,
+        energy: 100,
+        mood: 65,
+        lastEnergyUpdateAt: 1799154000000,
+        lastInteractionAt: 0,
+        lastPositiveAt: 0,
+        lastAction: '',
+        daily: {
+          day: '2027-01-05',
+          bondEarned: 0,
+          actionCounts: {},
+          rewardKeys: {}
+        },
+        rewardLedger: {}
+      }
+    },
+    care: {
+      version: 2,
+      bond: 0,
+      energy: 100,
+      mood: 65,
+      lastEnergyUpdateAt: 1799154000000,
+      lastInteractionAt: 0,
+      lastPositiveAt: 0,
+      lastAction: '',
+      daily: {
+        day: '2027-01-05',
+        bondEarned: 0,
+        actionCounts: {},
+        rewardKeys: {}
+      },
+      rewardLedger: {}
+    },
+    unlockedSecrets: { 'snow-owl': true }
+  },
+  expected: {
+    species: 'inkling',
+    masteryPoints: 67,
+    petLevels: { inkling: 3 },
+    equipped: 'synth-blue',
+    mpLedger: { existing: { amount: 67 } },
+    careByPet: {
+      inkling: {
+        version: 2,
+        bond: 0,
+        energy: 100,
+        mood: 65,
+        lastEnergyUpdateAt: 1799154000000,
+        lastInteractionAt: 0,
+        lastPositiveAt: 0,
+        lastAction: '',
+        daily: {
+          day: '2027-01-05',
+          bondEarned: 0,
+          actionCounts: {},
+          rewardKeys: {}
+        },
+        rewardLedger: {}
+      }
+    },
+    care: {
+      version: 2,
+      bond: 0,
+      energy: 100,
+      mood: 65,
+      lastEnergyUpdateAt: 1799154000000,
+      lastInteractionAt: 0,
+      lastPositiveAt: 0,
+      lastAction: '',
+      daily: {
+        day: '2027-01-05',
+        bondEarned: 0,
+        actionCounts: {},
+        rewardKeys: {}
+      },
+      rewardLedger: {}
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

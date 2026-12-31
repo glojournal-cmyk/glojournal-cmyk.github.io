@@ -1,0 +1,6 @@
+start closed
+{"engine":"chromium","scenario":"closed","results":["returned","page closed"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start lost
+{"engine":"chromium","scenario":"lost","results":["returned","page closed"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}
+start unknown
+{"engine":"chromium","scenario":"unknown","results":["returned","Reward decision unknown"],"retry":"returned","after":[10008,["test-a","test-b"],2,[["practice_first_correct",4],["practice_first_correct",4]]],"ledger":[["attempt:test-a",1,null],["attempt:test-b",2,null],["attempt:test-b",2,true]],"wallet":{"masteryPoints":37,"mpLedger":{"earned":{"amount":37}},"petLevels":{"owl":2},"unlockedSecrets":{"owl":true}}}

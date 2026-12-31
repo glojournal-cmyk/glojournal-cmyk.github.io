@@ -1,0 +1,18 @@
+cold & warm exact retry OK
+mixed blocked then resumed
+interrupted blocked then resumed
+peer Daily rehydrated once
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.press: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-question-id]').first().getByRole('button', { name: 'Check answer', exact: true })
+
+    at submit (acceptance/core-check.mjs:69:28)
+    at async file://acceptance/core-check.mjs:97:2 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
