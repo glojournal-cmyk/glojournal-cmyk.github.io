@@ -230,48 +230,68 @@ test('linked progress restore is atomic when one secondary save fails',async()=>
  const j=source.indexOf('\nfunction patchedResetAll()',i);
  assert.ok(i>=0&&j>i);
  const originalDraft='{"keep":"original"}',originalAssessment='{"passedPapers":["latin"]}';
- const storage=new StorageMock({
+ let blockAssessment=true,coreImports=0,quotaHits=0;
+ class LinkedStorage extends StorageMock{
+  setItem(key,value){
+   if(blockAssessment&&key==='lux-assessment-v1'){
+    quotaHits++;
+    throw Object.assign(new Error('The quota has been exceeded'),{name:'QuotaExceededError'});
+   }
+   super.setItem(key,value);
+  }
+ }
+ const main='lux-scholar-garden-v1',undo='lux-restore-undo-v1';
+ const storage=new LinkedStorage({
+  [main]:JSON.stringify({version:10,state:state(1)}),
   'lux-practice-drafts-v1':originalDraft,
   'lux-assessment-v1':originalAssessment
  });
- const native=storage.setItem.bind(storage);
- let blockAssessment=true,coreImports=0;
- storage.setItem=(key,value)=>{
-  if(blockAssessment&&key==='lux-assessment-v1')
-   throw Object.assign(new Error('The quota has been exceeded'),{name:'QuotaExceededError'});
-  return native(key,value);
- };
- const ctx=vm.createContext({localStorage:storage,window:{dispatchEvent:()=>{}},
-  originalImportProgress:()=>{coreImports++;return {ok:true}},
-  store:{getState:()=>state(2)},
-  PET_REWARD_KEY:'lux-pet-companion-test',CustomEvent:class{},Date,JSON});
+ const old=storage.getItem(main);
+ let current={...state(1),hydrateDay(){}};
+ const ctx=vm.createContext({Storage:LinkedStorage,localStorage:storage,TextEncoder,TextDecoder,DOMException,
+  crypto:require('node:crypto').webcrypto,navigator:{locks:{request:async(key,options,fn)=>fn({name:key})}},
+  window:{dispatchEvent:()=>{}},withRestoreReceiptLock:fn=>fn(),readProtectedFirstAnswers:async()=>[],
+  stageRestoreReceipts:()=>[],prepareRestoreState:s=>s,
+  store:{getState:()=>current,setState:s=>{coreImports++;current={...current,...s}},
+   persist:{hasHydrated:()=>true,getOptions:()=>({partialize:s=>s,version:10})}},
+  PET_REWARD_KEY:'lux-pet-companion-v1',CustomEvent:class{},Date,JSON});
  Object.assign(ctx,await import('../assets/daily-v3-recovery-backup-20261206.js'),
   await import('../assets/recovery-first-answer-backup-20261206.js'));
- // The lazy vault import is injected in this isolated VM. Verify the actual
- // async importer waits for the durable read-back before reporting success.
- let finishDurable;
- ctx.recoverProgressStorage=()=>new Promise(resolve=>{finishDurable=resolve;});
- const code=source.slice(i,j).replace(/const \{recoverProgressStorage\} = await import\("\.\/backup-vault-20261011\.js\?runtime=[a-f0-9]{16}"\);/,'const recoverProgressStorage = globalThis.recoverProgressStorage;');
+ // Run the real browser codec and importer; substitute only the asynchronous
+ // vault transport. Publication must now follow, never precede, verification.
+ vm.runInContext(file('assets/primary-progress-compact-20261226.js'),ctx,{timeout:4000});
+ await ctx.__luxPrimaryProgressCodec.ready;
+ ctx.stageRestoreImage=async()=>{};
+ const code=source.slice(i,j).replace(/const \{stageRestoreImage\}=await import\("\.\/backup-vault-20261011\.js\?runtime=[a-f0-9]{16}"\);/,'const stageRestoreImage=globalThis.stageRestoreImage;');
  vm.runInContext(code+'\nthis.importTest=patchedImportProgress',ctx,{timeout:4000});
  const backup=JSON.stringify({
   app:'lux-scholar-garden',version:10,state:state(2),
   practiceDrafts:{newDraft:true},assessmentProgress:{newResult:true}
  });
  const failed=await ctx.importTest(backup);
- assert.equal(failed.ok,false);assert.equal(coreImports,0,'main progress unchanged');
+ assert.equal(failed.ok,false);assert.equal(quotaHits,1,failed.error);
+ assert.equal(coreImports,0,'main progress unchanged');
+ assert.equal(storage.getItem(main),old);assert.equal(storage.getItem(undo),null);
  assert.equal(storage.getItem('lux-practice-drafts-v1'),originalDraft);
  assert.equal(storage.getItem('lux-assessment-v1'),originalAssessment);
  blockAssessment=false;
- let responded=false;
+ let responded=false,finishDurable,entered;
+ const waiting=new Promise(resolve=>{entered=resolve});
+ ctx.stageRestoreImage=()=>new Promise(resolve=>{finishDurable=resolve;entered()});
  const pending=ctx.importTest(backup).then(result=>{responded=true;return result;});
- assert.equal(coreImports,1);assert.equal(responded,false,'never report success prior to verified vault save');
+ await waiting;
+ assert.equal(coreImports,0);assert.equal(responded,false,'never report success prior to verified vault save');
  await Promise.resolve();assert.equal(responded,false);
- storage.setItem('lux-scholar-garden-v1',JSON.stringify({state:state(2)}));
- finishDurable(true);const passed=await pending;
- assert.equal(passed.ok,true);assert.equal(coreImports,1);
+ assert.equal(storage.getItem(main),old);assert.equal(storage.getItem('lux-practice-drafts-v1'),originalDraft);
+ assert.equal(storage.getItem('lux-assessment-v1'),originalAssessment);
+ finishDurable();const passed=await pending;
+ assert.equal(passed.ok,true,passed.error);assert.equal(coreImports,1);
+ assert.equal(JSON.parse(storage.getItem(main)).state.daily[1].progress,30);
  assert.equal(JSON.parse(storage.getItem('lux-practice-drafts-v1')).newDraft,true);
  assert.equal(JSON.parse(storage.getItem('lux-assessment-v1')).newResult,true);
- ctx.recoverProgressStorage=async()=>false;
+ const prior=Object.fromEntries(storage.items);
+ ctx.stageRestoreImage=async()=>{throw Error('vault failure')};
  const unsaved=await ctx.importTest(backup);
- assert.equal(unsaved.ok,false);assert.match(unsaved.error,/Do NOT reload/);
+ assert.equal(unsaved.ok,false);assert.match(unsaved.error,/Restore stopped.*Keep the backup.*vault failure/);
+ assert.equal(coreImports,1);assert.deepEqual(Object.fromEntries(storage.items),prior);
 });

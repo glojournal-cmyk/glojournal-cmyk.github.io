@@ -132,6 +132,18 @@ for(const engine of [chromium,webkit]){
    else assert.deepEqual(seen,old);
    await q.context().close();
   }
+  // Open another document before commit. Once an import is published, a
+  // stale page must not be allowed to write its old wallet over that import.
+  const staleTab=await create()
+  const peer=await staleTab.context().newPage()
+  await prepare(peer)
+  assert.ok((await attempt(staleTab,0,'none')).ok)
+  const denied=await peer.evaluate(({PET,KEY,old})=>[PET,KEY].map(k=>{
+   try{localStorage.setItem(k,old[k]);return false}catch{return true}
+  }),{PET,KEY,old})
+  assert.deepEqual(denied,[true,true])
+  assert.deepEqual(await view(staleTab),fresh)
+  await staleTab.context().close()
   const before=await create();
   const reimport=await before.evaluate(async first=>{
    const j=await import('/assets/durable-study-evidence-20261018.js?runtime='+__luxPrimaryProgressCodec.release)

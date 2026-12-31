@@ -17,6 +17,7 @@ on:
     branches: [qa/a147-p0-storage-20261231, main]
     paths:
       - 'assets/standalone-progress-import-20261023.js'
+      - 'tests/restore-atomic-20261231.mjs'
       - 'assets/backup-download-reliable-20261023.js'
       - 'assets/daily-progress-save.js'
       - 'tests/backup-download-permission-20261023.test.mjs'
