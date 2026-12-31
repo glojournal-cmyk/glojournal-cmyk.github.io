@@ -1,11 +1,11 @@
 import {curriculumTopics,curriculumHref} from './daily-curriculum-20261004.js';
 import {coveredTopic,masteryStage} from './mastery-v2-20261018.js';
-import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a145202612310001';
+import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a147202612310001';
 import {datedAssignmentEvidence} from './daily-dated-assignment-evidence-20261103.js';
 import {latinDailyUncreditedConcepts} from './latin-daily-capacity-20261107.js';
 import {canAssignVerifiedYear8Mastery,canAssignVerifiedYear8Standard} from './year8-mastery-source-capacity-20261103.js';
-import {preflightYear8Task} from './question-supply-preflight-20261111.js?runtime=a145202612310001';
-import {V3_ACADEMIC_WHITELIST} from './academic-registry.js?runtime=a145202612310001';
+import {preflightYear8Task,year8CorrectQuestionIds} from './question-supply-preflight-20261111.js?runtime=a147202612310001';
+import {V3_ACADEMIC_WHITELIST,year8SupplyGroups} from './academic-registry.js?runtime=a147202612310001';
 
 const savedDatedMode=t=>{try{return new URL(t?.href,'https://scholar.invalid').searchParams.get('mode')}catch{return null}};
 
@@ -160,8 +160,14 @@ export function buildYear8DailyV2(state,getCatalog,learning={},reservations=null
   }
   const today=state.today, previous=new Map((state.daily||[]).filter(t=>t.planDate===today).map(t=>[t.id,t]));
   // Read-only learner preflight: count distinct UNcredited Year 8 source concepts.
-  const supply=(topicId,count,taskId)=>preflightYear8Task(topicId,state,count,
-    {taskId,day:today,countReservations:!!taskId});
+  // Lifetime: this single synchronous build. Reservations still vary by task.
+  const correctBySubject=new Map();
+  const supply=(topicId,count,taskId)=>{
+    const subject=year8SupplyGroups[String(topicId||'')]?.[0];
+    if(subject&&!correctBySubject.has(subject))correctBySubject.set(subject,year8CorrectQuestionIds(state,subject));
+    return preflightYear8Task(topicId,state,count,
+      {taskId,day:today,countReservations:!!taskId,correctIds:correctBySubject.get(subject)});
+  };
   // Pick a different certified source before issuing a new card when a
   // still-open dated Recovery depends on this topic. Saved topics stay pinned.
   const freeOfRecovery=topicId=>!reservations?.topics?.has(topicId);

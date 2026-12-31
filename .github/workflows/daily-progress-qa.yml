@@ -1,7 +1,7 @@
 name: Daily tasks and progress reliability
 on:
   push:
-    branches: [qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/index-BLVOhKhN.js'
       - 'assets/progress-preflight-20261007.js'

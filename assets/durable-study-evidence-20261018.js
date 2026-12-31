@@ -1,9 +1,9 @@
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a145202612310001';
+import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a147202612310001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a145202612310001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a147202612310001')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
@@ -279,7 +279,7 @@ export async function hasDatedAnswerTrace(date){
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
- const url=new URL('./first-answer-worker-20261212.js?runtime=a145202612310001',import.meta.url);
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a147202612310001',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
  mathsTrace("Worker start",{operation,saveOp});
@@ -447,7 +447,7 @@ export function mergeMarkedEvidence(current,archived){
 // Keep the exact first choice through one reconnect. An earlier transaction
 // may have committed during suspension, so every retry reads before inserting.
 
-async function insertFirstAnswer(entry){
+async function insertFirstAnswer(entry,onStall){
  if(sharedVault.preferWorkerWrites){
    mathsTrace("Insert prefers worker");
    try{return await workerRequest('insert',entry)}
@@ -490,6 +490,13 @@ async function insertFirstAnswer(entry){
      // reject or remain unresolved; awaiting it here would block worker fallback.
      if(db){if(sharedVault.opening===connection)sharedVault.opening=null;db.close()}
      if(attempt===1)throw error;
+     // A second writer to the same blocked database can hold the receipt
+     // lock for another 18s. Only the locked, journal-first path may
+     // reconcile an uncertain commit before starting that worker.
+     if(tx && onStall && error?.message==="IndexedDB answer journal timeout"){
+       const saved=await onStall(error);
+       if(saved)return saved;
+     }
      if(typeof window!=='undefined'&&typeof Worker==='function'){
        try{
          const first=await workerRequest('insert',entry);
@@ -581,16 +588,21 @@ async function saveProtectedFirstAnswer(entry,saveViaJournal,saveOp=null,journal
      if(!canonical||canonical.attemptId!==attemptId)throw Error("Invalid protected receipt");
      if(journalFirst){
        if(!EXTEND_PROTECTED_FALLBACK)return saveViaJournal();
-       try{return await saveViaJournal()}catch(error){
+       const reconcile=async(error,allowWorker=false)=>{
          // A timed-out insert may already have committed. Re-read before using local.
          const committed=await readExactFirstAnswer(attemptId,saveOp);
          const held=strictFirstAnswerFallback(attemptId);
          if(committed||held)return combineProtectedFirstAnswers([committed,held].filter(Boolean))[0];
-         if(!fallbackSave(canonical))throw error;
+         if(!fallbackSave(canonical)){
+           if(allowWorker)return null;
+           throw error;
+         }
          const back=strictFirstAnswerFallback(attemptId);
          if(!back||!sameEvidence(back,canonical))throw Error('Protected receipt not verified');
          return back;
-       }
+       };
+       try{return await saveViaJournal(error=>reconcile(error,true))}
+       catch(error){return reconcile(error)}
      }
      if(fallbackSave(canonical)){
        const verified=strictFirstAnswerFallback(attemptId);
@@ -726,7 +738,7 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
  const entry={...answer,attemptId,id:attemptId};
  if(entry.adultGrade)throw Error('Adult grades require a separate authorised decision.');
  if(entry.reviewStatus!=null)combineProtectedFirstAnswers([entry]);
- return saveProtectedFirstAnswer(entry,()=>insertFirstAnswer(entry),null,!workbookFirstAnswer(entry)||entry.reviewStatus!=null);
+ return saveProtectedFirstAnswer(entry,onStall=>insertFirstAnswer(entry,onStall),null,!workbookFirstAnswer(entry)||entry.reviewStatus!=null);
 }
 
 
@@ -741,7 +753,7 @@ export async function saveFirstMathsRecoveryAnswer(answer){
   !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,slot].join(':')))
   throw Error('Invalid Maths Recovery answer.');
  const row={...answer,id:answer.attemptId};
- return saveProtectedFirstAnswer(row,()=>insertFirstAnswer(row),null,true);
+ return saveProtectedFirstAnswer(row,onStall=>insertFirstAnswer(row,onStall),null,true);
 }
 
 
@@ -756,7 +768,7 @@ export async function saveFirstApprovedDailySlot(answer){
    answer.formal!==true||answer.repair!==false||answer.assisted!==false||
    answer.hintUsed!==false||answer.scaffolded!==false)throw Error('Invalid Daily slot answer');
  const row={...entry,id:entry.attemptId};
- return saveProtectedFirstAnswer(row,()=>insertFirstAnswer(row),null,!workbookFirstAnswer(row));
+ return saveProtectedFirstAnswer(row,onStall=>insertFirstAnswer(row,onStall),null,!workbookFirstAnswer(row));
 }
 // The ordinary fixed-slot player must not interpret a failed IndexedDB
 // read as an empty journal. Restrict the read to its own namespace so an

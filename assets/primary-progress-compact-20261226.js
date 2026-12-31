@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a145202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a147202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -120,7 +120,7 @@
     if(!manifest?.ids.length)return pack(value);
     const source=parsed||JSON.parse(value),full=source?.state?.formalAttemptLog;
     if(!Array.isArray(full))return historyError();
-    const index=new Map(manifest.ids.map((id,i)=>[id,i])),positions=new Array(index.size),working=[];
+    const index=manifest.index??=new Map(manifest.ids.map((id,i)=>[id,i])),positions=new Array(index.size),working=[];
     for(let i=0;i<full.length;i++){
       const row=full[i],j=index.get(row?.attemptId);
       if(j===undefined){working.push(row);continue}
@@ -230,7 +230,7 @@
     return verified;
   }
   function eligible(value){
-    const full=JSON.parse(value||"null")?.state?.formalAttemptLog;
+    const full=parsePrior(value||"null")?.state?.formalAttemptLog;
     if(!Array.isArray(full)||!full.length)return null;
     const now=Date.now(),counts=new Map(),existing=archive?.rows||new Map();
     for(const row of full)if(row?.attemptId)counts.set(row.attemptId,(counts.get(row.attemptId)||0)+1);

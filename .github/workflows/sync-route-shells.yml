@@ -1,7 +1,7 @@
 name: Synchronize production route shells
 on:
   push:
-    branches: [main, qa/a145-vocab-physics-20261231, qa/a141-ci-final-20261230]
+    branches: [main, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, qa/a141-ci-final-20261230]
     paths:
       - 'index.html'
       - '404.html'

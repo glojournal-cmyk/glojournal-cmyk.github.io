@@ -1,9 +1,9 @@
-import {savePlan,projectCompletion} from '../recovery-core.js?runtime=a145202612310001';
+import {savePlan,projectCompletion} from '../recovery-core.js?runtime=a147202612310001';
 import * as recoveryClock from '../recovery-policy.js';
 // Recovery of the released Higher Maths rotation only. No held V3.1
 // source questions, grade changes, fresh Daily credits or reward awards.
-import {assignment,releaseForDay,schoolDay,rotationStart} from './higher-daily-20261125.js?runtime=a145202612310001';
-import {evaluateV3MathsRecovery,incorrectMathsFirstAnswers} from '../daily-v3-recovery-evidence-candidate.js?runtime=a145202612310001';
+import {assignment,releaseForDay,schoolDay,rotationStart} from './higher-daily-20261125.js?runtime=a147202612310001';
+import {evaluateV3MathsRecovery,incorrectMathsFirstAnswers} from '../daily-v3-recovery-evidence-candidate.js?runtime=a147202612310001';
 export const MATHS_RECOVERY_KEY='lux-v3-maths-recovery-plans-v1';
 const fail=reason=>({eligible:false,reason,complete:false});
 const dateAt=(day,n)=>new Date(Date.parse(day+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);

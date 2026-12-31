@@ -3,6 +3,21 @@ import {clampPetLevel} from '../pet/pet-evolution-config-20261012.js?ux=20261013
 // Keep daily rows compact and explicit; counting rules remain unchanged.
 const glyphs={book:'M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4z M20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z',water:'M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12z',play:'M8 5l11 7-11 7z',trophy:'M8 3h8v6a4 4 0 0 1-8 0z M8 5H4v3a4 4 0 0 0 4 4 M16 5h4v3a4 4 0 0 1-4 4 M12 13v7 M8 21h8',review:'M4 11a8 8 0 1 1 2 7 M4 4v7h7',exercise:'M3 8v8 M6 6v12 M18 6v12 M21 8v8 M6 12h12'};
 function kindFor(a){const text=(a.textContent+' '+a.getAttribute('href')).toLowerCase();if(/water|plants|tend-garden/.test(text))return['water','water'];if(/play|quick game/.test(text))return['play','play'];if(/exercise|pe-circuit/.test(text))return['play','exercise'];if(/mistake|due review/.test(text))return['mastery','review'];if(/mastery/.test(text))return['mastery','trophy'];const subject=['french','latin','biology','chemistry','english','physics'].find(x=>text.includes(x));return[subject||'latin','book'];}
+// Cache only the display projection. Read the current bytes and assessment
+// credits on every refresh, including changes from another tab.
+let lastRaw, projection;
+function presentationState(J){
+ if(!J.withReviewCredits)return J.garden();
+ try{
+  const raw=localStorage.getItem('lux-scholar-garden-v1');
+  if(!projection||raw!==lastRaw){
+   const saved=JSON.parse(raw||'{}'),state=saved.state||saved;
+   projection={today:state.today,daily:state.daily};
+   lastRaw=raw;
+  }
+  return J.withReviewCredits(projection);
+ }catch{return J.garden()}
+}
 function hearthShift(day, n) {
  const [y, m, d] = day.split("-").map(Number);
  const date = new Date(y, m - 1, d + n);
@@ -49,16 +64,16 @@ function syncKept(today, todayKept) {
 function paintHearth(details) {
  const J = globalThis.LuxJourney;
  if (!J || !details) return;
- const state = J.garden();
+ const state = presentationState(J);
  const today = J.day();
  if (!state || state.today !== today) return;
  const rows = (state.daily || []).filter(task => J.safeHref(task.href));
  if (!rows.length) return;
- const finished = rows.filter(task => Number(task.progress) >= Number(task.target));
+ const finished = rows.filter(task => J.done(task));
  const todayKept = finished.length === rows.length;
  const days = syncKept(today, todayKept);
  const streak = hearthStreak(days, today, todayKept);
- const next = rows.find(task => Number(task.progress) < Number(task.target));
+ const next = rows.find(task => !J.done(task));
  const line = hearthLine(streak, todayKept, rows.length - finished.length);
  const seal = weekLine(weekCount(days, today));
  const signature = JSON.stringify({ streak, todayKept, line, seal, href: next?.href || "" });
@@ -103,12 +118,12 @@ function paintHearth(details) {
 function currentDay() {
  const J = globalThis.LuxJourney;
  if (!J) return null;
- const state = J.garden();
+ const state = presentationState(J);
  const today = J.day();
  if (!state || state.today !== today) return null;
  const rows = (state.daily || []).filter(task => J.safeHref(task.href));
  if (!rows.length) return null;
- const finished = rows.filter(task => Number(task.progress) >= Number(task.target)).length;
+ const finished = rows.filter(task => J.done(task)).length;
  return { today, todayKept: finished === rows.length, remaining: rows.length - finished };
 }
 function petArt() {
