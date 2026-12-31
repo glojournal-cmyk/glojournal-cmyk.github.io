@@ -4,7 +4,7 @@ const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',
 // Only the caller's trusted approved topic may supply questions.
 import {summariseQuestionAttempts} from './approved-repetition-20261206.js?runtime=a143202612310001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
-import {validPhysicsResponse} from './physics-stage9c.js';
+import {validPhysicsResponse} from './physics-stage9c.js?runtime=a143202612310001';
 const valid=x=>typeof x==='string'&&x.length>0;
 const base=x=>String(x||'').split('@')[0];
 const scope=(a,b)=>a.subject===b.subject&&Number(a.year)===Number(b.year)&&a.topicId===b.topicId;

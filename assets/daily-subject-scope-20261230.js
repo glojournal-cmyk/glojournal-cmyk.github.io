@@ -1,5 +1,5 @@
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a143202612310001';
-import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js';
+import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a143202612310001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
 import {buildApprovedDailySlots,scoreApprovedDailySlots,validateApprovedDailySlots} from './daily-approved-slot-evidence-20261206.js?runtime=a143202612310001';
 import {RELEASED_SCIENCE_STANDARD_B} from './science-standard-b-release-20261206.js';

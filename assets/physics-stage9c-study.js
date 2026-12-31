@@ -1,5 +1,5 @@
 import {loadPhysicsMaterial, physicsContext, physicsDiagram, physicsFigureContext, physicsDailyQuestion,
-  physicsNumberMatches, markPhysicsWorkbook} from './physics-stage9c.js';
+  numberKeyboard, numericHint, toggleNumberKeyboard, physicsNumberMatches, markPhysicsWorkbook} from './physics-stage9c.js?runtime=a143202612310001';
 
 const query = new URLSearchParams(location.search);
 const active = ['workbook', 'mock'].includes(query.get('view')) ? query.get('view') : 'notes';
@@ -247,10 +247,21 @@ function showQuestions(questions) {
   if (daily) {
     const values = response.fields ||= Array(daily.physicsFields.length).fill('');
     daily.physicsFields.forEach((field, index) => {
-      const input = element('input', null, {value: values[index], maxLength: 1000});
-      input.oninput = () => { values[index] = input.value; persist(); };
-      form.append(label(field.label, input));
+      const input = element('input', null, {value: values[index], maxLength: 1000, inputMode:numberKeyboard(field)});
+      if(input.inputMode==='decimal')input.dataset.plainNumber='yes';
+      const hint=element('small',null,{id:'field-format-'+index});
+      hint.setAttribute('aria-live','polite');
+      input.setAttribute('aria-describedby',hint.id);
+      input.oninput = () => {
+        if(!field.accept)hint.textContent=numericHint(input.value);
+        values[index] = input.value; persist();
+      };
+      form.append(label(field.label, input),hint);
     });
+    if(daily.physicsFields.some(field=>numberKeyboard(field)==='decimal')){
+      const keyboard=button('Use full keyboard for symbols',event=>toggleNumberKeyboard(event.currentTarget));
+      keyboard.setAttribute('aria-pressed','false');form.append(keyboard);
+    }
     form.append(element('p', 'Show calculations in the working fields and include units where needed.'));
   } else {
     const answer = element('textarea', null, {value: response.answer || '', readOnly: locked, maxLength: 16000});

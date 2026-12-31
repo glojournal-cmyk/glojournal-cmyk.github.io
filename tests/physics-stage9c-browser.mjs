@@ -342,7 +342,7 @@ async function recoveryTest(page, date, today) {
 }
 
 async function rollbackTest(context,page,original) {
-  await context.route('**/assets/physics-stage9c.js',async route=>{
+  await context.route(url=>url.pathname==='/assets/physics-stage9c.js',async route=>{
     const response=await route.fetch();
     const body=(await response.text()).replace('PHYSICS_WORKBOOK_ISSUANCE = true','PHYSICS_WORKBOOK_ISSUANCE = false');
     await route.fulfill({response,body});

@@ -1,10 +1,11 @@
+import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
 import {guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js';
 import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a143202612310001';
 import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a143202612310001';
 import {downloadRecoveryReview} from './recovery-review-receipt.js';
 import {supportsRecovery,isolatedRecoveryBank,originalReceiptRecoveryIds} from './academic-registry.js?runtime=a143202612310001';
 import {publishRecovery} from './recovery-core.js?runtime=a143202612310001';
-import {physicsAnswerFields,physicsFormValue,validPhysicsResponse} from './physics-stage9c.js';
+import {physicsAnswerFields,physicsFormValue,validPhysicsResponse} from './physics-stage9c.js?runtime=a143202612310001';
 import {questionDiagram} from './daily-question-diagram.js';
 import {extras} from './recovery-policy.js';
 import {recoveryHomeHref} from './recovery-home-route-20261230.js';
@@ -109,20 +110,8 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const session=bank?(vocab?vocabRecoverySession({...input,subject,search,pool:bank}):pinnedV3RecoverySession({...input,subject,search,questions:bank})):null;
  const q=session?.eligible?(vocab?session.question:session.items[0]):null;
  const home=h('a',{href:recoveryHomeHref(date),className:'recovery-return',children:'Return to Recovery'});
- const card=children=>hs('section',{className:'pinned-recovery-readable',children:[h('style',{children:`
-.pinned-recovery-readable{box-sizing:border-box;width:100%;max-width:46rem;margin:0 auto;padding:clamp(.85rem,3vw,1.6rem);border-radius:.85rem;background:#faf6ed;color:#142238;line-height:1.55;overflow-wrap:anywhere}
-.pinned-recovery-readable>*+*,.pinned-recovery-readable [data-slot-id]>*+*{margin-block-start:.75rem}
-.pinned-recovery-readable :is(h1,h2,h3,p,label){color:inherit;text-shadow:none}
-.pinned-recovery-readable [role="alert"]{color:#8b2020}
-.pinned-recovery-readable form{display:grid;justify-items:start;gap:.65rem}
-.pinned-recovery-readable textarea{width:100%;min-height:6rem;background:#fff;color:#142238;caret-color:#142238;font-size:1rem;border:1px solid #627681}
-.pinned-recovery-readable :is(button,a){min-height:44px;padding:.55rem .8rem;background:#e9c483;color:#142238;text-shadow:none;border:1px solid #8d7147;border-radius:.5rem;touch-action:manipulation}
-.pinned-recovery-readable a{display:inline-flex;align-items:center;text-decoration:underline}
-.pinned-recovery-readable .recovery-return{position:relative;background:#214961;color:#fff;border-color:#214961}
-.pinned-recovery-readable :focus-visible{outline:3px solid #286481;outline-offset:2px}
-.pinned-recovery-readable button:disabled{opacity:.75}
-`}),...children]});
- const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),h('p',{children:'Original missed date: '+date}),
+ const card=children=>fixedSurface(jsx,'pinned-recovery-readable',children);
+ const header=hs('div',{children:[h('h1',{className:'text-xl font-semibold',children:'Daily V3 Recovery'}),(feedback?.topic??topicLine(q))?h('p',{children:feedback?.topic??topicLine(q)}):null,h('p',{children:'Original missed date: '+date}),
   links.eligible?h('p',{children:(vocab&&links.older!==undefined?'Year 7–8: '+links.older+'/20 · Year 9: '+links.newer+'/10':'Correct credit '+links.progress+'/'+(vocab?30:links.target||10))+(extras(date)?' · Extra practice '+links.extraSubmitted+'/5':'')}):null]});
  const reviewNotice=pendingReviews.length?h('p',{role:'status',children:pendingReviews.length+' answer(s) saved for review. Marks are pending.'}):null;
  const reviewExport=pendingReviews.length?h('button',{type:'button',onClick:()=>downloadRecoveryReview(pendingReviews),children:'Download answers for adult review'}):null;
@@ -142,7 +131,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
    if(!result.saved){setError(result.reason);return}
    guard.confirmed(value);
    if(result.receipt)setPendingReviews(rows=>rows.some(r=>r.attemptId===result.receipt.attemptId)?rows:[...rows,result.receipt]);
-   const next={...result,prompt:q.prompt,graded:!!q.answer?.reviewRule||!!q.physicsFields};
+   const next={...result,topic:topicLine(q),prompt:q.prompt,graded:!!q.answer?.reviewRule||!!q.physicsFields};
    continuation.current=next;
    setFeedback(next);
   }catch{if(mounted.current)setError('The answer could not be verified. Retry or reopen to restore saved work.')}
@@ -157,7 +146,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  if(feedback)return card([header,reviewExport,h('h2',{children:feedback.prompt}),
   h('p',{role:'status',children:feedback.reason==='pending-review'?'Answer saved for review. You can continue.':feedback.reason==='marked'?(feedback.correct?'Well done!':'Not quite.'):'Your first answer was already saved. It has not been replaced.'}),
   feedback.graded&&feedback.feedback?h('p',{children:'Marks: '+feedback.feedback.score+' / '+feedback.feedback.total}):null,
-  feedback.feedback?.model?h('p',{children:'Correct answer: '+feedback.feedback.model}):null,
+  feedback.feedback?.model?scheme(jsx,'Correct answer',feedback.feedback.model):null,
   feedback.complete?h('p',{children:'Recovery completed · credited to '+date}):null,
   h('button',{type:'button',className:'btn-primary',style:{touchAction:'manipulation'},onClick:continueReview,children:feedback.complete?'View result':'Continue'}),home]);
  if(historical?.v3RecoveryCompleted===true)return card([header,h('p',{role:'status',children:'Recovery completed · credited to '+date}),

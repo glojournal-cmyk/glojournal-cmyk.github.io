@@ -77,7 +77,7 @@ export function physicsDailyQuestion(question, bank) {
   const text = [...context.map(item => 'Context from ' + item.reference + '\n' + item.prompt), shared].filter(Boolean).join('\n\n');
   return {
     id: question.id, conceptId: question.id, subject: 'physics', year: 9,
-    topicId: rule.topicId, prompt: question.prompt, status: 'enabled', formal: true, format: 'typed_short',
+    topicId: rule.topicId, workbookTopic: question.topic, workbookRef: 'Workbook '+question.source_question, prompt: question.prompt, status: 'enabled', formal: true, format: 'typed_short',
     stimulus: {text, marks: question.marks, ...(images.length ? {image: physicsDiagram(images[0]), imageAlt: 'Workbook figure for ' + question.source_question} : {})},
     answer: {modelAnswer: question.mark_scheme},
     physicsFields: rule.groups.flat()
@@ -187,14 +187,39 @@ export function markPhysicsWorkbook(q, answer) {
   return {ok: score === groups.length, score, total: groups.length, pointResults, model: q.answer.modelAnswer};
 }
 
+// Keep text semantics: the marker accepts units, powers and scientific notation.
+// This cue is format-only. It never compares an entry against the answer key.
+export const numberKeyboard=field=>!field.accept&&!field.unit?'decimal':'text';
+export function numericHint(value){
+ return value.trim()&&!quantity.test(tidy(value))?'Check the number format. You can use a decimal or scientific notation.':'';
+}
+export function toggleNumberKeyboard(button){
+ const full=button.getAttribute('aria-pressed')!=='true';
+ button.setAttribute('aria-pressed',String(full));
+ button.textContent=full?'Use decimal keyboard':'Use full keyboard for symbols';
+ for(const field of button.form.querySelectorAll('[data-plain-number]'))field.inputMode=full?'text':'decimal';
+}
 export function physicsAnswerFields({jsx, q, disabled}) {
-  const {jsx: h, jsxs: hs} = jsx;
-  return q.physicsFields.map((field, index) => hs('label', {className: 'block py-1', children: [
-    h('span', {className: 'block', children: field.label}),
-    h('input', {type: 'text', 'data-physics-field': index, maxLength: 1000, disabled,
-      autoComplete: 'off', className: 'w-full rounded-lg border p-2 text-base',
-      style: {minHeight: 44, background: '#fffdf6', color: '#17283b', WebkitTextFillColor: '#17283b'}})
-  ]}, field.label));
+ const {jsx:h,jsxs:hs}=jsx;
+ const fields=q.physicsFields.map((field,index)=>{
+  const numeric=!field.accept;
+  const cue='physics-cue-'+index;
+  return hs('label',{className:'sg-field',children:[
+   h('span',{children:field.label}),
+   h('input',{type:'text',inputMode:numberKeyboard(field),'data-physics-field':index,
+    'data-plain-number':numberKeyboard(field)==='decimal'?'yes':undefined,maxLength:1000,disabled,
+    autoComplete:'off',autoCapitalize:'none',spellCheck:false,'aria-label':field.label,
+    ...(numeric?{'aria-describedby':cue,onInput:e=>{
+     const hint=e.currentTarget.nextElementSibling;
+     if(hint)hint.textContent=numericHint(e.currentTarget.value);
+    }}:{})}),
+   numeric?h('small',{id:cue,'aria-live':'polite'}):null
+  ]},field.label+'-'+index);
+ });
+ if(q.physicsFields.some(field=>numberKeyboard(field)==='decimal')){
+  fields.push(h('button',{type:'button',className:'sg-keyboard',disabled,'aria-pressed':'false',onClick:e=>toggleNumberKeyboard(e.currentTarget),children:'Use full keyboard for symbols'},'keyboard'));
+ }
+ return fields;
 }
 export function physicsFormValue(form) {
   return JSON.stringify([...form.querySelectorAll('[data-physics-field]')].map(field => field.value));

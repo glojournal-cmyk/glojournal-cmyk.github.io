@@ -15,7 +15,7 @@ import {dailyURL, releasedMathsTask, includeEarnedMaths} from './math-study/high
 import {selectMathsV31Daily} from './math-study/daily-v31-selector.js';
 import {mathsOriginalGradeDemandDecision} from './math-study/math-v311-grade-demand-gate.js';
 import {issueMixedDailyTask,mixedDailyEvidence,mixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a143202612310001';
-import {PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js';
+import {PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a143202612310001';
 import {dailyVocabTotal,languageVocabularyTask} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a143202612310001';
 import {usesLanguageVocabulary} from './daily-eligibility-20261230.js';
 // Academic QA manifests start EMPTY. Absence of verification blocks supply;
