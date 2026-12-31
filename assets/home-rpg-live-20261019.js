@@ -1,15 +1,15 @@
 import { datesFor, inWindow, london } from './recovery-policy.js';
 import { scholarMetrics } from './scholar-metrics-20261022.js';
-import { dailyHistoryRecord, dailyHistorySummary, dailyHistoryTaskComplete } from './daily-history-display-20261030.js?runtime=a158202612310001';
+import { dailyHistoryRecord, dailyHistorySummary, dailyHistoryTaskComplete } from './daily-history-display-20261030.js?runtime=a159202612310001';
 import { recoveryHomeDate } from './recovery-home-route-20261230.js';
 /* Lux et Labor RPG Home — presentation layer only.
  * Integrates the original App state, never awards credit or edits a daily record.
  * The native Recovery module remains authoritative for dated recovery.
  */
-import './practice-drafts-20261004.js?runtime=a158202612310001';
+import './practice-drafts-20261004.js?runtime=a159202612310001';
 import './home-journey-v2-logic-20261010.js?v=20261023-no-zero-flicker1';
 import './journey-navigation-20261004.js?v=20261024-latin-ipad-date2';
-import { A as wardrobeOutfits, C as store, Z as scholarLevelProgress, B as rewardScenes } from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a158202612310001';
+import { A as wardrobeOutfits, C as store, Z as scholarLevelProgress, B as rewardScenes } from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a159202612310001';
 import { selectedRewardScene } from './rpg-scene-selection-20261019.js?v=20261024-festival-scene-allowlist1';
 import { petArtUrl } from '/pet/pet-art-hd-20261009.js?v=20261019-baphomet1&ux=20261013-corrections2';
 import { getHomePersonality } from '/pet/home-personality-20261010.js?v=20261019-rpg-greeting1';
@@ -20,7 +20,7 @@ if (!window.__luxRpgLiveHome) {
     const css = document.createElement('link');
     css.id = 'lux-rpg-live-css';
     css.rel = 'stylesheet';
-    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1&runtime=a158202612310001';
+    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1&runtime=a159202612310001';
     document.head.append(css);
   }
   const root = document.createElement('div');
@@ -194,7 +194,7 @@ if (!window.__luxRpgLiveHome) {
     back.addEventListener('click',closeGardenModal);
     document.body.append(back);
   }
-  const loadRecovery = (retry=false) => import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a158202612310001' + (retry ? '&recoveryRetry=1' : ''));
+  const loadRecovery = (retry=false) => import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a159202612310001' + (retry ? '&recoveryRetry=1' : ''));
   function openNativeRecovery({date, taskId, retry=false}={}) {
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');

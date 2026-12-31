@@ -1,16 +1,16 @@
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
-import {usePeerMark,guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a158202612310001';
-import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a158202612310001';
-import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a158202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a158202612310001';
-import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js?runtime=a158202612310001';
+import {usePeerMark,guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a159202612310001';
+import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a159202612310001';
+import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a159202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a159202612310001';
+import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js?runtime=a159202612310001';
 import {questionDiagram} from './daily-question-diagram.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=a158202612310001';
-import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=a158202612310001';
-import {readScopedProtectedFirstAnswers,saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=a158202612310001';
-import {mixedDailyTask,resolveMixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a158202612310001';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=a159202612310001';
+import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=a159202612310001';
+import {readScopedProtectedFirstAnswers,saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=a159202612310001';
+import {mixedDailyTask,resolveMixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a159202612310001';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;

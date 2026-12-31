@@ -100,7 +100,7 @@ export async function protect(entry,local){
  const proposal=one(structuredClone(entry));await ensure();const generation=admitted()
  const ctx={generation,local,signal:lifecycle.signal,allowed:r=>!lifecycle.signal.aborted&&admitted()===generation&&r.attemptId===proposal.attemptId}
  let failure
- for(const delay of [0]){
+ for(const delay of [0,100,400]){
   if(delay)await new Promise(r=>setTimeout(r,delay))
   check(ctx.allowed(proposal),'retired')
   try{
