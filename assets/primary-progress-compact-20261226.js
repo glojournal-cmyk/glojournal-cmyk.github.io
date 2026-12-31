@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a162202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a163202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -363,7 +363,7 @@
   const UNDO="lux-restore-undo-v1",EPOCH="lux-restore-generation-v1",LOCK="lux-restore-transaction-v1";
   const removeNative=gate?.remove||Storage.prototype.removeItem;
   const get=k=>nativeGet.call(root.localStorage,k);
-  const participants=new Set([KEY,SAFETY,EPOCH,"lux-marked-answer-fallback-v1","lux-practice-drafts-v1","scholar-biology-cell-practice-v1",
+  const participants=new Set([KEY,SAFETY,EPOCH,"sg-v2-restore-awards","lux-marked-answer-fallback-v1","lux-practice-drafts-v1","scholar-biology-cell-practice-v1",
     "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1",
     "lux-pet-companion-v1","lux-french-separate-reassessment-v1",
     ...["pinned","practice","vocab","maths"].map(s=>"lux-v3-"+s+"-recovery-plans-v1")]);
@@ -401,7 +401,7 @@
     generation=get(EPOCH);cachedEncoded=cachedRaw=parsedRaw=parsedState=null;
   }
   async function commitRestore(value,links,stage,stillCurrent){
-    if(get(inflightKey)!==null||JSON.parse(read()||'null')?.state?.publisherRev||JSON.parse(value)?.state?.publisherRev)throw Error('Publisher archive reconciliation required before restore')
+    if(get(inflightKey)!==null||get('sg-v2-restore-awards')!==null||((JSON.parse(read()||'null')?.state?.publisherRev||JSON.parse(value)?.state?.publisherRev)&&!links.some(([k])=>k==='sg-v2-restore-awards')))throw Error('Publisher archive reconciliation required before restore')
     if(!compatible||rescue||!root.navigator?.locks?.request)throw Error("Safe restore requires Web Locks");
     return root.navigator.locks.request(LOCK,{ifAvailable:true},async lock=>{
       if(!lock||restoring)throw Error("Another restore is running");
@@ -534,7 +534,7 @@ async function ledger(id,proposal){
   tx.oncomplete=()=>{clearTimeout(timer);failure?reject(failure):resolve(output)}
   head.onsuccess=()=>{
    try{
-    requireEqual(a.result?.phase==='active'&&a.result.generation===gen&&m.result?.state==='idle'&&m.result.generation===gen&&api.admitted()===gen)
+    requireEqual(a.result?.phase==='active'&&a.result.generation===gen&&m.result?.state==='idle'&&m.result.generation===gen )
     output={head:head.result,award:prior.result}
     if(head.result)requireEqual(head.result.gen===gen)
     if(!proposal)return
@@ -659,6 +659,31 @@ async function publishAward(id,identity,store,compute){
  }).catch(e=>{projectionFailed=true;root.__luxUnsavedStudyChanges=true;root.dispatchEvent(new CustomEvent('scholar:storage-status',{detail:{saved:false,unsaved:true,error:'Reward unverified. Reopen to reconcile.'}}));throw e})
 }
 
+  async function appliedAttempts(rows){
+   const api=await import('/assets/first-answer-store-v2.js')
+   await api.ensure()
+   const gen=api.admitted(),db=await api.openEvidence()
+   return new Promise((yes,no)=>{
+    const tx=db.transaction('control','readonly'),c=tx.objectStore('control')
+    const head=c.get(headKey),proofs=rows.map(r=>c.get('award:attempt:'+r.attemptId))
+    const timer=setTimeout(()=>{no(Error('Award read timeout'));try{tx.abort()}catch{}},3500)
+    tx.onabort=()=>{clearTimeout(timer);no(tx.error||Error('Award check aborted'))}
+    tx.oncomplete=()=>{
+     clearTimeout(timer)
+     try{
+      const ids=new Set()
+      requireEqual(gen===api.admitted())
+      for(const [i,q] of proofs.entries())if(q.result){
+       const row=rows[i],record=q.result
+       requireEqual(record.id===row.awardIntent.id&&record.signature===JSON.stringify(row.awardIntent.signature)&&
+        head.result?.gen===gen&&head.result.done&&record.rev<=head.result.rev)
+       ids.add(record.id)
+      }
+      yes(ids)
+     }catch(e){no(e)}
+    }
+   })
+  }
   async function confirmChecked(rows){
    if(!rows.length)return true
    const api=await import('/assets/first-answer-store-v2.js')
@@ -710,6 +735,13 @@ async function publishAward(id,identity,store,compute){
     generation=get(EPOCH);
     if(get(inflightKey)!==null&&(!navigator.locks?.request||!get('sg-v2-active')||get(UNDO)||get('sg-v2-frozen')))throw Error('Publisher recovery required')
     if(get(PROJECTION))restoreProjection();
+    if(get('sg-v2-restore-awards')&&!get(UNDO)){
+      if(!navigator.locks?.request)throw Error('Award recovery requires exclusion')
+      await navigator.locks.request('lux-first-answer-v2-restore',{mode:'exclusive',signal:AbortSignal.timeout(7000)},async()=>{
+       const api=await import('/assets/first-answer-store-v2.js')
+       await api.finishAwardRestore()
+      })
+    }
     if(get('sg-v2-active')&&!get(UNDO)&&!get('sg-v2-frozen')&&navigator.locks?.request)
       await exclusive(async()=>settlePublisher((await ledger('')).head));
     if(get(UNDO)!==null){
@@ -846,7 +878,7 @@ async function publishAward(id,identity,store,compute){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

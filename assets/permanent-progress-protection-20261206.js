@@ -166,7 +166,7 @@ export function checkpointCurrent(){
   if(outcome.status==="rollback-blocked"){
    const store=typeof window!=="undefined"?window.__luxStore:null;
    if(store?.persist?.hasHydrated?.()===true){
-    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a162202612310001");
+    const {restorePermanentAwards}=await import("./full-checkpoint-restore-20261206.js?runtime=a163202612310001");
     const recovery=await restorePermanentAwards({store});
     if(recovery.status==="awards-restored"){
      progress=await captureFullProgress();
