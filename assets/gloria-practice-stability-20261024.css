@@ -433,11 +433,22 @@ html.lux-keyboard-open:has(.lux-practice-view [data-question-id])
    User-selected full-size image, not the low-resolution vector substitute.
    Only active on Answer/Practice question screens. This does not change
    navigation, question/answer state, scores, drafts, history or recovery. */
+:root {
+  --lux-night-academy-art:url('/assets/gloria-practice-night-academy-20261024.png');
+}
+@supports (background-image: image-set(url('/assets/gloria-practice-night-academy-20261024.webp') type('image/webp'))) {
+  :root {
+    --lux-night-academy-art:image-set(
+      url('/assets/gloria-practice-night-academy-20261024.webp') type('image/webp'),
+      url('/assets/gloria-practice-night-academy-20261024.png') type('image/png')
+    );
+  }
+}
 html.lux-daily-ux-ready:has(.lux-practice-view [data-question-id]) .paper-wash {
   background-color:#081a2d!important;
   background-image:
     linear-gradient(90deg,rgba(2,13,31,.23),rgba(5,15,34,.10) 45%,rgba(2,12,29,.17)),
-    url('/assets/gloria-practice-night-academy-20261024.png')!important;
+    var(--lux-night-academy-art)!important;
   background-position:center center,center center!important;
   background-size:cover,cover!important;
   background-repeat:no-repeat,no-repeat!important;
@@ -449,7 +460,7 @@ html.lux-daily-ux-ready.lux-practice-choosing:has(.lux-practice-view) .paper-was
   background-color:#081a2d!important;
   background-image:
     linear-gradient(90deg,rgba(2,13,31,.23),rgba(5,15,34,.10) 45%,rgba(2,12,29,.17)),
-    url('/assets/gloria-practice-night-academy-20261024.png')!important;
+    var(--lux-night-academy-art)!important;
   background-position:center,center!important;
   background-size:cover,cover!important;
   background-repeat:no-repeat,no-repeat!important;

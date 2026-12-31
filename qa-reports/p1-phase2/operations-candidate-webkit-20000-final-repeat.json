@@ -1,0 +1,299 @@
+[
+  {
+    "count": 20000,
+    "measurements": [
+      {
+        "name": "home:cold",
+        "ms": 4100.7,
+        "value": {
+          "history": 20000,
+          "quotas": [
+            [
+              "french-vocab",
+              30
+            ],
+            [
+              "latin-vocab",
+              30
+            ],
+            [
+              "languages-standard",
+              10
+            ],
+            [
+              "y8-standard-a",
+              10
+            ],
+            [
+              "y8-standard-b",
+              10
+            ],
+            [
+              "y8-mastery-a",
+              20
+            ],
+            [
+              "y8-mastery-b",
+              20
+            ],
+            [
+              "weakness-review",
+              10
+            ],
+            [
+              "due-review",
+              10
+            ],
+            [
+              "year9-light",
+              15
+            ],
+            [
+              "maths-daily",
+              10
+            ]
+          ],
+          "grammar": 10
+        },
+        "requestCount": 200,
+        "bytes": 4432057,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 576,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "biology:first",
+        "ms": 1368.7,
+        "value": "Biology · Practise",
+        "requestCount": 77,
+        "bytes": 1116923,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 450,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "biology:warm",
+        "ms": 936.8,
+        "value": "Biology · Practise",
+        "requestCount": 7,
+        "bytes": 741096,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "physics:first",
+        "ms": 608.1,
+        "value": "Physics · Practise",
+        "requestCount": 6,
+        "bytes": 128326,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 489,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "physics:warm",
+        "ms": 685,
+        "value": "Physics · Practise",
+        "requestCount": 5,
+        "bytes": 102165,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 507,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "french:first",
+        "ms": 757.1,
+        "value": "daily-french-legacy-fv50",
+        "requestCount": 4,
+        "bytes": 63606,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 285,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "french:response",
+        "feedbackMs": 499.4,
+        "tapMs": 73.6,
+        "continueMs": 193.4,
+        "nextId": "fr-y8-src-fr-25-1285-table-plural"
+      },
+      {
+        "name": "french:warm",
+        "ms": 1237.2,
+        "value": "fr-y8-src-fr-25-1285-table-plural",
+        "requestCount": 4,
+        "bytes": 63606,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 232,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "latin:first",
+        "ms": 1339.9,
+        "value": "la-y8-src-16aug-perfect-24",
+        "requestCount": 4,
+        "bytes": 60959,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 233,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "latin:response",
+        "feedbackMs": 500.3,
+        "tapMs": 86.6,
+        "continueMs": 191.6,
+        "nextId": "daily-latin-y9-magnus-to-english"
+      },
+      {
+        "name": "latin:warm",
+        "ms": 912.3,
+        "value": "daily-latin-y9-magnus-to-english",
+        "requestCount": 4,
+        "bytes": 60959,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 16044
+          }
+        ],
+        "nodes": 233,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "maths:first",
+        "ms": 318.8,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+        "requestCount": 8,
+        "bytes": 122112,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 201,
+        "answers": 6,
+        "articleCreations": 10,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "maths:response",
+        "feedbackMs": 141.7,
+        "tapMs": 52.1,
+        "continueMs": 54.8,
+        "nextId": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129"
+      },
+      {
+        "name": "maths:warm",
+        "ms": 374.9,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129",
+        "requestCount": 2,
+        "bytes": 63808,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 238,
+        "answers": 6,
+        "articleCreations": 10,
+        "jsHeapBytes": null
+      },
+      {
+        "name": "maths:offline-response",
+        "feedbackMs": 145.3,
+        "tapMs": 53.5,
+        "continueMs": 55.5,
+        "nextId": "LUX-MATH-Y9-INDICES-029-G7REASON-20261129",
+        "networkBlocked": true
+      }
+    ],
+    "errors": [],
+    "pageErrors": [],
+    "fixture": {
+      "logicalBytes": 5429680,
+      "physicalCharacters": 417445
+    }
+  }
+]

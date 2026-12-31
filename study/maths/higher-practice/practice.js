@@ -335,12 +335,27 @@ async function loadMathsSnapshot(date){
 }
 
 async function renderReleasedMaths(date,ids,slotIds){
+  const required=[...new Set(ids)];
   if(usesRevisedBank(date,savedRotation(date))){
     const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
-    installRevisedPractice();
+    installRevisedPractice(required);
   }else if(usesWordPaperBank(date,savedRotation(date))){
     const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a145202612310001');
     installWordPaperDaily(ids,slotIds?{recovery:true,slotIds}:undefined);
+  }else{
+    const source=document.getElementById('legacy-question-bank');
+    if(!source)return; // An older cached page already has the original cards.
+    const bank=source.textContent;
+    const requested=new Set(required),cardsById=new Map();
+    for(const [card,id] of bank.matchAll(/<article\b[^>]*\bdata-question="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)){
+      if(requested.has(id))cardsById.set(id,card);
+      if(cardsById.size===requested.size)break;
+    }
+    const cards=required.map(id=>{
+      if(!cardsById.has(id))throw Error('A released Maths question is missing.');
+      return cardsById.get(id);
+    });
+    document.getElementById('questions').innerHTML=cards.join('');
   }
 }
 

@@ -1,0 +1,103 @@
+[
+  {
+    "test": "catalogue, assignment and bank parity with legacy-index fallback",
+    "baseline": {
+      "meta": "0a0cd934b689e17129ffcafdb366a230ad0e28fceb12fbb1f06478a67ab91be8",
+      "assignments": "635c92171e5e3d5e08d231dc7b1e0f81765c4bc99beb734e07ce935e4c5c062e",
+      "banks": "a2c076f2f4b5f2ac205839380b627eb890d2e629fe580e7e7fc0da5818b1a731",
+      "catalogueRows": 293,
+      "requestsAtHome": [
+        "/content/school-update-20260919/runtime-00.txt",
+        "/content/school-update-20260919/runtime-01.txt",
+        "/content/school-update-20260919/runtime-02.txt",
+        "/content/school-update-20260919/runtime-03.txt",
+        "/content/school-update-20260919/runtime-04.txt",
+        "/content/school-update-20260919/runtime-05.txt",
+        "/content/school-update-20260919/runtime-06.txt",
+        "/content/school-update-20260919/runtime-07.txt",
+        "/content/school-update-20260919/runtime-08.txt",
+        "/content/school-update-20260919/runtime-09.txt",
+        "/content/school-update-20260919/runtime-10.txt",
+        "/content/school-update-20260919/runtime-11.txt",
+        "/content/school-update-20260926/delta.json?v=20260926-v23",
+        "/assessment/latin-creusa-1.json",
+        "/assessment/latin-verbs-1.json",
+        "/assessment/chemistry-school-1.json",
+        "/assessment/french-school-1.json"
+      ],
+      "requestsAfterUse": []
+    },
+    "candidate": {
+      "meta": "0a0cd934b689e17129ffcafdb366a230ad0e28fceb12fbb1f06478a67ab91be8",
+      "assignments": "635c92171e5e3d5e08d231dc7b1e0f81765c4bc99beb734e07ce935e4c5c062e",
+      "banks": "a2c076f2f4b5f2ac205839380b627eb890d2e629fe580e7e7fc0da5818b1a731",
+      "catalogueRows": 293,
+      "requestsAtHome": [],
+      "requestsAfterUse": [
+        "/assessment/latin-verbs-1.json",
+        "/assessment/chemistry-school-1.json",
+        "/content/school-update-20260919/runtime-00.txt",
+        "/content/school-update-20260919/runtime-01.txt",
+        "/content/school-update-20260919/runtime-02.txt",
+        "/content/school-update-20260919/runtime-03.txt",
+        "/content/school-update-20260919/runtime-04.txt",
+        "/content/school-update-20260919/runtime-05.txt",
+        "/content/school-update-20260919/runtime-06.txt",
+        "/content/school-update-20260919/runtime-07.txt",
+        "/content/school-update-20260919/runtime-08.txt",
+        "/content/school-update-20260919/runtime-09.txt",
+        "/content/school-update-20260919/runtime-10.txt",
+        "/content/school-update-20260919/runtime-11.txt",
+        "/content/school-update-20260926/delta.json?v=20260926-v23"
+      ]
+    },
+    "fallback": {
+      "meta": "0a0cd934b689e17129ffcafdb366a230ad0e28fceb12fbb1f06478a67ab91be8",
+      "assignments": "635c92171e5e3d5e08d231dc7b1e0f81765c4bc99beb734e07ce935e4c5c062e",
+      "banks": "a2c076f2f4b5f2ac205839380b627eb890d2e629fe580e7e7fc0da5818b1a731",
+      "catalogueRows": 293,
+      "requestsAtHome": [
+        "/content/school-update-20260919/runtime-00.txt",
+        "/content/school-update-20260919/runtime-01.txt",
+        "/content/school-update-20260919/runtime-02.txt",
+        "/content/school-update-20260919/runtime-03.txt",
+        "/content/school-update-20260919/runtime-04.txt",
+        "/content/school-update-20260919/runtime-05.txt",
+        "/content/school-update-20260919/runtime-06.txt",
+        "/content/school-update-20260919/runtime-07.txt",
+        "/content/school-update-20260919/runtime-08.txt",
+        "/content/school-update-20260919/runtime-09.txt",
+        "/content/school-update-20260919/runtime-10.txt",
+        "/content/school-update-20260919/runtime-11.txt",
+        "/content/school-update-20260926/delta.json?v=20260926-v23",
+        "/assessment/latin-creusa-1.json",
+        "/assessment/latin-verbs-1.json",
+        "/assessment/chemistry-school-1.json",
+        "/assessment/french-school-1.json"
+      ],
+      "requestsAfterUse": []
+    }
+  },
+  {
+    "test": "original-date Maths player",
+    "day": "2026-11-26",
+    "id": "LUX-MATH-Y9-INDICES-015-DEMAND-UPGRADE-20261124",
+    "key": "A"
+  },
+  {
+    "test": "original-date Maths player",
+    "day": "2026-12-20",
+    "id": "LUX-MATH-Y9-QUADRATICS-020-WORD-PAPER-20261205",
+    "key": "C"
+  },
+  {
+    "test": "original-date Maths player",
+    "day": "2027-01-05",
+    "id": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+    "key": "B"
+  },
+  {
+    "test": "manual Maths navigation and standalone Physics Notes, Workbook and Mock",
+    "status": "passed"
+  }
+]

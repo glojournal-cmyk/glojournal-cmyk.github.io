@@ -1,0 +1,592 @@
+[
+  {
+    "count": 3000,
+    "measurements": [
+      {
+        "name": "home:cold",
+        "ms": 3388.7,
+        "value": {
+          "history": 3000,
+          "quotas": [
+            [
+              "french-vocab",
+              30
+            ],
+            [
+              "latin-vocab",
+              30
+            ],
+            [
+              "languages-standard",
+              10
+            ],
+            [
+              "y8-standard-a",
+              10
+            ],
+            [
+              "y8-standard-b",
+              10
+            ],
+            [
+              "y8-mastery-a",
+              20
+            ],
+            [
+              "y8-mastery-b",
+              20
+            ],
+            [
+              "weakness-review",
+              10
+            ],
+            [
+              "due-review",
+              10
+            ],
+            [
+              "year9-light",
+              15
+            ],
+            [
+              "maths-daily",
+              10
+            ]
+          ],
+          "grammar": 10
+        },
+        "requestCount": 236,
+        "bytes": 8611871,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 14938
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-00.txt",
+            "bytes": 7134
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-01.txt",
+            "bytes": 7144
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-02.txt",
+            "bytes": 7152
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-03.txt",
+            "bytes": 7145
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-04.txt",
+            "bytes": 7141
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-05.txt",
+            "bytes": 7158
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-06.txt",
+            "bytes": 7176
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-07.txt",
+            "bytes": 7147
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-08.txt",
+            "bytes": 7162
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-09.txt",
+            "bytes": 7152
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-10.txt",
+            "bytes": 7160
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-11.txt",
+            "bytes": 7142
+          },
+          {
+            "url": "/content/school-update-20260926/delta.json?v=20260926-v23",
+            "bytes": 75787
+          }
+        ],
+        "nodes": 810,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 35675684
+      },
+      {
+        "name": "biology:first",
+        "ms": 1028.4,
+        "value": "Biology · Practise",
+        "requestCount": 71,
+        "bytes": 3293982,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 28360760
+      },
+      {
+        "name": "biology:warm",
+        "ms": 588,
+        "value": "Biology · Practise",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 39201208
+      },
+      {
+        "name": "physics:first",
+        "ms": 566.6,
+        "value": "Physics · Practise",
+        "requestCount": 2,
+        "bytes": 16532,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 507,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 53856284
+      },
+      {
+        "name": "physics:warm",
+        "ms": 549.8,
+        "value": "Physics · Practise",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 507,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 68399052
+      },
+      {
+        "name": "french:first",
+        "ms": 1250.1,
+        "value": "daily-french-y9-ce-qui-sera-from-english",
+        "requestCount": 2,
+        "bytes": 47247,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [],
+        "nodes": 352,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 37326192
+      },
+      {
+        "name": "french:response",
+        "feedbackMs": 686.2,
+        "continueMs": 218,
+        "nextId": "daily-french-y9-un-quartier-from-english"
+      },
+      {
+        "name": "french:warm",
+        "ms": 1303.4,
+        "value": "daily-french-y9-un-quartier-from-english",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 352,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 53783156
+      },
+      {
+        "name": "latin:first",
+        "ms": 1317.5,
+        "value": "la-y8-src-s8-17-e2l",
+        "requestCount": 2,
+        "bytes": 44600,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [],
+        "nodes": 353,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 25826088
+      },
+      {
+        "name": "latin:response",
+        "feedbackMs": 264.8,
+        "continueMs": 201.7,
+        "nextId": "daily-latin-y9-caput-from-english"
+      },
+      {
+        "name": "latin:warm",
+        "ms": 1218.5,
+        "value": "daily-latin-y9-caput-from-english",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 353,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 56501092
+      },
+      {
+        "name": "maths:first",
+        "ms": 512.7,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+        "requestCount": 7,
+        "bytes": 123870,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 405,
+        "answers": 6,
+        "articleCreations": 200,
+        "jsHeapBytes": 74104076
+      },
+      {
+        "name": "maths:response",
+        "feedbackMs": 82.7,
+        "continueMs": 80.9,
+        "nextId": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129"
+      },
+      {
+        "name": "maths:warm",
+        "ms": 443.7,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 442,
+        "answers": 6,
+        "articleCreations": 200,
+        "jsHeapBytes": 47174796
+      },
+      {
+        "name": "maths:offline-response",
+        "feedbackMs": 84.4,
+        "continueMs": 74.5,
+        "nextId": "LUX-MATH-Y9-INDICES-029-G7REASON-20261129",
+        "networkBlocked": true
+      }
+    ],
+    "errors": [],
+    "pageErrors": [],
+    "fixture": {
+      "logicalBytes": 812117,
+      "physicalCharacters": 63092
+    }
+  },
+  {
+    "count": 20000,
+    "measurements": [
+      {
+        "name": "home:cold",
+        "ms": 7238.2,
+        "value": {
+          "history": 20000,
+          "quotas": [
+            [
+              "french-vocab",
+              30
+            ],
+            [
+              "latin-vocab",
+              30
+            ],
+            [
+              "languages-standard",
+              10
+            ],
+            [
+              "y8-standard-a",
+              10
+            ],
+            [
+              "y8-standard-b",
+              10
+            ],
+            [
+              "y8-mastery-a",
+              20
+            ],
+            [
+              "y8-mastery-b",
+              20
+            ],
+            [
+              "weakness-review",
+              10
+            ],
+            [
+              "due-review",
+              10
+            ],
+            [
+              "year9-light",
+              15
+            ],
+            [
+              "maths-daily",
+              10
+            ]
+          ],
+          "grammar": 10
+        },
+        "requestCount": 228,
+        "bytes": 8523199,
+        "vocabulary": [],
+        "catalogue": [
+          {
+            "url": "/content/catalog.json",
+            "bytes": 14938
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-00.txt",
+            "bytes": 7134
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-01.txt",
+            "bytes": 7144
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-02.txt",
+            "bytes": 7152
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-03.txt",
+            "bytes": 7145
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-04.txt",
+            "bytes": 7141
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-05.txt",
+            "bytes": 7158
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-06.txt",
+            "bytes": 7176
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-07.txt",
+            "bytes": 7147
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-08.txt",
+            "bytes": 7162
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-09.txt",
+            "bytes": 7152
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-10.txt",
+            "bytes": 7160
+          },
+          {
+            "url": "/content/school-update-20260919/runtime-11.txt",
+            "bytes": 7142
+          },
+          {
+            "url": "/content/school-update-20260926/delta.json?v=20260926-v23",
+            "bytes": 75787
+          }
+        ],
+        "nodes": 736,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 85699876
+      },
+      {
+        "name": "biology:first",
+        "ms": 1809.5,
+        "value": "Biology · Practise",
+        "requestCount": 76,
+        "bytes": 3309603,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 107256912
+      },
+      {
+        "name": "biology:warm",
+        "ms": 862.2,
+        "value": "Biology · Practise",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 536,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 91687400
+      },
+      {
+        "name": "physics:first",
+        "ms": 966.9,
+        "value": "Physics · Practise",
+        "requestCount": 2,
+        "bytes": 16532,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 507,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 118388448
+      },
+      {
+        "name": "physics:warm",
+        "ms": 977,
+        "value": "Physics · Practise",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 507,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 173767008
+      },
+      {
+        "name": "french:first",
+        "ms": 2681.3,
+        "value": "daily-french-y9-deguster-un-bon-repas-to-english",
+        "requestCount": 2,
+        "bytes": 47247,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-french-20261231.json?v=614d106e834501dd",
+            "bytes": 41621
+          }
+        ],
+        "catalogue": [],
+        "nodes": 352,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 183958704
+      },
+      {
+        "name": "french:response",
+        "feedbackMs": 661.7,
+        "continueMs": 201.6,
+        "nextId": "fr-y8-src-fr-11-0873-30"
+      },
+      {
+        "name": "french:warm",
+        "ms": 2560.2,
+        "value": "fr-y8-src-fr-11-0873-30",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 352,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 258603472
+      },
+      {
+        "name": "latin:first",
+        "ms": 3063.7,
+        "value": "daily-latin-y9-debeo-to-english",
+        "requestCount": 2,
+        "bytes": 44600,
+        "vocabulary": [
+          {
+            "url": "/assets/vocab-latin-20261231.json?v=ab07c3836c0f2a62",
+            "bytes": 38528
+          }
+        ],
+        "catalogue": [],
+        "nodes": 353,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 49964196
+      },
+      {
+        "name": "latin:response",
+        "feedbackMs": 410.8,
+        "continueMs": 189.4,
+        "nextId": "la-y8-src-31jul-noun-01"
+      },
+      {
+        "name": "latin:warm",
+        "ms": 2959.5,
+        "value": "la-y8-src-31jul-noun-01",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 353,
+        "answers": 0,
+        "articleCreations": 0,
+        "jsHeapBytes": 77624676
+      },
+      {
+        "name": "maths:first",
+        "ms": 758.5,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-003-REWRITE-20261129",
+        "requestCount": 7,
+        "bytes": 123870,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 405,
+        "answers": 6,
+        "articleCreations": 200,
+        "jsHeapBytes": 101898376
+      },
+      {
+        "name": "maths:response",
+        "feedbackMs": 90,
+        "continueMs": 71.4,
+        "nextId": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129"
+      },
+      {
+        "name": "maths:warm",
+        "ms": 712.6,
+        "value": "LUX-MATH-Y9-SIMULTANEOUS-006-G7REASON-20261129",
+        "requestCount": 0,
+        "bytes": 0,
+        "vocabulary": [],
+        "catalogue": [],
+        "nodes": 442,
+        "answers": 6,
+        "articleCreations": 200,
+        "jsHeapBytes": 29995812
+      },
+      {
+        "name": "maths:offline-response",
+        "feedbackMs": 74.7,
+        "continueMs": 75.6,
+        "nextId": "LUX-MATH-Y9-INDICES-029-G7REASON-20261129",
+        "networkBlocked": true
+      }
+    ],
+    "errors": [],
+    "pageErrors": [],
+    "fixture": {
+      "logicalBytes": 5429680,
+      "physicalCharacters": 417445
+    }
+  }
+]

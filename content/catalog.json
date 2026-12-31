@@ -6301,5 +6301,648 @@
       "phys-y9-p17",
       "phys-y9-p18"
     ]
+  },
+  "schoolOverlays": {
+    "version": 1,
+    "year9": [
+      {
+        "topicId": "fr-y9-20260919-francophone-culture",
+        "subject": "french",
+        "year": 9,
+        "title": "Francophone culture",
+        "questionCount": 10,
+        "formats": {
+          "typed_short": 10
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-future-and-time-frames",
+        "subject": "french",
+        "year": 9,
+        "title": "Future and time frames",
+        "questionCount": 8,
+        "formats": {
+          "typed_short": 8
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-irregular-past-participles",
+        "subject": "french",
+        "year": 9,
+        "title": "Irregular past participles",
+        "questionCount": 25,
+        "formats": {
+          "typed_short": 25
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-perfect-tense-and-agreement",
+        "subject": "french",
+        "year": 9,
+        "title": "Perfect tense and agreement",
+        "questionCount": 27,
+        "formats": {
+          "typed_short": 27
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-present-and-reflexive-verbs",
+        "subject": "french",
+        "year": 9,
+        "title": "Present and reflexive verbs",
+        "questionCount": 8,
+        "formats": {
+          "typed_short": 8
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-pronunciation",
+        "subject": "french",
+        "year": 9,
+        "title": "Pronunciation",
+        "questionCount": 4,
+        "formats": {
+          "typed_short": 4
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-song-worksheet-vocabulary",
+        "subject": "french",
+        "year": 9,
+        "title": "Song worksheet vocabulary",
+        "questionCount": 24,
+        "formats": {
+          "typed_short": 24
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-cafe-and-restaurant",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Cafe and restaurant",
+        "questionCount": 28,
+        "formats": {
+          "typed_exact": 26,
+          "typed_short": 2
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-holidays-and-opinions",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Holidays and opinions",
+        "questionCount": 76,
+        "formats": {
+          "typed_exact": 76
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-places-and-activities",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Places and activities",
+        "questionCount": 93,
+        "formats": {
+          "typed_exact": 86,
+          "typed_short": 6,
+          "extended_response": 1
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-weather-and-future",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Weather and future",
+        "questionCount": 60,
+        "formats": {
+          "typed_exact": 60
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-2-childhood-and-imperfect",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 2 Childhood and imperfect",
+        "questionCount": 52,
+        "formats": {
+          "typed_exact": 46,
+          "typed_short": 5,
+          "extended_response": 1
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-2-leisure-and-reasons",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 2 Leisure and reasons",
+        "questionCount": 81,
+        "formats": {
+          "typed_exact": 77,
+          "typed_short": 4
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-3-esther-chez-eugenie",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 3 Esther Chez Eugenie",
+        "questionCount": 51,
+        "formats": {
+          "typed_exact": 48,
+          "typed_short": 3
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-3-esther-la-famille",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 3 Esther La famille",
+        "questionCount": 69,
+        "formats": {
+          "typed_exact": 65,
+          "typed_short": 4
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-3-esther-le-futur",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 3 Esther Le futur",
+        "questionCount": 58,
+        "formats": {
+          "typed_exact": 54,
+          "typed_short": 3,
+          "extended_response": 1
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-useful-language-and-connectors",
+        "subject": "french",
+        "year": 9,
+        "title": "Useful language and connectors",
+        "questionCount": 69,
+        "formats": {
+          "typed_exact": 65,
+          "typed_short": 4
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-3-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 3 Part I",
+        "questionCount": 36,
+        "formats": {
+          "typed_exact": 21,
+          "typed_short": 15
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-3-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 3 Part II",
+        "questionCount": 32,
+        "formats": {
+          "typed_exact": 24,
+          "typed_short": 8
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-4-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 4 Part I",
+        "questionCount": 28,
+        "formats": {
+          "typed_exact": 21,
+          "typed_short": 7
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-4-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 4 Part II",
+        "questionCount": 33,
+        "formats": {
+          "typed_exact": 24,
+          "typed_short": 9
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-5-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 5 Part I",
+        "questionCount": 32,
+        "formats": {
+          "typed_exact": 25,
+          "typed_short": 7
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-5-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 5 Part II",
+        "questionCount": 37,
+        "formats": {
+          "typed_exact": 25,
+          "typed_short": 12
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-6-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 6 Part I",
+        "questionCount": 51,
+        "formats": {
+          "typed_exact": 25,
+          "typed_short": 26
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-6-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 6 Part II",
+        "questionCount": 23,
+        "formats": {
+          "typed_exact": 16,
+          "typed_short": 7
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapters-1-and-2-revision",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapters 1 and 2 revision",
+        "questionCount": 120,
+        "formats": {
+          "typed_exact": 86,
+          "typed_short": 34
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-dictionary-skills",
+        "subject": "latin",
+        "year": 9,
+        "title": "Dictionary skills",
+        "questionCount": 9,
+        "formats": {
+          "typed_short": 7,
+          "typed_exact": 1,
+          "extended_response": 1
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-numbers",
+        "subject": "latin",
+        "year": 9,
+        "title": "Numbers",
+        "questionCount": 13,
+        "formats": {
+          "typed_exact": 12,
+          "typed_short": 1
+        }
+      }
+    ],
+    "delta": [
+      {
+        "topicId": "chem-y9-school-20260926-exam",
+        "subject": "chemistry",
+        "year": 9,
+        "title": "C1–C4 school exam applications",
+        "counts": {
+          "questions": 15,
+          "enabled": 15,
+          "preview": 0,
+          "disabled": 0,
+          "formats": {
+            "mark_points": 14,
+            "typed_short": 1
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-school-20260926-applied",
+        "subject": "latin",
+        "year": 9,
+        "title": "Year 9 translation, verbs and Aeneas",
+        "counts": {
+          "questions": 31,
+          "enabled": 31,
+          "preview": 0,
+          "disabled": 0,
+          "formats": {
+            "typed_short": 21,
+            "mark_points": 10
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-school-20260926-applied",
+        "subject": "french",
+        "year": 9,
+        "title": "French school booklet: grammar in use",
+        "counts": {
+          "questions": 6,
+          "enabled": 6,
+          "preview": 0,
+          "disabled": 0,
+          "formats": {
+            "extended_response": 2,
+            "mark_points": 4
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-holidays-and-opinions",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Holidays and opinions",
+        "counts": {
+          "questions": 31,
+          "enabled": 30,
+          "preview": 1,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 31
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-weather-and-future",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Weather and future",
+        "counts": {
+          "questions": 46,
+          "enabled": 32,
+          "preview": 14,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 46
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-places-and-activities",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Places and activities",
+        "counts": {
+          "questions": 58,
+          "enabled": 54,
+          "preview": 4,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 58
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-1-cafe-and-restaurant",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 1 Cafe and restaurant",
+        "counts": {
+          "questions": 20,
+          "enabled": 20,
+          "preview": 0,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 20
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-2-leisure-and-reasons",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 2 Leisure and reasons",
+        "counts": {
+          "questions": 60,
+          "enabled": 0,
+          "preview": 60,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 60
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-2-childhood-and-imperfect",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 2 Childhood and imperfect",
+        "counts": {
+          "questions": 20,
+          "enabled": 0,
+          "preview": 20,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 20
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-3-esther-la-famille",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 3 Esther La famille",
+        "counts": {
+          "questions": 43,
+          "enabled": 0,
+          "preview": 43,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 43
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-3-esther-chez-eugenie",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 3 Esther Chez Eugenie",
+        "counts": {
+          "questions": 33,
+          "enabled": 0,
+          "preview": 33,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 33
+          }
+        }
+      },
+      {
+        "topicId": "fr-y9-20260919-unit-3-esther-le-futur",
+        "subject": "french",
+        "year": 9,
+        "title": "Unit 3 Esther Le futur",
+        "counts": {
+          "questions": 33,
+          "enabled": 0,
+          "preview": 33,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 33
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-3-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 3 Part I",
+        "counts": {
+          "questions": 21,
+          "enabled": 21,
+          "preview": 0,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 21
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-3-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 3 Part II",
+        "counts": {
+          "questions": 23,
+          "enabled": 23,
+          "preview": 0,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 23
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-4-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 4 Part I",
+        "counts": {
+          "questions": 21,
+          "enabled": 0,
+          "preview": 21,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 21
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-4-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 4 Part II",
+        "counts": {
+          "questions": 23,
+          "enabled": 0,
+          "preview": 23,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 23
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-5-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 5 Part I",
+        "counts": {
+          "questions": 25,
+          "enabled": 0,
+          "preview": 25,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 25
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-5-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 5 Part II",
+        "counts": {
+          "questions": 25,
+          "enabled": 0,
+          "preview": 25,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 25
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-6-part-i",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 6 Part I",
+        "counts": {
+          "questions": 25,
+          "enabled": 0,
+          "preview": 25,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 25
+          }
+        }
+      },
+      {
+        "topicId": "la-y9-20260919-chapter-6-part-ii",
+        "subject": "latin",
+        "year": 9,
+        "title": "Chapter 6 Part II",
+        "counts": {
+          "questions": 14,
+          "enabled": 0,
+          "preview": 14,
+          "disabled": 0,
+          "formats": {
+            "typed_exact": 14
+          }
+        }
+      }
+    ],
+    "releasedExams": {
+      "exam-latin-creusa": {
+        "questionCount": 40,
+        "formats": {
+          "typed_exact": 20,
+          "mc_single": 20
+        }
+      },
+      "exam-latin-verbs": {
+        "questionCount": 72,
+        "formats": {
+          "typed_exact": 72
+        }
+      },
+      "exam-chemistry-school": {
+        "questionCount": 202,
+        "formats": {
+          "typed_exact": 67,
+          "mc_single": 63,
+          "typed_short": 61,
+          "calculation": 11
+        }
+      },
+      "exam-french-school": {
+        "questionCount": 69,
+        "formats": {
+          "typed_exact": 69
+        }
+      }
+    }
   }
 }

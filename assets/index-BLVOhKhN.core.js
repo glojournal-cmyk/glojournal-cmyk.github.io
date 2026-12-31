@@ -167,7 +167,7 @@ function schoolY9Unit_20260919(t){
  if(id.includes("chapters-1-and-2-revision"))return["la-y9-school-revision","School revision · Chapters 1–2"];
  return["la-y9-school-skills","School core skills"]
 }
-function schoolY9Meta_20260919(t){let[u,n]=schoolY9Unit_20260919(t);return{subject:t.subject,year:t.year,topicId:t.topicId,title:t.title,status:"enabled",questions:t.questions.length,enabled:t.questions.length,preview:0,disabled:0,formats:t.formats,gated:false,unitId:u,unitName:n,sourceId:"school-update-20260919",contentTier:"school_year9_booklet"}}
+function schoolY9Meta_20260919(t){let[u,n]=schoolY9Unit_20260919(t),count=t.questionCount??t.questions.length;return{subject:t.subject,year:t.year,topicId:t.topicId,title:t.title,status:"enabled",questions:count,enabled:count,preview:0,disabled:0,formats:t.formats,gated:false,unitId:u,unitName:n,sourceId:"school-update-20260919",contentTier:"school_year9_booklet"}}
 let school20260926Promise;
 // Cancel background school-data requests when a full page navigation leaves this document.
 let schoolContentLeaving=false;
@@ -195,11 +195,12 @@ async function loadSchool20260926(){
  return school20260926Promise
 }
 function school20260926Counts(items){let enabled=items.filter(q=>q.status==="enabled").length,preview=items.filter(q=>q.status==="preview").length,formats={};for(let q of items)formats[q.format]=(formats[q.format]||0)+1;return{questions:items.length,enabled,preview,disabled:items.length-enabled-preview,formats}}
-function school20260926Meta(t){let c=school20260926Counts(t.questions),[unitId,unitName]=t.subject==="chemistry"?["chemistry-y9-u02","Unit 2 · Separating mixtures & RP6"]:schoolY9Unit_20260919(t);return{subject:t.subject,year:t.year,topicId:t.topicId,title:t.title,status:"enabled",...c,gated:false,unitId,unitName,sourceId:"school-update-20260926",contentTier:"school_confirmed_current"}}
+function school20260926Meta(t){let c=t.counts??school20260926Counts(t.questions),[unitId,unitName]=t.subject==="chemistry"?["chemistry-y9-u02","Unit 2 · Separating mixtures & RP6"]:schoolY9Unit_20260919(t);return{subject:t.subject,year:t.year,topicId:t.topicId,title:t.title,status:"enabled",...c,gated:false,unitId,unitName,sourceId:"school-update-20260926",contentTier:"school_confirmed_current"}}
 let schoolY9Pending=false;
 async function appendSchoolY9(){
  try{
-  let u=await loadSchoolY9Bundle_20260919(),ids=new Set((bC.topics||[]).map(e=>e.topicId)),add=[...u.values()].filter(e=>!ids.has(e.topicId)).map(schoolY9Meta_20260919);
+  const rows=schoolOverlayIndex()?.year9??(await loadSchoolY9Bundle_20260919()).values();
+  let ids=new Set((bC.topics||[]).map(e=>e.topicId)),add=[...rows].filter(e=>!ids.has(e.topicId)).map(schoolY9Meta_20260919);
   if(add.length){
    bC.topics=[...(bC.topics||[]),...add];bC.totals={...(bC.totals||{})};
    for(let m of add){
@@ -281,6 +282,10 @@ async function readSchoolJSON(url,optional=false){
  }finally{clearTimeout(timer);lifecycle?.removeEventListener("abort",cancel)}
 }
 let catalogueRead;
+function schoolOverlayIndex(){
+ const index=bC?.schoolOverlays;
+ return index?.version===1&&Array.isArray(index.year9)&&Array.isArray(index.delta)&&index.releasedExams?index:null;
+}
 function CC(){
  if(!catalogueRead)catalogueRead=buildSchoolCatalogue().catch(error=>{
   catalogueRead=null;
@@ -297,9 +302,10 @@ async function buildSchoolCatalogue(){
  bC=await readSchoolJSON("/content/catalog.json");
  await appendSchoolY9();
  async function addSchoolDelta(){
-  let u=await loadSchool20260926();bC.topics=bC.topics||[];bC.totals=bC.totals||{};
-  for(let t of u.values()){
-   let c=school20260926Counts(t.questions),m=bC.topics.find(x=>x.topicId===t.topicId);
+  const rows=schoolOverlayIndex()?.delta??(await loadSchool20260926()).values();
+  bC.topics=bC.topics||[];bC.totals=bC.totals||{};
+  for(let t of rows){
+   let c=t.counts??school20260926Counts(t.questions),m=bC.topics.find(x=>x.topicId===t.topicId);
    if(m){m.questions=(m.questions||0)+c.questions;m.enabled=(m.enabled||0)+c.enabled;m.preview=(m.preview||0)+c.preview;m.formats={...(m.formats||{})};for(let [f,v] of Object.entries(c.formats))m.formats[f]=(m.formats[f]||0)+v}
    else{m=school20260926Meta(t);bC.topics.push(m);bC.totals.topics=(bC.totals.topics||0)+1}
    bC.totals.questions=(bC.totals.questions||0)+c.questions;bC.totals.enabled=(bC.totals.enabled||0)+c.enabled;bC.totals.preview=(bC.totals.preview||0)+c.preview;
@@ -314,17 +320,46 @@ async function buildSchoolCatalogue(){
 }
 function examReleaseToday(){let d=new Date,m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${d.getFullYear()}-${m}-${day}`}
 function examReleaseQuestion(q,paper){let diagram=q.diagram?`/assessment/diagrams/${q.diagram}`:"";let options=Array.isArray(q.options)?q.options.filter(Boolean):[];let mode=q.answer&&q.answer.mode;let format=options.length>1||mode===`choice`?`mc_single`:(q.format||`typed_exact`);let answer=q.answer?{...q.answer}:{accepted:[]};if(q.modelAnswer&&!answer.modelAnswer)answer.modelAnswer=q.modelAnswer;if(mode===`keywords`&&Array.isArray(answer.required)&&!answer.requiredGroups)answer.requiredGroups=answer.required.filter(g=>Array.isArray(g)&&g.length).map(g=>({alternatives:g}));return{id:q.id,conceptId:q.conceptId||q.id,subject:paper.subject,year:9,topicId:paper.topicId,topic:q.topic||paper.title,prompt:q.prompt,format,options,answer,feedback:q.feedback&&q.feedback.short?q.feedback:{short:q.hint||q.modelAnswer||``},stimulus:{text:q.passage||``,role:q.passage?`passage`:``,image:diagram},status:`enabled`,difficulty:2,task:{label:format===`mc_single`?`CHOOSE THE ANSWER`:`WRITE YOUR ANSWER`,instruction:q.prompt}}}
-async function attachReleasedExamPapers(catalog,only){if(!catalog?.topics)return;let today=examReleaseToday(),papers=[{subject:`latin`,exam:`2026-09-28`,topicId:`exam-latin-creusa`,title:`The Loss of Creusa`,unit:`After the Latin exam`,bank:`/assessment/latin-creusa-1.json`,grouped:!0},{subject:`latin`,exam:`2026-09-28`,topicId:`exam-latin-verbs`,title:`Regular verbs: present, imperfect, perfect`,unit:`After the Latin exam`,bank:`/assessment/latin-verbs-1.json`},{subject:`chemistry`,exam:`2026-09-29`,topicId:`exam-chemistry-school`,title:`Periodic table, separation and RP6`,unit:`After the Chemistry exam`,bank:`/assessment/chemistry-school-1.json`},{subject:`french`,exam:`2026-10-08`,topicId:`exam-french-school`,title:`Une visite en France`,unit:`After the French exam`,bank:`/assessment/french-school-1.json`}];for(let paper of papers){if(!(today>paper.exam)||catalog.topics.some(t=>t.topicId===paper.topicId))continue;if(only&&only!==paper.topicId)continue;
- let data,releaseNote;
- try{
-  data=await readSchoolJSON(paper.bank);
-  releaseNote=await releasedStudyNote(paper,readSchoolJSON);
- }catch(err){
-  if(only)throw err;
-  retrySchoolRead(paper.topicId,()=>attachReleasedExamPapers(catalog,paper.topicId));
-  continue;
+const releasedExamPapers=[{subject:`latin`,exam:`2026-09-28`,topicId:`exam-latin-creusa`,title:`The Loss of Creusa`,unit:`After the Latin exam`,bank:`/assessment/latin-creusa-1.json`,grouped:!0},{subject:`latin`,exam:`2026-09-28`,topicId:`exam-latin-verbs`,title:`Regular verbs: present, imperfect, perfect`,unit:`After the Latin exam`,bank:`/assessment/latin-verbs-1.json`},{subject:`chemistry`,exam:`2026-09-29`,topicId:`exam-chemistry-school`,title:`Periodic table, separation and RP6`,unit:`After the Chemistry exam`,bank:`/assessment/chemistry-school-1.json`},{subject:`french`,exam:`2026-10-08`,topicId:`exam-french-school`,title:`Une visite en France`,unit:`After the French exam`,bank:`/assessment/french-school-1.json`}];
+async function loadReleasedExamPaper(paper){
+ const [data,note]=await Promise.all([readSchoolJSON(paper.bank),releasedStudyNote(paper,readSchoolJSON)]);
+ const raw=paper.grouped?(data.groups||[]).flatMap(g=>g.questions||[]):data.questions||[];
+ const questions=raw.filter(q=>q&&q.prompt&&q.answer).map(q=>examReleaseQuestion(q,paper));
+ if(!questions.length)throw Error("Released assessment bank is empty: "+paper.topicId);
+ const bank={topicId:paper.topicId,subject:paper.subject,year:9,title:paper.title,questions,note};
+ xC.set(paper.topicId,bank);
+ return bank;
+}
+async function attachReleasedExamPapers(catalog,only){
+ if(!catalog?.topics)return;
+ const today=examReleaseToday(),index=schoolOverlayIndex();
+ for(const paper of releasedExamPapers){
+  if(!(today>paper.exam)||(only&&only!==paper.topicId)||catalog.topics.some(t=>t.topicId===paper.topicId))continue;
+  let meta=index?.releasedExams[paper.topicId];
+  if(!meta){
+   try{
+    const {questions}=await loadReleasedExamPaper(paper);
+    const formats={};
+    for(const q of questions)formats[q.format]=(formats[q.format]||0)+1;
+    meta={questionCount:questions.length,formats};
+   }catch(err){
+    if(only)throw err;
+    retrySchoolRead(paper.topicId,()=>attachReleasedExamPapers(catalog,paper.topicId));
+    continue;
+   }
+  }
+  if(!meta.questionCount||catalog.topics.some(t=>t.topicId===paper.topicId))continue;
+  const count=meta.questionCount;
+  catalog.topics.unshift({subject:paper.subject,year:9,topicId:paper.topicId,title:paper.title,status:"enabled",
+   questions:count,enabled:count,preview:0,disabled:0,formats:meta.formats,gated:false,
+   unitId:paper.topicId,unitName:paper.unit,sourceId:"exam-release",contentTier:"school_exam_released"});
+  const row=(catalog.bySubjectYear||[]).find(x=>x.subject===paper.subject&&Number(x.year)===9);
+  if(row){row.topics++;row.questions+=count;row.enabled+=count;}
+  else (catalog.bySubjectYear||(catalog.bySubjectYear=[])).push({subject:paper.subject,year:9,topics:1,
+   questions:count,enabled:count,preview:0,disabled:0});
+  if(catalog.totals){catalog.totals.topics++;catalog.totals.questions+=count;catalog.totals.enabled+=count;}
  }
- let raw=paper.grouped?(data.groups||[]).flatMap(g=>g.questions||[]):data.questions||[],questions=raw.filter(q=>q&&q.prompt&&q.answer).map(q=>examReleaseQuestion(q,paper));if(!questions.length||catalog.topics.some(t=>t.topicId===paper.topicId))continue;let formats={};for(let q of questions)formats[q.format]=(formats[q.format]||0)+1;if(catalog.topics.some(t=>t.topicId===paper.topicId))continue;xC.set(paper.topicId,{topicId:paper.topicId,subject:paper.subject,year:9,title:paper.title,questions,note:releaseNote});catalog.topics.unshift({subject:paper.subject,year:9,topicId:paper.topicId,title:paper.title,status:`enabled`,questions:questions.length,enabled:questions.length,preview:0,disabled:0,formats,gated:!1,unitId:paper.topicId,unitName:paper.unit,sourceId:`exam-release`,contentTier:`school_exam_released`});let row=(catalog.bySubjectYear||[]).find(x=>x.subject===paper.subject&&Number(x.year)===9);if(row){row.topics=(row.topics||0)+1;row.questions=(row.questions||0)+questions.length;row.enabled=(row.enabled||0)+questions.length}else{(catalog.bySubjectYear||(catalog.bySubjectYear=[])).push({subject:paper.subject,year:9,topics:1,questions:questions.length,enabled:questions.length,preview:0,disabled:0})}if(catalog.totals){catalog.totals.topics=(catalog.totals.topics||0)+1;catalog.totals.questions=(catalog.totals.questions||0)+questions.length;catalog.totals.enabled=(catalog.totals.enabled||0)+questions.length}}}
+}
 function wC(){return bC}
 const activeTopicReads=new Map();
 function TC(e, {manualRetryOnly=false}={}){
@@ -339,11 +374,17 @@ function TC(e, {manualRetryOnly=false}={}){
 }
 async function readSchoolTopic(e){
  let cached=xC.get(e);if(cached)return cached;
+ const index=schoolOverlayIndex();
+ if(String(e).startsWith("exam-")){
+  const paper=releasedExamPapers.find(p=>p.topicId===e&&examReleaseToday()>p.exam);
+  if(paper)return loadReleasedExamPaper(paper);
+ }
  let base=null;
- if(String(e).includes("20260919"))base=(await loadSchoolY9Bundle_20260919()).get(e)||null;
+ if(index?index.year9.some(row=>row.topicId===e):String(e).includes("20260919"))
+  base=(await loadSchoolY9Bundle_20260919()).get(e)||null;
  if(!base){const bankVersion=e==='fr-y8-s05-town-time-and-aller'?'20261110-shopping-at-to-translation1':'20261025-food-tests-bank2';base=await readSchoolJSON(`/content/topics/${encodeURIComponent(e)}.json?v=${bankVersion}`,true)}
  if(base)base=await applyStudyNoteUpdates(base);
- const delta=(await loadSchool20260926()).get(e)||null;
+ const delta=!index||index.delta.some(row=>row.topicId===e)?(await loadSchool20260926()).get(e):null;
  if(delta){
   if(!base)base={subject:delta.subject,year:delta.year,topicId:e,title:delta.title,status:"enabled",note:delta.note,questions:[]};
   base={...base,questions:[...(base.questions||[]),...delta.questions]};
