@@ -1,15 +1,15 @@
-import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a147202612310001';
-import {backupPreview} from "./progress-backup-preview-20261004.js?ux=20261013-corrections2&runtime=a147202612310001";
-import {readBackup,putBackup,migrateOldBackups,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY} from "./backup-vault-20261011.js?runtime=a147202612310001";
-import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a147202612310001";
+import {withV3RecoveryWriteLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a147202612310002';
+import {backupPreview} from "./progress-backup-preview-20261004.js?ux=20261013-corrections2&runtime=a147202612310002";
+import {readBackup,putBackup,migrateOldBackups,PREVIOUS_KEY,MANUAL_KEY,BEFORE_KEY} from "./backup-vault-20261011.js?runtime=a147202612310002";
+import { C as store } from "/assets/index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a147202612310002";
 import { assertFullProgressBackup,backupDailyPlanReady } from "./full-progress-backup-guard-20261023.js";
-import {prepareLatest30DayExport} from "./latest-30-day-export-20261023.js?runtime=a147202612310001";
-import {assessImport,mergeImportProgress} from "./backup-import-safety-20261023.js?runtime=a147202612310001";
+import {prepareLatest30DayExport} from "./latest-30-day-export-20261023.js?runtime=a147202612310002";
+import {assessImport,mergeImportProgress} from "./backup-import-safety-20261023.js?runtime=a147202612310002";
 import {mergeDailyHistory} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import {requestJsonDownload,nextAutoBackupDelay,verifiedDailyDone} from "./backup-download-reliable-20261023.js";
 
-import {readProtectedFirstAnswers,restoreProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=a147202612310001";
-import {readFirstAnswerBackup,firstAnswerBackup,combineProtectedFirstAnswers,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=a147202612310001";
+import {readProtectedFirstAnswers,restoreProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=a147202612310002";
+import {readFirstAnswerBackup,firstAnswerBackup,combineProtectedFirstAnswers,mergeProtectedIntoHistory} from "./recovery-first-answer-backup-20261206.js?runtime=a147202612310002";
 const SNAPSHOT_KEY = "lux-daily-manual-backup-v1";
 const AUTO_KEY = "lux-progress-auto-v1";
 const BEFORE_RESTORE_KEY = "lux-progress-before-restore-v1";
@@ -342,8 +342,7 @@ async function restoreUnlocked(data, name, externalSafetyConfirmed=false) {
     }
   }
   const result=await store.getState().importProgress(JSON.stringify(backup));
-  if(!result?.ok)return status((result?.error||"Import failed")+
-    ". Original and safety backup are unchanged.","error");
+  if(!result?.ok)return status(result?.error||"Import failed. Keep your safety backup.","error");
   // Persist and verify only after the hydrate/normalise microtasks settle.
   await Promise.resolve();await Promise.resolve();
   const imported=store.getState();

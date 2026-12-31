@@ -1,5 +1,5 @@
-import {mathsPrefix,clearMarker,readDraft,markPending,interrupted,blocked,warning,stageDraft,retireDraft} from '/assets/recovery-choice-guard-20261231.js?runtime=a147202612310001';
-import {serialRecoveryDraft} from '/assets/durable-study-evidence-20261018.js?runtime=a147202612310001';
+import {mathsPrefix,clearMarker,readDraft,markPending,interrupted,blocked,warning,stageDraft,retireDraft} from '/assets/recovery-choice-guard-20261231.js?runtime=a147202612310002';
+import {serialRecoveryDraft} from '/assets/durable-study-evidence-20261018.js?runtime=a147202612310002';
 const DIAG_BUILD='maths-ipad-20261228d';
 const clock=()=>performance.now();
 function trace(operation,detail={},error){try{globalThis.__luxMathsDailyDiagnostic?.(operation,detail,error)}catch{}}
@@ -7,17 +7,17 @@ function revealDiagnostic(){try{globalThis.__luxMathsDailyRevealDiagnostic?.()}c
 const playerVersion={build:DIAG_BUILD,runtime:new URL(import.meta.url).searchParams.get('runtime')||'missing',group:'player'};
 trace('Player module evaluated; waiting for codec',{...playerVersion,status:'pending'});
 try{
-  if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a147202612310001")throw Error("Incompatible Scholar release; retry without clearing data");
+  if(typeof document!=="undefined" && globalThis.__luxPrimaryProgressCodec?.release!=="a147202612310002")throw Error("Incompatible Scholar release; retry without clearing data");
   await globalThis.__luxPrimaryProgressCodec?.ready;
   trace('Player codec ready',{...playerVersion,status:'complete'});
 }catch(error){trace('Player codec rejected',{...playerVersion,status:'failed'},error);throw error}
 
 import {extras as recoveryExtras, inWindow} from '/assets/recovery-policy.js';
 import {recoveryHomeHref} from '/assets/recovery-home-route-20261230.js';
-import {rotationStart, assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?runtime=a147202612310001';
-import {mergeMarkedEvidence, readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a147202612310001&mathsdiag=maths-ipad-20261228d';
-import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a147202612310001';
-if(new URL(import.meta.url).searchParams.get('runtime')!=='a147202612310001')
+import {rotationStart, assignment, dailyAnswer, dailyScore, schoolDay, usesRevisedBank, usesWordPaperBank} from '/assets/math-study/higher-daily-20261125.js?runtime=a147202612310002';
+import {mergeMarkedEvidence, readMathsMarkedAnswers, saveFirstMathsAnswer} from '/assets/durable-study-evidence-20261018.js?runtime=a147202612310002&mathsdiag=maths-ipad-20261228d';
+import {acquireStudyLock} from '/assets/recovery-cross-plan-reservations-20261206.js?runtime=a147202612310002';
+if(new URL(import.meta.url).searchParams.get('runtime')!=='a147202612310002')
   throw Error('Reload the current Scholar Garden version before opening Maths Daily.');
 
 function openPractice(reserved) {
@@ -339,7 +339,7 @@ async function renderReleasedMaths(date,ids,slotIds){
     const {installRevisedPractice}=await import('/assets/math-study/higher-practice-render-20261130.js');
     installRevisedPractice();
   }else if(usesWordPaperBank(date,savedRotation(date))){
-    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a147202612310001');
+    const {installWordPaperDaily}=await import('/assets/math-study/y9-word-papers-render-20261205.js?runtime=a147202612310002');
     installWordPaperDaily(ids,slotIds?{recovery:true,slotIds}:undefined);
   }
 }
@@ -356,7 +356,7 @@ function setupDatedMathsPage(date,label,intro){
 }
 
 async function openMathsMistakeReview(date){
-  const {mathsMistakeReview}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a147202612310001');
+  const {mathsMistakeReview}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a147202612310002');
   setupDatedMathsPage(date,'Review Incorrect Answers','Maths practice for '+date+'. Practice attempts leave the saved first answers and score intact and earn no Recovery Credit or Daily XP.');
   const review=mathsMistakeReview({state:await loadMathsSnapshot(date),date,today:schoolDay()});
   if(!review)throw Error('No verified incorrect first answers are available for this review.');
@@ -413,8 +413,8 @@ async function openMathsMistakeReview(date){
 }
 
 async function openMathsRecovery(date){
-  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory,mathsMistakeReview,mathsMistakeReviewHref}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a147202612310001');
-  const {saveFirstMathsRecoveryAnswer}=await import('/assets/durable-study-evidence-20261018.js?runtime=a147202612310001');
+  const {scoreMathsRecovery,mathsRecoveryAnswer,reconcileMathsRecoveryHistory,mathsMistakeReview,mathsMistakeReviewHref}=await import('/assets/math-study/higher-recovery-20261206.js?runtime=a147202612310002');
+  const {saveFirstMathsRecoveryAnswer}=await import('/assets/durable-study-evidence-20261018.js?runtime=a147202612310002');
   const today=schoolDay();
   // Standalone player must not import the SPA entry (it hydrates the
   // entire document). Read the saved assignment and durable marks only.

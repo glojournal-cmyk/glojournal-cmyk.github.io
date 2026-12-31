@@ -75,6 +75,13 @@ async function transact(mode,key,data){
 }
 function read(key){return transact("readonly",key)}
 function write(key,data){return transact("readwrite",key,data)}
+// Temporary, bounded staging slot. Never listed as a user backup or replayed.
+export async function stageRestoreImage(data){
+ const key="verified-restore-staging-v1";
+ await write(key,{data});
+ const copy=await read(key);
+ if(copy?.data!==data)throw Error("Restore staging verification failed");
+}
 export function validSnapshot(saved){
  if(!saved||typeof saved.data!=="string"||!saved.data.length)return false;
  try {const p=JSON.parse(saved.data);return p?.app==="lux-scholar-garden"&&typeof p.state?.xp==="number"&&Array.isArray(p.state?.daily);}
@@ -245,7 +252,7 @@ export function recoverProgressStorage(store){
   // byte-verified journal duplicate after inserting and rereading every row.
   // Never remove an unverified fallback or use archive success as save success.
   try{
-    const {archiveVerifiedAnswerFallback}=await import("./durable-study-evidence-20261018.js?runtime=a147202612310001");
+    const {archiveVerifiedAnswerFallback}=await import("./durable-study-evidence-20261018.js?runtime=a147202612310002");
     if(await archiveVerifiedAnswerFallback()&&attempt())return true;
   }catch{}
   return false;

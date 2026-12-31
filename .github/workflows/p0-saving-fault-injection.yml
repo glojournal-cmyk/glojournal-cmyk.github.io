@@ -1,7 +1,7 @@
 name: P0 Saving Fault Injection
 on:
   push:
-    branches: [main]
+    branches: [qa/a147-p0-storage-20261231, main]
     paths:
       - "assets/index-BLVOhKhN.core.js"
       - "tests/p0-saving-fault-injection.mjs"

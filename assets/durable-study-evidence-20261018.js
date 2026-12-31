@@ -1,9 +1,9 @@
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a147202612310001';
+import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a147202612310002';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a147202612310001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a147202612310002')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
@@ -279,7 +279,7 @@ export async function hasDatedAnswerTrace(date){
 // worker can reopen the same database and replay the same insert-only write.
 function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
- const url=new URL('./first-answer-worker-20261212.js?runtime=a147202612310001',import.meta.url);
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a147202612310002',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
  mathsTrace("Worker start",{operation,saveOp});
@@ -835,4 +835,20 @@ export async function serialRecoveryDraft(run){
    };
   }catch{fail()}
  });
+}
+
+// Bridge the interval between committing a portable backup and the optional
+// journal backfill. Missing first answers use the existing verified local
+// receipt format, never a second award or a new answer namespace.
+export function withRestoreReceiptLock(run){return withMathsReceiptLock(run)}
+export function stageRestoreReceipts(existing,incoming){
+ const prior=new Map(existing.map(r=>[r.attemptId,r]));
+ const merged=combineProtectedFirstAnswers(existing,...incoming);
+ const added=merged.filter(r=>!prior.has(r.attemptId)||JSON.stringify(prior.get(r.attemptId))!==JSON.stringify(r));
+ if(!added.length)return [];
+ const replacements=new Set(added.map(r=>r.attemptId));
+ if(!added.every(validLocal))throw Error("Cannot stage an invalid first answer");
+ const out=[...strictLocalRows().filter(r=>!replacements.has(r.attemptId)),...added];
+ combineProtectedFirstAnswers(out,merged);
+ return [[FALLBACK,out]];
 }

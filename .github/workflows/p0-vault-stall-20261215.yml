@@ -1,5 +1,8 @@
 name: P0 vault stall and backup preservation
 on:
+  push:
+    branches: [qa/a147-p0-storage-20261231]
+    paths: ['assets/index-BLVOhKhN.js', 'assets/backup-vault-20261011.js', 'assets/primary-progress-compact-20261226.js', 'tests/restore-atomic-20261231.mjs']
   pull_request:
     paths:
       - 'assets/backup-vault-20261011.js'

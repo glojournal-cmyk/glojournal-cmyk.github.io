@@ -3,6 +3,7 @@ on:
   push:
     branches: [qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
     paths:
+      - 'tests/restore-atomic-20261231.mjs'
       - 'tests/p0-stalled-receipt-20261231.mjs'
       # Route-shell cache revisions can split the app singleton and strand
       # previously assigned French/Latin Recovery questions.

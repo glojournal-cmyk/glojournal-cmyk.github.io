@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a147202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a147202612310002",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -247,6 +247,7 @@
     return full.filter(row=>ids.has(row?.attemptId));
   }
   async function migrate(){
+    barrier(KEY);if(restoring)return;
     if(rescue||!root.indexedDB)return;
     const snapshot=main(),copy=safety(),value=read();
     if(!value)return;
@@ -255,7 +256,7 @@
     const id=root.crypto?.randomUUID?.()||("history-"+Date.now()+"-"+Math.random().toString(36).slice(2));
     const verified=await commitRows(rows,id);
     // Never project a snapshot if a newer answer arrived during the IDB commit.
-    if(main()!==snapshot||safety()!==copy){schedule();return}
+    if(restoring||get(UNDO)!==null||generation!==get(EPOCH)||main()!==snapshot||safety()!==copy){schedule();return}
     const before=archive;
     try{
       const encoded=projected(value,verified);archive=verified;
@@ -267,11 +268,102 @@
     if(rescue||!root.indexedDB||timer!==null||typeof setTimeout!=="function")return;
     timer=setTimeout(()=>{
       timer=null;
-      if(migrating)return schedule();
+      if(migrating||restoring)return schedule();
       migrating=migrate().catch(e=>{console.warn("History archival deferred; full saved state retained",e)}).finally(()=>{migrating=null});
     },1500);
   }
+  // A restore has ONE commit point: verified removal of UNDO. The staged
+  // vault is never authoritative. No await between publishing UNDO and commit.
+  const UNDO="lux-restore-undo-v1",EPOCH="lux-restore-generation-v1",LOCK="lux-restore-transaction-v1";
+  const removeNative=gate?.remove||Storage.prototype.removeItem;
+  const get=k=>nativeGet.call(root.localStorage,k);
+  const participants=new Set([KEY,SAFETY,EPOCH,"lux-marked-answer-fallback-v1","lux-practice-drafts-v1","scholar-biology-cell-practice-v1",
+    "lux-topic-learning-v1","lux-maths-study-v1","lux-maths-draft-v1","lux-assessment-v1",
+    "lux-pet-companion-v1","lux-french-separate-reassessment-v1",
+    ...["pinned","practice","vocab","maths"].map(s=>"lux-v3-"+s+"-recovery-plans-v1")]);
+  const protectedKey=k=>participants.has(k)||/^lux-(?:pinned|maths)-recovery-pending-v1:/.test(k);
+  let generation,restoring=false;
+  function verifiedPut(k,v){
+    if(v===null)removeNative.call(root.localStorage,k);
+    else nativeSet.call(root.localStorage,k,v);
+    if(get(k)!==v)throw Error("Restore write did not verify: "+k);
+  }
+  function barrier(k){
+    if(protectedKey(k)&&(generation!==get(EPOCH)||get(UNDO)!==null))
+      throw Error("Restore in progress or completed elsewhere. Reopen saved progress.");
+  }
+  function restoreBefore(raw){
+    if(!raw||get(UNDO)!==raw)throw Error("Restore record changed");
+    const {version,before,sameCopy}=JSON.parse(unpack(raw));
+    if(version!==1||!Array.isArray(before)||!before.every(pair=>Array.isArray(pair)&&pair.length===2&&
+      typeof pair[0]==='string'&&protectedKey(pair[0])&&(pair[1]===null||typeof pair[1]==='string')))
+      throw Error("Invalid restore record");
+    const prior=new Map(before);
+    if(sameCopy)prior.set(SAFETY,prior.get(KEY));
+    if(!prior.has(KEY)||!prior.has(SAFETY)||!prior.has(EPOCH))throw Error("Incomplete restore record");
+    return prior;
+  }
+  function rollbackRestore(raw){
+    const prior=restoreBefore(raw);
+    // Release growth before undoing shrinkage. Repeating after another
+    // interruption is harmless. A failed rollback leaves the barrier intact.
+    const delta=([k,v])=>(v?.length||0)-(get(k)?.length||0);
+    for(const [k,v] of [...prior].sort((a,b)=>delta(a)-delta(b)))
+      if(get(k)!==v)verifiedPut(k,v);
+    for(const [k,v] of prior)if(get(k)!==v)throw Error("Restore recovery not verified");
+    verifiedPut(UNDO,null);
+    generation=get(EPOCH);cachedEncoded=cachedRaw=parsedRaw=parsedState=null;
+  }
+  async function commitRestore(value,links,stage,stillCurrent){
+    if(!compatible||rescue||!root.navigator?.locks?.request)throw Error("Safe restore requires Web Locks");
+    return root.navigator.locks.request(LOCK,{ifAvailable:true},async lock=>{
+      if(!lock||restoring)throw Error("Another restore is running");
+      barrier(KEY);restoring=true;
+      try{
+        if(migrating)await migrating;
+        const old=read(),parsed=JSON.parse(value);
+        if(old&&!preserves(old,parsed))throw Error("Restore would drop newer answers, XP or rewards");
+        const encoded=projected(value,archive,parsed);
+        if(hydrate(encoded)!==value)throw Error("Restore compact round trip failed");
+        const next=new Map(links);
+        if(next.size!==links.length||links.some(([k,v])=>!protectedKey(k)||[KEY,SAFETY,EPOCH].includes(k)||typeof v!=='string'))
+          throw Error("Bad restore participants");
+        next.set(SAFETY,encoded);next.set(KEY,encoded);next.set(EPOCH,root.crypto.randomUUID());
+        const before=new Map([...next.keys()].map(k=>[k,get(k)]));
+        const sameCopy=before.get(KEY)===before.get(SAFETY);
+        const original=JSON.stringify({version:1,sameCopy,before:[...before].filter(([k])=>!sameCopy||k!==SAFETY)});
+        const undo=pack(original);
+        if(unpack(undo)!==original)throw Error("Restore safety copy could not be verified");
+        await stage(JSON.stringify([...next]));
+        if(!stillCurrent()||get(UNDO)!==null||[...before].some(([k,v])=>get(k)!==v))
+          throw Error("Progress changed during restore; retry with the latest record");
+        try{
+          verifiedPut(UNDO,undo);
+          for(const [k,v] of next)verifiedPut(k,v);
+          for(const [k,v] of next)if(get(k)!==v)throw Error("Restore readback mismatch");
+          if(hydrate(main())!==value)throw Error("Restored history differs");
+          verifiedPut(UNDO,null);
+        }catch(error){
+          if(get(UNDO)===undo){rollbackRestore(undo);throw error}
+          // A storage provider can lose the acknowledgement AFTER remove.
+          if(get(UNDO)!==null||[...next].some(([k,v])=>get(k)!==v))throw error;
+        }
+        generation=next.get(EPOCH);cachedEncoded=encoded;cachedRaw=value;parsedRaw=value;parsedState=parsed;
+        return true;
+      }finally{restoring=false}
+    });
+  }
+
   async function initialise(){
+    generation=get(EPOCH);
+    if(get(UNDO)!==null){
+      if(!root.navigator?.locks?.request)throw Error("Recovery requires Web Locks");
+      await root.navigator.locks.request(LOCK,()=>{
+        const raw=get(UNDO);
+        if(raw!==null)rollbackRestore(raw);
+        generation=get(EPOCH);
+      });
+    }
     const raw=main(),copy=safety();
     if(isArchive(copy)&&!isArchive(raw))return conflict();
     if(isArchive(raw)){
@@ -296,14 +388,33 @@
     return {primary,safety:backup,required,...snapshot,stable:primary===main()&&backup===safety()};
   }
   Storage.prototype.getItem=function(key){
+    // If a provider still refuses undo writes, expose only the old image
+    // to readers. Hydration remains gated and all writes remain blocked.
+    if(this===root.localStorage&&protectedKey(String(key))){
+      const pending=get(UNDO);
+      if(pending!==null){
+        const old=restoreBefore(pending);
+        if(old.has(String(key)))return String(key)===KEY?hydrate(old.get(KEY)):old.get(String(key));
+      }
+    }
     if(this===root.localStorage&&!compatible&&(String(key)===KEY||String(key)===SAFETY))return conflict();
     return this===root.localStorage&&String(key)===KEY?read():nativeGet.call(this,key);
   };
   Storage.prototype.setItem=function(key,value){
+    if(this===root.localStorage)barrier(String(key));
     if(this===root.localStorage&&!compatible&&(String(key)===KEY||String(key)===SAFETY))return conflict();
     return this===root.localStorage&&String(key)===KEY?write(String(value)):nativeSet.call(this,key,value);
   };
-  if(compatible&&gate){Storage.prototype.removeItem=gate.remove;Storage.prototype.clear=gate.clear;}
+  if(compatible&&gate){
+    Storage.prototype.removeItem=function(key){
+      if(this===root.localStorage)barrier(String(key));
+      return removeNative.call(this,key);
+    };
+    Storage.prototype.clear=function(){
+      if(this===root.localStorage)barrier(KEY);
+      return gate.clear.call(this);
+    };
+  }
   if(!compatible&&!gate){
     const remove=Storage.prototype.removeItem,clear=Storage.prototype.clear;
     Storage.prototype.removeItem=function(key){if(this===root.localStorage&&(String(key)===KEY||String(key)===SAFETY))return conflict();return remove.call(this,key)};
@@ -324,7 +435,7 @@
     };
     if(!rescue){if(root.document?.body)show();else root.document?.addEventListener("DOMContentLoaded",show,{once:true});if(!compatible)root.setInterval?.(show,500)}
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,release,
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,ready,release,commitRestore,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

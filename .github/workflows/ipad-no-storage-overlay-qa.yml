@@ -1,7 +1,7 @@
 name: iPad save overlay QA
 on:
   push:
-    branches: [main]
+    branches: [qa/a147-p0-storage-20261231, main]
     paths:
       - 'assets/storage-health-20261011.js'
       - 'index.html'
