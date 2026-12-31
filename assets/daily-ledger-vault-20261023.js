@@ -1,5 +1,5 @@
-import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a161202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a161202612310001';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a162202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a162202612310001';
 // Small, independent IndexedDB receipt vault for real dated Daily tasks.
 // It never stores the 593MB app, never creates XP/answers and never clears data.
 import {mergeDailyHistory,mergeDailyRecordRow} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";

@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a161202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a162202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -561,7 +561,25 @@ function exclusive(run){
 }
 async function settlePublisher(head){
  if(!head||head.done){
-  if(get(inflightKey)!==null)verifiedPut(inflightKey,null)
+  const bytes=get(inflightKey)
+  if(bytes===null)return
+  const pending=JSON.parse(bytes)
+  const [id,gen,rev]=pending.key
+  requireEqual(gen===get('sg-v2-active')&&Number.isSafeInteger(rev)&&rev>0)
+  if(head?.done&&head.id===id&&head.gen===gen&&head.rev===rev){
+   requireEqual((await ledger(id)).award?.rev===rev)
+   verifiedPut(inflightKey,null)
+   return
+  }
+  // A rejected first decision can only be replayed from a verified intent.
+  // A bare marker, a mismatched record or a third image stops admission.
+  const intent=pending.intent
+  requireEqual(intent&&intent.id===id&&intent.rev===rev&&intent.gen===gen&&
+   intent.base===(head?.rev||0)&&intent.base+1===rev&&intent.award.id===id&&intent.award.rev===rev&&
+   [KEY,SAFETY,PET].every((k,i)=>get(k)===intent.before[i]))
+  await ledger(id,{...intent,prepare:true})
+  await ledger(id,intent)
+  await settlePublisher(intent)
   return
  }
  if(head.prepare){
@@ -623,8 +641,14 @@ async function publishAward(id,identity,store,compute){
   const gen=get('sg-v2-active'),rev=base+1
   const totals=effects(slot.primary,after[2])
   const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
-  verifiedPut(inflightKey,JSON.stringify([id,gen,rev]))
-  await ledger(id,{...intent,prepare:true})
+  const key=[id,gen,rev]
+  verifiedPut(inflightKey,JSON.stringify({key}))
+  try{await ledger(id,{...intent,prepare:true})}catch(error){
+   // Only the failed path stores a temporary local image. Never synthesize
+   // missing points from a later balance or a bare formal attempt.
+   verifiedPut(inflightKey,JSON.stringify({key,intent}))
+   throw error
+  }
   await ledger(id,intent)
   await settlePublisher(intent)
   const check=await ledger(id)
@@ -635,6 +659,45 @@ async function publishAward(id,identity,store,compute){
  }).catch(e=>{projectionFailed=true;root.__luxUnsavedStudyChanges=true;root.dispatchEvent(new CustomEvent('scholar:storage-status',{detail:{saved:false,unsaved:true,error:'Reward unverified. Reopen to reconcile.'}}));throw e})
 }
 
+  async function confirmChecked(rows){
+   if(!rows.length)return true
+   const api=await import('/assets/first-answer-store-v2.js')
+   await api.ensure()
+   const db=await api.openEvidence(),gen=api.admitted()
+   return new Promise((resolve,reject)=>{
+    const tx=db.transaction('control','readonly'),c=tx.objectStore('control')
+    const head=c.get(headKey),proofs=rows.map(r=>c.get('award:attempt:'+r.attemptId))
+    const timer=setTimeout(()=>{reject(Error('Award evidence unavailable'));try{tx.abort()}catch{}},3500)
+    tx.onabort=()=>{clearTimeout(timer);reject(tx.error||Error('Award proof unavailable'))}
+    tx.oncomplete=()=>{
+     clearTimeout(timer)
+     try{
+      requireEqual(head.result?.gen===gen&&head.result.done&&gen===api.admitted()&&!get(inflightKey))
+      for(const [i,p] of proofs.entries()){
+       const r=rows[i],award=p.result
+       requireEqual(award?.id==='attempt:'+r.attemptId&&award.rev<=head.result.rev)
+       const [qid,subject,correct]=JSON.parse(award.signature)
+       requireEqual(qid===r.questionId&&correct===r.correct&&(!r.subject||r.subject===subject))
+      }
+      resolve(true)
+     }catch(e){reject(e)}
+    }
+   })
+  }
+  async function verifiedPeer(live,disk,day){
+   if(!Number.isSafeInteger(disk?.publisherRev)||disk.publisherRev<=(live.publisherRev||0)||disk.today!==day||live.today!==day)return false
+   const known=new Map((live.formalAttemptLog||[]).filter(a=>a.day===day).map(a=>[a.attemptId,a]))
+   const entries=(disk.formalAttemptLog||[]).filter(a=>a.day===day)
+   if([...known].some(([id,a])=>!id||!entries.some(b=>b.attemptId===id&&b.questionId===a.questionId&&b.correct===a.correct)))return false
+   const extra=entries.filter(a=>!known.has(a.attemptId))
+   if(extra.length!==disk.publisherRev-(live.publisherRev||0)||extra.length>32)return false
+   const proofs=await Promise.all(extra.map(a=>ledger('attempt:'+a.attemptId)))
+   return new Set(proofs.map(p=>p.award?.rev)).size===extra.length&&proofs.every(({head,award},i)=>{
+    if(!head?.done||head.rev!==disk.publisherRev||head.id!==disk.publisherLast||!award||award.rev<=(live.publisherRev||0)||award.rev>head.rev)return false
+    const [q,s,correct]=JSON.parse(award.signature),row=extra[i]
+    return q===row.questionId&&s===row.subject&&correct===row.correct
+   })
+  }
   async function walletCommit(id,identity,fn){
    await ready
    const adapter={persist:{batch:fn=>fn()},setState(state){
@@ -783,7 +846,7 @@ async function publishAward(id,identity,store,compute){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},
