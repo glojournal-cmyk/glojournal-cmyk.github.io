@@ -2,7 +2,7 @@
 <html lang="en"><head><script>(function(){var t="a157202612310001",p=Storage.prototype,g=p.getItem,s=p.setItem,r=p.removeItem,c=p.clear,k="lux-scholar-garden-v1",locked=function(o,n){return o===localStorage&&(n===k||n===k+"-compact-safety-v1")},stop=function(){throw Error("Scholar update incomplete; reload without clearing data")},show=function(){var f=function(){if(!document.body||document.getElementById("lux-release-retry"))return;var b=document.createElement("button");b.id="lux-release-retry";b.textContent="Update incomplete. Tap to retry safely";b.style.cssText="position:fixed!important;inset:0!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;width:100vw!important;height:100vh!important;pointer-events:auto!important;background:#fff8e8;color:#17283b;font-size:1.3rem";b.onclick=function(){var u=new URL(location.href);u.searchParams.set("luxRelease",t);u.searchParams.set("luxRetry",Date.now());location.replace(u.href)};document.documentElement.append(b)};document.body?f():document.addEventListener("DOMContentLoaded",f,{once:true})};window.__luxArchiveReleaseGate={token:t,get:g,set:s,remove:r,clear:c,show:show};p.getItem=function(n){if(locked(this,n))return stop();return g.call(this,n)};p.setItem=function(n,v){if(locked(this,n))return stop();return s.call(this,n,v)};p.removeItem=function(n){if(locked(this,n))return stop();return r.call(this,n)};p.clear=function(){if(this===localStorage)return stop();return c.call(this)};var pending=function(){return window.__luxPrimaryProgressCodec?.release!==t};var timer=setInterval(function(){if(!pending()){clearInterval(timer);document.getElementById("lux-release-retry")?.remove();return}if(document.readyState!=="loading")show()},250);for(var ev of ["click","submit","keydown","pointerdown"])document.addEventListener(ev,function(e){if(pending()&&!e.target?.closest?.("#lux-release-retry")){e.preventDefault();e.stopImmediatePropagation();show()}},true);window.addEventListener("DOMContentLoaded",function(){if(pending())show()},{once:true})})();</script><script>(function(){var u="/assets/primary-progress-compact-20261226.js?runtime=a157202612310001",r=new URL(location.href).searchParams.get("luxRetry");if(r&&/^\d+$/.test(r))u+="&retry="+r;document.write('<script src="'+u+'" onerror="window.__luxArchiveReleaseGate.show()"><\/script>')})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Gloria — Private encrypted backup</title>
 <style>body{font:16px system-ui,sans-serif;max-width:650px;margin:2rem auto;padding:0 1rem;background:#f6f5f1;color:#223127}main{background:white;border-radius:18px;padding:1.5rem;box-shadow:0 5px 30px #16281615}label{display:block;margin:1rem 0 .4rem;font-weight:600}input{display:block;box-sizing:border-box;width:100%;padding:.75rem;border:1px solid #9aa69c;border-radius:8px;font-size:1rem}button{padding:.85rem 1.3rem;background:#235841;color:white;border:0;border-radius:9px;font-size:1rem;cursor:pointer}button:disabled{opacity:.5}p{line-height:1.55}#message{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#46594b}</style></head>
 <body><main><p><a href="/" style="color:#235841;font-weight:700">← Back to Gloria</a></p><section id="local-transfer" lang="zh-Hant" aria-labelledby="transfer-head" style="padding:1rem;background:#eff6ed;border:1px solid #b6cfb7;border-radius:12px;margin-bottom:2rem">
-<h2 id="transfer-head" style="margin:0">只限本機轉移</h2>
+<h2 id="transfer-head" style="margin:0">只限本機轉移 <small style="font-size:12px">L2</small></h2>
 <p>只在原本的主畫面 App 使用。先停止作答，確認沒有待存的答案或獎勵。檔案含私人學習紀錄，請只選「儲存到檔案」→「我的 iPad」，不要選 iCloud、傳送或上傳。毋須輸入下方的雲端密碼。</p>
 <label><input id="local-stop" type="checkbox" style="display:inline;width:auto"> 已停止舊版作答，沒有待存項目</label>
 <button type="button" id="local-prepare" disabled>1. 核對本機紀錄</button>
@@ -17,6 +17,27 @@
 // Source capture only. No network requests for learner records, imports, or storage mutations.
 import {captureFullProgress,CHECKED,POSITION,JOURNALS} from '/assets/permanent-progress-protection-20261206.js?runtime=a157202612310001'
 import {validateCheckpoint} from '/assets/full-checkpoint-restore-20261206.js?runtime=a157202612310001'
+// Show only fixed, non-personal reason codes. Never render raw exceptions or learner data.
+const diagnoses=[
+ ['Source release mismatch','V01 版本未就緒'],['Not safe to export','V02 尚有未完成的儲存或還原'],
+ ['No validated current progress','S01 未能讀取主紀錄'],['No established learner progress','S02 未能確認學習紀錄'],
+ ['Unreadable linked progress','S03 附屬紀錄無法讀取'],['Invalid linked progress','S04 附屬紀錄格式不符'],
+ ['Progress changed during checkpoint','S05 核對時紀錄有變動'],['Source changed during capture','S06 兩次讀取結果不同'],
+ ['Checked data changed','S07 首答或進度有變動'],['Checkpoint state','S08 主紀錄核對不符'],
+ ['Invalid pet wallet','W01 獎勵紀錄格式不符'],['Wallet unavailable','W02 未能讀取獎勵紀錄'],
+ ['No history proof','H01 未能確認答案歷史'],['Duplicate attempt','H02 答案編號重複'],
+ ['Unsettled checked answer','H03 已保存的首答未能在歷史紀錄配對'],
+ ['Conflicting checked answer','H04 首答與歷史紀錄不一致'],
+ ['Invalid or duplicate journal row','J08 紀錄格式或識別碼重複'],['Checked session identity','J09 作答識別碼不一致'],
+ ['Journal key mismatch','J10 紀錄鍵值不符'],['Invalid relief record','R01 補做延期紀錄格式不符'],
+ ['File inconsistent','F01 建立檔案時核對失敗'],['Wrong file','F02 所選檔案與本次匯出不同'],
+ ['Changed','F03 儲存後紀錄有變動'],['Timeout','T01 本機讀取逾時']]
+const fixedErrors=new WeakMap()
+function messageFor(e){
+ const why=fixedErrors.get(e)||diagnoses.find(([prefix])=>String(e?.message||'').startsWith(prefix))?.[1]||
+ (e?.name==='SyntaxError'?'S09 紀錄無法解讀':e?.name==='SecurityError'?'S10 儲存存取受限':'X01 核對未完成')
+ return '已停止：'+why+'。請只提供錯誤代碼，保留原 App 和檔案，不要匯入或清除資料。'
+}
 const guard=(ok,msg)=>{if(!ok)throw Error(msg)}
 // A failed or absent source must not appear as an empty journal.
 function strictJournal(name,table){
@@ -25,7 +46,13 @@ function strictJournal(name,table){
   const end=(error,rows)=>{
    if(done)return
    done=true;clearTimeout(timer);db?.close()
-   if(error)reject(error);else resolve({status:'read',rows})
+   if(error){
+    const index=JOURNALS.findIndex(([n])=>n===name)
+    const reason=({'Missing source':'M','Blocked source':'B','Journal unavailable':'T','Unreadable source':'R'})[error.message]||'E'
+    const label=['答案','草稿','日期進度','完成收據','詞彙','首答','作答位置'][index]
+    fixedErrors.set(error,'D'+(index+1)+reason+' '+label+({M:'資料庫不存在',B:'資料庫受阻',T:'讀取逾時',R:'讀取中斷',E:'讀取失敗'})[reason])
+    reject(error)
+   }else resolve({status:'read',rows})
   }
   const timer=setTimeout(()=>{end(Error('Journal unavailable'));try{tx?.abort()}catch{}},15000)
   const r=indexedDB.open(name===POSITION?CHECKED:name)
@@ -74,7 +101,11 @@ async function localSnapshot(){
   const mark=ids.get(key)
   guard(mark,'Unsettled checked answer')
   for(const field of ['day','questionId','dailyTaskId','subject','at','correct','given','selectedOptionId','recoveryFor']){
-   if(value[field]!==undefined)guard(JSON.stringify(mark[field])===JSON.stringify(value[field]),'Conflicting checked answer')
+   if(value[field]!==undefined&&JSON.stringify(mark[field])!==JSON.stringify(value[field])){
+    const error=Error('Conflicting checked answer')
+    fixedErrors.set(error,'H04-'+(['day','questionId','dailyTaskId','subject','at','correct','given','selectedOptionId','recoveryFor'].indexOf(field)+1)+' 首答與歷史紀錄不一致')
+    throw error
+   }
   }
  }
  guard(source.linkedStorage['lux-pet-companion-v1'],'Wallet unavailable')
@@ -120,7 +151,7 @@ el('prepare').onclick=async()=>{
   snapshot=copy;file=candidate
   el('file').hidden=false
   note('已讀取七組紀錄，歷史答案 '+copy.state.formalAttemptLog.length+' 筆。檔案尚未儲存。只選「我的 iPad」。')
- }catch{if(serial===token)reset(stop)}
+ }catch(e){if(serial===token)reset(messageFor(e))}
 }
 el('save').onclick=async()=>{
  if(!file||!el('stop').checked)return
@@ -139,7 +170,7 @@ el('check').onchange=async()=>{
   guard(selected.size===file.size&&await selected.text()===JSON.stringify(snapshot),'Wrong file')
   guard(stable(await checked())===stable(snapshot),'Changed')
   if(serial===token){el('stop').checked=false;reset('本機檔案核對一致。尚未轉移。請保留檔案及舊 App，暫停作答。')}
- }catch{if(serial===token)reset(stop)}
+ }catch(e){if(serial===token)reset(messageFor(e))}
 }
 
 </script>
