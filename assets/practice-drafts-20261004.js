@@ -3,7 +3,7 @@
 (function(root){
  "use strict";
  const source=root.document?.currentScript?.src;
- if(source&&new URL(source).searchParams.get('runtime')!=='a149202612310001')
+ if(source&&new URL(source).searchParams.get('runtime')!=='a151202612310001')
   throw Error('Reload the current Scholar Garden version before opening saved practice.');
  if(root.LuxPracticeDrafts?.revision==="20261221-checkpoint-rc3")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
@@ -186,7 +186,7 @@
  async function checkedEvidence(){
    if(!root.indexedDB)return [];
    // Compatibility API for callers with a saved practice session.
-   return (await import('./durable-study-evidence-20261018.js?runtime=a149202612310001')).readCheckedEvidence();
+   return (await import('./durable-study-evidence-20261018.js?runtime=a151202612310001')).readCheckedEvidence();
  }
  async function recoverPositions(){
    if(!root.indexedDB)return;

@@ -1,16 +1,16 @@
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
-import {guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a149202612310001';
-import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a149202612310001';
-import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a149202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a149202612310001';
-import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js?runtime=a149202612310001';
+import {usePeerMark,guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a151202612310001';
+import {acquireStudyLock} from './recovery-cross-plan-reservations-20261206.js?runtime=a151202612310001';
+import {serialRecoveryDraft} from './durable-study-evidence-20261018.js?runtime=a151202612310001';
+import {publishProgress} from './recovery-core.js?runtime=a151202612310001';
+import {physicsAnswerFields,physicsFormValue} from './physics-stage9c.js?runtime=a151202612310001';
 import {questionDiagram} from './daily-question-diagram.js';
 // Dedicated fixed-slot Daily player; only an explicit saved assignment can
 // open this route. Normal Daily planning does not yet issue slot plans.
-import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=a149202612310001';
-import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=a149202612310001';
-import {saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=a149202612310001';
-import {mixedDailyTask,resolveMixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a149202612310001';
+import {ordinaryDailySlotRoute,resolveOrdinaryDailySlotTask,reconcileOrdinaryDailySlotState,loadOrdinaryDailySlotBank,mergeOrdinaryDailySlotJournal,ordinaryDailySlotSubmissionJournal} from './daily-approved-slot-route-20261206.js?runtime=a151202612310001';
+import {submitApprovedDailySlot} from './daily-approved-slot-evidence-20261206.js?runtime=a151202612310001';
+import {readScopedProtectedFirstAnswers,saveFirstApprovedDailySlot,readFirstApprovedDailySlots} from './durable-study-evidence-20261018.js?runtime=a151202612310001';
+import {mixedDailyTask,resolveMixedDailyTask} from './daily-subject-scope-20261230.js?runtime=a151202612310001';
 const allowed=new Set(['mc_single','typed_exact','typed_equivalent','typed_short','controlled_translation']);
 export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,questionsForTopic,markQuestion}){
  const {useState,useEffect,useRef}=react,{jsx:h,jsxs:hs}=jsx;
@@ -54,7 +54,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const supported=q&&(allowed.has(q.format)||(science&&q?.format==='calculation'&&q.answer?.mode==='numeric'&&Number.isFinite(q.answer.value)))&&!Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')&&(!stimulus.image||diagram);
  const heldAnswer=useRef(null);
  const guard=q?guardSlot(dailyPrefix+JSON.stringify([day,taskId,q.slotId||q.id,q.id]),heldAnswer,acquireStudyLock,serialRecoveryDraft):null;
+ const peer=usePeerMark(react,q&&!feedback?['v3-daily-slot',day,taskId,q.slotId].join(':'):null,q?.id,readScopedProtectedFirstAnswers,lock);
  const submit=async value=>{
+  if(peer&&guard?.pending===null)return;
   if(!guard||guard.lost||(guard.pending!==null&&guard.pending!==value))return;
   if(lock.current||!supported||!diagramReady)return;
   lock.current=true;setBusy(true);setError('');
@@ -73,6 +75,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
   }catch(e){if(mounted.current)setError(e?.message||'Answer could not be saved.')}
   finally{lock.current=false;if(mounted.current)setBusy(false)}
  };
+ if(peer&&!busy&&!feedback&&!guard?.lost&&guard?.pending===null)return card([
+  h('p',{role:'status',children:'This first answer was saved in another tab. Reopen to check your progress.'}),
+  h('button',{type:'button',className:'btn-primary',onClick:()=>location.reload(),children:'Reopen saved question'}),home]);
  if(feedback)return card([heading,h('h2',{children:feedback.prompt}),h('p',{role:'status',children:feedback.already?'Your first answer was already saved.':feedback.correct?'Well done!':'Not quite.'}),feedback.physicsMark?h('p',{children:'Marks: '+feedback.physicsMark.score+' / '+feedback.physicsMark.total}):null,!feedback.correct&&feedback.model?scheme(jsx,feedback.physicsMark?'Source mark scheme':'Correct answer',feedback.model):null,h('button',{type:'button',className:languagesUI?'approved-slot-continue':'btn-primary',...(languagesUI?{style:{minHeight:'48px',padding:'10px 20px',background:'#e9c483',color:'#102033',borderRadius:'12px',fontWeight:700}}:{}),onClick:()=>{setAnswer('');setFeedback(null)},children:feedback.physicsMark?'Save & Continue':'Continue'}),home]);
  if(!bank)return card([heading,h('p',{role:'status',children:error||'Restoring saved Daily questions…'}),error?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading questions'}):null,home]);
  if(!session?.eligible)return card([heading,h('p',{role:'alert',children:session?.reason||'Assignment unavailable.'}),home]);

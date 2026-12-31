@@ -10,7 +10,7 @@ on:
       - 'tests/daily-session-credit-20261021.test.mjs'
       - '.github/workflows/daily-session-credit-20261021.yml'
   push:
-    branches: [qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
     paths:
       - 'tests/stage3-index.test.mjs'
       - 'tests/continuity-gates.mjs'

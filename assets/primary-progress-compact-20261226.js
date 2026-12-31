@@ -54,10 +54,42 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a149202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a151202612310001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
+  // Retry transport belongs to the shell, never to a dated assignment.
+  // Only consume our own paired metadata, before the router captures search.
+  if(compatible&&gate&&script?.src&&!root.__luxReleaseWatch){
+    root.__luxReleaseWatch=release;
+    const u=new URL(root.location.href);
+    const values=k=>u.searchParams.getAll(k);
+    if(values('luxRelease').length===1&&/^a[0-9]{15}$/.test(u.searchParams.get('luxRelease'))&&
+       values('luxRetry').length===1&&/^[0-9]+$/.test(u.searchParams.get('luxRetry'))){
+      u.searchParams.delete('luxRelease');u.searchParams.delete('luxRetry');
+      root.history.replaceState(root.history.state,'',u.href);
+    }
+    // Never auto-reload an active player or discard a pending first answer.
+    // The HTML gate only covered codec failures, not a broken module graph.
+    let failed=false;
+    const show=()=>{
+      if(failed||root.__luxAppReady)return;
+      failed=true;
+      const offer=()=>{if(!root.__luxAppReady)gate.show?.()};
+      if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',offer,{once:true});
+      else offer();
+      // One tick after the shell removes its temporary codec warning.
+      root.setTimeout(offer,350);
+    };
+    gate.moduleFailed=show;
+    root.addEventListener('error',event=>{
+      if(String(event.message||'').includes('Incompatible Scholar release'))show();
+      const tag=event.target;
+      if(tag?.tagName==='SCRIPT'&&tag.type==='module'&&tag.src&&
+         new URL(tag.src).pathname==='/assets/index-BLVOhKhN.js')show();
+    },true);
+    root.addEventListener('pageshow',()=>{if(failed&&!root.__luxAppReady)gate.show?.()});
+  }
   const nativeGet=gate?.get||Storage.prototype.getItem,nativeSet=gate?.set||Storage.prototype.setItem;
   const main=()=>nativeGet.call(localStorage,KEY),safety=()=>nativeGet.call(localStorage,SAFETY);
   const H1=PREFIX+"H1:",DB="lux-scholar-formal-history-v1",ROWS="rows",ORDERS="orders";

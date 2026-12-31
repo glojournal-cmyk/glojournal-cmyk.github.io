@@ -1,0 +1,45 @@
+name: Core release integrity and interactions
+on:
+  push:
+    branches: [qa/a151-core-reliability-20261231]
+  workflow_dispatch:
+    inputs:
+      deployed:
+        description: Optional public HTTPS preview or production origin, matching this commit
+        required: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Assemble and check full static output
+        run: |
+          python3 scripts/core-release.py build ../stage
+          python3 scripts/core-release.py verify ../stage
+      - name: Cold, interrupted, mixed, peer, keyboard, touch and restore
+        run: |
+          export SITE="$PWD/../stage"
+          node tests/core-check.mjs ${{ matrix.browser }}
+          node tests/complete-backup-qa.mjs ${{ matrix.browser }}
+      - name: Check route bytes and real application states
+        env:
+          DEPLOYED: ${{ inputs.deployed }}
+        run: |
+          python3 -m http.server 8533 --directory ../stage --bind 127.0.0.1 &
+          CORE_URL=http://127.0.0.1:8533/ node tests/core-deployed.mjs ${{ matrix.browser }}
+          if [ -n "$DEPLOYED" ]; then
+            CORE_URL="$DEPLOYED" node tests/core-deployed.mjs ${{ matrix.browser }}
+          fi

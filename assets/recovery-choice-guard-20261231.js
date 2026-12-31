@@ -82,3 +82,36 @@ export function guardSlot(key,ref,acquire,serial){
   }
  };
 }
+
+// A peer notification is not proof. Check only the active slot against
+// protected storage; the existing player remains the sole scoring path.
+export function usePeerMark(react,attempt,question,read,lock){
+ const [seen,setSeen]=react.useState(null);
+ react.useEffect(()=>{
+  if(!attempt)return;
+  let active=true,running=false,again=false;
+  async function check(){
+   if(!active||lock.current)return;
+   if(running){again=true;return}
+   running=true;
+   try{
+    const rows=await read([attempt]);
+    if(active&&!lock.current&&rows.some(r=>r.attemptId===attempt&&r.questionId===question&&typeof r.correct==='boolean'))
+     setSeen({attempt});
+   }catch{/* Unavailable is not empty: never advance or credit on a failed read. */}
+   finally{running=false;if(again){again=false;void check()}}
+  }
+  // A primary storage event can precede draft retirement. Re-read after
+  // removal so a peer does not stay on a stale pending-answer screen.
+  const change=e=>{
+   if(e.key==='lux-scholar-garden-v1'||e.key==='lux-marked-answer-fallback-v1'||
+      (e.newValue===null&&(e.key?.startsWith(dailyPrefix)||e.key?.startsWith(pinnedPrefix))))void check();
+  };
+  const resume=()=>{if(!document.hidden)void check()};
+  window.addEventListener('storage',change);
+  window.addEventListener('pageshow',resume);
+  document.addEventListener('visibilitychange',resume);
+  return()=>{active=false;window.removeEventListener('storage',change);window.removeEventListener('pageshow',resume);document.removeEventListener('visibilitychange',resume)};
+ },[attempt,question,read,lock]);
+ return !!attempt&&seen?.attempt===attempt;
+}

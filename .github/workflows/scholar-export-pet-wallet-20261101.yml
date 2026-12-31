@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - qa/a151-core-reliability-20261231
       - fix/scholar-export-preserve-pet-wallet-20261101
     paths:
       - "assets/pet-wallet-backup-20261030.js"
@@ -28,5 +29,7 @@ jobs:
           node-version: "22"
       - name: Verify complete source-bound Scholar + Pet export and race conditions
         run: node --test tests/pet-wallet-export-readonly-20261101.test.mjs tests/latest-30-day-export-20261023.test.mjs tests/full-progress-backup-guard-20261023.test.mjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
       - name: Verify existing full backup contract
         run: node tests/complete-backup-qa.mjs
