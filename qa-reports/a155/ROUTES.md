@@ -1,0 +1,116 @@
+# a155 route inventory
+Generated from staged HTML, catalogue and rendered synthetic Home on 10 Dec 2026. Includes ancillary tools and fallback shells, not a claim every path is a released task. Runtime query modes below supplement static files.
+
+## Home daily plans (click to first available control, Chromium; ms from navigation request, not network SLAs)
+- french-vocab × 30 · 698 ms · `/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab`
+- latin-vocab × 30 · 1035 ms · `/study/latin/practise?daily=1&locked=1&year=8&mode=y8vocab&task=latin-vocab`
+- languages-standard × 10 · 698 ms · `/study/latin/practise?daily=1&locked=1&year=8&mode=standard&task=languages-standard&v3slots=1`
+- y8-standard-a × 10 · 759 ms · `/study/physics/practise?daily=1&locked=1&year=8&mode=standard&task=y8-standard-a&v3slots=1`
+- y8-standard-b × 10 · 820 ms · `/study/physics/practise?daily=1&locked=1&year=9&mode=standard&task=y8-standard-b&v3slots=1`
+- y8-mastery-a × 20 · 464 ms · `/study/biology/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&v3slots=1`
+- y8-mastery-b × 20 · 517 ms · `/study/chemistry/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-b&v3slots=1`
+- weakness-review × 10 · 1474 ms · `/study/latin/practise?daily=1&locked=1&year=8&mode=weak&task=weakness-review&v3slots=1`
+- due-review × 10 · 670 ms · `/study/biology/practise?daily=1&locked=1&year=8&mode=due&task=due-review&v3slots=1`
+- year9-light × 15 · 599 ms · `/study/latin/practise?daily=1&locked=1&year=9&mode=quick&task=year9-light&v3slots=1`
+- maths-daily × 10 · 142 ms · `/study/maths/higher-practice/?daily=1`
+
+## Student mechanisms
+- Dashboard, Study, subject selector, plan launch, history, Review, progress, completion, rewards, settings and export/import.
+- Standard / mastery pinned slots, 5+5 grammar, weighted and legacy vocabulary, weak and due Review, Year 9 Light, Higher Maths, Recovery with original date, correction and expiry.
+- Free practice, school overlays, learning and quick checks, oral/typed/self review, mock draft and results, diagram and workbook canvas, Physics notes.
+- Ancillary games and session routes, equipment balances, archive/transfer. No cosmetic audit or public account operation.
+- Main catalogue subjects: {'latin': 86, 'french': 72, 'english': 8, 'biology': 59, 'chemistry': 27, 'physics': 31}. Maths has dedicated routes. No dedicated Computing task or Computing catalogue in this build.
+
+## Static entry inventory (92)
+- `/404.html`
+- `/assessment/biology-cell-structure/`
+- `/assessment/biology-nov2/practice/`
+- `/assessment/french-nov26/`
+- `/assessment/`
+- `/assessment/latin-oct17/practice/`
+- `/cloud-backup.html`
+- `/content/practice-guides/french-future-tense.html`
+- `/emergency-backup.html`
+- `/encrypted-backup-restore.html`
+- `/garden/`
+- `/import-progress.html`
+- `/`
+- `/mp-reallocation.html`
+- `/notes/`
+- `/notes/year9-latin-key-revision-20261120/`
+- `/pet/`
+- `/play/case-locker/`
+- `/play/dictation-dash/`
+- `/play/element-match/`
+- `/play/error-hunter/`
+- `/play/force-match/`
+- `/play/forma-forge/`
+- `/play/`
+- `/play/manuscript/`
+- `/play/mot-match/`
+- `/play/organelle-match/`
+- `/play/pe-circuit/`
+- `/play/phrase-mosaic/`
+- `/play/runway-check/`
+- `/play/sentence-mosaic/`
+- `/play/sixty-blitz/`
+- `/play/verbum-match/`
+- `/play/weekly-boss/`
+- `/play/word-match/`
+- `/progress-recovery.html`
+- `/progress/weekly/`
+- `/rescue.html`
+- `/restore-snow-owl-level.html`
+- `/restore-snow-owl.html`
+- `/saving-audit.html`
+- `/scholar-marking-v8/`
+- `/scholar/`
+- `/session/french-dictation/`
+- `/session/french-vocab/`
+- `/session/french-writing/`
+- `/study/biology/`
+- `/study/biology/learn/`
+- `/study/biology/play/`
+- `/study/biology/practise/`
+- `/study/biology/progress/`
+- `/study/biology/school-notes/`
+- `/study/chemistry/exam-revision/`
+- `/study/chemistry/exam-revision/mock/`
+- `/study/chemistry/`
+- `/study/chemistry/learn/`
+- `/study/chemistry/play/`
+- `/study/chemistry/practise/`
+- `/study/chemistry/progress/`
+- `/study/english/`
+- `/study/english/learn/`
+- `/study/english/play/`
+- `/study/english/practise/`
+- `/study/english/progress/`
+- `/study/exam-practice/`
+- `/study/french/`
+- `/study/french/learn/`
+- `/study/french/play/`
+- `/study/french/practise/`
+- `/study/french/progress/`
+- `/study/`
+- `/study/languages/standard/`
+- `/study/latin/`
+- `/study/latin/learn/`
+- `/study/latin/november-2026/`
+- `/study/latin/november-2026/nov23/`
+- `/study/latin/play/`
+- `/study/latin/practise/`
+- `/study/latin/progress/`
+- `/study/maths/daily/`
+- `/study/maths/higher-practice/`
+- `/study/maths/`
+- `/study/maths/learn/`
+- `/study/maths/practise/`
+- `/study/maths/progress/`
+- `/study/physics/`
+- `/study/physics/learn/`
+- `/study/physics/mastery/`
+- `/study/physics/play/`
+- `/study/physics/practise/`
+- `/study/physics/progress/`
+- `/study/physics/thermal/`
