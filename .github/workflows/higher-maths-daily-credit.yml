@@ -15,6 +15,8 @@ on:
   push:
     branches: [qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230, qa/higher-maths-daily-credit, qa/a143-recovery-retry-20261231]
     paths:
+      - 'tests/core-transition.mjs'
+      - 'tests/core-check.mjs'
       - 'tests/stage3-index.test.mjs'
       - 'tests/continuity-gates.mjs'
       - 'tests/restore-atomic-20261231.mjs'

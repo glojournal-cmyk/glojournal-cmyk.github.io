@@ -29,9 +29,16 @@ jobs:
         run: |
           python3 scripts/core-release.py build ../stage
           python3 scripts/core-release.py verify ../stage
+      - name: Pin the previously approved runtime for update and rollback tests
+        uses: actions/checkout@v4
+        with:
+          ref: ffba1349292a4b38679b17e438260a734825c1e7
+          path: rollback-site
+          persist-credentials: false
       - name: Cold, interrupted, mixed, peer, keyboard, touch and restore
         run: |
           export SITE="$PWD/../stage"
+          ROLLBACK_ROOT="$PWD/rollback-site" node tests/core-transition.mjs ${{ matrix.browser }}
           node tests/core-check.mjs ${{ matrix.browser }}
           node tests/complete-backup-qa.mjs ${{ matrix.browser }}
       - name: Check route bytes and real application states

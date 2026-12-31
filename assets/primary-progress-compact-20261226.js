@@ -86,7 +86,8 @@
       if(String(event.message||'').includes('Incompatible Scholar release'))show();
       const tag=event.target;
       if(tag?.tagName==='SCRIPT'&&tag.type==='module'&&tag.src&&
-         new URL(tag.src).pathname==='/assets/index-BLVOhKhN.js')show();
+         tag===root.document.querySelector('script[type="module"][src^="/assets/index-BLVOhKhN"]')&&
+         new URL(tag.src).searchParams.get('runtime')===release)show();
     },true);
     root.addEventListener('pageshow',()=>{if(failed&&!root.__luxAppReady)gate.show?.()});
   }
