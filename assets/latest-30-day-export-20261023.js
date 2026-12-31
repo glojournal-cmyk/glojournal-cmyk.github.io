@@ -2,12 +2,12 @@
 // The app's memory is authoritative for today's work; the on-device persisted
 // store and independent IndexedDB journal can supply older dated evidence.
 // Missing dated records are labelled missing; no XP or completion is invented.
-import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=a162202612310001";
+import {readMarkedAnswers,mergeMarkedEvidence,readProtectedFirstAnswers} from "./durable-study-evidence-20261018.js?runtime=a164202612310001";
 import {mergeDailyHistory,v3AssignmentSignature} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
 import {rebuildDatedDailyRecords} from "./daily-dated-answer-reconcile-20261023.js";
 import {assertFullProgressBackup,backupDailyPlanReady} from "./full-progress-backup-guard-20261023.js";
 import {includePetWalletBackup} from "./pet-wallet-backup-20261030.js";
-import {firstAnswerBackup,mergeProtectedIntoHistory,combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=a162202612310001';
+import {firstAnswerBackup,mergeProtectedIntoHistory,combineProtectedFirstAnswers} from './recovery-first-answer-backup-20261206.js?runtime=a164202612310001';
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 const object=value=>value&&typeof value==="object"&&!Array.isArray(value);
 const dayValid=d=>DATE.test(String(d||""))&&
@@ -143,6 +143,7 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
  const readJournal=options.readJournal||readMarkedAnswers;
  const storage=options.storage===undefined?
    (typeof localStorage==="undefined"?null:localStorage):options.storage;
+ if(!options.readJournal)await globalThis.__luxAdmissionReplay
  const journal=await readJournal();
  // Tests may inject a journal; real exports must read the full protected
  // journal, not silently fall back to the 92-day ordinary replay.
@@ -155,6 +156,11 @@ export async function prepareLatest30DayExport(getState,getBaseExport,options={}
    throw Error("Full 30-day export unavailable: today's ten Daily Tasks (V2) or eleven dated Daily Tasks (V3) are not ready.");
   if(options.isHydrated?.()===false)
    throw Error("Learning progress is still loading. Export was not started.");
+  // Never flatten a pending admission into an already-awarded formal record.
+  if(!options.readJournal){
+   const awaiting=journal.filter(r=>r.awardIntent)
+   if(awaiting.length)await globalThis.__luxPrimaryProgressCodec.confirmChecked(awaiting)
+  }
   const before=snapshotKey(live);
   const base=JSON.parse(getBaseExport());
   const stored=persistedState(storage);

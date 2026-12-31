@@ -40,7 +40,7 @@ async function transaction(mode,fn){
 function one(e){check(protectedId(e));return union([e])[0]}
 function guard({c,f,read,done},generation,action){
  read(c.get('activation'),a=>{
-  check(a?.phase==='active'&&a.schema===2&&a.generation===generation&&current()===generation&&raw('sg-v2-bound-epoch')===json(raw(epoch)),'inactive')
+  check(a?.phase==='active'&&a.schema===2&&a.generation===generation,'inactive')
   read(c.get('maintenance'),m=>{
    check(m?.state==='idle'&&m.generation===generation,'busy')
    action(f,c,read,done)
@@ -57,18 +57,41 @@ function winner(id,row){
  const old=legacyById.get(id)
  return union(row?[row]:[],local?[local]:[],old?[old]:[])[0]||null
 }
-function exact(id,ctx,proposed,local){
- return transaction(proposed&&!local?'readwrite':'readonly',t=>guard(t,ctx.generation,(f,c,read,done)=>{
-  read(f.get(id),row=>{
-   const prior=winner(id,row)
-   if(!proposed||prior&&(row!==undefined||raw(stem+id)!==null)){done(prior);return}
-   if(prior)proposed=prior
-   check(!ctx.signal?.aborted&&ctx.allowed(proposed),'scope')
-   if(local)write(stem+id,json(proposed))
-   else f.add({...proposed,id})
-   done(proposed)
-  })
- }))
+// Admission fence is per answer; never hold control while calling Storage.
+async function exact(id,ctx,proposed,local){
+ const busy='sg-v2-local-claim:'+id
+ const claim=local?crypto.randomUUID():null
+ const both=()=>check(!ctx.signal?.aborted&&ctx.generation===admitted(),'retired')
+ both()
+ // Mixed-capability peers cannot insert a new IDB winner between the local
+ // participant's committed read and its readback. An orphan claim is only
+ // recoverable by the next holder of this ID's exclusive Web Lock.
+ if(local)write(busy,claim)
+ try{
+  const force='sg-v2-idb-only:'+id
+  if(!navigator.locks?.request&&proposed){
+   if(raw(force)===null)write(force,'1')
+   check(!raw(busy),'local peer busy')
+  }
+  if(local&&raw(force)!==null)local=false
+  const saved=winner(id)
+  if(proposed)check(ctx.allowed(proposed),'scope')
+  const stored=await transaction(proposed&&!local?'readwrite':'readonly',t=>guard(t,ctx.generation,(f,c,read,done)=>{
+   read(f.get(id),row=>{
+    if(!proposed||local||row!==undefined){done(row);return}
+    if(saved){done(undefined);return}
+    const inserted={...proposed,id}
+    f.add(inserted);done(inserted)
+   })
+  }))
+  both()
+  const canonical=winner(id,stored)
+  if(!local||!proposed||stored||raw(stem+id)!==null)return canonical
+  check(raw(busy)===claim&&ctx.allowed(canonical||proposed),'scope')
+  write(stem+id,json(canonical||proposed))
+  both()
+  return winner(id)
+ }finally{if(claim&&raw(busy)===claim)write(busy,null)}
 }
 export const readFirst=(id,ctx)=>exact(id,ctx)
 export function persistFirst(input,ctx){
@@ -86,7 +109,7 @@ const localScope='lux-activity-v2:'
 const current=()=>typeof localStorage==='undefined'?null:raw(schemaKey)
 export function admitted(){
  const generation=current()
- check(generation&&raw('sg-v2-bound-epoch')===json(raw(epoch))&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-frozen'),'Receiver not admitted')
+ check(!raw(proofKey)&&generation&&raw('sg-v2-bound-epoch')===json(raw(epoch))&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-frozen'),'Receiver not admitted')
  return generation
 }
 export async function verifyActive(){
@@ -182,7 +205,8 @@ export async function restoreLock(run){await ensure();
   const g=await verifyActive(),beforeEpoch=raw(epoch)
   try{return await run()}finally{
    const latest=raw(epoch)
-   if(beforeEpoch!==latest&&latest&&!raw('lux-restore-undo-v1')){
+   if(raw(proofKey)&&!raw('lux-restore-undo-v1'))await finishAwardRestore()
+   else if(beforeEpoch!==latest&&latest&&!raw('lux-restore-undo-v1')&&current()!==latest){
     await transaction('readwrite',({c,read})=>read(c.get('activation'),a=>{
      check(a?.generation===g&&a.phase==='active','generation conflict')
      c.put({...a,generation:latest},'activation')
@@ -195,6 +219,7 @@ export async function restoreLock(run){await ensure();
 }
 export async function importRows(group,undoOnly=false){
  const generation=await verifyActive(),db=await openEvidence()
+ if(!undoOnly)for(const {key,value} of group.rows)check(raw((protectedId(value)?stem:localScope)+key)===null,'local conflict')
  return new Promise((yes,no)=>{
   const tx=db.transaction([control,first,'activity'],'readwrite'),c=tx.objectStore(control)
   const timer=setTimeout(()=>{try{tx.abort()}catch{}no(Error('Uncertain restore'))},6000)
@@ -211,7 +236,7 @@ export async function importRows(group,undoOnly=false){
       if(undoOnly){
        if(json(req.result)===json(value))store.delete(key)
        else if(req.result!==undefined)tx.abort()
-      }else if(req.result!==undefined||raw((isFirst?stem:localScope)+key)!==null)tx.abort()
+      }else if(req.result!==undefined)tx.abort()
       else store.add(value)
      }
     }
@@ -245,7 +270,7 @@ function upgrade(r,e,expired){
  if(e.oldVersion===1)tx.objectStore('marked').name='activity'
  else db.createObjectStore('activity',{keyPath:'id'})
  const answers=db.createObjectStore(first,{keyPath:'id'}),c=db.createObjectStore(control)
- const source=legacy(),generation=raw(epoch)||crypto.randomUUID()
+ const source=connection.source,generation=connection.generation
  const req=tx.objectStore('activity').getAll()
  req.onsuccess=()=>{
   try{
@@ -258,7 +283,7 @@ function upgrade(r,e,expired){
     else tx.objectStore('activity').add({...row,id})
    }
    c.add(source.text,'original-array')
-   const blank=e.oldVersion===0&&connection.emptyChecked&&pristine()&&!req.result.length&&!all.length
+   const blank=e.oldVersion===0&&connection.emptyChecked&&connection.pristine&&!req.result.length&&!all.length
    c.add({schema:2,generation,phase:blank?'active':'evidence-copied',blank,verifiedCounts:{first:all.length}},'activation')
    c.add({generation,state:blank?'idle':'preparing',operationId:generation},'maintenance')
   }catch{tx.abort()}
@@ -288,6 +313,7 @@ async function cutover(){
  connection.migrating=true
  try{
   connection.emptyChecked=pristine()&&await checked()
+  connection.pristine=pristine();connection.source=legacy();connection.generation=raw(epoch)||crypto.randomUUID()
   const a=await status()
   if(a?.blank&&a.phase==='active'&&connection.emptyChecked&&pristine()){
    write('sg-v2-bound-epoch',json(raw(epoch)));write(schemaKey,a.generation)
@@ -315,11 +341,12 @@ async function cutover(){
   await transaction('readwrite',({c,f,read})=>read(c.get('activation'),v=>{
    read(f.getAll(),rows=>{
     check(v.phase==='sources-verified'&&rows.length===v.verifiedCounts.first&&rows.every(r=>r.id===r.attemptId),'migration readback')
-    check(raw('lux-marked-answer-fallback-v1')===source.text,'changed')
+
     c.put({...v,phase:'active'},'activation')
     c.put({generation,state:'idle',operationId:generation},'maintenance')
    })
   }))
+  check(raw('lux-marked-answer-fallback-v1')===source.text,'changed')
   write(schemaKey,generation)
   return verifyActive()
  }finally{connection.migrating=false;connection.emptyChecked=false}
@@ -371,4 +398,83 @@ export async function awardSnapshot(state){
   }
  })
  return result
+}
+// Restore a verified immutable publisher prefix. Only explicit recovery can
+// introduce records. The local commit marker is covered by the ordinary undo.
+// IDB applies a complete suffix and the new generation in one transaction.
+// A crash after local commit resumes from this marker before UI admission.
+const proofKey='sg-v2-restore-awards'
+const same=(a,b)=>json(a)===json(b)
+function verifyProof(bundle,profile,pet){
+ const {entries,head,schema}=bundle||{}
+ check(schema===1&&Array.isArray(entries)&&entries.length>0&&head?.done===true&&
+  head.rev===profile.publisherRev&&head.id===profile.publisherLast&&entries.length===head.rev,'Award proof missing')
+ const ids=new Set(),history=new Map((profile.formalAttemptLog||[]).map(r=>[r.attemptId,r]))
+ for(const [i,r] of entries.entries()){
+  check(r&&r.rev===i+1&&typeof r.id==='string'&&r.id&&!ids.has(r.id)&&typeof r.signature==='string'&&
+   Array.isArray(r.totals)&&r.totals.length===9&&r.totals.every(n=>Number.isFinite(n)&&n>=0),'Bad award sequence')
+  ids.add(r.id)
+  const sig=JSON.parse(r.signature)
+  if(r.id.startsWith('attempt:')){
+   const attempt=r.id.slice(8)
+   const row=history.get(attempt)
+   if(row)check(row.subject===sig[1]&&row.questionId===sig[0]&&row.correct===sig[2],'Award attempt differs')
+  }else if(r.id.startsWith('finish:')){
+   const participants=JSON.parse(r.id.slice(7))[3]
+   check(Array.isArray(participants)&&participants.length>0&&new Set(participants).size===participants.length&&participants.every(x=>ids.has('attempt:'+x)),'Finish proof missing')
+  }
+ }
+ const totals=['xp','latinXp','frenchXp','physXp','chemXp','bioXp','engXp','bodyXp'].map(k=>profile[k]??0)
+ totals.push(pet?.masteryPoints??0)
+ check(entries.at(-1).id===head.id&&same(entries.at(-1).totals,head.totals)&&same(totals,head.totals),'Award totals do not reconcile')
+}
+async function checkOrInstall(bundle,gen,latest,install){
+ const db=await openEvidence()
+ return new Promise((ok,no)=>{
+  const tx=db.transaction(control,install?'readwrite':'readonly',{durability:'strict'}),c=tx.objectStore(control)
+  const a=c.get('activation'),m=c.get('maintenance'),h=c.get('publisher-head:1')
+  const range=IDBKeyRange.bound('award:','award;',false,true),keys=c.getAllKeys(range),values=c.getAll(range)
+  let err
+  const timer=setTimeout(()=>{try{tx.abort()}catch{}no(Error('Award restore outcome unavailable'))},8000)
+  tx.onabort=()=>{clearTimeout(timer);no(err||tx.error||Error('Award restore aborted'))}
+  tx.oncomplete=()=>{clearTimeout(timer);err?no(err):ok()}
+  values.onsuccess=()=>{
+   try{
+    const g=a.result?.generation
+    check([gen,latest].includes(g)&&a.result.phase==='active'&&m.result?.generation===g&&m.result.state==='idle','Receiver busy')
+    const rows=values.result
+    check(!h.result||h.result.done&&h.result.gen===g,'Unfinished publisher decision')
+    check(rows.length===(h.result?.rev||0)&&rows.length<=bundle.entries.length,'Newer awards exist')
+    const incoming=new Map(bundle.entries.map(r=>[r.id,r]))
+    for(const [i,r] of rows.entries())check(keys.result[i]==='award:'+r.id&&same(incoming.get(r.id),r),'Award conflict')
+    if(h.result)check(h.result.id===bundle.entries[rows.length-1].id,'Divergent award head')
+    if(!install)return
+    for(const r of bundle.entries.slice(rows.length))c.add(r,'award:'+r.id)
+    c.put({...bundle.head,gen:latest},'publisher-head:1')
+    c.put({...a.result,generation:latest},'activation')
+    c.put({generation:latest,state:'idle',operationId:latest},'maintenance')
+   }catch(e){err=e;try{tx.abort()}catch{}}
+  }
+ })
+}
+export async function planAwardRestore(bundle,profile,pet){
+ const gen=await verifyActive()
+ check(!raw(proofKey)&&!raw('sg-v2-publishing')&&!raw(undo),'Pending recovery')
+ verifyProof(bundle,profile,pet)
+ const old=JSON.parse(raw(primary)||'null')?.state,balance=JSON.parse(raw(wallet)||'null')
+ if(old?.publisherRev||old?.xp||old?.formalAttemptLog?.length||old?.history?.length)
+  check(old.publisherRev===profile.publisherRev&&old.publisherLast===profile.publisherLast&&same(balance,pet)&&same(old.formalAttemptLog,profile.formalAttemptLog),'Different active profile; preserve both histories')
+ if(balance)check(same(balance,pet),'Wallet conflict')
+ await checkOrInstall(bundle,gen,gen,false)
+ return [proofKey,{gen,bundle}]
+}
+export async function finishAwardRestore(){
+ const marker=raw(proofKey)
+ if(!marker)return
+ const {gen,bundle}=JSON.parse(marker),latest=raw(epoch)
+ check(latest&&gen&&!raw('lux-restore-undo-v1')&&!raw('sg-v2-publishing'),'Pending restore')
+ await checkOrInstall(bundle,gen,latest,true)
+ await checkOrInstall(bundle,latest,latest,false)
+ check(raw(proofKey)===marker&&raw(epoch)===latest,'Restore changed')
+ write('sg-v2-bound-epoch',json(latest));write(schemaKey,latest);write(proofKey,null)
 }

@@ -134,7 +134,7 @@
   // navigation. It is CSS-only and never mutates question state or scoring.
   function installStabilitySkin() {
     const id='gloria-practice-stability';
-    const href='/assets/gloria-practice-stability-20261024.css?v=stability-touch3&runtime=a162202612310001';
+    const href='/assets/gloria-practice-stability-20261024.css?v=stability-touch3&runtime=a164202612310001';
     let link=document.getElementById(id);
     if(!link) {
       link=document.createElement('link');

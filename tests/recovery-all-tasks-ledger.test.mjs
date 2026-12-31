@@ -69,7 +69,20 @@ test('incomplete proof remains incomplete and real dated proof restores a labell
 });
 test('date-scoped correction route does not credit current-day corrections',()=>{
  const source=fs.readFileSync(new URL('../assets/index-BLVOhKhN.js',import.meta.url),'utf8');
- assert.match(source,/!inRecovery && typeof window[^\n]+get\("task"\) === "mistake-review"/);
+ const gates=source.split('\n').filter(line=>line.includes('!inRecovery && typeof window')&&line.includes('=== "mistake-review"'))
+ assert.equal(gates.length,2)
+ for(const line of gates){
+  const code=line.trim().match(/^if \((.*)\) \{$/)[1]
+  const invoke=new Function('meta','window','inRecovery','isRepair','return ('+code+')')
+  const eligible=(meta,task,recovery,repair=false)=>invoke(meta,{location:{search:'?task='+task}},recovery,repair)
+  for(const recovery of [true,false]){
+   assert.equal(eligible({},'mistake-review',recovery),!recovery)
+   assert.equal(eligible({},'study-session',recovery),false)
+   assert.equal(eligible({admittedAt:'2026-12-15',progressionTask:'mistake-review'},'study-session',recovery),!recovery)
+   assert.equal(eligible({admittedAt:'2026-12-15',progressionTask:'study-session'},'mistake-review',recovery),false)
+  }
+  if(code.includes('!isRepair'))assert.equal(eligible({},'mistake-review',false,true),false)
+ }
  assert.match(source,/dailyCurriculumEvidenceByDay=inRecovery \?/);
  assert.match(source,/!isRepair && !inRecovery/);
  assert.match(source,/reconcileRecoveredTaskHistory\(stateForDaily,/);

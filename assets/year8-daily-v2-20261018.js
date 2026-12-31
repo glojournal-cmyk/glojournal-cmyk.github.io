@@ -1,11 +1,11 @@
 import {curriculumTopics,curriculumHref} from './daily-curriculum-20261004.js';
 import {coveredTopic,masteryStage} from './mastery-v2-20261018.js';
-import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a162202612310001';
+import {dailyVocabTotal} from './daily-vocab-total-20261020.js?v=20261023-final-credit1&runtime=a164202612310001';
 import {datedAssignmentEvidence} from './daily-dated-assignment-evidence-20261103.js';
 import {latinDailyUncreditedConcepts} from './latin-daily-capacity-20261107.js';
 import {canAssignVerifiedYear8Mastery,canAssignVerifiedYear8Standard} from './year8-mastery-source-capacity-20261103.js';
-import {preflightYear8Task,year8CorrectQuestionIds} from './question-supply-preflight-20261111.js?runtime=a162202612310001';
-import {V3_ACADEMIC_WHITELIST,year8SupplyGroups} from './academic-registry.js?runtime=a162202612310001';
+import {preflightYear8Task,year8CorrectQuestionIds} from './question-supply-preflight-20261111.js?runtime=a164202612310001';
+import {V3_ACADEMIC_WHITELIST,year8SupplyGroups} from './academic-registry.js?runtime=a164202612310001';
 
 const savedDatedMode=t=>{try{return new URL(t?.href,'https://scholar.invalid').searchParams.get('mode')}catch{return null}};
 
