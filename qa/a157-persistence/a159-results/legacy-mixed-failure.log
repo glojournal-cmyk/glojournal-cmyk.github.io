@@ -1,0 +1,18 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.lux-practice-view [data-question-id]').first().locator('[data-lux-quiz-next]') to be visible
+
+    at answerVocabulary (mixed.cjs:88:50)
+    at async run (mixed.cjs:94:17)
+    at async mixed.cjs:151:50 {
+  name: 'TimeoutError'
+}
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.lux-practice-view [data-question-id]').first().locator('[data-lux-quiz-next]') to be visible
+
+    at answerVocabulary (mixed.cjs:88:50)
+    at async run (mixed.cjs:102:9)
+    at async mixed.cjs:151:50 {
+  name: 'TimeoutError'
+}
