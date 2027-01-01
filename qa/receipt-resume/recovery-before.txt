@@ -1,0 +1,8 @@
+RECOVERY_ENTRY_PASS chromium french-vocab http://127.0.0.1:42879/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab&recover=2026-12-22&v3recovery=1
+recovery replay [ 0, 0, 30, 30, 30 ]
+ERR french-vocab Expected values to be strictly equal:
+0 !== 30
+RECOVERY_ENTRY_PASS webkit french-vocab http://127.0.0.1:33945/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab&recover=2026-12-22&v3recovery=1
+recovery replay [ 0, 0, 30, 30, 30 ]
+ERR french-vocab Expected values to be strictly equal:
+0 !== 30
