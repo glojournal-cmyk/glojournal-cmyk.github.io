@@ -1,0 +1,22 @@
+CANDIDATE f9817166ef64f85b608b4340d23be06da4d01032 chromium wallet 
+start linked publisher fixture, NOT UI entitlement
+{ first: 'returned', second: 'returned' }
+{"awardIDs":["award:attempt:test-a","award:attempt:test-b","award:wallet:qa-owl"],"raw":[["award:attempt:test-a",true],["award:attempt:test-b",true],["award:wallet:qa-owl",true]],"native":[["award:attempt:test-a",true],["award:attempt:test-b",true],["award:wallet:qa-owl",true]],"rev":3,"xp":10008,"journalFields":["table","status","rows"]}
+interrupted IDB award install: publication blocked 0 {
+  ok: false,
+  error: 'Restore stopped. Keep the backup. Injected interrupted suffix'
+}
+interrupted suffix recovered [ [ 'attempt:test-a', 'attempt:test-b', 'wallet:qa-owl' ], null ]
+wallet verified after interrupted restore and retry {
+  masteryPoints: 42,
+  mpLedger: { earned: { amount: 37 }, fox: { amount: 5 } },
+  petLevels: { owl: 2 },
+  unlockedSecrets: { owl: true, fox: true }
+}
+restore { ok: true }
+{
+  again: 'returned',
+  after: [ 10008, [ 'test-a', 'test-b' ], 2, [ [Array], [Array] ] ]
+}
+restored and replayed once; tampered sequence and stale source refused chromium
+EXIT 0
