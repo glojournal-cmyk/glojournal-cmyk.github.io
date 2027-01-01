@@ -1,0 +1,54 @@
+ACTUAL I2 receipt: [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+learning fields matched [ 'formalAttemptLog', 'topicStats', 'reviews', 'seenCorrect' ]
+HISTORY PASS chromium {
+  attempted: 2,
+  correct: 1,
+  accuracy: 0.5,
+  state: 'practising',
+  masteryV2: { stage: 'learning', attempts: [] },
+  errors: 1,
+  correctDays: [ '2026-11-30' ],
+  due: '2027-01-07',
+  productionAttempted: 0,
+  productionCorrect: 0,
+  productionIds: [],
+  masteryRule: 2
+} {
+  stage: 1,
+  wrong: true,
+  lastWrong: '2026-11-30',
+  last: '2026-11-30',
+  due: '2027-01-07',
+  streak: 0,
+  topicId: 'bio-synthetic-cells',
+  subject: 'biology'
+}
+pageerror TypeError: undefined is not an object (evaluating 'store.getState')
+    at refresh (https://scholars-garden-study-6b20.vercel.app/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a168202701010001:4:95)
+ACTUAL I2 receipt: [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+learning fields matched [ 'formalAttemptLog', 'topicStats', 'reviews', 'seenCorrect' ]
+HISTORY PASS webkit {
+  attempted: 2,
+  correct: 1,
+  accuracy: 0.5,
+  state: 'practising',
+  masteryV2: { stage: 'learning', attempts: [] },
+  errors: 1,
+  correctDays: [ '2026-11-30' ],
+  due: '2027-01-07',
+  productionAttempted: 0,
+  productionCorrect: 0,
+  productionIds: [],
+  masteryRule: 2
+} {
+  stage: 1,
+  wrong: true,
+  lastWrong: '2026-11-30',
+  last: '2026-11-30',
+  due: '2027-01-07',
+  streak: 0,
+  topicId: 'bio-synthetic-cells',
+  subject: 'biology'
+}
