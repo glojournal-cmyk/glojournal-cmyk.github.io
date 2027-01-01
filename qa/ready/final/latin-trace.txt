@@ -1,0 +1,92 @@
+CHECK 1 [
+  1797940800000,
+  '2026-12-22T12:00:00.000Z',
+  '2026-12-22',
+  '2026-12-22',
+  11,
+  '2026-12-22',
+  11,
+  11,
+  true,
+  false,
+  'visible',
+  true,
+  undefined
+]
+CHECK 2 [
+  1798027200000,
+  '2026-12-23T12:00:00.000Z',
+  '2026-12-23',
+  '2026-12-23',
+  11,
+  '2026-12-23',
+  11,
+  11,
+  true,
+  false,
+  'visible',
+  true,
+  undefined
+]
+RECOVERY_ENTRY_PASS webkit latin-vocab http://127.0.0.1:45861/study/latin/practise?daily=1&locked=1&year=8&mode=y8vocab&task=latin-vocab&recover=2026-12-22&v3recovery=1
+console The resource http://127.0.0.1:45861/assets/study._subject.practise-D_PWgUd7.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-p
+console The resource http://127.0.0.1:45861/assets/quiz-session-rWAnuDVj.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1
+console Optional study feature failed /assets/memory-stars-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runti
+console Optional study feature failed /assets/school-revision-home-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-u
+console Optional study feature failed /pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a16820
+console Optional study feature failed /assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&r
+console Optional study feature failed /assets/companion-experience-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-u
+console RPG Home unavailable TypeError: undefined is not an object (evaluating 'store.subscribe')
+CHECK 3 [
+  1798029000000,
+  '2026-12-23T12:30:00.000Z',
+  '2026-12-23',
+  '2026-12-23',
+  11,
+  '2026-12-23',
+  11,
+  11,
+  true,
+  false,
+  'visible',
+  true,
+  undefined
+]
+recovery replay [ 0, 0, 30, 30, 30 ]
+console Optional study feature failed /assets/memory-stars-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runti
+console Optional study feature failed /pet/pet-care-global.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a16820
+console Optional study feature failed /assets/school-revision-home-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-u
+console Optional study feature failed /assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&r
+console Optional study feature failed /assets/companion-experience-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-u
+console RPG Home unavailable TypeError: undefined is not an object (evaluating 'store.subscribe')
+CHECK 4 [
+  1798029000000,
+  '2026-12-23T12:30:00.000Z',
+  '2026-12-23',
+  '2026-12-23',
+  11,
+  '2026-12-23',
+  11,
+  11,
+  true,
+  false,
+  'visible',
+  true,
+  undefined
+]
+CHECK 5 [
+  1798029000000,
+  '2026-12-23T12:30:00.000Z',
+  '2026-12-23',
+  '2026-12-23',
+  11,
+  '2026-12-23',
+  11,
+  11,
+  true,
+  false,
+  'visible',
+  true,
+  undefined
+]
+RECOVERY_COMPLETION_PASS webkit latin-vocab 30

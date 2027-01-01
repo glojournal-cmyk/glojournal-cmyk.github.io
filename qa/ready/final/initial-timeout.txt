@@ -1,0 +1,97 @@
+CANDIDATE f9817166ef64f85b608b4340d23be06da4d01032 webkit recovery latin-vocab
+ERR latin-vocab locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-daily-quest]').nth(10) to be visible[22m
+
+RECOVERY_ENTRY_FAIL webkit latin-vocab Progress & backup
+
+
+Home
+Study
+Assessments
+Play
+Pets
+Garden
+Scholar
+
+Lv 1
+MIND
+XP
+0
+BODY
+XP
+0
+SPARK
+pts
+0
+
+▣
+30 days
+Scene: Dusk · Change
+Reward goal
+Import backup
+✧ Say hello
+
+SCHOOL
+▣
+Chemistry · Assessment 2 school mock
+16 Nov · 20 min
+▣
+Biology · cell structure assessment
+w/c 16 Nov
+▣
+Assessment papers & notes
+Open
+RAISE YOUR SCHOLAR · –/10
+Today's quests
+Waiting for today's Daily Tasks…
+
+Open Study →
+Last 30 days
+
+View
+Star map
+
+Next
+Cardigan
+
+Review
+Recovery
+Home
+Study
+Play
+Garden
+Pet
+Assessment
+Recovery
+Settings
+Scholar
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'webkit latin-vocab: locator.waitFor: Timeout 30000ms exceeded.\n' +
++     'Call log:\n' +
++     "\x1B[2m  - waiting for locator('[data-daily-quest]').nth(10) to be visible\x1B[22m\n"
++ ]
+- []
+
+    at file:///workspace/scratch/ff986f66c379/sealed/qa/ready/recovery.mjs:169:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'webkit latin-vocab: locator.waitFor: Timeout 30000ms exceeded.\n' +
+      'Call log:\n' +
+      "\x1B[2m  - waiting for locator('[data-daily-quest]').nth(10) to be visible\x1B[22m\n"
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+EXIT 1

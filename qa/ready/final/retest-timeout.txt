@@ -1,0 +1,2 @@
+CANDIDATE f9817166ef64f85b608b4340d23be06da4d01032 webkit recovery latin-vocab
+Summary only: uninstrumented rerun also returned EXIT 1, locator.waitFor: Timeout 30000ms exceeded while waiting for locator('[data-daily-quest]').nth(10) to be visible. Home displayed Waiting for today's Daily Tasks before the Recovery fault was injected. The rerun path was reused. Full initial failure is in initial-timeout.txt.
