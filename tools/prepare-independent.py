@@ -25,6 +25,25 @@ page=p/'index.html'
 assert b'/assets/study-start-1.js' in page.read_bytes()
 page.write_bytes(page.read_bytes().replace(b'/assets/study-start-1.js',b'/assets/study-start-1.js?device=2'))
 if 'index.html' in m['files']:m['files']['index.html']=h(page.read_bytes())
+ledger=p/'assets/daily-ledger-vault-20261023.js'
+data=ledger.read_text()
+assert data.count('function start(){')==1
+data=data.replace('function start(){',Path('tools/activation-row.js').read_text()+'\nfunction start(){\n if(!receiverReady())return;')
+data=data.replace('Promise.resolve().then(()=>restore(store))',"Promise.resolve().then(()=>activationRow(store)).then(()=>restore(store))")
+assert 'then(()=>activationRow(store))' in data
+def write(file,data):
+ file.write_text(data)
+ k=str(file.relative_to(p))
+ if k in m['files']:m['files'][k]=h(file.read_bytes())
+write(ledger,data)
+url='/assets/daily-ledger-vault-20261023.js?runtime=a168202701010001'
+im=json.dumps({'imports':{url:url+'&activation=1'}},separators=(',',':'))
+for file in p.rglob('*.html'):
+ data=file.read_text()
+ if 'a168202701010001' in data and '<head>' in data:
+  assert 'type="importmap"' not in data
+  write(file,data.replace('<head>','<head><script type="importmap">'+im+'</script>',1))
+
 m['origin']='https://garden-study-cc83b38-6b20.glo-journal.workers.dev'
 manifest.write_text(json.dumps(m,sort_keys=True))
 pdf=p/'content/notes/french/French_Future_Tense_Image_Notes.pdf'
