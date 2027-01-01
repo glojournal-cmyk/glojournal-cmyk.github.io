@@ -36,3 +36,18 @@ PASS 只涵蓋該列實測。FAIL 表示有具體反例。NOT TESTED 指整套�
 |WebKit 拉丁文|89/230/244|303/429/570|103/184/320|513|
 
 [全部統計](summary.csv) · [逐題紀錄](measurements.csv)。保留首答及餘額驗證，重用同一操作中已解析的狀態，未下調驗證標準。模擬 WebKit 曾於重開時在 Star Map 畫廊 refresh 讀取尚未就緒的 store；紀錄已保留，該輪學習資料及回退核對均正常。沒有改動畫廊。
+
+## GitHub Actions：8/8，13/13 jobs PASS
+
+2027-01-01 11:00 UTC 核對。同一個候選 SHA 8edc8ec6e499cb90c55ce10faabf538f750c2fc6；分支 qa/receipt-resume-20270101。為觸發原有測試只加入精確分支名稱，沒有刪減測試。後續證據分支 qa/receipt-evidence-20270101 只加測試和文件，不改候選。
+
+- [Daily critical regression](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006257)：3 jobs PASS
+- [iPad Finish button and Daily receipt timeout QA](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006323)：1 jobs PASS
+- [Daily quiz-to-Home receipt regression](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006267)：1 jobs PASS
+- [Daily progress regression](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006252)：1 jobs PASS
+- [Daily tasks and progress reliability](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006237)：1 jobs PASS
+- [Recovery and Daily Record regression checks](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006241)：3 jobs PASS
+- [Higher Maths Daily credit](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006264)：1 jobs PASS
+- [Recovery dates and compact backup QA](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53128006239)：2 jobs PASS
+
+**決定：隔離候選保留；不部署、不切換。** 沒有實體 iPad 驗收。舊離線 App 仍能寫入自己的儲存區，必須另行核實所有裝置的最後資料。不可當成自動同步。
