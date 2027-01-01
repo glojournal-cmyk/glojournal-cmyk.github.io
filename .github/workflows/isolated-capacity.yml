@@ -66,6 +66,11 @@ jobs:
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
+      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} full 3500
       - run: node qa/continuity/archive.mjs ${{ matrix.browser }}
       - run: node qa/continuity/navigation.mjs ${{ matrix.browser }}
+      - if: matrix.browser == 'webkit'
+        run: |
+          export QA_DAY=2027-01-08 QA_EXPECT_SUBJECT=physics ONLY=year9-light QA_EDITOR_REFLOW=1
+          node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit

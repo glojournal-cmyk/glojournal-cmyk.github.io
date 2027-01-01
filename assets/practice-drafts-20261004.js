@@ -8,6 +8,7 @@
  if(root.LuxPracticeDrafts?.revision==="20270101-first-input")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
+ const INPUT_KEY="lux-checked-input-v1:";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
  const LIFE_MS=7*86400000;
  const cache=new Map(), writes=new Map(), completedKeys=new Set(), pendingBackground=new Map();
@@ -217,11 +218,48 @@
  // it a marked-answer record or publishing any credit.
  async function stageInput(key,draft,input){
    if(!protectedDailyKey(key))throw Error('Unprotected practice position');
+   const proposed={...structuredClone(draft),version:1,savedAt:Date.now()};
+   const pending=structuredClone(input);
+   if(!navigator.locks?.request)return stageCheckedInput(key,proposed,pending);
+   return navigator.locks.request('sg-original-input:'+key,{signal:AbortSignal.timeout(2500)},async()=>{
+     const storageKey=INPUT_KEY+key;
+     const previous=localStorage.getItem(storageKey);
+     const held=previous===null?null:decodeHeldInput(previous);
+     if(held&&held.j>=proposed.j&&(!matchesQueue(held,proposed)||held.pendingInput.position!==pending.position))
+       throw Error('An original answer belongs to a different question in this sitting');
+     const snapshot=held?.j===proposed.j?held:proposed;
+     const original=held?.j===proposed.j?held.pendingInput:pending;
+     let serialized=previous;
+     if(!held||held.j<proposed.j){
+       // Keep an origin-wide draft while the checked store is pending.
+       // If this copy cannot be written, the checked store must still
+       // commit before the player can mark anything.
+       serialized=JSON.stringify({...proposed,pendingInput:pending});
+       try{
+         localStorage.setItem(storageKey,serialized);
+         if(localStorage.getItem(storageKey)!==serialized)throw Error('Original input did not verify');
+       }catch{}
+     }
+     const staged=await stageCheckedInput(key,snapshot,original);
+     // If retirement fails, the checked position still owns the response.
+     if(serialized!==null)try{
+       if(localStorage.getItem(storageKey)===serialized)localStorage.removeItem(storageKey);
+     }catch{}
+     return staged;
+   });
+ }
+ function decodeHeldInput(raw){
+   const value=JSON.parse(raw);
+   if(!value?.pendingInput||typeof value.pendingInput.position!=='string'||
+       typeof value.pendingInput.id!=='string'||typeof value.pendingInput.given!=='string'||
+       !valid({...value,savedAt:Date.now()}))throw Error('Original input is unreadable');
+   return value;
+ }
+ async function stageCheckedInput(key,proposed,pending){
    const module=await import('./first-answer-store-v2.js');
    await module.ensure();
    await module.verifyActive();
-   const proposed={...structuredClone(draft),version:1,savedAt:Date.now()};
-   const pending=structuredClone(input);
+   proposed={...proposed,savedAt:Date.now()};
    const stored=await journal((positions,answers,set,tx,settled)=>{
      const read=positions.get(key);
      read.onsuccess=()=>{
@@ -430,6 +468,12 @@
        best=draft;
    }
    const acknowledged=checkpoints.get(k);
+   if(protectedDailyKey(k))try{
+     const raw=localStorage.getItem(INPUT_KEY+k);
+     const held=raw===null?null:decodeHeldInput(raw);
+     if(held&&(!valid(acknowledged)||(acknowledged.j===held.j&&!acknowledged.G&&!acknowledged.pendingInput)))
+       return held;
+   }catch{} // The write path still checks this record before it can mark.
    return valid(acknowledged)&&(!valid(best)||!advancesCheckedDraft(acknowledged,best)||best.j<=acknowledged.j)?acknowledged:best;
  }
  function recoveryReceipt(d){

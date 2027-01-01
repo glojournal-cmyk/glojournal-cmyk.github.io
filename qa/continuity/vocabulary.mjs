@@ -37,7 +37,8 @@ async function pageInContext() {
   return page;
 }
 const page = await pageInContext();
-if (mode === 'fault') await context.addInitScript(() => {
+const injectFault = mode === 'fault' || mode === 'stage-fault';
+if (injectFault) await context.addInitScript(() => {
   const random = Math.random;
   Math.random = () => (new Error().stack ?? '').includes('study._subject.practise-y8fix-20260920.js') ?
     0.3818201 : random();
@@ -107,8 +108,19 @@ const advance = async (page, id) => {
 };
 async function installFault(page, fault) {
   await page.evaluate(fault => {
-    const read = Storage.prototype.getItem;
     window.testFailureCount = 0;
+    if (fault === 'stage') {
+      const transaction = IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction = function (...args) {
+        if (this.name === 'lux-checked-sittings-v1' && args[1] === 'readwrite') {
+          window.testFailureCount++;
+          throw Error('Synthetic checked-store write refusal');
+        }
+        return transaction.apply(this, args);
+      };
+      return;
+    }
+    const read = Storage.prototype.getItem;
     Storage.prototype.getItem = function (key) {
       const stack = new Error().stack ?? '';
       if (key === 'lux-scholar-garden-v1' && /verifyPracticePeer|commit@.*quiz-session|at commit .*quiz-session/.test(stack)) {
@@ -172,8 +184,8 @@ try {
     const {wrong, right} = await answers(page, q);
     const before = await journal(page, subject);
     const startDocuments = documents.length;
-    if (mode === 'fault') {
-      await installFault(page, subject === 'french' ? 'read' : 'missing');
+    if (injectFault) {
+      await installFault(page, mode === 'stage-fault' ? 'stage' : subject === 'french' ? 'read' : 'missing');
       await (await prepareSubmission(page, q, wrong)).tap();
       await page.getByText(/Save not verified/).first().waitFor();
       assert.ok(await page.evaluate(() => testFailureCount));
@@ -239,7 +251,7 @@ try {
         assert.notEqual(steps, 39, 'Vocabulary did not finish');
       }
     }
-    if (mode === 'fault') await home(page);
+    if (injectFault) await home(page);
   }
   assert.deepEqual(problems, []);
 } catch (error) {

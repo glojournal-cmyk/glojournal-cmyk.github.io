@@ -88,9 +88,18 @@ try{
     const editor=card.locator('textarea:visible,input:visible').first()
     await editor.fill(a)
     assert.equal(await editor.inputValue(),a,'Answer editor did not retain its value before submit: '+qid)
+    if(j===0&&process.env.QA_EDITOR_REFLOW){
+     await editor.evaluate(field=>{
+      document.addEventListener('pointerup',()=>{
+       field.value='';
+       window.__qaEditorReflow=true;
+      },{capture:true,once:true});
+     });
+    }
     await card.getByRole('button',{name:/^(Submit|Check answer|Check)$/i}).first().tap()
    }
    await p.getByText('Well done!',{exact:true}).first().waitFor()
+   if(j===0&&process.env.QA_EDITOR_REFLOW)assert.ok(await p.evaluate(()=>window.__qaEditorReflow));
    seen.add(slot)
    await p.getByRole('button',{name:/^(Continue|Save & Continue|Next question|Finish|View results?)$/i}).first().tap()
    if(j<target-1)await p.waitForFunction(slot=>{

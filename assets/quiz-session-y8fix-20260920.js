@@ -590,7 +590,7 @@ async function Z(given){
  try{
    const drafts=globalThis.LuxPracticeDrafts;
    const previous=submission.current?.position===checkedPosition?submission.current:null;
-   if(!previous?.envelope&&!savedInput){
+   if(!previous?.envelope){
      markVocab(inputMarker);
      const snapshot={base:A,rr,j,N,F,R,H,oe,G:null,q,ce:false,sessionLog,J,reviewHistory,
        rewardStartXP,href:location.pathname+location.search,title:e,daily:true,
