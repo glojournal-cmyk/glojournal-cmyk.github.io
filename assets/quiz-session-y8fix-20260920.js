@@ -1,3 +1,4 @@
+import {inWindow as withinPracticeRecovery} from './recovery-policy.js';
 import {markGuided} from './guided-marking.js'
 import {markClaim} from './claim-marking.js'
 import {markStructured} from './structured-response.js'
@@ -443,7 +444,7 @@ function hasSavedQuizWork(draft){
    draft.N || Object.keys(draft.F||{}).length || draft.R!=null ||
    draft.H?.length || draft.oe?.length));
 }
-function H({title:e,kicker:t,items:n,repairItems:repairBank=[],subject:a,dailyId:c,fold:d=`latin`,backHref:f,size:p=8,topicId:g,dailyTaskId:journeyTaskId,resumeMode}){let _=o(e=>e.sound),x=o(e=>e.recordAttempt),E=o(e=>e.bumpDaily),D=o(e=>e.award),O=o(e=>e.seenTotal),sessionYear=practiceSessionYear(window.location.search,o.getState?.().year??9),discardDraft=(0,w.useRef)(false),submission=(0,w.useRef)(null),firstInput=(0,w.useRef)(null),finishingRef=(0,w.useRef)(false),submitTouch=(0,w.useRef)(null),nativeSubmitTouch=(0,w.useRef)(null),sessionPlanDay=(0,w.useRef)(recoveryDate(location.search)||dayKey()).current,draftKey=(0,w.useRef)(globalThis.LuxPracticeDrafts.key(a,sessionYear,p,g,recoveryTask(c||journeyTaskId,location.search),resumeMode)).current,legacyKey=(0,w.useRef)(globalThis.LuxPracticeDrafts.key(a,sessionYear,p,g,c)).current,[{legacySaved,saved}]=(0,w.useState)(()=>{
+function H({title:e,kicker:t,items:n,repairItems:repairBank=[],subject:a,dailyId:c,fold:d=`latin`,backHref:f,size:p=8,topicId:g,dailyTaskId:journeyTaskId,resumeMode}){let _=o(e=>e.sound),x=o(e=>e.recordAttempt),E=o(e=>e.bumpDaily),D=o(e=>e.award),O=o(e=>e.seenTotal),sessionYear=practiceSessionYear(window.location.search,o.getState?.().year??9),discardDraft=(0,w.useRef)(false),submission=(0,w.useRef)(null),firstInput=(0,w.useRef)(null),finishingRef=(0,w.useRef)(false),submitTouch=(0,w.useRef)(null),nativeSubmitTouch=(0,w.useRef)(null),openedOn=(0,w.useRef)(dayKey()).current,missedDay=(0,w.useRef)(recoveryDate(location.search)).current,sessionPlanDay=missedDay||openedOn,draftKey=(0,w.useRef)(globalThis.LuxPracticeDrafts.key(a,sessionYear,p,g,recoveryTask(c||journeyTaskId,location.search),resumeMode)).current,legacyKey=(0,w.useRef)(globalThis.LuxPracticeDrafts.key(a,sessionYear,p,g,c)).current,[{legacySaved,saved}]=(0,w.useState)(()=>{
  const legacySaved=legacyKey!==draftKey?globalThis.LuxPracticeDrafts.read(legacyKey):null;
  const legacyFits=legacySaved&&legacyRecoveryMatches(legacySaved,location.search)&&
    (!(journeyTaskId||c)||recoveryDate(location.search)||globalThis.LuxJourney.day(legacySaved.savedAt)===dayKey());
@@ -603,6 +604,21 @@ function submitVisibleAnswer(form){
  P(answer);setBlankNotice(false);void Z(answer);
 }
 
+// A receipt belongs to the missed assignment. The peer check instead
+// concerns this session's active writer day, including concurrent attempts.
+function samePracticeWindow(){
+ const params=new URLSearchParams(location.search)
+ if(openedOn!==dayKey())return false
+ if(!missedDay)return !params.has("recover")
+ const state=o.getState(),tasks=state.dailyLog?.[missedDay]?.tasks
+ const taskId=journeyTaskId||c
+ return params.get('recover')===missedDay&&params.get('task')===taskId&&
+  params.get('locked')==='1'&&params.get('daily')==='1'&&!params.has('v3recovery')&&
+  state.today===openedOn&&withinPracticeRecovery(openedOn,missedDay,Date.now())&&
+  Array.isArray(tasks)&&!tasks.some(t=>t?.dailyV3===true)&&
+  tasks.some(t=>t?.id===taskId&&!t.done&&t.supplyBlocked!==true&&
+   [t.assignedSubject,t.reviewSubject,t.focusSubject].includes(a))
+}
 async function Z(given){
  if(!Y||G||checking.current||livePosition.current!==checkedPosition)return;
  if(!protectedTask)return checkAnswer(given);
@@ -629,10 +645,11 @@ async function Z(given){
  globalThis.__sgPulse?.('input');     firstInput.current=await drafts.stageInput(draftKey,snapshot,firstInput.current);
    }
    if(livePosition.current!==checkedPosition||checking.current!==checkedPosition)return;
- globalThis.__sgPulse?.('peer');   if(sessionPlanDay!==dayKey()||!await globalThis.__luxPrimaryProgressCodec.verifyPracticePeer(o.getState(),sessionPlanDay)){
+ globalThis.__sgPulse?.('peer');   if(!samePracticeWindow()||!await globalThis.__luxPrimaryProgressCodec.verifyPracticePeer(o.getState(),openedOn)){
      setCheckError(true);return;
    }
-   if(livePosition.current!==checkedPosition||checking.current!==checkedPosition||sessionPlanDay!==dayKey())return;
+   if(livePosition.current!==checkedPosition||checking.current!==checkedPosition)return;
+   if(!samePracticeWindow()){setCheckError(true);return}
  globalThis.__sgPulse?.('mark');   await checkAnswer(firstInput.current.given,firstInput.current);
  }catch(error){globalThis.__sgPulse?.('reject',error);
    if(submission.current?.position===checkedPosition)submission.current.active=false;
@@ -677,7 +694,7 @@ if(drafts?.protectedDailyKey?.(draftKey)){
   bump:n.ok&&c&&!Y._repair&&c!=='study-session'&&!['y8-practise','y8-mastery','french-vocab','latin-vocab'].includes(c)?c:null}
  const envelope=submission.current.envelope??={snapshot,receipt};
 
- const savePinned=()=>livePosition.current===position&&sessionPlanDay===dayKey()?
+ const savePinned=()=>livePosition.current===position&&samePracticeWindow()?
     drafts.checkpoint(draftKey,envelope.snapshot,envelope.receipt):false
  globalThis.__sgPulse?.('checkpoint'); const ok=await (navigator.locks?.request?navigator.locks.request('sg-checked-v2:'+position,{signal:AbortSignal.timeout(2200)},savePinned):Promise.resolve(savePinned())).catch(()=>false)
  if(livePosition.current!==position)return;
