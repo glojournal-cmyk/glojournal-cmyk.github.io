@@ -1,0 +1,49 @@
+Staged package, real private storage, NOT live
+source 3462 2185 885 {
+  hasLiveState: true,
+  hasPersistedScholarState: true,
+  completeHistoricalEvidence: true,
+  liveDay: '2027-01-05',
+  liveDailyTaskCount: 11,
+  answerJournalCount: 1838,
+  practiceDraftCount: 0,
+  warningsCount: 0
+} []
+synthetic plaintext and ciphertext sizes 40552578 27794944
+unauthenticated blob request 403
+transfer closed [ [ 'claim', 200 ], [ 'close', 204 ] ]
+ACTUAL I2 receipt: [ 3462, 3462, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+verified all rows and fields 3462 954 104 106
+learning fields matched [
+  'formalAttemptLog',
+  'topicStats',
+  'reviews',
+  'seenCorrect',
+  'skillStats'
+]
+selector {"topic":"la-y8-core-verbs","before":["la-y8-core-verbs","bio-y8-food-tests"],"after":["la-y8-nouns-and-dictionary-entries","bio-y8-food-tests"],"controlCards":["la-y8-gen-s1-02-e2l-mc","bio-y8-balanced-diet-amino-acids-mc","fr-y8-gen-fv-02-0002-il-fait-chaud-mc-f2e"],"selectedCards":["la-y8-gen-s1-02-l2e-mc","bio-y8-balanced-diet-balanced-diet-mc","fr-y8-gen-fv-02-0003-il-fait-froid-mc-f2e"],"weak":"biology","cleanWeak":"physics","weakCorrect":true,"weakHits":4,"exposure":[true,false],"recovery":[true,false],"remaining":[10,9]}
+HISTORY PASS webkit {
+  attempted: 2,
+  correct: 1,
+  accuracy: 0.5,
+  state: 'practising',
+  masteryV2: { stage: 'learning', attempts: [] },
+  errors: 1,
+  correctDays: [ '2026-11-30' ],
+  due: '2027-01-07',
+  productionAttempted: 0,
+  productionCorrect: 0,
+  productionIds: [],
+  masteryRule: 2
+} {
+  stage: 1,
+  wrong: true,
+  lastWrong: '2026-11-30',
+  last: '2026-11-30',
+  due: '2027-01-07',
+  streak: 0,
+  topicId: 'bio-synthetic-cells',
+  subject: 'biology'
+}
+VERIFIED STAGED webkit [ 11, 3463, 1, 9104, 11 ] dated Recovery accessible, no repeat claim, private objects gone
