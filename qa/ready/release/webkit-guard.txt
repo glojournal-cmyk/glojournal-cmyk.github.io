@@ -1,0 +1,29 @@
+CANDIDATE cc83b388a1763c130a757e55402a19432dee6cdb webkit additional guard
+source 3462 2185 885 {
+  hasLiveState: true,
+  hasPersistedScholarState: true,
+  completeHistoricalEvidence: true,
+  liveDay: '2027-01-05',
+  liveDailyTaskCount: 11,
+  answerJournalCount: 1838,
+  practiceDraftCount: 0,
+  warningsCount: 0
+} []
+bytes 31464816
+sealed bytes 443322
+pageerror TypeError: undefined is not an object (evaluating 'store.getState')
+    at refresh (https://scholars-garden-study-6b20.vercel.app/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-corrections2&uxfix=20261022-priority-ux1&runtime=a168202701010001:4:95)
+    at unknown (https://scholars-garden-study-6b20.vercel.app/assets/star-map-gallery-20261004.js?v=20261026-bio-year9-urgent1&ux=20261013-co
+transfer closed [ [ 'claim', 200 ], [ 'close', 204 ] ]
+ACTUAL I2 receipt: [ 3462, 3462, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+verified all rows and fields 3462 954 104 106
+learning fields matched [
+  'formalAttemptLog',
+  'topicStats',
+  'reviews',
+  'seenCorrect',
+  'skillStats'
+]
+GUARD PASS webkit [ 9104, 3463, 1, 'confirmed' ] { conflict: true, partial: true }
+EXIT 0
