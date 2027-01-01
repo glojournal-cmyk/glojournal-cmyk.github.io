@@ -213,7 +213,7 @@ try {
 
   const subject=process.argv[5]||'latin'
   const {q}=await task(page,subject)
-  const {wrong}=await answers(page,q)
+  const {wrong,right}=await answers(page,q)
   const target=Number(process.argv[6])
   await page.evaluate(target=>{
     const m=window.estimate
@@ -228,7 +228,7 @@ try {
      try{return set.call(this,k,v)}catch(e){m.observed.push([k.startsWith('sg-')?k.split(':')[0]:'other',v.length,e.name]);throw e}
     }
   },target)
-  const button=await prepareSubmission(page,q,wrong)
+  const button=await prepareSubmission(page,q,process.env.RIGHT?right:wrong)
   const point=process.argv[7]||'finish'
   await page.evaluate(point=>{
    const put=IDBObjectStore.prototype.put
@@ -248,15 +248,16 @@ try {
    const originalTx=IDBDatabase.prototype.transaction
    IDBDatabase.prototype.transaction=function(...args){
      const tx=originalTx.apply(this,args)
-     if(tx.objectStoreNames.contains('control'))tx.addEventListener('complete',e=>{if(muted.has(tx)){window.missingAckCount++;e.stopImmediatePropagation()}})
+     if(tx.objectStoreNames.contains('control'))tx.addEventListener('complete',e=>{if(point==='connection'&&window.failing===this&&tx.mode==='readonly'){window.droppedProof=true;e.stopImmediatePropagation()}else if(muted.has(tx)){window.missingAckCount++;e.stopImmediatePropagation()}})
      return tx
    }
    window.faults=0
    IDBObjectStore.prototype.put=function(value,key){
     const req=put.apply(this,arguments)
     if(key==='publisher-head:1'&&value&&window.faults===0&&
-       (point==='decision'&&!value.done||['finish','deny'].includes(point)&&value.done||point==='abort'&&!value.done||point==='read'&&value.done)){
+       (point==='decision'&&!value.done||['finish','deny','connection'].includes(point)&&value.done||point==='abort'&&!value.done||point==='read'&&value.done)){
       window.faults++
+      if(point==='connection')window.failing=this.transaction.db
       window.proofKey='award:'+value.id
       if(point==='abort'){this.transaction.abort();return req}
       if(point==='read'){
@@ -276,6 +277,10 @@ try {
   assert.equal(await page.evaluate(()=>window.faults),1)
   if(point!=='abort')assert.equal(await page.evaluate(()=>window.missingAckCount),1,'fault must suppress exactly one completion')
   const accessible=await next(page).isVisible()
+  if(point==='connection'){
+    assert.equal(await page.evaluate(()=>!!window.droppedProof),true)
+    await page.evaluate(()=>window.failing=null)
+  }
   console.log(JSON.stringify({engine,subject,point,target,ms:Math.round(performance.now()-start),next:await next(page).isVisible(),details:await page.evaluate(()=>{
    const {names,current}=window.__sgPulse.read()
    return {events:current.seq.map(([t,k,e])=>[t,names[k],e]),storage:window.estimate.observed,active:!!localStorage.getItem('sg-v2-active'),marker:!!localStorage.getItem('sg-v2-publishing')}
@@ -284,6 +289,17 @@ try {
     assert.equal(await page.evaluate(()=>window.denied),true)
     assert.equal(accessible,false)
     assert.equal(await page.getByText(/Save not verified/).first().isVisible(),true)
+    if(process.env.RETRY){
+      const beforeRetry=await journal(page,subject)
+      await page.evaluate(()=>window.proofKey=null)
+      await page.getByRole('button',{name:'Retry saving original answer',exact:true}).first().tap()
+      await next(page).waitFor({timeout:8500})
+      const postRetry=await journal(page,subject)
+      assert.equal(postRetry.rows.length,1)
+      if(beforeRetry.rows.length)assert.deepEqual(postRetry.rows,beforeRetry.rows)
+      assert.equal(postRetry.progress,Number(!!process.env.RIGHT))
+      console.log('RETRY_OK',beforeRetry.rows.length,postRetry.rows.length,postRetry.progress)
+    }
   }else if(process.env.MUST_PASS)assert.ok(accessible,'No feedback after durable publication')
   if(accessible){
     if(point!=='abort')assert.ok(await page.evaluate(()=>{const {names,current}=__sgPulse.read();return current.seq.some(([,k])=>names[k]==='proofReadback')}))
@@ -294,8 +310,8 @@ try {
   await page.reload({waitUntil:'domcontentloaded'});await next(page).waitFor()
   const saved=await journal(page,subject)
   console.log('REOPEN',point,accessible,saved.rows.length,saved.progress,saved.rev)
-  assert.equal(saved.rows.length,accessible?2:1);assert.equal(saved.rows[0][2],false)
+  assert.equal(saved.rows.length,accessible?2:1);assert.equal(saved.rows[0][2],!!process.env.RIGHT)
   assert.equal(new Set(saved.rows.map(x=>x[0])).size,saved.rows.length)
-  assert.equal(saved.progress,accessible?1:0)
+  assert.equal(saved.progress,Number(accessible)+Number(!!process.env.RIGHT))
   assert.equal(saved.rev,saved.rows.length)
 }finally{await browser.close();server.close()}

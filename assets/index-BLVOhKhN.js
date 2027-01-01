@@ -2593,7 +2593,8 @@ function patchedExportProgress() {
 
 async function patchedImportProgress(text) {
   if(typeof window==="undefined")return originalImportProgress(text);
-  try{return await withRestoreReceiptLock(async()=>{
+  try{
+    const result=await withRestoreReceiptLock(async()=>{
     const empty=()=>{const s=store.getState();return !s.xp&&!s.publisherRev&&!s.formalAttemptLog?.length&&!s.history?.length&&!localStorage.getItem('lux-pet-companion-v1')&&!localStorage.getItem('sg-v2-publishing')}
     const blank=empty()
     const first=await restoreUnderReceiptLock(text)
@@ -2605,7 +2606,16 @@ async function patchedImportProgress(text) {
       if(empty()&&snapshot===localStorage.getItem('lux-scholar-garden-v1'))return restoreUnderReceiptLock(text)
     }
     return first
-  })}
+    })
+    // The receipt mutex is exclusive. A compaction swap requires a shared
+    // claim on that same mutex. Do not start it until restoreLock has
+    // verified the new generation and released its exclusive claim.
+    if(result?.ok&&store.getState().formalAttemptLog?.length>1000){
+      const codec=globalThis.__luxPrimaryProgressCodec
+      try{await codec?.archiveNow?.()}catch(e){console.warn('Archive deferred after restore',e.name)}
+    }
+    return result
+  }
   catch(error){return {ok:false,error:"Restore stopped. Keep the backup. "+error.message}}
 }
 
@@ -2696,13 +2706,6 @@ async function restoreUnderReceiptLock(text) {
     if(pet){
       window.dispatchEvent(new CustomEvent("scholar:pet-changed",{detail:pet}));
       window.dispatchEvent(new CustomEvent("scholar:mp-changed",{detail:{balance:Math.max(0,Number(pet.masteryPoints)||0),restored:true}}));
-    }
-    // The first large H1 conversion belongs to the importing receiver.
-    // Do not race the next window's first read against the delayed scan.
-    // A refused archive still leaves the full verified primary intact.
-    if(input.formalAttemptLog.length>1000&&codec.archiveNow){
-      try{await codec.archiveNow()}catch(e){console.warn('Archive deferred after restore',e.name)}
-      await codec.ready
     }
     const durable=JSON.parse(localStorage.getItem("lux-scholar-garden-v1"))?.state;
     const saved=new Map(durable?.formalAttemptLog?.map(e=>[e.attemptId,e]));

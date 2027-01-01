@@ -68,6 +68,11 @@ for(const engine of [chromium,webkit]){
    m.historyForTask(__luxStore.getState().formalAttemptLog||[],day,'maths-daily')
   },day)
   const restored=await put(target,exported);assert.ok(restored.ok,restored.error)
+  // The importing receiver must not silently defer compaction until the
+  // stale tab happens to reload or an explicit second flush runs.
+  const initialPhysical=await target.evaluate(()=>__luxPrimaryProgressCodec.archiveInfo().archived)
+  console.log('RECEIVER_ARCHIVED',engine.name(),initialPhysical)
+  assert.ok(initialPhysical>0)
   assert.deepEqual(await inspect(target),before)
   assert.equal(await stale.evaluate(key=>{try{localStorage.setItem(key,localStorage.getItem(key));return false}catch{return true}},key),true)
   assert.deepEqual(await inspect(stale),before)

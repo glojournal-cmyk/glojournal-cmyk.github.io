@@ -264,15 +264,16 @@ try {
    const originalTx=IDBDatabase.prototype.transaction
    IDBDatabase.prototype.transaction=function(...args){
      const tx=originalTx.apply(this,args)
-     if(tx.objectStoreNames.contains('control'))tx.addEventListener('complete',e=>{if(muted.has(tx)){window.missingAckCount++;e.stopImmediatePropagation()}})
+     if(tx.objectStoreNames.contains('control'))tx.addEventListener('complete',e=>{if(point==='connection'&&window.failing===this&&tx.mode==='readonly'){window.droppedProof=true;e.stopImmediatePropagation()}else if(muted.has(tx)){window.missingAckCount++;e.stopImmediatePropagation()}})
      return tx
    }
    window.faults=0
    IDBObjectStore.prototype.put=function(value,key){
     const req=put.apply(this,arguments)
     if(key==='publisher-head:1'&&value&&window.faults===0&&
-       (point==='decision'&&!value.done||['finish','deny'].includes(point)&&value.done||point==='abort'&&!value.done||point==='read'&&value.done)){
+       (point==='decision'&&!value.done||['finish','deny','connection'].includes(point)&&value.done||point==='abort'&&!value.done||point==='read'&&value.done)){
       window.faults++
+      if(point==='connection')window.failing=this.transaction.db
       window.proofKey='award:'+value.id
       if(point==='abort'){this.transaction.abort();return req}
       if(point==='read'){
@@ -296,6 +297,9 @@ try {
   const second=await question(page)
   assert.equal(second.id,lat.id)
   await inject();await publish(page,second,'Cupit');assert.equal(await page.evaluate(()=>missingAckCount),1)
+   if(point==='connection'&&await page.evaluate(()=>!!window.failing)){
+    assert.ok(await page.evaluate(()=>{window.failing=null;return window.droppedProof}))
+   }
   await advance(page,second.id)
   const saved=await journal(page,'latin');assert.deepEqual(saved.rows.map(r=>r[2]),[false,false])
   await home(page);assert.deepEqual((await journal(page,'latin')).rows,saved.rows)
@@ -310,6 +314,9 @@ try {
    if(i===6)assert.equal(item.id,ask.id)
    const {right,wrong}=await answers(page,item)
    if(i===6)await inject();await publish(page,item,i===2?wrong:right);if(i===6)assert.equal(await page.evaluate(()=>missingAckCount),1)
+   if(point==='connection'&&await page.evaluate(()=>!!window.failing)){
+    assert.ok(await page.evaluate(()=>{window.failing=null;return window.droppedProof}))
+   }
    await advance(page,item.id)
   }
   const rows=()=>page.evaluate(()=>window.__luxStore.getState().formalAttemptLog.filter(r=>r.dailyTaskId==='due-review'&&r.day==='2027-01-01').map(r=>[r.attemptId,r.correct]))

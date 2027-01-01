@@ -680,18 +680,31 @@ async function ledger(id,proposal,fromVerifiedMarker=false){
     if(settled||failure)return
     pulse(proposal?(proposal.done?'applyWait':'decisionWait'):'readWait')
     try{
-     const proof=db.transaction('control','readonly'),store=proof.objectStore('control')
-     const active=store.get('activation'),idle=store.get('maintenance')
-     const h=store.get(headKey),r=store.get('award:'+id)
-     proof.oncomplete=()=>{
-      if(settled||failure)return
+     // An affected writer connection can also lose its verification
+     // events. Read the same database via a separate, short-lived handle.
+     // Never initialise missing evidence or perform a version change here.
+     const open=root.indexedDB.open(db.name,db.version)
+     open.onupgradeneeded=()=>open.transaction.abort()
+     open.onerror=()=>{if(!settled)pulse('reject',open.error)}
+     open.onsuccess=()=>{
+      const reader=open.result
       try{
-       requireEqual(api.admitted()===gen&&active.result?.phase==='active'&&active.result.generation===gen&&
-        idle.result?.state==='idle'&&idle.result.generation===gen)
-       requireEqual(exact(h.result,expectedHead)&&exact(r.result,expectedAward))
-       pulse('proofReadback')
-       finish()
-      }catch(err){finish(err)}
+       if(settled||failure)return
+       const proof=reader.transaction('control','readonly'),store=proof.objectStore('control')
+       const active=store.get('activation'),idle=store.get('maintenance')
+       const h=store.get(headKey),r=store.get('award:'+id)
+       proof.oncomplete=()=>{
+        if(settled||failure)return
+        try{
+         requireEqual(api.admitted()===gen&&active.result?.phase==='active'&&active.result.generation===gen&&
+          idle.result?.state==='idle'&&idle.result.generation===gen)
+         requireEqual(exact(h.result,expectedHead)&&exact(r.result,expectedAward))
+         pulse('proofReadback')
+         finish()
+        }catch(err){finish(err)}
+       }
+      }catch(err){if(!settled)pulse('reject',err)}
+      finally{reader.close()} // close when the already-started read finishes
      }
     }catch(err){pulse('reject',err)} // original transaction still owns its deadline
    },220)

@@ -80,6 +80,12 @@ jobs:
           node qa/ipad-p0/auxiliary.mjs ${{ matrix.browser }}
           node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
           EXPIRE=1 node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
+      - name: Simulate an affected connection and a denied receipt read
+        run: |
+          MUST_PASS=1 RIGHT=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 latin 0 connection
+          MUST_PASS=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 french 0 connection
+          RIGHT=1 RETRY=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 latin 0 deny
+          node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 connection
       - name: Verify checked-answer and cursor completion loss and denied writes
         run: |
           node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
