@@ -92,7 +92,7 @@ try{
  return (await S.readScopedProtectedFirstAnswers(['v3-daily-slot:','v3-pinned-recovery:','maths-daily:','maths-recovery:'])).map(r=>[r.attemptId,r.questionId,r.correct,r.day,r.recoveryFor||null])
  })
  const byId=(a,b)=>a[0].localeCompare(b[0])
- assert.equal(result.length,660);assert.equal(new Set(result.map(x=>x[0])).size,660)
+ assert.equal(result.length,1900);assert.equal(new Set(result.map(x=>x[0])).size,1900)
  assert.deepEqual(state.sort(byId),result.sort(byId))
  fs.writeFileSync('write-'+engine+'.json',JSON.stringify(result))
  console.log('PASS',engine,state.length,'first-answers, opposite retry and reload; separate synthetic writer tests not joint eligibility')

@@ -81,6 +81,6 @@ try{
  const bad=result.filter(x=>x[4]!==x[5]||x[4]!==x[6])
  fs.writeFileSync(engine+'.json',JSON.stringify(result))
  console.log(result.length,'probes',bad.length,'mismatches',bad.slice(0,3))
- assert.equal(new Set(result.map(x=>x[0])).size,330)
+ assert.equal(new Set(result.map(x=>x[0])).size,950)
  assert.equal(bad.length,0)
 }finally{await b.close();srv.close()}

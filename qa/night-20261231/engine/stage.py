@@ -125,3 +125,6 @@ patch('daily-v3-pinned-recovery-plan-20261206.js',dep+"\nimport {first as firstR
 patch('daily-v3-pinned-recovery-ledger-20261206.js',dep,[
  ('const entry=mixed?subjectDailyEntry(part.subject,part.year,part.mode):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find','const entry=mixed?issuedRecoveryEntry(task,date,part):(part.year===8?manifest.languageGrammar[part.subject]:manifest.year9Standard)?.find'),
  ("const masteryEntry=p.creditedFamilies&&subjectDailyEntry(p.subject,p.year,'daily-mastery');","const masteryEntry=p.creditedFamilies&&(mixedDailyTask(originalTask)?issuedRecoveryEntry(originalTask,date,{...p,mode:'daily-mastery'}):subjectDailyEntry(p.subject,p.year,'daily-mastery'));")])
+
+patch('daily-subject-scope-20261230.js',"import {presentReviewed} from './selection.js';",[
+ ('for(const rows of batch)results.push(...rows);','for(const rows of batch)results.push(...rows.map(q=>presentReviewed(q,subject,year)));')])

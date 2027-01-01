@@ -80,7 +80,11 @@ def generate(root,target):
   (target/'content/topics'/(k+'.json')).write_text(json.dumps(p,ensure_ascii=False,separators=(',',':')))
  # Compact by subject, year and source topic. No unapproved bank is imported at runtime.
  idx={}
- for s,y,t,c,i,f,w in rows:idx.setdefault(s+str(y),{}).setdefault(t,[]).append([i,c if c!=i else '',f if f!=c else ''])
+ for s,y,t,c,i,f,w in rows:idx.setdefault(s+str(y),{}).setdefault(t,[]).append([i,c if c!=i else '',f if f!=c else '']+([1] if w.startswith(('night-lex','night-pair','night-form41')) else []))
  compact=lambda z:json.dumps(z,separators=(',',':'),ensure_ascii=False)
  (out/'open-index.js').write_text('export const cohort='+compact(idx)+';\n')
  (target/'admission.json').write_text(compact(rows))
+
+ # Reading the old level map only at build time, never during an answer.
+ ids=set(json.loads((here/'oldlow.json').read_text()))
+ with (out/'open-index.js').open('a') as output:output.write('export const formerLow='+compact(sorted(ids))+';\n')

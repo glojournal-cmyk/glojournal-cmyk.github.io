@@ -1,3 +1,4 @@
+import {presentReviewed} from './selection.js';
 
 import {expandedScope,scopeVersion} from './selection.js';
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a166202612310001';
@@ -183,7 +184,7 @@ export async function loadMixedDailyQuestions(slots,subject,year,readTopic,quest
   // concurrency when a mixed card spans much of the reviewed curriculum.
   for(let start=0;start<topics.length;start+=4){
     const batch=await Promise.all(topics.slice(start,start+4).map(loadTopic));
-    for(const rows of batch)results.push(...rows);
+    for(const rows of batch)results.push(...rows.map(q=>presentReviewed(q,subject,year)));
   }
   return results;
 }

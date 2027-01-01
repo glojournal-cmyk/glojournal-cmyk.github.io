@@ -82,7 +82,7 @@ try{
   }
   return {all,done}
  },examples)
- assert.equal(new Set(result.done).size,306)
+ assert.equal(new Set(result.done).size,926)
  fs.writeFileSync('recovered-'+engine+'.json',JSON.stringify(result))
  console.log('PASS',result.all.length,'plans',result.done.length,'candidate pins. Non-focus slots are scoring fixtures.')
 }finally{await b.close();srv.close()}

@@ -1,9 +1,21 @@
 // QA only. No I/O, clock, randomness, store writes, or learner-profile access.
-import {cohort} from './open-index.js'
+import {cohort,formerLow} from './open-index.js'
 import {MASTERY_DAILY_SUPPLEMENT as extra} from './daily-mastery-published-supply-20261230.js'
 import {holds} from './academic-review-holds.js'
 // Depth and marking keys remain properties of the original versioned banks.
 import {maths,standard,version} from './policy.js'
+const oldLow=new Set(formerLow)
+// Bind presentation, never correctness, to the exact existing ID. Stable on reload.
+// Neither shuffle the stored question nor infer an answer from its position.
+export function presentReviewed(question,subject,year){
+ if(question.format!=='mc_single'||!additions(subject,year,true).has(question.id))return question
+ const options=question.options.slice()
+ for(let n=options.length-1;n>0;n--){
+  const at=mix('v3-choice:'+n,question.id)%(n+1)
+  ;[options[n],options[at]]=[options[at],options[n]]
+ }
+ return {...question,options}
+}
 const mix=(a,b)=>{let h=2166136261;for(const ch of a+'|'+b)h=Math.imul(h^ch.charCodeAt(0),16777619);h^=h>>>16;return Math.imul(h,0x85ebca6b)>>>0}
 const cmp=(a,b)=>a<b?-1:a>b?1:0
 export const first='2027-01-05' // synthetic cutover only
@@ -25,9 +37,9 @@ function additions(subject,year,mastery){
  if(catalog.has(key))return catalog.get(key)
  const rows=new Map()
  for(const [topicId,list] of Object.entries(cohort[subject+year]||{}))
-  for(const [id,c,f] of list){
+  for(const [id,c,f,recognition] of list){
    if(holds[id])continue
-   rows.set(id,{topicId,conceptId:c||id,sessionFamily:f||c||id,ids:[id]})
+   rows.set(id,{topicId,recognition,conceptId:c||id,sessionFamily:f||c||id,ids:[id]})
   }
  if(year===8&&!mastery)for(const e of extra.filter(e=>e.subject===subject))
   for(const [conceptId,id] of e.concepts)if(!holds[id])rows.set(id,{topicId:e.topicId,conceptId,ids:[id]})
@@ -103,8 +115,10 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,read
   row.again=Number(firstInTier.has(key));firstInTier.add(key)
  }
  candidates.sort((a,b)=>a.priority-b.priority||a.res-b.res||a.familyUses-b.familyUses||a.again-b.again||compare(a,b))
+ const levelOneSeats=base.filter(x=>oldLow.has(x.questionId)).length
  const picked=[],scope=new Set(),cc=new Set()
  for(const r of candidates){
+  if(r.g.recognition&&picked.filter(x=>x.g.recognition||oldLow.has(x.id)).length>=levelOneSeats)continue
   if(stretch.has(r.id)&&(!canStretch||picked.some(x=>stretch.has(x.id))))continue
   if(cc.has(r.g.conceptId)||(!scope.has(r.g.topicId)&&scope.size>=budget))continue
   scope.add(r.g.topicId);cc.add(r.g.conceptId);picked.push(r)
