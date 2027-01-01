@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "codex/garden-continuity-20270101": false
+    }
+  },
   "functions": {
     "api/ask-ai.js": {
       "maxDuration": 30
