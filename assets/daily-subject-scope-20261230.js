@@ -1,4 +1,4 @@
-import {presentReviewed} from './selection.js';
+import {approvedPacket,presentReviewed} from './selection.js';
 
 import {expandedScope,scopeVersion} from './selection.js';
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a166202612310001';
@@ -152,6 +152,13 @@ export async function loadMixedDailyQuestions(slots,subject,year,readTopic,quest
       return loadPhysicsWorkbookDaily(topicId,allowed);
     }
     const results=[];
+    for(const [id,concept] of allowed){
+     const q=await approvedPacket(subject,year,topicId,id)
+     if(!q)continue
+     if(!reviewedDailyQuestion(q)||q.conceptId!==concept)throw Error('Invalid approved question')
+     results.push(q);allowed.delete(id)
+    }
+    if(!allowed.size)return results
     const release=RELEASED_SCIENCE_STANDARD_B.find(entry=>entry.topicId===topicId&&entry.subject===subject&&entry.year===year);
     const releasedIds=new Set(release?.concepts.flatMap(g=>g.ids)||[]);
     const released=new Map([...allowed].filter(([id])=>releasedIds.has(id)));
