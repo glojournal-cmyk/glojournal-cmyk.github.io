@@ -38,9 +38,18 @@ for(const engine of [chromium,webkit]){
  }
  await p.evaluate(()=>{
  const original=IDBDatabase.prototype.transaction
+  const drafts=window.LuxPracticeDrafts,checkpoint=drafts.checkpoint
+  let checking=false
+  // Target checked-answer persistence. The preceding original-input
+  // admission now uses its own write and has a separate fault regression.
+  drafts.checkpoint=async (...args)=>{
+    checking=true
+    try{return await checkpoint.apply(drafts,args)}
+    finally{checking=false}
+  }
  window.faultCount=0
  IDBDatabase.prototype.transaction=function(names,mode,...args){
- if(this.name==='lux-checked-sittings-v1'&&mode==='readwrite'){
+  if(checking&&this.name==='lux-checked-sittings-v1'&&mode==='readwrite'){
  const n=++window.faultCount
  if(n<=3||n===5||n===6)throw new DOMException('Synthetic full storage','QuotaExceededError')
  if(n===4)return {abort(){this.onabort?.()},objectStore(){return {get(){return {}}}}}
@@ -52,7 +61,8 @@ for(const engine of [chromium,webkit]){
  await p.getByText(/Save not verified/).first().waitFor({timeout:7000})
  await tap()
  await p.waitForFunction(()=>window.faultCount===4)
- await p.getByText(/Save not verified/).first().waitFor({timeout:20000});await p.waitForTimeout(4300);assert.equal(await p.evaluate(()=>window.faultCount),6)
+  await p.waitForFunction(()=>window.faultCount===6)
+  await p.getByText(/Save not verified/).first().waitFor({timeout:20000})
  assert.equal(await p.evaluate(()=>window.__luxStore.getState().formalAttemptLog?.length||0),0)
  assert.equal(await p.getByText('Well done!',{exact:true}).count(),0)
  await tap()
