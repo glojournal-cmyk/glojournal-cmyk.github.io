@@ -1,6 +1,5 @@
 import {version as policy} from '../policy.js';
 import {papers as finalPapers} from './final-answer-papers.js';
-import {maths as reviewedPools} from '../policy.js';
 import {paper,matches} from '../selection.js';
 import {candidateAssignment,release as revisedRelease} from './higher-daily-150-candidate-20261129.js';
 import {wordPaperAssignment as issuedWordSet,release as wordPaperRelease} from './y9-word-papers-daily-20261216.js';
@@ -171,7 +170,9 @@ function finalPaper(day){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<cycleDay)return []
  const n=(Date.parse(day+'T00:00:00Z')-Date.parse(cycleDay+'T00:00:00Z'))/86400000
  if(!Number.isInteger(n)||new Date(day+'T00:00:00Z').toISOString().slice(0,10)!==day)return []
- const rows=reviewedPools.map((list,j)=>list[n%list.length].slice())
+ // Preserve the verified five-family halves of the old rotation.
+ const priorDay=new Date(Date.parse(cycleDay+'T00:00:00Z')+Math.floor(n/2)*86400000).toISOString().slice(0,10)
+ const rows=paper(priorDay).slice((n%2)*5,(n%2)*5+5)
  const daily=finalPapers.map(list=>list[n%list.length].slice())
  return n%2?[...daily,...rows]:[...rows,...daily]
 }
