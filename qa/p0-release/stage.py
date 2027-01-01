@@ -43,15 +43,16 @@ if continuity:
  versioned={Path(f).name for f in (*early,*continuity_delta)}
  versioned.remove('star-map-gallery-20261004.js')
  aliases={}
- pattern=re.compile(r"""['"](?:\./|/assets/|\.\./)([^'"\s/]+\.js(?:\?[^'"\s]*)?)['"]""")
+ pattern=re.compile(r"""['"`](?:\./|/assets/|\.\./)([^'"`\s/]+\.js(?:\?[^'"`\s]*)?)['"`]""")
  token=sha(b''.join((p/'assets'/f).read_bytes() for f in sorted(versioned)))[:16]
  for file in (p/'assets').rglob('*.js'):
   if file.name.startswith('speech-'):continue
   for spec in pattern.findall(file.read_text(encoding='utf-8')):
    if spec.split('?')[0] in versioned:
     aliases['/assets/'+spec]='/assets/'+spec+('&' if '?' in spec else '?')+'continuity='+token
- assert all(any(alias.split('?')[0].endswith('/'+name) for alias in aliases)
-            for name in versioned if not name.startswith('primary-progress-'))
+ specifiers={alias.rsplit('/',1)[-1].split('?')[0] for alias in aliases}
+ missing=versioned-specifiers-{'primary-progress-compact-20261226.js'}
+ assert not missing,missing
  import_map=re.compile(r'(<script type="importmap">)(.*?)(</script>)')
  for file in p.rglob('*.html'):
   html=file.read_text(encoding='utf-8')
