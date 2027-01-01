@@ -29,12 +29,12 @@ jobs:
           test "$(git rev-parse HEAD)" = "bcabc1a50db23812663b0e844e88c7856565d19c"
           test "$(git -C staging rev-parse HEAD)" = "9338f3e95a971955d57f73e97f888b95ff0624b9"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-          GITHUB_SHA=bcabc1a50db23812663b0e844e88c7856565d19c python3 qa/p0-release/stage.py --continuity
-          echo "83196fb0df87f2675882a76e1d8ee5e59a0a060870abdc2d1ed1a7e62cfb360e  staging/public/core-manifest.json" | sha256sum --check
+          GITHUB_SHA=bcabc1a50db23812663b0e844e88c7856565d19c python3 qa/p0-release/stage.py --continuity --pause
+          echo "4d18bdc8023fc5ee49d666c28c4b3271a01b97af1bfd714ea5f3bef3005d666c  staging/public/core-manifest.json" | sha256sum --check
           (cd staging/public && node ../../qa/continuity/recovery-proof.mjs)
           cd staging
           git diff --exit-code -- cf-worker.mjs wrangler.jsonc
-          test "$(node -p "require('./public/source.json').issuancePaused")" = "false"
+          test "$(node -p "require('./public/source.json').issuancePaused")" = "true"
           node --check cf-worker.mjs
           node --input-type=module --check < public/assets/first-answer-store-v2.js
           npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4
