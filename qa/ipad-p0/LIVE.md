@@ -1,0 +1,7 @@
+# Cloudflare release — bcabc1a
+
+Application bcabc1a50db23812663b0e844e88c7856565d19c, runtime a168202701010001. Independent wrapper 5209868cd35a7950869588107581fc893ac9c1c4, Cloudflare 4da9609e-dd43-4ed1-8cd5-a30c214aae25. [Publication 53197489631](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53197489631): 16 live byte matches including French and Latin routes, input persistence, boot, presentation and guard. SHA-256 manifest 83196fb0df87f2675882a76e1d8ee5e59a0a060870abdc2d1ed1a7e62cfb360e. Verified stamped Home HTML from another client. Chromium required the managed cloud network proxy and its trusted CA in a disposable browser environment; the first direct and unconfigured proxy attempts failed before navigation. With verified TLS and a synthetic local profile, the live site rendered 11 cards, opened Recovery, advanced after an incorrect French answer, and retained a single receipt and matching XP after reopening. No student data, migration, private service calls or storage changes on the user's devices. Original main unchanged. Question expansion paused.
+
+Same-reader pause checkpoint 0a0611fc6bc6b8d86211c61814bbcc72e3c2e11f on qa/garden-pause-bcabc1a, manifest 4d18bdc8023fc5ee49d666c28c4b3271a01b97af1bfd714ea5f3bef3005d666c. Not activated. Do not downgrade the reader or restore older student data.
+
+Physical iPad acceptance still pending. [Pre-release tests and limitations](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/blob/90a54988188d5a09751833e2137cdc0c1a8dea20/qa/ipad-p0/EVIDENCE.md).
