@@ -1,0 +1,12 @@
+SOURCE chromium [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+ACTUAL I2 receipt: [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+learning fields matched [ 'formalAttemptLog', 'topicStats', 'reviews', 'seenCorrect' ]
+gate [ 'confirmed', true, '家長核對舊版', undefined ]
+PASS source 9104 / target 9100; peer and reload quarantined chromium
+SOURCE webkit [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+ACTUAL I2 receipt: [ 3002, 3002, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+learning fields matched [ 'formalAttemptLog', 'topicStats', 'reviews', 'seenCorrect' ]
+gate [ 'confirmed', true, '家長核對舊版', undefined ]
+PASS source 9104 / target 9100; peer and reload quarantined webkit

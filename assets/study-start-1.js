@@ -5,10 +5,10 @@ if(location.origin!==origin)return
 const key='sg-study-entry-1',main='lux-scholar-garden-v1',pet='lux-pet-companion-v1'
 const get=k=>localStorage.getItem(k)
 const active=()=>get(key)==='confirmed'&&!!get('sg-v2-active')&&!!get(main)
-if(active())return
+
 const style=document.createElement('style')
 style.textContent='html:not(.sg-start-open) body{visibility:hidden!important}#sg-onboard{visibility:visible!important;font:16px/1.55 system-ui,sans-serif;color:#15352d;background:#faf9f2;border:none;border-radius:20px;width:min(88vw,520px);padding:24px;box-sizing:border-box}#sg-onboard::backdrop{background:#11352e}#sg-onboard h1{font:600 26px Georgia,serif;margin:12px 0}#sg-onboard button{font:inherit;color:white;background:#195441;padding:12px 16px;border:0;border-radius:10px}#sg-onboard button:disabled{opacity:.45}#sg-onboard input[type=file]{display:block;max-width:100%;padding:12px 0}#sg-onboard p{margin:12px 0}#sg-onboard label{display:block;margin:16px 0}#sg-onboard small{letter-spacing:2px;color:#6a5826}'
-document.head.append(style)
+if(!active())document.head.append(style)
 const require=x=>{if(!x)throw Error('Unable to verify')}
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const attrs=['xp','latinXp','frenchXp','physXp','chemXp','bioXp','engXp','bodyXp','unlockedOutfits','unlockedScenes','medals','collectibles']
@@ -85,6 +85,59 @@ function verify(f){
  }
  require(!get('lux-restore-undo-v1')&&!get('sg-v2-publishing')&&get('sg-v2-active'))
 }
+const baseline='sg-study-source-proof-1',freeze='sg-v2-frozen'
+async function sourceProof(file){
+ // Omit only the export clock and derived rolling report; never drop learning rows.
+ const {exportedAt,recent30Days,...source}=file
+ const bytes=new TextEncoder().encode(JSON.stringify(source,(_,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x))
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')
+}
+function quarantine(){
+ if(document.getElementById('sg-diverged'))return
+ const d=document.createElement('dialog')
+ d.id='sg-diverged'
+ d.textContent='舊版紀錄有變或無法核對。新版已暫停。請保留兩邊 App、原檔及新匯出檔，勿再作答、重設、覆蓋或合併。'
+ d.oncancel=e=>e.preventDefault()
+ document.documentElement.append(d);d.showModal()
+}
+function parent(){
+ if(get(freeze)!==null||!get(baseline))return quarantine()
+ const b=document.createElement('button')
+ b.id='sg-source-check';b.textContent='家長核對舊版'
+ b.style.cssText='position:fixed;right:8px;bottom:8px;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:auto!important;background:white;color:black;padding:5px'
+ document.documentElement.append(b)
+ b.onclick=()=>{
+  const d=document.createElement('dialog')
+  d.innerHTML='<p>先停止兩邊作答。選取舊版最新正常匯出檔，只核對，不匯入。不同時會暫停新版。不可使用 Emergency RAW。</p><input type="file" accept=".json"><p role="status"></p><button>關閉</button>'
+  document.documentElement.append(d);d.showModal()
+  d.querySelector('button').onclick=()=>{d.close();d.remove()}
+  d.querySelector('input').onchange=async e=>{
+   const f=e.target.files[0],out=d.querySelector('[role=status]')
+   if(!f)return
+   e.target.disabled=true
+   try{
+    require(f.size>0&&f.size<64*1024*1024)
+    const x=validate((await readFile(f)).replace(/^\uFEFF/,''))
+    const hash=await sourceProof(x)
+    if(hash===get(baseline)&&!get(freeze)){out.textContent='與原檔一致。只代表這份檔案，無法偵測未匯出的離線作答。';return}
+    await navigator.locks.request('lux-first-answer-v2-restore',()=>navigator.locks.request('lux-restore-transaction-v1',()=>{
+     localStorage.setItem(freeze,'source-diverged')
+     require(get(freeze)==='source-diverged')
+    }))
+    d.close();quarantine()
+   }catch{out.textContent='無法確認，請停止使用兩邊並保留所有檔案。'}
+  }
+ }
+}
+if(active()){
+ window.addEventListener('storage',e=>{if(e.key===freeze&&e.newValue)quarantine()})
+ const mountParent=()=>{if(document.body&&!document.getElementById('sg-source-check'))parent()}
+ window.addEventListener('lux:app-ready',()=>setTimeout(mountParent,0))
+ window.addEventListener('load',()=>setTimeout(mountParent,1000),{once:true})
+ window.addEventListener('pageshow',()=>{if(get(freeze))setTimeout(quarantine,0)})
+}
+
+if(active())return
 function show(){
  const dlg=document.createElement('dialog')
  dlg.id='sg-onboard'
@@ -155,6 +208,8 @@ function show(){
     }else require(get(key)===pending)
     await api.verifyActive()
     verify(f)
+    const proof=await sourceProof(validate(bytes))
+    localStorage.setItem(baseline,proof);require(get(baseline)===proof)
     localStorage.setItem(key,'confirmed');require(active())
     location.replace('/')
    })

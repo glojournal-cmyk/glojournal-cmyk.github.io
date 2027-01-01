@@ -216,18 +216,25 @@
   }
   function write(value){
     const old=main(),oldCopy=safety();
+    let candidate,prior
     if(old&&get('sg-v2-active')){
-     const prev=JSON.parse(read()).state,next=JSON.parse(value).state
+     prior=read()
+     const prev=parsePrior(prior).state
+     candidate=JSON.parse(value)
+     const next=candidate.state
      requireEqual(!projectionFailed&&prev.publisherRev===next.publisherRev&&prev.publisherLast===next.publisherLast)
-     if(prev.publisherRev)requireEqual(JSON.stringify(effects(read(),get(PET)))===JSON.stringify(effects(value,get(PET))))
+     if(prev.publisherRev){
+      const wallet=get(PET)
+      requireEqual(JSON.stringify(effects(prior,wallet,prev))===JSON.stringify(effects(value,wallet,next)))
+     }
     }
     if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
       nativeSet.call(localStorage,KEY,value);schedule();return;
     }
-    const prior=read();
+    prior??=read();
     if(prior===value&&old?.startsWith(PREFIX)&&oldCopy===old)return;
     if(compactPrefixWrite(old,prior,value))return;
-    const parsed=JSON.parse(value);
+    const parsed=candidate??JSON.parse(value);
     if(prior&&prior!==value&&!preserves(prior,parsed))return conflict();
     const encoded=projected(value,archive,parsed);
     if(hydrate(encoded)!==value)throw Error("Compact primary round-trip mismatch");
