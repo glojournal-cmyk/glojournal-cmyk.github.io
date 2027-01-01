@@ -19,7 +19,7 @@ mapping=json.loads((root/'audio.json').read_text())
 m=json.loads((p/'core-manifest.json').read_text())
 assert m['source'].startswith('cc83b388') and len(m['files'])==1842
 early=['assets/primary-progress-compact-20261226.js','assets/star-map-gallery-20261004.js']
-if continuity:early.append('assets/practice-drafts-20261004.js')
+if continuity:early.extend(('assets/practice-drafts-20261004.js','assets/fixed-study-surface-20261231.js'))
 for f in early:
  assert sha((p/f).read_bytes())==m['files'][f]
  data=Path(f).read_bytes()

@@ -179,6 +179,7 @@ try {
     assert.deepEqual(await layout(), archived);
     console.log(JSON.stringify({engine, mode, archivedColdMs, archivedRecords: archived.archived}));
   }
+  const finished = [];
   for (const subject of ['french', 'latin']) {
     const {q, ms} = await task(page, subject);
     const {wrong, right} = await answers(page, q);
@@ -238,12 +239,11 @@ try {
           const homeLink = page.getByRole('link', {name: /^Home$/i}).filter({visible: true}).last();
           await homeLink.tap();
           await page.waitForFunction(() => location.pathname === '/' &&
-            document.querySelectorAll('[data-daily-quest]').length === 11);
+            window.__luxAppReady === true && document.querySelectorAll('[data-daily-quest]').length === 11);
           const returnMs = Math.round(performance.now() - beginReturn);
           assert.deepEqual(await journal(page, subject), saved);
-          const reopenMs = await home(page);
-          assert.deepEqual(await journal(page, subject), saved);
-          console.log(JSON.stringify({engine, subject, result: 'complete', enterMs: ms, returnMs, reopenMs,
+          finished.push({subject, saved});
+          console.log(JSON.stringify({engine, subject, result: 'complete', enterMs: ms, returnMs,
             attempts: saved.rows.length, xpDelta: saved.xp - before.xp, samples: sample}));
           break;
         }
@@ -252,6 +252,22 @@ try {
       }
     }
     if (injectFault) await home(page);
+  }
+  if (finished.length) {
+    // Close the original page and use the same browser profile. A second
+    // goto on the page still handling Home can interrupt its navigation.
+    await page.close();
+    const reopened = await pageInContext();
+    const reopenMs = await home(reopened);
+    for (const {subject, saved} of finished) {
+      const current = await journal(reopened, subject);
+      assert.deepEqual(current.rows, saved.rows);
+      assert.equal(current.progress, 30);
+      assert.equal(current.done, true);
+    }
+    const last = finished.at(-1);
+    assert.deepEqual(await journal(reopened, last.subject), last.saved);
+    console.log(JSON.stringify({engine, result: 'both-tasks-verified-after-reopen', reopenMs}));
   }
   assert.deepEqual(problems, []);
 } catch (error) {

@@ -3,6 +3,9 @@
 // The original theme styles inputs only when [data-question-id] exists.
 // Override its 62px field minimum inside this component, not in legacy quizzes.
 const theme=`
+html:root:has(body main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable)) #lux-voice-cheer-toggle:disabled{
+ display:none!important;
+}
 html:root:has(body .paper-wash main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable)) body .paper-wash.min-h-dvh {
  background:linear-gradient(90deg,rgba(2,13,31,.23),rgba(5,15,34,.10) 45%,rgba(2,12,29,.17)),url('/assets/gloria-practice-night-academy-20261024.png') center/cover no-repeat #081a2d!important;
  min-height:100dvh!important;
