@@ -9,6 +9,8 @@ for(const file of fs.readdirSync(root+'/content/topics').filter(x=>x.endsWith('.
 }
 for(const pairs of Object.values(files))for(const [,f] of pairs)for(const q of (await import('../../assets/'+f)).default)corpus.set(q.id,q)
 for(const [id,q] of packets)corpus.set(id,q)
+import {claims} from "../../assets/claim-index.js"
+for(const file of new Set(claims.map(row=>row[5])))for(const q of (await import("../../assets/"+file)).default)corpus.set(q.id,q)
 async function selectParts(card,q){
  const answers=JSON.parse(q.answer.accepted[0])
  for(const [i,value] of answers.entries())await card.locator('select').nth(i).selectOption(String(value))
