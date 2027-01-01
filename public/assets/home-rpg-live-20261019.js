@@ -1,15 +1,15 @@
 import { datesFor, inWindow, london } from './recovery-policy.js';
 import { scholarMetrics } from './scholar-metrics-20261022.js';
-import { dailyHistoryRecord, dailyHistorySummary, dailyHistoryTaskComplete } from './daily-history-display-20261030.js?runtime=a166202612310001';
+import { dailyHistoryRecord, dailyHistorySummary, dailyHistoryTaskComplete } from './daily-history-display-20261030.js?runtime=a168202701010001';
 import { recoveryHomeDate } from './recovery-home-route-20261230.js';
 /* Lux et Labor RPG Home — presentation layer only.
  * Integrates the original App state, never awards credit or edits a daily record.
  * The native Recovery module remains authoritative for dated recovery.
  */
-import './practice-drafts-20261004.js?runtime=a166202612310001';
+import './practice-drafts-20261004.js?runtime=a168202701010001';
 import './home-journey-v2-logic-20261010.js?v=20261023-no-zero-flicker1';
 import './journey-navigation-20261004.js?v=20261024-latin-ipad-date2';
-import { A as wardrobeOutfits, C as store, Z as scholarLevelProgress, B as rewardScenes } from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a166202612310001';
+import { A as wardrobeOutfits, C as store, Z as scholarLevelProgress, B as rewardScenes } from './index-BLVOhKhN.js?v=20261026-bio-year9-savefix2&ux=20261013-corrections2&uxfix=20261022-priority-ux1&mpverify=20261030-save-retry3-modeguard2&scienceRecover=20261110a&frenchShopping=20261110a&nov10Fix=20261110c&frenchDaily=20261114b&assignfreeze=20261206b&runtime=a168202701010001';
 import { selectedRewardScene } from './rpg-scene-selection-20261019.js?v=20261024-festival-scene-allowlist1';
 import { petArtUrl } from '/pet/pet-art-hd-20261009.js?v=20261019-baphomet1&ux=20261013-corrections2';
 import { getHomePersonality } from '/pet/home-personality-20261010.js?v=20261019-rpg-greeting1';
@@ -20,7 +20,7 @@ if (!window.__luxRpgLiveHome) {
     const css = document.createElement('link');
     css.id = 'lux-rpg-live-css';
     css.rel = 'stylesheet';
-    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1&runtime=a166202612310001';
+    css.href = '/assets/home-rpg-live-20261019.css?v=20261024-recovery-dialog1&touch=20261213-scroll1&runtime=a168202701010001';
     document.head.append(css);
   }
   const root = document.createElement('div');
@@ -194,7 +194,7 @@ if (!window.__luxRpgLiveHome) {
     back.addEventListener('click',closeGardenModal);
     document.body.append(back);
   }
-  const loadRecovery = (retry=false) => import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a166202612310001' + (retry ? '&recoveryRetry=1' : ''));
+  const loadRecovery = (retry=false) => import('./quest-recovery-20261011.js?v=20261026-bio-year9-savefix2&ten=20261030-1&poolnote=20261206d&runtime=a168202701010001' + (retry ? '&recoveryRetry=1' : ''));
   function openNativeRecovery({date, taskId, retry=false}={}) {
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
@@ -462,8 +462,7 @@ if (!window.__luxRpgLiveHome) {
     const symbol = make('span','rpg-orb-face'); const pic = document.createElement('img');pic.alt='';pic.src=asset;symbol.append(pic);
     symbol.append(make('b','rpg-orb-badge',label));btn.append(symbol,make('span',null,title));parent.append(btn);
   }
-  function render(state, historyDays) {
-    const progress = modelFor(state);
+  function render(state, historyDays, progress) {
     const scene = selectedRewardScene(state, rewardScenes);
     // Use the same equipped reward as Scholar and Garden, never a hardcoded scene.
     root.style.backgroundImage = 'url("' + scene.art + '")';
@@ -669,8 +668,30 @@ if (!window.__luxRpgLiveHome) {
       root.append(darken,world,rail,nav);
     }
   }
+  // WebKit can paint a waiting panel before day hydration and never deliver
+  // another usable frame. Only watch an actual waiting panel. No storage writes,
+  // no re-issuance, no ongoing work after cards appear or the user leaves Home.
+  let waitingTimer=0,waitingChecks=0;
+  function watchWaitingPanel(){
+    if(waitingTimer||waitingChecks>=24||!onHome()||!root.isConnected||
+       !root.querySelector('.rpg-loading-live'))return;
+    waitingTimer=setTimeout(()=>{
+      waitingTimer=0;
+      if(!onHome()||!root.isConnected||document.visibilityState==='hidden'||
+         !root.querySelector('.rpg-loading-live'))return;
+      waitingChecks++;
+      const now=store.getState?.();
+      if(now?.today===localDay()&&[10,11].includes(now.daily?.length)){
+        lastRenderSignature='';
+        if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+        try{repaint()}catch(e){console.warn('Home task view not ready',e?.name)}
+      }
+      watchWaitingPanel();
+    },waitingChecks<4?125:750);
+  }
   function repaint(){
     scheduled = false;
+    watchWaitingPanel();
     // Pages restored from iPad WebKit back-forward cache may miss the ready event.
     ready = ready || !!window.__luxAppReady;
     if (!onHome() || !ready) {
@@ -719,13 +740,15 @@ if (!window.__luxRpgLiveHome) {
       return;
     }
     const previousTop=oldPanel?.scrollTop||0;
-    render(state,historyDays);
+    render(state,historyDays,progressView);
     const nextPanel=root.querySelector('.rpg-quests-live');
     if(nextPanel)nextPanel.scrollTop=previousTop;
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
     document.documentElement.classList.add('lux-rpg-live-active');
     root.classList.remove('show-native');
+    if(progressView.ready){clearTimeout(waitingTimer);waitingTimer=0;waitingChecks=0}
+    else watchWaitingPanel();
     if(returnDate){
       const url=new URL(location.href);
       url.searchParams.delete('recoveryDate');
@@ -760,7 +783,21 @@ if (!window.__luxRpgLiveHome) {
   // A dropped WebKit frame must not swallow the next visible progress change.
   // Coalesce the synchronous store batch; retain the gesture and modal gates.
   let progressQueued=false;
+  function repaintBalance(){
+    if(!onHome())return;
+    lastRenderSignature='';
+    // A UI failure must not propagate into a durable store writer.
+    try{repaint()}catch(error){console.warn('Home refresh deferred',error?.name);schedule()}
+  }
   function visibleProgressChanged(next,previous){
+    // Do not let an earlier coalesced hydration callback consume a new XP
+    // transition. Keep the same navigation element and all gesture gates.
+    if(previous&&next&&next.xp!==previous.xp&&onHome()&&root.isConnected){
+      const codec=window.__luxPrimaryProgressCodec;
+      if(codec?.projecting?.())codec.afterAward(repaintBalance);
+      else repaintBalance();
+      return;
+    }
     if(!onHome()||!previous||!next||(
        next.xp===previous.xp&&next.daily===previous.daily&&next.today===previous.today&&
        next.dailyLog===previous.dailyLog))return schedule();

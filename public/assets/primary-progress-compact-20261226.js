@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a166202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a168202701010001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -216,18 +216,25 @@
   }
   function write(value){
     const old=main(),oldCopy=safety();
+    let candidate,prior
     if(old&&get('sg-v2-active')){
-     const prev=JSON.parse(read()).state,next=JSON.parse(value).state
+     prior=read()
+     const prev=parsePrior(prior).state
+     candidate=JSON.parse(value)
+     const next=candidate.state
      requireEqual(!projectionFailed&&prev.publisherRev===next.publisherRev&&prev.publisherLast===next.publisherLast)
-     if(prev.publisherRev)requireEqual(JSON.stringify(effects(read(),get(PET)))===JSON.stringify(effects(value,get(PET))))
+     if(prev.publisherRev){
+      const wallet=get(PET)
+      requireEqual(JSON.stringify(effects(prior,wallet,prev))===JSON.stringify(effects(value,wallet,next)))
+     }
     }
     if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
       nativeSet.call(localStorage,KEY,value);schedule();return;
     }
-    const prior=read();
+    prior??=read();
     if(prior===value&&old?.startsWith(PREFIX)&&oldCopy===old)return;
     if(compactPrefixWrite(old,prior,value))return;
-    const parsed=JSON.parse(value);
+    const parsed=candidate??JSON.parse(value);
     if(prior&&prior!==value&&!preserves(prior,parsed))return conflict();
     const encoded=projected(value,archive,parsed);
     if(hydrate(encoded)!==value)throw Error("Compact primary round-trip mismatch");
@@ -531,7 +538,7 @@ function effects(primary,wallet,decoded){
  return totals
 }
 function requireEqual(ok){if(!ok)throw Error('Reward reconciliation required; no new credit confirmed')}
-async function ledger(id,proposal){
+async function ledger(id,proposal,fromVerifiedMarker=false){
  const api=await import('/assets/first-answer-store-v2.js')
  await api.ensure()
  const gen=api.admitted(),db=await api.openEvidence()
@@ -549,8 +556,12 @@ async function ledger(id,proposal){
     if(head.result)requireEqual(head.result.gen===gen)
     if(!proposal)return
     requireEqual((head.result?.prepare?head.result.base:head.result?.rev||0)===proposal.base&&proposal.gen===gen)
-    if(proposal.prepare){
-     requireEqual(!prior.result&&(!head.result||head.result.done))
+    if(fromVerifiedMarker){
+     // Full pre/post images have already been durably checked. One strict
+     // transaction publishes the unique proof and pending head together.
+     requireEqual(!prior.result&&(!head.result||head.result.done)&&proposal.id===id&&
+       proposal.rev===proposal.base+1&&proposal.award.id===id&&proposal.award.rev===proposal.rev)
+     c.add(proposal.award,'award:'+id)
      c.put(proposal,headKey)
     }else if(proposal.done){
      requireEqual(head.result?.id===id&&prior.result?.rev===proposal.base)
@@ -587,8 +598,7 @@ async function settlePublisher(head){
   requireEqual(intent&&intent.id===id&&intent.rev===rev&&intent.gen===gen&&
    intent.base===(head?.rev||0)&&intent.base+1===rev&&intent.award.id===id&&intent.award.rev===rev&&
    [KEY,SAFETY,PET].every((k,i)=>get(k)===intent.before[i]))
-  await ledger(id,{...intent,prepare:true})
-  await ledger(id,intent)
+  await ledger(id,intent,true)
   await settlePublisher(intent)
   return
  }
@@ -684,13 +694,12 @@ async function publishAward(id,identity,store,compute){
   const totals=effects(slot.primary,after[2],record.state)
   const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
   const key=[id,gen,rev]
-  verifiedPut(inflightKey,JSON.stringify({key}))
+  // The first durable marker must itself survive a stop before IDB prepare.
+  verifiedPut(inflightKey,JSON.stringify({key,intent}))
   try{
-   await ledger(id,{...intent,prepare:true})
-   await ledger(id,intent)
+   await ledger(id,intent,true)
    await settlePublisher(intent)
   }catch(error){
-   verifiedPut(inflightKey,JSON.stringify({key,intent}))
    if(!transient(error))throw error
    await new Promise(r=>setTimeout(r,80))
    const current=await readDecision(id)
@@ -805,9 +814,7 @@ async function publishAward(id,identity,store,compute){
     const raw=main(),copy=safety();
     if(isArchive(copy)&&!isArchive(raw))return conflict();
     if(isArchive(raw)){
-      archive=await load(physical(raw).archiveId);
-      decoded(raw);
-      if(main()!==raw)return historyError();
+      await reconcileArchive(raw);
     }
     // Hydration is required for H1 reads. Archival is optional maintenance
     // and should never delay access to the already verified logical state.
@@ -816,25 +823,39 @@ async function publishAward(id,identity,store,compute){
   // A peer can compact an already verified logical snapshot into a new
   // H1 manifest after we boot. Never substitute [] or write from this read.
   // A different restore generation remains fenced until a fresh page.
+  // Background compaction may replace H1 between the first read and
+  // completion of the manifest request. Revalidate the latest pair without
+  // writing anything; never cross a restore epoch or accept a missing row.
   let pendingRefresh=null;
-  async function refreshArchive(){
-    if(rescue||restoring||get(UNDO)!==null||get(EPOCH)!==generation)return;
-    const raw=main();
-    if(!isArchive(raw)||raw===cachedEncoded)return;
-    const id=physical(raw).archiveId;
-    if(archive?.id===id)return;
-    if(pendingRefresh?.raw===raw)return pendingRefresh.promise;
-    const pending={raw};
-    pending.promise=(async()=>{
-      const loaded=await load(id);
-      if(restoring||get(UNDO)!==null||get(EPOCH)!==generation||
-        main()!==raw||safety()!==raw)throw Error("Archive changed while checking; retry");
-      const prior=archive;
-      try{archive=loaded;decoded(raw)}
+  async function reconcileArchive(initial,sourceEpoch=generation){
+    let raw=initial
+    for(const delay of [0,100,400]){
+      if(delay)await new Promise(r=>setTimeout(r,delay))
+      if(restoring||get(UNDO)!==null||sourceEpoch!==get(EPOCH))return historyError()
+      if(delay)raw=main()
+      if(!isArchive(raw))return historyError()
+      const id=physical(raw).archiveId
+      const loaded=archive?.id===id?archive:await load(id)
+      if(restoring||get(UNDO)!==null||sourceEpoch!==get(EPOCH))return historyError()
+      if(main()!==raw||safety()!==raw)continue
+      const prior=archive
+      try{archive=loaded;decoded(raw);return}
       catch(error){archive=prior;throw error}
-    })().finally(()=>{if(pendingRefresh===pending)pendingRefresh=null});
-    pendingRefresh=pending;
-    return pending.promise;
+    }
+    return historyError()
+  }
+  async function refreshArchive(){
+    if(rescue||restoring||get(UNDO)!==null)return;
+    // A stale peer may inspect a newly verified archive, but never adopts
+    // its write epoch. barrier() still rejects every mutation by that peer.
+    const sourceEpoch=get(EPOCH)
+    const raw=main()
+    if(!isArchive(raw)||raw===cachedEncoded)return
+    if(pendingRefresh?.raw===raw&&pendingRefresh.sourceEpoch===sourceEpoch)return pendingRefresh.promise
+    const pending={raw,sourceEpoch}
+    pendingRefresh=pending
+    pending.promise=reconcileArchive(raw,sourceEpoch).finally(()=>{if(pendingRefresh===pending)pendingRefresh=null})
+    return pending.promise
   }
   // RAW rescue: read the physical primary/safety and both IDB stores without
   // creating an archive or migrating history. This also works when hydration
@@ -927,13 +948,18 @@ async function publishAward(id,identity,store,compute){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({withProjectionLock:exclusive,pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},
     archiveInfo(){return {id:archive?.id||null,archived:archive?.ids.length||0}},
     rawArchiveSnapshot,
     rawArchiveStillCurrent(snapshot){return snapshot?.primary===main()&&snapshot?.safety===safety()},
-    async archiveNow(){await ready;if(migrating)await migrating;await migrate()}
+    async archiveNow(){
+      await ready;
+      if(migrating)await migrating;
+      if(!migrating)migrating=migrate().finally(()=>{migrating=null});
+      await migrating
+    }
   });
 })(globalThis);

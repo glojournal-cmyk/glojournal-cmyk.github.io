@@ -1,5 +1,5 @@
-import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a166202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a166202612310001';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a168202701010001';
+import {publishProgress} from './recovery-core.js?runtime=a168202701010001';
 // Small, independent IndexedDB receipt vault for real dated Daily tasks.
 // It never stores the 593MB app, never creates XP/answers and never clears data.
 import {mergeDailyHistory,mergeDailyRecordRow} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
@@ -175,19 +175,37 @@ async function archiveLayout(date,row){
    return ()=>true;
  });
 }
+// Never infer absence from a recent snapshot. The existing merge transaction
+// reads each affected key and validates the original again before updating.
+const mirroredRows=new Map()
 async function record(state){
- const rows=actualRows(state);
+ const rows=actualRows(state)
  recording=recording.catch(()=>{}).then(async()=>{
-   const saved=await all();
-   for(const [date,row] of Object.entries(rows))if(row?.tasks?.length>15&&date<state.today&&!saved.some(v=>v?.kind==="unverified-layout"&&JSON.stringify(v.payload)===JSON.stringify(row)))await archiveLayout(date,row);
-   const byDate=Object.fromEntries(saved.filter(verifiedRow).map(r=>[r.date,r]));
-   // Preserve both checked original tasks and later genuine same-assignment
-   // progress. Incoming new task IDs cannot rewrite a started ten-task day.
-   const merged=mergeDailyHistory(byDate,rows);
-   const changed=Object.entries(merged).filter(([date,row])=>verifiedRow(row)&&JSON.stringify(byDate[date])!==JSON.stringify(row)).map(([,row])=>row);
-   await mergeDatedVaultRows(changed);
- });
- return recording;
+   const changed=[],verified=new Map()
+   for(const [date,row] of Object.entries(rows)){
+     const bytes=date===state.today?null:JSON.stringify(row)
+     if(bytes&&mirroredRows.get(date)===bytes){verified.set(date,bytes);continue}
+     if(row?.tasks?.length>15&&date<state.today){
+       await archiveLayout(date,row)
+       verified.set(date,bytes);continue
+     }
+     // Preserve the original merge rules for nonstandard historical shapes.
+     if(!verifiedRow(row)||row.date!==date){
+       const old=await datedTransaction('readonly',table=>{
+         const req=table.get(date);return ()=>req.result
+       })
+       if(old!==undefined&&!verifiedRow(old))throw Error('Invalid historical date')
+       const merged=mergeDailyRecordRow(old,row,date)
+       if(!verifiedRow(merged))continue
+       changed.push(merged)
+     }else changed.push(row)
+     if(bytes)verified.set(date,bytes)
+   }
+   await mergeDatedVaultRows(changed)
+   mirroredRows.clear()
+   for(const [date,bytes] of verified)mirroredRows.set(date,bytes)
+ })
+ return recording
 }
 // Reapply the existing durable Recovery plan after an older assignment
 // receipt wins the identity merge. The scorer checks all original and new
@@ -259,15 +277,21 @@ function start(){
      timer=setTimeout(()=>{timer=null;void record(store.getState()).then(async()=>{
        // The durable dated write has already completed. Only the secondary
        // view reconciliation waits for a gap between study gestures.
-       if(window[Symbol.for('lux.recent-study-input')]?.())await new Promise(resolve=>setTimeout(resolve,1300));
+       while(refresh===refreshVersion&&window[Symbol.for('lux.recent-study-input')]?.())await new Promise(resolve=>setTimeout(resolve,1300));
        if(refresh!==refreshVersion)return;
        const saved=(await all()).filter(verifiedRow);
+       if(refresh!==refreshVersion)return;
+       const refreshView=()=>{
        if(refresh!==refreshVersion)return;
        const archive=Object.fromEntries(saved.map(r=>[r.date,r]));
        const current=store.getState();
        const merged=mergeVerifiedVaultHistory(archive,current);
        if(JSON.stringify(current.dailyLog||{})!==JSON.stringify(merged))publishProgress(store,current,{dailyLog:merged});
        reconcileCurrentDay(store,merged);
+       };
+       const lock=window.__luxPrimaryProgressCodec?.withProjectionLock;
+       if(lock&&navigator.locks?.request)await lock(refreshView);
+       else refreshView();
      }).catch(e=>console.warn('Daily progress reconciliation unavailable',e?.name||e))},450);
    });
  });
