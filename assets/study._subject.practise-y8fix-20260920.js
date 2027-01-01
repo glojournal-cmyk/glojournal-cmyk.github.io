@@ -1,3 +1,4 @@
+
 import {markPhysicsWorkbook,validPhysicsResponse} from './physics-stage9c.js?runtime=a168202701010001';
 import {readVocabularyRows} from './vocabulary-rows-20261231.js';
 import {publishProgress} from './recovery-core.js?runtime=a168202701010001';
@@ -41,7 +42,7 @@ const DAILY30_CONFIRM_KEY=`lux-needs-confirmation-v1`;const DAILY30_LATIN_ORDER=
  }
 }const state=s.getState();
 const languageOnly=usesLanguageVocabulary(assignment);
-const options={subject,items,languageOnly,weightedOrder:assignment?.vocabularyOrder==='exposure-v1',
+const options={subject,items,languageOnly,weightedOrder:assignment?.vocabularyOrder==='exposure-v1',approvedVariantRotation:assignment?.vocabularyBaseline?.variantPolicy==='qa-open-v2',
  ...(languageOnly?{vocabularyMarks:vocabularyEvidence(state,subject,R),baselineConcepts:assignment.vocabularyBaseline?.concepts}:{}),
  formalAttemptLog:recoveryDate?[]:state.formalAttemptLog||[],
  year9Items:year9DailyVocabulary(subject,FY9),day:R,seed:recoveryDate?String(seed)+':'+recoveryDate:seed,

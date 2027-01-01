@@ -1,3 +1,8 @@
+import {hasSavedAssignment as recorded} from './daily-v3-ordinary-practice-slot-candidate-20261207.js?runtime=a168202701010001';
+import {fresh,rotate,expandedScope} from './selection.js';
+import {version as policy} from './policy.js';
+import {subjectDailyEntry as selectionScope} from './daily-subject-scope-20261230.js?runtime=a168202701010001';
+import {summariseQuestionAttempts as exposureSummary} from './approved-repetition-20261206.js?runtime=a168202701010001';
 const londonFormatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {prepareLanguagesSlotCandidate,scoreLanguagesSlotCandidate} from './v3-languages-slot-candidate-20261212.js?runtime=a168202701010001';
@@ -319,7 +324,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,singleStudentDaily=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,registerLearning={},singleStudentDaily=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -383,6 +388,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   }
   // Only fresh plans are filtered. Never regenerate a saved dated plan.
   const productionManifest=manifest===V3_APPROVED;
+ const newIssue=productionManifest&&singleStudentDaily&&fresh(state,day,recoveryReservations,mathAttempts,recorded(state,day));
   // Pending Recovery remains independently scoped; its prospective pins do not remove Daily supply.
   if(recoveryReservations){
     const keep=g=>recoveryReservations.ready&&
@@ -459,7 +465,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   const maths=mathsEvidence(mathAttempts,day,mathsAssignment||{supplyBlocked:true});
   const mathsTask=mathsAssignment?
     {...mathsAssignment,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
-    (productionManifest && releasedMathsTask(day,mathAttempts)) || blocked('maths-daily','Maths Daily · GCSE Higher',10,9,
+    (productionManifest && releasedMathsTask(day,mathAttempts,newIssue?policy:undefined)) || blocked('maths-daily','Maths Daily · GCSE Higher',10,9,
       'Maths V3.1 awaiting individual taught/grade/distractor QA and a verified iPad quiz renderer. No practice or credit until approved.',day);
   // Year 9 Due requires question-level saved due evidence and QA approval.
   // Year 8 Mastery Day 2/7 recall always remains the priority.
@@ -632,7 +638,30 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     plan=plan.map(task=>{
       const physics=rotatePhysics&&task.id==='y8-standard-b'&&task.assignedSubject!=='physics'?
         issueMixedDailyTask(state,{...task,assignedSubject:'physics'},day,{ids,concepts}):null;
-      const issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts});
+      let issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts});
+      // A V2 single-topic preflight can exhaust before V3 has considered
+      // its verified mixed supply. Never change an existing or started plan.
+      if(newIssue&&task.supplyBlocked&&!task.assignedSubject&&task.target===20&&
+         /^y8-mastery-[ab]$/.test(task.id)&&!task.masteryCheck&&!task.done&&!task.progress){
+        const subjects=['biology','chemistry','physics','latin','french']
+        const prior=plan.find(t=>t.id==='y8-mastery-a')?.assignedSubject
+        const offset=Date.parse(day)/86400000%subjects.length
+        for(let j=0;j<subjects.length;j++){
+          const subject=subjects[(offset+j)%subjects.length]
+          if(task.id==='y8-mastery-b'&&subject===prior)continue
+          const trial=issueMixedDailyTask(state,{...task,assignedSubject:subject,assignedYear:8},day,{ids,concepts})
+          if(!mixedDailyTask(trial))continue
+          const part=trial.mixedDailySections[0],mode='daily-mastery'
+          const entry=expandedScope(selectionScope(subject,8,mode),mode,policy)
+          const slots=rotate({entry,mode,task:task.id,day,summary:new Map(),state,base:part.slots,
+            learning:registerLearning,ids,concepts})
+          if(slots.length!==20||new Set(slots.map(x=>x.family)).size!==20||
+             slots.some(x=>registerLearning[x.topicId]===false||recoveryReservations.topics?.has(x.topicId)||
+               ids.has(x.questionId)||concepts.has(x.conceptId)||concepts.has(x.family)))continue
+          issued={...trial,mixedDailySections:[{...part,slots}],mixedSupplyReplacement:true}
+          break
+        }
+      }
       for(const part of issued.mixedDailySections||[])for(const slot of part.slots){
         ids.add(slot.questionId);concepts.add(slot.conceptId);
       }
@@ -642,7 +671,30 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   // Distinct cards, fixed normal quotas, never copied completion credit.
   if(plan.length!==V3_TASK_SPEC.length||new Set(plan.map(t=>t.id)).size!==V3_TASK_SPEC.length||
     plan.reduce((n,t)=>n+t.target,0)!==V3_TARGET)throw Error('Daily V3 specification mismatch');
-  return plan;
+  if(!newIssue)return plan;
+  // Existing immutable task and Recovery branches return above, before reading any exposure.
+  const summary=new Map(exposureSummary(state.formalAttemptLog).map(x=>[x.questionId,x]));
+  const taken=new Set(recoveryReservations.ids),covered=new Set(recoveryReservations.concepts);
+  // Replacement cards have already been allocated. Reserve their immutable
+  // pins before any earlier card is rotated, not after it takes those IDs.
+  for(const fixed of plan)if(fixed.mixedSupplyReplacement)
+    for(const part of fixed.mixedDailySections)for(const pin of part.slots){
+      taken.add(pin.questionId);covered.add(pin.conceptId);covered.add(pin.family)
+    }
+  let good=0;for(const event of state.formalAttemptLog){if(event.subject==="french"&&event.formal===true&&event.correct===true&&event.day<day&&++good>=5)break}
+  return plan.map(card=>{
+   if(card.id==='latin-vocab'&&card.vocabularyBaseline&&card.vocabularyOrder==='exposure-v1'&&!card.progress&&!card.done)
+    return {...card,vocabularyBaseline:{...card.vocabularyBaseline,variantPolicy:policy}};
+   if(card.mixedSupplyReplacement||!mixedDailyTask(card)||card.done||card.progress||card.masteryCheck)return card;
+   const mode=card.id.startsWith('y8-mastery-')?'daily-mastery':card.id==='weakness-review'?'weak':card.id==='due-review'?'due':'standard';
+   const sections=card.mixedDailySections.map(part=>{
+    const entry=expandedScope(selectionScope(part.subject,part.year,mode),mode,policy);
+    const slots=rotate({learning:registerLearning,entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
+    for(const p of slots){taken.add(p.questionId);covered.add(p.conceptId);if(p.family)covered.add(p.family)}
+    return {...part,slots};
+   });
+   return {...card,mixedDailySections:sections};
+  });
 }
 
 function refreshLanguageVocabulary(state, task, day) {

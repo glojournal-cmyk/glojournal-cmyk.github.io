@@ -1,3 +1,6 @@
+import {issuedRecoveryEntry} from './daily-subject-scope-20261230.js?runtime=a168202701010001';
+import {first as firstRotation} from './selection.js';
+const rotatedBiology=new Set(["bio-school-20260927-001", "bio-school-20260927-002", "bio-school-20260927-003", "bio-school-20260927-004", "bio-school-20260927-008-sb-4925f3a61cbb", "bio-school-20260927-010-sb-925c52420030", "bio-school-20260927-011-sb-6b77a8956621", "bio-school-20260927-015", "bio-school-20260927-016", "bio-school-20260927-017", "bio-school-20260927-018", "bio-school-20260927-020", "bio-school-20260927-021", "bio-school-20260927-022-sb-bf2b92a6dc77", "bio-school-20260927-023", "bio-school-20260927-028-sb-a938fec668ec", "bio-school-20260927-029", "bio-school-20260927-030", "bio-school-20260927-031-sb-bcc0ba707f5b", "bio-school-20260927-032-sb-7c0af1bcb107", "bio-school-20260927-034", "bio-school-20260927-038", "bio-school-20260927-041", "bio-school-20260927-042", "bio-y9-b2-many-sperm-cell-mitochondria-3c12ca2095-typed-sb-15866aff97ee"]);
 import {pinnedCorrectionRound} from './daily-v3-pinned-practice-20261122.js?corrections=20261226b';
 import {academicPlanInput} from './recovery-cross-plan-reservations-20261206.js?runtime=a168202701010001';
 import {extras as requiredExtras,inWindow} from './recovery-policy.js';
@@ -109,15 +112,36 @@ function planMixedRecovery({state,date,today,taskId},task){
  if(!parts.length)return stop('unavailable-assignment');
  const reserved=new Set((state.daily||[]).flatMap(t=>t.mixedDailySections?.flatMap(p=>p.slots.map(q=>q.questionId))||[]));
  const items=[];
+ const entries=new Map(parts.map(part=>[part,issuedRecoveryEntry(task,date,part)]));
+ if(parts.some(part=>!entries.get(part)))return stop('unavailable-assignment');
+ const attempted=new Set((state.formalAttemptLog||[]).filter(e=>e.day===date&&e.dailyTaskId===taskId&&!e.recoveryFor).map(e=>e.questionId));
+ const ranks=new Map();
+ for(const [part,entry] of entries){
+  const family=new Map(entry.concepts.map(g=>[g.conceptId,g.sessionFamily||g.conceptId]));
+  const pins=new Set(entry.concepts.filter(g=>g.newRecoveryPin).flatMap(g=>g.ids));
+  if(date>=firstRotation&&part.subject==='biology'){
+   for(const pin of task.mixedDailySections.find(s=>s.subject===part.subject).slots)
+    if(rotatedBiology.has(pin.questionId))pins.add(pin.questionId);
+  }
+  const held=new Set(entry.concepts.filter(g=>g.ids.some(i=>reserved.has(i))).map(g=>g.sessionFamily||g.conceptId));
+  ranks.set(part,{family,pins,held});
+ }
  const take=(part,purpose)=>{
-  const entry=subjectDailyEntry(part.subject,part.year,part.mode);
+  const entry=entries.get(part);
   const previous=items.at(-1);
   const covered=new Set(part.creditedFamilies||[]);
   if(part.creditedFamilies)for(const item of items)covered.add(item.conceptId);
   const bank=entry.concepts.filter(group=>!covered.has(group.sessionFamily||group.conceptId)).flatMap(group=>group.ids.map(questionId=>({questionId,conceptId:group.conceptId,topicId:group.topicId,
    attempts:Number(reserved.has(questionId))*10+items.filter(q=>q.conceptId===group.conceptId).length*20+
     Number(group.topicId===previous?.topicId)})));
-  const q=allocateApprovedSlots(bank,1)?.[0];
+  // Prefer an untouched, unreserved original extra. Keep the original
+  // alternate pool for corrections. Markers and entitlement do not change.
+  const {family,pins,held}=ranks.get(part);
+  const used=new Set(items.map(q=>family.get(q.conceptId)));
+  const allowed=bank.filter(q=>!pins.has(q.questionId)||(!attempted.has(q.questionId)&&!held.has(family.get(q.conceptId))));
+  const available=pins.size?allowed.filter(q=>!used.has(family.get(q.conceptId))):allowed;
+  const preferred=available.filter(q=>pins.has(q.questionId));
+  const q=allocateApprovedSlots(preferred.length?preferred:available.length?available:bank.filter(q=>!pins.has(q.questionId)),1)?.[0];
   if(!q)return false;
   const count=1+items.filter(item=>item.questionId===q.questionId).length;
   items.push({questionId:q.questionId,conceptId:q.conceptId,topicId:q.topicId,subject:part.subject,year:part.year,
