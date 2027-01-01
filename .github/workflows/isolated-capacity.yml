@@ -24,6 +24,7 @@ jobs:
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
           if [ "$GITHUB_REF_NAME" = codex/garden-continuity-20270101 ]; then
+            git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
           else
@@ -63,6 +64,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault

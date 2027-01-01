@@ -34,6 +34,8 @@ The iPad’s reported exit after one wrong answer remains unattributed. Windows 
 
 The first-input tests cover an unavailable primary image and a rejected checked write while origin storage is available. If the device loses all writable storage, the open page holds the captured input and its browser-history entry blocks substitution. Recovery from another tab requires that one of the copies reached storage.
 
+The first hosted wrapper run stopped before the synthetic tests because Git rejected the container checkout’s ownership. The correction authorizes Git only for the job’s own workspace directory. [Original isolated capacity run](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53183089153)
+
 ## Measured transitions
 
 These are Windows Playwright observations in milliseconds from the continuation-repair checkpoint `619fcc9`. The larger Chromium and WebKit runs used different fixture sizes. Timings include a real UI tap and the app’s verified publication before feedback. The archive runs measure the full archive operation separately. Each table row is one session, and different workstation load limits comparisons. The final fallback checkpoint also completed both Chromium sessions at 3,500 records, under concurrent fault tests.
