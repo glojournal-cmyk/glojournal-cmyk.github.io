@@ -210,6 +210,27 @@ try {
     } else localStorage.setItem('lux-scholar-garden-v1', data);
     return localStorage.getItem('lux-scholar-garden-v1').length;
   }, {scope, historySize});
+  const fr='fr-y8-s02-weather-activities-and-opinions';
+  const bank=JSON.parse(await readFile(root+'/content/topics/'+fr+'.json','utf8')).questions;
+  const ask=bank.find(q=>q.id.endsWith('je-surfe-le-net-mc-f2e'));
+  const group=bank.filter(q=>q.format==='mc_single'&&q.status==='enabled'&&q.id!==ask.id).slice(0,9)
+  group.splice(6,0,ask)
+  group[7]=bank.find(q=>q.status==='enabled'&&q.format==='spelling_restore'&&q.answer?.accepted?.length&&!q.answer.reviewOnly&&!q.answer.practiceFeedbackOnly)
+  assert.ok(group[7])
+  assert.equal(group.length,10)
+  const lat=JSON.parse(await readFile(root+'/content/topics/la-y8-perfect-cues.json','utf8')).questions.find(q=>q.id.endsWith('perfect-22-restore'))
+  const due='/study/french/practise?daily=1&locked=1&year=8&mode=due&task=due-review&topic='+fr
+  await page.addInitScript(({group,lat,due,fr})=>{window.fixture={group,lat,due,fr}},{group,lat,due,fr})
+  await page.route('**/assets/daily-tasks-v3-20261122.js*',async r=>{
+   const src=await readFile(root+new URL(r.request().url()).pathname,'utf8')
+   const code=src.replace('if(!newIssue)return plan;',`plan=plan.map(c=>c.id==='due-review'?{id:'due-review',title:'French · Weather, activities and opinions',dailyV3:true,planDate:day,target:10,assignedSubject:'french',assignedYear:8,assignedTopic:window.fixture.fr,href:window.fixture.due,xp:15,progress:0,done:false,supplyBlocked:false}:c);if(!newIssue)return plan;`)
+   await r.fulfill({contentType:'text/javascript',body:code})
+  })
+  await page.route('**/assets/quiz-session-y8fix-20260920.js*',async r=>{
+   const src=await readFile(root+new URL(r.request().url()).pathname,'utf8')
+   const code=src.replace('let _=o(e=>e.sound),x=o(e=>e.recordAttempt)',`if(a==='french')n=window.fixture.group.map((q,i)=>({...q,_adaptiveRank:i}));if(a==='latin')n=n.map((q,i)=>i===1?{...q,...window.fixture.lat,format:'typed_exact',answer:{accepted:['cupivit'],mode:'exact'}}:q);let _=o(e=>e.sound),x=o(e=>e.recordAttempt)`)
+   assert.ok(code.includes('window.fixture.group'));await r.fulfill({contentType:'text/javascript',body:code})
+  })
   const coldMs = await home(page);
   console.log(JSON.stringify({engine, browser: browser.version(), mode, historySize, fixtureBytes: storage, coldMs}));
   if (mode === 'archive') {
@@ -225,25 +246,6 @@ try {
     assert.deepEqual(await layout(), archived);
     console.log(JSON.stringify({engine, mode, archivedColdMs, archivedRecords: archived.archived}));
   }
-  const fr='fr-y8-s02-weather-activities-and-opinions';
-  const bank=JSON.parse(await readFile(root+'/content/topics/'+fr+'.json','utf8')).questions;
-  const ask=bank.find(q=>q.id.endsWith('je-surfe-le-net-mc-f2e'));
-  const group=bank.filter(q=>q.format==='mc_single'&&q.status==='enabled'&&q.id!==ask.id).slice(0,9)
-  group.splice(6,0,ask)
-  assert.equal(group.length,10)
-  const lat=JSON.parse(await readFile(root+'/content/topics/la-y8-perfect-cues.json','utf8')).questions.find(q=>q.id.endsWith('perfect-22-restore'))
-  const due='/study/french/practise?daily=1&locked=1&year=8&mode=due&task=due-review&topic='+fr
-  await page.addInitScript(({group,lat,due,fr})=>{window.fixture={group,lat,due,fr}},{group,lat,due,fr})
-  await page.route('**/assets/daily-tasks-v3-20261122.js*',async r=>{
-   const src=await readFile(root+new URL(r.request().url()).pathname,'utf8')
-   const code=src.replace('if(!newIssue)return plan;',`if(!newIssue)return plan.map(c=>c.id==='due-review'?{id:'due-review',title:'French · Weather, activities and opinions',dailyV3:true,planDate:day,target:10,assignedSubject:'french',assignedYear:8,assignedTopic:window.fixture.fr,href:window.fixture.due,xp:15,progress:0,done:false,supplyBlocked:false}:c);`)
-   await r.fulfill({contentType:'text/javascript',body:code})
-  })
-  await page.route('**/assets/quiz-session-y8fix-20260920.js*',async r=>{
-   const src=await readFile(root+new URL(r.request().url()).pathname,'utf8')
-   const code=src.replace('let _=o(e=>e.sound),x=o(e=>e.recordAttempt)',`if(a==='french')n=window.fixture.group.map((q,i)=>({...q,_adaptiveRank:i}));if(a==='latin')n=n.map((q,i)=>i===1?{...q,...window.fixture.lat,format:'typed_exact',answer:{accepted:['cupivit'],mode:'exact'}}:q);let _=o(e=>e.sound),x=o(e=>e.recordAttempt)`)
-   assert.ok(code.includes('window.fixture.group'));await r.fulfill({contentType:'text/javascript',body:code})
-  })
   const point=process.argv[5]||'finish'
   const inject=async()=>{
   await page.evaluate(point=>{
@@ -304,23 +306,33 @@ try {
   const saved=await journal(page,'latin');assert.deepEqual(saved.rows.map(r=>r[2]),[false,false])
   await home(page);assert.deepEqual((await journal(page,'latin')).rows,saved.rows)
   console.log('LATIN_RESUME_OK')
-  await page.goto(origin+due,{waitUntil:'networkidle'})
-  console.log('DUE_LOADED',new URL(page.url()).pathname,await page.locator('[data-question-id]').count())
+  // Exercise the actual assigned card and its navigation handler.
+  // Do not issue an immediate second top-level goto during Home hydration.
+  const tile=page.locator('[data-daily-quest-id="due-review"]')
+  assert.match(await tile.innerText(),/Weather/i)
+  await tile.tap()
+  await page.waitForURL(u=>u.pathname.replace(/\/$/,'')==='/study/french/practise'&&u.searchParams.get('task')==='due-review'&&u.searchParams.get('topic')===fr)
+  assert.equal(new URL(page.url()).searchParams.has('v3slots'),false)
+  assert.equal(new URL(page.url()).searchParams.has('v3recovery'),false)
+  console.log('DUE_TILE_OPEN',new URL(page.url()).pathname)
   await card(page).waitFor({timeout:10000})
-  for(let i=0;i<7;i++){
-   if(i===6){await page.reload({waitUntil:'domcontentloaded'});await card(page).waitFor()}
+  for(let i=0;i<8;i++){
+   if(i===6||i===7){await page.reload({waitUntil:'domcontentloaded'});await card(page).waitFor()}
    const item=await question(page)
    assert.equal(item.id,group[i].id)
    if(i===6)assert.equal(item.id,ask.id)
    const {right,wrong}=await answers(page,item)
-   if(i===6)await inject();await publish(page,item,i===2?wrong:right);if(i===6)assert.equal(await page.evaluate(()=>missingAckCount),1)
+   if(i===7)assert.equal(item.format,'spelling_restore')
+   if(i>=6)await inject()
+   await publish(page,item,i===7?wrong:right)
+   if(i>=6)assert.equal(await page.evaluate(()=>missingAckCount),1)
    if(point==='connection'&&await page.evaluate(()=>!!window.failing)){
     assert.ok(await page.evaluate(()=>{window.failing=null;return window.droppedProof}))
    }
    await advance(page,item.id)
   }
   const rows=()=>page.evaluate(()=>window.__luxStore.getState().formalAttemptLog.filter(r=>r.dailyTaskId==='due-review'&&r.day==='2027-01-01').map(r=>[r.attemptId,r.correct]))
-  const before=await rows();assert.equal(before.length,7);assert.equal(before.filter(r=>r[1]).length,6)
+  const before=await rows();assert.equal(before.length,8);assert.equal(before.filter(r=>r[1]).length,7);assert.equal(new Set(before.map(row=>row[0])).size,8)
   await home(page);assert.deepEqual(await rows(),before);assert.deepEqual(problems,[])
-  console.log('FRENCH_DUE_7_OK',engine)
+  console.log('FRENCH_DUE_7_8_OK',engine)
  }catch(e){console.log((await page.locator('body').innerText().catch(()=>'-')).slice(0,200));throw e}finally{await browser.close();server.close()}
