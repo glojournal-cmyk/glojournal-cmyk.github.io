@@ -74,6 +74,7 @@ jobs:
           done
       - name: Legacy interaction checks on synthetic records only
         run: |
+          CONTROL=1 node qa/ipad-p0/stylesheet.mjs ${{ matrix.browser }}
           node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 finish
           node qa/ipad-p0/legacy.mjs ${{ matrix.browser }} '["biology","chemistry","physics"]' feedback
           node qa/ipad-p0/auxiliary.mjs ${{ matrix.browser }}

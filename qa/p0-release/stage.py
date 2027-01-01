@@ -120,9 +120,15 @@ if continuity:
  guard='assets/gloria-practice-loading-guard-20261025.js'
  assert sha((p/guard).read_bytes())==m['files'][guard]
  (p/guard).write_bytes(Path(guard).read_bytes());m['files'][guard]=sha((p/guard).read_bytes())
+ # Use exactly the stylesheet identity used by the hydrated router. A
+ # second app.css starts a second @import that WebKit can abort at exit.
+ canonical='/app.css?ux=20261013-corrections2'
+ alias='/app.css?v=20260930-study1&ux=20261013-corrections2'
+ assert canonical in (p/'assets/index-BLVOhKhN.core.js').read_text()
  for page in p.rglob('*.html'):
   src=page.read_text()
   if '<head>' not in src:continue
+  src=src.replace('href="'+alias+'"','href="'+canonical+'"')
   info='<meta name="garden-build" content="'+os.environ['GITHUB_SHA']+'">'
   src=src.replace('<head>','<head>'+info,1).replace('/'+guard+'?v=1"', '/'+guard+'?v=1&trace='+m['files'][guard][:14]+'"')
   page.write_bytes(src.encode())
