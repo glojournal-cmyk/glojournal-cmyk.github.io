@@ -1,0 +1,28 @@
+import hashlib,json
+from pathlib import Path
+p=Path('public')
+manifest=p/'core-manifest.json'
+m=json.loads(manifest.read_text())
+assert m['source']=='cc83b388a1763c130a757e55402a19432dee6cdb' and len(m['files'])==1842
+h=lambda b:hashlib.sha256(b).hexdigest()
+for name,value in m['files'].items():
+ file=p/name
+ assert not file.is_symlink() and h(file.read_bytes())==value,name
+for f in ['assets/first-answer-store-v2.js','assets/study-once.js','assets/study-start-1.js','install.html']:
+ file=p/f
+ data=file.read_bytes()
+ host=b'https://scholars-garden-study-6b20.vercel.app'
+ assert host in data
+ data=data.replace(host,b'https://garden-study-cc83b38-6b20.glo-journal.workers.dev')
+ file.write_bytes(data)
+ if f in m['files']:m['files'][f]=h(data)
+m['origin']='https://garden-study-cc83b38-6b20.glo-journal.workers.dev'
+manifest.write_text(json.dumps(m,sort_keys=True))
+pdf=p/'content/notes/french/French_Future_Tense_Image_Notes.pdf'
+data=pdf.read_bytes();assert len(data)==33207787
+(p/'pdf-piece-0.bin').write_bytes(data[:16777216])
+(p/'pdf-piece-1.bin').write_bytes(data[16777216:])
+pdf.unlink()
+headers=json.loads(Path('vercel.json').read_text())['headers'][0]['headers']
+(p/'_headers').write_text('/*\n'+''.join('  '+r['key']+': '+r['value']+'\n' for r in headers))
+print('Verified 1842 runtime files, three origin substitutions, separate installer and split PDF.')

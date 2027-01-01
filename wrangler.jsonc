@@ -1,0 +1,33 @@
+{
+  "name": "garden-study-cc83b38-6b20",
+  "main": "cf-worker.mjs",
+  "compatibility_date": "2026-10-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/__garden/*",
+      "/content/notes/french/French_Future_Tense_Image_Notes.pdf"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "VAULT",
+        "class_name": "Vault"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Vault"
+      ]
+    }
+  ]
+}

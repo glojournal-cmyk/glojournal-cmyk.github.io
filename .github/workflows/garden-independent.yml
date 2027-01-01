@@ -1,0 +1,30 @@
+name: Garden Study independent worker
+on:
+  push:
+    branches: ['qa/independent-study-cc83b38-cf']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          python3 tools/prepare-independent.py
+          node --check cf-worker.mjs
+          npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4
+      - name: Publish independent Garden Study only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: false
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          "$RUNNER_TEMP/cf/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
