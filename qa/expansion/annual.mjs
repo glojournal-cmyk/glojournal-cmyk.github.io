@@ -34,6 +34,7 @@ const {mixedDailyParts}=await get(root,'assets/daily-subject-scope-20261230.js')
 const {assignment,rotationStart}=await get(root,'assets/math-study/higher-daily-20261125.js')
 const info=JSON.parse(fs.readFileSync(path.resolve(root,'qa-staging/maths-academic-gate-20261129/formal-approval-20261202.json')))
 const math=new Map(info.items.map(x=>[x.revisionId,x]))
+for(const q of (await get(root,'assets/math-study/final-answer-cards.js')).cards)math.set(q.id,{dailyEligible:true,topicId:q.topic,conceptFamilyId:q.id})
 let state={year:9,dailyLog:{},daily:[],topicStats:{},formalAttemptLog:[],seenCorrect:{},seenTotal:{},reviews:{}}
 const r={ready:true,topics:new Set(),ids:new Set(),concepts:new Set(),vocab:new Set()}
 const opts={registerLearning:JSON.parse(fs.readFileSync("taught.json")),ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,singleStudentDaily:true,recoveryReservations:r}
