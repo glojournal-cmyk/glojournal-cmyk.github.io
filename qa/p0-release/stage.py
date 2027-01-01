@@ -72,16 +72,24 @@ if continuity:
  # The pinned wrapper caches assets by URL. Use distinct URLs for the
  # changed modules and the codec while keeping the receiver runtime token.
  versioned={Path(f).name for f in (*early,*continuity_delta,*replay_files)}
- versioned.remove('star-map-gallery-20261004.js')
+ # Previous production assets stay immutable in installed clients for 30 min.
+ # Cover transitive imports from unchanged modules as well as the entry.
+ versioned.update(Path(f).name for f in old if f.endswith('.js') and not f.startswith('assets/speech-') and old[f][0])
+ paths={Path(f).name:f for f in m['files'] if Path(f).name in versioned}
+ assert set(paths)==versioned
  if pause:versioned.update(Path(f).name for f in pause_edits)
  aliases={}
- pattern=re.compile(r"""['"`](?:\./|/assets/|\.\./)([^'"`\s/]+\.js(?:\?[^'"`\s]*)?)['"`]""")
- token=sha(b''.join((p/'assets'/f).read_bytes() for f in sorted(versioned)))[:16]
- for file in (p/'assets').rglob('*.js'):
+ pattern=re.compile(r"""['"`](?:\./|/assets/|\.\./)((?:math-study/)?[^'"`\s/]+\.js(?:\?[^'"`\s]*)?)['"`]""")
+ token=sha(b''.join((p/paths[f]).read_bytes() for f in sorted(versioned)))[:16]
+ for file in p.rglob('*.js'):
   if file.name.startswith('speech-'):continue
   for spec in pattern.findall(file.read_text(encoding='utf-8')):
-   if spec.split('?')[0] in versioned:
-    aliases['/assets/'+spec]='/assets/'+spec+('&' if '?' in spec else '?')+'continuity='+token
+   name=spec.split('?')[0].split('/')[-1]
+   if name in versioned:
+    url='/'+paths[name]+spec[len(spec.split('?')[0]):]
+    aliases[url]=url+('&' if '?' in url else '?')+'continuity='+token
+    if name in ('home-rpg-live-20261019.js','star-map-gallery-20261004.js'):
+     aliases[url+'&foregroundRetry=1']=aliases[url]+'&foregroundRetry=1'
  specifiers={alias.rsplit('/',1)[-1].split('?')[0] for alias in aliases}
  missing=versioned-specifiers-{'primary-progress-compact-20261226.js'}
  assert not missing,missing
