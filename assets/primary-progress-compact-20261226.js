@@ -12,13 +12,18 @@
     if(root.__luxPrimaryProgressCodec||!root.document||!root.addEventListener||!root.performance)return noop;
     try{
      const key='garden-health-v1',clock=()=>Math.round(root.performance.now()),n=root.performance.getEntriesByType?.('navigation')?.[0];
-     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry'.split(' ');
+     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait'.split(' ');
      const seq=[],id=(Math.random()*0xffffffff>>>0),source=root.document.querySelector?.('meta[name="garden-build"]')?.content;
      const info={schema:1,id,at:Date.now(),src:/^[a-f0-9]{40}$/.test(source)?source:'unlabelled',runtime:'a168202701010001',
        nav:['navigate','back_forward','reload'].includes(n?.type)?n.type:'other',discarded:root.document.wasDiscarded===true,
        controlled:!!root.navigator?.serviceWorker?.controller,standalone:!!root.navigator?.standalone||!!root.matchMedia?.('(display-mode: standalone)').matches,seq};
      let previous=null,disabled=false;
-     try{const raw=root.localStorage.getItem(key);if(raw&&raw.length<2600){const last=JSON.parse(raw)?.current;if(last?.schema===1)previous=last}}catch{}
+     try{const raw=root.localStorage.getItem(key);if(raw&&raw.length<2600){const pair=JSON.parse(raw)
+      const last=pair?.current,prior=pair?.previous
+      // Home, a browser restore or opening the parent panel should not
+      // evict the most recent submit trace before a parent can read it.
+      const participated=d=>d?.schema===1&&Array.isArray(d.seq)&&d.seq.some(e=>Array.isArray(e)&&[4,5,10,11,12,15,16,18,20,23,24,27].includes(e[1]))
+      if(last?.schema===1)previous=participated(last)||!participated(prior)?last:prior}}catch{}
      const save=()=>{
        if(disabled)return;
        // Never compete with a live atomic marker or a restore for remaining quota.
@@ -433,12 +438,20 @@
   async function migrate(){
     barrier(KEY);if(restoring)return;
     if(rescue||!root.indexedDB)return;
+    // Physical compaction must never enter a pending reward transition:
+    // the durable marker names the precise before/after images.
+    if(get(inflightKey)!==null||get(PROJECTION)!==null||projectionFailed){pulse('archiveDeferred');return}
     const snapshot=main(),copy=safety(),value=read();
     if(!value)return;
     const rows=eligible(value);
     if(!rows?.length)return;
     const id=root.crypto?.randomUUID?.()||("history-"+Date.now()+"-"+Math.random().toString(36).slice(2));
     const verified=await commitRows(rows,id);
+    // No slow IDB scan under the writer lock. Only swap the verified
+    // representation when restore and publication are both idle.
+    function swap(){
+     barrier(KEY)
+     if(get(inflightKey)!==null||get(PROJECTION)!==null||projectionFailed){pulse('archiveDeferred');return}
     // Never project a snapshot if a newer answer arrived during the IDB commit.
     if(restoring||get(UNDO)!==null||generation!==get(EPOCH)||main()!==snapshot||safety()!==copy){schedule();return}
     const before=archive;
@@ -447,6 +460,16 @@
       if(hydrate(encoded)!==value)throw Error("Archived history logical readback mismatch");
       persistPhysical(encoded,value,snapshot);
     }catch(e){archive=before;throw e}
+    }
+    if(!get('sg-v2-active'))return swap()
+    if(!root.navigator?.locks?.request){pulse('archiveDeferred');return}
+    return root.navigator.locks.request('lux-first-answer-v2-restore',{mode:'shared',ifAvailable:true},restore=>{
+      if(!restore){pulse('archiveDeferred');return}
+      return root.navigator.locks.request(publisherLock,{ifAvailable:true},lock=>{
+        if(!lock){pulse('archiveDeferred');return}
+        return swap()
+      })
+    })
   }
   // Automatic archive scans are secondary. Explicit flush, synchronous
   // admission, ledger, rollback, export and quota recovery do not use this gate.
@@ -635,16 +658,50 @@ async function ledger(id,proposal,fromVerifiedMarker=false){
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('control',proposal?'readwrite':'readonly',{durability:'strict'})
   const c=tx.objectStore('control'),a=c.get('activation'),m=c.get('maintenance'),prior=c.get('award:'+id),head=c.get(headKey)
-  let failure,output
-  const timer=setTimeout(()=>{failure=Error('Reward decision unknown');reject(failure);try{tx.abort()}catch{}},4000)
-  tx.onabort=()=>{clearTimeout(timer);reject(failure||tx.error||new DOMException('Reward not committed','AbortError'))}
-  tx.oncomplete=()=>{clearTimeout(timer);failure?reject(failure):resolve(output)}
+  let failure,output,watch,settled=false
+  const finish=error=>{
+   if(settled)return
+   settled=true;clearTimeout(timer);clearTimeout(watch)
+   if(error)reject(error);else resolve(output)
+  }
+  const timer=setTimeout(()=>{
+   if(settled)return
+   failure=Error('Reward decision unknown')
+   try{tx.abort()}catch{}
+   finish(failure)
+  },4000)
+  tx.onabort=()=>finish(failure||tx.error||new DOMException('Reward not committed','AbortError'))
+  tx.oncomplete=()=>finish(failure)
+  // A completed request is NOT a commit. If completion delivery stalls,
+  // independently verify every expected field in a later read transaction.
+  // No second mutation, no new deadline, no replay of compute().
+  function confirm(expectedHead,expectedAward){
+   watch=setTimeout(()=>{
+    if(settled||failure)return
+    pulse(proposal?(proposal.done?'applyWait':'decisionWait'):'readWait')
+    try{
+     const proof=db.transaction('control','readonly'),store=proof.objectStore('control')
+     const active=store.get('activation'),idle=store.get('maintenance')
+     const h=store.get(headKey),r=store.get('award:'+id)
+     proof.oncomplete=()=>{
+      if(settled||failure)return
+      try{
+       requireEqual(api.admitted()===gen&&active.result?.phase==='active'&&active.result.generation===gen&&
+        idle.result?.state==='idle'&&idle.result.generation===gen)
+       requireEqual(exact(h.result,expectedHead)&&exact(r.result,expectedAward))
+       pulse('proofReadback')
+       finish()
+      }catch(err){finish(err)}
+     }
+    }catch(err){pulse('reject',err)} // original transaction still owns its deadline
+   },220)
+  }
   head.onsuccess=()=>{
    try{
     requireEqual(a.result?.phase==='active'&&a.result.generation===gen&&m.result?.state==='idle'&&m.result.generation===gen )
     output={head:head.result,award:prior.result}
     if(head.result)requireEqual(head.result.gen===gen)
-    if(!proposal)return
+    if(!proposal){confirm(head.result,prior.result);return}
     requireEqual((head.result?.prepare?head.result.base:head.result?.rev||0)===proposal.base&&proposal.gen===gen)
     if(fromVerifiedMarker){
      // Full pre/post images have already been durably checked. One strict
@@ -652,14 +709,15 @@ async function ledger(id,proposal,fromVerifiedMarker=false){
      requireEqual(!prior.result&&(!head.result||head.result.done)&&proposal.id===id&&
        proposal.rev===proposal.base+1&&proposal.award.id===id&&proposal.award.rev===proposal.rev)
      c.add(proposal.award,'award:'+id)
-     c.put(proposal,headKey)
+     c.put(proposal,headKey).onsuccess=()=>confirm(proposal,proposal.award)
     }else if(proposal.done){
      requireEqual(head.result?.id===id&&prior.result?.rev===proposal.base)
-     c.put({id,gen,rev:proposal.base,done:true,totals:prior.result.totals},headKey)
+     const done={id,gen,rev:proposal.base,done:true,totals:prior.result.totals}
+     c.put(done,headKey).onsuccess=()=>confirm(done,prior.result)
     }else{
      requireEqual(!prior.result&&head.result?.prepare&&head.result.id===id&&head.result.award.signature===proposal.award.signature)
      c.add(proposal.award,'award:'+id)
-     c.put(proposal,headKey)
+     c.put(proposal,headKey).onsuccess=()=>confirm(proposal,proposal.award)
     }
    }catch(e){failure=e;try{tx.abort()}catch{}}
   }
