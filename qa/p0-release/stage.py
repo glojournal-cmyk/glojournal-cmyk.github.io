@@ -1,17 +1,28 @@
 from pathlib import Path
-import json,subprocess,hashlib,sys
+import json,subprocess,hashlib,sys,re,os
 root=Path('qa/p0-release')
 old=json.loads((root/'delta.json').read_text())
 stage=Path('staging');p=stage/'public'
 sha=lambda b:hashlib.sha256(b).hexdigest()
+continuity='--continuity' in sys.argv
+continuity_delta={
+    'assets/daily-v3-pinned-recovery-plan-20261206.js',
+    'assets/quiz-session-y8fix-20260920.js',
+    'assets/selection.js',
+    'assets/study._subject.practise-y8fix-20260920.js',
+} if continuity else set()
+validated='adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e'
 mapping=json.loads((root/'audio.json').read_text())
 m=json.loads((p/'core-manifest.json').read_text())
 assert m['source'].startswith('cc83b388') and len(m['files'])==1842
-for f in ('assets/primary-progress-compact-20261226.js','assets/star-map-gallery-20261004.js'):
+early=['assets/primary-progress-compact-20261226.js','assets/star-map-gallery-20261004.js']
+if continuity:early.append('assets/practice-drafts-20261004.js')
+for f in early:
  assert sha((p/f).read_bytes())==m['files'][f]
  data=Path(f).read_bytes()
  if 'compact-' in f:assert b'function admitPublisherImage' in data
- else:assert b'subscribeWhenReady' in data
+ if 'star-map-' in f:assert b'subscribeWhenReady' in data
+ if 'practice-drafts-' in f:assert b'function stageInput' in data
  (p/f).write_bytes(data)
  m['files'][f]=sha(data)
 (p/'core-manifest.json').write_text(json.dumps(m,sort_keys=True))
@@ -20,14 +31,48 @@ m=json.loads((p/'core-manifest.json').read_text())
 for f,(before,after) in old.items():
  assert f.startswith(('assets/','content/')) and '..' not in f and m['files'].get(f)==before
  data=Path(f).read_bytes()
- if not f.startswith('assets/speech-'):assert sha(data)==after,f
+ if f in continuity_delta:
+  original=subprocess.check_output(['git','show',f'{validated}:{f}'])
+  assert sha(original)==after,f
+ elif not f.startswith('assets/speech-'):assert sha(data)==after,f
  (p/f).parent.mkdir(parents=True,exist_ok=True)
  (p/f).write_bytes(data);m['files'][f]=sha(data)
+if continuity:
+ # The pinned wrapper caches assets by URL. Use distinct URLs for the
+ # changed modules and the codec while keeping the receiver runtime token.
+ versioned={Path(f).name for f in (*early,*continuity_delta)}
+ versioned.remove('star-map-gallery-20261004.js')
+ aliases={}
+ pattern=re.compile(r"""['"](?:\./|/assets/|\.\./)([^'"\s/]+\.js(?:\?[^'"\s]*)?)['"]""")
+ token=sha(b''.join((p/'assets'/f).read_bytes() for f in sorted(versioned)))[:16]
+ for file in (p/'assets').rglob('*.js'):
+  if file.name.startswith('speech-'):continue
+  for spec in pattern.findall(file.read_text(encoding='utf-8')):
+   if spec.split('?')[0] in versioned:
+    aliases['/assets/'+spec]='/assets/'+spec+('&' if '?' in spec else '?')+'continuity='+token
+ assert all(any(alias.split('?')[0].endswith('/'+name) for alias in aliases)
+            for name in versioned if not name.startswith('primary-progress-'))
+ import_map=re.compile(r'(<script type="importmap">)(.*?)(</script>)')
+ for file in p.rglob('*.html'):
+  html=file.read_text(encoding='utf-8')
+  if not import_map.search(html):continue
+  def version_imports(match):
+   imports=json.loads(match[2])
+   imports['imports'].update(aliases)
+   return match[1]+json.dumps(imports,separators=(',',':'))+match[3]
+  html=import_map.sub(version_imports,html).replace(
+   'primary-progress-compact-20261226.js?runtime=a168202701010001&label=1',
+   'primary-progress-compact-20261226.js?runtime=a168202701010001&label=1&continuity='+token)
+  for spec,alias in aliases.items():
+   html=html.replace('src="'+spec+'"','src="'+alias+'"')
+  data=html.encode('utf-8');file.write_bytes(data)
+  name=file.relative_to(p).as_posix()
+  if name in m['files']:m['files'][name]=sha(data)
 for f,h in m['files'].items():
  b=b''.join((p/('pdf-piece-'+str(i)+'.bin')).read_bytes() for i in range(2)) if f.endswith('French_Future_Tense_Image_Notes.pdf') else (p/f).read_bytes()
  assert sha(b)==h,f
 assert len(m['files'])==1933
-m['source']=__import__('os').environ['GITHUB_SHA']
+m['source']=os.environ['GITHUB_SHA']
 (p/'core-manifest.json').write_text(json.dumps(m,sort_keys=True))
 (p/'source.json').write_text(json.dumps(dict(source=m['source'],runtime='a168202701010001',count=1933)))
 print('COMPATIBLE WRAPPER 1933',m['source'],sha((p/'core-manifest.json').read_bytes()))

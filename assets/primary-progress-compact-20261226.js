@@ -828,6 +828,14 @@ async function publishAward(id,identity,store,compute){
     }
    })
   }
+  async function verifyPracticePeer(live,day){
+   const raw=localStorage.getItem(KEY);
+   const disk=raw===null?null:parsePrior(raw)?.state;
+   if(!disk)return false;
+   const known=new Set((live.formalAttemptLog||[]).filter(r=>r.day===day).map(r=>r.attemptId));
+   return !(disk.formalAttemptLog||[]).some(r=>r.day===day&&r.attemptId&&!known.has(r.attemptId))||
+     await verifiedPeer(live,disk,day);
+  }
   async function verifiedPeer(live,disk,day){
    if(!Number.isSafeInteger(disk?.publisherRev)||disk.publisherRev<=(live.publisherRev||0)||disk.today!==day||live.today!==day)return false
    const known=new Map((live.formalAttemptLog||[]).filter(a=>a.day===day).map(a=>[a.attemptId,a]))
@@ -1009,7 +1017,7 @@ async function publishAward(id,identity,store,compute){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({withProjectionLock:exclusive,pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({withProjectionLock:exclusive,pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,verifyPracticePeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

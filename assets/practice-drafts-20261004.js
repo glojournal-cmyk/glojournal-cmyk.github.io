@@ -5,7 +5,7 @@
  const source=root.document?.currentScript?.src;
  if(source&&new URL(source).searchParams.get('runtime')!=='a168202701010001')
   throw Error('Reload the current Scholar Garden version before opening saved practice.');
- if(root.LuxPracticeDrafts?.revision==="20261221-checkpoint-rc3")return;
+ if(root.LuxPracticeDrafts?.revision==="20270101-first-input")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
  const SESSION_KEY="lux-practice-draft-tab-v2";
  const DB_NAME="lux-practice-drafts-v2", STORE="drafts";
@@ -208,6 +208,38 @@
      JSON.stringify(old.base)===JSON.stringify(d.base)&&JSON.stringify(old.rr||[])===JSON.stringify(d.rr||[])&&
      JSON.stringify(old.sessionLog)===JSON.stringify(d.sessionLog)
  }
+ function matchesAdvanceQueue(old,next){
+   if(!old.pendingRepair)return matchesQueue(old,next);
+   return matchesQueue({...old,rr:[...(old.rr||[]),old.pendingRepair]},next);
+ }
+ // Keep the unmarked input and its exact queue in the existing checked
+ // position. The transaction picks one input across tabs without giving
+ // it a marked-answer record or publishing any credit.
+ async function stageInput(key,draft,input){
+   if(!protectedDailyKey(key))throw Error('Unprotected practice position');
+   const module=await import('./first-answer-store-v2.js');
+   await module.ensure();
+   await module.verifyActive();
+   const proposed={...structuredClone(draft),version:1,savedAt:Date.now()};
+   const pending=structuredClone(input);
+   const stored=await journal((positions,answers,set,tx,settled)=>{
+     const read=positions.get(key);
+     read.onsuccess=()=>{
+       if(settled())return;
+       const row=read.result,old=row?.draft;
+       if(row&&(!valid(old)||old.G||old.j!==proposed.j||!matchesQueue(old,proposed))){
+         tx.abort();return;
+       }
+       if(old?.pendingInput){set(old);return;}
+       const staged={...proposed,pendingInput:pending};
+       positions.put({...row,key,draft:staged},key);
+       set(staged);
+     };
+   },false,3500);
+   if(stored?.pendingInput?.position!==pending.position)throw Error('Original input position differs');
+   checkpoints.set(key,stored);
+   return stored.pendingInput;
+ }
  async function checkpoint(key,draft,attempt,advance=false){
    if(!protectedDailyKey(key))return false
    const snapshot=structuredClone(draft),pinned=attempt?structuredClone(attempt):null
@@ -236,7 +268,9 @@
            if(attempt.slot!==d.j||attempt.questionId!==mark?.questionId||attempt.correct!==mark?.correct||
               attempt.day!==d.planDate||attempt.dailyTaskId!==d.dailyTaskId||d.G?.ok!==attempt.correct||
               (old&&req.result&&(old.j!==d.j||JSON.stringify(old.base)!==JSON.stringify(d.base)||JSON.stringify(old.rr||[])!==JSON.stringify(d.rr||[])))||
-              (old?.G&&req.result?.id!==attempt.attemptId)){tx.abort();return}
+              (old?.G&&req.result?.id!==attempt.attemptId)||
+              (old?.pendingInput&&(old.pendingInput.id!==attempt.attemptId||
+                old.pendingInput.given!==attempt.awardIntent?.signature?.[3]))){tx.abort();return}
            const id=attempt.attemptId,prior=answers.get(id);
            prior.onsuccess=()=>{
              if(settled())return;
@@ -245,7 +279,7 @@
              }else answers.add(attempt,id);
              positions.put({key,draft:d,id},key);set(d);
            }
-         }else if(advance&&req.result&&!d.G&&old&&matchesQueue(old,d)){
+         }else if(advance&&req.result&&!d.G&&old&&matchesAdvanceQueue(old,d)){
            const pre=!!old.G&&d.j===old.j+1,post=!old.G&&d.j===old.j
            const id=pre?req.result.id:req.result.previousId
            if(!id||(!pre&&!post)){set(false);return}
@@ -517,7 +551,7 @@
    for(const [key,d] of checkpoints)if(valid(d))rows.set(key,d);
    return [...rows].filter(([key,draft])=>!completedKeys.has(key)&&valid(draft));
  }
- root.LuxPracticeDrafts={checkedEvidence,checkpoint,protectedDailyKey,revision:"20261221-checkpoint-rc3",key,read,save,clear,ready,entries,isReady:()=>loaded};
+ root.LuxPracticeDrafts={checkedEvidence,checkpoint,stageInput,protectedDailyKey,revision:"20270101-first-input",key,read,save,clear,ready,entries,isReady:()=>loaded};
  // Avoid an orphaned background IndexedDB probe on browsers that lack IDB.
  // Read-only legacy/tab rescue still works; an explicit save invokes ready().
  if(root.indexedDB)void ready().catch(()=>{});
