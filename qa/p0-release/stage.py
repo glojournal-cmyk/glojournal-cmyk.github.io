@@ -91,8 +91,15 @@ if continuity:
   if not import_map.search(html):continue
   def version_imports(match):
    imports=json.loads(match[2])
-   imports['imports'].update(aliases)
+   imports['imports'].update(sorted(aliases.items()))
    return match[1]+json.dumps(imports,separators=(',',':'))+match[3]
+  # Hydration recreates the module script from the serialized route manifest.
+  # Keep preload, router, direct script and mapped JS imports on one URL.
+  entry=[(src,dest) for src,dest in aliases.items() if src.startswith('/assets/index-BLVOhKhN.js?')]
+  assert len(entry)==1
+  src,dest=entry[0]
+  html=html.replace(src,dest)
+  assert src not in html.replace(dest,'')
   html=import_map.sub(version_imports,html).replace(
    'primary-progress-compact-20261226.js?runtime=a168202701010001&label=1',
    'primary-progress-compact-20261226.js?runtime=a168202701010001&label=1&continuity='+token)
@@ -106,6 +113,11 @@ for f,h in m['files'].items():
  assert sha(b)==h,f
 assert len(m['files'])==1933
 m['source']=os.environ['GITHUB_SHA']
+assert re.fullmatch('[a-f0-9]{40}',m['source'])
+headers=p/'_headers'
+old_source=b'X-Garden-Source: cc83b388a1763c130a757e55402a19432dee6cdb'
+assert headers.read_bytes().count(old_source)==1
+headers.write_bytes(headers.read_bytes().replace(old_source,b'X-Garden-Source: '+m['source'].encode()))
 (p/'core-manifest.json').write_text(json.dumps(m,sort_keys=True))
 (p/'source.json').write_text(json.dumps(dict(source=m['source'],runtime='a168202701010001',count=1933,issuancePaused=pause)))
 print('COMPATIBLE WRAPPER 1933',m['source'],sha((p/'core-manifest.json').read_bytes()))
