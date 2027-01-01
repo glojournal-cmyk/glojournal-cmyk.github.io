@@ -1,0 +1,8 @@
+DAILY_30_PASS chromium-french
+DAILY_30_PASS webkit-french
+restored and replayed once; tampered sequence and stale source refused chromium
+restored and replayed once; tampered sequence and stale source refused webkit
+{"scenario":"before-intent","engine":"chromium","result":[0,0],"before":{"xp":0,"checked":["aa620dc3-c293-43b9-b595-a0817a6530ff"],"awards":[]},"after":{"xp":4,"ids":["aa620dc3-c293-43b9-b595-a0817a6530ff"],"checked":["aa620dc3-c293-43b9-b595-a0817a6530ff"],"awards":["award:attempt:aa620dc3-c293-43b9-b595-a0817a6530ff"]},"ok":true}
+{"scenario":"after-marker","engine":"chromium","result":[0,1],"before":{"xp":0,"checked":["7556a043-9d49-4e2b-be8d-99d899850093"],"awards":[]},"after":{"xp":4,"ids":["7556a043-9d49-4e2b-be8d-99d899850093"],"checked":["7556a043-9d49-4e2b-be8d-99d899850093"],"awards":["award:attempt:7556a043-9d49-4e2b-be8d-99d899850093"]},"ok":true}
+{"scenario":"before-intent","engine":"webkit","result":[0,0],"before":{"xp":0,"checked":["7e9b8edd-72cd-40ff-9051-6716b3788fdb"],"awards":[]},"after":{"xp":4,"ids":["7e9b8edd-72cd-40ff-9051-6716b3788fdb"],"checked":["7e9b8edd-72cd-40ff-9051-6716b3788fdb"],"awards":["award:attempt:7e9b8edd-72cd-40ff-9051-6716b3788fdb"]},"ok":true}
+{"scenario":"after-marker","engine":"webkit","result":[0,1],"before":{"xp":0,"checked":["6b861afe-f4de-4fbd-8a1b-5f0538c4e06b"],"awards":[]},"after":{"xp":4,"ids":["6b861afe-f4de-4fbd-8a1b-5f0538c4e06b"],"checked":["6b861afe-f4de-4fbd-8a1b-5f0538c4e06b"],"awards":["award:attempt:6b861afe-f4de-4fbd-8a1b-5f0538c4e06b"]},"ok":true}

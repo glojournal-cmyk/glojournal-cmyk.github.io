@@ -102,6 +102,7 @@ function quarantine(){
 }
 function parent(){
  if(get(freeze)!==null||!get(baseline))return quarantine()
+ if(get('sg-once-expiry-notice')){window.alert('已啟用，但未收到轉移關閉確認。請保留備份，轉移服務最遲 30 分鐘後自動關閉。');localStorage.removeItem('sg-once-expiry-notice')}
  const b=document.createElement('button')
  b.id='sg-source-check';b.textContent='家長核對舊版'
  b.style.cssText='position:fixed;right:8px;bottom:8px;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:auto!important;background:white;color:black;padding:5px'
@@ -141,7 +142,7 @@ if(active())return
 function show(){
  const dlg=document.createElement('dialog')
  dlg.id='sg-onboard'
- dlg.innerHTML='<small>GARDEN STUDY · A166 · I2</small><h1>Scholar’s Garden</h1><p>只限本機匯入 · Import on this device</p><p>在原 iPad 從 Safari 選「加入主畫面」，再從新圖示開啟。請保留舊 App 和備份，勿再在舊版作答。</p><section hidden><p>選擇 scholar-garden-…json 進度檔。不會上傳。只會帶入檔案內的紀錄，檔案之後的進度不會自動合併。</p><input type="file" accept=".json,application/json" aria-label="選擇進度檔"><p role="status"></p><label><input type="checkbox"> 已停止舊版作答，確認使用此備份</label><button type="button" disabled>匯入並開始學習</button></section>'
+ dlg.innerHTML='<small>GARDEN STUDY · A168 · QA</small><h1>Scholar’s Garden</h1><p>家長首次啟用 · First activation</p><p>在原 iPad 從 Safari 選「加入主畫面」，再從新圖示開啟。請保留舊 App 和備份，勿再在舊版作答。</p><section hidden><p>選擇 scholar-garden-…json 進度檔。不會上傳。只會帶入檔案內的紀錄，檔案之後的進度不會自動合併。</p><input type="file" accept=".json,application/json" aria-label="選擇進度檔"><p role="status"></p><label><input type="checkbox"> 已停止舊版作答，確認使用此備份</label><button type="button" disabled>匯入並開始學習</button></section>'
  document.documentElement.append(dlg);dlg.oncancel=e=>e.preventDefault();dlg.showModal()
  const section=dlg.querySelector('section'),input=dlg.querySelector('input'),ok=dlg.querySelector('[type=checkbox]'),go=dlg.querySelector('button'),msg=dlg.querySelector('[role=status]')
  if(!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)return
@@ -182,17 +183,39 @@ function show(){
  }
  for(const ev of ['change','input']){input.addEventListener(ev,pick);ok.addEventListener(ev,pick)}
  const poll=setInterval(()=>{if(!dlg.isConnected)return clearInterval(poll);if(!document.hidden&&!busy&&input.files?.[0]!==selected)void pick()},500)
+ const label=document.createElement('label'),code=document.createElement('input')
+ label.textContent='一次性轉移：停用舊版作答後，貼上私人啟用碼即自動接收及核對。請勿分享。'
+ code.type='password';code.autocomplete='off';code.maxLength=43;code.id='sg-once'
+ label.append(code);section.prepend(label)
+ code.oninput=async()=>{
+  if(busy||code.value.length!==43)return
+  const token=code.value;code.value=''
+  code.disabled=go.disabled=ok.disabled=input.disabled=busy=true
+  msg.textContent='正在接收加密備份，請勿關閉…'
+  try{
+   await navigator.locks.request('sg-once-claim',{ifAvailable:true},async lock=>{
+    require(lock&&!active()&&!get(freeze))
+    const mod=await import('./study-once.js')
+    const pack=await mod.claim(token)
+    original=bytes=JSON.stringify(pack.backup)
+    await install(mod,pack)
+   })
+  }catch{msg.textContent='未能完成轉移。保留原檔及兩邊紀錄，切勿重設。';busy=code.disabled=false;bytes=original=null}
+ }
  go.onclick=async()=>{
   if(!busy&&input.files[0]!==selected){void pick();return}
   if(!bytes||!ok.checked||go.disabled)return
-  busy=true
+  busy=code.disabled=true
   go.disabled=ok.disabled=input.disabled=true
+  await install()
+ }
+ async function install(mod,pack){
   msg.textContent='正在本機核對，請勿關閉…'
   try{
    const f=validate(bytes)
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(original))),n=>n.toString(16).padStart(2,'0')).join('')
    await navigator.locks.request('sg-study-import',{ifAvailable:true},async lock=>{
-    require(lock)
+    require(lock&&!get(freeze))
     const api=await import('/assets/first-answer-store-v2.js')
     await api.ensure()
     for(let i=0;i<100&&!window.__luxAppReady;i++)await new Promise(r=>setTimeout(r,100))
@@ -208,12 +231,18 @@ function show(){
     }else require(get(key)===pending)
     await api.verifyActive()
     verify(f)
+    if(mod)mod.verifyLearning(f.state)
     const proof=await sourceProof(validate(bytes))
     localStorage.setItem(baseline,proof);require(get(baseline)===proof)
     localStorage.setItem(key,'confirmed');require(active())
+    if(pack)try{await pack.close()}catch{
+     // This device is already active. The lease is device-bound and expires
+     // independently even if the closing acknowledgment is lost.
+     localStorage.setItem('sg-once-expiry-notice','1')
+    }
     location.replace('/')
    })
-  }catch{msg.textContent='未完成核對。保留原檔和舊 App，切勿重設。';go.disabled=false}
+  }catch{msg.textContent='未完成核對。保留原檔和舊 App，切勿重設。';if(pack)throw Error('activation');go.disabled=false}
  }
 }
 function mount(){
