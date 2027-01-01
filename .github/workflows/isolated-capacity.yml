@@ -1,0 +1,23 @@
+name: Isolated capacity and delayed startup
+on:
+  push:
+    branches: [qa/garden-p0-f592382-20270101]
+    paths: ['assets/primary-progress-compact-20261226.js','assets/star-map-gallery-20261004.js','qa/p0-release/**','.github/workflows/isolated-capacity.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
+      - run: |
+          export SITE="$PWD"
+          status=0
+          for engine in chromium webkit; do node qa/p0-release/capacity.mjs $engine || status=1; done
+          node qa/p0-release/star.mjs || status=1
+          exit $status
