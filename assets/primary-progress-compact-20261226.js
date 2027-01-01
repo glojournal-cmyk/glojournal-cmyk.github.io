@@ -538,7 +538,7 @@ function effects(primary,wallet,decoded){
  return totals
 }
 function requireEqual(ok){if(!ok)throw Error('Reward reconciliation required; no new credit confirmed')}
-async function ledger(id,proposal){
+async function ledger(id,proposal,fromVerifiedMarker=false){
  const api=await import('/assets/first-answer-store-v2.js')
  await api.ensure()
  const gen=api.admitted(),db=await api.openEvidence()
@@ -556,8 +556,12 @@ async function ledger(id,proposal){
     if(head.result)requireEqual(head.result.gen===gen)
     if(!proposal)return
     requireEqual((head.result?.prepare?head.result.base:head.result?.rev||0)===proposal.base&&proposal.gen===gen)
-    if(proposal.prepare){
-     requireEqual(!prior.result&&(!head.result||head.result.done))
+    if(fromVerifiedMarker){
+     // Full pre/post images have already been durably checked. One strict
+     // transaction publishes the unique proof and pending head together.
+     requireEqual(!prior.result&&(!head.result||head.result.done)&&proposal.id===id&&
+       proposal.rev===proposal.base+1&&proposal.award.id===id&&proposal.award.rev===proposal.rev)
+     c.add(proposal.award,'award:'+id)
      c.put(proposal,headKey)
     }else if(proposal.done){
      requireEqual(head.result?.id===id&&prior.result?.rev===proposal.base)
@@ -594,8 +598,7 @@ async function settlePublisher(head){
   requireEqual(intent&&intent.id===id&&intent.rev===rev&&intent.gen===gen&&
    intent.base===(head?.rev||0)&&intent.base+1===rev&&intent.award.id===id&&intent.award.rev===rev&&
    [KEY,SAFETY,PET].every((k,i)=>get(k)===intent.before[i]))
-  await ledger(id,{...intent,prepare:true})
-  await ledger(id,intent)
+  await ledger(id,intent,true)
   await settlePublisher(intent)
   return
  }
@@ -694,8 +697,7 @@ async function publishAward(id,identity,store,compute){
   // The first durable marker must itself survive a stop before IDB prepare.
   verifiedPut(inflightKey,JSON.stringify({key,intent}))
   try{
-   await ledger(id,{...intent,prepare:true})
-   await ledger(id,intent)
+   await ledger(id,intent,true)
    await settlePublisher(intent)
   }catch(error){
    if(!transient(error))throw error
