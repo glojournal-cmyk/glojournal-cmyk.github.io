@@ -1,0 +1,25 @@
+name: Offline French clip correction
+on:
+  push:
+    branches: [qa/garden-voice-check-f592382]
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install piper-tts==1.9.3 lameenc==1.9.0 numpy
+          command -v ffmpeg || pip install imageio-ffmpeg
+          if ! command -v ffmpeg; then ln -s "$(python -c 'import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"; export PATH="$RUNNER_TEMP:$PATH";fi
+          u=https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx
+          curl -fsSL --retry 2 "$u.json" -o fr.onnx.json
+          curl -fsSL --retry 2 "$u" -o fr.onnx
+          python qa/p0-audio/render.py
