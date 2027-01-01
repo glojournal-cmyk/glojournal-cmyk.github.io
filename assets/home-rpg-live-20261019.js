@@ -39,6 +39,7 @@ if (!window.__luxRpgLiveHome) {
   root.addEventListener('touchcancel',endQuestTouch,{passive:true,capture:true});
   root.addEventListener('scroll',event=>{if(inQuests(event.target))questScrollAt=performance.now()},{passive:true,capture:true});
 
+  let subscribed=false;
   let ready = !!window.__luxAppReady;
   let lastRenderSignature = '';
   let pendingPaint = 0;
@@ -691,6 +692,9 @@ if (!window.__luxRpgLiveHome) {
   }
   function repaint(){
     scheduled = false;
+    // The live module binding can still be undefined during a cold WebKit
+    // import. Do not expose interactive Home before the listener is attached.
+    if(!subscribeWhenReady())return;
     watchWaitingPanel();
     // Pages restored from iPad WebKit back-forward cache may miss the ready event.
     ready = ready || !!window.__luxAppReady;
@@ -812,7 +816,15 @@ if (!window.__luxRpgLiveHome) {
       repaint();
     });
   }
-  store.subscribe?.(visibleProgressChanged);
-  store.persist?.onFinishHydration?.(() => { lastRenderSignature = ''; schedule(); });
+  function subscribeWhenReady(){
+    if(subscribed)return true;
+    if(!store?.subscribe||!store?.getState)return false;
+    store.subscribe(visibleProgressChanged);
+    subscribed=true;
+    store.persist?.onFinishHydration?.(() => { lastRenderSignature = ''; schedule(); });
+    return true;
+  }
+  // The existing app-ready/pageshow callbacks also schedule a fresh check.
+  subscribeWhenReady();
   schedule();
 }
