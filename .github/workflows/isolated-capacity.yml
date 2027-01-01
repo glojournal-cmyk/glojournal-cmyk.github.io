@@ -80,6 +80,10 @@ jobs:
           node qa/ipad-p0/auxiliary.mjs ${{ matrix.browser }}
           node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
           EXPIRE=1 node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
+      - name: Verify checked-answer and cursor completion loss and denied writes
+        run: |
+          node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
+          BLOCK=1 WRONG=1 node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
       - run: LOST=1 node qa/ipad-p0/lost.mjs ${{ matrix.browser }} full 3565
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault

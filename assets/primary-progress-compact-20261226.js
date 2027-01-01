@@ -12,7 +12,7 @@
     if(root.__luxPrimaryProgressCodec||!root.document||!root.addEventListener||!root.performance)return noop;
     try{
      const key='garden-health-v1',clock=()=>Math.round(root.performance.now()),n=root.performance.getEntriesByType?.('navigation')?.[0];
-     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait'.split(' ');
+     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait checkedReadback cursorReadback cursorStart cursorOK cursorBlocked'.split(' ');
      const seq=[],id=(Math.random()*0xffffffff>>>0),source=root.document.querySelector?.('meta[name="garden-build"]')?.content;
      const info={schema:1,id,at:Date.now(),src:/^[a-f0-9]{40}$/.test(source)?source:'unlabelled',runtime:'a168202701010001',
        nav:['navigate','back_forward','reload'].includes(n?.type)?n.type:'other',discarded:root.document.wasDiscarded===true,

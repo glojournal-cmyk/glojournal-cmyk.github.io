@@ -185,19 +185,29 @@
            root.__sgPulse?.(readOnly?'idbRead':'idbWrite');
            tx.onabort=tx.onerror=()=>{root.__sgPulse?.('idbAbort',tx.error);finish(Error('Checkpoint rejected'))};
            tx.oncomplete=()=>finish();
-           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{if(!done)value=v},tx,()=>done,(key,expected)=>{
-             if(done||readOnly||!expected?.pendingInput)return;
+           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{if(!done)value=v},tx,()=>done,(key,expected,proof)=>{
+             if(done||readOnly||(!proof&&!expected?.pendingInput))return;
              // A slow or missing completion event is ambiguous on WebKit.
              // Read in a separate transaction, never on the writing transaction.
              proofTimer=setTimeout(()=>{
                if(done)return;
                try{
-                 const probe=db.transaction('positions','readonly');
+                 const probe=db.transaction(proof?['positions','answers']:'positions','readonly');
+                 const receipt=proof&&probe.objectStore('answers').get(proof.id);
                  const reread=probe.objectStore('positions').get(key);
                  probe.oncomplete=()=>{
                    if(done)return;
                    try{
                      const saved=reread.result;
+                     if(proof){
+                       if(saved?.key!==key||!valid(saved.draft)||JSON.stringify(saved.draft)!==JSON.stringify(expected)||
+                          JSON.stringify(receipt.result)!==JSON.stringify(proof.receipt))return;
+                       if(proof.advance?(saved.id!=null||saved.previousId!==proof.id||saved.draft.G||saved.draft.pendingInput):
+                          (saved.id!==proof.id||!saved.draft.G))return;
+                       value=saved.draft;
+                       root.__sgPulse?.(proof.advance?'cursorReadback':'checkedReadback');
+                       finish();return;
+                     }
                      if(saved?.key!==key||saved.id!=null||!valid(saved.draft)||saved.draft.G||
                         JSON.stringify(saved.draft)!==JSON.stringify(expected))return;
                      value=saved.draft;
@@ -320,7 +330,7 @@
    const d={...draft,version:1,savedAt:Date.now()};
    let result;
    try{
-     result=await journal((positions,answers,set,tx,settled)=>{
+     result=await journal((positions,answers,set,tx,settled,confirm)=>{
        const req=positions.get(key);
        req.onsuccess=()=>{
          if(settled())return;
@@ -340,7 +350,8 @@
              if(prior.result){
                if(JSON.stringify(prior.result)!==JSON.stringify(attempt)){tx.abort();return}
              }else answers.add(attempt,id);
-             positions.put({key,draft:d,id},key);set(d);
+             const write=positions.put({key,draft:d,id},key);set(d);
+             write.onsuccess=()=>confirm(key,d,{id,receipt:attempt,advance:false});
            }
          }else if(advance&&req.result&&!d.G&&old&&matchesAdvanceQueue(old,d)){
            const pre=!!old.G&&d.j===old.j+1,post=!old.G&&d.j===old.j
@@ -349,10 +360,13 @@
            const verified=answers.get(id)
            verified.onsuccess=()=>{
              const r=verified.result,mark=d.sessionLog.at(-1)
-             if(!r||r.attemptId!==id||r.slot!==d.j-1||r.questionId!==mark?.questionId||
+             if(!r||r.attemptId!==id||(mark?.attemptId&&mark.attemptId!==id)||r.slot!==d.j-1||r.questionId!==mark?.questionId||
                 r.correct!==mark.correct||r.day!==d.planDate||r.dailyTaskId!==d.dailyTaskId||
                 (pre&&old.G.ok!==r.correct)){set(false);return}
-             if(pre)positions.put({key,draft:d,previousId:id},key)
+             if(pre){
+               const write=positions.put({key,draft:d,previousId:id},key)
+               write.onsuccess=()=>confirm(key,d,{id,receipt:r,advance:true})
+             }else confirm(key,old,{id,receipt:r,advance:true})
              set(pre?d:old)
            }
          }else set(false);
@@ -363,12 +377,20 @@
      // Accept only the exact checked answer AND its position, or the exact
      // post-feedback cursor. Never save a different choice on uncertainty.
      try{
+       const mark=d.sessionLog?.at(-1);
+       const proofId=attempt?.attemptId||mark?.attemptId;
+       if(!proofId)return false;
        const refs=await journal((positions,answers,set)=>{
-         set({position:positions.get(key),answer:attempt?answers.get(attempt.attemptId):null});
+         set({position:positions.get(key),answer:answers.get(proofId)});
        },true,2500);
        const saved=refs.position.result,old=saved?.draft;
        if(!valid(old)||saved.key!==key||(!attempt&&!advance))return false;
-       if(advance&&(!saved.previousId||!matchesQueue(old,d)))return false;
+       if(advance){
+         const r=refs.answer.result;
+         if(!r||saved.previousId!==proofId||r.attemptId!==proofId||r.slot!==d.j-1||
+           r.questionId!==mark.questionId||r.correct!==mark.correct||r.day!==d.planDate||
+           r.dailyTaskId!==d.dailyTaskId||!matchesQueue(old,d))return false;
+       }
        if(attempt?(saved.id!==attempt.attemptId||JSON.stringify(refs.answer.result)!==JSON.stringify(attempt)):
            (saved.id!=null||old.G||d.G))return false;
        if(JSON.stringify({...old,savedAt:0})!==JSON.stringify({...d,savedAt:0}))return false;

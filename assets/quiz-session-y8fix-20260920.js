@@ -873,7 +873,9 @@ const project=()=>globalThis.__luxPrimaryProgressCodec.publishAward('attempt:'+a
    const drafts=globalThis.LuxPracticeDrafts;
    let savedNext=false;
    if(drafts.protectedDailyKey?.(draftKey)){
+     globalThis.__sgPulse?.('cursorStart');
      savedNext=await drafts.checkpoint(draftKey,nextPosition,null,true);
+     globalThis.__sgPulse?.(savedNext?'cursorOK':'cursorBlocked');
      if(savedNext)void drafts.save(draftKey,nextPosition).catch(()=>{});
    }else savedNext=await drafts.save(draftKey,nextPosition);
    if(!savedNext){setAdvanceError(true);return;}
