@@ -1,10 +1,22 @@
+import {reviewed,files} from './register-index.js'
+const scopeById={"PHY-CON-01":"phys-y9-p4","PHY-CON-02":"phys-y9-p4","PHY-CON-04":"phys-y9-p4","PHY-DEN-01":"phys-y9-p2","PHY-DEN-03":"phys-y9-p2","PHY-DEN-06":"phys-y9-p2","PHY-RAD-01":"phys-y9-p5","PHY-RAD-02":"phys-y9-p5","PHY-RAD-05":"phys-y9-p5","chem-school-1-03":"chem-y9-c1","chem-school-1-04":"chem-y9-c1","chem-school-1-05":"chem-y9-c1","chem-school-1-07":"chem-y9-c1","chem-school-1-08":"chem-y9-c1","chem-school-1-09":"chem-y9-c1","chem-school-1-18":"chem-y9-c3","chem-school-1-19":"chem-y9-c3","chem-school-1-20":"chem-y9-c3","chem-school-1-21":"chem-y9-c4","chem-school-1-22":"chem-y9-c4","chem-school-1-23":"chem-y9-c4","chem-school-1-24":"chem-y9-c4","chem-school-1-25":"chem-y9-c4","chem-school-1-26":"chem-y9-c4","chem-school-1-43":"chem-y9-c4","chem-school-1-44":"chem-y9-c4","chem-school-1-45":"chem-y9-c4","chem-school-1-46":"chem-y9-c1","chem-school-1-47":"chem-y9-c1","chem-school-1-49":"chem-y9-c1","chem-school-1-52":"chem-y9-c3","chem-school-1-53":"chem-y9-c3","chem-school-1-54":"chem-y9-c3","chem-school-1-58":"chem-y9-c3","chem-school-1-59":"chem-y9-c4","chem-school-1-60":"chem-y9-c4","chem-school-1-61":"chem-y9-c4","chem-school-1-62":"chem-y9-c4","chem-school-1-72":"chem-y9-c4","chem-school-1-75":"chem-y9-c4","chem-school-1-76":"chem-y9-c4","chem-school-1-84":"chem-y9-c4","chem-school-1-87":"chem-y9-c4","chem-school-1-88":"chem-y9-c1","chem-school-1-89":"chem-y9-c1","chem-school-1-90":"chem-y9-c3","chem-school-1-91":"chem-y9-c3","chem-school-1-92":"chem-y9-c3","chem-school-1-93":"chem-y9-c4","chem-school-1-94":"chem-y9-c4","chem-school-1-95":"chem-y9-c4","chem-school-1-96":"chem-y9-c4","chem-school-1-98":"chem-y9-c4","chem-school-1-99":"chem-y9-c4","chem-schoolstyle-218":"chem-y9-c4","chem-schoolstyle-220":"chem-y9-c4","chem-schoolstyle-221":"chem-y9-c4","chem-schoolstyle-224":"chem-y9-c4","chem-schoolstyle-227":"chem-y9-c4","chem-schoolstyle-228":"chem-y9-c4","fr-school-1-08":"fr-y9-20260919-unit-1-holidays-and-opinions","fr-school-1-09":"fr-y9-20260919-unit-1-holidays-and-opinions","fr-school-1-13":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-16":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-17":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-19":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-23":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-24":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-25":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-26":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-28":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-29":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-30":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-31":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-32":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-33":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-35":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-43":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-44":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-45":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-46":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-47":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-48":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-49":"fr-y9-u3-adjectives-social-daily-life","fr-school-1-52":"fr-y9-u3-personal-family-friends","fr-school-1-53":"fr-y9-u3-personal-family-friends","fr-school-1-54":"fr-y9-u3-personal-family-friends","fr-school-1-55":"fr-y9-u3-personal-family-friends","fr-school-1-56":"fr-y9-u3-personal-family-friends","fr-school-1-57":"fr-y9-u3-personal-family-friends","fr-school-1-58":"fr-y9-u3-personal-family-friends","fr-school-1-59":"fr-y9-u3-personal-family-friends","fr-school-1-60":"fr-y9-u3-personal-family-friends","fr-school-1-61":"fr-y9-u3-personal-family-friends","fr-school-1-62":"fr-y9-u3-personal-family-friends","fr-school-1-69":"fr-y9-u1-paris-travel","la-conj-20260928-a1":"la-y9-s01-regular-verbs","la-conj-20260928-a10":"la-y9-s01-regular-verbs","la-conj-20260928-a2":"la-y9-s01-regular-verbs","la-conj-20260928-a3":"la-y9-s01-regular-verbs","la-conj-20260928-a4":"la-y9-s01-regular-verbs","la-conj-20260928-a8":"la-y9-s01-regular-verbs","la-conj-20260928-b12":"la-y9-s01-regular-verbs","la-conj-20260928-b16":"la-y9-s01-regular-verbs","la-conj-20260928-b17":"la-y9-s01-regular-verbs","la-conj-20260928-b19":"la-y9-s01-regular-verbs","la-conj-20260928-b25":"la-y9-s01-regular-verbs","la-conj-20260928-b3":"la-y9-s01-regular-verbs","la-conj-20260928-b5":"la-y9-s01-regular-verbs","la-conj-20260928-b7":"la-y9-s01-regular-verbs","la-conj-20260928-b9":"la-y9-s01-regular-verbs","la-conj-20260928-c3":"la-y9-s01-regular-verbs","la-conj-20260928-d5":"la-y9-s01-regular-verbs","la-conj-20260928-d6":"la-y9-s01-regular-verbs","la-oct17-adjectives-001":"la-y9-s01-adjective-declensions","la-oct17-adjectives-002":"la-y9-s01-adjective-declensions","la-oct17-adjectives-003":"la-y9-s01-adjective-declensions","la-oct17-adjectives-004":"la-y9-s01-adjective-declensions","la-oct17-adjectives-005":"la-y9-s01-adjective-declensions","la-oct17-adjectives-006":"la-y9-s01-adjective-declensions","la-oct17-adjectives-007":"la-y9-s01-adjective-declensions","la-oct17-adjectives-008":"la-y9-s01-adjective-declensions","la-oct17-adjectives-009":"la-y9-s01-adjective-declensions","la-oct17-adjectives-010":"la-y9-s01-adjective-declensions","la-oct17-adjectives-011":"la-y9-s01-adjective-declensions","la-oct17-adjectives-012":"la-y9-s01-adjective-declensions","la-oct17-adjectives-013":"la-y9-s01-adjective-declensions","la-oct17-adjectives-014":"la-y9-s01-adjective-declensions","la-oct17-adjectives-015":"la-y9-s01-adjective-declensions","la-oct17-adjectives-016":"la-y9-s01-adjective-declensions","la-oct17-adjectives-017":"la-y9-s01-adjective-declensions","la-oct17-adjectives-018":"la-y9-s01-adjective-declensions","la-oct17-adjectives-019":"la-y9-s01-adjective-declensions","la-oct17-adjectives-020":"la-y9-s01-adjective-declensions","la-oct17-adjectives-021":"la-y9-s01-adjective-declensions","la-oct17-adjectives-022":"la-y9-s01-adjective-declensions","la-oct17-adjectives-023":"la-y9-s01-adjective-declensions","la-oct17-adjectives-024":"la-y9-s01-adjective-declensions","la-oct17-adjectives-025":"la-y9-s01-adjective-declensions","la-oct17-adjectives-026":"la-y9-s01-adjective-declensions","la-oct17-adjectives-027":"la-y9-s01-adjective-declensions","la-oct17-adjectives-028":"la-y9-s01-adjective-declensions","la-oct17-adjectives-029":"la-y9-s01-adjective-declensions","la-oct17-adjectives-030":"la-y9-s01-adjective-declensions","la-oct17-sum-possum-001":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-002":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-003":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-004":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-005":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-006":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-007":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-008":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-009":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-010":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-011":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-012":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-013":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-014":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-015":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-016":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-017":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-018":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-019":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-020":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-021":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-022":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-023":"la-y9-s01-irregular-verbs","la-oct17-sum-possum-024":"la-y9-s01-irregular-verbs","la-oct17-support-001":"la-oct17-optional-support","la-oct17-support-002":"la-oct17-optional-support","la-oct17-support-004":"la-oct17-optional-support","la-oct17-support-005":"la-oct17-optional-support","la-oct17-support-006":"la-oct17-optional-support","la-oct17-support-007":"la-oct17-optional-support","la-oct17-support-008":"la-oct17-optional-support","la-oct17-support-009":"la-oct17-optional-support","la-oct17-support-010":"la-oct17-optional-support","la-oct17-support-011":"la-oct17-optional-support","la-oct17-support-012":"la-oct17-optional-support","la-oct17-support-013":"la-oct17-optional-support","la-oct17-support-014":"la-oct17-optional-support","la-oct17-support-015":"la-oct17-optional-support","la-oct17-support-016":"la-oct17-optional-support","la-oct17-support-017":"la-oct17-optional-support","la-oct17-support-018":"la-oct17-optional-support","la-oct17-support-019":"la-oct17-optional-support","la-oct17-support-020":"la-oct17-optional-support","la-oct17-support-021":"la-oct17-optional-support","la-oct17-support-022":"la-oct17-optional-support","la-oct17-support-023":"la-oct17-optional-support","la-oct17-support-024":"la-oct17-optional-support","la-oct17-support-025":"la-oct17-optional-support","la-oct17-support-026":"la-oct17-optional-support","la-oct17-support-027":"la-oct17-optional-support","la-oct17-support-028":"la-oct17-optional-support","la-oct17-support-029":"la-oct17-optional-support","la-oct17-support-030":"la-oct17-optional-support","la-oct17-support-031":"la-oct17-optional-support","la-oct17-support-032":"la-oct17-optional-support","la-oct17-support-033":"la-oct17-optional-support","la-oct17-support-034":"la-oct17-optional-support","la-oct17-support-035":"la-oct17-optional-support","la-oct17-support-036":"la-oct17-optional-support","la-oct17-support-037":"la-oct17-optional-support","la-oct17-support-038":"la-oct17-optional-support","la-oct17-support-039":"la-oct17-optional-support","la-oct17-support-040":"la-oct17-optional-support","la-oct17-support-041":"la-oct17-optional-support","la-oct17-support-042":"la-oct17-optional-support","la-oct17-support-043":"la-oct17-optional-support","la-oct17-support-044":"la-oct17-optional-support","la-oct17-support-045":"la-oct17-optional-support","la-oct17-support-046":"la-oct17-optional-support","la-oct17-support-048":"la-oct17-optional-support","la-oct17-support-049":"la-oct17-optional-support","la-oct17-support-050":"la-oct17-optional-support","la-oct17-support-051":"la-oct17-optional-support","la-oct17-support-052":"la-oct17-optional-support","la-oct17-support-053":"la-oct17-optional-support","la-oct17-support-054":"la-oct17-optional-support","la-oct17-support-055":"la-oct17-optional-support","la-oct17-support-056":"la-oct17-optional-support","la-oct17-support-057":"la-oct17-optional-support","la-oct17-support-058":"la-oct17-optional-support","la-oct17-support-060":"la-oct17-optional-support","la-oct17-support-061":"la-oct17-optional-support","la-oct17-support-062":"la-oct17-optional-support","la-oct17-support-063":"la-oct17-optional-support","la-oct17-support-064":"la-oct17-optional-support","la-oct17-support-065":"la-oct17-optional-support","la-oct17-support-066":"la-oct17-optional-support","la-oct17-support-067":"la-oct17-optional-support","la-oct17-support-068":"la-oct17-optional-support","la-oct17-support-069":"la-oct17-optional-support","la-oct17-support-070":"la-oct17-optional-support","la-oct17-support-071":"la-oct17-optional-support","la-oct17-support-072":"la-oct17-optional-support","la-oct17-support-073":"la-oct17-optional-support","la-oct17-support-074":"la-oct17-optional-support","la-oct17-support-075":"la-oct17-optional-support","la-oct17-support-076":"la-oct17-optional-support","la-oct17-support-077":"la-oct17-optional-support","la-oct17-support-079":"la-oct17-optional-support","la-oct17-support-080":"la-oct17-optional-support","la-oct17-support-081":"la-oct17-optional-support","la-oct17-support-082":"la-oct17-optional-support","la-oct17-support-083":"la-oct17-optional-support","la-oct17-support-084":"la-oct17-optional-support","la-oct17-support-085":"la-oct17-optional-support","la-oct17-support-086":"la-oct17-optional-support","la-oct17-support-087":"la-oct17-optional-support","la-oct17-support-088":"la-oct17-optional-support","la-oct17-support-089":"la-oct17-optional-support","la-oct17-support-090":"la-oct17-optional-support","la-oct17-support-091":"la-oct17-optional-support","la-oct17-support-092":"la-oct17-optional-support","la-oct17-verbs-011":"la-y9-s01-regular-verbs","la-oct17-verbs-012":"la-y9-s01-regular-verbs","la-oct17-verbs-013":"la-y9-s01-regular-verbs","la-oct17-verbs-014":"la-y9-s01-regular-verbs","la-oct17-verbs-015":"la-y9-s01-regular-verbs","la-oct17-vocabulary-001":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-002":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-003":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-004":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-005":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-006":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-007":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-008":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-009":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-010":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-011":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-012":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-013":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-014":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-015":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-016":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-017":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-018":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-019":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-020":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-021":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-022":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-023":"la-y9-20260919-chapter-3-part-ii","la-oct17-vocabulary-024":"la-y9-20260919-chapter-3-part-ii","lv-moneo-imperfect-1p":"la-y9-s01-regular-verbs","lv-moneo-imperfect-1s":"la-y9-s01-regular-verbs","lv-moneo-imperfect-2p":"la-y9-s01-regular-verbs","lv-moneo-imperfect-2s":"la-y9-s01-regular-verbs","lv-moneo-imperfect-3p":"la-y9-s01-regular-verbs","lv-moneo-imperfect-3s":"la-y9-s01-regular-verbs","lv-traho-imperfect-1p":"la-y9-s01-regular-verbs","lv-traho-imperfect-1s":"la-y9-s01-regular-verbs","lv-traho-imperfect-2p":"la-y9-s01-regular-verbs","lv-traho-imperfect-2s":"la-y9-s01-regular-verbs","lv-traho-imperfect-3p":"la-y9-s01-regular-verbs","lv-traho-imperfect-3s":"la-y9-s01-regular-verbs","chem-nov16-2026-balance-schoolmock-a-10":"chem-y9-c7","chem-nov16-2026-balance-schoolmock-a-11":"chem-y9-c7","chem-nov16-2026-balance-schoolmock-b-23":"chem-y9-c7","chem-nov16-2026-balance-schoolmock-b-24":"chem-y9-c7","chem-nov16-2026-balance-schoolmock-c-36":"chem-y9-c7","chem-nov16-2026-balance-schoolmock-c-37":"chem-y9-c7","chem-nov16-2026-calc-schoolmock-a-04":"chem-y9-c5","chem-nov16-2026-calc-schoolmock-a-05":"chem-y9-c5","chem-nov16-2026-calc-schoolmock-b-17":"chem-y9-c5","chem-nov16-2026-calc-schoolmock-b-18":"chem-y9-c5","chem-nov16-2026-calc-schoolmock-c-30":"chem-y9-c5","chem-nov16-2026-calc-schoolmock-c-31":"chem-y9-c5","chem-nov16-2026-formula-schoolmock-a-07":"chem-y9-c7","chem-nov16-2026-formula-schoolmock-b-20":"chem-y9-c7","chem-nov16-2026-formula-schoolmock-c-33":"chem-y9-c7","chem-nov16-2026-history-schoolmock-a-01":"chem-y9-c6","chem-nov16-2026-history-schoolmock-a-02":"chem-y9-c6","chem-nov16-2026-history-schoolmock-b-14":"chem-y9-c6","chem-nov16-2026-history-schoolmock-b-15":"chem-y9-c6","chem-nov16-2026-history-schoolmock-c-27":"chem-y9-c6","chem-nov16-2026-history-schoolmock-c-28":"chem-y9-c6","chem-school-1-27":"chem-y9-c4","chem-school-1-28":"chem-y9-c4","chem-school-1-29":"chem-y9-c4","chem-school-1-30":"chem-y9-c4","chem-school-1-31":"chem-y9-c4","chem-school-1-32":"chem-y9-c4","chem-school-1-33":"chem-y9-c4","chem-school-1-34":"chem-y9-c4","chem-school-1-35":"chem-y9-c4","chem-school-1-36":"chem-y9-c4","chem-school-1-42":"chem-y9-c4","chem-school-1-63":"chem-y9-c4","chem-school-1-64":"chem-y9-c4","chem-school-1-65":"chem-y9-c4","chem-school-1-66":"chem-y9-c4","chem-school-1-67":"chem-y9-c4","chem-school-1-68":"chem-y9-c4","chem-school-1-69":"chem-y9-c4","chem-school-1-70":"chem-y9-c4","chem-school-1-73":"chem-y9-c4","chem-school-1-74":"chem-y9-c4","chem-school-1-78":"chem-y9-c4","chem-school-1-79":"chem-y9-c4","chem-school-1-80":"chem-y9-c4","chem-school-1-81":"chem-y9-c4","chem-school-1-82":"chem-y9-c4","chem-school-1-83":"chem-y9-c4","chem-school-1-85":"chem-y9-c4","chem-school-1-86":"chem-y9-c4","chem-schoolstyle-202":"chem-y9-c4","chem-schoolstyle-203":"chem-y9-c4","chem-schoolstyle-206":"chem-y9-c4","chem-schoolstyle-210":"chem-y9-c4","chem-schoolstyle-211":"chem-y9-c4","chem-schoolstyle-213":"chem-y9-c4","chem-schoolstyle-215":"chem-y9-c4"}
+const packets=new Map()
+export async function approvedPacket(subject,year,topicId,id){
+ const row=additions(subject,year,true).get(id)
+ if(!row?.registered||row.topicId!==topicId)return null
+ const path=files[subject+year].find(([last])=>id<=last)?.[1]
+ if(!path)throw Error('Unresolved registered question')
+ if(!packets.has(path))packets.set(path,import('./'+path).then(m=>new Map(m.default.map(q=>[q.id,q]))).catch(e=>{packets.delete(path);throw e}))
+ const q=(await packets.get(path)).get(id)
+ if(!q||q.topicId!==topicId||q.subject!==subject||q.year!==year||q.conceptId!==row.conceptId)throw Error('Invalid question packet')
+ return q
+}
 // QA only. No I/O, clock, randomness, store writes, or learner-profile access.
-import {cohort,formerLow} from './open-index.js'
+import {cohort} from './open-index.js'
 import {MASTERY_DAILY_SUPPLEMENT as extra} from './daily-mastery-published-supply-20261230.js'
 import {holds} from './academic-review-holds.js'
 // Depth and marking keys remain properties of the original versioned banks.
 import {maths,standard,version} from './policy.js'
-const oldLow=new Set(formerLow)
 // Bind presentation, never correctness, to the exact existing ID. Stable on reload.
 // Neither shuffle the stored question nor infer an answer from its position.
 export function presentReviewed(question,subject,year){
@@ -43,6 +55,10 @@ function additions(subject,year,mastery){
   }
  if(year===8&&!mastery)for(const e of extra.filter(e=>e.subject===subject))
   for(const [conceptId,id] of e.concepts)if(!holds[id])rows.set(id,{topicId:e.topicId,conceptId,ids:[id]})
+ for(const [topicId,list] of Object.entries(reviewed[subject+year]||{}))
+  for(const [id,c,f,recognition] of list){
+   rows.set(id,{topicId,registered:true,recognition,conceptId:c||id,sessionFamily:f||c||id,ids:[id]})
+  }
  catalog.set(key,rows)
  return rows
 }
@@ -67,12 +83,10 @@ export function fresh(state,day,res,mathRows,assigned=Object.hasOwn(state.dailyL
   !state.daily.some(t=>t.planDate===day)&&Array.isArray(state.formalAttemptLog)&&
   !state.formalAttemptLog.some(e=>e.day===day&&e.dailyTaskId)&&Array.isArray(mathRows)&&!mathRows.some(e=>e.day===day)
 }
-// At most one new stretch placement a day, only after five prior correct French responses.
-const stretch=new Set(["fr-y8-src-fr-23-0228-my-school-is-a-girls-middle-school-in-king", "fr-y8-src-fr-23-0229-there-is-a-choir-and-an-orchestra-but-ther", "fr-y8-src-fr-23-0230-my-primary-school-was-smaller-and-quieter", "fr-y8-src-fr-23-0231-my-favourite-subject-is-history-because-it", "fr-y8-src-fr-23-0232-i-am-strong-in-music-but-i-do-not-understa", "fr-y8-src-fr-23-0233-in-biology-we-do-experiments-and-we-work-h", "fr-y8-src-fr-23-0234-yesterday-we-read-a-novel-and-listened-to", "fr-y8-src-fr-23-0235-this-morning-i-woke-up-at-six-thirty-and-g", "fr-y8-src-fr-23-0236-the-children-never-talk-because-the-teache", "fr-y8-src-fr-23-0237-we-did-not-write-anything-in-spanish", "fr-y8-src-fr-23-0238-after-finishing-my-homework-i-relaxed-in-t", "fr-y8-src-fr-29-0255-ask-a-girl-how-old-she-is-and-give-a-possi", "fr-y8-src-fr-29-0256-write-there-are-ninety-five-pencils-in-my", "fr-y8-src-fr-29-0258-translate-yesterday-they-girls-went-to-tow", "fr-y8-src-fr-29-0259-translate-we-did-not-write-anything-in-spa", "fr-y8-src-frv3-29-1006-mixed-fr-23-0228-my-school-is-a-girls-middle-school-in-kin", "fr-y8-src-frv3-29-1016-mixed-fr-23-0229-there-is-a-choir-and-an-orchestra-but-the", "fr-y8-src-frv3-29-1026-mixed-fr-23-0230-my-primary-school-was-smaller-and-quieter", "fr-y8-src-frv3-29-1036-mixed-fr-23-0231-my-favourite-subject-is-history-because-i", "fr-y8-src-frv3-29-1045-mixed-fr-23-0232-i-am-strong-in-music-but-i-do-not-underst", "fr-y8-src-frv3-29-1054-mixed-fr-23-0233-in-biology-we-do-experiments-and-we-work"])
 const family=g=>g.sessionFamily||g.conceptId
 const pickOrder=(a,b)=>a.priority-b.priority||a.res-b.res||a.familyUses-b.familyUses||
  a.count-b.count||cmp(a.last,b.last)||a.tie-b.tie||cmp(a.id,b.id)
-export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,readyForStretch=false}){
+export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,learning={},readyForStretch=false}){
  if(!base?.length||!entry?.concepts?.length)return base
  const budget=new Set(base.map(z=>z.topicId)).size, distinct=new Map(),used=new Map(),topicUses=new Map(),topics=new Map()
  const blocked=new Set()
@@ -80,9 +94,11 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,read
   if(concepts.has(g.conceptId)||g.ids.some(i=>ids.has(i)||ids.has(g.originalById?.[i])))blocked.add(family(g))
  }
  const rows=[]
- const canStretch=entry.subject==='french'&&![...stretch].some(i=>ids.has(i))&&
-   readyForStretch
  for(const g of entry.concepts){
+  if(g.registered){
+   const taught=learning[scopeById[g.ids[0]]||g.topicId]
+   if(taught===false||entry.year===9&&taught!==true)continue
+  }
   for(const id of g.ids){
    const stat=summary.get(id),rev=state.reviews?.[id]
    const count=Math.max(stat?.attempts||0,Number(state.seenCorrect?.[id])||0,Number(state.seenTotal?.[id])||0)
@@ -115,18 +131,58 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,read
   row.again=Number(firstInTier.has(key));firstInTier.add(key)
  }
  candidates.sort((a,b)=>a.priority-b.priority||a.res-b.res||a.familyUses-b.familyUses||a.again-b.again||compare(a,b))
- const levelOneSeats=base.filter(x=>oldLow.has(x.questionId)).length
- const picked=[],scope=new Set(),cc=new Set()
+ // Spend the same number of topic reads. Reserve capacity for a full
+ // assignment rather than greedily occupying the last slot with a tiny topic.
+ const byTopic=new Map()
  for(const r of candidates){
-  if(r.g.recognition&&picked.filter(x=>x.g.recognition||oldLow.has(x.id)).length>=levelOneSeats)continue
-  if(stretch.has(r.id)&&(!canStretch||picked.some(x=>stretch.has(x.id))))continue
-  if(cc.has(r.g.conceptId)||(!scope.has(r.g.topicId)&&scope.size>=budget))continue
-  scope.add(r.g.topicId);cc.add(r.g.conceptId);picked.push(r)
+  if(r.res||ids.has(r.id)||concepts.has(r.g.conceptId))continue
+  const key=r.g.topicId
+  if(!byTopic.has(key))byTopic.set(key,[])
+  byTopic.get(key).push(r)
+ }
+ const picked=[],cc=new Set(),scope=new Set()
+ const capacity=new Map()
+ for(const [key,items] of byTopic){
+  capacity.set(key,items.length)
+ }
+ let potential=0
+ for(const [key,items] of byTopic){
+  if(scope.size>=budget)break
+  const free=budget-scope.size-1
+  const left=[...capacity].filter(([k])=>k!==key&&!scope.has(k)).map(([,v])=>v).sort((a,b)=>b-a)
+  if(potential+capacity.get(key)+left.slice(0,free).reduce((a,b)=>a+b,0)<base.length)continue
+  scope.add(key);potential+=capacity.get(key)
+ }
+ for(const r of candidates){
+  if(!scope.has(r.g.topicId)||r.res||ids.has(r.id)||concepts.has(r.g.conceptId)||cc.has(r.g.conceptId))continue
+  cc.add(r.g.conceptId);picked.push(r)
   if(picked.length===base.length)break
  }
- if(picked.length<base.length)return base
  const wants=id=>mode==='weak'?state.reviews?.[id]?.wrong===true:mode==='due'&&state.reviews?.[id]?.due<=day
- if(picked.filter(r=>!r.priority).length<base.filter(q=>wants(q.questionId)).length||
-    picked.filter(r=>r.res).length>base.filter(q=>blocked.has(q.family)).length)return base
+ if(picked.length<base.length||picked.filter(r=>!r.priority).length<base.filter(q=>wants(q.questionId)).length){
+  // The legacy fallback may reuse a slot taken earlier in the same plan.
+  // Retain all non-conflicting pins and replace only collisions.
+  const already=new Set(),fams=new Set(),drop=[],keep=new Set()
+  const result=base.slice()
+  base.forEach((q,n)=>{
+   if(ids.has(q.questionId)||already.has(q.questionId)||blocked.has(q.family)||fams.has(q.family)){
+    drop.push(n);return
+   }
+   keep.add(q.topicId);already.add(q.questionId);fams.add(q.family)
+  })
+  for(const n of drop){
+   const safe=x=>!x.res&&!ids.has(x.id)&&!already.has(x.id)&&!fams.has(x.f)&&!fams.has(x.g.conceptId)&&
+    !result.some((q,index)=>!drop.includes(index)&&q.conceptId===x.g.conceptId)
+   // If the original topic is exhausted, prefer a fresh question to a
+   // duplicate. Only then open a further topic in the same subject and year.
+   const r=candidates.find(x=>safe(x)&&(keep.has(x.g.topicId)||keep.size<budget))||
+     candidates.find(safe)
+   if(!r)return base
+   const {id,g,f}=r
+   keep.add(g.topicId);already.add(id);fams.add(f);fams.add(g.conceptId)
+   result[n]={questionId:id,conceptId:g.conceptId,family:f,subject:entry.subject,year:entry.year,topicId:g.topicId,slotId:id,presentation:1,repeated:false}
+  }
+  return result
+ }
  return picked.map(({id,g,f})=>({questionId:id,conceptId:g.conceptId,family:f,subject:entry.subject,year:entry.year,topicId:g.topicId,slotId:id,presentation:1,repeated:false}))
 }
