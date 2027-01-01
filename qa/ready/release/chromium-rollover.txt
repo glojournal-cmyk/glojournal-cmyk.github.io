@@ -1,0 +1,32 @@
+CANDIDATE cc83b388a1763c130a757e55402a19432dee6cdb chromium rollover 
+injected before-intent [ true, undefined ] {
+  xp: 0,
+  ids: undefined,
+  checked: [ 'e4c8ae30-9d30-4a4c-b8e7-222a86bdd097' ],
+  awards: []
+}
+replay source resolved
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ 'e4c8ae30-9d30-4a4c-b8e7-222a86bdd097' ],
+  checked: [ 'e4c8ae30-9d30-4a4c-b8e7-222a86bdd097' ],
+  awards: [ 'award:attempt:e4c8ae30-9d30-4a4c-b8e7-222a86bdd097' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"before-intent","engine":"chromium","result":[0,0],"before":{"xp":0,"checked":["e4c8ae30-9d30-4a4c-b8e7-222a86bdd097"],"awards":[]},"after":{"xp":4,"ids":["e4c8ae30-9d30-4a4c-b8e7-222a86bdd097"],"checked":["e4c8ae30-9d30-4a4c-b8e7-222a86bdd097"],"awards":["award:attempt:e4c8ae30-9d30-4a4c-b8e7-222a86bdd097"]},"ok":true}
+injected after-marker [ true, true ] {
+  xp: 0,
+  ids: undefined,
+  checked: [ '4344697d-ec09-4f90-8a4e-21adb606b37f' ],
+  awards: []
+}
+replay source resolved
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ '4344697d-ec09-4f90-8a4e-21adb606b37f' ],
+  checked: [ '4344697d-ec09-4f90-8a4e-21adb606b37f' ],
+  awards: [ 'award:attempt:4344697d-ec09-4f90-8a4e-21adb606b37f' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"after-marker","engine":"chromium","result":[0,1],"before":{"xp":0,"checked":["4344697d-ec09-4f90-8a4e-21adb606b37f"],"awards":[]},"after":{"xp":4,"ids":["4344697d-ec09-4f90-8a4e-21adb606b37f"],"checked":["4344697d-ec09-4f90-8a4e-21adb606b37f"],"awards":["award:attempt:4344697d-ec09-4f90-8a4e-21adb606b37f"]},"ok":true}
+EXIT 0
