@@ -1,0 +1,32 @@
+CANDIDATE f9817166ef64f85b608b4340d23be06da4d01032 chromium rollover 
+injected before-intent [ true, undefined ] {
+  xp: 0,
+  ids: undefined,
+  checked: [ 'aacb0401-7215-445f-8af0-bcee39296c08' ],
+  awards: []
+}
+replay source resolved
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ 'aacb0401-7215-445f-8af0-bcee39296c08' ],
+  checked: [ 'aacb0401-7215-445f-8af0-bcee39296c08' ],
+  awards: [ 'award:attempt:aacb0401-7215-445f-8af0-bcee39296c08' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"before-intent","engine":"chromium","result":[0,0],"before":{"xp":0,"checked":["aacb0401-7215-445f-8af0-bcee39296c08"],"awards":[]},"after":{"xp":4,"ids":["aacb0401-7215-445f-8af0-bcee39296c08"],"checked":["aacb0401-7215-445f-8af0-bcee39296c08"],"awards":["award:attempt:aacb0401-7215-445f-8af0-bcee39296c08"]},"ok":true}
+injected after-marker [ true, true ] {
+  xp: 0,
+  ids: undefined,
+  checked: [ '4d517149-f722-4dfb-a07c-c89c1968a2f4' ],
+  awards: []
+}
+replay source resolved
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ '4d517149-f722-4dfb-a07c-c89c1968a2f4' ],
+  checked: [ '4d517149-f722-4dfb-a07c-c89c1968a2f4' ],
+  awards: [ 'award:attempt:4d517149-f722-4dfb-a07c-c89c1968a2f4' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"after-marker","engine":"chromium","result":[0,1],"before":{"xp":0,"checked":["4d517149-f722-4dfb-a07c-c89c1968a2f4"],"awards":[]},"after":{"xp":4,"ids":["4d517149-f722-4dfb-a07c-c89c1968a2f4"],"checked":["4d517149-f722-4dfb-a07c-c89c1968a2f4"],"awards":["award:attempt:4d517149-f722-4dfb-a07c-c89c1968a2f4"]},"ok":true}
+EXIT 0
