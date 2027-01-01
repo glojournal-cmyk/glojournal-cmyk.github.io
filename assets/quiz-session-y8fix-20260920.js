@@ -1,3 +1,4 @@
+import {markStructured} from './structured-response.js'
 
 import {markPending as markVocab,interrupted as interruptedVocab,clearMarker as clearVocab,warning as pendingWarning,blocked as pendingBlocked} from './recovery-choice-guard-20261231.js?runtime=a168202701010001';
 import {publishProgress} from './recovery-core.js?runtime=a168202701010001';
@@ -283,6 +284,7 @@ function scienceConclusionEquivalent(accepted, given){
 
 // Reviewed responses keep symbols, dimensions, direction and chemical element case significant.
 function B(e,t,n,r){
+ if(e._registerDaily&&e._structured)return markStructured(e,t)
  if(e._registerDaily&&e.topicId==='bank-chemistry-chemistry-school-mock-20261114'&&e.format==='typed_short'){
   const norm=x=>String(x).trim().replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-8320)).replace(/→|=>/g,'->').replace(/\s+/g,'')
   const ok=e.answer.accepted.some(k=>norm(k)===norm(t))

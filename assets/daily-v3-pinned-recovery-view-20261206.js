@@ -1,3 +1,4 @@
+import {structuredAnswer} from './structured-response.js'
 import {consumeSubmittedTouch} from './recovery-choice-guard-20261231.js?runtime=a168202701010001';
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
 import {usePeerMark,guardSlot,pinnedPrefix,dailyPrefix,warning,blocked} from './recovery-choice-guard-20261231.js?runtime=a168202701010001';
@@ -224,7 +225,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
 export function recoveryResponse({jsx,q,answer,setAnswer,controlsDisabled,busy,activate,submit,typed,slot}){
  const {jsx:h,jsxs:hs}=jsx;
  const rule=q.answer?.reviewRule;
- return q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled:controlsDisabled,className:'block w-full rounded-lg border p-3 text-left',...activate(()=>submit(option)),onClick:()=>submit(option),children:option},slot+'|'+option))}):
+ return q._structured?structuredAnswer({jsx,q,submit,disabled:controlsDisabled}):q.format==='mc_single'?hs('div',{className:'space-y-2',children:(q.options||[]).map(option=>h('button',{type:'button',disabled:controlsDisabled,className:'block w-full rounded-lg border p-3 text-left',...activate(()=>submit(option)),onClick:()=>submit(option),children:option},slot+'|'+option))}):
    hs('form',{onSubmit:event=>{event.preventDefault();typed(event.currentTarget)},children:[
     ...(q.physicsFields?physicsAnswerFields({jsx,q,disabled:controlsDisabled}):[h('label',{htmlFor:'v3-recovery-answer',children:rule?'Your answer ('+rule.total+(rule.total===1?' mark)':' marks)'):'Your answer'}),
     h('textarea',{id:'v3-recovery-answer',rows:rule?(q.format==='extended_response'?10:4):undefined,value:answer,onInput:event=>setAnswer(event.currentTarget.value),disabled:controlsDisabled,className:'w-full rounded-lg border p-3',onChange:event=>setAnswer(event.target.value)})]),
