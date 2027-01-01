@@ -80,8 +80,13 @@ async function exact(id,ctx,proposed,local){
   const stored=await transaction(proposed&&!local?'readwrite':'readonly',t=>guard(t,ctx.generation,(f,c,read,done)=>{
    read(f.get(id),row=>{
     if(!proposed||local||row!==undefined){done(row);return}
-    if(saved){done(undefined);return}
-    const inserted={...proposed,id}
+    // Never authorize insertion from a local read taken before IDB queued.
+    // Synchronous exact-key reads only. No Storage writes or waits in this callback.
+    check(!ctx.signal?.aborted,'retired')
+    if(!navigator.locks?.request)check(!raw(busy),'local peer busy')
+    const other=raw(stem+id)
+    if(other!==null){check(JSON.parse(other)?.attemptId===id,'local mismatch');done(undefined);return}
+    const inserted={...(saved||proposed),id}
     f.add(inserted);done(inserted)
    })
   }))
@@ -89,6 +94,7 @@ async function exact(id,ctx,proposed,local){
   const canonical=winner(id,stored)
   if(!local||!proposed||stored||raw(stem+id)!==null)return canonical
   check(raw(busy)===claim&&ctx.allowed(canonical||proposed),'scope')
+  check(raw(force)===null,'IDB peer busy')
   write(stem+id,json(canonical||proposed))
   both()
   return winner(id)
@@ -98,11 +104,24 @@ export const readFirst=(id,ctx)=>exact(id,ctx)
 export function persistFirst(input,ctx){
  const proposal=one(structuredClone(input)),id=proposal.attemptId
  check(ctx.allowed(proposal),'scope')
- if(!navigator.locks?.request)return exact(id,ctx,proposal,false)
- return lock(mutex,'shared',()=>lock(stem+id,'exclusive',async()=>{
-  if(ctx.local)try{return await exact(id,ctx,proposal,true)}catch(e){if(e.name!=='QuotaExceededError')throw e}
-  return exact(id,ctx,proposal,false)
- }))
+ return ownAttempt(id,()=>insertOriginal(id,ctx,proposal))
+}
+function ownAttempt(id,run){
+ if(!navigator.locks?.request)return run()
+ return lock(mutex,'shared',()=>lock(stem+id,'exclusive',run))
+}
+async function insertOriginal(id,ctx,proposal){
+ // A verified local winner only needs reconciliation, not another queued
+ // writer. It still must agree with IDB and the prior generation.
+ if(raw(stem+id)!==null){
+  const prior=await exact(id,ctx)
+  check(prior&&ctx.allowed(prior),'local winner unavailable')
+  return prior
+ }
+ if(ctx.local&&navigator.locks?.request)try{
+  return await exact(id,ctx,proposal,true)
+ }catch(e){if(e.name!=='QuotaExceededError')throw e}
+ return exact(id,ctx,proposal,false)
 }
 // Synthetic preview only: never provision an existing or production partition.
 const schemaKey='sg-v2-active'
@@ -118,18 +137,29 @@ export async function verifyActive(){
  await transaction('readonly',t=>guard(t,generation,()=>{}))
  return generation
 }
-const lifecycle=new AbortController()
-if(typeof window!=='undefined')window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true})
+// A BFCache restore reuses the module instance. Retire only the old work;
+// no promise originating before pagehide may adopt the replacement signal.
+let lifecycle=new AbortController()
+if(typeof window!=='undefined'){
+ window.addEventListener('pagehide',()=>lifecycle.abort())
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted&&lifecycle.signal.aborted)lifecycle=new AbortController()
+ })
+}
 export async function protect(entry,local){
- const proposal=one(structuredClone(entry));await ensure();const generation=admitted()
- const ctx={generation,local,signal:lifecycle.signal,allowed:r=>!lifecycle.signal.aborted&&admitted()===generation&&r.attemptId===proposal.attemptId}
+ const signal=lifecycle.signal;check(!signal.aborted,'retired')
+ const proposal=one(structuredClone(entry));await ensure();check(!signal.aborted,'retired');const generation=admitted()
+ const ctx={generation,local,signal,allowed:r=>!signal.aborted&&admitted()===generation&&r.attemptId===proposal.attemptId}
+ // Keep ownership until the original envelope is verified or definitively
+ // refused. Releasing between abort and reread admits a competing replacement.
+ return ownAttempt(proposal.attemptId,async()=>{
  let failure
  for(const delay of [0,100,400]){
   if(delay)await new Promise(r=>setTimeout(r,delay))
   check(ctx.allowed(proposal),'retired')
   try{
-   if(delay){const known=await readFirst(proposal.attemptId,ctx);if(known)return known}
-   const value=await persistFirst(proposal,ctx)
+   if(delay){const known=await readFirst(proposal.attemptId,ctx);if(known){check(ctx.allowed(known),'retired');return known}}
+   const value=await insertOriginal(proposal.attemptId,ctx,proposal)
    check(ctx.allowed(value),'retired')
    return value
   }catch(e){
@@ -139,6 +169,7 @@ export async function protect(entry,local){
   }
  }
  throw failure
+ })
 }
 export function readLocalActivities(prefixes=null){
  const out=[]

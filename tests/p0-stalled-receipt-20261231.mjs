@@ -30,27 +30,43 @@ for(const engine of [chromium,webkit]){
  assert.deepEqual(generic,[true,true,false,false,true,1,true])
  const result=await p.evaluate(async rt=>{
 const j=await import('/assets/durable-study-evidence-20261018.js?runtime='+rt)
-await (await import('/assets/first-answer-store-v2.js')).ensure();let workers=0,txs=0
+await (await import('/assets/first-answer-store-v2.js')).ensure();let workers=0,txs=0,reads=0
 window.Worker=class{postMessage(){workers++}terminate(){}}
 const orig=IDBDatabase.prototype.transaction
-IDBDatabase.prototype.transaction=function(...args){if(this.name==='lux-scholar-answer-evidence-v1'&&args[1]==='readwrite'){txs++;return {objectStore:()=>({get:()=>({addEventListener(){}})}),abort(){}}}return orig.apply(this,args)}
+IDBDatabase.prototype.transaction=function(...args){if(this.name==='lux-scholar-answer-evidence-v1'&&args[1]==='readonly'&&args[0].includes('first-answers'))reads++;if(this.name==='lux-scholar-answer-evidence-v1'&&args[1]==='readwrite'){txs++;return {objectStore:()=>({get:()=>({addEventListener(){}})}),abort(){}}}return orig.apply(this,args)}
 const a={attemptId:'maths-recovery:2026-12-31:qID',questionId:'qID',day:'2027-01-01',at:'2027-01-01T12:00:00.000Z',bankVersion:'test',recoveryFor:'2026-12-31',dailyTaskId:'maths-daily',year:9,subject:'maths',selectedOptionId:'B',correct:false,repair:false,formal:true,hintUsed:false,assisted:false,scaffolded:false}
 const t=performance.now(),s=async()=>j.saveFirstMathsRecoveryAnswer({...a,selectedOptionId:'A',correct:true}).then(x=>x.selectedOptionId,e=>e.message)
 const r=j.saveFirstMathsRecoveryAnswer(a);await new Promise(r=>setTimeout(r,300));let during=await s(),first=(await r).selectedOptionId
-return {ms:performance.now()-t,during,first,retry:await s(),workers,txs}
+const retry=await s(),directWrites=txs,directReads=reads
+// Verify both protocols. Local-first must not queue writes; explicitly drive
+// the IDB-first path through the original three stalled transactions too.
+const api=await import('/assets/first-answer-store-v2.js')
+const q={...a,id:a.attemptId.replace('qID','held'),questionId:'held',attemptId:a.attemptId.replace('qID','held')}
+const held=api.protect(q,false)
+await new Promise(r=>setTimeout(r,300))
+const again=()=>api.protect({...q,correct:true,selectedOptionId:'A'},false)
+const proof=await Promise.all([held,again(),again()])
+const firstWrites=txs
+// Two other IDs independently exercise the stalled-write fallback.
+const extra=await Promise.all(['held2','held3'].map(slot=>api.protect({...q,id:q.id.replace(/held$/,slot),attemptId:q.id.replace(/held$/,slot),questionId:slot},false)))
+proof.push(...extra)
+return {ms:performance.now()-t,during,first,retry,workers,txs,firstWrites,directReads,directWrites,proof:proof.map(x=>[x.selectedOptionId,x.correct])}
 },'a166202612310001')
  console.log(engine.name(),result)
  assert.equal(result.during,"B","competing call must return the locked B, never a replacement")
  assert.equal(result.first,'B')
  assert.equal(result.retry,'B')
- assert.equal(result.txs,3,"one stalled write and two readwrite identity checks on the local winner")
+ assert.equal(result.directWrites,0)
+ assert.equal(result.directReads,3)
+ assert.equal(result.firstWrites,1);assert.deepEqual(result.proof,Array.from({length:5},()=>['B',false]))
+ assert.equal(result.txs,3,"three independent stalled writes; replay uses verified readonly arbitration")
  assert.equal(result.workers,0)
  await p.reload()
  const durable=await p.evaluate(async()=>{
   const journal=await import('/assets/durable-study-evidence-20261018.js?runtime=a166202612310001')
   return (await journal.readProtectedFirstAnswers()).map(x=>[x.attemptId,x.selectedOptionId,x.correct])
  })
- assert.deepEqual(durable,[['maths-recovery:2026-12-31:qID','B',false]])
+ assert.deepEqual(durable.sort(),[['maths-recovery:2026-12-31:held','B',false],['maths-recovery:2026-12-31:held2','B',false],['maths-recovery:2026-12-31:held3','B',false],['maths-recovery:2026-12-31:qID','B',false]])
  }finally{await b.close()}
 }
 // A failed checked sitting must not become a fresh, creditable answer on reload.

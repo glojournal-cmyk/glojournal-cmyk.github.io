@@ -263,11 +263,17 @@ function start(){
        if(refresh!==refreshVersion)return;
        const saved=(await all()).filter(verifiedRow);
        if(refresh!==refreshVersion)return;
+       const refreshView=()=>{
+       if(refresh!==refreshVersion)return;
        const archive=Object.fromEntries(saved.map(r=>[r.date,r]));
        const current=store.getState();
        const merged=mergeVerifiedVaultHistory(archive,current);
        if(JSON.stringify(current.dailyLog||{})!==JSON.stringify(merged))publishProgress(store,current,{dailyLog:merged});
        reconcileCurrentDay(store,merged);
+       };
+       const lock=window.__luxPrimaryProgressCodec?.withProjectionLock;
+       if(lock&&navigator.locks?.request)await lock(refreshView);
+       else refreshView();
      }).catch(e=>console.warn('Daily progress reconciliation unavailable',e?.name||e))},450);
    });
  });

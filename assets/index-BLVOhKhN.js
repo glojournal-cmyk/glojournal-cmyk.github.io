@@ -3599,9 +3599,18 @@ let normalizePendingTimer=null;
 function scheduleNormalizeState() {
  if (!allowNormalize || normalizing || sealingDay || normalizePendingTimer !== null) return;
  normalizePendingTimer=setTimeout(() => {
-   normalizePendingTimer=null;
-   normalizeState();
-   retryPendingMasteryMp();
+   const refresh=()=>{
+    normalizePendingTimer=null;
+    normalizeState();
+    retryPendingMasteryMp();
+   };
+   const lock=window.__luxPrimaryProgressCodec?.withProjectionLock;
+   if(!lock||!navigator.locks?.request)return refresh();
+   // Never queue a snapshot. Recompute from the store after publisher readback.
+   void lock(refresh).catch(error=>{
+    normalizePendingTimer=null;
+    console.warn("Progress refresh unavailable",error);
+   });
  },180);
 }
 store.subscribe((next,previous) => {

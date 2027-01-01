@@ -169,7 +169,13 @@
      const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},deadline);
      try{
        const request=indexedDB.open('lux-checked-sittings-v1',2);
-       request.onupgradeneeded=()=>{request.result.createObjectStore('positions');request.result.createObjectStore('answers')};
+       request.onupgradeneeded=event=>{
+         // Migration is owned by the receiver; never recreate a lost active DB.
+         if(done||event.oldVersion!==0||localStorage.getItem('sg-v2-active')!==null){
+           request.transaction.abort();return;
+         }
+         request.result.createObjectStore('positions');request.result.createObjectStore('answers')
+       };
        request.onerror=request.onblocked=()=>finish(Error('Checkpoint unavailable'));
        request.onsuccess=()=>{
          db=request.result;if(done){db.close();return}
