@@ -1,0 +1,19 @@
+# Garden Study: legacy answer verification and interrupted connection checks
+
+Isolated release candidate: 575016a3b65d1a4f98485c4548da27749f624a64. Live predecessor: 40ffc88e6f28b99de77321e2a3133883720c491a. No live activation data or client history used. Physical acceptance outstanding.
+
+## Findings
+- Submission still in progress and saving a post-feedback position are separate paths. A visible mark is not a durable receipt. The earlier saved-cursor probe alone was insufficient.
+- Fault control with 3,800 generated records: suppress a committed award's completion event and readonly completion on the same affected database connection. At 64e0180, Chromium and WebKit both showed unverified progress and no Next; reopening showed one formal attempt, one progress increment and revision 1 for a correct synthetic answer. This is a sufficient trigger, not a physical crash diagnosis.
+- The checked answer and position are confirmed against matching receipts using separate transactions. The publisher uses a separate short-lived read handle if notified late; its open cannot create or upgrade a missing database. Only exact generation, activation, maintenance state, publisher head and award match permit continuation. No write is replayed for proof and the original deadline is unchanged.
+- The archive swap was attempted while the importing receiver held the exclusive restore mutex, which prevented a shared claim. The receiver now validates restore and releases the mutex before compaction. Concurrent settings writes are retained using the latest consistent pair under locks only when the history, publication revision and reward totals still match. Tests changed a synthetic setting during an archive write and verified its persistence.
+- An immediate synthetic direct navigation from Home was interrupted intermittently on simulated WebKit. That observation is not attributed to a submit-driven reload. The old fixture could display a different Home tile than the requested practice URL. The new test seeds the synthetic assignment before issue, taps the real matching tile, checks it is not a pinned route, resumes a choice and a typed spelling item, verifies unique attempts and reopens. No assertion accepts a cancelled navigation as success.
+
+## Tests
+- [Daily Critical](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53209380333): both receivers retained 20,001 synthetic attempts, including 19,001 physical archive rows after restore. Invalid replacement of first-answer history remained rejected.
+- [Isolated Capacity](https://github.com/glojournal-cmyk/glojournal-cmyk.github.io/actions/runs/53209380434): positive and negative controls for missing acknowledgements, affected connection, denied proof, checked-position faults, denied advance, reopening, vocabulary, and timed Recovery. See individual job evidence.
+- Local packaged Chromium and simulated WebKit: tap → resume → next question on both connection and completion-only faults. Prior identical application assets also passed a third-day pinned Recovery test for 10 Due and 30 each French/Latin, without current-day progress leakage.
+- Packaging: 1933 manifest entries. Candidate manifest 38356ae7ff8833420a604c445be088cf3e69394d32c031e499ee7a1b4dec1fcd. Same-reader pause build ea29ac71c2cd7379c2b9461e48c455b9cbcd835a74b5b0cd16b30700961e18b7. No storage, restore or marking asset differs between the regular and pause packages. The only non-HTML differences within the application manifest are the two issuance modules.
+
+## Decision
+Eligible only for authorised same-origin physical acceptance after CI. Do not re-import, clear storage, or replace existing historical records. No assurance of physical-device success until normal iPad submission, feedback, advancement and reopening have been observed. Exact cause of a physical document restart is not established.
