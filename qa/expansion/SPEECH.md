@@ -1,0 +1,2 @@
+Original study phrases rendered locally as synthetic French (France), mono MP3 32 kbit/s. No learner records or browser voice service. Piper 1.9.3, fr_FR-siwis-medium, length scale 1.09; encoded via LAME. The model is not distributed here.
+Voice credit: SIWIS French Speech Synthesis Database, University of Edinburgh, https://datashare.is.ed.ac.uk/handle/10283/2353 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). See https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD for training provenance.
