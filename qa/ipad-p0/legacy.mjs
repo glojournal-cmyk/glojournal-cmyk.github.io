@@ -19,6 +19,7 @@ async function one(s,mode){
  const id=mode==='due'?'due-review':mode==='weak'?'weakness-review':mode==='mastery'?'y8-mastery-a':'y8-standard-a'
  const taskMode=free?mode.slice(5).replace(/9$/,''):locked&&!feedback?mode:'standard'
  const href='/study/'+s+'/practise?'+(locked&&!feedback?'daily=1&locked=1&task='+id+'&':'')+'year='+topic.year+'&mode='+taskMode+'&topic='+topic.topicId
+ const pinned=[...new Set([...items,...topic.questions.filter(q=>q.status==='enabled')].map(q=>q.id))].slice(0,10)
  const ctx=await b.newContext({timezoneId:'Europe/London',hasTouch:true,viewport:{width:1180,height:820},serviceWorkers:'block'})
  await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort())
  await ctx.routeWebSocket('**/*',x=>x.close())
@@ -26,10 +27,10 @@ async function one(s,mode){
  p.on('pageerror',e=>errors.push(e.message.slice(0,118)))
  p.setDefaultTimeout(25000)
  await p.clock.setFixedTime(new Date('2027-01-01T20:00:00Z'))
- await p.addInitScript(v=>{window.caseData=v;window.legs=[]},{items,id,href,s,topic:topic.topicId,year:topic.year,locked:locked&&!feedback})
+ await p.addInitScript(v=>{window.caseData=v;window.legs=[]},{items,id,href,s,pinned,topic:topic.topicId,year:topic.year,locked:locked&&!feedback})
  await p.route('**/assets/daily-tasks-v3-20261122.js*',async r=>{
   const src=fs.readFileSync(root+new URL(r.request().url()).pathname,'utf8')
-  await r.fulfill({contentType:'text/javascript',body:src.replace('if(!newIssue)return plan;',`if(!newIssue&&window.caseData.locked){let f=window.caseData;return plan.map(c=>c.id===f.id?{id:f.id,title:'Trial',dailyV3:true,planDate:day,target:10,assignedSubject:f.s,assignedYear:f.year,assignedTopic:f.topic,href:f.href,xp:15,progress:0,done:false,supplyBlocked:false}:c)}if(!newIssue)return plan;`)})
+  await r.fulfill({contentType:'text/javascript',body:src.replace('if(!newIssue)return plan;',`if(!newIssue&&window.caseData.locked){let f=window.caseData;return plan.map(c=>c.id===f.id?{id:f.id,title:'Trial',dailyV3:true,planDate:day,target:10,...(f.year===9&&['due-review','weakness-review'].includes(f.id)?{approvedQuestionIds:f.pinned}:{}),assignedSubject:f.s,assignedYear:f.year,assignedTopic:f.topic,href:f.href,xp:15,progress:0,done:false,supplyBlocked:false}:c)}if(!newIssue)return plan;`)})
  })
  await p.route('**/assets/quiz-session-y8fix-20260920.js*',async r=>{
   const src=fs.readFileSync((process.env.CANDIDATE?'.':root)+new URL(r.request().url()).pathname,'utf8')

@@ -76,6 +76,7 @@ jobs:
         run: |
           node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 finish
           node qa/ipad-p0/legacy.mjs ${{ matrix.browser }} '["biology","chemistry","physics"]' feedback
+          node qa/ipad-p0/auxiliary.mjs ${{ matrix.browser }}
       - run: LOST=1 node qa/ipad-p0/lost.mjs ${{ matrix.browser }} full 3565
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault
