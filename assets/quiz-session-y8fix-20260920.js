@@ -1,3 +1,4 @@
+import {markClaim} from './claim-marking.js'
 import {markStructured} from './structured-response.js'
 
 import {markPending as markVocab,interrupted as interruptedVocab,clearMarker as clearVocab,warning as pendingWarning,blocked as pendingBlocked} from './recovery-choice-guard-20261231.js?runtime=a168202701010001';
@@ -284,6 +285,7 @@ function scienceConclusionEquivalent(accepted, given){
 
 // Reviewed responses keep symbols, dimensions, direction and chemical element case significant.
 function B(e,t,n,r){
+ if(e._registerDaily&&e._claim)return markClaim(e,t)
  if(e._registerDaily&&e._controlledFull){
   const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,;:!?]/g,' ').replace(/\s+/g,' ').trim()
   const input=norm(t)
