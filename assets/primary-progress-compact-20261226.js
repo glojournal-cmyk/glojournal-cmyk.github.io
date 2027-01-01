@@ -598,6 +598,7 @@ async function settlePublisher(head){
   requireEqual(intent&&intent.id===id&&intent.rev===rev&&intent.gen===gen&&
    intent.base===(head?.rev||0)&&intent.base+1===rev&&intent.award.id===id&&intent.award.rev===rev&&
    [KEY,SAFETY,PET].every((k,i)=>get(k)===intent.before[i]))
+  if(bytes.endsWith(" "))verifiedPut(inflightKey,JSON.stringify(pending))
   await ledger(id,intent,true)
   await settlePublisher(intent)
   return
@@ -647,6 +648,44 @@ async function readDecision(id){
   try{return await ledger(id)}catch(e){if(!transient(e)||delay===180)throw e}
  }
 }
+// Run under the existing restore + publisher locks. Never compact an
+// unsettled projection, a divergent safety image or an archived (H1) key.
+function admitPublisherImage(before,logical){
+ const [raw,copy,pet]=before
+ if(typeof raw!=='string'||raw.startsWith(PREFIX)||raw.length<512*1024)return
+ barrier(KEY)
+ requireEqual(!restoring&&!get(UNDO)&&!get(PROJECTION)&&get(inflightKey)===null)
+ requireEqual(raw===logical&&(copy===null||hydrate(copy)===logical))
+ const small=pack(logical)
+ requireEqual(unpack(small)===logical)
+ // A compact character may need twice the space of an ASCII character.
+ if(2*small.length>=raw.length)return
+ requireEqual(main()===raw&&safety()===copy&&get(PET)===pet)
+ // Each write replaces only a representation of the SAME logical image.
+ // A crash between writes leaves a decodable primary; never remove a key
+ // to make space. Refuse the award if either readback fails.
+ verifiedPut(KEY,small)
+ barrier(SAFETY)
+ requireEqual(main()===small&&safety()===copy)
+ verifiedPut(SAFETY,small)
+ requireEqual(main()===small&&safety()===small&&hydrate(main())===logical)
+ before[0]=small;before[1]=small
+ cachedEncoded=small;cachedRaw=logical
+}
+function writePublisherIntent(key,intent){
+ const bytes=JSON.stringify({key,intent})
+ const keys=[KEY,SAFETY,PET]
+ let growth=0
+ for(const [i,k] of keys.entries()){
+  const a=intent.after[i],b=intent.before[i]
+  if(a===b||a===null)continue
+  growth+=Math.max(0,a.length-(b?.length||0))+(b===null?k.length:0)
+ }
+ // JSON whitespace keeps the existing recovery format usable after a stop.
+ // Require space for the marker plus projected growth before ledger prepare.
+ if(growth)verifiedPut(inflightKey,bytes+' '.repeat(growth*2))
+ verifiedPut(inflightKey,bytes)
+}
 async function publishAward(id,identity,store,compute){
  requireEqual(typeof id==='string'&&id.length>0&&!!identity)
  const signature=JSON.stringify(identity)
@@ -670,6 +709,7 @@ async function publishAward(id,identity,store,compute){
    requireEqual(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length)
    await verifyFinishBatch(ids,base)
   }
+  admitPublisherImage(before,logical)
   const slot={primary:null,wallet:null,afterCommit:[]}
   let value
   requireEqual(!pendingBatch&&!projectionFailed)
@@ -695,7 +735,7 @@ async function publishAward(id,identity,store,compute){
   const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
   const key=[id,gen,rev]
   // The first durable marker must itself survive a stop before IDB prepare.
-  verifiedPut(inflightKey,JSON.stringify({key,intent}))
+  writePublisherIntent(key,intent)
   try{
    await ledger(id,intent,true)
    await settlePublisher(intent)
