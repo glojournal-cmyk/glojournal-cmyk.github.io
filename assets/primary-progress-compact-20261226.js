@@ -22,7 +22,7 @@
      const save=()=>{
        if(disabled)return;
        // Never compete with a live atomic marker or a restore for remaining quota.
-       try{if(root.localStorage.getItem('sg-v2-publishing')!==null||root.localStorage.getItem('lux-restore-undo-v1')!==null)return}catch{return}
+       try{if(!root.localStorage.getItem('sg-v2-active')||root.localStorage.getItem('sg-v2-frozen')!==null||root.localStorage.getItem('sg-v2-publishing')!==null||root.localStorage.getItem('lux-restore-undo-v1')!==null)return}catch{return}
        try{const data=JSON.stringify({previous,current:info});if(data.length<=2500)root.localStorage.setItem(key,data)}
        catch{disabled=true}
      };
