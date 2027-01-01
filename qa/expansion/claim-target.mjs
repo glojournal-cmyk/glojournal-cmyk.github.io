@@ -56,6 +56,25 @@ for(let j=0;j<60&&missing.size;j++){
   if(missing.delete(k)){fixtures[k]=[day,t.id];state.seenTotal[k]=16}
  }
 }
+// Independent snapshots. Isolate competing variants for any residual ID.
+for(const id of [...missing]){
+ const [,sub,y,tp,c]=(await get(root,'assets/claim-index.js')).claims.find(row=>row[0]===id)
+ const {expandedScope}=await get(root,'assets/selection.js')
+ const {version}=await get(root,'assets/policy.js')
+ const {subjectDailyEntry}=await get(root,'assets/daily-subject-scope-20261230.js')
+ const entry=expandedScope(subjectDailyEntry(sub,y,'standard'),'standard',version)
+ state.seenTotal={}
+ for(const g of entry.concepts)for(const k of g.ids)state.seenTotal[k]=k===id?0:g.conceptId===c?1:20
+ for(let j=0;j<45&&missing.has(id);j++){
+  const day=state.today=dayAt(j)
+  state.reviews={[id]:{wrong:true,due:day}}
+  const plan=buildDailyV3(state,buildYear8DailyV2(state,getCatalog,{},r),undefined,opts)
+  assert.equal(plan.length,11)
+  for(const t of plan)for(const p of t.mixedDailySections||[])if(p.slots.some(z=>z.questionId===id)){
+    fixtures[id]=[day,t.id,'isolated'];missing.delete(id)
+  }
+ }
+}
 console.log('additional synthetic draws',Object.keys(fixtures).length,[...missing])
 fs.writeFileSync('review-draws.json',JSON.stringify(fixtures))
 }

@@ -86,9 +86,9 @@ try{
         const rec=await recover({store:{getState:()=>live,setState:p=>{live={...live,...p}}},storage,date,today,taskId,subject,search,questions,questionId:q.id,slotId:q.slotId,answer:v,now,markQuestion:mark,saveFirstAnswer:async a=>a,mergeEvidence:(a,b)=>a.concat(b)})
         check(rec.saved&&rec.correct===(i<2),q.id+' recovery '+i+' '+rec.reason)
         passed[q.id].push([d.entry.correct,rec.correct])
-        
+
        }
-       
+
        const receipt=await save(r),again=await save({...r,correct:false})
        check(receipt.correct&&again.correct&&receipt.attemptId===again.attemptId,q.id+' replay')
        done.push(q.id)
