@@ -29,6 +29,8 @@ jobs:
           status=0
           for engine in chromium webkit; do node qa/p0-release/capacity.mjs $engine || status=1; done
           for engine in chromium webkit; do
+            node qa/p0-release/interrupt.mjs $engine || status=1
+            node qa/p0-release/maintenance.mjs $engine || status=1
             node qa/p0-release/signal.mjs $engine || status=1
             for sub in french latin; do node qa/p0-release/large.mjs $engine 3565 1 $sub trial || status=1; done
           done

@@ -581,6 +581,7 @@ function exclusive(run){
    navigator.locks.request(publisherLock,{signal:AbortSignal.timeout(6000)},run))
 }
 async function settlePublisher(head){
+ clearOwnProbe()
  if(!head||head.done){
   const bytes=get(inflightKey)
   if(bytes===null)return
@@ -672,6 +673,25 @@ function admitPublisherImage(before,logical){
  before[0]=small;before[1]=small
  cachedEncoded=small;cachedRaw=logical
 }
+// A full partition must fail before compute() can project XP into memory.
+// Probe with inert padding only. Under the publisher lock no other publisher
+// can own this key. Never reserve by evicting a participant or a receipt.
+const capacityProbe='sg-v2-capacity-probe:1'
+function clearOwnProbe(){
+ const value=get(capacityProbe)
+ if(value===null)return
+ requireEqual(/^ +$/.test(value))
+ verifiedPut(capacityProbe,null)
+}
+function preflightPublisher(before){
+ clearOwnProbe()
+ const n=before.reduce((total,raw)=>total+(raw?.length||0),0)
+ try{
+  verifiedPut(capacityProbe,' '.repeat(n*2+4096))
+ }finally{clearOwnProbe()}
+ barrier(KEY)
+ requireEqual([KEY,SAFETY,PET].every((k,i)=>get(k)===before[i])&&get(inflightKey)===null)
+}
 function writePublisherIntent(key,intent){
  const bytes=JSON.stringify({key,intent})
  const keys=[KEY,SAFETY,PET]
@@ -710,6 +730,7 @@ async function publishAward(id,identity,store,compute){
    await verifyFinishBatch(ids,base)
   }
   admitPublisherImage(before,logical)
+  preflightPublisher(before)
   const slot={primary:null,wallet:null,afterCommit:[]}
   let value
   requireEqual(!pendingBatch&&!projectionFailed)
