@@ -1,8 +1,8 @@
-name: Isolated startup checks
+name: Isolated Due Review restart
 on:
   push:
     branches: ['qa/garden-study-live-verification-cc83b38']
-    paths: ['qa/boot-read/isolated.mjs','.github/workflows/isolated-boot-read.yml']
+    paths: ['qa/boot-read/due.mjs','.github/workflows/isolated-boot-read.yml']
 permissions:
   contents: read
 jobs:
@@ -21,10 +21,10 @@ jobs:
           node-version: '24'
       - run: |
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/probe" playwright@1.56.1
-          cp qa/boot-read/isolated.mjs "$RUNNER_TEMP/probe/"
+          cp qa/boot-read/due.mjs "$RUNNER_TEMP/probe/"
           "$RUNNER_TEMP/probe/node_modules/.bin/playwright" install --with-deps webkit chromium
       - name: Synthetic history and startup checks
         run: |
           export PACKAGE="$PWD"
-          node "$RUNNER_TEMP/probe/isolated.mjs" webkit
-          node "$RUNNER_TEMP/probe/isolated.mjs" chromium
+          node "$RUNNER_TEMP/probe/due.mjs" webkit
+          node "$RUNNER_TEMP/probe/due.mjs" chromium
