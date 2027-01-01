@@ -233,10 +233,22 @@ try {
   await page.evaluate(point=>{
    const put=IDBObjectStore.prototype.put
    const muted=new WeakSet()
+   const get=IDBObjectStore.prototype.get
+   window.missingAckCount=0
+   IDBObjectStore.prototype.get=function(key){
+    if(point==='deny'&&window.proofKey&&key===window.proofKey&&this.transaction.mode==='readonly'){
+     window.denied=true
+     throw new DOMException('Synthetic proof unavailable','InvalidStateError')
+    }
+    if(point==='read'&&window.waitForHead&&key===window.proofKey&&this.transaction.mode==='readonly'){
+     window.waitForHead=false;muted.add(this.transaction)
+    }
+    return get.apply(this,arguments)
+   }
    const originalTx=IDBDatabase.prototype.transaction
    IDBDatabase.prototype.transaction=function(...args){
      const tx=originalTx.apply(this,args)
-     if(tx.mode==='readwrite'&&tx.objectStoreNames.contains('control'))tx.addEventListener('complete',e=>{if(muted.has(tx))e.stopImmediatePropagation()})
+     if(tx.objectStoreNames.contains('control'))tx.addEventListener('complete',e=>{if(muted.has(tx)){window.missingAckCount++;e.stopImmediatePropagation()}})
      return tx
    }
    window.faults=0
@@ -245,32 +257,15 @@ try {
     if(key==='publisher-head:1'&&value&&window.faults===0&&
        (point==='decision'&&!value.done||['finish','deny'].includes(point)&&value.done||point==='abort'&&!value.done||point==='read'&&value.done)){
       window.faults++
+      window.proofKey='award:'+value.id
       if(point==='abort'){this.transaction.abort();return req}
       if(point==='read'){
-        const transaction=IDBDatabase.prototype.transaction
-        this.transaction.addEventListener('complete',()=>{
-         IDBDatabase.prototype.transaction=function(...args){
-           const tx=transaction.apply(this,args)
-           if(tx.mode==='readonly'&&tx.objectStoreNames.contains('control')){
-             IDBDatabase.prototype.transaction=transaction
-             tx.addEventListener('complete',e=>e.stopImmediatePropagation())
-           }
-           return tx
-         }
-        })
+        // Install before the writer resolves. WebKit can run promise
+        // continuations between listeners on the same complete event.
+        window.waitForHead=true
       }else{
         muted.add(this.transaction)
-        if(point==='deny'){
-          const txn=IDBDatabase.prototype.transaction
-          IDBDatabase.prototype.transaction=function(...args){
-            if(args[0]==='control'&&args[1]==='readonly'){
-             IDBDatabase.prototype.transaction=txn
-             window.denied=true
-             throw new DOMException('Synthetic proof unavailable','InvalidStateError')
-            }
-            return txn.apply(this,args)
-          }
-        }
+
       }
     }
     return req
@@ -279,6 +274,7 @@ try {
   const start=performance.now();await button.tap()
   await next(page).or(page.getByText(/Save not verified/).first()).first().waitFor({timeout:15000}).catch(()=>{})
   assert.equal(await page.evaluate(()=>window.faults),1)
+  if(point!=='abort')assert.equal(await page.evaluate(()=>window.missingAckCount),1,'fault must suppress exactly one completion')
   const accessible=await next(page).isVisible()
   console.log(JSON.stringify({engine,subject,point,target,ms:Math.round(performance.now()-start),next:await next(page).isVisible(),details:await page.evaluate(()=>{
    const {names,current}=window.__sgPulse.read()
