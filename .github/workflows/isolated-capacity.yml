@@ -72,6 +72,10 @@ jobs:
           for point in decision finish read deny; do
             MUST_PASS=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 french 0 "$point"
           done
+      - name: Legacy interaction checks on synthetic records only
+        run: |
+          node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 finish
+          node qa/ipad-p0/legacy.mjs ${{ matrix.browser }} '["biology","chemistry","physics"]' feedback
       - run: LOST=1 node qa/ipad-p0/lost.mjs ${{ matrix.browser }} full 3565
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault
