@@ -305,6 +305,10 @@
     const ids=rows.map(row=>row.attemptId);
     const db=await open(true);
     try{
+      const previous=await transact("readonly",true,(store,orders,done)=>{
+        const request=store.getAllKeys();
+        request.onsuccess=()=>done(new Set(request.result));
+      },db);
       // Rows are immutable. Release the write transaction between chunks
       // so a large history cannot monopolise the WebKit archive store.
       // A stopped chunk sequence has no manifest or primary reference.
@@ -313,13 +317,18 @@
         const chunk=rows.slice(start,start+chunkSize);
         await transact("readwrite",true,(store,orders,done,abort,settled)=>{
           for(const row of chunk){
+            // New rows use insert-only writes. A simultaneous insertion
+            // aborts this chunk without changing the current primary.
+            if(!previous.has(row.attemptId)){
+              store.add({id:row.attemptId,entry:row});
+              continue;
+            }
             const request=store.get(row.attemptId);
             request.onsuccess=()=>{
               if(settled())return;
               try{
                 const old=request.result;
-                if(old){if(!exact(old.entry,row))throw Error("Immutable archived answer conflict")}
-                else store.add({id:row.attemptId,entry:row});
+                if(!old||!exact(old.entry,row))throw Error("Immutable archived answer conflict");
               }catch(e){abort(e)}
             };
           }

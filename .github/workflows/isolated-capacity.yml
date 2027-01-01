@@ -67,3 +67,5 @@ jobs:
           python3 qa/p0-release/stage.py --continuity
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} full 3500
+      - run: node qa/continuity/archive.mjs ${{ matrix.browser }}
+      - run: node qa/continuity/navigation.mjs ${{ matrix.browser }}
