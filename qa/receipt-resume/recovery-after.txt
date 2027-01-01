@@ -1,0 +1,6 @@
+RECOVERY_ENTRY_PASS chromium french-vocab http://127.0.0.1:34255/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab&recover=2026-12-22&v3recovery=1
+recovery replay [ 0, 0, 30, 30, 30 ]
+RECOVERY_COMPLETION_PASS chromium french-vocab 30
+RECOVERY_ENTRY_PASS webkit french-vocab http://127.0.0.1:40403/study/french/practise?daily=1&locked=1&year=8&mode=y8vocab&task=french-vocab&recover=2026-12-22&v3recovery=1
+recovery replay [ 0, 0, 30, 30, 30 ]
+RECOVERY_COMPLETION_PASS webkit french-vocab 30

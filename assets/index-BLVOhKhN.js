@@ -3532,6 +3532,29 @@ if(typeof window!=='undefined'){
   if(store.getState().today!==todayKey())await globalThis.__luxAdmissionReplay.catch(()=>{})
  }else store.persist?.onFinishHydration?.(resume)
 }
+// Vocabulary receipts need the issued pool, unlike Maths. Only request it
+// for incomplete dated tasks with saved Recovery evidence, never on every render.
+async function replayVocabHistory(rows){
+ const pending=new Map()
+ for(const a of rows){
+  if(!a.recoveryFor||!['latin','french'].includes(a.subject)||a.dailyTaskId!==a.subject+'-vocab'||!a.formal||a.repair)continue
+  pending.set(a.recoveryFor+'|'+a.subject,a)
+ }
+ if(!pending.size)return
+ const {inWindow}=await import('./recovery-policy.js')
+ for(const {recoveryFor:date,subject,dailyTaskId:id} of pending.values()){
+  if(!inWindow(todayKey(),date))continue
+  const task=store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===id)
+  if(!task||task.done||task.supplyBlocked)continue
+  const [{loadV3VocabRecoveryPool},{reconcileV3VocabRecoveryHistory}]=await Promise.all([
+   import('./daily-v3-vocab-recovery-pool-20261206.js?runtime=a168202701010001'),
+   import('./daily-v3-vocab-recovery-ledger-20261206.js?runtime=a168202701010001')])
+  const pool=await loadV3VocabRecoveryPool(subject,date,{languageOnly:usesLanguageVocabulary(task)})
+  const current=store.getState()
+  const history=reconcileV3VocabRecoveryHistory({state:current,date,today:todayKey(),subject,pool,storage:localStorage})
+  if(history!==current.dailyLog)publishProgress(store,current,{dailyLog:history})
+ }
+}
 let evidenceReadBusy=false;
 async function restoreDurableMarkedAnswers(){
  if(evidenceReadBusy||store.persist?.hasHydrated?.()===false)return;
@@ -3588,6 +3611,7 @@ async function restoreDurableMarkedAnswers(){
      if(reconstructed)patch.dailyLog=dailyLog;
      publishProgress(store,store.getState(),patch);
    }
+   await replayVocabHistory(archived)
  }catch(error){console.warn("Evidence journal replay unavailable",error)}
  finally{evidenceReadBusy=false}
 }

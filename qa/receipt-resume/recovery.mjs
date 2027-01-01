@@ -55,7 +55,7 @@ for(const engine of [chromium,webkit].filter(b=>b.name()===(process.argv[2]||'ch
  await row.waitFor();
  if(['y8-standard-a','weakness-review','due-review'].includes(id)){
   const diagnostic=await p.evaluate(async ({day,next,id})=>{
-   const {planV3PracticeRecovery}=await import('/assets/daily-v3-practice-recovery-plan-20261206.js?runtime=a166202612310001');
+   const {planV3PracticeRecovery}=await import('/assets/daily-v3-practice-recovery-plan-20261206.js?runtime=a168202701010001');
    const state=window.__luxStore.getState();
    const plan=planV3PracticeRecovery({state,date:day,today:next,taskId:id,storage:localStorage});
    return {reason:plan.reason,eligible:plan.eligible,task:state.dailyLog[day].tasks.find(t=>t.id===id),today:state.daily.map(t=>({id:t.id,topic:t.assignedTopic,target:t.target,pins:t.approvedQuestionIds?.length,slots:t.approvedSlots?.length}))};
@@ -98,7 +98,7 @@ for(const engine of [chromium,webkit].filter(b=>b.name()===(process.argv[2]||'ch
   const plan=await p.evaluate(({day,subject})=>JSON.parse(localStorage.getItem('lux-v3-vocab-recovery-plans-v1'))[day+'|'+subject],{day,subject});
   assert.equal(plan.items.length,30);
   const bank=await p.evaluate(async ({subject,day})=>{
-   const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js?runtime=a166202612310001');
+   const {loadV3VocabRecoveryPool}=await import('/assets/daily-v3-vocab-recovery-pool-20261206.js?runtime=a168202701010001');
    const {usesLanguageVocabulary}=await import('/assets/daily-eligibility-20261230.js');const t=__luxStore.getState().dailyLog[day].tasks.find(t=>t.id===subject+'-vocab');return await loadV3VocabRecoveryPool(subject,day,{languageOnly:usesLanguageVocabulary(t)});
   },{subject,day});
   const answers=new Map(bank.map(row=>[row.questionId,row.question]));
@@ -117,10 +117,10 @@ for(const engine of [chromium,webkit].filter(b=>b.name()===(process.argv[2]||'ch
    else{await item.locator('textarea:visible,input:visible').first().fill(a);await p.getByRole('button',{name:'Check answer',exact:true}).tap()}
    if(i===29){
     await p.waitForFunction(()=>window.pendingRecovery,null,{timeout:9000})
-    const inspect=()=>p.evaluate(day=>{
-     const s=__luxStore.getState(),rows=s.formalAttemptLog.filter(a=>a.recoveryFor===day&&a.dailyTaskId==='french-vocab')
+    const inspect=()=>p.evaluate(({day,id})=>{
+     const s=__luxStore.getState(),rows=s.formalAttemptLog.filter(a=>a.recoveryFor===day&&a.dailyTaskId===id)
      return [s.xp,JSON.parse(localStorage.getItem('lux-pet-companion-v1')||'{}').masteryPoints||0,rows.length,new Set(rows.map(r=>r.attemptId)).size,rows.filter(r=>r.correct).length]
-    },day)
+    },{day,id})
     await home()
     const result=await inspect();console.log('recovery replay',result)
     assert.deepEqual(result,[0,0,30,30,30])
