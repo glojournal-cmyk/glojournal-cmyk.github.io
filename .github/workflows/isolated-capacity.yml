@@ -1,7 +1,7 @@
 name: Isolated capacity and delayed startup
 on:
   push:
-    branches: [qa/garden-p0-f592382-20270101, qa/garden-proof-ffa3584]
+    branches: [qa/garden-p0-f592382-20270101, qa/ipad-p0-14249c4]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          if [ "$GITHUB_REF_NAME" = qa/garden-proof-ffa3584 ]; then
+          if [ "$GITHUB_REF_NAME" = qa/ipad-p0-14249c4 ]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
@@ -42,7 +42,7 @@ jobs:
           node qa/p0-release/star.mjs || status=1
           exit $status
   vocabulary:
-    if: github.ref_name == 'qa/garden-proof-ffa3584'
+    if: github.ref_name == 'qa/ipad-p0-14249c4'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -67,6 +67,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
+      - run: LOST=1 node qa/ipad-p0/lost.mjs ${{ matrix.browser }} full 3565
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault
       - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} full 3500

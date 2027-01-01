@@ -5,22 +5,89 @@
 // The synchronous logical API always returns all original evidence.
 (function(root){
   "use strict";
+  // On-device diagnostics only. Never record content, route strings, identifiers or exception text.
+  if(root.__luxPrimaryProgressCodec)return;
+  const pulse=(()=>{
+    const noop=()=>{};
+    if(root.__luxPrimaryProgressCodec||!root.document||!root.addEventListener||!root.performance)return noop;
+    try{
+     const key='garden-health-v1',clock=()=>Math.round(root.performance.now()),n=root.performance.getEntriesByType?.('navigation')?.[0];
+     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry'.split(' ');
+     const seq=[],id=(Math.random()*0xffffffff>>>0),source=root.document.querySelector?.('meta[name="garden-build"]')?.content;
+     const info={schema:1,id,at:Date.now(),src:/^[a-f0-9]{40}$/.test(source)?source:'unlabelled',runtime:'a168202701010001',
+       nav:['navigate','back_forward','reload'].includes(n?.type)?n.type:'other',discarded:root.document.wasDiscarded===true,
+       controlled:!!root.navigator?.serviceWorker?.controller,standalone:!!root.navigator?.standalone||!!root.matchMedia?.('(display-mode: standalone)').matches,seq};
+     let previous=null,disabled=false;
+     try{const raw=root.localStorage.getItem(key);if(raw&&raw.length<2600){const last=JSON.parse(raw)?.current;if(last?.schema===1)previous=last}}catch{}
+     const save=()=>{
+       if(disabled)return;
+       // Never compete with a live atomic marker or a restore for remaining quota.
+       try{if(root.localStorage.getItem('sg-v2-publishing')!==null||root.localStorage.getItem('lux-restore-undo-v1')!==null)return}catch{return}
+       try{const data=JSON.stringify({previous,current:info});if(data.length<=2500)root.localStorage.setItem(key,data)}
+       catch{disabled=true}
+     };
+     const trace=(label,error)=>{
+       try{
+        const k=names.indexOf(label);if(k<0)return;
+        const kind=['QuotaExceededError','AbortError','TimeoutError','VersionError','InvalidStateError','UnknownError','DataCloneError','SecurityError','TypeError','Error'].indexOf(error?.name);
+        seq.push([clock(),k,kind]);if(seq.length>24)seq.shift();
+        if(!['idbOpen','idbRead','compute','apply','archive','mark','encoded'].includes(label))save()
+       }catch{}
+     };
+     trace.read=()=>({current:info,previous,names,disabled});
+     root.__sgPulse=trace;
+     root.addEventListener('pagehide',e=>trace(e.persisted?'cached':'hide'));
+     root.addEventListener('pageshow',e=>{if(e.persisted)trace('restore')});
+     root.document.addEventListener?.('visibilitychange',()=>trace(root.document.hidden?'hidden':'visible'));
+     root.addEventListener('error',e=>trace('fault',e.error));
+     root.addEventListener('unhandledrejection',e=>trace('rejection',e.reason));
+     root.addEventListener('lux:app-ready',()=>trace('ready'),{once:true});
+     root.navigation?.addEventListener('navigate',e=>{if(!e.hashChange&&!e.destination.sameDocument)trace('navigation')});
+     try{const obs=new PerformanceObserver(list=>{for(const e of list.getEntries())if(e.duration>=500)trace('stalled')});obs.observe({type:'longtask'})}catch{}
+     // Parent can inspect just the bounded stage trace offline, without opening the backup.
+     root.document.addEventListener?.('toggle',event=>{
+       const host=event.target;
+       if(host?.id!=='daily-save-panel'||!host.open||host.querySelector('[data-sg-health]'))return;
+       const details=root.document.createElement('details'),title=root.document.createElement('summary'),body=root.document.createElement('pre');
+       details.dataset.sgHealth='1';title.textContent='Device diagnostics';
+       body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:12px monospace';
+       details.addEventListener('toggle',()=>{
+         if(!details.open)return;
+         body.textContent=[info,previous].filter(Boolean).map((d,i)=>{
+           if(!Array.isArray(d.seq)||!Number.isFinite(d.at))return 'Unavailable';
+           const src=/^[a-f0-9]{40}$/.test(d.src)?d.src:'unknown'
+           return (i?'Previous':'Current')+' • '+new Date(d.at).toISOString()+' '+src+' '+(d.runtime===info.runtime?info.runtime:'unknown')+
+            ' • SW '+(d.controlled?'controlled':'none')+' • '+(['reload','navigate','back_forward'].includes(d.nav)?d.nav:'other')+
+            (d.discarded?' discarded':'')+'\n'+d.seq.filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isInteger)).map(([t,k,e])=>t+' '+(names[k]||'?')+(e>=0?' E'+e:'')).join(' / ')
+         }).join('\n')
+       })
+       details.append(title,body);host.append(details)
+     },true)
+     trace('boot');return trace
+    }catch{return noop}
+  })();
+
+
   const KEY="lux-scholar-garden-v1",SAFETY=KEY+"-compact-safety-v1";
   const PREFIX="LUX-PROGRESS-LZW1:",MAX=32736,MAX_BYTES=64*1024*1024;
   function pack(raw){
     const bytes=new TextEncoder().encode(raw);
     if(bytes.length>MAX_BYTES)throw Error("Primary progress exceeds compact codec limit");
-    const dict=new Map(),codes=[];let next=256,prefix=bytes[0];
+    // Stream the same LZW code points with bounded scratch space.
+    const dict=new Map(),codes=new Uint16Array(4096);let next=256,prefix=bytes[0],length=0,encoded='';
+    function emit(c){
+      codes[length++]=c+32;
+      if(length===codes.length){encoded+=String.fromCharCode(...codes);length=0}
+    }
     for(let i=1;i<bytes.length;i++){
       const ch=bytes[i],key=prefix*256+ch,seen=dict.get(key);
       if(seen!==undefined){prefix=seen;continue}
-      codes.push(prefix);
+      emit(prefix);
       if(next<MAX)dict.set(key,next++);else{dict.clear();next=256}
       prefix=ch;
     }
-    if(bytes.length)codes.push(prefix);
-    let encoded="";
-    for(let i=0;i<codes.length;i+=8192)encoded+=String.fromCharCode(...codes.slice(i,i+8192).map(c=>c+32));
+    if(bytes.length)emit(prefix);
+    if(length)encoded+=String.fromCharCode(...codes.subarray(0,length));
     return PREFIX+bytes.length+":"+encoded;
   }
   function unpack(encoded){
@@ -53,7 +120,6 @@
   }
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
-  if(root.__luxPrimaryProgressCodec)return;
   const release="a168202701010001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
@@ -97,6 +163,11 @@
   const TAIL=1000,BATCH=500,DAY=86400000;
   const isArchive=raw=>typeof raw==="string"&&raw.startsWith(H1);
   const rescue=/\/emergency-backup\.html$/.test(root.location?.pathname||"");
+  let displayImage=null,displaySnapshot=null;
+  function dailyPresentation(raw){
+    if(!raw||raw!==cachedRaw||cachedEncoded!==displayImage||!displaySnapshot||pendingBatch)return null;
+    return structuredClone(displaySnapshot);
+  }
   let enabled=false,cachedEncoded=null,cachedRaw=null,archive=null,migrating=null,timer=null;
   const exact=(a,b)=>a===b || (a!==null&&b!==null&&typeof a==="object"&&typeof b==="object"&&JSON.stringify(a)===JSON.stringify(b));
   let parsedRaw=null,parsedState=null;
@@ -130,6 +201,7 @@
   }
   function decoded(raw){
     if(raw===cachedEncoded)return cachedRaw;
+    if(raw!==displayImage)displayImage=displaySnapshot=null;
     const result=hydrate(raw);cachedEncoded=raw;cachedRaw=result;return result;
   }
   function read(){
@@ -748,6 +820,7 @@ async function publishAward(id,identity,store,compute){
    await verifyFinishBatch(ids,base)
   }
   admitPublisherImage(before,logical)
+  pulse("preflight");
   preflightPublisher(before)
   const slot={primary:null,wallet:null,afterCommit:[]}
   let value
@@ -774,9 +847,12 @@ async function publishAward(id,identity,store,compute){
   const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
   const key=[id,gen,rev]
   // The first durable marker must itself survive a stop before IDB prepare.
+  pulse("marker");
   writePublisherIntent(key,intent)
   try{
+  pulse("decision");
    await ledger(id,intent,true)
+  pulse("apply");
    await settlePublisher(intent)
   }catch(error){
    if(!transient(error))throw error
@@ -790,6 +866,13 @@ async function publishAward(id,identity,store,compute){
   requireEqual(main()===encoded&&safety()===after[1])
   cachedEncoded=encoded;cachedRaw=slot.primary
   requireEqual(check.head?.done&&check.head.rev===rev&&check.award?.signature===signature&&read()===slot.primary&&get(PET)===after[2])
+  // Reuse only verified totals for UI. Never use this cache for marking or restore.
+  displayImage=displaySnapshot=null
+  try{
+   const {today,daily}=record.state
+   displaySnapshot=structuredClone({today,daily});displayImage=encoded
+  }catch{} // An unsupported display cache falls back to the existing reader.
+  pulse("committed");
   for(const f of slot.afterCommit)f()
   schedule()
   return value
@@ -1011,6 +1094,7 @@ async function publishAward(id,identity,store,compute){
       status=root.document.createElement('div');
       status.id='lux-history-pending';status.setAttribute('role','status');
       status.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#fff8e8;color:#17283b;padding:2rem;font:1.15rem system-ui';
+  pulse("loading");
       status.textContent='Checking your saved answers. Please keep this page open. If the check fails, you can retry without clearing data.';
       root.document.documentElement.append(status);
     },1200);
@@ -1035,7 +1119,7 @@ async function publishAward(id,identity,store,compute){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({withProjectionLock:exclusive,pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,verifyPracticePeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({dailyPresentation,withProjectionLock:exclusive,pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,verifyPracticePeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

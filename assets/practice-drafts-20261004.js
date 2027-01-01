@@ -161,15 +161,15 @@
  const checkpoints=new Map();
  function journal(run,readOnly=false,deadline=15000){
    return new Promise((resolve,reject)=>{
-     let db,tx,done=false,value;
+     let db,tx,done=false,value,proofTimer;
      function finish(error){
-       if(done)return;done=true;clearTimeout(timer);
+       if(done)return;done=true;clearTimeout(timer);clearTimeout(proofTimer);
        try{db?.close()}catch{}
        error?reject(error):resolve(value);
      }
-     const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},deadline);
+     const timer=setTimeout(()=>{root.__sgPulse?.('idbLimit');try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},deadline);
      try{
-       const request=indexedDB.open('lux-checked-sittings-v1',2);
+       root.__sgPulse?.('idbOpen');const request=indexedDB.open('lux-checked-sittings-v1',2);
        request.onupgradeneeded=event=>{
          // Migration is owned by the receiver; never recreate a lost active DB.
          if(done||event.oldVersion!==0||localStorage.getItem('sg-v2-active')!==null){
@@ -182,9 +182,32 @@
          db=request.result;if(done){db.close();return}
          try{
            tx=db.transaction(['positions','answers'],readOnly?'readonly':'readwrite');
-           tx.onabort=tx.onerror=()=>finish(Error('Checkpoint rejected'));
+           root.__sgPulse?.(readOnly?'idbRead':'idbWrite');
+           tx.onabort=tx.onerror=()=>{root.__sgPulse?.('idbAbort',tx.error);finish(Error('Checkpoint rejected'))};
            tx.oncomplete=()=>finish();
-           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{if(!done)value=v},tx,()=>done);
+           run(tx.objectStore('positions'),tx.objectStore('answers'),v=>{if(!done)value=v},tx,()=>done,(key,expected)=>{
+             if(done||readOnly||!expected?.pendingInput)return;
+             // A slow or missing completion event is ambiguous on WebKit.
+             // Read in a separate transaction, never on the writing transaction.
+             proofTimer=setTimeout(()=>{
+               if(done)return;
+               try{
+                 const probe=db.transaction('positions','readonly');
+                 const reread=probe.objectStore('positions').get(key);
+                 probe.oncomplete=()=>{
+                   if(done)return;
+                   try{
+                     const saved=reread.result;
+                     if(saved?.key!==key||saved.id!=null||!valid(saved.draft)||saved.draft.G||
+                        JSON.stringify(saved.draft)!==JSON.stringify(expected))return;
+                     value=saved.draft;
+                     root.__sgPulse?.('inputReadback');
+                     finish();
+                   }catch{} // the original transaction still owns the deadline
+                 };
+               }catch{} // no substitute success on unavailable storage
+             },200);
+           });
          }catch(err){finish(err)}
        }
      }catch(err){finish(err)}
@@ -260,7 +283,7 @@
    await module.ensure();
    await module.verifyActive();
    proposed={...proposed,savedAt:Date.now()};
-   const stored=await journal((positions,answers,set,tx,settled)=>{
+   const stored=await journal((positions,answers,set,tx,settled,confirm)=>{
      const read=positions.get(key);
      read.onsuccess=()=>{
        if(settled())return;
@@ -268,14 +291,16 @@
        if(row&&(!valid(old)||old.G||old.j!==proposed.j||!matchesQueue(old,proposed))){
          tx.abort();return;
        }
-       if(old?.pendingInput){set(old);return;}
+       if(old?.pendingInput){set(old);confirm(key,old);return;}
        const staged={...proposed,pendingInput:pending};
-       positions.put({...row,key,draft:staged},key);
+       const put=positions.put({...row,key,draft:staged},key);
        set(staged);
+       put.onsuccess=()=>confirm(key,staged);
+       if(typeof tx.commit==='function')tx.commit();
      };
    },false,3500);
    if(stored?.pendingInput?.position!==pending.position)throw Error('Original input position differs');
-   checkpoints.set(key,stored);
+   root.__sgPulse?.('inputOK');checkpoints.set(key,stored);
    return stored.pendingInput;
  }
  async function checkpoint(key,draft,attempt,advance=false){

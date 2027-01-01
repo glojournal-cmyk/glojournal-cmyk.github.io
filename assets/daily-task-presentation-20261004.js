@@ -11,7 +11,7 @@ function presentationState(J){
  try{
   const raw=localStorage.getItem('lux-scholar-garden-v1');
   if(!projection||raw!==lastRaw){
-   const saved=JSON.parse(raw||'{}'),state=saved.state||saved;
+   const saved=globalThis.__luxPrimaryProgressCodec?.dailyPresentation?.(raw)||JSON.parse(raw||'{}'),state=saved.state||saved;
    projection={today:state.today,daily:state.daily};
    lastRaw=raw;
   }

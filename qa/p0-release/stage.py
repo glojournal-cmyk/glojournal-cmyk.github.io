@@ -7,7 +7,7 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 continuity='--continuity' in sys.argv
 pause='--pause' in sys.argv
 assert not pause or continuity
-replay_files=['assets/daily-v3-vocab-recovery-ledger-20261206.js', 'assets/daily-v3-recovery-evidence-candidate.js']
+replay_files=['assets/daily-task-presentation-20261004.js','assets/daily-v3-vocab-recovery-ledger-20261206.js', 'assets/daily-v3-recovery-evidence-candidate.js']
 continuity_delta={
     'assets/index-BLVOhKhN.js',
     'assets/daily-approved-slot-view-20261206.js',
@@ -116,6 +116,18 @@ if continuity:
   data=html.encode('utf-8');file.write_bytes(data)
   name=file.relative_to(p).as_posix()
   if name in m['files']:m['files'][name]=sha(data)
+if continuity:
+ guard='assets/gloria-practice-loading-guard-20261025.js'
+ assert sha((p/guard).read_bytes())==m['files'][guard]
+ (p/guard).write_bytes(Path(guard).read_bytes());m['files'][guard]=sha((p/guard).read_bytes())
+ for page in p.rglob('*.html'):
+  src=page.read_text()
+  if '<head>' not in src:continue
+  info='<meta name="garden-build" content="'+os.environ['GITHUB_SHA']+'">'
+  src=src.replace('<head>','<head>'+info,1).replace('/'+guard+'?v=1"', '/'+guard+'?v=1&trace='+m['files'][guard][:14]+'"')
+  page.write_bytes(src.encode())
+  k=page.relative_to(p).as_posix()
+  if k in m['files']:m['files'][k]=sha(page.read_bytes())
 for f,h in m['files'].items():
  b=b''.join((p/('pdf-piece-'+str(i)+'.bin')).read_bytes() for i in range(2)) if f.endswith('French_Future_Tense_Image_Notes.pdf') else (p/f).read_bytes()
  assert sha(b)==h,f

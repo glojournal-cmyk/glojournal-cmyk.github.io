@@ -586,7 +586,7 @@ async function Z(given){
      given:given??fe(),N:typeof given==='string'?given:N,F:{...F},R,H:[...H],oe:[...oe]};
  }
  checking.current=checkedPosition;
- setCheckingAnswer(true);setCheckError(false);
+ globalThis.__sgPulse?.('submit'); setCheckingAnswer(true);setCheckError(false);
  try{
    const drafts=globalThis.LuxPracticeDrafts;
    const previous=submission.current?.position===checkedPosition?submission.current:null;
@@ -595,20 +595,20 @@ async function Z(given){
      const snapshot={base:A,rr,j,N,F,R,H,oe,G:null,q,ce:false,sessionLog,J,reviewHistory,
        rewardStartXP,href:location.pathname+location.search,title:e,daily:true,
        dailyTaskId:journeyTaskId||c,planDate:sessionPlanDay};
-     firstInput.current=await drafts.stageInput(draftKey,snapshot,firstInput.current);
+ globalThis.__sgPulse?.('input');     firstInput.current=await drafts.stageInput(draftKey,snapshot,firstInput.current);
    }
    if(livePosition.current!==checkedPosition||checking.current!==checkedPosition)return;
-   if(sessionPlanDay!==dayKey()||!await globalThis.__luxPrimaryProgressCodec.verifyPracticePeer(o.getState(),sessionPlanDay)){
+ globalThis.__sgPulse?.('peer');   if(sessionPlanDay!==dayKey()||!await globalThis.__luxPrimaryProgressCodec.verifyPracticePeer(o.getState(),sessionPlanDay)){
      setCheckError(true);return;
    }
    if(livePosition.current!==checkedPosition||checking.current!==checkedPosition||sessionPlanDay!==dayKey())return;
-   await checkAnswer(firstInput.current.given,firstInput.current);
- }catch{
+ globalThis.__sgPulse?.('mark');   await checkAnswer(firstInput.current.given,firstInput.current);
+ }catch(error){globalThis.__sgPulse?.('reject',error);
    if(submission.current?.position===checkedPosition)submission.current.active=false;
    if(livePosition.current===checkedPosition)setCheckError(true);
  }finally{
    checking.current=null;
-   setCheckingAnswer(false);
+ globalThis.__sgPulse?.('end');   setCheckingAnswer(false);
  }
 }
 async function checkAnswer(given,input){if(!Y||G)return;const hold=dailySubmissionReservation({storage:globalThis.localStorage,day:sessionPlanDay,taskId:journeyTaskId||c,state:o.getState(),question:Y,recovery:!!recoveryDate(location.search)});if(!hold.allowed){setReservationNotice(hold.reason);return}setReservationNotice(null);if(Y.answer?.practiceFeedbackOnly){const given=given??fe(),result=B(Y,given,a,{});K({reviewOnly:true,practiceFeedback:result.ok,given,model:result.model||L(Y),errorKind:"review",score:0,total:0});return}if(Y.answer?.reviewOnly){K({reviewOnly:true,given:given??fe(),model:Y.answer.modelAnswer||L(Y),errorKind:"review",total:0,score:0});return}const pending=submission.current?.position===checkedPosition?submission.current:null,savedInput=pending?.envelope?.snapshot??input;let t=pending?.envelope?pending.given:(given??fe()),n=B(Y,t,a,{pairs:Y.format==="sorting"&&!Y.stimulus?.categories?undefined:(savedInput?.F||F),tiles:savedInput?.H||H,order:Y.format===`sequence`?(savedInput?.N??N).split(/\s+/).filter(Boolean):void 0}),r=Y.status===`preview`&&(O[Y.id]??0)===0,ai=v(Y),skillEvidence=Y._repair&&Y._repairSourceSkills?.length?Y._repairSourceSkills:Y.skills||[];
@@ -648,10 +648,10 @@ if(drafts?.protectedDailyKey?.(draftKey)){
 
  const savePinned=()=>livePosition.current===position&&sessionPlanDay===dayKey()?
     drafts.checkpoint(draftKey,envelope.snapshot,envelope.receipt):false
- const ok=await (navigator.locks?.request?navigator.locks.request('sg-checked-v2:'+position,{signal:AbortSignal.timeout(2200)},savePinned):Promise.resolve(savePinned())).catch(()=>false)
+ globalThis.__sgPulse?.('checkpoint'); const ok=await (navigator.locks?.request?navigator.locks.request('sg-checked-v2:'+position,{signal:AbortSignal.timeout(2200)},savePinned):Promise.resolve(savePinned())).catch(()=>false)
  if(livePosition.current!==position)return;
- if(!ok){submission.current.active=false;setCheckError(true);return}
- if(inputMarker)clearVocab(inputMarker);
+ if(!ok){globalThis.__sgPulse?.('reject');submission.current.active=false;setCheckError(true);return}
+ globalThis.__sgPulse?.('checked'); if(inputMarker)clearVocab(inputMarker);
  setDraftError(false);
 }
 const project=()=>globalThis.__luxPrimaryProgressCodec.publishAward('attempt:'+attemptId,[Y.id,a,!!n.ok,t,sessionPlanDay,journeyTaskId||c],o,()=>o.persist.batch(()=>{window.dispatchEvent(new CustomEvent("scholar:question-answered",{detail:{subject:a,year:sessionYear,questionId:Y.id||"",topicId:Y.topicId||g||"",topic:Y.topic||Y.topicId||g||"",question:Y.prompt||"",stimulus:Y.stimulus?.text||Y.stimulus?.masked||"",studentAnswer:t||"(blank)",officialAnswer:n.model||L(Y),staticExplanation:[ai.short,...(ai.steps||[]).slice(0,3),ai.remember].filter(Boolean).join("\n"),correct:n.ok,skills:skillEvidence,errorKind:n.errorKind,format:Y.format||"",cognitiveDepth:Y._sessionDepth||2,dailyVocab:Y._dailyVocab||null}})),n.ok&&!Y._repair&&Y.formal!==!1&&se(e=>e+1),!Y._repair&&Y.formal!==!1&&ue(e=>({...e,[n.errorKind]:(e[n.errorKind]??0)+1})),(()=>{try{
@@ -678,7 +678,7 @@ const project=()=>globalThis.__luxPrimaryProgressCodec.publishAward('attempt:'+a
  }
 }catch(err){console.warn('Biology immediate answer receipt failed',err)}})(),x(Y.id,n.ok,a,admissionMeta),n.ok&&c&&!Y._repair&&c!==`study-session`&&![`y8-practise`,`y8-mastery`,`french-vocab`,`latin-vocab`].includes(c)&&E(c,1),_&&(n.ok?ee:h)()}));
  if(livePosition.current===position){
-   try{await project()}catch(err){submission.current.active=false;setCheckError(true);return}
+ globalThis.__sgPulse?.('compute');   try{await project();globalThis.__sgPulse?.("feedback")}catch(err){globalThis.__sgPulse?.("reject",err);submission.current.active=false;setCheckError(true);return}
    if(livePosition.current===position){
      if(pendingRepair)setRr(items=>items.some(item=>item._repairOf===Y.id)?items:[...items,pendingRepair]);
      K(feedback);setSessionLog(rows=>rows.some(x=>x.attemptId===attemptId)?rows:[...rows,markRow]);
