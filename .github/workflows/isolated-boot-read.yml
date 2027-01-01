@@ -1,0 +1,30 @@
+name: Isolated startup checks
+on:
+  push:
+    branches: ['qa/garden-study-live-verification-cc83b38']
+    paths: ['qa/boot-read/isolated.mjs','.github/workflows/isolated-boot-read.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            assets
+            qa/boot-read
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/probe" playwright@1.56.1
+          cp qa/boot-read/isolated.mjs "$RUNNER_TEMP/probe/"
+          "$RUNNER_TEMP/probe/node_modules/.bin/playwright" install --with-deps webkit chromium
+      - name: Synthetic history and startup checks
+        run: |
+          export PACKAGE="$PWD"
+          node "$RUNNER_TEMP/probe/isolated.mjs" webkit
+          node "$RUNNER_TEMP/probe/isolated.mjs" chromium
