@@ -7,7 +7,9 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 continuity='--continuity' in sys.argv
 pause='--pause' in sys.argv
 assert not pause or continuity
+replay_files=['assets/daily-v3-vocab-recovery-ledger-20261206.js', 'assets/daily-v3-recovery-evidence-candidate.js']
 continuity_delta={
+    'assets/index-BLVOhKhN.js',
     'assets/daily-approved-slot-view-20261206.js',
     'assets/daily-v3-pinned-recovery-plan-20261206.js',
     'assets/quiz-session-y8fix-20260920.js',
@@ -29,6 +31,11 @@ for f in early:
  (p/f).write_bytes(data)
  m['files'][f]=sha(data)
 (p/'core-manifest.json').write_text(json.dumps(m,sort_keys=True))
+if os.name=='nt':
+ # Use the same POSIX manifest keys and LF bytes as the Linux runner.
+ tool=stage/'tools/prepare-independent.py'
+ source=tool.read_text().replace('str(file.relative_to(p))','file.relative_to(p).as_posix()').replace('file.write_text(data)',"file.write_bytes(data.encode('utf-8'))")
+ tool.write_bytes(source.encode('utf-8'))
 subprocess.run([sys.executable,'tools/prepare-independent.py'],cwd=stage,check=True)
 m=json.loads((p/'core-manifest.json').read_text())
 for f,(before,after) in old.items():
@@ -40,6 +47,11 @@ for f,(before,after) in old.items():
  elif not f.startswith('assets/speech-'):assert sha(data)==after,f
  (p/f).parent.mkdir(parents=True,exist_ok=True)
  (p/f).write_bytes(data);m['files'][f]=sha(data)
+if continuity:
+ for f in replay_files:
+  assert sha((p/f).read_bytes())==m['files'][f]
+  data=Path(f).read_bytes()
+  (p/f).write_bytes(data);m['files'][f]=sha(data)
 if pause:
  # Preserve historical readers, checked positions, archive and the award
  # journal. Stop expanded issuance and new vocabulary ordering only.
@@ -59,7 +71,7 @@ if pause:
 if continuity:
  # The pinned wrapper caches assets by URL. Use distinct URLs for the
  # changed modules and the codec while keeping the receiver runtime token.
- versioned={Path(f).name for f in (*early,*continuity_delta)}
+ versioned={Path(f).name for f in (*early,*continuity_delta,*replay_files)}
  versioned.remove('star-map-gallery-20261004.js')
  if pause:versioned.update(Path(f).name for f in pause_edits)
  aliases={}

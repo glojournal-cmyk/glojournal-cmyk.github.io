@@ -49,9 +49,9 @@ function read(storage){
   return data&&typeof data==='object'&&!Array.isArray(data)?data:null;
  }catch{return null}
 }
-function original(input){
+function original(input,proofAt){
  const {state={},date}=input;
- return evaluateV3VocabularyRecovery({...input,state:{...state,formalAttemptLog:(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor)}});
+ return evaluateV3VocabularyRecovery({...input,state:{...state,formalAttemptLog:(state.formalAttemptLog||[]).filter(e=>e?.day===date&&!e.recoveryFor)}},proofAt);
 }
 // Keep the full selector pool for historical proof, but allocate only
 // questions that the actual Recovery player can render and mark.
@@ -146,9 +146,9 @@ function allocateLanguageVocabulary({pool,subject,credited,previous=[],needed,ex
  for(let index=0;index<extraCount;index++)add(extras[index%extras.length][1],'extra-practice');
  return items;
 }
-function validate(record,input){
+function validate(record,input,proofAt){
  try{
-  const {state={},date,today,subject,pool}=input,proof=original(input);
+  const {state={},date,today,subject,pool}=input,proof=original(input,proofAt);
   if(!proof.eligible)return fail(proof.reason);
   if(!record||record.version!==1||record.date!==date||record.subject!==subject||
      !recoveryClock.inWindow(record.createdOn,date,record.createdAt)||record.createdOn>today||londonDay(record.createdAt)!==record.createdOn||
@@ -267,10 +267,18 @@ export function prepareV3VocabRecovery(input={}){
  return checked;
 }
 export function scoreV3VocabRecovery(input={}){
+ return scoreEvidence(input);
+}
+// Only history projection can use an issued plan after closing. Allocation,
+// submitting and retrying still require the current clock to be in range.
+function scoreEvidence(input,historyOnly=false){
  const {state={},date,today,subject,storage,pool}=input;
- if(!recoveryClock.inWindow(today,date))return fail('outside-window');
+ const open=recoveryClock.inWindow(today,date);
+ if(!open&&(!historyOnly||!dayOk(date)||!dayOk(today)||date>=today||recoveryClock.relief(date)?.action==='exempt'||Date.now()<recoveryClock.expiry(date)))return fail('outside-window');
  const all=read(storage);if(!all)return fail('vocab-plan-storage-unavailable');
- const checked=validate(all[key(date,subject)],input);if(!checked.eligible)return checked;
+ const recordAtIssue=all[key(date,subject)];
+ if(!open&&!recordAtIssue?.createdAt)return fail('missing-issued-proof');
+ const checked=validate(recordAtIssue,input,open?undefined:recordAtIssue.createdAt);if(!checked.eligible)return checked;
  const record=checked.record,taskId=subject+'-vocab',pins=new Map(record.items.map(q=>[q.slotId||q.questionId,q])),
   byId=new Map(pool.map(q=>[q.questionId,q])),first=new Map(),slots=new Map();
  const languageOnly=record.eligibilityVersion===DAILY_ELIGIBILITY_VERSION;
@@ -278,9 +286,14 @@ export function scoreV3VocabRecovery(input={}){
   if(e?.subject!==subject||e.formal!==true||e.repair===true||!recoveryClock.inWindow(e.day,date,e.at)||e.day>today||londonDay(e.at)!==e.day||Date.parse(e.at)<Date.parse(record.createdAt))continue;
   const p=byId.get(idOf(e));if(!p)continue;
   if(e.dailyTaskId!==taskId||e.recoveryFor!==date)continue;
-  const slot=e.slotId&&pins.has(e.slotId)?e.slotId:null;
+  if(e.slotId!=null&&!pins.has(e.slotId))continue;
+  const slot=e.slotId||null;
   const q=slot?pins.get(slot):record.items.find(item=>!item.repeated&&item.questionId===idOf(e)&&item.concept===p.concept);
   if(!q||idOf(e)!==q.questionId||e.topicId!==q.topicId||e.vocabConcept!==q.concept||Number(e.year)!==q.year||typeof e.correct!=='boolean'||!e.attemptId||Date.parse(e.at)<Date.parse(q.allocatedAt||record.createdAt))continue;
+  // Legacy opaque identifiers predate pinned attempts. Never reinterpret
+  // an explicitly scoped receipt as another date, task or presentation.
+  if(typeof e.attemptId!=='string'||(e.attemptId.startsWith('v3-pinned-recovery:')&&
+    e.attemptId!==['v3-pinned-recovery',date,taskId,q.slotId||q.questionId].join(':')))continue;
   const independent=e.assisted!==true&&e.hintUsed!==true&&e.scaffolded!==true;
   const mark={time:Date.parse(e.at),correct:e.correct===true&&independent,independent,id:e.attemptId};
   const bucket=languageOnly||q.repeated?slots:first,key=languageOnly||q.repeated?q.slotId:q.concept;
@@ -312,7 +325,7 @@ export function reconcileV3VocabRecoveryHistory(input={}){
  if(!Array.isArray(row?.tasks)||row.tasks.filter(t=>t.id===taskId).length!==1)return history;
  const task=row.tasks.find(t=>t.id===taskId);
  if(task.done===true)return history;
- const result=scoreV3VocabRecovery({...input,state:{...state,dailyLog:history}});
+ const result=scoreEvidence({...input,state:{...state,dailyLog:history}},true);
  if(!result.eligible||!result.complete)return history;
  return projectCompletion(history,date,taskId,result,{target:30,original:result.record.originalCorrect,
   correct:30-result.record.originalCorrect,split:result.record.eligibilityVersion===DAILY_ELIGIBILITY_VERSION?undefined:{v3RecoveryOlder:20,v3RecoveryNewer:10}});

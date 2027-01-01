@@ -3535,15 +3535,17 @@ if(typeof window!=='undefined'){
 // Vocabulary receipts need the issued pool, unlike Maths. Only request it
 // for incomplete dated tasks with saved Recovery evidence, never on every render.
 async function replayVocabHistory(rows){
- const pending=new Map()
+ const pending=new Map(),timely=new Set()
  for(const a of rows){
   if(!a.recoveryFor||!['latin','french'].includes(a.subject)||a.dailyTaskId!==a.subject+'-vocab'||!a.formal||a.repair)continue
+  if(a.correct===true&&a.at)timely.add(a.recoveryFor+'|'+a.subject)
   pending.set(a.recoveryFor+'|'+a.subject,a)
  }
  if(!pending.size)return
  const {inWindow}=await import('./recovery-policy.js')
  for(const {recoveryFor:date,subject,dailyTaskId:id} of pending.values()){
-  if(!inWindow(todayKey(),date))continue
+  // Reconcile receipts made in time even after the entitlement closes.
+  if(!inWindow(todayKey(),date)&&!timely.has(date+'|'+subject))continue
   const task=store.getState().dailyLog?.[date]?.tasks?.find(t=>t.id===id)
   if(!task||task.done||task.supplyBlocked)continue
   const [{loadV3VocabRecoveryPool},{reconcileV3VocabRecoveryHistory}]=await Promise.all([

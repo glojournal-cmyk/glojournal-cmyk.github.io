@@ -141,9 +141,9 @@ export function evaluateV3PinnedRecovery({state={},date,today,taskId,manifest}={
 // The trusted caller must supply the complete evidencePoolOnly output from
 // the existing Daily vocabulary selector using verified taught source banks.
 // Never derive the pool from a student's answer log or a URL parameter.
-export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}={}){
+export function evaluateV3VocabularyRecovery({state={},date,today,subject,pool}={},proofAt){
  const stop=reason=>({eligible:false,reason,complete:false});
- if(!['french','latin'].includes(subject)||!recoveryClock.inWindow(today,date))return stop('outside-window-or-subject');
+ if(!['french','latin'].includes(subject)||!(proofAt===undefined?recoveryClock.inWindow(today,date):Number.isFinite(Date.parse(proofAt))&&recoveryClock.inWindow(recoveryClock.london(Date.parse(proofAt)),date,proofAt)))return stop('outside-window-or-subject');
  const taskId=subject+'-vocab',row=state.dailyLog?.[date],tasks=row?.tasks;
  if(date<'2026-12-06'||row?.date!==date||!Array.isArray(tasks)||tasks.filter(t=>t.id===taskId).length!==1)return stop('missing-original-plan');
  const task=tasks.find(t=>t.id===taskId);

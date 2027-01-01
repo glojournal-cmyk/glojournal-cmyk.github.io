@@ -1,7 +1,7 @@
 name: Isolated capacity and delayed startup
 on:
   push:
-    branches: [qa/garden-p0-f592382-20270101, codex/garden-continuity-20270101]
+    branches: [qa/garden-p0-f592382-20270101, qa/garden-proof-ffa3584]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          if [ "$GITHUB_REF_NAME" = codex/garden-continuity-20270101 ]; then
+          if [ "$GITHUB_REF_NAME" = qa/garden-proof-ffa3584 ]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
@@ -42,7 +42,7 @@ jobs:
           node qa/p0-release/star.mjs || status=1
           exit $status
   vocabulary:
-    if: github.ref_name == 'codex/garden-continuity-20270101'
+    if: github.ref_name == 'qa/garden-proof-ffa3584'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
