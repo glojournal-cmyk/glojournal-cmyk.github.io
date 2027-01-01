@@ -52,7 +52,7 @@ function conflictingMathsPlans(record,all){
    other.extra.some(q=>typeof q?.questionId!=='string'))throw Error('invalid-maths-reservation');
   // Shared IDs on distinct verified dates are not a shared answer.
   if(other.assignment.some(([id])=>ids.has(id))&&
-     ![undefined,'higher-35-20261125','five-150-20270105',selectionPolicy,'daily-final-v1','daily-final-v2'].some(start=>releaseForDay(d,start)===other.releaseId&&
+     ![undefined,'higher-35-20261125','five-150-20270105',selectionPolicy,'daily-final-v1','daily-final-v2','daily-final-v3'].some(start=>releaseForDay(d,start)===other.releaseId&&
        JSON.stringify(assignment(d,start))===JSON.stringify(other.assignment)))return true;
  }
  return false;

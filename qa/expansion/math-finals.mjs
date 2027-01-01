@@ -37,12 +37,12 @@ try{
   const r=await import('/assets/math-study/higher-recovery-20261206.js')
   const fmt=n=>new Date(Date.UTC(2027,0,5+n)).toISOString().slice(0,10)
   const check=(ok,msg)=>{if(!ok)throw Error(msg)}
-  const hit=new Set(),last=new Map(),taskId='maths-daily'
-  let tested=0
+  const hitBefore=new Set(),hit=new Set(),last=new Map(),taskId='maths-daily'
+  let tested=0,conflicts=0
   for(let j=0;j<90;j++){
-   const day=fmt(j),today=fmt(j+1),now=today+'T12:00:00Z',card=m.releasedMathsTask(day,[],'daily-final-v2'),start=m.rotationStart(day,card)
-   check(start==='daily-final-v2','rotation')
-   for(const old of ['daily-final-v1','qa-open-v2','five-150-20270105']){
+   const day=fmt(j),today=fmt(j+1),now=today+'T12:00:00Z',card=m.releasedMathsTask(day,[],'daily-final-v3'),start=m.rotationStart(day,card)
+   check(start==='daily-final-v3','rotation')
+   for(const old of ['daily-final-v1','daily-final-v2','qa-open-v2','five-150-20270105']){
     const saved=m.releasedMathsTask(day,[],old)
     check(JSON.stringify(m.assignment(day,m.rotationStart(day,saved)))===JSON.stringify(m.assignment(day,old)),'old task changed')
    }
@@ -63,6 +63,16 @@ try{
     if(q){
      if(q.plot)check(el.querySelectorAll('svg[role="img"] circle').length===2,'plot')
      hit.add(key);check(q.key===right&&new Set(q.options.map(o=>o.text)).size===6,'duplicate')
+     // The UI sends one option ID, never an algebra string. Reject contradictory selections.
+     if(!hitBefore.has(key)){
+      hitBefore.add(key)
+      const conflict=right+';'+q.options.find(o=>o.id!==right).id
+      let blocked=0
+      try{m.dailyAnswer(day,key,conflict,new Date(day+'T12:00Z'),start)}catch{blocked++}
+      try{r.mathsRecoveryAnswer(input,key,conflict,now)}catch{blocked++}
+      check(blocked===2,'conflicting selection '+key)
+      conflicts++
+     }
      for(const o of q.options){
       const answer=m.dailyAnswer(day,key,o.id,new Date(day+'T12:00Z'),start)
       const rec=r.mathsRecoveryAnswer(input,key,o.id,now)
@@ -77,6 +87,6 @@ try{
    check(r.scoreMathsRecovery(input).complete,'recovery score')
   }
   check(hit.size===cards.length,'coverage')
-  return {cards:hit.size,days:90,comparisons:tested}
+  return {cards:hit.size,days:90,comparisons:tested,conflicts}
  }))
 }finally{await b.close();srv.close()}
