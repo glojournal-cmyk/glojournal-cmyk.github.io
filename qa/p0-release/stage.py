@@ -8,6 +8,7 @@ continuity='--continuity' in sys.argv
 pause='--pause' in sys.argv
 assert not pause or continuity
 continuity_delta={
+    'assets/daily-approved-slot-view-20261206.js',
     'assets/daily-v3-pinned-recovery-plan-20261206.js',
     'assets/quiz-session-y8fix-20260920.js',
     'assets/selection.js',

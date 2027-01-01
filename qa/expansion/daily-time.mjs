@@ -24,7 +24,13 @@ async function selectParts(card,q){
 
 const b=await ({chromium,webkit}[engine]).launch(),c=await b.newContext({hasTouch:true,timezoneId:'Europe/London',viewport:{width:1194,height:834},serviceWorkers:'block'})
 await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort())
-const p=await c.newPage(),date='2027-01-05'
+const p=await c.newPage(),date=process.env.QA_DAY||'2027-01-05'
+if(process.env.QA_DAY){
+ const taught=JSON.parse(fs.readFileSync(new URL('./taught.json',import.meta.url)));
+ await p.addInitScript(taught=>{
+   localStorage.setItem('lux-topic-learning-v1',JSON.stringify(taught));
+ },taught);
+}
 await observe(p);await p.clock.setFixedTime(new Date(date+'T12:00Z'));p.setDefaultTimeout(11000)
 let failures=0
 try{
@@ -34,6 +40,10 @@ try{
  assert.equal(rows.length,11)
  for(const [id,target,href] of rows){
  if(process.env.ONLY&&!process.env.ONLY.split(',').includes(id))continue; if(id.endsWith('-vocab')||id==='maths-daily')continue
+ if(process.env.QA_EXPECT_SUBJECT){
+  const expected=process.env.QA_EXPECT_SUBJECT;
+  assert.equal(new URL(href,base).pathname.split('/')[2],expected);
+ }
  const seen=new Set()
  try{
   const start=Date.now()
@@ -45,16 +55,27 @@ try{
    if(await link.isVisible()){await link.tap();await card.waitFor()}
    const qid=await card.getAttribute('data-question-id'),slot=await card.getAttribute('data-slot-id')||qid
    assert.ok(qid&&slot&&!seen.has(slot),'same slot '+slot)
-   const q=await p.evaluate(async({qid,id})=>{
+   const q=await p.evaluate(async({qid,id,needPacket})=>{
     const s=__luxStore.getState(),t=s.daily.find(r=>r.id===id)
     const fromDraft=window.LuxPracticeDrafts?.entries?.().flatMap(r=>r[1].base||[]).find(x=>x.id===qid)
     if(fromDraft)return fromDraft
+    if(needPacket&&t.mixedDailySections){
+     const part=t.mixedDailySections.find(section=>section.slots.some(slot=>slot.questionId===qid));
+     const pin=part?.slots.find(slot=>slot.questionId===qid);
+     if(pin){
+      const {loadMixedDailyQuestions}=await import('/assets/daily-subject-scope-20261230.js?runtime='+__luxPrimaryProgressCodec.release);
+      const {at:readTopic,lt:questionsForTopic}=await import('/assets/index-BLVOhKhN.core.js');
+      const rows=await loadMixedDailyQuestions([pin],part.subject,part.year,
+        topic=>readTopic(topic,{questionsOnly:true}),questionsForTopic);
+      return rows.find(question=>question.id===qid);
+     }
+    }
     if(id==='y8-standard-b'){
      const m=await import('/assets/daily-approved-slot-route-20261206.js?runtime='+__luxPrimaryProgressCodec.release)
      const rows=await m.loadOrdinaryDailySlotBank({task:t,day:s.today,subject:t.assignedSubject,readTopic:async x=>(await fetch('/content/topics/'+x+'.json')).json(),questionsForTopic:d=>d.questions})
      return rows.find(x=>x.id===qid)
     }
-   },{qid,id})||corpus.get(qid)
+   },{qid,id,needPacket:!corpus.has(qid)})||corpus.get(qid)
    const a=q?.answer?.accepted?.[0];if(!q?.physicsFields)assert.equal(typeof a,'string','No reliable test answer '+qid)
    await p.waitForFunction(()=>[...document.querySelectorAll('.lux-practice-view img')].filter(x=>x.offsetWidth).every(x=>x.complete&&x.naturalWidth>0))
    if(q._structured)await selectParts(card,q);else if(q.physicsFields){
@@ -64,7 +85,9 @@ try{
     await card.getByRole('button',{name:'Check answer',exact:true}).tap()
    }else if(q.format==='mc_single')await card.getByRole('button',{name:a,exact:true}).tap()
    else{
-    await card.locator('textarea:visible,input:visible').first().fill(a)
+    const editor=card.locator('textarea:visible,input:visible').first()
+    await editor.fill(a)
+    assert.equal(await editor.inputValue(),a,'Answer editor did not retain its value before submit: '+qid)
     await card.getByRole('button',{name:/^(Submit|Check answer|Check)$/i}).first().tap()
    }
    await p.getByText('Well done!',{exact:true}).first().waitFor()
