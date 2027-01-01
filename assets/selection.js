@@ -1,3 +1,15 @@
+import {reviewed,files} from './register-index.js'
+const packets=new Map()
+export async function approvedPacket(subject,year,topicId,id){
+ const row=additions(subject,year,true).get(id)
+ if(!row?.registered||row.topicId!==topicId)return null
+ const path=files[subject+year].find(([last])=>id<=last)?.[1]
+ if(!path)throw Error('Unresolved registered question')
+ if(!packets.has(path))packets.set(path,import('./'+path).then(m=>new Map(m.default.map(q=>[q.id,q]))).catch(e=>{packets.delete(path);throw e}))
+ const q=(await packets.get(path)).get(id)
+ if(!q||q.topicId!==topicId||q.subject!==subject||q.year!==year||q.conceptId!==row.conceptId)throw Error('Invalid question packet')
+ return q
+}
 // QA only. No I/O, clock, randomness, store writes, or learner-profile access.
 import {cohort,formerLow} from './open-index.js'
 import {MASTERY_DAILY_SUPPLEMENT as extra} from './daily-mastery-published-supply-20261230.js'
@@ -43,6 +55,10 @@ function additions(subject,year,mastery){
   }
  if(year===8&&!mastery)for(const e of extra.filter(e=>e.subject===subject))
   for(const [conceptId,id] of e.concepts)if(!holds[id])rows.set(id,{topicId:e.topicId,conceptId,ids:[id]})
+ for(const [topicId,list] of Object.entries(reviewed[subject+year]||{}))
+  for(const [id,c,f,recognition] of list){
+   rows.set(id,{topicId,registered:true,recognition,conceptId:c||id,sessionFamily:f||c||id,ids:[id]})
+  }
  catalog.set(key,rows)
  return rows
 }
@@ -72,7 +88,7 @@ const stretch=new Set(["fr-y8-src-fr-23-0228-my-school-is-a-girls-middle-school-
 const family=g=>g.sessionFamily||g.conceptId
 const pickOrder=(a,b)=>a.priority-b.priority||a.res-b.res||a.familyUses-b.familyUses||
  a.count-b.count||cmp(a.last,b.last)||a.tie-b.tie||cmp(a.id,b.id)
-export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,readyForStretch=false}){
+export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,learning={},readyForStretch=false}){
  if(!base?.length||!entry?.concepts?.length)return base
  const budget=new Set(base.map(z=>z.topicId)).size, distinct=new Map(),used=new Map(),topicUses=new Map(),topics=new Map()
  const blocked=new Set()
@@ -83,6 +99,7 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,read
  const canStretch=entry.subject==='french'&&![...stretch].some(i=>ids.has(i))&&
    readyForStretch
  for(const g of entry.concepts){
+  if(g.registered&&(learning[g.topicId]===false||entry.year===9&&learning[g.topicId]!==true))continue
   for(const id of g.ids){
    const stat=summary.get(id),rev=state.reviews?.[id]
    const count=Math.max(stat?.attempts||0,Number(state.seenCorrect?.[id])||0,Number(state.seenTotal?.[id])||0)
@@ -116,12 +133,34 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,read
  }
  candidates.sort((a,b)=>a.priority-b.priority||a.res-b.res||a.familyUses-b.familyUses||a.again-b.again||compare(a,b))
  const levelOneSeats=base.filter(x=>oldLow.has(x.questionId)).length
- const picked=[],scope=new Set(),cc=new Set()
+ // Spend the same number of topic reads. Reserve capacity for a full
+ // assignment rather than greedily occupying the last slot with a tiny topic.
+ const byTopic=new Map()
  for(const r of candidates){
+  if(r.res||ids.has(r.id)||concepts.has(r.g.conceptId))continue
+  const key=r.g.topicId
+  if(!byTopic.has(key))byTopic.set(key,[])
+  byTopic.get(key).push(r)
+ }
+ const picked=[],cc=new Set(),scope=new Set()
+ const capacity=new Map()
+ for(const [key,items] of byTopic){
+  const count=items.filter(x=>!x.g.recognition).length
+  capacity.set(key,Math.min(items.length,count+levelOneSeats))
+ }
+ let potential=0
+ for(const [key,items] of byTopic){
+  if(scope.size>=budget)break
+  const free=budget-scope.size-1
+  const left=[...capacity].filter(([k])=>k!==key&&!scope.has(k)).map(([,v])=>v).sort((a,b)=>b-a)
+  if(potential+capacity.get(key)+left.slice(0,free).reduce((a,b)=>a+b,0)<base.length)continue
+  scope.add(key);potential+=capacity.get(key)
+ }
+ for(const r of candidates){
+  if(!scope.has(r.g.topicId)||r.res||ids.has(r.id)||concepts.has(r.g.conceptId)||cc.has(r.g.conceptId))continue
   if(r.g.recognition&&picked.filter(x=>x.g.recognition||oldLow.has(x.id)).length>=levelOneSeats)continue
   if(stretch.has(r.id)&&(!canStretch||picked.some(x=>stretch.has(x.id))))continue
-  if(cc.has(r.g.conceptId)||(!scope.has(r.g.topicId)&&scope.size>=budget))continue
-  scope.add(r.g.topicId);cc.add(r.g.conceptId);picked.push(r)
+  cc.add(r.g.conceptId);picked.push(r)
   if(picked.length===base.length)break
  }
  if(picked.length<base.length)return base

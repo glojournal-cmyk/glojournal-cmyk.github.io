@@ -283,6 +283,12 @@ function scienceConclusionEquivalent(accepted, given){
 
 // Reviewed responses keep symbols, dimensions, direction and chemical element case significant.
 function B(e,t,n,r){
+ if(e._registerDaily&&e.format==='mc_single'){
+  const keys=e.answer?.accepted
+  if(keys?.length!==1||!e.options?.includes(keys[0])||!e.options.includes(t))throw Error('Invalid option')
+  const ok=t===keys[0]
+  return {ok,score:Number(ok),total:1,errorKind:ok?null:'choice',model:L(e),accentOnly:false}
+ }
  if(n==='physics'&&e.topicId?.startsWith('bankopen-physics-v1-')&&['phys-nov26-d01','phys-nov26-d15','phys-nov26-d16','phys-nov26-r15'].includes(e.id)){
    const keys=e.answer?.accepted,options=e.options
    if(e.format!=='mc_single'||!Array.isArray(keys)||keys.length!==1||!Array.isArray(options)||options.length!==4||new Set(options).size!==4||!options.includes(keys[0])||!options.includes(t))throw Error('Unverified formula option')
