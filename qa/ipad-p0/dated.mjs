@@ -48,6 +48,28 @@ async function pageInContext() {
 
   await page.clock.setFixedTime(new Date(date + 'T12:00:00Z'));
   page.setDefaultTimeout(40000);
+  // Test-only telemetry. Do not ignore, cancel or classify away a pageerror.
+  // Record resource filenames and phases only, never a URL, query or answer.
+  await page.addInitScript(() => {
+    const report = (type, event) => {
+      const reason = event.reason || event.error || event;
+      const el = reason?.target;
+      const path = el?.src || el?.href;
+      const name = typeof path === 'string' ? new URL(path, location.origin).pathname.split('/').pop() : '';
+      if (type === 'error' && !event.error && !path) return;
+      console.log('TRACE', JSON.stringify([type, Math.round(performance.now()), document.readyState,
+        !!window.__luxAppReady, reason?.type, el?.tagName, name, !!el?._p, el?._p === event.promise,
+        reason?.name, reason?.constructor?.name]));
+    };
+    for (const type of ['pagehide','unhandledrejection','error'])
+      window.addEventListener(type, e => report(type,e), true);
+  });
+  page.on('console', m => { if (m.text().startsWith('TRACE ')) console.log(m.text()) });
+  page.on('requestfailed', r => {
+    const u=new URL(r.url());
+    if(u.origin===origin && ['script','stylesheet','document'].includes(r.resourceType()))
+      console.log('CANCELLED_OR_FAILED',r.resourceType(),u.pathname.split('/').pop());
+  });
   page.on('pageerror', error => {
     problems.push(error.message);
     console.log('PAGEERROR', error.message);
