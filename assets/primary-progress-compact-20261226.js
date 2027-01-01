@@ -441,7 +441,7 @@
     // Physical compaction must never enter a pending reward transition:
     // the durable marker names the precise before/after images.
     if(get(inflightKey)!==null||get(PROJECTION)!==null||projectionFailed){pulse('archiveDeferred');return}
-    const snapshot=main(),copy=safety(),value=read();
+    let snapshot=main(),copy=safety(),value=read();
     if(!value)return;
     const rows=eligible(value);
     if(!rows?.length)return;
@@ -452,8 +452,20 @@
     function swap(){
      barrier(KEY)
      if(get(inflightKey)!==null||get(PROJECTION)!==null||projectionFailed){pulse('archiveDeferred');return}
-    // Never project a snapshot if a newer answer arrived during the IDB commit.
-    if(restoring||get(UNDO)!==null||generation!==get(EPOCH)||main()!==snapshot||safety()!==copy){schedule();return}
+    if(restoring||get(UNDO)!==null||generation!==get(EPOCH)){schedule();return}
+    // A preference or a view update during the history scan need not
+    // invalidate immutable rows. Under both locks, use only the newest
+    // verified pair. Any changed attempt, reward revision or ambiguous
+    // safety image defers the swap. Never copy the stale UI back.
+    if(main()!==snapshot||safety()!==copy){
+      const latest=main(),latestCopy=safety()
+      if(!latest||latest!==latestCopy||isArchive(latest)){schedule();return}
+      const fresh=read(),a=JSON.parse(value).state,b=JSON.parse(fresh).state
+      if(a.publisherRev!==b.publisherRev||a.publisherLast!==b.publisherLast||
+         !exact(a.formalAttemptLog,b.formalAttemptLog)||!exact(effects(value,null,a),effects(fresh,null,b))||
+         main()!==latest||safety()!==latestCopy){schedule();return}
+      snapshot=latest;copy=latestCopy;value=fresh
+    }
     const before=archive;
     try{
       const encoded=projected(value,verified);archive=verified;

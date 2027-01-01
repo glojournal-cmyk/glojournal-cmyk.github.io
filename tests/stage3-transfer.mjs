@@ -67,12 +67,30 @@ for(const engine of [chromium,webkit]){
    const m=await import('/assets/formal-history-date-index-20261228.js?runtime='+__luxPrimaryProgressCodec.release)
    m.historyForTask(__luxStore.getState().formalAttemptLog||[],day,'maths-daily')
   },day)
+  // In a fresh synthetic receiver, change a real display preference
+  // during the first archive write. No saved history may be replaced.
+  await target.evaluate(()=>{
+    const tx=IDBDatabase.prototype.transaction
+    IDBDatabase.prototype.transaction=function(...args){
+      const t=tx.apply(this,args)
+      if(this.name==='lux-scholar-formal-history-v1'&&t.mode==='readwrite'&&!window.changedOnce){
+        window.changedOnce=true
+        const key='lux-scholar-garden-v1'
+        window.wantSound=!__luxStore.getState().sound
+        __luxStore.setState({sound:window.wantSound})
+        window.soundPublished=JSON.parse(localStorage.getItem(key)).state.sound===window.wantSound
+      }
+      return t
+    }
+  })
   const restored=await put(target,exported);assert.ok(restored.ok,restored.error)
   // The importing receiver must not silently defer compaction until the
   // stale tab happens to reload or an explicit second flush runs.
   const initialPhysical=await target.evaluate(()=>__luxPrimaryProgressCodec.archiveInfo().archived)
   console.log('RECEIVER_ARCHIVED',engine.name(),initialPhysical)
   assert.ok(initialPhysical>0)
+  assert.deepEqual(await target.evaluate(key=>[window.changedOnce,window.soundPublished,
+    JSON.parse(localStorage.getItem(key)).state.sound===window.wantSound],key),[true,true,true])
   assert.deepEqual(await inspect(target),before)
   assert.equal(await stale.evaluate(key=>{try{localStorage.setItem(key,localStorage.getItem(key));return false}catch{return true}},key),true)
   assert.deepEqual(await inspect(stale),before)
