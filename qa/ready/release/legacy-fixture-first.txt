@@ -1,0 +1,17 @@
+CANDIDATE cc83b388a1763c130a757e55402a19432dee6cdb webkit additional guard
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Restore stopped. Keep the backup. Progress changed during restore; retry with the latest record
+    at file:///workspace/scratch/ff986f66c379/garden/qa/ready/guard.mjs:119:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+EXIT 1

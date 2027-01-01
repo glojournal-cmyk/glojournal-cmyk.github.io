@@ -1,0 +1,51 @@
+engine,session,step,n,median_ms,p95_ms,max_ms,over_target,target_ms
+chromium,Correction french,submit,31,162,349,353,0,1000
+chromium,Correction latin,submit,31,255,328,353,0,1000
+chromium,Daily Maths,finish,1,28,28,28,0,2000
+chromium,Daily Maths,next,9,53,61,61,0,500
+chromium,Daily Maths,submit,10,79.5,92,92,0,1000
+chromium,Daily french,finish,1,120,120,120,0,2000
+chromium,Daily french,next,29,86,151,161,0,500
+chromium,Daily french,submit,30,219.0,334,389,0,1000
+chromium,Daily latin,finish,1,69,69,69,0,2000
+chromium,Daily latin,next,29,71,96,125,0,500
+chromium,Daily latin,submit,30,168.5,289,364,0,1000
+chromium,Daily main,next,94,29.5,43,140,0,500
+chromium,Daily main,submit,100,50.0,74,188,0,1000
+chromium,Recovery,finish,5,25,26,26,0,2000
+chromium,Recovery,next,163,28,53,61,0,500
+chromium,Recovery,submit,172,62.5,117,237,0,1000
+chromium,Recovery Maths,finish,1,68,68,68,0,2000
+chromium,Recovery Maths,next,9,57,82,82,0,500
+chromium,Recovery Maths,submit,10,65.5,213,213,0,1000
+chromium,a157 french,finish,1,104,104,104,0,2000
+chromium,a157 french,next,29,54,98,100,0,500
+chromium,a157 french,submit,30,105.0,192,219,0,1000
+chromium,a157 latin,finish,1,96,96,96,0,2000
+chromium,a157 latin,next,29,59,82,86,0,500
+chromium,a157 latin,submit,30,113.5,187,227,0,1000
+webkit,Correction french,submit,31,186,381,399,0,1000
+webkit,Correction latin,submit,31,198,363,412,0,1000
+webkit,Daily Maths,finish,1,60,60,60,0,2000
+webkit,Daily Maths,next,9,56,76,76,0,500
+webkit,Daily Maths,submit,10,117.5,386,386,0,1000
+webkit,Daily french,finish,1,371,371,371,0,2000
+webkit,Daily french,next,29,83,221,289,0,500
+webkit,Daily french,submit,30,212.0,276,324,0,1000
+webkit,Daily latin,finish,1,314,314,314,0,2000
+webkit,Daily latin,next,29,86,160,224,0,500
+webkit,Daily latin,submit,30,178.0,254,378,0,1000
+webkit,Daily main,next,95,26,35,62,0,500
+webkit,Daily main,submit,104,51.0,105,260,0,1000
+webkit,Recovery,finish,7,24,33,33,0,2000
+webkit,Recovery,next,163,26,45,63,0,500
+webkit,Recovery,submit,171,66,144,331,0,1000
+webkit,Recovery Maths,finish,1,73,73,73,0,2000
+webkit,Recovery Maths,next,9,47,65,65,0,500
+webkit,Recovery Maths,submit,10,76.5,168,168,0,1000
+webkit,a157 french,finish,1,71,71,71,0,2000
+webkit,a157 french,next,29,127,251,322,0,500
+webkit,a157 french,submit,30,113.5,308,410,0,1000
+webkit,a157 latin,finish,1,70,70,70,0,2000
+webkit,a157 latin,next,29,131,385,428,0,500
+webkit,a157 latin,submit,30,116.5,293,357,0,1000

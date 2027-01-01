@@ -1,0 +1,155 @@
+{
+  "sha": "cc83b388a1763c130a757e55402a19432dee6cdb",
+  "workflows": {
+    "chromium": {
+      "daily": {
+        "languages-standard": 10,
+        "y8-standard-a": 10,
+        "y8-standard-b": 10,
+        "y8-mastery-a": 20,
+        "y8-mastery-b": 20,
+        "weakness-review": 10,
+        "due-review": 10,
+        "year9-light": 15,
+        "french-vocab": 30,
+        "latin-vocab": 30,
+        "maths-daily": 10
+      },
+      "recovery": {
+        "french-vocab": 30,
+        "latin-vocab": 30,
+        "y8-standard-a": 10,
+        "y8-mastery-a": 20,
+        "y8-mastery-b": 20,
+        "weakness-review": 10,
+        "due-review": 10,
+        "year9-light": 15,
+        "maths-daily": 10,
+        "languages-standard": 10,
+        "y8-standard-b": 10
+      }
+    },
+    "webkit": {
+      "daily": {
+        "languages-standard": 10,
+        "y8-standard-a": 10,
+        "y8-standard-b": 10,
+        "y8-mastery-a": 20,
+        "y8-mastery-b": 20,
+        "weakness-review": 10,
+        "due-review": 10,
+        "year9-light": 15,
+        "french-vocab": 30,
+        "latin-vocab": 30,
+        "maths-daily": 10
+      },
+      "recovery": {
+        "french-vocab": 30,
+        "latin-vocab": 30,
+        "y8-standard-a": 10,
+        "y8-mastery-a": 20,
+        "y8-mastery-b": 20,
+        "weakness-review": 10,
+        "due-review": 10,
+        "year9-light": 15,
+        "maths-daily": 10,
+        "languages-standard": 10,
+        "y8-standard-b": 10
+      }
+    }
+  },
+  "missing_render_samples": [
+    [
+      "chromium",
+      "Daily main",
+      "submit",
+      "interrupted",
+      5
+    ],
+    [
+      "chromium",
+      "Daily main",
+      "next",
+      "interrupted",
+      2
+    ],
+    [
+      "chromium",
+      "Recovery",
+      "submit",
+      "interrupted",
+      3
+    ],
+    [
+      "webkit",
+      "Daily main",
+      "submit",
+      "interrupted",
+      1
+    ],
+    [
+      "webkit",
+      "Daily main",
+      "next",
+      "interrupted",
+      1
+    ],
+    [
+      "webkit",
+      "Recovery",
+      "submit",
+      "interrupted",
+      4
+    ]
+  ],
+  "mean_large_parse_and_stringify_counts": [
+    [
+      "chromium",
+      "a157 french",
+      5.37,
+      5
+    ],
+    [
+      "chromium",
+      "Daily french",
+      7.03,
+      6.03
+    ],
+    [
+      "chromium",
+      "a157 latin",
+      5.3,
+      5
+    ],
+    [
+      "chromium",
+      "Daily latin",
+      7.03,
+      6.03
+    ],
+    [
+      "webkit",
+      "a157 french",
+      5.6,
+      5
+    ],
+    [
+      "webkit",
+      "Daily french",
+      6.97,
+      6
+    ],
+    [
+      "webkit",
+      "a157 latin",
+      5.67,
+      5
+    ],
+    [
+      "webkit",
+      "Daily latin",
+      6.97,
+      6
+    ]
+  ]
+}
