@@ -37,7 +37,7 @@ async function pageInContext() {
   return page;
 }
 const page = await pageInContext();
-await context.addInitScript(() => {
+if (mode === 'fault') await context.addInitScript(() => {
   const random = Math.random;
   Math.random = () => (new Error().stack ?? '').includes('study._subject.practise-y8fix-20260920.js') ?
     0.3818201 : random();
@@ -86,6 +86,9 @@ const journal = (page, subject) => page.evaluate(subject => {
     xp: s.xp, rev: s.publisherRev ?? 0, progress: task.progress, done: !!task.done, last: s.publisherLast};
 }, subject);
 const publish = async (page, q, given) => {
+  const search = new URL(page.url()).searchParams;
+  assert.equal(search.get('daily'), '1');
+  assert.equal(search.get('locked'), '1');
   const button = await prepareSubmission(page, q, given);
   const start = performance.now();
   await button.tap();
@@ -149,8 +152,21 @@ try {
     } else localStorage.setItem('lux-scholar-garden-v1', data);
     return localStorage.getItem('lux-scholar-garden-v1').length;
   }, {scope, historySize});
-  console.log(JSON.stringify({engine, browser: browser.version(), mode, historySize, fixtureBytes: storage,
-    coldMs: await home(page)}));
+  const coldMs = await home(page);
+  console.log(JSON.stringify({engine, browser: browser.version(), mode, historySize, fixtureBytes: storage, coldMs}));
+  if (mode === 'archive') {
+    await page.evaluate(() => window.__luxPrimaryProgressCodec.archiveNow());
+    const layout = () => page.evaluate(() => ({
+      ...window.__luxPrimaryProgressCodec.archiveInfo(),
+      records: window.__luxStore.getState().formalAttemptLog.length
+    }));
+    const archived = await layout();
+    assert.ok(archived.archived > 0);
+    assert.equal(archived.records, historySize);
+    const archivedColdMs = await home(page);
+    assert.deepEqual(await layout(), archived);
+    console.log(JSON.stringify({engine, mode, archivedColdMs, archivedRecords: archived.archived}));
+  }
   for (const subject of ['french', 'latin']) {
     const {q, ms} = await task(page, subject);
     const {wrong, right} = await answers(page, q);
@@ -200,9 +216,22 @@ try {
           await page.waitForFunction(() => window.__luxStore.getState().publisherLast?.startsWith('finish:'));
           sample.push({submitMs, finishMs: Math.round(performance.now() - start)});
           const saved = await journal(page, subject);
-          const returnMs = await home(page);
+          const marked = await page.evaluate(async subject => {
+            const {readCheckedEvidence} = await import('/assets/durable-study-evidence-20261018.js?runtime=a168202701010001');
+            return (await readCheckedEvidence()).filter(row => row.dailyTaskId === subject + '-vocab')
+              .map(row => row.attemptId).sort();
+          }, subject);
+          assert.deepEqual(marked, saved.rows.map(row => row[0]).sort());
+          const beginReturn = performance.now();
+          const homeLink = page.getByRole('link', {name: /^Home$/i}).filter({visible: true}).last();
+          await homeLink.tap();
+          await page.waitForFunction(() => location.pathname === '/' &&
+            document.querySelectorAll('[data-daily-quest]').length === 11);
+          const returnMs = Math.round(performance.now() - beginReturn);
           assert.deepEqual(await journal(page, subject), saved);
-          console.log(JSON.stringify({engine, subject, result: 'complete', enterMs: ms, returnMs,
+          const reopenMs = await home(page);
+          assert.deepEqual(await journal(page, subject), saved);
+          console.log(JSON.stringify({engine, subject, result: 'complete', enterMs: ms, returnMs, reopenMs,
             attempts: saved.rows.length, xpDelta: saved.xp - before.xp, samples: sample}));
           break;
         }

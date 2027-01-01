@@ -262,8 +262,8 @@
       q.onblocked=()=>finish(Error("Permanent history database blocked"));
     });
   }
-  async function transact(mode,create,work){
-    const db=await open(create);
+  async function transact(mode,create,work,connection=null){
+    const db=connection||await open(create);
     try{return await new Promise((resolve,reject)=>{
       const tx=db.transaction([ROWS,ORDERS],mode);
       let value,settled=false;
@@ -283,7 +283,7 @@
       tx.oncomplete=()=>finish();
       tx.onabort=tx.onerror=()=>{if(!settled)finish(tx.error||Error("Permanent history transaction failed"))};
       try{work(tx.objectStore(ROWS),tx.objectStore(ORDERS),v=>{if(!settled)value=v},abort,()=>settled)}catch(e){abort(e)}
-    })}finally{db.close()}
+    })}finally{if(!connection)db.close()}
   }
   async function load(id){
     const data=await transact("readonly",false,(rows,orders,done)=>{
@@ -303,21 +303,30 @@
   }
   async function commitRows(rows,id){
     const ids=rows.map(row=>row.attemptId);
-    await transact("readwrite",true,(store,orders,done,abort,settled)=>{
-      const request=store.getAll();
-      request.onsuccess=()=>{
-        if(settled())return;
-        try{
-          const existing=new Map(request.result.map(r=>[r.id,r.entry]));
-          for(const row of rows){
-            const old=existing.get(row.attemptId);
-            if(old!==undefined){if(!exact(old,row))throw Error("Immutable archived answer conflict")}
-            else store.add({id:row.attemptId,entry:row});
+    const db=await open(true);
+    try{
+      // Rows are immutable. Release the write transaction between chunks
+      // so a large history cannot monopolise the WebKit archive store.
+      // A stopped chunk sequence has no manifest or primary reference.
+      const chunkSize=128;
+      for(let start=0;start<rows.length;start+=chunkSize){
+        const chunk=rows.slice(start,start+chunkSize);
+        await transact("readwrite",true,(store,orders,done,abort,settled)=>{
+          for(const row of chunk){
+            const request=store.get(row.attemptId);
+            request.onsuccess=()=>{
+              if(settled())return;
+              try{
+                const old=request.result;
+                if(old){if(!exact(old.entry,row))throw Error("Immutable archived answer conflict")}
+                else store.add({id:row.attemptId,entry:row});
+              }catch(e){abort(e)}
+            };
           }
-          orders.add({id,ids});done(true);
-        }catch(e){abort(e)}
-      };
-    });
+        },db);
+      }
+      await transact("readwrite",true,(store,orders)=>orders.add({id,ids}),db);
+    }finally{db.close()}
     const verified=await load(id);
     if(!exact(verified.ids,ids)||rows.some(row=>!exact(row,verified.rows.get(row.attemptId))))
       throw Error("Permanent historical readback mismatch");

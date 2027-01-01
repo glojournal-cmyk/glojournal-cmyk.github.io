@@ -788,7 +788,7 @@ const project=()=>globalThis.__luxPrimaryProgressCodec.publishAward('attempt:'+a
           href.searchParams.set("redo",round);
           if(pendingDaily.id===a+'-vocab'){
             if(!practiceRouter||href.origin!==location.origin)throw Error('Vocabulary route unavailable');
-            await practiceRouter.navigate({to:href.pathname,search:Object.fromEntries(href.searchParams),replace:true});
+            await practiceRouter.navigate({href:href.pathname+href.search,replace:true});
             if(new URLSearchParams(location.search).get('redo')!==round)throw Error('Vocabulary continuation did not open');
           }else window.location.assign(href.pathname+href.search);
           return;
