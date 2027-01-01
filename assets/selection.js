@@ -159,10 +159,15 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,lear
  for(const [key,items] of byTopic){
   capacity.set(key,items.length)
  }
+ // If the highest-priority group is a short registered packet, a
+ // one-topic plan would permanently skip it. Permit one companion group
+ // in this case only; never bypass teaching, family or reservation checks.
+ const firstGroup=byTopic.values().next().value
+ const limit=budget===1&&firstGroup?.length<base.length&&firstGroup.every(r=>r.g.registered)?2:budget
  let potential=0
  for(const [key,items] of byTopic){
-  if(scope.size>=budget)break
-  const free=budget-scope.size-1
+  if(scope.size>=limit)break
+  const free=limit-scope.size-1
   const left=[...capacity].filter(([k])=>k!==key&&!scope.has(k)).map(([,v])=>v).sort((a,b)=>b-a)
   if(potential+capacity.get(key)+left.slice(0,free).reduce((a,b)=>a+b,0)<base.length)continue
   scope.add(key);potential+=capacity.get(key)
