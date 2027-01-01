@@ -1,0 +1,8 @@
+CANDIDATE cc83b388a1763c130a757e55402a19432dee6cdb chromium linked-stops 
+start linked publisher fixture, NOT UI entitlement
+chromium PASS sg-v2-publishing [10004,40,["owl","s0"],["attempt:synthetic-s0"],null]
+chromium PASS lux-scholar-garden-v1 [10008,43,["owl","s0","s1"],["attempt:synthetic-s0","attempt:synthetic-s1"],null]
+chromium PASS lux-scholar-garden-v1-compact-safety-v1 [10012,46,["owl","s0","s1","s2"],["attempt:synthetic-s0","attempt:synthetic-s1","attempt:synthetic-s2"],null]
+chromium PASS lux-pet-companion-v1 [10016,49,["owl","s0","s1","s2","s3"],["attempt:synthetic-s0","attempt:synthetic-s1","attempt:synthetic-s2","attempt:synthetic-s3"],null]
+chromium PASS ack [10020,52,["owl","s0","s1","s2","s3","s4"],["attempt:synthetic-s0","attempt:synthetic-s1","attempt:synthetic-s2","attempt:synthetic-s3","attempt:synthetic-s4"],null]
+EXIT 0

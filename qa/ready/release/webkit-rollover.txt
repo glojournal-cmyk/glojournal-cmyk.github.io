@@ -1,0 +1,33 @@
+CANDIDATE cc83b388a1763c130a757e55402a19432dee6cdb webkit rollover 
+injected before-intent [ true, undefined ] {
+  xp: 0,
+  ids: undefined,
+  checked: [ '4ca5539b-2c04-4c6f-aa6c-7e611e96fe91' ],
+  awards: []
+}
+replay source requireEqual@http://127.0.0.1:33839/assets/primary-progress-compact-20261226.js:540:45
+@http://127.0.0.1:33839/assets/primary-progress-compact-20261226.js:711:15
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ '4ca5539b-2c04-4c6f-aa6c-7e611e96fe91' ],
+  checked: [ '4ca5539b-2c04-4c6f-aa6c-7e611e96fe91' ],
+  awards: [ 'award:attempt:4ca5539b-2c04-4c6f-aa6c-7e611e96fe91' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"before-intent","engine":"webkit","result":[0,0],"before":{"xp":0,"checked":["4ca5539b-2c04-4c6f-aa6c-7e611e96fe91"],"awards":[]},"after":{"xp":4,"ids":["4ca5539b-2c04-4c6f-aa6c-7e611e96fe91"],"checked":["4ca5539b-2c04-4c6f-aa6c-7e611e96fe91"],"awards":["award:attempt:4ca5539b-2c04-4c6f-aa6c-7e611e96fe91"]},"ok":true}
+injected after-marker [ true, true ] {
+  xp: 0,
+  ids: undefined,
+  checked: [ '0eea7cba-6161-4665-9a95-d023fc50efa9' ],
+  awards: []
+}
+replay source resolved
+original attribution [ '2026-12-16', '2026-12-15', 1, 0 ] {
+  xp: 4,
+  ids: [ '0eea7cba-6161-4665-9a95-d023fc50efa9' ],
+  checked: [ '0eea7cba-6161-4665-9a95-d023fc50efa9' ],
+  awards: [ 'award:attempt:0eea7cba-6161-4665-9a95-d023fc50efa9' ]
+}
+AFTER RELOAD {"visible":false,"next":false,"reconcile":0}
+{"scenario":"after-marker","engine":"webkit","result":[0,1],"before":{"xp":0,"checked":["0eea7cba-6161-4665-9a95-d023fc50efa9"],"awards":[]},"after":{"xp":4,"ids":["0eea7cba-6161-4665-9a95-d023fc50efa9"],"checked":["0eea7cba-6161-4665-9a95-d023fc50efa9"],"awards":["award:attempt:0eea7cba-6161-4665-9a95-d023fc50efa9"]},"ok":true}
+EXIT 0
