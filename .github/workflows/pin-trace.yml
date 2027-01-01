@@ -1,0 +1,27 @@
+name: Synthetic WebKit recovery trace
+on:
+  push:
+    branches: [qa/pin-sequence-20270101]
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8777 --bind 127.0.0.1 &
+          export MATHS_BROWSER_ENGINES=chromium,webkit
+          export QA_BASE_URL=http://127.0.0.1:8777
+          node tests/p0-stalled-receipt-20261231.mjs
+          for f in tests/standard-b-recovery-browser-20261216.mjs tests/checked-close-browser-20261216.mjs tests/p0-*-20261215.mjs tests/french-quick-rules-next-ui-20261213.mjs tests/v3-languages-player-browser-20261212.mjs tests/v3-french-separate-reassessment-browser-20261213.mjs tests/daily-v3-maths-student-browser-20261125.mjs; do
+            if [ "$f" = "tests/p0-recovery-quota-touch-20261215.mjs" ]; then node tests/home-pin-trace.mjs; break; fi
+            node "$f"
+          done
+
