@@ -1,3 +1,4 @@
+import {markGuided} from './guided-marking.js'
 import {markClaim} from './claim-marking.js'
 import {markStructured} from './structured-response.js'
 
@@ -285,6 +286,7 @@ function scienceConclusionEquivalent(accepted, given){
 
 // Reviewed responses keep symbols, dimensions, direction and chemical element case significant.
 function B(e,t,n,r){
+ if(e._registerDaily&&e._guided)return markGuided(e,t)
  if(e._registerDaily&&e._claim)return markClaim(e,t)
  if(e._registerDaily&&e._controlledFull){
   const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,;:!?]/g,' ').replace(/\s+/g,' ').trim()

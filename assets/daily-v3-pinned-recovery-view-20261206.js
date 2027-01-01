@@ -1,3 +1,4 @@
+import {useListening} from './listening.js'
 import {structuredAnswer} from './structured-response.js'
 import {consumeSubmittedTouch} from './recovery-choice-guard-20261231.js?runtime=a168202701010001';
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
@@ -121,7 +122,9 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  const heldAnswer=useRef(null);
  const guard=q?guardSlot(pinnedPrefix+JSON.stringify([date,taskId,q.slotId||q.id,q.id]),heldAnswer,acquireStudyLock,serialRecoveryDraft):null;
  const peer=usePeerMark(react,q&&!feedback&&!vocab?['v3-pinned-recovery',date,taskId,q.slotId||q.id].join(':'):null,q?.id,readScopedProtectedFirstAnswers,lock);
+ const audio=useListening(react,h,feedback?null:q)
  const submit=async value=>{
+  if(!audio.heard&&guard?.pending===null)return
   if(peer&&guard?.pending===null)return;
   if(!guard||guard.lost||(guard.pending!==null&&guard.pending!==value))return;
   if(lock.current||!q||!supports(q)||(q.stimulus?.image&&loadedDiagram!==q.id+'|'+q.stimulus.image))return;
@@ -170,7 +173,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  if(Object.keys(stimulus).some(k=>!['text','direction','marks','image','imageAlt'].includes(k)&&stimulus[k]!=null&&stimulus[k]!=='')||
    (stimulus.image&&!diagram))return card([header,h('p',{role:'alert',children:'This question needs a stimulus format not yet supported in Recovery.'}),home]);
  const diagramKey=q.id+'|'+diagram,diagramReady=!diagram||loadedDiagram===diagramKey;
- const controlsDisabled=busy||!diagramReady||guard.lost||guard.pending!==null;
+ const controlsDisabled=!audio.heard||busy||!diagramReady||guard.lost||guard.pending!==null;
  // Bind activation to one visible slot. A late synthetic click cannot
  // activate a new option after feedback or navigation has replaced it.
  const slot=q.slotId||q.id;
@@ -207,6 +210,7 @@ export function PinnedRecoveryView({react,jsx,store,subject,today,readTopic,ques
  return card([header,reviewNotice,reviewExport,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId||q.id,children:[
   h('p',{children:(vocab?session.pin?.purpose:q._v3RecoveryPurpose)==='extra-practice'?'Extra practice':'Missing credit'}),
   h('p',{children:(vocab?session.remainingItems.length:session.required)+' questions remaining in this section'}),
+  audio.control,
   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,
   diagram?h('img',{key:diagramKey,src:diagram,alt:stimulus.imageAlt||'Diagram for this question',className:'block max-w-full h-auto mx-auto',onLoad:()=>{setLoadedDiagram(diagramKey);setFailedDiagram('')},onError:()=>{setLoadedDiagram('');setFailedDiagram(diagramKey)}}):null,
   diagram&&!diagramReady?h('p',{role:'status',children:failedDiagram===diagramKey?'Diagram failed to load. Retry before answering.':'Loading the question diagram…'}):null,

@@ -1,3 +1,4 @@
+import {useListening} from './listening.js'
 import {structuredAnswer} from './structured-response.js'
 import {consumeSubmittedTouch} from './recovery-choice-guard-20261231.js?runtime=a168202701010001';
 import {fixedSurface,scheme,topicLine} from './fixed-study-surface-20261231.js';
@@ -67,7 +68,9 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const heldAnswer=useRef(null);
  const guard=q?guardSlot(dailyPrefix+JSON.stringify([day,taskId,q.slotId||q.id,q.id]),heldAnswer,acquireStudyLock,serialRecoveryDraft):null;
  const peer=usePeerMark(react,q&&!feedback?['v3-daily-slot',day,taskId,q.slotId].join(':'):null,q?.id,readScopedProtectedFirstAnswers,lock);
+ const audio=useListening(react,h,feedback?null:q)
  const submit=async value=>{
+  if(!audio.heard&&guard?.pending===null)return
   if(peer&&guard?.pending===null)return;
   if(!guard||guard.lost||(guard.pending!==null&&guard.pending!==value))return;
   if(lock.current||!supported||!diagramReady)return;
@@ -96,10 +99,11 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?(taskId==='languages-standard'&&!task.done?'Language section completed.':'Daily task completed.'):'All allocated slots answered. Your marks are saved; further approved practice is required.'}),
    other&&!task.done?h('a',{href:other.href,className:'btn-primary',children:'Continue '+(other.entry.subject==='french'?'French':'Latin')}):null,home]);
  if(!supported)return card([heading,h('p',{role:'alert',children:'This question requires a format not yet supported by this player.'}),home]);
- const disabled=busy||!diagramReady||guard.lost||guard.pending!==null;
+ const disabled=!audio.heard||busy||!diagramReady||guard.lost||guard.pending!==null;
  const readResponse=form=>q.physicsFields?physicsFormValue(form):form.querySelector('textarea')?.value||'';
  return card([heading,hs('div',{'data-question-id':q.id,'data-slot-id':q.slotId,children:[
   q.repeated?h('p',{children:'Repeated practice'}):null,
+  audio.control,
   stimulus.text&&!(q.prompt||'').includes(stimulus.text)?h('p',{className:'whitespace-pre-wrap',children:stimulus.text}):null,
   diagram?h('img',{key:diagramKey,src:diagram,alt:stimulus.imageAlt||'Question diagram',className:'block max-w-full h-auto mx-auto',onLoad:()=>{setDiagramLoaded(diagramKey);setDiagramFailed('')},onError:()=>{setDiagramLoaded('');setDiagramFailed(diagramKey)}}):null,
   diagramFailed===diagramKey?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading diagram'}):null,

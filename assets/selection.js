@@ -1,3 +1,4 @@
+import {guided} from './guided-index.js'
 import {claims} from './claim-index.js'
 import {groups} from './structured-index.js'
 import {reviewed,files} from './register-index.js'
@@ -11,6 +12,16 @@ export async function approvedPacket(subject,year,topicId,id){
   const q=packets.get(id)
   if(!q||q.topicId!==topicId||q.subject!==subject||q.year!==year||q.conceptId!==row.conceptId)throw Error('Invalid structured packet')
   return q
+ }
+ if(row.guided){
+  const {default:part}=await import('./'+row.guided)
+  const item=part.find(q=>q.id===id)
+  if(!item||item.topicId!==topicId||item.subject!==subject||item.year!==year||item.conceptId!==row.conceptId)throw Error('Invalid guided packet')
+  if(!item._clip)return item
+  const [file,key]=item._clip
+  const audio=(await import('./'+file)).default[key]
+  if(!audio)throw Error('Audio missing. Please retry.')
+  return {...item,_speech:audio}
  }
  const path=row.claim||files[subject+year].find(([last])=>id<=last)?.[1]
  if(!path)throw Error('Unresolved registered question')
@@ -72,6 +83,9 @@ function additions(subject,year,mastery){
  }
  for(const [id,s,y,topicId,conceptId,claim] of claims)if(s===subject&&y===year&&!rows.has(id)){
   rows.set(id,{topicId,registered:true,claim,conceptId,sessionFamily:conceptId,ids:[id]})
+ }
+ for(const [id,s,y,topicId,conceptId,partName] of guided)if(s===subject&&y===year&&!rows.has(id)){
+  rows.set(id,{topicId,registered:true,guided:partName,conceptId,sessionFamily:conceptId,ids:[id]})
  }
  catalog.set(key,rows)
  return rows
