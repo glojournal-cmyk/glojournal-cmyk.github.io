@@ -284,6 +284,12 @@ function scienceConclusionEquivalent(accepted, given){
 
 // Reviewed responses keep symbols, dimensions, direction and chemical element case significant.
 function B(e,t,n,r){
+ if(e._registerDaily&&e._controlledFull){
+  const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,;:!?]/g,' ').replace(/\s+/g,' ').trim()
+  const input=norm(t)
+  const ok=!!input&&e.answer.accepted.some(v=>norm(v)===input)
+  return {ok,score:Number(ok),total:1,errorKind:ok?null:'translation',model:e.answer.accepted[0],accentOnly:false}
+ }
  if(e._registerDaily&&e._structured)return markStructured(e,t)
  if(e._registerDaily&&e.topicId==='bank-chemistry-chemistry-school-mock-20261114'&&e.format==='typed_short'){
   const norm=x=>String(x).trim().replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-8320)).replace(/→|=>/g,'->').replace(/\s+/g,'')

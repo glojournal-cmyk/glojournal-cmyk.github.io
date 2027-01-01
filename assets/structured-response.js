@@ -6,7 +6,7 @@ export function structuredAnswer({jsx,q,disabled,submit}){
  const key=q.slotId||q.id
  const fields=labels.map((label,i)=>hs('label',{style:{display:'grid',gap:6,margin:'12px 0'},children:[
   h('span',{children:label}),hs('select',{required:true,disabled,defaultValue:'',name:'part'+i,style:{display:'block',width:'100%',minHeight:46,padding:9,fontSize:16,background:'#fff',color:'#112e28',border:'1px solid #477167',borderRadius:8},
-   children:[h('option',{value:'',disabled:true,children:'Choose…'}),...options.map((s,j)=>h('option',{value:String(j),children:String.fromCharCode(65+j)+' · '+s},j))]})
+   children:[h('option',{value:'',children:'Choose…'}),...options.map((s,j)=>h('option',{value:String(j),children:String.fromCharCode(65+j)+' · '+s},j))]})
  ]},key+':'+i))
  return hs('form',{onSubmit:e=>{
   e.preventDefault()
