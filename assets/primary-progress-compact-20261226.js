@@ -684,13 +684,13 @@ async function publishAward(id,identity,store,compute){
   const totals=effects(slot.primary,after[2],record.state)
   const intent={base,rev,id,gen,before,after,award:{rev,id,signature,value,totals}}
   const key=[id,gen,rev]
-  verifiedPut(inflightKey,JSON.stringify({key}))
+  // The first durable marker must itself survive a stop before IDB prepare.
+  verifiedPut(inflightKey,JSON.stringify({key,intent}))
   try{
    await ledger(id,{...intent,prepare:true})
    await ledger(id,intent)
    await settlePublisher(intent)
   }catch(error){
-   verifiedPut(inflightKey,JSON.stringify({key,intent}))
    if(!transient(error))throw error
    await new Promise(r=>setTimeout(r,80))
    const current=await readDecision(id)
