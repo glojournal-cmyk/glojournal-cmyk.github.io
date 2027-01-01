@@ -1,0 +1,147 @@
+{
+ "chromium": {
+  "daily": [
+   "STATE initial [\"2027-01-05\",11,9239,147,3565,3565,3565,912,false,0]",
+   "STATE french [\"2027-01-05\",11,9383,147,3595,3595,3565,912,false,1]",
+   "STATE latin [\"2027-01-05\",11,9527,147,3625,3625,3565,912,false,2]",
+   "STATE maths [\"2027-01-05\",11,9527,147,3635,3635,3565,912,false,2]",
+   "STATE languages-standard [\"2027-01-05\",11,9527,147,3645,3645,3565,912,false,4]",
+   "STATE y8-standard-a [\"2027-01-05\",11,9527,147,3655,3655,3565,912,false,5]",
+   "STATE y8-standard-b [\"2027-01-05\",11,9527,147,3665,3665,3565,912,false,6]",
+   "STATE y8-mastery-a [\"2027-01-05\",11,9527,147,3685,3685,3565,912,false,7]",
+   "STATE y8-mastery-b [\"2027-01-05\",11,9527,147,3705,3705,3565,912,false,8]",
+   "STATE weakness-review [\"2027-01-05\",11,9527,147,3715,3715,3565,912,false,9]",
+   "STATE due-review [\"2027-01-05\",11,9527,147,3725,3725,3565,912,false,10]",
+   "STATE year9-light [\"2027-01-05\",11,9527,147,3740,3740,3565,912,false,11]",
+   "STATE final [\"2027-01-05\",11,9527,147,3740,3740,3565,912,false,11]",
+   "COMPLETE [ 11, 3740, 9527, 62 ]",
+   "STATE day2 [\"2027-01-06\",11,9527,147,3740,3740,3565,912,false,0]",
+   "PRIOR 11"
+  ],
+  "recovery": [
+   "RECOVERY_COMPLETION_PASS chromium french-vocab 30",
+   "RECOVERY_COMPLETION_PASS chromium latin-vocab 30",
+   "RECOVERY_COMPLETION_PASS chromium y8-standard-a 10",
+   "RECOVERY_COMPLETION_PASS chromium y8-mastery-a 20",
+   "RECOVERY_COMPLETION_PASS chromium y8-mastery-b 20",
+   "RECOVERY_COMPLETION_PASS chromium weakness-review 10",
+   "RECOVERY_COMPLETION_PASS chromium due-review 10",
+   "RECOVERY_COMPLETION_PASS chromium year9-light 15",
+   "RECOVERY_COMPLETION_PASS chromium maths-daily 10",
+   "RECOVERY_COMPLETION_PASS chromium languages-standard 10",
+   "RECOVERY_COMPLETION_PASS chromium y8-standard-b 10"
+  ],
+  "reopenAndFallback": [
+   "HUD MIND: 9239 XP. Study XP across all subjects base/public 0",
+   "ARCHIVED 2565",
+   "HUD MIND: 9239 XP. Study XP across all subjects staged/public 0",
+   "UPGRADE PASS",
+   "HUD MIND: 9243 XP. Study XP across all subjects staged/public 2",
+   "FIRST ANSWER AND XP PASS 9243",
+   "HUD MIND: 9243 XP. Study XP across all subjects staged/public 2",
+   "HUD MIND: 9243 XP. Study XP across all subjects rollback/public 2",
+   "HUD MIND: 9243 XP. Study XP across all subjects rollback/public 2",
+   "ROLLBACK PASS"
+  ],
+  "mathHistoricalWrong": 37,
+  "mathWithTwoIntentionalErrors": {
+   "count": 3585,
+   "unique": 3585,
+   "done": true,
+   "recovered": true,
+   "wrong": 39
+  },
+  "compact": [
+   "SIZES 1753779 220474",
+   "AT_START [ true, 243665, 0 ]",
+   "STATE complete [\"2027-01-05\",11,9433,147,3595,3595,3565,912,false,1]",
+   "END {\"count\":3595,\"unique\":3595,\"done\":true,\"rev\":31}"
+  ],
+  "archived": [
+   "PHYSICAL [ [ true, 126905, 2565, 2029034 ], [ true, 126905, 2565, 2029034 ] ]",
+   "USED [ 126905, 2565 ]",
+   "STATE complete [\"2027-01-05\",11,9433,147,3595,3595,3565,912,false,1]",
+   "END {\"count\":3595,\"unique\":3595,\"done\":true,\"rev\":31}"
+  ]
+ },
+ "webkit": {
+  "daily": [
+   "STATE initial [\"2027-01-05\",11,9239,147,3565,3565,3565,912,false,0]",
+   "STATE french [\"2027-01-05\",11,9383,147,3595,3595,3565,912,false,1]",
+   "STATE latin [\"2027-01-05\",11,9527,147,3625,3625,3565,912,false,2]",
+   "STATE maths [\"2027-01-05\",11,9527,147,3635,3635,3565,912,false,2]",
+   "STATE languages-standard [\"2027-01-05\",11,9527,147,3645,3645,3565,912,false,4]",
+   "STATE y8-standard-a [\"2027-01-05\",11,9527,147,3655,3655,3565,912,false,5]",
+   "STATE y8-standard-b [\"2027-01-05\",11,9527,147,3665,3665,3565,912,false,6]",
+   "STATE y8-mastery-a [\"2027-01-05\",11,9527,147,3685,3685,3565,912,false,7]",
+   "STATE y8-mastery-b [\"2027-01-05\",11,9527,147,3705,3705,3565,912,false,8]",
+   "STATE weakness-review [\"2027-01-05\",11,9527,147,3715,3715,3565,912,false,9]",
+   "STATE due-review [\"2027-01-05\",11,9527,147,3725,3725,3565,912,false,10]",
+   "STATE year9-light [\"2027-01-05\",11,9527,147,3740,3740,3565,912,false,11]",
+   "STATE final [\"2027-01-05\",11,9527,147,3740,3740,3565,912,false,11]",
+   "COMPLETE [ 11, 3740, 9527, 62 ]",
+   "STATE day2 [\"2027-01-06\",11,9527,147,3740,3740,3565,912,false,0]",
+   "PRIOR 11"
+  ],
+  "recovery": [
+   "RECOVERY_COMPLETION_PASS webkit french-vocab 30",
+   "RECOVERY_COMPLETION_PASS webkit latin-vocab 30",
+   "RECOVERY_COMPLETION_PASS webkit y8-standard-a 10",
+   "RECOVERY_COMPLETION_PASS webkit y8-mastery-a 20",
+   "RECOVERY_COMPLETION_PASS webkit y8-mastery-b 20",
+   "RECOVERY_COMPLETION_PASS webkit weakness-review 10",
+   "RECOVERY_COMPLETION_PASS webkit due-review 10",
+   "RECOVERY_COMPLETION_PASS webkit year9-light 15",
+   "RECOVERY_COMPLETION_PASS webkit maths-daily 10",
+   "RECOVERY_COMPLETION_PASS webkit languages-standard 10",
+   "RECOVERY_COMPLETION_PASS webkit y8-standard-b 10"
+  ],
+  "reopenAndFallback": [
+   "HUD MIND: 9239 XP. Study XP across all subjects base/public 0",
+   "ARCHIVED 2565",
+   "HUD MIND: 9239 XP. Study XP across all subjects staged/public 0",
+   "UPGRADE PASS",
+   "HUD MIND: 9243 XP. Study XP across all subjects staged/public 2",
+   "FIRST ANSWER AND XP PASS 9243",
+   "HUD MIND: 9243 XP. Study XP across all subjects staged/public 2",
+   "HUD MIND: 9243 XP. Study XP across all subjects rollback/public 2",
+   "HUD MIND: 9243 XP. Study XP across all subjects rollback/public 2",
+   "ROLLBACK PASS"
+  ],
+  "mathHistoricalWrong": 37,
+  "mathWithTwoIntentionalErrors": {
+   "count": 3585,
+   "unique": 3585,
+   "done": true,
+   "recovered": true,
+   "wrong": 39
+  },
+  "compact": [
+   "SIZES 1753779 220474",
+   "AT_START [ true, 243803, 0 ]",
+   "STATE complete [\"2027-01-05\",11,9433,147,3595,3595,3565,912,false,1]",
+   "END {\"count\":3595,\"unique\":3595,\"done\":true,\"rev\":31}"
+  ],
+  "archived": [
+   "PHYSICAL [ [ true, 126890, 2565, 2029005 ], [ true, 126890, 2565, 2029005 ] ]",
+   "USED [ 126890, 2565 ]",
+   "STATE complete [\"2027-01-05\",11,9433,147,3595,3595,3565,912,false,1]",
+   "END {\"count\":3595,\"unique\":3595,\"done\":true,\"rev\":31}"
+  ]
+ },
+ "exceptions": {
+  "rawUnarchivedChromiumBaselineAndCandidate": {
+   "base-raw.log": "TRACE project Failed to execute 'setItem' on 'Storage': Setting the value of 'sg-v2-publishing' exceeded the quota. QuotaExceededError: Failed to execute 'setItem' o",
+   "debug.log": "TRACE project Failed to execute 'setItem' on 'Storage': Setting the value of 'sg-v2-publishing' exceeded the quota. QuotaExceededError: Failed to execute 'setItem' o"
+  },
+  "webkitDirectNavigation": [
+   "INCOMPLETE y8-mastery-a 0 page.goto: Navigation to \"http://127.0.0.1:8798/study/physics/practise?daily=1&locked=1&year=8&mode=mastery&task=y8-mastery-a&v3slots=1\" is interrupted by anoth ",
+   "STATE final [\"2027-01-05\",11,9527,147,3720,3720,3565,912,false,10]"
+  ],
+  "starMapErrorsInTenOpens": 3,
+  "testHarnessCorrections": [
+   "Rechecked Standard B on Chromium after correcting test driver double-entry after a physics multi-field response.",
+   "Compared Maths wrong count as a delta: 37 existing, 39 after two intentional mistakes."
+  ]
+ }
+}

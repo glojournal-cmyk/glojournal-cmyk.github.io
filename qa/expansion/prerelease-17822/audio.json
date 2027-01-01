@@ -1,0 +1,4016 @@
+[
+ {
+  "id": "fr-y8-gen-fv-02-0011-il-pleut-listen",
+  "ref": "Il pleut",
+  "heard": "il pleut",
+  "match": "text",
+  "rate": 3.9,
+  "seconds": 1.2016875,
+  "active": 0.51275
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0012-il-gele-listen",
+  "ref": "Il gèle",
+  "heard": "il gèle",
+  "match": "text",
+  "rate": 2.9,
+  "seconds": 1.1755625,
+  "active": 0.6890625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0014-je-joue-aux-cartes-listen",
+  "ref": "Je joue aux cartes",
+  "heard": "je joue cartes",
+  "match": "near",
+  "rate": 4.12,
+  "seconds": 1.64575,
+  "active": 0.971
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0015-je-pense-listen",
+  "ref": "Je pense",
+  "heard": "je pense",
+  "match": "text",
+  "rate": 2.97,
+  "seconds": 1.358375,
+  "active": 0.673625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0016-je-danse-listen",
+  "ref": "Je danse",
+  "heard": "je danse",
+  "match": "text",
+  "rate": 3.15,
+  "seconds": 1.306125,
+  "active": 0.6343125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0017-je-dessine-listen",
+  "ref": "Je dessine",
+  "heard": "je dessine",
+  "match": "text",
+  "rate": 3.94,
+  "seconds": 1.43675,
+  "active": 0.7605
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0018-je-chante-listen",
+  "ref": "Je chante",
+  "heard": "je chante",
+  "match": "text",
+  "rate": 2.76,
+  "seconds": 1.410625,
+  "active": 0.723625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0019-je-travaille-sur-l-ordinateur-listen",
+  "ref": "Je travaille",
+  "heard": "je travaille",
+  "match": "text",
+  "rate": 3.79,
+  "seconds": 1.4628125,
+  "active": 0.7910625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0020-je-reste-a-la-maison-listen",
+  "ref": "Je reste à la maison",
+  "heard": "je reste à la maison",
+  "match": "text",
+  "rate": 6.01,
+  "seconds": 1.64575,
+  "active": 0.99775
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0021-je-range-ma-chambre-listen",
+  "ref": "Je range ma chambre",
+  "heard": "je range ma chambre",
+  "match": "text",
+  "rate": 3.57,
+  "seconds": 1.828625,
+  "active": 1.1203125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0022-je-surfe-le-net-listen",
+  "ref": "Je surfe le net",
+  "heard": "je surfe le net",
+  "match": "text",
+  "rate": 4.06,
+  "seconds": 1.698,
+  "active": 0.9851875
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0023-je-regarde-la-tele-listen",
+  "ref": "Je regarde la télé",
+  "heard": "je regarde la télé",
+  "match": "text",
+  "rate": 5.23,
+  "seconds": 1.828625,
+  "active": 1.1463125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0024-j-ecoute-la-radio-listen",
+  "ref": "J’écoute la radio",
+  "heard": "j'écoute la radio",
+  "match": "text",
+  "rate": 5.05,
+  "seconds": 1.671875,
+  "active": 0.990125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0025-j-ecoute-de-la-musique-listen",
+  "ref": "J’écoute de la musique",
+  "heard": "j'écoute de la musique",
+  "match": "text",
+  "rate": 5.93,
+  "seconds": 1.9330625,
+  "active": 1.0113125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0026-je-telephone-a-mes-amis-listen",
+  "ref": "Je téléphone à mes amis",
+  "heard": "je téléphone à mes amis",
+  "match": "text",
+  "rate": 6.72,
+  "seconds": 1.907,
+  "active": 1.190625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0027-je-discute-avec-mes-amis-listen",
+  "ref": "Je discute avec mes amis",
+  "heard": "je discute avec mes amis",
+  "match": "text",
+  "rate": 6.2,
+  "seconds": 1.9591875,
+  "active": 1.2895625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0028-je-retrouve-mes-amis-listen",
+  "ref": "Je retrouve mes amis",
+  "heard": "je retrouve mes amis",
+  "match": "text",
+  "rate": 5.52,
+  "seconds": 1.75025,
+  "active": 1.086375
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0029-je-fais-mes-devoirs-listen",
+  "ref": "Je fais mes devoirs",
+  "heard": "je fais mes devoirs",
+  "match": "text",
+  "rate": 5.27,
+  "seconds": 1.619625,
+  "active": 0.9481875
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0030-je-joue-aux-billes-listen",
+  "ref": "Je joue aux billes",
+  "heard": "je joue aux billes",
+  "match": "text",
+  "rate": 5.86,
+  "seconds": 1.306125,
+  "active": 0.6825625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0031-je-lis-listen",
+  "ref": "Je lis",
+  "heard": "lis",
+  "match": "different",
+  "rate": 4.99,
+  "seconds": 1.0710625,
+  "active": 0.4010625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0032-je-fais-du-coloriage-listen",
+  "ref": "Je fais du coloriage",
+  "heard": "je fais du coloriage",
+  "match": "text",
+  "rate": 4.64,
+  "seconds": 1.9591875,
+  "active": 1.2941875
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0034-j-adore-listen",
+  "ref": "J’adore",
+  "heard": "j'adore",
+  "match": "text",
+  "rate": 3.26,
+  "seconds": 1.306125,
+  "active": 0.614375
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0035-j-aime-listen",
+  "ref": "J’aime",
+  "heard": "j'aime",
+  "match": "text",
+  "rate": 2.2,
+  "seconds": 1.0449375,
+  "active": 0.454625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0036-j-aime-beaucoup-listen",
+  "ref": "J’aime beaucoup",
+  "heard": "j'aime beaucoup",
+  "match": "text",
+  "rate": 3.66,
+  "seconds": 1.4628125,
+  "active": 0.8205625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0037-j-aime-quelquefois-listen",
+  "ref": "J’aime",
+  "heard": "j'aime",
+  "match": "text",
+  "rate": 2.2,
+  "seconds": 1.0449375,
+  "active": 0.454625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0038-je-n-aime-pas-listen",
+  "ref": "Je n’aime pas",
+  "heard": "je n'aime pas",
+  "match": "text",
+  "rate": 4.24,
+  "seconds": 1.3845,
+  "active": 0.7083125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0039-je-n-aime-pas-beaucoup-listen",
+  "ref": "Je n’aime pas beaucoup",
+  "heard": "je n'aime pas beaucoup",
+  "match": "text",
+  "rate": 5.52,
+  "seconds": 1.54125,
+  "active": 0.9065625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0040-je-deteste-listen",
+  "ref": "Je déteste",
+  "heard": "je déteste",
+  "match": "text",
+  "rate": 3.7,
+  "seconds": 1.410625,
+  "active": 0.81075
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0041-je-prefere-listen",
+  "ref": "Je préfère",
+  "heard": "je préfère",
+  "match": "text",
+  "rate": 3.77,
+  "seconds": 1.489,
+  "active": 0.7948125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0042-je-pense-que-listen",
+  "ref": "je pense que",
+  "heard": "je pense que",
+  "match": "text",
+  "rate": 4.32,
+  "seconds": 1.358375,
+  "active": 0.695
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0043-parce-que-listen",
+  "ref": "parce que",
+  "heard": "parce que",
+  "match": "text",
+  "rate": 4.1,
+  "seconds": 1.1494375,
+  "active": 0.4876875
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0044-c-est-listen",
+  "ref": "c’est",
+  "heard": "c'est",
+  "match": "text",
+  "rate": 3.26,
+  "seconds": 0.9404375,
+  "active": 0.307
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0045-parce-que-c-est-listen",
+  "ref": "parce que c’est",
+  "heard": "parce que c'est",
+  "match": "text",
+  "rate": 4.61,
+  "seconds": 1.358375,
+  "active": 0.65125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0046-parce-que-ce-n-est-pas-listen",
+  "ref": "parce que ce n’est pas",
+  "heard": "parce que ce n'est pas",
+  "match": "text",
+  "rate": 6.21,
+  "seconds": 1.515125,
+  "active": 0.805
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0048-interessant-listen",
+  "ref": "intéressant",
+  "heard": "intéressant",
+  "match": "text",
+  "rate": 5.52,
+  "seconds": 1.410625,
+  "active": 0.72525
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0049-fascinant-listen",
+  "ref": "fascinant",
+  "heard": "fascinant",
+  "match": "text",
+  "rate": 4.71,
+  "seconds": 1.306125,
+  "active": 0.6373125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0051-educatif-listen",
+  "ref": "éducatif",
+  "heard": "éducatif",
+  "match": "text",
+  "rate": 5.33,
+  "seconds": 1.358375,
+  "active": 0.7510625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0052-ennuyeux-listen",
+  "ref": "ennuyeux",
+  "heard": "ennuyeux",
+  "match": "text",
+  "rate": 7.03,
+  "seconds": 1.2539375,
+  "active": 0.56875
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0053-embetant-listen",
+  "ref": "embêtant",
+  "heard": "embêtant",
+  "match": "text",
+  "rate": 5.43,
+  "seconds": 1.2539375,
+  "active": 0.5525625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0060-ou-habites-tu-listen",
+  "ref": "Où habites-tu ?",
+  "heard": "où habites-tu",
+  "match": "text",
+  "rate": 6.13,
+  "seconds": 1.358375,
+  "active": 0.652625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0061-j-habite-listen",
+  "ref": "J’habite",
+  "heard": "j'habite",
+  "match": "text",
+  "rate": 3.44,
+  "seconds": 1.2278125,
+  "active": 0.5813125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0063-je-voudrais-habiter-listen",
+  "ref": "Je voudrais habiter",
+  "heard": "je voudrais l'habiter",
+  "match": "near",
+  "rate": 6.19,
+  "seconds": 1.671875,
+  "active": 0.969875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0067-dans-un-village-listen",
+  "ref": "dans un village",
+  "heard": "dans un village",
+  "match": "text",
+  "rate": 4.04,
+  "seconds": 1.5935,
+  "active": 0.9913125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0068-a-la-montagne-listen",
+  "ref": "à la montagne",
+  "heard": "à la montagne",
+  "match": "text",
+  "rate": 4.66,
+  "seconds": 1.54125,
+  "active": 0.8578125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0070-a-la-campagne-listen",
+  "ref": "à la campagne",
+  "heard": "a la campagne",
+  "match": "homophone",
+  "rate": 4.75,
+  "seconds": 1.515125,
+  "active": 0.842
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0071-sur-la-lune-listen",
+  "ref": "sur la lune",
+  "heard": "sur la lune",
+  "match": "text",
+  "rate": 3.63,
+  "seconds": 1.515125,
+  "active": 0.826625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0072-sur-une-ile-listen",
+  "ref": "sur une île",
+  "heard": "sur une île",
+  "match": "text",
+  "rate": 4.13,
+  "seconds": 1.410625,
+  "active": 0.725875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0073-pres-de-listen",
+  "ref": "près de",
+  "heard": "près de",
+  "match": "text",
+  "rate": 4.57,
+  "seconds": 1.1233125,
+  "active": 0.437375
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0074-a-cote-de-listen",
+  "ref": "à côté de",
+  "heard": "a côté de",
+  "match": "homophone",
+  "rate": 5.63,
+  "seconds": 1.3845,
+  "active": 0.709875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0078-en-listen",
+  "ref": "en",
+  "heard": "un",
+  "match": "different",
+  "rate": 3.43,
+  "seconds": 0.9665625,
+  "active": 0.2916875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0081-au-pays-de-galles-listen",
+  "ref": "Au Pays de Galles",
+  "heard": "au pays de galles",
+  "match": "text",
+  "rate": 5.09,
+  "seconds": 1.671875,
+  "active": 0.9823125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0082-au-canada-listen",
+  "ref": "Au Canada",
+  "heard": "au canada",
+  "match": "text",
+  "rate": 5.76,
+  "seconds": 1.410625,
+  "active": 0.6946875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0083-en-angleterre-listen",
+  "ref": "En Angleterre",
+  "heard": "en angleterre",
+  "match": "text",
+  "rate": 4.59,
+  "seconds": 1.567375,
+  "active": 0.8720625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0084-en-belgique-listen",
+  "ref": "En Belgique",
+  "heard": "en belgique",
+  "match": "text",
+  "rate": 4.18,
+  "seconds": 1.43675,
+  "active": 0.71725
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0085-en-ecosse-listen",
+  "ref": "En Écosse",
+  "heard": "en écosse",
+  "match": "text",
+  "rate": 4.14,
+  "seconds": 1.410625,
+  "active": 0.7249375
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0086-en-france-listen",
+  "ref": "En France",
+  "heard": "en france",
+  "match": "text",
+  "rate": 2.77,
+  "seconds": 1.410625,
+  "active": 0.7230625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0087-en-irlande-listen",
+  "ref": "En Irlande",
+  "heard": "en irlande",
+  "match": "text",
+  "rate": 3.85,
+  "seconds": 1.489,
+  "active": 0.780125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0089-en-coree-listen",
+  "ref": "En Corée",
+  "heard": "encore et",
+  "match": "near",
+  "rate": 4.93,
+  "seconds": 1.28,
+  "active": 0.6080625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0090-en-inde-listen",
+  "ref": "En Inde",
+  "heard": "en inde",
+  "match": "text",
+  "rate": 3.42,
+  "seconds": 1.306125,
+  "active": 0.585125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0096-mes-parents-listen",
+  "ref": "mes parents",
+  "heard": "mes parents",
+  "match": "text",
+  "rate": 5.49,
+  "seconds": 1.2278125,
+  "active": 0.546
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0105-amusant-e-listen",
+  "ref": "amusant",
+  "heard": "amusant",
+  "match": "text",
+  "rate": 6.32,
+  "seconds": 1.1494375,
+  "active": 0.474875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0106-bavard-e-listen",
+  "ref": "bavard",
+  "heard": "bavard",
+  "match": "text",
+  "rate": 3.03,
+  "seconds": 1.33225,
+  "active": 0.6608125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0107-embetant-e-listen",
+  "ref": "embêtant",
+  "heard": "embêtant",
+  "match": "text",
+  "rate": 5.43,
+  "seconds": 1.2539375,
+  "active": 0.5525625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0113-intelligent-e-listen",
+  "ref": "intelligent",
+  "heard": "intelligent",
+  "match": "text",
+  "rate": 5.98,
+  "seconds": 1.358375,
+  "active": 0.6688125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0116-moche-listen",
+  "ref": "moche",
+  "heard": "marche",
+  "match": "different",
+  "rate": 2.1,
+  "seconds": 0.9665625,
+  "active": 0.4754375
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0117-petit-e-listen",
+  "ref": "petit",
+  "heard": "petit",
+  "match": "text",
+  "rate": 4.92,
+  "seconds": 1.0971875,
+  "active": 0.4063125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0119-stresse-e-listen",
+  "ref": "stressé",
+  "heard": "stressé",
+  "match": "text",
+  "rate": 3.36,
+  "seconds": 1.28,
+  "active": 0.596
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0121-relaxant-listen",
+  "ref": "relaxant",
+  "heard": "relaxant",
+  "match": "text",
+  "rate": 4.35,
+  "seconds": 1.3845,
+  "active": 0.6889375
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0130-avec-listen",
+  "ref": "avec",
+  "heard": "avec",
+  "match": "text",
+  "rate": 4.25,
+  "seconds": 1.1233125,
+  "active": 0.4706875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0131-quelquefois-listen",
+  "ref": "quelquefois",
+  "heard": "quelquefois",
+  "match": "text",
+  "rate": 4.18,
+  "seconds": 1.358375,
+  "active": 0.7181875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0132-sur-listen",
+  "ref": "sur",
+  "heard": "sur",
+  "match": "text",
+  "rate": 1.92,
+  "seconds": 1.1494375,
+  "active": 0.5198125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0133-il-lit-listen",
+  "ref": "il lit",
+  "heard": "ellie",
+  "match": "different",
+  "rate": 4.15,
+  "seconds": 1.1494375,
+  "active": 0.4824375
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0134-la-mere-de-ma-mere-listen",
+  "ref": "la mère de ma mère",
+  "heard": "la mère de ma mère",
+  "match": "text",
+  "rate": 4.96,
+  "seconds": 1.698,
+  "active": 1.007875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0135-le-fauteuil-de-papa-listen",
+  "ref": "le fauteuil de papa",
+  "heard": "le fauteuil de papa",
+  "match": "text",
+  "rate": 5.4,
+  "seconds": 1.8025,
+  "active": 1.11125
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0136-le-vase-prefere-de-maman-listen",
+  "ref": "le vase préféré de maman",
+  "heard": "le vase préféré de maman",
+  "match": "text",
+  "rate": 5.87,
+  "seconds": 2.0375625,
+  "active": 1.3635625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0137-le-marteau-de-papa-listen",
+  "ref": "le marteau de papa",
+  "heard": "le marteau de papa",
+  "match": "text",
+  "rate": 5.72,
+  "seconds": 1.724125,
+  "active": 1.0491875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0139-une-boite-de-tresor-listen",
+  "ref": "une boîte de trésor",
+  "heard": "une boîte de trésors",
+  "match": "homophone",
+  "rate": 4.11,
+  "seconds": 1.9330625,
+  "active": 1.2154375
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0140-les-murs-listen",
+  "ref": "les murs",
+  "heard": "les murs",
+  "match": "text",
+  "rate": 3.65,
+  "seconds": 1.2016875,
+  "active": 0.54725
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0141-un-chien-listen",
+  "ref": "un chien",
+  "heard": "un chien",
+  "match": "text",
+  "rate": 4.09,
+  "seconds": 1.1755625,
+  "active": 0.48875
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0142-une-araignee-listen",
+  "ref": "une araignée",
+  "heard": "une araignée",
+  "match": "text",
+  "rate": 5.82,
+  "seconds": 1.3845,
+  "active": 0.6870625
+ },
+ {
+  "id": "fr-y8-gen-fv-03-0143-un-fauteuil-listen",
+  "ref": "un fauteuil",
+  "heard": "un fauteuil",
+  "match": "text",
+  "rate": 3.85,
+  "seconds": 1.43675,
+  "active": 0.7793125
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0144-pour-le-petit-dejeuner-je-prends-listen",
+  "ref": "Pour le petit déjeuner, je prends",
+  "heard": "pour le petit-déjeuner je prends",
+  "match": "text",
+  "rate": 5.27,
+  "seconds": 2.4033125,
+  "active": 1.709
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0145-pour-le-dejeuner-je-prends-listen",
+  "ref": "Pour le déjeuner, je prends",
+  "heard": "pour le déjeuner je prends",
+  "match": "text",
+  "rate": 5.0,
+  "seconds": 2.0898125,
+  "active": 1.399125
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0146-pour-le-diner-je-prends-listen",
+  "ref": "Pour le dîner, je prends",
+  "heard": "pour le dîner je prends",
+  "match": "text",
+  "rate": 3.95,
+  "seconds": 2.1943125,
+  "active": 1.5183125
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0147-comme-dessert-je-prends-listen",
+  "ref": "Comme dessert, je prends",
+  "heard": "comme dessert je prends",
+  "match": "text",
+  "rate": 3.22,
+  "seconds": 2.2465625,
+  "active": 1.553875
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0148-qu-est-ce-que-tu-manges-listen",
+  "ref": "Qu’est-ce que tu manges ?",
+  "heard": "qu'est-ce que tu manges",
+  "match": "text",
+  "rate": 3.77,
+  "seconds": 1.75025,
+  "active": 1.0605625
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0149-qu-est-ce-que-tu-bois-listen",
+  "ref": "Qu’est-ce que tu bois ?",
+  "heard": "qu'est-ce que tu bois",
+  "match": "text",
+  "rate": 5.01,
+  "seconds": 1.489,
+  "active": 0.7979375
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0152-au-petit-dejeuner-listen",
+  "ref": "au petit déjeuner",
+  "heard": "au petit déjeuner",
+  "match": "text",
+  "rate": 6.25,
+  "seconds": 1.64575,
+  "active": 0.9594375
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0155-c-etait-listen",
+  "ref": "c’était",
+  "heard": "c'était",
+  "match": "text",
+  "rate": 4.07,
+  "seconds": 1.1494375,
+  "active": 0.4910625
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0156-vous-desirez-listen",
+  "ref": "Vous désirez ?",
+  "heard": "vous désirez",
+  "match": "text",
+  "rate": 5.46,
+  "seconds": 1.43675,
+  "active": 0.7328125
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0158-donnez-moi-un-paquet-de-listen",
+  "ref": "Donnez-moi un paquet de",
+  "heard": "donnez-moi un paquet de",
+  "match": "text",
+  "rate": 6.13,
+  "seconds": 1.724125,
+  "active": 1.1415
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0162-c-est-tout-oui-c-est-tout-listen",
+  "ref": "C’est tout ? Oui, c’est tout.",
+  "heard": "c'est tout oui c'est tout",
+  "match": "text",
+  "rate": 2.75,
+  "seconds": 2.4816875,
+  "active": 1.8189375
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0163-c-est-combien-listen",
+  "ref": "C’est combien ?",
+  "heard": "c'est combien",
+  "match": "text",
+  "rate": 4.52,
+  "seconds": 1.358375,
+  "active": 0.663
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0166-pour-commencer-je-prends-listen",
+  "ref": "Pour commencer, je prends",
+  "heard": "pour commencer je prends",
+  "match": "text",
+  "rate": 3.75,
+  "seconds": 2.2988125,
+  "active": 1.5986875
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0167-comme-dessert-je-prends-listen",
+  "ref": "Comme dessert, je prends",
+  "heard": "comme dessert je prends",
+  "match": "text",
+  "rate": 3.22,
+  "seconds": 2.2465625,
+  "active": 1.553875
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0168-l-addition-s-il-vous-plait-listen",
+  "ref": "L’addition, s’il vous plaît.",
+  "heard": "l'addition s'il vous plaît",
+  "match": "text",
+  "rate": 5.05,
+  "seconds": 1.880875,
+  "active": 1.1884375
+ },
+ {
+  "id": "fr-y8-gen-fv-04-0169-ou-sont-les-toilettes-par-la-listen",
+  "ref": "Où sont les toilettes ? Par là.",
+  "heard": "où sont les toilettes par là",
+  "match": "text",
+  "rate": 3.7,
+  "seconds": 2.56,
+  "active": 1.8908125
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0170-au-centre-commercial-listen",
+  "ref": "au centre commercial",
+  "heard": "au centre commercial",
+  "match": "text",
+  "rate": 4.04,
+  "seconds": 1.907,
+  "active": 1.2388125
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0171-au-cinema-listen",
+  "ref": "au cinéma",
+  "heard": "au cinéma",
+  "match": "text",
+  "rate": 6.08,
+  "seconds": 1.33225,
+  "active": 0.6579375
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0172-au-college-listen",
+  "ref": "au collège",
+  "heard": "au collège",
+  "match": "text",
+  "rate": 4.01,
+  "seconds": 1.410625,
+  "active": 0.74725
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0173-au-marchand-de-glaces-listen",
+  "ref": "au marchand de glaces",
+  "heard": "au marchand de glaces",
+  "match": "text",
+  "rate": 4.48,
+  "seconds": 1.8025,
+  "active": 1.1151875
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0174-au-supermarche-listen",
+  "ref": "au supermarché",
+  "heard": "au supermarché",
+  "match": "text",
+  "rate": 4.98,
+  "seconds": 1.724125,
+  "active": 1.00325
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0175-au-tabac-listen",
+  "ref": "au tabac",
+  "heard": "au tabac",
+  "match": "text",
+  "rate": 5.25,
+  "seconds": 1.2539375,
+  "active": 0.5715
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0176-au-cafe-listen",
+  "ref": "au café",
+  "heard": "au café",
+  "match": "text",
+  "rate": 4.92,
+  "seconds": 1.306125,
+  "active": 0.6100625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0177-a-la-bibliotheque-listen",
+  "ref": "à la bibliothèque",
+  "heard": "à la bibliothèque",
+  "match": "text",
+  "rate": 5.94,
+  "seconds": 1.75025,
+  "active": 1.0095
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0178-a-la-boucherie-listen",
+  "ref": "à la boucherie",
+  "heard": "à la boucherie",
+  "match": "text",
+  "rate": 5.39,
+  "seconds": 1.410625,
+  "active": 0.7419375
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0179-a-la-boulangerie-listen",
+  "ref": "à la boulangerie",
+  "heard": "à la boulangerie",
+  "match": "text",
+  "rate": 5.84,
+  "seconds": 1.515125,
+  "active": 0.855625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0180-a-la-boutique-de-vetements-listen",
+  "ref": "à la boutique de vêtements",
+  "heard": "à la boutique de vêtements",
+  "match": "text",
+  "rate": 6.48,
+  "seconds": 1.75025,
+  "active": 1.079625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0181-a-la-librairie-listen",
+  "ref": "à la librairie",
+  "heard": "à la librairie",
+  "match": "text",
+  "rate": 5.52,
+  "seconds": 1.5935,
+  "active": 0.905875
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0182-a-la-papeterie-listen",
+  "ref": "à la papeterie",
+  "heard": "a la papeterie",
+  "match": "homophone",
+  "rate": 6.33,
+  "seconds": 1.4628125,
+  "active": 0.789875
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0183-a-la-pharmacie-listen",
+  "ref": "à la pharmacie",
+  "heard": "à la pharmacie",
+  "match": "text",
+  "rate": 6.45,
+  "seconds": 1.4628125,
+  "active": 0.775
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0184-a-la-poissonnerie-listen",
+  "ref": "à la poissonnerie",
+  "heard": "a la poissonnerie",
+  "match": "homophone",
+  "rate": 6.04,
+  "seconds": 1.515125,
+  "active": 0.82725
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0185-a-l-epicerie-listen",
+  "ref": "à l’épicerie",
+  "heard": "à l'épicerie",
+  "match": "text",
+  "rate": 5.4,
+  "seconds": 1.410625,
+  "active": 0.74025
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0186-aux-magasins-listen",
+  "ref": "aux magasins",
+  "heard": "au magasin",
+  "match": "homophone",
+  "rate": 6.43,
+  "seconds": 1.33225,
+  "active": 0.6225
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0188-le-matin-listen",
+  "ref": "le matin",
+  "heard": "le matin",
+  "match": "text",
+  "rate": 5.06,
+  "seconds": 1.306125,
+  "active": 0.593375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0320-j-ai-oublie-listen",
+  "ref": "j’ai oublié",
+  "heard": "j'ai oublié",
+  "match": "text",
+  "rate": 4.88,
+  "seconds": 1.515125,
+  "active": 0.8191875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0321-j-ai-perdu-listen",
+  "ref": "j’ai perdu",
+  "heard": "j'ai perdu",
+  "match": "text",
+  "rate": 4.63,
+  "seconds": 1.33225,
+  "active": 0.64725
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0322-j-ai-fini-listen",
+  "ref": "j’ai fini",
+  "heard": "j'ai fini",
+  "match": "text",
+  "rate": 4.5,
+  "seconds": 1.358375,
+  "active": 0.6670625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0323-mon-cahier-listen",
+  "ref": "mon cahier",
+  "heard": "mon cahier",
+  "match": "text",
+  "rate": 4.41,
+  "seconds": 1.358375,
+  "active": 0.6803125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0324-mon-stylo-listen",
+  "ref": "mon stylo",
+  "heard": "mon stylo",
+  "match": "text",
+  "rate": 5.09,
+  "seconds": 1.28,
+  "active": 0.5891875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0325-ma-trousse-listen",
+  "ref": "ma trousse",
+  "heard": "ma trousse",
+  "match": "text",
+  "rate": 3.08,
+  "seconds": 1.358375,
+  "active": 0.649875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0326-mes-devoirs-listen",
+  "ref": "mes devoirs",
+  "heard": "mes devoirs",
+  "match": "text",
+  "rate": 4.11,
+  "seconds": 1.410625,
+  "active": 0.7291875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0327-dans-mon-casier-listen",
+  "ref": "dans mon casier",
+  "heard": "dans mon casier",
+  "match": "text",
+  "rate": 5.04,
+  "seconds": 1.4628125,
+  "active": 0.7931875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0328-j-ai-une-lecon-de-musique-listen",
+  "ref": "j’ai une leçon de musique",
+  "heard": "j'ai une leçon de musique",
+  "match": "text",
+  "rate": 7.43,
+  "seconds": 1.64575,
+  "active": 0.942125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0329-est-ce-que-je-peux-ouvrir-la-porte-s-il-vous-plait-listen",
+  "ref": "Est-ce que je peux ouvrir la porte, s’il vous plaît ?",
+  "heard": "est-ce que je peux ouvrir la porte s'il vous plaît",
+  "match": "text",
+  "rate": 4.89,
+  "seconds": 2.951875,
+  "active": 2.2489375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0330-tu-as-fini-ton-travail-listen",
+  "ref": "Tu as fini ton travail.",
+  "heard": "tu as fini ton travail",
+  "match": "text",
+  "rate": 4.91,
+  "seconds": 2.0375625,
+  "active": 1.427
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0331-vous-etes-retournes-la-bas-listen",
+  "ref": "Vous êtes retournés là-bas ?",
+  "heard": "vous êtes retourner là-bas",
+  "match": "homophone",
+  "rate": 6.29,
+  "seconds": 1.828625,
+  "active": 1.1126875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0332-je-suis-entre-dans-la-salle-listen",
+  "ref": "Je suis entré dans la salle.",
+  "heard": "je suis entré dans la salle",
+  "match": "text",
+  "rate": 6.04,
+  "seconds": 1.9853125,
+  "active": 1.3235
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0333-elles-sont-sorties-en-ville-listen",
+  "ref": "Elles sont sorties en ville.",
+  "heard": "elle sont sortie en ville",
+  "match": "near",
+  "rate": 4.7,
+  "seconds": 1.9330625,
+  "active": 1.276625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0334-antoine-est-ne-en-1900-listen",
+  "ref": "Antoine est né en 1900.",
+  "heard": "antoine est né en mille neuf cent",
+  "match": "homophone",
+  "rate": 4.19,
+  "seconds": 2.586125,
+  "active": 1.908625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0335-il-est-mort-en-1944-listen",
+  "ref": "Il est mort en 1944.",
+  "heard": "il est mort en mille neuf cent quarante-quatre",
+  "match": "homophone",
+  "rate": 5.63,
+  "seconds": 2.4555625,
+  "active": 1.776625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0336-nous-sommes-arrives-ce-matin-listen",
+  "ref": "Nous sommes arrivés ce matin.",
+  "heard": "nous sommes arrivé ce matin",
+  "match": "homophone",
+  "rate": 5.98,
+  "seconds": 2.0375625,
+  "active": 1.3384375
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0337-je-fais-mes-devoirs-apres-le-college-listen",
+  "ref": "Je fais mes devoirs après le collège.",
+  "heard": "je fais mes devoirs après le collège",
+  "match": "text",
+  "rate": 5.89,
+  "seconds": 2.3771875,
+  "active": 1.696625
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0339-je-veux-acheter-une-baguette-listen",
+  "ref": "Je veux acheter une baguette.",
+  "heard": "je veux acheter une baguette",
+  "match": "text",
+  "rate": 6.22,
+  "seconds": 1.8025,
+  "active": 1.12475
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0340-je-dois-finir-mon-travail-listen",
+  "ref": "Je dois finir mon travail.",
+  "heard": "je dois finir mon travail",
+  "match": "text",
+  "rate": 5.31,
+  "seconds": 1.907,
+  "active": 1.3178125
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0341-je-prends-le-petit-dejeuner-a-sept-heures-listen",
+  "ref": "Je prends le petit déjeuner à sept heures.",
+  "heard": "je prends le petit-déjeuner à cette heure",
+  "match": "homophone",
+  "rate": 6.24,
+  "seconds": 2.4294375,
+  "active": 1.764125
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0342-je-bois-de-l-eau-pas-du-coca-listen",
+  "ref": "Je bois de l’eau, pas du coca.",
+  "heard": "je bois de l'eau pas du coca",
+  "match": "text",
+  "rate": 4.83,
+  "seconds": 2.3510625,
+  "active": 1.6565
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0343-je-lis-un-livre-le-soir-listen",
+  "ref": "Je lis un livre le soir.",
+  "heard": "je lis un livre le soir",
+  "match": "text",
+  "rate": 4.09,
+  "seconds": 2.1420625,
+  "active": 1.4668125
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0344-je-dis-bonjour-au-professeur-listen",
+  "ref": "Je dis bonjour au professeur.",
+  "heard": "je dis bonjour aux professeurs",
+  "match": "homophone",
+  "rate": 4.98,
+  "seconds": 2.2988125,
+  "active": 1.604875
+ },
+ {
+  "id": "fr-y8-gen-fv-12-0345-je-viens-a-l-ecole-en-bus-listen",
+  "ref": "Je viens à l’école en bus.",
+  "heard": "je viens à l'école en bus",
+  "match": "text",
+  "rate": 5.51,
+  "seconds": 1.9330625,
+  "active": 1.271
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0346-je-me-leve-listen",
+  "ref": "je me lève",
+  "heard": "je me lève",
+  "match": "text",
+  "rate": 4.05,
+  "seconds": 1.410625,
+  "active": 0.74
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0347-tu-te-leves-listen",
+  "ref": "tu te lèves",
+  "heard": "tu te lèves",
+  "match": "text",
+  "rate": 3.92,
+  "seconds": 1.43675,
+  "active": 0.7654375
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0349-nous-nous-levons-listen",
+  "ref": "nous nous levons",
+  "heard": "nous nous levons",
+  "match": "text",
+  "rate": 6.26,
+  "seconds": 1.306125,
+  "active": 0.639125
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0350-vous-vous-levez-listen",
+  "ref": "vous vous levez",
+  "heard": "vous vous levez",
+  "match": "text",
+  "rate": 5.27,
+  "seconds": 1.43675,
+  "active": 0.7596875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0352-se-reveiller-listen",
+  "ref": "se réveiller",
+  "heard": "se réveiller",
+  "match": "text",
+  "rate": 5.48,
+  "seconds": 1.410625,
+  "active": 0.730375
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0353-se-lever-listen",
+  "ref": "se lever",
+  "heard": "se lever",
+  "match": "text",
+  "rate": 4.74,
+  "seconds": 1.306125,
+  "active": 0.632625
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0354-se-laver-listen",
+  "ref": "se laver",
+  "heard": "c'est laver",
+  "match": "near",
+  "rate": 5.49,
+  "seconds": 1.2016875,
+  "active": 0.546625
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0355-se-doucher-listen",
+  "ref": "se doucher",
+  "heard": "se doucher",
+  "match": "text",
+  "rate": 4.72,
+  "seconds": 1.33225,
+  "active": 0.6351875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0356-se-brosser-les-dents-listen",
+  "ref": "se brosser les dents",
+  "heard": "se brosser les dents",
+  "match": "text",
+  "rate": 4.97,
+  "seconds": 1.671875,
+  "active": 1.005125
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0357-se-brosser-les-cheveux-listen",
+  "ref": "se brosser les cheveux",
+  "heard": "se brosser les cheveux",
+  "match": "text",
+  "rate": 5.6,
+  "seconds": 1.75025,
+  "active": 1.07225
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0358-s-habiller-listen",
+  "ref": "s'habiller",
+  "heard": "s'habiller",
+  "match": "text",
+  "rate": 4.87,
+  "seconds": 1.306125,
+  "active": 0.6154375
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0359-se-maquiller-listen",
+  "ref": "se maquiller",
+  "heard": "se maquiller",
+  "match": "text",
+  "rate": 5.07,
+  "seconds": 1.4628125,
+  "active": 0.78825
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0360-se-raser-listen",
+  "ref": "se raser",
+  "heard": "se raser",
+  "match": "text",
+  "rate": 5.04,
+  "seconds": 1.2539375,
+  "active": 0.5946875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0361-se-depecher-listen",
+  "ref": "se dépêcher",
+  "heard": "se dépêcher",
+  "match": "text",
+  "rate": 5.12,
+  "seconds": 1.4628125,
+  "active": 0.7806875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0362-se-reposer-listen",
+  "ref": "se reposer",
+  "heard": "se reposer",
+  "match": "text",
+  "rate": 5.7,
+  "seconds": 1.3845,
+  "active": 0.70175
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0363-se-coucher-listen",
+  "ref": "se coucher",
+  "heard": "se coucher",
+  "match": "text",
+  "rate": 4.8,
+  "seconds": 1.306125,
+  "active": 0.624875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0364-prendre-le-petit-dejeuner-listen",
+  "ref": "prendre le petit déjeuner",
+  "heard": "prendre le petit-déjeuner",
+  "match": "text",
+  "rate": 5.67,
+  "seconds": 1.907,
+  "active": 1.2345
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0365-aller-au-college-listen",
+  "ref": "aller au collège",
+  "heard": "allez au collège",
+  "match": "near",
+  "rate": 5.14,
+  "seconds": 1.64575,
+  "active": 0.972625
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0366-rentrer-a-la-maison-listen",
+  "ref": "rentrer à la maison",
+  "heard": "rentrée à la maison",
+  "match": "homophone",
+  "rate": 5.98,
+  "seconds": 1.698,
+  "active": 1.0028125
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0367-faire-ses-devoirs-listen",
+  "ref": "faire ses devoirs",
+  "heard": "faire ses devoirs",
+  "match": "text",
+  "rate": 3.98,
+  "seconds": 1.619625,
+  "active": 1.004875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0368-diner-listen",
+  "ref": "dîner",
+  "heard": "dîner",
+  "match": "text",
+  "rate": 5.46,
+  "seconds": 1.0188125,
+  "active": 0.3661875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0369-regarder-la-tele-listen",
+  "ref": "regarder la télé",
+  "heard": "regarder la télé",
+  "match": "text",
+  "rate": 5.99,
+  "seconds": 1.698,
+  "active": 1.0018125
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0370-ecouter-de-la-musique-listen",
+  "ref": "écouter de la musique",
+  "heard": "écoutez de la musique",
+  "match": "homophone",
+  "rate": 6.19,
+  "seconds": 1.85475,
+  "active": 1.1308125
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0371-je-me-suis-reveille-e-listen",
+  "ref": "Je me suis réveillé.",
+  "heard": "je me suis réveillé",
+  "match": "text",
+  "rate": 6.99,
+  "seconds": 1.671875,
+  "active": 1.0011875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0372-elle-s-est-levee-tot-listen",
+  "ref": "Elle s’est levée tôt.",
+  "heard": "elle s'est levé tôt",
+  "match": "homophone",
+  "rate": 5.45,
+  "seconds": 1.5935,
+  "active": 0.9175
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0373-nous-nous-sommes-couches-tard-listen",
+  "ref": "Nous nous sommes couchés tard.",
+  "heard": "nous nous sommes coucher tard",
+  "match": "homophone",
+  "rate": 4.97,
+  "seconds": 1.907,
+  "active": 1.2061875
+ },
+ {
+  "id": "fr-y8-gen-fv-13-0374-je-ne-me-suis-pas-lave-e-listen",
+  "ref": "Je ne me suis pas lavé.",
+  "heard": "je ne me suis pas laver",
+  "match": "homophone",
+  "rate": 8.78,
+  "seconds": 1.5935,
+  "active": 0.9113125
+ },
+ {
+  "id": "fr-y8-gen-fv-16-0394-tous-les-jours-listen",
+  "ref": "tous les jours",
+  "heard": "tous les jours",
+  "match": "text",
+  "rate": 4.55,
+  "seconds": 1.358375,
+  "active": 0.6596875
+ },
+ {
+  "id": "fr-y8-gen-fv-16-0396-a-sept-heures-listen",
+  "ref": "à sept heures",
+  "heard": "a cette heure",
+  "match": "homophone",
+  "rate": 4.13,
+  "seconds": 1.410625,
+  "active": 0.725875
+ },
+ {
+  "id": "fr-y8-gen-fv-16-0397-vers-huit-heures-listen",
+  "ref": "vers huit heures",
+  "heard": "vers huit heures",
+  "match": "text",
+  "rate": 4.6,
+  "seconds": 1.515125,
+  "active": 0.8701875
+ },
+ {
+  "id": "fr-y8-gen-fv-16-0399-apres-listen",
+  "ref": "après",
+  "heard": "après",
+  "match": "text",
+  "rate": 4.23,
+  "seconds": 1.1233125,
+  "active": 0.4731875
+ },
+ {
+  "id": "fr-y8-gen-fv-16-0400-apres-le-college-listen",
+  "ref": "après le collège",
+  "heard": "après le collège",
+  "match": "text",
+  "rate": 5.16,
+  "seconds": 1.64575,
+  "active": 0.9680625
+ },
+ {
+  "id": "fr-y8-gen-fv-16-0402-avant-de-me-coucher-listen",
+  "ref": "avant de me coucher",
+  "heard": "avant de me coucher",
+  "match": "text",
+  "rate": 6.72,
+  "seconds": 1.5935,
+  "active": 0.8935
+ },
+ {
+  "id": "fr-y8-gen-fv-17-0404-comment-est-ton-ecole-listen",
+  "ref": "Comment est ton école ?",
+  "heard": "comment est ton école",
+  "match": "text",
+  "rate": 5.55,
+  "seconds": 1.724125,
+  "active": 1.080625
+ },
+ {
+  "id": "fr-y8-gen-fv-17-0405-quelle-est-ta-matiere-preferee-listen",
+  "ref": "Quelle est ta matière préférée ?",
+  "heard": "quel état matière préférée",
+  "match": "near",
+  "rate": 6.06,
+  "seconds": 2.0114375,
+  "active": 1.319875
+ },
+ {
+  "id": "fr-y8-gen-fv-17-0406-qu-est-ce-que-tu-fais-en-cours-de-francais-listen",
+  "ref": "Qu’est-ce que tu fais en cours de français ?",
+  "heard": "qu'est-ce que tu fais en cours de français",
+  "match": "text",
+  "rate": 6.09,
+  "seconds": 2.1681875,
+  "active": 1.4766875
+ },
+ {
+  "id": "fr-y8-gen-fv-17-0408-qu-est-ce-que-tu-as-fait-au-college-hier-listen",
+  "ref": "Qu’est-ce que tu as fait au collège hier ?",
+  "heard": "qu'est-ce que tu as fait au collège hier",
+  "match": "text",
+  "rate": 5.72,
+  "seconds": 2.2465625,
+  "active": 1.572375
+ },
+ {
+  "id": "fr-y8-gen-fv-17-0409-a-quelle-heure-t-es-tu-reveille-e-ce-matin-listen",
+  "ref": "À quelle heure t’es-tu réveillé ce matin ?",
+  "heard": "a quelle heure têtu réveillé ce matin",
+  "match": "homophone",
+  "rate": 6.16,
+  "seconds": 2.4816875,
+  "active": 1.7869375
+ },
+ {
+  "id": "fr-y8-gen-fv-18-0419-les-cours-durent-une-heure-listen",
+  "ref": "Les cours durent une heure.",
+  "heard": "les cours dure une heure",
+  "match": "near",
+  "rate": 4.02,
+  "seconds": 1.907,
+  "active": 1.242625
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0420-le-francais-listen",
+  "ref": "le français",
+  "heard": "le français",
+  "match": "text",
+  "rate": 4.27,
+  "seconds": 1.3845,
+  "active": 0.7019375
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0421-le-theatre-listen",
+  "ref": "le théâtre",
+  "heard": "le théâtre",
+  "match": "text",
+  "rate": 3.72,
+  "seconds": 1.4628125,
+  "active": 0.8063125
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0422-la-chimie-listen",
+  "ref": "la chimie",
+  "heard": "la chimie",
+  "match": "text",
+  "rate": 4.89,
+  "seconds": 1.306125,
+  "active": 0.61375
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0423-la-musique-listen",
+  "ref": "la musique",
+  "heard": "la musique",
+  "match": "text",
+  "rate": 4.22,
+  "seconds": 1.410625,
+  "active": 0.71125
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0424-la-technologie-listen",
+  "ref": "la technologie",
+  "heard": "la technologie",
+  "match": "text",
+  "rate": 5.56,
+  "seconds": 1.5935,
+  "active": 0.898625
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0425-les-arts-plastiques-listen",
+  "ref": "les arts plastiques",
+  "heard": "les arts plastiques",
+  "match": "text",
+  "rate": 3.77,
+  "seconds": 1.75025,
+  "active": 1.060625
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0426-l-eps-listen",
+  "ref": "l’EPS",
+  "heard": "l'ete",
+  "match": "different",
+  "rate": 2.6,
+  "seconds": 0.9404375,
+  "active": 0.3845625
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0427-l-histoire-listen",
+  "ref": "l’histoire",
+  "heard": "l'histoire",
+  "match": "text",
+  "rate": 2.65,
+  "seconds": 1.410625,
+  "active": 0.7546875
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0428-l-instruction-religieuse-listen",
+  "ref": "l’instruction religieuse",
+  "heard": "l'instruction religieuse",
+  "match": "text",
+  "rate": 3.86,
+  "seconds": 2.2465625,
+  "active": 1.55575
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0429-le-latin-listen",
+  "ref": "le latin",
+  "heard": "le latin",
+  "match": "text",
+  "rate": 5.3,
+  "seconds": 1.2539375,
+  "active": 0.5661875
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0430-la-biologie-listen",
+  "ref": "la biologie",
+  "heard": "la biologie",
+  "match": "text",
+  "rate": 4.92,
+  "seconds": 1.489,
+  "active": 0.813375
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0432-la-physique-listen",
+  "ref": "la physique",
+  "heard": "la physique",
+  "match": "text",
+  "rate": 4.22,
+  "seconds": 1.3845,
+  "active": 0.7105625
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0433-les-maths-listen",
+  "ref": "les maths",
+  "heard": "les maths",
+  "match": "text",
+  "rate": 3.95,
+  "seconds": 1.1233125,
+  "active": 0.5068125
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0434-l-espagnol-listen",
+  "ref": "l’espagnol",
+  "heard": "l'espagnol",
+  "match": "text",
+  "rate": 3.68,
+  "seconds": 1.515125,
+  "active": 0.8153125
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0435-l-informatique-listen",
+  "ref": "l’informatique",
+  "heard": "l'informatique",
+  "match": "text",
+  "rate": 3.92,
+  "seconds": 1.724125,
+  "active": 1.0205
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0437-ma-matiere-preferee-c-est-listen",
+  "ref": "Ma matière préférée, c’est",
+  "heard": "ma matière préférée c'est",
+  "match": "text",
+  "rate": 4.41,
+  "seconds": 2.2465625,
+  "active": 1.5879375
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0440-je-suis-fort-e-en-listen",
+  "ref": "Je suis fort en",
+  "heard": "je suis fort",
+  "match": "near",
+  "rate": 6.24,
+  "seconds": 1.489,
+  "active": 0.8018125
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0441-je-suis-faible-en-listen",
+  "ref": "Je suis faible en",
+  "heard": "je suis fait blanc",
+  "match": "homophone",
+  "rate": 6.42,
+  "seconds": 1.4628125,
+  "active": 0.77925
+ },
+ {
+  "id": "fr-y8-gen-fv-19-0443-je-ne-comprends-rien-en-listen",
+  "ref": "Je ne comprends rien en",
+  "heard": "je ne comprends rien non",
+  "match": "near",
+  "rate": 6.62,
+  "seconds": 1.75025,
+  "active": 1.0573125
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0607-mon-ecole-est-un-college-de-filles-a-kingston-qui-s-listen",
+  "ref": "Mon école est un collège de filles à Kingston qui s’appelle Tiffin.",
+  "heard": "mon école est un collège de filles à kingston qui s'appelle the fin",
+  "match": "near",
+  "rate": 4.85,
+  "seconds": 4.179625,
+  "active": 3.503625
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0608-il-y-a-une-chorale-et-un-orchestre-mais-il-n-y-a-pas-listen",
+  "ref": "Il y a une chorale et un orchestre, mais il n’y a pas d’internat.",
+  "heard": "il y a une chorale et un orchestre mais il n'y a pas d'internat",
+  "match": "text",
+  "rate": 5.18,
+  "seconds": 4.1535,
+  "active": 3.47625
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0609-mon-ecole-primaire-etait-plus-petite-et-plus-tranqui-listen",
+  "ref": "Mon école primaire était plus petite et plus tranquille.",
+  "heard": "mon école primaire été plus petite et plus tranquille",
+  "match": "near",
+  "rate": 4.57,
+  "seconds": 3.7355625,
+  "active": 3.0619375
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0610-ma-matiere-preferee-c-est-l-histoire-parce-que-c-est-listen",
+  "ref": "Ma matière préférée, c’est l’histoire parce que c’est passionnant.",
+  "heard": "ma matière préférée c'est l'histoire parce que c'est passionnant",
+  "match": "text",
+  "rate": 4.77,
+  "seconds": 3.84,
+  "active": 3.142625
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0611-je-suis-forte-en-musique-mais-je-ne-comprends-rien-e-listen",
+  "ref": "Je suis forte en musique, mais je ne comprends rien en français.",
+  "heard": "je suis forte en musique mais je ne comprends rien en français",
+  "match": "text",
+  "rate": 6.04,
+  "seconds": 3.5004375,
+  "active": 2.81325
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0612-en-biologie-on-fait-des-experiences-et-on-travaille-listen",
+  "ref": "En biologie, on fait des expériences et on travaille dur.",
+  "heard": "en biologie on fait des expériences et on travaille dur",
+  "match": "text",
+  "rate": 4.37,
+  "seconds": 4.127375,
+  "active": 3.432625
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0614-ce-matin-je-me-suis-reveillee-a-six-heures-trente-et-listen",
+  "ref": "Ce matin, je me suis réveillée à six heures trente et je me suis habillée tout de suite.",
+  "heard": "ce matin je me suis réveillé à six heures trente et je me suis habillé tout de suite",
+  "match": "homophone",
+  "rate": 6.98,
+  "seconds": 4.231875,
+  "active": 3.7245625
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0615-les-enfants-ne-parlent-jamais-car-le-prof-est-trop-s-listen",
+  "ref": "Les enfants ne parlent jamais car le prof est trop sévère.",
+  "heard": "les enfants ne parle jamais car le prof est trop sévère",
+  "match": "homophone",
+  "rate": 5.13,
+  "seconds": 3.395875,
+  "active": 2.728875
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0616-nous-n-avons-rien-ecrit-en-espagnol-listen",
+  "ref": "Nous n’avons rien écrit en espagnol.",
+  "heard": "nous n'avons rien écrit en espagnol",
+  "match": "text",
+  "rate": 4.68,
+  "seconds": 2.769,
+  "active": 2.1366875
+ },
+ {
+  "id": "fr-y8-gen-fv-23-0617-apres-avoir-fini-mes-devoirs-je-me-suis-detendue-le-listen",
+  "ref": "Après avoir fini mes devoirs, je me suis détendue le soir.",
+  "heard": "après avoir fini mes devoirs je me suis détendu le soir",
+  "match": "homophone",
+  "rate": 5.88,
+  "seconds": 3.7355625,
+  "active": 3.0605625
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0444-zero-listen",
+  "ref": "zéro",
+  "heard": "zéro",
+  "match": "text",
+  "rate": 4.08,
+  "seconds": 1.1494375,
+  "active": 0.489875
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0465-cent-deux-listen",
+  "ref": "cent-deux",
+  "heard": "cent deux",
+  "match": "text",
+  "rate": 3.97,
+  "seconds": 1.1755625,
+  "active": 0.50375
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0476-mille-listen",
+  "ref": "mille",
+  "heard": "huile",
+  "match": "different",
+  "rate": 2.37,
+  "seconds": 0.9143125,
+  "active": 0.422
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0477-quel-age-as-tu-listen",
+  "ref": "Quel âge as-tu ?",
+  "heard": "quel âge as-tu",
+  "match": "text",
+  "rate": 5.88,
+  "seconds": 1.410625,
+  "active": 0.6804375
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0478-j-ai-treize-ans-listen",
+  "ref": "J’ai treize ans.",
+  "heard": "j'ai treize ans",
+  "match": "text",
+  "rate": 4.18,
+  "seconds": 1.410625,
+  "active": 0.7175
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0479-quel-age-a-t-il-listen",
+  "ref": "Quel âge a-t-il ?",
+  "heard": "quel âge a-t-il",
+  "match": "text",
+  "rate": 4.49,
+  "seconds": 1.5935,
+  "active": 0.8915
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0480-il-a-neuf-ans-listen",
+  "ref": "Il a neuf ans.",
+  "heard": "il a neuf ans",
+  "match": "text",
+  "rate": 6.13,
+  "seconds": 1.358375,
+  "active": 0.6525625
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0481-quel-age-a-t-elle-listen",
+  "ref": "Quel âge a-t-elle ?",
+  "heard": "quel âge a-t-elle",
+  "match": "text",
+  "rate": 4.71,
+  "seconds": 1.54125,
+  "active": 0.849375
+ },
+ {
+  "id": "fr-y8-gen-fv-24-0482-elle-a-quinze-ans-listen",
+  "ref": "Elle a quinze ans.",
+  "heard": "elle a quinze ans",
+  "match": "text",
+  "rate": 5.17,
+  "seconds": 1.43675,
+  "active": 0.7733125
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0483-une-calculatrice-listen",
+  "ref": "une calculatrice",
+  "heard": "une calculatrice",
+  "match": "text",
+  "rate": 3.98,
+  "seconds": 1.9330625,
+  "active": 1.256375
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0484-des-calculatrices-listen",
+  "ref": "des calculatrices",
+  "heard": "des calculatrices",
+  "match": "text",
+  "rate": 4.16,
+  "seconds": 1.880875,
+  "active": 1.2033125
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0485-un-crayon-listen",
+  "ref": "un crayon",
+  "heard": "un crayon",
+  "match": "text",
+  "rate": 4.23,
+  "seconds": 1.3845,
+  "active": 0.7099375
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0486-des-crayons-listen",
+  "ref": "des crayons",
+  "heard": "des crayons",
+  "match": "text",
+  "rate": 4.4,
+  "seconds": 1.33225,
+  "active": 0.682125
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0487-un-stylo-listen",
+  "ref": "un stylo",
+  "heard": "un stylo",
+  "match": "text",
+  "rate": 5.05,
+  "seconds": 1.306125,
+  "active": 0.5945
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0488-des-stylos-listen",
+  "ref": "des stylos",
+  "heard": "des stylos",
+  "match": "text",
+  "rate": 4.51,
+  "seconds": 1.306125,
+  "active": 0.66525
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0489-un-ordinateur-listen",
+  "ref": "un ordinateur",
+  "heard": "un ordinateur",
+  "match": "text",
+  "rate": 5.17,
+  "seconds": 1.64575,
+  "active": 0.966875
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0490-des-ordinateurs-listen",
+  "ref": "des ordinateurs",
+  "heard": "des ordinateurs",
+  "match": "text",
+  "rate": 4.79,
+  "seconds": 1.671875,
+  "active": 1.0434375
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0493-une-paire-de-ciseaux-listen",
+  "ref": "une paire de ciseaux",
+  "heard": "une paire de ciseaux",
+  "match": "text",
+  "rate": 5.01,
+  "seconds": 1.671875,
+  "active": 0.9985625
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0494-des-paires-de-ciseaux-listen",
+  "ref": "des paires de ciseaux",
+  "heard": "des paires de ciseaux",
+  "match": "text",
+  "rate": 4.54,
+  "seconds": 1.776375,
+  "active": 1.102
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0495-un-cahier-listen",
+  "ref": "un cahier",
+  "heard": "un cahier",
+  "match": "text",
+  "rate": 4.65,
+  "seconds": 1.306125,
+  "active": 0.644625
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0496-des-cahiers-listen",
+  "ref": "des cahiers",
+  "heard": "des cahiers",
+  "match": "text",
+  "rate": 4.55,
+  "seconds": 1.33225,
+  "active": 0.6595
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0497-un-sac-a-dos-listen",
+  "ref": "un sac à dos",
+  "heard": "un sac à dos",
+  "match": "text",
+  "rate": 5.59,
+  "seconds": 1.410625,
+  "active": 0.7150625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0189-le-soir-listen",
+  "ref": "le soir",
+  "heard": "le soir",
+  "match": "text",
+  "rate": 3.11,
+  "seconds": 1.306125,
+  "active": 0.6425625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0190-puis-listen",
+  "ref": "puis",
+  "heard": "fuis",
+  "match": "different",
+  "rate": 5.68,
+  "seconds": 0.8881875,
+  "active": 0.3520625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0191-ensuite-listen",
+  "ref": "ensuite",
+  "heard": "ensuite",
+  "match": "text",
+  "rate": 5.02,
+  "seconds": 1.28,
+  "active": 0.59775
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0192-normalement-listen",
+  "ref": "normalement",
+  "heard": "normalement",
+  "match": "text",
+  "rate": 4.55,
+  "seconds": 1.33225,
+  "active": 0.65925
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0193-d-habitude-listen",
+  "ref": "d’habitude",
+  "heard": "d'habitude",
+  "match": "text",
+  "rate": 4.08,
+  "seconds": 1.410625,
+  "active": 0.734875
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0194-de-temps-en-temps-listen",
+  "ref": "de temps en temps",
+  "heard": "de temps en temps",
+  "match": "text",
+  "rate": 4.73,
+  "seconds": 1.4628125,
+  "active": 0.845375
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0195-d-abord-listen",
+  "ref": "d’abord",
+  "heard": "d'abord",
+  "match": "text",
+  "rate": 3.18,
+  "seconds": 1.33225,
+  "active": 0.629625
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0196-cependant-listen",
+  "ref": "cependant",
+  "heard": "cependant",
+  "match": "text",
+  "rate": 4.76,
+  "seconds": 1.306125,
+  "active": 0.6306875
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0198-finalement-listen",
+  "ref": "finalement",
+  "heard": "finalement",
+  "match": "text",
+  "rate": 4.46,
+  "seconds": 1.33225,
+  "active": 0.6719375
+ },
+ {
+  "id": "fr-y8-gen-fv-05-0200-de-plus-listen",
+  "ref": "de plus",
+  "heard": "de plus",
+  "match": "text",
+  "rate": 3.22,
+  "seconds": 1.2278125,
+  "active": 0.6215
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0203-aller-listen",
+  "ref": "aller",
+  "heard": "allez",
+  "match": "homophone",
+  "rate": 5.19,
+  "seconds": 1.0710625,
+  "active": 0.3855625
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0204-venir-listen",
+  "ref": "venir",
+  "heard": "venir",
+  "match": "text",
+  "rate": 3.5,
+  "seconds": 1.28,
+  "active": 0.5718125
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0205-arriver-listen",
+  "ref": "arriver",
+  "heard": "arrivée",
+  "match": "homophone",
+  "rate": 5.84,
+  "seconds": 1.1755625,
+  "active": 0.513375
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0206-partir-listen",
+  "ref": "partir",
+  "heard": "partir",
+  "match": "text",
+  "rate": 3.27,
+  "seconds": 1.306125,
+  "active": 0.6115625
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0207-entrer-listen",
+  "ref": "entrer",
+  "heard": "entrez",
+  "match": "homophone",
+  "rate": 4.52,
+  "seconds": 1.1233125,
+  "active": 0.4421875
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0208-sortir-listen",
+  "ref": "sortir",
+  "heard": "sortir",
+  "match": "text",
+  "rate": 2.82,
+  "seconds": 1.410625,
+  "active": 0.7089375
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0211-naitre-listen",
+  "ref": "naître",
+  "heard": "naître",
+  "match": "text",
+  "rate": 1.95,
+  "seconds": 1.2016875,
+  "active": 0.512375
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0212-mourir-listen",
+  "ref": "mourir",
+  "heard": "mourir",
+  "match": "text",
+  "rate": 3.53,
+  "seconds": 1.2016875,
+  "active": 0.5659375
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0213-tomber-listen",
+  "ref": "tomber",
+  "heard": "tomber",
+  "match": "text",
+  "rate": 4.84,
+  "seconds": 1.0971875,
+  "active": 0.413625
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0214-rester-listen",
+  "ref": "rester",
+  "heard": "restez",
+  "match": "homophone",
+  "rate": 3.92,
+  "seconds": 1.2016875,
+  "active": 0.5106875
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0215-retourner-listen",
+  "ref": "retourner",
+  "heard": "retourner",
+  "match": "text",
+  "rate": 4.29,
+  "seconds": 1.3845,
+  "active": 0.7000625
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0216-revenir-listen",
+  "ref": "revenir",
+  "heard": "revenir",
+  "match": "text",
+  "rate": 2.96,
+  "seconds": 1.3845,
+  "active": 0.675875
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0217-rentrer-listen",
+  "ref": "rentrer",
+  "heard": "rentrée",
+  "match": "homophone",
+  "rate": 3.45,
+  "seconds": 1.2539375,
+  "active": 0.5790625
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0218-devenir-listen",
+  "ref": "devenir",
+  "heard": "devenir",
+  "match": "text",
+  "rate": 2.91,
+  "seconds": 1.358375,
+  "active": 0.687
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0220-hier-listen",
+  "ref": "hier",
+  "heard": "hier",
+  "match": "text",
+  "rate": 2.34,
+  "seconds": 1.0188125,
+  "active": 0.426625
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0221-hier-matin-listen",
+  "ref": "hier matin",
+  "heard": "hier matin",
+  "match": "text",
+  "rate": 4.1,
+  "seconds": 1.410625,
+  "active": 0.73125
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0224-la-semaine-derniere-listen",
+  "ref": "la semaine dernière",
+  "heard": "la semaine dernière",
+  "match": "text",
+  "rate": 4.64,
+  "seconds": 1.75025,
+  "active": 1.07825
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0225-l-annee-derniere-listen",
+  "ref": "l’année dernière",
+  "heard": "l'année dernière",
+  "match": "text",
+  "rate": 4.2,
+  "seconds": 1.64575,
+  "active": 0.952875
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0226-samedi-dernier-listen",
+  "ref": "samedi dernier",
+  "heard": "samedi dernier",
+  "match": "text",
+  "rate": 4.45,
+  "seconds": 1.5935,
+  "active": 0.8991875
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0227-recemment-listen",
+  "ref": "récemment",
+  "heard": "a récemment",
+  "match": "near",
+  "rate": 4.62,
+  "seconds": 1.33225,
+  "active": 0.65
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0228-pendant-trois-jours-listen",
+  "ref": "pendant trois jours",
+  "heard": "pendant trois jours",
+  "match": "text",
+  "rate": 4.49,
+  "seconds": 1.5935,
+  "active": 0.89125
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0229-il-y-a-deux-semaines-listen",
+  "ref": "il y a deux semaines",
+  "heard": "il y a deux semaines",
+  "match": "text",
+  "rate": 6.38,
+  "seconds": 1.619625,
+  "active": 0.940375
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0230-il-y-a-trois-jours-listen",
+  "ref": "il y a trois jours",
+  "heard": "il y a trois jours",
+  "match": "text",
+  "rate": 5.16,
+  "seconds": 1.671875,
+  "active": 0.96925
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0231-aujourd-hui-listen",
+  "ref": "aujourd’hui",
+  "heard": "aujourd'hui",
+  "match": "text",
+  "rate": 7.27,
+  "seconds": 1.2016875,
+  "active": 0.550375
+ },
+ {
+  "id": "fr-y8-gen-fv-07-0232-ce-matin-listen",
+  "ref": "ce matin",
+  "heard": "ce matin",
+  "match": "text",
+  "rate": 4.72,
+  "seconds": 1.306125,
+  "active": 0.6361875
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0234-avoir-listen",
+  "ref": "avoir",
+  "heard": "avoir",
+  "match": "text",
+  "rate": 3.18,
+  "seconds": 1.28,
+  "active": 0.6294375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0235-etre-listen",
+  "ref": "être",
+  "heard": "etre",
+  "match": "different",
+  "rate": 2.33,
+  "seconds": 1.1233125,
+  "active": 0.428375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0237-dire-listen",
+  "ref": "dire",
+  "heard": "d'hier",
+  "match": "different",
+  "rate": 2.13,
+  "seconds": 1.0449375,
+  "active": 0.4691875
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0238-lire-listen",
+  "ref": "lire",
+  "heard": "lire",
+  "match": "text",
+  "rate": 2.19,
+  "seconds": 1.0710625,
+  "active": 0.4575625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0239-ecrire-listen",
+  "ref": "écrire",
+  "heard": "écrire",
+  "match": "text",
+  "rate": 3.11,
+  "seconds": 1.306125,
+  "active": 0.6429375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0240-prendre-listen",
+  "ref": "prendre",
+  "heard": "prendre",
+  "match": "text",
+  "rate": 2.07,
+  "seconds": 1.1494375,
+  "active": 0.484125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0241-apprendre-listen",
+  "ref": "apprendre",
+  "heard": "apprendre",
+  "match": "text",
+  "rate": 2.97,
+  "seconds": 1.358375,
+  "active": 0.67375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0242-comprendre-listen",
+  "ref": "comprendre",
+  "heard": "comprendre",
+  "match": "text",
+  "rate": 2.81,
+  "seconds": 1.3845,
+  "active": 0.7128125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0243-mettre-listen",
+  "ref": "mettre",
+  "heard": "maître",
+  "match": "homophone",
+  "rate": 2.01,
+  "seconds": 1.1755625,
+  "active": 0.49675
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0244-voir-listen",
+  "ref": "voir",
+  "heard": "voir",
+  "match": "text",
+  "rate": 2.14,
+  "seconds": 1.1494375,
+  "active": 0.4679375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0245-boire-listen",
+  "ref": "boire",
+  "heard": "boire",
+  "match": "text",
+  "rate": 2.18,
+  "seconds": 1.0449375,
+  "active": 0.45975
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0246-croire-listen",
+  "ref": "croire",
+  "heard": "croire",
+  "match": "text",
+  "rate": 2.09,
+  "seconds": 1.1233125,
+  "active": 0.4795625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0249-vouloir-listen",
+  "ref": "vouloir",
+  "heard": "vouloir",
+  "match": "text",
+  "rate": 3.17,
+  "seconds": 1.28,
+  "active": 0.631875
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0250-savoir-listen",
+  "ref": "savoir",
+  "heard": "savoir",
+  "match": "text",
+  "rate": 3.28,
+  "seconds": 1.306125,
+  "active": 0.6098125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0252-vivre-listen",
+  "ref": "vivre",
+  "heard": "vivre",
+  "match": "text",
+  "rate": 1.63,
+  "seconds": 1.28,
+  "active": 0.6119375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0253-suivre-listen",
+  "ref": "suivre",
+  "heard": "suivre",
+  "match": "text",
+  "rate": 3.25,
+  "seconds": 1.306125,
+  "active": 0.614625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0254-recevoir-listen",
+  "ref": "recevoir",
+  "heard": "recevoir",
+  "match": "text",
+  "rate": 4.0,
+  "seconds": 1.4628125,
+  "active": 0.749625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0255-ouvrir-listen",
+  "ref": "ouvrir",
+  "heard": "ouvrir",
+  "match": "text",
+  "rate": 3.31,
+  "seconds": 1.2278125,
+  "active": 0.6043125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0256-offrir-listen",
+  "ref": "offrir",
+  "heard": "offrir",
+  "match": "text",
+  "rate": 3.5,
+  "seconds": 1.2539375,
+  "active": 0.571875
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0257-perdre-listen",
+  "ref": "perdre",
+  "heard": "perdre",
+  "match": "text",
+  "rate": 2.09,
+  "seconds": 1.1755625,
+  "active": 0.4778125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0259-tenir-listen",
+  "ref": "tenir",
+  "heard": "tenir",
+  "match": "text",
+  "rate": 4.01,
+  "seconds": 1.1494375,
+  "active": 0.4984375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0260-obtenir-listen",
+  "ref": "obtenir",
+  "heard": "obtenir",
+  "match": "text",
+  "rate": 2.94,
+  "seconds": 1.358375,
+  "active": 0.680625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0262-maintenir-listen",
+  "ref": "maintenir",
+  "heard": "maintenir",
+  "match": "text",
+  "rate": 3.07,
+  "seconds": 1.33225,
+  "active": 0.6509375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0263-permettre-listen",
+  "ref": "permettre",
+  "heard": "permettre",
+  "match": "text",
+  "rate": 3.19,
+  "seconds": 1.306125,
+  "active": 0.6268125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0264-envoyer-listen",
+  "ref": "envoyer",
+  "heard": "envoyer",
+  "match": "text",
+  "rate": 5.18,
+  "seconds": 1.2539375,
+  "active": 0.5795625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0265-acheter-listen",
+  "ref": "acheter",
+  "heard": "acheter",
+  "match": "text",
+  "rate": 4.18,
+  "seconds": 1.1494375,
+  "active": 0.4784375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0266-payer-listen",
+  "ref": "payer",
+  "heard": "payer",
+  "match": "text",
+  "rate": 4.61,
+  "seconds": 1.0971875,
+  "active": 0.4335
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0267-courir-listen",
+  "ref": "courir",
+  "heard": "courir",
+  "match": "text",
+  "rate": 3.88,
+  "seconds": 1.1755625,
+  "active": 0.515625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0268-rire-listen",
+  "ref": "rire",
+  "heard": "arrêt",
+  "match": "different",
+  "rate": 2.42,
+  "seconds": 1.0710625,
+  "active": 0.4131875
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0269-conduire-listen",
+  "ref": "conduire",
+  "heard": "conduire",
+  "match": "text",
+  "rate": 4.8,
+  "seconds": 1.28,
+  "active": 0.625375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0270-traduire-listen",
+  "ref": "traduire",
+  "heard": "traduire",
+  "match": "text",
+  "rate": 4.78,
+  "seconds": 1.28,
+  "active": 0.627375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0271-produire-listen",
+  "ref": "produire",
+  "heard": "produire",
+  "match": "text",
+  "rate": 5.02,
+  "seconds": 1.2539375,
+  "active": 0.597125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0272-construire-listen",
+  "ref": "construire",
+  "heard": "construire",
+  "match": "text",
+  "rate": 4.46,
+  "seconds": 1.306125,
+  "active": 0.673375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0273-decouvrir-listen",
+  "ref": "découvrir",
+  "heard": "découvrir",
+  "match": "text",
+  "rate": 3.72,
+  "seconds": 1.43675,
+  "active": 0.8058125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0274-peindre-listen",
+  "ref": "peindre",
+  "heard": "peindre",
+  "match": "text",
+  "rate": 2.3,
+  "seconds": 1.1233125,
+  "active": 0.4353125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0275-joindre-listen",
+  "ref": "joindre",
+  "heard": "joindre",
+  "match": "text",
+  "rate": 1.94,
+  "seconds": 1.2278125,
+  "active": 0.516625
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0276-craindre-listen",
+  "ref": "craindre",
+  "heard": "craindre",
+  "match": "text",
+  "rate": 1.92,
+  "seconds": 1.1755625,
+  "active": 0.520375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0277-revoir-listen",
+  "ref": "revoir",
+  "heard": "au revoir",
+  "match": "near",
+  "rate": 3.1,
+  "seconds": 1.306125,
+  "active": 0.64475
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0278-prevoir-listen",
+  "ref": "prévoir",
+  "heard": "prévoir",
+  "match": "text",
+  "rate": 3.6,
+  "seconds": 1.2539375,
+  "active": 0.5555
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0279-concevoir-listen",
+  "ref": "concevoir",
+  "heard": "concevoir",
+  "match": "text",
+  "rate": 2.98,
+  "seconds": 1.358375,
+  "active": 0.67025
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0280-percevoir-listen",
+  "ref": "percevoir",
+  "heard": "percevoir",
+  "match": "text",
+  "rate": 4.19,
+  "seconds": 1.410625,
+  "active": 0.7158125
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0281-surprendre-listen",
+  "ref": "surprendre",
+  "heard": "surprendre",
+  "match": "text",
+  "rate": 2.35,
+  "seconds": 1.515125,
+  "active": 0.850375
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0282-promettre-listen",
+  "ref": "promettre",
+  "heard": "promettre",
+  "match": "text",
+  "rate": 3.6,
+  "seconds": 1.2278125,
+  "active": 0.5555
+ },
+ {
+  "id": "fr-y8-gen-fv-08-0283-couvrir-listen",
+  "ref": "couvrir",
+  "heard": "couvrir",
+  "match": "text",
+  "rate": 3.23,
+  "seconds": 1.28,
+  "active": 0.6200625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0284-un-listen",
+  "ref": "un",
+  "heard": "un",
+  "match": "text",
+  "rate": 3.28,
+  "seconds": 0.9404375,
+  "active": 0.3048125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0285-deux-listen",
+  "ref": "deux",
+  "heard": "deux",
+  "match": "text",
+  "rate": 3.41,
+  "seconds": 0.9143125,
+  "active": 0.293625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0286-trois-listen",
+  "ref": "trois",
+  "heard": "trois",
+  "match": "text",
+  "rate": 3.47,
+  "seconds": 0.9926875,
+  "active": 0.2879375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0287-quatre-listen",
+  "ref": "quatre",
+  "heard": "quatre",
+  "match": "text",
+  "rate": 2.18,
+  "seconds": 1.1233125,
+  "active": 0.4595
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0288-cinq-listen",
+  "ref": "cinq",
+  "heard": "cinq",
+  "match": "text",
+  "rate": 2.69,
+  "seconds": 1.0971875,
+  "active": 0.371875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0289-six-listen",
+  "ref": "six",
+  "heard": "six",
+  "match": "text",
+  "rate": 2.02,
+  "seconds": 1.1494375,
+  "active": 0.4955625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0290-sept-listen",
+  "ref": "sept",
+  "heard": "sept",
+  "match": "text",
+  "rate": 2.45,
+  "seconds": 1.0971875,
+  "active": 0.4084375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0291-huit-listen",
+  "ref": "huit",
+  "heard": "huit",
+  "match": "text",
+  "rate": 4.52,
+  "seconds": 0.9404375,
+  "active": 0.44275
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0292-neuf-listen",
+  "ref": "neuf",
+  "heard": "neuf",
+  "match": "text",
+  "rate": 2.15,
+  "seconds": 1.0971875,
+  "active": 0.4645625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0293-dix-listen",
+  "ref": "dix",
+  "heard": "dix",
+  "match": "text",
+  "rate": 2.04,
+  "seconds": 1.1494375,
+  "active": 0.490625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0294-onze-listen",
+  "ref": "onze",
+  "heard": "onze",
+  "match": "text",
+  "rate": 2.5,
+  "seconds": 1.0971875,
+  "active": 0.399625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0295-douze-listen",
+  "ref": "douze",
+  "heard": "douze",
+  "match": "text",
+  "rate": 2.25,
+  "seconds": 1.1755625,
+  "active": 0.443625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0296-treize-listen",
+  "ref": "treize",
+  "heard": "treize",
+  "match": "text",
+  "rate": 2.11,
+  "seconds": 1.1755625,
+  "active": 0.47375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0297-quatorze-listen",
+  "ref": "quatorze",
+  "heard": "quatorze",
+  "match": "text",
+  "rate": 2.73,
+  "seconds": 1.410625,
+  "active": 0.7334375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0298-quinze-listen",
+  "ref": "quinze",
+  "heard": "quinze",
+  "match": "text",
+  "rate": 2.1,
+  "seconds": 1.1755625,
+  "active": 0.4755
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0299-seize-listen",
+  "ref": "seize",
+  "heard": "seize",
+  "match": "text",
+  "rate": 1.82,
+  "seconds": 1.1494375,
+  "active": 0.550125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0300-dix-sept-listen",
+  "ref": "dix-sept",
+  "heard": "dix-sept",
+  "match": "text",
+  "rate": 2.93,
+  "seconds": 1.2539375,
+  "active": 0.6831875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0301-dix-huit-listen",
+  "ref": "dix-huit",
+  "heard": "dix-huit",
+  "match": "text",
+  "rate": 4.4,
+  "seconds": 1.1494375,
+  "active": 0.681625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0302-dix-neuf-listen",
+  "ref": "dix-neuf",
+  "heard": "dix-neuf",
+  "match": "text",
+  "rate": 2.84,
+  "seconds": 1.1755625,
+  "active": 0.705125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0303-vingt-listen",
+  "ref": "vingt",
+  "heard": "vingt",
+  "match": "text",
+  "rate": 2.93,
+  "seconds": 1.0188125,
+  "active": 0.341375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0304-vingt-et-un-listen",
+  "ref": "vingt-et-un",
+  "heard": "vingt et un",
+  "match": "text",
+  "rate": 4.38,
+  "seconds": 1.3845,
+  "active": 0.6844375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0305-vingt-deux-listen",
+  "ref": "vingt-deux",
+  "heard": "vingt-deux",
+  "match": "text",
+  "rate": 3.17,
+  "seconds": 1.33225,
+  "active": 0.6318125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0306-trente-listen",
+  "ref": "trente",
+  "heard": "trente",
+  "match": "text",
+  "rate": 1.91,
+  "seconds": 1.2016875,
+  "active": 0.523875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0307-quarante-listen",
+  "ref": "quarante",
+  "heard": "quarante",
+  "match": "text",
+  "rate": 3.5,
+  "seconds": 1.28,
+  "active": 0.5713125
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0308-cinquante-listen",
+  "ref": "cinquante",
+  "heard": "cinquante",
+  "match": "text",
+  "rate": 2.75,
+  "seconds": 1.410625,
+  "active": 0.726375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0309-soixante-listen",
+  "ref": "soixante",
+  "heard": "soixante",
+  "match": "text",
+  "rate": 2.41,
+  "seconds": 1.515125,
+  "active": 0.830375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0310-soixante-dix-listen",
+  "ref": "soixante-dix",
+  "heard": "soixante-dix",
+  "match": "text",
+  "rate": 3.28,
+  "seconds": 1.619625,
+  "active": 0.9144375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0311-soixante-et-onze-listen",
+  "ref": "soixante-et-onze",
+  "heard": "soixante et onze",
+  "match": "text",
+  "rate": 3.98,
+  "seconds": 1.698,
+  "active": 1.004
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0312-quatre-vingts-listen",
+  "ref": "quatre-vingts",
+  "heard": "quatre-vingts",
+  "match": "text",
+  "rate": 3.55,
+  "seconds": 1.2539375,
+  "active": 0.5634375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0313-quatre-vingt-un-listen",
+  "ref": "quatre-vingt-un",
+  "heard": "quatre-vingts",
+  "match": "different",
+  "rate": 4.49,
+  "seconds": 1.33225,
+  "active": 0.668625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0314-quatre-vingt-dix-listen",
+  "ref": "quatre-vingt-dix",
+  "heard": "quatre-vingt-dix",
+  "match": "text",
+  "rate": 3.15,
+  "seconds": 1.64575,
+  "active": 0.951375
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0315-quatre-vingt-onze-listen",
+  "ref": "quatre-vingt-onze",
+  "heard": "quatre-vingt-onze",
+  "match": "text",
+  "rate": 2.98,
+  "seconds": 1.698,
+  "active": 1.00625
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0316-cent-listen",
+  "ref": "cent",
+  "heard": "cent",
+  "match": "text",
+  "rate": 3.53,
+  "seconds": 0.9404375,
+  "active": 0.28325
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0317-deux-cents-listen",
+  "ref": "deux cents",
+  "heard": "deux cents",
+  "match": "text",
+  "rate": 3.17,
+  "seconds": 1.306125,
+  "active": 0.6311875
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0318-mille-listen",
+  "ref": "mille",
+  "heard": "élèves",
+  "match": "different",
+  "rate": 2.37,
+  "seconds": 0.9143125,
+  "active": 0.422
+ },
+ {
+  "id": "fr-y8-gen-fv-11-0319-je-m-appelle-listen",
+  "ref": "je m’appelle",
+  "heard": "je m'appelle",
+  "match": "text",
+  "rate": 3.82,
+  "seconds": 1.410625,
+  "active": 0.784625
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0498-des-sacs-a-dos-listen",
+  "ref": "des sacs à dos",
+  "heard": "des sacs à dos",
+  "match": "text",
+  "rate": 5.08,
+  "seconds": 1.4628125,
+  "active": 0.78775
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0499-une-trousse-listen",
+  "ref": "une trousse",
+  "heard": "une trousse",
+  "match": "text",
+  "rate": 2.78,
+  "seconds": 1.410625,
+  "active": 0.7199375
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0500-des-trousses-listen",
+  "ref": "des trousses",
+  "heard": "des trousses",
+  "match": "text",
+  "rate": 2.93,
+  "seconds": 1.2016875,
+  "active": 0.6826875
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0503-une-gomme-listen",
+  "ref": "une gomme",
+  "heard": "une gamme",
+  "match": "near",
+  "rate": 2.96,
+  "seconds": 1.358375,
+  "active": 0.6766875
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0504-des-gommes-listen",
+  "ref": "des gommes",
+  "heard": "des gammes",
+  "match": "near",
+  "rate": 3.07,
+  "seconds": 1.28,
+  "active": 0.6510625
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0505-un-livre-listen",
+  "ref": "un livre",
+  "heard": "un livre",
+  "match": "text",
+  "rate": 2.9,
+  "seconds": 1.3845,
+  "active": 0.6895625
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0506-des-livres-listen",
+  "ref": "des livres",
+  "heard": "des livres",
+  "match": "text",
+  "rate": 2.86,
+  "seconds": 1.33225,
+  "active": 0.6998125
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0507-une-boite-listen",
+  "ref": "une boîte",
+  "heard": "une boîte",
+  "match": "text",
+  "rate": 3.19,
+  "seconds": 1.33225,
+  "active": 0.6268125
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0508-des-boites-listen",
+  "ref": "des boîtes",
+  "heard": "des boîtes",
+  "match": "text",
+  "rate": 2.88,
+  "seconds": 1.3845,
+  "active": 0.6949375
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0509-une-chaise-listen",
+  "ref": "une chaise",
+  "heard": "une chaise",
+  "match": "text",
+  "rate": 2.49,
+  "seconds": 1.489,
+  "active": 0.802
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0510-des-chaises-listen",
+  "ref": "des chaises",
+  "heard": "des chaises",
+  "match": "text",
+  "rate": 2.86,
+  "seconds": 1.358375,
+  "active": 0.6985625
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0511-une-table-listen",
+  "ref": "une table",
+  "heard": "une tablette",
+  "match": "different",
+  "rate": 2.76,
+  "seconds": 1.2278125,
+  "active": 0.7234375
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0512-des-tables-listen",
+  "ref": "des tables",
+  "heard": "des tables",
+  "match": "text",
+  "rate": 2.7,
+  "seconds": 1.2278125,
+  "active": 0.740875
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0513-une-porte-listen",
+  "ref": "une porte",
+  "heard": "une porte",
+  "match": "text",
+  "rate": 2.81,
+  "seconds": 1.3845,
+  "active": 0.711125
+ },
+ {
+  "id": "fr-y8-gen-fv-25-0514-des-portes-listen",
+  "ref": "des portes",
+  "heard": "départ",
+  "match": "different",
+  "rate": 2.68,
+  "seconds": 1.358375,
+  "active": 0.7465625
+ },
+ {
+  "id": "fr-y8-gen-fv-26-0538-je-suis-mort-e-de-rire-listen",
+  "ref": "je suis mort de rire",
+  "heard": "je suis mort de rire",
+  "match": "text",
+  "rate": 6.3,
+  "seconds": 1.64575,
+  "active": 0.9525625
+ },
+ {
+  "id": "fr-y8-gen-fv-26-0543-je-suis-entre-e-dans-un-musee-listen",
+  "ref": "je suis entré dans un musée",
+  "heard": "je suis entré dans un musée",
+  "match": "text",
+  "rate": 6.75,
+  "seconds": 2.0114375,
+  "active": 1.3335625
+ },
+ {
+  "id": "fr-y8-gen-fv-26-0545-je-suis-tombe-e-du-velo-listen",
+  "ref": "je suis tombé du vélo",
+  "heard": "je suis tombée du vélo",
+  "match": "homophone",
+  "rate": 6.73,
+  "seconds": 1.880875,
+  "active": 1.18925
+ },
+ {
+  "id": "fr-y8-gen-fv-26-0546-je-suis-ne-e-en-angleterre-listen",
+  "ref": "je suis né en Angleterre",
+  "heard": "je suis né en angleterre",
+  "match": "text",
+  "rate": 6.31,
+  "seconds": 1.9591875,
+  "active": 1.26875
+ },
+ {
+  "id": "fr-y8-gen-fv-26-0547-je-suis-devenu-e-plus-confiant-e-listen",
+  "ref": "je suis devenu plus confiant",
+  "heard": "je suis devenu plus confiant",
+  "match": "text",
+  "rate": 6.37,
+  "seconds": 1.9330625,
+  "active": 1.2549375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0548-dessiner-listen",
+  "ref": "dessiner",
+  "heard": "dessiner",
+  "match": "text",
+  "rate": 4.8,
+  "seconds": 1.2278125,
+  "active": 0.62525
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0549-travailler-listen",
+  "ref": "travailler",
+  "heard": "travailler",
+  "match": "text",
+  "rate": 4.96,
+  "seconds": 1.28,
+  "active": 0.60525
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0550-un-tigre-listen",
+  "ref": "un tigre",
+  "heard": "un tigre",
+  "match": "text",
+  "rate": 2.68,
+  "seconds": 1.410625,
+  "active": 0.747
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0551-une-maison-listen",
+  "ref": "une maison",
+  "heard": "une maison",
+  "match": "text",
+  "rate": 5.08,
+  "seconds": 1.2539375,
+  "active": 0.5905625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0552-jouer-listen",
+  "ref": "jouer",
+  "heard": "jouet",
+  "match": "different",
+  "rate": 2.32,
+  "seconds": 1.0971875,
+  "active": 0.431125
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0553-faire-du-velo-listen",
+  "ref": "faire du vélo",
+  "heard": "faire du vélo",
+  "match": "text",
+  "rate": 4.74,
+  "seconds": 1.489,
+  "active": 0.84475
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0554-un-chat-listen",
+  "ref": "un chat",
+  "heard": "un chat",
+  "match": "text",
+  "rate": 4.27,
+  "seconds": 1.1494375,
+  "active": 0.4679375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0556-un-soleil-listen",
+  "ref": "un soleil",
+  "heard": "un soleil",
+  "match": "text",
+  "rate": 4.25,
+  "seconds": 1.3845,
+  "active": 0.7054375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0557-la-plage-listen",
+  "ref": "la plage",
+  "heard": "la plage",
+  "match": "text",
+  "rate": 2.75,
+  "seconds": 1.3845,
+  "active": 0.728
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0558-penser-listen",
+  "ref": "penser",
+  "heard": "penser",
+  "match": "text",
+  "rate": 4.49,
+  "seconds": 1.1233125,
+  "active": 0.445
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0560-la-barbe-a-papa-listen",
+  "ref": "la barbe à papa",
+  "heard": "la barbe à papa",
+  "match": "text",
+  "rate": 4.81,
+  "seconds": 1.698,
+  "active": 1.0386875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0561-sourire-listen",
+  "ref": "sourire",
+  "heard": "sourire",
+  "match": "text",
+  "rate": 2.94,
+  "seconds": 1.306125,
+  "active": 0.679375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0562-s-amuser-listen",
+  "ref": "s’amuser",
+  "heard": "s'amuser",
+  "match": "text",
+  "rate": 5.1,
+  "seconds": 1.28,
+  "active": 0.5879375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0564-danser-listen",
+  "ref": "danser",
+  "heard": "danser",
+  "match": "text",
+  "rate": 3.76,
+  "seconds": 1.1233125,
+  "active": 0.5315
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0566-nager-listen",
+  "ref": "nager",
+  "heard": "nager",
+  "match": "text",
+  "rate": 4.32,
+  "seconds": 1.1233125,
+  "active": 0.4626875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0567-skier-listen",
+  "ref": "skier",
+  "heard": "skier",
+  "match": "text",
+  "rate": 2.39,
+  "seconds": 1.0710625,
+  "active": 0.41825
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0568-neiger-listen",
+  "ref": "neiger",
+  "heard": "neiger",
+  "match": "text",
+  "rate": 4.31,
+  "seconds": 1.1494375,
+  "active": 0.4635
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0569-attraper-listen",
+  "ref": "attraper",
+  "heard": "attraper",
+  "match": "text",
+  "rate": 4.96,
+  "seconds": 1.306125,
+  "active": 0.60475
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0571-cuisiner-listen",
+  "ref": "cuisiner",
+  "heard": "cuisiner",
+  "match": "text",
+  "rate": 6.22,
+  "seconds": 1.28,
+  "active": 0.6433125
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0574-adorer-listen",
+  "ref": "adorer",
+  "heard": "adoré",
+  "match": "homophone",
+  "rate": 5.45,
+  "seconds": 1.2278125,
+  "active": 0.550125
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0577-habiter-listen",
+  "ref": "habiter",
+  "heard": "habiter",
+  "match": "text",
+  "rate": 6.02,
+  "seconds": 1.2016875,
+  "active": 0.498125
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0578-chercher-listen",
+  "ref": "chercher",
+  "heard": "chercher",
+  "match": "text",
+  "rate": 3.17,
+  "seconds": 1.306125,
+  "active": 0.631875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0579-cliquer-listen",
+  "ref": "cliquer",
+  "heard": "cliquez",
+  "match": "homophone",
+  "rate": 4.22,
+  "seconds": 1.1233125,
+  "active": 0.474375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0581-detester-listen",
+  "ref": "détester",
+  "heard": "détester",
+  "match": "text",
+  "rate": 4.35,
+  "seconds": 1.306125,
+  "active": 0.689875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0582-manger-listen",
+  "ref": "manger",
+  "heard": "manger",
+  "match": "text",
+  "rate": 3.73,
+  "seconds": 1.1755625,
+  "active": 0.5359375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0583-grandir-listen",
+  "ref": "grandir",
+  "heard": "grandir",
+  "match": "text",
+  "rate": 3.34,
+  "seconds": 1.306125,
+  "active": 0.5995625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0584-siffler-listen",
+  "ref": "siffler",
+  "heard": "siffler",
+  "match": "text",
+  "rate": 3.69,
+  "seconds": 1.2016875,
+  "active": 0.5425625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0586-sauter-listen",
+  "ref": "sauter",
+  "heard": "sauter",
+  "match": "text",
+  "rate": 3.95,
+  "seconds": 1.2016875,
+  "active": 0.5059375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0587-partager-listen",
+  "ref": "partager",
+  "heard": "partagez",
+  "match": "homophone",
+  "rate": 5.01,
+  "seconds": 1.306125,
+  "active": 0.5989375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0588-finir-listen",
+  "ref": "finir",
+  "heard": "finir",
+  "match": "text",
+  "rate": 3.05,
+  "seconds": 1.306125,
+  "active": 0.6550625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0589-vomir-listen",
+  "ref": "vomir",
+  "heard": "vomir",
+  "match": "text",
+  "rate": 3.26,
+  "seconds": 1.306125,
+  "active": 0.61275
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0591-choisir-listen",
+  "ref": "choisir",
+  "heard": "choisir",
+  "match": "text",
+  "rate": 3.08,
+  "seconds": 1.33225,
+  "active": 0.648625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0592-aplatir-listen",
+  "ref": "aplatir",
+  "heard": "aplatir",
+  "match": "text",
+  "rate": 3.9,
+  "seconds": 1.43675,
+  "active": 0.769
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0594-demolir-listen",
+  "ref": "démolir",
+  "heard": "démolir",
+  "match": "text",
+  "rate": 4.19,
+  "seconds": 1.358375,
+  "active": 0.715625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0595-punir-listen",
+  "ref": "punir",
+  "heard": "punir",
+  "match": "text",
+  "rate": 3.44,
+  "seconds": 1.2539375,
+  "active": 0.5806875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0596-reussir-listen",
+  "ref": "réussir",
+  "heard": "réussir",
+  "match": "text",
+  "rate": 4.48,
+  "seconds": 1.33225,
+  "active": 0.6689375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0598-vendre-listen",
+  "ref": "vendre",
+  "heard": "vendre",
+  "match": "text",
+  "rate": 1.65,
+  "seconds": 1.28,
+  "active": 0.6055
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0599-attendre-listen",
+  "ref": "attendre",
+  "heard": "attendre",
+  "match": "text",
+  "rate": 3.08,
+  "seconds": 1.33225,
+  "active": 0.6491875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0600-descendre-listen",
+  "ref": "descendre",
+  "heard": "descendre",
+  "match": "text",
+  "rate": 2.91,
+  "seconds": 1.306125,
+  "active": 0.687375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0601-rendre-listen",
+  "ref": "rendre",
+  "heard": "rendre",
+  "match": "text",
+  "rate": 1.82,
+  "seconds": 1.2278125,
+  "active": 0.548
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0602-repondre-listen",
+  "ref": "répondre",
+  "heard": "à répondre",
+  "match": "near",
+  "rate": 2.71,
+  "seconds": 1.410625,
+  "active": 0.73725
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0603-tondre-listen",
+  "ref": "tondre",
+  "heard": "tondre",
+  "match": "text",
+  "rate": 2.12,
+  "seconds": 1.1755625,
+  "active": 0.4706875
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0604-pondre-listen",
+  "ref": "pondre",
+  "heard": "pendre",
+  "match": "near",
+  "rate": 2.61,
+  "seconds": 1.0188125,
+  "active": 0.3825625
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0605-entendre-listen",
+  "ref": "entendre",
+  "heard": "entendre",
+  "match": "text",
+  "rate": 2.93,
+  "seconds": 1.358375,
+  "active": 0.6829375
+ },
+ {
+  "id": "fr-y8-gen-fv-30-0606-defendre-listen",
+  "ref": "défendre",
+  "heard": "défendre",
+  "match": "text",
+  "rate": 2.59,
+  "seconds": 1.410625,
+  "active": 0.771125
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-001-listen-where-is-the-speaker",
+  "ref": "Je suis à Paris.",
+  "heard": "je suis à paris",
+  "match": "text",
+  "rate": 7.2,
+  "seconds": 1.515125,
+  "active": 0.8328125
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-002-listen-what-place-did-the-speaker-visi",
+  "ref": "Hier, j'ai visité un musée.",
+  "heard": "hier j'ai visité un musée",
+  "match": "text",
+  "rate": 4.72,
+  "seconds": 2.3771875,
+  "active": 1.69625
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-004-listen-what-did-the-speaker-think-of-t",
+  "ref": "C'était magnifique.",
+  "heard": "c'était magnifique",
+  "match": "text",
+  "rate": 4.6,
+  "seconds": 1.5935,
+  "active": 1.087875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-005-listen-what-did-the-speaker-not-do",
+  "ref": "Je n'ai pas pris le train.",
+  "heard": "je n'ai pas pris le train",
+  "match": "text",
+  "rate": 6.12,
+  "seconds": 1.671875,
+  "active": 0.981125
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-006-listen-what-will-the-speaker-do-tomorr",
+  "ref": "Demain, je vais visiter un monument.",
+  "heard": "demain je vais visiter un monument",
+  "match": "text",
+  "rate": 5.57,
+  "seconds": 2.6645,
+  "active": 1.9759375
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-007-listen-is-the-museum-open-or-closed-on",
+  "ref": "Le musée est fermé le lundi.",
+  "heard": "le musée est fermé le lundi",
+  "match": "text",
+  "rate": 5.26,
+  "seconds": 2.3771875,
+  "active": 1.71075
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-009-listen-how-often-does-the-speaker-go-s",
+  "ref": "Je fais de la natation une fois par semaine.",
+  "heard": "je fais de la natation une fois par semaine",
+  "match": "text",
+  "rate": 5.77,
+  "seconds": 2.71675,
+  "active": 2.0795
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-010-listen-what-does-the-speaker-often-do",
+  "ref": "J'écoute souvent de la musique.",
+  "heard": "j'écoute souvent de la musique",
+  "match": "text",
+  "rate": 5.2,
+  "seconds": 2.2465625,
+  "active": 1.5375625
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-011-listen-what-did-the-speaker-use-to-do-",
+  "ref": "Quand j'étais plus jeune, je jouais souvent au tennis.",
+  "heard": "quand j'étais plus jeune je jouais souvent au tennis",
+  "match": "text",
+  "rate": 4.45,
+  "seconds": 3.3698125,
+  "active": 2.6971875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-013-listen-which-activity-does-the-speaker",
+  "ref": "Je préfère lire parce que c'est plus intéressant.",
+  "heard": "je préfère lire parce que c'est plus intéressant",
+  "match": "text",
+  "rate": 5.12,
+  "seconds": 3.03025,
+  "active": 2.3423125
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-014-listen-what-comparison-is-made",
+  "ref": "Le tennis est plus intéressant que la natation.",
+  "heard": "le tennis et plus intéressant que la natation",
+  "match": "near",
+  "rate": 5.96,
+  "seconds": 3.056375,
+  "active": 2.35075
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-015-listen-what-happened-last-saturday",
+  "ref": "Samedi dernier, j'ai joué au tennis.",
+  "heard": "samedi dernier j'ai joué au tennis",
+  "match": "text",
+  "rate": 3.7,
+  "seconds": 3.13475,
+  "active": 2.433875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-016-listen-was-this-a-repeated-past-habit-",
+  "ref": "Samedi dernier, j'ai joué au tennis.",
+  "heard": "samedi dernier j'ai joué au tennis",
+  "match": "text",
+  "rate": 3.7,
+  "seconds": 3.13475,
+  "active": 2.433875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-017-listen-who-is-being-described",
+  "ref": "Ma sœur est sportive et patiente.",
+  "heard": "ma soeur et sportives et patiente",
+  "match": "near",
+  "rate": 3.54,
+  "seconds": 2.769,
+  "active": 2.2610625
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-019-listen-who-does-the-speaker-get-on-wel",
+  "ref": "Je m'entends bien avec ma sœur.",
+  "heard": "je m'entends bien avec ma soeur",
+  "match": "homophone",
+  "rate": 5.12,
+  "seconds": 2.2204375,
+  "active": 1.562875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-020-listen-what-do-they-often-do-together",
+  "ref": "Nous parlons souvent ensemble.",
+  "heard": "nous parlons souvent ensemble",
+  "match": "text",
+  "rate": 4.67,
+  "seconds": 2.1943125,
+  "active": 1.4976875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-021-listen-what-is-the-natural-response-to",
+  "ref": "D'accord, pourquoi pas ?",
+  "heard": "d'accord pourquoi pas",
+  "match": "text",
+  "rate": 3.88,
+  "seconds": 1.907,
+  "active": 1.2889375
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-022-listen-what-is-the-speaker-politely-as",
+  "ref": "Excusez-moi, vous pouvez répéter, s'il vous plaît ?",
+  "heard": "excusez-moi vous pouvez répéter s'il vous plaît",
+  "match": "text",
+  "rate": 4.75,
+  "seconds": 3.4481875,
+  "active": 2.7359375
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-023-listen-what-happened-first-rain-backgr",
+  "ref": "Il pleuvait quand nous sommes arrivés.",
+  "heard": "il pleuvait quand nous sommes arrivés",
+  "match": "text",
+  "rate": 5.89,
+  "seconds": 2.2204375,
+  "active": 1.527625
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-024-listen-identify-the-future-meaning",
+  "ref": "La semaine prochaine, je retournerai en France.",
+  "heard": "la semaine prochaine je retournerai en france",
+  "match": "text",
+  "rate": 4.17,
+  "seconds": 3.5526875,
+  "active": 2.875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-025-listen-what-did-the-speaker-never-do",
+  "ref": "Nous n'avons jamais pris le métro.",
+  "heard": "nous n'avons jamais pris le métro",
+  "match": "text",
+  "rate": 6.58,
+  "seconds": 2.0636875,
+  "active": 1.3683125
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-026-listen-what-did-the-speaker-buy",
+  "ref": "Je n'ai rien acheté.",
+  "heard": "je n'ai rien acheté",
+  "match": "text",
+  "rate": 4.77,
+  "seconds": 1.724125,
+  "active": 1.0484375
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-027-listen-is-the-speaker-positive-or-nega",
+  "ref": "J'aime le cinéma parce que c'est amusant.",
+  "heard": "j'aime le cinéma parce que c'est amusant",
+  "match": "text",
+  "rate": 5.1,
+  "seconds": 2.847375,
+  "active": 2.15525
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-028-listen-what-formal-social-convention-i",
+  "ref": "Comment allez-vous ?",
+  "heard": "comment allez-vous",
+  "match": "text",
+  "rate": 7.28,
+  "seconds": 1.3845,
+  "active": 0.686875
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-029-listen-which-time-frame-is-used",
+  "ref": "Je vais sortir avec mes amis ce soir.",
+  "heard": "je vais sortir avec mes amis ce soir",
+  "match": "text",
+  "rate": 5.66,
+  "seconds": 2.586125,
+  "active": 1.9445
+ },
+ {
+  "id": "fr-y9-a5-listening-rehearsal-030-listen-which-time-frame-is-used",
+  "ref": "Avant, je sortais tous les week-ends.",
+  "heard": "avant je sortais tous les week-ends",
+  "match": "text",
+  "rate": 3.7,
+  "seconds": 3.160875,
+  "active": 2.435625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0001-quel-temps-fait-il-listen",
+  "ref": "Quel temps fait-il ?",
+  "heard": "quel temps fait-il",
+  "match": "text",
+  "rate": 4.08,
+  "seconds": 1.671875,
+  "active": 0.9795
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0002-il-fait-chaud-listen",
+  "ref": "Il fait chaud",
+  "heard": "il fait chaud",
+  "match": "text",
+  "rate": 4.16,
+  "seconds": 1.410625,
+  "active": 0.7208125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0003-il-fait-froid-listen",
+  "ref": "Il fait froid",
+  "heard": "il fait froid",
+  "match": "text",
+  "rate": 4.53,
+  "seconds": 1.358375,
+  "active": 0.6623125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0004-il-fait-mauvais-listen",
+  "ref": "Il fait mauvais",
+  "heard": "il fait mauvais",
+  "match": "text",
+  "rate": 5.26,
+  "seconds": 1.410625,
+  "active": 0.7603125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0005-il-fait-gris-listen",
+  "ref": "Il fait gris",
+  "heard": "il fait gris",
+  "match": "text",
+  "rate": 4.19,
+  "seconds": 1.3845,
+  "active": 0.7155625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0006-il-fait-beau-listen",
+  "ref": "Il fait beau",
+  "heard": "il fait beau",
+  "match": "text",
+  "rate": 4.81,
+  "seconds": 1.306125,
+  "active": 0.623625
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0007-il-y-a-du-vent-listen",
+  "ref": "Il y a du vent",
+  "heard": "il y a du vent",
+  "match": "text",
+  "rate": 7.18,
+  "seconds": 1.3845,
+  "active": 0.6965
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0008-il-y-a-du-soleil-listen",
+  "ref": "Il y a du soleil",
+  "heard": "il y a du soleil",
+  "match": "text",
+  "rate": 5.59,
+  "seconds": 1.724125,
+  "active": 1.0736875
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0009-il-y-a-du-brouillard-listen",
+  "ref": "Il y a du brouillard",
+  "heard": "il y a du brouillard",
+  "match": "text",
+  "rate": 6.4,
+  "seconds": 1.64575,
+  "active": 0.9368125
+ },
+ {
+  "id": "fr-y8-gen-fv-02-0010-il-neige-listen",
+  "ref": "Il neige",
+  "heard": "il neige",
+  "match": "text",
+  "rate": 2.98,
+  "seconds": 1.358375,
+  "active": 0.67125
+ }
+]
