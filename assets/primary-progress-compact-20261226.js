@@ -54,7 +54,7 @@
   // Pure codec exported to browser tests; no dependency on an actual store.
   if(!root.Storage||!root.localStorage){root.__luxPrimaryProgressCodec={pack,unpack};return}
   if(root.__luxPrimaryProgressCodec)return;
-  const release="a166202612310001",gate=root.__luxArchiveReleaseGate;
+  const release="a168202701010001",gate=root.__luxArchiveReleaseGate;
   const script=root.document?.currentScript;
   // Explicit inline execution is used only by isolated codec probes.
   const compatible=!script?.src || (gate?.token===release && new URL(script.src).searchParams.get("runtime")===release);
@@ -927,7 +927,7 @@ async function publishAward(id,identity,store,compute){
     if(event.key===KEY&&isArchive(event.newValue))
       void ready.then(refreshArchive).catch(()=>{/* reads remain fail-closed; recheck via ready */});
   });
-  root.__luxPrimaryProgressCodec=Object.freeze({pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
+  root.__luxPrimaryProgressCodec=Object.freeze({withProjectionLock:exclusive,pack,unpack,get ready(){return ready.then(refreshArchive)},release,commitRestore,afterAward:f=>pendingBatch?.afterCommit?pendingBatch.afterCommit.push(f):f(),walletCommit,verifiedPeer,appliedAttempts,confirmChecked,projecting:()=>!!pendingBatch?.afterCommit,publishAward,commitProjection:project,assertBalanceBase,
     enable(){enabled=true},disable(){enabled=false},
     isCompact(){return main()?.startsWith(PREFIX)===true},
     nativeLength(){return main()?.length||0},

@@ -1,10 +1,10 @@
-import {availablePracticeFamilies,academicPlanInput,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=a166202612310001';
+import {availablePracticeFamilies,academicPlanInput,reservedFamilies} from './recovery-cross-plan-reservations-20261206.js?runtime=a168202701010001';
 import {extras as requiredExtras} from './recovery-policy.js';
 // Fixed allocation for the non-pinned V3 practice tasks. Never treat an
 // enabled question or a capacity certificate as independent Academic QA.
-import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a166202612310001';
-import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a166202612310001';
-import {approvedPracticeRecoveryTopics,recoveryScope} from './academic-registry.js?runtime=a166202612310001';
+import {evaluateV3PracticeRecovery} from './daily-v3-recovery-evidence-candidate.js?runtime=a168202701010001';
+import {allocateApprovedSlots} from './approved-repetition-20261206.js?runtime=a168202701010001';
+import {approvedPracticeRecoveryTopics,recoveryScope} from './academic-registry.js?runtime=a168202701010001';
 export {approvedPracticeRecoveryTopics};
 const fail=reason=>({eligible:false,reason,items:[]});
 const baseId=id=>String(id||'').split('@')[0];
