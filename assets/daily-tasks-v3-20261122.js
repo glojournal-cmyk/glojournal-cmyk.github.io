@@ -324,7 +324,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,singleStudentDaily=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,registerLearning={},singleStudentDaily=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -638,7 +638,30 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     plan=plan.map(task=>{
       const physics=rotatePhysics&&task.id==='y8-standard-b'&&task.assignedSubject!=='physics'?
         issueMixedDailyTask(state,{...task,assignedSubject:'physics'},day,{ids,concepts}):null;
-      const issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts});
+      let issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts});
+      // A V2 single-topic preflight can exhaust before V3 has considered
+      // its verified mixed supply. Never change an existing or started plan.
+      if(newIssue&&task.supplyBlocked&&!task.assignedSubject&&task.target===20&&
+         /^y8-mastery-[ab]$/.test(task.id)&&!task.masteryCheck&&!task.done&&!task.progress){
+        const subjects=['biology','chemistry','physics','latin','french']
+        const prior=plan.find(t=>t.id==='y8-mastery-a')?.assignedSubject
+        const offset=Date.parse(day)/86400000%subjects.length
+        for(let j=0;j<subjects.length;j++){
+          const subject=subjects[(offset+j)%subjects.length]
+          if(task.id==='y8-mastery-b'&&subject===prior)continue
+          const trial=issueMixedDailyTask(state,{...task,assignedSubject:subject,assignedYear:8},day,{ids,concepts})
+          if(!mixedDailyTask(trial))continue
+          const part=trial.mixedDailySections[0],mode='daily-mastery'
+          const entry=expandedScope(selectionScope(subject,8,mode),mode,policy)
+          const slots=rotate({entry,mode,task:task.id,day,summary:new Map(),state,base:part.slots,
+            learning:registerLearning,ids,concepts})
+          if(slots.length!==20||new Set(slots.map(x=>x.family)).size!==20||
+             slots.some(x=>registerLearning[x.topicId]===false||recoveryReservations.topics?.has(x.topicId)||
+               ids.has(x.questionId)||concepts.has(x.conceptId)||concepts.has(x.family)))continue
+          issued={...trial,mixedDailySections:[{...part,slots}],mixedSupplyReplacement:true}
+          break
+        }
+      }
       for(const part of issued.mixedDailySections||[])for(const slot of part.slots){
         ids.add(slot.questionId);concepts.add(slot.conceptId);
       }
@@ -656,11 +679,11 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   return plan.map(card=>{
    if(card.id==='latin-vocab'&&card.vocabularyBaseline&&card.vocabularyOrder==='exposure-v1'&&!card.progress&&!card.done)
     return {...card,vocabularyBaseline:{...card.vocabularyBaseline,variantPolicy:policy}};
-   if(!mixedDailyTask(card)||card.done||card.progress||card.masteryCheck)return card;
+   if(card.mixedSupplyReplacement||!mixedDailyTask(card)||card.done||card.progress||card.masteryCheck)return card;
    const mode=card.id.startsWith('y8-mastery-')?'daily-mastery':card.id==='weakness-review'?'weak':card.id==='due-review'?'due':'standard';
    const sections=card.mixedDailySections.map(part=>{
     const entry=expandedScope(selectionScope(part.subject,part.year,mode),mode,policy);
-    const slots=rotate({entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
+    const slots=rotate({learning:registerLearning,entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
     for(const p of slots){taken.add(p.questionId);covered.add(p.conceptId);if(p.family)covered.add(p.family)}
     return {...part,slots};
    });
