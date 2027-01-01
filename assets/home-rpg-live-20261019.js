@@ -669,7 +669,13 @@ if (!window.__luxRpgLiveHome) {
       root.append(darken,world,rail,nav);
     }
   }
-  function repaint(){
+  function trace(x){
+ const a=window._trace??=[]
+ a.push([Math.round(performance.now()),x,store===window.__luxStore,store.getState().xp,ready,onHome(),!!gardenModal,!!recoveryPress,!!recoveryTouch,questTouch,questScrollAt,originalVisible,scheduled,progressQueued])
+ if(a.length>45)a.shift()
+}
+function repaint(){
+ trace('repaint')
     scheduled = false;
     // Pages restored from iPad WebKit back-forward cache may miss the ready event.
     ready = ready || !!window.__luxAppReady;
@@ -719,7 +725,7 @@ if (!window.__luxRpgLiveHome) {
       return;
     }
     const previousTop=oldPanel?.scrollTop||0;
-    render(state,historyDays);
+    trace('render');render(state,historyDays);
     const nextPanel=root.querySelector('.rpg-quests-live');
     if(nextPanel)nextPanel.scrollTop=previousTop;
     lastRenderSignature = signature;
@@ -760,14 +766,14 @@ if (!window.__luxRpgLiveHome) {
   // A dropped WebKit frame must not swallow the next visible progress change.
   // Coalesce the synchronous store batch; retain the gesture and modal gates.
   let progressQueued=false;
-  function visibleProgressChanged(next,previous){
+  function visibleProgressChanged(next,previous){trace('sub')
     if(!onHome()||!previous||!next||(
        next.xp===previous.xp&&next.daily===previous.daily&&next.today===previous.today&&
        next.dailyLog===previous.dailyLog))return schedule();
     if(progressQueued)return;
     progressQueued=true;
     queueMicrotask(()=>{
-      progressQueued=false;
+      trace('micro');progressQueued=false;
       // Visibility can lag an interactive page during WebKit restoration.
       // Never consume an earned update without passing it to repaint().
       if(!onHome())return;
