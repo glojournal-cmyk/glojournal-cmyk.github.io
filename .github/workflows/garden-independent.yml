@@ -7,16 +7,34 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: d99a4dcbf79ca98990dc2b84a1d93a75790566f4
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
+          path: staging
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: |
-          python3 tools/prepare-independent.py
+          set -eu
+          test "$(git rev-parse HEAD)" = "d99a4dcbf79ca98990dc2b84a1d93a75790566f4"
+          test "$(git -C staging rev-parse HEAD)" = "9338f3e95a971955d57f73e97f888b95ff0624b9"
+          git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
+          GITHUB_SHA=d99a4dcbf79ca98990dc2b84a1d93a75790566f4 python3 qa/p0-release/stage.py --continuity
+          echo "8204a2ec98c61eafd25361b17479321d86fff181265c6b68f295807bbb72f700  staging/public/core-manifest.json" | sha256sum --check
+          (cd staging/public && node ../../qa/continuity/recovery-proof.mjs)
+          cd staging
+          git diff --exit-code -- cf-worker.mjs wrangler.jsonc
+          test "$(node -p "require('./public/source.json').issuancePaused")" = "false"
           node --check cf-worker.mjs
           node --input-type=module --check < public/assets/first-answer-store-v2.js
           npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4
@@ -26,13 +44,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: false
         run: |
+          cd staging
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           "$RUNNER_TEMP/cf/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
       - name: Verify public HTML and startup code against build
         run: |
           set -eu
-          for path in / /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
+          cd staging
+          for path in /source.json /core-manifest.json /assets/index-BLVOhKhN.js /assets/daily-v3-vocab-recovery-ledger-20261206.js /assets/daily-v3-recovery-evidence-candidate.js / /study/french/practise/ /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
             file="public${path%%\?*}"
             if [[ "$file" == */ ]]; then file="${file}index.html"; fi
             for attempt in {1..12}; do
