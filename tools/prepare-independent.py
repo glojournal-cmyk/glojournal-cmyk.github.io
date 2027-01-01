@@ -14,6 +14,9 @@ for f in ['assets/first-answer-store-v2.js','assets/study-once.js','assets/study
  host=b'https://scholars-garden-study-6b20.vercel.app'
  assert host in data
  data=data.replace(host,b'https://garden-study-cc83b38-6b20.glo-journal.workers.dev')
+ if f=='assets/study-once.js':
+  assert data.count(b"referrerPolicy:'no-referrer'")==1
+  data=data.replace(b"referrerPolicy:'no-referrer'",b"referrerPolicy:'same-origin'")
  file.write_bytes(data)
  if f in m['files']:m['files'][f]=h(data)
 m['origin']='https://garden-study-cc83b38-6b20.glo-journal.workers.dev'
