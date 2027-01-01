@@ -324,7 +324,7 @@ function year9WeakTask(state,entries,reserved,day){
     assignedTopic:entry.topicId,approvedQuestionIds:ids,
     approvedConceptByQuestion:Object.fromEntries(groups.map((g,i)=>[ids[i],g.conceptId]))},day);
 }
-export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,singleStudentDaily=false}={}){
+export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=null,recoveryReservations=null,ordinarySlotPilot=false,ordinaryPracticeSlotPilot=false,reviewSlotPilot=false,languageSlotPilot=false,registerLearning={},singleStudentDaily=false}={}){
   if(mathAttempts===null)mathAttempts=(state.formalAttemptLog||[]).filter(e=>e?.dailyTaskId==='maths-daily');
   const day=dayOf(state.today);
   if(!validDate(day)||day<V3_START_DATE)return legacy;
@@ -660,7 +660,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
    const mode=card.id.startsWith('y8-mastery-')?'daily-mastery':card.id==='weakness-review'?'weak':card.id==='due-review'?'due':'standard';
    const sections=card.mixedDailySections.map(part=>{
     const entry=expandedScope(selectionScope(part.subject,part.year,mode),mode,policy);
-    const slots=rotate({entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
+    const slots=rotate({learning:registerLearning,entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
     for(const p of slots){taken.add(p.questionId);covered.add(p.conceptId);if(p.family)covered.add(p.family)}
     return {...part,slots};
    });

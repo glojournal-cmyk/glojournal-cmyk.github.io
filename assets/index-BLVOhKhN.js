@@ -1321,7 +1321,7 @@ function buildAdaptiveDaily(state) {
     const reservations=state.today>=V3_START_DATE&&typeof localStorage!=='undefined'
       ? dailyAcademicReservations(localStorage,state.today,state) : null;
     const legacyPlan = buildYear8DailyV2(state,getTopicCatalog,readCurriculumLearning(),reservations);
-    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,singleStudentDaily:true,recoveryReservations:reservations}) : legacyPlan;
+    return state.today>=V3_START_DATE ? buildDailyV3(state,legacyPlan,undefined,{registerLearning:readCurriculumLearning(),ordinarySlotPilot:true,ordinaryPracticeSlotPilot:true,reviewSlotPilot:true,languageSlotPilot:true,singleStudentDaily:true,recoveryReservations:reservations}) : legacyPlan;
   }
   function masteryKeyCount(topicId) {
     const day = state.today || todayKey();
@@ -3599,9 +3599,18 @@ let normalizePendingTimer=null;
 function scheduleNormalizeState() {
  if (!allowNormalize || normalizing || sealingDay || normalizePendingTimer !== null) return;
  normalizePendingTimer=setTimeout(() => {
-   normalizePendingTimer=null;
-   normalizeState();
-   retryPendingMasteryMp();
+   const refresh=()=>{
+    normalizePendingTimer=null;
+    normalizeState();
+    retryPendingMasteryMp();
+   };
+   const lock=window.__luxPrimaryProgressCodec?.withProjectionLock;
+   if(!lock||!navigator.locks?.request)return refresh();
+   // Never queue a snapshot. Recompute from the store after publisher readback.
+   void lock(refresh).catch(error=>{
+    normalizePendingTimer=null;
+    console.warn("Progress refresh unavailable",error);
+   });
  },180);
 }
 store.subscribe((next,previous) => {
