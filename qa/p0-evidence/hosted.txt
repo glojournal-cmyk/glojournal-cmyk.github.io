@@ -1,0 +1,58 @@
+COMPATIBLE WRAPPER 1933 adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e 2b6809e1acfc596ca2b690c6288088eb85f58e489335a5448010a27b64760c4b
+VERIFIED ALL 446 MAPPINGS, 441 CLIPS, 23 AFFECTED
+{"mode":"raw","ok":true,"error":null,"raw":1950182,"after":27141,"archived":0,"marker":false,"marks":1,"xp":9240,"history":true,"same":false}
+{"mode":"compact","ok":true,"error":null,"raw":27173,"after":27141,"archived":0,"marker":false,"marks":1,"xp":9240,"history":true,"same":false}
+{"mode":"archive","ok":true,"error":null,"raw":10490,"after":10536,"archived":2565,"marker":false,"marks":2,"xp":9240,"history":true,"same":false}
+{"mode":"full","ok":false,"error":"QuotaExceededError:test exhaustion","raw":1950182,"after":27173,"archived":0,"marker":false,"marks":1,"xp":9239,"history":true,"same":false}
+{"mode":"marker-stop","ok":false,"error":"Error:simulated interruption before prepare","raw":1950182,"after":27173,"archived":0,"marker":true,"marks":1,"xp":9239,"history":true,"same":false}
+RECOVERED marker-stop
+{"mode":"ledger-stop","ok":false,"error":"Error:simulated interruption after decision","raw":1950182,"after":27173,"archived":0,"marker":true,"marks":1,"xp":9239,"history":true,"same":false}
+RECOVERED ledger-stop
+{"mode":"migration","ok":false,"error":"Error:Receiver not admitted","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"mixed-safety","ok":false,"error":"QuotaExceededError:Concurrent legacy Scholar write; compact progress preserved. Reopen after reconciliation.","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"raw","ok":true,"error":null,"raw":1950182,"after":27141,"archived":0,"marker":false,"marks":1,"xp":9240,"history":true,"same":false}
+{"mode":"compact","ok":true,"error":null,"raw":27173,"after":27141,"archived":0,"marker":false,"marks":1,"xp":9240,"history":true,"same":false}
+{"mode":"archive","ok":true,"error":null,"raw":10501,"after":10579,"archived":2565,"marker":false,"marks":2,"xp":9240,"history":true,"same":false}
+{"mode":"full","ok":false,"error":"QuotaExceededError:test exhaustion","raw":1950182,"after":27173,"archived":0,"marker":false,"marks":1,"xp":9239,"history":true,"same":false}
+{"mode":"marker-stop","ok":false,"error":"Error:simulated interruption before prepare","raw":1950182,"after":27173,"archived":0,"marker":true,"marks":1,"xp":9239,"history":true,"same":false}
+RECOVERED marker-stop
+{"mode":"ledger-stop","ok":false,"error":"Error:simulated interruption after decision","raw":1950182,"after":27173,"archived":0,"marker":true,"marks":1,"xp":9239,"history":true,"same":false}
+RECOVERED ledger-stop
+{"mode":"migration","ok":false,"error":"Error:Receiver not admitted","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"mixed-safety","ok":false,"error":"QuotaExceededError:Concurrent legacy Scholar write; compact progress preserved. Reopen after reconciliation.","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"idb-once","ok":true,"error":null,"raw":1950182,"after":27141,"archived":0,"marker":false,"aborts":1,"marks":1,"xp":9240,"history":true,"same":false}
+{"mode":"idb-stop","ok":false,"error":"AbortError:Reward not committed","raw":1950182,"after":27173,"archived":0,"marker":true,"aborts":2,"marks":1,"xp":9239,"history":true,"same":false}
+RECOVERED idb-stop
+{"mode":"safety-stop","ok":false,"error":"Error:simulated interruption after decision","raw":1950182,"after":27141,"archived":0,"marker":true,"aborts":0,"marks":1,"xp":9240,"history":true,"same":false}
+RECOVERED safety-stop
+{"mode":"pressure","ok":false,"error":"QuotaExceededError:Failed to execute 'setItem' on 'Storage': Setting the value of 'sg-v2-capacity-probe:1' exceeded the quota.","raw":27173,"after":27173,"archived":0,"marker":false,"aborts":0,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"restore-epoch","ok":false,"error":"Error:Receiver not admitted","raw":1950182,"after":1950182,"archived":0,"marker":false,"aborts":0,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"maintenance","ok":false,"error":"Error:Reward reconciliation required; no new credit confirmed","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"evidence-copied","ok":false,"error":"Error:Reward reconciliation required; no new credit confirmed","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"checked-fenced","ok":false,"error":"Error:Reward reconciliation required; no new credit confirmed","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+SIGNAL PASS chromium 46 0.702670156955719
+BEGIN_LAYOUT [ true, 2565, 29804 ]
+FIRST_LAYOUT [ true, 2565, 30386 ]
+END {"xp":9433,"mp":147,"wrong":912,"old":3565,"count":3595,"unique":3595,"done":true,"rev":31}
+BEGIN_LAYOUT [ true, 2565, 29809 ]
+FIRST_LAYOUT [ true, 2565, 30269 ]
+END {"xp":9383,"mp":147,"wrong":912,"old":3565,"count":3595,"unique":3595,"done":true,"rev":31}
+{"mode":"idb-once","ok":true,"error":null,"raw":1950182,"after":27141,"archived":0,"marker":false,"aborts":1,"marks":1,"xp":9240,"history":true,"same":false}
+{"mode":"idb-stop","ok":false,"error":"AbortError:Reward not committed","raw":1950182,"after":27173,"archived":0,"marker":true,"aborts":2,"marks":1,"xp":9239,"history":true,"same":false}
+RECOVERED idb-stop
+{"mode":"safety-stop","ok":false,"error":"Error:simulated interruption after decision","raw":1950182,"after":27141,"archived":0,"marker":true,"aborts":0,"marks":1,"xp":9240,"history":true,"same":false}
+RECOVERED safety-stop
+{"mode":"pressure","ok":false,"error":"QuotaExceededError:The quota has been exceeded.","raw":27173,"after":27173,"archived":0,"marker":false,"aborts":0,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"restore-epoch","ok":false,"error":"Error:Receiver not admitted","raw":1950182,"after":1950182,"archived":0,"marker":false,"aborts":0,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"maintenance","ok":false,"error":"Error:Reward reconciliation required; no new credit confirmed","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"evidence-copied","ok":false,"error":"Error:Reward reconciliation required; no new credit confirmed","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+{"mode":"checked-fenced","ok":false,"error":"Error:Reward reconciliation required; no new credit confirmed","raw":1950182,"after":1950182,"archived":0,"marker":false,"marks":0,"xp":9239,"history":true,"same":true}
+SIGNAL PASS webkit 46 0.7020352482795715
+BEGIN_LAYOUT [ true, 2565, 29877 ]
+FIRST_LAYOUT [ true, 2565, 30323 ]
+END {"xp":9433,"mp":147,"wrong":912,"old":3565,"count":3595,"unique":3595,"done":true,"rev":31}
+BEGIN_LAYOUT [ false, 0, 2092441 ]
+FIRST_LAYOUT [ true, 0, 55746 ]
+END {"xp":9383,"mp":147,"wrong":912,"old":3565,"count":3595,"unique":3595,"done":true,"rev":31}
+LATE_BINDING_PASS webkit [ false, 1 ]
+LATE_BINDING_PASS chromium [ false, 1 ]
