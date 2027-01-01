@@ -1,7 +1,7 @@
 name: Daily tasks and progress reliability
 on:
   push:
-    branches: [qa/receipt-resume-20270101, qa/receipt-seal-20270101, qa/a166-install-20261231, qa/a166-study-20261231, qa/a165-ready-20261231, qa/a165-speed-20261231, qa/a164-home-20261231, qa/a164-sealed-20261231, qa/a164-admission-20261231, qa/a162-reward-guard-20261231, qa/a161-reconcile-20261231, qa/a160-publisher-20261231, qa/a159-persistence-only-20261231, qa/a157-practice-ready-20261231, qa/a155-whole-system-20261231, qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
+    branches: [qa/garden-ready-20270101, qa/receipt-resume-20270101, qa/receipt-seal-20270101, qa/a166-install-20261231, qa/a166-study-20261231, qa/a165-ready-20261231, qa/a165-speed-20261231, qa/a164-home-20261231, qa/a164-sealed-20261231, qa/a164-admission-20261231, qa/a162-reward-guard-20261231, qa/a161-reconcile-20261231, qa/a160-publisher-20261231, qa/a159-persistence-only-20261231, qa/a157-practice-ready-20261231, qa/a155-whole-system-20261231, qa/a153-p1-core-integration-20261231, qa/a151-core-reliability-20261231, qa/a149-stage3-index-20261231, qa/a147-daily-continuity-20261231, qa/a147-p0-storage-20261231, qa/a145-vocab-physics-20261231, main, qa/a141-ci-final-20261230]
     paths:
       - 'assets/first-answer-store-v2.js'
       - 'tests/core-transition.mjs'
