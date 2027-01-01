@@ -1,0 +1,5 @@
+pending across rollback completed once; balances and entitlements unchanged on forward
+{"scenario":"after-marker","engine":"chromium","result":[[0,1]],"before":{"xp":0,"checked":["4bc02572-947a-4625-b5aa-251a9981490f"],"awards":[]},"after":{"xp":4,"ids":["4bc02572-947a-4625-b5aa-251a9981490f"],"checked":["4bc02572-947a-4625-b5aa-251a9981490f"],"awards":["award:attempt:4bc02572-947a-4625-b5aa-251a9981490f"]},"ok":true}
+pageerror undefined is not an object (evaluating 'store.getState')
+pending across rollback completed once; balances and entitlements unchanged on forward
+{"scenario":"after-marker","engine":"webkit","result":[[0,1]],"before":{"xp":0,"checked":["93e23a20-2a1f-4afe-8e3c-749614d02957"],"awards":[]},"after":{"xp":4,"ids":["93e23a20-2a1f-4afe-8e3c-749614d02957"],"checked":["93e23a20-2a1f-4afe-8e3c-749614d02957"],"awards":["award:attempt:93e23a20-2a1f-4afe-8e3c-749614d02957"]},"ok":true}
