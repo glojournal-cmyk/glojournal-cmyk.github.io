@@ -1,0 +1,15 @@
+# One-time migration gate · 1 Jan 2027
+Preparation only. No student file accessed and no learner activation. No deployment change.
+Source cc83b388a1763c130a757e55402a19432dee6cdb / a168202701010001. Worker b69c04644d62fcaea529caccb76a969366607448. HTTPS source receipt 1842. Root HTML, install, study-start-1, study-once, index-BLVOhKhN.js and primary-progress-compact-20261226.js matched local package byte for byte.
+Synthetic race (qa/cloudflare-check/race-big.mjs): 27,271,347 bytes encrypted, unsigned issue and unknown claim 404, two devices 200/404, decrypted equality, foreign close refused, closed replay refused.
+
+## Operator gate
+Require explicit parent permission, exact source location and confirmation that no subsequent study is missing. If stale, uncertain, conflicting, or partial, stop before issue. Never put data, secrets or codes in source, logs, URLs, external analyzers or public files.
+Use only the pinned local package, private ephemeral environment, fresh nonpersistent browser, no tracing, recording or debug logs. Call preflight(browser, publicRoot, bytes) with no date override. It only rehearses in a disposable offline context, intercepting local static assets, without any remote claim or real app activation. Fail closed on anything other than ok:true; investigate discrepancies rather than dropping them. Issue once from the same immutable bytes only within scope of permission and when parent is ready; never test-claim a real packet. Private code only for the parent, 30 minutes from issue.
+
+## Receiver and fallback
+Use Safari Add to Home Screen once, then the Cloudflare icon and private code, NOT file import. Receiver confirms only after durable restore and readback. Primary codec commitRestore checks all staged strings and hydrated history; link writes include Recovery plans and first-answer receipts. Receiver verifies attempt fields, topic/skill/review data, Daily/Recovery maps, XP, wallet, permanent unlocks and active generation. These are local checks, not remote access to an iPad or a guarantee that a source export includes later answers.
+On failure preserve both containers, original RAW and original app. Before commit the existing undo path covers write failures. Pending/uncertain or divergent state: no reset, no new grant, no second writer, no downgrade. Confirmed failure before use: original remains fallback after resolving status. After new progress, reconcile first. Compatible a163 480e26a2c72bfc5c261532b682f2b34f5b86cb1c is a code fallback only, never a replacement for data.
+
+## Offline synthetic gate result
+Chromium, synthetic clock 2027-01-05 13:00Z, qa/cloudflare-start/measured.mjs source fixture stopped before stage: 3462 attempts, 2185 question IDs, 885 distinct missed IDs, 1838 overlapping journal entries, 11 Daily tasks. Offline import and reconciliation passed. Flipped first overlapping journal correctness: rejected. Restored correctness and marked completeHistoricalEvidence false: rejected. Neither negative control issued or activated anything.
