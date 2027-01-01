@@ -165,18 +165,21 @@ export const activationDay = '2026-12-01';
 export const EXPANDED_FIVE=true;
 const cycleDay='2027-01-05', cycleVersion='five-150-20270105';
 // Original written workbooks and mocks retain their own marking schemes.
+import {papers as expandedPapers} from './final-answer-v2.js'
+const expandedVersion='daily-final-v2'
 const finalVersion='daily-final-v1'
-function finalPaper(day){
+function finalPaper(day,lists=finalPapers){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<cycleDay)return []
  const n=(Date.parse(day+'T00:00:00Z')-Date.parse(cycleDay+'T00:00:00Z'))/86400000
  if(!Number.isInteger(n)||new Date(day+'T00:00:00Z').toISOString().slice(0,10)!==day)return []
  // Preserve the verified five-family halves of the old rotation.
  const priorDay=new Date(Date.parse(cycleDay+'T00:00:00Z')+Math.floor(n/2)*86400000).toISOString().slice(0,10)
  const rows=paper(priorDay).slice((n%2)*5,(n%2)*5+5)
- const daily=finalPapers.map(list=>list[n%list.length].slice())
+ const daily=lists.map(list=>list[n%list.length].slice())
  return n%2?[...daily,...rows]:[...rows,...daily]
 }
 function revisedSet(day,start){
+ if(start===expandedVersion)return finalPaper(day,expandedPapers);
  if(start===finalVersion)return finalPaper(day);
  if(start===policy)return paper(day);
  if(start===legacyRelease)return [];
@@ -189,6 +192,8 @@ function revisedSet(day,start){
 // Retain the old 35-question assignment if a dated card was already issued.
 export function rotationStart(day,task){
  if(task?.planDate===day&&task.id===taskId&&task.approvedQuestionIds?.length===10){
+  const newer=finalPaper(day,expandedPapers)
+  if(newer.length===10&&newer.every(([id,key],i)=>task.approvedQuestionIds[i]===id&&task.approvedCorrectOptionByQuestion?.[id]===key))return expandedVersion
   const pins=finalPaper(day)
   if(pins.length===10&&pins.every(([id,key],i)=>task.approvedQuestionIds[i]===id&&task.approvedCorrectOptionByQuestion?.[id]===key))return finalVersion
  }
@@ -204,7 +209,7 @@ function wordPaperAssignment(day,start){
 export function usesRevisedBank(day, start=activationDay){return revisedSet(day,start).length===10;}
 // Y9 Word papers (200 items) follow the 15 revised days: 2026-12-16 to 2027-01-04.
 export function usesWordPaperBank(day, start=activationDay){return !usesRevisedBank(day,start)&&wordPaperAssignment(day,start).length===10;}
-export function releaseForDay(day,start=activationDay){if(start===finalVersion||start===policy)return start;return usesRevisedBank(day,start)?revisedRelease:usesWordPaperBank(day,start)?wordPaperRelease:legacyRelease;}
+export function releaseForDay(day,start=activationDay){if(start===expandedVersion||start===finalVersion||start===policy)return start;return usesRevisedBank(day,start)?revisedRelease:usesWordPaperBank(day,start)?wordPaperRelease:legacyRelease;}
 const london = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'});
 export function schoolDay(instant = new Date()) {
   const parts = Object.fromEntries(london.formatToParts(instant).map(p => [p.type,p.value]));

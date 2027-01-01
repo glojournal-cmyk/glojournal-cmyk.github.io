@@ -465,7 +465,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
   const maths=mathsEvidence(mathAttempts,day,mathsAssignment||{supplyBlocked:true});
   const mathsTask=mathsAssignment?
     {...mathsAssignment,progress:maths.submitted,done:maths.completed,mathsEvidence:maths}:
-    (productionManifest && releasedMathsTask(day,mathAttempts,newIssue?'daily-final-v1':undefined)) || blocked('maths-daily','Maths Daily · GCSE Higher',10,9,
+    (productionManifest && releasedMathsTask(day,mathAttempts,newIssue?'daily-final-v2':undefined)) || blocked('maths-daily','Maths Daily · GCSE Higher',10,9,
       'Maths V3.1 awaiting individual taught/grade/distractor QA and a verified iPad quiz renderer. No practice or credit until approved.',day);
   // Year 9 Due requires question-level saved due evidence and QA approval.
   // Year 8 Mastery Day 2/7 recall always remains the priority.

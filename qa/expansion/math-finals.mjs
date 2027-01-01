@@ -39,10 +39,10 @@ try{
   const check=(ok,msg)=>{if(!ok)throw Error(msg)}
   const hit=new Set(),last=new Map(),taskId='maths-daily'
   let tested=0
-  for(let j=0;j<60;j++){
-   const day=fmt(j),today=fmt(j+1),now=today+'T12:00:00Z',card=m.releasedMathsTask(day,[],'daily-final-v1'),start=m.rotationStart(day,card)
-   check(start==='daily-final-v1','rotation')
-   for(const old of ['qa-open-v2','five-150-20270105']){
+  for(let j=0;j<90;j++){
+   const day=fmt(j),today=fmt(j+1),now=today+'T12:00:00Z',card=m.releasedMathsTask(day,[],'daily-final-v2'),start=m.rotationStart(day,card)
+   check(start==='daily-final-v2','rotation')
+   for(const old of ['daily-final-v1','qa-open-v2','five-150-20270105']){
     const saved=m.releasedMathsTask(day,[],old)
     check(JSON.stringify(m.assignment(day,m.rotationStart(day,saved)))===JSON.stringify(m.assignment(day,old)),'old task changed')
    }
@@ -61,6 +61,7 @@ try{
     check(el?.dataset.correct===right&&el.querySelectorAll('button[data-choice]').length===6,'options '+key)
     const q=cards.find(q=>q.id===key)
     if(q){
+     if(q.plot)check(el.querySelectorAll('svg[role="img"] circle').length===2,'plot')
      hit.add(key);check(q.key===right&&new Set(q.options.map(o=>o.text)).size===6,'duplicate')
      for(const o of q.options){
       const answer=m.dailyAnswer(day,key,o.id,new Date(day+'T12:00Z'),start)
@@ -76,6 +77,6 @@ try{
    check(r.scoreMathsRecovery(input).complete,'recovery score')
   }
   check(hit.size===cards.length,'coverage')
-  return {cards:hit.size,days:60,comparisons:tested}
+  return {cards:hit.size,days:90,comparisons:tested}
  }))
 }finally{await b.close();srv.close()}
