@@ -11,6 +11,8 @@ for name,value in m['files'].items():
 for f in ['assets/first-answer-store-v2.js','assets/study-once.js','assets/study-start-1.js','install.html']:
  file=p/f
  data=file.read_bytes()
+ if f=='assets/study-start-1.js':data=Path('tools/garden-device.js').read_bytes()
+ if f=='install.html':data=data.replace('在新 App 內選取進度檔。'.encode(),'首次授權後會自動接收，不用選檔。'.encode())
  host=b'https://scholars-garden-study-6b20.vercel.app'
  assert host in data
  data=data.replace(host,b'https://garden-study-cc83b38-6b20.glo-journal.workers.dev')
@@ -19,6 +21,10 @@ for f in ['assets/first-answer-store-v2.js','assets/study-once.js','assets/study
   data=data.replace(b"referrerPolicy:'no-referrer'",b"referrerPolicy:'same-origin'")
  file.write_bytes(data)
  if f in m['files']:m['files'][f]=h(data)
+page=p/'index.html'
+assert b'/assets/study-start-1.js' in page.read_bytes()
+page.write_bytes(page.read_bytes().replace(b'/assets/study-start-1.js',b'/assets/study-start-1.js?device=1'))
+if 'index.html' in m['files']:m['files']['index.html']=h(page.read_bytes())
 m['origin']='https://garden-study-cc83b38-6b20.glo-journal.workers.dev'
 manifest.write_text(json.dumps(m,sort_keys=True))
 pdf=p/'content/notes/french/French_Future_Tense_Image_Notes.pdf'
