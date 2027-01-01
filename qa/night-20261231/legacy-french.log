@@ -1,0 +1,345 @@
+call-src-1
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+call-src-2
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+call-src-3
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+call-trial8-1
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+call-trial8-2
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+call-trial8-3
+CONSOLE QTRACE 7 requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:533:45
+@[isolated]/assets/primary-progress-compact-20261226.js:665:15
+locator.click: Timeout 30000ms exceeded.
+exit:1
+diag-trial8-chromium
+chromium: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+diag-trial8-webkit
+locator.click: Timeout 30000ms exceeded.
+exit:1
+guard-src-1
+CONSOLE QTRACE flag Awaiting verified reward @[isolated]/assets/primary-progress-compact-20261226.js:869:109
+writeVerified@[isolated]/assets/index-BLVOhKhN.core.js:417:1339
+d@[isolated]/assets/index-BLVOhKhN.core.js:417:2060
+project@[isolated]/assets/primary-progress-compact-20261226.js:485:10
+publishProgress@[isolated]/assets/r
+CONSOLE QTRACE prior false true
+CONSOLE QTRACE flag Reward reconciliation required; no new credit confirmed requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:533:45
+@[isolated]/assets/primary-progress-compact-20261226.js:665:111
+CONSOLE QTRACE 7 requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:533:45
+@[isolated]/assets/primary-progress-compact-20261226.js:665:111
+locator.click: Timeout 30000ms exceeded.
+exit:1
+guard-trial8-1
+CONSOLE QTRACE flag Reward reconciliation required; no new credit confirmed requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:533:45
+@[isolated]/assets/primary-progress-compact-20261226.js:702:15
+CONSOLE QTRACE 7 requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:533:45
+@[isolated]/assets/primary-progress-compact-20261226.js:702:15
+locator.click: Timeout 30000ms exceeded.
+exit:1
+hist-trial8-chromium
+chromium: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+hist-trial8-webkit
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+history-src-1
+CONSOLE QTRACE 7 Reward reconciliation required; no new credit confirmed
+locator.click: Timeout 30000ms exceeded.
+exit:1
+history-trial8-1
+CONSOLE QTRACE 7 Reward reconciliation required; no new credit confirmed
+locator.click: Timeout 30000ms exceeded.
+exit:1
+trace-src-chromium
+chromium: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+trace-src-webkit
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+trace-trial8-chromium
+chromium: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+trace-trial8-webkit
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+where-src-1
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project true project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+where-src-2
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE diverge false true
+CONSOLE QTRACE flag Reward reconciliation required; no new credit confirmed requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:535:45
+@[isolated]/assets/primary-progress-compact-20261226.js:704:126
+CONSOLE QTRACE 7 requireEqual@[isolated]/assets/primary-progress-compact-20261226.js:535:45
+@[isolated]/assets/primary-progress-compact-20261226.js:704:126
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+locator.click: Timeout 30000ms exceeded.
+exit:1
+where-trial8-1
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project true project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+where-trial8-2
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0
+where-trial8-3
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3628:57
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3636:32
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+normalizeState@[isolated]/assets/index-BLVOhKhN.js:2037:24
+@[isolated]/assets/index-BLVOhKhN.js:3603:18
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+@[isolated]/assets/daily-ledger-vault-20261023.js:269:88
+CONSOLE QTRACE project false project@[isolated]/assets/primary-progress-compact-20261226.js:478:78
+publishProgress@[isolated]/assets/recovery-core.js:107:25
+restore@[isolated]/assets/daily-ledger-vault-20261023.js:209:19
+webkit: 4 submitted (1 on the assigned topic); only on-topic answers credit the original date (#306 rule); answers saved after reopen; today unchanged.
+exit:0

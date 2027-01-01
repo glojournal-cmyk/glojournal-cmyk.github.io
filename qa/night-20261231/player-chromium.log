@@ -1,0 +1,533 @@
+daily2
+CHECK languages-standard la-y8-gen-s1-01-e2l-mc
+CHECK languages-standard la-y8-src-11aug-verb-18
+CHECK languages-standard la-y8-src-12aug-case-01-a
+CHECK languages-standard la-y8-src-12aug-voc-01
+CHECK languages-standard la-y8-src-15aug-adj-1-f
+CHECK languages-standard fr-y8-gen-fv-02-0001-quel-temps-fait-il-mc-f2e
+CHECK languages-standard fr-y8-gen-fv-03-0060-ou-habites-tu-mc-f2e
+CHECK languages-standard fr-y8-src-fr-06-0007-write-the-je-form-in-the-aller-column
+CHECK languages-standard fr-y8-src-fr-07-0032-give-the-past-participle-of-aller
+CHECK languages-standard fr-y8-src-fr-08-0056-give-the-past-participle-of-avoir
+DAILY_COMPLETE languages-standard 10 [ true, 10, 0 ] 10091
+CHECK y8-standard-a bio-y8-balanced-diet-amino-acids-mc
+CHECK y8-standard-a bio-y8-drugs-alcohol-depressant-name
+CHECK y8-standard-a bio-y8-balanced-diet-balanced-diet-mc
+CHECK y8-standard-a bio-y8-balanced-diet-carbohydrate-mc
+CHECK y8-standard-a bio-y8-balanced-diet-fatty-acids-and-glycerol-mc
+CHECK y8-standard-a bio-y8-balanced-diet-fibre-mc
+CHECK y8-standard-a bio-y8-balanced-diet-glucose-mc
+CHECK y8-standard-a bio-y8-balanced-diet-lipid-mc
+CHECK y8-standard-a bio-y8-balanced-diet-minerals-mc
+CHECK y8-standard-a bio-y8-balanced-diet-protein-mc
+DAILY_COMPLETE y8-standard-a 10 [ true, 10, 0 ] 8773
+CHECK y8-standard-b phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d
+CHECK y8-standard-b physics-thermal-20261230-workbook-1-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-12-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-3-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-4-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-5-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-6-2
+CHECK y8-standard-b physics-thermal-20261230-workbook-7-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-8-1
+CHECK y8-standard-b physics-thermal-20261230-workbook-e07
+DAILY_COMPLETE y8-standard-b 10 [ true, 10, 0 ] 10806
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-acid-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-carbon-dioxide-test-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-alkali-base-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-indicator-purpose-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-indicator-quality-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-litmus-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-ph-categories-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-ui-colours-mc
+CHECK y8-mastery-a chem-y8-acids-indicators-ph-universal-indicator-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-chlorine-test-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-chromatography-baseline-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-chromatography-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-chromatography-phases-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-crystallisation-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-desalination-energy-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-distillation-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-filtration-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-flame-emission-spectroscopy-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-flame-test-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-formulation-mc
+DAILY_COMPLETE y8-mastery-a 20 [ true, 20, 0 ] 10423
+CHECK y8-mastery-b phys-y8-colour-eye-additive-mixing-mc
+CHECK y8-mastery-b phys-y8-electromagnets-current-field-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-brake-friction
+CHECK y8-mastery-b phys-y8-colour-eye-eye-path-mc
+CHECK y8-mastery-b phys-y8-colour-eye-filters-mc
+CHECK y8-mastery-b phys-y8-colour-eye-focus-mc
+CHECK y8-mastery-b phys-y8-colour-eye-iris-pupil-mc
+CHECK y8-mastery-b phys-y8-colour-eye-object-colour-mc
+CHECK y8-mastery-b phys-y8-colour-eye-rods-cones-mc
+CHECK y8-mastery-b phys-y8-colour-eye-white-spectrum-mc
+CHECK y8-mastery-b phys-y8-electromagnets-current-strength-mc
+CHECK y8-mastery-b phys-y8-electromagnets-devices-mc
+CHECK y8-mastery-b phys-y8-electromagnets-iron-core-mc
+CHECK y8-mastery-b phys-y8-electromagnets-reverse-current-mc
+CHECK y8-mastery-b phys-y8-electromagnets-solenoid-mc
+CHECK y8-mastery-b phys-y8-electromagnets-switchable-mc
+CHECK y8-mastery-b phys-y8-electromagnets-turns-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-chemical-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-conservation-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-dissipation-mc
+DAILY_COMPLETE y8-mastery-b 20 [ true, 20, 0 ] 12152
+CHECK weakness-review la-y8-gen-s1-02-e2l-mc
+CHECK weakness-review la-y8-src-11aug-verb-19
+CHECK weakness-review la-y8-src-12aug-case-02-a
+CHECK weakness-review la-y8-src-12aug-voc-02
+CHECK weakness-review la-y8-src-15aug-adj-1-n
+CHECK weakness-review la-y8-src-16aug-perfect-01
+CHECK weakness-review la-y8-src-18aug-present-person-01
+CHECK weakness-review la-y8-src-19aug-extra-tense-1
+CHECK weakness-review la-y8-src-22aug-extra-role-1
+CHECK weakness-review la-y8-src-22aug-extra-verb-1
+DAILY_COMPLETE weakness-review 10 [ true, 10, 0 ] 10301
+CHECK due-review chem-y8-chemical-analysis-fractional-distillation-mc
+CHECK due-review chem-y8-chemical-analysis-halide-test-mc
+CHECK due-review chem-y8-chemical-analysis-hydrogen-test-mc
+CHECK due-review chem-y8-chemical-analysis-hydroxide-precipitate-mc
+CHECK due-review chem-y8-chemical-analysis-instrumental-methods-mc
+CHECK due-review chem-y8-chemical-analysis-mixture-definition-mc
+CHECK due-review chem-y8-chemical-analysis-observation-inference-mc
+CHECK due-review chem-y8-chemical-analysis-oxygen-test-typed
+CHECK due-review chem-y8-chemical-analysis-pure-point-mc
+CHECK due-review chem-y8-chemical-analysis-pure-substance-meaning-mc
+DAILY_COMPLETE due-review 10 [ true, 10, 0 ] 8506
+CHECK year9-light LA-Y9-AUT26-R1-002
+CHECK year9-light LA-Y9-AUT26-R1-011
+CHECK year9-light LA-Y9-AUT26-R1-024
+CHECK year9-light LA-Y9-AUT26-R1-032
+CHECK year9-light LA-Y9-AUT26-R1-044
+CHECK year9-light LA-Y9-AUT26-R1-054
+CHECK year9-light LA-Y9-AUT26-R1-061
+CHECK year9-light LA-Y9-AUT26-R1-062
+CHECK year9-light LA-Y9-AUT26-R1-063
+CHECK year9-light LA-Y9-AUT26-R1-065
+CHECK year9-light LA-Y9-AUT26-R1-066
+CHECK year9-light LA-Y9-AUT26-R1-072
+CHECK year9-light LA-Y9-AUT26-R1-073
+CHECK year9-light LA-Y9-AUT26-R1-074
+CHECK year9-light LA-Y9-AUT26-R1-076
+DAILY_COMPLETE year9-light 15 [ true, 15, 0 ] 9614
+exit:0
+dated2
+RECOVERY_COMPLETION_PASS chromium french-vocab 30
+RECOVERY_COMPLETION_PASS chromium latin-vocab 30
+PIN la-y8-gen-s1-01-l2e-mc la-y8-gen-s1-01-l2e-mc false
+PIN la-y8-src-11aug-verb-20 la-y8-src-11aug-verb-20 false
+PIN la-y8-gen-s1-02-l2e-mc la-y8-gen-s1-02-l2e-mc false
+PIN la-y8-src-11aug-verb-21 la-y8-src-11aug-verb-21 false
+PIN la-y8-gen-s1-03-l2e-mc la-y8-gen-s1-03-l2e-mc false
+PIN fr-y8-gen-fv-02-0005-il-fait-gris-mc-f2e fr-y8-gen-fv-02-0005-il-fait-gris-mc-f2e false
+PIN fr-y8-gen-fv-03-0063-je-voudrais-habiter-mc-f2e fr-y8-gen-fv-03-0063-je-voudrais-habiter-mc-f2e false
+PIN fr-y8-gen-fv-02-0006-il-fait-beau-mc-f2e fr-y8-gen-fv-02-0006-il-fait-beau-mc-f2e false
+PIN fr-y8-gen-fv-03-0067-dans-un-village-mc-f2e fr-y8-gen-fv-03-0067-dans-un-village-mc-f2e false
+PIN fr-y8-gen-fv-02-0007-il-y-a-du-vent-mc-f2e fr-y8-gen-fv-02-0007-il-y-a-du-vent-mc-f2e false
+RECOVERY_COMPLETION_PASS chromium languages-standard 10
+PIN phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d true
+PIN physics-thermal-20261230-workbook-1-1 physics-thermal-20261230-workbook-1-1 true
+PIN phys-y9-p5-infrared-absorption-ae9fa93d58-typed-sb-bf80e444260e phys-y9-p5-infrared-absorption-ae9fa93d58-typed-sb-bf80e444260e false
+PIN physics-thermal-20261230-workbook-1-2 physics-thermal-20261230-workbook-1-2 false
+PIN phys-y9-p5-infrared-detector-7c104f6a34-typed phys-y9-p5-infrared-detector-7c104f6a34-typed false
+PIN physics-thermal-20261230-workbook-12-1 physics-thermal-20261230-workbook-12-1 true
+PIN phys-y9-p5-infrared-emission-0b0e83426e-typed-sb-64caadfb67a6 phys-y9-p5-infrared-emission-0b0e83426e-typed-sb-64caadfb67a6 false
+PIN physics-thermal-20261230-workbook-12-2 physics-thermal-20261230-workbook-12-2 false
+PIN phys-y9-p5-leslie-cube-7c4b70bdfd-typed-sb-5f48874235cc phys-y9-p5-leslie-cube-7c4b70bdfd-typed-sb-5f48874235cc false
+PIN physics-thermal-20261230-workbook-3-1 physics-thermal-20261230-workbook-3-1 true
+RECOVERY_COMPLETION_PASS chromium y8-standard-b 10
+PIN bio-y8-balanced-diet-amino-acids-mc bio-y8-balanced-diet-amino-acids-mc true
+PIN bio-y8-drugs-alcohol-depressant-name bio-y8-drugs-alcohol-depressant-name true
+PIN bio-y8-balanced-diet-balanced-diet-mc bio-y8-balanced-diet-balanced-diet-mc true
+PIN bio-y8-drugs-alcohol-ethanol-name bio-y8-drugs-alcohol-ethanol-name false
+PIN bio-y8-balanced-diet-carbohydrate-mc bio-y8-balanced-diet-carbohydrate-mc true
+PIN bio-y8-drugs-alcohol-foetal-alcohol-spectrum-disorder-mc bio-y8-drugs-alcohol-foetal-alcohol-spectrum-disorder-mc false
+PIN bio-y8-balanced-diet-fatty-acids-and-glycerol-mc bio-y8-balanced-diet-fatty-acids-and-glycerol-mc true
+PIN bio-y8-drugs-alcohol-increased-reaction-time-mc bio-y8-drugs-alcohol-increased-reaction-time-mc false
+PIN bio-y8-balanced-diet-fibre-mc bio-y8-balanced-diet-fibre-mc true
+PIN bio-y8-drugs-alcohol-liver-name bio-y8-drugs-alcohol-liver-name false
+RECOVERY_COMPLETION_PASS chromium y8-standard-a 10
+PIN chem-y8-acids-indicators-ph-acid-mc chem-y8-acids-indicators-ph-acid-mc true
+PIN chem-y8-chemical-analysis-carbon-dioxide-test-mc chem-y8-chemical-analysis-carbon-dioxide-test-mc true
+PIN chem-y8-acids-indicators-ph-alkali-base-mc chem-y8-acids-indicators-ph-alkali-base-mc true
+PIN chem-y8-chemical-analysis-chlorine-test-mc chem-y8-chemical-analysis-chlorine-test-mc true
+PIN chem-y8-acids-indicators-ph-indicator-purpose-mc chem-y8-acids-indicators-ph-indicator-purpose-mc true
+PIN chem-y8-chemical-analysis-chromatography-baseline-mc chem-y8-chemical-analysis-chromatography-baseline-mc true
+PIN chem-y8-acids-indicators-ph-indicator-quality-mc chem-y8-acids-indicators-ph-indicator-quality-mc true
+PIN chem-y8-chemical-analysis-chromatography-mc chem-y8-chemical-analysis-chromatography-mc true
+PIN chem-y8-acids-indicators-ph-litmus-mc chem-y8-acids-indicators-ph-litmus-mc true
+PIN chem-y8-chemical-analysis-chromatography-phases-mc chem-y8-chemical-analysis-chromatography-phases-mc true
+PIN chem-y8-acids-indicators-ph-ph-categories-mc chem-y8-acids-indicators-ph-ph-categories-mc true
+PIN chem-y8-chemical-analysis-crystallisation-mc chem-y8-chemical-analysis-crystallisation-mc true
+PIN chem-y8-acids-indicators-ph-ui-colours-mc chem-y8-acids-indicators-ph-ui-colours-mc true
+PIN chem-y8-chemical-analysis-desalination-energy-mc chem-y8-chemical-analysis-desalination-energy-mc true
+PIN chem-y8-acids-indicators-ph-universal-indicator-mc chem-y8-acids-indicators-ph-universal-indicator-mc true
+PIN chem-y8-chemical-analysis-distillation-mc chem-y8-chemical-analysis-distillation-mc true
+PIN chem-y8-chemical-analysis-filtration-mc chem-y8-chemical-analysis-filtration-mc true
+PIN chem-y8-chemical-analysis-flame-emission-spectroscopy-mc chem-y8-chemical-analysis-flame-emission-spectroscopy-mc true
+PIN chem-y8-chemical-analysis-flame-test-mc chem-y8-chemical-analysis-flame-test-mc true
+PIN chem-y8-chemical-analysis-formulation-mc chem-y8-chemical-analysis-formulation-mc true
+RECOVERY_COMPLETION_PASS chromium y8-mastery-a 20
+PIN phys-y8-colour-eye-additive-mixing-mc phys-y8-colour-eye-additive-mixing-mc true
+PIN phys-y8-electromagnets-current-field-mc phys-y8-electromagnets-current-field-mc true
+PIN phys-y8-colour-eye-eye-path-mc phys-y8-colour-eye-eye-path-mc true
+PIN phys-y8-electromagnets-current-strength-mc phys-y8-electromagnets-current-strength-mc true
+PIN phys-y8-colour-eye-filters-mc phys-y8-colour-eye-filters-mc true
+PIN phys-y8-electromagnets-devices-mc phys-y8-electromagnets-devices-mc true
+PIN phys-y8-colour-eye-focus-mc phys-y8-colour-eye-focus-mc true
+PIN phys-y8-electromagnets-iron-core-mc phys-y8-electromagnets-iron-core-mc true
+PIN phys-y8-colour-eye-iris-pupil-mc phys-y8-colour-eye-iris-pupil-mc true
+PIN phys-y8-electromagnets-reverse-current-mc phys-y8-electromagnets-reverse-current-mc true
+PIN phys-y8-colour-eye-object-colour-mc phys-y8-colour-eye-object-colour-mc true
+PIN phys-y8-electromagnets-solenoid-mc phys-y8-electromagnets-solenoid-mc true
+PIN phys-y8-colour-eye-rods-cones-mc phys-y8-colour-eye-rods-cones-mc true
+PIN phys-y8-electromagnets-switchable-mc phys-y8-electromagnets-switchable-mc true
+PIN phys-y8-colour-eye-white-spectrum-mc phys-y8-colour-eye-white-spectrum-mc true
+PIN phys-y8-electromagnets-turns-mc phys-y8-electromagnets-turns-mc true
+PIN phys-y8-energy-stores-transfers-pathways-mc phys-y8-energy-stores-transfers-pathways-mc false
+PIN phys-y8-energy-stores-transfers-raising-backpack phys-y8-energy-stores-transfers-raising-backpack false
+PIN phys-y8-energy-stores-transfers-sankey-width phys-y8-energy-stores-transfers-sankey-width false
+PIN phys-y8-energy-stores-transfers-store-list-mc phys-y8-energy-stores-transfers-store-list-mc false
+RECOVERY_COMPLETION_PASS chromium y8-mastery-b 20
+PIN la-y8-gen-s1-01-l2e-mc la-y8-gen-s1-01-l2e-mc false
+PIN la-y8-src-11aug-verb-20 la-y8-src-11aug-verb-20 false
+PIN la-y8-gen-s1-02-l2e-mc la-y8-gen-s1-02-l2e-mc false
+PIN la-y8-src-11aug-verb-21 la-y8-src-11aug-verb-21 false
+PIN la-y8-gen-s1-03-l2e-mc la-y8-gen-s1-03-l2e-mc false
+PIN la-y8-src-11aug-verb-22 la-y8-src-11aug-verb-22 false
+PIN la-y8-gen-s1-04-l2e-mc la-y8-gen-s1-04-l2e-mc false
+PIN la-y8-src-11aug-verb-23 la-y8-src-11aug-verb-23 false
+PIN la-y8-gen-s1-05-l2e-mc la-y8-gen-s1-05-l2e-mc false
+PIN la-y8-src-11aug-verb-24 la-y8-src-11aug-verb-24 false
+RECOVERY_COMPLETION_PASS chromium weakness-review 10
+PIN chem-y8-chemical-analysis-carbon-dioxide-test-mc chem-y8-chemical-analysis-carbon-dioxide-test-mc false
+PIN chem-y8-chemical-analysis-chlorine-test-mc chem-y8-chemical-analysis-chlorine-test-mc false
+PIN chem-y8-chemical-analysis-chromatography-baseline-mc chem-y8-chemical-analysis-chromatography-baseline-mc false
+PIN chem-y8-chemical-analysis-chromatography-mc chem-y8-chemical-analysis-chromatography-mc false
+PIN chem-y8-chemical-analysis-chromatography-phases-mc chem-y8-chemical-analysis-chromatography-phases-mc false
+PIN chem-y8-chemical-analysis-crystallisation-mc chem-y8-chemical-analysis-crystallisation-mc false
+PIN chem-y8-chemical-analysis-desalination-energy-mc chem-y8-chemical-analysis-desalination-energy-mc false
+PIN chem-y8-chemical-analysis-distillation-mc chem-y8-chemical-analysis-distillation-mc false
+PIN chem-y8-chemical-analysis-filtration-mc chem-y8-chemical-analysis-filtration-mc false
+PIN chem-y8-chemical-analysis-flame-emission-spectroscopy-mc chem-y8-chemical-analysis-flame-emission-spectroscopy-mc false
+RECOVERY_COMPLETION_PASS chromium due-review 10
+PIN LA-Y9-AUT26-R1-002 LA-Y9-AUT26-R1-002 true
+PIN LA-Y9-AUT26-R1-011 LA-Y9-AUT26-R1-011 true
+PIN LA-Y9-AUT26-R1-024 LA-Y9-AUT26-R1-024 true
+PIN LA-Y9-AUT26-R1-032 LA-Y9-AUT26-R1-032 true
+PIN LA-Y9-AUT26-R1-044 LA-Y9-AUT26-R1-044 true
+PIN LA-Y9-AUT26-R1-054 LA-Y9-AUT26-R1-054 true
+PIN LA-Y9-AUT26-R1-061 LA-Y9-AUT26-R1-061 true
+PIN LA-Y9-AUT26-R1-062 LA-Y9-AUT26-R1-062 true
+PIN LA-Y9-AUT26-R1-063 LA-Y9-AUT26-R1-063 true
+PIN LA-Y9-AUT26-R1-065 LA-Y9-AUT26-R1-065 true
+PIN LA-Y9-AUT26-R1-066 LA-Y9-AUT26-R1-066 true
+PIN LA-Y9-AUT26-R1-072 LA-Y9-AUT26-R1-072 true
+PIN LA-Y9-AUT26-R1-073 LA-Y9-AUT26-R1-073 true
+PIN LA-Y9-AUT26-R1-074 LA-Y9-AUT26-R1-074 true
+PIN LA-Y9-AUT26-R1-076 LA-Y9-AUT26-R1-076 true
+RECOVERY_COMPLETION_PASS chromium year9-light 15
+RECOVERY_COMPLETION_PASS chromium maths-daily 10
+exit:0
+issued-daily2
+VERSION qa-open-v2
+CHECK languages-standard la-y8-gen-31jul-verb-04-mc
+CHECK languages-standard la-y8-src-12aug-case-04-b
+CHECK languages-standard la-y8-src-18aug-present-person-02
+CHECK languages-standard la-y8-gen-s1-05-l2e-mc
+CHECK languages-standard la-y8-src-12aug-voc-05
+CHECK languages-standard fr-y8-src-fr-03-0496-petit-e
+CHECK languages-standard fr-y8-src-frv3-06-0340-attendre-ils-elles
+CHECK languages-standard fr-y8-src-fr-08-0089-give-the-past-participle-of-courir
+CHECK languages-standard fr-y8-gen-fv-07-0225-l-annee-derniere-mc-f2e
+CHECK languages-standard fr-y8-src-fr-28-0245-why-does-he-like-science
+DAILY_COMPLETE languages-standard 10 [ true, 10, 0 ] 7434
+CHECK y8-standard-a bio-y8-binomial-naming-species-name
+CHECK y8-standard-a bio-y8-balanced-diet-carbohydrate-mc
+CHECK y8-standard-a bio-y8-binomial-naming-class-name
+CHECK y8-standard-a bio-y8-balanced-diet-balanced-diet-mc
+CHECK y8-standard-a bio-y8-binomial-naming-family-mc
+CHECK y8-standard-a bio-y8-binomial-naming-domain-mc
+CHECK y8-standard-a bio-y8-balanced-diet-protein-mc
+CHECK y8-standard-a bio-y8-binomial-naming-kingdom-mc
+CHECK y8-standard-a bio-y8-balanced-diet-fibre-mc
+CHECK y8-standard-a bio-y8-binomial-naming-genus-name
+DAILY_COMPLETE y8-standard-a 10 [ true, 10, 0 ] 7726
+CHECK y8-standard-b phys-nov26-p25
+CHECK y8-standard-b phys-nov26-r07
+CHECK y8-standard-b physics-thermal-20261230-workbook-12-2
+CHECK y8-standard-b physics-thermal-20261230-workbook-6-2
+CHECK y8-standard-b phys-y9-p5-qa20261205b-detector-distance-sb-f08d69ec171e
+CHECK y8-standard-b phys-nov26-c10
+CHECK y8-standard-b physics-thermal-20261230-workbook-e62
+CHECK y8-standard-b phys-nov26-d21
+CHECK y8-standard-b phys-nov26-i25
+CHECK y8-standard-b physics-thermal-20261230-workbook-e52
+DAILY_COMPLETE y8-standard-b 10 [ true, 10, 0 ] 7220
+CHECK y8-mastery-a chem-y8-formulae-valency-subatomic-location-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-qual-quant-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-flame-emission-spectroscopy-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-carbon-dioxide-test-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-chromatography-typed
+CHECK y8-mastery-a chem-y8-formulae-valency-group-outer-electrons-typed
+CHECK y8-mastery-a chem-y8-formulae-valency-hazard-flammable-mc
+CHECK y8-mastery-a chem-y8-formulae-valency-atom-model-development-mc
+CHECK y8-mastery-a chem-y8-formulae-valency-neutral-atom-mc
+CHECK y8-mastery-a chem-y8-formulae-valency-mendeleev-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-distillation-mc
+CHECK y8-mastery-a chem-y8-formulae-valency-table-order-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-chromatography-baseline-mc
+CHECK y8-mastery-a chem-y8-formulae-valency-atom-size-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-crystallisation-typed
+CHECK y8-mastery-a chem-y8-chemical-analysis-hydroxide-precipitate-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-filtration-typed
+CHECK y8-mastery-a chem-y8-chemical-analysis-halide-test-mc
+CHECK y8-mastery-a chem-y8-chemical-analysis-formulation-mc
+CHECK y8-mastery-a chem-y8-formulae-valency-electronic-structure-typed
+DAILY_COMPLETE y8-mastery-a 20 [ true, 20, 0 ] 9335
+CHECK y8-mastery-b phys-y8-colour-eye-object-colour-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-lamp-electrical-pathway
+CHECK y8-mastery-b phys-y8-electromagnets-reverse-current-mc
+CHECK y8-mastery-b phys-y8-colour-eye-eye-path-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-kinetic-faster
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-store-list-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-elastic-mc
+CHECK y8-mastery-b phys-y8-electromagnets-current-field-mc
+CHECK y8-mastery-b phys-y8-electromagnets-current-strength-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-conservation-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-dissipation-mc
+CHECK y8-mastery-b phys-y8-electromagnets-turns-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-sankey-width
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-brake-friction
+CHECK y8-mastery-b phys-y8-colour-eye-filters-mc
+CHECK y8-mastery-b phys-y8-energy-stores-transfers-energy-chain-mc
+CHECK y8-mastery-b phys-y8-colour-eye-additive-mixing-mc
+CHECK y8-mastery-b phys-y8-electromagnets-iron-core-mc
+CHECK y8-mastery-b phys-y8-colour-eye-rods-cones-mc
+CHECK y8-mastery-b phys-y8-electromagnets-switchable-mc
+DAILY_COMPLETE y8-mastery-b 20 [ true, 20, 0 ] 7127
+CHECK weakness-review la-y8-src-19aug-extra-tense-2
+CHECK weakness-review la-y8-src-18aug-present-person-06
+CHECK weakness-review la-y8-gen-31jul-verb-17-mc
+CHECK weakness-review la-y8-gen-16aug-perfect-02-mc
+CHECK weakness-review la-y8-gen-s1-07-l2e-mc
+CHECK weakness-review la-y8-src-15aug-adj-1-f
+CHECK weakness-review la-y8-src-12aug-case-05-b
+CHECK weakness-review la-y8-src-22aug-extra-verb-1
+CHECK weakness-review la-y8-src-12aug-voc-01
+CHECK weakness-review la-y8-src-22aug-extra-role-7
+DAILY_COMPLETE weakness-review 10 [ true, 10, 0 ] 7866
+CHECK due-review chem-y8-chemical-analysis-fractional-distillation-mc
+CHECK due-review chem-y8-chemical-analysis-halide-test-mc
+CHECK due-review chem-y8-chemical-analysis-hydrogen-test-mc
+CHECK due-review chem-y8-chemical-analysis-hydroxide-precipitate-mc
+CHECK due-review chem-y8-chemical-analysis-instrumental-methods-mc
+CHECK due-review chem-y8-chemical-analysis-mixture-definition-mc
+CHECK due-review chem-y8-chemical-analysis-observation-inference-mc
+CHECK due-review chem-y8-chemical-analysis-oxygen-test-typed
+CHECK due-review chem-y8-chemical-analysis-pure-point-mc
+CHECK due-review chem-y8-chemical-analysis-pure-substance-meaning-mc
+DAILY_COMPLETE due-review 10 [ true, 10, 0 ] 6506
+CHECK year9-light LA-Y9-AUT26-R1-082
+CHECK year9-light LA-Y9-AUT26-R1-089
+CHECK year9-light LA-Y9-AUT26-R1-088
+CHECK year9-light LA-Y9-AUT26-R1-083
+CHECK year9-light LA-Y9-AUT26-R1-066
+CHECK year9-light LA-Y9-AUT26-R1-002
+CHECK year9-light LA-Y9-AUT26-R1-085
+CHECK year9-light LA-Y9-AUT26-R1-074
+CHECK year9-light LA-Y9-AUT26-R1-062
+CHECK year9-light LA-Y9-AUT26-R1-072
+CHECK year9-light LA-Y9-AUT26-R1-024
+CHECK year9-light LA-Y9-AUT26-R1-063
+CHECK year9-light LA-Y9-AUT26-R1-032
+CHECK year9-light LA-Y9-AUT26-R1-076
+CHECK year9-light LA-Y9-AUT26-R1-081
+DAILY_COMPLETE year9-light 15 [ true, 15, 0 ] 9391
+exit:0
+issued-dated2
+VERSION qa-open-v2
+RECOVERY_COMPLETION_PASS chromium french-vocab 30
+VERSION qa-open-v2
+RECOVERY_COMPLETION_PASS chromium latin-vocab 30
+VERSION qa-open-v2
+PIN la-y8-gen-31jul-verb-04-mc la-y8-gen-31jul-verb-04-mc true
+PIN la-y8-src-12aug-case-04-b la-y8-src-12aug-case-04-b true
+PIN la-y8-gen-s1-01-e2l-mc la-y8-gen-s1-01-e2l-mc false
+PIN la-y8-src-11aug-verb-18 la-y8-src-11aug-verb-18 false
+PIN la-y8-gen-s1-02-e2l-mc la-y8-gen-s1-02-e2l-mc false
+PIN fr-y8-gen-fv-07-0225-l-annee-derniere-mc-f2e fr-y8-gen-fv-07-0225-l-annee-derniere-mc-f2e true
+PIN fr-y8-src-fr-03-0496-petit-e fr-y8-src-fr-03-0496-petit-e true
+PIN fr-y8-src-fr-08-0089-give-the-past-participle-of-courir fr-y8-src-fr-08-0089-give-the-past-participle-of-courir true
+PIN fr-y8-src-fr-28-0245-why-does-he-like-science fr-y8-src-fr-28-0245-why-does-he-like-science true
+PIN fr-y8-src-frv3-06-0340-attendre-ils-elles fr-y8-src-frv3-06-0340-attendre-ils-elles true
+RECOVERY_COMPLETION_PASS chromium languages-standard 10
+VERSION qa-open-v2
+PIN phys-nov26-c10 phys-nov26-c10 true
+PIN phys-nov26-d21 phys-nov26-d21 true
+PIN phys-nov26-i25 phys-nov26-i25 true
+PIN phys-nov26-p25 phys-nov26-p25 true
+PIN phys-nov26-r07 phys-nov26-r07 true
+PIN phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d phys-y9-p5-dark-matt-surface-6d6b27193d-typed-sb-04370529180d false
+PIN physics-thermal-20261230-workbook-1-1 physics-thermal-20261230-workbook-1-1 false
+PIN phys-y9-p5-infrared-absorption-ae9fa93d58-typed-sb-bf80e444260e phys-y9-p5-infrared-absorption-ae9fa93d58-typed-sb-bf80e444260e false
+PIN physics-thermal-20261230-workbook-1-2 physics-thermal-20261230-workbook-1-2 false
+PIN phys-y9-p5-infrared-detector-7c104f6a34-typed phys-y9-p5-infrared-detector-7c104f6a34-typed false
+RECOVERY_COMPLETION_PASS chromium y8-standard-b 10
+VERSION qa-open-v2
+PIN bio-y8-binomial-naming-class-name bio-y8-binomial-naming-class-name true
+PIN bio-y8-balanced-diet-carbohydrate-mc bio-y8-balanced-diet-carbohydrate-mc true
+PIN bio-y8-drugs-alcohol-foetal-alcohol-spectrum-disorder-mc bio-y8-drugs-alcohol-foetal-alcohol-spectrum-disorder-mc false
+PIN bio-y8-balanced-diet-fibre-mc bio-y8-balanced-diet-fibre-mc true
+PIN bio-y8-balanced-diet-protein-mc bio-y8-balanced-diet-protein-mc true
+PIN bio-y8-balanced-diet-vitamins-mc bio-y8-balanced-diet-vitamins-mc false
+PIN bio-y8-drugs-alcohol-depressant-name bio-y8-drugs-alcohol-depressant-name false
+PIN bio-y8-balanced-diet-amino-acids-mc bio-y8-balanced-diet-amino-acids-mc false
+PIN bio-y8-drugs-alcohol-ethanol-name bio-y8-drugs-alcohol-ethanol-name false
+PIN bio-y8-balanced-diet-balanced-diet-mc bio-y8-balanced-diet-balanced-diet-mc true
+RECOVERY_COMPLETION_PASS chromium y8-standard-a 10
+VERSION qa-open-v2
+PIN chem-y8-formulae-valency-atom-model-development-mc chem-y8-formulae-valency-atom-model-development-mc true
+PIN chem-y8-formulae-valency-atom-size-mc chem-y8-formulae-valency-atom-size-mc true
+PIN chem-y8-formulae-valency-electronic-structure-typed chem-y8-formulae-valency-electronic-structure-typed true
+PIN chem-y8-formulae-valency-group-outer-electrons-typed chem-y8-formulae-valency-group-outer-electrons-typed true
+PIN chem-y8-formulae-valency-hazard-flammable-mc chem-y8-formulae-valency-hazard-flammable-mc true
+PIN chem-y8-formulae-valency-mendeleev-mc chem-y8-formulae-valency-mendeleev-mc true
+PIN chem-y8-formulae-valency-neutral-atom-mc chem-y8-formulae-valency-neutral-atom-mc true
+PIN chem-y8-formulae-valency-subatomic-location-mc chem-y8-formulae-valency-subatomic-location-mc true
+PIN chem-y8-formulae-valency-table-order-mc chem-y8-formulae-valency-table-order-mc true
+PIN chem-y8-acids-indicators-ph-acid-mc chem-y8-acids-indicators-ph-acid-mc false
+PIN chem-y8-chemical-analysis-carbon-dioxide-test-mc chem-y8-chemical-analysis-carbon-dioxide-test-mc true
+PIN chem-y8-acids-indicators-ph-alkali-base-mc chem-y8-acids-indicators-ph-alkali-base-mc false
+PIN chem-y8-chemical-analysis-chlorine-test-mc chem-y8-chemical-analysis-chlorine-test-mc false
+PIN chem-y8-acids-indicators-ph-indicator-purpose-mc chem-y8-acids-indicators-ph-indicator-purpose-mc false
+PIN chem-y8-chemical-analysis-chromatography-baseline-mc chem-y8-chemical-analysis-chromatography-baseline-mc true
+PIN chem-y8-acids-indicators-ph-indicator-quality-mc chem-y8-acids-indicators-ph-indicator-quality-mc false
+PIN chem-y8-chemical-analysis-chromatography-mc chem-y8-chemical-analysis-chromatography-mc false
+PIN chem-y8-acids-indicators-ph-litmus-mc chem-y8-acids-indicators-ph-litmus-mc false
+PIN chem-y8-chemical-analysis-chromatography-phases-mc chem-y8-chemical-analysis-chromatography-phases-mc false
+PIN chem-y8-acids-indicators-ph-ph-categories-mc chem-y8-acids-indicators-ph-ph-categories-mc false
+RECOVERY_COMPLETION_PASS chromium y8-mastery-a 20
+VERSION qa-open-v2
+PIN phys-y8-colour-eye-additive-mixing-mc phys-y8-colour-eye-additive-mixing-mc true
+PIN phys-y8-electromagnets-current-field-mc phys-y8-electromagnets-current-field-mc true
+PIN phys-y8-colour-eye-eye-path-mc phys-y8-colour-eye-eye-path-mc true
+PIN phys-y8-electromagnets-current-strength-mc phys-y8-electromagnets-current-strength-mc true
+PIN phys-y8-colour-eye-filters-mc phys-y8-colour-eye-filters-mc true
+PIN phys-y8-electromagnets-devices-mc phys-y8-electromagnets-devices-mc false
+PIN phys-y8-colour-eye-focus-mc phys-y8-colour-eye-focus-mc false
+PIN phys-y8-electromagnets-iron-core-mc phys-y8-electromagnets-iron-core-mc true
+PIN phys-y8-colour-eye-iris-pupil-mc phys-y8-colour-eye-iris-pupil-mc false
+PIN phys-y8-electromagnets-reverse-current-mc phys-y8-electromagnets-reverse-current-mc true
+PIN phys-y8-colour-eye-object-colour-mc phys-y8-colour-eye-object-colour-mc true
+PIN phys-y8-electromagnets-solenoid-mc phys-y8-electromagnets-solenoid-mc false
+PIN phys-y8-colour-eye-rods-cones-mc phys-y8-colour-eye-rods-cones-mc true
+PIN phys-y8-electromagnets-switchable-mc phys-y8-electromagnets-switchable-mc true
+PIN phys-y8-colour-eye-white-spectrum-mc phys-y8-colour-eye-white-spectrum-mc false
+PIN phys-y8-electromagnets-turns-mc phys-y8-electromagnets-turns-mc true
+PIN phys-y8-energy-stores-transfers-pathways-mc phys-y8-energy-stores-transfers-pathways-mc false
+PIN phys-y8-energy-stores-transfers-raising-backpack phys-y8-energy-stores-transfers-raising-backpack false
+PIN phys-y8-energy-stores-transfers-sankey-width phys-y8-energy-stores-transfers-sankey-width true
+PIN phys-y8-energy-stores-transfers-store-list-mc phys-y8-energy-stores-transfers-store-list-mc true
+RECOVERY_COMPLETION_PASS chromium y8-mastery-b 20
+VERSION qa-open-v2
+PIN la-y8-gen-16aug-perfect-02-mc la-y8-gen-16aug-perfect-02-mc true
+PIN la-y8-gen-31jul-verb-17-mc la-y8-gen-31jul-verb-17-mc true
+PIN la-y8-src-12aug-case-05-b la-y8-src-12aug-case-05-b true
+PIN la-y8-gen-s1-01-e2l-mc la-y8-gen-s1-01-e2l-mc false
+PIN la-y8-src-11aug-verb-18 la-y8-src-11aug-verb-18 false
+PIN la-y8-gen-s1-02-e2l-mc la-y8-gen-s1-02-e2l-mc false
+PIN la-y8-src-11aug-verb-19 la-y8-src-11aug-verb-19 false
+PIN la-y8-gen-s1-03-l2e-mc la-y8-gen-s1-03-l2e-mc false
+PIN la-y8-src-11aug-verb-21 la-y8-src-11aug-verb-21 false
+PIN la-y8-gen-s1-04-l2e-mc la-y8-gen-s1-04-l2e-mc false
+RECOVERY_COMPLETION_PASS chromium weakness-review 10
+VERSION qa-open-v2
+PIN chem-y8-chemical-analysis-carbon-dioxide-test-mc chem-y8-chemical-analysis-carbon-dioxide-test-mc false
+PIN chem-y8-chemical-analysis-chlorine-test-mc chem-y8-chemical-analysis-chlorine-test-mc false
+PIN chem-y8-chemical-analysis-chromatography-baseline-mc chem-y8-chemical-analysis-chromatography-baseline-mc false
+PIN chem-y8-chemical-analysis-chromatography-mc chem-y8-chemical-analysis-chromatography-mc false
+PIN chem-y8-chemical-analysis-chromatography-phases-mc chem-y8-chemical-analysis-chromatography-phases-mc false
+PIN chem-y8-chemical-analysis-crystallisation-mc chem-y8-chemical-analysis-crystallisation-mc false
+PIN chem-y8-chemical-analysis-desalination-energy-mc chem-y8-chemical-analysis-desalination-energy-mc false
+PIN chem-y8-chemical-analysis-distillation-mc chem-y8-chemical-analysis-distillation-mc false
+PIN chem-y8-chemical-analysis-filtration-mc chem-y8-chemical-analysis-filtration-mc false
+PIN chem-y8-chemical-analysis-flame-emission-spectroscopy-mc chem-y8-chemical-analysis-flame-emission-spectroscopy-mc false
+RECOVERY_COMPLETION_PASS chromium due-review 10
+VERSION qa-open-v2
+PIN LA-Y9-AUT26-R1-002 LA-Y9-AUT26-R1-002 true
+PIN LA-Y9-AUT26-R1-011 LA-Y9-AUT26-R1-011 false
+PIN LA-Y9-AUT26-R1-024 LA-Y9-AUT26-R1-024 true
+PIN LA-Y9-AUT26-R1-032 LA-Y9-AUT26-R1-032 true
+PIN LA-Y9-AUT26-R1-044 LA-Y9-AUT26-R1-044 false
+PIN LA-Y9-AUT26-R1-054 LA-Y9-AUT26-R1-054 false
+PIN LA-Y9-AUT26-R1-061 LA-Y9-AUT26-R1-061 false
+PIN LA-Y9-AUT26-R1-062 LA-Y9-AUT26-R1-062 true
+PIN LA-Y9-AUT26-R1-063 LA-Y9-AUT26-R1-063 true
+PIN LA-Y9-AUT26-R1-065 LA-Y9-AUT26-R1-065 false
+PIN LA-Y9-AUT26-R1-066 LA-Y9-AUT26-R1-066 true
+PIN LA-Y9-AUT26-R1-072 LA-Y9-AUT26-R1-072 true
+PIN LA-Y9-AUT26-R1-073 LA-Y9-AUT26-R1-073 false
+PIN LA-Y9-AUT26-R1-074 LA-Y9-AUT26-R1-074 true
+PIN LA-Y9-AUT26-R1-076 LA-Y9-AUT26-R1-076 true
+RECOVERY_COMPLETION_PASS chromium year9-light 15
+VERSION qa-open-v2
+RECOVERY_COMPLETION_PASS chromium maths-daily 10
+exit:0
+seed-vocab
+ISSUED la-y8-src-s7-06-e2l
+ISSUED la-y8-src-22aug-extra-verb-5
+ISSUED la-y8-src-16aug-perfect-17
+ISSUED daily-latin-booklet-y8-pecunia-from-english
+ISSUED la-y8-src-s7-13-l2e
+ISSUED la-y8-src-11aug-verb-27
+ISSUED la-y8-src-s11-03-l2e
+ISSUED la-y8-src-31jul-noun-05
+ISSUED la-y8-src-s9-06-e2l
+ISSUED la-y8-src-s8-01-l2e
+ISSUED la-y8-src-16aug-perfect-09
+ISSUED daily-latin-y9-trans-to-english
+ISSUED daily-latin-y9-deinde-from-english
+ISSUED daily-latin-y9-servus-to-english
+ISSUED la-y8-src-s7-15-e2l
+ISSUED daily-latin-y9-fortis-from-english
+ISSUED la-y8-src-s7-11-l2e
+ISSUED daily-latin-y9-saevus-from-english
+ISSUED la-y8-src-s3-07-l2e
+ISSUED la-y8-src-s11-07-e2l
+ISSUED daily-latin-y9-habito-from-english
+ISSUED la-y8-src-31jul-verb-15
+ISSUED daily-latin-legacy-p-pro
+ISSUED daily-latin-booklet-y8-gladius-from-english
+ISSUED daily-latin-booklet-y8-bellum-to-english
+ISSUED la-y8-src-s9-05-e2l
+ISSUED daily-latin-y9-peto-to-english
+ISSUED daily-latin-y9-iacio-from-english
+ISSUED daily-latin-legacy-v-laudo
+ISSUED daily-latin-y9-redeo-from-english
+reopened Finish [ 144, 31, true, 31, 31, 0 ]
+finish interruption, thirty attempt proofs, one finish effect
+DAILY_30_PASS chromium-latin
+exit:0
+alias
+PASS chromium 172 vocab rows in marked journal + separate Recovery, replay, reload 529 marker probes
+grade
+6675 probes 0 mismatches []
+exit:0
+archive
+PASS chromium 1900 archive roundtrip, replay, legacy preservation, contradiction guard and French negatives
+markers
+chromium 926 []
+exit:0
+durable
+PASS chromium 1900 first-answers, opposite retry and reload; separate synthetic writer tests not joint eligibility
+exit:0
+alloc
+PASS 187 plans 926 candidate pins. Non-focus slots are scoring fixtures.
+exit:0
+home
+chromium 9/10 home confirmed; assignment retained
+reopened Finish [ 194, 31, true, 31, 31, 10 ]
+DAILY_30_PASS chromium-french
