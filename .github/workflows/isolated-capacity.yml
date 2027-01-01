@@ -14,10 +14,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
+          path: staging
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          export SITE="$PWD"
+          python3 qa/p0-release/stage.py
+          export SITE="$PWD/staging/public"
           status=0
           for engine in chromium webkit; do node qa/p0-release/capacity.mjs $engine || status=1; done
+          for engine in chromium webkit; do
+            node qa/p0-release/signal.mjs $engine || status=1
+            for sub in french latin; do node qa/p0-release/large.mjs $engine 3565 1 $sub trial || status=1; done
+          done
           node qa/p0-release/star.mjs || status=1
           exit $status
