@@ -23,7 +23,7 @@ for f in ['assets/first-answer-store-v2.js','assets/study-once.js','assets/study
  if f in m['files']:m['files'][f]=h(data)
 page=p/'index.html'
 assert b'/assets/study-start-1.js' in page.read_bytes()
-page.write_bytes(page.read_bytes().replace(b'/assets/study-start-1.js',b'/assets/study-start-1.js?device=1'))
+page.write_bytes(page.read_bytes().replace(b'/assets/study-start-1.js',b'/assets/study-start-1.js?device=2'))
 if 'index.html' in m['files']:m['files']['index.html']=h(page.read_bytes())
 m['origin']='https://garden-study-cc83b38-6b20.glo-journal.workers.dev'
 manifest.write_text(json.dumps(m,sort_keys=True))

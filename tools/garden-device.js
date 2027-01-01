@@ -80,36 +80,10 @@ function quarantine(){
 function parent(){
  if(get(freeze)!==null||!get(baseline))return quarantine()
  if(get('sg-once-expiry-notice')){window.alert('已啟用，但未收到轉移關閉確認。請保留備份，轉移服務最遲 30 分鐘後自動關閉。');localStorage.removeItem('sg-once-expiry-notice')}
- const b=document.createElement('button')
- b.id='sg-source-check';b.textContent='家長核對舊版'
- b.style.cssText='position:fixed;right:8px;bottom:8px;z-index:2147483647!important;display:block!important;visibility:visible!important;pointer-events:auto!important;background:white;color:black;padding:5px'
- document.documentElement.append(b)
- b.onclick=()=>{
-  const d=document.createElement('dialog')
-  d.innerHTML='<p>先停止兩邊作答。選取舊版最新正常匯出檔，只核對，不匯入。不同時會暫停新版。不可使用 Emergency RAW。</p><input type="file" accept=".json"><p role="status"></p><button>關閉</button>'
-  document.documentElement.append(d);d.showModal()
-  d.querySelector('button').onclick=()=>{d.close();d.remove()}
-  d.querySelector('input').onchange=async e=>{
-   const f=e.target.files[0],out=d.querySelector('[role=status]')
-   if(!f)return
-   e.target.disabled=true
-   try{
-    require(f.size>0&&f.size<64*1024*1024)
-    const x=validate((await readFile(f)).replace(/^\uFEFF/,''))
-    const hash=await sourceProof(x)
-    if(hash===get(baseline)&&!get(freeze)){out.textContent='與原檔一致。只代表這份檔案，無法偵測未匯出的離線作答。';return}
-    await navigator.locks.request('lux-first-answer-v2-restore',()=>navigator.locks.request('lux-restore-transaction-v1',()=>{
-     localStorage.setItem(freeze,'source-diverged')
-     require(get(freeze)==='source-diverged')
-    }))
-    d.close();quarantine()
-   }catch{out.textContent='無法確認，請停止使用兩邊並保留所有檔案。'}
-  }
- }
 }
 if(active()){
  window.addEventListener('storage',e=>{if(e.key===freeze&&e.newValue)quarantine()})
- const mountParent=()=>{if(document.body&&!document.getElementById('sg-source-check'))parent()}
+ const mountParent=()=>{if(document.body)parent()}
  window.addEventListener('lux:app-ready',()=>setTimeout(mountParent,0))
  window.addEventListener('load',()=>setTimeout(mountParent,1000),{once:true})
  window.addEventListener('pageshow',()=>{if(get(freeze))setTimeout(quarantine,0)})
