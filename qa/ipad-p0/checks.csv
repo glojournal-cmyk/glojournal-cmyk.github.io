@@ -1,0 +1,227 @@
+engine,test,subject,mode,year_requested,next,reopen_attempts_or_xp,coverage
+chromium,H probe,latin,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,standard,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,free,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,guard,english,due,9,blocked,,missing pinned IDs; not a positive run
+chromium,guard,english,weak,9,blocked,,missing pinned IDs; not a positive run
+chromium,H probe,english,mastery,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,free-quick,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,free-year8long,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,due,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,weak,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,french,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,latin,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,english,free-mistakes,9,yes,1,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,chemistry,feedback,9,yes,0,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,biology,feedback,9,yes,0,"synthetic bank injection: Z,grade,advance"
+chromium,H probe,physics,feedback,9,yes,0,"synthetic bank injection: Z,grade,advance"
+chromium,portal,session,latin-practice,,UI check,,SPA shell fixture
+chromium,portal,session,latin-review,,UI check,,SPA shell fixture
+chromium,portal,session,latin-vocab,,UI check,,SPA shell fixture
+chromium,portal,session,latin-notes,,UI check,,SPA shell fixture
+chromium,portal,session,latin-dictation,,UI check,,SPA shell fixture
+chromium,portal,session,french-dictation,,UI check,,standalone HTML
+chromium,portal,session,french-practice,,UI check,,SPA shell fixture
+chromium,portal,session,french-vocab,,UI check,,standalone HTML
+chromium,portal,session,french-spelling,,UI check,,SPA shell fixture
+chromium,portal,session,french-writing,,UI check,,standalone HTML
+chromium,portal,session,bio-practice,,UI check,,SPA shell fixture
+chromium,completion,/study/french/practise/?year=8&mode=dictation,,,yes,8,synthetic final XP
+chromium,completion,/study/latin/practise/?year=8&mode=dictation,,,yes,8,synthetic final XP
+chromium,completion,/session/french-dictation/,,,yes,8,synthetic final XP
+chromium,completion,/session/french-writing/,,,yes,20,synthetic final XP
+chromium,natural,latin,quick,8,yes,,buttons
+chromium,natural,latin,standard,8,yes,,buttons
+chromium,natural,latin,mastery,8,yes,,buttons
+chromium,natural,latin,year8long,8,yes,,input
+chromium,natural,latin,dictation,8,yes,,dictation
+chromium,natural,latin,y8vocab,8,yes,,input
+chromium,natural,latin,quick,9,yes,,buttons
+chromium,natural,french,quick,8,yes,,input
+chromium,natural,french,standard,8,yes,,input
+chromium,natural,french,mastery,8,yes,,input
+chromium,natural,french,year8long,8,yes,,input
+chromium,natural,french,dictation,8,yes,,dictation
+chromium,natural,french,y8vocab,8,yes,,input
+chromium,natural,french,quick,9,yes,,input
+chromium,natural,french,exam,9,yes,,input
+chromium,natural,biology,quick,8,yes,,buttons
+chromium,natural,biology,standard,8,yes,,buttons
+chromium,natural,biology,mastery,8,yes,,buttons
+chromium,natural,biology,year8long,8,yes,,input
+chromium,natural,biology,quick,9,yes,,buttons
+chromium,natural,biology,biomix,9,yes,,buttons
+chromium,natural,chemistry,quick,8,yes,,matching
+chromium,natural,chemistry,standard,8,yes,,buttons
+chromium,natural,chemistry,mastery,8,yes,,buttons
+chromium,natural,chemistry,year8long,8,yes,,input
+chromium,natural,chemistry,quick,9,yes,,buttons
+chromium,natural,chemistry,chemmix,9,yes,,buttons
+chromium,natural,physics,quick,8,yes,,input
+chromium,natural,physics,standard,8,yes,,buttons
+chromium,natural,physics,mastery,8,yes,,buttons
+chromium,natural,physics,year8long,8,yes,,input
+chromium,natural,physics,quick,9,yes,,buttons
+chromium,natural,physics,physmix,9,yes,,buttons
+chromium,natural,english,quick,8,yes,,buttons
+chromium,natural,english,standard,8,yes,,buttons
+chromium,natural,english,mastery,8,yes,,buttons
+chromium,natural,english,year8long,8,yes,,buttons
+chromium,natural,english,quick,9,yes,,input
+chromium,natural,english,engmix,9,yes,,input
+webkit,H probe,latin,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,standard,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,free,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,standard,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,free,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,due,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,weak,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,mastery,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,free-quick,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,free-year8long,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,guard,english,due,9,blocked,,missing pinned IDs; not a positive run
+webkit,guard,english,weak,9,blocked,,missing pinned IDs; not a positive run
+webkit,H probe,english,mastery,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,free-quick,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,free-year8long,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,free-quick9,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,due,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,weak,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,french,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,latin,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,free-mistakes,8,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,english,free-mistakes,9,yes,1,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,chemistry,feedback,9,yes,0,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,biology,feedback,9,yes,0,"synthetic bank injection: Z,grade,advance"
+webkit,H probe,physics,feedback,9,yes,0,"synthetic bank injection: Z,grade,advance"
+webkit,portal,session,latin-practice,,UI check,,SPA shell fixture
+webkit,portal,session,latin-review,,UI check,,SPA shell fixture
+webkit,portal,session,latin-vocab,,UI check,,SPA shell fixture
+webkit,portal,session,latin-notes,,UI check,,SPA shell fixture
+webkit,portal,session,latin-dictation,,UI check,,SPA shell fixture
+webkit,portal,session,french-dictation,,UI check,,standalone HTML
+webkit,portal,session,french-practice,,UI check,,SPA shell fixture
+webkit,portal,session,french-vocab,,UI check,,standalone HTML
+webkit,portal,session,french-spelling,,UI check,,SPA shell fixture
+webkit,portal,session,french-writing,,UI check,,standalone HTML
+webkit,portal,session,bio-practice,,UI check,,SPA shell fixture
+webkit,completion,/study/french/practise/?year=8&mode=dictation,,,yes,8,synthetic final XP
+webkit,completion,/study/latin/practise/?year=8&mode=dictation,,,yes,8,synthetic final XP
+webkit,completion,/session/french-dictation/,,,yes,8,synthetic final XP
+webkit,completion,/session/french-writing/,,,yes,20,synthetic final XP
+webkit,natural,latin,quick,8,yes,,buttons
+webkit,natural,latin,standard,8,yes,,buttons
+webkit,natural,latin,mastery,8,yes,,buttons
+webkit,natural,latin,year8long,8,yes,,input
+webkit,natural,latin,dictation,8,yes,,dictation
+webkit,natural,latin,y8vocab,8,yes,,input
+webkit,natural,latin,quick,9,yes,,buttons
+webkit,natural,french,quick,8,yes,,input
+webkit,natural,french,standard,8,yes,,input
+webkit,natural,french,mastery,8,yes,,input
+webkit,natural,french,year8long,8,yes,,input
+webkit,natural,french,dictation,8,yes,,dictation
+webkit,natural,french,y8vocab,8,yes,,input
+webkit,natural,french,quick,9,yes,,input
+webkit,natural,french,exam,9,yes,,input
+webkit,natural,biology,quick,8,yes,,buttons
+webkit,natural,biology,standard,8,yes,,buttons
+webkit,natural,biology,mastery,8,yes,,buttons
+webkit,natural,biology,year8long,8,yes,,input
+webkit,natural,biology,quick,9,yes,,buttons
+webkit,natural,biology,biomix,9,yes,,buttons
+webkit,natural,chemistry,quick,8,yes,,matching
+webkit,natural,chemistry,standard,8,yes,,buttons
+webkit,natural,chemistry,mastery,8,yes,,buttons
+webkit,natural,chemistry,year8long,8,yes,,input
+webkit,natural,chemistry,quick,9,yes,,buttons
+webkit,natural,chemistry,chemmix,9,yes,,buttons
+webkit,natural,physics,quick,8,yes,,input
+webkit,natural,physics,standard,8,yes,,buttons
+webkit,natural,physics,mastery,8,yes,,buttons
+webkit,natural,physics,year8long,8,yes,,input
+webkit,natural,physics,quick,9,yes,,buttons
+webkit,natural,physics,physmix,9,yes,,buttons
+webkit,natural,english,quick,8,yes,,buttons
+webkit,natural,english,standard,8,yes,,buttons
+webkit,natural,english,mastery,8,yes,,buttons
+webkit,natural,english,year8long,8,yes,,buttons
+webkit,natural,english,quick,9,yes,,input
+webkit,natural,english,engmix,9,yes,,input
