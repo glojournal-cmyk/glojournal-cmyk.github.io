@@ -462,8 +462,7 @@ if (!window.__luxRpgLiveHome) {
     const symbol = make('span','rpg-orb-face'); const pic = document.createElement('img');pic.alt='';pic.src=asset;symbol.append(pic);
     symbol.append(make('b','rpg-orb-badge',label));btn.append(symbol,make('span',null,title));parent.append(btn);
   }
-  function render(state, historyDays) {
-    const progress = modelFor(state);
+  function render(state, historyDays, progress) {
     const scene = selectedRewardScene(state, rewardScenes);
     // Use the same equipped reward as Scholar and Garden, never a hardcoded scene.
     root.style.backgroundImage = 'url("' + scene.art + '")';
@@ -669,8 +668,30 @@ if (!window.__luxRpgLiveHome) {
       root.append(darken,world,rail,nav);
     }
   }
+  // WebKit can paint a waiting panel before day hydration and never deliver
+  // another usable frame. Only watch an actual waiting panel. No storage writes,
+  // no re-issuance, no ongoing work after cards appear or the user leaves Home.
+  let waitingTimer=0,waitingChecks=0;
+  function watchWaitingPanel(){
+    if(waitingTimer||waitingChecks>=24||!onHome()||!root.isConnected||
+       !root.querySelector('.rpg-loading-live'))return;
+    waitingTimer=setTimeout(()=>{
+      waitingTimer=0;
+      if(!onHome()||!root.isConnected||document.visibilityState==='hidden'||
+         !root.querySelector('.rpg-loading-live'))return;
+      waitingChecks++;
+      const now=store.getState?.();
+      if(now?.today===localDay()&&[10,11].includes(now.daily?.length)){
+        lastRenderSignature='';
+        if(scheduled){cancelAnimationFrame(pendingPaint);scheduled=false;}
+        try{repaint()}catch(e){console.warn('Home task view not ready',e?.name)}
+      }
+      watchWaitingPanel();
+    },waitingChecks<4?125:750);
+  }
   function repaint(){
     scheduled = false;
+    watchWaitingPanel();
     // Pages restored from iPad WebKit back-forward cache may miss the ready event.
     ready = ready || !!window.__luxAppReady;
     if (!onHome() || !ready) {
@@ -719,13 +740,15 @@ if (!window.__luxRpgLiveHome) {
       return;
     }
     const previousTop=oldPanel?.scrollTop||0;
-    render(state,historyDays);
+    render(state,historyDays,progressView);
     const nextPanel=root.querySelector('.rpg-quests-live');
     if(nextPanel)nextPanel.scrollTop=previousTop;
     lastRenderSignature = signature;
     if (!root.isConnected) document.body.append(root);
     document.documentElement.classList.add('lux-rpg-live-active');
     root.classList.remove('show-native');
+    if(progressView.ready){clearTimeout(waitingTimer);waitingTimer=0;waitingChecks=0}
+    else watchWaitingPanel();
     if(returnDate){
       const url=new URL(location.href);
       url.searchParams.delete('recoveryDate');
