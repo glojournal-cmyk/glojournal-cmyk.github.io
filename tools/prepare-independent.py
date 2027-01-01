@@ -27,5 +27,12 @@ data=pdf.read_bytes();assert len(data)==33207787
 (p/'pdf-piece-1.bin').write_bytes(data[16777216:])
 pdf.unlink()
 headers=json.loads(Path('vercel.json').read_text())['headers'][0]['headers']
-(p/'_headers').write_text('/*\n'+''.join('  '+r['key']+': '+r['value']+'\n' for r in headers))
+# Revalidate documents by default; never apply static rules to the private Worker.
+# Same release, short fresh lifetime only for packaged resources.
+base='/*\n'+''.join('  '+r['key']+': '+r['value']+'\n' for r in headers if r['key'].lower()!='cache-control')
+paths=['/assets/*','/art/*','/app.css','/lux-theme.css','/responsive-foundation.css','/assessment-link.js','/lux-theme.js','/biology-school-link.js','/__grok/manifest.webmanifest']
+paths.extend('/pet/'+f.name for f in sorted((p/'pet').glob('*.js')))
+assert len(paths)<90
+assert all(not x.startswith('/__garden') for x in paths)
+(p/'_headers').write_text(base+''.join(path+'\n  Cache-Control: private, max-age=1800, immutable\n' for path in paths))
 print('Verified 1842 runtime files, three origin substitutions, separate installer and split PDF.')
