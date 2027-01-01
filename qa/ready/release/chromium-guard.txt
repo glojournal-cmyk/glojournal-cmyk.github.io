@@ -1,0 +1,26 @@
+CANDIDATE cc83b388a1763c130a757e55402a19432dee6cdb chromium additional guard
+source 3462 2185 885 {
+  hasLiveState: true,
+  hasPersistedScholarState: true,
+  completeHistoricalEvidence: true,
+  liveDay: '2027-01-05',
+  liveDailyTaskCount: 11,
+  answerJournalCount: 1838,
+  practiceDraftCount: 0,
+  warningsCount: 0
+} []
+bytes 31465026
+sealed bytes 444076
+transfer closed [ [ 'claim', 200 ], [ 'close', 204 ] ]
+ACTUAL I2 receipt: [ 3462, 3462, 9100, 67, 90, 'x² + 2', 1, false ]
+reopen verified
+verified all rows and fields 3462 954 104 106
+learning fields matched [
+  'formalAttemptLog',
+  'topicStats',
+  'reviews',
+  'seenCorrect',
+  'skillStats'
+]
+GUARD PASS chromium [ 9104, 3463, 1, 'confirmed' ] { conflict: true, partial: true }
+EXIT 0
