@@ -18,6 +18,7 @@ jobs:
       - run: |
           python3 tools/prepare-independent.py
           node --check cf-worker.mjs
+          node --input-type=module --check < public/assets/first-answer-store-v2.js
           npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4
       - name: Publish independent Garden Study only
         env:
@@ -28,3 +29,16 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           "$RUNNER_TEMP/cf/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
+      - name: Verify public HTML and startup code against build
+        run: |
+          set -eu
+          for path in / /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js; do
+            file="public${path%%\?*}"
+            if [[ "$file" == */ ]]; then file="${file}index.html"; fi
+            for attempt in {1..12}; do
+              if curl --max-time 15 -fsS "https://garden-study-cc83b38-6b20.glo-journal.workers.dev$path" -o "$RUNNER_TEMP/check" && cmp -s "$file" "$RUNNER_TEMP/check"; then break; fi
+              sleep 5
+            done
+            cmp "$file" "$RUNNER_TEMP/check"
+            echo "LIVE MATCH $path"
+          done
