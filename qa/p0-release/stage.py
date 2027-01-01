@@ -5,6 +5,8 @@ old=json.loads((root/'delta.json').read_text())
 stage=Path('staging');p=stage/'public'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 continuity='--continuity' in sys.argv
+pause='--pause' in sys.argv
+assert not pause or continuity
 continuity_delta={
     'assets/daily-v3-pinned-recovery-plan-20261206.js',
     'assets/quiz-session-y8fix-20260920.js',
@@ -37,11 +39,28 @@ for f,(before,after) in old.items():
  elif not f.startswith('assets/speech-'):assert sha(data)==after,f
  (p/f).parent.mkdir(parents=True,exist_ok=True)
  (p/f).write_bytes(data);m['files'][f]=sha(data)
+if pause:
+ # Preserve historical readers, checked positions, archive and the award
+ # journal. Stop expanded issuance and new vocabulary ordering only.
+ pause_edits={
+  'assets/selection.js':(' return day>=first&&', ' return false&&day>=first&&'),
+  'assets/daily-tasks-v3-20261122.js':(
+   "issued?task:{...task,vocabularyOrder:'exposure-v1'}",
+   'task'
+  ),
+ }
+ for f,(before,after) in pause_edits.items():
+  file=p/f
+  data=file.read_bytes()
+  assert data.count(before.encode())==1,f
+  data=data.replace(before.encode(),after.encode())
+  file.write_bytes(data);m['files'][f]=sha(data)
 if continuity:
  # The pinned wrapper caches assets by URL. Use distinct URLs for the
  # changed modules and the codec while keeping the receiver runtime token.
  versioned={Path(f).name for f in (*early,*continuity_delta)}
  versioned.remove('star-map-gallery-20261004.js')
+ if pause:versioned.update(Path(f).name for f in pause_edits)
  aliases={}
  pattern=re.compile(r"""['"`](?:\./|/assets/|\.\./)([^'"`\s/]+\.js(?:\?[^'"`\s]*)?)['"`]""")
  token=sha(b''.join((p/'assets'/f).read_bytes() for f in sorted(versioned)))[:16]
@@ -75,7 +94,7 @@ for f,h in m['files'].items():
 assert len(m['files'])==1933
 m['source']=os.environ['GITHUB_SHA']
 (p/'core-manifest.json').write_text(json.dumps(m,sort_keys=True))
-(p/'source.json').write_text(json.dumps(dict(source=m['source'],runtime='a168202701010001',count=1933)))
+(p/'source.json').write_text(json.dumps(dict(source=m['source'],runtime='a168202701010001',count=1933,issuancePaused=pause)))
 print('COMPATIBLE WRAPPER 1933',m['source'],sha((p/'core-manifest.json').read_bytes()))
 import base64
 files={}
