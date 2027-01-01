@@ -36,6 +36,11 @@ def write(file,data):
  k=str(file.relative_to(p))
  if k in m['files']:m['files'][k]=h(file.read_bytes())
 write(ledger,data)
+primary=p/'assets/primary-progress-compact-20261226.js'
+label=Path('tools/boot-label.js').read_text()
+source=primary.read_text()
+assert source.count("  ready.catch(e=>{")==1 and source.count("box.append(text,retry,")==1
+write(primary,source.replace('  ready.catch(e=>{',label+'  ready.catch(e=>{').replace('box.append(text,retry,','text.textContent+=" ["+startupLabel(e)+"]";box.append(text,retry,'))
 url='/assets/daily-ledger-vault-20261023.js?runtime=a168202701010001'
 answer=p/'assets/first-answer-store-v2.js'
 data=answer.read_text()
@@ -51,6 +56,7 @@ im=json.dumps({'imports':{url:url+'&activation=1',evidence:evidence+'?readretry=
 for file in p.rglob('*.html'):
  data=file.read_text()
  if 'a168202701010001' in data and '<head>' in data:
+  data=data.replace('primary-progress-compact-20261226.js?runtime=a168202701010001','primary-progress-compact-20261226.js?runtime=a168202701010001&label=1')
   assert 'type="importmap"' not in data
   write(file,data.replace('<head>','<head><script type="importmap">'+im+'</script>',1))
 

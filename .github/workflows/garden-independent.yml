@@ -32,7 +32,7 @@ jobs:
       - name: Verify public HTML and startup code against build
         run: |
           set -eu
-          for path in / /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js; do
+          for path in / /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
             file="public${path%%\?*}"
             if [[ "$file" == */ ]]; then file="${file}index.html"; fi
             for attempt in {1..12}; do
