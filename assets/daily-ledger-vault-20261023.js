@@ -1,5 +1,5 @@
-import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a166202612310001';
-import {publishProgress} from './recovery-core.js?runtime=a166202612310001';
+import {reconcileV3PracticeRecoveryHistory} from './daily-v3-practice-recovery-ledger-20261206.js?runtime=a168202701010001';
+import {publishProgress} from './recovery-core.js?runtime=a168202701010001';
 // Small, independent IndexedDB receipt vault for real dated Daily tasks.
 // It never stores the 593MB app, never creates XP/answers and never clears data.
 import {mergeDailyHistory,mergeDailyRecordRow} from "./daily-record-integrity-20261018.js?v=20261025-scorefix1&dailyfix=20261103b";
@@ -263,11 +263,17 @@ function start(){
        if(refresh!==refreshVersion)return;
        const saved=(await all()).filter(verifiedRow);
        if(refresh!==refreshVersion)return;
+       const refreshView=()=>{
+       if(refresh!==refreshVersion)return;
        const archive=Object.fromEntries(saved.map(r=>[r.date,r]));
        const current=store.getState();
        const merged=mergeVerifiedVaultHistory(archive,current);
        if(JSON.stringify(current.dailyLog||{})!==JSON.stringify(merged))publishProgress(store,current,{dailyLog:merged});
        reconcileCurrentDay(store,merged);
+       };
+       const lock=window.__luxPrimaryProgressCodec?.withProjectionLock;
+       if(lock&&navigator.locks?.request)await lock(refreshView);
+       else refreshView();
      }).catch(e=>console.warn('Daily progress reconciliation unavailable',e?.name||e))},450);
    });
  });

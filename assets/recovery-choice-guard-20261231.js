@@ -115,3 +115,22 @@ export function usePeerMark(react,attempt,question,read,lock){
  },[attempt,question,read,lock]);
  return !!attempt&&seen?.attempt===attempt;
 }
+
+// WebKit may synthesize a click at the reflowed coordinates after a
+// verified touch has already submitted. Cancel just that native touchend,
+// not scroll, unrelated taps, keyboard or mouse activation.
+export function consumeSubmittedTouch(button){
+ if(!button?.addEventListener)return
+ const off=()=>{
+  button.removeEventListener('touchend',end,true)
+  button.removeEventListener('touchstart',off,true)
+  button.removeEventListener('touchcancel',off,true)
+ }
+ const end=e=>{
+  off()
+  if(e.cancelable&&e.touches.length===0&&e.changedTouches.length===1)e.preventDefault()
+ }
+ button.addEventListener('touchend',end,{capture:true,passive:false})
+ button.addEventListener('touchstart',off,{capture:true,passive:true})
+ button.addEventListener('touchcancel',off,{capture:true,passive:true})
+}

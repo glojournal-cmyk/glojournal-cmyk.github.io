@@ -3,7 +3,7 @@
 (function(root){
  "use strict";
  const source=root.document?.currentScript?.src;
- if(source&&new URL(source).searchParams.get('runtime')!=='a166202612310001')
+ if(source&&new URL(source).searchParams.get('runtime')!=='a168202701010001')
   throw Error('Reload the current Scholar Garden version before opening saved practice.');
  if(root.LuxPracticeDrafts?.revision==="20261221-checkpoint-rc3")return;
  const LEGACY_KEY="lux-practice-drafts-v1";
@@ -169,7 +169,13 @@
      const timer=setTimeout(()=>{try{tx?.abort()}catch{}finish(Error('Checkpoint deadline'))},deadline);
      try{
        const request=indexedDB.open('lux-checked-sittings-v1',2);
-       request.onupgradeneeded=()=>{request.result.createObjectStore('positions');request.result.createObjectStore('answers')};
+       request.onupgradeneeded=event=>{
+         // Migration is owned by the receiver; never recreate a lost active DB.
+         if(done||event.oldVersion!==0||localStorage.getItem('sg-v2-active')!==null){
+           request.transaction.abort();return;
+         }
+         request.result.createObjectStore('positions');request.result.createObjectStore('answers')
+       };
        request.onerror=request.onblocked=()=>finish(Error('Checkpoint unavailable'));
        request.onsuccess=()=>{
          db=request.result;if(done){db.close();return}
@@ -186,7 +192,7 @@
  async function checkedEvidence(){
    if(!root.indexedDB)return [];
    // Compatibility API for callers with a saved practice session.
-   return (await import('./durable-study-evidence-20261018.js?runtime=a166202612310001')).readCheckedEvidence();
+   return (await import('./durable-study-evidence-20261018.js?runtime=a168202701010001')).readCheckedEvidence();
  }
  async function recoverPositions(){
    if(!root.indexedDB)return;

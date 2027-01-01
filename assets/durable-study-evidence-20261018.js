@@ -1,11 +1,11 @@
 import * as receiver from './first-answer-store-v2.js';
-import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a166202612310001';
+import {appendIndexed} from './formal-history-date-index-20261228.js?runtime=a168202701010001';
 import {pendingRecoveryReview,recoveryReviewMark} from './recovery-review-receipt.js';
 const sharedVault=globalThis[Symbol.for("lux.rc1.durable-study-evidence-20261018")]??={};
 import * as recoveryClock from './recovery-policy.js';
-import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a166202612310001';
+import {combineProtectedFirstAnswers,protectedFirstAnswer} from './recovery-first-answer-backup-20261206.js?runtime=a168202701010001';
 const moduleUrl=new URL(import.meta.url);
-if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a166202612310001')
+if(/^https?:$/.test(moduleUrl.protocol)&&moduleUrl.searchParams.get('runtime')!=='a168202701010001')
  throw Error('Reload the current Scholar Garden version before opening the answer journal.');
 // Append-only question evidence journal independent of Safari localStorage.
 // Does not alter or delete learning, XP, pets, or dated Daily Records.
@@ -123,7 +123,7 @@ export async function hasDatedAnswerTrace(date){
 }
 function workerRequest(operation,entry,prefixes=null,saveOp=null){
  const tracing=typeof globalThis.__luxMathsDailyDiagnostic==='function';
- const url=new URL('./first-answer-worker-20261212.js?runtime=a166202612310001',import.meta.url);
+ const url=new URL('./first-answer-worker-20261212.js?runtime=a168202701010001',import.meta.url);
  if(tracing)url.searchParams.set('mathsdiag',mathsDiagnosticBuild);
  const started=diagnosticNow();
  mathsTrace("Worker start",{operation,saveOp});
@@ -199,7 +199,16 @@ export async function retireCheckedEvidence(){
 }
 export async function readCheckedEvidence(prefixes=null){
  const connection=openCheckedEvidence(),db=await connection;
- if(!db)return [];
+ // Only a never-admitted profile can lack a checked journal. Failure to
+ // open an active one is not proof that the learner has no receipts.
+ if(!db){
+   if(localStorage.getItem('sg-v2-active')!==null)throw Error('Checked journal missing after activation');
+   return [];
+ }
+ if(localStorage.getItem('sg-v2-active')!==null&&
+    (db.version!==2||!db.objectStoreNames.contains('positions')||!db.objectStoreNames.contains('answers'))){
+   await retireCheckedEvidence();throw Error('Incomplete checked journal');
+ }
  return new Promise((resolve,reject)=>{
    let tx,done=false;
    const finish=(error,rows=[])=>{
@@ -331,7 +340,7 @@ export async function saveFirstPinnedRecoveryAnswer(answer){
  const entry={...answer,attemptId,id:attemptId};
  if(entry.adultGrade)throw Error('Adult grades require a separate authorised decision.');
  if(entry.reviewStatus!=null)combineProtectedFirstAnswers([entry]);
- return receiver.protect(entry,workbookFirstAnswer(entry)&&entry.reviewStatus==null);
+ return receiver.protect(entry,entry.reviewStatus==null);
 }
 
 
@@ -346,7 +355,7 @@ export async function saveFirstMathsRecoveryAnswer(answer){
   !['maths-recovery','maths-recovery-extra'].some(prefix=>answer.attemptId===[prefix,answer.recoveryFor,slot].join(':')))
   throw Error('Invalid Maths Recovery answer.');
  const row={...answer,id:answer.attemptId};
- return receiver.protect(row,false);
+ return receiver.protect(row,true);
 }
 
 
@@ -361,7 +370,10 @@ export async function saveFirstApprovedDailySlot(answer){
    answer.formal!==true||answer.repair!==false||answer.assisted!==false||
    answer.hintUsed!==false||answer.scaffolded!==false)throw Error('Invalid Daily slot answer');
  const row={...entry,id:entry.attemptId};
- return receiver.protect(row,workbookFirstAnswer(row));
+ // A queued database writer can stall every readwrite transaction in WebKit,
+ // even with disjoint stores. Reuse the same verified, per-ID protocol as
+ // Maths. No Web Locks -> insert-only IDB; local quota -> same IDB envelope.
+ return receiver.protect(row,true);
 }
 // The ordinary fixed-slot player must not interpret a failed IndexedDB
 // read as an empty journal. Restrict the read to its own namespace so an
