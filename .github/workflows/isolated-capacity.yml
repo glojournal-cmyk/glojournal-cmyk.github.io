@@ -1,54 +1,17 @@
-name: Isolated capacity and delayed startup
+name: WebKit - capture first projection fault
 on:
   push:
-    branches: [qa/y8-supply-1547d42-20270102, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
+    branches: [qa/y8-projection-6172277]
 permissions:
   contents: read
 jobs:
-  synthetic:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    container: mcr.microsoft.com/playwright:v1.56.1-noble
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
-          path: staging
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
-      - run: |
-          if [ "$GITHUB_REF_NAME" = qa/y8-supply-1547d42-20270102 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
-            git config --global --add safe.directory "$GITHUB_WORKSPACE"
-            git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-            python3 qa/p0-release/stage.py --continuity
-          else
-            python3 qa/p0-release/stage.py
-          fi
-          export SITE="$PWD/staging/public"
-          status=0
-          for engine in chromium webkit; do node qa/p0-release/capacity.mjs $engine || status=1; done
-          for engine in chromium webkit; do
-            node qa/p0-release/interrupt.mjs $engine || status=1
-            node qa/p0-release/maintenance.mjs $engine || status=1
-            node qa/p0-release/signal.mjs $engine || status=1
-            for sub in french latin; do node qa/p0-release/large.mjs $engine 3565 1 $sub trial || status=1; done
-          done
-          node qa/p0-release/star.mjs || status=1
-          exit $status
-  vocabulary:
-    if: github.ref_name == 'qa/y8-supply-1547d42-20270102' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
+  acceptance:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        browser: [webkit]
     container: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
@@ -67,53 +30,11 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
-      - name: Verify closed handle replacement, first answers and permanent refusal
-        if: github.ref_name == 'qa/y8-supply-1547d42-20270102'
-        run: |
-          for subject in french latin; do
-            GATE=1 RIGHT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
-            GATE=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
-            PERMANENT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
-          done
-      - name: Verify confirmed writes, missed acknowledgements and unavailable proofs
-        run: |
-          for point in decision finish read deny; do
-            MUST_PASS=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 french 0 "$point"
-          done
-      - name: Legacy interaction checks on synthetic records only
-        run: |
-          CONTROL=1 node qa/ipad-p0/stylesheet.mjs ${{ matrix.browser }}
-          node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 finish
-          node qa/ipad-p0/legacy.mjs ${{ matrix.browser }} '["biology","chemistry","physics"]' feedback
-          node qa/ipad-p0/auxiliary.mjs ${{ matrix.browser }}
-          node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
-          EXPIRE=1 node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
-      - name: Simulate an affected connection and a denied receipt read
-        run: |
-          MUST_PASS=1 RIGHT=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 latin 0 connection
-          MUST_PASS=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 french 0 connection
-          RIGHT=1 RETRY=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 latin 0 deny
-          node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 connection
-      - name: Verify checked-answer and cursor completion loss and denied writes
-        run: |
-          node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
-          BLOCK=1 WRONG=1 node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
-      - run: LOST=1 node qa/ipad-p0/lost.mjs ${{ matrix.browser }} full 3565
-      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
-      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault
-      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} full 3500
-      - run: node qa/continuity/archive.mjs ${{ matrix.browser }}
-      - run: node qa/continuity/navigation.mjs ${{ matrix.browser }}
-      - if: matrix.browser == 'webkit'
-        run: |
-          export QA_DAY=2027-01-08 QA_EXPECT_SUBJECT=physics ONLY=year9-light QA_EDITOR_REFLOW=1
-          node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
-
-      - name: Validate Y8 science variants and original pinned answers with synthetic tasks
-        if: github.ref_name == 'qa/y8-supply-1547d42-20270102'
+      - name: Synthetic repeated startup; fail on any missing or divergent progress
         run: |
           export SITE="$PWD/staging/public"
-          node qa/reserve-y8-science/audit.mjs
-          node qa/reserve-y8-science/shortfall.mjs
-          node qa/reserve-y8-science/routes.mjs ${{ matrix.browser }}
-          node qa/reserve-y8-science/ui.mjs ${{ matrix.browser }}
+          status=0
+          for i in 1 2 3 4; do
+            node qa/ipad-p0/home-probe.mjs webkit full 3800 || status=1
+          done
+          exit "$status"
