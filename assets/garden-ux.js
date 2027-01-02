@@ -65,11 +65,59 @@
  new MutationObserver(apply).observe(html,{attributes:true,attributeFilter:['class']})
  // Use existing anchors where possible. The switch-mode link retains its original job.
  if(path==='/study/maths/higher-practice'){
+   // Collapse only the initial informational view. A real failure opens
+   // the detailed trace independently and stays visible.
+   const details=document.querySelector('main > #maths-save-diagnostics')
+   if(details && !details.querySelector('details[open]'))details.open=false
+   // Registered notes stay in the DOM. Keep the real marking, first response,
+   // warnings and verification status visible. Only the worked steps fold.
+   const questions=document.getElementById('questions')
+   if(questions&&new URLSearchParams(location.search).get('daily')==='1'){
+     html.classList.add('sg-maths-task')
+     const adapt=()=>{
+       const card=questions.querySelector('article[data-question]:not([hidden])')
+       if(!card)return
+       const solution=card.querySelector('.solution')
+       const title=solution?.querySelector(':scope > h3'),steps=solution?.querySelector(':scope > ol')
+       if(title&&steps&&!solution.querySelector('.sg-working')){
+         const working=document.createElement('details'),label=document.createElement('summary')
+         working.className='sg-working'
+         label.textContent=title.textContent
+         title.replaceWith(working)
+         working.append(label,steps)
+       }
+     }
+     new MutationObserver(adapt).observe(questions,{childList:true})
+     adapt()
+   }
    const anchor=document.querySelector('a[href="/study/maths/"]'),way=current()
    if(anchor&&['recovery','daily'].includes(way.kind)){
      anchor.href=way.href;anchor.textContent='← '+way.label
      anchor.classList.add('sg-way')
    }
+ }
+ // Only standalone learning documents that have no SPA rail. Never add
+ // navigation to install, recovery dialogs, backup, or transfer documents.
+ const standalone=['/study/physics/thermal','/study/physics/mastery','/study/maths/daily',
+   '/study/maths/higher-practice','/study/biology/school-notes','/study/latin/november-2026',
+   '/study/exam-practice','/notes/year9-latin-key-revision-20261120','/scholar-marking-v8']
+ if(standalone.includes(path)&&document.querySelector('main')&&!document.getElementById('lux-daily-study-nav')){
+   html.classList.add('sg-has-rail')
+   const view=new URLSearchParams(location.search).get('view')
+   if(path==='/study/physics/thermal'&&(view==='workbook'||view==='mock'))html.classList.add('sg-academy-paper')
+   const nav=document.createElement('nav')
+   nav.id='sg-material-rail'
+   nav.setAttribute('aria-label','Study main navigation')
+   for(const [label,to,glyph] of [['Home','/','⌂'],['Study','/study/','▣'],['Play','/play/','◇'],['Garden','/garden/','❧'],['Pet','/pet/','♧'],['Assessment','/assessment/','▤'],['Scholar','/scholar/','✎']]){
+     const a=document.createElement('a'),icon=document.createElement('span')
+     icon.setAttribute('aria-hidden','true')
+     icon.textContent=glyph
+     a.href=to
+     a.append(icon,label)
+     if(label==='Study')a.setAttribute('aria-current','page')
+     nav.append(a)
+   }
+   document.body.append(nav)
  }
  // Restore the origin of genuine non-learning excursions. Deliberately
  // refuse arbitrary URL input, assignment URLs, and unsaved form state.

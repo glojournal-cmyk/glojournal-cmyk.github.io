@@ -45,7 +45,11 @@ html.sg-journey.lux-daily-ux-ready .lux-practice-view [data-question-id]>[role=a
  display:flex!important;margin:10px 0 0!important;min-height:44px!important;padding:8px 16px!important;
  color:var(--sg-ink)!important;-webkit-text-fill-color:var(--sg-ink)!important;background:#e9c483!important;border-radius:24px!important;
 }
-html.sg-journey.lux-daily-ux-ready #lux-daily-study-nav{
+/* The compact theme places this body child AFTER a full-height main.
+   Outrank both :has(...) rules without overriding their keyboard guards. */
+html.sg-journey.lux-daily-ux-ready body > #lux-daily-study-nav.lux-daily-study-nav[role="navigation"],
+html.sg-journey body > #sg-material-rail{
+ z-index:1000!important;
  position:fixed!important;inset:auto 0 var(--sg-floor) 0!important;
  margin:0 auto!important;transform:none!important;box-sizing:border-box!important;
  width:min(1050px,calc(100% - 2 * var(--sg-edge)))!important
@@ -131,3 +135,360 @@ html.sg-journey.lux-study-rpg-active body:has(#lux-study-rpg-integrated .lux-stu
 html.sg-journey.lux-play-hall-active body:has(.lux-play-hall-nav > a:nth-of-type(7)) > nav.fixed.inset-x-3.bottom-3{
  display:none!important
 }
+html.sg-journey body > #sg-material-rail{
+ display:grid; grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+ background:#081b31f7;border:1px solid var(--sg-gold);border-radius:34px;
+ padding:4px 7px;box-shadow:0 5px 18px #08142740;
+}
+#sg-material-rail a{
+ text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ color:#fff2d7;min-height:54px;font:600 clamp(11px,1.5vw,14px)/1.2 system-ui;border-radius:28px
+}
+#sg-material-rail a span{font:22px/1.2 Georgia,serif}
+#sg-material-rail a:is([aria-current],:hover){background:#fff5de;color:#14283b}
+html.sg-journey #thermal{padding-bottom:calc(var(--sg-dock) + 18px)}
+html.sg-has-rail:has(main :is(textarea,input,select):focus) body > #sg-material-rail{display:none}
+@media(max-width:590px){#sg-material-rail a{font-size:10px}#sg-material-rail a span{font-size:18px}
+ html.sg-journey body > #sg-material-rail{grid-template-columns:repeat(5,1fr) 1.7fr 1.2fr;padding-inline:3px;width:calc(100% - 6px)!important}}
+html.sg-academy-paper{background:#08172b;color:#fff4dc}
+.sg-academy-paper body::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(#06132447,#0613242e),url('/assets/gloria-practice-night-academy-20261024.webp') center/cover no-repeat
+}
+.sg-academy-paper #thermal{max-width:68rem;padding-top:14px;padding-inline:var(--sg-edge)}
+.sg-academy-paper #thermal>nav{border:none;background:#071b32ee;border-radius:20px;padding:4px 10px;gap:6px}
+.sg-academy-paper #thermal>nav a{padding:5px 16px;border-radius:24px;text-decoration:none;font-weight:600}
+.sg-academy-paper #thermal a{color:#ffe2a6;text-underline-offset:3px}
+.sg-academy-paper #thermal h1{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;color:#ffe2a6}
+.sg-academy-paper #thermal :is(h2,h3,summary){color:#ffe2a6}
+.sg-academy-paper #thermal-content,.sg-academy-paper #thermal article,.sg-academy-paper #thermal .study-card{
+ color:#fff4dc;border:1px solid #c7a463;border-radius:22px;padding:clamp(15px,2vw,24px);
+ background:linear-gradient(115deg,#081b31f7,#102948ef)
+}
+.sg-academy-paper #thermal-content{margin-top:12px;background:#041426dc}
+.sg-academy-paper #thermal-content>p{margin:6px 0;font-size:15px}
+.sg-academy-paper #thermal article{margin:12px 0 0}
+.sg-academy-paper #thermal article>h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,30px)}
+.sg-academy-paper #thermal article>p{margin:7px 0}
+.sg-academy-paper #thermal label{font-weight:600;color:#fff0cf}
+.sg-academy-paper #thermal :is(input:not([type=checkbox],[type=radio]),select,textarea){
+ color:#fff8e8;background:#081629;caret-color:#fff;border:1px solid #d3b77e;border-radius:13px;
+ width:min(100%,38rem);min-height:48px;padding:10px 14px;font:400 17px/1.35 system-ui
+}
+.sg-academy-paper #thermal :is(button,.actions a,nav a[aria-current]){
+ color:#15263b;background:linear-gradient(110deg,#e0b667,#fff0c0);font-weight:700;
+ border:1px solid #ebcb8d;border-radius:28px;padding:10px 18px;min-height:46px;text-decoration:none
+}
+.sg-academy-paper #thermal .actions{margin-top:16px;gap:12px}
+.sg-academy-paper #thermal .actions :is(button:not([type=submit]),a){background:#163350;color:#fff2d4}
+.sg-academy-paper #thermal :is(figcaption,small,.score){color:#f8e7c3}
+.sg-academy-paper #thermal .error{color:#ffd1c4}
+.sg-academy-paper #thermal :is(.graph-sheet,img){background:#fff}
+/* Let short, multi-part workbook fields share a row on landscape tablets.
+   Narrative answers, graphs and marking controls still use the full width. */
+@media(min-width:960px) and (orientation:landscape){
+ .sg-academy-paper #thermal-content{padding:14px 20px}
+ .sg-academy-paper #thermal article{padding:14px 20px}
+ .sg-academy-paper #thermal form:has(>label:nth-of-type(2) input):not(:has(canvas,textarea,label:nth-of-type(4))){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px
+ }
+ .sg-academy-paper #thermal form>:not(label,small){grid-column:1/-1}
+ .sg-academy-paper #thermal form>label{grid-row:2}
+ .sg-academy-paper #thermal form>small{grid-row:3;overflow-wrap:anywhere}
+ .sg-academy-paper #thermal form>:is(label,small):nth-of-type(1){grid-column:1}
+ .sg-academy-paper #thermal form>:is(label,small):nth-of-type(2){grid-column:2}
+ .sg-academy-paper #thermal form>:is(label,small):nth-of-type(3){grid-column:3}
+ .sg-academy-paper #thermal form>label{align-self:end;min-width:0;overflow-wrap:anywhere}
+ .sg-academy-paper #thermal form>label input{width:100%}
+ .sg-academy-paper #thermal form>p{margin:4px 0}
+ .sg-academy-paper #thermal .actions{margin-top:10px}
+}
+html.sg-has-rail body{padding-bottom:var(--sg-dock)!important}
+html.sg-has-rail body #thermal{padding-bottom:12px}
+html.sg-has-rail body > #sg-material-rail{box-sizing:border-box;max-width:100%;font-size:14px}
+html.sg-has-rail body > #sg-material-rail a{padding:0;border:0;text-align:center;min-width:0}
+html.sg-academy-paper #thermal select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#081629 linear-gradient(45deg,transparent 50%,#ffe3ac 50%) right 20px center/7px 7px no-repeat;color:#fff8e8;-webkit-text-fill-color:#fff8e8}
+@media(min-width:701px){
+ html.sg-journey .rpg-home-live{grid-template-columns:minmax(0,1fr) clamp(360px,33vw,408px)!important}
+ html.sg-journey .rpg-home-live .rpg-quests-live{padding:10px 12px!important}
+ html.sg-journey .rpg-home-live .rpg-quests-live h1{margin:0 0 5px!important;font-size:24px!important;line-height:1.1!important}
+ html.sg-journey .rpg-home-live .rpg-quests-live .rpg-kicker-live{margin:2px 0 3px!important}
+ html.sg-journey .rpg-home-live .rpg-quests-live .rpg-task-live{
+  min-height:clamp(29px,3.45dvh,35px)!important;margin:0 0 2px!important;padding:2px 7px!important;
+  font-size:13px!important;gap:5px!important
+ }
+ html.sg-journey .rpg-home-live .rpg-quests-live .rpg-task-live>strong{font-weight:700!important}
+ html.sg-journey .rpg-home-live .rpg-quests-live .rpg-task-live>em{font-size:12px!important}
+ html.sg-journey .rpg-home-live .rpg-quests-live .rpg-continue-live{margin:5px 0 9px!important;min-height:41px!important}
+}
+@media(min-width:701px) and (max-height:720px){
+ html.sg-journey .rpg-home-live .rpg-quests-live .rpg-task-live{min-height:26px!important}
+}
+@media(min-width:701px) and (max-height:720px){
+ html.sg-journey .rpg-home-live .rpg-orbs-live{min-height:68px!important;gap:6px!important}
+ html.sg-journey .rpg-home-live .rpg-orb-face{width:46px!important;height:50px!important}
+ html.sg-journey .rpg-home-live .rpg-rail-live{gap:5px!important}
+}
+/* Same academy surfaces for ordinary fixed slots, dated Recovery and Maths.
+   No changes to question identities, event targets, or grading state. */
+html.sg-journey{
+ --sg-night:linear-gradient(115deg,rgba(5,21,40,.97),rgba(12,35,64,.92));
+ --sg-type:#fff3d4;--sg-line:#b79c66;--sg-title:#ffe2a4;
+ --sg-action:linear-gradient(110deg,#ddb162,#fff0bb);
+}
+/* Legacy cream rules use !important with a four-class :is() fallback.
+   Put only the new fixed-slot paint in a priority layer, not geometry or logic. */
+@layer sgAcademy {
+html.sg-journey body .paper-wash main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable){
+ max-width:68rem!important;background:var(--sg-night)!important;border-color:var(--sg-line)!important;
+ color:var(--sg-type)!important;gap:14px!important;padding:clamp(15px,2vw,24px)!important
+}
+html.sg-journey body .paper-wash main .sg-fixed>:is(div,p,section,aside),
+html.sg-journey body .paper-wash main .sg-fixed :is(p,span,label,small,li,legend,summary,strong){
+ color:var(--sg-type)!important;-webkit-text-fill-color:currentColor!important
+}
+html.sg-journey body main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable) h1{
+ color:var(--sg-title)!important;font:600 clamp(21px,2.1vw,27px)/1.22 Georgia,serif!important
+}
+html.sg-journey body main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable) h2{
+ color:var(--sg-type)!important;font:600 clamp(23px,2.5vw,31px)/1.32 Georgia,serif!important;
+ background:#0c2342!important;border-block:1px solid #ad915e;padding:15px 16px!important;
+ border-radius:17px;text-align:center;overflow-wrap:anywhere
+}
+html.sg-journey body main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable) :is(h1,h2){
+ -webkit-text-fill-color:currentColor!important
+}
+html.sg-journey body .paper-wash main .sg-fixed [data-slot-id][data-question-id] form label :is(input,textarea,select),
+html.sg-journey body .paper-wash main .sg-fixed [data-slot-id] :is(input,textarea,select){
+ background:#08182b!important;color:var(--sg-type)!important;-webkit-text-fill-color:var(--sg-type)!important;
+ caret-color:white!important;border:1px solid var(--sg-line)!important;border-radius:14px!important;
+ min-height:48px!important;color-scheme:dark
+}
+html.sg-journey body .paper-wash main .sg-fixed :is(input,textarea)::placeholder{
+ color:#e5dec9!important;-webkit-text-fill-color:#e5dec9!important;opacity:1
+}
+html.sg-journey body .paper-wash main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable) :is(button,a){
+ background:var(--sg-action)!important;color:#13283b!important;-webkit-text-fill-color:#13283b!important;
+ border-radius:26px!important;border:1px solid #e4c585!important
+}
+html.sg-journey body .paper-wash main .sg-fixed :is(button,a) :is(span,strong){color:inherit!important;-webkit-text-fill-color:inherit!important}
+html.sg-journey body .paper-wash main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable) :is(a:not(.sg-onward),button.sg-keyboard),
+html.sg-journey body .paper-wash main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable) [data-slot-id] button:not([type=submit]){
+ background:#153454!important;color:var(--sg-type)!important;-webkit-text-fill-color:var(--sg-type)!important
+}
+html.sg-journey body .paper-wash main .sg-fixed .sg-scheme{background:#102b47!important;color:var(--sg-type)!important}
+html.sg-journey body .paper-wash main .sg-fixed [role=alert]{color:#ffd2c4!important}
+html.sg-journey body .paper-wash main .sg-fixed img{background:white;border-radius:8px}
+
+html.sg-journey .sg-fixed{-webkit-text-fill-color:var(--sg-type)!important}
+html.sg-journey .sg-fixed :is(h3,legend,summary,figcaption){color:var(--sg-title)!important;-webkit-text-fill-color:currentColor!important}
+html.sg-journey .sg-fixed [role=alert]{-webkit-text-fill-color:#ffd2c4!important}
+html.sg-journey .sg-fixed [data-question-id]::before{content:none!important}
+html.sg-journey .sg-fixed :is(input,textarea,select,button,a):focus-visible{outline:3px solid #ffdc92!important;outline-offset:3px}
+}
+html.sg-journey:has(main #questions.panel){background:#07182b;color:var(--sg-type)}
+html.sg-journey:has(main #questions.panel) body{
+ background:linear-gradient(#07152742,#06142856),url('/assets/gloria-practice-night-academy-20261024.webp') center/cover no-repeat;
+ min-height:100dvh;margin:0;padding-top:14px;box-sizing:border-box
+}
+html.sg-journey:has(#questions.panel) body>main{
+ margin-inline:auto;max-width:65rem;padding:clamp(14px,2vw,24px);box-sizing:border-box;width:calc(100% - 28px);
+ background:var(--sg-night);border-radius:22px;border:1px solid var(--sg-line)
+}
+html.sg-journey:has(#questions.panel) main h1{font-size:clamp(24px,2.6vw,32px);color:var(--sg-title);margin:6px 0}
+html.sg-journey:has(#questions.panel) main p{margin:6px 0}
+html.sg-journey:has(#questions.panel) main :is(a,#progress,.practice-category){color:#ffe2a4}
+html.sg-journey #questions.panel{background:#0b213c;border-color:var(--sg-line);padding:clamp(14px,1.8vw,20px);border-radius:20px}
+html.sg-journey #questions h2{font-size:clamp(21px,2.1vw,27px);text-align:center;line-height:1.38;margin:12px 0}
+html.sg-journey:has(#questions.panel) main :is(button,select){background:#102d4b;color:var(--sg-type);border:1px solid var(--sg-line);border-radius:16px;color-scheme:dark}
+html.sg-journey #questions button b{color:var(--sg-title)}
+html.sg-journey #questions .picked{outline:2px solid #ffd488;outline-offset:2px}
+html.sg-journey #questions .correct{background:#174b45;border-color:#9eeacd}
+html.sg-journey #questions img{background:white;max-width:100%;height:auto}
+html.sg-journey:has(#questions.panel) main :is(.nav button,button:not([data-choice]):enabled){
+ color:var(--sg-ink);background:var(--sg-action);border-radius:26px;font-weight:700;padding-inline:18px
+}
+@media(min-width:850px){
+ html.sg-journey #questions .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Pinned Recovery deliberately keeps the shell nav rather than practice-studio.
+   Style the existing shell; never install a second rail. */
+html.sg-journey:has(.pinned-recovery-readable) .paper-wash>nav.fixed.inset-x-3.bottom-3{
+ background:#081b31f5!important;border:1px solid var(--sg-line)!important;
+ border-radius:34px!important;bottom:var(--sg-floor)!important
+}
+html.sg-journey:has(.pinned-recovery-readable) .paper-wash>nav.fixed.inset-x-3.bottom-3 a{
+ color:var(--sg-type)!important;background:transparent!important;border-radius:28px!important
+}
+html.sg-journey:has(.pinned-recovery-readable) .paper-wash>nav.fixed.inset-x-3.bottom-3 a[href="/study"]{
+ background:#fff2d7!important;color:#14283b!important
+}
+/* Keep the original maths graphic and all destinations; use the library palette. */
+html.sg-journey #lux-study-rpg-integrated .lux-study-rpg-card:has(a[href^="/study/maths/"]){
+ background:rgba(239,231,211,.69);border:1px solid rgba(255,255,255,.57)
+}
+html.sg-journey #lux-study-rpg-integrated .lux-study-rpg-card:has(a[href^="/study/maths/"]) .lux-study-rpg-card-art{
+ background:#efe4cd;filter:sepia(.72) saturate(.85) brightness(.96)
+}
+html.sg-journey #lux-study-rpg-integrated .lux-study-rpg-card:has(a[href^="/study/maths/"]) .lux-study-rpg-actions a.primary{background:#284b5b}
+html.sg-journey #lux-study-rpg-integrated .lux-study-rpg-card:has(a[href^="/study/maths/"]) .lux-study-rpg-actions a.primary:hover{background:#41697b}
+/* A single composition for fixed Daily, Recovery, Workbook and Mock:
+   compact context / centred prompt / distinct response surface. */
+@layer sgAcademy {
+ html.sg-journey .paper-wash main .sg-fixed:is(.approved-slot-view,.pinned-recovery-readable):has(>[data-question-id]){
+  padding:0!important;gap:12px!important;border:none!important;background:transparent!important;box-shadow:none!important
+ }
+ html.sg-academy-paper #thermal #thermal-content,
+ html.sg-academy-paper #thermal #thermal-content>article[data-question-id]{
+  padding:0!important;border:none!important;background:transparent!important;box-shadow:none!important
+ }
+ html.sg-academy-paper #thermal #thermal-content>:is(h1,p,label),
+ html.sg-journey body main .sg-fixed:has(>[data-question-id])>div:first-of-type:not([data-question-id]){
+  background:var(--sg-night)!important;border:1px solid var(--sg-line)!important;
+  border-radius:20px!important;padding:13px 18px!important;margin:0!important;
+  color:var(--sg-type)!important
+ }
+ html.sg-academy-paper #thermal #thermal-content>h1{
+  font:600 clamp(21px,2.1vw,27px)/1.22 Georgia,serif!important;color:var(--sg-title)!important;
+  padding-bottom:5px!important;border-bottom:none!important;border-radius:20px 20px 0 0!important
+ }
+ html.sg-academy-paper #thermal #thermal-content>p{
+  font-size:14px!important;line-height:1.35!important;padding-block:2px!important;
+  border-block:none!important;border-radius:0!important
+ }
+ html.sg-academy-paper #thermal #thermal-content>label{
+  border-top:none!important;border-radius:0 0 20px 20px!important;padding-block:6px 10px!important;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px
+ }
+ html.sg-academy-paper #thermal #thermal-content>label select{min-height:44px;width:min(100%,32rem);margin:0}
+ html.sg-journey body .paper-wash main .sg-fixed [data-slot-id][data-question-id]>h2,
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>h2,
+ html.sg-journey #questions.panel article[data-question]>h2{
+  font:600 clamp(23px,2.5vw,31px)/1.32 Georgia,serif!important;
+  background:var(--sg-night)!important;color:var(--sg-type)!important;
+  border:1px solid var(--sg-line)!important;border-radius:19px!important;
+  text-align:center!important;box-sizing:border-box!important;
+  margin:0!important;padding:18px!important
+ }
+ html.sg-journey body .paper-wash main .sg-fixed [data-slot-id][data-question-id]>h2::before,
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>h2::before,
+ html.sg-journey #questions.panel article[data-question]>h2::before,
+ html.sg-journey .sg-fixed [data-slot-id]>:is(form,div.space-y-2)::before,
+ html.sg-academy-paper #thermal article[data-question-id]>form::before{
+  content:'QUESTION'!important;display:block!important;text-align:center!important;
+  color:var(--sg-title)!important;-webkit-text-fill-color:var(--sg-title)!important;
+  letter-spacing:.18em!important;font:700 12px/1.3 system-ui,sans-serif!important;
+  margin:0 0 9px!important;grid-column:1/-1
+ }
+ html.sg-journey .sg-fixed [data-slot-id]>:is(form,div.space-y-2)::before,
+ html.sg-academy-paper #thermal article[data-question-id]>form::before{
+  content:'YOUR ANSWER'!important;text-align:left!important
+ }
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>:is(p,a,blockquote,figure),
+ html.sg-journey body .paper-wash main .sg-fixed [data-slot-id][data-question-id]>p{
+  display:block!important;box-sizing:border-box!important;
+  background:#081b31ed!important;color:#fff3d4!important;border-radius:13px;
+  text-align:center!important;padding:7px 14px!important;line-height:1.35!important
+ }
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>a{min-height:44px;padding-block:11px!important}
+ html.sg-journey body .paper-wash main .sg-fixed [data-slot-id][data-question-id]>:is(form,div.space-y-2),
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>form{
+  box-sizing:border-box!important;background:var(--sg-night)!important;
+  padding:14px 18px!important;border:1px solid var(--sg-line)!important;border-radius:20px!important
+ }
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>form{margin-top:12px}
+ html.sg-academy-paper #thermal article form>label{grid-row:2}
+ html.sg-academy-paper #thermal article form>small{grid-row:3}
+ html.sg-journey .sg-fixed [data-slot-id]>.space-y-2>button{width:100%!important}
+ html.sg-journey .sg-fixed:has(>[data-question-id])>[role=alert],
+ html.sg-journey .sg-fixed:has(>[data-question-id])>[role=status],
+ html.sg-journey .sg-fixed:has(>[data-question-id])>div:not([data-question-id]):not(:first-of-type){
+  padding:12px 16px!important;border:1px solid var(--sg-line);border-radius:16px;background:#07182bf7!important
+ }
+}
+html.sg-journey:has(#questions.panel) main>#maths-save-diagnostics{
+ background:#0b243f!important;color:#fff1d1!important;border-color:#c9a76c!important
+}
+html.sg-journey:has(#questions.panel) main>#maths-save-diagnostics :is(summary,pre,p){color:#fff1d1!important}
+@layer sgAcademy {
+ html.sg-academy-paper #thermal article[data-question-id]>form::before{grid-row:1}
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>p:first-of-type,
+ html.sg-academy-paper #thermal #thermal-content article[data-question-id]>p:first-of-type+a{
+  display:inline-flex!important;align-items:center;vertical-align:middle;margin:5px 6px 0 0!important;font-size:14px
+ }
+ @media(min-width:960px) and (orientation:landscape){
+  html.sg-academy-paper #thermal #thermal-content article[data-question-id]>h2{padding:11px!important}
+  html.sg-academy-paper #thermal #thermal-content article[data-question-id]>form{padding:10px 16px!important}
+  html.sg-academy-paper #thermal article[data-question-id]>form::before{margin-bottom:0!important}
+  html.sg-academy-paper #thermal article form>label{margin:2px 0 6px!important}
+  html.sg-academy-paper #thermal #thermal-content article[data-question-id]>form .actions{margin-top:5px!important}
+ }
+}
+/* Maths: gold-on-navy choices, one visible problem at a time. */
+html.sg-maths-task body>main:has(#questions.panel){
+ display:flex;flex-direction:column;align-items:stretch;position:relative;
+ max-width:68rem;background:transparent;border:0;padding:0;gap:0
+}
+html.sg-maths-task body>main:has(#questions.panel)>:is(h1,p){
+ margin:0;padding:3px 16px;background:var(--sg-night);color:var(--sg-type);
+ font-size:15px;line-height:1.3;border-inline:1px solid var(--sg-line)
+}
+html.sg-maths-task body>main:has(#questions.panel)>h1{
+ padding:12px 174px 6px 16px;border:1px solid var(--sg-line);border-bottom:0;
+ border-radius:20px 20px 0 0;font:600 clamp(23px,2.4vw,29px)/1.25 Georgia,serif;color:var(--sg-title)
+}
+html.sg-maths-task body>main:has(#questions.panel)>#progress{
+ padding-bottom:12px;border:1px solid var(--sg-line);border-top:0;border-radius:0 0 20px 20px
+}
+html.sg-maths-task main>a.sg-way{position:absolute;right:12px;top:8px;z-index:1;color:#13283b!important;background:#fff4d8}
+html.sg-maths-task main>p:has(#switch-mode[href="./"]){order:5;background:transparent!important;border:none!important}
+html.sg-maths-task main>#maths-save-diagnostics:not([open]){order:6;align-self:flex-end;font-size:13px;margin:3px 0!important;padding:0 12px!important}
+html.sg-maths-task main>#maths-save-diagnostics summary{min-height:40px;line-height:40px}
+html.sg-maths-task main #questions.panel{
+ padding:0;margin:12px 0 0;background:transparent;border:0
+}
+html.sg-maths-task main #questions .practice-category{color:var(--sg-title);background:#0c213a;text-align:center;
+ border-radius:16px;padding:3px 10px;font-weight:600;margin:0 0 4px}
+html.sg-maths-task main #questions .choices{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;
+ background:var(--sg-night);border:1px solid var(--sg-line);border-radius:20px;
+ margin-top:12px;padding:12px 16px
+}
+html.sg-maths-task main #questions .choices::before{
+ content:'YOUR ANSWER';grid-column:1/-1;letter-spacing:.16em;font:700 12px/1.2 system-ui;color:var(--sg-title)
+}
+html.sg-maths-task main #questions .choices button{
+ color:#ffe3a2;background:#091c34;border:1px solid #c6a86a;border-radius:22px;
+ min-height:49px;font-size:19px;min-width:0;padding:6px 14px;line-height:1.3
+}
+html.sg-maths-task main #questions .choices button b{
+ background:var(--sg-action);color:#11253b;border-radius:50%;flex:none;
+ width:29px;height:29px;text-align:center;font:700 16px/29px system-ui
+}
+html.sg-maths-task main #questions .choices button.correct{background:#175647;border-color:#abefc9}
+html.sg-maths-task main #questions .choices button.picked:not(.correct){background:#683337}
+html.sg-maths-task #questions .solution{
+ background:var(--sg-night);padding:8px 16px;margin-top:8px;color:var(--sg-type);border:1px solid var(--sg-line);border-radius:16px
+}
+html.sg-maths-task #questions .solution p{margin:3px 0}
+html.sg-maths-task .sg-working summary{cursor:pointer;min-height:42px;line-height:42px;color:var(--sg-title);font-weight:600}
+html.sg-maths-task main>.nav{position:sticky;bottom:var(--sg-dock);z-index:4;margin-top:8px;justify-content:flex-end}
+html.sg-maths-task main>.nav:has(#next:not([hidden])) #next{min-width:180px;font-size:17px}
+@media(max-height:790px){
+ html.sg-maths-task main #questions .choices{padding:8px 12px;gap:6px 12px}
+ html.sg-maths-task main #questions .choices button{min-height:44px}
+ html.sg-maths-task main #questions.panel article[data-question]>h2{padding:9px 12px!important}
+ html.sg-maths-task main #questions.panel article[data-question]>h2::before{margin-bottom:3px!important}
+}
+@media(max-width:620px){
+ html.sg-maths-task main #questions .choices{grid-template-columns:1fr}
+ html.sg-maths-task main>a.sg-way{position:static;align-self:flex-end;margin-bottom:6px}
+ html.sg-maths-task body>main:has(#questions.panel)>h1{padding-right:14px}
+}
+/* The assignment owns its top exit. A second link into unrelated free
+   practice should not sit between the task instructions and the question. */
+html.sg-maths-task body>main:has(#questions.panel)>h1{min-height:56px}
+html.sg-maths-task main:has(>a.sg-way[href="/"])>p:has(#switch-mode[href="./"]){display:none}
+html.sg-maths-task main:has(>a.sg-way)>p:has(#switch-mode.recovery-return){order:5;border:none;background:transparent}
+html.sg-maths-task main>a.sg-way{top:6px}
+html.sg-maths-task main>p:has(#switch-mode[href="/"]){order:4;border-radius:16px;padding:0}

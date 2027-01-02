@@ -618,10 +618,6 @@ if (!window.__luxRpgLiveHome) {
 
     const rail = make('aside','rpg-rail-live');
     const panel = make('section','rpg-quests-live'); panel.setAttribute('aria-label',"Today's quests");
-    panel.append(make('p','rpg-kicker-live','SCHOOL'));
-    task(panel,{title:'Chemistry · Assessment 2 school mock',progress:'16 Nov · 20 min',target:'',href:'/study/chemistry/exam-revision/mock/'},'▣');
-    task(panel,{title:'Biology · cell structure assessment',progress:'w/c 16 Nov',target:'',href:'/assessment/?tab=tracker'},'▣');
-    task(panel,{title:'Assessment papers & notes',progress:'Open',target:'',href:'/assessment/'},'▣');
     panel.append(make('p','rpg-kicker-live',`RAISE YOUR SCHOLAR · ${progress.ready ? progress.count : '–'}/${progress.total || 10}`));
     panel.append(make('h1',null,"Today's quests"));
     if (progress.ready) {
@@ -650,6 +646,15 @@ if (!window.__luxRpgLiveHome) {
       // Replace the handler rather than accumulating one per Home redraw.
       action.onclick = () => location.assign(next.href);
       panel.append(action);
+    }
+    // Limit notices to the actual November assessment dates. The independent
+    // Assessment destination remains on the rail even after the cards expire.
+    if(state.today>='2026-11-16' && state.today<'2026-11-23'){
+      panel.append(make('p','rpg-kicker-live','SCHOOL'));
+      if(state.today==='2026-11-16'){
+        task(panel,{title:'Chemistry · Assessment 2 school mock',progress:'16 Nov · 20 min',target:'',href:'/study/chemistry/exam-revision/mock/'},'▣');
+      }
+      task(panel,{title:'Biology · cell structure assessment',progress:'w/c 16 Nov',target:'',href:'/assessment/?tab=tracker'},'▣');
     }
     // Read-only progress dots live outside the scrollable quest list, fixed to the rail.
     const timeline=make('div','rpg-days-timeline-live');

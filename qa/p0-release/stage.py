@@ -140,7 +140,7 @@ if continuity:
   src=src.replace('href="'+alias+'"','href="'+canonical+'"')
   # Keep activation, repair and administrative utilities byte-identical.
   key=page.relative_to(p).as_posix()
-  if key=='index.html' or key.startswith(('study/','assessment/','garden/','pet/','play/','scholar/','notes/','progress/','session/')):
+  if key in ('index.html','scholar-marking-v8/index.html') or key.startswith(('study/','assessment/','garden/','pet/','play/','scholar/','notes/','progress/','session/')):
    assert '</head>' in src, key
    src=src.replace('</head>',ux+'</head>',1)
   info='<meta name="garden-build" content="'+os.environ['GITHUB_SHA']+'">'

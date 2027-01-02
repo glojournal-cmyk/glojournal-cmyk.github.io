@@ -33,8 +33,13 @@ if(process.env.QA_DAY){
 }
 await observe(p);await p.clock.setFixedTime(new Date(date+'T12:00Z'));p.setDefaultTimeout(11000)
 let failures=0
+const jumps=[]
+p.on('framenavigated',f=>{
+ if(f===p.mainFrame()&&/^\/study\/?$/.test(new URL(f.url()).pathname))jumps.push('Study root')
+})
 try{
  const home=async()=>{await p.goto(base,{waitUntil:'networkidle'});await p.waitForFunction(()=>window.__luxStore?.getState().daily?.length===11)}
+ if(process.env.GEOMETRY)await p.setViewportSize({width:1024,height:768})
  await home()
  const rows=await p.evaluate(()=>__luxStore.getState().daily.map(t=>[t.id,t.target,t.href]))
  assert.equal(rows.length,11)
@@ -109,7 +114,16 @@ try{
    await p.getByText('Well done!',{exact:true}).first().waitFor()
    if(j===0&&process.env.QA_EDITOR_REFLOW)assert.ok(await p.evaluate(()=>window.__qaEditorReflow));
    if(j===0)await snap('feedback');seen.add(slot)
-   await p.getByRole('button',{name:/^(Continue|Save & Continue|Next question|Finish|View results?)$/i}).first().tap()
+   const advance=p.getByRole('button',{name:/^(Continue|Save & Continue|Next question|Finish|View results?)$/i}).first()
+   if(process.env.GEOMETRY){
+    const hit=await advance.evaluate(a=>{
+     const r=a.getBoundingClientRect(),bar=document.querySelector('#lux-daily-study-nav')?.getBoundingClientRect()
+     const target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+     return [Math.round(r.bottom),Math.round(bar?.top||0),a.contains(target),target?.closest('a')?.getAttribute('href')||null]
+    })
+    console.log('NEXT_HIT',id,j,JSON.stringify(hit));assert.equal(hit[2],true,'Continue covered');assert.equal(hit[3],null,'Continue over a link')
+   }
+   await advance.tap()
    if(j<target-1)await p.waitForFunction(slot=>{
     const el=document.querySelector('.lux-practice-view [data-question-id]')
     return el&&(el.dataset.slotId||el.dataset.questionId)!==slot||[...document.querySelectorAll('a')].some(x=>/^Continue (Latin|French)$/.test(x.innerText))
@@ -142,4 +156,4 @@ try{
  }catch(e){console.log('INCOMPLETE',id,seen.size,e.message.slice(0,160),(await p.locator('body').innerText().catch(()=>'-')).slice(-148));failures++}
  }
 }finally{await b.close()}
-assert.equal(failures,0)
+assert.deepEqual(jumps,[]);assert.equal(failures,0)
