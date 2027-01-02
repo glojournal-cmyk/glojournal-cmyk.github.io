@@ -74,6 +74,110 @@ export function matches(day,card){
 }
 // The original snapshot (not today's policy) is the authority on re-open.
 // No change to the archive format, correction ledger, or Recovery writer.
+// Parallel prompts share the existing concept and family. Load text only on demand.
+const scienceReserve=[
+["sg-reserve-y8-physics-20270101-005","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-seeing","phys-y8-light-reflection-refraction-seeing-typed"],
+["sg-reserve-y8-physics-20270101-041","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-solar-eclipse","phys-y8-universe-stars-gravity-solar-eclipse-mc"],
+["sg-reserve-y8-physics-20270101-003","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-normal","phys-y8-light-reflection-refraction-normal-typed"],
+["sg-reserve-y8-physics-20270101-013","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-magnetic-materials","phys-y8-magnets-domains-magnetic-materials-typed"],
+["sg-reserve-y8-physics-20270101-011","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-field-definition","phys-y8-magnets-domains-field-definition-mc"],
+["sg-reserve-y8-physics-20270101-039","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-lunar-eclipse","phys-y8-universe-stars-gravity-lunar-eclipse-mc"],
+["sg-reserve-y8-physics-20270101-038","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-light-year","phys-y8-universe-stars-gravity-light-year-typed"],
+["sg-reserve-y8-physics-20270101-023","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-useful-wasted","phys-y8-power-efficiency-useful-wasted-mc"],
+["sg-reserve-y8-physics-20270101-045","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-sun-milky-way","phys-y8-universe-stars-gravity-sun-milky-way-typed"],
+["sg-reserve-y8-physics-20270101-030","physics","phys-y8-pressure-density-fluids","phys-y8-pressure-density-fluids-concept-pressure-unit","phys-y8-pressure-density-fluids-pressure-unit-typed"],
+["sg-reserve-y8-physics-20270101-042","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-space-hierarchy","phys-y8-universe-stars-gravity-space-hierarchy-typed"],
+["sg-reserve-y8-physics-20270101-047","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-power-v-efficiency","phys-y8-power-efficiency-power-v-efficiency-mc"],
+["sg-reserve-y8-physics-20270101-001","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-angles-from-normal","phys-y8-light-reflection-refraction-angles-from-normal-mc"],
+["sg-reserve-y8-physics-20270101-012","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-field-strength","phys-y8-magnets-domains-field-strength-typed"],
+["sg-reserve-y8-physics-20270101-007","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-towards-normal","phys-y8-light-reflection-refraction-towards-normal-mc"],
+["sg-reserve-y8-physics-20270101-009","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-demagnetise","phys-y8-magnets-domains-demagnetise-mc"],
+["sg-reserve-y8-physics-20270101-004","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-refraction-cause","phys-y8-light-reflection-refraction-refraction-cause-mc"],
+["sg-reserve-y8-physics-20270101-031","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-fair-test-wire","phys-y8-resistance-series-parallel-fair-test-wire-mc"],
+["sg-reserve-y8-physics-20270101-037","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-wire-thickness","phys-y8-resistance-series-parallel-wire-thickness-mc"],
+["sg-reserve-y8-physics-20270101-019","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-efficiency-calc","phys-y8-power-efficiency-efficiency-calc-mc"],
+["sg-reserve-y8-physics-20270101-021","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-power-definition","phys-y8-power-efficiency-power-definition-typed"],
+["sg-reserve-y8-physics-20270101-035","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-series-resistance","phys-y8-resistance-series-parallel-series-resistance-typed"],
+["sg-reserve-y8-physics-20270101-049","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-pole-rule","phys-y8-magnets-domains-pole-rule-apply"],
+["sg-reserve-y8-physics-20270101-044","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-star-formation","phys-y8-universe-stars-gravity-star-formation-mc"],
+["sg-reserve-y8-physics-20270101-017","physics","phys-y8-moments-levers","phys-y8-moments-levers-concept-perpendicular-distance","phys-y8-moments-levers-perpendicular-distance-mc"],
+["sg-reserve-y8-physics-20270101-033","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-parallel-resistance","phys-y8-resistance-series-parallel-parallel-resistance-mc"],
+["sg-reserve-y8-physics-20270101-028","physics","phys-y8-pressure-density-fluids","phys-y8-pressure-density-fluids-concept-particle-density","phys-y8-pressure-density-fluids-particle-density-mc"],
+["sg-reserve-y8-physics-20270101-026","physics","phys-y8-pressure-density-fluids","phys-y8-pressure-density-fluids-concept-float-density","phys-y8-pressure-density-fluids-float-density-mc"],
+["sg-reserve-y8-physics-20270101-015","physics","phys-y8-moments-levers","phys-y8-moments-levers-concept-lever-tradeoff","phys-y8-moments-levers-lever-tradeoff-mc"],
+["sg-reserve-y8-physics-20270101-024","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-watt","phys-y8-power-efficiency-watt-mc"],
+["sg-reserve-y8-physics-20270101-022","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-sankey","phys-y8-power-efficiency-sankey-mc"],
+["sg-reserve-y8-physics-20270101-043","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-star-endings","phys-y8-universe-stars-gravity-star-endings-mc"],
+["sg-reserve-y8-physics-20270101-002","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-away-normal","phys-y8-light-reflection-refraction-away-normal-mc"],
+["sg-reserve-y8-physics-20270101-008","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-compass-mapping","phys-y8-magnets-domains-compass-mapping-mc"],
+["sg-reserve-y8-physics-20270101-032","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-material-temperature","phys-y8-resistance-series-parallel-material-temperature-mc"],
+["sg-reserve-y8-physics-20270101-016","physics","phys-y8-moments-levers","phys-y8-moments-levers-concept-long-handle","phys-y8-moments-levers-long-handle-mc"],
+["sg-reserve-y8-physics-20270101-029","physics","phys-y8-pressure-density-fluids","phys-y8-pressure-density-fluids-concept-pressure-definition","phys-y8-pressure-density-fluids-pressure-definition-mc"],
+["sg-reserve-y8-physics-20270101-048","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-field-direction","phys-y8-magnets-domains-field-direction-apply"],
+["sg-reserve-y8-physics-20270101-006","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-straight-lines","phys-y8-light-reflection-refraction-straight-lines-typed"],
+["sg-reserve-y8-physics-20270101-034","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-resistance-definition","phys-y8-resistance-series-parallel-resistance-definition-mc"],
+["sg-reserve-y8-physics-20270101-040","physics","phys-y8-universe-stars-gravity","phys-y8-universe-stars-gravity-concept-mass-weight","phys-y8-universe-stars-gravity-mass-weight-mc"],
+["sg-reserve-y8-physics-20270101-010","physics","phys-y8-magnets-domains","phys-y8-magnets-domains-concept-domains","phys-y8-magnets-domains-domains-mc"],
+["sg-reserve-y8-physics-20270101-027","physics","phys-y8-pressure-density-fluids","phys-y8-pressure-density-fluids-concept-liquid-depth","phys-y8-pressure-density-fluids-liquid-depth-mc"],
+["sg-reserve-y8-physics-20270101-025","physics","phys-y8-pressure-density-fluids","phys-y8-pressure-density-fluids-concept-area-effect","phys-y8-pressure-density-fluids-area-effect-mc"],
+["sg-reserve-y8-physics-20270101-046","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-power-equation","phys-y8-power-efficiency-power-equation-mc"],
+["sg-reserve-y8-physics-20270101-018","physics","phys-y8-moments-levers","phys-y8-moments-levers-concept-principle-moments","phys-y8-moments-levers-principle-moments-mc"],
+["sg-reserve-y8-physics-20270101-014","physics","phys-y8-moments-levers","phys-y8-moments-levers-concept-direction","phys-y8-moments-levers-direction-typed"],
+["sg-reserve-y8-physics-20270101-050","physics","phys-y8-light-reflection-refraction","phys-y8-light-reflection-refraction-concept-law-reflection","phys-y8-light-reflection-refraction-law-reflection-typed"],
+["sg-reserve-y8-physics-20270101-036","physics","phys-y8-resistance-series-parallel","phys-y8-resistance-series-parallel-concept-wire-length","phys-y8-resistance-series-parallel-wire-length-mc"],
+["sg-reserve-y8-physics-20270101-020","physics","phys-y8-power-efficiency","phys-y8-power-efficiency-concept-efficiency-definition","phys-y8-power-efficiency-efficiency-definition-mc"],
+["sg-reserve-y8-chemistry-20270101-047","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-neutrons-from-mass-number","chem-y8-formulae-valency-neutrons-from-mass-number-typed"],
+["sg-reserve-y8-chemistry-20270101-045","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-symbol-case","chem-y8-formulae-valency-symbol-case-apply"],
+["sg-reserve-y8-chemistry-20270101-008","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-neutron-mass-charge","chem-y8-formulae-valency-neutron-mass-charge-mc"],
+["sg-reserve-y8-chemistry-20270101-023","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-metal-properties","chem-y8-metals-reactions-metal-properties-typed"],
+["sg-reserve-y8-chemistry-20270101-005","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-diatomic-oxygen","chem-y8-formulae-valency-diatomic-oxygen-typed"],
+["sg-reserve-y8-chemistry-20270101-049","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-finite-resources","chem-y8-earth-rocks-resources-finite-resources-mc"],
+["sg-reserve-y8-chemistry-20270101-029","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-earth-layers","chem-y8-earth-rocks-resources-earth-layers-typed"],
+["sg-reserve-y8-chemistry-20270101-050","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-temperature-evidence","chem-y8-energy-changes-temperature-evidence-mc"],
+["sg-reserve-y8-chemistry-20270101-001","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-hazard-flammable","chem-y8-formulae-valency-hazard-flammable-mc"],
+["sg-reserve-y8-chemistry-20270101-048","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-compare-rate","chem-y8-metals-reactions-compare-rate-mc"],
+["sg-reserve-y8-chemistry-20270101-027","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-synthesis","chem-y8-earth-rocks-resources-challenge"],
+["sg-reserve-y8-chemistry-20270101-025","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-nonmetal-properties","chem-y8-metals-reactions-nonmetal-properties-mc"],
+["sg-reserve-y8-chemistry-20270101-002","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-table-order","chem-y8-formulae-valency-table-order-mc"],
+["sg-reserve-y8-chemistry-20270101-042","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-synthesis","chem-y8-energy-changes-synthesis-match"],
+["sg-reserve-y8-chemistry-20270101-004","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-mendeleev","chem-y8-formulae-valency-mendeleev-mc"],
+["sg-reserve-y8-chemistry-20270101-020","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-compare-rate","chem-y8-metals-reactions-compare-rate-mc"],
+["sg-reserve-y8-chemistry-20270101-022","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-metal-oxygen","chem-y8-metals-reactions-metal-oxygen-typed"],
+["sg-reserve-y8-chemistry-20270101-010","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-neutrons-from-mass-number","chem-y8-formulae-valency-neutrons-from-mass-number-typed"],
+["sg-reserve-y8-chemistry-20270101-038","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-profile-endo","chem-y8-energy-changes-profile-endo-mc"],
+["sg-reserve-y8-chemistry-20270101-040","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-temperature-evidence","chem-y8-energy-changes-temperature-evidence-mc"],
+["sg-reserve-y8-chemistry-20270101-014","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-element-compound","chem-y8-formulae-valency-element-compound-typed"],
+["sg-reserve-y8-chemistry-20270101-012","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-electronic-structure","chem-y8-formulae-valency-electronic-structure-typed"],
+["sg-reserve-y8-chemistry-20270101-030","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-finite-resources","chem-y8-earth-rocks-resources-finite-resources-mc"],
+["sg-reserve-y8-chemistry-20270101-034","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-sedimentary","chem-y8-earth-rocks-resources-sedimentary-mc"],
+["sg-reserve-y8-chemistry-20270101-016","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-formula-ratio","chem-y8-formulae-valency-formula-ratio-mc"],
+["sg-reserve-y8-chemistry-20270101-044","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-synthesis","chem-y8-metals-reactions-challenge"],
+["sg-reserve-y8-chemistry-20270101-036","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-breaking-bonds","chem-y8-energy-changes-breaking-bonds-mc"],
+["sg-reserve-y8-chemistry-20270101-032","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-recycling-evaluation","chem-y8-earth-rocks-resources-recycling-evaluation-mc"],
+["sg-reserve-y8-chemistry-20270101-018","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-subscripts","chem-y8-formulae-valency-subscripts-typed"],
+["sg-reserve-y8-chemistry-20270101-007","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-subatomic-location","chem-y8-formulae-valency-subatomic-location-mc"],
+["sg-reserve-y8-chemistry-20270101-026","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-observations","chem-y8-metals-reactions-observations-mc"],
+["sg-reserve-y8-chemistry-20270101-033","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-rock-cycle","chem-y8-earth-rocks-resources-rock-cycle-mc"],
+["sg-reserve-y8-chemistry-20270101-019","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-valency","chem-y8-formulae-valency-valency-typed"],
+["sg-reserve-y8-chemistry-20270101-011","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-isotopes","chem-y8-formulae-valency-isotopes-mc"],
+["sg-reserve-y8-chemistry-20270101-041","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-metal-position","chem-y8-formulae-valency-metal-position-mc"],
+["sg-reserve-y8-chemistry-20270101-003","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-group-outer-electrons","chem-y8-formulae-valency-group-outer-electrons-typed"],
+["sg-reserve-y8-chemistry-20270101-009","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-neutral-atom","chem-y8-formulae-valency-neutral-atom-mc"],
+["sg-reserve-y8-chemistry-20270101-031","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-metamorphic","chem-y8-earth-rocks-resources-metamorphic-mc"],
+["sg-reserve-y8-chemistry-20270101-043","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-synthesis","chem-y8-formulae-valency-challenge"],
+["sg-reserve-y8-chemistry-20270101-006","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-atom-model-development","chem-y8-formulae-valency-atom-model-development-mc"],
+["sg-reserve-y8-chemistry-20270101-017","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-groups-periods","chem-y8-formulae-valency-groups-periods-typed"],
+["sg-reserve-y8-chemistry-20270101-021","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-controlled-metal-test","chem-y8-metals-reactions-controlled-metal-test-mc"],
+["sg-reserve-y8-chemistry-20270101-024","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-metal-water","chem-y8-metals-reactions-metal-water-mc"],
+["sg-reserve-y8-chemistry-20270101-039","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-profile-exo","chem-y8-energy-changes-profile-exo-mc"],
+["sg-reserve-y8-chemistry-20270101-013","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-atom-size","chem-y8-formulae-valency-atom-size-mc"],
+["sg-reserve-y8-chemistry-20270101-035","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-bond-calculation","chem-y8-energy-changes-bond-calculation-mc"],
+["sg-reserve-y8-chemistry-20270101-037","chemistry","chem-y8-energy-changes","chem-y8-energy-changes-concept-making-bonds","chem-y8-energy-changes-making-bonds-mc"],
+["sg-reserve-y8-chemistry-20270101-015","chemistry","chem-y8-formulae-valency","chem-y8-formulae-valency-concept-formula-meaning","chem-y8-formulae-valency-formula-meaning-typed"],
+["sg-reserve-y8-chemistry-20270101-046","chemistry","chem-y8-metals-reactions","chem-y8-metals-reactions-concept-metal-acid","chem-y8-metals-reactions-metal-acid-apply"],
+["sg-reserve-y8-chemistry-20270101-028","chemistry","chem-y8-earth-rocks-resources","chem-y8-earth-rocks-resources-concept-co2-climate","chem-y8-earth-rocks-resources-co2-climate-mc"]
+]
+const reserveTasks=new Set(['y8-mastery-a','y8-mastery-b','y8-standard-a'])
 const catalog=new Map(),expanded=new WeakMap()
 function additions(subject,year,mastery){
  const key=subject+year+(mastery?'M':'')
@@ -98,6 +202,10 @@ function additions(subject,year,mastery){
  }
  for(const [id,s,y,topicId,conceptId,partName] of guided)if(s===subject&&y===year&&!rows.has(id)){
   rows.set(id,{topicId,registered:true,guided:partName,conceptId,sessionFamily:conceptId,ids:[id]})
+ }
+ if(year===8)for(const [id,s,topicId,c,source] of scienceReserve){
+  if(s!==subject||holds[id]||holds[source]||rows.has(id))continue
+  rows.set(id,{topicId,registered:true,recognition:true,reserve:true,guided:'y8-reserve-20270102.js',conceptId:c,sessionFamily:c,ids:[id]})
  }
  catalog.set(key,rows)
  return rows
@@ -126,7 +234,7 @@ export function fresh(state,day,res,mathRows,assigned=Object.hasOwn(state.dailyL
 const family=g=>g.sessionFamily||g.conceptId
 const pickOrder=(a,b)=>a.priority-b.priority||a.res-b.res||a.familyUses-b.familyUses||
  a.count-b.count||cmp(a.last,b.last)||a.tie-b.tie||cmp(a.id,b.id)
-export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,learning={},readyForStretch=false}){
+export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,learning={},reservedTopics,readyForStretch=false}){
  if(!base?.length||!entry?.concepts?.length)return base
  const budget=new Set(base.map(z=>z.topicId)).size, distinct=new Map(),used=new Map(),topicUses=new Map(),topics=new Map()
  const blocked=new Set()
@@ -135,6 +243,8 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,lear
  }
  const rows=[]
  for(const g of entry.concepts){
+  if(g.reserve&&(reservedTopics?.has(g.topicId)||!reserveTasks.has(task)||learning[g.topicId]!==true||
+      ids.has(g.ids[0])||blocked.has(family(g))||concepts.has(family(g))||concepts.has(g.conceptId)))continue
   if(g.registered){
    const taught=learning[scopeById[g.ids[0]]||g.topicId]
    if(taught===false||entry.year===9&&taught!==true)continue
@@ -231,4 +341,19 @@ export function rotate({entry,mode,task,day,summary,state,base,ids,concepts,lear
   return result
  }
  return picked.map(({id,g,f})=>({questionId:id,conceptId:g.conceptId,family:f,subject:entry.subject,year:entry.year,topicId:g.topicId,slotId:id,presentation:1,repeated:false}))
+}
+
+// Last resort for a fresh unfilled card. Never reinterpret an existing pin.
+// Remove entire reserved families before using the existing slot builder:
+// that builder may otherwise soften exclusions when the pool is empty.
+export function scienceReservePool(entry,task,learning,locks){
+ if(!entry||entry.year!==8||!reserveTasks.has(task)||!learning)return null
+ const topics=new Set(scienceReserve.filter(row=>row[1]===entry.subject).map(row=>row[2]))
+ if(!topics.size)return null
+ const blocked=new Set(locks?.concepts)
+ for(const g of entry.concepts)if(g.ids.some(id=>locks?.ids?.has(id)||locks?.ids?.has(g.originalById?.[id]))||blocked.has(g.conceptId))blocked.add(family(g))
+ const concepts=entry.concepts.filter(g=>topics.has(g.topicId)&&learning[g.topicId]===true&&
+  !locks?.topics?.has(g.topicId)&&!blocked.has(family(g))&&!blocked.has(g.conceptId)&&
+  g.ids.every(id=>!holds[id]&&!automaticListeningHold(id)))
+ return {...entry,concepts}
 }

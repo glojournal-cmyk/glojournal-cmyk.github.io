@@ -1,7 +1,7 @@
 name: Isolated capacity and delayed startup
 on:
   push:
-    branches: [qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
+    branches: [qa/y8-supply-3134abb-20270102, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          if [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
+          if [ "$GITHUB_REF_NAME" = qa/y8-supply-3134abb-20270102 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
@@ -42,7 +42,7 @@ jobs:
           node qa/p0-release/star.mjs || status=1
           exit $status
   vocabulary:
-    if: github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
+    if: github.ref_name == 'qa/y8-supply-3134abb-20270102' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -100,3 +100,12 @@ jobs:
         run: |
           export QA_DAY=2027-01-08 QA_EXPECT_SUBJECT=physics ONLY=year9-light QA_EDITOR_REFLOW=1
           node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
+
+      - name: Validate Y8 science variants and original pinned answers with synthetic tasks
+        if: github.ref_name == 'qa/y8-supply-3134abb-20270102'
+        run: |
+          export SITE="$PWD/staging/public"
+          node qa/reserve-y8-science/audit.mjs
+          node qa/reserve-y8-science/shortfall.mjs
+          node qa/reserve-y8-science/routes.mjs ${{ matrix.browser }}
+          node qa/reserve-y8-science/ui.mjs ${{ matrix.browser }}
