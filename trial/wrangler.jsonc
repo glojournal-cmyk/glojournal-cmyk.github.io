@@ -1,0 +1,8 @@
+{
+ "name":"garden-try-5420b5a-672e",
+ "main":"worker.mjs",
+ "workers_dev":true,
+ "preview_urls":false,
+ "compatibility_date":"2026-10-20",
+ "assets":{"directory":"./public","binding":"ASSETS","html_handling":"auto-trailing-slash","not_found_handling":"none","run_worker_first":["/__garden/*","/api/*","/content/notes/french/French_Future_Tense_Image_Notes.pdf"]}
+}

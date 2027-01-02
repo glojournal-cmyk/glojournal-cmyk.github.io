@@ -1,7 +1,7 @@
-name: Garden Study independent worker
+name: Garden Study isolated Windows trial
 on:
   push:
-    branches: ['qa/independent-study-cc83b38-cf']
+    branches: ['qa/windows-trial-5420b5a-672e']
 permissions:
   contents: read
 jobs:
@@ -11,12 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 575016a3b65d1a4f98485c4548da27749f624a64
+          ref: 5420b5a75e5d3b2b8d795724f53b672eb29a5703
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
           path: staging
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: trial-source
+          sparse-checkout: trial
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -26,19 +32,24 @@ jobs:
           node-version: '24'
       - run: |
           set -eu
-          test "$(git rev-parse HEAD)" = "575016a3b65d1a4f98485c4548da27749f624a64"
+          test "$(git rev-parse HEAD)" = "5420b5a75e5d3b2b8d795724f53b672eb29a5703"
           test "$(git -C staging rev-parse HEAD)" = "9338f3e95a971955d57f73e97f888b95ff0624b9"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-          GITHUB_SHA=575016a3b65d1a4f98485c4548da27749f624a64 python3 qa/p0-release/stage.py --continuity
-          echo "38356ae7ff8833420a604c445be088cf3e69394d32c031e499ee7a1b4dec1fcd  staging/public/core-manifest.json" | sha256sum --check
+          GITHUB_SHA=5420b5a75e5d3b2b8d795724f53b672eb29a5703 python3 qa/p0-release/stage.py --continuity
+          echo "aa616897c03181bcc9ee3d9dbb72fb52490ca253bd81bc5bb5a03e450bab9828  staging/public/core-manifest.json" | sha256sum --check
           (cd staging/public && node ../../qa/continuity/recovery-proof.mjs)
+          python3 trial-source/trial/prepare.py
+          echo 'cc59ed1482ce3c76ef1c629a01b4661be2602344bb2e60ca3bdecade376109cb  staging/public/core-manifest.json' | sha256sum --check
+          cp trial-source/trial/worker.mjs staging/worker.mjs
+          cp trial-source/trial/wrangler.jsonc staging/trial.jsonc
           cd staging
           git diff --exit-code -- cf-worker.mjs wrangler.jsonc
           test "$(node -p "require('./public/source.json').issuancePaused")" = "false"
-          node --check cf-worker.mjs
+          node --check worker.mjs
+          node -e 'const c=JSON.parse(require("fs").readFileSync("trial.jsonc")); if(c.name!=="garden-try-5420b5a-672e"||c.main!=="worker.mjs"||c.durable_objects||c.routes||c.route||c.migrations) process.exit(1)'
           node --input-type=module --check < public/assets/first-answer-store-v2.js
           npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4
-      - name: Publish independent Garden Study only
+      - name: Publish trial only, with no transfer service
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -47,16 +58,16 @@ jobs:
           cd staging
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          "$RUNNER_TEMP/cf/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
+          "$RUNNER_TEMP/cf/node_modules/.bin/wrangler" deploy --config trial.jsonc --name garden-try-5420b5a-672e
       - name: Verify public HTML and startup code against build
         run: |
           set -eu
           cd staging
-          for path in /source.json /assets/session._kind-WQJEPsST.js /session/french-writing/ /core-manifest.json /assets/practice-drafts-20261004.js /assets/quiz-session-y8fix-20260920.js /assets/daily-task-presentation-20261004.js /assets/gloria-practice-loading-guard-20261025.js /assets/index-BLVOhKhN.js /assets/daily-v3-vocab-recovery-ledger-20261206.js /assets/daily-v3-recovery-evidence-candidate.js / /study/french/practise/ /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
+          for path in /source.json /assets/garden-ux.css /assets/garden-ux.js /assets/study-start-1.js /assets/session._kind-WQJEPsST.js /session/french-writing/ /core-manifest.json /assets/practice-drafts-20261004.js /assets/quiz-session-y8fix-20260920.js /assets/daily-task-presentation-20261004.js /assets/gloria-practice-loading-guard-20261025.js /assets/index-BLVOhKhN.js /assets/daily-v3-vocab-recovery-ledger-20261206.js /assets/daily-v3-recovery-evidence-candidate.js / /study/french/practise/ /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
             file="public${path%%\?*}"
             if [[ "$file" == */ ]]; then file="${file}index.html"; fi
             for attempt in {1..12}; do
-              if curl --max-time 15 -fsS "https://garden-study-cc83b38-6b20.glo-journal.workers.dev$path" -o "$RUNNER_TEMP/check" && cmp -s "$file" "$RUNNER_TEMP/check"; then break; fi
+              if curl --max-time 15 -fsS "https://garden-try-5420b5a-672e.glo-journal.workers.dev$path" -o "$RUNNER_TEMP/check" && cmp -s "$file" "$RUNNER_TEMP/check"; then break; fi
               sleep 5
             done
             cmp "$file" "$RUNNER_TEMP/check"
