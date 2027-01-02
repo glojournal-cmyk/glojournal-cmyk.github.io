@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5420b5a75e5d3b2b8d795724f53b672eb29a5703
+          ref: 7c72e418df18dbadfb492e06ad111963b3bdacf1
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -32,14 +32,14 @@ jobs:
           node-version: '24'
       - run: |
           set -eu
-          test "$(git rev-parse HEAD)" = "5420b5a75e5d3b2b8d795724f53b672eb29a5703"
+          test "$(git rev-parse HEAD)" = "7c72e418df18dbadfb492e06ad111963b3bdacf1"
           test "$(git -C staging rev-parse HEAD)" = "9338f3e95a971955d57f73e97f888b95ff0624b9"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-          GITHUB_SHA=5420b5a75e5d3b2b8d795724f53b672eb29a5703 python3 qa/p0-release/stage.py --continuity
-          echo "aa616897c03181bcc9ee3d9dbb72fb52490ca253bd81bc5bb5a03e450bab9828  staging/public/core-manifest.json" | sha256sum --check
+          GITHUB_SHA=7c72e418df18dbadfb492e06ad111963b3bdacf1 python3 qa/p0-release/stage.py --continuity
+          echo "2a31334736ab32acc4293f36018016055e898c2a0028bcbc58f853c24fb2526b  staging/public/core-manifest.json" | sha256sum --check
           (cd staging/public && node ../../qa/continuity/recovery-proof.mjs)
           python3 trial-source/trial/prepare.py
-          echo 'cc59ed1482ce3c76ef1c629a01b4661be2602344bb2e60ca3bdecade376109cb  staging/public/core-manifest.json' | sha256sum --check
+          echo 'e829a6d69e3e710e4c203d9a666224d061a665d94ff34cb5549bca138c4284b2  staging/public/core-manifest.json' | sha256sum --check
           cp trial-source/trial/worker.mjs staging/worker.mjs
           cp trial-source/trial/wrangler.jsonc staging/trial.jsonc
           cd staging

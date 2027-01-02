@@ -2,7 +2,7 @@ from pathlib import Path
 import json,hashlib,re
 p=Path("staging/public")
 source=json.loads((p/'source.json').read_text())
-assert source['source']=='5420b5a75e5d3b2b8d795724f53b672eb29a5703' and not source['issuancePaused']
+assert source['source']=='7c72e418df18dbadfb492e06ad111963b3bdacf1' and not source['issuancePaused']
 m=json.loads((p/'core-manifest.json').read_text())
 assert len(m['files'])==1935
 def put(key,data):
