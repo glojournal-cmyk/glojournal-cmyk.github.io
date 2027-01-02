@@ -25,10 +25,28 @@ export function openEvidence(){
  })
  connection.opening=p;p.catch(()=>{if(connection.opening===p)connection.opening=null});return p
 }
+// Only replace a dead connection if transaction() itself refused to start.
+// Never reissue a request after an abort, lost acknowledgement or an uncertain commit.
+export async function startEvidence(stores,mode,options,setup){
+ const handle=openEvidence()
+ let db=await handle,tx
+ const begin=()=>options?db.transaction(stores,mode,options):db.transaction(stores,mode)
+ try{tx=begin()}catch(error){
+   if(error?.name!=='InvalidStateError'||!current())throw error
+   const signal=lifecycle.signal,gen=admitted(),era=raw(epoch)
+   if(signal.aborted)throw error
+   if(connection.opening===handle)connection.opening=null
+   try{db.close()}catch{}
+   globalThis.__sgPulse?.('evidenceClosed')
+   db=await openEvidence()
+   check(!signal.aborted&&gen===admitted()&&era===raw(epoch),'retired')
+   tx=begin()
+ }
+ return new Promise((ok,no)=>setup(tx,ok,no,db))
+}
 async function transaction(mode,fn){
- const db=await openEvidence()
- return new Promise((ok,no)=>{
-  const tx=db.transaction([control,first],mode),c=tx.objectStore(control),f=tx.objectStore(first)
+ return startEvidence([control,first],mode,null,(tx,ok,no)=>{
+  const c=tx.objectStore(control),f=tx.objectStore(first)
   let result,err
   const stop=e=>{err=e;try{tx.abort()}catch{}}
   const timer=setTimeout(()=>{const e=Error('unknown commit');stop(e);no(e)},1800)
@@ -193,10 +211,9 @@ export function addActivity(id,entry){
  return raw(k)===after
 }
 export async function combined(prefixes=null,onlyFirst=false){
- await ensure();const generation=admitted(),db=await openEvidence()
+ await ensure();const generation=admitted()
  const matches=id=>!prefixes||prefixes.some(p=>id.startsWith(p))
- const rows=await new Promise((ok,no)=>{
-  const tx=db.transaction(onlyFirst?[control,first]:[control,first,'activity'],'readonly')
+ const rows=await startEvidence(onlyFirst?[control,first]:[control,first,'activity'],'readonly',null,(tx,ok,no)=>{
   const timer=setTimeout(()=>{try{tx.abort()}catch{}},3500)
   const queries=[]
   for(const name of (onlyFirst?[first]:[first,'activity'])){

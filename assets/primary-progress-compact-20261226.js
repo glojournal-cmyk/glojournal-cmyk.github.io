@@ -12,7 +12,7 @@
     if(root.__luxPrimaryProgressCodec||!root.document||!root.addEventListener||!root.performance)return noop;
     try{
      const key='garden-health-v1',clock=()=>Math.round(root.performance.now()),n=root.performance.getEntriesByType?.('navigation')?.[0];
-     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait checkedReadback cursorReadback cursorStart cursorOK cursorBlocked'.split(' ');
+     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait checkedReadback cursorReadback cursorStart cursorOK cursorBlocked evidenceClosed'.split(' ');
      const seq=[],id=(Math.random()*0xffffffff>>>0),source=root.document.querySelector?.('meta[name="garden-build"]')?.content;
      const info={schema:1,id,at:Date.now(),src:/^[a-f0-9]{40}$/.test(source)?source:'unlabelled',runtime:'a168202701010001',
        nav:['navigate','back_forward','reload'].includes(n?.type)?n.type:'other',discarded:root.document.wasDiscarded===true,
@@ -40,6 +40,13 @@
        }catch{}
      };
      trace.read=()=>({current:info,previous,names,disabled});
+     // A short local-only failure label: lifecycle and numeric stages only.
+     trace.code=(prior=false)=>{
+       const d=prior?previous:info
+       if(!Array.isArray(d?.seq))return '–'
+       const tail=d.seq.filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isInteger)).slice(-4)
+       return (d.standalone?'P':'B')+(d.nav==='reload'?'R':'N')+' '+tail.map(([,k,err])=>k+(err>=0?'e'+err:'')).join('.')
+     }
      root.__sgPulse=trace;
      root.addEventListener('pagehide',e=>trace(e.persisted?'cached':'hide'));
      root.addEventListener('pageshow',e=>{if(e.persisted)trace('restore')});
@@ -666,9 +673,8 @@ function requireEqual(ok){if(!ok)throw Error('Reward reconciliation required; no
 async function ledger(id,proposal,fromVerifiedMarker=false){
  const api=await import('/assets/first-answer-store-v2.js')
  await api.ensure()
- const gen=api.admitted(),db=await api.openEvidence()
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction('control',proposal?'readwrite':'readonly',{durability:'strict'})
+ const gen=api.admitted()
+ return api.startEvidence('control',proposal?'readwrite':'readonly',{durability:'strict'},(tx,resolve,reject,db)=>{
   const c=tx.objectStore('control'),a=c.get('activation'),m=c.get('maintenance'),prior=c.get('award:'+id),head=c.get(headKey)
   let failure,output,watch,settled=false
   const finish=error=>{
@@ -796,9 +802,9 @@ async function settlePublisher(head){
 }
 async function verifyFinishBatch(ids,base){
  const api=await import('/assets/first-answer-store-v2.js')
- const gen=api.admitted(),db=await api.openEvidence()
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction('control','readonly'),c=tx.objectStore('control')
+ const gen=api.admitted()
+ return api.startEvidence('control','readonly',null,(tx,resolve,reject,db)=>{
+  const c=tx.objectStore('control')
   const a=c.get('activation'),m=c.get('maintenance'),h=c.get(headKey)
   const proofs=ids.map(id=>c.get('award:attempt:'+id))
   const timer=setTimeout(()=>{reject(Error('Finish proof unavailable'));try{tx.abort()}catch{}},3500)
@@ -965,9 +971,9 @@ async function publishAward(id,identity,store,compute){
   async function appliedAttempts(rows){
    const api=await import('/assets/first-answer-store-v2.js')
    await api.ensure()
-   const gen=api.admitted(),db=await api.openEvidence()
-   return new Promise((yes,no)=>{
-    const tx=db.transaction('control','readonly'),c=tx.objectStore('control')
+   const gen=api.admitted()
+   return api.startEvidence('control','readonly',null,(tx,yes,no,db)=>{
+    const c=tx.objectStore('control')
     const head=c.get(headKey),proofs=rows.map(r=>c.get('award:attempt:'+r.attemptId))
     const timer=setTimeout(()=>{no(Error('Award read timeout'));try{tx.abort()}catch{}},3500)
     tx.onabort=()=>{clearTimeout(timer);no(tx.error||Error('Award check aborted'))}
@@ -991,9 +997,9 @@ async function publishAward(id,identity,store,compute){
    if(!rows.length)return true
    const api=await import('/assets/first-answer-store-v2.js')
    await api.ensure()
-   const db=await api.openEvidence(),gen=api.admitted()
-   return new Promise((resolve,reject)=>{
-    const tx=db.transaction('control','readonly'),c=tx.objectStore('control')
+   const gen=api.admitted()
+   return api.startEvidence('control','readonly',null,(tx,resolve,reject,db)=>{
+    const c=tx.objectStore('control')
     const head=c.get(headKey),proofs=rows.map(r=>c.get('award:attempt:'+r.attemptId))
     const timer=setTimeout(()=>{reject(Error('Award evidence unavailable'));try{tx.abort()}catch{}},3500)
     tx.onabort=()=>{clearTimeout(timer);reject(tx.error||Error('Award proof unavailable'))}
@@ -1192,6 +1198,9 @@ async function publishAward(id,identity,store,compute){
       const box=root.document.createElement("div");box.id="lux-history-retry";box.setAttribute("role","alert");
       box.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#fff8e8;color:#17283b;padding:2rem;overflow:auto";
       const text=root.document.createElement("p");text.textContent="Saved answer history is temporarily unavailable. No progress has been deleted. Retry without clearing storage.";
+      const tag=root.document.createElement("strong");
+      tag.textContent="History check "+(typeof startupLabel==='function'?startupLabel(e):'–')+" · "+(pulse.code?.(true)||'–');
+      box.append(tag);
       const retry=root.document.createElement("button");retry.textContent="Retry loading saved progress";retry.onclick=()=>{const u=new URL(root.location.href);u.searchParams.set("luxRelease",release);u.searchParams.set("luxRetry",Date.now());root.location.replace(u.href)};
       const backup=root.document.createElement("a");backup.href="/emergency-backup.html";backup.textContent="Emergency read-only backup";
       box.append(text,retry,root.document.createElement("p"),backup);root.document.documentElement.append(box);

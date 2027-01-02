@@ -53,6 +53,22 @@ if continuity:
   assert sha((p/f).read_bytes())==m['files'][f]
   data=Path(f).read_bytes()
   (p/f).write_bytes(data);m['files'][f]=sha(data)
+if continuity:
+ # Keep both independent-wrapper protections and its exact origin binding.
+ evidence='assets/first-answer-store-v2.js'
+ src=Path(evidence).read_text()
+ original=(p/evidence).read_bytes()
+ assert sha(original)==m['files'][evidence]=='de77a1ed4e5ab2bd1935fbc9f385ef6c767d5dadc75727ffc99e523212c0232d'
+ def wrapped(s):
+  for before,after in [
+   ('https://scholars-garden-study-6b20.vercel.app','https://garden-study-cc83b38-6b20.glo-journal.workers.dev'),
+   ("const e=Error('unknown commit');stop(e);no(e)","const e=Error('unknown commit');if(mode==='readonly')e.code='evidence-read-timeout';stop(e);no(e)"),
+   ("if(delay===400||e?.message!=='open timeout')throw e","if(delay===400||(e?.message!=='open timeout'&&!(initial&&e?.code==='evidence-read-timeout')))throw e")]:
+   assert s.count(before)==1
+   s=s.replace(before,after)
+  return s.encode()
+ data=wrapped(src)
+ (p/evidence).write_bytes(data);m['files'][evidence]=sha(data)
 if pause:
  # Preserve historical readers, checked positions, archive and the award
  # journal. Stop expanded issuance and new vocabulary ordering only.
@@ -135,7 +151,7 @@ if continuity:
   m['files'][f]=sha(data)
  ux='<link rel="stylesheet" href="/'+ui[1]+'?rev='+m['files'][ui[1]][:16]+'"><script defer src="/'+ui[0]+'?rev='+m['files'][ui[0]][:16]+'"></script>'
  for page in p.rglob('*.html'):
-  src=page.read_text()
+  src=page.read_text().replace('/assets/first-answer-store-v2.js?readretry=1"', '/assets/first-answer-store-v2.js?readretry=1&handle='+m['files'][evidence][:16]+'"')
   if '<head>' not in src:continue
   src=src.replace('href="'+alias+'"','href="'+canonical+'"')
   # Keep activation, repair and administrative utilities byte-identical.
