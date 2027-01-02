@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 40ffc88e6f28b99de77321e2a3133883720c491a
+          ref: 575016a3b65d1a4f98485c4548da27749f624a64
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -26,11 +26,11 @@ jobs:
           node-version: '24'
       - run: |
           set -eu
-          test "$(git rev-parse HEAD)" = "40ffc88e6f28b99de77321e2a3133883720c491a"
+          test "$(git rev-parse HEAD)" = "575016a3b65d1a4f98485c4548da27749f624a64"
           test "$(git -C staging rev-parse HEAD)" = "9338f3e95a971955d57f73e97f888b95ff0624b9"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-          GITHUB_SHA=40ffc88e6f28b99de77321e2a3133883720c491a python3 qa/p0-release/stage.py --continuity
-          echo "5b7907dcfd5a9a70e5803c37393bfcaba872a1bf11376cf1d05214049c0419fa  staging/public/core-manifest.json" | sha256sum --check
+          GITHUB_SHA=575016a3b65d1a4f98485c4548da27749f624a64 python3 qa/p0-release/stage.py --continuity
+          echo "38356ae7ff8833420a604c445be088cf3e69394d32c031e499ee7a1b4dec1fcd  staging/public/core-manifest.json" | sha256sum --check
           (cd staging/public && node ../../qa/continuity/recovery-proof.mjs)
           cd staging
           git diff --exit-code -- cf-worker.mjs wrangler.jsonc
