@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 575016a3b65d1a4f98485c4548da27749f624a64
+          ref: 3134abb3f82dbaa1d16b094d368dcd2fece9bb87
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -26,11 +26,11 @@ jobs:
           node-version: '24'
       - run: |
           set -eu
-          test "$(git rev-parse HEAD)" = "575016a3b65d1a4f98485c4548da27749f624a64"
+          test "$(git rev-parse HEAD)" = "3134abb3f82dbaa1d16b094d368dcd2fece9bb87"
           test "$(git -C staging rev-parse HEAD)" = "9338f3e95a971955d57f73e97f888b95ff0624b9"
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-          GITHUB_SHA=575016a3b65d1a4f98485c4548da27749f624a64 python3 qa/p0-release/stage.py --continuity
-          echo "38356ae7ff8833420a604c445be088cf3e69394d32c031e499ee7a1b4dec1fcd  staging/public/core-manifest.json" | sha256sum --check
+          GITHUB_SHA=3134abb3f82dbaa1d16b094d368dcd2fece9bb87 python3 qa/p0-release/stage.py --continuity
+          echo "a3c4e6a159bbe0ebf51eb66d9caf3ee0c04b8cda1bcba2d510b9f50fa984b504  staging/public/core-manifest.json" | sha256sum --check
           (cd staging/public && node ../../qa/continuity/recovery-proof.mjs)
           cd staging
           git diff --exit-code -- cf-worker.mjs wrangler.jsonc
@@ -52,7 +52,7 @@ jobs:
         run: |
           set -eu
           cd staging
-          for path in /source.json /assets/session._kind-WQJEPsST.js /session/french-writing/ /core-manifest.json /assets/practice-drafts-20261004.js /assets/quiz-session-y8fix-20260920.js /assets/daily-task-presentation-20261004.js /assets/gloria-practice-loading-guard-20261025.js /assets/index-BLVOhKhN.js /assets/daily-v3-vocab-recovery-ledger-20261206.js /assets/daily-v3-recovery-evidence-candidate.js / /study/french/practise/ /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
+          for path in /source.json /assets/daily-approved-slot-view-20261206.js /assets/garden-ux.css /assets/garden-ux.js /assets/home-rpg-live-20261019.js /assets/recovery-progress-20261012.js /assets/session-reflection-20261004.js /assets/study._subject.practise-y8fix-20260920.js /assets/session._kind-WQJEPsST.js /session/french-writing/ /core-manifest.json /assets/practice-drafts-20261004.js /assets/quiz-session-y8fix-20260920.js /assets/daily-task-presentation-20261004.js /assets/gloria-practice-loading-guard-20261025.js /assets/index-BLVOhKhN.js /assets/daily-v3-vocab-recovery-ledger-20261206.js /assets/daily-v3-recovery-evidence-candidate.js / /study/french/practise/ /study/latin/practise/ /study/biology/practise/ /assets/first-answer-store-v2.js?readretry=1 /assets/first-answer-store-v2.js '/assets/primary-progress-compact-20261226.js?runtime=a168202701010001&label=1'; do
             file="public${path%%\?*}"
             if [[ "$file" == */ ]]; then file="${file}index.html"; fi
             for attempt in {1..12}; do
