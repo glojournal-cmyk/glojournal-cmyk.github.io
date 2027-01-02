@@ -64,7 +64,7 @@ const prepareSubmission = async (page, q, given) => {
 };
 const journal = (page, subject) => page.evaluate(subject => {
   const s = window.__luxStore.getState();
-  const rows = (s.formalAttemptLog ?? []).filter(row => row.dailyTaskId === subject + '-vocab');
+  const rows = (s.formalAttemptLog ?? []).filter(row => (!window.stress||row.day===s.today)&&row.dailyTaskId === subject + '-vocab');
   const task = s.daily.find(row => row.id === subject + '-vocab');
   return {rows: rows.map(row => [row.attemptId, row.questionId, row.correct]),
     xp: s.xp, rev: s.publisherRev ?? 0, progress: task.progress, done: !!task.done, last: s.publisherLast};
@@ -91,7 +91,34 @@ const advance = async (page, id) => {
 };
 
 let failures=0
+const endurance=process.env.QA_ENDURANCE==='1'
+let previous=[],pageErrors=[],landings=0
+if(endurance){
+ await p.goto(base+'/__fixture')
+ await p.evaluate(()=>{
+  const rows=Array.from({length:5000},(_,i)=>({attemptId:'e'+i,questionId:'q'+(i%2237),day:'2026-11-30',at:'2026-11-30T12:00:00Z',dailyTaskId:'y8-standard-a',correct:i%4!==0,formal:true,subject:'biology',padding:'synthetic '.repeat(37)}))
+  const reviews=Object.fromEntries(Array.from({length:987},(_,i)=>['q'+i,{wrong:i<912,due:'2027-01-03'}]))
+  localStorage.setItem('lux-scholar-garden-v1',JSON.stringify({version:10,state:{today:'2027-01-05',year:9,xp:9239,frenchXp:9239,mp:147,formalAttemptLog:rows,topicStats:{},reviews,seenCorrect:{},daily:[],dailyLog:{}}}))
+ })
+ p.on('pageerror',e=>pageErrors.push(e.name+':'+e.message.slice(0,96)))
+ p.on('framenavigated',f=>{if(f===p.mainFrame())landings++})
+ await p.addInitScript(()=>{
+  window.stress={long:0,max:0,tx:0,abort:0,ms:0,blocked:0}
+  if(PerformanceObserver.supportedEntryTypes?.includes('longtask'))new PerformanceObserver(list=>{
+   for(const e of list.getEntries()){stress.long++;stress.max=Math.max(stress.max,e.duration);stress.blocked+=e.duration}
+  }).observe({type:'longtask'})
+  const tx=IDBDatabase.prototype.transaction
+  IDBDatabase.prototype.transaction=function(...args){
+   const t=tx.apply(this,args),at=performance.now();stress.tx++
+   t.addEventListener('complete',()=>stress.ms+=performance.now()-at)
+   t.addEventListener('abort',()=>stress.abort++)
+   return t
+  }
+ })
+}
 try{
+for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[date]){
+ if(endurance)await p.clock.setFixedTime(new Date(currentDate+'T12:00Z'))
  const home=async()=>{await p.goto(base,{waitUntil:'networkidle'});await p.waitForFunction(()=>window.__luxStore?.getState().daily?.length===11)}
  await home()
  const rows=await p.evaluate(()=>__luxStore.getState().daily.map(t=>[t.id,t.target,t.href]))
@@ -252,5 +279,25 @@ try{
  assert.deepEqual(await summary(),result)
  await p.screenshot({path:process.env.PROOF+'/'+engine+'/all-done.jpg'})
  console.log('ALL_COMPLETE_AFTER_RELOAD',engine,result)
- }}finally{await b.close()}
+ if(endurance){
+  const check=await p.evaluate(async()=>{
+   const s=__luxStore.getState(),a=s.formalAttemptLog
+   return {day:s.today,xp:s.xp,old:a.filter(r=>/^e[0-9]+$/.test(r.attemptId)).every((r,i)=>r.attemptId==='e'+i&&r.correct===(i%4!==0)&&r.questionId==='q'+i%2237),
+    newRows:a.filter(r=>!/^e[0-9]+$/.test(r.attemptId)).map(r=>[r.attemptId,r.questionId,r.correct,r.day]),unique:new Set(a.map(r=>r.attemptId)).size,
+    pending:!!localStorage.getItem('sg-v2-publishing'),primary:__luxPrimaryProgressCodec.nativeLength(),archived:__luxPrimaryProgressCodec.archiveInfo().archived,
+    usage:(await navigator.storage?.estimate?.())?.usage,heap:performance.memory?.usedJSHeapSize,stats:window.stress}
+  })
+  const {newRows,...other}=check
+  console.log('ENDURANCE',engine,JSON.stringify({...other,landings,pageErrors,submissions:newRows.length}))
+  assert.equal(check.day,currentDate);assert.equal(check.pending,false);assert.ok(check.old)
+  assert.equal(check.unique,result[2]);assert.equal(result[2],5000+newRows.length)
+  assert.equal(newRows.length,previous.length+177)
+  const byId=new Map(newRows.map(r=>[r[0],r]))
+  for(const row of previous)assert.deepEqual(byId.get(row[0]),row)
+  previous=newRows
+  assert.deepEqual(pageErrors,[])
+ }
+ }
+}
+}finally{await b.close()}
 assert.equal(failures,0)

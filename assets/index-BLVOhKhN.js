@@ -81,6 +81,7 @@ if(typeof window!=="undefined"){
  store.publishProgress=publishProgress;
  store.legacyFinalCredit=legacyFinalCredit;
  window.__luxStore=store;
+ window.dispatchEvent(new Event('lux:store-ready'));
  store.subscribe(()=>window.dispatchEvent(new Event("lux:ux-state")));
 }
 

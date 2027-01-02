@@ -146,6 +146,9 @@ if continuity:
   name=file.relative_to(p).as_posix()
   if name in m['files']:m['files'][name]=sha(data)
 if continuity:
+ boot='assessment-link.js'
+ assert sha((p/boot).read_bytes())==m['files'][boot]=='2a28f2fc020d7c9e656630c95576adb63ba4f89e78b4c50acf43e98e366cc9b2'
+ (p/boot).write_bytes(Path(boot).read_bytes());m['files'][boot]=sha(Path(boot).read_bytes())
  guard='assets/gloria-practice-loading-guard-20261025.js'
  assert sha((p/guard).read_bytes())==m['files'][guard]
  (p/guard).write_bytes(Path(guard).read_bytes());m['files'][guard]=sha((p/guard).read_bytes())
@@ -171,6 +174,7 @@ if continuity:
   if key in ('index.html','scholar-marking-v8/index.html') or key.startswith(('study/','assessment/','garden/','pet/','play/','scholar/','notes/','progress/','session/')):
    assert '</head>' in src, key
    src=src.replace('</head>',ux+'</head>',1)
+   src=re.sub(r'(src="/assessment-link[.]js[?][^"]+)"',lambda x:x[1]+'&ready='+m['files'][boot][:14]+'"',src)
   info='<meta name="garden-build" content="'+os.environ['GITHUB_SHA']+'">'
   src=src.replace('<head>','<head>'+info,1).replace('/'+guard+'?v=1"', '/'+guard+'?v=1&trace='+m['files'][guard][:14]+'"')
   page.write_bytes(src.encode())

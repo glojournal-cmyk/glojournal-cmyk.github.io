@@ -30,7 +30,26 @@ for(let cycle=0;cycle<+cycles;cycle++){
  const p=await c.newPage()
  await p.clock.setFixedTime(new Date('2027-01-05T12:00Z'))
  p.setDefaultTimeout(35000)
+ p.on('console',m=>{if(m.text().startsWith('PRIMARY_QUOTA'))console.log(m.text())})
  p.on('pageerror',e=>console.log('PAGE',e.message.slice(0,142)))
+ if(variant==='packed'){
+  await p.goto(base+'/__qa')
+  await p.addScriptTag({content:fs.readFileSync(path.join(root,'assets/primary-progress-compact-20261226.js'),'utf8')})
+  const seed=await p.evaluate(async({n,scope})=>{
+   const cc=window.__luxPrimaryProgressCodec;await cc.ready;
+       const s={version:10,state:{year:9,today:'2027-01-05',daily:[],dailyLog:{},topicStats:{},seenCorrect:{},reviews:{}}}
+    s.state.formalAttemptLog=Array.from({length:n},(_,i)=>({attemptId:'e'+i,questionId:'q'+(i%2237),padding:'synthetic '.repeat(37),correct:i>=912,day:'2026-11-30',dailyTaskId:'y8-standard-a',at:'2026-11-30T12:00:00Z',subject:'biology',formal:true}))
+    s.state.xp=9239;s.state.frenchXp=9239;s.state.mp=147
+    for(let i=0;i<987;i++)s.state.reviews['q'+i]={wrong:i<912,due:'2027-01-03'}
+    s.state.unlockedScenes=['test-scene']
+
+   return cc.pack(JSON.stringify(s))
+  },{n:+N,scope})
+  await p.goto(base+'/__qa')
+  await p.evaluate(seed=>localStorage.setItem('lux-scholar-garden-v1',seed),seed)
+ }
+ const optionalErrors=[]
+ p.on('console',m=>{if(m.text().includes('Optional study feature failed')&&/store[.](getState|subscribe)/.test(m.text()))optionalErrors.push(m.text().slice(0,200))})
  await p.addInitScript(({n,scope})=>{
   localStorage.setItem('sg-study-entry-1','confirmed')
   localStorage.setItem('sg-study-source-proof-1','synthetic-fixture')
@@ -70,7 +89,13 @@ for(let cycle=0;cycle<+cycles;cycle++){
   for(const [obj,key] of [[JSON,'parse'],[JSON,'stringify'],[Storage.prototype,'getItem'],[Storage.prototype,'setItem']]){
    const fn=obj[key]
    obj[key]=function(...args){
-    if(!rec)return fn.apply(this,args)
+    if(!rec){
+     try{return fn.apply(this,args)}catch(e){
+      if(key==='setItem'&&args[0]==='lux-scholar-garden-v1'&&e.name==='QuotaExceededError')
+       console.warn('PRIMARY_QUOTA',args[1].length)
+      throw e
+     }
+    }
     const at=now(),x=fn.apply(this,args),bytes=(key==='parse'?args[0]:key==='setItem'?args[1]:x)?.length||0
     count('all:'+key,bytes,now()-at)
     if(bytes>50000)count(key,bytes,now()-at)
@@ -98,7 +123,7 @@ for(let cycle=0;cycle<+cycles;cycle++){
  const end=()=>p.evaluate(()=>end())
  try{
  await goto()
- if(variant==='archived'){
+ if(variant==='archived'||variant==='packed'){
   await p.evaluate(async()=>{await __luxPrimaryProgressCodec.archiveNow()})
   await p.waitForFunction(()=>__luxPrimaryProgressCodec.archiveInfo().archived>0)
  }
@@ -130,6 +155,7 @@ for(let cycle=0;cycle<+cycles;cycle++){
  await goto()
  const proof=await p.evaluate(mode=>{const s=__luxStore.getState(),rows=s.formalAttemptLog||[]
  return {xp:s.xp,mp:s.mp,wrong:rows.filter(r=>/^e[0-9]+$/.test(r.attemptId)&&!r.correct).length,old:rows.filter(r=>/^e[0-9]+$/.test(r.attemptId)).length,count:rows.length,unique:new Set(rows.map(r=>r.attemptId)).size,done:s.daily.find(x=>x.id===mode+'-vocab')?.done,rev:s.publisherRev}},mode)
+ console.log('EARLY_STORE_ERRORS',optionalErrors.length);if(process.env.QA_CURRENT==='yes')assert.deepEqual(optionalErrors,[]);
  console.log('END',JSON.stringify(proof));assert.equal(proof.old,Number(N));assert.equal(proof.wrong,912);assert.equal(proof.mp,147);assert(proof.xp>9239);assert.equal(proof.count,Number(N)+30);assert.equal(proof.unique,proof.count);assert(proof.done&&(process.argv[6]==='legacy'||proof.rev===31))
  }catch(e){console.error('FAIL',e.message.slice(0,165),(await p.locator('body').innerText().catch(()=>'-')).slice(-185));process.exitCode=1;break}
  finally{await c.close()}

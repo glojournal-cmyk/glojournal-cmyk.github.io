@@ -1,7 +1,7 @@
 name: Isolated capacity and delayed startup
 on:
   push:
-    branches: [qa/garden-storage-20270102, qa/y8-departure-6172277, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
+    branches: [qa/garden-storage-start-20270102, qa/y8-departure-6172277, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          if [ "$GITHUB_REF_NAME" = qa/garden-storage-20270102 ] || [ "$GITHUB_REF_NAME" = qa/y8-departure-6172277 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
+          if [ "$GITHUB_REF_NAME" = qa/garden-storage-start-20270102 ] || [ "$GITHUB_REF_NAME" = qa/y8-departure-6172277 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
@@ -42,7 +42,7 @@ jobs:
           node qa/p0-release/star.mjs || status=1
           exit $status
   vocabulary:
-    if: github.ref_name == 'qa/garden-storage-20270102' || github.ref_name == 'qa/y8-departure-6172277' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
+    if: github.ref_name == 'qa/garden-storage-start-20270102' || github.ref_name == 'qa/y8-departure-6172277' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -68,14 +68,14 @@ jobs:
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
       - name: Verify Mastery XP, scheduling and interrupted receipts
-        if: github.ref_name == 'qa/garden-storage-20270102'
+        if: github.ref_name == 'qa/garden-storage-start-20270102'
         run: |
           export PROOF="$RUNNER_TEMP/mastery" QA_DAY=2027-01-10 ONLY=y8-mastery-a,y8-mastery-b QA_MASTERY_XP=1
           mkdir -p "$PROOF/${{ matrix.browser }}"
           node qa/continuity/loopback.mjs qa/ux/day.mjs ${{ matrix.browser }}
           node qa/continuity/loopback.mjs qa/ux/mastery-interrupt.mjs ${{ matrix.browser }}
       - name: Verify closed handle replacement, first answers and permanent refusal
-        if: github.ref_name == 'qa/garden-storage-20270102' || github.ref_name == 'qa/y8-departure-6172277'
+        if: github.ref_name == 'qa/garden-storage-start-20270102' || github.ref_name == 'qa/y8-departure-6172277'
         run: |
           for subject in french latin; do
             GATE=1 RIGHT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
@@ -117,7 +117,7 @@ jobs:
           node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
 
       - name: Validate Y8 science variants and original pinned answers with synthetic tasks
-        if: github.ref_name == 'qa/garden-storage-20270102' || github.ref_name == 'qa/y8-departure-6172277'
+        if: github.ref_name == 'qa/garden-storage-start-20270102' || github.ref_name == 'qa/y8-departure-6172277'
         run: |
           export SITE="$PWD/staging/public"
           node qa/reserve-y8-science/audit.mjs
@@ -131,14 +131,14 @@ jobs:
         if: always() && !cancelled()
         run: node qa/ipad-p0/home-turnover.mjs ${{ matrix.browser }} full 3800
   storage:
-    if: github.ref_name == 'qa/garden-storage-20270102'
+    if: github.ref_name == 'qa/garden-storage-start-20270102'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
-        lane: [daily, recovery, scale, profile, projection]
+        lane: [daily, recovery, scale, profile, projection, endurance]
     container: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
@@ -165,6 +165,8 @@ jobs:
           export MATRIX_ENGINE=${{ matrix.browser }} SITE="$PWD/staging/public" PROOF="$RUNNER_TEMP/qa"
           mkdir -p "$PROOF/$MATRIX_ENGINE"
           case "${{ matrix.lane }}" in
+            endurance)
+              QA_ENDURANCE=1 QA_DAY=2027-01-05 node qa/continuity/loopback.mjs qa/ux/whole.mjs "$MATRIX_ENGINE";;
             daily)
               for date in 2027-01-05 2027-01-10; do
                 QA_DAY=$date node qa/continuity/loopback.mjs qa/ux/whole.mjs "$MATRIX_ENGINE"
@@ -183,7 +185,22 @@ jobs:
                 echo "BENCHMARK $variant"
                 dir=$SITE
                 if [ "$variant" = before ]; then dir="$RUNNER_TEMP/baseline/staging/public"; fi
-                SITE="$dir" node qa/storage/profile.mjs "$MATRIX_ENGINE" 5000 1 french archived
+                export QA_CURRENT=no
+                if [ "$variant" = after ]; then export QA_CURRENT=yes; fi
+                SITE="$dir" node qa/storage/profile.mjs "$MATRIX_ENGINE" 5000 1 french packed
+                # Raw 5k startup previously exceeded WebKit quota before the first answer.
+                # Require the raw candidate on both engines. Record any old-site failure explicitly.
+                if [ "$variant" = before ] && [ "$MATRIX_ENGINE" = webkit ]; then
+                  echo BASELINE_RAW_WEBKIT_FAILURE_RUN_53329314841_JOB_165155892622
+                  set -o pipefail
+                  if ! SITE="$dir" node qa/storage/profile.mjs "$MATRIX_ENGINE" 5000 1 french archived |& tee "$RUNNER_TEMP/raw-before"; then
+                    grep -q '^PRIMARY_QUOTA ' "$RUNNER_TEMP/raw-before"
+                    grep -q '^FAIL page.waitForFunction: Timeout' "$RUNNER_TEMP/raw-before"
+                    echo 'KNOWN_BASELINE_FAILURE raw WebKit quota; not a passing sample'
+                  fi
+                else
+                  SITE="$dir" node qa/storage/profile.mjs "$MATRIX_ENGINE" 5000 1 french archived
+                fi
               done;;
             projection)
               for i in {1..5};do

@@ -330,6 +330,23 @@
      }
     }
     if(!enabled&&!old?.startsWith(PREFIX)&&!oldCopy?.startsWith(PREFIX)){
+      // A small plan update can widen a large ASCII primary to UTF-16.
+      // The first projection can precede both the first award and archival.
+      // Use the existing lossless representation before that raw quota cliff.
+      // No expansion of authority: require an uncontested, preserved source.
+      if(!rescue&&!restoring&&compatible&&old&&value!==old&&value.length>=1536*1024&&
+         !get(inflightKey)&&!get(PROJECTION)&&!get(UNDO)&&!projectionFailed&&
+         (oldCopy===null||oldCopy===old)){
+        const encoded=pack(value);
+        if(2*encoded.length<value.length){
+          requireEqual(unpack(encoded)===value);
+          if(!preserves(old,candidate??JSON.parse(value)))return conflict();
+          barrier(KEY);barrier(SAFETY);
+          requireEqual(main()===old&&safety()===oldCopy);
+          persistPhysical(encoded,value,old);
+          schedule();return;
+        }
+      }
       nativeSet.call(localStorage,KEY,value);schedule();return;
     }
     prior??=read();

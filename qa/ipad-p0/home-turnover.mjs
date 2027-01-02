@@ -17,6 +17,9 @@ await context.route('**/*', route => new URL(route.request().url()).origin === o
   route.continue() : route.abort());
 await context.routeWebSocket('**/*', socket => socket.close());
 const problems=[]
+context.on('console',m=>{
+ if(m.text().includes('Optional study feature failed')&&/store[.](getState|subscribe)/.test(m.text()))problems.push(m.text().slice(0,210))
+})
 const page=await context.newPage()
 page.on('pageerror',error=>problems.push(error.message))
 await page.clock.setFixedTime(new Date('2027-01-01T12:00Z'))
@@ -60,6 +63,7 @@ try{
    await page.waitForFunction(()=>document.querySelectorAll('[data-daily-quest]').length===11||document.body.innerText.includes("Unresolved projection"))
    const p=await page.evaluate(()=>{const s=window.__luxStore?.getState();return [document.querySelectorAll('[data-daily-quest]').length,s?.formalAttemptLog?.length,s?.xp,!!window.__luxAppReady,!!window.__luxUnsavedStudyChanges,document.body.innerText.includes('Unresolved projection')]})
    console.log("HOME",i,p)
+   if(!p[0])console.log('FIRST_FAILURE',await page.evaluate(()=>[window.__sgPulse?.read()?.current?.seq,document.body.innerText.slice(0,150)]))
    assert.equal(p[0],11)
    assert.equal(p[1],historySize)
    assert.equal(p[2],9239)

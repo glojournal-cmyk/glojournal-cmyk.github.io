@@ -22,6 +22,10 @@
   const fetchFailure=e=>e instanceof TypeError&&/^(?:Importing a module script failed\.?|Failed to fetch dynamically imported module:|error loading dynamically imported module)/i.test(e.message);
   async function load(url,applies){
     if(leaving||document.hidden||!applies()||acquired.has(url)||running.has(url))return;
+    // Load can precede the awaited store module on WebKit. An import
+    // rejected during evaluation cannot be retried by reimporting its URL.
+    if(/\/(memory-stars-|companion-experience-|school-revision-home-|pet-care-global\.)/.test(url)
+       &&typeof window.__luxStore?.subscribe!=='function')return;
     running.add(url);
     const tries=attempts.get(url)||0;
     try{
@@ -51,6 +55,7 @@
   addEventListener('pagehide',()=>{leaving=true});
   addEventListener('pageshow',()=>{leaving=false;start()});
   addEventListener('online',start);
+  addEventListener('lux:store-ready',start,{once:true});
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden)start();
   });
