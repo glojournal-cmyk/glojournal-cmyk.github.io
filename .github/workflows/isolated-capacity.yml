@@ -1,85 +1,10 @@
 name: Garden Y8 - WebKit comparison
 on:
   push:
-    branches: [qa/y8-acceptance-6172277]
+    branches: [qa/y8-compare-6172277]
 permissions:
   contents: read
 jobs:
-  acceptance:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [webkit]
-    container: mcr.microsoft.com/playwright:v1.56.1-noble
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
-          path: staging
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
-      - run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-          python3 qa/p0-release/stage.py --continuity
-      - name: Verify closed handle replacement, first answers and permanent refusal
-        if: github.ref_name == 'qa/y8-acceptance-6172277'
-        run: |
-          for subject in french latin; do
-            GATE=1 RIGHT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
-            GATE=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
-            PERMANENT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
-          done
-      - name: Verify confirmed writes, missed acknowledgements and unavailable proofs
-        run: |
-          for point in decision finish read deny; do
-            MUST_PASS=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 french 0 "$point"
-          done
-      - name: Legacy interaction checks on synthetic records only
-        run: |
-          CONTROL=1 node qa/ipad-p0/stylesheet.mjs ${{ matrix.browser }}
-          node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 finish
-          node qa/ipad-p0/legacy.mjs ${{ matrix.browser }} '["biology","chemistry","physics"]' feedback
-          node qa/ipad-p0/auxiliary.mjs ${{ matrix.browser }}
-          node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
-          EXPIRE=1 node qa/ipad-p0/dated.mjs ${{ matrix.browser }} full 3800 finish
-      - name: Simulate an affected connection and a denied receipt read
-        run: |
-          MUST_PASS=1 RIGHT=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 latin 0 connection
-          MUST_PASS=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 french 0 connection
-          RIGHT=1 RETRY=1 node qa/ipad-p0/decision.mjs ${{ matrix.browser }} full 3800 latin 0 deny
-          node qa/ipad-p0/sequence.mjs ${{ matrix.browser }} full 3800 connection
-      - name: Verify checked-answer and cursor completion loss and denied writes
-        run: |
-          node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
-          BLOCK=1 WRONG=1 node qa/ipad-p0/cursor.mjs ${{ matrix.browser }} full 3800
-      - run: LOST=1 node qa/ipad-p0/lost.mjs ${{ matrix.browser }} full 3565
-      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} fault
-      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} stage-fault
-      - run: node qa/continuity/vocabulary.mjs ${{ matrix.browser }} full 3500
-      - run: node qa/continuity/archive.mjs ${{ matrix.browser }}
-      - run: node qa/continuity/navigation.mjs ${{ matrix.browser }}
-      - if: matrix.browser == 'webkit'
-        run: |
-          export QA_DAY=2027-01-08 QA_EXPECT_SUBJECT=physics ONLY=year9-light QA_EDITOR_REFLOW=1
-          node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
-
-      - name: Validate Y8 science variants and original pinned answers with synthetic tasks
-        if: github.ref_name == 'qa/y8-acceptance-6172277'
-        run: |
-          export SITE="$PWD/staging/public"
-          node qa/reserve-y8-science/audit.mjs
-          node qa/reserve-y8-science/shortfall.mjs
-          node qa/reserve-y8-science/routes.mjs ${{ matrix.browser }}
-          node qa/reserve-y8-science/ui.mjs ${{ matrix.browser }}
   compare:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -107,11 +32,15 @@ jobs:
           python3 qa/p0-release/stage.py --continuity
       - name: Verify both staged images and compare dictation and Recovery
         run: |
-          git fetch --no-tags --depth=1 origin 1547d4248e2d739ee399be6e8b0b75d1eeb028d2
+          git fetch --no-tags --depth=1 origin 1547d4248e2d739ee399be6e8b0b75d1eeb028d2 9338f3e95a971955d57f73e97f888b95ff0624b9 61722778a23f16681ea4fb42ff0ab2d4b7da1c13
           git worktree add --detach ../production 1547d4248e2d739ee399be6e8b0b75d1eeb028d2
           git worktree add --detach ../production/staging 9338f3e95a971955d57f73e97f888b95ff0624b9
           (cd ../production && GITHUB_SHA=1547d4248e2d739ee399be6e8b0b75d1eeb028d2 python3 qa/p0-release/stage.py --continuity)
           echo '78d90f2f74177b4e4494270efe518f4a39a488ae16803a6a9c3f36973f9bbcb7  ../production/staging/public/core-manifest.json' | sha256sum -c -
+          git worktree add --detach ../stop 61722778a23f16681ea4fb42ff0ab2d4b7da1c13
+          git worktree add --detach ../stop/staging 9338f3e95a971955d57f73e97f888b95ff0624b9
+          (cd ../stop && GITHUB_SHA=61722778a23f16681ea4fb42ff0ab2d4b7da1c13 python3 qa/p0-release/stage.py --continuity --pause)
+          echo '9b838a92ab4280b88ad6d0daf1857461a7e04d2fbe1492d4197b64b3f16209e3  ../stop/staging/public/core-manifest.json' | sha256sum -c -
           status=0
           for which in ../production/staging/public staging/public; do
             export SITE="$PWD/$which"
@@ -122,4 +51,5 @@ jobs:
               EXPIRE=1 node qa/ipad-p0/dated.mjs webkit full 3800 finish || status=1
             done
           done
+          node qa/reserve-y8-science/warm.mjs webkit || status=1
           exit "$status"
