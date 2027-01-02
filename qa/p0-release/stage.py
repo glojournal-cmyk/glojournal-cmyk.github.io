@@ -90,7 +90,17 @@ if pause:
 if continuity:
  # The pinned wrapper caches assets by URL. Use distinct URLs for the
  # changed modules and the codec while keeping the receiver runtime token.
- versioned={Path(f).name for f in (*early,*continuity_delta,*replay_files)}
+ # Patch the pinned independent renderer, never a different bundled version.
+ core='assets/index-BLVOhKhN.core.js'
+ data=(p/core).read_bytes()
+ assert sha(data)==m['files'][core]=='199ce98e8383770c1bedb67e35f1ce3090a2d508d7148ecfd47ebc6161396dfb'
+ old_gate=b'if(S(i)&&typeof sessionStorage<`u`){let e=`tanstack_router_reload:'
+ assert data.count(old_gate)==1
+ guard=Path('qa/p0-release/route-departure.js').read_bytes()
+ data=guard+data.replace(old_gate,b'if(sgDeparture&&S(i))throw sgDeparture.untilReturn;'+old_gate)
+ (p/core).write_bytes(data)
+ m['files'][core]=sha(data)
+ versioned={Path(core).name}|{Path(f).name for f in (*early,*continuity_delta,*replay_files)}
  # Previous production assets stay immutable in installed clients for 30 min.
  # Cover transitive imports from unchanged modules as well as the entry.
  versioned.update(Path(f).name for f in old if f.endswith('.js') and not f.startswith('assets/speech-') and old[f][0])
