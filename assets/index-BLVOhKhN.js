@@ -2890,7 +2890,40 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
   return codec.publishAward('attempt:'+attemptId,[questionId,subject,!!correct,meta.selectedOptionId,meta.recoveryFor,meta.dailyTaskId],store,run)
 }
 
-function recordAttemptTransaction(questionId,correct,subject,meta,before) {
+// The protected first-answer writer precedes the publisher. A killed page
+// can leave just the immutable receipt. Settle that receipt BEFORE generic
+// startup reconciliation can merge it as progress without its learning effects.
+async function applyMasteryReceipt(row){
+  const {day,dailyTaskId:taskId,subject,attemptId}=row;
+  if(row.bankVersion!=='mixed-mastery-v1')return;
+  const seen=s=>s.formalAttemptLog?.some(e=>e.attemptId===attemptId);
+  if(seen(store.getState()))return;
+  const {resolveOrdinaryDailySlotTask,mergeOrdinaryDailySlotJournal,reconcileOrdinaryDailySlotState}=await import('./daily-approved-slot-route-20261206.js?runtime=a168202701010001');
+  const {scoreApprovedDailySlots}=await import('./daily-approved-slot-evidence-20261206.js?runtime=a168202701010001');
+  const codec=globalThis.__luxPrimaryProgressCodec;
+  await codec.publishAward('attempt:'+attemptId,[row.questionId,subject,row.correct,null,null,taskId],store,()=>{
+    const live=store.getState(),task=live.daily?.find(t=>t.id===taskId&&t.planDate===day);
+    const resolved=resolveOrdinaryDailySlotTask(task,day,subject);
+    if(!['y8-mastery-a','y8-mastery-b'].includes(taskId)||!mixedDailyTask(task)||!resolved||
+       day!==todayKey()||live.today!==day||row.mode!=='daily-mastery'||row.recoveryFor||
+       row.formal!==true||row.repair!==false||row.assisted!==false||row.hintUsed!==false||row.scaffolded!==false||
+       typeof row.correct!=='boolean'||seen(live))throw Error('Mastery assignment changed. Reopen to verify.');
+    const journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,[row]);
+    const before=scoreApprovedDailySlots({...resolved,journal:live.formalAttemptLog||[]});
+    const after=scoreApprovedDailySlots({...resolved,journal});
+    const patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day,taskId);
+    if(!patch||!before.valid||!after.valid||after.attempts!==before.attempts+1||
+       after.correct!==before.correct+Number(row.correct))throw Error('Unverified Mastery progress');
+    recordAttemptTransaction(row.questionId,row.correct,subject,{
+      ...row,admittedAt:row.at,yearOverride:row.year,progressionTask:taskId,progressionMode:row.mode
+    },live,row);
+    publishProgress(store,store.getState(),{formalAttemptLog:journal,...patch});
+    return {saved:true};
+  });
+  if(!seen(store.getState()))throw Error('Reopen to verify saved Mastery answer.');
+}
+
+function recordAttemptTransaction(questionId,correct,subject,meta,before,fixedMastery=null) {
   const dueBefore = !!before.reviews?.[questionId]?.due && before.reviews[questionId].due <= todayKey();
   const resolved = inferAttemptMeta(questionId, subject, meta || {});
   const production = isIndependentProduction(resolved);
@@ -2910,7 +2943,9 @@ function recordAttemptTransaction(questionId,correct,subject,meta,before) {
     if(prior.questionId!==questionId||prior.subject!==subject||prior.correct!==!!correct)throw Error("Conflicting attempt identity");
     throw Error("Existing attempt without verified award identity. Reconciliation required.");
   }
-  const coreMeta = { ...meta, topicId: undefined, excludeGeneralDaily: inRecovery };
+  // Protected mixed Mastery already owns its immutable slot and dated progress.
+
+  const coreMeta = { ...meta, topicId: undefined, excludeGeneralDaily: inRecovery || !!fixedMastery };
   const result = originalRecordAttempt(questionId, correct, subject, coreMeta);
   // Core question learning may still earn ordinary XP, but dated catch-up
   // answers must not increase today's Study or Subject Focus task credit.
@@ -3016,12 +3051,12 @@ function recordAttemptTransaction(questionId,correct,subject,meta,before) {
   // Persist a small, verified answer event independently in IndexedDB.
   // If localStorage rejects the large Scholar store, the marked evidence
   // still survives reload and can rebuild the correct original-date task.
-  if(evidenceEntry.formal!==false&&(!evidenceEntry.repair||
+  if(!fixedMastery&&evidenceEntry.formal!==false&&(!evidenceEntry.repair||
   (evidenceEntry.correct===true&&!!evidenceEntry.dailyVocab)))globalThis.__luxPrimaryProgressCodec.afterAward(()=>{void saveMarkedAnswer({
     ...evidenceEntry,day:todayKey()
   }).catch(error=>console.warn("Journal mirror unavailable",error))});
   publishProgress(store,store.getState(),{formalAttemptLog:globalThis.LuxWeeklyEvidence.append(
-    store.getState().formalAttemptLog,evidenceEntry),evidenceStartedAt:
+    store.getState().formalAttemptLog,fixedMastery || evidenceEntry),evidenceStartedAt:
     before.evidenceStartedAt || markedAt});
 
   if (meta?.formal === false) {
@@ -3181,7 +3216,7 @@ function recordAttemptTransaction(questionId,correct,subject,meta,before) {
   const vocabSubject = dailyVocabSubject(resolved.subject || subject, meta);
   if (vocabSubject && (!isRepair || correct)) recordDailyVocabAttempt(vocabSubject, questionId, !!correct, before, meta?.vocabConcept, true, evidenceEntry.formal && !evidenceEntry.repair && !evidenceEntry.assisted && !evidenceEntry.hintUsed && !evidenceEntry.scaffolded,meta.admittedAt?recoverDate:undefined);
 
-  scheduleNormalizeState();
+  if(!fixedMastery)scheduleNormalizeState();
   return result;
 }
 
@@ -3421,6 +3456,7 @@ store.setState({
   recordPe: patchedRecordPe,
   recordGame: patchedRecordGame,
   recordGamePractice,
+  applyMasteryReceipt,
   recordAttempt: patchedRecordAttempt,
   recordSpelling: patchedRecordSpelling,
   recordDailyVocabAttempt,
@@ -3570,6 +3606,11 @@ async function restoreDurableMarkedAnswers(){
    if(!archived.length)return;
    const owed=archived.filter(r=>r.awardRequired)
    if(owed.length)await globalThis.__luxPrimaryProgressCodec.confirmChecked(owed)
+   const fresh=archived.filter(r=>r.day===todayKey()&&r.bankVersion==='mixed-mastery-v1');
+   if(fresh.length){
+     const existing=new Set(store.getState().formalAttemptLog?.map(e=>e.attemptId));
+     for(const row of fresh)if(!existing.has(row.attemptId))await applyMasteryReceipt(row);
+   }
    const state=store.getState();
    const merged=mergeMarkedEvidence(state.formalAttemptLog,archived);
    let dailyLog=state.dailyLog||{},reconstructed=false;

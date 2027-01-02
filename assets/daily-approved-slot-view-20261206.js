@@ -25,6 +25,7 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  const search=location.search.replace(/&v=20261010-chem-marking1$/,'');
  const taskId=new URLSearchParams(search).get('task');
  const task=state.daily?.find(t=>t.id===taskId&&t.planDate===day),resolved=resolveOrdinaryDailySlotTask(task,day,subject);
+ const mastery=mixedDailyTask(task)&&['y8-mastery-a','y8-mastery-b'].includes(taskId);
  const signature=resolved?JSON.stringify([day,resolved.href,resolved.slots]):'';
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0),[feedback,setFeedback]=useState(null),[busy,setBusy]=useState(false),[diagramLoaded,setDiagramLoaded]=useState(''),[diagramFailed,setDiagramFailed]=useState('');
  const mounted=useRef(false),lock=useRef(false),touchPress=useRef(null);
@@ -35,6 +36,11 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    try{
     if(!resolved||resolved.entry.subject!==subject||state.today!==day||new URLSearchParams(search).toString()!==resolved.href.split('?')[1])throw Error('No verified fixed Daily assignment.');
     const archived=await readFirstApprovedDailySlots(day,taskId);if(!active)return;
+
+    if(mastery&&archived.some(r=>r.bankVersion==='mixed-mastery-v1'&&!store.getState().formalAttemptLog?.some(e=>e.attemptId===r.attemptId))){
+
+     for(const r of archived){if(!active)return;await store.getState().applyMasteryReceipt(r)}
+    }
     const live=store.getState(),journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day,taskId);
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');
     publishProgress(store,live,{formalAttemptLog:journal,...patch});
@@ -80,12 +86,17 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
    if(!current.eligible||current.items[0]?.slotId!==q.slotId)throw Error('Assignment changed. Reopen Daily Tasks.');
    const pin=current.resolved.slots.find(p=>p.questionId===q.id);
    if(!pin)throw Error('Question is not part of this assignment.');
-   const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,taskId),mode:current.resolved.mode||'standard',slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:proposed=>guard.save(value,saveFirstApprovedDailySlot,proposed)});
+   const result=await submitApprovedDailySlot({...current.resolved,questions:bank,journal:ordinaryDailySlotSubmissionJournal(live,day,taskId),mode:current.resolved.mode||'standard',slotId:q.slotId,answer:value,now:new Date().toISOString(),markQuestion,saveFirstAnswer:proposed=>guard.save(value,saveFirstApprovedDailySlot,mastery?{...proposed,bankVersion:'mixed-mastery-v1'}:proposed)});
    if(!result.saved)throw Error(result.reason);
    guard.confirmed(value);
+   if(mastery&&result.entry.bankVersion==='mixed-mastery-v1'){
+    try{await store.getState().applyMasteryReceipt(result.entry)}
+    catch(err){if(mounted.current)setBank(null);throw err}
+   }else{
    const latest=store.getState(),journal=mergeOrdinaryDailySlotJournal(latest.formalAttemptLog,[result.entry]),patch=reconcileOrdinaryDailySlotState({...latest,formalAttemptLog:journal},day,taskId);
    if(!patch){publishProgress(store,latest,{formalAttemptLog:journal});throw Error('Answer saved, but the dated assignment changed. Return Home to reconcile.');}
    publishProgress(store,latest,{formalAttemptLog:journal,...patch});
+   }
    if(mounted.current)setFeedback({topic:topicLine(q),correct:result.entry.correct,already:result.reason==='already-marked',prompt:q.prompt,physicsMark:q.physicsFields&&result.reason==='marked'?{score:result.entry.marksEarned,total:result.entry.marksPossible}:null,model:q.answer?.modelAnswer||q.answer?.accepted?.[0]||''});
   }catch(e){if(mounted.current)setError(e?.message||'Answer could not be saved.')}
   finally{lock.current=false;if(mounted.current)setBusy(false)}

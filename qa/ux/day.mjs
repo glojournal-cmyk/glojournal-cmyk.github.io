@@ -33,6 +33,14 @@ if(process.env.QA_DAY){
 }
 await observe(p);await p.clock.setFixedTime(new Date(date+'T12:00Z'));p.setDefaultTimeout(11000)
 let failures=0
+const checkXP=process.env.QA_MASTERY_XP==='1'
+const totals=async()=>p.evaluate(()=>{
+ const s=__luxStore.getState(),log=s.formalAttemptLog||[]
+ return [s.xp,log.length,new Set(log.map(e=>e.attemptId)).size,
+   log.filter(e=>e.correct&&e.slotId&&s.reviews[e.questionId]?.due).length,
+   Object.values(s.topicStats||{}).reduce((n,t)=>n+t.attempted,0)]
+})
+let count=0
 const jumps=[]
 p.on('framenavigated',f=>{
  if(f===p.mainFrame()&&/^\/study\/?$/.test(new URL(f.url()).pathname))jumps.push('Study root')
@@ -151,9 +159,17 @@ try{
     console.log('RETURN_OK',id)
   }else{throw Error('RETURN_MISSING: '+id)}
   await p.waitForFunction(id=>__luxStore.getState().daily.find(t=>t.id===id)?.done,id)
+  if(checkXP){
+   count+=target
+   const expected=[count*4,count,count,count,count]
+   assert.deepEqual(await totals(),expected)
+   await home()
+   assert.deepEqual(await totals(),expected)
+   console.log('MASTERY_XP_REOPEN',engine,id,expected)
+  }
   const result=await p.evaluate(id=>{const s=__luxStore.getState(),t=s.dailyLog[s.today].tasks.find(x=>x.id===id);return [t.done,t.progress,s.xp]},id)
   assert.deepEqual(result.slice(0,2),[true,target]);console.log('DAILY_COMPLETE',id,seen.size,result,Date.now()-start)
  }catch(e){console.log('INCOMPLETE',id,seen.size,e.message.slice(0,160),(await p.locator('body').innerText().catch(()=>'-')).slice(-148));failures++}
  }
 }finally{await b.close()}
-assert.deepEqual(jumps,[]);assert.equal(failures,0)
+if(checkXP)assert.equal(count,40);assert.deepEqual(jumps,[]);assert.equal(failures,0)
