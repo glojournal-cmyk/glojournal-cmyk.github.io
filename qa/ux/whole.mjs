@@ -216,6 +216,12 @@ for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[dat
    },{qid,id,needPacket:!corpus.has(qid)})||corpus.get(qid)
    const a=q?.answer?.accepted?.[0];if(!q?.physicsFields)assert.equal(typeof a,'string','No reliable test answer '+qid)
    await p.waitForFunction(()=>[...document.querySelectorAll('.lux-practice-view img')].filter(x=>x.offsetWidth).every(x=>x.complete&&x.naturalWidth>0))
+   const play=card.getByRole('button',{name:'Play French',exact:true})
+   if(await play.isVisible()){
+    await play.tap()
+    await card.getByRole('button',{name:'Replay French',exact:true}).waitFor()
+    console.log('AUDIO_COMPLETED',qid)
+   }
    if(q._structured)await selectParts(card,q);else if(q.physicsFields){
     const inputs=card.locator('[data-physics-field]')
     assert.equal(await inputs.count(),q.physicsFields.length)
@@ -270,7 +276,7 @@ for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[dat
   await p.waitForFunction(id=>__luxStore.getState().daily.find(t=>t.id===id)?.done,id)
   const result=await p.evaluate(id=>{const s=__luxStore.getState(),t=s.dailyLog[s.today].tasks.find(x=>x.id===id);return [t.done,t.progress,s.xp]},id)
   assert.deepEqual(result.slice(0,2),[true,target]);console.log('DAILY_COMPLETE',id,seen.size,result,Date.now()-start)
- }catch(e){console.log('INCOMPLETE',id,seen.size,e.message.slice(0,160),(await p.locator('body').innerText().catch(()=>'-')).slice(-148));failures++}
+ }catch(e){console.log('INCOMPLETE',id,seen.size,e.message.slice(0,550),(await p.locator('body').innerText().catch(()=>'-')).slice(-148));failures++}
  }
 
  const summary=()=>p.evaluate(()=>{const s=__luxStore.getState();return [s.daily.filter(t=>t.done).length,s.xp,s.formalAttemptLog.length]})

@@ -3674,6 +3674,17 @@ async function restoreDurableMarkedAnswers(){
    if(merged!==state.formalAttemptLog||reconstructed){
      const patch={};
      if(merged!==state.formalAttemptLog)patch.formalAttemptLog=merged;
+     // Merge the standalone answers and their verified Home projection together.
+     // A later normalization timer is not a reliable barrier for the first Home render.
+     if(state.today===todayKey()&&state.daily?.some(t=>t.id==="maths-daily")&&
+        archived.some(a=>a.day===state.today&&a.dailyTaskId==="maths-daily")){
+       const updated=includeEarnedMaths(state.daily,merged,state.today);
+       if(updated!==state.daily){
+         patch.daily=updated;
+         dailyLog=writeDailyLog(dailyLog,state.today,updated);
+         reconstructed=true;
+       }
+     }
      if(reconstructed)patch.dailyLog=dailyLog;
      publishProgress(store,store.getState(),patch);
    }
