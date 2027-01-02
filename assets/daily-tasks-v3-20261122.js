@@ -638,7 +638,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
     plan=plan.map(task=>{
       const physics=rotatePhysics&&task.id==='y8-standard-b'&&task.assignedSubject!=='physics'?
         issueMixedDailyTask(state,{...task,assignedSubject:'physics'},day,{ids,concepts}):null;
-      let issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts});
+      let issued=mixedDailyTask(physics)?physics:issueMixedDailyTask(state,task,day,{ids,concepts,topics:recoveryReservations?.topics,freshLearning:newIssue?registerLearning:null});
       // A V2 single-topic preflight can exhaust before V3 has considered
       // its verified mixed supply. Never change an existing or started plan.
       if(newIssue&&task.supplyBlocked&&!task.assignedSubject&&task.target===20&&
@@ -654,7 +654,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
           const part=trial.mixedDailySections[0],mode='daily-mastery'
           const entry=expandedScope(selectionScope(subject,8,mode),mode,policy)
           const slots=rotate({entry,mode,task:task.id,day,summary:new Map(),state,base:part.slots,
-            learning:registerLearning,ids,concepts})
+            learning:registerLearning,reservedTopics:recoveryReservations.topics,ids,concepts})
           if(slots.length!==20||new Set(slots.map(x=>x.family)).size!==20||
              slots.some(x=>registerLearning[x.topicId]===false||recoveryReservations.topics?.has(x.topicId)||
                ids.has(x.questionId)||concepts.has(x.conceptId)||concepts.has(x.family)))continue
@@ -689,7 +689,7 @@ export function buildDailyV3(state,legacy=[],manifest=V3_APPROVED,{mathAttempts=
    const mode=card.id.startsWith('y8-mastery-')?'daily-mastery':card.id==='weakness-review'?'weak':card.id==='due-review'?'due':'standard';
    const sections=card.mixedDailySections.map(part=>{
     const entry=expandedScope(selectionScope(part.subject,part.year,mode),mode,policy);
-    const slots=rotate({learning:registerLearning,entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
+    const slots=rotate({learning:registerLearning,reservedTopics:recoveryReservations.topics,entry,mode,task:card.id,day,summary,state,base:part.slots,readyForStretch:good>=5,ids:taken,concepts:covered});
     for(const p of slots){taken.add(p.questionId);covered.add(p.conceptId);if(p.family)covered.add(p.family)}
     return {...part,slots};
    });

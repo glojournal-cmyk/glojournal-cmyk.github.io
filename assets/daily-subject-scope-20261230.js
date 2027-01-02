@@ -1,6 +1,7 @@
 import {approvedPacket,presentReviewed} from './selection.js';
 
-import {expandedScope,scopeVersion} from './selection.js';
+import {version as reserveVersion} from './policy.js';
+import {expandedScope,scopeVersion,scienceReservePool} from './selection.js';
 import {approvedPracticeRecoveryTopics,physicsWorkbookDailySupply} from './academic-registry.js?runtime=a168202701010001';
 import {isPhysicsWorkbookTopic,loadPhysicsWorkbookDaily,PHYSICS_WORKBOOK_ISSUANCE} from './physics-stage9c.js?runtime=a168202701010001';
 import {DAILY_ELIGIBILITY_VERSION,reviewedDailyQuestion} from './daily-eligibility-20261230.js';
@@ -93,9 +94,16 @@ export function issueMixedDailyTask(state,task,day,reservations){
   const sections=parts.map(({entry,target})=>{
     const supply=entry.subject==='physics'&&!PHYSICS_WORKBOOK_ISSUANCE?
       {...entry,concepts:entry.concepts.filter(group=>!isPhysicsWorkbookTopic(group.topicId))}:entry;
-    return {subject:entry.subject,year:entry.year,target,
-      slots:buildApprovedDailySlots({entry:supply,state,target,mode:modes[task.id],distinct:mastery,
-        reservedIds:reservations?.ids,reservedConcepts:reservations?.concepts})};
+    const params={entry:supply,state,target,mode:modes[task.id],distinct:mastery,
+      reservedIds:reservations?.ids,reservedConcepts:reservations?.concepts};
+    let slots=buildApprovedDailySlots(params);
+    if(!slots&&['y8-mastery-a','y8-mastery-b','y8-standard-a'].includes(task.id)&&['chemistry','physics'].includes(entry.subject)&&reservations?.freshLearning&&task.assignedSubject===entry.subject&&
+       entry.year===8&&target===(mastery?20:10)&&!state.dailyLog?.[day]){
+      const ext=expandedScope(supply,mastery?'daily-mastery':'standard',reserveVersion);
+      const pool=scienceReservePool(ext,task.id,reservations.freshLearning,reservations);
+      if(pool)slots=buildApprovedDailySlots({...params,entry:pool,distinct:true});
+    }
+    return {subject:entry.subject,year:entry.year,target,slots};
   });
   if(sections.some(section=>!section.slots))return task;
   const [first]=sections;

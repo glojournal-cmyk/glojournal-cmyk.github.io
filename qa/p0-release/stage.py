@@ -9,6 +9,8 @@ pause='--pause' in sys.argv
 assert not pause or continuity
 replay_files=['assets/daily-task-presentation-20261004.js','assets/daily-v3-vocab-recovery-ledger-20261206.js', 'assets/daily-v3-recovery-evidence-candidate.js']
 continuity_delta={
+    'assets/daily-subject-scope-20261230.js',
+    'assets/daily-tasks-v3-20261122.js',
     'assets/home-rpg-live-20261019.js',
     'assets/index-BLVOhKhN.js',
     'assets/daily-approved-slot-view-20261206.js',
@@ -142,8 +144,8 @@ if continuity:
  canonical='/app.css?ux=20261013-corrections2'
  alias='/app.css?v=20260930-study1&ux=20261013-corrections2'
  assert canonical in (p/'assets/index-BLVOhKhN.core.js').read_text()
- # Two presentation files, no other files from the working directory.
- ui=['assets/garden-ux.js','assets/garden-ux.css']
+ # Two presentation files and one lazy science packet.
+ ui=['assets/garden-ux.js','assets/garden-ux.css','assets/y8-reserve-20270102.js']
  for f in ui:
   assert f not in m['files'] and not (p/f).exists()
   data=Path(f).read_bytes()
@@ -167,7 +169,7 @@ if continuity:
 for f,h in m['files'].items():
  b=b''.join((p/('pdf-piece-'+str(i)+'.bin')).read_bytes() for i in range(2)) if f.endswith('French_Future_Tense_Image_Notes.pdf') else (p/f).read_bytes()
  assert sha(b)==h,f
-assert len(m['files'])==(1935 if continuity else 1933)
+assert len(m['files'])==(1936 if continuity else 1933)
 if continuity:assert len(set(m['files'])-set(ui))==1933
 m['source']=os.environ['GITHUB_SHA']
 assert re.fullmatch('[a-f0-9]{40}',m['source'])
