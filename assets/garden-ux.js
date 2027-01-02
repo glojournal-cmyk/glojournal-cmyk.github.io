@@ -57,12 +57,22 @@
  const path=location.pathname.replace(/\/$/,'')
  const html=document.documentElement
  const marks=['sg-journey']
+ const markTab=()=>{
+   const page=location.pathname.split('/')[1]
+   const tab=({'':'Home','index.html':'Home',garden:'Garden',play:'Play',pet:'Pet',assessment:'Assessment',scholar:'Scholar'})[page]||'Study'
+   if(html.dataset.sgTab!==tab)html.dataset.sgTab=tab
+ }
+ markTab()
+ root.addEventListener('pageshow',markTab)
+ root.addEventListener('popstate',markTab)
+ root.addEventListener('lux:app-ready',markTab)
+ root.navigation?.addEventListener('currententrychange',markTab)
  if(/^\/study\/(latin|french|biology|physics|english|chemistry)(\/(learn|progress|play))?$/.test(path))marks.push('sg-subject')
  if(/^\/(assessment|notes|progress)(\/|$)|^\/study\/(exam-practice|chemistry\/exam-revision|physics\/(thermal|mastery)|maths\/higher-practice|latin\/november-2026|biology\/school-notes|languages\/standard)/.test(path))marks.push('sg-material')
  // Hydration replaces server classes. Observe only the root class attribute.
- const apply=()=>{if(marks.some(name=>!html.classList.contains(name)))html.classList.add(...marks)}
+ const apply=()=>{markTab();if(marks.some(name=>!html.classList.contains(name)))html.classList.add(...marks)}
  apply()
- new MutationObserver(apply).observe(html,{attributes:true,attributeFilter:['class']})
+ new MutationObserver(apply).observe(html,{attributes:true,attributeFilter:['class','data-sg-tab']})
  // Use existing anchors where possible. The switch-mode link retains its original job.
  if(path==='/study/maths/higher-practice'){
    // Collapse only the initial informational view. A real failure opens
@@ -98,7 +108,10 @@
  }
  // Only standalone learning documents that have no SPA rail. Never add
  // navigation to install, recovery dialogs, backup, or transfer documents.
- const standalone=['/study/physics/thermal','/study/physics/mastery','/study/maths/daily',
+ const standalone=['/assessment/french-nov26','/assessment/biology-cell-structure',
+   '/progress/weekly','/assessment/latin-oct17/practice','/study/languages/standard',
+   '/study/chemistry/exam-revision','/study/chemistry/exam-revision/mock',
+   '/study/latin/november-2026/nov23','/study/physics/thermal','/study/physics/mastery','/study/maths/daily',
    '/study/maths/higher-practice','/study/biology/school-notes','/study/latin/november-2026',
    '/study/exam-practice','/notes/year9-latin-key-revision-20261120','/scholar-marking-v8']
  if(standalone.includes(path)&&document.querySelector('main')&&!document.getElementById('lux-daily-study-nav')){
