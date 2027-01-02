@@ -124,3 +124,10 @@ html.sg-subject header button[aria-label^="Open the 30 day"]{min-height:44px!imp
 html.sg-journey #lux-rpg-modal-close:focus-visible{outline-offset:-4px}
 html.sg-journey :is(.recovery-return,.pinned-recovery-readable button:not([hidden])){min-height:44px;white-space:normal;overflow-wrap:anywhere}
 html.sg-material :is(article form, .paper-actions) :is(button,a):not([hidden]){min-height:44px;line-height:1.3;white-space:normal}
+/* After hydration the shell rail can cover the dedicated seven-destination bar.
+   Keep the fallback rail until the entire replacement is present. */
+html.sg-journey body:has(> .lux-scholar-play-nav > a[data-lux-scholar-nav]:nth-of-type(7)) > nav.fixed.inset-x-3.bottom-3,
+html.sg-journey.lux-study-rpg-active body:has(#lux-study-rpg-integrated .lux-study-rpg-nav > a:nth-of-type(7)) > nav.fixed.inset-x-3.bottom-3,
+html.sg-journey.lux-play-hall-active body:has(.lux-play-hall-nav > a:nth-of-type(7)) > nav.fixed.inset-x-3.bottom-3{
+ display:none!important
+}

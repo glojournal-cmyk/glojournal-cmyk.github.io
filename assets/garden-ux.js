@@ -31,7 +31,7 @@
        const v=u.searchParams.get(key)
        if(v&&(key==='year'?/^[789]$/:/^[a-zA-Z0-9_-]{1,100}$/).test(v))args.set(key,v)
      }
-     return {kind:'subject',label:label+(base.endsWith('learn')?' notes':' progress'),href:base+'/'+(args.size?'?'+args:'')}
+     return {kind:'subject',label:label+(base.endsWith('learn')?' notes':' progress'),href:base+(args.size?'?'+args:'')}
    }catch{return fallback}
  }
  function current(){return context(location.pathname,location.search,document.referrer,location.origin)}

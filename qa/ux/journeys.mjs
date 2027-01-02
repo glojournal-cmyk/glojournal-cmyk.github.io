@@ -66,18 +66,18 @@ for(const id of ['workbook','paper','chemistry','daily-exit','free','excursion',
  }else if(id==='daily-exit'||id==='free'){
   const daily=id==='daily-exit'
   if(daily){await go('/');await home();await tap('[data-daily-quest-id="french-vocab"]')}
-  else{await go('/study/french/learn/?year=8');await p.goto(origin+'/study/french/practise/?year=8&mode=y8vocab&topic=all',{waitUntil:'domcontentloaded',referer:origin+'/study/french/learn/?year=8'})}
+  else{await p.goto(origin+'/study/french/learn?year=8',{waitUntil:'networkidle'});await p.locator('main').first().waitFor();await p.goto(origin+'/study/french/practise/?year=8&mode=y8vocab&topic=all',{waitUntil:'domcontentloaded',referer:origin+'/study/french/learn/?year=8'})}
   const card=p.locator('[data-question-id]:visible').first();await card.waitFor()
   const input=card.locator('input,textarea').first()
   await input.fill('essai');await p.setViewportSize({width:820,height:540});await input.focus()
   await shot('keyboard');await p.setViewportSize(landscape)
   assert.equal(await input.inputValue(),'essai');await input.blur()
   const a=card.locator('a.sg-way')
-  assert.equal(await a.getAttribute('href'),daily?'/':'/study/french/learn/?year=8')
+  assert.equal(await a.getAttribute('href'),daily?'/':'/study/french/learn?year=8')
   await p.waitForTimeout(800);assert.ok((await a.boundingBox()).height>=43)
   await a.tap()
   if(daily)await home();else await p.waitForURL(/french\/learn\/?\?year=8/)
-  await p.goBack();await card.waitFor();await p.goForward()
+  await p.waitForLoadState('networkidle');console.log('BACK',p.url());await p.goBack();console.log('ARRIVAL',p.url());await card.waitFor();await p.goForward()
   if(daily)await home();else await p.waitForURL(/french\/learn\/?\?year=8/)
  }else if(id==='excursion'){
   await go('/garden/');await p.waitForTimeout(1600);await tap('a[href="/pet/"]:visible');await p.getByText('Choose Pet',{exact:true}).first().waitFor();await p.waitForTimeout(800)

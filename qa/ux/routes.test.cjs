@@ -11,7 +11,7 @@ test('assignment wins over referrer; invalid or duplicated recovery days cannot 
 })
 test('free links use same-subject sources only; no open or stored return paths',()=>{
  assert.equal(back('',origin+'/study/'),'/study/')
- assert.equal(back('',origin+'/study/french/learn/?year=8&topic=a-2&key=no'),'/study/french/learn/?year=8&topic=a-2')
+ assert.equal(back('',origin+'/study/french/learn/?year=8&topic=a-2&key=no'),'/study/french/learn?year=8&topic=a-2')
  for(const url of [origin+'/study/latin/learn/',origin+'/study/french/progress/?daily=1','https://other.invalid/study/',''])assert.equal(back('?return=https://other.invalid',url),'/study/french/')
 })
 test('next is optional, current, dated, assigned and not in Recovery',()=>{
