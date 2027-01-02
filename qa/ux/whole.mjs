@@ -186,6 +186,10 @@ for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[dat
   await p.locator('[data-daily-quest-id="'+id+'"]').tap()
   await p.waitForURL(u=>u.pathname!=='/')
   await p.waitForFunction(()=>window.__luxAppReady===true);await p.waitForLoadState('networkidle')
+  if(endurance){
+   await p.locator('.lux-practice-view [data-question-id]:visible').first().waitFor()
+   console.log('TASK_READY_UPPER_MS',id,Date.now()-start)
+  }
   for(let j=0;j<target;j++){
    const card=p.locator('.lux-practice-view [data-question-id]:visible').first()
    const link=p.getByRole('link',{name:/^Continue (Latin|French)$/})
@@ -193,11 +197,12 @@ for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[dat
    if(await link.isVisible()){await link.tap();await card.waitFor()}
    if(j===0)await snap('question');const qid=await card.getAttribute('data-question-id'),slot=await card.getAttribute('data-slot-id')||qid
    assert.ok(qid&&slot&&!seen.has(slot),'same slot '+slot)
-   const q=await p.evaluate(async({qid,id,needPacket})=>{
+   const q=await p.evaluate(async({qid,id})=>{
     const s=__luxStore.getState(),t=s.daily.find(r=>r.id===id)
     const fromDraft=window.LuxPracticeDrafts?.entries?.().flatMap(r=>r[1].base||[]).find(x=>x.id===qid)
     if(fromDraft)return fromDraft
-    if(needPacket&&t.mixedDailySections){
+    // A guided packet may share an ID with a raw workbook item but expect different input.
+    if(t.mixedDailySections){
      const part=t.mixedDailySections.find(section=>section.slots.some(slot=>slot.questionId===qid));
      const pin=part?.slots.find(slot=>slot.questionId===qid);
      if(pin){
@@ -213,7 +218,7 @@ for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[dat
      const rows=await m.loadOrdinaryDailySlotBank({task:t,day:s.today,subject:t.assignedSubject,readTopic:async x=>(await fetch('/content/topics/'+x+'.json')).json(),questionsForTopic:d=>d.questions})
      return rows.find(x=>x.id===qid)
     }
-   },{qid,id,needPacket:!corpus.has(qid)})||corpus.get(qid)
+   },{qid,id})||corpus.get(qid)
    const a=q?.answer?.accepted?.[0];if(!q?.physicsFields)assert.equal(typeof a,'string','No reliable test answer '+qid)
    await p.waitForFunction(()=>[...document.querySelectorAll('.lux-practice-view img')].filter(x=>x.offsetWidth).every(x=>x.complete&&x.naturalWidth>0))
    const play=card.getByRole('button',{name:'Play French',exact:true})
@@ -270,13 +275,14 @@ for(const currentDate of endurance?['2027-01-05','2027-01-06','2027-01-07']:[dat
     await p.locator('a.sg-way[href="/"]').first().tap()
     await p.locator('[data-daily-quest]').nth(10).waitFor()
   }else if(await ret.isVisible()){
-    await ret.tap();await p.waitForURL(u=>u.pathname==='/');await p.locator('[data-daily-quest]').nth(10).waitFor()
-    console.log('RETURN_OK',id)
+    const back=Date.now();await ret.tap();await p.waitForURL(u=>u.pathname==='/');await p.locator('[data-daily-quest]').nth(10).waitFor()
+    console.log('RETURN_OK',id,Date.now()-back)
   }else{throw Error('RETURN_MISSING: '+id)}
   await p.waitForFunction(id=>__luxStore.getState().daily.find(t=>t.id===id)?.done,id)
+  if(endurance) console.log('LOAD_SAMPLE',id,await p.evaluate(()=>JSON.stringify({stats:window.stress,heap:performance.memory?.usedJSHeapSize,space:__luxPrimaryProgressCodec.nativeLength()})))
   const result=await p.evaluate(id=>{const s=__luxStore.getState(),t=s.dailyLog[s.today].tasks.find(x=>x.id===id);return [t.done,t.progress,s.xp]},id)
   assert.deepEqual(result.slice(0,2),[true,target]);console.log('DAILY_COMPLETE',id,seen.size,result,Date.now()-start)
- }catch(e){console.log('INCOMPLETE',id,seen.size,e.message.slice(0,550),(await p.locator('body').innerText().catch(()=>'-')).slice(-148));failures++}
+ }catch(e){console.log('INCOMPLETE',id,seen.size,e.message.slice(0,550),(await p.locator('body').innerText().catch(()=>'-')).slice(-620));failures++;if(endurance)throw e}
  }
 
  const summary=()=>p.evaluate(()=>{const s=__luxStore.getState();return [s.daily.filter(t=>t.done).length,s.xp,s.formalAttemptLog.length]})

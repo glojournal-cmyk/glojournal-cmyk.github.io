@@ -2922,10 +2922,17 @@ async function settleMasteryReceipt(row){
   const {scoreApprovedDailySlots}=await import('./daily-approved-slot-evidence-20261206.js?runtime=a168202701010001');
   const codec=globalThis.__luxPrimaryProgressCodec;
   await codec.publishAward('attempt:'+attemptId,[row.questionId,subject,row.correct,null,null,taskId],store,()=>{
-    const live=store.getState(),task=live.daily?.find(t=>t.id===taskId&&t.planDate===day);
+    const current=store.getState(),past=day<todayKey();
+    // A crash can separate the durable slot from its learning award across midnight.
+    // Use only its sealed assignment, never reconstruct a plan or touch today's totals.
+    if(past&&(!Number.isFinite(Date.parse(row.at))||current.today!==todayKey()||
+       current.formalAttemptLog?.some(a=>a.questionId===row.questionId&&a.at>row.at)))
+       throw Error('Original Mastery assignment needs verification');
+    const live=past?{...current,today:day,daily:current.dailyLog?.[day]?.tasks}:current;
+    const task=live.daily?.find(t=>t.id===taskId&&t.planDate===day);
     const resolved=resolveOrdinaryDailySlotTask(task,day,subject);
     if(!['y8-mastery-a','y8-mastery-b'].includes(taskId)||!mixedDailyTask(task)||!resolved||
-       day!==todayKey()||live.today!==day||row.mode!=='daily-mastery'||row.recoveryFor||
+       day>todayKey()||live.today!==day||row.mode!=='daily-mastery'||row.recoveryFor||
        row.formal!==true||row.repair!==false||row.assisted!==false||row.hintUsed!==false||row.scaffolded!==false||
        typeof row.correct!=='boolean'||seen(live))throw Error('Mastery assignment changed. Reopen to verify.');
     const journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,[row]);
@@ -2934,11 +2941,19 @@ async function settleMasteryReceipt(row){
     const patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day,taskId);
     if(!patch||!before.valid||!after.valid||after.attempts!==before.attempts+1||
        after.correct!==before.correct+Number(row.correct))throw Error('Unverified Mastery progress');
+    return withCheckedDay(day,()=>{
+    if(past)store.setState({today:day,daily:live.daily});
+    try{
     recordAttemptTransaction(row.questionId,row.correct,subject,{
       ...row,admittedAt:row.at,yearOverride:row.year,progressionTask:taskId,progressionMode:row.mode
     },live,row);
-    publishProgress(store,store.getState(),{formalAttemptLog:journal,...patch});
+    }finally{
+      if(past)store.setState({today:current.today,daily:current.daily,xpToday:current.xpToday,
+        questionsToday:current.questionsToday,gameXpToday:current.gameXpToday});
+    }
+    publishProgress(store,store.getState(),{formalAttemptLog:journal,...patch,...(past?{daily:current.daily}:{})});
     return {saved:true};
+    });
   });
   if(!seen(store.getState()))throw Error('Reopen to verify saved Mastery answer.');
 }
@@ -3626,7 +3641,7 @@ async function restoreDurableMarkedAnswers(){
    if(!archived.length)return;
    const owed=archived.filter(r=>r.awardRequired)
    if(owed.length)await globalThis.__luxPrimaryProgressCodec.confirmChecked(owed)
-   const fresh=archived.filter(r=>r.day===todayKey()&&r.bankVersion==='mixed-mastery-v1');
+   const fresh=archived.filter(r=>r.day<=todayKey()&&r.bankVersion==='mixed-mastery-v1');
    if(fresh.length){
      const existing=new Set(store.getState().formalAttemptLog?.map(e=>e.attemptId));
      for(const row of fresh)if(settlingMastery.has(row.attemptId)||!existing.has(row.attemptId))await applyMasteryReceipt(row);
