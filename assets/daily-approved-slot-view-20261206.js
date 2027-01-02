@@ -37,9 +37,12 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
     if(!resolved||resolved.entry.subject!==subject||state.today!==day||new URLSearchParams(search).toString()!==resolved.href.split('?')[1])throw Error('No verified fixed Daily assignment.');
     const archived=await readFirstApprovedDailySlots(day,taskId);if(!active)return;
 
-    if(mastery&&archived.some(r=>r.bankVersion==='mixed-mastery-v1'&&!store.getState().formalAttemptLog?.some(e=>e.attemptId===r.attemptId))){
-
-     for(const r of archived){if(!active)return;await store.getState().applyMasteryReceipt(r)}
+    if(mastery){
+     for(const r of archived){
+      if(!active)return;
+      if(r.bankVersion==='mixed-mastery-v1')await store.getState().applyMasteryReceipt(r);
+     }
+     if(!active)return;
     }
     const live=store.getState(),journal=mergeOrdinaryDailySlotJournal(live.formalAttemptLog,archived),patch=reconcileOrdinaryDailySlotState({...live,formalAttemptLog:journal},day,taskId);
     if(!patch)throw Error('The saved Daily assignment changed. Return Home.');

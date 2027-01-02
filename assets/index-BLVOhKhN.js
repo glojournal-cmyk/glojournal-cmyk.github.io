@@ -2146,6 +2146,11 @@ function patchedAward(kind, options = {}) {
   return result;
 }
 
+// The shell's first hydrateDay is a synchronous verified write. Never start
+// a recovered Mastery award until that write has returned. This does not
+// delay rendering, run a timer, or change any storage barrier.
+let signalDailyHydrated;
+const dailyHydrated=new Promise(resolve=>{signalDailyHydrated=resolve});
 function patchedHydrateDay(...args) {
   const before = store.getState();
   const calendar = todayKey();
@@ -2154,6 +2159,7 @@ function patchedHydrateDay(...args) {
   }
   const result = originalHydrateDay(...args);
   normalizeState();
+  signalDailyHydrated();
   return result;
 }
 
@@ -2893,7 +2899,20 @@ function patchedRecordAttempt(questionId, correct, subject, meta = {}) {
 // The protected first-answer writer precedes the publisher. A killed page
 // can leave just the immutable receipt. Settle that receipt BEFORE generic
 // startup reconciliation can merge it as progress without its learning effects.
-async function applyMasteryReceipt(row){
+const settlingMastery=new Map();
+function applyMasteryReceipt(row){
+  if(row.bankVersion!=='mixed-mastery-v1')return;
+  // A batched in-memory row is not a durable acknowledgement. Startup and
+  // the practice view must await the SAME decision even if it is visible.
+  const id=row.attemptId;
+  if(settlingMastery.has(id))return settlingMastery.get(id);
+  if(store.getState().formalAttemptLog?.some(e=>e.attemptId===id))return;
+  const pending=dailyHydrated.then(()=>settleMasteryReceipt(row))
+    .finally(()=>settlingMastery.delete(id));
+  settlingMastery.set(id,pending);
+  return pending;
+}
+async function settleMasteryReceipt(row){
   const {day,dailyTaskId:taskId,subject,attemptId}=row;
   if(row.bankVersion!=='mixed-mastery-v1')return;
   const seen=s=>s.formalAttemptLog?.some(e=>e.attemptId===attemptId);
@@ -3609,7 +3628,7 @@ async function restoreDurableMarkedAnswers(){
    const fresh=archived.filter(r=>r.day===todayKey()&&r.bankVersion==='mixed-mastery-v1');
    if(fresh.length){
      const existing=new Set(store.getState().formalAttemptLog?.map(e=>e.attemptId));
-     for(const row of fresh)if(!existing.has(row.attemptId))await applyMasteryReceipt(row);
+     for(const row of fresh)if(settlingMastery.has(row.attemptId)||!existing.has(row.attemptId))await applyMasteryReceipt(row);
    }
    const state=store.getState();
    const merged=mergeMarkedEvidence(state.formalAttemptLog,archived);

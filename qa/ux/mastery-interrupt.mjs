@@ -5,7 +5,7 @@ const base=process.env.QA_BASE_URL,engine=process.argv[2]
 assert.equal(new URL(base).hostname,'127.0.0.1')
 const b=await ({chromium,webkit})[engine].launch()
 try{
- for(const test of ['wrong','interrupted','legacy']){
+ for(const test of ['wrong','interrupted','slow','legacy']){
   const c=await b.newContext({timezoneId:'Europe/London',hasTouch:true,viewport:{width:1194,height:834},serviceWorkers:'block'})
   await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort())
   const p=await c.newPage()
@@ -19,6 +19,14 @@ try{
    assert.notEqual(body,code)
    await r.fulfill({response:res,body})
   })
+  // Hold the publisher between the durable marker and ledger decision.
+  // 4f2c20a could race the shell hydrateDay here, throwing Awaiting verified reward.
+  if(test==='slow')await p.route('**/primary-progress-compact-20261226.js*',async r=>{
+   const res=await r.fetch(),code=await res.text()
+   const body=code.replaceAll('await ledger(id,intent,true)',"if(id.includes('v3-daily-slot:'))await new Promise(r=>setTimeout(r,950));await ledger(id,intent,true)")
+   assert.notEqual(code,body)
+   await r.fulfill({response:res,body})
+  })
   await p.goto(base)
   await p.locator('[data-daily-quest-id="y8-mastery-a"]').tap()
   const card=p.locator('.lux-practice-view [data-question-id]:visible').first()
@@ -30,7 +38,7 @@ try{
   },qid)
   await card.getByRole('button',{name:test==='wrong'?/always has pH 7/:/pH below 7/}).tap()
   await p.getByText(test==='wrong'?'Not quite.':test==='legacy'?'Well done!':'synthetic stop before award',{exact:true}).first().waitFor()
-  if(test==='interrupted')assert.deepEqual(await state(),[0,0,0,null,null])
+  if(test==='interrupted'||test==='slow')assert.deepEqual(await state(),[0,0,0,null,null])
   for(let i=0;i<2;i++){
    await p.reload({waitUntil:'networkidle'})
    await card.waitFor()
@@ -38,7 +46,7 @@ try{
    const result=await state()
    if(test==='wrong')assert.deepEqual(result,[0,1,0,true,'2027-01-12'])
    if(test==='legacy')assert.deepEqual(result,[0,1,1,null,null])
-   if(test==='interrupted'){assert.deepEqual(result.slice(0,4),[4,1,1,false]);assert.ok(result[4])}
+   if(test==='interrupted'||test==='slow'){assert.deepEqual(result.slice(0,4),[4,1,1,false]);assert.ok(result[4])}
    console.log(engine,test,i,result)
   }
   await c.close()

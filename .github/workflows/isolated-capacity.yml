@@ -1,7 +1,7 @@
 name: Isolated capacity and delayed startup
 on:
   push:
-    branches: [qa/mastery-xp-2f775a2, qa/y8-departure-6172277, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
+    branches: [qa/mastery-hydrate-4f2c20a, qa/y8-departure-6172277, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          if [ "$GITHUB_REF_NAME" = qa/mastery-xp-2f775a2 ] || [ "$GITHUB_REF_NAME" = qa/y8-departure-6172277 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
+          if [ "$GITHUB_REF_NAME" = qa/mastery-hydrate-4f2c20a ] || [ "$GITHUB_REF_NAME" = qa/y8-departure-6172277 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
@@ -42,7 +42,7 @@ jobs:
           node qa/p0-release/star.mjs || status=1
           exit $status
   vocabulary:
-    if: github.ref_name == 'qa/mastery-xp-2f775a2' || github.ref_name == 'qa/y8-departure-6172277' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
+    if: github.ref_name == 'qa/mastery-hydrate-4f2c20a' || github.ref_name == 'qa/y8-departure-6172277' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -68,14 +68,14 @@ jobs:
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
       - name: Verify Mastery XP, scheduling and interrupted receipts
-        if: github.ref_name == 'qa/mastery-xp-2f775a2'
+        if: github.ref_name == 'qa/mastery-hydrate-4f2c20a'
         run: |
           export PROOF="$RUNNER_TEMP/mastery" QA_DAY=2027-01-10 ONLY=y8-mastery-a,y8-mastery-b QA_MASTERY_XP=1
           mkdir -p "$PROOF/${{ matrix.browser }}"
           node qa/continuity/loopback.mjs qa/ux/day.mjs ${{ matrix.browser }}
           node qa/continuity/loopback.mjs qa/ux/mastery-interrupt.mjs ${{ matrix.browser }}
       - name: Verify closed handle replacement, first answers and permanent refusal
-        if: github.ref_name == 'qa/mastery-xp-2f775a2' || github.ref_name == 'qa/y8-departure-6172277'
+        if: github.ref_name == 'qa/mastery-hydrate-4f2c20a' || github.ref_name == 'qa/y8-departure-6172277'
         run: |
           for subject in french latin; do
             GATE=1 RIGHT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
@@ -117,7 +117,7 @@ jobs:
           node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
 
       - name: Validate Y8 science variants and original pinned answers with synthetic tasks
-        if: github.ref_name == 'qa/mastery-xp-2f775a2' || github.ref_name == 'qa/y8-departure-6172277'
+        if: github.ref_name == 'qa/mastery-hydrate-4f2c20a' || github.ref_name == 'qa/y8-departure-6172277'
         run: |
           export SITE="$PWD/staging/public"
           node qa/reserve-y8-science/audit.mjs
