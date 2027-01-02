@@ -120,10 +120,22 @@ try{
   await p.waitForTimeout(350)
   await snap('finished')
   const ret=p.getByRole('link',{name:/Return to Daily Tasks|Return to Home|Today.s journey|Back to Daily Tasks/}).first()
-  if(await ret.isVisible()){
+  if(process.env.ONWARD){
+    assert.ok(await ret.isVisible())
+    const onward=p.locator('a.sg-onward')
+    const link=await onward.getAttribute('href')
+    const task=new URL(link,base).searchParams.get('task')
+    assert.ok(task&&task!==id)
+    await onward.tap()
+    await p.waitForURL(u=>u.searchParams.get('task')===task)
+    await p.locator('[data-question-id]:visible').first().waitFor()
+    console.log('DIRECT_TASK',id,task)
+    await p.locator('a.sg-way[href="/"]').first().tap()
+    await p.locator('[data-daily-quest]').nth(10).waitFor()
+  }else if(await ret.isVisible()){
     await ret.tap();await p.waitForURL(u=>u.pathname==='/');await p.locator('[data-daily-quest]').nth(10).waitFor()
     console.log('RETURN_OK',id)
-  }else{console.log('RETURN_MISSING',id);await home()}
+  }else{throw Error('RETURN_MISSING: '+id)}
   await p.waitForFunction(id=>__luxStore.getState().daily.find(t=>t.id===id)?.done,id)
   const result=await p.evaluate(id=>{const s=__luxStore.getState(),t=s.dailyLog[s.today].tasks.find(x=>x.id===id);return [t.done,t.progress,s.xp]},id)
   assert.deepEqual(result.slice(0,2),[true,target]);console.log('DAILY_COMPLETE',id,seen.size,result,Date.now()-start)

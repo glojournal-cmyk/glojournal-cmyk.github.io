@@ -9,6 +9,7 @@ pause='--pause' in sys.argv
 assert not pause or continuity
 replay_files=['assets/daily-task-presentation-20261004.js','assets/daily-v3-vocab-recovery-ledger-20261206.js', 'assets/daily-v3-recovery-evidence-candidate.js']
 continuity_delta={
+    'assets/home-rpg-live-20261019.js',
     'assets/index-BLVOhKhN.js',
     'assets/daily-approved-slot-view-20261206.js',
     'assets/daily-v3-pinned-recovery-plan-20261206.js',

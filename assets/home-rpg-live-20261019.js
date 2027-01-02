@@ -167,7 +167,12 @@ if (!window.__luxRpgLiveHome) {
   // Keep React's REAL Recovery controls mounted in its own React tree.
   // CSS displays that existing panel above the RPG scene without reparenting
   // React nodes, replacing answers or touching the learner's saved record.
+  // A direct dated return may mount before React hydrates the document.
+  // Preserve only the live dialog's presentation flags; never reopen a closed dialog.
+  let recoveryChrome = null;
   function closeGardenModal() {
+    recoveryChrome?.disconnect();
+    recoveryChrome = null;
     gardenModal = null;
     document.documentElement.classList.remove('lux-rpg-recovery-open','lux-rpg-record-open');
     root.querySelectorAll('.rpg-modal-dimmer-live,.rpg-record-modal-live,.rpg-modal-note-live').forEach(node => node.remove());
@@ -200,7 +205,17 @@ if (!window.__luxRpgLiveHome) {
     if(gardenModal==='recovery'||!onHome())return;
     modalChrome('Recovery');
     gardenModal = 'recovery';
-    document.documentElement.classList.add('lux-rpg-recovery-open');
+    const showRecoveryChrome = () => {
+      if (gardenModal !== 'recovery' || !onHome() || !root.isConnected) return;
+      const flags = document.documentElement.classList;
+      if (!flags.contains('lux-rpg-live-active') || !flags.contains('lux-rpg-recovery-open'))
+        flags.add('lux-rpg-live-active','lux-rpg-recovery-open');
+    };
+    showRecoveryChrome();
+    if (typeof MutationObserver !== 'undefined') {
+      recoveryChrome = new MutationObserver(showRecoveryChrome);
+      recoveryChrome.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    }
     const hint = make('p','rpg-modal-note-live','Checking your saved Recovery tasks…');
     root.append(hint);
     // Recovery was paused during the iPad memory emergency, so a DOM-only
@@ -209,6 +224,7 @@ if (!window.__luxRpgLiveHome) {
     void loadRecovery(retry)
       .then(module => {
         if (gardenModal !== 'recovery' || !onHome() || !hint.isConnected) return;
+        showRecoveryChrome();
         module.mountRecoveryPanel(date);
         const panel = document.getElementById('lux-recovery-quests');
         if (!panel) throw Error('Recovery panel did not mount');
@@ -520,9 +536,9 @@ if (!window.__luxRpgLiveHome) {
       else goalControl.textContent='Reward goal loading…';
     });
     world.append(goalControl);
-    const importControl=make('button','rpg-import-control-live rpg-goal-control-live','Import backup');
+    const importControl=make('button','rpg-import-control-live rpg-goal-control-live','Progress & backup');
     importControl.type='button';
-    importControl.setAttribute('aria-label','Import saved Scholar Garden progress from Files');
+    importControl.setAttribute('aria-label','Open progress & backup options');
     importControl.addEventListener('click',()=>nativePanel('backup'));
     world.append(importControl);
     // Rehome the original no-credit Pet personality greeting into the visible

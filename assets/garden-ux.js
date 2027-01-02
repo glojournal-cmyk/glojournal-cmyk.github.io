@@ -81,9 +81,9 @@
  if(!['/garden','/pet','/scholar'].includes(path))return
  const show=()=>{
    if(document.querySelector('.sg-excursion')||location.pathname.replace(/\/$/,'')!==path)return
-   const nav=document.querySelector('.lux-companion-bottom-nav,nav.fixed')
+   const nav=document.querySelector('.lux-garden-nav,.lux-companion-bottom-nav,nav.fixed')
    const a=Array.from(nav?.querySelectorAll('a[href]')||[]).find(el=>el.pathname.replace(/\/$/,'')===prior)
-   if(a){a.classList.add('sg-excursion');a.setAttribute('title','Back to '+destinations[prior])}
+   if(a){a.classList.add('sg-excursion');a.setAttribute('title','Back to '+destinations[prior]);a.setAttribute('aria-label','Back to '+destinations[prior])}
  }
  root.addEventListener('lux:app-ready',show,{once:true})
  root.addEventListener('load',show,{once:true})

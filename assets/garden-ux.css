@@ -31,8 +31,8 @@ html.sg-journey body .lux-practice-view [data-question-id] .sg-question-head a.s
  color:var(--sg-ink)!important;-webkit-text-fill-color:var(--sg-ink)!important;
  background:var(--sg-paper)!important;text-align:center;
 }
-html.sg-journey .sg-fixed a.sg-onward{background:#173e50!important;color:#fffbf1!important;-webkit-text-fill-color:#fffbf1!important}
-html.sg-journey .sg-fixed a.sg-onward + a{background:var(--sg-paper)!important;color:var(--sg-ink)!important}
+html.sg-journey body main .sg-fixed.approved-slot-view a.btn-primary.sg-onward{background:#173e50!important;color:#fffbf1!important;-webkit-text-fill-color:#fffbf1!important}
+html.sg-journey body main .sg-fixed.approved-slot-view a.btn-primary.sg-onward + a.btn-primary{background:var(--sg-paper)!important;color:var(--sg-ink)!important}
 html.sg-journey .lux-practice-view :is([role=alert],[role=status]):not(:empty){
  line-height:1.5;overflow-wrap:anywhere;scroll-margin-block:24px
 }
@@ -110,3 +110,17 @@ html.sg-material main{padding-bottom:var(--sg-floor)}
 @media(prefers-reduced-motion:reduce){
  html.sg-journey :is(.sg-way,.sg-result-way,.sg-question-head,.lux-mission-v2){animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* Short landscape viewports also set compact when the keyboard is NOT open.
+   Restore the origin there, without displacing the active answer editor. */
+html.sg-journey.lux-daily-ux-ready.lux-daily-compact:not(.lux-practice-keyboard-open):not(.lux-keyboard-open):not(:has(input:focus,textarea:focus)) .lux-practice-view [data-question-id] > .sg-question-head:has(a.sg-way){
+ display:flow-root!important;min-height:44px!important
+}
+html.sg-journey .lux-play-hall-open{min-width:44px!important}
+html.sg-journey :is(#petMpReallocationLink,#savingAuditLink,#papers .subject-block p.muted a),
+html.sg-subject main a[href^="/assessment/"]{
+ display:inline-flex;align-items:center;min-height:44px;line-height:1.35;white-space:normal;max-width:100%
+}
+html.sg-subject header button[aria-label^="Open the 30 day"]{min-height:44px!important}
+html.sg-journey #lux-rpg-modal-close:focus-visible{outline-offset:-4px}
+html.sg-journey :is(.recovery-return,.pinned-recovery-readable button:not([hidden])){min-height:44px;white-space:normal;overflow-wrap:anywhere}
+html.sg-material :is(article form, .paper-actions) :is(button,a):not([hidden]){min-height:44px;line-height:1.3;white-space:normal}
