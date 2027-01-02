@@ -37,6 +37,8 @@ export function sessionGains(items=[],log=[],history={}){
 }
 export function ProgressSummary({gains}){return gains?h('aside',{'aria-label':'Your progress this session','data-memory-recovered-ids':JSON.stringify(gains.recoveredIds||[]),className:'mt-4 rounded-xl bg-sage/60 p-4'},h('h2',{className:'font-display text-xl font-semibold'},'Your progress this session'),...gains.lines.map((line,i)=>h('p',{key:i,className:'mt-2 text-base'},line))):null;}
 export function SessionResult({score,formalCount,coach,errors,daily,backHref,nextHref,onAgain,marks=false,gains,xpEarned,vocabProgress=null}){
+ const way=globalThis.GardenWay?.current();
+ const freeExit=!daily&&way&&['subject','library'].includes(way.kind);
  const points=improvementPoints(coach,errors);
  const first=Number(score?.firstPassCorrect)||0, total=Number(formalCount)||0;
  const percent=marks?Number(score?.percentage)||0:Math.round(100*first/Math.max(1,total));
@@ -71,6 +73,7 @@ export function SessionResult({score,formalCount,coach,errors,daily,backHref,nex
     ' repaired · +'+score.repairPoints+' session points'):null,
  h(ProgressSummary,{gains}),
  points.length?h('div',{className:'mt-4'},h('h2',{className:'font-display text-xl font-semibold'},'Focus on next'),h('ul',{className:'mt-2 space-y-2'},...points.map((p,i)=>h('li',{key:i,className:'rounded-xl bg-sage/50 p-3'},h('p',{className:'font-medium'},p.title),h('p',{className:'mt-1 text-sm text-muted'},p.detail))))):h('p',{className:'mt-4 rounded-xl bg-sage/50 p-3 text-sm'},'No missed answers in this set. A later review will check what you still remember.'),
+ freeExit?h('a',{href:way.href,className:'sg-way sg-result-way'},'← '+way.label):null,
  // Always offer a clear direct Home route after a completed quiz.
  // Browser-level navigation avoids reusing a stale, memory-heavy SPA root.
  h('a',{href:'/',className:'mt-4 mr-3 inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 text-navy',
@@ -82,4 +85,4 @@ export function SessionResult({score,formalCount,coach,errors,daily,backHref,nex
  h('p',{className:'mt-2 text-sm text-muted'},marks?'These marks are practice feedback. This practice does not award formal mastery.':'Repairs earn half-credit in the session score and do not raise formal mastery.'),
  h('div',{className:'mt-3 grid gap-2 sm:grid-cols-2'},...(coach?.depthSummary||[]).map(d=>h('p',{key:d.depth,className:'rounded-lg bg-sage/50 p-3'},`${d.label}: ${d.correct} / ${d.attempted} formal correct`))),
  ...(coach?.cards||[]).map(c=>h('div',{key:c.skill,className:'mt-3 rounded-lg border border-line p-3'},h('p',{className:'font-medium'},c.title),h('p',{className:'mt-1 text-sm text-muted'},c.detail))),
- h('div',{className:'mt-4 flex flex-wrap gap-3'},backHref&&h('a',{href:backHref,className:'inline-flex min-h-11 items-center underline'},'Return to subject'),onAgain&&h('button',{type:'button',onClick:onAgain,className:'min-h-11 underline'},'Practise again'))));}
+ h('div',{className:'mt-4 flex flex-wrap gap-3'},!daily&&!freeExit&&backHref&&h('a',{href:backHref,className:'inline-flex min-h-11 items-center underline'},'Return to subject'),onAgain&&h('button',{type:'button',onClick:onAgain,className:'min-h-11 underline'},'Practise again'))));}

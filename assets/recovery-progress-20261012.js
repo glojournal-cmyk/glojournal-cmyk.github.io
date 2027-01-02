@@ -30,5 +30,5 @@ export function RecoveryProgress({subject,date}){
   h('p',null,done?'Credited to '+date+' · today’s tasks remain separate':count+' / '+target+' correct answers · '+remaining+' more needed for '+date),
   other?h('p',null,(labels[otherId]||otherId)+': '+(other.progress||0)+' / '+other.target+(other.done?' ✓':'')):null,
   !done&&remaining>0?h('a',{href,style:{display:'inline-flex',minHeight:44,alignItems:'center',marginRight:16}},'Continue recovery · '+remaining+' remaining'):null,
-  h('a',{href:'/',style:{display:'inline-flex',minHeight:44,alignItems:'center'}},'Choose another recovery date →'));
+  h('a',{href:globalThis.GardenWay?.recovery(date).href||'/',style:{display:'inline-flex',minHeight:44,alignItems:'center'}},'Return to Recovery →'));
 }

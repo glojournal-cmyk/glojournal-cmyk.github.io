@@ -96,8 +96,12 @@ export function ApprovedDailySlotView({react,jsx,store,subject,today,readTopic,q
  if(feedback)return card([heading,h('h2',{children:feedback.prompt}),h('p',{role:'status',children:feedback.already?'Your first answer was already saved.':feedback.correct?'Well done!':'Not quite.'}),feedback.physicsMark?h('p',{children:'Marks: '+feedback.physicsMark.score+' / '+feedback.physicsMark.total}):null,!feedback.correct&&feedback.model?scheme(jsx,feedback.physicsMark?'Source mark scheme':'Correct answer',feedback.model):null,h('button',{type:'button',className:languagesUI?'approved-slot-continue':'btn-primary',...(languagesUI?{style:{minHeight:'48px',padding:'10px 20px',background:'#e9c483',color:'#102033',borderRadius:'12px',fontWeight:700}}:{}),onClick:()=>{setFeedback(null)},children:feedback.physicsMark?'Save & Continue':'Continue'}),home]);
  if(!bank)return card([heading,h('p',{role:'status',children:error||'Restoring saved Daily questions…'}),error?h('button',{type:'button',onClick:()=>setRetry(n=>n+1),children:'Retry loading questions'}):null,home]);
  if(!session?.eligible)return card([heading,h('p',{role:'alert',children:session?.reason||'Assignment unavailable.'}),home]);
+ // Render navigation only after the ordinary verified result, never from a last click.
+ const onward=!q&&session.score.completed&&task?.done===true&&!busy&&!error
+   ?globalThis.GardenWay?.next(state,task,day,globalThis.LuxJourney):null;
  if(!q)return card([heading,h('p',{role:'status',children:session.score.completed?(taskId==='languages-standard'&&!task.done?'Language section completed.':'Daily task completed.'):'All allocated slots answered. Your marks are saved; further approved practice is required.'}),
-   other&&!task.done?h('a',{href:other.href,className:'btn-primary',children:'Continue '+(other.entry.subject==='french'?'French':'Latin')}):null,home]);
+   other&&!task.done?h('a',{href:other.href,className:'btn-primary',children:'Continue '+(other.entry.subject==='french'?'French':'Latin')}):null,
+   onward?h('a',{className:'btn-primary sg-onward',href:onward.href,children:onward.label}):null,home]);
  if(!supported)return card([heading,h('p',{role:'alert',children:'This question requires a format not yet supported by this player.'}),home]);
  const disabled=!audio.heard||busy||!diagramReady||guard.lost||guard.pending!==null;
  const readResponse=form=>q.physicsFields?physicsFormValue(form):form.querySelector('textarea')?.value||'';

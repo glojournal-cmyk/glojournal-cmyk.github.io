@@ -21,7 +21,7 @@ mapping=json.loads((root/'audio.json').read_text())
 m=json.loads((p/'core-manifest.json').read_text())
 assert m['source'].startswith('cc83b388') and len(m['files'])==1842
 early=['assets/primary-progress-compact-20261226.js','assets/star-map-gallery-20261004.js']
-if continuity:early.extend(('assets/session._kind-WQJEPsST.js','assets/practice-drafts-20261004.js','assets/fixed-study-surface-20261231.js'))
+if continuity:early.extend(('assets/session-reflection-20261004.js','assets/recovery-progress-20261012.js','assets/session._kind-WQJEPsST.js','assets/practice-drafts-20261004.js','assets/fixed-study-surface-20261231.js'))
 for f in early:
  assert sha((p/f).read_bytes())==m['files'][f]
  data=Path(f).read_bytes()
@@ -125,10 +125,23 @@ if continuity:
  canonical='/app.css?ux=20261013-corrections2'
  alias='/app.css?v=20260930-study1&ux=20261013-corrections2'
  assert canonical in (p/'assets/index-BLVOhKhN.core.js').read_text()
+ # Two presentation files, no other files from the working directory.
+ ui=['assets/garden-ux.js','assets/garden-ux.css']
+ for f in ui:
+  assert f not in m['files'] and not (p/f).exists()
+  data=Path(f).read_bytes()
+  (p/f).write_bytes(data)
+  m['files'][f]=sha(data)
+ ux='<link rel="stylesheet" href="/'+ui[1]+'?rev='+m['files'][ui[1]][:16]+'"><script defer src="/'+ui[0]+'?rev='+m['files'][ui[0]][:16]+'"></script>'
  for page in p.rglob('*.html'):
   src=page.read_text()
   if '<head>' not in src:continue
   src=src.replace('href="'+alias+'"','href="'+canonical+'"')
+  # Keep activation, repair and administrative utilities byte-identical.
+  key=page.relative_to(p).as_posix()
+  if key=='index.html' or key.startswith(('study/','assessment/','garden/','pet/','play/','scholar/','notes/','progress/','session/')):
+   assert '</head>' in src, key
+   src=src.replace('</head>',ux+'</head>',1)
   info='<meta name="garden-build" content="'+os.environ['GITHUB_SHA']+'">'
   src=src.replace('<head>','<head>'+info,1).replace('/'+guard+'?v=1"', '/'+guard+'?v=1&trace='+m['files'][guard][:14]+'"')
   page.write_bytes(src.encode())
@@ -137,7 +150,8 @@ if continuity:
 for f,h in m['files'].items():
  b=b''.join((p/('pdf-piece-'+str(i)+'.bin')).read_bytes() for i in range(2)) if f.endswith('French_Future_Tense_Image_Notes.pdf') else (p/f).read_bytes()
  assert sha(b)==h,f
-assert len(m['files'])==1933
+assert len(m['files'])==(1935 if continuity else 1933)
+if continuity:assert len(set(m['files'])-set(ui))==1933
 m['source']=os.environ['GITHUB_SHA']
 assert re.fullmatch('[a-f0-9]{40}',m['source'])
 headers=p/'_headers'
@@ -145,8 +159,8 @@ old_source=b'X-Garden-Source: cc83b388a1763c130a757e55402a19432dee6cdb'
 assert headers.read_bytes().count(old_source)==1
 headers.write_bytes(headers.read_bytes().replace(old_source,b'X-Garden-Source: '+m['source'].encode()))
 (p/'core-manifest.json').write_text(json.dumps(m,sort_keys=True))
-(p/'source.json').write_text(json.dumps(dict(source=m['source'],runtime='a168202701010001',count=1933,issuancePaused=pause)))
-print('COMPATIBLE WRAPPER 1933',m['source'],sha((p/'core-manifest.json').read_bytes()))
+(p/'source.json').write_text(json.dumps(dict(source=m['source'],runtime='a168202701010001',count=len(m["files"]),issuancePaused=pause)))
+print('COMPATIBLE WRAPPER',len(m['files']),m['source'],sha((p/'core-manifest.json').read_bytes()))
 import base64
 files={}
 corpus={}

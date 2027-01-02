@@ -114,7 +114,7 @@ try{
     const el=document.querySelector('.lux-practice-view [data-question-id]')
     return el&&(el.dataset.slotId||el.dataset.questionId)!==slot||[...document.querySelectorAll('a')].some(x=>/^Continue (Latin|French)$/.test(x.innerText))
    },slot)
-   
+
   }
   await p.waitForFunction(id=>window.__luxStore?.getState().daily.find(t=>t.id===id)?.done,id)
   await p.waitForTimeout(350)
