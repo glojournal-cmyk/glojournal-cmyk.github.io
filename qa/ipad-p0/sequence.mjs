@@ -82,6 +82,15 @@ async function pageInContext() {
   });
   return page;
 }
+if(process.env.QA_PROJECTION_TRACE){
+  await context.route('**/primary-progress-compact-20261226.js*',async route=>{
+   const response=await route.fetch(),src=await response.text()
+   const body=src.replaceAll('projectionFailed=true', "console.warn('QA_FIRST_PROJECTION',String(e?.message).slice(0,100),String(e?.stack).slice(0,1500));projectionFailed=true")
+   assert.notEqual(src,body)
+   await route.fulfill({response,body})
+  })
+  context.on('console',msg=>{if(msg.text().startsWith('QA_FIRST_PROJECTION'))console.log(msg.text())})
+}
 const page = await pageInContext();
 const injectFault = mode === 'fault' || mode === 'stage-fault';
 if (injectFault) await context.addInitScript(() => {

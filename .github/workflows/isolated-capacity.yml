@@ -1,7 +1,7 @@
 name: Isolated capacity and delayed startup
 on:
   push:
-    branches: [qa/mastery-hydrate-4f2c20a, qa/y8-departure-6172277, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
+    branches: [qa/garden-storage-20270102, qa/y8-departure-6172277, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
       - run: |
-          if [ "$GITHUB_REF_NAME" = qa/mastery-hydrate-4f2c20a ] || [ "$GITHUB_REF_NAME" = qa/y8-departure-6172277 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
+          if [ "$GITHUB_REF_NAME" = qa/garden-storage-20270102 ] || [ "$GITHUB_REF_NAME" = qa/y8-departure-6172277 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
             git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
             python3 qa/p0-release/stage.py --continuity
@@ -42,7 +42,7 @@ jobs:
           node qa/p0-release/star.mjs || status=1
           exit $status
   vocabulary:
-    if: github.ref_name == 'qa/mastery-hydrate-4f2c20a' || github.ref_name == 'qa/y8-departure-6172277' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
+    if: github.ref_name == 'qa/garden-storage-20270102' || github.ref_name == 'qa/y8-departure-6172277' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -68,14 +68,14 @@ jobs:
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
       - name: Verify Mastery XP, scheduling and interrupted receipts
-        if: github.ref_name == 'qa/mastery-hydrate-4f2c20a'
+        if: github.ref_name == 'qa/garden-storage-20270102'
         run: |
           export PROOF="$RUNNER_TEMP/mastery" QA_DAY=2027-01-10 ONLY=y8-mastery-a,y8-mastery-b QA_MASTERY_XP=1
           mkdir -p "$PROOF/${{ matrix.browser }}"
           node qa/continuity/loopback.mjs qa/ux/day.mjs ${{ matrix.browser }}
           node qa/continuity/loopback.mjs qa/ux/mastery-interrupt.mjs ${{ matrix.browser }}
       - name: Verify closed handle replacement, first answers and permanent refusal
-        if: github.ref_name == 'qa/mastery-hydrate-4f2c20a' || github.ref_name == 'qa/y8-departure-6172277'
+        if: github.ref_name == 'qa/garden-storage-20270102' || github.ref_name == 'qa/y8-departure-6172277'
         run: |
           for subject in french latin; do
             GATE=1 RIGHT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
@@ -117,7 +117,7 @@ jobs:
           node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
 
       - name: Validate Y8 science variants and original pinned answers with synthetic tasks
-        if: github.ref_name == 'qa/mastery-hydrate-4f2c20a' || github.ref_name == 'qa/y8-departure-6172277'
+        if: github.ref_name == 'qa/garden-storage-20270102' || github.ref_name == 'qa/y8-departure-6172277'
         run: |
           export SITE="$PWD/staging/public"
           node qa/reserve-y8-science/audit.mjs
@@ -130,3 +130,63 @@ jobs:
       - name: Twelve fast Home transitions, every synthetic record retained
         if: always() && !cancelled()
         run: node qa/ipad-p0/home-turnover.mjs ${{ matrix.browser }} full 3800
+  storage:
+    if: github.ref_name == 'qa/garden-storage-20270102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        lane: [daily, recovery, scale, profile, projection]
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
+          path: staging
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
+      - name: Stage isolated synthetic origin
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e 2f775a2771d8be6078d8e6fa00e8fc3079f97550 9338f3e95a971955d57f73e97f888b95ff0624b9
+          python3 qa/p0-release/stage.py --continuity
+      - name: Storage and learning evidence
+        shell: bash
+        run: |
+          set -eu
+          export MATRIX_ENGINE=${{ matrix.browser }} SITE="$PWD/staging/public" PROOF="$RUNNER_TEMP/qa"
+          mkdir -p "$PROOF/$MATRIX_ENGINE"
+          case "${{ matrix.lane }}" in
+            daily)
+              for date in 2027-01-05 2027-01-10; do
+                QA_DAY=$date node qa/continuity/loopback.mjs qa/ux/whole.mjs "$MATRIX_ENGINE"
+              done;;
+            recovery)
+              node qa/continuity/loopback.mjs qa/expansion/recover-time.mjs
+              node qa/continuity/loopback.mjs qa/expansion/extra-complete.mjs;;
+            scale)
+              node qa/storage/codec.mjs
+              node qa/storage/scale.mjs "$MATRIX_ENGINE";;
+            profile)
+              git worktree add --detach "$RUNNER_TEMP/baseline" 2f775a2771d8be6078d8e6fa00e8fc3079f97550
+              git worktree add --detach "$RUNNER_TEMP/baseline/staging" 9338f3e95a971955d57f73e97f888b95ff0624b9
+              (cd "$RUNNER_TEMP/baseline"; GITHUB_SHA=2f775a2771d8be6078d8e6fa00e8fc3079f97550 python3 qa/p0-release/stage.py --continuity)
+              for variant in before after; do
+                echo "BENCHMARK $variant"
+                dir=$SITE
+                if [ "$variant" = before ]; then dir="$RUNNER_TEMP/baseline/staging/public"; fi
+                SITE="$dir" node qa/storage/profile.mjs "$MATRIX_ENGINE" 5000 1 french archived
+              done;;
+            projection)
+              for i in {1..5};do
+                QA_PROJECTION_TRACE=1 node qa/ipad-p0/sequence.mjs "$MATRIX_ENGINE" full 3800 connection
+              done;;
+          esac

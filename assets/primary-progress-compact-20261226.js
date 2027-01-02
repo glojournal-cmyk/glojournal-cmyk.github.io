@@ -12,7 +12,7 @@
     if(root.__luxPrimaryProgressCodec||!root.document||!root.addEventListener||!root.performance)return noop;
     try{
      const key='garden-health-v1',clock=()=>Math.round(root.performance.now()),n=root.performance.getEntriesByType?.('navigation')?.[0];
-     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait checkedReadback cursorReadback cursorStart cursorOK cursorBlocked evidenceClosed'.split(' ');
+     const names='boot ready archive loading submit input idbOpen idbWrite idbRead idbAbort idbLimit inputOK inputReadback peer mark checkpoint checked compute preflight encoded marker decision apply committed feedback next end reject hidden visible hide cached restore navigation fault rejection stalled retry proofReadback archiveDeferred decisionWait applyWait readWait checkedReadback cursorReadback cursorStart cursorOK cursorBlocked evidenceClosed projectionCompute projectionCommit publisherFailed archiveFailed historyGrowth'.split(' ');
      const seq=[],id=(Math.random()*0xffffffff>>>0),source=root.document.querySelector?.('meta[name="garden-build"]')?.content;
      const info={schema:1,id,at:Date.now(),src:/^[a-f0-9]{40}$/.test(source)?source:'unlabelled',runtime:'a168202701010001',
        nav:['navigate','back_forward','reload'].includes(n?.type)?n.type:'other',discarded:root.document.wasDiscarded===true,
@@ -82,20 +82,37 @@
 
   const KEY="lux-scholar-garden-v1",SAFETY=KEY+"-compact-safety-v1";
   const PREFIX="LUX-PROGRESS-LZW1:",MAX=32736,MAX_BYTES=64*1024*1024;
+  // Fixed-size scratch for large LZW streams. At most MAX-256 live pairs.
+  // One synchronous encoder per realm; always reset lookup tags per stream.
+  // Preserve the code order, reset boundary, byte length and wire format.
+  let scratch;
   function pack(raw){
     const bytes=new TextEncoder().encode(raw);
     if(bytes.length>MAX_BYTES)throw Error("Primary progress exceeds compact codec limit");
     // Stream the same LZW code points with bounded scratch space.
-    const dict=new Map(),codes=new Uint16Array(4096);let next=256,prefix=bytes[0],length=0,encoded='';
+    const fast=bytes.length>=32768;
+    const dict=fast?null:new Map(),codes=new Uint16Array(4096);
+    const table=fast?(scratch??={keys:new Int32Array(65536),values:new Uint16Array(65536)}):null;
+    if(table)table.keys.fill(-1);
+    let next=256,prefix=bytes[0],length=0,encoded='';
     function emit(c){
       codes[length++]=c+32;
       if(length===codes.length){encoded+=String.fromCharCode(...codes);length=0}
     }
     for(let i=1;i<bytes.length;i++){
-      const ch=bytes[i],key=prefix*256+ch,seen=dict.get(key);
+      const ch=bytes[i],key=prefix*256+ch;
+      let index,seen;
+      if(table){
+        index=Math.imul(key,0x9e3779b1)>>>16;
+        while(table.keys[index]!==-1&&table.keys[index]!==key)index=(index+1)&65535;
+        if(table.keys[index]===key)seen=table.values[index];
+      }else seen=dict.get(key);
       if(seen!==undefined){prefix=seen;continue}
       emit(prefix);
-      if(next<MAX)dict.set(key,next++);else{dict.clear();next=256}
+      if(next<MAX){
+        if(table){table.keys[index]=key;table.values[index]=next++}
+        else dict.set(key,next++);
+      }else{if(table)table.keys.fill(-1);else dict.clear();next=256}
       prefix=ch;
     }
     if(bytes.length)emit(prefix);
@@ -504,7 +521,7 @@
     timer=setTimeout(()=>{
       timer=null;
       if(migrating||restoring||recentStudy())return schedule();
-      migrating=migrate().catch(e=>{console.warn("History archival deferred; full saved state retained",e)}).finally(()=>{migrating=null});
+      migrating=migrate().catch(e=>{pulse('archiveFailed',e);console.warn("History archival deferred; full saved state retained",e)}).finally(()=>{migrating=null});
     },1500);
   }
   // A restore has ONE commit point: verified removal of UNDO. The staged
@@ -623,7 +640,7 @@ function project(applyId,expected,run){
  try{
   val=run()
   if(val?.then)throw Error('Async projection is invalid')
- }catch(e){projectionFailed=true;throw e}
+ }catch(e){pulse('projectionCompute',e);projectionFailed=true;throw e}
  finally{pendingBatch=null}
  if(!slot.primary&&!slot.wallet)return val
  try{
@@ -651,6 +668,7 @@ function project(applyId,expected,run){
   schedule()
   return val
  }catch(e){
+  pulse('projectionCommit',e)
   projectionFailed=true
   if(get(PROJECTION))restoreProjection()
   throw e
@@ -895,7 +913,7 @@ async function publishAward(id,identity,store,compute){
    ;({head,award}=await ledger(id))
   }
   const base=head?.rev||0
-  const before=[main(),safety(),get(PET)],logical=read(),disk=JSON.parse(logical).state
+  const before=[main(),safety(),get(PET)],logical=read(),disk=takePublisherBase(logical)
   requireEqual((disk.publisherRev||0)===base&&!get(UNDO)&&!get(PROJECTION))
   barrier(KEY)
   if(head)requireEqual(JSON.stringify(head.totals)===JSON.stringify(effects(logical,before[2],disk)))
@@ -961,11 +979,12 @@ async function publishAward(id,identity,store,compute){
    const {today,daily}=record.state
    displaySnapshot=structuredClone({today,daily});displayImage=encoded
   }catch{} // An unsupported display cache falls back to the existing reader.
+  if(encoded.length>before[0].length+262144)pulse('historyGrowth')
   pulse("committed");
   for(const f of slot.afterCommit)f()
   schedule()
   return value
- }).catch(e=>{projectionFailed=true;root.__luxUnsavedStudyChanges=true;root.dispatchEvent(new CustomEvent('scholar:storage-status',{detail:{saved:false,unsaved:true,error:'Reward unverified. Reopen to reconcile.'}}));throw e})
+ }).catch(e=>{pulse('publisherFailed',e);projectionFailed=true;root.__luxUnsavedStudyChanges=true;root.dispatchEvent(new CustomEvent('scholar:storage-status',{detail:{saved:false,unsaved:true,error:'Reward unverified. Reopen to reconcile.'}}));throw e})
 }
 
   async function appliedAttempts(rows){
@@ -1018,13 +1037,24 @@ async function publishAward(id,identity,store,compute){
     }
    })
   }
+  // Ownership transfer, not a replica of live state. A peer precheck
+  // parses a private snapshot. Only the publisher may consume it once,
+  // under its lock and after reading the identical logical bytes again.
+  let peerSnapshot=null;
+  function takePublisherBase(raw){
+    const prior=peerSnapshot;peerSnapshot=null;
+    return prior&&prior.raw===raw?prior.disk:JSON.parse(raw).state;
+  }
   async function verifyPracticePeer(live,day){
    const raw=localStorage.getItem(KEY);
-   const disk=raw===null?null:parsePrior(raw)?.state;
+   const disk=raw===null?null:JSON.parse(raw)?.state;
+   peerSnapshot=null;
    if(!disk)return false;
    const known=new Set((live.formalAttemptLog||[]).filter(r=>r.day===day).map(r=>r.attemptId));
-   return !(disk.formalAttemptLog||[]).some(r=>r.day===day&&r.attemptId&&!known.has(r.attemptId))||
-     await verifiedPeer(live,disk,day);
+   if((disk.formalAttemptLog||[]).some(r=>r.day===day&&r.attemptId&&!known.has(r.attemptId)))
+     return await verifiedPeer(live,disk,day);
+   if(raw.length<=8000000)peerSnapshot={raw,disk};
+   return true;
   }
   async function verifiedPeer(live,disk,day){
    if(!Number.isSafeInteger(disk?.publisherRev)||disk.publisherRev<=(live.publisherRev||0)||disk.today!==day||live.today!==day)return false
