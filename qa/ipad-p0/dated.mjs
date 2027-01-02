@@ -65,6 +65,7 @@ async function pageInContext() {
       window.addEventListener(type, e => report(type,e), true);
   });
   page.on('console', m => { if (m.text().startsWith('TRACE ')) console.log(m.text()) });
+  page.on('framenavigated',frame=>{if(frame===page.mainFrame())console.log('NAV',new URL(frame.url()).pathname)})
   page.on('requestfailed', r => {
     const u=new URL(r.url());
     if(u.origin===origin && ['script','stylesheet','document'].includes(r.resourceType()))
@@ -297,6 +298,7 @@ try {
   assert.equal(t.assignedTopic,fr)
   const currentProgress=()=>page.evaluate(()=>__luxStore.getState().daily.map(t=>[t.id,t.progress,!!t.done]))
   const before=await currentProgress()
+  console.log("HOME_READY",await page.evaluate(()=>[document.readyState,!!window.__luxAppReady]))
   await page.goto(origin+t.href+'&recover=2027-01-01',{waitUntil:'networkidle'})
   await card(page).waitFor({timeout:9000})
   assert.ok(!await card(page).getAttribute('data-slot-id'))
@@ -326,4 +328,8 @@ try {
   assert.deepEqual(verdict,[1,'2027-01-01','due-review',1])
   }
   assert.deepEqual(problems,[])
- }catch(e){console.log(await page.evaluate(()=>{const m=__sgPulse.read();return JSON.stringify(m.current.seq.map(r=>[m.names[r[1]],r[2]]))}));console.log((await page.locator('body').innerText().catch(()=>'-')).slice(0,500));throw e}finally{await browser.close();server.close()}
+ }catch(e){
+  console.error("ORIGINAL ERROR",e.stack||e)
+  console.log(await page.evaluate(()=>{const m=window.__sgPulse?.read();return m?.current?.seq?.map(r=>[m.names[r[1]],r[2]])??'no pulse'}).catch(()=> 'page unavailable'))
+  throw e
+ }finally{await browser.close();server.close()}

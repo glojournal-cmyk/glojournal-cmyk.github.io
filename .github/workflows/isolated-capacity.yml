@@ -1,54 +1,17 @@
-name: Isolated capacity and delayed startup
+name: Garden Y8 - WebKit comparison
 on:
   push:
-    branches: [qa/y8-supply-1547d42-20270102, qa/garden-ux-575016a-20270102, qa/garden-p0-f592382-20270101, qa/continuity-investigation-bcabc1a]
+    branches: [qa/y8-acceptance-6172277]
 permissions:
   contents: read
 jobs:
-  synthetic:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    container: mcr.microsoft.com/playwright:v1.56.1-noble
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
-          path: staging
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
-      - run: |
-          if [ "$GITHUB_REF_NAME" = qa/y8-supply-1547d42-20270102 ] || [ "$GITHUB_REF_NAME" = qa/continuity-investigation-bcabc1a ] || [ "$GITHUB_REF_NAME" = qa/garden-ux-575016a-20270102 ]; then
-            git config --global --add safe.directory "$GITHUB_WORKSPACE"
-            git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
-            python3 qa/p0-release/stage.py --continuity
-          else
-            python3 qa/p0-release/stage.py
-          fi
-          export SITE="$PWD/staging/public"
-          status=0
-          for engine in chromium webkit; do node qa/p0-release/capacity.mjs $engine || status=1; done
-          for engine in chromium webkit; do
-            node qa/p0-release/interrupt.mjs $engine || status=1
-            node qa/p0-release/maintenance.mjs $engine || status=1
-            node qa/p0-release/signal.mjs $engine || status=1
-            for sub in french latin; do node qa/p0-release/large.mjs $engine 3565 1 $sub trial || status=1; done
-          done
-          node qa/p0-release/star.mjs || status=1
-          exit $status
-  vocabulary:
-    if: github.ref_name == 'qa/y8-supply-1547d42-20270102' || github.ref_name == 'qa/continuity-investigation-bcabc1a' || github.ref_name == 'qa/garden-ux-575016a-20270102'
+  acceptance:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
+        browser: [webkit]
     container: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
@@ -68,7 +31,7 @@ jobs:
           git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
           python3 qa/p0-release/stage.py --continuity
       - name: Verify closed handle replacement, first answers and permanent refusal
-        if: github.ref_name == 'qa/y8-supply-1547d42-20270102'
+        if: github.ref_name == 'qa/y8-acceptance-6172277'
         run: |
           for subject in french latin; do
             GATE=1 RIGHT=1 node qa/ipad-p0/lost-handle.mjs ${{ matrix.browser }} full 3800 "$subject" 0
@@ -110,10 +73,53 @@ jobs:
           node qa/continuity/loopback.mjs qa/expansion/daily-time.mjs webkit
 
       - name: Validate Y8 science variants and original pinned answers with synthetic tasks
-        if: github.ref_name == 'qa/y8-supply-1547d42-20270102'
+        if: github.ref_name == 'qa/y8-acceptance-6172277'
         run: |
           export SITE="$PWD/staging/public"
           node qa/reserve-y8-science/audit.mjs
           node qa/reserve-y8-science/shortfall.mjs
           node qa/reserve-y8-science/routes.mjs ${{ matrix.browser }}
           node qa/reserve-y8-science/ui.mjs ${{ matrix.browser }}
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit]
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9338f3e95a971955d57f73e97f888b95ff0624b9
+          path: staging
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --ignore-scripts --no-package-lock --no-save playwright@1.56.1
+      - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch --no-tags --depth=1 origin adccf6e078865c280e00b3a5ddf1c4d7a5e2bc5e
+          python3 qa/p0-release/stage.py --continuity
+      - name: Verify both staged images and compare dictation and Recovery
+        run: |
+          git fetch --no-tags --depth=1 origin 1547d4248e2d739ee399be6e8b0b75d1eeb028d2
+          git worktree add --detach ../production 1547d4248e2d739ee399be6e8b0b75d1eeb028d2
+          git worktree add --detach ../production/staging 9338f3e95a971955d57f73e97f888b95ff0624b9
+          (cd ../production && GITHUB_SHA=1547d4248e2d739ee399be6e8b0b75d1eeb028d2 python3 qa/p0-release/stage.py --continuity)
+          echo '78d90f2f74177b4e4494270efe518f4a39a488ae16803a6a9c3f36973f9bbcb7  ../production/staging/public/core-manifest.json' | sha256sum -c -
+          status=0
+          for which in ../production/staging/public staging/public; do
+            export SITE="$PWD/$which"
+            echo "CONTROL SITE $which"
+            for round in 1 2 3; do
+              node qa/ipad-p0/auxiliary.mjs webkit '["/study/french/practise/?year=8&mode=dictation","/study/latin/practise/?year=8&mode=dictation"]' || status=1
+              node qa/ipad-p0/dated.mjs webkit full 3800 finish || status=1
+              EXPIRE=1 node qa/ipad-p0/dated.mjs webkit full 3800 finish || status=1
+            done
+          done
+          exit "$status"

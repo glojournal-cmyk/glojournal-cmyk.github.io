@@ -18,6 +18,7 @@ for(const path of (process.argv[3]?JSON.parse(process.argv[3]):['/study/french/p
  await p.goto(origin+path,{waitUntil:'domcontentloaded'})
  await p.waitForFunction(()=>window.__luxAppReady)
  r.before=await snap()
+ const ids=()=>p.evaluate(()=>__luxStore.getState().formalAttemptLog?.map(x=>x.attemptId)||[])
  if(path.includes('writing')){
  for(let i=0;i<2;i++){
  await p.locator('textarea:visible').first().fill('Synthetic French writing example '+i)
@@ -33,18 +34,26 @@ for(const path of (process.argv[3]?JSON.parse(process.argv[3]):['/study/french/p
  await p.getByRole('button',{name:'Check',exact:true}).last().tap()
  await p.getByRole('button',{name:i===n-1?'Finish':'Next word',exact:true}).last().tap()
  r.done=i+1
+ if(path.includes('mode=dictation')){
+  const proof=await ids()
+  assert.equal(proof.length,i+1)
+  assert.equal(new Set(proof).size,i+1)
+  assert.ok(proof.every(id=>typeof id==='string'&&id.length>0))
+ }
  }
  await p.getByText('Well done!',{exact:true}).first().waitFor()
  }
+ const originals=await ids()
  r.after=await snap()
  await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__luxAppReady)
  r.reopen=await snap()
  assert.deepEqual(r.reopen,r.after)
+ assert.deepEqual(await ids(),originals)
  assert.equal(r.after[4],r.before[4]+(r.done||0))
  if(r.once)assert.equal(r.after[0],r.once[0])
  assert.ok(r.after[0]>r.before[0])
  r.ok=!errors.length
- }catch(e){r.error=e.message.slice(0,370);r.last=await snap().catch(()=>null);r.context=await p.locator('body').innerText().then(s=>s.slice(-140)).catch(()=>'')}
+ }catch(e){console.log('FIRST_FAILURE',e.stack?.slice(0,600),await p.evaluate(()=>{const m=window.__sgPulse?.read();return m?.current?.seq?.map(r=>[m.names[r[1]],r[2]])}).catch(()=>null));r.error=e.message.slice(0,370);r.last=await snap().catch(()=>null);r.context=await p.locator('body').innerText().then(s=>s.slice(-140)).catch(()=>'')}
  finally{console.log(JSON.stringify(r));await ctx.close()}
  if(!r.ok)process.exitCode=1
 }
