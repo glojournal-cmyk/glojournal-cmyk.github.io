@@ -492,3 +492,44 @@ html.sg-maths-task main:has(>a.sg-way[href="/"])>p:has(#switch-mode[href="./"]){
 html.sg-maths-task main:has(>a.sg-way)>p:has(#switch-mode.recovery-return){order:5;border:none;background:transparent}
 html.sg-maths-task main>a.sg-way{top:6px}
 html.sg-maths-task main>p:has(#switch-mode[href="/"]){order:4;border-radius:16px;padding:0}
+/* A graph plus six responses must fit above the navigation rail. Never crop a plot. */
+@media(min-width:900px) and (orientation:landscape){
+ html.sg-maths-task #questions article:not([hidden]):has(>svg,>figure.question-figure){
+  display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:8px 14px;align-items:start
+ }
+ html.sg-maths-task #questions article:has(>svg,>figure.question-figure)>:is(.practice-category,h2,.solution){grid-column:1/-1}
+ html.sg-maths-task #questions article>:is(svg,figure.question-figure){
+  grid-column:1;align-self:center;margin:0 auto!important;max-width:100%!important;
+  max-height:clamp(245px,calc(100dvh - 454px),420px);border-radius:10px
+ }
+ html.sg-maths-task #questions article>figure.question-figure img{
+  object-fit:contain;max-height:clamp(245px,calc(100dvh - 454px),420px)
+ }
+ html.sg-maths-task #questions article:has(>svg,>figure.question-figure)>.choices{
+  grid-column:2;align-self:center;margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+}
+@media(min-width:701px) and (orientation:portrait){
+ html.sg-maths-task #questions article>:is(svg,figure.question-figure img){
+  max-height:min(430px,calc(100dvh - 604px));object-fit:contain
+ }
+}
+/* The page scrollport ends ABOVE the bar. A fixed rail alone can intercept a
+   checked-answer Continue when the previous theme wins the padding cascade. */
+@layer sgAcademy {
+ html.sg-journey.lux-daily-ux-ready:has(body>#lux-daily-study-nav) body>.paper-wash.min-h-dvh:has(.lux-practice-view),
+ html.sg-journey:has(.pinned-recovery-readable) body>.paper-wash.min-h-dvh{
+  box-sizing:border-box!important;
+  min-height:0!important;height:calc(100dvh - 86px - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;scroll-padding-block:14px 18px!important;overscroll-behavior-y:contain
+ }
+ html.sg-journey.lux-daily-ux-ready:has(#lux-daily-study-nav) body:has(.lux-practice-view),
+ html.sg-journey:has(.pinned-recovery-readable) body{background:#061729!important}
+ html.sg-journey .lux-practice-view [data-lux-quiz-next]{scroll-margin-block:14px!important}
+}
+@layer sgAcademy {
+ html.sg-journey.lux-daily-ux-ready:has(body>#lux-daily-study-nav):has(.lux-practice-view),
+ html.sg-journey:has(.pinned-recovery-readable){
+   background:#061729!important
+ }
+}

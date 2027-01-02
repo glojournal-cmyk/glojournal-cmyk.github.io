@@ -14,3 +14,7 @@ With the independent clean staged app, Playwright 1.56.1, and absolute SITE poin
     node qa/expansion/math-pair.mjs "$e" 3800 1
 
 Use the original critical and capacity workflows as additional release gates. rail-server sets the correct MIME for the separate marking .mjs in the local test harness only. Screenshot files remain local. No public preview or deployment.
+
+Follow-up: on 3f740b3 both CI engines caught an intercepted Continue in a resumed wrong Latin answer. A viewport-pinned rail was not sufficient: the old compact theme left the scrolling page too little bottom padding. Keep the rail and reserve an independent scrollport above it. Re-run qa/ipad-p0/sequence.mjs with full 3800 finish unchanged, plus the other CI gates. The tested Standard transitions did not independently reproduce a redirect to Study.
+
+A long graph made all six options fall below the visible area on one historical Maths question. Wide layouts now put plot and choices side by side. Run node qa/ux/one-screen.mjs "$e" 3800 1 for a geometry check with exactly matched records after reopen; this is additional to the original math-pair.mjs check, not a substitute for it.
